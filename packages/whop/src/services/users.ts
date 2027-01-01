@@ -92,7 +92,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1, __c0, 1)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -846,7 +846,24 @@ export type AccountFeeRegion =
   | "ec"
   | "py"
   | "bo"
-  | "za";
+  | "za"
+  | "in"
+  | "id"
+  | "pk"
+  | "ae"
+  | "hk"
+  | "np"
+  | "tr"
+  | "bd"
+  | "vn"
+  | "gh"
+  | "ug"
+  | "rw"
+  | "th"
+  | "jp"
+  | "sg"
+  | "il"
+  | "lk";
 /** Where the regional rate in effect comes from: `default` is the platform rate, `custom` a rate negotiated for this account, and `inherited` a rate negotiated by the platform this account is connected to. */
 export type AccountFeeRegionalRateSource = "default" | "custom" | "inherited";
 export interface AccountFeeRegionalRate {
@@ -919,6 +936,8 @@ export interface UserPreferences {
   bounty_worker_onboarding_dismissed: boolean;
   /** Whether incoming funds, including pending balance, are automatically moved to the user's personal cards balance. `false` when the user has no cards balance. */
   cards_auto_top_up: boolean;
+  /** First message that each new lead receives from the user as a Whop partner. `null` when Whop sends its standard message. */
+  partner_lead_message: string | null;
   /** Whether to show the whops the user joined on their profile. */
   show_joined_whops: boolean;
   /** Whether other people can see the user's Whop Level. Set to `false` to hide it. */
@@ -1248,6 +1267,8 @@ export interface UpdateUserPreferencesRequest {
   bounty_worker_onboarding_dismissed?: boolean | undefined;
   /** Whether incoming funds, including pending balance, are automatically moved to the user's personal cards balance. Requires a cards balance and the `payout:account:update` permission. */
   cards_auto_top_up?: boolean | undefined;
+  /** First message that each new lead receives from the user as a Whop partner. Use `null` to send Whop's standard message. */
+  partner_lead_message?: string | null | undefined;
   /** Whether to show the whops the user joined on their profile. */
   show_joined_whops?: boolean | undefined;
   /** Whether other people can see the user's Whop Level. Set to `false` to hide it. */
@@ -1806,6 +1827,7 @@ function __c4(j: number): any {
         S.Struct({
           bounty_worker_onboarding_dismissed: S.Boolean,
           cards_auto_top_up: S.Boolean,
+          partner_lead_message: S.NullOr(S.String),
           show_joined_whops: S.Boolean,
           show_level: S.Boolean,
           show_location: S.Boolean,
@@ -2133,6 +2155,7 @@ function __c18(j: number): any {
         S.Struct({
           bounty_worker_onboarding_dismissed: S.optional(S.Boolean),
           cards_auto_top_up: S.optional(S.Boolean),
+          partner_lead_message: S.optional(S.NullOr(S.String)),
           show_joined_whops: S.optional(S.Boolean),
           show_level: S.optional(S.Boolean),
           show_location: S.optional(S.Boolean),

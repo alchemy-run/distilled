@@ -66,7 +66,7 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -198,6 +198,8 @@ export interface SerializedMatchedRecording {
 }
 /** Recordings that matched the query. Empty unless the endpoint asks for them. */
 export type SerializedPersonActorMatchedRecordingsList = Array<SerializedMatchedRecording>;
+/** Marks this actor as a person. */
+export type SerializedPersonActorType = "person";
 /** The person's distinct IDs, newest first. */
 export type SerializedPersonActorDistinctIdsList = Array<string>;
 export interface SerializedPersonActor {
@@ -212,7 +214,7 @@ export interface SerializedPersonActor {
   /** The actor's value at the data point it was queried for. Null unless the query computes one. */
   value_at_data_point: number | null;
   /** Marks this actor as a person. */
-  type: string;
+  type: SerializedPersonActorType;
   /** The person's UUID. Same value as `id`. */
   uuid: string;
   /** Display name, resolved from the person's properties or distinct IDs. */
@@ -228,6 +230,8 @@ export interface SerializedPersonActor {
 export type SerializedGroupActorPropertiesMap = { [key: string]: unknown | undefined };
 /** Recordings that matched the query. Empty unless the endpoint asks for them. */
 export type SerializedGroupActorMatchedRecordingsList = Array<SerializedMatchedRecording>;
+/** Marks this actor as a group. */
+export type SerializedGroupActorType = "group";
 export interface SerializedGroupActor {
   /** The person's UUID, or the group's key. */
   id: string;
@@ -240,7 +244,7 @@ export interface SerializedGroupActor {
   /** The actor's value at the data point it was queried for. Null unless the query computes one. */
   value_at_data_point: number | null;
   /** Marks this actor as a group. */
-  type: string;
+  type: SerializedGroupActorType;
   /** Key identifying the group within its group type. */
   group_key: string;
   /** Index of the group type this group belongs to. */

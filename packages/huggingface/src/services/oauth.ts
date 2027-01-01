@@ -6,6 +6,8 @@ import type * as Redacted from "effect/Redacted";
 import { HuggingFaceServiceErrors } from "../errors.ts";
 import {
   HuggingFaceProtocol,
+  HuggingFacePublicProtocol,
+  type HuggingFacePublicOpContext,
   type HuggingFaceOpError,
   type HuggingFaceOpContext,
 } from "../protocol.ts";
@@ -42,6 +44,15 @@ export interface GetUserInfoResponseHardwareItemsItem {
 }
 /** The user's hardware items, if the `profile` scope is granted and the user did not set them as private */
 export type GetUserInfoResponseHardwareItemsList = Array<GetUserInfoResponseHardwareItemsItem>;
+/** The agent the OAuth token acts as, on behalf of the user */
+export interface GetUserInfoResponseAgent {
+  /** ID of the agent */
+  sub: string;
+  /** Username of the agent */
+  name: string;
+  /** Username of the agent */
+  preferred_username: string;
+}
 /** Whether the user is on prepaid or postpaid billing */
 export type GetUserInfoResponseBillingMode = "prepaid" | "postpaid";
 /** Names of the organizations the user belongs to, as a list of strings for OIDC clients syncing groups from a claim */
@@ -116,6 +127,8 @@ export interface GetUserInfoResponse {
   hardwareItems?: GetUserInfoResponseHardwareItemsList | undefined;
   /** Whether the user is a Pro user */
   isPro: boolean;
+  /** The agent the OAuth token acts as, on behalf of the user */
+  agent?: GetUserInfoResponseAgent | undefined;
   /** Whether the user has access to billing. You should check `canPay` first. */
   canPay?: boolean | undefined;
   /** Whether the user is on prepaid or postpaid billing */
@@ -127,6 +140,8 @@ export interface GetUserInfoResponse {
 export interface InitiateDeviceAuthorizationRequest {
   client_id: string;
   scope?: string | undefined;
+  /** Handle of one of the user's agents to preselect on the authorization page */
+  login_hint?: string | undefined;
 }
 export interface InitiateDeviceAuthorizationResponse {
   device_code: string;
@@ -148,6 +163,8 @@ export interface PostUserInfoResponseHardwareItemsItem {
 }
 /** The user's hardware items, if the `profile` scope is granted and the user did not set them as private */
 export type PostUserInfoResponseHardwareItemsList = Array<PostUserInfoResponseHardwareItemsItem>;
+/** The agent the OAuth token acts as, on behalf of the user */
+export type PostUserInfoResponseAgent = GetUserInfoResponseAgent;
 /** Whether the user is on prepaid or postpaid billing */
 export type PostUserInfoResponseBillingMode = "prepaid" | "postpaid";
 /** Names of the organizations the user belongs to, as a list of strings for OIDC clients syncing groups from a claim */
@@ -222,6 +239,8 @@ export interface PostUserInfoResponse {
   hardwareItems?: PostUserInfoResponseHardwareItemsList | undefined;
   /** Whether the user is a Pro user */
   isPro: boolean;
+  /** The agent the OAuth token acts as, on behalf of the user */
+  agent?: GetUserInfoResponseAgent | undefined;
   /** Whether the user has access to billing. You should check `canPay` first. */
   canPay?: boolean | undefined;
   /** Whether the user is on prepaid or postpaid billing */
@@ -278,6 +297,17 @@ export interface RegisterOAuthAppResponse {
   software_id?: string | undefined;
   software_version?: string | undefined;
 }
+export interface RevokeOAuthTokenRequest {
+  /** The OAuth access token or refresh token to revoke */
+  token: Redacted.Redacted<string>;
+  /** Optional hint about the token type ("access_token" or "refresh_token") */
+  token_type_hint?: string | undefined;
+  /** OAuth client ID (required unless using Basic auth) */
+  client_id?: string | undefined;
+  /** OAuth client secret for client_secret_post authentication */
+  client_secret?: Redacted.Redacted<string> | undefined;
+}
+export interface RevokeOAuthTokenResponse {}
 export type GetUserInfoError = HuggingFaceOpError;
 /** Get user info Get information about the user. Only available through oauth access tokens. Information varies depending on the scope of the oauth app and what permissions the user granted to the oauth app. */
 export const getUserInfo: API.OperationMethod<
@@ -287,7 +317,7 @@ export const getUserInfo: API.OperationMethod<
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<GetUserInfoRequest>,
-  output: __S(15, __c1, 7) as any as S.Schema<GetUserInfoResponse>,
+  output: __S(24, __c1, 8) as any as S.Schema<GetUserInfoResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -304,8 +334,8 @@ export const initiateDeviceAuthorization: API.OperationMethod<
   InitiateDeviceAuthorizationError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<InitiateDeviceAuthorizationRequest>,
-  output: __S(25, __c3, 1) as any as S.Schema<InitiateDeviceAuthorizationResponse>,
+  input: __S(48, __c3, 0) as any as S.Schema<InitiateDeviceAuthorizationRequest>,
+  output: __S(49, __c3, 1) as any as S.Schema<InitiateDeviceAuthorizationResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -322,8 +352,8 @@ export const postUserInfo: API.OperationMethod<
   PostUserInfoError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<PostUserInfoRequest>,
-  output: __S(15, __c1, 7) as any as S.Schema<PostUserInfoResponse>,
+  input: __S(64, __c4, 0) as any as S.Schema<PostUserInfoRequest>,
+  output: __S(24, __c1, 8) as any as S.Schema<PostUserInfoResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -340,14 +370,32 @@ export const registerOAuthApp: API.OperationMethod<
   RegisterOAuthAppError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<RegisterOAuthAppRequest>,
-  output: __S(41, __c5, 1) as any as S.Schema<RegisterOAuthAppResponse>,
+  input: __S(80, __c5, 0) as any as S.Schema<RegisterOAuthAppRequest>,
+  output: __S(81, __c5, 1) as any as S.Schema<RegisterOAuthAppResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RegisterOAuthApp",
+}));
+
+export type RevokeOAuthTokenError = HuggingFaceOpError;
+/** Revoke OAuth token Revoke an OAuth 2.0 access token or refresh token (RFC 7009). Revoking a refresh token invalidates all access tokens minted from it; revoking an access token also invalidates its paired refresh token (if any) and sibling access tokens. Confidential clients must authenticate via HTTP Basic or `client_id`/`client_secret` in the body; public clients pass `client_id`. Always returns 200 when client authentication succeeds, even if the token is invalid, already revoked, or does not belong to the client. */
+export const revokeOAuthToken: API.OperationMethod<
+  RevokeOAuthTokenRequest,
+  RevokeOAuthTokenResponse,
+  RevokeOAuthTokenError,
+  HuggingFacePublicOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(96, __c6, 0) as any as S.Schema<RevokeOAuthTokenRequest>,
+  output: __S(97, __c6, 1) as any as S.Schema<RevokeOAuthTokenResponse>,
+  errors: [],
+  serviceErrors: HuggingFaceServiceErrors,
+  protocol: HuggingFacePublicProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RevokeOAuthToken",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -366,15 +414,23 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sku: __S(8, __c1, 0),
+          sku: __S(16, __c1, 0),
           mem: S.Number,
           num: S.Number,
           isPrimary: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GetUserInfoResponseHardwareItemsItem" });
     case 2:
-      return S.Array(__S(9, __c1, 1));
+      return S.Array(__S(17, __c1, 1));
     case 3:
+      return S.suspend(() =>
+        S.Struct({
+          sub: S.String,
+          name: S.String,
+          preferred_username: S.String,
+        }),
+      ).annotate({ identifier: "GetUserInfoResponseAgent" });
+    case 4:
       return S.suspend(() =>
         S.Struct({
           sub: S.String,
@@ -382,9 +438,9 @@ function __c1(j: number): any {
           role: S.String,
         }),
       ).annotate({ identifier: "GetUserInfoResponseOrgsItemResourceGroupsItem" });
-    case 4:
-      return S.Array(__S(11, __c1, 3));
     case 5:
+      return S.Array(__S(20, __c1, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           sub: S.String,
@@ -395,13 +451,13 @@ function __c1(j: number): any {
           canPay: S.optional(S.Boolean),
           billingMode: S.optional(S.String),
           roleInOrg: S.optional(S.String),
-          securityRestrictions: S.optional(__S(17, __c2, 1)),
-          resourceGroups: S.optional(__S(12, __c1, 4)),
+          securityRestrictions: S.optional(__S(33, __c2, 1)),
+          resourceGroups: S.optional(__S(21, __c1, 5)),
         }),
       ).annotate({ identifier: "GetUserInfoResponseOrgsItem" });
-    case 6:
-      return S.Array(__S(13, __c1, 5));
     case 7:
+      return S.Array(__S(22, __c1, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
           sub: S.String,
@@ -412,12 +468,13 @@ function __c1(j: number): any {
           website: S.optional(S.String),
           email: S.optional(S.String),
           email_verified: S.optional(S.Boolean),
-          hardwareItems: S.optional(__S(10, __c1, 2)),
+          hardwareItems: S.optional(__S(18, __c1, 2)),
           isPro: S.Boolean,
+          agent: S.optional(__S(19, __c1, 3)),
           canPay: S.optional(S.Boolean),
           billingMode: S.optional(S.String),
-          groups: __S(16, __c2, 0),
-          orgs: __S(14, __c1, 6),
+          groups: __S(32, __c2, 0),
+          orgs: __S(23, __c1, 7),
         }),
       ).annotate({ identifier: "GetUserInfoResponse" });
   }
@@ -437,6 +494,7 @@ function __c3(j: number): any {
         S.Struct({
           client_id: S.String,
           scope: S.optional(S.String),
+          login_hint: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/oauth/device", code: 200 })),
       ).annotate({ identifier: "InitiateDeviceAuthorizationRequest" });
     case 1:
@@ -463,12 +521,12 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          redirect_uris: S.optional(__S(16, __c2, 0)),
+          redirect_uris: S.optional(__S(32, __c2, 0)),
           client_name: S.optional(S.String),
           client_uri: S.optional(S.String),
           logo_uri: S.optional(S.String),
           scope: S.optional(S.String),
-          contacts: S.optional(__S(16, __c2, 0)),
+          contacts: S.optional(__S(32, __c2, 0)),
           token_endpoint_auth_method: S.optional(S.String),
           software_id: S.optional(S.String),
           software_version: S.optional(S.String),
@@ -481,18 +539,33 @@ function __c5(j: number): any {
           client_secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           client_id_issued_at: S.Number,
           client_secret_expires_at: S.Number,
-          redirect_uris: __S(16, __c2, 0),
+          redirect_uris: __S(32, __c2, 0),
           client_name: S.optional(S.String),
           client_uri: S.optional(S.String),
           logo_uri: S.optional(S.String),
           scope: S.String,
-          grant_types: __S(17, __c2, 1),
-          contacts: S.optional(__S(16, __c2, 0)),
+          grant_types: __S(33, __c2, 1),
+          contacts: S.optional(__S(32, __c2, 0)),
           token_endpoint_auth_method: S.optional(S.String),
           software_id: S.optional(S.String),
           software_version: S.optional(S.String),
         }),
       ).annotate({ identifier: "RegisterOAuthAppResponse" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          token: S.String.pipe(T.SensitiveValue({})),
+          token_type_hint: S.optional(S.String),
+          client_id: S.optional(S.String),
+          client_secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }).pipe(T.Http({ method: "POST", uri: "/oauth/revoke", code: 200 })),
+      ).annotate({ identifier: "RevokeOAuthTokenRequest" });
+    case 1:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "RevokeOAuthTokenResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

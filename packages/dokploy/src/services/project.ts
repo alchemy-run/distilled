@@ -71,7 +71,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -86,6 +86,7 @@ export type CompleteProjectOnboardingResponse = unknown;
 export interface CreateProjectRequest {
   name: string;
   description?: string | null | undefined;
+  icon?: string | null | undefined;
   env?: string | undefined;
 }
 export type CreateProjectResponse = unknown;
@@ -168,6 +169,7 @@ export interface UpdateProjectRequest {
   projectId: string;
   name?: string | undefined;
   description?: string | null | undefined;
+  icon?: string | null | undefined;
   env?: string | undefined;
 }
 export type UpdateProjectResponse = unknown;
@@ -514,6 +516,7 @@ function __c6(j: number): any {
           projectId: S.String,
           name: S.optional(S.String),
           description: S.optional(S.NullOr(S.String)),
+          icon: S.optional(S.NullOr(S.String)),
           env: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/project.update", code: 200 })),
       ).annotate({ identifier: "UpdateProjectRequest" });
@@ -544,6 +547,7 @@ function __c9(j: number): any {
         S.Struct({
           name: S.String,
           description: S.optional(S.NullOr(S.String)),
+          icon: S.optional(S.NullOr(S.String)),
           env: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/project.create", code: 200 })),
       ).annotate({ identifier: "CreateProjectRequest" });

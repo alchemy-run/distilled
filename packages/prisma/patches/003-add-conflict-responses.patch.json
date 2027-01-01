@@ -1,13 +1,6 @@
 {
-  "description": "Declare the 409 conflict responses that consumers already handle but the spec omits, so they land in the typed error unions as Conflict instead of the catch-all.",
+  "description": "Declare the 409 conflict response of project deletion, which consumers already handle but the spec omits, so it lands in the typed error union as Conflict instead of the catch-all.",
   "patches": [
-    {
-      "op": "add",
-      "path": "/shapes/com.prisma#PostV1Connections/errors/1",
-      "value": {
-        "target": "com.prisma#Conflict"
-      }
-    },
     {
       "op": "add",
       "path": "/shapes/com.prisma#DeleteV1ProjectsById/errors/2",

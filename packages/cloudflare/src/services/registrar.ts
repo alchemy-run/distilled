@@ -154,7 +154,7 @@ export interface CheckRegistrationResponse {
 export type CreateRegistrationRequestAcknowledgements = { [key: string]: unknown | undefined };
 /** Provides registry-specific contact extension values for the registrant. `GET /accounts/{account_id}/registrar/extensions/{extension}` identifies the required keys and allowed values for each extension in the `registration_schema.properties.contact_extensions` object. Examples include `.us` nexus fields, `.uk` registrant type fields, and `.ca` legal type fields. Omit this object when the extension's registration schema excludes `contact_extensions`. */
 export type CreateRegistrationRequestContactExtensions = { [key: string]: unknown | undefined };
-/** Physical mailing address for the registrant contact. */
+/** Physical mailing address for the contact. */
 export interface RegistrationContactAddress {
   /** City or locality name. */
   city: string;
@@ -169,7 +169,7 @@ export interface RegistrationContactAddress {
 }
 /** Postal/mailing information for the contact. The `name` field is the complete contact name in one string. Some registries require a complete personal name, including a family or last name where applicable, but this API does not accept separate first-name and last-name fields for registration contacts. */
 export interface RegistrationContactPostalInfo {
-  /** Physical mailing address for the registrant contact. */
+  /** Physical mailing address for the contact. */
   address: RegistrationContactAddress;
   /** Full legal name of the contact, including all required name components for an individual or authorized representative. Some registries require a complete personal name that includes a family or last name where applicable. Provide the complete name in this single field, for example `Ada Lovelace`; do not send separate first-name or last-name fields. */
   name: string;
@@ -178,7 +178,7 @@ export interface RegistrationContactPostalInfo {
 }
 /** Contact data for the domain registration. This information is submitted to the domain registry and, depending on extension and privacy settings, may appear in public WHOIS records. */
 export interface RegistrationContact {
-  /** Email address for the registrant. Used for domain-related communications from the registry, including ownership verification and renewal notices. */
+  /** Email address for the contact. Used for domain-related communications, such as ownership verification and renewal notices for the registrant. */
   email: string;
   /** Fax number in E.164 format (e.g., `+1.5555555555`). Optional. Most registrations do not require a fax number. */
   fax?: string | undefined;
@@ -222,7 +222,7 @@ export interface CreateRegistrationRequest {
 }
 /** Provides workflow-specific data. For domain-centric workflows, `context.domain_name` identifies the workflow subject. */
 export type CreateRegistrationResponseContext = { [key: string]: unknown | undefined };
-/** Provides error details when a workflow reaches the `failed` state. The workflow type (registration, update, etc.) and underlying registry response determine the specific codes and messages. Workflow error codes differ from immediate HTTP error `errors[].code` values in non-2xx responses. Surface `error.message` to the user for context. */
+/** Provides error details when a workflow reaches the `failed` state, or `null` when there is no error. The workflow type (registration, update, etc.) and underlying registry response determine the specific codes and messages. Workflow error codes differ from immediate HTTP error `errors[].code` values in non-2xx responses. Surface `error.message` to the user for context. */
 export interface WorkflowError {
   /** Machine-readable error code identifying the failure reason. */
   code: string;
@@ -230,12 +230,12 @@ export interface WorkflowError {
   message: string;
 }
 export interface WorkflowLinks {
-  /** URL to the domain resource. */
+  /** URL to the resource affected by the workflow. */
   resource?: string | null | undefined;
   /** URL to this status resource. */
   self: string;
 }
-/** Describes the workflow lifecycle state. - `pending`: The workflow awaits processing. - `in_progress`: Processing started. Continue polling `links.self`. An internal deadline limits the duration of this state. - `action_required`: The workflow pauses for user action. See `context.action` for details. Stop automated polling until the user completes the required action. - `blocked`: A third party, such as the domain extension's registry or a losing registrar, prevents progress. Continue polling because the block may resolve when the third party responds. - `succeeded`: Terminal state. The operation completed successfully. `completed` equals `true`. For registrations, `context.registration` contains the resulting registration resource. - `failed`: Terminal state. The operation failed. `completed` equals `true`. See `error.code` and `error.message` for the reason. Require user review before retrying. */
+/** Describes the workflow lifecycle state. - `pending`: The workflow awaits processing. - `in_progress`: Processing started. Continue polling `links.self`. An internal deadline limits the duration of this state. - `action_required`: The workflow pauses for user action. See `context` for details. Stop automated polling until the user completes the required action. - `blocked`: A third party, such as the domain extension's registry or a losing registrar, prevents progress. Continue polling because the block may resolve when the third party responds. - `succeeded`: Terminal state. The operation completed successfully. `completed` equals `true`. For registrations, `context.registration` contains the resulting registration resource. - `failed`: Terminal state. The operation failed. `completed` equals `true`. See `error.code` and `error.message` for the reason. Require user review before retrying. */
 export type CreateRegistrationResponseState =
   | "pending"
   | "in_progress"
@@ -249,10 +249,10 @@ export interface CreateRegistrationResponse {
   /** Provides workflow-specific data. For domain-centric workflows, `context.domain_name` identifies the workflow subject. */
   context?: CreateRegistrationResponseContext | null | undefined;
   createdAt: string;
-  /** Provides error details when a workflow reaches the `failed` state. The workflow type (registration, update, etc.) and underlying registry response determine the specific codes and messages. Workflow error codes differ from immediate HTTP error `errors[].code` values in non-2xx responses. Surface `error.message` to the user for context. */
+  /** Provides error details when a workflow reaches the `failed` state, or `null` when there is no error. The workflow type (registration, update, etc.) and underlying registry response determine the specific codes and messages. Workflow error codes differ from immediate HTTP error `errors[].code` values in non-2xx responses. Surface `error.message` to the user for context. */
   error?: WorkflowError | null | undefined;
   links: WorkflowLinks;
-  /** Describes the workflow lifecycle state. - `pending`: The workflow awaits processing. - `in_progress`: Processing started. Continue polling `links.self`. An internal deadline limits the duration of this state. - `action_required`: The workflow pauses for user action. See `context.action` for details. Stop automated polling until the user completes the required action. - `blocked`: A third party, such as the domain extension's registry or a losing registrar, prevents progress. Continue polling because the block may resolve when the third party responds. - `succeeded`: Terminal state. The operation completed successfully. `completed` equals `true`. For registrations, `context.registration` contains the resulting registration resource. - `failed`: Terminal state. The operation failed. `completed` equals `true`. See `error.code` and `error.message` for the reason. Require user review before retrying. */
+  /** Describes the workflow lifecycle state. - `pending`: The workflow awaits processing. - `in_progress`: Processing started. Continue polling `links.self`. An internal deadline limits the duration of this state. - `action_required`: The workflow pauses for user action. See `context` for details. Stop automated polling until the user completes the required action. - `blocked`: A third party, such as the domain extension's registry or a losing registrar, prevents progress. Continue polling because the block may resolve when the third party responds. - `succeeded`: Terminal state. The operation completed successfully. `completed` equals `true`. For registrations, `context.registration` contains the resulting registration resource. - `failed`: Terminal state. The operation failed. `completed` equals `true`. See `error.code` and `error.message` for the reason. Require user review before retrying. */
   state: CreateRegistrationResponseState;
   updatedAt: string;
 }
@@ -325,7 +325,7 @@ export interface GetRegistrationStatusRequest {
 }
 /** Provides workflow-specific data. For domain-centric workflows, `context.domain_name` identifies the workflow subject. */
 export type GetRegistrationStatusResponseContext = { [key: string]: unknown | undefined };
-/** Describes the workflow lifecycle state. - `pending`: The workflow awaits processing. - `in_progress`: Processing started. Continue polling `links.self`. An internal deadline limits the duration of this state. - `action_required`: The workflow pauses for user action. See `context.action` for details. Stop automated polling until the user completes the required action. - `blocked`: A third party, such as the domain extension's registry or a losing registrar, prevents progress. Continue polling because the block may resolve when the third party responds. - `succeeded`: Terminal state. The operation completed successfully. `completed` equals `true`. For registrations, `context.registration` contains the resulting registration resource. - `failed`: Terminal state. The operation failed. `completed` equals `true`. See `error.code` and `error.message` for the reason. Require user review before retrying. */
+/** Describes the workflow lifecycle state. - `pending`: The workflow awaits processing. - `in_progress`: Processing started. Continue polling `links.self`. An internal deadline limits the duration of this state. - `action_required`: The workflow pauses for user action. See `context` for details. Stop automated polling until the user completes the required action. - `blocked`: A third party, such as the domain extension's registry or a losing registrar, prevents progress. Continue polling because the block may resolve when the third party responds. - `succeeded`: Terminal state. The operation completed successfully. `completed` equals `true`. For registrations, `context.registration` contains the resulting registration resource. - `failed`: Terminal state. The operation failed. `completed` equals `true`. See `error.code` and `error.message` for the reason. Require user review before retrying. */
 export type GetRegistrationStatusResponseState =
   | "pending"
   | "in_progress"
@@ -339,10 +339,10 @@ export interface GetRegistrationStatusResponse {
   /** Provides workflow-specific data. For domain-centric workflows, `context.domain_name` identifies the workflow subject. */
   context?: GetRegistrationStatusResponseContext | null | undefined;
   createdAt: string;
-  /** Provides error details when a workflow reaches the `failed` state. The workflow type (registration, update, etc.) and underlying registry response determine the specific codes and messages. Workflow error codes differ from immediate HTTP error `errors[].code` values in non-2xx responses. Surface `error.message` to the user for context. */
+  /** Provides error details when a workflow reaches the `failed` state, or `null` when there is no error. The workflow type (registration, update, etc.) and underlying registry response determine the specific codes and messages. Workflow error codes differ from immediate HTTP error `errors[].code` values in non-2xx responses. Surface `error.message` to the user for context. */
   error?: WorkflowError | null | undefined;
   links: WorkflowLinks;
-  /** Describes the workflow lifecycle state. - `pending`: The workflow awaits processing. - `in_progress`: Processing started. Continue polling `links.self`. An internal deadline limits the duration of this state. - `action_required`: The workflow pauses for user action. See `context.action` for details. Stop automated polling until the user completes the required action. - `blocked`: A third party, such as the domain extension's registry or a losing registrar, prevents progress. Continue polling because the block may resolve when the third party responds. - `succeeded`: Terminal state. The operation completed successfully. `completed` equals `true`. For registrations, `context.registration` contains the resulting registration resource. - `failed`: Terminal state. The operation failed. `completed` equals `true`. See `error.code` and `error.message` for the reason. Require user review before retrying. */
+  /** Describes the workflow lifecycle state. - `pending`: The workflow awaits processing. - `in_progress`: Processing started. Continue polling `links.self`. An internal deadline limits the duration of this state. - `action_required`: The workflow pauses for user action. See `context` for details. Stop automated polling until the user completes the required action. - `blocked`: A third party, such as the domain extension's registry or a losing registrar, prevents progress. Continue polling because the block may resolve when the third party responds. - `succeeded`: Terminal state. The operation completed successfully. `completed` equals `true`. For registrations, `context.registration` contains the resulting registration resource. - `failed`: Terminal state. The operation failed. `completed` equals `true`. See `error.code` and `error.message` for the reason. Require user review before retrying. */
   state: GetRegistrationStatusResponseState;
   updatedAt: string;
 }
@@ -354,7 +354,7 @@ export interface GetRegistrationTransferStatusRequest {
 }
 /** Provides workflow-specific data. For domain-centric workflows, `context.domain_name` identifies the workflow subject. */
 export type GetRegistrationTransferStatusResponseContext = { [key: string]: unknown | undefined };
-/** Describes the workflow lifecycle state. - `pending`: The workflow awaits processing. - `in_progress`: Processing started. Continue polling `links.self`. An internal deadline limits the duration of this state. - `action_required`: The workflow pauses for user action. See `context.action` for details. Stop automated polling until the user completes the required action. - `blocked`: A third party, such as the domain extension's registry or a losing registrar, prevents progress. Continue polling because the block may resolve when the third party responds. - `succeeded`: Terminal state. The operation completed successfully. `completed` equals `true`. For registrations, `context.registration` contains the resulting registration resource. - `failed`: Terminal state. The operation failed. `completed` equals `true`. See `error.code` and `error.message` for the reason. Require user review before retrying. */
+/** Describes the workflow lifecycle state. - `pending`: The workflow awaits processing. - `in_progress`: Processing started. Continue polling `links.self`. An internal deadline limits the duration of this state. - `action_required`: The workflow pauses for user action. See `context` for details. Stop automated polling until the user completes the required action. - `blocked`: A third party, such as the domain extension's registry or a losing registrar, prevents progress. Continue polling because the block may resolve when the third party responds. - `succeeded`: Terminal state. The operation completed successfully. `completed` equals `true`. For registrations, `context.registration` contains the resulting registration resource. - `failed`: Terminal state. The operation failed. `completed` equals `true`. See `error.code` and `error.message` for the reason. Require user review before retrying. */
 export type GetRegistrationTransferStatusResponseState =
   | "pending"
   | "in_progress"
@@ -368,10 +368,10 @@ export interface GetRegistrationTransferStatusResponse {
   /** Provides workflow-specific data. For domain-centric workflows, `context.domain_name` identifies the workflow subject. */
   context?: GetRegistrationTransferStatusResponseContext | null | undefined;
   createdAt: string;
-  /** Provides error details when a workflow reaches the `failed` state. The workflow type (registration, update, etc.) and underlying registry response determine the specific codes and messages. Workflow error codes differ from immediate HTTP error `errors[].code` values in non-2xx responses. Surface `error.message` to the user for context. */
+  /** Provides error details when a workflow reaches the `failed` state, or `null` when there is no error. The workflow type (registration, update, etc.) and underlying registry response determine the specific codes and messages. Workflow error codes differ from immediate HTTP error `errors[].code` values in non-2xx responses. Surface `error.message` to the user for context. */
   error?: WorkflowError | null | undefined;
   links: WorkflowLinks;
-  /** Describes the workflow lifecycle state. - `pending`: The workflow awaits processing. - `in_progress`: Processing started. Continue polling `links.self`. An internal deadline limits the duration of this state. - `action_required`: The workflow pauses for user action. See `context.action` for details. Stop automated polling until the user completes the required action. - `blocked`: A third party, such as the domain extension's registry or a losing registrar, prevents progress. Continue polling because the block may resolve when the third party responds. - `succeeded`: Terminal state. The operation completed successfully. `completed` equals `true`. For registrations, `context.registration` contains the resulting registration resource. - `failed`: Terminal state. The operation failed. `completed` equals `true`. See `error.code` and `error.message` for the reason. Require user review before retrying. */
+  /** Describes the workflow lifecycle state. - `pending`: The workflow awaits processing. - `in_progress`: Processing started. Continue polling `links.self`. An internal deadline limits the duration of this state. - `action_required`: The workflow pauses for user action. See `context` for details. Stop automated polling until the user completes the required action. - `blocked`: A third party, such as the domain extension's registry or a losing registrar, prevents progress. Continue polling because the block may resolve when the third party responds. - `succeeded`: Terminal state. The operation completed successfully. `completed` equals `true`. For registrations, `context.registration` contains the resulting registration resource. - `failed`: Terminal state. The operation failed. `completed` equals `true`. See `error.code` and `error.message` for the reason. Require user review before retrying. */
   state: GetRegistrationTransferStatusResponseState;
   updatedAt: string;
 }
@@ -383,7 +383,7 @@ export interface GetRegistrationUpdateStatusRequest {
 }
 /** Provides workflow-specific data. For domain-centric workflows, `context.domain_name` identifies the workflow subject. */
 export type GetRegistrationUpdateStatusResponseContext = { [key: string]: unknown | undefined };
-/** Describes the workflow lifecycle state. - `pending`: The workflow awaits processing. - `in_progress`: Processing started. Continue polling `links.self`. An internal deadline limits the duration of this state. - `action_required`: The workflow pauses for user action. See `context.action` for details. Stop automated polling until the user completes the required action. - `blocked`: A third party, such as the domain extension's registry or a losing registrar, prevents progress. Continue polling because the block may resolve when the third party responds. - `succeeded`: Terminal state. The operation completed successfully. `completed` equals `true`. For registrations, `context.registration` contains the resulting registration resource. - `failed`: Terminal state. The operation failed. `completed` equals `true`. See `error.code` and `error.message` for the reason. Require user review before retrying. */
+/** Describes the workflow lifecycle state. - `pending`: The workflow awaits processing. - `in_progress`: Processing started. Continue polling `links.self`. An internal deadline limits the duration of this state. - `action_required`: The workflow pauses for user action. See `context` for details. Stop automated polling until the user completes the required action. - `blocked`: A third party, such as the domain extension's registry or a losing registrar, prevents progress. Continue polling because the block may resolve when the third party responds. - `succeeded`: Terminal state. The operation completed successfully. `completed` equals `true`. For registrations, `context.registration` contains the resulting registration resource. - `failed`: Terminal state. The operation failed. `completed` equals `true`. See `error.code` and `error.message` for the reason. Require user review before retrying. */
 export type GetRegistrationUpdateStatusResponseState =
   | "pending"
   | "in_progress"
@@ -397,10 +397,10 @@ export interface GetRegistrationUpdateStatusResponse {
   /** Provides workflow-specific data. For domain-centric workflows, `context.domain_name` identifies the workflow subject. */
   context?: GetRegistrationUpdateStatusResponseContext | null | undefined;
   createdAt: string;
-  /** Provides error details when a workflow reaches the `failed` state. The workflow type (registration, update, etc.) and underlying registry response determine the specific codes and messages. Workflow error codes differ from immediate HTTP error `errors[].code` values in non-2xx responses. Surface `error.message` to the user for context. */
+  /** Provides error details when a workflow reaches the `failed` state, or `null` when there is no error. The workflow type (registration, update, etc.) and underlying registry response determine the specific codes and messages. Workflow error codes differ from immediate HTTP error `errors[].code` values in non-2xx responses. Surface `error.message` to the user for context. */
   error?: WorkflowError | null | undefined;
   links: WorkflowLinks;
-  /** Describes the workflow lifecycle state. - `pending`: The workflow awaits processing. - `in_progress`: Processing started. Continue polling `links.self`. An internal deadline limits the duration of this state. - `action_required`: The workflow pauses for user action. See `context.action` for details. Stop automated polling until the user completes the required action. - `blocked`: A third party, such as the domain extension's registry or a losing registrar, prevents progress. Continue polling because the block may resolve when the third party responds. - `succeeded`: Terminal state. The operation completed successfully. `completed` equals `true`. For registrations, `context.registration` contains the resulting registration resource. - `failed`: Terminal state. The operation failed. `completed` equals `true`. See `error.code` and `error.message` for the reason. Require user review before retrying. */
+  /** Describes the workflow lifecycle state. - `pending`: The workflow awaits processing. - `in_progress`: Processing started. Continue polling `links.self`. An internal deadline limits the duration of this state. - `action_required`: The workflow pauses for user action. See `context` for details. Stop automated polling until the user completes the required action. - `blocked`: A third party, such as the domain extension's registry or a losing registrar, prevents progress. Continue polling because the block may resolve when the third party responds. - `succeeded`: Terminal state. The operation completed successfully. `completed` equals `true`. For registrations, `context.registration` contains the resulting registration resource. - `failed`: Terminal state. The operation failed. `completed` equals `true`. See `error.code` and `error.message` for the reason. Require user review before retrying. */
   state: GetRegistrationUpdateStatusResponseState;
   updatedAt: string;
 }
@@ -680,19 +680,39 @@ export interface DomainTransferCheckResultTransferableResultReason {
   /** Transfer eligibility reason code. - `extension_not_supported_via_api`: This API excludes the extension; dashboard flows support it. - `extension_not_supported`: Cloudflare Registrar excludes the extension. - `domain_premium`: This API currently excludes premium transfers. - `extension_disallows_transfer`: Extension currently blocks transfer operations. - `domain_not_exists`: No registration record exists for the domain. - `domain_on_cloudflare`: Cloudflare already serves as the domain's registrar. - `domain_locked`: Losing registrar reports transfer-prohibited lock status. - `registry_status`: Registry status currently blocks transfer (for example, pending transfer or deletion state). - `domain_outside_transfer_window`: Domain is within a transfer wait window (for example, recently registered). - `domain_max_term`: Completing transfer would exceed the registry maximum term. - `invalid_auth_code`: The provided auth code is incorrect. - `invalid_auth_code_format`: Auth code fails Base64 validation. - `dnssec_enabled`: DNSSEC is enabled. It must be disabled before transfer. - `zone_not_found`: The target account lacks a Cloudflare zone for the domain. - `zone_status_invalid`: The Cloudflare zone cannot transfer in its current state. - `invalid_zone_plan`: The zone plan fails transfer requirements. - `domain_unsupported`: This endpoint rejects the domain name format. */
   code: DomainTransferCheckReason;
 }
+/** Machine-readable transfer eligibility reasons. */
 export type DomainTransferCheckResultTransferableResultReasons =
   Array<DomainTransferCheckResultTransferableResultReason>;
+export interface PricingTransfer {
+  /** ISO-4217 currency code for the prices (e.g., "USD", "EUR", "GBP"). */
+  currency: string;
+  /** Per-year renewal cost for this domain. Applied to each year beyond the first year of a multi-year registration, and to each annual auto-renewal thereafter. May differ from `registration_cost`, especially for premium domains where initial registration often costs more than renewals. */
+  renewalCost: string;
+  /** The first-year cost to transfer this domain. */
+  transferCost: string;
+}
 export interface DomainTransferCheckResultTransferableResult {
-  reasons?: DomainTransferCheckResultTransferableResultReasons | null | undefined;
+  /** Machine-readable transfer eligibility reasons. */
+  reasons: DomainTransferCheckResultTransferableResultReasons;
   transferable: boolean;
+  /** The check evaluates this domain name. */
+  name: string;
+  /** Provides annual pricing information for a given domain. The API returns all per-year prices as strings to preserve decimal precision. `renewal_cost` and `registration_cost` or `transfer_cost` are frequently the same value, but may differ due to premium rates for certain domains. For a multi-year operations, the operation's cost applies to the first year and `renewal_cost` applies to each subsequent year. The values reflect the current registry rate, which can change over time. */
+  pricing: PricingTransfer;
 }
 export type DomainTransferCheckResultNonTransferableResultReason =
   DomainTransferCheckResultTransferableResultReason;
+/** Machine-readable transfer eligibility reasons. */
 export type DomainTransferCheckResultNonTransferableResultReasons =
   Array<DomainTransferCheckResultTransferableResultReason>;
 export interface DomainTransferCheckResultNonTransferableResult {
-  reasons?: DomainTransferCheckResultNonTransferableResultReasons | null | undefined;
+  /** Machine-readable transfer eligibility reasons. */
+  reasons: DomainTransferCheckResultNonTransferableResultReasons;
   transferable: boolean;
+  /** The check evaluates this domain name. */
+  name: string;
+  /** Provides annual pricing information for a given domain. The API returns all per-year prices as strings to preserve decimal precision. `renewal_cost` and `registration_cost` or `transfer_cost` are frequently the same value, but may differ due to premium rates for certain domains. For a multi-year operations, the operation's cost applies to the first year and `renewal_cost` applies to each subsequent year. The values reflect the current registry rate, which can change over time. */
+  pricing?: PricingTransfer | null | undefined;
 }
 /** Transfer eligibility for a single domain. `reasons` is always present: - Empty when `transferable` is `true`. - One or more reason objects when `transferable` is `false`. */
 export type DomainTransferCheckResult =
@@ -730,7 +750,7 @@ export interface TransferRegistrationInRequest {
 }
 /** Provides workflow-specific data. For domain-centric workflows, `context.domain_name` identifies the workflow subject. */
 export type TransferRegistrationInResponseContext = { [key: string]: unknown | undefined };
-/** Describes the workflow lifecycle state. - `pending`: The workflow awaits processing. - `in_progress`: Processing started. Continue polling `links.self`. An internal deadline limits the duration of this state. - `action_required`: The workflow pauses for user action. See `context.action` for details. Stop automated polling until the user completes the required action. - `blocked`: A third party, such as the domain extension's registry or a losing registrar, prevents progress. Continue polling because the block may resolve when the third party responds. - `succeeded`: Terminal state. The operation completed successfully. `completed` equals `true`. For registrations, `context.registration` contains the resulting registration resource. - `failed`: Terminal state. The operation failed. `completed` equals `true`. See `error.code` and `error.message` for the reason. Require user review before retrying. */
+/** Describes the workflow lifecycle state. - `pending`: The workflow awaits processing. - `in_progress`: Processing started. Continue polling `links.self`. An internal deadline limits the duration of this state. - `action_required`: The workflow pauses for user action. See `context` for details. Stop automated polling until the user completes the required action. - `blocked`: A third party, such as the domain extension's registry or a losing registrar, prevents progress. Continue polling because the block may resolve when the third party responds. - `succeeded`: Terminal state. The operation completed successfully. `completed` equals `true`. For registrations, `context.registration` contains the resulting registration resource. - `failed`: Terminal state. The operation failed. `completed` equals `true`. See `error.code` and `error.message` for the reason. Require user review before retrying. */
 export type TransferRegistrationInResponseState =
   | "pending"
   | "in_progress"
@@ -744,10 +764,10 @@ export interface TransferRegistrationInResponse {
   /** Provides workflow-specific data. For domain-centric workflows, `context.domain_name` identifies the workflow subject. */
   context?: TransferRegistrationInResponseContext | null | undefined;
   createdAt: string;
-  /** Provides error details when a workflow reaches the `failed` state. The workflow type (registration, update, etc.) and underlying registry response determine the specific codes and messages. Workflow error codes differ from immediate HTTP error `errors[].code` values in non-2xx responses. Surface `error.message` to the user for context. */
+  /** Provides error details when a workflow reaches the `failed` state, or `null` when there is no error. The workflow type (registration, update, etc.) and underlying registry response determine the specific codes and messages. Workflow error codes differ from immediate HTTP error `errors[].code` values in non-2xx responses. Surface `error.message` to the user for context. */
   error?: WorkflowError | null | undefined;
   links: WorkflowLinks;
-  /** Describes the workflow lifecycle state. - `pending`: The workflow awaits processing. - `in_progress`: Processing started. Continue polling `links.self`. An internal deadline limits the duration of this state. - `action_required`: The workflow pauses for user action. See `context.action` for details. Stop automated polling until the user completes the required action. - `blocked`: A third party, such as the domain extension's registry or a losing registrar, prevents progress. Continue polling because the block may resolve when the third party responds. - `succeeded`: Terminal state. The operation completed successfully. `completed` equals `true`. For registrations, `context.registration` contains the resulting registration resource. - `failed`: Terminal state. The operation failed. `completed` equals `true`. See `error.code` and `error.message` for the reason. Require user review before retrying. */
+  /** Describes the workflow lifecycle state. - `pending`: The workflow awaits processing. - `in_progress`: Processing started. Continue polling `links.self`. An internal deadline limits the duration of this state. - `action_required`: The workflow pauses for user action. See `context` for details. Stop automated polling until the user completes the required action. - `blocked`: A third party, such as the domain extension's registry or a losing registrar, prevents progress. Continue polling because the block may resolve when the third party responds. - `succeeded`: Terminal state. The operation completed successfully. `completed` equals `true`. For registrations, `context.registration` contains the resulting registration resource. - `failed`: Terminal state. The operation failed. `completed` equals `true`. See `error.code` and `error.message` for the reason. Require user review before retrying. */
   state: TransferRegistrationInResponseState;
   updatedAt: string;
 }
@@ -764,7 +784,7 @@ export interface UpdateRegistrationRequest {
 }
 /** Provides workflow-specific data. For domain-centric workflows, `context.domain_name` identifies the workflow subject. */
 export type UpdateRegistrationResponseContext = { [key: string]: unknown | undefined };
-/** Describes the workflow lifecycle state. - `pending`: The workflow awaits processing. - `in_progress`: Processing started. Continue polling `links.self`. An internal deadline limits the duration of this state. - `action_required`: The workflow pauses for user action. See `context.action` for details. Stop automated polling until the user completes the required action. - `blocked`: A third party, such as the domain extension's registry or a losing registrar, prevents progress. Continue polling because the block may resolve when the third party responds. - `succeeded`: Terminal state. The operation completed successfully. `completed` equals `true`. For registrations, `context.registration` contains the resulting registration resource. - `failed`: Terminal state. The operation failed. `completed` equals `true`. See `error.code` and `error.message` for the reason. Require user review before retrying. */
+/** Describes the workflow lifecycle state. - `pending`: The workflow awaits processing. - `in_progress`: Processing started. Continue polling `links.self`. An internal deadline limits the duration of this state. - `action_required`: The workflow pauses for user action. See `context` for details. Stop automated polling until the user completes the required action. - `blocked`: A third party, such as the domain extension's registry or a losing registrar, prevents progress. Continue polling because the block may resolve when the third party responds. - `succeeded`: Terminal state. The operation completed successfully. `completed` equals `true`. For registrations, `context.registration` contains the resulting registration resource. - `failed`: Terminal state. The operation failed. `completed` equals `true`. See `error.code` and `error.message` for the reason. Require user review before retrying. */
 export type UpdateRegistrationResponseState =
   | "pending"
   | "in_progress"
@@ -778,10 +798,10 @@ export interface UpdateRegistrationResponse {
   /** Provides workflow-specific data. For domain-centric workflows, `context.domain_name` identifies the workflow subject. */
   context?: UpdateRegistrationResponseContext | null | undefined;
   createdAt: string;
-  /** Provides error details when a workflow reaches the `failed` state. The workflow type (registration, update, etc.) and underlying registry response determine the specific codes and messages. Workflow error codes differ from immediate HTTP error `errors[].code` values in non-2xx responses. Surface `error.message` to the user for context. */
+  /** Provides error details when a workflow reaches the `failed` state, or `null` when there is no error. The workflow type (registration, update, etc.) and underlying registry response determine the specific codes and messages. Workflow error codes differ from immediate HTTP error `errors[].code` values in non-2xx responses. Surface `error.message` to the user for context. */
   error?: WorkflowError | null | undefined;
   links: WorkflowLinks;
-  /** Describes the workflow lifecycle state. - `pending`: The workflow awaits processing. - `in_progress`: Processing started. Continue polling `links.self`. An internal deadline limits the duration of this state. - `action_required`: The workflow pauses for user action. See `context.action` for details. Stop automated polling until the user completes the required action. - `blocked`: A third party, such as the domain extension's registry or a losing registrar, prevents progress. Continue polling because the block may resolve when the third party responds. - `succeeded`: Terminal state. The operation completed successfully. `completed` equals `true`. For registrations, `context.registration` contains the resulting registration resource. - `failed`: Terminal state. The operation failed. `completed` equals `true`. See `error.code` and `error.message` for the reason. Require user review before retrying. */
+  /** Describes the workflow lifecycle state. - `pending`: The workflow awaits processing. - `in_progress`: Processing started. Continue polling `links.self`. An internal deadline limits the duration of this state. - `action_required`: The workflow pauses for user action. See `context` for details. Stop automated polling until the user completes the required action. - `blocked`: A third party, such as the domain extension's registry or a losing registrar, prevents progress. Continue polling because the block may resolve when the third party responds. - `succeeded`: Terminal state. The operation completed successfully. `completed` equals `true`. For registrations, `context.registration` contains the resulting registration resource. - `failed`: Terminal state. The operation failed. `completed` equals `true`. See `error.code` and `error.message` for the reason. Require user review before retrying. */
   state: UpdateRegistrationResponseState;
   updatedAt: string;
 }
@@ -1059,7 +1079,7 @@ export const transferRegistrationCheck: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(98, __c6, 2) as any as S.Schema<TransferRegistrationCheckRequest>,
-  output: __S(104, __c6, 8) as any as S.Schema<TransferRegistrationCheckResponse>,
+  output: __S(106, __c6, 10) as any as S.Schema<TransferRegistrationCheckResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1361,18 +1381,37 @@ function __c6(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          reasons: S.optional(S.NullOr(__S(100, __c6, 4))),
-          transferable: S.Boolean,
+          currency: S.String,
+          renewalCost: S.String.pipe(T.Body("renewal_cost")),
+          transferCost: S.String.pipe(T.Body("transfer_cost")),
         }),
-      ).annotate({ identifier: "DomainTransferCheckResultTransferableResult" });
+      ).annotate({ identifier: "PricingTransfer" });
     case 6:
-      return S.Union([__S(101, __c6, 5), __S(101, __c6, 5)]);
-    case 7:
-      return S.Record(S.String, __S(102, __c6, 6));
-    case 8:
       return S.suspend(() =>
         S.Struct({
-          domains: __S(103, __c6, 7),
+          reasons: __S(100, __c6, 4),
+          transferable: S.Boolean,
+          name: S.String,
+          pricing: __S(101, __c6, 5),
+        }),
+      ).annotate({ identifier: "DomainTransferCheckResultTransferableResult" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          reasons: __S(100, __c6, 4),
+          transferable: S.Boolean,
+          name: S.String,
+          pricing: S.optional(S.NullOr(__S(101, __c6, 5))),
+        }),
+      ).annotate({ identifier: "DomainTransferCheckResultNonTransferableResult" });
+    case 8:
+      return S.Union([__S(102, __c6, 6), __S(103, __c6, 7)]);
+    case 9:
+      return S.Record(S.String, __S(104, __c6, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          domains: __S(105, __c6, 9),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "TransferRegistrationCheckResponse" });
   }

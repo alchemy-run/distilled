@@ -1,0 +1,12 @@
+{
+  "description": "A webhook's `headers` hold the receiver's credentials: \"Headers sent with every event, such as `{\\\"Authorization\\\": \\\"Bearer <key>\\\"}` for a receiver that checks its own key ... Write-only, never returned\" (https://api.keenable.ai/openapi.json 0.1.94). Mark the values sensitive, so they are `Redacted` and stay out of logs. `webhook.secret` is already sensitive by name.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.keenable.api#MonitorV2WebhookInputHeadersMap/value/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    }
+  ]
+}

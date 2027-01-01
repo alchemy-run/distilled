@@ -449,6 +449,7 @@ export interface QuestionInfo {
   ReturnImageUrl?: string | undefined;
   ClassName?: string | undefined;
   PageIndex?: number | undefined;
+  ExamineeInfo?: string | undefined;
 }
 export type QuestionInfoList = Array<QuestionInfo>;
 export interface DescribeMarkEssayAgentJobResponse {
@@ -2600,6 +2601,7 @@ export interface SubmitMultimodalDocParseJobRequest {
   FileEndPageNumber?: number | undefined;
   TaskType?: number | undefined;
   EnableTableCellCoord?: boolean | undefined;
+  MarkdownImageResponseType?: number | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -5169,6 +5171,7 @@ function __c10(j: number): any {
           ReturnImageUrl: S.optional(S.String),
           ClassName: S.optional(S.String),
           PageIndex: S.optional(S.Number),
+          ExamineeInfo: S.optional(S.String),
         }),
       ).annotate({ identifier: "QuestionInfo" });
   }
@@ -8496,6 +8499,7 @@ function __c98(j: number): any {
           FileEndPageNumber: S.optional(S.Number),
           TaskType: S.optional(S.Number),
           EnableTableCellCoord: S.optional(S.Boolean),
+          MarkdownImageResponseType: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({

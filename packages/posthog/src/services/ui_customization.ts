@@ -56,6 +56,8 @@ export type FragmentIcon =
   | "bolt"
   | "flag"
   | "warning";
+export type AnalyticsFragmentLinkType = "link";
+export type AnalyticsPageTargetKind = "page";
 export type AnalyticsPage =
   | "analytics_all"
   | "analytics_mine"
@@ -69,21 +71,24 @@ export type AnalyticsPage =
   | "new_insight";
 /** A PostHog page. It has its own label and icon. */
 export interface AnalyticsPageTarget {
-  kind: string;
+  kind: AnalyticsPageTargetKind;
   page: AnalyticsPage | (string & {});
 }
+export type AnalyticsInsightTargetKind = "insight";
 export interface AnalyticsInsightTarget {
-  kind: string;
+  kind: AnalyticsInsightTargetKind;
   /** The insight's short ID, as in /insights/<short_id>. */
   short_id: string;
 }
+export type AnalyticsDashboardTargetKind = "dashboard";
 export interface AnalyticsDashboardTarget {
-  kind: string;
+  kind: AnalyticsDashboardTargetKind;
   /** The dashboard's numeric ID. */
   id: number;
 }
+export type AnalyticsNotebookTargetKind = "notebook";
 export interface AnalyticsNotebookTarget {
-  kind: string;
+  kind: AnalyticsNotebookTargetKind;
   /** The notebook's short ID, as in /notebooks/<short_id>. */
   short_id: string;
 }
@@ -95,12 +100,13 @@ export type AnalyticsFragmentLinkTo =
   | AnalyticsNotebookTarget;
 /** A link to an Analytics page or a project object. Object links require a label. A page link shows the page's own label and icon unless you set them. */
 export interface AnalyticsFragmentLink {
-  type: string;
+  type: AnalyticsFragmentLinkType;
   /** What the item opens. Only pages, and insights, dashboards and notebooks that exist in this project. */
   to: AnalyticsFragmentLinkTo;
   label?: string | null | undefined;
   icon?: FragmentIcon | (string & {}) | null | undefined;
 }
+export type AnalyticsFragmentButtonType = "button";
 /** What the item opens. Only pages, and insights, dashboards and notebooks that exist in this project. */
 export type AnalyticsFragmentButtonTo =
   | AnalyticsPageTarget
@@ -110,25 +116,27 @@ export type AnalyticsFragmentButtonTo =
 export type FragmentButtonVariant = "default" | "primary" | "outline";
 /** A button that opens an Analytics page or a project object. */
 export interface AnalyticsFragmentButton {
-  type: string;
+  type: AnalyticsFragmentButtonType;
   /** What the item opens. Only pages, and insights, dashboards and notebooks that exist in this project. */
   to: AnalyticsFragmentButtonTo;
   label: string;
   icon?: FragmentIcon | (string & {}) | null | undefined;
   variant?: FragmentButtonVariant | (string & {}) | undefined;
 }
+export type AnalyticsFragmentMetricType = "metric";
 /** The latest value of a trends insight, with a sparkline of its first series. Opens the insight. */
 export interface AnalyticsFragmentMetric {
-  type: string;
+  type: AnalyticsFragmentMetricType;
   /** Short ID of a trends insight, one whose query source kind is TrendsQuery. Link to other insights. */
   insight: string;
   /** Short name of the number, such as Signups. */
   label: string;
 }
+export type AnalyticsFragmentListType = "list";
 export type AnalyticsListSource = "pinned" | "recents" | "by_posthog";
 /** A list of pinned, recent, or built-in Analytics items. */
 export interface AnalyticsFragmentList {
-  type: string;
+  type: AnalyticsFragmentListType;
   source: AnalyticsListSource | (string & {});
 }
 export type AnalyticsFragmentSectionItemsItem =

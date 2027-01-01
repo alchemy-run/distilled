@@ -1,0 +1,22 @@
+{
+  "description": "The token and revoke routes take `application/x-www-form-urlencoded` and answer 400 to JSON. A code or refresh token works once, so neither exchange is retried.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.oauth#ExchangeOAuthToken/traits/smithy.api#http/contentType",
+      "value": "form-urlencoded"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.oauth#RevokeOAuthToken/traits/smithy.api#http/contentType",
+      "value": "form-urlencoded"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.oauth#ExchangeOAuthToken/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    }
+  ]
+}

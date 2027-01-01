@@ -1,0 +1,696 @@
+{
+  "description": "X documents the asynchronous analytics jobs only as a guide with twurl examples, no parameter table (https://docs.x.com/x-ads-api/analytics.md#asynchronous-analytics): POST stats/jobs/accounts/:account_id takes entity, entity_ids, start_time, end_time, granularity, placement, metric_groups and the optional segmentation_type and country (https://docs.x.com/x-ads-api/analytics.md#metrics-and-segmentation); GET stats/jobs/accounts/:account_id takes job_ids (up to 200), count and cursor. Responses are the documented example bodies.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.x.ads#XAds/operations/176",
+      "value": {
+        "target": "com.x.ads#ListStatsJobs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x.ads#XAds/operations/177",
+      "value": {
+        "target": "com.x.ads#CreateStatsJob"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x.ads#ListStatsJobsRequestJobIdsList",
+      "before": "com.x.ads#ListTargetingCriterionAppStoreCategoriesRequestOsType",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        },
+        "traits": {
+          "smithy.api#documentation": "Specify a comma-separated list of up to 200 job IDs to check."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x.ads#ListStatsJobsRequest",
+      "before": "com.x.ads#ListTargetingCriterionAppStoreCategoriesRequestOsType",
+      "value": {
+        "type": "structure",
+        "members": {
+          "account_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpLabel": {},
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The identifier for the leveraged account."
+            }
+          },
+          "job_ids": {
+            "target": "com.x.ads#ListStatsJobsRequestJobIdsList",
+            "traits": {
+              "smithy.api#httpQuery": "job_ids",
+              "smithy.api#documentation": "Specify a comma-separated list of up to 200 job IDs to check.",
+              "com.x.ads#commaDelimited": {}
+            }
+          },
+          "count": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#httpQuery": "count",
+              "smithy.api#documentation": "Number of records to return per page."
+            }
+          },
+          "cursor": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpQuery": "cursor",
+              "smithy.api#documentation": "Specifies a cursor to get the next page of results."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x.ads#ListStatsJobsResponseRequestMap",
+      "before": "com.x.ads#ListTargetingCriterionAppStoreCategoriesRequestOsType",
+      "value": {
+        "type": "map",
+        "key": {
+          "target": "smithy.api#String"
+        },
+        "value": {
+          "target": "smithy.api#Document"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x.ads#ListStatsJobsResponseDataItemEntityIdsList",
+      "before": "com.x.ads#ListTargetingCriterionAppStoreCategoriesRequestOsType",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x.ads#ListStatsJobsResponseDataItemMetricGroupsList",
+      "before": "com.x.ads#ListTargetingCriterionAppStoreCategoriesRequestOsType",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x.ads#ListStatsJobsResponseDataItem",
+      "before": "com.x.ads#ListTargetingCriterionAppStoreCategoriesRequestOsType",
+      "value": {
+        "type": "structure",
+        "members": {
+          "start_time": {
+            "target": "smithy.api#String"
+          },
+          "segmentation_type": {
+            "target": "smithy.api#String",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "url": {
+            "target": "smithy.api#String"
+          },
+          "id_str": {
+            "target": "smithy.api#String"
+          },
+          "entity_ids": {
+            "target": "com.x.ads#ListStatsJobsResponseDataItemEntityIdsList"
+          },
+          "end_time": {
+            "target": "smithy.api#String"
+          },
+          "country": {
+            "target": "smithy.api#String",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "placement": {
+            "target": "smithy.api#String"
+          },
+          "id": {
+            "target": "smithy.api#Integer"
+          },
+          "expires_at": {
+            "target": "smithy.api#String"
+          },
+          "account_id": {
+            "target": "smithy.api#String"
+          },
+          "status": {
+            "target": "smithy.api#String"
+          },
+          "granularity": {
+            "target": "smithy.api#String"
+          },
+          "entity": {
+            "target": "smithy.api#String"
+          },
+          "created_at": {
+            "target": "smithy.api#String"
+          },
+          "platform": {
+            "target": "smithy.api#String",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "updated_at": {
+            "target": "smithy.api#String"
+          },
+          "metric_groups": {
+            "target": "com.x.ads#ListStatsJobsResponseDataItemMetricGroupsList"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x.ads#ListStatsJobsResponseDataList",
+      "before": "com.x.ads#ListTargetingCriterionAppStoreCategoriesRequestOsType",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.x.ads#ListStatsJobsResponseDataItem"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x.ads#ListStatsJobsResponse",
+      "before": "com.x.ads#ListTargetingCriterionAppStoreCategoriesRequestOsType",
+      "value": {
+        "type": "structure",
+        "members": {
+          "request": {
+            "target": "com.x.ads#ListStatsJobsResponseRequestMap"
+          },
+          "next_cursor": {
+            "target": "smithy.api#String"
+          },
+          "data": {
+            "target": "com.x.ads#ListStatsJobsResponseDataList"
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x.ads#ListStatsJobs",
+      "before": "com.x.ads#ListTargetingCriterionAppStoreCategoriesRequestOsType",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.x.ads#ListStatsJobsRequest"
+        },
+        "output": {
+          "target": "com.x.ads#ListStatsJobsResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "GET",
+            "uri": "/stats/jobs/accounts/{account_id}",
+            "code": 200
+          },
+          "smithy.api#documentation": "Retrieve status and download URLs for asynchronous analytics jobs.\n\nRetrieve status and download URLs for asynchronous analytics jobs."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x.ads#CreateStatsJobRequestEntity",
+      "before": "com.x.ads#ListTargetingCriterionAppStoreCategoriesRequestOsType",
+      "value": {
+        "type": "enum",
+        "members": {
+          "ACCOUNT": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "ACCOUNT"
+            }
+          },
+          "CAMPAIGN": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "CAMPAIGN"
+            }
+          },
+          "FUNDING_INSTRUMENT": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "FUNDING_INSTRUMENT"
+            }
+          },
+          "LINE_ITEM": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "LINE_ITEM"
+            }
+          },
+          "PROMOTED_ACCOUNT": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "PROMOTED_ACCOUNT"
+            }
+          },
+          "PROMOTED_TWEET": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "PROMOTED_TWEET"
+            }
+          },
+          "MEDIA_CREATIVE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "MEDIA_CREATIVE"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The entity type to retrieve data for. Possible values: `ACCOUNT`, `CAMPAIGN`, `FUNDING_INSTRUMENT`, `LINE_ITEM`, `PROMOTED_ACCOUNT`, `PROMOTED_TWEET`, `MEDIA_CREATIVE`"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x.ads#CreateStatsJobRequestEntityIdsList",
+      "before": "com.x.ads#ListTargetingCriterionAppStoreCategoriesRequestOsType",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        },
+        "traits": {
+          "smithy.api#documentation": "Specify a comma-separated list of up to 20 entity IDs to retrieve data for."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x.ads#CreateStatsJobRequestGranularity",
+      "before": "com.x.ads#ListTargetingCriterionAppStoreCategoriesRequestOsType",
+      "value": {
+        "type": "enum",
+        "members": {
+          "DAY": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "DAY"
+            }
+          },
+          "HOUR": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "HOUR"
+            }
+          },
+          "TOTAL": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "TOTAL"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "Level of aggregation. Possible values: `DAY`, `HOUR`, `TOTAL`"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x.ads#CreateStatsJobRequestMetricGroupsItem",
+      "before": "com.x.ads#ListTargetingCriterionAppStoreCategoriesRequestOsType",
+      "value": {
+        "type": "enum",
+        "members": {
+          "BILLING": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "BILLING"
+            }
+          },
+          "ENGAGEMENT": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "ENGAGEMENT"
+            }
+          },
+          "LIFE_TIME_VALUE_MOBILE_CONVERSION": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "LIFE_TIME_VALUE_MOBILE_CONVERSION"
+            }
+          },
+          "MOBILE_CONVERSION": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "MOBILE_CONVERSION"
+            }
+          },
+          "VIDEO": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "VIDEO"
+            }
+          },
+          "WEB_CONVERSION": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "WEB_CONVERSION"
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x.ads#CreateStatsJobRequestMetricGroupsList",
+      "before": "com.x.ads#ListTargetingCriterionAppStoreCategoriesRequestOsType",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.x.ads#CreateStatsJobRequestMetricGroupsItem"
+        },
+        "traits": {
+          "smithy.api#documentation": "Specify a comma-separated list of metric groups. Possible values: `BILLING`, `ENGAGEMENT`, `LIFE_TIME_VALUE_MOBILE_CONVERSION`, `MOBILE_CONVERSION`, `VIDEO`, `WEB_CONVERSION`"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x.ads#CreateStatsJobRequestPlacement",
+      "before": "com.x.ads#ListTargetingCriterionAppStoreCategoriesRequestOsType",
+      "value": {
+        "type": "enum",
+        "members": {
+          "ALL_ON_TWITTER": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "ALL_ON_TWITTER"
+            }
+          },
+          "PUBLISHER_NETWORK": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "PUBLISHER_NETWORK"
+            }
+          },
+          "SPOTLIGHT": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "SPOTLIGHT"
+            }
+          },
+          "TREND": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "TREND"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "Placement scope. Possible values: `ALL_ON_TWITTER`, `PUBLISHER_NETWORK`, `SPOTLIGHT`, `TREND`"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x.ads#CreateStatsJobRequest",
+      "before": "com.x.ads#ListTargetingCriterionAppStoreCategoriesRequestOsType",
+      "value": {
+        "type": "structure",
+        "members": {
+          "account_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpLabel": {},
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The identifier for the leveraged account."
+            }
+          },
+          "entity": {
+            "target": "com.x.ads#CreateStatsJobRequestEntity",
+            "traits": {
+              "smithy.api#httpQuery": "entity",
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The entity type to retrieve data for. Possible values: `ACCOUNT`, `CAMPAIGN`, `FUNDING_INSTRUMENT`, `LINE_ITEM`, `PROMOTED_ACCOUNT`, `PROMOTED_TWEET`, `MEDIA_CREATIVE`"
+            }
+          },
+          "entity_ids": {
+            "target": "com.x.ads#CreateStatsJobRequestEntityIdsList",
+            "traits": {
+              "smithy.api#httpQuery": "entity_ids",
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Specify a comma-separated list of up to 20 entity IDs to retrieve data for.",
+              "com.x.ads#commaDelimited": {}
+            }
+          },
+          "start_time": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpQuery": "start_time",
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Start time in ISO 8601 format (whole hours)."
+            }
+          },
+          "end_time": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpQuery": "end_time",
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Exclusive end time in ISO 8601 format (whole hours)."
+            }
+          },
+          "granularity": {
+            "target": "com.x.ads#CreateStatsJobRequestGranularity",
+            "traits": {
+              "smithy.api#httpQuery": "granularity",
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Level of aggregation. Possible values: `DAY`, `HOUR`, `TOTAL`"
+            }
+          },
+          "metric_groups": {
+            "target": "com.x.ads#CreateStatsJobRequestMetricGroupsList",
+            "traits": {
+              "smithy.api#httpQuery": "metric_groups",
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Specify a comma-separated list of metric groups. Possible values: `BILLING`, `ENGAGEMENT`, `LIFE_TIME_VALUE_MOBILE_CONVERSION`, `MOBILE_CONVERSION`, `VIDEO`, `WEB_CONVERSION`",
+              "com.x.ads#commaDelimited": {}
+            }
+          },
+          "placement": {
+            "target": "com.x.ads#CreateStatsJobRequestPlacement",
+            "traits": {
+              "smithy.api#httpQuery": "placement",
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Placement scope. Possible values: `ALL_ON_TWITTER`, `PUBLISHER_NETWORK`, `SPOTLIGHT`, `TREND`"
+            }
+          },
+          "segmentation_type": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpQuery": "segmentation_type",
+              "smithy.api#documentation": "Optional segmentation dimension for async analytics."
+            }
+          },
+          "country": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpQuery": "country",
+              "smithy.api#documentation": "Optional ISO country code filter when segmenting by location."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x.ads#CreateStatsJobResponseRequestMap",
+      "before": "com.x.ads#ListTargetingCriterionAppStoreCategoriesRequestOsType",
+      "value": {
+        "type": "map",
+        "key": {
+          "target": "smithy.api#String"
+        },
+        "value": {
+          "target": "smithy.api#Document"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x.ads#CreateStatsJobResponseDataEntityIdsList",
+      "before": "com.x.ads#ListTargetingCriterionAppStoreCategoriesRequestOsType",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x.ads#CreateStatsJobResponseDataMetricGroupsList",
+      "before": "com.x.ads#ListTargetingCriterionAppStoreCategoriesRequestOsType",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x.ads#CreateStatsJobResponseData",
+      "before": "com.x.ads#ListTargetingCriterionAppStoreCategoriesRequestOsType",
+      "value": {
+        "type": "structure",
+        "members": {
+          "start_time": {
+            "target": "smithy.api#String"
+          },
+          "segmentation_type": {
+            "target": "smithy.api#String",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "url": {
+            "target": "smithy.api#String",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "id_str": {
+            "target": "smithy.api#String"
+          },
+          "entity_ids": {
+            "target": "com.x.ads#CreateStatsJobResponseDataEntityIdsList"
+          },
+          "end_time": {
+            "target": "smithy.api#String"
+          },
+          "country": {
+            "target": "smithy.api#String",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "placement": {
+            "target": "smithy.api#String"
+          },
+          "id": {
+            "target": "smithy.api#Integer"
+          },
+          "expires_at": {
+            "target": "smithy.api#String",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "account_id": {
+            "target": "smithy.api#String"
+          },
+          "status": {
+            "target": "smithy.api#String"
+          },
+          "granularity": {
+            "target": "smithy.api#String"
+          },
+          "entity": {
+            "target": "smithy.api#String"
+          },
+          "created_at": {
+            "target": "smithy.api#String"
+          },
+          "platform": {
+            "target": "smithy.api#String",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "updated_at": {
+            "target": "smithy.api#String"
+          },
+          "metric_groups": {
+            "target": "com.x.ads#CreateStatsJobResponseDataMetricGroupsList"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x.ads#CreateStatsJobResponse",
+      "before": "com.x.ads#ListTargetingCriterionAppStoreCategoriesRequestOsType",
+      "value": {
+        "type": "structure",
+        "members": {
+          "request": {
+            "target": "com.x.ads#CreateStatsJobResponseRequestMap"
+          },
+          "data": {
+            "target": "com.x.ads#CreateStatsJobResponseData"
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x.ads#CreateStatsJob",
+      "before": "com.x.ads#ListTargetingCriterionAppStoreCategoriesRequestOsType",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.x.ads#CreateStatsJobRequest"
+        },
+        "output": {
+          "target": "com.x.ads#CreateStatsJobResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/stats/jobs/accounts/{account_id}",
+            "code": 200
+          },
+          "smithy.api#documentation": "Create an asynchronous analytics job for the current account.\n\nCreate an asynchronous analytics job for the current account."
+        }
+      }
+    }
+  ]
+}

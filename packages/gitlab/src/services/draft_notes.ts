@@ -147,6 +147,7 @@ export interface DeleteProjectMergeRequestDraftNoteRequest {
   /** ID of the draft note. */
   draft_note_id: number;
 }
+export interface DeleteProjectMergeRequestDraftNoteResponse {}
 export interface GetProjectMergeRequestDraftNoteRequest {
   /** ID or URL-encoded path of the project. */
   id: string;
@@ -269,12 +270,12 @@ export type DeleteProjectMergeRequestDraftNoteError = GitLabOpError;
 /** Delete a draft note Deletes a draft note for a specified merge request. */
 export const deleteProjectMergeRequestDraftNote: API.OperationMethod<
   DeleteProjectMergeRequestDraftNoteRequest,
-  APIEntitiesDraftNote,
+  DeleteProjectMergeRequestDraftNoteResponse,
   DeleteProjectMergeRequestDraftNoteError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(20, __c5, 0) as any as S.Schema<DeleteProjectMergeRequestDraftNoteRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<APIEntitiesDraftNote>,
+  output: __S(16, __c4, 0) as any as S.Schema<DeleteProjectMergeRequestDraftNoteResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,

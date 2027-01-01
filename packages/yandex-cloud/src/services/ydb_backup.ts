@@ -4,9 +4,9 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { YandexCloudServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
+import { YandexCloudGrpcProtocol } from "../protocol-grpc.ts";
 import {
   YandexCloudProtocol,
-  YandexCloudGrpcProtocol,
   type YandexCloudOpError,
   type YandexCloudOpContext,
 } from "../protocol.ts";
@@ -170,13 +170,13 @@ export interface GetBackupResponse {
   backupSettings?: BackupSettings | undefined;
   type: BackupType;
   /** size of backup in bytes. */
-  size: string;
+  size: bigint;
 }
 export interface ListAccessBindingsRequest {
   /** ID of the resource to list access bindings for. To get the resource ID, use a corresponding List request. For example, use the [yandex.cloud.resourcemanager.v1.CloudService.List] request to get the Cloud resource ID. */
   resourceId?: string | undefined;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListAccessBindingsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set [page_token] to the [ListAccessBindingsResponse.next_page_token] returned by a previous list request to get the next page of results. */
   pageToken?: string | undefined;
 }
@@ -205,7 +205,7 @@ export interface ListAccessBindingsResponse {
 export interface ListBackupsRequest {
   folderId?: string | undefined;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than `page_size`, the service returns a `next_page_token` that can be used to get the next page of results in subsequent ListBackups requests. Acceptable values are 0 to 1000, inclusive. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set `page_token` to the `next_page_token` returned by a previous ListBackups request to get the next page of results. */
   pageToken?: string | undefined;
 }
@@ -227,7 +227,7 @@ export interface Backup {
   backupSettings?: BackupSettings | undefined;
   type: BackupType;
   /** size of backup in bytes. */
-  size: string;
+  size: bigint;
 }
 export type BackupList = Array<Backup>;
 export interface ListBackupsResponse {
@@ -239,7 +239,7 @@ export interface ListPathsRequest {
   /** Required. ID of the YDB backup. */
   backupId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than `page_size`, the service returns a `next_page_token` that can be used to get the next page of results in subsequent ListPaths requests. Acceptable values are 0 to 1000, inclusive. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set `page_token` to the `next_page_token` returned by a previous ListPaths request to get the next page of results. */
   pageToken?: string | undefined;
 }
@@ -488,20 +488,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(16, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(16, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(17, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -531,10 +531,10 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          hours: S.Number,
-          minutes: S.Number,
-          seconds: S.Number,
-          nanos: S.Number,
+          hours: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          minutes: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          seconds: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          nanos: S.Number.pipe(S.withDecodingDefaultKey(0)),
         }),
       ).annotate({ identifier: "TimeOfDay" });
     case 1:
@@ -548,7 +548,7 @@ function __c3(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          days: __S(50, __c3, 2),
+          days: __S(50, __c3, 2).pipe(S.withDecodingDefaultKey([])),
           executeTime: S.optional(__S(48, __c3, 0)),
         }),
       ).annotate({ identifier: "DaysOfWeekBackupSchedule" });
@@ -557,14 +557,14 @@ function __c3(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          daysOfWeek: __S(52, __c3, 4),
+          daysOfWeek: __S(52, __c3, 4).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "WeeklyBackupSchedule" });
     case 6:
       return S.suspend(() =>
         S.Struct({
           startTime: S.optional(S.String),
-          recurrence: S.String,
+          recurrence: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "RecurringBackupSchedule" });
     case 7:
@@ -579,31 +579,31 @@ function __c3(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          description: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           backupSchedule: S.optional(__S(55, __c3, 7)),
           backupTimeToLive: S.optional(S.String),
-          sourcePaths: __S(64, __c4, 0),
-          sourcePathsToExclude: __S(64, __c4, 0),
-          type: S.String,
-          storageClass: S.String,
+          sourcePaths: __S(64, __c4, 0).pipe(S.withDecodingDefaultKey([])),
+          sourcePathsToExclude: __S(64, __c4, 0).pipe(S.withDecodingDefaultKey([])),
+          type: S.String.pipe(S.withDecodingDefaultKey("TYPE_UNSPECIFIED")),
+          storageClass: S.String.pipe(S.withDecodingDefaultKey("STORAGE_CLASS_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "BackupSettings" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          name: S.String,
-          folderId: S.String,
-          databaseId: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
+          databaseId: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
           startedAt: S.optional(S.String),
           completedAt: S.optional(S.String),
-          status: S.String,
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
           backupSettings: S.optional(__S(56, __c3, 8)),
-          type: S.String,
-          size: S.String,
+          type: S.String.pipe(S.withDecodingDefaultKey("TYPE_UNSPECIFIED")),
+          size: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "GetBackupResponse" });
   }
@@ -620,7 +620,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceId: S.optional(S.String),
-          pageSize: S.optional(S.String),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           pageToken: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -634,8 +634,8 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: __S(96, __c6, 0),
-          nextPageToken: S.String,
+          accessBindings: __S(96, __c6, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAccessBindingsResponse" });
   }
@@ -651,16 +651,16 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          type: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Subject" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          roleId: S.optional(S.String),
+          roleId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           subject: S.optional(__S(112, __c7, 0)),
-          celExpression: S.optional(S.String),
+          celExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AccessBinding" });
   }
@@ -671,7 +671,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -687,8 +687,8 @@ function __c8(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          backups: __S(129, __c8, 1),
-          nextPageToken: S.String,
+          backups: __S(129, __c8, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListBackupsResponse" });
   }
@@ -699,7 +699,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           backupId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -713,8 +713,8 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          paths: __S(64, __c4, 0),
-          nextPageToken: S.String,
+          paths: __S(64, __c4, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListPathsResponse" });
   }

@@ -397,9 +397,9 @@ export interface CreateProjectRequest {
   /** Project ID of template from which to create project. Use with `use_custom_template` for a custom project template. Preferred over `template_name`, which can be ambiguous. Premium and Ultimate only. Mutually exclusive with `import_url`, `template_name`. */
   template_project_id?: number | null | undefined;
 }
-/** Deprecated. Use `topics` instead. List of tags for the project. */
+/** Deprecated. Use `topics` instead. List of tags for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
 export type APIEntitiesProjectTagListList = Array<string>;
-/** List of topics for the project. */
+/** List of topics for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
 export type APIEntitiesProjectTopicsList = Array<string>;
 export interface APIEntitiesLicenseBasic {
   /** Key of the license. */
@@ -438,9 +438,9 @@ export interface APIEntitiesCustomAttribute {
   value?: string | undefined;
 }
 export type APIEntitiesProjectCustomAttributesList = Array<APIEntitiesCustomAttribute>;
-/** Deprecated. Use `topics` instead. List of tags for the project. */
+/** Deprecated. Use `topics` instead. List of tags for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
 export type APIEntitiesBasicProjectDetailsTagListList = Array<string>;
-/** List of topics for the project. */
+/** List of topics for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
 export type APIEntitiesBasicProjectDetailsTopicsList = Array<string>;
 export type APIEntitiesBasicProjectDetailsCustomAttributesList = Array<APIEntitiesCustomAttribute>;
 export interface APIEntitiesBasicProjectDetails {
@@ -460,9 +460,9 @@ export interface APIEntitiesBasicProjectDetails {
   created_at?: string | undefined;
   /** Default branch of the project. */
   default_branch?: string | undefined;
-  /** Deprecated. Use `topics` instead. List of tags for the project. */
+  /** Deprecated. Use `topics` instead. List of tags for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
   tag_list?: APIEntitiesBasicProjectDetailsTagListList | undefined;
-  /** List of topics for the project. */
+  /** List of topics for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
   topics?: APIEntitiesBasicProjectDetailsTopicsList | undefined;
   /** SSH URL to clone the repository. */
   ssh_url_to_repo?: string | undefined;
@@ -597,9 +597,9 @@ export interface APIEntitiesProject {
   created_at?: string | undefined;
   /** Default branch of the project. */
   default_branch?: string | undefined;
-  /** Deprecated. Use `topics` instead. List of tags for the project. */
+  /** Deprecated. Use `topics` instead. List of tags for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
   tag_list?: APIEntitiesProjectTagListList | undefined;
-  /** List of topics for the project. */
+  /** List of topics for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
   topics?: APIEntitiesProjectTopicsList | undefined;
   /** SSH URL to clone the repository. */
   ssh_url_to_repo?: string | undefined;
@@ -1913,6 +1913,13 @@ export interface DeleteProjectRequest {
   id: string;
 }
 export interface DeleteProjectResponse {}
+export interface DeleteProjectAiAgentIdentityRequest {
+  /** ID or URL-encoded path of the project. */
+  id: string;
+  /** The agent identity ID. */
+  identity_id: number;
+}
+export interface DeleteProjectAiAgentIdentityResponse {}
 export interface DeleteProjectForkRequest {
   /** ID or URL-encoded path of the project. */
   id: string;
@@ -1971,7 +1978,7 @@ export interface DeleteProjectUploadByFilenameRequest {
   /** ID or URL-encoded path of the project. */
   id: string;
   /** 32-character secret of the upload. */
-  secret: string;
+  secret: Redacted.Redacted<string>;
   /** Filename of the upload. */
   filename: string;
 }
@@ -2116,9 +2123,9 @@ export interface GetProjectRequest {
   /** If `true`, includes the project license data in the response. */
   license?: boolean | undefined;
 }
-/** Deprecated. Use `topics` instead. List of tags for the project. */
+/** Deprecated. Use `topics` instead. List of tags for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
 export type APIEntitiesProjectsWithAccessAndCatalogSettingTagListList = Array<string>;
-/** List of topics for the project. */
+/** List of topics for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
 export type APIEntitiesProjectsWithAccessAndCatalogSettingTopicsList = Array<string>;
 export type APIEntitiesProjectsWithAccessAndCatalogSettingCustomAttributesList =
   Array<APIEntitiesCustomAttribute>;
@@ -2162,9 +2169,9 @@ export interface APIEntitiesProjectsWithAccessAndCatalogSetting {
   created_at?: string | undefined;
   /** Default branch of the project. */
   default_branch?: string | undefined;
-  /** Deprecated. Use `topics` instead. List of tags for the project. */
+  /** Deprecated. Use `topics` instead. List of tags for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
   tag_list?: APIEntitiesProjectsWithAccessAndCatalogSettingTagListList | undefined;
-  /** List of topics for the project. */
+  /** List of topics for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
   topics?: APIEntitiesProjectsWithAccessAndCatalogSettingTopicsList | undefined;
   /** SSH URL to clone the repository. */
   ssh_url_to_repo?: string | undefined;
@@ -2481,7 +2488,23 @@ export interface APIEntitiesProjectsWithAccessAndCatalogSetting {
   cicd_catalog_enabled?: boolean | undefined;
   /** If `true`, AI Governance is turned on for the project. Returned only for users with the Developer, Maintainer, or Owner role, and for auditor users. Returned only when getting a single project. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275185) in GitLab 19.7. */
   ai_governance_enabled?: boolean | undefined;
+  /** If `true`, external agent sessions are captured for the project. When the `ai_governance_session_gate` feature flag is enabled, `true` when AI Governance and the external agents dashboard setting are both turned on. Otherwise, matches the top-level group's external agents setting. Returned only for users with the Developer, Maintainer, or Owner role, and for auditor users. Returned only when getting a single project. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/644696) in GitLab 19.8. */
+  ai_governance_external_agents_enabled?: boolean | undefined;
 }
+export type GetProjectAiAgentIdentitiesRequestStatus = "active" | "inactive" | "revoked";
+export interface GetProjectAiAgentIdentitiesRequest {
+  /** ID or URL-encoded path of the project. */
+  id: string;
+  /** Filter by status. An active identity is unrevoked and synced in the last 30 days. */
+  status?: GetProjectAiAgentIdentitiesRequestStatus | (string & {}) | undefined;
+  /** Page number of results to retrieve. */
+  page?: number | undefined;
+  /** Number of items to list per page. */
+  per_page?: number | undefined;
+}
+export type GetProjectAiAgentIdentitiesResponseBodyList =
+  Array<APIEntitiesAiExternalAgentsIdentity>;
+export type GetProjectAiAgentIdentitiesResponse = GetProjectAiAgentIdentitiesResponseBodyList;
 export type GetProjectAiAgentSessionsRequestAgentType =
   | "claude-code"
   | "opencode"
@@ -2836,7 +2859,7 @@ export interface GetProjectIssuesRequest {
   epic_id?: GetProjectIssuesRequestEpicId | undefined;
   /** The health status of the issue. `none` returns issues with no health status assigned. `any` returns issues with a health status assigned. Ultimate only. */
   health_status?: GetProjectIssuesRequestHealthStatus | (string & {}) | undefined;
-  /** Return issues assigned to the iteration with the given ID. `None` returns issues that do not belong to an iteration. `Any` returns issues that belong to an iteration. Premium and Ultimate only. Mutually exclusive with `iteration_title`. */
+  /** Return issues assigned to the iteration with the given ID. `None` returns issues that do not belong to an iteration. `Any` returns issues that belong to an iteration. `Current` returns issues assigned to a current iteration of the group, or of the project's group, including ancestor groups. Without a group or project, `Current` returns no issues. Premium and Ultimate only. Mutually exclusive with `iteration_title`. */
   iteration_id?: GetProjectIssuesRequestIterationId | undefined;
   /** Return issues assigned to the iteration with the given title. Premium and Ultimate only. Mutually exclusive with `iteration_id`. */
   iteration_title?: string | undefined;
@@ -2945,7 +2968,7 @@ export interface GetProjectIssuesStatisticsRequest {
   epic_id?: GetProjectIssuesStatisticsRequestEpicId | undefined;
   /** The health status of the issue. `none` returns issues with no health status assigned. `any` returns issues with a health status assigned. Ultimate only. */
   health_status?: GetProjectIssuesStatisticsRequestHealthStatus | (string & {}) | undefined;
-  /** Return issues assigned to the iteration with the given ID. `None` returns issues that do not belong to an iteration. `Any` returns issues that belong to an iteration. Premium and Ultimate only. Mutually exclusive with `iteration_title`. */
+  /** Return issues assigned to the iteration with the given ID. `None` returns issues that do not belong to an iteration. `Any` returns issues that belong to an iteration. `Current` returns issues assigned to a current iteration of the group, or of the project's group, including ancestor groups. Without a group or project, `Current` returns no issues. Premium and Ultimate only. Mutually exclusive with `iteration_title`. */
   iteration_id?: GetProjectIssuesStatisticsRequestIterationId | undefined;
   /** Return issues assigned to the iteration with the given title. Premium and Ultimate only. Mutually exclusive with `iteration_id`. */
   iteration_title?: string | undefined;
@@ -3074,9 +3097,9 @@ export interface GetProjectsRequest {
   /** Filter by [custom attributes](https://docs.gitlab.com/api/custom_attributes/) that match all of the specified key and value pairs. Administrators only. */
   custom_attributes?: unknown | undefined;
 }
-/** Deprecated. Use `topics` instead. List of tags for the project. */
+/** Deprecated. Use `topics` instead. List of tags for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
 export type APIEntitiesProjectWithAccessTagListList = Array<string>;
-/** List of topics for the project. */
+/** List of topics for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
 export type APIEntitiesProjectWithAccessTopicsList = Array<string>;
 export type APIEntitiesProjectWithAccessCustomAttributesList = Array<APIEntitiesCustomAttribute>;
 /** Links to API endpoints related to the project. */
@@ -3107,9 +3130,9 @@ export interface APIEntitiesProjectWithAccess {
   created_at?: string | undefined;
   /** Default branch of the project. */
   default_branch?: string | undefined;
-  /** Deprecated. Use `topics` instead. List of tags for the project. */
+  /** Deprecated. Use `topics` instead. List of tags for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
   tag_list?: APIEntitiesProjectWithAccessTagListList | undefined;
-  /** List of topics for the project. */
+  /** List of topics for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
   topics?: APIEntitiesProjectWithAccessTopicsList | undefined;
   /** SSH URL to clone the repository. */
   ssh_url_to_repo?: string | undefined;
@@ -3490,6 +3513,20 @@ export type GetProjectTerraformStateProtectionRulesResponseBodyList =
   Array<APIEntitiesTerraformStateProtectionRule>;
 export type GetProjectTerraformStateProtectionRulesResponse =
   GetProjectTerraformStateProtectionRulesResponseBodyList;
+export interface GetProjectTransferRequest {
+  /** ID or URL-encoded path of the project. */
+  id: string;
+}
+/** Status of the latest transfer. `null` if no transfer was requested, or if the latest transfer succeeded. */
+export type APIEntitiesNamespaceTransferStatusStatus = "scheduled" | "in_progress" | "failed";
+export interface APIEntitiesNamespaceTransferStatus {
+  /** Status of the latest transfer. `null` if no transfer was requested, or if the latest transfer succeeded. */
+  status?: APIEntitiesNamespaceTransferStatusStatus | null | undefined;
+  /** When the current transfer was scheduled. `null` unless `status` is `scheduled` or `in_progress`. */
+  scheduled_at?: string | null | undefined;
+  /** Reason the last transfer failed. `null` unless `status` is `failed`. */
+  error?: string | null | undefined;
+}
 export interface GetProjectTransferLocationsRequest {
   /** ID or URL-encoded path of the project. */
   id: string;
@@ -3517,7 +3554,7 @@ export interface GetProjectUploadByFilenameRequest {
   /** ID or URL-encoded path of the project. */
   id: string;
   /** 32-character secret of the upload. */
-  secret: string;
+  secret: Redacted.Redacted<string>;
   /** Filename of the upload. */
   filename: string;
 }
@@ -4217,9 +4254,9 @@ export interface PutProjectRequest {
     | null
     | undefined;
 }
-/** Deprecated. Use `topics` instead. List of tags for the project. */
+/** Deprecated. Use `topics` instead. List of tags for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
 export type APIEntitiesProjectsWithCatalogSettingTagListList = Array<string>;
-/** List of topics for the project. */
+/** List of topics for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
 export type APIEntitiesProjectsWithCatalogSettingTopicsList = Array<string>;
 export type APIEntitiesProjectsWithCatalogSettingCustomAttributesList =
   Array<APIEntitiesCustomAttribute>;
@@ -4248,9 +4285,9 @@ export interface APIEntitiesProjectsWithCatalogSetting {
   created_at?: string | undefined;
   /** Default branch of the project. */
   default_branch?: string | undefined;
-  /** Deprecated. Use `topics` instead. List of tags for the project. */
+  /** Deprecated. Use `topics` instead. List of tags for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
   tag_list?: APIEntitiesProjectsWithCatalogSettingTagListList | undefined;
-  /** List of topics for the project. */
+  /** List of topics for the project. Empty for unauthenticated users when the `project_topics_require_authentication` application setting is enabled. */
   topics?: APIEntitiesProjectsWithCatalogSettingTopicsList | undefined;
   /** SSH URL to clone the repository. */
   ssh_url_to_repo?: string | undefined;
@@ -5257,7 +5294,7 @@ export const createProjectAiAgentIdentity: API.OperationMethod<
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(176, __c22, 0) as any as S.Schema<CreateProjectAiAgentIdentityRequest>,
-  output: __S(177, __c22, 1) as any as S.Schema<APIEntitiesAiExternalAgentsIdentity>,
+  output: __S(184, __c23, 0) as any as S.Schema<APIEntitiesAiExternalAgentsIdentity>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -5274,8 +5311,8 @@ export const createProjectAiAgentSession: API.OperationMethod<
   CreateProjectAiAgentSessionError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(264, __c33, 0) as any as S.Schema<CreateProjectAiAgentSessionRequest>,
-  output: __S(272, __c34, 0) as any as S.Schema<APIEntitiesAiExternalAgentsSession>,
+  input: __S(272, __c34, 0) as any as S.Schema<CreateProjectAiAgentSessionRequest>,
+  output: __S(280, __c35, 0) as any as S.Schema<APIEntitiesAiExternalAgentsSession>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -5346,7 +5383,7 @@ export const createProjectHousekeeping: API.OperationMethod<
   CreateProjectHousekeepingError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c86, 0) as any as S.Schema<CreateProjectHousekeepingRequest>,
+  input: __S(696, __c87, 0) as any as S.Schema<CreateProjectHousekeepingRequest>,
   output: __S(56, __c7, 0) as any as S.Schema<CreateProjectHousekeepingResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -5364,8 +5401,8 @@ export const createProjectIssue: API.OperationMethod<
   CreateProjectIssueError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c94, 0) as any as S.Schema<CreateProjectIssueRequest>,
-  output: __S(768, __c96, 0) as any as S.Schema<APIEntitiesIssueDetails>,
+  input: __S(784, __c98, 0) as any as S.Schema<CreateProjectIssueRequest>,
+  output: __S(800, __c100, 0) as any as S.Schema<APIEntitiesIssueDetails>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -5382,8 +5419,8 @@ export const createProjectIssueClone: API.OperationMethod<
   CreateProjectIssueCloneError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c98, 0) as any as S.Schema<CreateProjectIssueCloneRequest>,
-  output: __S(792, __c99, 0) as any as S.Schema<APIEntitiesIssue>,
+  input: __S(816, __c102, 0) as any as S.Schema<CreateProjectIssueCloneRequest>,
+  output: __S(824, __c103, 0) as any as S.Schema<APIEntitiesIssue>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -5401,7 +5438,7 @@ export const createProjectIssueMove: API.OperationMethod<
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c8, 0) as any as S.Schema<CreateProjectIssueMoveRequest>,
-  output: __S(792, __c99, 0) as any as S.Schema<APIEntitiesIssue>,
+  output: __S(824, __c103, 0) as any as S.Schema<APIEntitiesIssue>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -5584,7 +5621,7 @@ export const createProjectUnstar: API.OperationMethod<
   CreateProjectUnstarError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c23, 0) as any as S.Schema<CreateProjectUnstarRequest>,
+  input: __S(192, __c24, 0) as any as S.Schema<CreateProjectUnstarRequest>,
   output: __S(32, __c4, 0) as any as S.Schema<APIEntitiesProject>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -5602,8 +5639,8 @@ export const createProjectUpload: API.OperationMethod<
   CreateProjectUploadError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<CreateProjectUploadRequest>,
-  output: __S(193, __c24, 1) as any as S.Schema<APIEntitiesProjectUpload>,
+  input: __S(200, __c25, 0) as any as S.Schema<CreateProjectUploadRequest>,
+  output: __S(201, __c25, 1) as any as S.Schema<APIEntitiesProjectUpload>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -5620,7 +5657,7 @@ export const createProjectUploadsAuthorize: API.OperationMethod<
   CreateProjectUploadsAuthorizeError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<CreateProjectUploadsAuthorizeRequest>,
+  input: __S(208, __c26, 0) as any as S.Schema<CreateProjectUploadsAuthorizeRequest>,
   output: __S(56, __c7, 0) as any as S.Schema<CreateProjectUploadsAuthorizeResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -5638,7 +5675,7 @@ export const deleteProject: API.OperationMethod<
   DeleteProjectError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<DeleteProjectRequest>,
+  input: __S(216, __c27, 0) as any as S.Schema<DeleteProjectRequest>,
   output: __S(56, __c7, 0) as any as S.Schema<DeleteProjectResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -5646,6 +5683,24 @@ export const deleteProject: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteProject",
+}));
+
+export type DeleteProjectAiAgentIdentityError = GitLabOpError;
+/** Revoke an external agent identity. Revokes an agent identity the current user registered for the project, and stops its open sessions. The identity can no longer register or start new sessions. Revoking it does not revoke the access token, so an agent with the token can register a new identity. Revoking an identity that is already revoked only stops any sessions still open. */
+export const deleteProjectAiAgentIdentity: API.OperationMethod<
+  DeleteProjectAiAgentIdentityRequest,
+  DeleteProjectAiAgentIdentityResponse,
+  DeleteProjectAiAgentIdentityError,
+  GitLabOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(224, __c28, 0) as any as S.Schema<DeleteProjectAiAgentIdentityRequest>,
+  output: __S(56, __c7, 0) as any as S.Schema<DeleteProjectAiAgentIdentityResponse>,
+  errors: [],
+  serviceErrors: GitLabServiceErrors,
+  protocol: GitLabProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteProjectAiAgentIdentity",
 }));
 
 export type DeleteProjectForkError = GitLabOpError;
@@ -5656,7 +5711,7 @@ export const deleteProjectFork: API.OperationMethod<
   DeleteProjectForkError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<DeleteProjectForkRequest>,
+  input: __S(232, __c29, 0) as any as S.Schema<DeleteProjectForkRequest>,
   output: __S(56, __c7, 0) as any as S.Schema<DeleteProjectForkResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -5674,7 +5729,7 @@ export const deleteProjectIssue: API.OperationMethod<
   DeleteProjectIssueError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c28, 0) as any as S.Schema<DeleteProjectIssueRequest>,
+  input: __S(240, __c30, 0) as any as S.Schema<DeleteProjectIssueRequest>,
   output: __S(56, __c7, 0) as any as S.Schema<DeleteProjectIssueResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -5692,7 +5747,7 @@ export const deleteProjectPackagesProtectionRule: API.OperationMethod<
   DeleteProjectPackagesProtectionRuleError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c29, 0) as any as S.Schema<DeleteProjectPackagesProtectionRuleRequest>,
+  input: __S(248, __c31, 0) as any as S.Schema<DeleteProjectPackagesProtectionRuleRequest>,
   output: __S(56, __c7, 0) as any as S.Schema<DeleteProjectPackagesProtectionRuleResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -5711,8 +5766,8 @@ export const deleteProjectRegistryProtectionRepositoryRule: API.OperationMethod<
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    240,
-    __c30,
+    256,
+    __c32,
     0,
   ) as any as S.Schema<DeleteProjectRegistryProtectionRepositoryRuleRequest>,
   output: __S(
@@ -5736,7 +5791,7 @@ export const deleteProjectRegistryProtectionTagRule: API.OperationMethod<
   DeleteProjectRegistryProtectionTagRuleError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(248, __c31, 0) as any as S.Schema<DeleteProjectRegistryProtectionTagRuleRequest>,
+  input: __S(264, __c33, 0) as any as S.Schema<DeleteProjectRegistryProtectionTagRuleRequest>,
   output: __S(56, __c7, 0) as any as S.Schema<DeleteProjectRegistryProtectionTagRuleResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -5754,7 +5809,7 @@ export const deleteProjectShare: API.OperationMethod<
   DeleteProjectShareError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c32, 0) as any as S.Schema<DeleteProjectShareRequest>,
+  input: __S(288, __c36, 0) as any as S.Schema<DeleteProjectShareRequest>,
   output: __S(56, __c7, 0) as any as S.Schema<DeleteProjectShareResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -5772,7 +5827,7 @@ export const deleteProjectTerraformStateProtectionRule: API.OperationMethod<
   DeleteProjectTerraformStateProtectionRuleError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(280, __c35, 0) as any as S.Schema<DeleteProjectTerraformStateProtectionRuleRequest>,
+  input: __S(296, __c37, 0) as any as S.Schema<DeleteProjectTerraformStateProtectionRuleRequest>,
   output: __S(56, __c7, 0) as any as S.Schema<DeleteProjectTerraformStateProtectionRuleResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -5790,7 +5845,7 @@ export const deleteProjectUpload: API.OperationMethod<
   DeleteProjectUploadError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c36, 0) as any as S.Schema<DeleteProjectUploadRequest>,
+  input: __S(304, __c38, 0) as any as S.Schema<DeleteProjectUploadRequest>,
   output: __S(56, __c7, 0) as any as S.Schema<DeleteProjectUploadResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -5808,14 +5863,14 @@ export const deleteProjectUploadByFilename: API.OperationMethod<
   DeleteProjectUploadByFilenameError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(296, __c37, 0) as any as S.Schema<DeleteProjectUploadByFilenameRequest>,
+  input: __S(312, __c39, 0) as any as S.Schema<DeleteProjectUploadByFilenameRequest>,
   output: __S(56, __c7, 0) as any as S.Schema<DeleteProjectUploadByFilenameResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeleteProjectUploadByFilename",
+  span: { op: "DeleteProjectUploadByFilename", input: { secret: [] } },
 }));
 
 export type GetApiV4ProjectsIdIssuesIssueIidClosedByError = GitLabOpError;
@@ -5826,8 +5881,8 @@ export const getApiV4ProjectsIdIssuesIssueIidClosedBy: API.OperationMethod<
   GetApiV4ProjectsIdIssuesIssueIidClosedByError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c38, 0) as any as S.Schema<GetApiV4ProjectsIdIssuesIssueIidClosedByRequest>,
-  output: __S(307, __c38, 3) as any as S.Schema<GetApiV4ProjectsIdIssuesIssueIidClosedByResponse>,
+  input: __S(320, __c40, 0) as any as S.Schema<GetApiV4ProjectsIdIssuesIssueIidClosedByRequest>,
+  output: __S(323, __c40, 3) as any as S.Schema<GetApiV4ProjectsIdIssuesIssueIidClosedByResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -5844,8 +5899,8 @@ export const getProject: API.OperationMethod<
   GetProjectError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(312, __c39, 0) as any as S.Schema<GetProjectRequest>,
-  output: __S(313, __c39, 1) as any as S.Schema<APIEntitiesProjectsWithAccessAndCatalogSetting>,
+  input: __S(328, __c41, 0) as any as S.Schema<GetProjectRequest>,
+  output: __S(329, __c41, 1) as any as S.Schema<APIEntitiesProjectsWithAccessAndCatalogSetting>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -5853,6 +5908,29 @@ export const getProject: API.OperationMethod<
   telemetry: TELEMETRY,
   span: "GetProject",
 }));
+
+export type GetProjectAiAgentIdentitiesError = GitLabOpError;
+/** List external agent identities for a project. Returns a paginated list of the agent identities the current user registered for the project, most recently synced first. */
+export const getProjectAiAgentIdentities: API.PaginatedOperationMethod<
+  GetProjectAiAgentIdentitiesRequest,
+  GetProjectAiAgentIdentitiesResponse,
+  GetProjectAiAgentIdentitiesError,
+  GitLabOpContext,
+  APIEntitiesAiExternalAgentsIdentity
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(344, __c43, 0) as any as S.Schema<GetProjectAiAgentIdentitiesRequest>,
+    output: __S(346, __c43, 2) as any as S.Schema<GetProjectAiAgentIdentitiesResponse>,
+    errors: [],
+    serviceErrors: GitLabServiceErrors,
+    protocol: GitLabProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "GetProjectAiAgentIdentities",
+    pagination: { mode: "link", inputToken: "page", pageSize: "per_page", items: "body" } as const,
+  }),
+  paginateLink,
+) as any;
 
 export type GetProjectAiAgentSessionsError = GitLabOpError;
 /** List external agent sessions for a project. Returns a paginated list of external agent sessions for the project. */
@@ -5864,8 +5942,8 @@ export const getProjectAiAgentSessions: API.PaginatedOperationMethod<
   APIEntitiesAiExternalAgentsSession
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(328, __c41, 0) as any as S.Schema<GetProjectAiAgentSessionsRequest>,
-    output: __S(330, __c41, 2) as any as S.Schema<GetProjectAiAgentSessionsResponse>,
+    input: __S(352, __c44, 0) as any as S.Schema<GetProjectAiAgentSessionsRequest>,
+    output: __S(354, __c44, 2) as any as S.Schema<GetProjectAiAgentSessionsResponse>,
     errors: [],
     serviceErrors: GitLabServiceErrors,
     protocol: GitLabProtocol,
@@ -5885,8 +5963,8 @@ export const getProjectAuditEvent: API.OperationMethod<
   GetProjectAuditEventError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c42, 0) as any as S.Schema<GetProjectAuditEventRequest>,
-  output: __S(344, __c43, 0) as any as S.Schema<APIEntitiesAuditEvent>,
+  input: __S(360, __c45, 0) as any as S.Schema<GetProjectAuditEventRequest>,
+  output: __S(368, __c46, 0) as any as S.Schema<APIEntitiesAuditEvent>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -5905,8 +5983,8 @@ export const getProjectAuditEvents: API.PaginatedOperationMethod<
   APIEntitiesAuditEvent
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(352, __c44, 0) as any as S.Schema<GetProjectAuditEventsRequest>,
-    output: __S(354, __c44, 2) as any as S.Schema<GetProjectAuditEventsResponse>,
+    input: __S(376, __c47, 0) as any as S.Schema<GetProjectAuditEventsRequest>,
+    output: __S(378, __c47, 2) as any as S.Schema<GetProjectAuditEventsResponse>,
     errors: [],
     serviceErrors: GitLabServiceErrors,
     protocol: GitLabProtocol,
@@ -5928,8 +6006,8 @@ export const getProjectForks: API.PaginatedOperationMethod<
   APIEntitiesProject
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(360, __c45, 0) as any as S.Schema<GetProjectForksRequest>,
-    output: __S(362, __c45, 2) as any as S.Schema<GetProjectForksResponse>,
+    input: __S(392, __c49, 0) as any as S.Schema<GetProjectForksRequest>,
+    output: __S(394, __c49, 2) as any as S.Schema<GetProjectForksResponse>,
     errors: [],
     serviceErrors: GitLabServiceErrors,
     protocol: GitLabProtocol,
@@ -5951,8 +6029,8 @@ export const getProjectGroups: API.PaginatedOperationMethod<
   APIEntitiesPublicGroupDetails
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(368, __c46, 0) as any as S.Schema<GetProjectGroupsRequest>,
-    output: __S(378, __c47, 2) as any as S.Schema<GetProjectGroupsResponse>,
+    input: __S(400, __c50, 0) as any as S.Schema<GetProjectGroupsRequest>,
+    output: __S(410, __c51, 2) as any as S.Schema<GetProjectGroupsResponse>,
     errors: [],
     serviceErrors: GitLabServiceErrors,
     protocol: GitLabProtocol,
@@ -5974,8 +6052,8 @@ export const getProjectInvitedGroups: API.PaginatedOperationMethod<
   APIEntitiesPublicGroupDetails
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(393, __c49, 1) as any as S.Schema<GetProjectInvitedGroupsRequest>,
-    output: __S(378, __c47, 2) as any as S.Schema<GetProjectInvitedGroupsResponse>,
+    input: __S(417, __c52, 1) as any as S.Schema<GetProjectInvitedGroupsRequest>,
+    output: __S(410, __c51, 2) as any as S.Schema<GetProjectInvitedGroupsResponse>,
     errors: [],
     serviceErrors: GitLabServiceErrors,
     protocol: GitLabProtocol,
@@ -5995,8 +6073,8 @@ export const getProjectIssue: API.OperationMethod<
   GetProjectIssueError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c50, 0) as any as S.Schema<GetProjectIssueRequest>,
-  output: __S(768, __c96, 0) as any as S.Schema<APIEntitiesIssueDetails>,
+  input: __S(424, __c53, 0) as any as S.Schema<GetProjectIssueRequest>,
+  output: __S(800, __c100, 0) as any as S.Schema<APIEntitiesIssueDetails>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -6015,8 +6093,8 @@ export const getProjectIssues: API.PaginatedOperationMethod<
   APIEntitiesIssue
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(408, __c51, 0) as any as S.Schema<GetProjectIssuesRequest>,
-    output: __S(410, __c51, 2) as any as S.Schema<GetProjectIssuesResponse>,
+    input: __S(432, __c54, 0) as any as S.Schema<GetProjectIssuesRequest>,
+    output: __S(434, __c54, 2) as any as S.Schema<GetProjectIssuesResponse>,
     errors: [],
     serviceErrors: GitLabServiceErrors,
     protocol: GitLabProtocol,
@@ -6036,7 +6114,7 @@ export const getProjectIssuesStatistics: API.OperationMethod<
   GetProjectIssuesStatisticsError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c52, 0) as any as S.Schema<GetProjectIssuesStatisticsRequest>,
+  input: __S(440, __c55, 0) as any as S.Schema<GetProjectIssuesStatisticsRequest>,
   output: __S(56, __c7, 0) as any as S.Schema<GetProjectIssuesStatisticsResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -6054,7 +6132,7 @@ export const getProjectLanguages: API.OperationMethod<
   GetProjectLanguagesError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(424, __c53, 0) as any as S.Schema<GetProjectLanguagesRequest>,
+  input: __S(448, __c56, 0) as any as S.Schema<GetProjectLanguagesRequest>,
   output: __S(56, __c7, 0) as any as S.Schema<GetProjectLanguagesResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -6072,8 +6150,8 @@ export const getProjectPackagesProtectionRules: API.OperationMethod<
   GetProjectPackagesProtectionRulesError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c54, 0) as any as S.Schema<GetProjectPackagesProtectionRulesRequest>,
-  output: __S(434, __c54, 2) as any as S.Schema<GetProjectPackagesProtectionRulesResponse>,
+  input: __S(456, __c57, 0) as any as S.Schema<GetProjectPackagesProtectionRulesRequest>,
+  output: __S(458, __c57, 2) as any as S.Schema<GetProjectPackagesProtectionRulesResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -6090,7 +6168,7 @@ export const getProjectPagesAccess: API.OperationMethod<
   GetProjectPagesAccessError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(440, __c55, 0) as any as S.Schema<GetProjectPagesAccessRequest>,
+  input: __S(464, __c58, 0) as any as S.Schema<GetProjectPagesAccessRequest>,
   output: __S(56, __c7, 0) as any as S.Schema<GetProjectPagesAccessResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -6108,10 +6186,10 @@ export const getProjectRegistryProtectionRepositoryRules: API.OperationMethod<
   GetProjectRegistryProtectionRepositoryRulesError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c56, 0) as any as S.Schema<GetProjectRegistryProtectionRepositoryRulesRequest>,
+  input: __S(472, __c59, 0) as any as S.Schema<GetProjectRegistryProtectionRepositoryRulesRequest>,
   output: __S(
-    450,
-    __c56,
+    474,
+    __c59,
     2,
   ) as any as S.Schema<GetProjectRegistryProtectionRepositoryRulesResponse>,
   errors: [],
@@ -6130,8 +6208,8 @@ export const getProjectRegistryProtectionTagRules: API.OperationMethod<
   GetProjectRegistryProtectionTagRulesError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(456, __c57, 0) as any as S.Schema<GetProjectRegistryProtectionTagRulesRequest>,
-  output: __S(458, __c57, 2) as any as S.Schema<GetProjectRegistryProtectionTagRulesResponse>,
+  input: __S(512, __c64, 0) as any as S.Schema<GetProjectRegistryProtectionTagRulesRequest>,
+  output: __S(514, __c64, 2) as any as S.Schema<GetProjectRegistryProtectionTagRulesResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -6150,8 +6228,8 @@ export const getProjects: API.PaginatedOperationMethod<
   APIEntitiesProjectWithAccess
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(464, __c58, 0) as any as S.Schema<GetProjectsRequest>,
-    output: __S(474, __c59, 2) as any as S.Schema<GetProjectsResponse>,
+    input: __S(520, __c65, 0) as any as S.Schema<GetProjectsRequest>,
+    output: __S(530, __c66, 2) as any as S.Schema<GetProjectsResponse>,
     errors: [],
     serviceErrors: GitLabServiceErrors,
     protocol: GitLabProtocol,
@@ -6171,7 +6249,7 @@ export const getProjectSecuritySettings: API.OperationMethod<
   GetProjectSecuritySettingsError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c64, 0) as any as S.Schema<GetProjectSecuritySettingsRequest>,
+  input: __S(536, __c67, 0) as any as S.Schema<GetProjectSecuritySettingsRequest>,
   output: __S(56, __c7, 0) as any as S.Schema<GetProjectSecuritySettingsResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -6189,8 +6267,8 @@ export const getProjectShareLocations: API.OperationMethod<
   GetProjectShareLocationsError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(520, __c65, 0) as any as S.Schema<GetProjectShareLocationsRequest>,
-  output: __S(378, __c47, 2) as any as S.Schema<GetProjectShareLocationsResponse>,
+  input: __S(544, __c68, 0) as any as S.Schema<GetProjectShareLocationsRequest>,
+  output: __S(410, __c51, 2) as any as S.Schema<GetProjectShareLocationsResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -6209,8 +6287,8 @@ export const getProjectStarrers: API.PaginatedOperationMethod<
   APIEntitiesUserStarsProject
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(528, __c66, 0) as any as S.Schema<GetProjectStarrersRequest>,
-    output: __S(531, __c66, 3) as any as S.Schema<GetProjectStarrersResponse>,
+    input: __S(552, __c69, 0) as any as S.Schema<GetProjectStarrersRequest>,
+    output: __S(555, __c69, 3) as any as S.Schema<GetProjectStarrersResponse>,
     errors: [],
     serviceErrors: GitLabServiceErrors,
     protocol: GitLabProtocol,
@@ -6230,8 +6308,8 @@ export const getProjectStatistics: API.OperationMethod<
   GetProjectStatisticsError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(536, __c67, 0) as any as S.Schema<GetProjectStatisticsRequest>,
-  output: __S(540, __c67, 4) as any as S.Schema<APIEntitiesProjectDailyStatistics>,
+  input: __S(560, __c70, 0) as any as S.Schema<GetProjectStatisticsRequest>,
+  output: __S(564, __c70, 4) as any as S.Schema<APIEntitiesProjectDailyStatistics>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -6248,8 +6326,8 @@ export const getProjectStorage: API.OperationMethod<
   GetProjectStorageError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c68, 0) as any as S.Schema<GetProjectStorageRequest>,
-  output: __S(545, __c68, 1) as any as S.Schema<APIEntitiesProjectRepositoryStorage>,
+  input: __S(568, __c71, 0) as any as S.Schema<GetProjectStorageRequest>,
+  output: __S(569, __c71, 1) as any as S.Schema<APIEntitiesProjectRepositoryStorage>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -6266,14 +6344,32 @@ export const getProjectTerraformStateProtectionRules: API.OperationMethod<
   GetProjectTerraformStateProtectionRulesError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(552, __c69, 0) as any as S.Schema<GetProjectTerraformStateProtectionRulesRequest>,
-  output: __S(554, __c69, 2) as any as S.Schema<GetProjectTerraformStateProtectionRulesResponse>,
+  input: __S(576, __c72, 0) as any as S.Schema<GetProjectTerraformStateProtectionRulesRequest>,
+  output: __S(578, __c72, 2) as any as S.Schema<GetProjectTerraformStateProtectionRulesResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetProjectTerraformStateProtectionRules",
+}));
+
+export type GetProjectTransferError = GitLabOpError;
+/** Retrieve the transfer status of a project Retrieves the status of the latest transfer of a project, and the reason if it failed. */
+export const getProjectTransfer: API.OperationMethod<
+  GetProjectTransferRequest,
+  APIEntitiesNamespaceTransferStatus,
+  GetProjectTransferError,
+  GitLabOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(584, __c73, 0) as any as S.Schema<GetProjectTransferRequest>,
+  output: __S(585, __c73, 1) as any as S.Schema<APIEntitiesNamespaceTransferStatus>,
+  errors: [],
+  serviceErrors: GitLabServiceErrors,
+  protocol: GitLabProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetProjectTransfer",
 }));
 
 export type GetProjectTransferLocationsError = GitLabOpError;
@@ -6286,8 +6382,8 @@ export const getProjectTransferLocations: API.PaginatedOperationMethod<
   APIEntitiesPublicGroupDetails
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(560, __c70, 0) as any as S.Schema<GetProjectTransferLocationsRequest>,
-    output: __S(378, __c47, 2) as any as S.Schema<GetProjectTransferLocationsResponse>,
+    input: __S(592, __c74, 0) as any as S.Schema<GetProjectTransferLocationsRequest>,
+    output: __S(410, __c51, 2) as any as S.Schema<GetProjectTransferLocationsResponse>,
     errors: [],
     serviceErrors: GitLabServiceErrors,
     protocol: GitLabProtocol,
@@ -6307,8 +6403,8 @@ export const getProjectUpload: API.OperationMethod<
   GetProjectUploadError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(568, __c71, 0) as any as S.Schema<GetProjectUploadRequest>,
-  output: __S(576, __c72, 0) as any as S.Schema<GetProjectUploadResponse>,
+  input: __S(608, __c76, 0) as any as S.Schema<GetProjectUploadRequest>,
+  output: __S(616, __c77, 0) as any as S.Schema<GetProjectUploadResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -6325,14 +6421,14 @@ export const getProjectUploadByFilename: API.OperationMethod<
   GetProjectUploadByFilenameError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(584, __c73, 0) as any as S.Schema<GetProjectUploadByFilenameRequest>,
-  output: __S(576, __c72, 0) as any as S.Schema<GetProjectUploadByFilenameResponse>,
+  input: __S(624, __c78, 0) as any as S.Schema<GetProjectUploadByFilenameRequest>,
+  output: __S(616, __c77, 0) as any as S.Schema<GetProjectUploadByFilenameResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetProjectUploadByFilename",
+  span: { op: "GetProjectUploadByFilename", input: { secret: [] } },
 }));
 
 export type GetProjectUploadsError = GitLabOpError;
@@ -6345,8 +6441,8 @@ export const getProjectUploads: API.PaginatedOperationMethod<
   APIEntitiesMarkdownUploadAdmin
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(592, __c74, 0) as any as S.Schema<GetProjectUploadsRequest>,
-    output: __S(596, __c74, 4) as any as S.Schema<GetProjectUploadsResponse>,
+    input: __S(632, __c79, 0) as any as S.Schema<GetProjectUploadsRequest>,
+    output: __S(636, __c79, 4) as any as S.Schema<GetProjectUploadsResponse>,
     errors: [],
     serviceErrors: GitLabServiceErrors,
     protocol: GitLabProtocol,
@@ -6368,8 +6464,8 @@ export const getProjectUsers: API.PaginatedOperationMethod<
   APIEntitiesUserBasic
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(608, __c76, 0) as any as S.Schema<GetProjectUsersRequest>,
-    output: __S(609, __c76, 1) as any as S.Schema<GetProjectUsersResponse>,
+    input: __S(640, __c80, 0) as any as S.Schema<GetProjectUsersRequest>,
+    output: __S(641, __c80, 1) as any as S.Schema<GetProjectUsersResponse>,
     errors: [],
     serviceErrors: GitLabServiceErrors,
     protocol: GitLabProtocol,
@@ -6391,8 +6487,8 @@ export const getUserContributedProjects: API.PaginatedOperationMethod<
   APIEntitiesProjectWithAccess
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(616, __c77, 0) as any as S.Schema<GetUserContributedProjectsRequest>,
-    output: __S(474, __c59, 2) as any as S.Schema<GetUserContributedProjectsResponse>,
+    input: __S(648, __c81, 0) as any as S.Schema<GetUserContributedProjectsRequest>,
+    output: __S(530, __c66, 2) as any as S.Schema<GetUserContributedProjectsResponse>,
     errors: [],
     serviceErrors: GitLabServiceErrors,
     protocol: GitLabProtocol,
@@ -6414,8 +6510,8 @@ export const getUserProjects: API.PaginatedOperationMethod<
   APIEntitiesProjectWithAccess
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(624, __c78, 0) as any as S.Schema<GetUserProjectsRequest>,
-    output: __S(474, __c59, 2) as any as S.Schema<GetUserProjectsResponse>,
+    input: __S(656, __c82, 0) as any as S.Schema<GetUserProjectsRequest>,
+    output: __S(530, __c66, 2) as any as S.Schema<GetUserProjectsResponse>,
     errors: [],
     serviceErrors: GitLabServiceErrors,
     protocol: GitLabProtocol,
@@ -6437,8 +6533,8 @@ export const getUserStarredProjects: API.PaginatedOperationMethod<
   APIEntitiesProjectWithAccess
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(632, __c79, 0) as any as S.Schema<GetUserStarredProjectsRequest>,
-    output: __S(474, __c59, 2) as any as S.Schema<GetUserStarredProjectsResponse>,
+    input: __S(664, __c83, 0) as any as S.Schema<GetUserStarredProjectsRequest>,
+    output: __S(530, __c66, 2) as any as S.Schema<GetUserStarredProjectsResponse>,
     errors: [],
     serviceErrors: GitLabServiceErrors,
     protocol: GitLabProtocol,
@@ -6458,8 +6554,8 @@ export const putProject: API.OperationMethod<
   PutProjectError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c80, 0) as any as S.Schema<PutProjectRequest>,
-  output: __S(641, __c80, 1) as any as S.Schema<APIEntitiesProjectsWithCatalogSetting>,
+  input: __S(672, __c84, 0) as any as S.Schema<PutProjectRequest>,
+  output: __S(673, __c84, 1) as any as S.Schema<APIEntitiesProjectsWithCatalogSetting>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -6476,8 +6572,8 @@ export const putProjectIssue: API.OperationMethod<
   PutProjectIssueError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(648, __c81, 0) as any as S.Schema<PutProjectIssueRequest>,
-  output: __S(768, __c96, 0) as any as S.Schema<APIEntitiesIssueDetails>,
+  input: __S(680, __c85, 0) as any as S.Schema<PutProjectIssueRequest>,
+  output: __S(800, __c100, 0) as any as S.Schema<APIEntitiesIssueDetails>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -6494,8 +6590,8 @@ export const putProjectIssueReorder: API.OperationMethod<
   PutProjectIssueReorderError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c82, 0) as any as S.Schema<PutProjectIssueReorderRequest>,
-  output: __S(792, __c99, 0) as any as S.Schema<APIEntitiesIssue>,
+  input: __S(688, __c86, 0) as any as S.Schema<PutProjectIssueReorderRequest>,
+  output: __S(824, __c103, 0) as any as S.Schema<APIEntitiesIssue>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -6512,7 +6608,7 @@ export const putProjectSecuritySettings: API.OperationMethod<
   PutProjectSecuritySettingsError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(664, __c83, 0) as any as S.Schema<PutProjectSecuritySettingsRequest>,
+  input: __S(704, __c88, 0) as any as S.Schema<PutProjectSecuritySettingsRequest>,
   output: __S(56, __c7, 0) as any as S.Schema<PutProjectSecuritySettingsResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -6523,14 +6619,14 @@ export const putProjectSecuritySettings: API.OperationMethod<
 }));
 
 export type PutProjectTransferError = GitLabOpError;
-/** Transfer a project to another namespace Transfers a project to another namespace. The transfer runs asynchronously. To confirm it succeeded, retrieve the project until its `namespace.id` matches the ID of the new namespace. If the transfer fails, the user who requested it gets a to-do item with the `transfer_failed` action. */
+/** Transfer a project to another namespace Transfers a project to another namespace. The transfer runs asynchronously. To confirm it succeeded, retrieve the project until its `namespace.id` matches the ID of the new namespace. If the transfer fails, the user who requested it gets a to-do item with the `transfer_failed` action. To check if the transfer is still running or why it failed, retrieve the transfer status. */
 export const putProjectTransfer: API.OperationMethod<
   PutProjectTransferRequest,
   APIEntitiesProject,
   PutProjectTransferError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c84, 0) as any as S.Schema<PutProjectTransferRequest>,
+  input: __S(712, __c89, 0) as any as S.Schema<PutProjectTransferRequest>,
   output: __S(32, __c4, 0) as any as S.Schema<APIEntitiesProject>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -6548,8 +6644,8 @@ export const updateProjectAiAgentSession: API.OperationMethod<
   UpdateProjectAiAgentSessionError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(680, __c85, 0) as any as S.Schema<UpdateProjectAiAgentSessionRequest>,
-  output: __S(272, __c34, 0) as any as S.Schema<APIEntitiesAiExternalAgentsSession>,
+  input: __S(720, __c90, 0) as any as S.Schema<UpdateProjectAiAgentSessionRequest>,
+  output: __S(280, __c35, 0) as any as S.Schema<APIEntitiesAiExternalAgentsSession>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -6566,7 +6662,7 @@ export const updateProjectFork: API.OperationMethod<
   UpdateProjectForkError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(696, __c87, 0) as any as S.Schema<UpdateProjectForkRequest>,
+  input: __S(728, __c91, 0) as any as S.Schema<UpdateProjectForkRequest>,
   output: __S(32, __c4, 0) as any as S.Schema<APIEntitiesProject>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -6584,7 +6680,7 @@ export const updateProjectImportProjectMembersProject: API.OperationMethod<
   UpdateProjectImportProjectMembersProjectError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c88, 0) as any as S.Schema<UpdateProjectImportProjectMembersProjectRequest>,
+  input: __S(736, __c92, 0) as any as S.Schema<UpdateProjectImportProjectMembersProjectRequest>,
   output: __S(56, __c7, 0) as any as S.Schema<UpdateProjectImportProjectMembersProjectResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -6602,7 +6698,7 @@ export const updateProjectPackagesProtectionRule: API.OperationMethod<
   UpdateProjectPackagesProtectionRuleError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(712, __c89, 0) as any as S.Schema<UpdateProjectPackagesProtectionRuleRequest>,
+  input: __S(744, __c93, 0) as any as S.Schema<UpdateProjectPackagesProtectionRuleRequest>,
   output: __S(80, __c10, 0) as any as S.Schema<APIEntitiesProjectsPackagesProtectionRule>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -6621,8 +6717,8 @@ export const updateProjectRegistryProtectionRepositoryRule: API.OperationMethod<
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    720,
-    __c90,
+    752,
+    __c94,
     0,
   ) as any as S.Schema<UpdateProjectRegistryProtectionRepositoryRuleRequest>,
   output: __S(96, __c12, 0) as any as S.Schema<APIEntitiesProjectsContainerRegistryProtectionRule>,
@@ -6642,7 +6738,7 @@ export const updateProjectRegistryProtectionTagRule: API.OperationMethod<
   UpdateProjectRegistryProtectionTagRuleError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(728, __c91, 0) as any as S.Schema<UpdateProjectRegistryProtectionTagRuleRequest>,
+  input: __S(760, __c95, 0) as any as S.Schema<UpdateProjectRegistryProtectionTagRuleRequest>,
   output: __S(
     112,
     __c14,
@@ -6664,7 +6760,7 @@ export const updateProjectsUser: API.OperationMethod<
   UpdateProjectsUserError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c92, 0) as any as S.Schema<UpdateProjectsUserRequest>,
+  input: __S(768, __c96, 0) as any as S.Schema<UpdateProjectsUserRequest>,
   output: __S(32, __c4, 0) as any as S.Schema<APIEntitiesProject>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -6682,7 +6778,7 @@ export const updateProjectTerraformStateProtectionRule: API.OperationMethod<
   UpdateProjectTerraformStateProtectionRuleError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(744, __c93, 0) as any as S.Schema<UpdateProjectTerraformStateProtectionRuleRequest>,
+  input: __S(776, __c97, 0) as any as S.Schema<UpdateProjectTerraformStateProtectionRuleRequest>,
   output: __S(160, __c20, 0) as any as S.Schema<APIEntitiesTerraformStateProtectionRule>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -7393,7 +7489,11 @@ function __c22(j: number): any {
           T.Http({ method: "POST", uri: "/api/v4/projects/{id}/ai_agent/identities", code: 200 }),
         ),
       ).annotate({ identifier: "CreateProjectAiAgentIdentityRequest" });
-    case 1:
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.Number),
@@ -7404,7 +7504,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "APIEntitiesAiExternalAgentsIdentity" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7414,7 +7514,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "CreateProjectUnstarRequest" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7442,7 +7542,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "APIEntitiesProjectUpload" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7454,7 +7554,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "CreateProjectUploadsAuthorizeRequest" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7464,7 +7564,24 @@ function __c26(j: number): any {
       ).annotate({ identifier: "DeleteProjectRequest" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          identity_id: S.Number.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/api/v4/projects/{id}/ai_agent/identities/{identity_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteProjectAiAgentIdentityRequest" });
+  }
+}
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7474,7 +7591,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "DeleteProjectForkRequest" });
   }
 }
-function __c28(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7487,7 +7604,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "DeleteProjectIssueRequest" });
   }
 }
-function __c29(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7504,7 +7621,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "DeleteProjectPackagesProtectionRuleRequest" });
   }
 }
-function __c30(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7521,7 +7638,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "DeleteProjectRegistryProtectionRepositoryRuleRequest" });
   }
 }
-function __c31(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7538,20 +7655,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "DeleteProjectRegistryProtectionTagRuleRequest" });
   }
 }
-function __c32(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          group_id: S.Number.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "DELETE", uri: "/api/v4/projects/{id}/share/{group_id}", code: 200 }),
-        ),
-      ).annotate({ identifier: "DeleteProjectShareRequest" });
-  }
-}
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7573,7 +7677,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "CreateProjectAiAgentSessionRequest" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7596,7 +7700,20 @@ function __c34(j: number): any {
       ).annotate({ identifier: "APIEntitiesAiExternalAgentsSession" });
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          group_id: S.Number.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "DELETE", uri: "/api/v4/projects/{id}/share/{group_id}", code: 200 }),
+        ),
+      ).annotate({ identifier: "DeleteProjectShareRequest" });
+  }
+}
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7613,7 +7730,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "DeleteProjectTerraformStateProtectionRuleRequest" });
   }
 }
-function __c36(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7626,13 +7743,13 @@ function __c36(j: number): any {
       ).annotate({ identifier: "DeleteProjectUploadRequest" });
   }
 }
-function __c37(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          secret: S.String.pipe(T.Label()),
+          secret: S.String.pipe(T.Label(), T.SensitiveValue({})),
           filename: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7644,7 +7761,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "DeleteProjectUploadByFilenameRequest" });
   }
 }
-function __c38(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7720,14 +7837,14 @@ function __c38(j: number): any {
         }),
       ).annotate({ identifier: "APIEntitiesMergeRequestBasic" });
     case 2:
-      return S.Array(__S(305, __c38, 1));
+      return S.Array(__S(321, __c40, 1));
     case 3:
-      return S.suspend(() => __S(306, __c38, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(322, __c40, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetApiV4ProjectsIdIssuesIssueIidClosedByResponse",
       });
   }
 }
-function __c39(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7907,14 +8024,15 @@ function __c39(j: number): any {
           security_policy_pipeline_must_succeed: S.optional(S.Boolean),
           merge_request_title_regex: S.optional(S.String),
           merge_request_title_regex_description: S.optional(S.String),
-          permissions: S.optional(__S(321, __c40, 1)),
+          permissions: S.optional(__S(337, __c42, 1)),
           cicd_catalog_enabled: S.optional(S.Boolean),
           ai_governance_enabled: S.optional(S.Boolean),
+          ai_governance_external_agents_enabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "APIEntitiesProjectsWithAccessAndCatalogSetting" });
   }
 }
-function __c40(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7926,13 +8044,34 @@ function __c40(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          project_access: S.optional(__S(320, __c40, 0)),
-          group_access: S.optional(__S(320, __c40, 0)),
+          project_access: S.optional(__S(336, __c42, 0)),
+          group_access: S.optional(__S(336, __c42, 0)),
         }),
       ).annotate({ identifier: "APIEntitiesProjectsWithAccessAndCatalogSettingPermissions" });
   }
 }
-function __c41(j: number): any {
+function __c43(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          status: S.optional(S.String.pipe(T.Query())),
+          page: S.optional(S.Number.pipe(T.Query())),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/api/v4/projects/{id}/ai_agent/identities", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetProjectAiAgentIdentitiesRequest" });
+    case 1:
+      return S.Array(__S(184, __c23, 0));
+    case 2:
+      return S.suspend(() => __S(345, __c43, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "GetProjectAiAgentIdentitiesResponse",
+      });
+  }
+}
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7949,14 +8088,14 @@ function __c41(j: number): any {
         ),
       ).annotate({ identifier: "GetProjectAiAgentSessionsRequest" });
     case 1:
-      return S.Array(__S(272, __c34, 0));
+      return S.Array(__S(280, __c35, 0));
     case 2:
-      return S.suspend(() => __S(329, __c41, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(353, __c44, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetProjectAiAgentSessionsResponse",
       });
   }
 }
-function __c42(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7973,7 +8112,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "GetProjectAuditEventRequest" });
   }
 }
-function __c43(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7989,7 +8128,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "APIEntitiesAuditEvent" });
   }
 }
-function __c44(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8002,14 +8141,24 @@ function __c44(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/v4/projects/{id}/audit_events", code: 200 })),
       ).annotate({ identifier: "GetProjectAuditEventsRequest" });
     case 1:
-      return S.Array(__S(344, __c43, 0));
+      return S.Array(__S(368, __c46, 0));
     case 2:
-      return S.suspend(() => __S(353, __c44, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(377, __c47, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetProjectAuditEventsResponse",
       });
   }
 }
-function __c45(j: number): any {
+function __c48(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "POST", uri: "/api/v4/projects/{id}/archive", code: 200 })),
+      ).annotate({ identifier: "CreateProjectArchiveRequest" });
+  }
+}
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8055,19 +8204,19 @@ function __c45(j: number): any {
     case 1:
       return S.Array(__S(32, __c4, 0));
     case 2:
-      return S.suspend(() => __S(361, __c45, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(393, __c49, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetProjectForksResponse",
       });
   }
 }
-function __c46(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           search: S.optional(S.String.pipe(T.Query())),
-          skip_groups: S.optional(__S(760, __c95, 0).pipe(T.Query(), T.CommaDelimited())),
+          skip_groups: S.optional(__S(792, __c99, 0).pipe(T.Query(), T.CommaDelimited())),
           with_shared: S.optional(S.Boolean.pipe(T.Query())),
           shared_visible_only: S.optional(S.Boolean.pipe(T.Query())),
           shared_min_access_level: S.optional(S.Number.pipe(T.Query())),
@@ -8077,7 +8226,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "GetProjectGroupsRequest" });
   }
 }
-function __c47(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8091,24 +8240,14 @@ function __c47(j: number): any {
         }),
       ).annotate({ identifier: "APIEntitiesPublicGroupDetails" });
     case 1:
-      return S.Array(__S(376, __c47, 0));
+      return S.Array(__S(408, __c51, 0));
     case 2:
-      return S.suspend(() => __S(377, __c47, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(409, __c51, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetProjectGroupsResponse",
       });
   }
 }
-function __c48(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "POST", uri: "/api/v4/projects/{id}/archive", code: 200 })),
-      ).annotate({ identifier: "CreateProjectArchiveRequest" });
-  }
-}
-function __c49(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -8116,7 +8255,7 @@ function __c49(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          relation: S.optional(__S(392, __c49, 0).pipe(T.Query(), T.CommaDelimited())),
+          relation: S.optional(__S(416, __c52, 0).pipe(T.Query(), T.CommaDelimited())),
           search: S.optional(S.String.pipe(T.Query())),
           min_access_level: S.optional(S.Number.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
@@ -8127,7 +8266,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "GetProjectInvitedGroupsRequest" });
   }
 }
-function __c50(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8140,7 +8279,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "GetProjectIssueRequest" });
   }
 }
-function __c51(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8156,7 +8295,7 @@ function __c51(j: number): any {
           labels: S.optional(__S(8, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           milestone: S.optional(S.String.pipe(T.Query())),
           milestone_id: S.optional(S.String.pipe(T.Query())),
-          iids: S.optional(__S(760, __c95, 0).pipe(T.Query(), T.CommaDelimited())),
+          iids: S.optional(__S(792, __c99, 0).pipe(T.Query(), T.CommaDelimited())),
           search: S.optional(S.String.pipe(T.Query())),
           in: S.optional(S.String.pipe(T.Query())),
           author_id: S.optional(S.Number.pipe(T.Query())),
@@ -8171,7 +8310,7 @@ function __c51(j: number): any {
           not_labels_: S.optional(__S(8, __c1, 0).pipe(T.Query("not[labels]"), T.CommaDelimited())),
           not_milestone_: S.optional(S.String.pipe(T.Query("not[milestone]"))),
           not_milestone_id_: S.optional(S.String.pipe(T.Query("not[milestone_id]"))),
-          not_iids_: S.optional(__S(760, __c95, 0).pipe(T.Query("not[iids]"), T.CommaDelimited())),
+          not_iids_: S.optional(__S(792, __c99, 0).pipe(T.Query("not[iids]"), T.CommaDelimited())),
           not_author_id_: S.optional(S.Number.pipe(T.Query("not[author_id]"))),
           not_author_username_: S.optional(S.String.pipe(T.Query("not[author_username]"))),
           not_assignee_id_: S.optional(S.Number.pipe(T.Query("not[assignee_id]"))),
@@ -8195,14 +8334,14 @@ function __c51(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/v4/projects/{id}/issues", code: 200 })),
       ).annotate({ identifier: "GetProjectIssuesRequest" });
     case 1:
-      return S.Array(__S(792, __c99, 0));
+      return S.Array(__S(824, __c103, 0));
     case 2:
-      return S.suspend(() => __S(409, __c51, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(433, __c54, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetProjectIssuesResponse",
       });
   }
 }
-function __c52(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8211,7 +8350,7 @@ function __c52(j: number): any {
           labels: S.optional(__S(8, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           milestone: S.optional(S.String.pipe(T.Query())),
           milestone_id: S.optional(S.String.pipe(T.Query())),
-          iids: S.optional(__S(760, __c95, 0).pipe(T.Query(), T.CommaDelimited())),
+          iids: S.optional(__S(792, __c99, 0).pipe(T.Query(), T.CommaDelimited())),
           search: S.optional(S.String.pipe(T.Query())),
           in: S.optional(S.String.pipe(T.Query())),
           author_id: S.optional(S.Number.pipe(T.Query())),
@@ -8226,7 +8365,7 @@ function __c52(j: number): any {
           not_labels_: S.optional(__S(8, __c1, 0).pipe(T.Query("not[labels]"), T.CommaDelimited())),
           not_milestone_: S.optional(S.String.pipe(T.Query("not[milestone]"))),
           not_milestone_id_: S.optional(S.String.pipe(T.Query("not[milestone_id]"))),
-          not_iids_: S.optional(__S(760, __c95, 0).pipe(T.Query("not[iids]"), T.CommaDelimited())),
+          not_iids_: S.optional(__S(792, __c99, 0).pipe(T.Query("not[iids]"), T.CommaDelimited())),
           not_author_id_: S.optional(S.Number.pipe(T.Query("not[author_id]"))),
           not_author_username_: S.optional(S.String.pipe(T.Query("not[author_username]"))),
           not_assignee_id_: S.optional(S.Number.pipe(T.Query("not[assignee_id]"))),
@@ -8250,7 +8389,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "GetProjectIssuesStatisticsRequest" });
   }
 }
-function __c53(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8260,7 +8399,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "GetProjectLanguagesRequest" });
   }
 }
-function __c54(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8277,12 +8416,12 @@ function __c54(j: number): any {
     case 1:
       return S.Array(__S(80, __c10, 0));
     case 2:
-      return S.suspend(() => __S(433, __c54, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(457, __c57, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetProjectPackagesProtectionRulesResponse",
       });
   }
 }
-function __c55(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8292,7 +8431,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "GetProjectPagesAccessRequest" });
   }
 }
-function __c56(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8309,255 +8448,8 @@ function __c56(j: number): any {
     case 1:
       return S.Array(__S(96, __c12, 0));
     case 2:
-      return S.suspend(() => __S(449, __c56, 1).pipe(T.RawResponseRoot())).annotate({
-        identifier: "GetProjectRegistryProtectionRepositoryRulesResponse",
-      });
-  }
-}
-function __c57(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/v4/projects/{id}/registry/protection/tag/rules",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetProjectRegistryProtectionTagRulesRequest" });
-    case 1:
-      return S.Array(__S(112, __c14, 0));
-    case 2:
-      return S.suspend(() => __S(457, __c57, 1).pipe(T.RawResponseRoot())).annotate({
-        identifier: "GetProjectRegistryProtectionTagRulesResponse",
-      });
-  }
-}
-function __c58(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          order_by: S.optional(S.String.pipe(T.Query())),
-          sort: S.optional(S.String.pipe(T.Query())),
-          archived: S.optional(S.Boolean.pipe(T.Query())),
-          visibility: S.optional(S.String.pipe(T.Query())),
-          search: S.optional(S.String.pipe(T.Query())),
-          search_namespaces: S.optional(S.Boolean.pipe(T.Query())),
-          owned: S.optional(S.Boolean.pipe(T.Query())),
-          starred: S.optional(S.Boolean.pipe(T.Query())),
-          imported: S.optional(S.Boolean.pipe(T.Query())),
-          membership: S.optional(S.Boolean.pipe(T.Query())),
-          with_issues_enabled: S.optional(S.Boolean.pipe(T.Query())),
-          with_merge_requests_enabled: S.optional(S.Boolean.pipe(T.Query())),
-          with_programming_language: S.optional(S.String.pipe(T.Query())),
-          min_access_level: S.optional(S.Number.pipe(T.Query())),
-          id_after: S.optional(S.Number.pipe(T.Query())),
-          id_before: S.optional(S.Number.pipe(T.Query())),
-          last_activity_after: S.optional(S.String.pipe(T.Query())),
-          last_activity_before: S.optional(S.String.pipe(T.Query())),
-          repository_storage: S.optional(S.String.pipe(T.Query())),
-          topic: S.optional(__S(8, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
-          topic_id: S.optional(S.Number.pipe(T.Query())),
-          updated_before: S.optional(S.String.pipe(T.Query())),
-          updated_after: S.optional(S.String.pipe(T.Query())),
-          include_pending_delete: S.optional(S.Boolean.pipe(T.Query())),
-          marked_for_deletion_on: S.optional(S.String.pipe(T.Query())),
-          active: S.optional(S.Boolean.pipe(T.Query())),
-          wiki_checksum_failed: S.optional(S.Boolean.pipe(T.Query())),
-          repository_checksum_failed: S.optional(S.Boolean.pipe(T.Query())),
-          include_hidden: S.optional(S.Boolean.pipe(T.Query())),
-          page: S.optional(S.Number.pipe(T.Query())),
-          per_page: S.optional(S.Number.pipe(T.Query())),
-          simple: S.optional(S.Boolean.pipe(T.Query())),
-          statistics: S.optional(S.Boolean.pipe(T.Query())),
-          with_custom_attributes: S.optional(S.Boolean.pipe(T.Query())),
-          custom_attributes: S.optional(S.Unknown.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/api/v4/projects", code: 200 })),
-      ).annotate({ identifier: "GetProjectsRequest" });
-  }
-}
-function __c59(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.Number),
-          description: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.String),
-          name_with_namespace: S.optional(S.String),
-          path: S.optional(S.String),
-          path_with_namespace: S.optional(S.String),
-          created_at: S.optional(S.String),
-          default_branch: S.optional(S.String),
-          tag_list: S.optional(__S(8, __c1, 0)),
-          topics: S.optional(__S(8, __c1, 0)),
-          ssh_url_to_repo: S.optional(S.String),
-          http_url_to_repo: S.optional(S.String),
-          web_url: S.optional(S.String),
-          readme_url: S.optional(S.String),
-          forks_count: S.optional(S.Number),
-          license_url: S.optional(S.String),
-          license: S.optional(__S(24, __c3, 0)),
-          avatar_url: S.optional(S.String),
-          star_count: S.optional(S.Number),
-          last_activity_at: S.optional(S.String),
-          visibility: S.optional(S.String),
-          namespace: S.optional(__S(25, __c3, 1)),
-          custom_attributes: S.optional(__S(17, __c2, 1)),
-          repository_storage: S.optional(S.String),
-          forked_from_project: S.optional(__S(26, __c3, 2)),
-          container_registry_image_prefix: S.optional(S.String),
-          _links: S.optional(__S(27, __c3, 3)),
-          marked_for_deletion_at: S.optional(S.String),
-          marked_for_deletion_on: S.optional(S.String),
-          packages_enabled: S.optional(S.Boolean),
-          empty_repo: S.optional(S.Boolean),
-          archived: S.optional(S.Boolean),
-          owner: S.optional(__S(18, __c2, 2)),
-          resolve_outdated_diff_discussions: S.optional(S.Boolean),
-          container_expiration_policy: S.optional(__S(28, __c3, 4)),
-          repository_object_format: S.optional(S.String),
-          issues_enabled: S.optional(S.Boolean),
-          merge_requests_enabled: S.optional(S.Boolean),
-          wiki_enabled: S.optional(S.Boolean),
-          jobs_enabled: S.optional(S.Boolean),
-          snippets_enabled: S.optional(S.Boolean),
-          container_registry_enabled: S.optional(S.Boolean),
-          service_desk_enabled: S.optional(S.Boolean),
-          service_desk_address: S.optional(S.String),
-          can_create_merge_request_in: S.optional(S.Boolean),
-          issues_access_level: S.optional(S.String),
-          repository_access_level: S.optional(S.String),
-          merge_requests_access_level: S.optional(S.String),
-          forking_access_level: S.optional(S.String),
-          wiki_access_level: S.optional(S.String),
-          builds_access_level: S.optional(S.String),
-          snippets_access_level: S.optional(S.String),
-          pages_access_level: S.optional(S.String),
-          analytics_access_level: S.optional(S.String),
-          container_registry_access_level: S.optional(S.String),
-          security_and_compliance_access_level: S.optional(S.String),
-          releases_access_level: S.optional(S.String),
-          environments_access_level: S.optional(S.String),
-          feature_flags_access_level: S.optional(S.String),
-          infrastructure_access_level: S.optional(S.String),
-          monitor_access_level: S.optional(S.String),
-          model_experiments_access_level: S.optional(S.String),
-          model_registry_access_level: S.optional(S.String),
-          package_registry_access_level: S.optional(S.String),
-          emails_disabled: S.optional(S.Boolean),
-          emails_enabled: S.optional(S.Boolean),
-          show_diff_preview_in_email: S.optional(S.Boolean),
-          shared_runners_enabled: S.optional(S.Boolean),
-          lfs_enabled: S.optional(S.Boolean),
-          creator_id: S.optional(S.Number),
-          mr_default_target_self: S.optional(S.Boolean),
-          import_url: S.optional(S.String),
-          import_type: S.optional(S.String),
-          import_status: S.optional(S.String),
-          import_error: S.optional(S.String),
-          open_issues_count: S.optional(S.Number),
-          description_html: S.optional(S.String),
-          updated_at: S.optional(S.String),
-          ci_default_git_depth: S.optional(S.Number),
-          ci_delete_pipelines_in_seconds: S.optional(S.Number),
-          ci_forward_deployment_enabled: S.optional(S.Boolean),
-          ci_forward_deployment_rollback_allowed: S.optional(S.Boolean),
-          ci_job_token_scope_enabled: S.optional(S.Boolean),
-          ci_separated_caches: S.optional(S.Boolean),
-          ci_allow_fork_pipelines_to_run_in_parent_project: S.optional(S.Boolean),
-          ci_id_token_sub_claim_components: S.optional(__S(8, __c1, 0)),
-          build_git_strategy: S.optional(S.String),
-          keep_latest_artifact: S.optional(S.Boolean),
-          restrict_user_defined_variables: S.optional(S.Boolean),
-          ci_pipeline_variables_minimum_override_role: S.optional(S.String),
-          runner_token_expiration_interval: S.optional(S.Number),
-          group_runners_enabled: S.optional(S.Boolean),
-          resource_group_default_process_mode: S.optional(S.String),
-          auto_cancel_pending_pipelines: S.optional(S.String),
-          build_timeout: S.optional(S.Number),
-          auto_devops_enabled: S.optional(S.Boolean),
-          auto_devops_deploy_strategy: S.optional(S.String),
-          ci_push_repository_for_job_token_allowed: S.optional(S.Boolean),
-          protect_merge_request_pipelines: S.optional(S.Boolean),
-          ci_display_pipeline_variables: S.optional(S.Boolean),
-          ci_skip_branch_pipelines_for_mrs: S.optional(S.Boolean),
-          runners_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          ci_config_path: S.optional(S.String),
-          public_jobs: S.optional(S.Boolean),
-          shared_with_groups: S.optional(__S(29, __c3, 5)),
-          only_allow_merge_if_pipeline_succeeds: S.optional(S.Boolean),
-          allow_merge_on_skipped_pipeline: S.optional(S.Boolean),
-          request_access_enabled: S.optional(S.Boolean),
-          only_allow_merge_if_all_discussions_are_resolved: S.optional(S.Boolean),
-          remove_source_branch_after_merge: S.optional(S.Boolean),
-          printing_merge_request_link_enabled: S.optional(S.Boolean),
-          merge_method: S.optional(S.String),
-          squash_option: S.optional(S.String),
-          automatic_rebase_enabled: S.optional(S.Boolean),
-          enforce_auth_checks_on_uploads: S.optional(S.Boolean),
-          suggestion_commit_message: S.optional(S.String),
-          merge_commit_template: S.optional(S.String),
-          squash_commit_template: S.optional(S.String),
-          mr_default_title_template: S.optional(S.String),
-          issue_branch_template: S.optional(S.String),
-          statistics: S.optional(__S(30, __c3, 6)),
-          warn_about_potentially_unwanted_characters: S.optional(S.Boolean),
-          autoclose_referenced_issues: S.optional(S.Boolean),
-          max_artifacts_size: S.optional(S.Number),
-          approvals_before_merge: S.optional(S.Number),
-          mirror: S.optional(S.Boolean),
-          mirror_user_id: S.optional(S.Number),
-          mirror_trigger_builds: S.optional(S.Boolean),
-          only_mirror_protected_branches: S.optional(S.Boolean),
-          mirror_overwrites_diverged_branches: S.optional(S.Boolean),
-          external_authorization_classification_label: S.optional(S.String),
-          requirements_enabled: S.optional(S.Boolean),
-          requirements_access_level: S.optional(S.String),
-          security_and_compliance_enabled: S.optional(S.Boolean),
-          secret_push_protection_enabled: S.optional(S.Boolean),
-          pre_receive_secret_detection_enabled: S.optional(S.Boolean),
-          compliance_frameworks: S.optional(__S(8, __c1, 0)),
-          issues_template: S.optional(S.String),
-          merge_requests_template: S.optional(S.String),
-          ci_restrict_pipeline_cancellation_role: S.optional(S.String),
-          merge_pipelines_enabled: S.optional(S.Boolean),
-          merge_trains_enabled: S.optional(S.Boolean),
-          merge_trains_skip_train_allowed: S.optional(S.Boolean),
-          merge_train_enforcement: S.optional(S.String),
-          max_pipelines_per_merge_train: S.optional(S.Number),
-          only_allow_merge_if_all_status_checks_passed: S.optional(S.Boolean),
-          allow_pipeline_trigger_approve_deployment: S.optional(S.Boolean),
-          prevent_merge_without_jira_issue: S.optional(S.Boolean),
-          auto_duo_code_review_enabled: S.optional(S.Boolean),
-          duo_code_review_decisions_enabled: S.optional(S.Boolean),
-          duo_code_review_level_allowed: S.optional(S.Boolean),
-          duo_code_review_default_level: S.optional(S.String),
-          reviewer_assignment_strategy: S.optional(S.String),
-          duo_remote_flows_enabled: S.optional(S.Boolean),
-          duo_foundational_flows_enabled: S.optional(S.Boolean),
-          duo_scheduled_automations_enabled: S.optional(S.Boolean),
-          duo_sast_fp_detection_enabled: S.optional(S.Boolean),
-          duo_secret_detection_fp_enabled: S.optional(S.Boolean),
-          duo_dependency_bump_breaking_changes_enabled: S.optional(S.Boolean),
-          duo_sast_vr_workflow_enabled: S.optional(S.Boolean),
-          web_based_commit_signing_enabled: S.optional(S.Boolean),
-          spp_repository_pipeline_access: S.optional(S.Boolean),
-          security_policy_pipeline_must_succeed: S.optional(S.Boolean),
-          merge_request_title_regex: S.optional(S.String),
-          merge_request_title_regex_description: S.optional(S.String),
-          permissions: S.optional(__S(321, __c40, 1)),
-        }),
-      ).annotate({ identifier: "APIEntitiesProjectWithAccess" });
-    case 1:
-      return S.Array(__S(472, __c59, 0));
-    case 2:
       return S.suspend(() => __S(473, __c59, 1).pipe(T.RawResponseRoot())).annotate({
-        identifier: "GetProjectsResponse",
+        identifier: "GetProjectRegistryProtectionRepositoryRulesResponse",
       });
   }
 }
@@ -8808,12 +8700,259 @@ function __c64(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
         }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/v4/projects/{id}/registry/protection/tag/rules",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetProjectRegistryProtectionTagRulesRequest" });
+    case 1:
+      return S.Array(__S(112, __c14, 0));
+    case 2:
+      return S.suspend(() => __S(513, __c64, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "GetProjectRegistryProtectionTagRulesResponse",
+      });
+  }
+}
+function __c65(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          order_by: S.optional(S.String.pipe(T.Query())),
+          sort: S.optional(S.String.pipe(T.Query())),
+          archived: S.optional(S.Boolean.pipe(T.Query())),
+          visibility: S.optional(S.String.pipe(T.Query())),
+          search: S.optional(S.String.pipe(T.Query())),
+          search_namespaces: S.optional(S.Boolean.pipe(T.Query())),
+          owned: S.optional(S.Boolean.pipe(T.Query())),
+          starred: S.optional(S.Boolean.pipe(T.Query())),
+          imported: S.optional(S.Boolean.pipe(T.Query())),
+          membership: S.optional(S.Boolean.pipe(T.Query())),
+          with_issues_enabled: S.optional(S.Boolean.pipe(T.Query())),
+          with_merge_requests_enabled: S.optional(S.Boolean.pipe(T.Query())),
+          with_programming_language: S.optional(S.String.pipe(T.Query())),
+          min_access_level: S.optional(S.Number.pipe(T.Query())),
+          id_after: S.optional(S.Number.pipe(T.Query())),
+          id_before: S.optional(S.Number.pipe(T.Query())),
+          last_activity_after: S.optional(S.String.pipe(T.Query())),
+          last_activity_before: S.optional(S.String.pipe(T.Query())),
+          repository_storage: S.optional(S.String.pipe(T.Query())),
+          topic: S.optional(__S(8, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          topic_id: S.optional(S.Number.pipe(T.Query())),
+          updated_before: S.optional(S.String.pipe(T.Query())),
+          updated_after: S.optional(S.String.pipe(T.Query())),
+          include_pending_delete: S.optional(S.Boolean.pipe(T.Query())),
+          marked_for_deletion_on: S.optional(S.String.pipe(T.Query())),
+          active: S.optional(S.Boolean.pipe(T.Query())),
+          wiki_checksum_failed: S.optional(S.Boolean.pipe(T.Query())),
+          repository_checksum_failed: S.optional(S.Boolean.pipe(T.Query())),
+          include_hidden: S.optional(S.Boolean.pipe(T.Query())),
+          page: S.optional(S.Number.pipe(T.Query())),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+          simple: S.optional(S.Boolean.pipe(T.Query())),
+          statistics: S.optional(S.Boolean.pipe(T.Query())),
+          with_custom_attributes: S.optional(S.Boolean.pipe(T.Query())),
+          custom_attributes: S.optional(S.Unknown.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/api/v4/projects", code: 200 })),
+      ).annotate({ identifier: "GetProjectsRequest" });
+  }
+}
+function __c66(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.Number),
+          description: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.String),
+          name_with_namespace: S.optional(S.String),
+          path: S.optional(S.String),
+          path_with_namespace: S.optional(S.String),
+          created_at: S.optional(S.String),
+          default_branch: S.optional(S.String),
+          tag_list: S.optional(__S(8, __c1, 0)),
+          topics: S.optional(__S(8, __c1, 0)),
+          ssh_url_to_repo: S.optional(S.String),
+          http_url_to_repo: S.optional(S.String),
+          web_url: S.optional(S.String),
+          readme_url: S.optional(S.String),
+          forks_count: S.optional(S.Number),
+          license_url: S.optional(S.String),
+          license: S.optional(__S(24, __c3, 0)),
+          avatar_url: S.optional(S.String),
+          star_count: S.optional(S.Number),
+          last_activity_at: S.optional(S.String),
+          visibility: S.optional(S.String),
+          namespace: S.optional(__S(25, __c3, 1)),
+          custom_attributes: S.optional(__S(17, __c2, 1)),
+          repository_storage: S.optional(S.String),
+          forked_from_project: S.optional(__S(26, __c3, 2)),
+          container_registry_image_prefix: S.optional(S.String),
+          _links: S.optional(__S(27, __c3, 3)),
+          marked_for_deletion_at: S.optional(S.String),
+          marked_for_deletion_on: S.optional(S.String),
+          packages_enabled: S.optional(S.Boolean),
+          empty_repo: S.optional(S.Boolean),
+          archived: S.optional(S.Boolean),
+          owner: S.optional(__S(18, __c2, 2)),
+          resolve_outdated_diff_discussions: S.optional(S.Boolean),
+          container_expiration_policy: S.optional(__S(28, __c3, 4)),
+          repository_object_format: S.optional(S.String),
+          issues_enabled: S.optional(S.Boolean),
+          merge_requests_enabled: S.optional(S.Boolean),
+          wiki_enabled: S.optional(S.Boolean),
+          jobs_enabled: S.optional(S.Boolean),
+          snippets_enabled: S.optional(S.Boolean),
+          container_registry_enabled: S.optional(S.Boolean),
+          service_desk_enabled: S.optional(S.Boolean),
+          service_desk_address: S.optional(S.String),
+          can_create_merge_request_in: S.optional(S.Boolean),
+          issues_access_level: S.optional(S.String),
+          repository_access_level: S.optional(S.String),
+          merge_requests_access_level: S.optional(S.String),
+          forking_access_level: S.optional(S.String),
+          wiki_access_level: S.optional(S.String),
+          builds_access_level: S.optional(S.String),
+          snippets_access_level: S.optional(S.String),
+          pages_access_level: S.optional(S.String),
+          analytics_access_level: S.optional(S.String),
+          container_registry_access_level: S.optional(S.String),
+          security_and_compliance_access_level: S.optional(S.String),
+          releases_access_level: S.optional(S.String),
+          environments_access_level: S.optional(S.String),
+          feature_flags_access_level: S.optional(S.String),
+          infrastructure_access_level: S.optional(S.String),
+          monitor_access_level: S.optional(S.String),
+          model_experiments_access_level: S.optional(S.String),
+          model_registry_access_level: S.optional(S.String),
+          package_registry_access_level: S.optional(S.String),
+          emails_disabled: S.optional(S.Boolean),
+          emails_enabled: S.optional(S.Boolean),
+          show_diff_preview_in_email: S.optional(S.Boolean),
+          shared_runners_enabled: S.optional(S.Boolean),
+          lfs_enabled: S.optional(S.Boolean),
+          creator_id: S.optional(S.Number),
+          mr_default_target_self: S.optional(S.Boolean),
+          import_url: S.optional(S.String),
+          import_type: S.optional(S.String),
+          import_status: S.optional(S.String),
+          import_error: S.optional(S.String),
+          open_issues_count: S.optional(S.Number),
+          description_html: S.optional(S.String),
+          updated_at: S.optional(S.String),
+          ci_default_git_depth: S.optional(S.Number),
+          ci_delete_pipelines_in_seconds: S.optional(S.Number),
+          ci_forward_deployment_enabled: S.optional(S.Boolean),
+          ci_forward_deployment_rollback_allowed: S.optional(S.Boolean),
+          ci_job_token_scope_enabled: S.optional(S.Boolean),
+          ci_separated_caches: S.optional(S.Boolean),
+          ci_allow_fork_pipelines_to_run_in_parent_project: S.optional(S.Boolean),
+          ci_id_token_sub_claim_components: S.optional(__S(8, __c1, 0)),
+          build_git_strategy: S.optional(S.String),
+          keep_latest_artifact: S.optional(S.Boolean),
+          restrict_user_defined_variables: S.optional(S.Boolean),
+          ci_pipeline_variables_minimum_override_role: S.optional(S.String),
+          runner_token_expiration_interval: S.optional(S.Number),
+          group_runners_enabled: S.optional(S.Boolean),
+          resource_group_default_process_mode: S.optional(S.String),
+          auto_cancel_pending_pipelines: S.optional(S.String),
+          build_timeout: S.optional(S.Number),
+          auto_devops_enabled: S.optional(S.Boolean),
+          auto_devops_deploy_strategy: S.optional(S.String),
+          ci_push_repository_for_job_token_allowed: S.optional(S.Boolean),
+          protect_merge_request_pipelines: S.optional(S.Boolean),
+          ci_display_pipeline_variables: S.optional(S.Boolean),
+          ci_skip_branch_pipelines_for_mrs: S.optional(S.Boolean),
+          runners_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          ci_config_path: S.optional(S.String),
+          public_jobs: S.optional(S.Boolean),
+          shared_with_groups: S.optional(__S(29, __c3, 5)),
+          only_allow_merge_if_pipeline_succeeds: S.optional(S.Boolean),
+          allow_merge_on_skipped_pipeline: S.optional(S.Boolean),
+          request_access_enabled: S.optional(S.Boolean),
+          only_allow_merge_if_all_discussions_are_resolved: S.optional(S.Boolean),
+          remove_source_branch_after_merge: S.optional(S.Boolean),
+          printing_merge_request_link_enabled: S.optional(S.Boolean),
+          merge_method: S.optional(S.String),
+          squash_option: S.optional(S.String),
+          automatic_rebase_enabled: S.optional(S.Boolean),
+          enforce_auth_checks_on_uploads: S.optional(S.Boolean),
+          suggestion_commit_message: S.optional(S.String),
+          merge_commit_template: S.optional(S.String),
+          squash_commit_template: S.optional(S.String),
+          mr_default_title_template: S.optional(S.String),
+          issue_branch_template: S.optional(S.String),
+          statistics: S.optional(__S(30, __c3, 6)),
+          warn_about_potentially_unwanted_characters: S.optional(S.Boolean),
+          autoclose_referenced_issues: S.optional(S.Boolean),
+          max_artifacts_size: S.optional(S.Number),
+          approvals_before_merge: S.optional(S.Number),
+          mirror: S.optional(S.Boolean),
+          mirror_user_id: S.optional(S.Number),
+          mirror_trigger_builds: S.optional(S.Boolean),
+          only_mirror_protected_branches: S.optional(S.Boolean),
+          mirror_overwrites_diverged_branches: S.optional(S.Boolean),
+          external_authorization_classification_label: S.optional(S.String),
+          requirements_enabled: S.optional(S.Boolean),
+          requirements_access_level: S.optional(S.String),
+          security_and_compliance_enabled: S.optional(S.Boolean),
+          secret_push_protection_enabled: S.optional(S.Boolean),
+          pre_receive_secret_detection_enabled: S.optional(S.Boolean),
+          compliance_frameworks: S.optional(__S(8, __c1, 0)),
+          issues_template: S.optional(S.String),
+          merge_requests_template: S.optional(S.String),
+          ci_restrict_pipeline_cancellation_role: S.optional(S.String),
+          merge_pipelines_enabled: S.optional(S.Boolean),
+          merge_trains_enabled: S.optional(S.Boolean),
+          merge_trains_skip_train_allowed: S.optional(S.Boolean),
+          merge_train_enforcement: S.optional(S.String),
+          max_pipelines_per_merge_train: S.optional(S.Number),
+          only_allow_merge_if_all_status_checks_passed: S.optional(S.Boolean),
+          allow_pipeline_trigger_approve_deployment: S.optional(S.Boolean),
+          prevent_merge_without_jira_issue: S.optional(S.Boolean),
+          auto_duo_code_review_enabled: S.optional(S.Boolean),
+          duo_code_review_decisions_enabled: S.optional(S.Boolean),
+          duo_code_review_level_allowed: S.optional(S.Boolean),
+          duo_code_review_default_level: S.optional(S.String),
+          reviewer_assignment_strategy: S.optional(S.String),
+          duo_remote_flows_enabled: S.optional(S.Boolean),
+          duo_foundational_flows_enabled: S.optional(S.Boolean),
+          duo_scheduled_automations_enabled: S.optional(S.Boolean),
+          duo_sast_fp_detection_enabled: S.optional(S.Boolean),
+          duo_secret_detection_fp_enabled: S.optional(S.Boolean),
+          duo_dependency_bump_breaking_changes_enabled: S.optional(S.Boolean),
+          duo_sast_vr_workflow_enabled: S.optional(S.Boolean),
+          web_based_commit_signing_enabled: S.optional(S.Boolean),
+          spp_repository_pipeline_access: S.optional(S.Boolean),
+          security_policy_pipeline_must_succeed: S.optional(S.Boolean),
+          merge_request_title_regex: S.optional(S.String),
+          merge_request_title_regex_description: S.optional(S.String),
+          permissions: S.optional(__S(337, __c42, 1)),
+        }),
+      ).annotate({ identifier: "APIEntitiesProjectWithAccess" });
+    case 1:
+      return S.Array(__S(528, __c66, 0));
+    case 2:
+      return S.suspend(() => __S(529, __c66, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "GetProjectsResponse",
+      });
+  }
+}
+function __c67(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(
           T.Http({ method: "GET", uri: "/api/v4/projects/{id}/security_settings", code: 200 }),
         ),
       ).annotate({ identifier: "GetProjectSecuritySettingsRequest" });
   }
 }
-function __c65(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8824,7 +8963,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "GetProjectShareLocationsRequest" });
   }
 }
-function __c66(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8843,14 +8982,14 @@ function __c66(j: number): any {
         }),
       ).annotate({ identifier: "APIEntitiesUserStarsProject" });
     case 2:
-      return S.Array(__S(529, __c66, 1));
+      return S.Array(__S(553, __c69, 1));
     case 3:
-      return S.suspend(() => __S(530, __c66, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(554, __c69, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetProjectStarrersResponse",
       });
   }
 }
-function __c67(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8866,23 +9005,23 @@ function __c67(j: number): any {
         }),
       ).annotate({ identifier: "APIEntitiesProjectDailyFetches" });
     case 2:
-      return S.Array(__S(537, __c67, 1));
+      return S.Array(__S(561, __c70, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           total: S.optional(S.Number),
-          days: S.optional(__S(538, __c67, 2)),
+          days: S.optional(__S(562, __c70, 2)),
         }),
       ).annotate({ identifier: "APIEntitiesProjectDailyStatisticsFetches" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          fetches: S.optional(__S(539, __c67, 3)),
+          fetches: S.optional(__S(563, __c70, 3)),
         }),
       ).annotate({ identifier: "APIEntitiesProjectDailyStatistics" });
   }
 }
-function __c68(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8901,7 +9040,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "APIEntitiesProjectRepositoryStorage" });
   }
 }
-function __c69(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8918,12 +9057,30 @@ function __c69(j: number): any {
     case 1:
       return S.Array(__S(160, __c20, 0));
     case 2:
-      return S.suspend(() => __S(553, __c69, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(577, __c72, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetProjectTerraformStateProtectionRulesResponse",
       });
   }
 }
-function __c70(j: number): any {
+function __c73(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/api/v4/projects/{id}/transfer", code: 200 })),
+      ).annotate({ identifier: "GetProjectTransferRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          status: S.optional(S.NullOr(S.String)),
+          scheduled_at: S.optional(S.NullOr(S.String)),
+          error: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "APIEntitiesNamespaceTransferStatus" });
+  }
+}
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8936,85 +9093,6 @@ function __c70(j: number): any {
           T.Http({ method: "GET", uri: "/api/v4/projects/{id}/transfer_locations", code: 200 }),
         ),
       ).annotate({ identifier: "GetProjectTransferLocationsRequest" });
-  }
-}
-function __c71(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          upload_id: S.Number.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/api/v4/projects/{id}/uploads/{upload_id}", code: 200 }),
-        ),
-      ).annotate({ identifier: "GetProjectUploadRequest" });
-  }
-}
-function __c72(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          body: BinaryStream.pipe(T.RawResponse(), T.BinaryResponse()),
-          contentType: S.optional(S.String.pipe(T.Header("Content-Type"))),
-        }),
-      ).annotate({ identifier: "GetProjectUploadResponse" });
-  }
-}
-function __c73(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          secret: S.String.pipe(T.Label()),
-          filename: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/v4/projects/{id}/uploads/{secret}/{filename}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetProjectUploadByFilenameRequest" });
-  }
-}
-function __c74(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          page: S.optional(S.Number.pipe(T.Query())),
-          per_page: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/api/v4/projects/{id}/uploads", code: 200 })),
-      ).annotate({ identifier: "GetProjectUploadsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.Number),
-          username: S.optional(S.String),
-          public_email: S.optional(S.String),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "APIEntitiesUserSafe" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.Number),
-          size: S.optional(S.Number),
-          filename: S.optional(S.String),
-          created_at: S.optional(S.String),
-          uploaded_by: S.optional(__S(593, __c74, 1)),
-        }),
-      ).annotate({ identifier: "APIEntitiesMarkdownUploadAdmin" });
-    case 3:
-      return S.Array(__S(594, __c74, 2));
-    case 4:
-      return S.suspend(() => __S(595, __c74, 3).pipe(T.RawResponseRoot())).annotate({
-        identifier: "GetProjectUploadsResponse",
-      });
   }
 }
 function __c75(j: number): any {
@@ -9042,8 +9120,87 @@ function __c76(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
+          upload_id: S.Number.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/api/v4/projects/{id}/uploads/{upload_id}", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetProjectUploadRequest" });
+  }
+}
+function __c77(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          body: BinaryStream.pipe(T.RawResponse(), T.BinaryResponse()),
+          contentType: S.optional(S.String.pipe(T.Header("Content-Type"))),
+        }),
+      ).annotate({ identifier: "GetProjectUploadResponse" });
+  }
+}
+function __c78(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          secret: S.String.pipe(T.Label(), T.SensitiveValue({})),
+          filename: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/v4/projects/{id}/uploads/{secret}/{filename}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetProjectUploadByFilenameRequest" });
+  }
+}
+function __c79(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          page: S.optional(S.Number.pipe(T.Query())),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/api/v4/projects/{id}/uploads", code: 200 })),
+      ).annotate({ identifier: "GetProjectUploadsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.Number),
+          username: S.optional(S.String),
+          public_email: S.optional(S.String),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "APIEntitiesUserSafe" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.Number),
+          size: S.optional(S.Number),
+          filename: S.optional(S.String),
+          created_at: S.optional(S.String),
+          uploaded_by: S.optional(__S(633, __c79, 1)),
+        }),
+      ).annotate({ identifier: "APIEntitiesMarkdownUploadAdmin" });
+    case 3:
+      return S.Array(__S(634, __c79, 2));
+    case 4:
+      return S.suspend(() => __S(635, __c79, 3).pipe(T.RawResponseRoot())).annotate({
+        identifier: "GetProjectUploadsResponse",
+      });
+  }
+}
+function __c80(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
           search: S.optional(S.String.pipe(T.Query())),
-          skip_users: S.optional(__S(760, __c95, 0).pipe(T.Query(), T.CommaDelimited())),
+          skip_users: S.optional(__S(792, __c99, 0).pipe(T.Query(), T.CommaDelimited())),
           page: S.optional(S.Number.pipe(T.Query())),
           per_page: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v4/projects/{id}/users", code: 200 })),
@@ -9054,7 +9211,7 @@ function __c76(j: number): any {
       });
   }
 }
-function __c77(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9071,7 +9228,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "GetUserContributedProjectsRequest" });
   }
 }
-function __c78(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9116,7 +9273,7 @@ function __c78(j: number): any {
       ).annotate({ identifier: "GetUserProjectsRequest" });
   }
 }
-function __c79(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9163,7 +9320,7 @@ function __c79(j: number): any {
       ).annotate({ identifier: "GetUserStarredProjectsRequest" });
   }
 }
-function __c80(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9481,7 +9638,7 @@ function __c80(j: number): any {
       ).annotate({ identifier: "APIEntitiesProjectsWithCatalogSetting" });
   }
 }
-function __c81(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9493,7 +9650,7 @@ function __c81(j: number): any {
           state_event: S.optional(S.NullOr(S.String)),
           lock_version: S.optional(S.Number),
           description: S.optional(S.NullOr(S.String)),
-          assignee_ids: S.optional(S.NullOr(__S(760, __c95, 0))),
+          assignee_ids: S.optional(S.NullOr(__S(792, __c99, 0))),
           assignee_id: S.optional(S.NullOr(S.Number)),
           milestone_id: S.optional(S.NullOr(S.Number)),
           milestone: S.optional(S.NullOr(S.String)),
@@ -9516,7 +9673,7 @@ function __c81(j: number): any {
       ).annotate({ identifier: "PutProjectIssueRequest" });
   }
 }
-function __c82(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9535,7 +9692,18 @@ function __c82(j: number): any {
       ).annotate({ identifier: "PutProjectIssueReorderRequest" });
   }
 }
-function __c83(j: number): any {
+function __c87(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          task: S.optional(S.NullOr(S.String)),
+        }).pipe(T.Http({ method: "POST", uri: "/api/v4/projects/{id}/housekeeping", code: 200 })),
+      ).annotate({ identifier: "CreateProjectHousekeepingRequest" });
+  }
+}
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9550,7 +9718,7 @@ function __c83(j: number): any {
       ).annotate({ identifier: "PutProjectSecuritySettingsRequest" });
   }
 }
-function __c84(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9561,7 +9729,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "PutProjectTransferRequest" });
   }
 }
-function __c85(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9580,18 +9748,7 @@ function __c85(j: number): any {
       ).annotate({ identifier: "UpdateProjectAiAgentSessionRequest" });
   }
 }
-function __c86(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          task: S.optional(S.NullOr(S.String)),
-        }).pipe(T.Http({ method: "POST", uri: "/api/v4/projects/{id}/housekeeping", code: 200 })),
-      ).annotate({ identifier: "CreateProjectHousekeepingRequest" });
-  }
-}
-function __c87(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9604,7 +9761,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "UpdateProjectForkRequest" });
   }
 }
-function __c88(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9621,7 +9778,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "UpdateProjectImportProjectMembersProjectRequest" });
   }
 }
-function __c89(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9642,7 +9799,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "UpdateProjectPackagesProtectionRuleRequest" });
   }
 }
-function __c90(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9662,7 +9819,7 @@ function __c90(j: number): any {
       ).annotate({ identifier: "UpdateProjectRegistryProtectionRepositoryRuleRequest" });
   }
 }
-function __c91(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9682,7 +9839,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "UpdateProjectRegistryProtectionTagRuleRequest" });
   }
 }
-function __c92(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9802,7 +9959,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "UpdateProjectsUserRequest" });
   }
 }
-function __c93(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9822,7 +9979,7 @@ function __c93(j: number): any {
       ).annotate({ identifier: "UpdateProjectTerraformStateProtectionRuleRequest" });
   }
 }
-function __c94(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9834,7 +9991,7 @@ function __c94(j: number): any {
           discussion_to_resolve: S.optional(S.NullOr(S.String)),
           iid: S.optional(S.NullOr(S.Number)),
           description: S.optional(S.NullOr(S.String)),
-          assignee_ids: S.optional(S.NullOr(__S(760, __c95, 0))),
+          assignee_ids: S.optional(S.NullOr(__S(792, __c99, 0))),
           assignee_id: S.optional(S.NullOr(S.Number)),
           milestone_id: S.optional(S.NullOr(S.Number)),
           milestone: S.optional(S.NullOr(S.String)),
@@ -9854,13 +10011,13 @@ function __c94(j: number): any {
       ).annotate({ identifier: "CreateProjectIssueRequest" });
   }
 }
-function __c95(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
   }
 }
-function __c96(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9897,7 +10054,7 @@ function __c96(j: number): any {
           blocking_issues_count: S.optional(S.Number),
           has_tasks: S.optional(S.Boolean),
           task_status: S.optional(S.String),
-          _links: S.optional(__S(776, __c97, 0)),
+          _links: S.optional(__S(808, __c101, 0)),
           references: S.optional(__S(505, __c63, 1)),
           severity: S.optional(S.String),
           subscribed: S.optional(S.Boolean),
@@ -9906,15 +10063,15 @@ function __c96(j: number): any {
           imported_from: S.optional(S.String),
           service_desk_reply_to: S.optional(S.String),
           epic_iid: S.optional(S.Number),
-          epic: S.optional(__S(777, __c97, 1)),
-          iteration: S.optional(__S(778, __c97, 2)),
+          epic: S.optional(__S(809, __c101, 1)),
+          iteration: S.optional(__S(810, __c101, 2)),
           health_status: S.optional(S.String),
           lock_version: S.optional(S.Number),
         }),
       ).annotate({ identifier: "APIEntitiesIssueDetails" });
   }
 }
-function __c97(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9957,7 +10114,7 @@ function __c97(j: number): any {
       ).annotate({ identifier: "APIEntitiesIteration" });
   }
 }
-function __c98(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9976,7 +10133,7 @@ function __c98(j: number): any {
       ).annotate({ identifier: "CreateProjectIssueCloneRequest" });
   }
 }
-function __c99(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10013,7 +10170,7 @@ function __c99(j: number): any {
           blocking_issues_count: S.optional(S.Number),
           has_tasks: S.optional(S.Boolean),
           task_status: S.optional(S.String),
-          _links: S.optional(__S(776, __c97, 0)),
+          _links: S.optional(__S(808, __c101, 0)),
           references: S.optional(__S(505, __c63, 1)),
           severity: S.optional(S.String),
           subscribed: S.optional(S.Boolean),
@@ -10022,8 +10179,8 @@ function __c99(j: number): any {
           imported_from: S.optional(S.String),
           service_desk_reply_to: S.optional(S.String),
           epic_iid: S.optional(S.Number),
-          epic: S.optional(__S(777, __c97, 1)),
-          iteration: S.optional(__S(778, __c97, 2)),
+          epic: S.optional(__S(809, __c101, 1)),
+          iteration: S.optional(__S(810, __c101, 2)),
           health_status: S.optional(S.String),
         }),
       ).annotate({ identifier: "APIEntitiesIssue" });

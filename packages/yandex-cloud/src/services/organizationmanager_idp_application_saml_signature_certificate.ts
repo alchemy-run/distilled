@@ -123,15 +123,23 @@ export interface GetSignatureCertificateResponse {
   /** Time before which the signature certificate is not valid. */
   notBefore?: string | undefined;
 }
+/** Intended use of a SAML application certificate. */
+export type SignatureCertificateType =
+  | "SIGNATURE_CERTIFICATE_TYPE_UNSPECIFIED"
+  | "SIGN_RESPONSE"
+  | "ENCRYPT_RESPONSE"
+  | (string & {});
 export interface ListSignatureCertificatesRequest {
   /** ID of the SAML application to list certificates for. */
   applicationId?: string | undefined;
   /** The maximum number of results per page to return. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token for pagination. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. */
   filter?: string | undefined;
+  /** Type of certificates to list. */
+  type?: SignatureCertificateType | undefined;
 }
 /** A signature certificate for SAML applications. */
 export interface SignatureCertificate {
@@ -174,6 +182,34 @@ export interface UpdateSignatureCertificateRequest {
   description?: string | undefined;
 }
 export interface UpdateSignatureCertificateResponse {
+  /** ID of the operation. */
+  id: string;
+  /** Description of the operation. 0-256 characters long. */
+  description: string;
+  /** Creation timestamp. */
+  createdAt?: string | undefined;
+  /** ID of the user or service account who initiated the operation. */
+  createdBy: string;
+  /** The time when the Operation resource was last modified. */
+  modifiedAt?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done: boolean;
+  /** Service-specific metadata associated with the operation. It typically contains the ID of the target resource that the operation is performed on. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: unknown | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
+  response?: unknown | undefined;
+}
+export interface UploadSignatureCertificateRequest {
+  /** ID of the SAML application to upload the certificate for. */
+  applicationId?: string | undefined;
+  /** Intended use of the certificate. */
+  type?: SignatureCertificateType | undefined;
+  /** Raw content of certificate file. */
+  content?: string | undefined;
+}
+export interface UploadSignatureCertificateResponse {
   /** ID of the operation. */
   id: string;
   /** Description of the operation. 0-256 characters long. */
@@ -293,6 +329,24 @@ export const updateSignatureCertificate: API.OperationMethod<
   span: "UpdateSignatureCertificate",
 }));
 
+export type UploadSignatureCertificateError = YandexCloudOpError;
+/** Uploads a service provider certificate for encrypting SAML responses. For SIGN_RESPONSE, use [SignatureCertificateService.Create]. */
+export const uploadSignatureCertificate: API.OperationMethod<
+  UploadSignatureCertificateRequest,
+  UploadSignatureCertificateResponse,
+  UploadSignatureCertificateError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(28, __c7, 0) as any as S.Schema<UploadSignatureCertificateRequest>,
+  output: __S(6, __c1, 2) as any as S.Schema<UploadSignatureCertificateResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UploadSignatureCertificate",
+}));
+
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
   switch (j) {
@@ -320,20 +374,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(4, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(5, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -380,14 +434,14 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          applicationId: S.String,
-          status: S.String,
-          name: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          applicationId: S.String.pipe(S.withDecodingDefaultKey("")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          data: S.String,
-          fingerprint: S.String,
+          data: S.String.pipe(S.withDecodingDefaultKey("")),
+          fingerprint: S.String.pipe(S.withDecodingDefaultKey("")),
           notAfter: S.optional(S.String),
           notBefore: S.optional(S.String),
         }),
@@ -400,9 +454,10 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           applicationId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          type: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -417,8 +472,8 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          signatureCertificates: __S(21, __c5, 1),
-          nextPageToken: S.String,
+          signatureCertificates: __S(21, __c5, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListSignatureCertificatesResponse" });
   }
@@ -441,6 +496,25 @@ function __c6(j: number): any {
           }),
         ),
       ).annotate({ identifier: "UpdateSignatureCertificateRequest" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          applicationId: S.optional(S.String),
+          type: S.optional(S.String),
+          content: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/organization-manager/v1/idp/application/saml/signature-certificates:upload",
+            code: 200,
+            server: "organization-manager.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "UploadSignatureCertificateRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

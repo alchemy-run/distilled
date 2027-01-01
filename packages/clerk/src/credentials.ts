@@ -10,6 +10,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -28,20 +29,41 @@ export interface Config {
 export class Credentials
   extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()("ClerkCredentials") {}
 
+/**
+ * The base URL and API version of the Backend operations that send no
+ * credentials. Default {@link DEFAULT_API_BASE_URL} and
+ * {@link DEFAULT_API_VERSION}; `fromApiKey` and `CredentialsFromEnv` set them
+ * to their own.
+ */
+export const PublicConfig = /*@__PURE__*/ Context.Reference<Effect.Effect<Omit<Config, "apiKey">>>(
+  "ClerkPublicConfig",
+  {
+    defaultValue: () =>
+      Effect.succeed({ apiBaseUrl: DEFAULT_API_BASE_URL, apiVersion: DEFAULT_API_VERSION }),
+  },
+);
+
+const backendLayer = (config: Config): Layer.Layer<Credentials, ConfigError> =>
+  Layer.unwrap(
+    Effect.map(checkBaseUrl("Clerk apiBaseUrl", config.apiBaseUrl), (apiBaseUrl) =>
+      Layer.mergeAll(
+        Layer.succeed(Credentials, Effect.succeed({ ...config, apiBaseUrl })),
+        Layer.succeed(PublicConfig, Effect.succeed({ apiBaseUrl, apiVersion: config.apiVersion })),
+      ),
+    ),
+  );
+
 /** Layer from a redacted secret key + optional base URL and API version. */
 export const fromApiKey = (config: {
   readonly apiKey: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
   readonly apiVersion?: string;
-}): Layer.Layer<Credentials> =>
-  Layer.succeed(
-    Credentials,
-    Effect.succeed({
-      apiKey: config.apiKey,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
-      apiVersion: config.apiVersion ?? DEFAULT_API_VERSION,
-    }),
-  );
+}): Layer.Layer<Credentials, ConfigError> =>
+  backendLayer({
+    apiKey: config.apiKey,
+    apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
+    apiVersion: config.apiVersion ?? DEFAULT_API_VERSION,
+  });
 
 /**
  * Reads CLERK_SECRET_KEY (required), CLERK_API_BASE_URL, CLERK_API_VERSION.
@@ -49,11 +71,10 @@ export const fromApiKey = (config: {
  * Its configuration is read and checked once, when the layer is built: a
  * problem there fails the layer with `ConfigError`.
  */
-export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.effect(
-  Credentials,
+export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.unwrap(
   /*@__PURE__*/ Effect.map(
     /*@__PURE__*/ Effect.gen(function* () {
-      const apiKey = process.env.CLERK_SECRET_KEY;
+      const apiKey = yield* EffectConfig.get("CLERK_SECRET_KEY");
 
       if (!apiKey) {
         return yield* new ConfigError({
@@ -63,11 +84,11 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
 
       return {
         apiKey: Redacted.make(apiKey),
-        apiBaseUrl: process.env.CLERK_API_BASE_URL ?? DEFAULT_API_BASE_URL,
-        apiVersion: process.env.CLERK_API_VERSION ?? DEFAULT_API_VERSION,
+        apiBaseUrl: (yield* EffectConfig.get("CLERK_API_BASE_URL")) ?? DEFAULT_API_BASE_URL,
+        apiVersion: (yield* EffectConfig.get("CLERK_API_VERSION")) ?? DEFAULT_API_VERSION,
       };
     }),
-    (config) => Effect.succeed(config),
+    backendLayer,
   ),
 );
 
@@ -101,13 +122,17 @@ export class PlatformCredentials
 export const platformFromApiKey = (config: {
   readonly apiKey: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
-}): Layer.Layer<PlatformCredentials> =>
-  Layer.succeed(
+}): Layer.Layer<PlatformCredentials, ConfigError> =>
+  Layer.effect(
     PlatformCredentials,
-    Effect.succeed({
-      apiKey: config.apiKey,
-      apiBaseUrl: config.apiBaseUrl || DEFAULT_PLATFORM_API_BASE_URL,
-    }),
+    Effect.map(
+      checkBaseUrl("Clerk Platform apiBaseUrl", config.apiBaseUrl || DEFAULT_PLATFORM_API_BASE_URL),
+      (apiBaseUrl) =>
+        Effect.succeed({
+          apiKey: config.apiKey,
+          apiBaseUrl,
+        }),
+    ),
   );
 
 /**
@@ -120,7 +145,7 @@ export const platformFromApiKey = (config: {
 export const PlatformCredentialsFromEnv: Layer.Layer<PlatformCredentials, ConfigError> =
   /*@__PURE__*/ Layer.effect(
     PlatformCredentials,
-    /*@__PURE__*/ Effect.map(
+    /*@__PURE__*/ Effect.flatMap(
       /*@__PURE__*/ EffectConfig.all({
         apiKey: /*@__PURE__*/ EffectConfig.Redacted("CLERK_PLATFORM_API_KEY"),
         apiBaseUrl: /*@__PURE__*/ EffectConfig.String("CLERK_PLATFORM_API_URL").pipe(
@@ -138,6 +163,9 @@ export const PlatformCredentialsFromEnv: Layer.Layer<PlatformCredentials, Config
           apiBaseUrl: apiBaseUrl || DEFAULT_PLATFORM_API_BASE_URL,
         })),
       ),
-      (config) => Effect.succeed(config),
+      (config) =>
+        Effect.map(checkBaseUrl("CLERK_PLATFORM_API_URL", config.apiBaseUrl), (apiBaseUrl) =>
+          Effect.succeed({ ...config, apiBaseUrl }),
+        ),
     ),
   );

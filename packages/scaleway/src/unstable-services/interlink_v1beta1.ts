@@ -341,7 +341,7 @@ export interface Partner {
   name?: string | undefined;
   /** Contact email address of partner. */
   contact_email?: string | undefined;
-  /** Image URL of the partner's logo. */
+  /** Image URL of the partner's logo (Light version). */
   logo_url?: string | undefined;
   /** URL of the partner's portal. */
   portal_url?: string | undefined;
@@ -351,6 +351,8 @@ export interface Partner {
   updated_at?: string | null | undefined;
   /** Whether or not the partner supports L3 connectivity. */
   l3_connectivity?: boolean | undefined;
+  /** Image URL of the partner's logo (Dark version). */
+  logo_dark_url?: string | undefined;
   /** Region of the partner. */
   region?: string | undefined;
 }
@@ -1294,6 +1296,7 @@ function __c9(j: number): any {
           created_at: S.optional(S.NullOr(S.String)),
           updated_at: S.optional(S.NullOr(S.String)),
           l3_connectivity: S.optional(S.Boolean),
+          logo_dark_url: S.optional(S.String),
           region: S.optional(S.String),
         }),
       ).annotate({ identifier: "Partner" });

@@ -1,0 +1,126 @@
+{
+  "description": "The Jira platform spec has no operation for Atlassian's OAuth 2.0 (3LO) token endpoint, `POST https://auth.atlassian.com/oauth/token`, which the refresh-token credentials call. Atlassian documents it at https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/ (sections 'Exchange authorization code for access token' and 'Use a refresh token to get another access token and refresh token pair'): a JSON body `{ grant_type, client_id, client_secret, code, redirect_uri }` for `authorization_code` or `{ grant_type, client_id, client_secret, refresh_token }` for `refresh_token`, answered `200 { access_token, refresh_token?, expires_in, scope }`, and `403 { error: \"invalid_grant\", error_description }` for a spent or expired refresh token. The endpoint takes the app's client credentials in the body and no `Authorization` header. This adds the operation as `ExchangeOAuthToken` with an empty `smithy.api#auth`, so it goes through `JiraOAuthProtocol` (host `https://auth.atlassian.com`, no credentials), with the secret, the code and the tokens marked sensitive.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.jira#Jira/operations/-",
+      "value": {
+        "target": "com.atlassian.jira#ExchangeOAuthToken"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.jira#ExchangeOAuthTokenRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "grant_type": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "`authorization_code` or `refresh_token`."
+            }
+          },
+          "client_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The app's client ID, from the developer console."
+            }
+          },
+          "client_secret": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {},
+              "smithy.api#documentation": "The app's secret, from the developer console."
+            }
+          },
+          "code": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#sensitive": {},
+              "smithy.api#documentation": "The authorization code from the callback URL (`authorization_code` grant)."
+            }
+          },
+          "redirect_uri": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The app's callback URL (`authorization_code` grant)."
+            }
+          },
+          "refresh_token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#sensitive": {},
+              "smithy.api#documentation": "The refresh token to exchange (`refresh_token` grant). Atlassian rotates it: the one used stops working."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.jira#ExchangeOAuthTokenResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "access_token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          },
+          "refresh_token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#sensitive": {},
+              "smithy.api#documentation": "The next refresh token, when the app asked for `offline_access`."
+            }
+          },
+          "expires_in": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "Seconds until the access token expires."
+            }
+          },
+          "scope": {
+            "target": "smithy.api#String"
+          },
+          "token_type": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.atlassian.jira#ExchangeOAuthToken",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.atlassian.jira#ExchangeOAuthTokenRequest"
+        },
+        "output": {
+          "target": "com.atlassian.jira#ExchangeOAuthTokenResponse"
+        },
+        "traits": {
+          "smithy.api#auth": [],
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/oauth/token",
+            "code": 200
+          },
+          "smithy.api#documentation": "Exchange an authorization code or a refresh token for an access token at Atlassian's OAuth 2.0 (3LO) token endpoint (`https://auth.atlassian.com/oauth/token`). Takes the app's client credentials in the body and no `Authorization` header."
+        }
+      }
+    }
+  ]
+}

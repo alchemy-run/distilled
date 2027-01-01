@@ -236,7 +236,7 @@ export interface HanaDbProviderInstanceProperties {
   /** Gets or sets the database password. */
   dbPassword?: Redacted.Redacted<string> | undefined;
   /** Gets or sets the key vault URI to secret with the database password. */
-  dbPasswordUri?: Redacted.Redacted<string> | undefined;
+  dbPasswordUri?: string | undefined;
   /** Gets or sets the blob URI to SSL certificate for the DB. */
   sslCertificateUri?: string | undefined;
   /** Gets or sets the hostname(s) in the SSL certificate. */
@@ -266,7 +266,7 @@ export interface SapNetWeaverProviderInstanceProperties {
   /** Sets the SAP password. */
   sapPassword?: Redacted.Redacted<string> | undefined;
   /** Gets or sets the key vault URI to secret with the SAP password. */
-  sapPasswordUri?: Redacted.Redacted<string> | undefined;
+  sapPasswordUri?: string | undefined;
   /** Gets or sets the SAP Client ID. */
   sapClientId?: string | undefined;
   /** Gets or sets the SAP HTTP port number. */
@@ -306,7 +306,7 @@ export interface DB2ProviderInstanceProperties {
   /** Gets or sets the db2 database password. */
   dbPassword?: Redacted.Redacted<string> | undefined;
   /** Gets or sets the key vault URI to secret with the database password. */
-  dbPasswordUri?: Redacted.Redacted<string> | undefined;
+  dbPasswordUri?: string | undefined;
   /** Gets or sets the SAP System Identifier */
   sapSid?: string | undefined;
   sslPreference?: SslPreference | (string & {}) | undefined;
@@ -346,7 +346,7 @@ export interface MsSqlServerProviderInstanceProperties {
   /** Gets or sets the database password. */
   dbPassword?: Redacted.Redacted<string> | undefined;
   /** Gets or sets the key vault URI to secret with the database password. */
-  dbPasswordUri?: Redacted.Redacted<string> | undefined;
+  dbPasswordUri?: string | undefined;
   /** Gets or sets the SAP System Identifier */
   sapSid?: string | undefined;
   sslPreference?: SslPreference | (string & {}) | undefined;
@@ -6425,7 +6425,7 @@ function __c12(j: number): any {
           instanceNumber: S.optional(S.String),
           dbUsername: S.optional(S.String),
           dbPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          dbPasswordUri: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          dbPasswordUri: S.optional(S.String),
           sslCertificateUri: S.optional(S.String),
           sslHostNameInCertificate: S.optional(S.String),
           sslPreference: S.optional(S.String),
@@ -6442,7 +6442,7 @@ function __c12(j: number): any {
           sapHostFileEntries: S.optional(__S(416, __c13, 0)),
           sapUsername: S.optional(S.String),
           sapPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          sapPasswordUri: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          sapPasswordUri: S.optional(S.String),
           sapClientId: S.optional(S.String),
           sapPortNumber: S.optional(S.String),
           sslCertificateUri: S.optional(S.String),
@@ -6468,7 +6468,7 @@ function __c12(j: number): any {
           dbPort: S.optional(S.String),
           dbUsername: S.optional(S.String),
           dbPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          dbPasswordUri: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          dbPasswordUri: S.optional(S.String),
           sapSid: S.optional(S.String),
           sslPreference: S.optional(S.String),
           sslCertificateUri: S.optional(S.String),
@@ -6494,7 +6494,7 @@ function __c12(j: number): any {
           dbPort: S.optional(S.String),
           dbUsername: S.optional(S.String),
           dbPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          dbPasswordUri: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          dbPasswordUri: S.optional(S.String),
           sapSid: S.optional(S.String),
           sslPreference: S.optional(S.String),
           sslCertificateUri: S.optional(S.String),

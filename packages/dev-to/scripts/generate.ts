@@ -65,6 +65,7 @@ const devToSpec: SdkSpec = {
     commonErrorType: "DevToOpError",
     serviceErrors: "DevToServiceErrors",
     protocol: "DevToProtocol",
+    noAuth: { protocol: "DevToPublicProtocol", contextType: "DevToPublicOpContext" },
     retry: "Retry.Retry",
   },
 

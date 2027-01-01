@@ -64,6 +64,25 @@ export class Conflict
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+export class Forbidden
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<Forbidden>()("Forbidden", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1, __c0, 1)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withAuthError),
+    [{ status: 403 }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<NotFound>()("NotFound", {
@@ -73,7 +92,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1, __c0, 1)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -121,6 +140,8 @@ export interface AdsCertification {
   url: string | null;
 }
 export type AdCampaignAccountAdsCertificationsList = Array<AdsCertification>;
+/** How a campaign with its own budget bids. `minimum_cost` gets the most results for the budget. `average_target` is a cost cap: it holds the average cost per result to `desired_cost_per_result`. `maximum_target` is a bid cap: it never bids more than `desired_cost_per_result`. `null` when `budget_optimization` is `ad_group`, where each ad group bids by its own `bid_type`. */
+export type AdCampaignBidType = "minimum_cost" | "average_target" | "maximum_target";
 /** Which level owns the budget: the whole campaign (`ad_campaign`) or each ad group individually (`ad_group`). */
 export type AdCampaignBudgetOptimization = "ad_campaign" | "ad_group";
 /** Whether `budget_amount` is spent per day (`daily`) or over the campaign's full run (`lifetime`). */
@@ -223,6 +244,8 @@ export interface AdCampaign {
   added_to_carts: number;
   /** Deprecated: has no effect. An ad that another user adds to this campaign waits for the business's approval. */
   allows_optimizations: boolean;
+  /** How a campaign with its own budget bids. `minimum_cost` gets the most results for the budget. `average_target` is a cost cap: it holds the average cost per result to `desired_cost_per_result`. `maximum_target` is a bid cap: it never bids more than `desired_cost_per_result`. `null` when `budget_optimization` is `ad_group`, where each ad group bids by its own `bid_type`. */
+  bid_type?: AdCampaignBidType | null | undefined;
   /** The campaign's budget in USD, which is what it is stored and billed in. `null` when each ad group sets its own budget instead. */
   budget_amount: number | null;
   /** The same budget stated in `budget_currency` at today's exchange rate, for display in the account's ads reporting currency. `null` when `budget_amount` is. */
@@ -239,6 +262,8 @@ export interface AdCampaign {
   click_through_rate: number;
   /** The number of clicks. */
   clicks: number;
+  /** Comments on the ad in this period, as reported. Zero when none were reported. */
+  comments: number;
   /** USD value attributed to complete-registration events. Sums the value sent with each event, normalized to USD; events without a value contribute 0. */
   completed_registration_value: number;
   /** Whop pixel-attributed complete-registration events, last-click. */
@@ -283,8 +308,10 @@ export interface AdCampaign {
   delivery_schedule: AdGroupDeliverySchedule | null;
   /** Whether the campaign's ads are delivering right now, and if not, why. Content review is in_review; a campaign waiting to start is processing. Account billing failures set payment_failed without changing the configured status. Successful payment retry clears that block and recalculates delivery. When several states apply at once, the highest-precedence one is returned. */
   delivery_status: AdCampaignDeliveryStatus;
-  /** The cost per result, in USD, the advertiser wants this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` when no target is set. */
+  /** The cost per result, in USD, the advertiser wants this campaign to achieve. A target only, unless `bid_type` makes it a cost cap or a bid cap. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` when no target is set. */
   desired_cost_per_result?: number | null | undefined;
+  /** The campaign's daily budget in USD. It is the sum of its active ad groups' daily budgets, or the campaign's own daily budget when no ad group sets one. `null` when no daily budget is set. */
+  effective_budget_amount: number | null;
   /** When the campaign stops delivering, as an ISO 8601 timestamp. `null` when it runs until paused, or when its ad groups set their own schedule. */
   ends_at: string | null;
   /** Impressions divided by reach. */
@@ -298,6 +325,8 @@ export interface AdCampaign {
   lead_value: number;
   /** Whop pixel-attributed leads, last-click. */
   leads: number;
+  /** Likes on the ad in this period, as reported. Zero when none were reported. */
+  likes: number;
   /** Page views on your destination from people who clicked the ad, recorded by the Whop pixel. Counted the same way on every ad platform. */
   link_clicks: number;
   /** When the campaign next turns on or off for its `delivery_schedule`, as an ISO 8601 timestamp. While it's off, `delivery_status` is `off_schedule` and Whop pauses the campaign. `null` when it has no schedule. */
@@ -322,6 +351,8 @@ export interface AdCampaign {
   schedule_value: number;
   /** Whop pixel-attributed schedule events, last-click. */
   schedules: number;
+  /** Shares of the ad in this period, as reported. Zero when none were reported. */
+  shares: number;
   special_ad_categories: AdCampaignSpecialAdCategoriesList;
   /** The amount charged, in spend_currency. */
   spend: number;
@@ -352,6 +383,8 @@ export interface AdCampaign {
   /** Whop pixel-attributed view-content events, last-click. */
   viewed_contents: number;
 }
+/** How a campaign with its own budget bids. `minimum_cost` gets the most results for the budget. `average_target` is a cost cap: it holds the average cost per result to `desired_cost_per_result`. `maximum_target` is a bid cap: it never bids more than `desired_cost_per_result`. Defaults to `minimum_cost`. Ignored when `budget_optimization` is `ad_group`, where each ad group sets its own `bid_type`. An `awareness` campaign takes only `minimum_cost`. */
+export type CreateAdCampaignRequestBidType = "minimum_cost" | "average_target" | "maximum_target";
 /** Which level owns the budget: the whole campaign (`ad_campaign`) or each ad group individually (`ad_group`). Defaults to `ad_group`. */
 export type CreateAdCampaignRequestBudgetOptimization = "ad_campaign" | "ad_group";
 /** Whether the budget is spent per day (`daily`) or over the campaign's full run (`lifetime`). Defaults to `daily`. A lifetime budget needs an `ends_at` before the campaign launches. */
@@ -430,6 +463,8 @@ export interface CreateAdCampaignRequest {
   account_id?: string | undefined;
   /** Deprecated: has no effect. An ad that another user adds to this campaign waits for your approval. */
   allows_optimizations?: boolean | undefined;
+  /** How a campaign with its own budget bids. `minimum_cost` gets the most results for the budget. `average_target` is a cost cap: it holds the average cost per result to `desired_cost_per_result`. `maximum_target` is a bid cap: it never bids more than `desired_cost_per_result`. Defaults to `minimum_cost`. Ignored when `budget_optimization` is `ad_group`, where each ad group sets its own `bid_type`. An `awareness` campaign takes only `minimum_cost`. */
+  bid_type?: CreateAdCampaignRequestBidType | (string & {}) | undefined;
   /** The campaign's budget in USD, which is what it is stored and billed in. Required when budget_optimization is `ad_campaign` (or send budget_amount_local instead); omit when each ad group sets its own budget. */
   budget_amount?: number | undefined;
   /** The campaign's budget stated in the account's ads reporting currency (`budget_currency` on the response) instead of USD. Converted to USD at the current exchange rate and stored as budget_amount. Provide this or budget_amount, not both. */
@@ -442,7 +477,7 @@ export interface CreateAdCampaignRequest {
   campaign_type?: CreateAdCampaignRequestCampaignType | (string & {}) | undefined;
   /** Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Only for campaigns that own the budget. Setting one removes the schedules its ad groups set for themselves. */
   delivery_schedule?: CreateAdCampaignRequestDeliverySchedule | null | undefined;
-  /** The cost per result, in USD, you want this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. Omit or send `null` for no target. */
+  /** The cost per result, in USD, you want this campaign to achieve. A target only, unless `bid_type` makes it a cost cap or a bid cap. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. Omit or send `null` for no target. */
   desired_cost_per_result?: number | null | undefined;
   /** When the campaign stops delivering, as an ISO 8601 timestamp. Only for campaigns that own the budget. */
   ends_at?: string | undefined;
@@ -569,6 +604,8 @@ export interface UnpauseAdCampaignRequest {
   /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
   idempotency_key?: string | undefined;
 }
+/** How a campaign with its own budget bids. `minimum_cost` gets the most results for the budget. `average_target` is a cost cap: it holds the average cost per result to `desired_cost_per_result`. `maximum_target` is a bid cap: it never bids more than `desired_cost_per_result`. Defaults to `minimum_cost`. Ignored when `budget_optimization` is `ad_group`, where each ad group sets its own `bid_type`. An `awareness` campaign takes only `minimum_cost`. */
+export type UpdateAdCampaignRequestBidType = "minimum_cost" | "average_target" | "maximum_target";
 /** Which level owns the budget: the whole campaign (`ad_campaign`) or each ad group individually (`ad_group`). Only changeable before the campaign launches; switching to `ad_campaign` requires budget_amount in the same request, and switching to `ad_group` clears the campaign budget. */
 export type UpdateAdCampaignRequestBudgetOptimization = "ad_campaign" | "ad_group";
 /** Whether `budget_amount` is spent per day (`daily`) or over the campaign's full run (`lifetime`). You can change it only while the campaign is a draft. Send `budget_amount` in the same request, or the switch clears the budget. */
@@ -643,6 +680,8 @@ export interface UpdateAdCampaignRequest {
   id: string;
   /** Deprecated: has no effect. An ad that another user adds to this campaign waits for your approval. */
   allows_optimizations?: boolean | undefined;
+  /** How a campaign with its own budget bids. `minimum_cost` gets the most results for the budget. `average_target` is a cost cap: it holds the average cost per result to `desired_cost_per_result`. `maximum_target` is a bid cap: it never bids more than `desired_cost_per_result`. Defaults to `minimum_cost`. Ignored when `budget_optimization` is `ad_group`, where each ad group sets its own `bid_type`. An `awareness` campaign takes only `minimum_cost`. */
+  bid_type?: UpdateAdCampaignRequestBidType | (string & {}) | undefined;
   /** The campaign budget in USD, which is what it is stored and billed in. Spent per day, or over the campaign's full run when its `budget_type` is `lifetime`. */
   budget_amount?: number | undefined;
   /** The campaign budget stated in the account's ads reporting currency (`budget_currency` on the response) instead of USD. Converted to USD at the current exchange rate and stored as budget_amount; an amount equal to the current budget_amount_local keeps the stored USD budget as is. Provide this or budget_amount, not both. */
@@ -655,7 +694,7 @@ export interface UpdateAdCampaignRequest {
   campaign_type?: UpdateAdCampaignRequestCampaignType | (string & {}) | undefined;
   /** Hours the campaign runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Only for campaigns that own the budget. Setting one removes the schedules its ad groups set for themselves. */
   delivery_schedule?: UpdateAdCampaignRequestDeliverySchedule | null | undefined;
-  /** The cost per result, in USD, you want this campaign to achieve. A target only: it is not a bid, cost cap, or bid cap, and doesn't change how the campaign's ads bid. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` clears it. */
+  /** The cost per result, in USD, you want this campaign to achieve. A target only, unless `bid_type` makes it a cost cap or a bid cap. An ad group's own `desired_cost_per_result` overrides it. For an `awareness` campaign, it's the cost per 1,000 impressions. `null` clears it. */
   desired_cost_per_result?: number | null | undefined;
   /** When the campaign stops delivering, as an ISO 8601 timestamp. Only for campaigns that own the budget. */
   ends_at?: string | undefined;
@@ -679,17 +718,17 @@ export interface V1ErrorResponseError {
 export interface V1ErrorResponse {
   error: V1ErrorResponseError;
 }
-export type ClaimAdCampaignError = Conflict | WhopOpError;
-/** Claim an Ad Campaign Claims an ad campaign or the next available budget share of a split campaign for the calling user. Multiple users can hold shares of a split campaign at the same time. Returns the campaign with the caller's held daily budget as `budget_amount`. Requires a user API key with `ad_campaign:update` and active access to the open advertising supply protocol. Returns 404 when the caller lacks access or the campaign is not open to claim. Returns 403 until the caller verifies their identity and adds a phone number and a social account. Returns 409 when no share is available to claim. Calling again while holding a campaign claims another open share when one is available, or returns the current claim unchanged. Returns 429 when the caller claimed the campaign in the last hour, except during a holder priority window. */
+export type ClaimAdCampaignError = Forbidden | Conflict | WhopOpError;
+/** Claim an Ad Campaign Claims an ad campaign or the next available budget share of a split campaign for the calling user. Multiple users can hold shares of a split campaign at the same time. Returns the campaign with the caller's held daily budget as `budget_amount`. Requires a user API key with `ad_campaign:update` and active access to the open advertising supply protocol. Returns 404 when the caller lacks access or the campaign is not open to claim. Returns 403 until the caller verifies their identity, signs the Runner Agreement on Whop, and adds a phone number and a social account. Returns 409 when no share is available to claim. Calling again while holding a campaign claims another open share when one is available, or returns the current claim unchanged. Returns 429 when the caller claimed the campaign in the last hour, except during a holder priority window. */
 export const claimAdCampaign: API.OperationMethod<
   ClaimAdCampaignRequest,
   AdCampaign,
   ClaimAdCampaignError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<ClaimAdCampaignRequest>,
-  output: __S(74, __c4, 10) as any as S.Schema<AdCampaign>,
-  errors: [Conflict],
+  input: __S(64, __c4, 0) as any as S.Schema<ClaimAdCampaignRequest>,
+  output: __S(90, __c5, 10) as any as S.Schema<AdCampaign>,
+  errors: [Forbidden, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
   retry: Retry.Retry,
@@ -705,8 +744,8 @@ export const createAdCampaign: API.OperationMethod<
   CreateAdCampaignError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<CreateAdCampaignRequest>,
-  output: __S(74, __c4, 10) as any as S.Schema<AdCampaign>,
+  input: __S(96, __c6, 0) as any as S.Schema<CreateAdCampaignRequest>,
+  output: __S(90, __c5, 10) as any as S.Schema<AdCampaign>,
   errors: [BadRequest, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -723,8 +762,8 @@ export const deleteAdCampaign: API.OperationMethod<
   DeleteAdCampaignError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<DeleteAdCampaignRequest>,
-  output: __S(97, __c6, 1) as any as S.Schema<DeleteAdCampaignResponse>,
+  input: __S(112, __c7, 0) as any as S.Schema<DeleteAdCampaignRequest>,
+  output: __S(113, __c7, 1) as any as S.Schema<DeleteAdCampaignResponse>,
   errors: [NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -741,8 +780,8 @@ export const duplicateAdCampaign: API.OperationMethod<
   DuplicateAdCampaignError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<DuplicateAdCampaignRequest>,
-  output: __S(113, __c7, 1) as any as S.Schema<DuplicateAdCampaignResponse>,
+  input: __S(128, __c8, 0) as any as S.Schema<DuplicateAdCampaignRequest>,
+  output: __S(129, __c8, 1) as any as S.Schema<DuplicateAdCampaignResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -759,8 +798,8 @@ export const getAdCampaign: API.OperationMethod<
   GetAdCampaignError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<GetAdCampaignRequest>,
-  output: __S(74, __c4, 10) as any as S.Schema<AdCampaign>,
+  input: __S(160, __c10, 0) as any as S.Schema<GetAdCampaignRequest>,
+  output: __S(90, __c5, 10) as any as S.Schema<AdCampaign>,
   errors: [NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -779,8 +818,8 @@ export const listAdCampaigns: API.PaginatedOperationMethod<
   AdCampaign
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(160, __c10, 0) as any as S.Schema<ListAdCampaignsRequest>,
-    output: __S(162, __c10, 2) as any as S.Schema<ListAdCampaignsResponse>,
+    input: __S(176, __c11, 0) as any as S.Schema<ListAdCampaignsRequest>,
+    output: __S(178, __c11, 2) as any as S.Schema<ListAdCampaignsResponse>,
     errors: [BadRequest],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
@@ -807,8 +846,8 @@ export const pauseAdCampaign: API.OperationMethod<
   PauseAdCampaignError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<PauseAdCampaignRequest>,
-  output: __S(74, __c4, 10) as any as S.Schema<AdCampaign>,
+  input: __S(16, __c1, 0) as any as S.Schema<PauseAdCampaignRequest>,
+  output: __S(90, __c5, 10) as any as S.Schema<AdCampaign>,
   errors: [Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -825,8 +864,8 @@ export const unpauseAdCampaign: API.OperationMethod<
   UnpauseAdCampaignError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c1, 0) as any as S.Schema<UnpauseAdCampaignRequest>,
-  output: __S(74, __c4, 10) as any as S.Schema<AdCampaign>,
+  input: __S(32, __c2, 0) as any as S.Schema<UnpauseAdCampaignRequest>,
+  output: __S(90, __c5, 10) as any as S.Schema<AdCampaign>,
   errors: [Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -843,8 +882,8 @@ export const updateAdCampaign: API.OperationMethod<
   UpdateAdCampaignError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<UpdateAdCampaignRequest>,
-  output: __S(74, __c4, 10) as any as S.Schema<AdCampaign>,
+  input: __S(48, __c3, 0) as any as S.Schema<UpdateAdCampaignRequest>,
+  output: __S(90, __c5, 10) as any as S.Schema<AdCampaign>,
   errors: [],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -881,8 +920,8 @@ function __c1(j: number): any {
           idempotency_key: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
-        }).pipe(T.Http({ method: "POST", uri: "/ad_campaigns/{id}/unpause", code: 200 })),
-      ).annotate({ identifier: "UnpauseAdCampaignRequest" });
+        }).pipe(T.Http({ method: "POST", uri: "/ad_campaigns/{id}/pause", code: 200 })),
+      ).annotate({ identifier: "PauseAdCampaignRequest" });
   }
 }
 function __c2(j: number): any {
@@ -891,16 +930,30 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
+          idempotency_key: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+        }).pipe(T.Http({ method: "POST", uri: "/ad_campaigns/{id}/unpause", code: 200 })),
+      ).annotate({ identifier: "UnpauseAdCampaignRequest" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
           allows_optimizations: S.optional(S.Boolean),
+          bid_type: S.optional(S.String),
           budget_amount: S.optional(S.Number),
           budget_amount_local: S.optional(S.Number),
           budget_optimization: S.optional(S.String),
           budget_type: S.optional(S.String),
           campaign_type: S.optional(S.String),
-          delivery_schedule: S.optional(S.NullOr(__S(70, __c4, 6))),
+          delivery_schedule: S.optional(S.NullOr(__S(86, __c5, 6))),
           desired_cost_per_result: S.optional(S.NullOr(S.Number)),
           ends_at: S.optional(S.String),
-          special_ad_categories: S.optional(__S(73, __c4, 9)),
+          special_ad_categories: S.optional(__S(89, __c5, 9)),
           starts_at: S.optional(S.String),
           status: S.optional(S.String),
           title: S.optional(S.String),
@@ -908,7 +961,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "UpdateAdCampaignRequest" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -921,7 +974,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "ClaimAdCampaignRequest" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -941,12 +994,12 @@ function __c4(j: number): any {
           business_name: S.NullOr(S.String),
           business_type: S.NullOr(S.String),
           certification_type: S.String,
-          countries: __S(65, __c4, 1),
+          countries: __S(81, __c5, 1),
           url: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "AdsCertification" });
     case 3:
-      return S.Array(__S(66, __c4, 2));
+      return S.Array(__S(82, __c5, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -955,17 +1008,17 @@ function __c4(j: number): any {
         }),
       ).annotate({ identifier: "AdGroupDeliveryWindow" });
     case 5:
-      return S.Array(__S(68, __c4, 4));
+      return S.Array(__S(84, __c5, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          friday: S.optional(__S(69, __c4, 5)),
-          monday: S.optional(__S(69, __c4, 5)),
-          saturday: S.optional(__S(69, __c4, 5)),
-          sunday: S.optional(__S(69, __c4, 5)),
-          thursday: S.optional(__S(69, __c4, 5)),
-          tuesday: S.optional(__S(69, __c4, 5)),
-          wednesday: S.optional(__S(69, __c4, 5)),
+          friday: S.optional(__S(85, __c5, 5)),
+          monday: S.optional(__S(85, __c5, 5)),
+          saturday: S.optional(__S(85, __c5, 5)),
+          sunday: S.optional(__S(85, __c5, 5)),
+          thursday: S.optional(__S(85, __c5, 5)),
+          tuesday: S.optional(__S(85, __c5, 5)),
+          wednesday: S.optional(__S(85, __c5, 5)),
         }),
       ).annotate({ identifier: "AdGroupDeliverySchedule" });
     case 7:
@@ -980,17 +1033,18 @@ function __c4(j: number): any {
         }),
       ).annotate({ identifier: "AdPlatformIssue" });
     case 8:
-      return S.Array(__S(71, __c4, 7));
+      return S.Array(__S(87, __c5, 7));
     case 9:
       return S.Array(S.String);
     case 10:
       return S.suspend(() =>
         S.Struct({
-          account: S.NullOr(__S(64, __c4, 0)),
-          account_ads_certifications: __S(67, __c4, 3),
+          account: S.NullOr(__S(80, __c5, 0)),
+          account_ads_certifications: __S(83, __c5, 3),
           added_to_cart_value: S.Number,
           added_to_carts: S.Number,
           allows_optimizations: S.Boolean,
+          bid_type: S.optional(S.NullOr(S.String)),
           budget_amount: S.NullOr(S.Number),
           budget_amount_local: S.NullOr(S.Number),
           budget_currency: S.String,
@@ -999,6 +1053,7 @@ function __c4(j: number): any {
           campaign_type: S.String,
           click_through_rate: S.Number,
           clicks: S.Number,
+          comments: S.Number,
           completed_registration_value: S.Number,
           completed_registrations: S.Number,
           contact_value: S.Number,
@@ -1019,16 +1074,18 @@ function __c4(j: number): any {
           custom_conversions: S.Number,
           custom_event_counts: S.Unknown,
           custom_event_values: S.Unknown,
-          delivery_schedule: S.NullOr(__S(70, __c4, 6)),
+          delivery_schedule: S.NullOr(__S(86, __c5, 6)),
           delivery_status: S.String,
           desired_cost_per_result: S.optional(S.NullOr(S.Number)),
+          effective_budget_amount: S.NullOr(S.Number),
           ends_at: S.NullOr(S.String),
           frequency: S.NullOr(S.Number),
           id: S.String,
           impressions: S.Number,
-          issues: __S(72, __c4, 8),
+          issues: __S(88, __c5, 8),
           lead_value: S.Number,
           leads: S.Number,
+          likes: S.Number,
           link_clicks: S.Number,
           next_schedule_change_at: S.NullOr(S.String),
           objective: S.NullOr(S.String),
@@ -1041,7 +1098,8 @@ function __c4(j: number): any {
           return_on_ad_spend: S.Number,
           schedule_value: S.Number,
           schedules: S.Number,
-          special_ad_categories: __S(73, __c4, 9),
+          shares: S.Number,
+          special_ad_categories: __S(89, __c5, 9),
           spend: S.Number,
           spend_currency: S.NullOr(S.String),
           starts_at: S.NullOr(S.String),
@@ -1060,23 +1118,24 @@ function __c4(j: number): any {
       ).annotate({ identifier: "AdCampaign" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           account_id: S.optional(S.String),
           allows_optimizations: S.optional(S.Boolean),
+          bid_type: S.optional(S.String),
           budget_amount: S.optional(S.Number),
           budget_amount_local: S.optional(S.Number),
           budget_optimization: S.optional(S.String),
           budget_type: S.optional(S.String),
           campaign_type: S.optional(S.String),
-          delivery_schedule: S.optional(S.NullOr(__S(70, __c4, 6))),
+          delivery_schedule: S.optional(S.NullOr(__S(86, __c5, 6))),
           desired_cost_per_result: S.optional(S.NullOr(S.Number)),
           ends_at: S.optional(S.String),
           objective: S.String,
-          special_ad_categories: S.optional(__S(73, __c4, 9)),
+          special_ad_categories: S.optional(__S(89, __c5, 9)),
           starts_at: S.optional(S.String),
           title: S.String,
           idempotency_key: S.optional(
@@ -1086,7 +1145,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "CreateAdCampaignRequest" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1103,7 +1162,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "DeleteAdCampaignResponse" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1118,18 +1177,18 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(128, __c8, 0),
+          data: __S(144, __c9, 0),
         }),
       ).annotate({ identifier: "DuplicateAdCampaignResponse" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(74, __c4, 10));
+      return S.Array(__S(90, __c5, 10));
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1143,7 +1202,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "GetAdCampaignRequest" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1178,23 +1237,10 @@ function __c10(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(128, __c8, 0),
-          page_info: __S(161, __c10, 1),
+          data: __S(144, __c9, 0),
+          page_info: __S(177, __c11, 1),
         }),
       ).annotate({ identifier: "ListAdCampaignsResponse" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          idempotency_key: S.optional(
-            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
-          ),
-        }).pipe(T.Http({ method: "POST", uri: "/ad_campaigns/{id}/pause", code: 200 })),
-      ).annotate({ identifier: "PauseAdCampaignRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

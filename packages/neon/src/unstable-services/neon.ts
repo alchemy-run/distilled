@@ -100,7 +100,7 @@ export class NotFound
         ]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -1207,7 +1207,7 @@ export interface QueryProjectBranchLogsRequest {
   body_contains?: string | undefined;
   /** Match records associated with this OpenTelemetry trace ID. W3C Trace Context defines a trace ID as 32 lowercase hex digits, and that is what is stored, so an uppercase value is rejected rather than silently matching nothing. */
   trace_id?: string | undefined;
-  /** Escape hatch for selections the structured filters cannot express: a raw LogQL expression, evaluated against this branch's log stream. Supported forms include one stream selector with `=`, `!=`, `=~`, and `!~` matchers, followed by optional line filters using `|=`, `!=`, `|~`, and `!~`. Matcher and filter values must be quoted strings. For example, `{service_name="postgres"} |= "ERROR"` selects matching log lines containing `ERROR`. Parser stages such as `| json` and `| logfmt`, aggregations, formatting stages such as `label_format`, `unwrap`, binary expressions, and multiple stream selectors are not supported. Unsupported expressions return `invalid_logql`. Supplying this alongside any structured filter is rejected with `conflicting_filters`. `limit`, `sort_order`, and the time window still apply. The supported query-language subset may evolve; prefer structured filters where they suffice. */
+  /** LogQL over this branch's logs: one selector with `=`, `!=`, `=~`, or `!~` matchers, optional string metadata predicates (`| name="value"`), and line filters (`|=`, `!=`, `|~`, `!~`). Quote matcher/filter values. Metadata uses normalized scalar attribute names, for example `{entity_type="pg_endpoint"} | log_source="postgres"`. Parser/formatting stages (`json`, `logfmt`, `label_format`, `unwrap`), aggregations, binary expressions and multiple selectors return `invalid_logql`. Combining LogQL with structured filters returns `conflicting_filters`; time, `limit`, and `sort_order` still apply. The subset may evolve; prefer structured filters when sufficient. */
   logql?: string | undefined;
 }
 /** Original OpenTelemetry log and resource attributes when available from the backend, preserving their keys and JSON types. Empty when no attributes are available. */
@@ -1641,7 +1641,19 @@ export type OperationAction =
   | "mark_migration_prepared"
   | "update_catalog"
   | "epc_sync"
-  | "epc_endpoint_intent";
+  | "epc_endpoint_intent"
+  | "upgrade_pg_version_precheck"
+  | "upgrade_pg_version_fence"
+  | "upgrade_pg_version_prepare"
+  | "upgrade_pg_version_run"
+  | "upgrade_pg_version_delete_worker"
+  | "upgrade_pg_version_create_target"
+  | "upgrade_pg_version_validate_target"
+  | "upgrade_pg_version_cutover"
+  | "upgrade_pg_version_restore"
+  | "upgrade_pg_version_restart_compute"
+  | "upgrade_pg_version_rollback"
+  | "upgrade_pg_version_cleanup";
 /** Lifecycle state of the operation. `scheduling`: queued, not yet started. `running`: actively executing. `finished`: completed successfully. `failed`: ended with a failure. `error`: ended with a terminal error. `cancelling`: cancellation requested but not yet complete. `cancelled`: stopped before completion. `skipped`: bypassed without executing. */
 export type OperationStatus =
   | "scheduling"
@@ -1897,6 +1909,8 @@ export interface UpdateProjectBranchRoleRequest {
   branch_id: string;
   /** The role name */
   role_name: string;
+  /** Reuse this key when retrying the same authentication switch. */
+  xNeonIdempotencyKey?: string | undefined;
   /** Properties of the role to update. Omitted attributes and membership_roles remain unchanged. Attributes can only be set without neon_superuser membership; send membership_roles: [] to remove that membership in the same request. */
   role: UpdateProjectBranchRoleRequestRole;
 }
@@ -2862,7 +2876,7 @@ export const listProjectBranchFunctions: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListProjectBranchLogFieldsError = NotFound | NeonOpError;
-/** List branch log fields The `fields` array currently contains `service_name`, `severity_text`, `scope_name`, and `entity_type`, matching the names returned by the Console telemetry Loki route `GET /telemetry/v1/projects/{project_id}/branches/{branch_id}/loki/api/v1/labels`. Read `fields` in this response to discover names available for value lookup; it does not list every stored log attribute. For Loki's `status`/`data` response shape, use the telemetry route `GET /telemetry/v1/projects/{project_id}/branches/{branch_id}/loki/api/v1/label/{name}/values`. The API v2 field-values route returns `values` and `is_truncated`; Loki returns `data` and may include `warnings` when results are capped. Neither route has cursor pagination. API v2 returns `unknown_field` for an unadvertised name; Loki returns an empty `data` list for an unsupported label name. **Note**: This endpoint is currently in Private Beta. */
+/** List branch log fields Read `fields` to discover names accepted for value lookup, such as `service_name` and `entity_type`; it does not list every stored attribute. Discover Loki names separately with `GET /telemetry/v1/projects/{project_id}/branches/{branch_id}/loki/api/v1/labels`. Its sibling `/label/{name}/values` returns `status`/`data`, with optional `warnings` when capped; API v2 returns `values`/`is_truncated`. Neither paginates. API v2 rejects unadvertised names with `unknown_field`; Loki returns empty `data` for unsupported names. **Note**: This endpoint is currently in Private Beta. */
 export const listProjectBranchLogFields: API.OperationMethod<
   ListProjectBranchLogFieldsRequest,
   ProjectBranchLogFieldsResponse,
@@ -2880,7 +2894,7 @@ export const listProjectBranchLogFields: API.OperationMethod<
 }));
 
 export type ListProjectBranchLogFieldValuesError = BadRequest | NotFound | NeonOpError;
-/** List branch log field values Lists the distinct values observed for a low-cardinality stream label in the requested time range. Read the `fields` array from the log fields endpoint to discover names available for lookup. An unadvertised name is rejected with `unknown_field`; an advertised label with no values in the requested window returns an empty list. Give the window either as `since` or as an explicit `start_time`; supplying both is rejected. If neither is given, the previous six hours are used. The maximum supported time range is seven days. **Note**: This endpoint is currently in Private Beta. */
+/** List branch log field values Lists distinct values of a field advertised by the log fields endpoint in the requested window. Other names return `unknown_field`; an advertised field with no values in the window returns an empty list. Choose `since` or `start_time`, never both. The default window is the previous six hours; the maximum is seven days. **Note**: This endpoint is currently in Private Beta. */
 export const listProjectBranchLogFieldValues: API.OperationMethod<
   ListProjectBranchLogFieldValuesRequest,
   ProjectBranchLogFieldValuesResponse,
@@ -2970,7 +2984,7 @@ export const recoverProject: API.OperationMethod<
 }));
 
 export type RegisterProjectBranchCustomDomainError = NeonOpError;
-/** Register a custom domain on a branch Registers a customer-owned domain (for example `dashboard.acme.com`) on the branch and points it at a target entity, chosen by `entity_type` + `entity_id`. In v1 only `entity_type: function` is supported (an unsupported type is rejected with `400`), where `entity_id` is the function slug and the function must already exist on the branch (else `404`). The response includes the `cname_target` the customer must point their domain at with a CNAME record; the domain goes live only once that DNS resolves and a certificate is issued on the first request. A domain already registered to another resource is rejected with `409` and no detail about the owner. Re-registering the same domain for the same entity is idempotent. For organizations on the per-project role model, registering a custom domain requires the project Admin role. Other callers receive `403` with code `CUSTOM_DOMAIN_ADMIN_REQUIRED`. Organization API keys keep write-level access. **Note**: This endpoint is currently in Beta. */
+/** Register a custom domain on a branch Registers a customer-owned domain (for example `dashboard.acme.com`) on the branch and points it at a target entity, chosen by `entity_type` + `entity_id`. In v1 only `entity_type: function` is supported (an unsupported type is rejected with `400`), where `entity_id` is the function slug and the function must already exist on the branch (else `404`). Once transfer protection is enabled, new registrations require an organization-owned project. Personal projects receive `422`. When DNS verification is enforced, publish a TXT record at `_neon-custom-domain.<hostname>` with value `neon-custom-domain-verification=org:<org-id>` before registering. Publish the TXT record directly. TXT records at a CNAME target are ignored. A matching record authorizes any eligible project in that organization to claim the hostname when it is free. Remove the record to revoke future reuse. The response includes the `cname_target` the customer must point their domain at with a CNAME record; the domain goes live only once that DNS resolves and a certificate is issued on the first request. A domain already registered to another resource is rejected with `409` and no detail about the owner. Re-registering the same domain for the same entity is idempotent. For organizations on the per-project role model, registering a custom domain requires the project Admin role. Other callers receive `403` with code `CUSTOM_DOMAIN_ADMIN_REQUIRED`. Organization API keys keep write-level access. **Note**: This endpoint is currently in Beta. */
 export const registerProjectBranchCustomDomain: API.OperationMethod<
   RegisterProjectBranchCustomDomainRequest,
   CustomDomain,
@@ -5392,6 +5406,9 @@ function __c84(j: number): any {
           project_id: S.String.pipe(T.Label()),
           branch_id: S.String.pipe(T.Label()),
           role_name: S.String.pipe(T.Label()),
+          xNeonIdempotencyKey: S.optional(
+            S.String.pipe(T.Header("X-Neon-Idempotency-Key"), T.IdempotencyToken()),
+          ),
           role: __S(1344, __c84, 0),
         }).pipe(
           T.Http({

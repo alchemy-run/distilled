@@ -137,8 +137,12 @@ export type CreateRepositoryRequestBodyCase0License =
   | "unknown"
   | "other";
 export type CreateRepositoryRequestBodyCase0LicenseLink = "LICENSE" | "LICENSE.md" | (string & {});
-/** Repository visibility. `protected` is only supported for Spaces. Cannot be specified along with private. */
-export type CreateRepositoryRequestBodyCase0Visibility = "private" | "public" | "protected";
+/** Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces. Cannot be specified along with private. */
+export type CreateRepositoryRequestBodyCase0Visibility =
+  | "public"
+  | "private"
+  | "protected"
+  | "protected-listed";
 export type CreateRepositoryRequestBodyCase0FilesItemEncoding = "utf-8" | "base64";
 export interface CreateRepositoryRequestBodyCase0FilesItem {
   content: string;
@@ -147,6 +151,7 @@ export interface CreateRepositoryRequestBodyCase0FilesItem {
 }
 export type CreateRepositoryRequestBodyCase0FilesList =
   Array<CreateRepositoryRequestBodyCase0FilesItem>;
+export type CreateRepositoryRequestBodyCase0Type = "dataset";
 export interface CreateRepositoryRequestBodyCase0 {
   name: string;
   organization?: string | null | undefined;
@@ -158,11 +163,11 @@ export interface CreateRepositoryRequestBodyCase0 {
   license_link?: CreateRepositoryRequestBodyCase0LicenseLink | undefined;
   /** Repository visibility. Defaults to public. Cannot be specified along with visibility. */
   private?: boolean | null | undefined;
-  /** Repository visibility. `protected` is only supported for Spaces. Cannot be specified along with private. */
+  /** Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces. Cannot be specified along with private. */
   visibility?: CreateRepositoryRequestBodyCase0Visibility | (string & {}) | undefined;
   resourceGroupId?: string | null | undefined;
   files?: CreateRepositoryRequestBodyCase0FilesList | undefined;
-  type: string;
+  type: CreateRepositoryRequestBodyCase0Type;
 }
 /** The region where the repository is hosted. */
 export type CreateRepositoryRequestBodyCase1Region = "us" | "eu";
@@ -252,8 +257,12 @@ export type CreateRepositoryRequestBodyCase1License =
   | "unknown"
   | "other";
 export type CreateRepositoryRequestBodyCase1LicenseLink = "LICENSE" | "LICENSE.md" | (string & {});
-/** Repository visibility. `protected` is only supported for Spaces. Cannot be specified along with private. */
-export type CreateRepositoryRequestBodyCase1Visibility = "private" | "public" | "protected";
+/** Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces. Cannot be specified along with private. */
+export type CreateRepositoryRequestBodyCase1Visibility =
+  | "public"
+  | "private"
+  | "protected"
+  | "protected-listed";
 export type CreateRepositoryRequestBodyCase1FilesItemEncoding = "utf-8" | "base64";
 export interface CreateRepositoryRequestBodyCase1FilesItem {
   content: string;
@@ -262,6 +271,7 @@ export interface CreateRepositoryRequestBodyCase1FilesItem {
 }
 export type CreateRepositoryRequestBodyCase1FilesList =
   Array<CreateRepositoryRequestBodyCase1FilesItem>;
+export type CreateRepositoryRequestBodyCase1Type = "model";
 export interface CreateRepositoryRequestBodyCase1 {
   name: string;
   organization?: string | null | undefined;
@@ -273,11 +283,11 @@ export interface CreateRepositoryRequestBodyCase1 {
   license_link?: CreateRepositoryRequestBodyCase1LicenseLink | undefined;
   /** Repository visibility. Defaults to public. Cannot be specified along with visibility. */
   private?: boolean | null | undefined;
-  /** Repository visibility. `protected` is only supported for Spaces. Cannot be specified along with private. */
+  /** Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces. Cannot be specified along with private. */
   visibility?: CreateRepositoryRequestBodyCase1Visibility | (string & {}) | undefined;
   resourceGroupId?: string | null | undefined;
   files?: CreateRepositoryRequestBodyCase1FilesList | undefined;
-  type?: string | undefined;
+  type?: CreateRepositoryRequestBodyCase1Type | (string & {}) | undefined;
 }
 /** The region where the repository is hosted. */
 export type CreateRepositoryRequestBodyCase2Region = "us" | "eu";
@@ -367,8 +377,12 @@ export type CreateRepositoryRequestBodyCase2License =
   | "unknown"
   | "other";
 export type CreateRepositoryRequestBodyCase2LicenseLink = "LICENSE" | "LICENSE.md" | (string & {});
-/** Repository visibility. `protected` is only supported for Spaces. Cannot be specified along with private. */
-export type CreateRepositoryRequestBodyCase2Visibility = "private" | "public" | "protected";
+/** Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces. Cannot be specified along with private. */
+export type CreateRepositoryRequestBodyCase2Visibility =
+  | "public"
+  | "private"
+  | "protected"
+  | "protected-listed";
 export type CreateRepositoryRequestBodyCase2FilesItemEncoding = "utf-8" | "base64";
 export interface CreateRepositoryRequestBodyCase2FilesItem {
   content: string;
@@ -377,6 +391,7 @@ export interface CreateRepositoryRequestBodyCase2FilesItem {
 }
 export type CreateRepositoryRequestBodyCase2FilesList =
   Array<CreateRepositoryRequestBodyCase2FilesItem>;
+export type CreateRepositoryRequestBodyCase2Type = "kernel";
 export interface CreateRepositoryRequestBodyCase2 {
   name: string;
   organization?: string | null | undefined;
@@ -388,11 +403,11 @@ export interface CreateRepositoryRequestBodyCase2 {
   license_link?: CreateRepositoryRequestBodyCase2LicenseLink | undefined;
   /** Repository visibility. Defaults to public. Cannot be specified along with visibility. */
   private?: boolean | null | undefined;
-  /** Repository visibility. `protected` is only supported for Spaces. Cannot be specified along with private. */
+  /** Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces. Cannot be specified along with private. */
   visibility?: CreateRepositoryRequestBodyCase2Visibility | (string & {}) | undefined;
   resourceGroupId?: string | null | undefined;
   files?: CreateRepositoryRequestBodyCase2FilesList | undefined;
-  type: string;
+  type: CreateRepositoryRequestBodyCase2Type;
 }
 /** The region where the repository is hosted. */
 export type CreateRepositoryRequestBodyCase3Region = "us" | "eu";
@@ -482,8 +497,12 @@ export type CreateRepositoryRequestBodyCase3License =
   | "unknown"
   | "other";
 export type CreateRepositoryRequestBodyCase3LicenseLink = "LICENSE" | "LICENSE.md" | (string & {});
-/** Repository visibility. `protected` is only supported for Spaces. Cannot be specified along with private. */
-export type CreateRepositoryRequestBodyCase3Visibility = "private" | "public" | "protected";
+/** Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces. Cannot be specified along with private. */
+export type CreateRepositoryRequestBodyCase3Visibility =
+  | "public"
+  | "private"
+  | "protected"
+  | "protected-listed";
 export type CreateRepositoryRequestBodyCase3FilesItemEncoding = "utf-8" | "base64";
 export interface CreateRepositoryRequestBodyCase3FilesItem {
   content: string;
@@ -492,6 +511,7 @@ export interface CreateRepositoryRequestBodyCase3FilesItem {
 }
 export type CreateRepositoryRequestBodyCase3FilesList =
   Array<CreateRepositoryRequestBodyCase3FilesItem>;
+export type CreateRepositoryRequestBodyCase3Type = "space";
 /** The hardware flavor of the space. If you select 'zero-a10g' or 'zerogpu', the SDK must be Gradio. */
 export type CreateRepositoryRequestBodyCase3Hardware =
   | "cpu-basic"
@@ -552,7 +572,7 @@ export interface CreateRepositoryRequestBodyCase3VolumesItem {
   mountPath: string;
   /** Git revision (only for repos, defaults to 'main') */
   revision?: string | undefined;
-  /** Read-only mount: the default for repos and container creds (`false` on `container-creds` mounts a push credential), `false` by default for buckets. */
+  /** Read-only mount: the default for repos, `false` by default for buckets. */
   readOnly?: boolean | undefined;
   /** Subfolder prefix inside the bucket/repo to mount, e.g. 'path/to/dir' */
   path?: string | undefined;
@@ -573,11 +593,11 @@ export interface CreateRepositoryRequestBodyCase3 {
   license_link?: CreateRepositoryRequestBodyCase3LicenseLink | undefined;
   /** Repository visibility. Defaults to public. Cannot be specified along with visibility. */
   private?: boolean | null | undefined;
-  /** Repository visibility. `protected` is only supported for Spaces. Cannot be specified along with private. */
+  /** Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces. Cannot be specified along with private. */
   visibility?: CreateRepositoryRequestBodyCase3Visibility | (string & {}) | undefined;
   resourceGroupId?: string | null | undefined;
   files?: CreateRepositoryRequestBodyCase3FilesList | undefined;
-  type: string;
+  type: CreateRepositoryRequestBodyCase3Type;
   template?: string | undefined;
   short_description?: string | undefined;
   /** The hardware flavor of the space. If you select 'zero-a10g' or 'zerogpu', the SDK must be Gradio. */
@@ -614,16 +634,20 @@ export type CreateRepoTrustedPublisherRequestRepoType =
   | "kernels"
   | "buckets"
   | "containers";
+export type CreateRepoTrustedPublisherRequestClaimsValueCase0Kind = "eq";
 export interface CreateRepoTrustedPublisherRequestClaimsValueCase0 {
-  kind: string;
+  kind: CreateRepoTrustedPublisherRequestClaimsValueCase0Kind;
   value: string;
 }
-export type CreateRepoTrustedPublisherRequestClaimsValueCase1 =
-  CreateRepoTrustedPublisherRequestClaimsValueCase0;
+export type CreateRepoTrustedPublisherRequestClaimsValueCase1Kind = "prefix";
+export interface CreateRepoTrustedPublisherRequestClaimsValueCase1 {
+  kind: CreateRepoTrustedPublisherRequestClaimsValueCase1Kind;
+  value: string;
+}
 /** The claim must equal `value` (`eq`) or start with it (`prefix`). */
 export type CreateRepoTrustedPublisherRequestClaimsValue =
   | CreateRepoTrustedPublisherRequestClaimsValueCase0
-  | CreateRepoTrustedPublisherRequestClaimsValueCase0;
+  | CreateRepoTrustedPublisherRequestClaimsValueCase1;
 /** Claims the OIDC token must match, by claim name. At least one is required. */
 export type CreateRepoTrustedPublisherRequestClaimsMap = {
   [key: string]: CreateRepoTrustedPublisherRequestClaimsValue | undefined;
@@ -646,17 +670,24 @@ export interface CreateRepoTrustedPublisherRequest {
   /** Permissions granted on the repo to matching tokens. Defaults to `["repo.content.write"]`. */
   permissions?: CreateRepoTrustedPublisherRequestPermissionsList | undefined;
 }
-export type CreateRepoTrustedPublisherResponseClaimsValueCase0 =
-  CreateRepoTrustedPublisherRequestClaimsValueCase0;
-export type CreateRepoTrustedPublisherResponseClaimsValueCase1 =
-  CreateRepoTrustedPublisherRequestClaimsValueCase0;
+export type CreateRepoTrustedPublisherResponseClaimsValueCase0Kind = "eq";
+export interface CreateRepoTrustedPublisherResponseClaimsValueCase0 {
+  kind: CreateRepoTrustedPublisherResponseClaimsValueCase0Kind;
+  value: string;
+}
+export type CreateRepoTrustedPublisherResponseClaimsValueCase1Kind = "prefix";
+export interface CreateRepoTrustedPublisherResponseClaimsValueCase1 {
+  kind: CreateRepoTrustedPublisherResponseClaimsValueCase1Kind;
+  value: string;
+}
 /** The claim must equal `value` (`eq`) or start with it (`prefix`). */
 export type CreateRepoTrustedPublisherResponseClaimsValue =
-  | CreateRepoTrustedPublisherRequestClaimsValueCase0
-  | CreateRepoTrustedPublisherRequestClaimsValueCase0;
+  | CreateRepoTrustedPublisherResponseClaimsValueCase0
+  | CreateRepoTrustedPublisherResponseClaimsValueCase1;
 export type CreateRepoTrustedPublisherResponseClaimsMap = {
   [key: string]: CreateRepoTrustedPublisherResponseClaimsValue | undefined;
 };
+export type CreateRepoTrustedPublisherResponseConfiguredByCase0Type = "org";
 export type CreateRepoTrustedPublisherResponseConfiguredByCase0Plan =
   | "team"
   | "enterprise"
@@ -672,10 +703,12 @@ export interface CreateRepoTrustedPublisherResponseConfiguredByCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: CreateRepoTrustedPublisherResponseConfiguredByCase0Type;
   plan?: CreateRepoTrustedPublisherResponseConfiguredByCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type CreateRepoTrustedPublisherResponseConfiguredByCase1Type = "user";
+export type CreateRepoTrustedPublisherResponseConfiguredByCase1PrimaryOrgType = "org";
 export type CreateRepoTrustedPublisherResponseConfiguredByCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -691,7 +724,7 @@ export interface CreateRepoTrustedPublisherResponseConfiguredByCase1PrimaryOrg {
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: CreateRepoTrustedPublisherResponseConfiguredByCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: CreateRepoTrustedPublisherResponseConfiguredByCase1PrimaryOrgPlan | undefined;
@@ -710,7 +743,7 @@ export interface CreateRepoTrustedPublisherResponseConfiguredByCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: CreateRepoTrustedPublisherResponseConfiguredByCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: CreateRepoTrustedPublisherResponseConfiguredByCase1PrimaryOrg | undefined;
@@ -759,7 +792,12 @@ export interface DeleteRepoTrustedPublisherRequest {
 }
 export interface DeleteRepoTrustedPublisherResponse {}
 export type DuplicateRepositoryRequestRepoType = "spaces";
-export type DuplicateRepositoryRequestVisibility = "private" | "public" | "protected";
+/** Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces. */
+export type DuplicateRepositoryRequestVisibility =
+  | "public"
+  | "private"
+  | "protected"
+  | "protected-listed";
 export type DuplicateRepositoryRequestHardware =
   | "cpu-basic"
   | "cpu-upgrade"
@@ -807,7 +845,7 @@ export interface DuplicateRepositoryRequestVolumesItem {
   mountPath: string;
   /** Git revision (only for repos, defaults to 'main') */
   revision?: string | undefined;
-  /** Read-only mount: the default for repos and container creds (`false` on `container-creds` mounts a push credential), `false` by default for buckets. */
+  /** Read-only mount: the default for repos, `false` by default for buckets. */
   readOnly?: boolean | undefined;
   /** Subfolder prefix inside the bucket/repo to mount, e.g. 'path/to/dir' */
   path?: string | undefined;
@@ -820,6 +858,7 @@ export interface DuplicateRepositoryRequest {
   repo: string;
   repository: string;
   private?: boolean | undefined;
+  /** Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces. */
   visibility?: DuplicateRepositoryRequestVisibility | (string & {}) | undefined;
   resourceGroupId?: string | null | undefined;
   hardware?: DuplicateRepositoryRequestHardware | (string & {}) | undefined;
@@ -860,17 +899,24 @@ export interface ListRepoTrustedPublishersRequest {
   namespace: string;
   repo: string;
 }
-export type ListRepoTrustedPublishersResponseBodyItemClaimsValueCase0 =
-  CreateRepoTrustedPublisherRequestClaimsValueCase0;
-export type ListRepoTrustedPublishersResponseBodyItemClaimsValueCase1 =
-  CreateRepoTrustedPublisherRequestClaimsValueCase0;
+export type ListRepoTrustedPublishersResponseBodyItemClaimsValueCase0Kind = "eq";
+export interface ListRepoTrustedPublishersResponseBodyItemClaimsValueCase0 {
+  kind: ListRepoTrustedPublishersResponseBodyItemClaimsValueCase0Kind;
+  value: string;
+}
+export type ListRepoTrustedPublishersResponseBodyItemClaimsValueCase1Kind = "prefix";
+export interface ListRepoTrustedPublishersResponseBodyItemClaimsValueCase1 {
+  kind: ListRepoTrustedPublishersResponseBodyItemClaimsValueCase1Kind;
+  value: string;
+}
 /** The claim must equal `value` (`eq`) or start with it (`prefix`). */
 export type ListRepoTrustedPublishersResponseBodyItemClaimsValue =
-  | CreateRepoTrustedPublisherRequestClaimsValueCase0
-  | CreateRepoTrustedPublisherRequestClaimsValueCase0;
+  | ListRepoTrustedPublishersResponseBodyItemClaimsValueCase0
+  | ListRepoTrustedPublishersResponseBodyItemClaimsValueCase1;
 export type ListRepoTrustedPublishersResponseBodyItemClaimsMap = {
   [key: string]: ListRepoTrustedPublishersResponseBodyItemClaimsValue | undefined;
 };
+export type ListRepoTrustedPublishersResponseBodyItemConfiguredByCase0Type = "org";
 export type ListRepoTrustedPublishersResponseBodyItemConfiguredByCase0Plan =
   | "team"
   | "enterprise"
@@ -886,10 +932,12 @@ export interface ListRepoTrustedPublishersResponseBodyItemConfiguredByCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: ListRepoTrustedPublishersResponseBodyItemConfiguredByCase0Type;
   plan?: ListRepoTrustedPublishersResponseBodyItemConfiguredByCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type ListRepoTrustedPublishersResponseBodyItemConfiguredByCase1Type = "user";
+export type ListRepoTrustedPublishersResponseBodyItemConfiguredByCase1PrimaryOrgType = "org";
 export type ListRepoTrustedPublishersResponseBodyItemConfiguredByCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -905,7 +953,7 @@ export interface ListRepoTrustedPublishersResponseBodyItemConfiguredByCase1Prima
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: ListRepoTrustedPublishersResponseBodyItemConfiguredByCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: ListRepoTrustedPublishersResponseBodyItemConfiguredByCase1PrimaryOrgPlan | undefined;
@@ -926,7 +974,7 @@ export interface ListRepoTrustedPublishersResponseBodyItemConfiguredByCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: ListRepoTrustedPublishersResponseBodyItemConfiguredByCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: ListRepoTrustedPublishersResponseBodyItemConfiguredByCase1PrimaryOrg | undefined;

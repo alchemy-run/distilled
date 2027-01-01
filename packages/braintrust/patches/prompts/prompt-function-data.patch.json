@@ -1,0 +1,45 @@
+{
+  "description": "Read the `function_data` that prompt reads return. The spec's `Prompt` has no `function_data`, but observed live 2026-12-19 `GET /v1/prompt/{prompt_id}` and `GET /v1/prompt?project_id=…` return each prompt with `\"function_data\":{\"type\":\"prompt\"}` (prompt `distilled-p3-mxtzie9x-prompt`), so `getPrompt` and `listPrompts` (also `.items` and `.pages`) failed under `ResponseValidation.strict` with `BraintrustParseError` (unmodeled key `function_data`). The `POST`, `PUT` and `PATCH` replies on the same prompt carried no `function_data`, so the member is optional. It is the `{ type: \"prompt\" }` arm of the spec's `FunctionData` (the value a prompt's function row holds), added to this model as `PromptFunctionData`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.prompts#PromptFunctionDataType",
+      "value": {
+        "type": "enum",
+        "members": {
+          "PROMPT": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "prompt"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.prompts#PromptFunctionData",
+      "value": {
+        "type": "structure",
+        "members": {
+          "type": {
+            "target": "dev.braintrust.prompts#PromptFunctionDataType",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/dev.braintrust.prompts#Prompt/members/function_data",
+      "value": {
+        "target": "dev.braintrust.prompts#PromptFunctionData",
+        "traits": {
+          "smithy.api#documentation": "The prompt's function data: always `{ type: \"prompt\" }`. Returned by reads, not by create or update."
+        }
+      }
+    }
+  ]
+}

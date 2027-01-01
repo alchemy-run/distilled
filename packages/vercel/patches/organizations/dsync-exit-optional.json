@@ -1,0 +1,9 @@
+{
+  "description": "The spec lists `dsyncExitStartedAt` as required in the putOrganizationTeamDsync response (PUT /v1/organizations/{organizationId}/teams/{targetTeamId}/dsync). The same operation's description says the response adds it only when a team moves back to `team` while the Organization's directory is syncing, and the spec's OrganizationTeam schemas have it optional with \"Present only while the memberships the directory grants are being written as stored rows\". This makes it optional here too.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.vercel.organizations#PutOrganizationTeamDsyncResponse/members/dsyncExitStartedAt/traits/smithy.api#required"
+    }
+  ]
+}

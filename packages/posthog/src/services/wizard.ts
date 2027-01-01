@@ -4,7 +4,13 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { PosthogServiceErrors } from "../errors.ts";
-import { PosthogProtocol, type PosthogOpError, type PosthogOpContext } from "../protocol.ts";
+import {
+  PosthogProtocol,
+  PosthogPublicProtocol,
+  type PosthogPublicOpContext,
+  type PosthogOpError,
+  type PosthogOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -91,7 +97,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -246,15 +252,19 @@ export interface WizardInstallStart {
 }
 /** * `local` - local * `cloud` - cloud */
 export type RunEnvironmentEnum = "local" | "cloud";
+/** Selects a folder on the user's machine as the workspace. */
+export type LocalFolderWorkspaceType = "local_folder";
 export interface LocalFolderWorkspace {
   /** Selects a folder on the user's machine as the workspace. */
-  type: string;
+  type: LocalFolderWorkspaceType;
   /** Name of the project in the local folder. */
   project_name: string;
 }
+/** Selects a GitHub repository as the workspace. */
+export type GitRepositoryWorkspaceType = "git_repository";
 export interface GitRepositoryWorkspace {
   /** Selects a GitHub repository as the workspace. */
-  type: string;
+  type: GitRepositoryWorkspaceType;
   /** GitHub repository in owner/name format. */
   repository: string;
 }
@@ -1259,13 +1269,13 @@ export const listWizardToolCatalog: API.OperationMethod<
   ListWizardToolCatalogRequest,
   WizardToolCatalog,
   ListWizardToolCatalogError,
-  PosthogOpContext
+  PosthogPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(240, __c15, 0) as any as S.Schema<ListWizardToolCatalogRequest>,
   output: __S(245, __c15, 5) as any as S.Schema<WizardToolCatalog>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
-  protocol: PosthogProtocol,
+  protocol: PosthogPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListWizardToolCatalog",

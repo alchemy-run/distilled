@@ -11,13 +11,10 @@
  * @example
  * ```ts
  * import * as Machines from "@distilled.cloud/fly-io/machines";
- * import * as Mpg from "@distilled.cloud/fly-io/mpg";
  * import * as Sprites from "@distilled.cloud/fly-io/sprites";
  *
  * yield* Machines.listApps({ org_slug });
- * yield* Mpg.createCluster({
- *   name, region, org_slug, plan, pg_major_version: "16", storage_in_gb: 10,
- * });
+ * yield* Machines.createPostgres({ name, region, org_slug, plan: "basic" });
  * yield* Sprites.createSprite({ name, labels: ["alchemy"] });
  * ```
  *
@@ -29,11 +26,12 @@ export * from "./errors.ts";
 export * as T from "./traits.ts";
 export {
   FlyIoProtocol,
-  FlyApiProtocol,
+  FlyIoPublicProtocol,
   SpritesProtocol,
   MachineIdentity,
   type FlyIoOpError,
   type FlyIoOpContext,
+  type FlyIoPublicOpContext,
   type SpritesOpError,
   type SpritesOpContext,
 } from "./protocol.ts";

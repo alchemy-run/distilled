@@ -182,12 +182,12 @@ export type DownloadResponseComplianceReportList = Array<ComplianceReportItem>;
 /** Compliance pdf report */
 export interface DownloadResponseCompliancePdfReport {
   /** The uri of compliance pdf report */
-  sasUri?: string | undefined;
+  sasUri?: Redacted.Redacted<string> | undefined;
 }
 /** The detailed compliance pdf report */
 export interface DownloadResponseComplianceDetailedPdfReport {
   /** The uri of detailed compliance pdf report */
-  sasUri?: string | undefined;
+  sasUri?: Redacted.Redacted<string> | undefined;
 }
 /** Object that includes all the possible response for the download operation. */
 export interface DownloadResponse {
@@ -3356,7 +3356,7 @@ function __c43(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          sasUri: S.optional(S.String),
+          sasUri: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "DownloadResponseCompliancePdfReport" });
     case 6:

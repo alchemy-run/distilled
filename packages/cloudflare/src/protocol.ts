@@ -33,6 +33,7 @@ import {
   TooManyRequests,
   Unauthorized,
   InvalidInput,
+  isRetryableServerStatus,
 } from "@distilled.cloud/core/errors";
 import type {
   DeclaredError,
@@ -55,6 +56,7 @@ import {
   matchTypedError,
   nameOf,
   responseHeaderMembers,
+  uriTemplate,
   withResponseHeaders,
   type ResponseHeaderMember,
 } from "@distilled.cloud/core/protocol-http";
@@ -88,6 +90,7 @@ import type * as HttpClientRequest from "effect/http/HttpClientRequest";
 import type * as HttpClientResponse from "effect/http/HttpClientResponse";
 import type * as AST from "effect/SchemaAST";
 import {
+  ApiBaseUrl,
   Credentials,
   formatHeaders,
   type CredentialsError,
@@ -150,10 +153,17 @@ const envelopeErrorMessage = (
  */
 export type CloudflareOpError =
   | CloudflareServiceError
-  | ErrorOf<typeof CloudflareProtocol | typeof CloudflarePaginatedProtocol>;
+  | ErrorOf<
+      | typeof CloudflareProtocol
+      | typeof CloudflarePaginatedProtocol
+      | typeof CloudflarePublicProtocol
+    >;
 
 /** Context (requirements) shared by every generated Cloudflare operation. */
 export type CloudflareOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the operations that send no credentials (`CloudflarePublicProtocol`). */
+export type CloudflarePublicOpContext = HttpClient.HttpClient;
 
 /**
  * An instance of `cls`, a class of the service's errors, built from the
@@ -272,7 +282,7 @@ const httpStatusError = (
       retryAfter: parseRetryAfterForStatus(status, headers),
     });
   }
-  if (status >= 500) {
+  if (isRetryableServerStatus(status)) {
     return new InternalServerError({
       message,
       retryAfter: parseRetryAfterForStatus(status, headers),
@@ -342,11 +352,11 @@ const hostFor = (
 // calling fiber's context on every request instead.
 const requestFor = (
   context: Context.Context<any>,
-  creds: ResolvedCredentials,
+  auth: Auth,
   input: unknown,
   inputAst: AST.AST,
 ): Effect.Effect<HttpClientRequest.HttpClientRequest, InvalidInput | SdkError> => {
-  const headers = formatHeaders(creds);
+  const headers = auth.headers;
   // The `Jurisdiction` layer, for operations marked `T.Jurisdiction()`. A
   // `jurisdiction` member set on the call is a header too, and wins.
   const jurisdiction = Context.getOrUndefined(context, Jurisdiction);
@@ -358,7 +368,7 @@ const requestFor = (
     buildRequest({
       input: plain,
       inputAst,
-      baseUrl: host ?? creds.apiBaseUrl,
+      baseUrl: host ?? auth.apiBaseUrl,
       headers,
       mapMemberHeader: bearerPrefixAuthorization,
       unknownKeyToWire: camelToSnake,
@@ -371,24 +381,30 @@ const JURISDICTION_HEADER = "cf-r2-jurisdiction";
 const takesJurisdiction = (inputAst: AST.AST): boolean =>
   getAnn(inputAst, jurisdictionSymbol) !== undefined;
 
-/**
- * The calling fiber's credentials, then `f` on them. The Credentials service
- * holds an effect -- resolving it per request picks up token refreshes. What
- * it fails with ({@link CredentialsError}) reaches every operation through
- * the protocol.
- */
-const withCredentials = <B, E>(
-  context: Context.Context<any>,
-  f: (creds: ResolvedCredentials) => Effect.Effect<B, E>,
-): Effect.Effect<B, CredentialsError | E, Credentials> =>
-  API.withValue(Context.get(context, Credentials), f);
+interface Auth {
+  readonly headers: Record<string, string>;
+  readonly apiBaseUrl: string;
+}
 
-const encode = ({ input, inputAst }: EncodeArgs) =>
-  Effect.withFiber((fiber) =>
-    withCredentials(fiber.context as Context.Context<any>, (creds) =>
-      requestFor(fiber.context as Context.Context<any>, creds, input, inputAst),
-    ),
+interface AuthSource<E, R> {
+  <B, E2>(
+    context: Context.Context<any>,
+    f: (auth: Auth) => Effect.Effect<B, E2>,
+  ): Effect.Effect<B, E | E2, R>;
+}
+
+/**
+ * The calling fiber's credentials. The Credentials service holds an effect --
+ * resolving it per request picks up token refreshes. What it fails with
+ * ({@link CredentialsError}) reaches every operation through the protocol.
+ */
+const withCredentials: AuthSource<CredentialsError, Credentials> = (context, f) =>
+  API.withValue(Context.get(context, Credentials), (creds: ResolvedCredentials) =>
+    f({ headers: formatHeaders(creds), apiBaseUrl: creds.apiBaseUrl }),
   );
+
+const withoutCredentials: AuthSource<never, never> = (context, f) =>
+  API.withValue(Context.get(context, ApiBaseUrl), (apiBaseUrl) => f({ headers: {}, apiBaseUrl }));
 
 /** Shallow-camelCase the keys of the envelope's `result_info` block. */
 const camelizeKeys = (v: unknown): unknown => {
@@ -479,7 +495,11 @@ type DecodeError =
  * additionally maps the envelope's top-level `result_info` onto the output
  * member marked with `T.ResultInfo()`, camelCased.
  */
-const makeProtocol = (options: { readonly resultInfo: boolean }) => {
+const makeProtocol = <AE, AR>(options: {
+  readonly resultInfo: boolean;
+  readonly auth: AuthSource<AE, AR>;
+}) => {
+  const withAuth = options.auth;
   const decodeResponse = (
     context: Context.Context<any>,
     response: HttpClientResponse.HttpClientResponse,
@@ -618,7 +638,7 @@ const makeProtocol = (options: { readonly resultInfo: boolean }) => {
               );
             }
           }
-          if (status >= 500) {
+          if (isRetryableServerStatus(status)) {
             return Effect.fail(httpStatusError(errorClasses, status, errorMessage, headers));
           }
 
@@ -743,34 +763,45 @@ const makeProtocol = (options: { readonly resultInfo: boolean }) => {
   const call = (op: Operation, input: unknown) =>
     Effect.withFiber((fiber) => {
       const context = fiber.context as Context.Context<any>;
-      return withCredentials(context, (creds) => {
+      return withAuth(context, (auth) => {
         const client = Context.get(context, HttpClient.HttpClient);
-        return Effect.flatMap(requestFor(context, creds, input, op.inputAst), (request) =>
-          Effect.flatMap(Send.send(context, client, request), (response) =>
-            Telemetry.phase(
-              context,
-              "cloudflare.decode",
-              decodeResponse(context, response, op.outputAst, op.errors),
-            ),
+        return Effect.flatMap(requestFor(context, auth, input, op.inputAst), (request) =>
+          Effect.flatMap(
+            Send.send(context, client, request, undefined, uriTemplate(op.inputAst)),
+            (response) =>
+              Telemetry.phase(
+                context,
+                "cloudflare.decode",
+                decodeResponse(context, response, op.outputAst, op.errors),
+              ),
           ),
         );
       });
     });
 
   const methods = {
-    encode,
+    encode: ({ input, inputAst }: EncodeArgs) =>
+      Effect.withFiber((fiber) =>
+        withAuth(fiber.context as Context.Context<any>, (auth) =>
+          requestFor(fiber.context as Context.Context<any>, auth, input, inputAst),
+        ),
+      ),
     decode: ({ response, outputAst, errors }: DecodeArgs) =>
       Effect.withFiber((fiber) =>
         decodeResponse(fiber.context as Context.Context<any>, response, outputAst, errors),
       ),
     call,
   } satisfies Protocol<unknown, unknown>;
-  // Typed from the methods above: what they fail with, what they read.
-  const protocol: ProtocolOf<typeof methods> = methods;
-  return protocol;
+  return methods;
 };
 
-export const CloudflareProtocol = /*@__PURE__*/ makeProtocol({ resultInfo: false });
+type CloudflareProtocolOf<AE, AR> = ProtocolOf<ReturnType<typeof makeProtocol<AE, AR>>>;
+
+export const CloudflareProtocol: CloudflareProtocolOf<CredentialsError, Credentials> =
+  /*@__PURE__*/ makeProtocol({
+    resultInfo: false,
+    auth: withCredentials,
+  });
 
 /**
  * Protocol for paginated operations: identical to {@link CloudflareProtocol}
@@ -778,4 +809,19 @@ export const CloudflareProtocol = /*@__PURE__*/ makeProtocol({ resultInfo: false
  * the member marked `T.ResultInfo()`, camelCased) so `.pages()` / `.items()`
  * can advance and callers can read totals.
  */
-export const CloudflarePaginatedProtocol = /*@__PURE__*/ makeProtocol({ resultInfo: true });
+export const CloudflarePaginatedProtocol: CloudflareProtocolOf<CredentialsError, Credentials> =
+  /*@__PURE__*/ makeProtocol({
+    resultInfo: true,
+    auth: withCredentials,
+  });
+
+/**
+ * Protocol for the operations the spec marks public (`security: []`), such
+ * as `listIps`: identical to {@link CloudflareProtocol} but it sends no
+ * credentials.
+ */
+export const CloudflarePublicProtocol: CloudflareProtocolOf<never, never> =
+  /*@__PURE__*/ makeProtocol({
+    resultInfo: false,
+    auth: withoutCredentials,
+  });

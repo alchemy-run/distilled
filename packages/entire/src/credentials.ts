@@ -18,6 +18,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -40,6 +41,33 @@ export class Credentials
     "EntireCredentials",
   ) {}
 
+export type BaseUrls = Pick<Config, "coreBaseUrl" | "apiBaseUrl">;
+
+/**
+ * The Core and cell origins of the operations that send no credentials.
+ * Default {@link DEFAULT_CORE_BASE_URL} and {@link DEFAULT_API_BASE_URL};
+ * `credentials` and `CredentialsFromEnv` set them to their own.
+ */
+export const PublicBaseUrls = /*@__PURE__*/ Context.Reference<Effect.Effect<BaseUrls>>(
+  "EntirePublicBaseUrls",
+  {
+    defaultValue: () =>
+      Effect.succeed({ coreBaseUrl: DEFAULT_CORE_BASE_URL, apiBaseUrl: DEFAULT_API_BASE_URL }),
+  },
+);
+
+const layerOf = (config: Config): Layer.Layer<Credentials, ConfigError> =>
+  Layer.unwrap(
+    Effect.gen(function* () {
+      const coreBaseUrl = yield* checkBaseUrl("Entire coreBaseUrl", config.coreBaseUrl);
+      const apiBaseUrl = yield* checkBaseUrl("Entire apiBaseUrl", config.apiBaseUrl);
+      return Layer.mergeAll(
+        Layer.succeed(Credentials, Effect.succeed({ ...config, coreBaseUrl, apiBaseUrl })),
+        Layer.succeed(PublicBaseUrls, Effect.succeed({ coreBaseUrl, apiBaseUrl })),
+      );
+    }),
+  );
+
 const envConfig = /*@__PURE__*/ EffectConfig.all({
   token: /*@__PURE__*/ EffectConfig.Redacted("ENTIRE_TOKEN"),
   coreBaseUrl: /*@__PURE__*/ EffectConfig.String("ENTIRE_CORE_BASE_URL").pipe(
@@ -57,8 +85,7 @@ const envConfig = /*@__PURE__*/ EffectConfig.all({
  * Its configuration is read and checked once, when the layer is built: a
  * problem there fails the layer with `ConfigError`.
  */
-export const CredentialsFromEnv = /*@__PURE__*/ Layer.effect(
-  Credentials,
+export const CredentialsFromEnv = /*@__PURE__*/ Layer.unwrap(
   /*@__PURE__*/ Effect.map(
     /*@__PURE__*/ envConfig.pipe(
       /*@__PURE__*/ Effect.mapError(
@@ -68,7 +95,7 @@ export const CredentialsFromEnv = /*@__PURE__*/ Layer.effect(
           }),
       ),
     ),
-    (config) => Effect.succeed(config),
+    (config) => layerOf(config),
   ),
 );
 
@@ -77,12 +104,9 @@ export const credentials = (config: {
   readonly token: Redacted.Redacted<string>;
   readonly coreBaseUrl?: string;
   readonly apiBaseUrl?: string;
-}): Layer.Layer<Credentials> =>
-  Layer.succeed(
-    Credentials,
-    Effect.succeed({
-      token: config.token,
-      coreBaseUrl: config.coreBaseUrl ?? DEFAULT_CORE_BASE_URL,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
-    }),
-  );
+}): Layer.Layer<Credentials, ConfigError> =>
+  layerOf({
+    token: config.token,
+    coreBaseUrl: config.coreBaseUrl ?? DEFAULT_CORE_BASE_URL,
+    apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
+  });

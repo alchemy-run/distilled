@@ -3,7 +3,12 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { PosthogServiceErrors } from "../errors.ts";
-import { PosthogProtocol, type PosthogOpError, type PosthogOpContext } from "../protocol.ts";
+import {
+  PosthogPublicProtocol,
+  type PosthogPublicOpContext,
+  type PosthogOpError,
+  type PosthogOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -50,13 +55,13 @@ export const listCodeSandboxPricing: API.OperationMethod<
   ListCodeSandboxPricingRequest,
   SandboxComputePricing,
   ListCodeSandboxPricingError,
-  PosthogOpContext
+  PosthogPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<ListCodeSandboxPricingRequest>,
   output: __S(3, __c0, 3) as any as S.Schema<SandboxComputePricing>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
-  protocol: PosthogProtocol,
+  protocol: PosthogPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCodeSandboxPricing",

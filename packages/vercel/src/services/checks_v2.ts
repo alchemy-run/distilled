@@ -67,7 +67,7 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -1481,8 +1481,8 @@ export const createDeploymentCheckRun: API.OperationMethod<
   CreateDeploymentCheckRunError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<CreateDeploymentCheckRunRequest>,
-  output: __S(13, __c3, 1) as any as S.Schema<CreateDeploymentCheckRunResponse>,
+  input: __S(48, __c3, 0) as any as S.Schema<CreateDeploymentCheckRunRequest>,
+  output: __S(80, __c5, 0) as any as S.Schema<CreateDeploymentCheckRunResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1499,8 +1499,8 @@ export const createProjectCheck: API.OperationMethod<
   CreateProjectCheckError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<CreateProjectCheckRequest>,
-  output: __S(17, __c4, 1) as any as S.Schema<CreateProjectCheckResponse>,
+  input: __S(116, __c7, 4) as any as S.Schema<CreateProjectCheckRequest>,
+  output: __S(129, __c8, 1) as any as S.Schema<CreateProjectCheckResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1517,8 +1517,8 @@ export const deleteProjectCheck: API.OperationMethod<
   DeleteProjectCheckError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<DeleteProjectCheckRequest>,
-  output: __S(25, __c6, 1) as any as S.Schema<DeleteProjectCheckResponse>,
+  input: __S(144, __c9, 0) as any as S.Schema<DeleteProjectCheckRequest>,
+  output: __S(145, __c9, 1) as any as S.Schema<DeleteProjectCheckResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1535,8 +1535,8 @@ export const getDeploymentCheckRun: API.OperationMethod<
   GetDeploymentCheckRunError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<GetDeploymentCheckRunRequest>,
-  output: __S(29, __c7, 1) as any as S.Schema<GetDeploymentCheckRunResponse>,
+  input: __S(160, __c10, 0) as any as S.Schema<GetDeploymentCheckRunRequest>,
+  output: __S(80, __c5, 0) as any as S.Schema<GetDeploymentCheckRunResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1553,8 +1553,8 @@ export const getProjectCheck: API.OperationMethod<
   GetProjectCheckError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<GetProjectCheckRequest>,
-  output: __S(33, __c8, 1) as any as S.Schema<GetProjectCheckResponse>,
+  input: __S(176, __c11, 0) as any as S.Schema<GetProjectCheckRequest>,
+  output: __S(129, __c8, 1) as any as S.Schema<GetProjectCheckResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1571,8 +1571,8 @@ export const listCheckRuns: API.OperationMethod<
   ListCheckRunsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36, __c9, 0) as any as S.Schema<ListCheckRunsRequest>,
-  output: __S(38, __c9, 2) as any as S.Schema<ListCheckRunsResponse>,
+  input: __S(192, __c12, 0) as any as S.Schema<ListCheckRunsRequest>,
+  output: __S(209, __c13, 1) as any as S.Schema<ListCheckRunsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1589,8 +1589,8 @@ export const listDeploymentCheckRuns: API.OperationMethod<
   ListDeploymentCheckRunsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<ListDeploymentCheckRunsRequest>,
-  output: __S(42, __c10, 2) as any as S.Schema<ListDeploymentCheckRunsResponse>,
+  input: __S(224, __c14, 0) as any as S.Schema<ListDeploymentCheckRunsRequest>,
+  output: __S(209, __c13, 1) as any as S.Schema<ListDeploymentCheckRunsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1608,7 +1608,7 @@ export const listProjectChecks: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<ListProjectChecksRequest>,
-  output: __S(3, __c0, 3) as any as S.Schema<ListProjectChecksResponse>,
+  output: __S(2, __c0, 2) as any as S.Schema<ListProjectChecksResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1625,8 +1625,8 @@ export const updateDeploymentCheckRun: API.OperationMethod<
   UpdateDeploymentCheckRunError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c1, 0) as any as S.Schema<UpdateDeploymentCheckRunRequest>,
-  output: __S(5, __c1, 1) as any as S.Schema<UpdateDeploymentCheckRunResponse>,
+  input: __S(16, __c1, 0) as any as S.Schema<UpdateDeploymentCheckRunRequest>,
+  output: __S(80, __c5, 0) as any as S.Schema<UpdateDeploymentCheckRunResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1643,8 +1643,8 @@ export const updateProjectCheck: API.OperationMethod<
   UpdateProjectCheckError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<UpdateProjectCheckRequest>,
-  output: __S(9, __c2, 1) as any as S.Schema<UpdateProjectCheckResponse>,
+  input: __S(32, __c2, 0) as any as S.Schema<UpdateProjectCheckRequest>,
+  output: __S(129, __c8, 1) as any as S.Schema<UpdateProjectCheckResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1666,32 +1666,12 @@ function __c0(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v2/projects/{projectIdOrName}/checks", code: 200 })),
       ).annotate({ identifier: "ListProjectChecksRequest" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          blocks: S.String,
-          createdAt: S.Number,
-          deletedAt: S.optional(S.Number),
-          id: S.String,
-          isRerequestable: S.Boolean,
-          name: S.String,
-          ownerId: S.String,
-          projectId: S.String,
-          requires: S.String,
-          source: S.Unknown,
-          sourceIntegrationConfigurationId: S.optional(S.String),
-          sourceKind: S.String,
-          targets: __S(20, __c5, 0),
-          timeout: S.Number,
-          updatedAt: S.Number,
-        }),
-      ).annotate({ identifier: "ListProjectChecksResponseChecksItem" });
+      return S.Array(__S(129, __c8, 1));
     case 2:
-      return S.Array(__S(1, __c0, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
-          availableNativeChecks: __S(20, __c5, 0),
-          checks: __S(2, __c0, 2),
+          availableNativeChecks: __S(64, __c4, 0),
+          checks: __S(1, __c0, 1),
         }),
       ).annotate({ identifier: "ListProjectChecksResponse" });
   }
@@ -1720,10 +1700,6 @@ function __c1(j: number): any {
           }),
         ),
       ).annotate({ identifier: "UpdateDeploymentCheckRunRequest" });
-    case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
-        identifier: "UpdateDeploymentCheckRunResponse",
-      });
   }
 }
 function __c2(j: number): any {
@@ -1738,7 +1714,7 @@ function __c2(j: number): any {
           name: S.optional(S.String),
           isRerequestable: S.optional(S.Boolean),
           requires: S.optional(S.String),
-          targets: S.optional(__S(20, __c5, 0)),
+          targets: S.optional(__S(64, __c4, 0)),
           blocks: S.optional(S.String),
           timeout: S.optional(S.Number),
         }).pipe(
@@ -1749,26 +1725,6 @@ function __c2(j: number): any {
           }),
         ),
       ).annotate({ identifier: "UpdateProjectCheckRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          blocks: S.String,
-          createdAt: S.Number,
-          deletedAt: S.optional(S.Number),
-          id: S.String,
-          isRerequestable: S.Boolean,
-          name: S.String,
-          ownerId: S.String,
-          projectId: S.String,
-          requires: S.String,
-          source: S.Unknown,
-          sourceIntegrationConfigurationId: S.optional(S.String),
-          sourceKind: S.String,
-          targets: __S(20, __c5, 0),
-          timeout: S.Number,
-          updatedAt: S.Number,
-        }),
-      ).annotate({ identifier: "UpdateProjectCheckResponse" });
   }
 }
 function __c3(j: number): any {
@@ -1784,15 +1740,224 @@ function __c3(j: number): any {
           T.Http({ method: "POST", uri: "/v2/deployments/{deploymentId}/check-runs", code: 200 }),
         ),
       ).annotate({ identifier: "CreateDeploymentCheckRunRequest" });
-    case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
-        identifier: "CreateDeploymentCheckRunResponse",
-      });
   }
 }
 function __c4(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          externalResourceId: S.optional(S.String),
+          integrationConfigurationId: S.String,
+          integrationId: S.String,
+          kind: S.String,
+          resourceId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateDeploymentCheckRunResponseBodyCase0SourceCase0" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          webhookId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateDeploymentCheckRunResponseBodyCase0SourceCase1" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          externalCheckName: S.String,
+          kind: S.String,
+          provider: S.String,
+        }),
+      ).annotate({ identifier: "CreateDeploymentCheckRunResponseBodyCase0SourceCase2" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => __S(110, __c6, 14).pipe(T.RawResponseRoot())).annotate({
+        identifier: "CreateDeploymentCheckRunResponse",
+      });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          invocationAttempt: S.Number,
+          invocationId: S.String,
+          jobDefinitionId: S.String,
+          jobRunAttempt: S.Number,
+        }),
+      ).annotate({ identifier: "CreateDeploymentCheckRunResponseBodyCase0ExpectationRef" });
+    case 1:
+      return S.Record(S.String, S.Unknown);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          failed: S.Number,
+          pending: S.Number,
+          succeeded: S.Number,
+          total: S.Number,
+        }),
+      ).annotate({ identifier: "CreateDeploymentCheckRunResponseBodyCase0TaskSummary" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          origin: S.optional(S.String),
+          subKind: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateDeploymentCheckRunResponseBodyCase0SourceCase3" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+        }),
+      ).annotate({
+        identifier: "CreateDeploymentCheckRunResponseBodyCase0SourceCase4SelectionCase0",
+      });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          failIfNoMatch: S.optional(S.Boolean),
+          filters: __S(64, __c4, 0),
+          job: S.String,
+          kind: S.String,
+          task: S.String,
+        }),
+      ).annotate({
+        identifier: "CreateDeploymentCheckRunResponseBodyCase0SourceCase4SelectionCase2",
+      });
+    case 6:
+      return S.Union([__S(100, __c6, 4), __S(100, __c6, 4), __S(101, __c6, 5)]);
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          origin: S.String,
+          selection: __S(102, __c6, 6),
+          subKind: S.String,
+        }),
+      ).annotate({ identifier: "CreateDeploymentCheckRunResponseBodyCase0SourceCase4" });
+    case 8:
+      return S.Union([
+        __S(65, __c4, 1),
+        __S(66, __c4, 2),
+        __S(67, __c4, 3),
+        __S(99, __c6, 3),
+        __S(103, __c6, 7),
+      ]);
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          blocks: S.optional(S.String),
+          completedAt: S.optional(S.Number),
+          conclusion: S.optional(S.String),
+          conclusionText: S.optional(S.String),
+          createdAt: S.Number,
+          deploymentId: S.String,
+          expectationRef: S.optional(__S(96, __c6, 0)),
+          expectationRevision: S.optional(S.Number),
+          externalId: S.optional(S.String),
+          externalUrl: S.optional(S.String),
+          id: S.String,
+          name: S.String,
+          output: S.optional(__S(97, __c6, 1)),
+          ownerId: S.String,
+          projectId: S.optional(S.String),
+          requires: S.optional(S.String),
+          startedAt: S.optional(S.Number),
+          status: S.String,
+          targets: S.optional(__S(64, __c4, 0)),
+          taskSummary: S.optional(__S(98, __c6, 2)),
+          timeout: S.Number,
+          updatedAt: S.Number,
+          checkId: S.String,
+          source: __S(104, __c6, 8),
+        }),
+      ).annotate({ identifier: "CreateDeploymentCheckRunResponseBodyCase0" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          invocationAttempt: S.optional(S.Number),
+          invocationId: S.String,
+          jobDefinitionId: S.String,
+          origin: S.String,
+          subKind: S.String,
+        }),
+      ).annotate({ identifier: "CreateDeploymentCheckRunResponseBodyCase1SourceCase0" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          origin: S.String,
+          subKind: S.String,
+        }),
+      ).annotate({ identifier: "CreateDeploymentCheckRunResponseBodyCase1SourceCase1" });
+    case 12:
+      return S.Union([__S(106, __c6, 10), __S(107, __c6, 11)]);
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          blocks: S.optional(S.String),
+          completedAt: S.optional(S.Number),
+          conclusion: S.optional(S.String),
+          conclusionText: S.optional(S.String),
+          createdAt: S.Number,
+          deploymentId: S.String,
+          expectationRef: S.optional(__S(96, __c6, 0)),
+          expectationRevision: S.optional(S.Number),
+          externalId: S.optional(S.String),
+          externalUrl: S.optional(S.String),
+          id: S.String,
+          name: S.String,
+          output: S.optional(__S(97, __c6, 1)),
+          ownerId: S.String,
+          projectId: S.optional(S.String),
+          requires: S.optional(S.String),
+          startedAt: S.optional(S.Number),
+          status: S.String,
+          targets: S.optional(__S(64, __c4, 0)),
+          taskSummary: S.optional(__S(98, __c6, 2)),
+          timeout: S.Number,
+          updatedAt: S.Number,
+          source: __S(108, __c6, 12),
+        }),
+      ).annotate({ identifier: "CreateDeploymentCheckRunResponseBodyCase1" });
+    case 14:
+      return S.Union([__S(105, __c6, 9), __S(109, __c6, 13)]);
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.optional(S.String),
+          integrationId: S.optional(S.String),
+          integrationConfigurationId: S.optional(S.String),
+          resourceId: S.optional(S.String),
+          externalResourceId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateProjectCheckRequestSourceCase0" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          webhookId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateProjectCheckRequestSourceCase1" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          externalCheckName: S.String,
+          provider: S.String,
+        }),
+      ).annotate({ identifier: "CreateProjectCheckRequestSourceCase2" });
+    case 3:
+      return S.Union([__S(112, __c7, 0), __S(113, __c7, 1), __S(114, __c7, 2)]);
+    case 4:
       return S.suspend(() =>
         S.Struct({
           projectIdOrName: S.String.pipe(T.Label()),
@@ -1801,14 +1966,20 @@ function __c4(j: number): any {
           name: S.String,
           isRerequestable: S.optional(S.Boolean),
           requires: S.String,
-          targets: S.optional(__S(20, __c5, 0)),
+          targets: S.optional(__S(64, __c4, 0)),
           blocks: S.optional(S.String),
-          source: S.optional(S.Unknown),
+          source: S.optional(__S(115, __c7, 3)),
           timeout: S.optional(S.Number),
         }).pipe(
           T.Http({ method: "POST", uri: "/v2/projects/{projectIdOrName}/checks", code: 200 }),
         ),
       ).annotate({ identifier: "CreateProjectCheckRequest" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([__S(65, __c4, 1), __S(66, __c4, 2), __S(67, __c4, 3)]);
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -1821,23 +1992,17 @@ function __c4(j: number): any {
           ownerId: S.String,
           projectId: S.String,
           requires: S.String,
-          source: S.Unknown,
+          source: __S(128, __c8, 0),
           sourceIntegrationConfigurationId: S.optional(S.String),
           sourceKind: S.String,
-          targets: __S(20, __c5, 0),
+          targets: __S(64, __c4, 0),
           timeout: S.Number,
           updatedAt: S.Number,
         }),
       ).annotate({ identifier: "CreateProjectCheckResponse" });
   }
 }
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c6(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1862,7 +2027,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "DeleteProjectCheckResponse" });
   }
 }
-function __c7(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1879,13 +2044,9 @@ function __c7(j: number): any {
           }),
         ),
       ).annotate({ identifier: "GetDeploymentCheckRunRequest" });
-    case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
-        identifier: "GetDeploymentCheckRunResponse",
-      });
   }
 }
-function __c8(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1902,29 +2063,9 @@ function __c8(j: number): any {
           }),
         ),
       ).annotate({ identifier: "GetProjectCheckRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          blocks: S.String,
-          createdAt: S.Number,
-          deletedAt: S.optional(S.Number),
-          id: S.String,
-          isRerequestable: S.Boolean,
-          name: S.String,
-          ownerId: S.String,
-          projectId: S.String,
-          requires: S.String,
-          source: S.Unknown,
-          sourceIntegrationConfigurationId: S.optional(S.String),
-          sourceKind: S.String,
-          targets: __S(20, __c5, 0),
-          timeout: S.Number,
-          updatedAt: S.Number,
-        }),
-      ).annotate({ identifier: "GetProjectCheckResponse" });
   }
 }
-function __c9(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1941,17 +2082,21 @@ function __c9(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListCheckRunsRequest" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(110, __c6, 14));
     case 1:
-      return S.Array(S.Unknown);
-    case 2:
       return S.suspend(() =>
         S.Struct({
-          runs: __S(37, __c9, 1),
+          runs: __S(208, __c13, 0),
         }),
       ).annotate({ identifier: "ListCheckRunsResponse" });
   }
 }
-function __c10(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1963,14 +2108,6 @@ function __c10(j: number): any {
           T.Http({ method: "GET", uri: "/v2/deployments/{deploymentId}/check-runs", code: 200 }),
         ),
       ).annotate({ identifier: "ListDeploymentCheckRunsRequest" });
-    case 1:
-      return S.Array(S.Unknown);
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          runs: __S(41, __c10, 1),
-        }),
-      ).annotate({ identifier: "ListDeploymentCheckRunsResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

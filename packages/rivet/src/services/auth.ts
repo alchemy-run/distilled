@@ -55,7 +55,7 @@ export class NamespaceNotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, headers: { "x-rivet-error": "namespace.not_found" } }],
   )
 {
@@ -119,7 +119,7 @@ export interface AuthTargetScopeCase1 {
 }
 /** `"any"` for every resource of the type, or `{ "id": "..." }` for one resource. */
 export type AuthTargetScope = AuthTargetScopeCase0 | AuthTargetScopeCase1;
-export type AuthOperationKind = "read" | "update" | "list" | "create" | "delete";
+export type AuthOperationKind = "read" | "update" | "list" | "create" | "delete" | "fork";
 /** Operations the grant allows on the target. */
 export type AuthTokenGrantOperationsList = Array<AuthOperationKind | (string & {})>;
 export interface AuthTokenGrant {
@@ -171,7 +171,7 @@ export interface ErrorResponse {
   code: string;
   /** Human-readable error message. */
   message: string;
-  /** Extra details. Only present on some errors raised while authenticating or authorizing the request. */
+  /** Extra details on some errors, for example the retry hint of a refusal or the new actor of a pending fork. */
   metadata?: unknown | undefined;
 }
 export type CreateAuthTokenError =

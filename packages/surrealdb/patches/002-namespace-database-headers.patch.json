@@ -1,0 +1,135 @@
+{
+  "description": "The spec names the namespace and database selection headers NS and DB. SurrealDB 2.0 and later reads only Surreal-NS and Surreal-DB and ignores NS and DB without an error, so a statement ran in the default database or in none. Observed on SurrealDB 4.0.2 and 4.1.1 (2026-12-21): RETURN [session::ns(), session::db()] answered [\"main\",\"main\"] or [null,null] with NS/DB and the selected pair with Surreal-NS/Surreal-DB. Server source (src/net/auth.rs): 1.0.x reads only NS/DB, 1.1 to 1.5 reads both, 2.0 and later reads only the Surreal- names. Docs: https://surrealdb.com/docs/operate/upgrading/1x-to-2x",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.surrealdb.api#GetExportRequest/members/nS/traits/smithy.api#httpHeader",
+      "value": "Surreal-NS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.surrealdb.api#GetExportRequest/members/dB/traits/smithy.api#httpHeader",
+      "value": "Surreal-DB"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.surrealdb.api#PostImportRequest/members/nS/traits/smithy.api#httpHeader",
+      "value": "Surreal-NS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.surrealdb.api#PostImportRequest/members/dB/traits/smithy.api#httpHeader",
+      "value": "Surreal-DB"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.surrealdb.api#GetKeyTableRequest/members/nS/traits/smithy.api#httpHeader",
+      "value": "Surreal-NS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.surrealdb.api#GetKeyTableRequest/members/dB/traits/smithy.api#httpHeader",
+      "value": "Surreal-DB"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.surrealdb.api#PostKeyTableRequest/members/nS/traits/smithy.api#httpHeader",
+      "value": "Surreal-NS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.surrealdb.api#PostKeyTableRequest/members/dB/traits/smithy.api#httpHeader",
+      "value": "Surreal-DB"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.surrealdb.api#PutKeyTableRequest/members/nS/traits/smithy.api#httpHeader",
+      "value": "Surreal-NS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.surrealdb.api#PutKeyTableRequest/members/dB/traits/smithy.api#httpHeader",
+      "value": "Surreal-DB"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.surrealdb.api#PatchKeyTableRequest/members/nS/traits/smithy.api#httpHeader",
+      "value": "Surreal-NS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.surrealdb.api#PatchKeyTableRequest/members/dB/traits/smithy.api#httpHeader",
+      "value": "Surreal-DB"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.surrealdb.api#DeleteKeyTableRequest/members/nS/traits/smithy.api#httpHeader",
+      "value": "Surreal-NS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.surrealdb.api#DeleteKeyTableRequest/members/dB/traits/smithy.api#httpHeader",
+      "value": "Surreal-DB"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.surrealdb.api#GetKeyTableIdRequest/members/nS/traits/smithy.api#httpHeader",
+      "value": "Surreal-NS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.surrealdb.api#GetKeyTableIdRequest/members/dB/traits/smithy.api#httpHeader",
+      "value": "Surreal-DB"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.surrealdb.api#PostKeyTableIdRequest/members/nS/traits/smithy.api#httpHeader",
+      "value": "Surreal-NS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.surrealdb.api#PostKeyTableIdRequest/members/dB/traits/smithy.api#httpHeader",
+      "value": "Surreal-DB"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.surrealdb.api#PutKeyTableIdRequest/members/nS/traits/smithy.api#httpHeader",
+      "value": "Surreal-NS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.surrealdb.api#PutKeyTableIdRequest/members/dB/traits/smithy.api#httpHeader",
+      "value": "Surreal-DB"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.surrealdb.api#PatchKeyTableIdRequest/members/nS/traits/smithy.api#httpHeader",
+      "value": "Surreal-NS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.surrealdb.api#PatchKeyTableIdRequest/members/dB/traits/smithy.api#httpHeader",
+      "value": "Surreal-DB"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.surrealdb.api#DeleteKeyTableIdRequest/members/nS/traits/smithy.api#httpHeader",
+      "value": "Surreal-NS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.surrealdb.api#DeleteKeyTableIdRequest/members/dB/traits/smithy.api#httpHeader",
+      "value": "Surreal-DB"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.surrealdb.api#PostSqlRequest/members/nS/traits/smithy.api#httpHeader",
+      "value": "Surreal-NS"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.surrealdb.api#PostSqlRequest/members/dB/traits/smithy.api#httpHeader",
+      "value": "Surreal-DB"
+    }
+  ]
+}

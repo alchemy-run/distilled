@@ -72,7 +72,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -111,8 +111,6 @@ export interface CleanSettingsDockerPruneRequest {
   serverId?: string | undefined;
 }
 export type CleanSettingsDockerPruneResponse = unknown;
-export interface CleanSettingsMonitoringRequest {}
-export type CleanSettingsMonitoringResponse = unknown;
 export interface CleanSettingsSSHPrivateKeyRequest {}
 export type CleanSettingsSSHPrivateKeyResponse = unknown;
 export interface CleanSettingsStoppedContainersRequest {
@@ -137,6 +135,8 @@ export interface GetSettingsCertificateConflictsRequest {
   serverId?: string | undefined;
 }
 export type GetSettingsCertificateConflictsResponse = unknown;
+export interface GetSettingsDemoRequest {}
+export type GetSettingsDemoResponse = unknown;
 export interface GetSettingsDockerDiskUsageRequest {}
 export type GetSettingsDockerDiskUsageResponse = unknown;
 export interface GetSettingsDokployCloudIpsRequest {}
@@ -240,8 +240,9 @@ export interface UpdateSettingsEnforceSSORequest {
   enforceSSO: boolean;
 }
 export type UpdateSettingsEnforceSSOResponse = unknown;
+export type UpdateSettingsLogCleanupRequestCronExpression = "" | (string & {});
 export interface UpdateSettingsLogCleanupRequest {
-  cronExpression: string | null;
+  cronExpression: UpdateSettingsLogCleanupRequestCronExpression | null;
 }
 export type UpdateSettingsLogCleanupResponse = unknown;
 export interface UpdateSettingsMiddlewareTraefikConfigRequest {
@@ -252,6 +253,10 @@ export interface UpdateSettingsRemoteServersOnlyRequest {
   remoteServersOnly: boolean;
 }
 export type UpdateSettingsRemoteServersOnlyResponse = unknown;
+export interface UpdateSettingsS3EnvAuthRequest {
+  enabled: boolean;
+}
+export type UpdateSettingsS3EnvAuthResponse = unknown;
 export interface UpdateSettingsServerRequest {}
 export type UpdateSettingsServerResponse = unknown;
 export interface UpdateSettingsServerIpRequest {
@@ -411,7 +416,7 @@ export const cleanSettingsAllDeploymentQueue: API.OperationMethod<
   CleanSettingsAllDeploymentQueueError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(236, __c59, 0) as any as S.Schema<CleanSettingsAllDeploymentQueueRequest>,
+  input: __S(240, __c60, 0) as any as S.Schema<CleanSettingsAllDeploymentQueueRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<CleanSettingsAllDeploymentQueueResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -428,7 +433,7 @@ export const cleanSettingsDockerBuilder: API.OperationMethod<
   CleanSettingsDockerBuilderError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c60, 0) as any as S.Schema<CleanSettingsDockerBuilderRequest>,
+  input: __S(244, __c61, 0) as any as S.Schema<CleanSettingsDockerBuilderRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<CleanSettingsDockerBuilderResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -445,7 +450,7 @@ export const cleanSettingsDockerPrune: API.OperationMethod<
   CleanSettingsDockerPruneError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(244, __c61, 0) as any as S.Schema<CleanSettingsDockerPruneRequest>,
+  input: __S(248, __c62, 0) as any as S.Schema<CleanSettingsDockerPruneRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<CleanSettingsDockerPruneResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -455,23 +460,6 @@ export const cleanSettingsDockerPrune: API.OperationMethod<
   span: "CleanSettingsDockerPrune",
 }));
 
-export type CleanSettingsMonitoringError = BadRequest | Forbidden | DokployOpError;
-export const cleanSettingsMonitoring: API.OperationMethod<
-  CleanSettingsMonitoringRequest,
-  CleanSettingsMonitoringResponse,
-  CleanSettingsMonitoringError,
-  DokployOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c1, 0) as any as S.Schema<CleanSettingsMonitoringRequest>,
-  output: __S(88, __c22, 0) as any as S.Schema<CleanSettingsMonitoringResponse>,
-  errors: [BadRequest, Forbidden],
-  serviceErrors: DokployServiceErrors,
-  protocol: DokployProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "CleanSettingsMonitoring",
-}));
-
 export type CleanSettingsSSHPrivateKeyError = BadRequest | Forbidden | DokployOpError;
 export const cleanSettingsSSHPrivateKey: API.OperationMethod<
   CleanSettingsSSHPrivateKeyRequest,
@@ -479,7 +467,7 @@ export const cleanSettingsSSHPrivateKey: API.OperationMethod<
   CleanSettingsSSHPrivateKeyError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<CleanSettingsSSHPrivateKeyRequest>,
+  input: __S(4, __c1, 0) as any as S.Schema<CleanSettingsSSHPrivateKeyRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<CleanSettingsSSHPrivateKeyResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -496,7 +484,7 @@ export const cleanSettingsStoppedContainers: API.OperationMethod<
   CleanSettingsStoppedContainersError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<CleanSettingsStoppedContainersRequest>,
+  input: __S(8, __c2, 0) as any as S.Schema<CleanSettingsStoppedContainersRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<CleanSettingsStoppedContainersResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -513,7 +501,7 @@ export const cleanSettingsUnusedImages: API.OperationMethod<
   CleanSettingsUnusedImagesError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<CleanSettingsUnusedImagesRequest>,
+  input: __S(12, __c3, 0) as any as S.Schema<CleanSettingsUnusedImagesRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<CleanSettingsUnusedImagesResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -530,7 +518,7 @@ export const cleanSettingsUnusedVolumes: API.OperationMethod<
   CleanSettingsUnusedVolumesError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<CleanSettingsUnusedVolumesRequest>,
+  input: __S(16, __c4, 0) as any as S.Schema<CleanSettingsUnusedVolumesRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<CleanSettingsUnusedVolumesResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -547,7 +535,7 @@ export const fixSettingsCertificateConflicts: API.OperationMethod<
   FixSettingsCertificateConflictsError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25, __c6, 1) as any as S.Schema<FixSettingsCertificateConflictsRequest>,
+  input: __S(21, __c5, 1) as any as S.Schema<FixSettingsCertificateConflictsRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<FixSettingsCertificateConflictsResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -568,7 +556,7 @@ export const getSettingsCertificateConflicts: API.OperationMethod<
   GetSettingsCertificateConflictsError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<GetSettingsCertificateConflictsRequest>,
+  input: __S(24, __c6, 0) as any as S.Schema<GetSettingsCertificateConflictsRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<GetSettingsCertificateConflictsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -576,6 +564,23 @@ export const getSettingsCertificateConflicts: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetSettingsCertificateConflicts",
+}));
+
+export type GetSettingsDemoError = BadRequest | Forbidden | NotFound | DokployOpError;
+export const getSettingsDemo: API.OperationMethod<
+  GetSettingsDemoRequest,
+  GetSettingsDemoResponse,
+  GetSettingsDemoError,
+  DokployOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(28, __c7, 0) as any as S.Schema<GetSettingsDemoRequest>,
+  output: __S(88, __c22, 0) as any as S.Schema<GetSettingsDemoResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: DokployServiceErrors,
+  protocol: DokployProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetSettingsDemo",
 }));
 
 export type GetSettingsDockerDiskUsageError = BadRequest | Forbidden | NotFound | DokployOpError;
@@ -1236,6 +1241,23 @@ export const updateSettingsRemoteServersOnly: API.OperationMethod<
   span: "UpdateSettingsRemoteServersOnly",
 }));
 
+export type UpdateSettingsS3EnvAuthError = BadRequest | Forbidden | DokployOpError;
+export const updateSettingsS3EnvAuth: API.OperationMethod<
+  UpdateSettingsS3EnvAuthRequest,
+  UpdateSettingsS3EnvAuthResponse,
+  UpdateSettingsS3EnvAuthError,
+  DokployOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(200, __c50, 0) as any as S.Schema<UpdateSettingsS3EnvAuthRequest>,
+  output: __S(88, __c22, 0) as any as S.Schema<UpdateSettingsS3EnvAuthResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
+  protocol: DokployProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateSettingsS3EnvAuth",
+}));
+
 export type UpdateSettingsServerError = BadRequest | Forbidden | DokployOpError;
 export const updateSettingsServer: API.OperationMethod<
   UpdateSettingsServerRequest,
@@ -1243,7 +1265,7 @@ export const updateSettingsServer: API.OperationMethod<
   UpdateSettingsServerError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c50, 0) as any as S.Schema<UpdateSettingsServerRequest>,
+  input: __S(204, __c51, 0) as any as S.Schema<UpdateSettingsServerRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<UpdateSettingsServerResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -1260,7 +1282,7 @@ export const updateSettingsServerIp: API.OperationMethod<
   UpdateSettingsServerIpError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(204, __c51, 0) as any as S.Schema<UpdateSettingsServerIpRequest>,
+  input: __S(208, __c52, 0) as any as S.Schema<UpdateSettingsServerIpRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<UpdateSettingsServerIpResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -1277,7 +1299,7 @@ export const updateSettingsTraefik: API.OperationMethod<
   UpdateSettingsTraefikError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c52, 0) as any as S.Schema<UpdateSettingsTraefikRequest>,
+  input: __S(212, __c53, 0) as any as S.Schema<UpdateSettingsTraefikRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<UpdateSettingsTraefikResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -1294,7 +1316,7 @@ export const updateSettingsTraefikConfig: API.OperationMethod<
   UpdateSettingsTraefikConfigError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(212, __c53, 0) as any as S.Schema<UpdateSettingsTraefikConfigRequest>,
+  input: __S(216, __c54, 0) as any as S.Schema<UpdateSettingsTraefikConfigRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<UpdateSettingsTraefikConfigResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -1311,7 +1333,7 @@ export const updateSettingsTraefikFile: API.OperationMethod<
   UpdateSettingsTraefikFileError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c54, 0) as any as S.Schema<UpdateSettingsTraefikFileRequest>,
+  input: __S(224, __c56, 0) as any as S.Schema<UpdateSettingsTraefikFileRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<UpdateSettingsTraefikFileResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -1328,7 +1350,7 @@ export const updateSettingsTraefikPorts: API.OperationMethod<
   UpdateSettingsTraefikPortsError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(226, __c56, 2) as any as S.Schema<UpdateSettingsTraefikPortsRequest>,
+  input: __S(230, __c57, 2) as any as S.Schema<UpdateSettingsTraefikPortsRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<UpdateSettingsTraefikPortsResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -1345,7 +1367,7 @@ export const updateSettingsWebServerTraefikConfig: API.OperationMethod<
   UpdateSettingsWebServerTraefikConfigError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(228, __c57, 0) as any as S.Schema<UpdateSettingsWebServerTraefikConfigRequest>,
+  input: __S(232, __c58, 0) as any as S.Schema<UpdateSettingsWebServerTraefikConfigRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<UpdateSettingsWebServerTraefikConfigResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -1362,7 +1384,7 @@ export const writeSettingsTraefikEnv: API.OperationMethod<
   WriteSettingsTraefikEnvError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c58, 0) as any as S.Schema<WriteSettingsTraefikEnvRequest>,
+  input: __S(236, __c59, 0) as any as S.Schema<WriteSettingsTraefikEnvRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<WriteSettingsTraefikEnvResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -1397,21 +1419,13 @@ function __c1(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "POST", uri: "/settings.cleanMonitoring", code: 200 })),
-      ).annotate({ identifier: "CleanSettingsMonitoringRequest" });
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
         S.Struct({}).pipe(
           T.Http({ method: "POST", uri: "/settings.cleanSSHPrivateKey", code: 200 }),
         ),
       ).annotate({ identifier: "CleanSettingsSSHPrivateKeyRequest" });
   }
 }
-function __c3(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1421,7 +1435,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "CleanSettingsStoppedContainersRequest" });
   }
 }
-function __c4(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1431,7 +1445,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "CleanSettingsUnusedImagesRequest" });
   }
 }
-function __c5(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1441,7 +1455,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "CleanSettingsUnusedVolumesRequest" });
   }
 }
-function __c6(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -1449,12 +1463,12 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           serverId: S.optional(S.String),
-          hosts: __S(24, __c6, 0),
+          hosts: __S(20, __c5, 0),
         }).pipe(T.Http({ method: "POST", uri: "/settings.fixCertificateConflicts", code: 200 })),
       ).annotate({ identifier: "FixSettingsCertificateConflictsRequest" });
   }
 }
-function __c7(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1462,6 +1476,14 @@ function __c7(j: number): any {
           serverId: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/settings.certificateConflicts", code: 200 })),
       ).annotate({ identifier: "GetSettingsCertificateConflictsRequest" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/settings.demo", code: 200 })),
+      ).annotate({ identifier: "GetSettingsDemoRequest" });
   }
 }
 function __c8(j: number): any {
@@ -1874,11 +1896,21 @@ function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+        }).pipe(T.Http({ method: "POST", uri: "/settings.updateS3EnvAuth", code: 200 })),
+      ).annotate({ identifier: "UpdateSettingsS3EnvAuthRequest" });
+  }
+}
+function __c51(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "POST", uri: "/settings.updateServer", code: 200 })),
       ).annotate({ identifier: "UpdateSettingsServerRequest" });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1888,7 +1920,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "UpdateSettingsServerIpRequest" });
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1898,7 +1930,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "UpdateSettingsTraefikRequest" });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1906,18 +1938,6 @@ function __c53(j: number): any {
           traefikConfig: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/settings.updateTraefikConfig", code: 200 })),
       ).annotate({ identifier: "UpdateSettingsTraefikConfigRequest" });
-  }
-}
-function __c54(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          path: S.String,
-          traefikConfig: S.String,
-          serverId: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/settings.updateTraefikFile", code: 200 })),
-      ).annotate({ identifier: "UpdateSettingsTraefikFileRequest" });
   }
 }
 function __c55(j: number): any {
@@ -1935,23 +1955,35 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          path: S.String,
+          traefikConfig: S.String,
+          serverId: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/settings.updateTraefikFile", code: 200 })),
+      ).annotate({ identifier: "UpdateSettingsTraefikFileRequest" });
+  }
+}
+function __c57(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           targetPort: S.Number,
           publishedPort: S.Number,
           protocol: S.String,
         }),
       ).annotate({ identifier: "UpdateSettingsTraefikPortsRequestAdditionalPortsItem" });
     case 1:
-      return S.Array(__S(224, __c56, 0));
+      return S.Array(__S(228, __c57, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           serverId: S.optional(S.String),
-          additionalPorts: __S(225, __c56, 1),
+          additionalPorts: __S(229, __c57, 1),
         }).pipe(T.Http({ method: "POST", uri: "/settings.updateTraefikPorts", code: 200 })),
       ).annotate({ identifier: "UpdateSettingsTraefikPortsRequest" });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1963,7 +1995,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "UpdateSettingsWebServerTraefikConfigRequest" });
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1974,7 +2006,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "WriteSettingsTraefikEnvRequest" });
   }
 }
-function __c59(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1984,7 +2016,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "CleanSettingsAllDeploymentQueueRequest" });
   }
 }
-function __c60(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1994,7 +2026,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "CleanSettingsDockerBuilderRequest" });
   }
 }
-function __c61(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

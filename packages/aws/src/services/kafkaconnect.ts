@@ -140,7 +140,7 @@ export class NotFoundException
     "NotFoundException",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ServiceUnavailableException
   extends /*@__PURE__*/ S.TaggedError<ServiceUnavailableException>()(
     "ServiceUnavailableException",
@@ -183,11 +183,11 @@ export interface Capacity {
   autoScaling?: AutoScaling | undefined;
   provisionedCapacity?: ProvisionedCapacity | undefined;
 }
-export type ConnectorConfiguration = { [key: string]: string | undefined };
+export type ConnectorConfiguration = { [key: string]: redacted.Redacted<string> | undefined };
 export type __stringMax1024 = string;
 export type __stringMin1Max128 = string;
 export type __listOf__string = string[];
-const __listOf__string = /*@__PURE__*/ __L.at(__c27, 0);
+const __listOf__string = /*@__PURE__*/ __L.at(__c28, 0);
 export interface Vpc {
   securityGroups?: string[] | undefined;
   subnets: string[];
@@ -238,7 +238,7 @@ export interface Plugin {
   customPlugin: CustomPlugin;
 }
 export type __listOfPlugin = Plugin[];
-const __listOfPlugin = /*@__PURE__*/ __L.at(__c28, 4);
+const __listOfPlugin = /*@__PURE__*/ __L.at(__c29, 4);
 export interface WorkerConfiguration {
   revision: number;
   workerConfigurationArn: string;
@@ -248,7 +248,7 @@ export type TagValue = string;
 export type Tags = { [key: string]: string | undefined };
 export interface CreateConnectorRequest {
   capacity: Capacity;
-  connectorConfiguration: { [key: string]: string | undefined };
+  connectorConfiguration: { [key: string]: redacted.Redacted<string> | undefined };
   connectorDescription?: string | undefined;
   connectorName: string;
   kafkaCluster: KafkaCluster;
@@ -417,7 +417,7 @@ export interface StateDescription {
 export interface DescribeConnectorResponse {
   capacity?: CapacityDescription | undefined;
   connectorArn?: string | undefined;
-  connectorConfiguration?: { [key: string]: string | undefined } | undefined;
+  connectorConfiguration?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   connectorDescription?: string | undefined;
   connectorName?: string | undefined;
   connectorState?: string | undefined;
@@ -460,9 +460,13 @@ export interface DescribeConnectorOperationResponse {
   connectorOperationType?: string | undefined;
   operationSteps?: ConnectorOperationStep[] | undefined;
   originWorkerSetting?: WorkerSetting | undefined;
-  originConnectorConfiguration?: { [key: string]: string | undefined } | undefined;
+  originConnectorConfiguration?:
+    | { [key: string]: redacted.Redacted<string> | undefined }
+    | undefined;
   targetWorkerSetting?: WorkerSetting | undefined;
-  targetConnectorConfiguration?: { [key: string]: string | undefined } | undefined;
+  targetConnectorConfiguration?:
+    | { [key: string]: redacted.Redacted<string> | undefined }
+    | undefined;
   errorInfo?: StateDescription | undefined;
   creationTime?: Date | undefined;
   endTime?: Date | undefined;
@@ -664,7 +668,7 @@ export interface CapacityUpdate {
   autoScaling?: AutoScalingUpdate | undefined;
   provisionedCapacity?: ProvisionedCapacityUpdate | undefined;
 }
-export type ConnectorConfigurationUpdate = { [key: string]: string | undefined };
+export type ConnectorConfigurationUpdate = { [key: string]: redacted.Redacted<string> | undefined };
 export interface CustomPluginUpdate {
   customPluginArn: string;
   revision: number;
@@ -680,7 +684,7 @@ export interface WorkerConfigurationUpdate {
 }
 export interface UpdateConnectorRequest {
   capacity?: CapacityUpdate | undefined;
-  connectorConfiguration?: { [key: string]: string | undefined } | undefined;
+  connectorConfiguration?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   skipHealthValidation?: boolean | undefined;
   connectorArn: string;
   currentVersion: string;
@@ -751,8 +755,8 @@ export const createCustomPlugin: API.OperationMethod<
   CreateCustomPluginError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(482, __c30, 2) as any as S.Schema<CreateCustomPluginRequest>,
-  output: __S(483, __c30, 3) as any as S.Schema<CreateCustomPluginResponse>,
+  input: __S(498, __c31, 2) as any as S.Schema<CreateCustomPluginRequest>,
+  output: __S(499, __c31, 3) as any as S.Schema<CreateCustomPluginResponse>,
   errors: [
     BadRequestException,
     ConflictException,
@@ -1519,7 +1523,7 @@ function __c0(j: number): any {
           description: S.optional(S.String),
           name: S.String,
           propertiesFileContent: SensitiveString,
-          tags: S.optional(__S(464, __c29, 0)),
+          tags: S.optional(__S(480, __c30, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/v1/worker-configurations" }),
@@ -1649,7 +1653,7 @@ function __c5(j: number): any {
         S.Struct({
           capacity: S.optional(__S(115, __c7, 3)),
           connectorArn: S.optional(S.String),
-          connectorConfiguration: S.optional(__S(464, __c29, 0)),
+          connectorConfiguration: S.optional(__S(432, __c27, 0)),
           connectorDescription: S.optional(S.String),
           connectorName: S.optional(S.String),
           connectorState: S.optional(S.String),
@@ -1817,9 +1821,9 @@ function __c9(j: number): any {
           connectorOperationType: S.optional(S.String),
           operationSteps: S.optional(__listOfConnectorOperationStep),
           originWorkerSetting: S.optional(__S(147, __c9, 3)),
-          originConnectorConfiguration: S.optional(__S(464, __c29, 0)),
+          originConnectorConfiguration: S.optional(__S(432, __c27, 0)),
           targetWorkerSetting: S.optional(__S(147, __c9, 3)),
-          targetConnectorConfiguration: S.optional(__S(464, __c29, 0)),
+          targetConnectorConfiguration: S.optional(__S(432, __c27, 0)),
           errorInfo: S.optional(__S(96, __c6, 0)),
           creationTime: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           endTime: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
@@ -2060,7 +2064,7 @@ function __c16(j: number): any {
         ),
       ).annotate({ identifier: "ListTagsForResourceRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ tags: S.optional(__S(464, __c29, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ tags: S.optional(__S(480, __c30, 0)) })).annotate({
         identifier: "ListTagsForResourceResponse",
       });
   }
@@ -2177,7 +2181,7 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceArn: S.String.pipe(T.HttpLabel("resourceArn")),
-          tags: __S(464, __c29, 0),
+          tags: __S(480, __c30, 0),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/v1/tags/{resourceArn}" }),
@@ -2225,8 +2229,8 @@ function __c25(j: number): any {
           maxWorkerCount: S.Number,
           mcuCount: S.Number,
           minWorkerCount: S.Number,
-          scaleInPolicy: __S(448, __c28, 0),
-          scaleOutPolicy: __S(448, __c28, 0),
+          scaleInPolicy: __S(464, __c29, 0),
+          scaleOutPolicy: __S(464, __c29, 0),
           maxAutoscalingTaskCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "AutoScalingUpdate" });
@@ -2234,19 +2238,19 @@ function __c25(j: number): any {
       return S.suspend(() =>
         S.Struct({
           autoScaling: S.optional(__S(400, __c25, 0)),
-          provisionedCapacity: S.optional(__S(449, __c28, 1)),
+          provisionedCapacity: S.optional(__S(465, __c29, 1)),
         }),
       ).annotate({ identifier: "CapacityUpdate" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           capacity: S.optional(__S(401, __c25, 1)),
-          connectorConfiguration: S.optional(__S(464, __c29, 0)),
+          connectorConfiguration: S.optional(__S(432, __c27, 0)),
           skipHealthValidation: S.optional(S.Boolean),
           connectorArn: S.String.pipe(T.HttpLabel("connectorArn")),
           currentVersion: S.String.pipe(T.HttpQuery("currentVersion")),
           plugins: S.optional(__listOfPluginUpdate),
-          workerConfiguration: S.optional(__S(453, __c28, 5)),
+          workerConfiguration: S.optional(__S(469, __c29, 5)),
           useDefaultWorkerConfiguration: S.optional(S.Boolean),
         }).pipe(
           T.all(
@@ -2277,8 +2281,8 @@ function __c26(j: number): any {
           maxWorkerCount: S.Number,
           mcuCount: S.Number,
           minWorkerCount: S.Number,
-          scaleInPolicy: S.optional(__S(448, __c28, 0)),
-          scaleOutPolicy: S.optional(__S(448, __c28, 0)),
+          scaleInPolicy: S.optional(__S(464, __c29, 0)),
+          scaleOutPolicy: S.optional(__S(464, __c29, 0)),
           maxAutoscalingTaskCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "AutoScaling" });
@@ -2286,7 +2290,7 @@ function __c26(j: number): any {
       return S.suspend(() =>
         S.Struct({
           autoScaling: S.optional(__S(416, __c26, 0)),
-          provisionedCapacity: S.optional(__S(449, __c28, 1)),
+          provisionedCapacity: S.optional(__S(465, __c29, 1)),
         }),
       ).annotate({ identifier: "Capacity" });
     case 2:
@@ -2341,7 +2345,7 @@ function __c26(j: number): any {
       return S.suspend(() =>
         S.Struct({
           capacity: __S(417, __c26, 1),
-          connectorConfiguration: __S(464, __c29, 0),
+          connectorConfiguration: __S(432, __c27, 0),
           connectorDescription: S.optional(S.String),
           connectorName: S.String,
           kafkaCluster: __S(420, __c26, 4),
@@ -2352,8 +2356,8 @@ function __c26(j: number): any {
           networkType: S.optional(S.String),
           plugins: __listOfPlugin,
           serviceExecutionRoleArn: S.String,
-          workerConfiguration: S.optional(__S(453, __c28, 5)),
-          tags: S.optional(__S(464, __c29, 0)),
+          workerConfiguration: S.optional(__S(469, __c29, 5)),
+          tags: S.optional(__S(480, __c30, 0)),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/v1/connectors" }), svc, auth, proto, ver, rules),
         ),
@@ -2371,10 +2375,16 @@ function __c26(j: number): any {
 function __c27(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.Record(S.String, /*@__PURE__*/ SensitiveString.pipe(S.optional));
   }
 }
 function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ cpuUtilizationPercentage: S.Number })).annotate({
@@ -2389,31 +2399,31 @@ function __c28(j: number): any {
         identifier: "CustomPlugin",
       });
     case 3:
-      return S.suspend(() => S.Struct({ customPlugin: __S(450, __c28, 2) })).annotate({
+      return S.suspend(() => S.Struct({ customPlugin: __S(466, __c29, 2) })).annotate({
         identifier: "Plugin",
       });
     case 4:
-      return S.Array(__S(451, __c28, 3));
+      return S.Array(__S(467, __c29, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({ revision: S.Number, workerConfigurationArn: S.String }),
       ).annotate({ identifier: "WorkerConfiguration" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ bucketArn: S.String, fileKey: S.String, objectVersion: S.optional(S.String) }),
       ).annotate({ identifier: "S3Location" });
     case 1:
-      return S.suspend(() => S.Struct({ s3Location: __S(480, __c30, 0) })).annotate({
+      return S.suspend(() => S.Struct({ s3Location: __S(496, __c31, 0) })).annotate({
         identifier: "CustomPluginLocation",
       });
     case 2:
@@ -2421,9 +2431,9 @@ function __c30(j: number): any {
         S.Struct({
           contentType: S.String,
           description: S.optional(S.String),
-          location: __S(481, __c30, 1),
+          location: __S(497, __c31, 1),
           name: S.String,
-          tags: S.optional(__S(464, __c29, 0)),
+          tags: S.optional(__S(480, __c30, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/v1/custom-plugins" }),

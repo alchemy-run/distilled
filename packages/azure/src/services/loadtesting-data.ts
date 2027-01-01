@@ -41,7 +41,7 @@ export class LoadTestFileNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError, C.withNotFoundError),
+    }).pipe(C.withNotFoundError),
     [{ body: { "/error/code": "TestFileNotFound" } }],
   )
 {
@@ -59,7 +59,7 @@ export class LoadTestNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError, C.withNotFoundError),
+    }).pipe(C.withNotFoundError),
     [{ body: { "/error/code": "TestNotFound" } }],
   )
 {
@@ -77,7 +77,7 @@ export class LoadTestRunNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError, C.withNotFoundError),
+    }).pipe(C.withNotFoundError),
     [{ body: { "/error/code": "TestRunNotFound" } }],
   )
 {

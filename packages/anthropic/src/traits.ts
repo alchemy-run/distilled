@@ -44,3 +44,13 @@ export {
   rawResponseSymbol,
   rawResponseRootSymbol,
 } from "@distilled.cloud/core/protocol-rest";
+
+import { make as makeSse } from "@distilled.cloud/core/sse";
+
+/**
+ * The framing of Anthropic's Server-Sent Events: each event's `data` is one
+ * frame. `ping` and events with no name carry none, and an `error` event
+ * fails the stream with its `error.type` as the code, as the official SDK's
+ * `Stream.fromSSEResponse` reads them.
+ */
+export const sse = /*@__PURE__*/ makeSse({ ignore: ["ping", "message"], error: ["error"] });

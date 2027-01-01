@@ -1,4 +1,5 @@
 import { inspect } from "node:util";
+import type { ConfigError } from "@distilled.cloud/core/errors";
 import * as ResponseValidation from "@distilled.cloud/core/response-validation";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -27,7 +28,7 @@ import { bulkArchive, getFile } from "../src/services/admin.ts";
 import { postMessage } from "../src/services/chat.ts";
 import { addRemote } from "../src/services/files.ts";
 import { migrationExchange } from "../src/services/migration.ts";
-import { v2Exchange } from "../src/services/oauth.ts";
+import { v2Access, v2Exchange } from "../src/services/oauth.ts";
 
 interface Reply {
   readonly status?: number;
@@ -63,11 +64,11 @@ const fakeHttp = (reply: Reply) => {
 const run = <A, E>(
   operation: Effect.Effect<A, E, SlackOpContext>,
   reply: Reply,
-  creds: Layer.Layer<Credentials> = bot,
+  creds: Layer.Layer<Credentials, ConfigError> = bot,
 ) => {
   const http = fakeHttp(reply);
   const promise = Effect.runPromise(
-    operation.pipe(Retry.none, Effect.provide(Layer.mergeAll(http.layer, creds))),
+    operation.pipe(Retry.none, Effect.provide(Layer.mergeAll(http.layer, Layer.orDie(creds)))),
   );
   return { requests: http.requests, promise };
 };
@@ -160,11 +161,10 @@ describe("request encoding", () => {
     expect(url.searchParams.get("to_old")).toBe("true");
   });
 
-  test("an empty token omits Authorization; Redacted inputs are sent unwrapped", async () => {
+  test("an operation that takes no credentials omits Authorization; Redacted inputs are sent unwrapped", async () => {
     const { requests, promise } = run(
-      v2Exchange({ client_id: "cid", client_secret: Redacted.make("shh") }),
+      v2Access({ client_id: "cid", client_secret: Redacted.make("shh") }),
       { body: ok(exchanged) },
-      credentials({ token: Redacted.make("") }),
     );
     await promise;
     const request = requests[0]!;

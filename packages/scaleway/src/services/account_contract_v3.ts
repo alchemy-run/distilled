@@ -91,6 +91,8 @@ export interface ContractSignature {
   expires_at?: string | null | undefined;
   /** The contract signed. */
   contract?: Contract | undefined;
+  /** The SRN of the contract signature. */
+  srn?: string | undefined;
 }
 export type ScalewayStdLanguageCode = "unknown_language_code" | "en_US" | "fr_FR" | "de_DE";
 export interface DownloadContractSignatureRequest {
@@ -333,6 +335,7 @@ function __c2(j: number): any {
           signed_at: S.optional(S.NullOr(S.String)),
           expires_at: S.optional(S.NullOr(S.String)),
           contract: S.optional(__S(8, __c2, 0)),
+          srn: S.optional(S.String),
         }),
       ).annotate({ identifier: "ContractSignature" });
   }

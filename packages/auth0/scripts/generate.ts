@@ -78,6 +78,7 @@ const auth0Spec: SdkSpec = {
     serviceErrors: "Auth0ServiceErrors",
     protocol: "Auth0Protocol",
     retry: "Retry.Retry",
+    noAuth: { protocol: "Auth0PublicProtocol", contextType: "Auth0PublicOpContext" },
   },
 
   sourceNote: ".generated-specs (specs/spec-mirror-auth0/specs/openapi.json)",

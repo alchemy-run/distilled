@@ -9,15 +9,15 @@
  * auth scheme and one error format. So the whole API is one model and one
  * service module, re-exported at the package root (`Sproutboat.getApp`).
  *
- * Every operation declares its non-2xx statuses, so they are typed per
- * operation: the converter's default status → class map, plus 413, which
- * Sproutboat answers for an upload over the route's limit. Core has no class
- * for it.
+ * Every operation declares its non-2xx statuses and the spec has a schema for
+ * each refusal, keyed by the stable `reason` code of the error body, so each
+ * reason becomes its own error class. 429 is typed per operation too; 401,
+ * 500 and 503 stay in the shared status errors.
  *
- * Source, asset and R2 object bodies are bytes, so binary types are on.
- * The routes the converter can't read as declared (octet-stream uploads, the
- * multi-segment R2 key, the build log's event stream), typed errors and
- * sensitive members are patches in `patches/`.
+ * Source, asset and R2 object bodies are bytes, so binary types are on (the
+ * converter sends a binary request body as a blob). `GET /v1/builds/{id}/events`
+ * (streamBuildEvents) answers `text/event-stream`, so server streaming is on.
+ * The spec needs no patches.
  */
 
 import * as path from "node:path";
@@ -39,11 +39,18 @@ await runOpenApiConvert({
     binaryTypes: true,
     // `GET /v1/builds/{id}/events` (streamBuildEvents) answers `text/event-stream`.
     serverStreaming: true,
+    // Sproutboat's error bodies carry a stable code in `reason`.
+    errorDiscriminator: "reason",
+    errorClassNames: "pascal",
     // Irregular names, keyed by `METHOD path`; the rest are verbNoun.
     operationNames: {
       "POST /v1/sources/missing": "findMissingSources",
       "POST /v1/assets/missing": "findMissingAssets",
     },
+    // 429 is typed per operation too: the spec lists several refusals (a build
+    // quota, a team queue, a rate limit) and the converter default leaves 429 to
+    // the shared status class.
+    defaultErrorStatuses: ["401", "500", "503"],
     statusToErrorClass: {
       "400": "BadRequest",
       "403": "Forbidden",
@@ -51,6 +58,7 @@ await runOpenApiConvert({
       "409": "Conflict",
       "413": "PayloadTooLarge",
       "422": "UnprocessableEntity",
+      "429": "TooManyRequests",
     },
   },
 });

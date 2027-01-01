@@ -23,8 +23,10 @@ export * from "./errors.ts";
 export * as T from "./traits.ts";
 export {
   DigitalOceanProtocol,
+  DigitalOceanPublicProtocol,
   type DigitalOceanOpError,
   type DigitalOceanOpContext,
+  type DigitalOceanPublicOpContext,
 } from "./protocol.ts";
 export { paginateCursor, paginatePageNumber } from "./pagination.ts";
 export * as Retry from "./retry.ts";

@@ -104,8 +104,11 @@ export type ChatCompletionContentPartImageWithTitleImageUrlDetailCase1 = "low";
 export type ChatCompletionContentPartImageWithTitleImageUrlDetailCase2 = "high";
 export type ChatCompletionContentPartImageWithTitleImageUrlDetail =
   | ChatCompletionContentPartImageWithTitleImageUrlDetailCase0
+  | (string & {})
   | ChatCompletionContentPartImageWithTitleImageUrlDetailCase1
-  | ChatCompletionContentPartImageWithTitleImageUrlDetailCase2;
+  | (string & {})
+  | ChatCompletionContentPartImageWithTitleImageUrlDetailCase2
+  | (string & {});
 export interface ChatCompletionContentPartImageWithTitleImageUrl {
   url: string;
   detail?: ChatCompletionContentPartImageWithTitleImageUrlDetail | undefined;
@@ -253,56 +256,68 @@ export interface PromptBlockDataNullishCase1 {
   type: PromptBlockDataNullishCase1Type;
   content: string;
 }
-export type PromptBlockDataNullishCase2Type = "decisions";
-export type PromptBlockDataNullishCase2InputCase1ItemRole =
+export type PromptBlockDataNullishCase2Type = "model_request";
+/** Provider-native request body for the specified model */
+export type PromptBlockDataNullishCase2RequestMap = { [key: string]: unknown | undefined };
+/** Provider-native request for a model from the model catalog */
+export interface PromptBlockDataNullishCase2 {
+  type: PromptBlockDataNullishCase2Type;
+  /** Model ID from the model catalog in `{provider}/{model}` format, for example `braintrust/jev-latest` */
+  model: string;
+  /** Provider-native request body for the specified model */
+  request: PromptBlockDataNullishCase2RequestMap;
+}
+export type PromptBlockDataNullishCase3Type = "decisions";
+export type PromptBlockDataNullishCase3InputCase1ItemRole =
   | "system"
   | "developer"
   | "user"
   | "assistant";
-export type PromptBlockDataNullishCase2InputCase1ItemContentCase1List =
+export type PromptBlockDataNullishCase3InputCase1ItemContentCase1List =
   Array<ChatCompletionContentPartText>;
-export type PromptBlockDataNullishCase2InputCase1ItemContent =
+export type PromptBlockDataNullishCase3InputCase1ItemContent =
   | string
-  | PromptBlockDataNullishCase2InputCase1ItemContentCase1List;
-export interface PromptBlockDataNullishCase2InputCase1Item {
-  role: PromptBlockDataNullishCase2InputCase1ItemRole | (string & {});
-  content: PromptBlockDataNullishCase2InputCase1ItemContent;
+  | PromptBlockDataNullishCase3InputCase1ItemContentCase1List;
+export interface PromptBlockDataNullishCase3InputCase1Item {
+  role: PromptBlockDataNullishCase3InputCase1ItemRole | (string & {});
+  content: PromptBlockDataNullishCase3InputCase1ItemContent;
 }
-export type PromptBlockDataNullishCase2InputCase1List =
-  Array<PromptBlockDataNullishCase2InputCase1Item>;
-export type PromptBlockDataNullishCase2Input = string | PromptBlockDataNullishCase2InputCase1List;
-export type PromptBlockDataNullishCase2QuestionsItemType = "predicate";
-export type PromptBlockDataNullishCase2QuestionsItemChoicesItemValue = string | boolean;
-export interface PromptBlockDataNullishCase2QuestionsItemChoicesItem {
-  value: PromptBlockDataNullishCase2QuestionsItemChoicesItemValue;
+export type PromptBlockDataNullishCase3InputCase1List =
+  Array<PromptBlockDataNullishCase3InputCase1Item>;
+export type PromptBlockDataNullishCase3Input = string | PromptBlockDataNullishCase3InputCase1List;
+export type PromptBlockDataNullishCase3QuestionsItemType = "predicate";
+export type PromptBlockDataNullishCase3QuestionsItemChoicesItemValue = string | boolean;
+export interface PromptBlockDataNullishCase3QuestionsItemChoicesItem {
+  value: PromptBlockDataNullishCase3QuestionsItemChoicesItemValue;
   description?: string | undefined;
 }
-export type PromptBlockDataNullishCase2QuestionsItemChoicesList =
-  Array<PromptBlockDataNullishCase2QuestionsItemChoicesItem>;
-export interface PromptBlockDataNullishCase2QuestionsItemLevelsItem {
+export type PromptBlockDataNullishCase3QuestionsItemChoicesList =
+  Array<PromptBlockDataNullishCase3QuestionsItemChoicesItem>;
+export interface PromptBlockDataNullishCase3QuestionsItemLevelsItem {
   label: string;
   description?: string | undefined;
 }
-export type PromptBlockDataNullishCase2QuestionsItemLevelsList =
-  Array<PromptBlockDataNullishCase2QuestionsItemLevelsItem>;
-export interface PromptBlockDataNullishCase2QuestionsItem {
+export type PromptBlockDataNullishCase3QuestionsItemLevelsList =
+  Array<PromptBlockDataNullishCase3QuestionsItemLevelsItem>;
+export interface PromptBlockDataNullishCase3QuestionsItem {
   name?: string | undefined;
   instructions: string;
-  type?: PromptBlockDataNullishCase2QuestionsItemType | (string & {}) | undefined;
-  choices?: PromptBlockDataNullishCase2QuestionsItemChoicesList | undefined;
-  levels?: PromptBlockDataNullishCase2QuestionsItemLevelsList | undefined;
+  type?: PromptBlockDataNullishCase3QuestionsItemType | (string & {}) | undefined;
+  choices?: PromptBlockDataNullishCase3QuestionsItemChoicesList | undefined;
+  levels?: PromptBlockDataNullishCase3QuestionsItemLevelsList | undefined;
 }
-export type PromptBlockDataNullishCase2QuestionsList =
-  Array<PromptBlockDataNullishCase2QuestionsItem>;
-export interface PromptBlockDataNullishCase2 {
-  type: PromptBlockDataNullishCase2Type;
-  input: PromptBlockDataNullishCase2Input;
-  questions: PromptBlockDataNullishCase2QuestionsList;
+export type PromptBlockDataNullishCase3QuestionsList =
+  Array<PromptBlockDataNullishCase3QuestionsItem>;
+export interface PromptBlockDataNullishCase3 {
+  type: PromptBlockDataNullishCase3Type;
+  input: PromptBlockDataNullishCase3Input;
+  questions: PromptBlockDataNullishCase3QuestionsList;
 }
 export type PromptBlockDataNullish =
   | PromptBlockDataNullishCase0
   | PromptBlockDataNullishCase1
-  | PromptBlockDataNullishCase2;
+  | PromptBlockDataNullishCase2
+  | PromptBlockDataNullishCase3;
 export type ModelParamsCase0ReasoningMode = "between_tools";
 export type ResponseFormatNullishCase0Type = "json_object";
 export interface ResponseFormatNullishCase0 {
@@ -342,15 +357,20 @@ export interface ModelParamsCase0ToolChoiceCase3 {
 }
 export type ModelParamsCase0ToolChoice =
   | ModelParamsCase0ToolChoiceCase0
+  | (string & {})
   | ModelParamsCase0ToolChoiceCase1
+  | (string & {})
   | ModelParamsCase0ToolChoiceCase2
+  | (string & {})
   | ModelParamsCase0ToolChoiceCase3;
 export type ModelParamsCase0FunctionCallCase0 = "auto";
 export type ModelParamsCase0FunctionCallCase1 = "none";
 export type ModelParamsCase0FunctionCallCase2 = ModelParamsCase0ToolChoiceCase3Function;
 export type ModelParamsCase0FunctionCall =
   | ModelParamsCase0FunctionCallCase0
+  | (string & {})
   | ModelParamsCase0FunctionCallCase1
+  | (string & {})
   | ModelParamsCase0ToolChoiceCase3Function;
 export type ModelParamsCase0StopList = Array<string>;
 export type ModelParamsCase0ReasoningEffort = "none" | "minimal" | "low" | "medium" | "high";
@@ -448,6 +468,8 @@ export type PromptParserNullishChoiceList = Array<string>;
 export interface PromptParserNullish {
   type: PromptParserNullishType | (string & {});
   use_cot: boolean;
+  /** Minimum probability for a yes/no answer to count as yes. Only valid when the prompt type is `model_request`. */
+  threshold?: number | undefined;
   /** Map of choices to scores (0-1). Used by scorers. */
   choice_scores?: PromptParserNullishChoiceScoresMap | undefined;
   /** List of valid choices without score mapping. Used by classifiers that deposit output to tags. */
@@ -583,6 +605,10 @@ export type PromptLogId = "p";
 export type PromptTagsList = Array<string>;
 /** User-controlled metadata about the prompt */
 export type PromptMetadataMap = { [key: string]: unknown | undefined };
+export type PromptFunctionDataType = "prompt";
+export interface PromptFunctionData {
+  type: PromptFunctionDataType;
+}
 export interface Prompt {
   /** Unique identifier for the prompt */
   id: string;
@@ -608,15 +634,44 @@ export interface Prompt {
   /** User-controlled metadata about the prompt */
   metadata?: PromptMetadataMap | null | undefined;
   function_type?: FunctionTypeEnumNullish | null | undefined;
+  /** The prompt's function data: always `{ type: "prompt" }`. Returned by reads, not by create or update. */
+  function_data?: PromptFunctionData | undefined;
 }
 export interface DeletePromptRequest {
   /** Prompt id */
   prompt_id: string;
 }
+/** The deletion record `DELETE /v1/prompt/{id}` returns. It carries no `name`, `prompt_data` or `function_data`. */
+export interface DeletePromptResponse {
+  /** Unique identifier for the deleted prompt */
+  id: string;
+  /** The transaction id of the delete */
+  _xact_id: string;
+  /** Unique identifier for the project that the prompt belonged under */
+  project_id: string;
+  /** A literal 'p' which identifies the object as a project prompt or function */
+  log_id: PromptLogId;
+  /** Unique identifier for the organization */
+  org_id: string;
+  /** Slug of the deleted prompt */
+  slug: string;
+  /** When the delete was recorded */
+  created: string;
+  /** Always true: the record marks the object deleted */
+  _object_delete: boolean;
+}
+export interface GetPromptRequest {
+  /** Prompt id */
+  prompt_id: string;
+  /** Retrieve prompt at a specific version. The version id can either be a transaction id (e.g. '1000192656880881099') or a version identifier (e.g. '81cd05ee665fdfb3'). */
+  version?: string | undefined;
+  /** Filter by environment slug. Cannot be used together with `version`. For `GET /v1/prompt`, return prompts associated with the environment at their assigned versions. Pagination applies to the matching prompts. */
+  environment?: string | undefined;
+}
 export type IdsCase1List = Array<string>;
 /** Filter search results to a particular set of object IDs. To specify a list of IDs, include the query param multiple times */
 export type Ids = string | IdsCase1List;
-export interface GetPromptRequest {
+export interface ListPromptsRequest {
   /** Limit the number of objects to return */
   limit?: number | undefined;
   /** Pagination cursor id. For example, if the final item in the last page you fetched had an id of `foo`, pass `starting_after=foo` to fetch the next page. Note: you may only pass one of `starting_after` and `ending_before` */
@@ -641,24 +696,16 @@ export interface GetPromptRequest {
   org_name?: string | undefined;
 }
 /** A list of prompt objects */
-export type GetPromptResponseObjectsList = Array<Prompt>;
-export interface GetPromptResponse {
+export type ListPromptsResponseObjectsList = Array<Prompt>;
+export interface ListPromptsResponse {
   /** A list of prompt objects */
-  objects: GetPromptResponseObjectsList;
-}
-export interface GetPromptByPromptIdRequest {
-  /** Prompt id */
-  prompt_id: string;
-  /** Retrieve prompt at a specific version. The version id can either be a transaction id (e.g. '1000192656880881099') or a version identifier (e.g. '81cd05ee665fdfb3'). */
-  version?: string | undefined;
-  /** Filter by environment slug. Cannot be used together with `version`. For `GET /v1/prompt`, return prompts associated with the environment at their assigned versions. Pagination applies to the matching prompts. */
-  environment?: string | undefined;
+  objects: ListPromptsResponseObjectsList;
 }
 /** A list of tags for the prompt */
-export type PutPromptRequestTagsList = Array<string>;
+export type ReplacePromptRequestTagsList = Array<string>;
 /** A list of environment slugs to assign the prompt to. Each slug must reference an existing environment; if any slug does not exist, the entire request fails and the prompt is not created. */
-export type PutPromptRequestEnvironmentSlugsList = Array<string>;
-export interface PutPromptRequest {
+export type ReplacePromptRequestEnvironmentSlugsList = Array<string>;
+export interface ReplacePromptRequest {
   /** Unique identifier for the project that the prompt belongs under */
   project_id: string;
   /** Name of the prompt */
@@ -669,10 +716,10 @@ export interface PutPromptRequest {
   description?: string | null | undefined;
   prompt_data?: PromptDataNullish | null | undefined;
   /** A list of tags for the prompt */
-  tags?: PutPromptRequestTagsList | null | undefined;
+  tags?: ReplacePromptRequestTagsList | null | undefined;
   function_type?: FunctionTypeEnumNullish | (string & {}) | null | undefined;
   /** A list of environment slugs to assign the prompt to. Each slug must reference an existing environment; if any slug does not exist, the entire request fails and the prompt is not created. */
-  environment_slugs?: PutPromptRequestEnvironmentSlugsList | null | undefined;
+  environment_slugs?: ReplacePromptRequestEnvironmentSlugsList | null | undefined;
 }
 /** A list of tags for the prompt */
 export type UpdatePromptRequestTagsList = Array<string>;
@@ -698,7 +745,7 @@ export const createPrompt: API.OperationMethod<
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreatePromptRequest>,
-  output: __S(26, __c1, 10) as any as S.Schema<Prompt>,
+  output: __S(107, __c3, 11) as any as S.Schema<Prompt>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -711,12 +758,12 @@ export type DeletePromptError = BadRequest | Forbidden | BraintrustOpError;
 /** Delete prompt Delete a prompt object by its id */
 export const deletePrompt: API.OperationMethod<
   DeletePromptRequest,
-  Prompt,
+  DeletePromptResponse,
   DeletePromptError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<DeletePromptRequest>,
-  output: __S(26, __c1, 10) as any as S.Schema<Prompt>,
+  input: __S(128, __c4, 0) as any as S.Schema<DeletePromptRequest>,
+  output: __S(129, __c4, 1) as any as S.Schema<DeletePromptResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -726,23 +773,41 @@ export const deletePrompt: API.OperationMethod<
 }));
 
 export type GetPromptError = BadRequest | Forbidden | BraintrustOpError;
-/** List prompts List out all prompts. The prompts are sorted by creation date, with the most recently-created prompts coming first */
-export const getPrompt: API.PaginatedOperationMethod<
+/** Get prompt Get a prompt object by its id */
+export const getPrompt: API.OperationMethod<
   GetPromptRequest,
-  GetPromptResponse,
+  Prompt,
   GetPromptError,
+  BraintrustOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(160, __c5, 0) as any as S.Schema<GetPromptRequest>,
+  output: __S(107, __c3, 11) as any as S.Schema<Prompt>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: BraintrustServiceErrors,
+  protocol: BraintrustProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPrompt",
+}));
+
+export type ListPromptsError = BadRequest | Forbidden | BraintrustOpError;
+/** List prompts List out all prompts. The prompts are sorted by creation date, with the most recently-created prompts coming first */
+export const listPrompts: API.PaginatedOperationMethod<
+  ListPromptsRequest,
+  ListPromptsResponse,
+  ListPromptsError,
   BraintrustOpContext,
   Prompt
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(48, __c3, 0) as any as S.Schema<GetPromptRequest>,
-    output: __S(50, __c3, 2) as any as S.Schema<GetPromptResponse>,
+    input: __S(193, __c6, 1) as any as S.Schema<ListPromptsRequest>,
+    output: __S(195, __c6, 3) as any as S.Schema<ListPromptsResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: BraintrustServiceErrors,
     protocol: BraintrustProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "GetPrompt",
+    span: "ListPrompts",
     pagination: {
       mode: "keyset",
       inputToken: "starting_after",
@@ -754,40 +819,22 @@ export const getPrompt: API.PaginatedOperationMethod<
   paginateKeyset,
 ) as any;
 
-export type GetPromptByPromptIdError = BadRequest | Forbidden | BraintrustOpError;
-/** Get prompt Get a prompt object by its id */
-export const getPromptByPromptId: API.OperationMethod<
-  GetPromptByPromptIdRequest,
-  Prompt,
-  GetPromptByPromptIdError,
-  BraintrustOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<GetPromptByPromptIdRequest>,
-  output: __S(26, __c1, 10) as any as S.Schema<Prompt>,
-  errors: [BadRequest, Forbidden],
-  serviceErrors: BraintrustServiceErrors,
-  protocol: BraintrustProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetPromptByPromptId",
-}));
-
-export type PutPromptError = BadRequest | Forbidden | BraintrustOpError;
+export type ReplacePromptError = BadRequest | Forbidden | BraintrustOpError;
 /** Create or replace prompt Create or replace prompt. If there is an existing prompt in the project with the same slug as the one specified in the request, a new version of the prompt will be appended and returned */
-export const putPrompt: API.OperationMethod<
-  PutPromptRequest,
+export const replacePrompt: API.OperationMethod<
+  ReplacePromptRequest,
   Prompt,
-  PutPromptError,
+  ReplacePromptError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<PutPromptRequest>,
-  output: __S(26, __c1, 10) as any as S.Schema<Prompt>,
+  input: __S(224, __c7, 0) as any as S.Schema<ReplacePromptRequest>,
+  output: __S(107, __c3, 11) as any as S.Schema<Prompt>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PutPrompt",
+  span: "ReplacePrompt",
 }));
 
 export type UpdatePromptError = BadRequest | Forbidden | BraintrustOpError;
@@ -798,8 +845,8 @@ export const updatePrompt: API.OperationMethod<
   UpdatePromptError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<UpdatePromptRequest>,
-  output: __S(26, __c1, 10) as any as S.Schema<Prompt>,
+  input: __S(256, __c8, 0) as any as S.Schema<UpdatePromptRequest>,
+  output: __S(107, __c3, 11) as any as S.Schema<Prompt>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -818,10 +865,10 @@ function __c0(j: number): any {
           name: S.String,
           slug: S.String,
           description: S.optional(S.NullOr(S.String)),
-          prompt_data: S.optional(S.NullOr(__S(25, __c1, 9))),
-          tags: S.optional(S.NullOr(__S(17, __c1, 1))),
+          prompt_data: S.optional(S.NullOr(__S(106, __c3, 10))),
+          tags: S.optional(S.NullOr(__S(84, __c2, 20))),
           function_type: S.optional(S.NullOr(S.String)),
-          environment_slugs: S.optional(S.NullOr(__S(17, __c1, 1))),
+          environment_slugs: S.optional(S.NullOr(__S(84, __c2, 20))),
         }).pipe(T.Http({ method: "POST", uri: "/v1/prompt", code: 200 })),
       ).annotate({ identifier: "CreatePromptRequest" });
   }
@@ -829,32 +876,451 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          ttl: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ChatCompletionContentPartTextCacheControl" });
     case 1:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          text: S.optional(S.String),
+          type: S.String,
+          cache_control: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "ChatCompletionContentPartText" });
     case 2:
+      return S.Array(__S(33, __c1, 1));
+    case 3:
+      return S.Union([S.String, __S(34, __c1, 2)]);
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          content: S.optional(__S(35, __c1, 3)),
+          role: S.String,
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ChatCompletionMessageParamCase0" });
+    case 5:
+      return S.Union([S.String, S.String, S.String]);
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          url: S.String,
+          detail: S.optional(__S(37, __c1, 5)),
+        }),
+      ).annotate({ identifier: "ChatCompletionContentPartImageWithTitleImageUrl" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          image_url: __S(38, __c1, 6),
+          type: S.String,
+          cache_control: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "ChatCompletionContentPartImageWithTitle" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.String,
+          format: S.String,
+        }),
+      ).annotate({ identifier: "ChatCompletionContentPartInputAudioWithTitleInputAudio" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          input_audio: __S(40, __c1, 8),
+          type: S.String,
+          cache_control: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "ChatCompletionContentPartInputAudioWithTitle" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          file_data: S.optional(S.String),
+          filename: S.optional(S.String),
+          file_id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ChatCompletionContentPartFileFile" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          file: __S(42, __c1, 10),
+          type: S.String,
+          cache_control: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "ChatCompletionContentPartFileWithTitle" });
+    case 12:
+      return S.Union([__S(33, __c1, 1), __S(39, __c1, 7), __S(41, __c1, 9), __S(43, __c1, 11)]);
+    case 13:
+      return S.Array(__S(44, __c1, 12));
+    case 14:
+      return S.Union([S.String, __S(45, __c1, 13)]);
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          content: S.optional(__S(46, __c1, 14)),
+          role: S.String,
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ChatCompletionMessageParamCase1" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          arguments: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "ChatCompletionMessageParamCase2FunctionCall" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          function: __S(48, __c1, 16),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ChatCompletionMessageToolCall" });
+    case 18:
+      return S.Array(__S(49, __c1, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.String)),
+          content: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ChatCompletionMessageReasoning" });
+    case 20:
+      return S.Array(__S(51, __c1, 19));
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          role: S.String,
+          content: S.optional(S.NullOr(__S(35, __c1, 3))),
+          function_call: S.optional(S.NullOr(__S(48, __c1, 16))),
+          name: S.optional(S.NullOr(S.String)),
+          tool_calls: S.optional(S.NullOr(__S(50, __c1, 18))),
+          reasoning: S.optional(S.NullOr(__S(52, __c1, 20))),
+          reasoning_signature: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ChatCompletionMessageParamCase2" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          content: S.optional(__S(35, __c1, 3)),
+          role: S.String,
+          tool_call_id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ChatCompletionMessageParamCase3" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          content: S.NullOr(S.String),
+          name: S.String,
+          role: S.String,
+        }),
+      ).annotate({ identifier: "ChatCompletionMessageParamCase4" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          role: S.String,
+          content: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ChatCompletionMessageParamCase6" });
+    case 25:
+      return S.Union([
+        __S(36, __c1, 4),
+        __S(47, __c1, 15),
+        __S(53, __c1, 21),
+        __S(54, __c1, 22),
+        __S(55, __c1, 23),
+        __S(36, __c1, 4),
+        __S(56, __c1, 24),
+      ]);
+    case 26:
+      return S.Array(__S(57, __c1, 25));
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          messages: __S(58, __c1, 26),
+          tools: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PromptBlockDataNullishCase0" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          content: S.String,
+        }),
+      ).annotate({ identifier: "PromptBlockDataNullishCase1" });
+    case 29:
+      return S.Record(S.String, S.Unknown);
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          model: S.String,
+          request: __S(61, __c1, 29),
+        }),
+      ).annotate({ identifier: "PromptBlockDataNullishCase2" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          role: S.String,
+          content: __S(35, __c1, 3),
+        }),
+      ).annotate({ identifier: "PromptBlockDataNullishCase3InputCase1Item" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(63, __c1, 31));
+    case 1:
+      return S.Union([S.String, __S(64, __c2, 0)]);
+    case 2:
+      return S.Union([S.String, S.Boolean]);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          value: __S(66, __c2, 2),
+          description: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PromptBlockDataNullishCase3QuestionsItemChoicesItem" });
+    case 4:
+      return S.Array(__S(67, __c2, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          label: S.String,
+          description: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PromptBlockDataNullishCase3QuestionsItemLevelsItem" });
+    case 6:
+      return S.Array(__S(69, __c2, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          instructions: S.String,
+          type: S.optional(S.String),
+          choices: S.optional(__S(68, __c2, 4)),
+          levels: S.optional(__S(70, __c2, 6)),
+        }),
+      ).annotate({ identifier: "PromptBlockDataNullishCase3QuestionsItem" });
+    case 8:
+      return S.Array(__S(71, __c2, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          input: __S(65, __c2, 1),
+          questions: __S(72, __c2, 8),
+        }),
+      ).annotate({ identifier: "PromptBlockDataNullishCase3" });
+    case 10:
+      return S.Union([__S(59, __c1, 27), __S(60, __c1, 28), __S(62, __c1, 30), __S(73, __c2, 9)]);
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ResponseFormatNullishCase0" });
+    case 12:
+      return S.Union([__S(61, __c1, 29), S.String]);
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          description: S.optional(S.String),
+          schema: S.optional(__S(76, __c2, 12)),
+          strict: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "ResponseFormatJsonSchema" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          json_schema: __S(77, __c2, 13),
+        }),
+      ).annotate({ identifier: "ResponseFormatNullishCase1" });
+    case 15:
+      return S.Union([__S(75, __c2, 11), __S(78, __c2, 14), __S(75, __c2, 11)]);
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+        }),
+      ).annotate({ identifier: "ModelParamsCase0ToolChoiceCase3Function" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          function: __S(80, __c2, 16),
+        }),
+      ).annotate({ identifier: "ModelParamsCase0ToolChoiceCase3" });
+    case 18:
+      return S.Union([S.String, S.String, S.String, __S(81, __c2, 17)]);
+    case 19:
+      return S.Union([S.String, S.String, __S(80, __c2, 16)]);
+    case 20:
+      return S.Array(S.String);
+    case 21:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            enable_thinking: S.optional(S.Boolean),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ModelParamsCase0ChatTemplateKwargs" });
+    case 22:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            use_cache: S.optional(S.Boolean),
+            reasoning_mode: S.optional(S.String),
+            reasoning_enabled: S.optional(S.Boolean),
+            reasoning_budget: S.optional(S.Number),
+            temperature: S.optional(S.Number),
+            top_p: S.optional(S.Number),
+            max_tokens: S.optional(S.Number),
+            max_completion_tokens: S.optional(S.Number),
+            frequency_penalty: S.optional(S.Number),
+            presence_penalty: S.optional(S.Number),
+            response_format: S.optional(S.NullOr(__S(79, __c2, 15))),
+            tool_choice: S.optional(__S(82, __c2, 18)),
+            function_call: S.optional(__S(83, __c2, 19)),
+            n: S.optional(S.Number),
+            stop: S.optional(__S(84, __c2, 20)),
+            reasoning_effort: S.optional(S.String),
+            chat_template_kwargs: S.optional(__S(85, __c2, 21)),
+            verbosity: S.optional(S.String),
+            service_tier: S.optional(S.String),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ModelParamsCase0" });
+    case 23:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            use_cache: S.optional(S.Boolean),
+            reasoning_mode: S.optional(S.String),
+            reasoning_enabled: S.optional(S.Boolean),
+            reasoning_budget: S.optional(S.Number),
+            max_tokens: S.Number,
+            temperature: S.Number,
+            top_p: S.optional(S.Number),
+            top_k: S.optional(S.Number),
+            stop_sequences: S.optional(__S(84, __c2, 20)),
+            max_tokens_to_sample: S.optional(S.Number),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ModelParamsCase1" });
+    case 24:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            use_cache: S.optional(S.Boolean),
+            reasoning_mode: S.optional(S.String),
+            reasoning_enabled: S.optional(S.Boolean),
+            reasoning_budget: S.optional(S.Number),
+            temperature: S.optional(S.Number),
+            maxOutputTokens: S.optional(S.Number),
+            topP: S.optional(S.Number),
+            topK: S.optional(S.Number),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ModelParamsCase2" });
+    case 25:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            use_cache: S.optional(S.Boolean),
+            reasoning_mode: S.optional(S.String),
+            reasoning_enabled: S.optional(S.Boolean),
+            reasoning_budget: S.optional(S.Number),
+            temperature: S.optional(S.Number),
+            topK: S.optional(S.Number),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ModelParamsCase3" });
+    case 26:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            use_cache: S.optional(S.Boolean),
+            reasoning_mode: S.optional(S.String),
+            reasoning_enabled: S.optional(S.Boolean),
+            reasoning_budget: S.optional(S.Number),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ModelParamsCase4" });
+    case 27:
+      return S.Union([
+        __S(86, __c2, 22),
+        __S(87, __c2, 23),
+        __S(88, __c2, 24),
+        __S(89, __c2, 25),
+        __S(90, __c2, 26),
+      ]);
+    case 28:
       return S.suspend(() =>
         S.Struct({
           model: S.optional(S.String),
-          params: S.optional(S.Unknown),
+          params: S.optional(__S(91, __c2, 27)),
           position: S.optional(S.String),
           endpoint_name: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PromptOptionsNullish" });
-    case 3:
+    case 29:
       return S.Record(S.String, S.Number);
-    case 4:
+    case 30:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           use_cot: S.Boolean,
-          choice_scores: S.optional(__S(19, __c1, 3)),
-          choice: S.optional(__S(17, __c1, 1)),
+          threshold: S.optional(S.Number),
+          choice_scores: S.optional(__S(93, __c2, 29)),
+          choice: S.optional(__S(84, __c2, 20)),
           allow_no_match: S.optional(S.Boolean),
           allow_skip: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "PromptParserNullish" });
-    case 5:
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          version: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PreprocessorIdCase0" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          name: S.String,
+          function_type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PreprocessorIdCase1" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          code: S.String,
+        }),
+      ).annotate({ identifier: "PreprocessorIdCase2" });
+    case 2:
+      return S.Union([__S(95, __c2, 31), __S(96, __c3, 0), __S(97, __c3, 1)]);
+    case 3:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
@@ -864,11 +1330,31 @@ function __c1(j: number): any {
           function_type: S.optional(S.String),
         }),
       ).annotate({ identifier: "PromptDataNullishToolFunctionsItem" });
+    case 4:
+      return S.Array(__S(99, __c3, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          is_disabled: S.optional(S.Boolean),
+          enabled_tools: S.optional(S.NullOr(__S(84, __c2, 20))),
+        }),
+      ).annotate({ identifier: "PromptDataNullishMcpValueCase0" });
     case 6:
-      return S.Array(__S(21, __c1, 5));
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          url: S.String,
+          is_disabled: S.optional(S.Boolean),
+          enabled_tools: S.optional(S.NullOr(__S(84, __c2, 20))),
+        }),
+      ).annotate({ identifier: "PromptDataNullishMcpValueCase1" });
     case 7:
-      return S.Record(S.String, S.Unknown);
+      return S.Union([__S(101, __c3, 5), __S(102, __c3, 6)]);
     case 8:
+      return S.Record(S.String, __S(103, __c3, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
           prompt_id: S.optional(S.String),
@@ -876,20 +1362,20 @@ function __c1(j: number): any {
           prompt_version: S.optional(S.String),
         }),
       ).annotate({ identifier: "PromptDataNullishOrigin" });
-    case 9:
+    case 10:
       return S.suspend(() =>
         S.Struct({
-          prompt: S.optional(S.NullOr(S.Unknown)),
-          options: S.optional(S.NullOr(__S(18, __c1, 2))),
-          parser: S.optional(S.NullOr(__S(20, __c1, 4))),
-          preprocessor: S.optional(S.NullOr(S.Unknown)),
-          tool_functions: S.optional(S.NullOr(__S(22, __c1, 6))),
+          prompt: S.optional(S.NullOr(__S(74, __c2, 10))),
+          options: S.optional(S.NullOr(__S(92, __c2, 28))),
+          parser: S.optional(S.NullOr(__S(94, __c2, 30))),
+          preprocessor: S.optional(S.NullOr(__S(98, __c3, 2))),
+          tool_functions: S.optional(S.NullOr(__S(100, __c3, 4))),
           template_format: S.optional(S.NullOr(S.String)),
-          mcp: S.optional(S.NullOr(__S(23, __c1, 7))),
-          origin: S.optional(S.NullOr(__S(24, __c1, 8))),
+          mcp: S.optional(S.NullOr(__S(104, __c3, 8))),
+          origin: S.optional(S.NullOr(__S(105, __c3, 9))),
         }),
       ).annotate({ identifier: "PromptDataNullish" });
-    case 10:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -901,50 +1387,13 @@ function __c1(j: number): any {
           slug: S.String,
           description: S.optional(S.NullOr(S.String)),
           created: S.optional(S.NullOr(S.String)),
-          prompt_data: S.optional(S.NullOr(__S(25, __c1, 9))),
-          tags: S.optional(S.NullOr(__S(17, __c1, 1))),
-          metadata: S.optional(S.NullOr(__S(16, __c1, 0))),
+          prompt_data: S.optional(S.NullOr(__S(106, __c3, 10))),
+          tags: S.optional(S.NullOr(__S(84, __c2, 20))),
+          metadata: S.optional(S.NullOr(__S(61, __c1, 29))),
           function_type: S.optional(S.NullOr(S.String)),
+          function_data: S.optional(__S(75, __c2, 11)),
         }),
       ).annotate({ identifier: "Prompt" });
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          prompt_id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "DELETE", uri: "/v1/prompt/{prompt_id}", code: 200 })),
-      ).annotate({ identifier: "DeletePromptRequest" });
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          limit: S.optional(S.Number.pipe(T.Query())),
-          starting_after: S.optional(S.String.pipe(T.Query())),
-          ending_before: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(S.Unknown.pipe(T.Query())),
-          prompt_name: S.optional(S.String.pipe(T.Query())),
-          project_name: S.optional(S.String.pipe(T.Query())),
-          project_id: S.optional(S.String.pipe(T.Query())),
-          slug: S.optional(S.String.pipe(T.Query())),
-          version: S.optional(S.String.pipe(T.Query())),
-          environment: S.optional(S.String.pipe(T.Query())),
-          org_name: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/prompt", code: 200 })),
-      ).annotate({ identifier: "GetPromptRequest" });
-    case 1:
-      return S.Array(__S(26, __c1, 10));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          objects: __S(49, __c3, 1),
-        }),
-      ).annotate({ identifier: "GetPromptResponse" });
   }
 }
 function __c4(j: number): any {
@@ -953,13 +1402,66 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           prompt_id: S.String.pipe(T.Label()),
-          version: S.optional(S.String.pipe(T.Query())),
-          environment: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/prompt/{prompt_id}", code: 200 })),
-      ).annotate({ identifier: "GetPromptByPromptIdRequest" });
+        }).pipe(T.Http({ method: "DELETE", uri: "/v1/prompt/{prompt_id}", code: 200 })),
+      ).annotate({ identifier: "DeletePromptRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          _xact_id: S.String,
+          project_id: S.String,
+          log_id: S.String,
+          org_id: S.String,
+          slug: S.String,
+          created: S.String,
+          _object_delete: S.Boolean,
+        }),
+      ).annotate({ identifier: "DeletePromptResponse" });
   }
 }
 function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          prompt_id: S.String.pipe(T.Label()),
+          version: S.optional(S.String.pipe(T.Query())),
+          environment: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/prompt/{prompt_id}", code: 200 })),
+      ).annotate({ identifier: "GetPromptRequest" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([S.String, __S(84, __c2, 20)]);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          limit: S.optional(S.Number.pipe(T.Query())),
+          starting_after: S.optional(S.String.pipe(T.Query())),
+          ending_before: S.optional(S.String.pipe(T.Query())),
+          ids: S.optional(__S(192, __c6, 0).pipe(T.Query())),
+          prompt_name: S.optional(S.String.pipe(T.Query())),
+          project_name: S.optional(S.String.pipe(T.Query())),
+          project_id: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+          version: S.optional(S.String.pipe(T.Query())),
+          environment: S.optional(S.String.pipe(T.Query())),
+          org_name: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/prompt", code: 200 })),
+      ).annotate({ identifier: "ListPromptsRequest" });
+    case 2:
+      return S.Array(__S(107, __c3, 11));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          objects: __S(194, __c6, 2),
+        }),
+      ).annotate({ identifier: "ListPromptsResponse" });
+  }
+}
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -968,15 +1470,15 @@ function __c5(j: number): any {
           name: S.String,
           slug: S.String,
           description: S.optional(S.NullOr(S.String)),
-          prompt_data: S.optional(S.NullOr(__S(25, __c1, 9))),
-          tags: S.optional(S.NullOr(__S(17, __c1, 1))),
+          prompt_data: S.optional(S.NullOr(__S(106, __c3, 10))),
+          tags: S.optional(S.NullOr(__S(84, __c2, 20))),
           function_type: S.optional(S.NullOr(S.String)),
-          environment_slugs: S.optional(S.NullOr(__S(17, __c1, 1))),
+          environment_slugs: S.optional(S.NullOr(__S(84, __c2, 20))),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/prompt", code: 200 })),
-      ).annotate({ identifier: "PutPromptRequest" });
+      ).annotate({ identifier: "ReplacePromptRequest" });
   }
 }
-function __c6(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -985,8 +1487,8 @@ function __c6(j: number): any {
           name: S.optional(S.NullOr(S.String)),
           slug: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
-          prompt_data: S.optional(S.NullOr(__S(25, __c1, 9))),
-          tags: S.optional(S.NullOr(__S(17, __c1, 1))),
+          prompt_data: S.optional(S.NullOr(__S(106, __c3, 10))),
+          tags: S.optional(S.NullOr(__S(84, __c2, 20))),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/prompt/{prompt_id}", code: 200 })),
       ).annotate({ identifier: "UpdatePromptRequest" });
   }

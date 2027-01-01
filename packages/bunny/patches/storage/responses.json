@@ -1,0 +1,149 @@
+{
+  "description": "Two 2xx bodies the converter can't read from the spec. Listing a directory declares its array of `StorageObject` under the media type `*/*`, and downloading a file declares no content at all, so both operations returned nothing. The wire (live, 2026-12-18): `GET /<zone>/` answers 200 `application/json` with an array of objects, each carrying the spec's `StorageObject` fields plus `Checksum` (the file's SHA-256, `null` for a directory), `ReplicatedZones` (`null` for a directory, `\"\"` for an unreplicated file), `ArrayNumber` and `ContentType`; `GET /<zone>/<file>` answers 200 with the file's bytes and its `Content-Type`. Model the listing as that array and the download as a raw `Blob` body.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.storage#StorageObject",
+      "value": {
+        "type": "structure",
+        "members": {
+          "Guid": {
+            "target": "smithy.api#String",
+            "traits": { "smithy.api#documentation": "The unique Guid that represents the file" }
+          },
+          "StorageZoneName": {
+            "target": "smithy.api#String",
+            "traits": { "smithy.api#documentation": "The name of the storage zone" }
+          },
+          "Path": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The directory the object is in, from the storage zone's name: `/<zone>/images/`"
+            }
+          },
+          "ObjectName": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The name of the object, file or directory name"
+            }
+          },
+          "Length": {
+            "target": "smithy.api#Long",
+            "traits": { "smithy.api#documentation": "The size of the file" }
+          },
+          "Checksum": {
+            "target": "smithy.api#String",
+            "traits": {
+              "com.distilled.openapi#nullable": {},
+              "smithy.api#documentation": "The file's SHA-256 checksum in upper-case hex; `null` for a directory"
+            }
+          },
+          "ReplicatedZones": {
+            "target": "smithy.api#String",
+            "traits": {
+              "com.distilled.openapi#nullable": {},
+              "smithy.api#documentation": "The regions the file is replicated to, comma separated; `null` for a directory"
+            }
+          },
+          "LastChanged": {
+            "target": "smithy.api#String",
+            "traits": { "smithy.api#documentation": "The time when the file was last changed" }
+          },
+          "ServerId": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "The ID of the physical server that holds the file"
+            }
+          },
+          "ArrayNumber": {
+            "target": "smithy.api#Integer"
+          },
+          "IsDirectory": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#documentation": "True if this is a directory object, false if it's a file"
+            }
+          },
+          "UserId": {
+            "target": "smithy.api#String",
+            "traits": { "smithy.api#documentation": "The ID of the user that holds the file" }
+          },
+          "ContentType": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The file's stored media type; empty when none was set"
+            }
+          },
+          "DateCreated": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The date and time when the object was first created"
+            }
+          },
+          "StorageZoneId": {
+            "target": "smithy.api#Long",
+            "traits": {
+              "smithy.api#documentation": "The storage zone ID to which the file belongs"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.storage#StorageObjectList",
+      "value": {
+        "type": "list",
+        "member": { "target": "net.bunny.storage#StorageObject" }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.storage#ListFilesResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "net.bunny.storage#StorageObjectList",
+            "traits": {
+              "com.distilled.openapi#rawResponse": {},
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/net.bunny.storage#GetStorageZoneNamePath/output/target",
+      "value": "net.bunny.storage#ListFilesResponse"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.storage#DownloadFileResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "smithy.api#Blob",
+            "traits": {
+              "com.distilled.openapi#rawResponse": {},
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/net.bunny.storage#GetStorageZoneNamePathFileName/output/target",
+      "value": "net.bunny.storage#DownloadFileResponse"
+    }
+  ]
+}

@@ -85,7 +85,7 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -469,6 +469,7 @@ export interface DeleteKmsIssuerResponse {}
 export type DeleteKmsIssuerPolicyRequestKind =
   | "project-grant"
   | "connex-grant"
+  | "app-grant"
   | "oidc-grant"
   | "integration-tokens-grant";
 export interface DeleteKmsIssuerPolicyRequest {
@@ -476,7 +477,7 @@ export interface DeleteKmsIssuerPolicyRequest {
   issuerId: string;
   /** The issuer policy kind. */
   kind: DeleteKmsIssuerPolicyRequestKind | (string & {});
-  /** The kind's public ID: the project ID, Connect client ID, integration ID, or OIDC grant's grantId. */
+  /** The kind's public ID: the project ID, Connect client ID, App ID, integration ID, or OIDC grant's grantId. */
   policyKey: string;
   /** The Team identifier to perform the request on behalf of. */
   teamId?: string | undefined;
@@ -1021,7 +1022,7 @@ export interface UpdateKmsIssuerResponse {
   updatedAt: string;
 }
 /** The issuer policy kind. */
-export type UpdateKmsIssuerPolicyRequestKind = "project-grant" | "oidc-grant";
+export type UpdateKmsIssuerPolicyRequestKind = "project-grant" | "app-grant" | "oidc-grant";
 /** The environments for the project grant policy. Each entry is a system environment (production, preview, development) or a custom environment ID (env_...). */
 export type UpdateKmsIssuerPolicyRequestEnvironmentsList = Array<string>;
 /** The claims that KMS should include in signed JWTs for this policy, at most 16 KiB as JSON. Pass null to remove them. */
@@ -1031,7 +1032,7 @@ export interface UpdateKmsIssuerPolicyRequest {
   issuerId: string;
   /** The issuer policy kind. */
   kind: UpdateKmsIssuerPolicyRequestKind | (string & {});
-  /** The kind's public ID: the project ID, Connect client ID, integration ID, or OIDC grant's grantId. */
+  /** The kind's public ID: the project ID, Connect client ID, App ID, integration ID, or OIDC grant's grantId. */
   policyKey: string;
   /** The Team identifier to perform the request on behalf of. */
   teamId?: string | undefined;
@@ -1117,8 +1118,8 @@ export const createKmsIssuer: API.OperationMethod<
   CreateKmsIssuerError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<CreateKmsIssuerRequest>,
-  output: __S(82, __c10, 2) as any as S.Schema<CreateKmsIssuerResponse>,
+  input: __S(84, __c10, 4) as any as S.Schema<CreateKmsIssuerRequest>,
+  output: __S(91, __c11, 3) as any as S.Schema<CreateKmsIssuerResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1141,7 +1142,7 @@ export const createKmsIssuerPolicy: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(104, __c13, 0) as any as S.Schema<CreateKmsIssuerPolicyRequest>,
-  output: __S(105, __c13, 1) as any as S.Schema<CreateKmsIssuerPolicyResponse>,
+  output: __S(112, __c14, 0) as any as S.Schema<CreateKmsIssuerPolicyResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1158,7 +1159,7 @@ export const createKmsSigningKey: API.OperationMethod<
   CreateKmsSigningKeyError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<CreateKmsSigningKeyRequest>,
+  input: __S(121, __c15, 1) as any as S.Schema<CreateKmsSigningKeyRequest>,
   output: __S(73, __c9, 1) as any as S.Schema<CreateKmsSigningKeyResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
@@ -1176,8 +1177,8 @@ export const deleteKmsIssuer: API.OperationMethod<
   DeleteKmsIssuerError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<DeleteKmsIssuerRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<DeleteKmsIssuerResponse>,
+  input: __S(128, __c16, 0) as any as S.Schema<DeleteKmsIssuerRequest>,
+  output: __S(136, __c17, 0) as any as S.Schema<DeleteKmsIssuerResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1199,8 +1200,8 @@ export const deleteKmsIssuerPolicy: API.OperationMethod<
   DeleteKmsIssuerPolicyError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<DeleteKmsIssuerPolicyRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<DeleteKmsIssuerPolicyResponse>,
+  input: __S(144, __c18, 0) as any as S.Schema<DeleteKmsIssuerPolicyRequest>,
+  output: __S(136, __c17, 0) as any as S.Schema<DeleteKmsIssuerPolicyResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1210,7 +1211,7 @@ export const deleteKmsIssuerPolicy: API.OperationMethod<
 }));
 
 export type GetKmsIssuerError = BadRequest | Forbidden | NotFound | VercelOpError;
-/** Get an issuer Retrieve a single KMS issuer by its ID. Accepts a team or organization bearer token, or an OIDC token authorized by one of the issuer's policies (e.g. a connex-grant token). The OIDC path returns the issuer without policies, since a policy token only proves signing access, not management access. */
+/** Get an issuer Retrieve a single KMS issuer by its ID. Accepts a team or organization bearer token, or an OIDC token authorized by one of the issuer's policies. The OIDC path returns the issuer without policies, since a policy token only proves signing access, not management access. */
 export const getKmsIssuer: API.OperationMethod<
   GetKmsIssuerRequest,
   GetKmsIssuerResponse,
@@ -1218,7 +1219,7 @@ export const getKmsIssuer: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<GetKmsIssuerRequest>,
-  output: __S(2, __c0, 2) as any as S.Schema<GetKmsIssuerResponse>,
+  output: __S(91, __c11, 3) as any as S.Schema<GetKmsIssuerResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1236,7 +1237,7 @@ export const listKmsIssuers: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c1, 0) as any as S.Schema<ListKmsIssuersRequest>,
-  output: __S(13, __c1, 5) as any as S.Schema<ListKmsIssuersResponse>,
+  output: __S(11, __c1, 3) as any as S.Schema<ListKmsIssuersResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1254,7 +1255,7 @@ export const revokeKmsSigningKey: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c2, 0) as any as S.Schema<RevokeKmsSigningKeyRequest>,
-  output: __S(18, __c2, 2) as any as S.Schema<RevokeKmsSigningKeyResponse>,
+  output: __S(91, __c11, 3) as any as S.Schema<RevokeKmsSigningKeyResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1308,7 +1309,7 @@ export const updateKmsIssuer: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(40, __c5, 0) as any as S.Schema<UpdateKmsIssuerRequest>,
-  output: __S(42, __c5, 2) as any as S.Schema<UpdateKmsIssuerResponse>,
+  output: __S(91, __c11, 3) as any as S.Schema<UpdateKmsIssuerResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1323,7 +1324,7 @@ export type UpdateKmsIssuerPolicyError =
   | NotFound
   | Conflict
   | VercelOpError;
-/** Update an issuer policy Update an existing KMS issuer policy. A project grant's environments, an OIDC grant's claim matchers, and either kind's token claims can change. An OIDC grant keeps its `grantId` when its matchers change; its issuer URL can't change, so changing issuers is a delete and a create. */
+/** Update an issuer policy Update an existing KMS issuer policy. A project grant's environments, an OIDC grant's claim matchers, and the token claims of a project, App or OIDC grant can change. An OIDC grant keeps its `grantId` when its matchers change; its issuer URL can't change, so changing issuers is a delete and a create. */
 export const updateKmsIssuerPolicy: API.OperationMethod<
   UpdateKmsIssuerPolicyRequest,
   UpdateKmsIssuerPolicyResponse,
@@ -1331,7 +1332,7 @@ export const updateKmsIssuerPolicy: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c6, 0) as any as S.Schema<UpdateKmsIssuerPolicyRequest>,
-  output: __S(49, __c6, 1) as any as S.Schema<UpdateKmsIssuerPolicyResponse>,
+  output: __S(112, __c14, 0) as any as S.Schema<UpdateKmsIssuerPolicyResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1351,26 +1352,6 @@ function __c0(j: number): any {
           slug: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/kms/issuers/{issuerId}", code: 200 })),
       ).annotate({ identifier: "GetKmsIssuerRequest" });
-    case 1:
-      return S.Array(S.Unknown);
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          algorithm: S.String,
-          claimsSchema: S.optional(__S(96, __c12, 0)),
-          createdAt: S.String,
-          discoveryLayout: S.String,
-          id: S.String,
-          managedBy: S.optional(S.String),
-          name: S.String,
-          origin: S.String,
-          ownerId: S.String,
-          policies: __S(1, __c0, 1),
-          rotationPolicy: S.optional(__S(88, __c11, 0)),
-          signingKeys: __S(89, __c11, 1),
-          updatedAt: S.String,
-        }),
-      ).annotate({ identifier: "GetKmsIssuerResponse" });
   }
 }
 function __c1(j: number): any {
@@ -1385,39 +1366,19 @@ function __c1(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/kms/issuers", code: 200 })),
       ).annotate({ identifier: "ListKmsIssuersRequest" });
     case 1:
-      return S.Array(S.Unknown);
+      return S.Array(__S(91, __c11, 3));
     case 2:
-      return S.suspend(() =>
-        S.Struct({
-          algorithm: S.String,
-          claimsSchema: S.optional(__S(96, __c12, 0)),
-          createdAt: S.String,
-          discoveryLayout: S.String,
-          id: S.String,
-          managedBy: S.optional(S.String),
-          name: S.String,
-          origin: S.String,
-          ownerId: S.String,
-          policies: __S(9, __c1, 1),
-          rotationPolicy: S.optional(__S(88, __c11, 0)),
-          signingKeys: __S(89, __c11, 1),
-          updatedAt: S.String,
-        }),
-      ).annotate({ identifier: "ListKmsIssuersResponseIssuersItem" });
-    case 3:
-      return S.Array(__S(10, __c1, 2));
-    case 4:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ListKmsIssuersResponsePagination" });
-    case 5:
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          issuers: __S(11, __c1, 3),
-          pagination: __S(12, __c1, 4),
+          issuers: __S(9, __c1, 1),
+          pagination: __S(10, __c1, 2),
         }),
       ).annotate({ identifier: "ListKmsIssuersResponse" });
   }
@@ -1439,26 +1400,6 @@ function __c2(j: number): any {
           }),
         ),
       ).annotate({ identifier: "RevokeKmsSigningKeyRequest" });
-    case 1:
-      return S.Array(S.Unknown);
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          algorithm: S.String,
-          claimsSchema: S.optional(__S(96, __c12, 0)),
-          createdAt: S.String,
-          discoveryLayout: S.String,
-          id: S.String,
-          managedBy: S.optional(S.String),
-          name: S.String,
-          origin: S.String,
-          ownerId: S.String,
-          policies: __S(17, __c2, 1),
-          rotationPolicy: S.optional(__S(88, __c11, 0)),
-          signingKeys: __S(89, __c11, 1),
-          updatedAt: S.String,
-        }),
-      ).annotate({ identifier: "RevokeKmsSigningKeyResponse" });
   }
 }
 function __c3(j: number): any {
@@ -1519,26 +1460,6 @@ function __c5(j: number): any {
           claimsSchema: S.optional(S.NullOr(__S(96, __c12, 0))),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/kms/issuers/{issuerId}", code: 200 })),
       ).annotate({ identifier: "UpdateKmsIssuerRequest" });
-    case 1:
-      return S.Array(S.Unknown);
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          algorithm: S.String,
-          claimsSchema: S.optional(__S(96, __c12, 0)),
-          createdAt: S.String,
-          discoveryLayout: S.String,
-          id: S.String,
-          managedBy: S.optional(S.String),
-          name: S.String,
-          origin: S.String,
-          ownerId: S.String,
-          policies: __S(41, __c5, 1),
-          rotationPolicy: S.optional(__S(88, __c11, 0)),
-          signingKeys: __S(89, __c11, 1),
-          updatedAt: S.String,
-        }),
-      ).annotate({ identifier: "UpdateKmsIssuerResponse" });
   }
 }
 function __c6(j: number): any {
@@ -1561,10 +1482,6 @@ function __c6(j: number): any {
           }),
         ),
       ).annotate({ identifier: "UpdateKmsIssuerPolicyRequest" });
-    case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
-        identifier: "UpdateKmsIssuerPolicyResponse",
-      });
   }
 }
 function __c7(j: number): any {
@@ -1633,19 +1550,62 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          kind: S.String,
+          teamId: S.String,
+          projectId: S.String,
+          environments: __S(64, __c8, 0),
+          tokenClaims: S.optional(__S(96, __c12, 0)),
+        }),
+      ).annotate({ identifier: "CreateKmsIssuerRequestPolicyCase0" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          clientId: S.String,
+          tokenClaims: S.optional(__S(96, __c12, 0)),
+        }),
+      ).annotate({ identifier: "CreateKmsIssuerRequestPolicyCase1" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          integrationId: S.String,
+          tokenClaims: S.optional(__S(96, __c12, 0)),
+        }),
+      ).annotate({ identifier: "CreateKmsIssuerRequestPolicyCase2" });
+    case 3:
+      return S.Union([__S(80, __c10, 0), __S(81, __c10, 1), __S(82, __c10, 2)]);
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
           name: S.String,
           algorithm: S.optional(S.String),
           claimsSchema: S.optional(__S(96, __c12, 0)),
-          policy: S.optional(S.Unknown),
+          policy: S.optional(__S(83, __c10, 3)),
           importKey: S.optional(S.String),
           importKeyId: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/v1/kms/issuers", code: 200 })),
       ).annotate({ identifier: "CreateKmsIssuerRequest" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(100, __c12, 4));
     case 1:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          activationDelayHours: S.Number,
+          intervalHours: S.Number,
+          nextRotationAt: S.String,
+          revokePreviousAfterHours: S.Number,
+        }),
+      ).annotate({ identifier: "CreateKmsIssuerResponseRotationPolicy" });
     case 2:
+      return S.Array(__S(73, __c9, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           algorithm: S.String,
@@ -1657,33 +1617,52 @@ function __c10(j: number): any {
           name: S.String,
           origin: S.String,
           ownerId: S.String,
-          policies: __S(81, __c10, 1),
-          rotationPolicy: S.optional(__S(88, __c11, 0)),
-          signingKeys: __S(89, __c11, 1),
+          policies: __S(88, __c11, 0),
+          rotationPolicy: S.optional(__S(89, __c11, 1)),
+          signingKeys: __S(90, __c11, 2),
           updatedAt: S.String,
         }),
       ).annotate({ identifier: "CreateKmsIssuerResponse" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          activationDelayHours: S.Number,
-          intervalHours: S.Number,
-          nextRotationAt: S.String,
-          revokePreviousAfterHours: S.Number,
-        }),
-      ).annotate({ identifier: "CreateKmsIssuerResponseRotationPolicy" });
-    case 1:
-      return S.Array(__S(73, __c9, 1));
   }
 }
 function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.String,
+          environments: __S(64, __c8, 0),
+          kind: S.String,
+          projectId: S.String,
+          teamId: S.String,
+          tokenClaims: S.optional(__S(96, __c12, 0)),
+          updatedAt: S.String,
+        }),
+      ).annotate({ identifier: "CreateKmsIssuerResponsePoliciesItemCase0" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          clientId: S.String,
+          createdAt: S.String,
+          kind: S.String,
+          tokenClaims: S.optional(__S(96, __c12, 0)),
+          updatedAt: S.String,
+        }),
+      ).annotate({ identifier: "CreateKmsIssuerResponsePoliciesItemCase1" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.String,
+          integrationId: S.String,
+          kind: S.String,
+          tokenClaims: S.optional(__S(96, __c12, 0)),
+          updatedAt: S.String,
+        }),
+      ).annotate({ identifier: "CreateKmsIssuerResponsePoliciesItemCase2" });
+    case 4:
+      return S.Union([__S(97, __c12, 1), __S(98, __c12, 2), __S(99, __c12, 3)]);
   }
 }
 function __c13(j: number): any {
@@ -1700,15 +1679,21 @@ function __c13(j: number): any {
           tokenClaims: S.optional(__S(96, __c12, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/kms/issuers/{issuerId}/policies", code: 200 })),
       ).annotate({ identifier: "CreateKmsIssuerPolicyRequest" });
-    case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
-        identifier: "CreateKmsIssuerPolicyResponse",
-      });
   }
 }
 function __c14(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() => __S(100, __c12, 4).pipe(T.RawResponseRoot())).annotate({
+        identifier: "CreateKmsIssuerPolicyResponse",
+      });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([S.String, S.Number]);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           issuerId: S.String.pipe(T.Label()),
@@ -1716,14 +1701,14 @@ function __c14(j: number): any {
           slug: S.optional(S.String.pipe(T.Query())),
           activation: S.optional(S.String),
           revokePreviousAfterHours: S.optional(S.Number),
-          revokePreviousAt: S.optional(S.Unknown),
+          revokePreviousAt: S.optional(__S(120, __c15, 0)),
           importKey: S.optional(S.String),
           importKeyId: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/v1/kms/issuers/{issuerId}/keys", code: 200 })),
       ).annotate({ identifier: "CreateKmsSigningKeyRequest" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1735,13 +1720,13 @@ function __c15(j: number): any {
       ).annotate({ identifier: "DeleteKmsIssuerRequest" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteKmsIssuerResponse" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

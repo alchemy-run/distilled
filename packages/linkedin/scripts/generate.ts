@@ -70,6 +70,7 @@ const spec: SdkSpec = {
     serviceErrors: "LinkedInServiceErrors",
     protocol: "LinkedInProtocol",
     retry: "Retry.Retry",
+    noAuth: { protocol: "LinkedInPublicProtocol", contextType: "LinkedInPublicOpContext" },
   },
 
   sourceNote: ".generated-specs (specs/spec-mirror-linkedin/specs)",

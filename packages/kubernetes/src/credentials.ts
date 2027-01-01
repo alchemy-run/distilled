@@ -7,7 +7,9 @@
  * on the calling fiber).
  */
 
+import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -41,13 +43,15 @@ export class Credentials
 export const fromToken = (config: {
   readonly token: Redacted.Redacted<string>;
   readonly apiBaseUrl: string;
-}): Layer.Layer<Credentials> =>
-  Layer.succeed(
+}): Layer.Layer<Credentials, ConfigError> =>
+  Layer.effect(
     Credentials,
-    Effect.succeed({
-      token: config.token,
-      apiBaseUrl: config.apiBaseUrl,
-    }),
+    Effect.map(checkBaseUrl("Kubernetes apiBaseUrl", config.apiBaseUrl), (apiBaseUrl) =>
+      Effect.succeed({
+        token: config.token,
+        apiBaseUrl,
+      }),
+    ),
   );
 
 /**
@@ -65,8 +69,8 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
   Credentials,
   /*@__PURE__*/ Effect.map(
     /*@__PURE__*/ Effect.gen(function* () {
-      const token = process.env.KUBERNETES_TOKEN;
-      const apiBaseUrl = process.env.KUBERNETES_API_URL;
+      const token = yield* EffectConfig.get("KUBERNETES_TOKEN");
+      const apiBaseUrl = yield* EffectConfig.get("KUBERNETES_API_URL");
 
       if (!token || !apiBaseUrl) {
         return yield* new ConfigError({
@@ -80,7 +84,7 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
 
       return {
         token: Redacted.make(token),
-        apiBaseUrl,
+        apiBaseUrl: yield* checkBaseUrl("KUBERNETES_API_URL", apiBaseUrl),
       };
     }),
     (config) => Effect.succeed(config),

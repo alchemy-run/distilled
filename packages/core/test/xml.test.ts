@@ -130,8 +130,18 @@ describe("XML object format", () => {
   });
 
   it("round trips escaped strings", () => {
-    for (const text of [' <tag a="x">&\'😀 ', "", "false", "001", "&#13;", "\t\n"]) {
+    for (const text of [
+      ' <tag a="x">&\'😀 ',
+      "",
+      "false",
+      "001",
+      "&#13;",
+      "\t\n",
+      "\r",
+      "a\r\nb",
+    ]) {
       assert.deepEqual(parse(`<R>${escapeXml(text)}</R>`), { R: text });
+      assert.deepEqual(parse(`<R a="${escapeXml(text)}"/>`), { R: { "@_a": text } });
     }
   });
 

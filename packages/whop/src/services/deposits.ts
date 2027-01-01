@@ -91,7 +91,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1, __c0, 1)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -837,18 +837,35 @@ export interface LedgerActivityResourceCase5 {
   /** Payout provider. */
   provider: string | null;
 }
+/** How the card was used. `presentment` is a normal purchase at a staffed terminal. `ecommerce` is online and `moto` is by mail or phone. Null for other methods. Null when the caller cannot read this card. Reading it needs the payout:account:read scope, and a caller limited to their own cards cannot read other cards. */
+export type LedgerActivityResourceCase6AuthorizationMethod =
+  | "ecommerce"
+  | "presentment"
+  | "moto"
+  | "unattended_terminal"
+  | "verification";
 export type LedgerActivityResourceCase6Object = "card_transaction";
 export interface LedgerActivityResourceCase6 {
+  /** How the card was used. `presentment` is a normal purchase at a staffed terminal. `ecommerce` is online and `moto` is by mail or phone. Null for other methods. Null when the caller cannot read this card. Reading it needs the payout:account:read scope, and a caller limited to their own cards cannot read other cards. */
+  authorization_method: LedgerActivityResourceCase6AuthorizationMethod | null;
+  /** Amount the card network authorized, in USD. It can differ from `usd_amount`, which is the amount that settled. Null when the network sent no authorized amount. Null when the caller cannot read this card. Reading it needs the payout:account:read scope, and a caller limited to their own cards cannot read other cards. */
+  authorized_amount: Money | null;
   /** ISO 8601 timestamp the transaction was authorized. */
   authorized_at: string | null;
   /** Identifier of the card that the transaction was charged to. */
   card_id: string | null;
+  /** Last four digits of the card this transaction was charged to. Null when the caller cannot read this card. Reading it needs the payout:account:read scope, and a caller limited to their own cards cannot read other cards. */
+  card_last4: string | null;
+  /** Name of the card this transaction was charged to. Null when the card has no name, or when `card_last4` is null. */
+  card_name: string | null;
   /** Cashback earned on this transaction as a USD decimal string. Zero for declined or ineligible transactions; null when cashback has not been computed yet. */
   cashback_usd: string | null;
   /** Reason the transaction was declined (when status is declined). */
   declined_reason: string | null;
   /** Card transaction ID. */
   id: string;
+  /** True when the merchant is outside the card's home country. Null when the caller cannot read this card. Reading it needs the payout:account:read scope, and a caller limited to their own cards cannot read other cards. */
+  international: boolean | null;
   /** Whop Levels points this transaction earned for the business, as a decimal string. Negative for a refund that takes them back. Null when it earns none: a transaction that hasn't settled, was declined, or was made on a personal card. */
   levels_points: string | null;
   /** Amount the merchant charged in their local currency, as a decimal string. Pair with local_currency. */
@@ -857,6 +874,14 @@ export interface LedgerActivityResourceCase6 {
   local_currency: string | null;
   /** Merchant category. */
   merchant_category: string | null;
+  /** Four-digit ISO 18245 merchant category code (MCC). Null when the caller cannot read this card. Reading it needs the payout:account:read scope, and a caller limited to their own cards cannot read other cards. */
+  merchant_category_code: string | null;
+  /** City of the merchant as the card network reported it. Null when the network sent a phone number, website or email address in its place. Null when the caller cannot read this card. Reading it needs the payout:account:read scope, and a caller limited to their own cards cannot read other cards. */
+  merchant_city: string | null;
+  /** Country of the merchant, as an ISO 3166-1 alpha-2 code. Null when the card network sent no valid country. Null when the caller cannot read this card. Reading it needs the payout:account:read scope, and a caller limited to their own cards cannot read other cards. */
+  merchant_country: string | null;
+  /** The card issuer's identifier for the merchant. It is the same for every transaction at that merchant. Null when the card issuer sent none. Null when the caller cannot read this card. Reading it needs the payout:account:read scope, and a caller limited to their own cards cannot read other cards. */
+  merchant_external_id: string | null;
   /** Merchant icon URL. */
   merchant_icon_url: string | null;
   /** Merchant display name. */
@@ -864,10 +889,14 @@ export interface LedgerActivityResourceCase6 {
   object: LedgerActivityResourceCase6Object;
   /** ISO 8601 timestamp the transaction was settled by the card network. */
   posted_at: string | null;
+  /** Merchant name exactly as the card network reported it, before enrichment. Bank statements usually show this text. Null when the caller cannot read this card. Reading it needs the payout:account:read scope, and a caller limited to their own cards cannot read other cards. */
+  statement_descriptor: string | null;
   /** Current card transaction status. */
   status: string | null;
   /** The processor-settled USD amount as a decimal string. */
   usd_amount: string | null;
+  /** Digital wallet used for the purchase, as the card network reported it. Null when the network reported no wallet. Null when the caller cannot read this card. Reading it needs the payout:account:read scope, and a caller limited to their own cards cannot read other cards. */
+  wallet_name: string | null;
 }
 /** Resource associated with this ledger activity. */
 export type LedgerActivityResource =

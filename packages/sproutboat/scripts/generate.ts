@@ -72,6 +72,7 @@ const spec: SdkSpec = {
     commonErrorType: "SproutboatOpError",
     serviceErrors: "SproutboatServiceErrors",
     protocol: "SproutboatProtocol",
+    noAuth: { protocol: "SproutboatPublicProtocol", contextType: "SproutboatPublicOpContext" },
     retry: "Retry.Retry",
   },
 

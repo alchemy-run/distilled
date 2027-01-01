@@ -3,7 +3,7 @@
  *
  * Re-exports the generic protocol traits from core (so generated operations
  * import everything from one place). Docker has no envelope of its own; the
- * REST-protocol traits (SensitiveValue / RawResponse) come from
+ * REST-protocol traits (SensitiveValue / RawResponse / BinaryResponse) come from
  * `core/protocol-rest`.
  */
 export {
@@ -38,7 +38,12 @@ export {
   SensitiveValue,
   RawResponse,
   RawResponseRoot,
+  BinaryResponse,
   sensitiveValueSymbol,
   rawResponseSymbol,
   rawResponseRootSymbol,
+  binaryResponseSymbol,
 } from "@distilled.cloud/core/protocol-rest";
+
+export { ndjson } from "@distilled.cloud/core/ndjson";
+export { progressFrames } from "./progress-frames.ts";

@@ -3,11 +3,8 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { YandexCloudServiceErrors } from "../errors.ts";
-import {
-  YandexCloudGrpcProtocol,
-  type YandexCloudOpError,
-  type YandexCloudOpContext,
-} from "../protocol.ts";
+import { YandexCloudGrpcProtocol } from "../protocol-grpc.ts";
+import { type YandexCloudOpError, type YandexCloudOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -118,8 +115,8 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          description: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Label" });
     case 3:
@@ -127,15 +124,17 @@ function __c0(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          labels: __S(3, __c0, 3),
-          classificationType: S.String,
+          labels: __S(3, __c0, 3).pipe(S.withDecodingDefaultKey([])),
+          classificationType: S.String.pipe(
+            S.withDecodingDefaultKey("CLASSIFICATION_TYPE_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "ClassifierSpecification" });
     case 5:
       return S.suspend(() =>
         S.Struct({
           label: S.optional(__S(2, __c0, 2)),
-          confidence: S.Number,
+          confidence: S.Number.pipe(S.withDecodingDefaultKey(0)),
         }),
       ).annotate({ identifier: "ClassAnnotation" });
     case 6:
@@ -143,9 +142,9 @@ function __c0(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          requestId: S.String,
+          requestId: S.String.pipe(S.withDecodingDefaultKey("")),
           classifierSpecification: S.optional(__S(4, __c0, 4)),
-          annotations: __S(6, __c0, 6),
+          annotations: __S(6, __c0, 6).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "AnnotateImageClassifierResponse" });
   }

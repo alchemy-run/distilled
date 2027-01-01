@@ -99,7 +99,7 @@ export class NotFound
         ]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -1002,6 +1002,13 @@ export interface SvgAsset {
   /** Raw SVG markup string. The SVG must contain valid SVG elements. The shape, fill, stroke, dimensions and opacity are automatically extracted from the SVG content. */
   src: string;
 }
+/** The type of asset - set to `adjustment` for adjustment layers. */
+export type AdjustmentAssetType = "adjustment";
+/** **Beta: this may still change.** The AdjustmentAsset is an empty layer with no media of its own, like an adjustment layer in a video editor. Its picture is everything on the tracks below it, so one filter on the Clip changes the whole scene. The `filters`, `opacity`, `scale`, `offset`, `transform` and `transition` of the Clip work as they do for any other asset. Tracks above it are not affected. */
+export interface AdjustmentAsset {
+  /** The type of asset - set to `adjustment` for adjustment layers. */
+  type: AdjustmentAssetType;
+}
 /** The type of asset to generate - set to `text-to-image` for text-to-image. */
 export type TextToImageAssetType = "text-to-image";
 /** **Notice: TextToImageAsset is deprecated. Use [ImageAsset](#tocs_imageasset) with `prompt` instead.** This type continues to function and is internally rewritten to ImageAsset; no behaviour change for existing integrations. The TextToImageAsset lets you create a dynamic image from a text prompt. */
@@ -1085,6 +1092,7 @@ export type Asset =
   | TitleAsset
   | ShapeAsset
   | SvgAsset
+  | AdjustmentAsset
   | TextToImageAsset
   | ImageToVideoAsset
   | TextToSpeechAsset;
@@ -1243,6 +1251,10 @@ export interface Transition {
   in?: TransitionIn | (string & {}) | undefined;
   /** The transition out. Available transitions are: <ul> <li>`fade` - fade out</li> <li>`reveal` - reveal from right to left</li> <li>`wipeLeft` - fade across screen to the left</li> <li>`wipeRight` - fade across screen to the right</li> <li>`slideLeft` - move slightly left and fade out</li> <li>`slideRight` - move slightly right and fade out</li> <li>`slideUp` - move slightly up and fade out</li> <li>`slideDown` - move slightly down and fade out</li> <li>`carouselLeft` - slide out from right to left</li> <li>`carouselRight` - slide out from left to right</li> <li>`carouselUp` - slide out from bottom to top</li> <li>`carouselDown` - slide out from top to bottom</li> <li>`shuffleTopRight` - rotate out from top right</li> <li>`shuffleRightTop` - rotate out from right top</li> <li>`shuffleRightBottom` - rotate out from right bottom</li> <li>`shuffleBottomRight` - rotate out from bottom right</li> <li>`shuffleBottomLeft` - rotate out from bottom left</li> <li>`shuffleLeftBottom` - rotate out from left bottom</li> <li>`shuffleLeftTop` - rotate out from left top</li> <li>`shuffleTopLeft` - rotate out from top left</li> <li>`zoom` - fast zoom out</li> </ul> The transition speed can also be controlled by appending `Fast` or `Slow` to any transition except `zoom`, e.g. `fadeFast` or `carouselLeftSlow`. */
   out?: TransitionOut | (string & {}) | undefined;
+  /** **Beta: this may still change.** How long the transition in takes, in seconds. Replaces the speed set by the transition name, and is limited to the length of the Clip. */
+  inLength?: number | undefined;
+  /** **Beta: this may still change.** How long the transition out takes, in seconds. Replaces the speed set by the transition name, and is limited to the length of the Clip. */
+  outLength?: number | undefined;
 }
 /** A motion effect to apply to the Clip. <ul> <li>`zoomIn` - slow zoom in</li> <li>`zoomOut` - slow zoom out</li> <li>`slideLeft` - slow slide (pan) left</li> <li>`slideRight` - slow slide (pan) right</li> <li>`slideUp` - slow slide (pan) up</li> <li>`slideDown` - slow slide (pan) down</li> </ul> The motion effect speed can also be controlled by appending `Fast` or `Slow` to the effect, e.g. `zoomInFast` or `slideRightSlow`. */
 export type ClipEffect =
@@ -1453,6 +1465,26 @@ export interface NegativeFilter {
   /** The filter type - set to `negative`. */
   type: NegativeFilterType;
 }
+/** The filter type - set to `vignette`. */
+export type VignetteFilterType = "vignette";
+/** An array of [Tween](./#tocs_tween) objects that change the vignette strength over time. */
+export type VignetteFilterValueCase1List = Array<Tween>;
+/** Sets the strength of the vignette. Use a number or an array of [Tween](./#tocs_tween) objects to change it over time. */
+export type VignetteFilterValue = number | VignetteFilterValueCase1List;
+/** **Beta: this may still change.** Darkens the clip towards its edges and corners. */
+export interface VignetteFilter {
+  /** The filter type - set to `vignette`. */
+  type: VignetteFilterType;
+  /** Sets the strength of the vignette. Use a number or an array of [Tween](./#tocs_tween) objects to change it over time. */
+  value?: VignetteFilterValue | undefined;
+}
+/** The look to apply. <ul> <li>`dusk` - muted color with plum shadows</li> <li>`faded` - washed-out color with deep blacks</li> <li>`mono` - neutral black and white</li> <li>`noir` - black and white with strong contrast</li> <li>`sepia` - warm, brown-toned black and white</li> <li>`silver` - soft black and white with gray in place of black</li> </ul> */
+export type EffectFilterType = "dusk" | "faded" | "mono" | "noir" | "sepia" | "silver";
+/** **Beta: this may still change.** Gives the clip a ready-made look. It has no properties other than `type` and cannot be animated. For a lighter version of a look, use it on a clip with an `adjustment` asset and lower the `opacity` of that clip. */
+export interface EffectFilter {
+  /** The look to apply. <ul> <li>`dusk` - muted color with plum shadows</li> <li>`faded` - washed-out color with deep blacks</li> <li>`mono` - neutral black and white</li> <li>`noir` - black and white with strong contrast</li> <li>`sepia` - warm, brown-toned black and white</li> <li>`silver` - soft black and white with gray in place of black</li> </ul> */
+  type: EffectFilterType | (string & {});
+}
 /** A filter that adjusts the look of a Clip. Choose from one of the available filter types below. Tween values outside a field's range are limited to that range. */
 export type Filter =
   | BrightnessFilter
@@ -1464,9 +1496,26 @@ export type Filter =
   | SharpenFilter
   | PixelateFilter
   | RgbSplitFilter
-  | NegativeFilter;
+  | NegativeFilter
+  | VignetteFilter
+  | EffectFilter;
 /** A list of filters to apply to the Clip, in the order they appear. Each filter has a `type` and its own properties. The same type can be used more than once and numeric properties can be animated with [Tween](./#tocs_tween) objects. If `filter` is also set, the filters in this list are applied before it. */
 export type ClipFiltersList = Array<Filter>;
+/** **Beta: this may still change.** How the colors of the Clip mix with the tracks below it. The values are the same as the CSS `mix-blend-mode` property. <ul> <li>`normal` <b>(default)</b> - cover what is below</li> <li>`multiply` - darken, so white disappears</li> <li>`screen` - lighten, so black disappears</li> <li>`overlay` - multiply the dark areas and screen the light areas</li> <li>`darken` - keep the darker color</li> <li>`lighten` - keep the lighter color</li> <li>`color-dodge` - brighten what is below to reflect the Clip</li> <li>`color-burn` - darken what is below to reflect the Clip</li> <li>`hard-light` - like `overlay`, decided by the colors of the Clip</li> <li>`soft-light` - a softer `hard-light`</li> <li>`difference` - subtract the darker color from the lighter one</li> <li>`exclusion` - like `difference` with less contrast</li> <li>`plus-lighter` - add the colors together</li> </ul> */
+export type ClipBlendMode =
+  | "normal"
+  | "multiply"
+  | "screen"
+  | "overlay"
+  | "darken"
+  | "lighten"
+  | "color-dodge"
+  | "color-burn"
+  | "hard-light"
+  | "soft-light"
+  | "difference"
+  | "exclusion"
+  | "plus-lighter";
 /** An array of [Tween](./#tocs_tween) objects used to create a custom animation. Animate the opacity of an asset over time. */
 export type ClipOpacityCase1List = Array<Tween>;
 /** Offset an asset on the horizontal axis (left or right). Use a number or an array of [Tween](./#tocs_tween) objects to create a custom animation. */
@@ -1536,6 +1585,8 @@ export interface Clip {
   filter?: ClipFilter | (string & {}) | undefined;
   /** A list of filters to apply to the Clip, in the order they appear. Each filter has a `type` and its own properties. The same type can be used more than once and numeric properties can be animated with [Tween](./#tocs_tween) objects. If `filter` is also set, the filters in this list are applied before it. */
   filters?: ClipFiltersList | undefined;
+  /** **Beta: this may still change.** How the colors of the Clip mix with the tracks below it. The values are the same as the CSS `mix-blend-mode` property. <ul> <li>`normal` <b>(default)</b> - cover what is below</li> <li>`multiply` - darken, so white disappears</li> <li>`screen` - lighten, so black disappears</li> <li>`overlay` - multiply the dark areas and screen the light areas</li> <li>`darken` - keep the darker color</li> <li>`lighten` - keep the lighter color</li> <li>`color-dodge` - brighten what is below to reflect the Clip</li> <li>`color-burn` - darken what is below to reflect the Clip</li> <li>`hard-light` - like `overlay`, decided by the colors of the Clip</li> <li>`soft-light` - a softer `hard-light`</li> <li>`difference` - subtract the darker color from the lighter one</li> <li>`exclusion` - like `difference` with less contrast</li> <li>`plus-lighter` - add the colors together</li> </ul> */
+  blendMode?: ClipBlendMode | (string & {}) | undefined;
   /** Offset an asset on the horizontal axis (left or right). Use a number or an array of [Tween](./#tocs_tween) objects to create a custom animation. */
   opacity?: ClipOpacity | undefined;
   /** A transformation lets you modify the visual properties of a clip. Available transformations are <b>rotate</b>, <b>skew</b> and <b>flip</b>. Transformations can be combined to create interesting new shapes and effects. */
@@ -1669,6 +1720,8 @@ export interface GoogleCloudStorageDestination {
 export interface GoogleDriveDestinationOptions {
   /** The Google Drive folder ID where the asset will be stored. If omitted, the asset is saved to the root of My Drive. The folder ID can be retrieved from the URL when logged in to Google Drive, e.g. <a href="#">https://drive.google.com/drive/u/0/folders/1r-eTY6OLO8tzQRKwMyq-fIrQ_7AJEI6A</a>. */
   folderId?: string | undefined;
+  /** When true, files are shared so anyone with the link can view. This is the default. With it, delivery to a shared drive that forbids link sharing fails, so set false to preserve the folder's own access settings. */
+  linkSharing?: boolean | undefined;
   /** Use your own filename instead of the default filenames generated by Shotstack. Note: omit the file extension as this will be appended depending on the output format. Also `-poster.jpg` and `-thumb.jpg` will be appended for poster and thumbnail images. */
   filename?: string | undefined;
 }
@@ -2768,6 +2821,8 @@ function __c18(j: number): any {
         S.Struct({
           in: S.optional(S.String),
           out: S.optional(S.String),
+          inLength: S.optional(S.Number),
+          outLength: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Transition" });
     case 5:
@@ -2817,6 +2872,7 @@ function __c18(j: number): any {
           effect: S.optional(S.String),
           filter: S.optional(S.String),
           filters: S.optional(__S(581, __c18, 5)),
+          blendMode: S.optional(S.String),
           opacity: S.optional(S.Unknown),
           transform: S.optional(__S(585, __c18, 9)),
           alias: S.optional(S.String),

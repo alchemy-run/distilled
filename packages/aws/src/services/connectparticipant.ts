@@ -129,7 +129,7 @@ export class ResourceNotFoundException
       ),
     },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ServiceQuotaExceededException
   extends /*@__PURE__*/ S.TaggedError<ServiceQuotaExceededException>()(
     "ServiceQuotaExceededException",
@@ -152,7 +152,7 @@ export type SessionId = string;
 export type ParticipantToken = string;
 export interface CancelParticipantAuthenticationRequest {
   SessionId: string;
-  ConnectionToken: string;
+  ConnectionToken: redacted.Redacted<string>;
 }
 export interface CancelParticipantAuthenticationResponse {}
 export type ArtifactId = string;
@@ -161,7 +161,7 @@ export type NonEmptyClientToken = string;
 export interface CompleteAttachmentUploadRequest {
   AttachmentIds: string[];
   ClientToken?: string | undefined;
-  ConnectionToken: string;
+  ConnectionToken: redacted.Redacted<string>;
 }
 export interface CompleteAttachmentUploadResponse {}
 export type ConnectionType =
@@ -172,7 +172,7 @@ export type ConnectionType =
 export type ConnectionTypeList = ConnectionType[];
 export interface CreateParticipantConnectionRequest {
   Type?: ConnectionType[] | undefined;
-  ParticipantToken: string;
+  ParticipantToken: redacted.Redacted<string>;
   ConnectParticipant?: boolean | undefined;
 }
 export type PreSignedConnectionUrl = string;
@@ -182,7 +182,7 @@ export interface Websocket {
   ConnectionExpiry?: string | undefined;
 }
 export interface ConnectionCredentials {
-  ConnectionToken?: string | undefined;
+  ConnectionToken?: redacted.Redacted<string> | undefined;
   Expiry?: string | undefined;
 }
 export type AttendeeId = string;
@@ -223,7 +223,7 @@ export interface CreateParticipantConnectionResponse {
 export type ViewToken = string;
 export interface DescribeViewRequest {
   ViewToken: string;
-  ConnectionToken: string;
+  ConnectionToken: redacted.Redacted<string>;
 }
 export type ViewId = string;
 export type ARN = string;
@@ -251,14 +251,14 @@ export interface DescribeViewResponse {
 export type ClientToken = string;
 export interface DisconnectParticipantRequest {
   ClientToken?: string | undefined;
-  ConnectionToken: string;
+  ConnectionToken: redacted.Redacted<string>;
 }
 export interface DisconnectParticipantResponse {}
 export type URLExpiryInSeconds = number;
 export type ContentDisposition = "INLINE" | "ATTACHMENT" | (string & {});
 export interface GetAttachmentRequest {
   AttachmentId: string;
-  ConnectionToken: string;
+  ConnectionToken: redacted.Redacted<string>;
   UrlExpiryInSeconds?: number | undefined;
   UrlContentDisposition?: ContentDisposition | undefined;
 }
@@ -273,7 +273,7 @@ export type RedirectURI = string;
 export interface GetAuthenticationUrlRequest {
   SessionId: string;
   RedirectUri: string;
-  ConnectionToken: string;
+  ConnectionToken: redacted.Redacted<string>;
 }
 export type AuthenticationUrl = string;
 export interface GetAuthenticationUrlResponse {
@@ -299,7 +299,7 @@ export interface GetTranscriptRequest {
   ScanDirection?: ScanDirection | undefined;
   SortOrder?: SortKey | undefined;
   StartPosition?: StartPosition | undefined;
-  ConnectionToken: string;
+  ConnectionToken: redacted.Redacted<string>;
 }
 export type ChatContent = string;
 export type ChatContentType = string;
@@ -372,7 +372,7 @@ export interface SendEventRequest {
   ContentType: string;
   Content?: string | undefined;
   ClientToken?: string | undefined;
-  ConnectionToken: string;
+  ConnectionToken: redacted.Redacted<string>;
 }
 export interface SendEventResponse {
   Id?: string | undefined;
@@ -382,7 +382,7 @@ export interface SendMessageRequest {
   ContentType: string;
   Content: string;
   ClientToken?: string | undefined;
-  ConnectionToken: string;
+  ConnectionToken: redacted.Redacted<string>;
 }
 export interface MessageProcessingMetadata {
   MessageProcessingStatus?: MessageProcessingStatus | undefined;
@@ -397,7 +397,7 @@ export interface StartAttachmentUploadRequest {
   AttachmentSizeInBytes: number;
   AttachmentName: string;
   ClientToken?: string | undefined;
-  ConnectionToken: string;
+  ConnectionToken: redacted.Redacted<string>;
 }
 export type MetadataUrl = string;
 export type UrlMetadataSignedHeadersKey = string;
@@ -969,7 +969,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ViewToken: S.String.pipe(T.HttpLabel("ViewToken")),
-          ConnectionToken: S.String.pipe(T.HttpHeader("X-Amz-Bearer")),
+          ConnectionToken: SensitiveString.pipe(T.HttpHeader("X-Amz-Bearer")),
         }).pipe(
           T.all(
             T.Http({ method: "GET", uri: "/participant/views/{ViewToken}" }),
@@ -1013,7 +1013,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-          ConnectionToken: S.String.pipe(T.HttpHeader("X-Amz-Bearer")),
+          ConnectionToken: SensitiveString.pipe(T.HttpHeader("X-Amz-Bearer")),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/participant/disconnect" }),
@@ -1033,7 +1033,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           AttachmentId: S.String,
-          ConnectionToken: S.String.pipe(T.HttpHeader("X-Amz-Bearer")),
+          ConnectionToken: SensitiveString.pipe(T.HttpHeader("X-Amz-Bearer")),
           UrlExpiryInSeconds: S.optional(S.Number),
           UrlContentDisposition: S.optional(S.String),
         }).pipe(
@@ -1064,7 +1064,7 @@ function __c3(j: number): any {
         S.Struct({
           SessionId: S.String,
           RedirectUri: S.String,
-          ConnectionToken: S.String.pipe(T.HttpHeader("X-Amz-Bearer")),
+          ConnectionToken: SensitiveString.pipe(T.HttpHeader("X-Amz-Bearer")),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/participant/authentication-url" }),
@@ -1101,7 +1101,7 @@ function __c4(j: number): any {
           ScanDirection: S.optional(S.String),
           SortOrder: S.optional(S.String),
           StartPosition: S.optional(__S(64, __c4, 0)),
-          ConnectionToken: S.String.pipe(T.HttpHeader("X-Amz-Bearer")),
+          ConnectionToken: SensitiveString.pipe(T.HttpHeader("X-Amz-Bearer")),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/participant/transcript" }),
@@ -1179,7 +1179,7 @@ function __c5(j: number): any {
           ContentType: S.String,
           Content: S.optional(S.String),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-          ConnectionToken: S.String.pipe(T.HttpHeader("X-Amz-Bearer")),
+          ConnectionToken: SensitiveString.pipe(T.HttpHeader("X-Amz-Bearer")),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/participant/event" }),
@@ -1205,7 +1205,7 @@ function __c6(j: number): any {
           ContentType: S.String,
           Content: S.String,
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-          ConnectionToken: S.String.pipe(T.HttpHeader("X-Amz-Bearer")),
+          ConnectionToken: SensitiveString.pipe(T.HttpHeader("X-Amz-Bearer")),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/participant/message" }),
@@ -1240,7 +1240,7 @@ function __c7(j: number): any {
           AttachmentSizeInBytes: S.Number,
           AttachmentName: S.String,
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-          ConnectionToken: S.String.pipe(T.HttpHeader("X-Amz-Bearer")),
+          ConnectionToken: SensitiveString.pipe(T.HttpHeader("X-Amz-Bearer")),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/participant/start-attachment-upload" }),
@@ -1277,7 +1277,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           SessionId: S.String,
-          ConnectionToken: S.String.pipe(T.HttpHeader("X-Amz-Bearer")),
+          ConnectionToken: SensitiveString.pipe(T.HttpHeader("X-Amz-Bearer")),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/participant/cancel-authentication" }),
@@ -1308,7 +1308,7 @@ function __c10(j: number): any {
         S.Struct({
           AttachmentIds: __S(160, __c10, 0),
           ClientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-          ConnectionToken: S.String.pipe(T.HttpHeader("X-Amz-Bearer")),
+          ConnectionToken: SensitiveString.pipe(T.HttpHeader("X-Amz-Bearer")),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/participant/complete-attachment-upload" }),
@@ -1330,7 +1330,7 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Type: S.optional(__S(176, __c11, 0)),
-          ParticipantToken: S.String.pipe(T.HttpHeader("X-Amz-Bearer")),
+          ParticipantToken: SensitiveString.pipe(T.HttpHeader("X-Amz-Bearer")),
           ConnectParticipant: S.optional(S.Boolean),
         }).pipe(
           T.all(
@@ -1349,7 +1349,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "Websocket" });
     case 3:
       return S.suspend(() =>
-        S.Struct({ ConnectionToken: S.optional(S.String), Expiry: S.optional(S.String) }),
+        S.Struct({ ConnectionToken: S.optional(SensitiveString), Expiry: S.optional(S.String) }),
       ).annotate({ identifier: "ConnectionCredentials" });
     case 4:
       return S.suspend(() =>

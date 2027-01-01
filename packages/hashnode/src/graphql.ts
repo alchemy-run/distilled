@@ -1547,696 +1547,828 @@ export const Widget: TypeMeta = {
 };
 
 const AeoCrawlerSettingsFields: TypeMeta["fields"] = {
-  ccBot: scalarField("ccBot"),
-  claudeBot: scalarField("claudeBot"),
-  googleExtended: scalarField("googleExtended"),
-  gptBot: scalarField("gptBot"),
-  perplexityBot: scalarField("perplexityBot"),
+  ccBot: scalarField("ccBot", { type: "Boolean!" }),
+  claudeBot: scalarField("claudeBot", { type: "Boolean!" }),
+  googleExtended: scalarField("googleExtended", { type: "Boolean!" }),
+  gptBot: scalarField("gptBot", { type: "Boolean!" }),
+  perplexityBot: scalarField("perplexityBot", { type: "Boolean!" }),
 };
 
 const BadgeFields: TypeMeta["fields"] = {
-  description: scalarField("description"),
-  id: scalarField("id"),
-  image: scalarField("image"),
-  name: scalarField("name"),
+  description: scalarField("description", { type: "String" }),
+  id: scalarField("id", { type: "ID!" }),
+  image: scalarField("image", { type: "String!" }),
+  name: scalarField("name", { type: "String!" }),
 };
 
 const CheckCustomDomainAvailabilityResultFields: TypeMeta["fields"] = {
-  available: scalarField("available"),
-  message: scalarField("message"),
+  available: scalarField("available", { type: "Boolean!" }),
+  message: scalarField("message", { type: "String" }),
 };
 
 const CheckSubdomainAvailabilityResultFields: TypeMeta["fields"] = {
-  available: scalarField("available"),
-  message: scalarField("message"),
+  available: scalarField("available", { type: "Boolean!" }),
+  message: scalarField("message", { type: "String" }),
 };
 
 const CommentFields: TypeMeta["fields"] = {
-  author: objectField("author", User),
-  content: objectField("content", Content),
-  dateAdded: scalarField("dateAdded"),
-  id: scalarField("id"),
-  replies: connectionField("replies", Comment, { first: "Int!", after: "String" }),
-  totalReactions: scalarField("totalReactions"),
+  author: objectField("author", User, undefined, "User!"),
+  content: objectField("content", Content, undefined, "Content!"),
+  dateAdded: scalarField("dateAdded", { type: "DateTime!", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  replies: connectionField(
+    "replies",
+    Comment,
+    { first: "Int!", after: "String" },
+    "CommentConnection!",
+  ),
+  totalReactions: scalarField("totalReactions", { type: "Int!" }),
 };
 
 const CommentConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", CommentEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", CommentEdge, undefined, "[CommentEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const CommentEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", Comment),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", Comment, undefined, "Comment!"),
 };
 
 const ConfirmImageUploadPayloadFields: TypeMeta["fields"] = {
-  cdnUrl: scalarField("cdnUrl"),
-  ok: scalarField("ok"),
+  cdnUrl: scalarField("cdnUrl", { type: "String" }),
+  ok: scalarField("ok", { type: "Boolean!" }),
 };
 
 const ConsentManagementFields: TypeMeta["fields"] = {
-  enabled: scalarField("enabled"),
-  privacyPolicyURL: scalarField("privacyPolicyURL"),
-  version: scalarField("version"),
+  enabled: scalarField("enabled", { type: "Boolean!" }),
+  privacyPolicyURL: scalarField("privacyPolicyURL", { type: "String" }),
+  version: scalarField("version", { type: "Int!" }),
 };
 
 const ContentFields: TypeMeta["fields"] = {
-  html: scalarField("html"),
-  markdown: scalarField("markdown"),
-  text: scalarField("text"),
+  html: scalarField("html", { type: "String!" }),
+  markdown: scalarField("markdown", { type: "String!" }),
+  text: scalarField("text", { type: "String!" }),
 };
 
 const CoverImageFields: TypeMeta["fields"] = {
-  attribution: scalarField("attribution"),
-  isAttributionHidden: scalarField("isAttributionHidden"),
-  isPortrait: scalarField("isPortrait"),
-  photographer: scalarField("photographer"),
-  url: scalarField("url"),
+  attribution: scalarField("attribution", { type: "String" }),
+  isAttributionHidden: scalarField("isAttributionHidden", { type: "Boolean" }),
+  isPortrait: scalarField("isPortrait", { type: "Boolean" }),
+  photographer: scalarField("photographer", { type: "String" }),
+  url: scalarField("url", { type: "String" }),
 };
 
 const CreateDraftPayloadFields: TypeMeta["fields"] = {
-  draft: objectField("draft", Draft),
+  draft: objectField("draft", Draft, undefined, "Draft!"),
 };
 
 const CreateImageUploadPayloadFields: TypeMeta["fields"] = {
-  presignedPut: objectField("presignedPut", PresignedPut),
+  presignedPut: objectField("presignedPut", PresignedPut, undefined, "PresignedPut!"),
 };
 
 const CustomRuleFields: TypeMeta["fields"] = {
-  destination: scalarField("destination"),
-  path: scalarField("path"),
-  type: scalarField("type"),
+  destination: scalarField("destination", { type: "String!" }),
+  path: scalarField("path", { type: "String!" }),
+  type: scalarField("type", { type: "Int!" }),
 };
 
 const DarkModePreferencesFields: TypeMeta["fields"] = {
-  enabled: scalarField("enabled"),
-  logo: scalarField("logo"),
+  enabled: scalarField("enabled", { type: "Boolean!" }),
+  logo: scalarField("logo", { type: "String" }),
 };
 
 const DeleteDraftPayloadFields: TypeMeta["fields"] = {
-  draft: objectField("draft", Draft),
+  draft: objectField("draft", Draft, undefined, "Draft"),
 };
 
 const DocumentationProjectFields: TypeMeta["fields"] = {
-  guides: connectionField("guides", Guide, { first: "Int!", after: "String" }),
-  id: scalarField("id"),
-  slug: scalarField("slug"),
-  title: scalarField("title"),
+  guides: connectionField("guides", Guide, { first: "Int!", after: "String" }, "GuideConnection!"),
+  id: scalarField("id", { type: "ID!" }),
+  slug: scalarField("slug", { type: "String!" }),
+  title: scalarField("title", { type: "String!" }),
 };
 
 const DomainFields: TypeMeta["fields"] = {
-  host: scalarField("host"),
-  ready: scalarField("ready"),
+  host: scalarField("host", { type: "String!" }),
+  ready: scalarField("ready", { type: "Boolean!" }),
 };
 
 const DomainInfoFields: TypeMeta["fields"] = {
-  domain: objectField("domain", Domain),
-  hashnodeSubdomain: scalarField("hashnodeSubdomain"),
-  wwwPrefixedDomain: objectField("wwwPrefixedDomain", Domain),
+  domain: objectField("domain", Domain, undefined, "Domain"),
+  hashnodeSubdomain: scalarField("hashnodeSubdomain", { type: "String" }),
+  wwwPrefixedDomain: objectField("wwwPrefixedDomain", Domain, undefined, "Domain"),
 };
 
 const DraftFields: TypeMeta["fields"] = {
-  author: objectField("author", User),
-  canonicalUrl: scalarField("canonicalUrl"),
-  coAuthors: listField("coAuthors", User),
-  content: objectField("content", Content),
-  coverImage: objectField("coverImage", CoverImage),
-  features: objectField("features", PostFeatures),
-  id: scalarField("id"),
-  isSubmittedForReview: scalarField("isSubmittedForReview"),
-  ogMetaData: objectField("ogMetaData", OpenGraphMetaData),
-  publication: objectField("publication", Publication),
-  publishAs: objectField("publishAs", User),
-  readTimeInMinutes: scalarField("readTimeInMinutes"),
-  scheduledDate: scalarField("scheduledDate"),
-  seo: objectField("seo", SEO),
-  series: objectField("series", Series),
-  settings: objectField("settings", DraftSettings),
-  slug: scalarField("slug"),
-  subtitle: scalarField("subtitle"),
-  tags: listField("tags", Tag),
-  title: scalarField("title"),
-  updatedAt: scalarField("updatedAt"),
+  author: objectField("author", User, undefined, "User!"),
+  canonicalUrl: scalarField("canonicalUrl", { type: "String" }),
+  coAuthors: listField("coAuthors", User, undefined, "[User!]"),
+  content: objectField("content", Content, undefined, "Content"),
+  coverImage: objectField("coverImage", CoverImage, undefined, "CoverImage"),
+  features: objectField("features", PostFeatures, undefined, "PostFeatures"),
+  id: scalarField("id", { type: "ID!" }),
+  isSubmittedForReview: scalarField("isSubmittedForReview", { type: "Boolean" }),
+  ogMetaData: objectField("ogMetaData", OpenGraphMetaData, undefined, "OpenGraphMetaData"),
+  publication: objectField("publication", Publication, undefined, "Publication"),
+  publishAs: objectField("publishAs", User, undefined, "User"),
+  readTimeInMinutes: scalarField("readTimeInMinutes", { type: "Int" }),
+  scheduledDate: scalarField("scheduledDate", { type: "DateTime", check: "string" }),
+  seo: objectField("seo", SEO, undefined, "SEO"),
+  series: objectField("series", Series, undefined, "Series"),
+  settings: objectField("settings", DraftSettings, undefined, "DraftSettings"),
+  slug: scalarField("slug", { type: "String" }),
+  subtitle: scalarField("subtitle", { type: "String" }),
+  tags: listField("tags", Tag, undefined, "[Tag!]"),
+  title: scalarField("title", { type: "String" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
 };
 
 const DraftConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", DraftEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
-  totalDocuments: scalarField("totalDocuments"),
+  edges: listField("edges", DraftEdge, undefined, "[DraftEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
+  totalDocuments: scalarField("totalDocuments", { type: "Int!" }),
 };
 
 const DraftEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", Draft),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", Draft, undefined, "Draft!"),
 };
 
 const DraftSettingsFields: TypeMeta["fields"] = {
-  disableComments: scalarField("disableComments"),
-  enableTableOfContents: scalarField("enableTableOfContents"),
-  isDelisted: scalarField("isDelisted"),
-  stickCoverToBottom: scalarField("stickCoverToBottom"),
+  disableComments: scalarField("disableComments", { type: "Boolean!" }),
+  enableTableOfContents: scalarField("enableTableOfContents", { type: "Boolean!" }),
+  isDelisted: scalarField("isDelisted", { type: "Boolean!" }),
+  stickCoverToBottom: scalarField("stickCoverToBottom", { type: "Boolean!" }),
 };
 
 const EnabledPagesFields: TypeMeta["fields"] = {
-  badges: scalarField("badges"),
-  members: scalarField("members"),
-  newsletter: scalarField("newsletter"),
+  badges: scalarField("badges", { type: "Boolean!" }),
+  members: scalarField("members", { type: "Boolean!" }),
+  newsletter: scalarField("newsletter", { type: "Boolean!" }),
 };
 
 const FeedPostConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", PostEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", PostEdge, undefined, "[PostEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const GPTBotCrawlingFeatureFields: TypeMeta["fields"] = {
-  isEnabled: scalarField("isEnabled"),
+  isEnabled: scalarField("isEnabled", { type: "Boolean!" }),
 };
 
 const GuideFields: TypeMeta["fields"] = {
-  content: objectField("content", Content),
-  id: scalarField("id"),
-  title: scalarField("title"),
+  content: objectField("content", Content, undefined, "Content!"),
+  id: scalarField("id", { type: "ID!" }),
+  title: scalarField("title", { type: "String!" }),
 };
 
 const GuideConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", GuideEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", GuideEdge, undefined, "[GuideEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const GuideEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", Guide),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", Guide, undefined, "Guide!"),
 };
 
 const HeadlessCMSFeatureFields: TypeMeta["fields"] = {
-  isEnabled: scalarField("isEnabled"),
+  isEnabled: scalarField("isEnabled", { type: "Boolean!" }),
 };
 
 const ImprintV2Fields: TypeMeta["fields"] = {
-  html: scalarField("html"),
+  html: scalarField("html", { type: "String" }),
 };
 
 const MyUserFields: TypeMeta["fields"] = {
-  availableFor: scalarField("availableFor"),
-  badges: listField("badges", Badge),
-  bio: objectField("bio", Content),
-  coverImage: scalarField("coverImage"),
-  dateJoined: scalarField("dateJoined"),
-  email: scalarField("email"),
-  followers: connectionField("followers", User, { first: "Int!", after: "String" }),
-  follows: connectionField("follows", User, { first: "Int!", after: "String" }),
-  id: scalarField("id"),
-  location: scalarField("location"),
-  name: scalarField("name"),
-  profilePicture: scalarField("profilePicture"),
-  publications: connectionField("publications", Publication, { first: "Int!", after: "String" }),
-  socialMediaLinks: objectField("socialMediaLinks", SocialMediaLinks),
-  tagline: scalarField("tagline"),
-  username: scalarField("username"),
+  availableFor: scalarField("availableFor", { type: "String" }),
+  badges: listField("badges", Badge, undefined, "[Badge!]!"),
+  bio: objectField("bio", Content, undefined, "Content"),
+  coverImage: scalarField("coverImage", { type: "String" }),
+  dateJoined: scalarField("dateJoined", { type: "DateTime", check: "string" }),
+  email: scalarField("email", { type: "String!" }),
+  followers: connectionField(
+    "followers",
+    User,
+    { first: "Int!", after: "String" },
+    "UserConnection!",
+  ),
+  follows: connectionField("follows", User, { first: "Int!", after: "String" }, "UserConnection!"),
+  id: scalarField("id", { type: "ID!" }),
+  location: scalarField("location", { type: "String" }),
+  name: scalarField("name", { type: "String!" }),
+  profilePicture: scalarField("profilePicture", { type: "String" }),
+  publications: connectionField(
+    "publications",
+    Publication,
+    { first: "Int!", after: "String" },
+    "PublicationConnection!",
+  ),
+  socialMediaLinks: objectField(
+    "socialMediaLinks",
+    SocialMediaLinks,
+    undefined,
+    "SocialMediaLinks",
+  ),
+  tagline: scalarField("tagline", { type: "String" }),
+  username: scalarField("username", { type: "String!" }),
 };
 
 const NewsletterFeatureFields: TypeMeta["fields"] = {
-  isEnabled: scalarField("isEnabled"),
+  isEnabled: scalarField("isEnabled", { type: "Boolean!" }),
 };
 
 const OffsetPageInfoFields: TypeMeta["fields"] = {
-  hasNextPage: scalarField("hasNextPage"),
-  hasPreviousPage: scalarField("hasPreviousPage"),
-  nextPage: scalarField("nextPage"),
-  previousPage: scalarField("previousPage"),
+  hasNextPage: scalarField("hasNextPage", { type: "Boolean" }),
+  hasPreviousPage: scalarField("hasPreviousPage", { type: "Boolean" }),
+  nextPage: scalarField("nextPage", { type: "Int" }),
+  previousPage: scalarField("previousPage", { type: "Int" }),
 };
 
 const OpenGraphMetaDataFields: TypeMeta["fields"] = {
-  image: scalarField("image"),
+  image: scalarField("image", { type: "String" }),
 };
 
 const PageInfoFields: TypeMeta["fields"] = {
-  endCursor: scalarField("endCursor"),
-  hasNextPage: scalarField("hasNextPage"),
-  totalDocuments: scalarField("totalDocuments"),
+  endCursor: scalarField("endCursor", { type: "String" }),
+  hasNextPage: scalarField("hasNextPage", { type: "Boolean!" }),
+  totalDocuments: scalarField("totalDocuments", { type: "Int" }),
 };
 
 const PendingInviteFields: TypeMeta["fields"] = {
-  email: scalarField("email"),
-  id: scalarField("id"),
-  role: scalarField("role"),
-  user: objectField("user", User),
+  email: scalarField("email", { type: "String" }),
+  id: scalarField("id", { type: "ID!" }),
+  role: scalarField("role", { type: "UserPublicationRole!", check: "string" }),
+  user: objectField("user", User, undefined, "User"),
 };
 
 const PendingInviteConnectionFields: TypeMeta["fields"] = {
-  nodes: listField("nodes", PendingInvite),
-  pageInfo: objectField("pageInfo", OffsetPageInfo),
-  totalDocuments: scalarField("totalDocuments"),
+  nodes: listField("nodes", PendingInvite, undefined, "[PendingInvite!]!"),
+  pageInfo: objectField("pageInfo", OffsetPageInfo, undefined, "OffsetPageInfo!"),
+  totalDocuments: scalarField("totalDocuments", { type: "Int!" }),
 };
 
 const PostFields: TypeMeta["fields"] = {
-  author: objectField("author", User),
-  brief: scalarField("brief"),
-  canonicalUrl: scalarField("canonicalUrl"),
-  coAuthors: listField("coAuthors", User),
-  comments: connectionField("comments", Comment, { first: "Int!", after: "String" }),
-  content: objectField("content", Content),
-  coverImage: objectField("coverImage", CoverImage),
-  cuid: scalarField("cuid"),
-  faq: listField("faq", PostFaqItem),
-  featured: scalarField("featured"),
-  features: objectField("features", PostFeatures),
-  hasLatexInPost: scalarField("hasLatexInPost"),
-  id: scalarField("id"),
-  likedBy: connectionField("likedBy", User, { first: "Int!", after: "String" }),
-  ogMetaData: objectField("ogMetaData", OpenGraphMetaData),
-  preferences: objectField("preferences", PostPreferences),
-  publication: objectField("publication", Publication),
-  publishedAt: scalarField("publishedAt"),
-  reactionCount: scalarField("reactionCount"),
-  readTimeInMinutes: scalarField("readTimeInMinutes"),
-  replyCount: scalarField("replyCount"),
-  responseCount: scalarField("responseCount"),
-  seo: objectField("seo", SEO),
-  series: objectField("series", Series),
-  slug: scalarField("slug"),
-  subtitle: scalarField("subtitle"),
-  tags: listField("tags", Tag),
-  title: scalarField("title"),
-  updatedAt: scalarField("updatedAt"),
-  url: scalarField("url"),
-  views: scalarField("views"),
+  author: objectField("author", User, undefined, "User!"),
+  brief: scalarField("brief", { type: "String!" }),
+  canonicalUrl: scalarField("canonicalUrl", { type: "String" }),
+  coAuthors: listField("coAuthors", User, undefined, "[User!]"),
+  comments: connectionField(
+    "comments",
+    Comment,
+    { first: "Int!", after: "String" },
+    "CommentConnection!",
+  ),
+  content: objectField("content", Content, undefined, "Content!"),
+  coverImage: objectField("coverImage", CoverImage, undefined, "CoverImage"),
+  cuid: scalarField("cuid", { type: "String" }),
+  faq: listField("faq", PostFaqItem, undefined, "[PostFaqItem!]!"),
+  featured: scalarField("featured", { type: "Boolean" }),
+  features: objectField("features", PostFeatures, undefined, "PostFeatures!"),
+  hasLatexInPost: scalarField("hasLatexInPost", { type: "Boolean" }),
+  id: scalarField("id", { type: "ID!" }),
+  likedBy: connectionField("likedBy", User, { first: "Int!", after: "String" }, "UserConnection!"),
+  ogMetaData: objectField("ogMetaData", OpenGraphMetaData, undefined, "OpenGraphMetaData"),
+  preferences: objectField("preferences", PostPreferences, undefined, "PostPreferences!"),
+  publication: objectField("publication", Publication, undefined, "Publication"),
+  publishedAt: scalarField("publishedAt", { type: "DateTime!", check: "string" }),
+  reactionCount: scalarField("reactionCount", { type: "Int!" }),
+  readTimeInMinutes: scalarField("readTimeInMinutes", { type: "Int!" }),
+  replyCount: scalarField("replyCount", { type: "Int!" }),
+  responseCount: scalarField("responseCount", { type: "Int!" }),
+  seo: objectField("seo", SEO, undefined, "SEO"),
+  series: objectField("series", Series, undefined, "Series"),
+  slug: scalarField("slug", { type: "String!" }),
+  subtitle: scalarField("subtitle", { type: "String" }),
+  tags: listField("tags", Tag, undefined, "[Tag!]"),
+  title: scalarField("title", { type: "String!" }),
+  updatedAt: scalarField("updatedAt", { type: "DateTime", check: "string" }),
+  url: scalarField("url", { type: "String!" }),
+  views: scalarField("views", { type: "Int" }),
 };
 
 const PostConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", PostEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
-  totalDocuments: scalarField("totalDocuments"),
+  edges: listField("edges", PostEdge, undefined, "[PostEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
+  totalDocuments: scalarField("totalDocuments", { type: "Int" }),
 };
 
 const PostEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", Post),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", Post, undefined, "Post!"),
 };
 
 const PostFaqItemFields: TypeMeta["fields"] = {
-  answer: scalarField("answer"),
-  question: scalarField("question"),
+  answer: scalarField("answer", { type: "String!" }),
+  question: scalarField("question", { type: "String!" }),
 };
 
 const PostFeaturesFields: TypeMeta["fields"] = {
-  tableOfContents: objectField("tableOfContents", TableOfContents),
+  tableOfContents: objectField("tableOfContents", TableOfContents, undefined, "TableOfContents"),
 };
 
 const PostPreferencesFields: TypeMeta["fields"] = {
-  disableComments: scalarField("disableComments"),
-  isDelisted: scalarField("isDelisted"),
-  pinnedToBlog: scalarField("pinnedToBlog"),
-  stickCoverToBottom: scalarField("stickCoverToBottom"),
+  disableComments: scalarField("disableComments", { type: "Boolean!" }),
+  isDelisted: scalarField("isDelisted", { type: "Boolean!" }),
+  pinnedToBlog: scalarField("pinnedToBlog", { type: "Boolean!" }),
+  stickCoverToBottom: scalarField("stickCoverToBottom", { type: "Boolean!" }),
 };
 
 const PresignedPutFields: TypeMeta["fields"] = {
-  cdnUrl: scalarField("cdnUrl"),
-  key: scalarField("key"),
-  url: scalarField("url"),
+  cdnUrl: scalarField("cdnUrl", { type: "String!" }),
+  key: scalarField("key", { type: "String!" }),
+  url: scalarField("url", { type: "String!" }),
 };
 
 const ProTeamFeatureFields: TypeMeta["fields"] = {
-  isEnabled: scalarField("isEnabled"),
+  isEnabled: scalarField("isEnabled", { type: "Boolean!" }),
 };
 
 const PublicMembersFields: TypeMeta["fields"] = {
-  totalDocuments: scalarField("totalDocuments"),
+  totalDocuments: scalarField("totalDocuments", { type: "Int!" }),
 };
 
 const PublicationFields: TypeMeta["fields"] = {
-  about: objectField("about", Content),
-  aeoSettings: objectField("aeoSettings", PublicationAeoSettings),
-  allDrafts: connectionField("allDrafts", Draft, { first: "Int!", after: "String" }),
-  allowContributorEdits: scalarField("allowContributorEdits"),
-  allScheduledDrafts: connectionField("allScheduledDrafts", Draft, {
-    first: "Int!",
-    after: "String",
-  }),
-  author: objectField("author", User),
-  canonicalURL: scalarField("canonicalURL"),
-  customRules: listField("customRules", CustomRule),
-  descriptionSEO: scalarField("descriptionSEO"),
-  displayTitle: scalarField("displayTitle"),
-  domainInfo: objectField("domainInfo", DomainInfo),
-  drafts: connectionField("drafts", Draft, { first: "Int!", after: "String" }),
-  favicon: scalarField("favicon"),
-  features: objectField("features", PublicationFeatures),
-  followersCount: scalarField("followersCount"),
-  hasBadges: scalarField("hasBadges"),
-  headerColor: scalarField("headerColor"),
-  id: scalarField("id"),
-  imprintV2: objectField("imprintV2", ImprintV2),
-  integrations: objectField("integrations", PublicationIntegrations),
-  invites: objectField("invites", PublicationInvite),
-  isGithubAsSourceConnected: scalarField("isGithubAsSourceConnected"),
-  isGitHubBackupEnabled: scalarField("isGitHubBackupEnabled"),
-  isHeadless: scalarField("isHeadless"),
-  isTeam: scalarField("isTeam"),
-  links: objectField("links", PublicationLinks),
-  members: connectionField("members", PublicationMember, { first: "Int!", after: "String" }),
-  metaTags: scalarField("metaTags"),
-  ogMetaData: objectField("ogMetaData", OpenGraphMetaData),
-  pinnedPost: objectField("pinnedPost", Post),
-  post: objectField("post", Post, { slug: "String!" }),
-  posts: connectionField("posts", Post, {
-    first: "Int!",
-    after: "String",
-    filter: "PublicationPostConnectionFilter",
-  }),
-  postsCount: connectionField("postsCount", Post, { first: "Int!" }),
-  preferences: objectField("preferences", PublicationPreferences),
-  publicMembers: objectField("publicMembers", PublicMembers, { page: "Int!", pageSize: "Int!" }),
-  recommendedPublications: listField("recommendedPublications", RecommendedPublicationEdge),
-  redirectedPost: objectField("redirectedPost", RedirectedPost, { slug: "String!" }),
-  redirectionRules: listField("redirectionRules", RedirectionRule),
-  scheduledDrafts: connectionField("scheduledDrafts", Draft, { first: "Int!", after: "String" }),
-  seo: objectField("seo", SEO),
-  series: objectField("series", Series, { slug: "String!" }),
-  seriesList: connectionField("seriesList", Series, { first: "Int!", after: "String" }),
-  staticPage: objectField("staticPage", StaticPage, { slug: "String!" }),
-  staticPages: connectionField("staticPages", StaticPage, { first: "Int!", after: "String" }),
-  submittedDrafts: connectionField("submittedDrafts", Draft, { first: "Int!", after: "String" }),
-  title: scalarField("title"),
-  totalRecommendedPublications: scalarField("totalRecommendedPublications"),
-  url: scalarField("url"),
-  urlPattern: scalarField("urlPattern"),
-  widgets: listField("widgets", Widget),
+  about: objectField("about", Content, undefined, "Content"),
+  aeoSettings: objectField(
+    "aeoSettings",
+    PublicationAeoSettings,
+    undefined,
+    "PublicationAeoSettings!",
+  ),
+  allDrafts: connectionField(
+    "allDrafts",
+    Draft,
+    { first: "Int!", after: "String" },
+    "DraftConnection!",
+  ),
+  allowContributorEdits: scalarField("allowContributorEdits", { type: "Boolean!" }),
+  allScheduledDrafts: connectionField(
+    "allScheduledDrafts",
+    Draft,
+    { first: "Int!", after: "String" },
+    "DraftConnection!",
+  ),
+  author: objectField("author", User, undefined, "User!"),
+  canonicalURL: scalarField("canonicalURL", { type: "String" }),
+  customRules: listField("customRules", CustomRule, undefined, "[CustomRule!]!"),
+  descriptionSEO: scalarField("descriptionSEO", { type: "String" }),
+  displayTitle: scalarField("displayTitle", { type: "String" }),
+  domainInfo: objectField("domainInfo", DomainInfo, undefined, "DomainInfo!"),
+  drafts: connectionField("drafts", Draft, { first: "Int!", after: "String" }, "DraftConnection!"),
+  favicon: scalarField("favicon", { type: "String" }),
+  features: objectField("features", PublicationFeatures, undefined, "PublicationFeatures!"),
+  followersCount: scalarField("followersCount", { type: "Int" }),
+  hasBadges: scalarField("hasBadges", { type: "Boolean" }),
+  headerColor: scalarField("headerColor", { type: "String" }),
+  id: scalarField("id", { type: "ID!" }),
+  imprintV2: objectField("imprintV2", ImprintV2, undefined, "ImprintV2"),
+  integrations: objectField(
+    "integrations",
+    PublicationIntegrations,
+    undefined,
+    "PublicationIntegrations",
+  ),
+  invites: objectField("invites", PublicationInvite, undefined, "PublicationInvite"),
+  isGithubAsSourceConnected: scalarField("isGithubAsSourceConnected", { type: "Boolean!" }),
+  isGitHubBackupEnabled: scalarField("isGitHubBackupEnabled", { type: "Boolean!" }),
+  isHeadless: scalarField("isHeadless", { type: "Boolean!" }),
+  isTeam: scalarField("isTeam", { type: "Boolean!" }),
+  links: objectField("links", PublicationLinks, undefined, "PublicationLinks"),
+  members: connectionField(
+    "members",
+    PublicationMember,
+    { first: "Int!", after: "String" },
+    "PublicationMemberConnection!",
+  ),
+  metaTags: scalarField("metaTags", { type: "String" }),
+  ogMetaData: objectField("ogMetaData", OpenGraphMetaData, undefined, "OpenGraphMetaData"),
+  pinnedPost: objectField("pinnedPost", Post, undefined, "Post"),
+  post: objectField("post", Post, { slug: "String!" }, "Post"),
+  posts: connectionField(
+    "posts",
+    Post,
+    { first: "Int!", after: "String", filter: "PublicationPostConnectionFilter" },
+    "PostConnection!",
+  ),
+  postsCount: connectionField("postsCount", Post, { first: "Int!" }, "PostConnection!"),
+  preferences: objectField(
+    "preferences",
+    PublicationPreferences,
+    undefined,
+    "PublicationPreferences!",
+  ),
+  publicMembers: objectField(
+    "publicMembers",
+    PublicMembers,
+    { page: "Int!", pageSize: "Int!" },
+    "PublicMembers!",
+  ),
+  recommendedPublications: listField(
+    "recommendedPublications",
+    RecommendedPublicationEdge,
+    undefined,
+    "[RecommendedPublicationEdge!]!",
+  ),
+  redirectedPost: objectField(
+    "redirectedPost",
+    RedirectedPost,
+    { slug: "String!" },
+    "RedirectedPost",
+  ),
+  redirectionRules: listField(
+    "redirectionRules",
+    RedirectionRule,
+    undefined,
+    "[RedirectionRule!]!",
+  ),
+  scheduledDrafts: connectionField(
+    "scheduledDrafts",
+    Draft,
+    { first: "Int!", after: "String" },
+    "DraftConnection!",
+  ),
+  seo: objectField("seo", SEO, undefined, "SEO"),
+  series: objectField("series", Series, { slug: "String!" }, "Series"),
+  seriesList: connectionField(
+    "seriesList",
+    Series,
+    { first: "Int!", after: "String" },
+    "SeriesConnection!",
+  ),
+  staticPage: objectField("staticPage", StaticPage, { slug: "String!" }, "StaticPage"),
+  staticPages: connectionField(
+    "staticPages",
+    StaticPage,
+    { first: "Int!", after: "String" },
+    "StaticPageConnection!",
+  ),
+  submittedDrafts: connectionField(
+    "submittedDrafts",
+    Draft,
+    { first: "Int!", after: "String" },
+    "DraftConnection!",
+  ),
+  title: scalarField("title", { type: "String!" }),
+  totalRecommendedPublications: scalarField("totalRecommendedPublications", { type: "Int!" }),
+  url: scalarField("url", { type: "String" }),
+  urlPattern: scalarField("urlPattern", { type: "String" }),
+  widgets: listField("widgets", Widget, undefined, "[Widget!]!"),
 };
 
 const PublicationAeoSettingsFields: TypeMeta["fields"] = {
-  crawlers: objectField("crawlers", AeoCrawlerSettings),
-  isEnabled: scalarField("isEnabled"),
-  llmsTxtEnabled: scalarField("llmsTxtEnabled"),
+  crawlers: objectField("crawlers", AeoCrawlerSettings, undefined, "AeoCrawlerSettings!"),
+  isEnabled: scalarField("isEnabled", { type: "Boolean!" }),
+  llmsTxtEnabled: scalarField("llmsTxtEnabled", { type: "Boolean!" }),
 };
 
 const PublicationConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", PublicationEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", PublicationEdge, undefined, "[PublicationEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const PublicationEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", Publication),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", Publication, undefined, "Publication!"),
 };
 
 const PublicationFeaturesFields: TypeMeta["fields"] = {
-  gptBotCrawling: objectField("gptBotCrawling", GPTBotCrawlingFeature),
-  headlessCMS: objectField("headlessCMS", HeadlessCMSFeature),
-  newsletter: objectField("newsletter", NewsletterFeature),
-  proTeam: objectField("proTeam", ProTeamFeature),
-  readTime: objectField("readTime", ReadTimeFeature),
-  textSelectionSharer: objectField("textSelectionSharer", TextSelectionSharerFeature),
-  viewCount: objectField("viewCount", ViewCountFeature),
+  gptBotCrawling: objectField(
+    "gptBotCrawling",
+    GPTBotCrawlingFeature,
+    undefined,
+    "GPTBotCrawlingFeature",
+  ),
+  headlessCMS: objectField("headlessCMS", HeadlessCMSFeature, undefined, "HeadlessCMSFeature"),
+  newsletter: objectField("newsletter", NewsletterFeature, undefined, "NewsletterFeature"),
+  proTeam: objectField("proTeam", ProTeamFeature, undefined, "ProTeamFeature"),
+  readTime: objectField("readTime", ReadTimeFeature, undefined, "ReadTimeFeature"),
+  textSelectionSharer: objectField(
+    "textSelectionSharer",
+    TextSelectionSharerFeature,
+    undefined,
+    "TextSelectionSharerFeature",
+  ),
+  viewCount: objectField("viewCount", ViewCountFeature, undefined, "ViewCountFeature"),
 };
 
 const PublicationIntegrationsFields: TypeMeta["fields"] = {
-  consentManagement: objectField("consentManagement", ConsentManagement),
-  fathomCustomDomain: scalarField("fathomCustomDomain"),
-  fathomCustomDomainEnabled: scalarField("fathomCustomDomainEnabled"),
-  fathomSiteID: scalarField("fathomSiteID"),
-  fbPixelID: scalarField("fbPixelID"),
-  gaTrackingID: scalarField("gaTrackingID"),
-  gTagManagerID: scalarField("gTagManagerID"),
-  hotjarSiteID: scalarField("hotjarSiteID"),
-  koalaPublicKey: scalarField("koalaPublicKey"),
-  matomoSiteID: scalarField("matomoSiteID"),
-  matomoURL: scalarField("matomoURL"),
-  msClarityID: scalarField("msClarityID"),
-  openPanelClientId: scalarField("openPanelClientId"),
-  plausibleAnalyticsEnabled: scalarField("plausibleAnalyticsEnabled"),
-  wmPaymentPointer: scalarField("wmPaymentPointer"),
+  consentManagement: objectField(
+    "consentManagement",
+    ConsentManagement,
+    undefined,
+    "ConsentManagement",
+  ),
+  fathomCustomDomain: scalarField("fathomCustomDomain", { type: "String" }),
+  fathomCustomDomainEnabled: scalarField("fathomCustomDomainEnabled", { type: "Boolean" }),
+  fathomSiteID: scalarField("fathomSiteID", { type: "String" }),
+  fbPixelID: scalarField("fbPixelID", { type: "String" }),
+  gaTrackingID: scalarField("gaTrackingID", { type: "String" }),
+  gTagManagerID: scalarField("gTagManagerID", { type: "String" }),
+  hotjarSiteID: scalarField("hotjarSiteID", { type: "String" }),
+  koalaPublicKey: scalarField("koalaPublicKey", { type: "String" }),
+  matomoSiteID: scalarField("matomoSiteID", { type: "String" }),
+  matomoURL: scalarField("matomoURL", { type: "String" }),
+  msClarityID: scalarField("msClarityID", { type: "String" }),
+  openPanelClientId: scalarField("openPanelClientId", { type: "String" }),
+  plausibleAnalyticsEnabled: scalarField("plausibleAnalyticsEnabled", { type: "Boolean" }),
+  wmPaymentPointer: scalarField("wmPaymentPointer", { type: "String" }),
 };
 
 const PublicationInviteFields: TypeMeta["fields"] = {
-  areRoleBasedInviteLinksActive: scalarField("areRoleBasedInviteLinksActive"),
-  pendingInvites: objectField("pendingInvites", PendingInviteConnection, {
-    pageSize: "Int!",
-    page: "Int!",
-  }),
-  roleBasedInvites: objectField("roleBasedInvites", RoleBasedInviteConnection, {
-    pageSize: "Int!",
-    page: "Int!",
-  }),
+  areRoleBasedInviteLinksActive: scalarField("areRoleBasedInviteLinksActive", { type: "Boolean!" }),
+  pendingInvites: objectField(
+    "pendingInvites",
+    PendingInviteConnection,
+    { pageSize: "Int!", page: "Int!" },
+    "PendingInviteConnection!",
+  ),
+  roleBasedInvites: objectField(
+    "roleBasedInvites",
+    RoleBasedInviteConnection,
+    { pageSize: "Int!", page: "Int!" },
+    "RoleBasedInviteConnection!",
+  ),
 };
 
 const PublicationLinksFields: TypeMeta["fields"] = {
-  bluesky: scalarField("bluesky"),
-  dailydev: scalarField("dailydev"),
-  facebook: scalarField("facebook"),
-  github: scalarField("github"),
-  hashnode: scalarField("hashnode"),
-  instagram: scalarField("instagram"),
-  linkedin: scalarField("linkedin"),
-  mastodon: scalarField("mastodon"),
-  twitter: scalarField("twitter"),
-  website: scalarField("website"),
-  youtube: scalarField("youtube"),
+  bluesky: scalarField("bluesky", { type: "String" }),
+  dailydev: scalarField("dailydev", { type: "String" }),
+  facebook: scalarField("facebook", { type: "String" }),
+  github: scalarField("github", { type: "String" }),
+  hashnode: scalarField("hashnode", { type: "String" }),
+  instagram: scalarField("instagram", { type: "String" }),
+  linkedin: scalarField("linkedin", { type: "String" }),
+  mastodon: scalarField("mastodon", { type: "String" }),
+  twitter: scalarField("twitter", { type: "String" }),
+  website: scalarField("website", { type: "String" }),
+  youtube: scalarField("youtube", { type: "String" }),
 };
 
 const PublicationMemberFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
-  role: scalarField("role"),
-  user: objectField("user", User),
+  id: scalarField("id", { type: "ID!" }),
+  role: scalarField("role", { type: "String!" }),
+  user: objectField("user", User, undefined, "User!"),
 };
 
 const PublicationMemberConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", PublicationMemberEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", PublicationMemberEdge, undefined, "[PublicationMemberEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const PublicationMemberEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", PublicationMember),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", PublicationMember, undefined, "PublicationMember!"),
 };
 
 const PublicationNavbarItemFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
-  label: scalarField("label"),
-  page: objectField("page", StaticPage),
-  series: objectField("series", Series),
-  type: scalarField("type"),
-  url: scalarField("url"),
+  id: scalarField("id", { type: "ID!" }),
+  label: scalarField("label", { type: "String!" }),
+  page: objectField("page", StaticPage, undefined, "StaticPage"),
+  series: objectField("series", Series, undefined, "Series"),
+  type: scalarField("type", { type: "String!" }),
+  url: scalarField("url", { type: "String" }),
 };
 
 const PublicationPreferencesFields: TypeMeta["fields"] = {
-  darkMode: objectField("darkMode", DarkModePreferences),
-  disableFooterBranding: scalarField("disableFooterBranding"),
-  enabledPages: objectField("enabledPages", EnabledPages),
-  isSubscriptionModalDisabled: scalarField("isSubscriptionModalDisabled"),
-  layout: scalarField("layout"),
-  logo: scalarField("logo"),
-  navbarItems: listField("navbarItems", PublicationNavbarItem),
+  darkMode: objectField("darkMode", DarkModePreferences, undefined, "DarkModePreferences"),
+  disableFooterBranding: scalarField("disableFooterBranding", { type: "Boolean" }),
+  enabledPages: objectField("enabledPages", EnabledPages, undefined, "EnabledPages!"),
+  isSubscriptionModalDisabled: scalarField("isSubscriptionModalDisabled", { type: "Boolean" }),
+  layout: scalarField("layout", { type: "String" }),
+  logo: scalarField("logo", { type: "String" }),
+  navbarItems: listField(
+    "navbarItems",
+    PublicationNavbarItem,
+    undefined,
+    "[PublicationNavbarItem!]!",
+  ),
 };
 
 const PublishDraftPayloadFields: TypeMeta["fields"] = {
-  post: objectField("post", Post),
+  post: objectField("post", Post, undefined, "Post!"),
 };
 
 const PublishPostPayloadFields: TypeMeta["fields"] = {
-  post: objectField("post", Post),
+  post: objectField("post", Post, undefined, "Post!"),
 };
 
 const ReadTimeFeatureFields: TypeMeta["fields"] = {
-  isEnabled: scalarField("isEnabled"),
+  isEnabled: scalarField("isEnabled", { type: "Boolean!" }),
 };
 
 const RecommendedPublicationEdgeFields: TypeMeta["fields"] = {
-  node: objectField("node", Publication),
+  node: objectField("node", Publication, undefined, "Publication!"),
 };
 
 const RedirectedPostFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
-  slug: scalarField("slug"),
+  id: scalarField("id", { type: "ID!" }),
+  slug: scalarField("slug", { type: "String!" }),
 };
 
 const RedirectionRuleFields: TypeMeta["fields"] = {
-  destination: scalarField("destination"),
-  source: scalarField("source"),
-  type: scalarField("type"),
+  destination: scalarField("destination", { type: "String!" }),
+  source: scalarField("source", { type: "String!" }),
+  type: scalarField("type", { type: "Int!" }),
 };
 
 const RejectDraftSubmissionPayloadFields: TypeMeta["fields"] = {
-  draft: objectField("draft", Draft),
+  draft: objectField("draft", Draft, undefined, "Draft!"),
 };
 
 const RemovePostPayloadFields: TypeMeta["fields"] = {
-  post: objectField("post", Post),
+  post: objectField("post", Post, undefined, "Post"),
 };
 
 const RoleBasedInviteFields: TypeMeta["fields"] = {
-  capacity: scalarField("capacity"),
-  createdAt: scalarField("createdAt"),
-  expiryDate: scalarField("expiryDate"),
-  id: scalarField("id"),
-  inviteLink: scalarField("inviteLink"),
-  isUnlimitedCapacity: scalarField("isUnlimitedCapacity"),
-  role: scalarField("role"),
-  usedCapacity: scalarField("usedCapacity"),
+  capacity: scalarField("capacity", { type: "Int" }),
+  createdAt: scalarField("createdAt", { type: "DateTime", check: "string" }),
+  expiryDate: scalarField("expiryDate", { type: "DateTime", check: "string" }),
+  id: scalarField("id", { type: "ID!" }),
+  inviteLink: scalarField("inviteLink", { type: "String" }),
+  isUnlimitedCapacity: scalarField("isUnlimitedCapacity", { type: "Boolean" }),
+  role: scalarField("role", { type: "UserPublicationRole!", check: "string" }),
+  usedCapacity: scalarField("usedCapacity", { type: "Int" }),
 };
 
 const RoleBasedInviteConnectionFields: TypeMeta["fields"] = {
-  nodes: listField("nodes", RoleBasedInvite),
-  pageInfo: objectField("pageInfo", OffsetPageInfo),
-  totalDocuments: scalarField("totalDocuments"),
+  nodes: listField("nodes", RoleBasedInvite, undefined, "[RoleBasedInvite!]!"),
+  pageInfo: objectField("pageInfo", OffsetPageInfo, undefined, "OffsetPageInfo!"),
+  totalDocuments: scalarField("totalDocuments", { type: "Int!" }),
 };
 
 const SEOFields: TypeMeta["fields"] = {
-  description: scalarField("description"),
-  title: scalarField("title"),
+  description: scalarField("description", { type: "String" }),
+  title: scalarField("title", { type: "String" }),
 };
 
 const ScheduledPostFields: TypeMeta["fields"] = {
-  author: objectField("author", User),
-  draft: objectField("draft", Draft),
-  id: scalarField("id"),
-  publication: objectField("publication", Publication),
-  scheduledDate: scalarField("scheduledDate"),
-  slug: scalarField("slug"),
-  title: scalarField("title"),
+  author: objectField("author", User, undefined, "User!"),
+  draft: objectField("draft", Draft, undefined, "Draft!"),
+  id: scalarField("id", { type: "ID!" }),
+  publication: objectField("publication", Publication, undefined, "Publication"),
+  scheduledDate: scalarField("scheduledDate", { type: "DateTime!", check: "string" }),
+  slug: scalarField("slug", { type: "String!" }),
+  title: scalarField("title", { type: "String!" }),
 };
 
 const SearchPostConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", PostEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", PostEdge, undefined, "[PostEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const SeriesFields: TypeMeta["fields"] = {
-  author: objectField("author", User),
-  coverImage: scalarField("coverImage"),
-  cuid: scalarField("cuid"),
-  description: objectField("description", Content),
-  id: scalarField("id"),
-  name: scalarField("name"),
-  posts: connectionField("posts", Post, { first: "Int!", after: "String" }),
-  slug: scalarField("slug"),
+  author: objectField("author", User, undefined, "User!"),
+  coverImage: scalarField("coverImage", { type: "String" }),
+  cuid: scalarField("cuid", { type: "String" }),
+  description: objectField("description", Content, undefined, "Content"),
+  id: scalarField("id", { type: "ID!" }),
+  name: scalarField("name", { type: "String!" }),
+  posts: connectionField("posts", Post, { first: "Int!", after: "String" }, "PostConnection!"),
+  slug: scalarField("slug", { type: "String!" }),
 };
 
 const SeriesConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", SeriesEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", SeriesEdge, undefined, "[SeriesEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const SeriesEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", Series),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", Series, undefined, "Series!"),
 };
 
 const SocialMediaLinksFields: TypeMeta["fields"] = {
-  facebook: scalarField("facebook"),
-  github: scalarField("github"),
-  instagram: scalarField("instagram"),
-  linkedin: scalarField("linkedin"),
-  stackoverflow: scalarField("stackoverflow"),
-  twitter: scalarField("twitter"),
-  website: scalarField("website"),
-  youtube: scalarField("youtube"),
+  facebook: scalarField("facebook", { type: "String" }),
+  github: scalarField("github", { type: "String" }),
+  instagram: scalarField("instagram", { type: "String" }),
+  linkedin: scalarField("linkedin", { type: "String" }),
+  stackoverflow: scalarField("stackoverflow", { type: "String" }),
+  twitter: scalarField("twitter", { type: "String" }),
+  website: scalarField("website", { type: "String" }),
+  youtube: scalarField("youtube", { type: "String" }),
 };
 
 const StaticPageFields: TypeMeta["fields"] = {
-  content: objectField("content", Content),
-  hidden: scalarField("hidden"),
-  id: scalarField("id"),
-  ogMetaData: objectField("ogMetaData", OpenGraphMetaData),
-  seo: objectField("seo", SEO),
-  slug: scalarField("slug"),
-  title: scalarField("title"),
+  content: objectField("content", Content, undefined, "Content!"),
+  hidden: scalarField("hidden", { type: "Boolean!" }),
+  id: scalarField("id", { type: "ID!" }),
+  ogMetaData: objectField("ogMetaData", OpenGraphMetaData, undefined, "OpenGraphMetaData"),
+  seo: objectField("seo", SEO, undefined, "SEO"),
+  slug: scalarField("slug", { type: "String!" }),
+  title: scalarField("title", { type: "String!" }),
 };
 
 const StaticPageConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", StaticPageEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", StaticPageEdge, undefined, "[StaticPageEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const StaticPageEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", StaticPage),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", StaticPage, undefined, "StaticPage!"),
 };
 
 const SubmitDraftForReviewPayloadFields: TypeMeta["fields"] = {
-  draft: objectField("draft", Draft),
+  draft: objectField("draft", Draft, undefined, "Draft!"),
 };
 
 const TableOfContentsFields: TypeMeta["fields"] = {
-  isEnabled: scalarField("isEnabled"),
-  items: listField("items", TableOfContentsItem),
+  isEnabled: scalarField("isEnabled", { type: "Boolean!" }),
+  items: listField("items", TableOfContentsItem, undefined, "[TableOfContentsItem!]!"),
 };
 
 const TableOfContentsItemFields: TypeMeta["fields"] = {
-  id: scalarField("id"),
-  level: scalarField("level"),
-  parentId: scalarField("parentId"),
-  slug: scalarField("slug"),
-  title: scalarField("title"),
+  id: scalarField("id", { type: "ID!" }),
+  level: scalarField("level", { type: "Int!" }),
+  parentId: scalarField("parentId", { type: "ID" }),
+  slug: scalarField("slug", { type: "String!" }),
+  title: scalarField("title", { type: "String!" }),
 };
 
 const TagFields: TypeMeta["fields"] = {
-  followersCount: scalarField("followersCount"),
-  id: scalarField("id"),
-  info: scalarField("info"),
-  logo: scalarField("logo"),
-  name: scalarField("name"),
-  posts: connectionField("posts", Post, { first: "Int!", after: "String" }),
-  postsCount: scalarField("postsCount"),
-  slug: scalarField("slug"),
-  tagline: scalarField("tagline"),
+  followersCount: scalarField("followersCount", { type: "Int!" }),
+  id: scalarField("id", { type: "ID!" }),
+  info: scalarField("info", { type: "String" }),
+  logo: scalarField("logo", { type: "String" }),
+  name: scalarField("name", { type: "String!" }),
+  posts: connectionField("posts", Post, { first: "Int!", after: "String" }, "PostConnection!"),
+  postsCount: scalarField("postsCount", { type: "Int!" }),
+  slug: scalarField("slug", { type: "String!" }),
+  tagline: scalarField("tagline", { type: "String" }),
 };
 
 const TextSelectionSharerFeatureFields: TypeMeta["fields"] = {
-  isEnabled: scalarField("isEnabled"),
+  isEnabled: scalarField("isEnabled", { type: "Boolean!" }),
 };
 
 const UpdateDraftPayloadFields: TypeMeta["fields"] = {
-  draft: objectField("draft", Draft),
+  draft: objectField("draft", Draft, undefined, "Draft!"),
 };
 
 const UpdatePostPayloadFields: TypeMeta["fields"] = {
-  post: objectField("post", Post),
+  post: objectField("post", Post, undefined, "Post!"),
 };
 
 const UserFields: TypeMeta["fields"] = {
-  availableFor: scalarField("availableFor"),
-  badges: listField("badges", Badge),
-  bio: objectField("bio", Content),
-  coverImage: scalarField("coverImage"),
-  dateJoined: scalarField("dateJoined"),
-  deactivated: scalarField("deactivated"),
-  followers: connectionField("followers", User, { first: "Int!", after: "String" }),
-  followersCount: scalarField("followersCount"),
-  followingsCount: scalarField("followingsCount"),
-  follows: connectionField("follows", User, { first: "Int!", after: "String" }),
-  id: scalarField("id"),
-  location: scalarField("location"),
-  name: scalarField("name"),
-  posts: connectionField("posts", Post, { first: "Int!", after: "String" }),
-  profilePicture: scalarField("profilePicture"),
-  publications: connectionField("publications", Publication, { first: "Int!", after: "String" }),
-  socialMediaLinks: objectField("socialMediaLinks", SocialMediaLinks),
-  tagline: scalarField("tagline"),
-  username: scalarField("username"),
+  availableFor: scalarField("availableFor", { type: "String" }),
+  badges: listField("badges", Badge, undefined, "[Badge!]!"),
+  bio: objectField("bio", Content, undefined, "Content"),
+  coverImage: scalarField("coverImage", { type: "String" }),
+  dateJoined: scalarField("dateJoined", { type: "DateTime", check: "string" }),
+  deactivated: scalarField("deactivated", { type: "Boolean" }),
+  followers: connectionField(
+    "followers",
+    User,
+    { first: "Int!", after: "String" },
+    "UserConnection!",
+  ),
+  followersCount: scalarField("followersCount", { type: "Int!" }),
+  followingsCount: scalarField("followingsCount", { type: "Int!" }),
+  follows: connectionField("follows", User, { first: "Int!", after: "String" }, "UserConnection!"),
+  id: scalarField("id", { type: "ID!" }),
+  location: scalarField("location", { type: "String" }),
+  name: scalarField("name", { type: "String!" }),
+  posts: connectionField("posts", Post, { first: "Int!", after: "String" }, "PostConnection!"),
+  profilePicture: scalarField("profilePicture", { type: "String" }),
+  publications: connectionField(
+    "publications",
+    Publication,
+    { first: "Int!", after: "String" },
+    "PublicationConnection!",
+  ),
+  socialMediaLinks: objectField(
+    "socialMediaLinks",
+    SocialMediaLinks,
+    undefined,
+    "SocialMediaLinks",
+  ),
+  tagline: scalarField("tagline", { type: "String" }),
+  username: scalarField("username", { type: "String!" }),
 };
 
 const UserConnectionFields: TypeMeta["fields"] = {
-  edges: listField("edges", UserEdge),
-  pageInfo: objectField("pageInfo", PageInfo),
+  edges: listField("edges", UserEdge, undefined, "[UserEdge!]!"),
+  pageInfo: objectField("pageInfo", PageInfo, undefined, "PageInfo!"),
 };
 
 const UserEdgeFields: TypeMeta["fields"] = {
-  cursor: scalarField("cursor"),
-  node: objectField("node", User),
+  cursor: scalarField("cursor", { type: "String!" }),
+  node: objectField("node", User, undefined, "User!"),
 };
 
 const ViewCountFeatureFields: TypeMeta["fields"] = {
-  isEnabled: scalarField("isEnabled"),
+  isEnabled: scalarField("isEnabled", { type: "Boolean!" }),
 };
 
 const WidgetFields: TypeMeta["fields"] = {
-  content: scalarField("content"),
-  id: scalarField("id"),
-  isPinned: scalarField("isPinned"),
-  pinLocation: scalarField("pinLocation"),
-  widgetId: scalarField("widgetId"),
+  content: scalarField("content", { type: "String!" }),
+  id: scalarField("id", { type: "ID!" }),
+  isPinned: scalarField("isPinned", { type: "Boolean!" }),
+  pinLocation: scalarField("pinLocation", { type: "WidgetPinLocation", check: "string" }),
+  widgetId: scalarField("widgetId", { type: "String!" }),
 };
 
 export const Hashnode = {
@@ -2250,6 +2382,7 @@ export const Hashnode = {
       args,
       { input: "CheckCustomDomainAvailabilityInput!" },
       globalErrors,
+      { type: "CheckCustomDomainAvailabilityResult!" },
     ),
   checkSubdomainAvailability: (args: {
     readonly subdomain: string;
@@ -2261,6 +2394,7 @@ export const Hashnode = {
       args,
       { subdomain: "String!" },
       globalErrors,
+      { type: "CheckSubdomainAvailabilityResult!" },
     ),
   documentationProject: (args?: {
     readonly id?: string | null | undefined;
@@ -2273,9 +2407,10 @@ export const Hashnode = {
       args,
       { id: "ID", host: "String" },
       globalErrors,
+      { type: "DocumentationProject" },
     ),
   draft: (args: { readonly id: string }): Query<Draft | null, HashnodeGlobalError> =>
-    root("query", "draft", Draft, args, { id: "ObjectId!" }, globalErrors),
+    root("query", "draft", Draft, args, { id: "ObjectId!" }, globalErrors, { type: "Draft" }),
   feed: (args: {
     readonly first: number;
     readonly after?: string | null | undefined;
@@ -2288,11 +2423,12 @@ export const Hashnode = {
       args,
       { first: "Int!", after: "String", filter: "FeedFilter" },
       globalErrors,
+      { type: "FeedPostConnection!" },
     ),
   me: (): Query<MyUser | null, HashnodeGlobalError> =>
-    root("query", "me", MyUser, undefined, undefined, globalErrors),
+    root("query", "me", MyUser, undefined, undefined, globalErrors, { type: "MyUser" }),
   post: (args: { readonly id: string }): Query<Post | null, HashnodeGlobalError> =>
-    root("query", "post", Post, args, { id: "ID!" }, globalErrors),
+    root("query", "post", Post, args, { id: "ID!" }, globalErrors, { type: "Post" }),
   publication: (args?: {
     readonly id?: string | null | undefined;
     readonly host?: string | null | undefined;
@@ -2304,11 +2440,14 @@ export const Hashnode = {
       args,
       { id: "ObjectId", host: "String" },
       globalErrors,
+      { type: "Publication" },
     ),
   scheduledPost: (args: {
     readonly id: string;
   }): Query<ScheduledPost | null, HashnodeGlobalError> =>
-    root("query", "scheduledPost", ScheduledPost, args, { id: "ObjectId!" }, globalErrors),
+    root("query", "scheduledPost", ScheduledPost, args, { id: "ObjectId!" }, globalErrors, {
+      type: "ScheduledPost",
+    }),
   searchPostsOfPublication: (args: {
     readonly first: number;
     readonly filter: SearchPostsOfPublicationFilter;
@@ -2327,9 +2466,10 @@ export const Hashnode = {
         filter: "SearchPostsOfPublicationFilter!",
       },
       globalErrors,
+      { type: "SearchPostConnection!" },
     ),
   tag: (args: { readonly slug: string }): Query<Tag | null, HashnodeGlobalError> =>
-    root("query", "tag", Tag, args, { slug: "String!" }, globalErrors),
+    root("query", "tag", Tag, args, { slug: "String!" }, globalErrors, { type: "Tag" }),
   topCommenters: (args: {
     readonly publicationId: string;
     readonly limit?: number | null | undefined;
@@ -2341,9 +2481,10 @@ export const Hashnode = {
       args,
       { publicationId: "ObjectId!", limit: "Int" },
       globalErrors,
+      { type: "[User!]!" },
     ),
   user: (args: { readonly username: string }): Query<User | null, HashnodeGlobalError> =>
-    root("query", "user", User, args, { username: "String!" }, globalErrors),
+    root("query", "user", User, args, { username: "String!" }, globalErrors, { type: "User" }),
   confirmImageUpload: (args: {
     readonly input: ConfirmImageUploadInput;
   }): Query<ConfirmImageUploadPayload, HashnodeGlobalError> =>
@@ -2354,6 +2495,7 @@ export const Hashnode = {
       args,
       { input: "ConfirmImageUploadInput!" },
       globalErrors,
+      { type: "ConfirmImageUploadPayload!" },
     ),
   createDraft: (args: {
     readonly input: CreateDraftInput;
@@ -2365,6 +2507,7 @@ export const Hashnode = {
       args,
       { input: "CreateDraftInput!" },
       globalErrors,
+      { type: "CreateDraftPayload!" },
     ),
   createImageUploadURL: (args: {
     readonly input: CreateImageUploadInput;
@@ -2376,6 +2519,7 @@ export const Hashnode = {
       args,
       { input: "CreateImageUploadInput!" },
       globalErrors,
+      { type: "CreateImageUploadPayload!" },
     ),
   deleteDraft: (args: {
     readonly input: DeleteDraftInput;
@@ -2387,6 +2531,7 @@ export const Hashnode = {
       args,
       { input: "DeleteDraftInput!" },
       globalErrors,
+      { type: "DeleteDraftPayload!" },
     ),
   publishDraft: (args: {
     readonly input: PublishDraftInput;
@@ -2398,6 +2543,7 @@ export const Hashnode = {
       args,
       { input: "PublishDraftInput!" },
       globalErrors,
+      { type: "PublishDraftPayload!" },
     ),
   publishPost: (args: {
     readonly input: PublishPostInput;
@@ -2409,6 +2555,7 @@ export const Hashnode = {
       args,
       { input: "PublishPostInput!" },
       globalErrors,
+      { type: "PublishPostPayload!" },
     ),
   rejectDraftSubmission: (args: {
     readonly input: RejectDraftSubmissionInput;
@@ -2420,6 +2567,7 @@ export const Hashnode = {
       args,
       { input: "RejectDraftSubmissionInput!" },
       globalErrors,
+      { type: "RejectDraftSubmissionPayload!" },
     ),
   removePost: (args: {
     readonly input: RemovePostInput;
@@ -2431,6 +2579,7 @@ export const Hashnode = {
       args,
       { input: "RemovePostInput!" },
       globalErrors,
+      { type: "RemovePostPayload!" },
     ),
   submitDraftForReview: (args: {
     readonly input: SubmitDraftForReviewInput;
@@ -2442,6 +2591,7 @@ export const Hashnode = {
       args,
       { input: "SubmitDraftForReviewInput!" },
       globalErrors,
+      { type: "SubmitDraftForReviewPayload!" },
     ),
   updateDraft: (args: {
     readonly input: UpdateDraftInput;
@@ -2453,6 +2603,7 @@ export const Hashnode = {
       args,
       { input: "UpdateDraftInput!" },
       globalErrors,
+      { type: "UpdateDraftPayload!" },
     ),
   updatePost: (args: {
     readonly input: UpdatePostInput;
@@ -2464,5 +2615,6 @@ export const Hashnode = {
       args,
       { input: "UpdatePostInput!" },
       globalErrors,
+      { type: "UpdatePostPayload!" },
     ),
 };

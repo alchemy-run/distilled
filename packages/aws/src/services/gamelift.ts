@@ -284,9 +284,9 @@ export interface Build {
   ServerSdkVersion?: string | undefined;
 }
 export interface AwsCredentials {
-  AccessKeyId?: string | undefined;
-  SecretAccessKey?: string | undefined;
-  SessionToken?: string | undefined;
+  AccessKeyId?: redacted.Redacted<string> | undefined;
+  SecretAccessKey?: redacted.Redacted<string> | undefined;
+  SessionToken?: redacted.Redacted<string> | undefined;
 }
 export interface CreateBuildOutput {
   Build?: Build | undefined;
@@ -2211,12 +2211,12 @@ export type EventCode =
   | (string & {});
 export type EventCount = number;
 export interface Event {
-  EventId?: string | undefined;
-  ResourceId?: string | undefined;
+  EventId?: redacted.Redacted<string> | undefined;
+  ResourceId?: redacted.Redacted<string> | undefined;
   EventCode?: EventCode | undefined;
-  Message?: string | undefined;
+  Message?: redacted.Redacted<string> | undefined;
   EventTime?: Date | undefined;
-  PreSignedLogUrl?: string | undefined;
+  PreSignedLogUrl?: redacted.Redacted<string> | undefined;
   Count?: number | undefined;
 }
 export type EventList = Event[];
@@ -2720,22 +2720,22 @@ export interface GetComputeAuthTokenOutput {
   FleetArn?: string | undefined;
   ComputeName?: string | undefined;
   ComputeArn?: string | undefined;
-  AuthToken?: string | undefined;
+  AuthToken?: redacted.Redacted<string> | undefined;
   ExpirationTimestamp?: Date | undefined;
 }
 export interface GetGameSessionLogUrlInput {
   GameSessionId?: string | undefined;
 }
 export interface GetGameSessionLogUrlOutput {
-  PreSignedUrl?: string | undefined;
+  PreSignedUrl?: redacted.Redacted<string> | undefined;
 }
 export interface GetInstanceAccessInput {
   FleetId?: string | undefined;
   InstanceId?: string | undefined;
 }
 export interface InstanceCredentials {
-  UserName?: string | undefined;
-  Secret?: string | undefined;
+  UserName?: redacted.Redacted<string> | undefined;
+  Secret?: redacted.Redacted<string> | undefined;
 }
 export interface InstanceAccess {
   FleetId?: string | undefined;
@@ -2760,7 +2760,7 @@ export type MaxString = string;
 export interface PlayerConnectionDetail {
   PlayerId?: redacted.Redacted<string> | undefined;
   Endpoints?: PlayerConnectionEndpoint[] | undefined;
-  PlayerGatewayToken?: string | undefined;
+  PlayerGatewayToken?: redacted.Redacted<string> | undefined;
   Expiration?: Date | undefined;
 }
 export type PlayerConnectionDetailList = PlayerConnectionDetail[];
@@ -5778,6 +5778,9 @@ export type DescribeComputeError =
  * - For a managed EC2 fleet, this operation returns information about the EC2
  * instance.
  *
+ * - For a managed container fleet, this operation returns information about the
+ * container group and the instance it's running on.
+ *
  * - For an Anywhere fleet, this operation returns information about the registered
  * compute.
  */
@@ -7512,6 +7515,11 @@ export type GetComputeAccessError =
  * credentials with Amazon EC2 Systems Manager (SSM) to start a session with the compute. For more
  * details, see Starting a session (CLI) in the Amazon EC2 Systems Manager User
  * Guide.
+ *
+ * - With a managed container fleet, use these credentials and the target value
+ * with SSM to connect to the fleet instance with the container group. When
+ * connected to the instance, use Docker commands to interact with the container
+ * using the container name and runtime ID.
  */
 export const getComputeAccess: API.OperationMethod<
   GetComputeAccessInput & RegionInput,
@@ -7563,6 +7571,11 @@ export type GetComputeAuthTokenError =
  * compute where the Agent is running. If you're not using
  * the Agent, create a mechanism to retrieve and refresh auth tokens for computes
  * that are running game server processes.
+ *
+ * - For managed container fleets, if you're using the Amazon GameLift Servers Agent, auth token
+ * retrieval and refresh is handled automatically for any container or Anywhere
+ * compute where the Agent is running. If you're not using the Agent, use the
+ * alternative authentication method instead of using this operation.
  *
  * **Learn more**
  *
@@ -7856,6 +7869,9 @@ export type ListComputeError =
  * - Retrieve a list of all computes in a specific fleet location. Specify a fleet
  * ID and location.
  *
+ * - Retrieve a list of managed container fleets based on compute status. Specify a
+ * fleet ID, status, and (optionally) location.
+ *
  * **Results**
  *
  * If successful, this operation returns information on a set of computes. Depending on
@@ -7870,6 +7886,11 @@ export type ListComputeError =
  * `RegisterCompute`. This includes
  * `GameLiftServiceSdkEndpoint` or
  * `GameLiftAgentEndpoint`.
+ *
+ * - For a managed container fleet, this operation returns information about the
+ * fleet's container groups and the instances they're running on. Compute names
+ * refer to game server container groups, which can include multiple
+ * containers.
  */
 export const listCompute: API.PaginatedOperationMethod<
   ListComputeInput & RegionInput,
@@ -11132,9 +11153,9 @@ function __c52(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          AccessKeyId: S.optional(S.String),
-          SecretAccessKey: S.optional(S.String),
-          SessionToken: S.optional(S.String),
+          AccessKeyId: S.optional(SensitiveString),
+          SecretAccessKey: S.optional(SensitiveString),
+          SessionToken: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "AwsCredentials" });
   }
@@ -12583,12 +12604,12 @@ function __c135(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          EventId: S.optional(S.String),
-          ResourceId: S.optional(S.String),
+          EventId: S.optional(SensitiveString),
+          ResourceId: S.optional(SensitiveString),
           EventCode: S.optional(S.String),
-          Message: S.optional(S.String),
+          Message: S.optional(SensitiveString),
           EventTime: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          PreSignedLogUrl: S.optional(S.String),
+          PreSignedLogUrl: S.optional(SensitiveString),
           Count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Event" });
@@ -13253,7 +13274,7 @@ function __c165(j: number): any {
           FleetArn: S.optional(S.String),
           ComputeName: S.optional(S.String),
           ComputeArn: S.optional(S.String),
-          AuthToken: S.optional(S.String),
+          AuthToken: S.optional(SensitiveString),
           ExpirationTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }).pipe(ns),
       ).annotate({ identifier: "GetComputeAuthTokenOutput" });
@@ -13268,9 +13289,9 @@ function __c166(j: number): any {
         ),
       ).annotate({ identifier: "GetGameSessionLogUrlInput" });
     case 1:
-      return S.suspend(() => S.Struct({ PreSignedUrl: S.optional(S.String) }).pipe(ns)).annotate({
-        identifier: "GetGameSessionLogUrlOutput",
-      });
+      return S.suspend(() =>
+        S.Struct({ PreSignedUrl: S.optional(SensitiveString) }).pipe(ns),
+      ).annotate({ identifier: "GetGameSessionLogUrlOutput" });
   }
 }
 function __c167(j: number): any {
@@ -13283,7 +13304,7 @@ function __c167(j: number): any {
       ).annotate({ identifier: "GetInstanceAccessInput" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ UserName: S.optional(S.String), Secret: S.optional(S.String) }),
+        S.Struct({ UserName: S.optional(SensitiveString), Secret: S.optional(SensitiveString) }),
       ).annotate({ identifier: "InstanceCredentials" });
     case 2:
       return S.suspend(() =>
@@ -13321,7 +13342,7 @@ function __c168(j: number): any {
         S.Struct({
           PlayerId: S.optional(SensitiveString),
           Endpoints: S.optional(__S(2690, __c168, 2)),
-          PlayerGatewayToken: S.optional(S.String),
+          PlayerGatewayToken: S.optional(SensitiveString),
           Expiration: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }),
       ).annotate({ identifier: "PlayerConnectionDetail" });

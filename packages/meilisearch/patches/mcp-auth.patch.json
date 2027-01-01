@@ -1,0 +1,9 @@
+{
+  "description": "The spec gives `POST /mcp` `security: []`, but the route needs an API key: https://www.meilisearch.com/docs/getting_started/integrations/mcp says to send the key as `Authorization: Bearer YOUR_API_KEY`, that each MCP tool needs the same key action as the route it wraps, and that a call with no header returns `missing_authorization_header`. Remove the no-auth mark so the call sends the caller's key.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.meilisearch.api#Mcp/traits/smithy.api#auth"
+    }
+  ]
+}

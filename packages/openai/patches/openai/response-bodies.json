@@ -1,0 +1,54 @@
+{
+  "description": "Responses that are not JSON (https://github.com/openai/openai-openapi/blob/main/openapi.json). `createRealtimeCall` answers 201 with `application/sdp`, \"SDP answer produced by OpenAI for the peer connection\", and the call in the `Location` header; the converter reads neither. `getSkillContent` and `getSkillVersionContent` answer `application/zip` with the bundle's bytes; the converter takes the string beside it under `application/json`. `createTranscription` answers `text/plain` for the `text`, `srt` and `vtt` formats, so its output can be a string.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.openai.openai#CreateRealtimeCallResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "smithy.api#Blob",
+            "traits": {
+              "com.distilled.openapi#rawResponse": {},
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The SDP answer, as text."
+            }
+          },
+          "location": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpHeader": "Location",
+              "smithy.api#documentation": "The call's path, `/v1/realtime/calls/rtc_...`. Its last segment is the `call_id` of the other call operations."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.openai.openai#CreateRealtimeCall/output/target",
+      "value": "com.openai.openai#CreateRealtimeCallResponse"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.openai.openai#GetSkillContentResponse/members/body/target",
+      "value": "smithy.api#Blob"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.openai.openai#GetSkillVersionContentResponse/members/body/target",
+      "value": "smithy.api#Blob"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openai.openai#CreateTranscriptionResponseBody/members/Text",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    }
+  ]
+}

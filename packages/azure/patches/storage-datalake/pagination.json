@@ -1,0 +1,27 @@
+{
+  "description": "Page List Paths and List Filesystems on their continuation token. The swagger marks both `x-ms-pageable` with `nextLinkName: null`, so they generate as one page and `.items()` stops after the first. The service caps each response (5000 entries) and returns the rest through the `x-ms-continuation` response header, which the next call sends back as the `continuation` query parameter (https://learn.microsoft.com/en-us/rest/api/storageservices/datalakestoragegen2/path/list, https://learn.microsoft.com/en-us/rest/api/storageservices/datalakestoragegen2/filesystem/list).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.azure.storage_datalake#FileSystemListPaths/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "continuation",
+        "outputToken": "xMsContinuation",
+        "items": "paths",
+        "pageSize": "maxResults"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.azure.storage_datalake#ServiceListFileSystems/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "continuation",
+        "outputToken": "xMsContinuation",
+        "items": "filesystems",
+        "pageSize": "maxResults"
+      }
+    }
+  ]
+}

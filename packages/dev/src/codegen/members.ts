@@ -25,6 +25,14 @@ export const OPEN_ENUM_TRAIT = "com.distilled.codegen#openEnum";
 export const DEFAULT_TRAIT = "smithy.api#default";
 
 /**
+ * Model metadata the proto converter sets for an SDK that reads proto3 JSON:
+ * a message leaves out a member with `@default` when it holds that default.
+ * The generator then emits the default on the member's schema, and the JSON
+ * decode fills it in.
+ */
+export const PROTO3_JSON_METADATA = "com.distilled.proto#proto3Json";
+
+/**
  * A server-streaming operation (gRPC server streaming, or a REST body
  * framed as NDJSON or SSE), whose output is `{ items }` with one message
  * per item; generated as `API.makeStreaming`, whose call returns the stream.
@@ -36,32 +44,41 @@ export const DEFAULT_TRAIT = "smithy.api#default";
  */
 export const SERVER_STREAMING_TRAIT = "com.distilled.grpc#serverStreaming";
 
-/** The media type an OpenAPI server-streaming operation is streamed as, if its trait names one. */
+/**
+ * An operation that streams only when its input asks, e.g. a REST route
+ * that answers NDJSON for `stream: true` and JSON otherwise:
+ * `{ "input": { "<member>": <value>, … }, "items": "<frame shape id>" }`.
+ * The plain call keeps the operation's output and its input type leaves out
+ * the `input` members; `.stream()` sets them over the caller's and emits
+ * each frame as `items`. Generated as
+ * `API.makeStreamable` with `streamInput` and `items` in its config. The
+ * OpenAPI converter (`streamWhen`) sets it with the `mediaType` and
+ * `envelope` of {@link SERVER_STREAMING_TRAIT}.
+ */
+export const STREAM_WHEN_TRAIT = "com.distilled.openapi#streamWhen";
+
+const streamTraitOf = (
+  traits: Record<string, unknown> | undefined,
+): { readonly mediaType?: unknown; readonly envelope?: unknown } | undefined =>
+  (traits?.[SERVER_STREAMING_TRAIT] ?? traits?.[STREAM_WHEN_TRAIT]) as
+    | { mediaType?: unknown; envelope?: unknown }
+    | undefined;
+
 /**
  * Whether an SSE stream's messages are whole events, `{ event, data, id? }`
  * (the trait's `envelope`), which the SDK frames with `Sse.make({ envelope:
  * true })`.
  */
 export const streamsSseEvents = (traits: Record<string, unknown> | undefined): boolean =>
-  (traits?.[SERVER_STREAMING_TRAIT] as { envelope?: unknown } | undefined)?.envelope === true;
+  streamTraitOf(traits)?.envelope === true;
 
+/** The media type an OpenAPI streaming operation is streamed as, if its trait names one. */
 export const streamMediaTypeOf = (
   traits: Record<string, unknown> | undefined,
 ): string | undefined => {
-  const mediaType = (traits?.[SERVER_STREAMING_TRAIT] as { mediaType?: unknown } | undefined)
-    ?.mediaType;
+  const mediaType = streamTraitOf(traits)?.mediaType;
   return typeof mediaType === "string" ? mediaType : undefined;
 };
-
-/**
- * An operation that streams only when its input asks, e.g. a REST route
- * that answers NDJSON for `stream: true` and JSON otherwise:
- * `{ "input": { "<member>": <value>, … }, "items": "<frame shape id>" }`.
- * The plain call keeps the operation's output; `.stream()` sets `input`
- * over the caller's and emits each frame as `items`. Generated as
- * `API.makeStreamable` with `streamInput` and `items` in its config.
- */
-export const STREAM_WHEN_TRAIT = "com.distilled.openapi#streamWhen";
 
 /** The operation streams: server streaming, or streaming when its input asks. */
 export const streamsOutput = (traits: Record<string, unknown> | undefined): boolean =>

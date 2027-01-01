@@ -55,6 +55,9 @@
         },
         {
           "target": "com.cloudflare.workers_for_platforms#ScriptStartupCpuLimitExceeded"
+        },
+        {
+          "target": "com.cloudflare.workers_for_platforms#ScriptStartupError"
         }
       ]
     }

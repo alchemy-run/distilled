@@ -1142,7 +1142,13 @@ class Operations {
     // queries): the first one that reads is the operation.
     let result: ReturnType<Operations["operation"]> = "sends no request";
     for (const request of requests) {
-      result = this.operation(name, request, resultType, docOf(this.mod, method));
+      result = this.operation(
+        name,
+        request,
+        resultType,
+        this.unwrapped(fn),
+        docOf(this.mod, method),
+      );
       if (typeof result !== "string") break;
     }
     if (typeof result === "string") {
@@ -1160,10 +1166,67 @@ class Operations {
     (this.paths[uri] ??= {})[verb.toLowerCase()] = operation;
   }
 
+  /**
+   * The properties a method reads off the response before it returns it
+   * (`return parseWithFallback(raw, ...).usage` → `["usage"]`).
+   */
+  private unwrapped(fn: Fn): string[] {
+    const read = (expr: Node, depth = 0): string[] | undefined => {
+      expr = unwrapExpression(expr);
+      if (depth > 8) return undefined;
+      switch (expr.type) {
+        case "ChainExpression":
+        case "AwaitExpression":
+          return read(expr.expression ?? expr.argument, depth + 1);
+        case "LogicalExpression":
+          return expr.operator === "??" ? read(expr.left, depth + 1) : undefined;
+        case "Identifier": {
+          let held = fn.locals.get(expr.name);
+          walk(fn.node.body, (n) => {
+            if (
+              n.type === "AssignmentExpression" &&
+              n.left.type === "Identifier" &&
+              n.left.name === expr.name
+            )
+              held ??= n.right;
+          });
+          return held && read(held, depth + 1);
+        }
+        case "CallExpression": {
+          if (isThisCall(expr, "fetch")) return [];
+          const { callee } = expr;
+          const parses =
+            (callee.type === "Identifier" && callee.name === "parseWithFallback") ||
+            (callee.type === "MemberExpression" && callee.property.name === "safeParse");
+          return parses ? read(expr.arguments[0], depth + 1) : undefined;
+        }
+        case "MemberExpression": {
+          if (expr.computed) return undefined;
+          const inner = read(expr.object, depth + 1);
+          const key: string = expr.property.name;
+          const { node } = fn.resolve(expr.object);
+          const parsed =
+            node.type === "CallExpression" &&
+            node.callee.type === "MemberExpression" &&
+            node.callee.property.name === "safeParse";
+          return parsed && key === "data" ? inner : inner && [...inner, key];
+        }
+      }
+      return undefined;
+    };
+    let found: string[] = [];
+    walk(fn.node.body, (n) => {
+      if (n.type === "ReturnStatement" && n.argument && found.length === 0)
+        found = read(n.argument) ?? [];
+    });
+    return found;
+  }
+
   private operation(
     name: string,
     { call, fn }: FetchCall,
     resultType: Node | undefined,
+    unwrapped: string[],
     description: string | undefined,
   ): string | { verb: string; uri: string; operation: Record<string, unknown> } {
     // ---- request options ---------------------------------------------
@@ -1182,6 +1245,9 @@ class Operations {
       ) {
         init = undefined;
       }
+      const passed = init?.type === "Identifier" && resolved.fn.shapeOf(init);
+      if (passed && [...passed.properties.keys()].every((key) => key === "signal"))
+        init = undefined;
     }
     if (init && init.type !== "ObjectExpression")
       return `request options \`${this.text(init)}\` not read`;
@@ -1347,6 +1413,17 @@ class Operations {
         pushText(node.value);
         return undefined;
       }
+      // `fresh ? "/api/inbox?fresh=1" : "/api/inbox"`: one path, with and without a query.
+      if (node.type === "ConditionalExpression" && uri === "") {
+        const failed = emit(node.consequent, owner);
+        if (failed) return failed;
+        const path = uri;
+        uri = "";
+        inQuery = false;
+        const other = emit(node.alternate, owner);
+        if (other) return other;
+        return uri === path ? undefined : `path \`${this.text(expr)}\` not read`;
+      }
       if (node.type !== "TemplateLiteral") return `path \`${this.text(expr)}\` not read`;
       for (let i = 0; i < node.quasis.length; i++) {
         const quasi: string = node.quasis[i].value.cooked;
@@ -1460,12 +1537,11 @@ class Operations {
     } else if (resultType.type === "TSVoidKeyword" || resultType.type === "TSUndefinedKeyword") {
       responses = { "204": { description: "No content" } };
     } else {
-      responses = {
-        "200": {
-          description: "OK",
-          content: { "application/json": { schema: this.types.schema(resultType, this.scope()) } },
-        },
-      };
+      const schema = unwrapped.reduceRight<Schema>(
+        (inner, key) => ({ type: "object", properties: { [key]: inner }, required: [key] }),
+        this.types.schema(resultType, this.scope()),
+      );
+      responses = { "200": { description: "OK", content: { "application/json": { schema } } } };
     }
 
     return {
@@ -1485,9 +1561,15 @@ class Operations {
   private body(name: string, arg: Node, fn: Fn): string | { schema: Schema; required: boolean } {
     if (arg.type === "ConditionalExpression") {
       const read = this.body(name, unwrapExpression(arg.consequent), fn);
-      return typeof read === "string"
-        ? read
-        : { schema: optionalize(read.schema), required: false };
+      if (typeof read === "string") return read;
+      // `cond ? { a, b, c } : { a, b }` always sends `a` and `b`.
+      const alternate = unwrapExpression(arg.alternate);
+      const other =
+        alternate.type === "ObjectExpression" ? this.body(name, alternate, fn) : undefined;
+      if (other && typeof other !== "string") {
+        return { schema: eitherObject(read.schema, other.schema), required: true };
+      }
+      return { schema: optionalize(read.schema), required: false };
     }
     if (arg.type === "Identifier" && !fn.localTypes.has(arg.name)) {
       const resolved = fn.resolve(arg);
@@ -1554,6 +1636,17 @@ const literalValueSchema = (value: unknown): Schema =>
 const optionalize = (schema: Schema): Schema => {
   const { required: _, ...rest } = schema;
   return rest;
+};
+
+/** One object schema for a body that is `a` or `b`: required is what both require. */
+const eitherObject = (a: Schema, b: Schema): Schema => {
+  const inBoth = new Set((b.required as string[] | undefined) ?? []);
+  const required = ((a.required as string[] | undefined) ?? []).filter((key) => inBoth.has(key));
+  return {
+    ...optionalize(a),
+    properties: { ...(b.properties as Schema), ...(a.properties as Schema) },
+    ...(required.length > 0 ? { required } : {}),
+  };
 };
 
 /** The scalar a path label or a query value is sent as. */

@@ -21,6 +21,7 @@
 
 import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
+import { messageEmission } from "@distilled.cloud/dev/codegen/messages";
 import {
   ERROR_MATCHERS_TRAIT,
   NULLABLE_TRAIT,
@@ -112,6 +113,7 @@ const spec: SdkSpec = {
     commonErrorType: "DaytonaOpError",
     serviceErrors: "DaytonaServiceErrors",
     protocol: "DaytonaProtocol",
+    noAuth: { protocol: "DaytonaPublicProtocol", contextType: "DaytonaPublicOpContext" },
     retry: "Retry.Retry",
     // Every toolbox operation (`server: "toolbox"`) takes an optional
     // `sandboxId` (`SandboxInput`, src/protocol.ts): the sandbox for that one
@@ -154,6 +156,19 @@ const spec: SdkSpec = {
   },
 };
 
+/** The sandbox events socket, whose operations are messages. */
+const eventsSpec: SdkSpec = {
+  ...spec,
+  ...messageEmission({
+    protocol: "SandboxEventsProtocol",
+    connection: "SandboxEventsConnection",
+    commonErrorType: "SandboxEventsError",
+    from: "../events-protocol.ts",
+    sourceNote:
+      ".generated-specs/v2 (specs/spec-mirror-daytona/specs/v2/sandbox-events-protocol.json)",
+  }),
+};
+
 runGeneratorCli({
   description: "Generate the Daytona v2 modules from the Smithy models",
   convert: () => import("./convert.ts"),
@@ -162,5 +177,5 @@ runGeneratorCli({
   outDir: "src/v2/services",
   patchesDir: false,
   barrelExportName: camel,
-  spec: () => spec,
+  spec: (model) => ("com.daytona.sandbox_events#SandboxEvents" in model.shapes ? eventsSpec : spec),
 });

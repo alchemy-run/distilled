@@ -4,11 +4,8 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { YandexCloudServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
-import {
-  YandexCloudGrpcProtocol,
-  type YandexCloudOpError,
-  type YandexCloudOpContext,
-} from "../protocol.ts";
+import { YandexCloudGrpcProtocol } from "../protocol-grpc.ts";
+import { type YandexCloudOpError, type YandexCloudOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -59,9 +56,9 @@ export interface Criteria {
   /** List of stream names to limit log entries to. Empty list disables filter. */
   streamNames?: StringList | undefined;
   /** The maximum number of results per page to return. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Limits response to maximum size in bytes. Prevents gRPC resource exhaustion. Default value for max response size is 3.5 MiB */
-  maxResponseSize?: string | undefined;
+  maxResponseSize?: bigint | undefined;
 }
 export interface ReadLogReadingRequest {
   /** Page token. To get the next page of results, set `page_token` to the [ReadResponse.next_page_token] or [ReadResponse.previous_page_token] returned by a previous read request. */
@@ -153,8 +150,8 @@ function __c0(j: number): any {
           levels: S.optional(__S(1, __c0, 1)),
           filter: S.optional(S.String),
           streamNames: S.optional(__S(0, __c0, 0)),
-          pageSize: S.optional(S.String),
-          maxResponseSize: S.optional(S.String),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxResponseSize: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "Criteria" });
     case 3:
@@ -174,22 +171,22 @@ function __c0(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
-          id: S.String,
+          type: S.String.pipe(S.withDecodingDefaultKey("")),
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "LogEntryResource" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          uid: S.String,
+          uid: S.String.pipe(S.withDecodingDefaultKey("")),
           resource: S.optional(__S(4, __c0, 4)),
           timestamp: S.optional(S.String),
           ingestedAt: S.optional(S.String),
           savedAt: S.optional(S.String),
-          level: S.String,
-          message: S.String,
+          level: S.String.pipe(S.withDecodingDefaultKey("LEVEL_UNSPECIFIED")),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
           jsonPayload: S.optional(S.Unknown),
-          streamName: S.String,
+          streamName: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "LogEntry" });
     case 6:
@@ -197,10 +194,10 @@ function __c0(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          logGroupId: S.String,
-          entries: __S(6, __c0, 6),
-          nextPageToken: S.String,
-          previousPageToken: S.String,
+          logGroupId: S.String.pipe(S.withDecodingDefaultKey("")),
+          entries: __S(6, __c0, 6).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
+          previousPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ReadLogReadingResponse" });
   }

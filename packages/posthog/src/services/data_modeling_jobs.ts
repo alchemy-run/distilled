@@ -39,6 +39,22 @@ export type DataModelingJobStatusEnum =
   | "Skipped";
 /** * `full_refresh` - Full refresh * `incremental` - Incremental */
 export type DataModelingJobRunModeEnum = "full_refresh" | "incremental";
+/** Boundaries between completed windows as fractions of the planned range, at least 1% apart. */
+export type MaterializationWindowProgressDividersList = Array<number>;
+export interface MaterializationWindowProgress {
+  /** Boundaries between completed windows as fractions of the planned range, at least 1% apart. */
+  dividers: MaterializationWindowProgressDividersList;
+  /** Latest window start as a fraction of the planned key range. */
+  start_fraction: number;
+  /** Latest window end as a fraction of the planned key range. */
+  end_fraction: number;
+  /** Windows finished this attempt, excluding retries and gap probes. */
+  completed: number;
+  /** Whether the latest window has no upper bound. */
+  final: boolean;
+  /** Whether the latest window finished. Check job status separately. */
+  finished: boolean;
+}
 export type MaterializationRunTriggerEnum =
   | "manual"
   | "scheduled"
@@ -59,6 +75,8 @@ export interface DataModelingJob {
   run_mode: DataModelingJobRunModeEnum | null;
   /** Why this run rebuilt the whole table instead of updating only new rows, for example first run, definition changed, or table missing. Null when the run was incremental. */
   full_refresh_reason: string | null;
+  /** Latest attempt's window progress, if this run uses windows. */
+  window_progress: MaterializationWindowProgress | null;
   /** What started this run: scheduled for a run from the model's refresh schedule, manual for a run a person started. Null when neither applies, for example a run another product started. */
   trigger: MaterializationRunTriggerEnum | null;
   rows_materialized: number;
@@ -137,7 +155,7 @@ export const getDataModelingJob: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<GetDataModelingJobRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<DataModelingJob>,
+  output: __S(6, __c1, 2) as any as S.Schema<DataModelingJob>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -155,7 +173,7 @@ export const getDataModelingJobsRecent: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c2, 0) as any as S.Schema<GetDataModelingJobsRecentRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<DataModelingJob>,
+  output: __S(6, __c1, 2) as any as S.Schema<DataModelingJob>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -173,7 +191,7 @@ export const getDataModelingJobsRunning: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(12, __c3, 0) as any as S.Schema<GetDataModelingJobsRunningRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<DataModelingJob>,
+  output: __S(6, __c1, 2) as any as S.Schema<DataModelingJob>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -221,6 +239,19 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.Number);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          dividers: __S(4, __c1, 0),
+          start_fraction: S.Number,
+          end_fraction: S.Number,
+          completed: S.Number,
+          final: S.Boolean,
+          finished: S.Boolean,
+        }),
+      ).annotate({ identifier: "MaterializationWindowProgress" });
+    case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -231,6 +262,7 @@ function __c1(j: number): any {
           engine: S.String,
           run_mode: S.NullOr(S.String),
           full_refresh_reason: S.NullOr(S.String),
+          window_progress: S.NullOr(__S(5, __c1, 1)),
           trigger: S.NullOr(S.String),
           rows_materialized: S.Number,
           error: S.NullOr(S.String),
@@ -307,7 +339,7 @@ function __c4(j: number): any {
         ),
       ).annotate({ identifier: "ListDataModelingJobsRequest" });
     case 2:
-      return S.Array(__S(4, __c1, 0));
+      return S.Array(__S(6, __c1, 2));
     case 3:
       return S.suspend(() =>
         S.Struct({

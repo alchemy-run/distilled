@@ -1,0 +1,45 @@
+{
+  "description": "The spec writes each union as an object with one optional member per variant (`{ GridLayoutKind?, RowsLayoutKind?, … }`), the Go struct behind it. The wire holds the variant itself, as in dashboard_v2. Probed on Grafana 13.4.0 on 2026-12-20 with raw HTTP as the admin user in namespace default: dashboards created through v2alpha1 with each union in its wire form answered 201 and read back unchanged: the dashboard layout (`GridLayout`, `RowsLayout`, `AutoGridLayout`, `TabsLayout`), a row's layout (`GridLayout`, `AutoGridLayout`, `TabsLayout`, `RowsLayout`), a tab's layout (`GridLayout`, `AutoGridLayout`, `RowsLayout`), a `Panel` and a `LibraryPanel` element, the four value mappings (`value`, `range`, `regex`, `special`), a row's conditional rendering items (`ConditionalRenderingVariable`, `ConditionalRenderingTimeRangeSize`, `ConditionalRenderingData`), the dashboard variables (`CustomVariable`, `AdhocVariable`, `TextVariable`), an adhoc variable's `defaultKeys` values (a string and a number), and a custom variable's `current` (a string and an array of strings). The Go-struct form fails. In a full dashboard spec (`title`, `elements`, `layout`, `variables`, `links`, `tags`, `timeSettings`, …), a dashboard layout, a row layout, a conditional rendering item, an element (`{ PanelKind: … }`) or a dashboard variable (`{ CustomVariableKind: … }`) written that way answers 422 (`DashboardSpec.layout.kind: … conflicting values`, `DashboardSpec.elements.p1: … conflicting values`, `DashboardSpec.variables.0: … conflicting values`). In a spec with only `title`, `elements` and `layout`, a dashboard layout or an element written that way answers 201 and reads back as `{ kind: \"GridLayout\", spec: { items: null } }` or `p1: null`. `{ String: \"a\" }` as a `defaultKeys` value or as `current.text` answers 400 `json: cannot unmarshal object into Go value of type string`, and a mapping written as `{ ValueMap: … }` answers 201 but reads back as `null`. Without this patch, these responses failed strict response validation with GrafanaParseError on Grafana 13.4.0 on 2026-12-19 (createDashboard, getDashboard, listDashboard, updateDashboard, replaceDashboard). The generated schema for a union is `unknown`, so response validation does not look inside these.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.dashboard.v2alpha1#DashboardConditionalRenderingVariableKindOrConditionalRenderingDataKindOrConditionalRenderingTimeRangeSizeKind/type",
+      "value": "union"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.dashboard.v2alpha1#DashboardGridLayoutKindOrAutoGridLayoutKindOrTabsLayoutKindOrRowsLayoutKind/type",
+      "value": "union"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.dashboard.v2alpha1#DashboardGridLayoutKindOrRowsLayoutKindOrAutoGridLayoutKindOrTabsLayoutKind/type",
+      "value": "union"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.dashboard.v2alpha1#DashboardPanelKindOrLibraryPanelKind/type",
+      "value": "union"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.dashboard.v2alpha1#DashboardQueryVariableKindOrTextVariableKindOrConstantVariableKindOrDatasourceVariableKindOrIntervalVariableKindOrCustomVariableKindOrGroupByVariableKindOrAdhocVariableKindOrSwitchVariableKind/type",
+      "value": "union"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.dashboard.v2alpha1#DashboardStringOrArrayOfString/type",
+      "value": "union"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.dashboard.v2alpha1#DashboardStringOrFloat64/type",
+      "value": "union"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.dashboard.v2alpha1#DashboardValueMapOrRangeMapOrRegexMapOrSpecialValueMap/type",
+      "value": "union"
+    }
+  ]
+}

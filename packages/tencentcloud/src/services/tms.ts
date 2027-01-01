@@ -68,34 +68,12 @@ export interface GetFinancialLLMTaskResultResponse {
 }
 export interface User {
   UserId?: string | undefined;
-  Nickname?: string | undefined;
-  AccountType?: number | undefined;
-  Gender?: number | undefined;
-  Age?: number | undefined;
-  Level?: number | undefined;
-  Phone?: string | undefined;
-  HeadUrl?: string | undefined;
-  Desc?: string | undefined;
-  RoomId?: string | undefined;
-  ReceiverId?: string | undefined;
-  SendTime?: number | undefined;
-}
-export interface Device {
-  IP?: string | undefined;
-  Mac?: string | undefined;
-  TokenId?: string | undefined;
-  DeviceId?: string | undefined;
-  IMEI?: string | undefined;
-  IDFA?: string | undefined;
-  IDFV?: string | undefined;
 }
 export interface TextModerationRequest {
   Content: string;
   BizType?: string | undefined;
   DataId?: string | undefined;
   User?: User | undefined;
-  Device?: Device | undefined;
-  SourceLanguage?: string | undefined;
   Type?: string | undefined;
   SessionId?: string | undefined;
   BizTag?: string | undefined;
@@ -218,8 +196,8 @@ export const textModeration: API.OperationMethod<
   TextModerationError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(98, __c3, 2) as any as S.Schema<TextModerationRequest>,
-  output: __S(113, __c3, 17) as any as S.Schema<TextModerationResponse>,
+  input: __S(97, __c3, 1) as any as S.Schema<TextModerationRequest>,
+  output: __S(112, __c3, 16) as any as S.Schema<TextModerationResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -308,47 +286,22 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           UserId: S.optional(S.String),
-          Nickname: S.optional(S.String),
-          AccountType: S.optional(S.Number),
-          Gender: S.optional(S.Number),
-          Age: S.optional(S.Number),
-          Level: S.optional(S.Number),
-          Phone: S.optional(S.String),
-          HeadUrl: S.optional(S.String),
-          Desc: S.optional(S.String),
-          RoomId: S.optional(S.String),
-          ReceiverId: S.optional(S.String),
-          SendTime: S.optional(S.Number),
         }),
       ).annotate({ identifier: "User" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          IP: S.optional(S.String),
-          Mac: S.optional(S.String),
-          TokenId: S.optional(S.String),
-          DeviceId: S.optional(S.String),
-          IMEI: S.optional(S.String),
-          IDFA: S.optional(S.String),
-          IDFV: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Device" });
-    case 2:
       return S.suspend(() =>
         S.Struct({
           Content: S.String,
           BizType: S.optional(S.String),
           DataId: S.optional(S.String),
           User: S.optional(__S(96, __c3, 0)),
-          Device: S.optional(__S(97, __c3, 1)),
-          SourceLanguage: S.optional(S.String),
           Type: S.optional(S.String),
           SessionId: S.optional(S.String),
           BizTag: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "tms", version: "2020-12-29", action: "TextModeration" })),
       ).annotate({ identifier: "TextModerationRequest" });
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           Keyword: S.optional(S.String),
@@ -356,40 +309,40 @@ function __c3(j: number): any {
           Score: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Tag" });
+    case 3:
+      return S.Array(__S(98, __c3, 2));
     case 4:
-      return S.Array(__S(99, __c3, 3));
-    case 5:
       return S.suspend(() =>
         S.Struct({
           Start: S.optional(S.Number),
           End: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Positions" });
+    case 5:
+      return S.Array(__S(100, __c3, 4));
     case 6:
-      return S.Array(__S(101, __c3, 5));
-    case 7:
       return S.suspend(() =>
         S.Struct({
           Type: S.optional(S.String),
           Keyword: S.optional(S.String),
           LibName: S.optional(S.String),
-          Positions: S.optional(__S(102, __c3, 6)),
+          Positions: S.optional(__S(101, __c3, 5)),
         }),
       ).annotate({ identifier: "HitInfo" });
+    case 7:
+      return S.Array(__S(102, __c3, 6));
     case 8:
-      return S.Array(__S(103, __c3, 7));
-    case 9:
       return S.suspend(() =>
         S.Struct({
           Snippet: S.optional(S.String),
           AtomicName: S.optional(S.String),
           AtomicId: S.optional(S.String),
-          Positions: S.optional(__S(102, __c3, 6)),
+          Positions: S.optional(__S(101, __c3, 5)),
         }),
       ).annotate({ identifier: "HitSnippetInfo" });
+    case 9:
+      return S.Array(__S(104, __c3, 8));
     case 10:
-      return S.Array(__S(105, __c3, 9));
-    case 11:
       return S.suspend(() =>
         S.Struct({
           Label: S.optional(S.String),
@@ -400,40 +353,40 @@ function __c3(j: number): any {
           LibId: S.optional(S.String),
           LibName: S.optional(S.String),
           SubLabel: S.optional(S.String),
-          Tags: S.optional(S.NullOr(__S(100, __c3, 4))),
-          HitInfos: S.optional(__S(104, __c3, 8)),
-          HitSnippetInfos: S.optional(S.NullOr(__S(106, __c3, 10))),
+          Tags: S.optional(S.NullOr(__S(99, __c3, 3))),
+          HitInfos: S.optional(__S(103, __c3, 7)),
+          HitSnippetInfos: S.optional(S.NullOr(__S(105, __c3, 9))),
         }),
       ).annotate({ identifier: "DetailResults" });
+    case 11:
+      return S.Array(__S(106, __c3, 10));
     case 12:
-      return S.Array(__S(107, __c3, 11));
-    case 13:
       return S.suspend(() =>
         S.Struct({
           Label: S.optional(S.String),
           Level: S.optional(S.Number),
         }),
       ).annotate({ identifier: "RiskDetails" });
+    case 13:
+      return S.Array(__S(108, __c3, 12));
     case 14:
-      return S.Array(__S(109, __c3, 13));
-    case 15:
       return S.suspend(() =>
         S.Struct({
           Positive: S.optional(S.Number),
           Negative: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SentimentDetail" });
-    case 16:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           Label: S.optional(S.String),
           Score: S.optional(S.Number),
-          Detail: S.optional(__S(111, __c3, 15)),
+          Detail: S.optional(__S(110, __c3, 14)),
           Code: S.optional(S.String),
           Message: S.optional(S.String),
         }),
       ).annotate({ identifier: "SentimentAnalysis" });
-    case 17:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           BizType: S.optional(S.String),
@@ -442,15 +395,15 @@ function __c3(j: number): any {
           SubLabel: S.optional(S.String),
           Score: S.optional(S.Number),
           Keywords: S.optional(S.NullOr(__S(64, __c2, 0))),
-          DetailResults: S.optional(S.NullOr(__S(108, __c3, 12))),
-          RiskDetails: S.optional(S.NullOr(__S(110, __c3, 14))),
+          DetailResults: S.optional(S.NullOr(__S(107, __c3, 11))),
+          RiskDetails: S.optional(S.NullOr(__S(109, __c3, 13))),
           Extra: S.optional(S.String),
           DataId: S.optional(S.String),
           ContextText: S.optional(S.String),
-          SentimentAnalysis: S.optional(S.NullOr(__S(112, __c3, 16))),
+          SentimentAnalysis: S.optional(S.NullOr(__S(111, __c3, 15))),
           HitType: S.optional(S.String),
           SessionId: S.optional(S.String),
-          HitSnippetInfos: S.optional(__S(106, __c3, 10)),
+          HitSnippetInfos: S.optional(__S(105, __c3, 9)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "TextModerationResponse" });

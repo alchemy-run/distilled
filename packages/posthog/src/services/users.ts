@@ -5,7 +5,13 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { PosthogServiceErrors } from "../errors.ts";
-import { PosthogProtocol, type PosthogOpError, type PosthogOpContext } from "../protocol.ts";
+import {
+  PosthogProtocol,
+  PosthogPublicProtocol,
+  type PosthogPublicOpContext,
+  type PosthogOpError,
+  type PosthogOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -67,7 +73,7 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -949,7 +955,8 @@ export type OnboardingSkippedReasonEnum =
 export type UserOutputActiveRealtimeNotificationTypesList = Array<string>;
 /** Shape of each item in UserSerializer.pending_invites. */
 export interface PendingInvite {
-  id?: string | undefined;
+  /** The invite ID, which is enough to accept the invite. Null when the organization enforces two-factor authentication, because only the emailed link can accept those invites. */
+  id?: string | null | undefined;
   target_email?: string | undefined;
   organization_id?: string | undefined;
   organization_name?: string | undefined;
@@ -1967,13 +1974,13 @@ export const createUsersRequestEmailVerification: API.OperationMethod<
   CreateUsersRequestEmailVerificationRequest,
   CreateUsersRequestEmailVerificationResponse,
   CreateUsersRequestEmailVerificationError,
-  PosthogOpContext
+  PosthogPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1600, __c50, 0) as any as S.Schema<CreateUsersRequestEmailVerificationRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<CreateUsersRequestEmailVerificationResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: PosthogServiceErrors,
-  protocol: PosthogProtocol,
+  protocol: PosthogPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateUsersRequestEmailVerification",
@@ -2684,13 +2691,13 @@ export const usersVerifyEmailCreate: API.OperationMethod<
   UsersVerifyEmailCreateRequest,
   UsersVerifyEmailCreateResponse,
   UsersVerifyEmailCreateError,
-  PosthogOpContext
+  PosthogPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1376, __c43, 0) as any as S.Schema<UsersVerifyEmailCreateRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<UsersVerifyEmailCreateResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: PosthogServiceErrors,
-  protocol: PosthogProtocol,
+  protocol: PosthogPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UsersVerifyEmailCreate",
@@ -3858,7 +3865,7 @@ function __c47(j: number): any {
     case 19:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
+          id: S.optional(S.NullOr(S.String)),
           target_email: S.optional(S.String),
           organization_id: S.optional(S.String),
           organization_name: S.optional(S.String),

@@ -568,7 +568,7 @@ export interface RetryChangeReviewRequest {
 export interface ReviewRerunBody {
   /** A URL to the JSON Schema for this object. */
   _schema?: string | undefined;
-  /** The runs this re-run started: dashboard agents' and native review runners'. A dashboard agent's run already active or complete at the head is kept, not counted. Workflow agents are not counted: every agent of the workflows the head took runs again, finished runs included, with the instructions the head took; a run already in flight counts as its agent's run, and the agents after one run again once it ends. A workflow file changed since reaches the Change only through a push or a branch update. */
+  /** Number of runs started directly by this request. Workflow steps can start later, so zero does not mean the workflow was skipped. */
   launched: number;
 }
 export interface StartChangeReviewRequest {
@@ -905,7 +905,7 @@ export const listTrailReviewCommentsBySlug: API.PaginatedOperationMethod<
 ) as any;
 
 export type RetryChangeReviewError = EntireOpError;
-/** Change: Re-run configured native review runners and saved agent reviewers Re-runs every configured native review runner against the trail's current head and also fires the trail's saved agent reviewers the way a push would, so a stuck agent reviewer recovers alongside any runner reruns. Already active same-head runs and completed reviews are preserved rather than duplicated; the response's launched counts every run this re-run started, agent runs (dashboard and workflow agents) and runner runs alike. A workflow agent that waits for others with after starts once they finish and is not counted. If any runner's run is recorded failed at launch because its prompt is over the 64 KiB launch limit, the response is 422 with the message that run records, even when other runners launched. A launch refused for billing answers 422 with a message saying what to do next, and records no run. A repo whose only reviewers are agents answers 202, with launched 0 when every agent's review of the head is already active or complete; a repo with no reviewer of either kind answers 422. */
+/** Change: Re-run configured native review runners and saved agent reviewers Re-runs configured native review runners against the trail's current head and triggers saved agent reviewers and pinned workflows. Active same-head runs and completed dashboard reviews are preserved. Finished pinned workflow steps run again with the pinned workflow version. The launched count covers only runs started directly by this request. Workflow steps can start later, so check GET /repos/{repo_id}/changes/{number} or GET /repos/{repo_id}/runs to see progress. If a runner fails at launch because its prompt exceeds 64 KiB, this route returns 422 even if other runners launched. Billing refusals return 422 without recording a run. Repositories with only agent or workflow reviewers return 202, and repositories with no reviewers return 422. */
 export const retryChangeReview: API.OperationMethod<
   RetryChangeReviewRequest,
   ReviewRerunBody,

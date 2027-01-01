@@ -5,6 +5,7 @@
  * into a chain.
  */
 
+import * as EffectConfig from "@distilled.cloud/core/config";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
@@ -48,9 +49,12 @@ export const resolveSecret = (
         (cause) => new CredentialSourceError({ message, cause, tryNextLink: false }),
       );
 
-/** `process.env[name]`, or `undefined` where there is no `process`. */
-export const env = (name: string): string | undefined =>
-  typeof process !== "undefined" ? process.env?.[name] : undefined;
+/** Environment variable `name`, or `undefined` when unset. */
+export const env = (name: string): Effect.Effect<string | undefined, CredentialSourceError> =>
+  Effect.mapError(
+    EffectConfig.get(name),
+    (cause) => new CredentialSourceError({ message: cause.message, cause, tryNextLink: false }),
+  );
 
 /** Re-run `effect` up to `maxRetries` more times after a failure. */
 export const retry = <A, E>(effect: Effect.Effect<A, E>, maxRetries: number): Effect.Effect<A, E> =>

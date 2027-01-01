@@ -72,7 +72,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -101,6 +101,7 @@ export type CreateComposeRequestSourceType =
   | "gitlab"
   | "bitbucket"
   | "gitea"
+  | "azure-devops"
   | "raw";
 export interface CreateComposeRequest {
   name: string;
@@ -256,9 +257,11 @@ export type UpdateComposeRequestSourceType =
   | "gitlab"
   | "bitbucket"
   | "gitea"
+  | "azure-devops"
   | "raw";
 export type UpdateComposeRequestComposeType = "docker-compose" | "stack";
 export type UpdateComposeRequestTriggerType = "push" | "tag";
+export type UpdateComposeRequestTriggerTagsList = Array<string>;
 export type UpdateComposeRequestComposeStatus = "idle" | "running" | "done" | "error";
 export type UpdateComposeRequestWatchPathsList = Array<string>;
 export type UpdateComposeRequestServiceNetworksItemNetworkIdsList = Array<string>;
@@ -296,6 +299,9 @@ export interface UpdateComposeRequest {
   giteaRepository?: string | null | undefined;
   giteaOwner?: string | null | undefined;
   giteaBranch?: string | null | undefined;
+  azureDevopsProject?: string | null | undefined;
+  azureDevopsRepository?: string | null | undefined;
+  azureDevopsBranch?: string | null | undefined;
   customGitUrl?: string | null | undefined;
   customGitBranch?: string | null | undefined;
   customGitSSHKeyId?: string | null | undefined;
@@ -309,6 +315,7 @@ export interface UpdateComposeRequest {
   isolatedDeploymentsVolume?: boolean | undefined;
   pullImages?: boolean | undefined;
   triggerType?: UpdateComposeRequestTriggerType | (string & {}) | null | undefined;
+  triggerTags?: UpdateComposeRequestTriggerTagsList | null | undefined;
   composeStatus?: UpdateComposeRequestComposeStatus | (string & {}) | undefined;
   icon?: string | null | undefined;
   createdAt?: string | undefined;
@@ -317,6 +324,7 @@ export interface UpdateComposeRequest {
   gitlabId?: string | null | undefined;
   bitbucketId?: string | null | undefined;
   giteaId?: string | null | undefined;
+  azureDevopsId?: string | null | undefined;
   serviceNetworks?: UpdateComposeRequestServiceNetworksList | null | undefined;
 }
 export type UpdateComposeResponse = unknown;
@@ -1222,6 +1230,9 @@ function __c26(j: number): any {
           giteaRepository: S.optional(S.NullOr(S.String)),
           giteaOwner: S.optional(S.NullOr(S.String)),
           giteaBranch: S.optional(S.NullOr(S.String)),
+          azureDevopsProject: S.optional(S.NullOr(S.String)),
+          azureDevopsRepository: S.optional(S.NullOr(S.String)),
+          azureDevopsBranch: S.optional(S.NullOr(S.String)),
           customGitUrl: S.optional(S.NullOr(S.String)),
           customGitBranch: S.optional(S.NullOr(S.String)),
           customGitSSHKeyId: S.optional(S.NullOr(S.String)),
@@ -1235,6 +1246,7 @@ function __c26(j: number): any {
           isolatedDeploymentsVolume: S.optional(S.Boolean),
           pullImages: S.optional(S.Boolean),
           triggerType: S.optional(S.NullOr(S.String)),
+          triggerTags: S.optional(S.NullOr(__S(104, __c26, 0))),
           composeStatus: S.optional(S.String),
           icon: S.optional(S.NullOr(S.String)),
           createdAt: S.optional(S.String),
@@ -1243,6 +1255,7 @@ function __c26(j: number): any {
           gitlabId: S.optional(S.NullOr(S.String)),
           bitbucketId: S.optional(S.NullOr(S.String)),
           giteaId: S.optional(S.NullOr(S.String)),
+          azureDevopsId: S.optional(S.NullOr(S.String)),
           serviceNetworks: S.optional(S.NullOr(__S(106, __c26, 2))),
         }).pipe(T.Http({ method: "POST", uri: "/compose.update", code: 200 })),
       ).annotate({ identifier: "UpdateComposeRequest" });

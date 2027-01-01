@@ -103,8 +103,6 @@ export interface HttpTrait extends Omit<CoreHttpTrait, "method"> {
   readonly audienceByHost?: Readonly<Record<string, string>>;
   /** The service mints its own tokens through this exchange (`"acr"`). */
   readonly tokenExchange?: string;
-  /** The endpoint is unauthenticated: send no token (Confidential Ledger identity). */
-  readonly anonymous?: boolean;
   /**
    * The request body is XML under this root element (Storage's
    * `QueueMessage`, `BlockList`, `StorageServiceProperties`). The body
@@ -139,6 +137,12 @@ export interface HttpTrait extends Omit<CoreHttpTrait, "method"> {
    * carries `api-version` and skip tokens) and every other member is ignored.
    */
   readonly nextLink?: string;
+  /**
+   * The method of a `nextLink` request when it is not GET. Management
+   * Groups' `getEntities` answers a GET of its next page with 403; TypeSpec
+   * writes this as `@@Legacy.nextLinkVerb(op, "POST")`.
+   */
+  readonly nextLinkMethod?: "POST";
 }
 
 /**

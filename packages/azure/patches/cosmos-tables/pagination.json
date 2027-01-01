@@ -1,0 +1,30 @@
+{
+  "description": "Page Query Tables on its continuation token. A response holds at most 1000 tables; when more remain, the service returns `x-ms-continuation-NextTableName`, and the next call sends it back as the `NextTableName` query parameter (https://learn.microsoft.com/en-us/rest/api/storageservices/query-tables, https://learn.microsoft.com/en-us/rest/api/storageservices/query-timeout-and-pagination). Page Query Entities on its two continuation tokens: an entity's key is its PartitionKey and RowKey, so a query that stops (1000 entities or 5 seconds) returns `x-ms-continuation-NextPartitionKey` and, inside a partition, `x-ms-continuation-NextRowKey`; the next call sends both back as `NextPartitionKey` and `NextRowKey` (same docs).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.azure.cosmos_tables#TableQuery/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "NextTableName",
+        "outputToken": "xMsContinuationNextTableName",
+        "items": "value",
+        "pageSize": "_top"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.azure.cosmos_tables#TableQueryEntities/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "NextPartitionKey",
+        "outputToken": "xMsContinuationNextPartitionKey",
+        "extraTokens": {
+          "NextRowKey": "xMsContinuationNextRowKey"
+        },
+        "items": "value",
+        "pageSize": "_top"
+      }
+    }
+  ]
+}

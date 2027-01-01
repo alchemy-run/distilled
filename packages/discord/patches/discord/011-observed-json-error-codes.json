@@ -1,0 +1,524 @@
+{
+  "description": "Type the Discord JSON error codes the bindings suite observed live on 2026-12-17, each from a real response (status, code, message): MissingAccess: 403 code 50001 \"Missing Access\" (the bot can't see the target: crossposting in a channel it can't publish to, a guild without a vanity URL, and every lobby call for an app without the Social SDK; CrosspostMessage, GetGuildVanityUrl, CreateLobby, GetLobby, EditLobby, DeleteLobby, AddLobbyMember, DeleteLobbyMember, BulkUpdateLobbyMembers, EditLobbyChannelLink, CreateLobbyMessage, GetLobbyMessages, CreateLinkedLobbyGuildInviteForUser, UpdateLobbyMessageExternalModerationMetadata, ListGuildAuditLogEntries); FeatureTemporarilyDisabled: 403 code 40006 \"This feature has been temporarily disabled\" (guild membership applications (join requests); GetGuildJoinRequests, JoinActionGuildRequest); InvalidOAuth2AccessToken: 403 code 50025 \"Invalid OAuth2 access token\" (adding a member needs that user's OAuth2 token with guilds.join; AddGuildMember); BulkBanFailed: 400 code 500000 \"Failed to ban users\" (a bulk ban that bans nobody; BulkBanUsersFromGuild); MessagesTooOldToBulkDelete: 400 code 50034 \"You can only bulk delete messages that are under 14 days old.\" (bulk delete with ids older than two weeks; BulkDeleteMessages); CannotMessageUser: 400 code 50007 \"Cannot send messages to this user\" (opening a DM the user doesn't accept (here, the bot itself); CreateDm); InvalidChannelType: 400 code 50024 \"Cannot execute action on this channel type\" (voice-only calls on a text channel; SendSoundboardSound, UpdateVoiceChannelStatus); InvalidActivityId: 400 code 50225 \"Activity ID is invalid\" (an Activity instance id that doesn't exist; GetApplicationActivityInstance); UnknownSku: 400 code 10027 \"Unknown SKU\" (a SKU id the application doesn't have; CreateEntitlement); UnknownUser: 400 code 10013 \"Unknown User\" (a SKU subscription lookup for a user id that doesn't exist; GetSkuSubscription); UnknownApplication: 404 code 10002 \"Unknown Application\" (provisional-account and attachment calls for an app without the Social SDK or Activities; BotPartnerSdkToken, BotPartnerSdkUnmergeProvisionalAccount, UploadApplicationAttachment); UnknownVoiceState: 404 code 10065 \"Unknown Voice State\" (editing the voice state of a member (or the bot) that isn't in a stage channel; UpdateVoiceState, UpdateSelfVoiceState); PruneLimitReached: 429 code 30040 \"Max number of prune requests has been reached. Try again later\" (pruning a guild again within Discord's prune window; PruneGuild); WidgetDisabled: 403 code 50004 \"Widget Disabled\" (reading the widget of a guild whose widget is off; GetGuildWidget); InvalidFormBody: 400 code 50035 on UpdateInviteTargetUsers (a request without the CSV file part); MissingPermissions: 403 code 50013 on UpdateGuildMember (a bot editing its own member through the members/{user_id} route). https://discord.com/developers/docs/topics/opcodes-and-status-codes#json-json-error-codes lists the codes.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#MissingAccess",
+      "before": "com.discord.api#Discord",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 403,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 403,
+              "code": 50001
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#CrosspostMessage/errors/-",
+      "value": {
+        "target": "com.discord.api#MissingAccess"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#GetGuildVanityUrl/errors/-",
+      "value": {
+        "target": "com.discord.api#MissingAccess"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#CreateLobby/errors",
+      "value": [
+        {
+          "target": "com.discord.api#MissingAccess"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#GetLobby/errors/-",
+      "value": {
+        "target": "com.discord.api#MissingAccess"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#EditLobby/errors/-",
+      "value": {
+        "target": "com.discord.api#MissingAccess"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#DeleteLobby/errors/-",
+      "value": {
+        "target": "com.discord.api#MissingAccess"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#AddLobbyMember/errors/-",
+      "value": {
+        "target": "com.discord.api#MissingAccess"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#DeleteLobbyMember/errors/-",
+      "value": {
+        "target": "com.discord.api#MissingAccess"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#BulkUpdateLobbyMembers/errors/-",
+      "value": {
+        "target": "com.discord.api#MissingAccess"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#EditLobbyChannelLink/errors/-",
+      "value": {
+        "target": "com.discord.api#MissingAccess"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#CreateLobbyMessage/errors/-",
+      "value": {
+        "target": "com.discord.api#MissingAccess"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#GetLobbyMessages/errors/-",
+      "value": {
+        "target": "com.discord.api#MissingAccess"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#CreateLinkedLobbyGuildInviteForUser/errors/-",
+      "value": {
+        "target": "com.discord.api#MissingAccess"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#UpdateLobbyMessageExternalModerationMetadata/errors/-",
+      "value": {
+        "target": "com.discord.api#MissingAccess"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#ListGuildAuditLogEntries/errors/-",
+      "value": {
+        "target": "com.discord.api#MissingAccess"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#FeatureTemporarilyDisabled",
+      "before": "com.discord.api#Discord",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 403,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 403,
+              "code": 40006
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#GetGuildJoinRequests/errors/-",
+      "value": {
+        "target": "com.discord.api#FeatureTemporarilyDisabled"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#ActionGuildJoinRequest/errors/-",
+      "value": {
+        "target": "com.discord.api#FeatureTemporarilyDisabled"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#InvalidOAuth2AccessToken",
+      "before": "com.discord.api#Discord",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 403,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 403,
+              "code": 50025
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#AddGuildMember/errors/-",
+      "value": {
+        "target": "com.discord.api#InvalidOAuth2AccessToken"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#BulkBanFailed",
+      "before": "com.discord.api#Discord",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "code": 500000
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#BulkBanUsersFromGuild/errors/-",
+      "value": {
+        "target": "com.discord.api#BulkBanFailed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#MessagesTooOldToBulkDelete",
+      "before": "com.discord.api#Discord",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "code": 50034
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#BulkDeleteMessages/errors/-",
+      "value": {
+        "target": "com.discord.api#MessagesTooOldToBulkDelete"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#CannotMessageUser",
+      "before": "com.discord.api#Discord",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "code": 50007
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#CreateDm/errors",
+      "value": [
+        {
+          "target": "com.discord.api#CannotMessageUser"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#InvalidChannelType",
+      "before": "com.discord.api#Discord",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "code": 50024
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#SendSoundboardSound/errors/-",
+      "value": {
+        "target": "com.discord.api#InvalidChannelType"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#UpdateVoiceChannelStatus/errors/-",
+      "value": {
+        "target": "com.discord.api#InvalidChannelType"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#InvalidActivityId",
+      "before": "com.discord.api#Discord",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "code": 50225
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#ApplicationsGetActivityInstance/errors/-",
+      "value": {
+        "target": "com.discord.api#InvalidActivityId"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#UnknownSku",
+      "before": "com.discord.api#Discord",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "code": 10027
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#CreateEntitlement/errors/-",
+      "value": {
+        "target": "com.discord.api#UnknownSku"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#UnknownUser",
+      "before": "com.discord.api#Discord",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "code": 10013
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#GetSkuSubscription/errors/-",
+      "value": {
+        "target": "com.discord.api#UnknownUser"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#UnknownApplication",
+      "before": "com.discord.api#Discord",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "code": 10002
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#BotPartnerSdkToken/errors",
+      "value": [
+        {
+          "target": "com.discord.api#UnknownApplication"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#BotPartnerSdkUnmergeProvisionalAccount/errors",
+      "value": [
+        {
+          "target": "com.discord.api#UnknownApplication"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#UploadApplicationAttachment/errors/-",
+      "value": {
+        "target": "com.discord.api#UnknownApplication"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#UnknownVoiceState",
+      "before": "com.discord.api#Discord",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "code": 10065
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#UpdateVoiceState/errors/-",
+      "value": {
+        "target": "com.discord.api#UnknownVoiceState"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#UpdateSelfVoiceState/errors/-",
+      "value": {
+        "target": "com.discord.api#UnknownVoiceState"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#PruneLimitReached",
+      "before": "com.discord.api#Discord",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 429,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 429,
+              "code": 30040
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#PruneGuild/errors/-",
+      "value": {
+        "target": "com.discord.api#PruneLimitReached"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#WidgetDisabled",
+      "before": "com.discord.api#Discord",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 403,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 403,
+              "code": 50004
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#GetGuildWidget/errors/-",
+      "value": {
+        "target": "com.discord.api#WidgetDisabled"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#UpdateInviteTargetUsers/errors/-",
+      "value": {
+        "target": "com.discord.api#InvalidFormBody"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#UpdateGuildMember/errors/-",
+      "value": {
+        "target": "com.discord.api#MissingPermissions"
+      }
+    }
+  ]
+}

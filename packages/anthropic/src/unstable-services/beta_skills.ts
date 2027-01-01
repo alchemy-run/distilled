@@ -74,26 +74,18 @@ export type AnthropicBeta =
   | "message-threads-2026-08-12"
   | "analytics-usage-cost-2026-08-24"
   | "experimental-claude-tag-2026-10-21"
-  | "message-batches-2024-09-24"
-  | "prompt-caching-2024-07-31"
-  | "pdfs-2024-09-25"
-  | "token-counting-2024-11-01"
-  | "token-efficient-tools-2025-02-19"
-  | "files-api-2025-04-14"
-  | "extended-cache-ttl-2025-04-11"
-  | "skills-2025-10-02"
-  | "cache-diagnosis-2026-04-07"
-  | "ce-user-management-2026-07-13"
   | "admin-ip-allowlist-2026-10-22"
   | "ce-claude-code-managed-settings-2026-10-06"
   | "ce-connectors-2026-09-16"
   | "ce-project-tags-2026-10-09"
   | "efs-2026-10-01"
   | "google-managed-data-controls-2026-09-01"
+  | "mcp-client-2026-11-21"
   | "platform-efs-attestation-2026-11-05"
+  | "resumption-2026-10-08"
+  | "thinking-display-titles-2026-12-01"
   | "user-profiles-billing-2026-10-01"
   | (string & {});
-/** Optional header to specify the beta version(s) you want to use. */
 export type CreateSkillRequestAnthropicBetaList = Array<AnthropicBeta>;
 /** Files to upload for the skill. All files must be in the same top-level directory and must include a SKILL.md file at the root of that directory. */
 export type CreateSkillRequestFilesList = Array<Blob | Uint8Array | ArrayBuffer>;
@@ -115,6 +107,8 @@ export interface BetaSkillSource {
   /** Where the Skill comes from. Possible values: * `"custom"`: authored by the platform user; private to their workspace * `"anthropic"`: published by Anthropic; shared and read-only * `"anthropic_example"`: Anthropic-published sample Skill * `"plugin"`: resolved from an installed plugin */
   type: BetaSkillSourceType;
 }
+/** Object type. For Skills, this is always `"skill"`. */
+export type BetaSkillType = "skill";
 export interface BetaSkill {
   /** ISO 8601 timestamp of when the skill was created. */
   created_at: string;
@@ -127,11 +121,10 @@ export interface BetaSkill {
   /** Where the Skill comes from. Possible values: * `"custom"`: authored by the platform user; private to their workspace * `"anthropic"`: published by Anthropic; shared and read-only * `"anthropic_example"`: Anthropic-published sample Skill * `"plugin"`: resolved from an installed plugin */
   source: BetaSkillSource;
   /** Object type. For Skills, this is always `"skill"`. */
-  type: string;
+  type: BetaSkillType;
   /** ISO 8601 timestamp of when the skill was last updated. */
   updated_at: string;
 }
-/** Optional header to specify the beta version(s) you want to use. */
 export type CreateSkillVersionRequestAnthropicBetaList = Array<AnthropicBeta>;
 /** Files to upload for the skill. All files must be in the same top-level directory and must include a SKILL.md file at the root of that directory. */
 export type CreateSkillVersionRequestFilesList = Array<Blob | Uint8Array | ArrayBuffer>;
@@ -147,6 +140,8 @@ export interface CreateSkillVersionRequest {
   /** Files to upload for the skill. All files must be in the same top-level directory and must include a SKILL.md file at the root of that directory. */
   files: CreateSkillVersionRequestFilesList;
 }
+/** Object type. For Skill Versions, this is always `"skill_version"`. */
+export type BetaSkillVersionType = "skill_version";
 export interface BetaSkillVersion {
   /** ISO 8601 timestamp of when the skill was created. */
   created_at: string;
@@ -159,9 +154,8 @@ export interface BetaSkillVersion {
   /** Unique identifier for the skill. The format and length of IDs may change over time. */
   skill_id: string;
   /** Object type. For Skill Versions, this is always `"skill_version"`. */
-  type: string;
+  type: BetaSkillVersionType;
 }
-/** Optional header to specify the beta version(s) you want to use. */
 export type DeleteSkillRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface DeleteSkillRequest {
   /** Unique identifier for the skill. The format and length of IDs may change over time. */
@@ -173,15 +167,16 @@ export interface DeleteSkillRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+/** Deleted object type. For Skills, this is always `"skill_deleted"`. */
+export type BetaDeletedSkillType = "skill_deleted";
 export interface BetaDeletedSkill {
   /** Unique identifier for the skill. The format and length of IDs may change over time. */
   id: string;
   /** ID of the deleted Skill. */
   skill_id: string;
   /** Deleted object type. For Skills, this is always `"skill_deleted"`. */
-  type: string;
+  type: BetaDeletedSkillType;
 }
-/** Optional header to specify the beta version(s) you want to use. */
 export type DeleteSkillVersionRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface DeleteSkillVersionRequest {
   /** Unique identifier for the skill. The format and length of IDs may change over time. */
@@ -195,15 +190,16 @@ export interface DeleteSkillVersionRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+/** Deleted object type. For Skill Versions, this is always `"skill_version_deleted"`. */
+export type BetaDeletedSkillVersionType = "skill_version_deleted";
 export interface BetaDeletedSkillVersion {
   /** Unique identifier for this Skill Version. The id addresses the version in paths and pins it in references. */
   id: string;
   /** ID of the deleted Skill Version. */
   skill_version_id: string;
   /** Deleted object type. For Skill Versions, this is always `"skill_version_deleted"`. */
-  type: string;
+  type: BetaDeletedSkillVersionType;
 }
-/** Optional header to specify the beta version(s) you want to use. */
 export type DownloadSkillVersionContentRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface DownloadSkillVersionContentRequest {
   /** Unique identifier for the skill. The format and length of IDs may change over time. */
@@ -222,7 +218,6 @@ export interface DownloadSkillVersionContentResponse {
   /** Media type of the body, from the response's `Content-Type` header (e.g. `image/jpeg`). */
   contentType?: string | undefined;
 }
-/** Optional header to specify the beta version(s) you want to use. */
 export type GetSkillRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface GetSkillRequest {
   /** Unique identifier for the skill. The format and length of IDs may change over time. */
@@ -234,7 +229,6 @@ export interface GetSkillRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
-/** Optional header to specify the beta version(s) you want to use. */
 export type GetSkillVersionRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface GetSkillVersionRequest {
   /** Unique identifier for the skill. The format and length of IDs may change over time. */
@@ -248,7 +242,6 @@ export interface GetSkillVersionRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
-/** Optional header to specify the beta version(s) you want to use. */
 export type ListSkillsRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ListSkillsRequest {
   /** Pagination token for fetching a specific page of results. Pass the value from a previous response's `next_page` field to get the next page of results. */
@@ -272,7 +265,6 @@ export interface BetaListSkillsResponse {
   /** Token for fetching the next page of results. If `null`, there are no more results available. Pass this value to the `page` parameter in the next request to get the next page. */
   next_page: string | null;
 }
-/** Optional header to specify the beta version(s) you want to use. */
 export type ListSkillVersionsRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ListSkillVersionsRequest {
   /** Unique identifier for the skill. The format and length of IDs may change over time. */

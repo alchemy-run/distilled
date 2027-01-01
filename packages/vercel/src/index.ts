@@ -9,5 +9,11 @@
 export * from "./credentials.ts";
 export * from "./errors.ts";
 export * as T from "./traits.ts";
-export { VercelProtocol, type VercelOpError, type VercelOpContext } from "./protocol.ts";
+export {
+  VercelProtocol,
+  VercelPublicProtocol,
+  type VercelOpError,
+  type VercelOpContext,
+  type VercelPublicOpContext,
+} from "./protocol.ts";
 export * as Retry from "./retry.ts";

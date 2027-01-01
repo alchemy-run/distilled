@@ -183,6 +183,30 @@ export class RateLimited
   declare readonly retryAfter?: Duration.Duration;
 }
 
+/** Daytona error `SEARCH_NOT_CONFIGURED` (HTTP 501, source `DAYTONA_API`). */
+export class SearchNotConfigured
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<SearchNotConfigured>()("SearchNotConfigured", {
+      message: S.String,
+      source: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.NullOr(S.String)),
+      trace_id: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.NullOr(S.String)),
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+      retryAfter: /*@__PURE__*/ S.optional(S.Duration),
+    }).pipe(C.withServerError),
+    [{ status: 501, body: { "/code": "SEARCH_NOT_CONFIGURED" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly source?: string | null;
+  declare readonly trace_id?: string | null;
+  declare readonly body?: ErrorBody | string;
+  declare readonly headers?: { readonly [key: string]: string };
+  declare readonly retryAfter?: Duration.Duration;
+}
+
 /** Daytona error `SEARCH_UNAVAILABLE` (HTTP 503, source `DAYTONA_API`). */
 export class SearchUnavailable
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -238,6 +262,8 @@ export interface CreateProjectRequest {
   org_id: string;
   /** The project name: at most 64 characters after trimming, with no control characters. `default` is reserved. */
   name: string;
+  /** The region the project runs in: one of the organization's BYOC (Bring Your Own Cloud) regions. The project then creates only in that region, no other project can use it, and it cannot change later. Absent means the project uses Daytona's regions. Setting it also requires permission to manage the organization's regions. */
+  region_id?: string | null | undefined;
 }
 /** The data policy of an organization, project or sandbox. `standard`: the default. `zdr`: zero data retention, which is not available yet: no sandbox can be created under it. */
 export type DataPolicy = "standard" | "zdr";
@@ -246,6 +272,8 @@ export interface Project {
   created_at: string;
   /** The user who created the project, when visible. */
   created_by?: string | null | undefined;
+  /** The service account whose organization API key created the project, when visible. */
+  created_by_service_account_id?: string | null | undefined;
   /** The project's own data policy. The policy new sandboxes are created under is `zdr` when the project or its organization is `zdr`. */
   data_policy?: DataPolicy | undefined;
   /** Whether this is the organization's default project. */
@@ -256,6 +284,8 @@ export interface Project {
   name: string;
   /** The organization ID. */
   org_id: string;
+  /** The region the project runs in, or `null` when it uses Daytona's regions. */
+  region_id?: string | null | undefined;
   /** When the project was last updated. */
   updated_at: string;
 }
@@ -419,6 +449,11 @@ export interface ProjectImageBuildLimits {
   /** The project's concurrent image-build limit and current usage. */
   concurrent: UsageLimit;
 }
+/** The project's Mac reservation limit. It is counted on its own in each parent region that sells Macs, so this read reports the limit only. GET /reservations lists the organization's reservations with each one's project_id and region_id, from which the project's count in each region can be made. */
+export interface ProjectMacReservationLimits {
+  /** The most Mac reservations the project may hold at once in each parent region that sells Macs, or null for no project limit. */
+  limit: number | null;
+}
 /** The project's sandbox counts, each with its current usage. Only the concurrent count can carry a project limit. */
 export interface ProjectSandboxLimits {
   /** The project's concurrent sandbox limit and current usage. */
@@ -428,10 +463,12 @@ export interface ProjectSandboxLimits {
   /** The project's total sandbox count. Projects have no total sandbox limit of their own, so `limit` is always `null`. */
   total: UsageLimit;
 }
-/** The project's own limits on sandboxes and image builds, each with the project's current usage against it. */
+/** The project's own limits on sandboxes, image builds and Mac reservations; the sandbox and image-build limits with the project's current usage against them. */
 export interface ProjectLimits {
   /** The project's image-build limits. */
   image_builds: ProjectImageBuildLimits;
+  /** The project's Mac reservation limit. */
+  mac_reservations: ProjectMacReservationLimits;
   /** The project's sandbox counts. Only the concurrent count can carry a project limit. */
   sandboxes: ProjectSandboxLimits;
 }
@@ -462,23 +499,6 @@ export interface ProjectMemberPage {
   members: ProjectMemberPageMembersList;
   /** The next page cursor, or `null` at the end. */
   next_cursor?: string | null | undefined;
-}
-export interface ListProjectsRequest {
-  /** The organization ID */
-  org_id: string;
-  /** Maximum number of items to return, 1-200 (default 100). A value below 1 is treated as 1, and a value above 200 as 200. */
-  limit?: number | undefined;
-  /** Opaque continuation token returned as `next_cursor` by a previous request */
-  cursor?: string | undefined;
-}
-/** The projects in this page. */
-export type ProjectPageProjectsList = Array<Project>;
-/** A page of projects. */
-export interface ProjectPage {
-  /** The cursor for the next page, or null when this is the last page. */
-  next_cursor?: string | null | undefined;
-  /** The projects in this page. */
-  projects: ProjectPageProjectsList;
 }
 export interface ListProjectServiceAccountsRequest {
   /** The project ID */
@@ -522,6 +542,50 @@ export interface RemoveProjectServiceAccountRequest {
   service_account_id: string;
 }
 export interface RemoveProjectServiceAccountResponse {}
+export type ProjectSearchSort = "name" | "created_at" | "updated_at";
+export type SortOrder = "asc" | "desc";
+export interface SearchProjectsRequest {
+  /** The organization ID */
+  org_id: string;
+  /** Free text over the project name (a word, a phrase prefix, or any substring, case-insensitive). */
+  q?: string | undefined;
+  /** Match this exact project name. */
+  name?: string | undefined;
+  /** Match names starting with this case-sensitive prefix. */
+  name_prefix?: string | undefined;
+  /** Comma-separated project IDs, at most 50. */
+  ids?: string | undefined;
+  /** Inclusive lower bound on creation time. */
+  created_start_at?: string | undefined;
+  /** Exclusive upper bound on creation time. */
+  created_end_at?: string | undefined;
+  /** Inclusive lower bound on last-modified time. */
+  updated_start_at?: string | undefined;
+  /** Exclusive upper bound on last-modified time. */
+  updated_end_at?: string | undefined;
+  /** Sort field. Defaults to `name`, which sorts case-insensitively. */
+  sort?: ProjectSearchSort | (string & {}) | undefined;
+  /** Sort order. Defaults to `asc`. */
+  order?: SortOrder | (string & {}) | undefined;
+  /** Maximum number of items to return, 1-200 (default 100). A value below 1 is treated as 1, and a value above 200 as 200. */
+  limit?: number | undefined;
+  /** Opaque continuation token returned as `next_cursor` by a previous request */
+  cursor?: string | undefined;
+}
+/** Matching projects in this page. */
+export type ProjectSearchPageProjectsList = Array<Project>;
+export type SearchTotalRelation = "eq" | "gte";
+/** A page of matching projects. */
+export interface ProjectSearchPage {
+  /** Continuation token; null on the last page. */
+  next_cursor?: string | null | undefined;
+  /** Matching projects in this page. */
+  projects: ProjectSearchPageProjectsList;
+  /** Number of matching projects, exact when `total_relation` is `eq`. */
+  total: number;
+  /** Whether total is exact (`eq`) or a lower bound (`gte`). */
+  total_relation: SearchTotalRelation;
+}
 export interface SetProjectBudgetRequest {
   /** The project ID */
   project_id: string;
@@ -573,6 +637,8 @@ export interface UpdateProjectLimitsRequest {
   max_concurrent_builds?: number | null | undefined;
   /** The most sandboxes the project may run at once, or null for no project limit. */
   max_concurrent_vms?: number | null | undefined;
+  /** The most Mac reservations the project may hold at once in each parent region that sells Macs, or null for no project limit. Each such region (for example, US East) counts the project's reservations in the regions under it on its own, so a project may hold up to this many in each. The organization's Mac reservation limit still applies to the total. Renewals of reservations the project already holds are not refused. */
+  max_mac_reservations?: number | null | undefined;
   /** Cannot be set on a project: projects do not limit their persistent sandbox count. Send null or omit it; an integer is refused. */
   max_persistent_vms?: number | null | undefined;
   /** Cannot be set on a project: projects do not limit their total sandbox count. Send null or omit it; an integer is refused. */
@@ -622,6 +688,7 @@ export type ApiErrorCode =
   | "PLAN_CHANGE_PENDING"
   | "PLAN_MANAGED_BY_OPERATOR"
   | "PAYMENT_METHOD_REQUIRED"
+  | "UNPAID_INVOICES"
   | "BILLING_ACCOUNT_CONFLICT"
   | "UNKNOWN_PLAN"
   | "PLAN_REQUIRES_SALES"
@@ -656,6 +723,7 @@ export type ApiErrorCode =
   | "NO_ACTIVE_RESERVATION"
   | "NO_FREE_SLOT"
   | "RESERVATION_NOT_FOUND"
+  | "RESERVATION_UNAVAILABLE"
   | "NO_MAC_AVAILABLE"
   | "MAC_DISK_FULL"
   | "DISK_NOT_READY"
@@ -758,8 +826,8 @@ export const addProjectMembers: API.OperationMethod<
   AddProjectMembersError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c23, 0) as any as S.Schema<AddProjectMembersRequest>,
-  output: __S(185, __c23, 1) as any as S.Schema<ProjectMemberList>,
+  input: __S(200, __c25, 0) as any as S.Schema<AddProjectMembersRequest>,
+  output: __S(201, __c25, 1) as any as S.Schema<ProjectMemberList>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -781,8 +849,8 @@ export const addProjectServiceAccount: API.OperationMethod<
   AddProjectServiceAccountError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<AddProjectServiceAccountRequest>,
-  output: __S(201, __c25, 1) as any as S.Schema<ProjectServiceAccountList>,
+  input: __S(216, __c27, 0) as any as S.Schema<AddProjectServiceAccountRequest>,
+  output: __S(217, __c27, 1) as any as S.Schema<ProjectServiceAccountList>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -804,8 +872,8 @@ export const createProject: API.OperationMethod<
   CreateProjectError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<CreateProjectRequest>,
-  output: __S(216, __c27, 0) as any as S.Schema<Project>,
+  input: __S(8, __c1, 0) as any as S.Schema<CreateProjectRequest>,
+  output: __S(16, __c2, 0) as any as S.Schema<Project>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -827,8 +895,8 @@ export const deleteProject: API.OperationMethod<
   DeleteProjectError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<DeleteProjectRequest>,
-  output: __S(16, __c2, 0) as any as S.Schema<DeleteProjectResponse>,
+  input: __S(24, __c3, 0) as any as S.Schema<DeleteProjectRequest>,
+  output: __S(32, __c4, 0) as any as S.Schema<DeleteProjectResponse>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -850,8 +918,8 @@ export const deleteProjectBudget: API.OperationMethod<
   DeleteProjectBudgetError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<DeleteProjectBudgetRequest>,
-  output: __S(16, __c2, 0) as any as S.Schema<DeleteProjectBudgetResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<DeleteProjectBudgetRequest>,
+  output: __S(32, __c4, 0) as any as S.Schema<DeleteProjectBudgetResponse>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -873,8 +941,8 @@ export const getProject: API.OperationMethod<
   GetProjectError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<GetProjectRequest>,
-  output: __S(216, __c27, 0) as any as S.Schema<Project>,
+  input: __S(48, __c6, 0) as any as S.Schema<GetProjectRequest>,
+  output: __S(16, __c2, 0) as any as S.Schema<Project>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -896,8 +964,8 @@ export const getProjectBudget: API.OperationMethod<
   GetProjectBudgetError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<GetProjectBudgetRequest>,
-  output: __S(48, __c6, 0) as any as S.Schema<ProjectBudget>,
+  input: __S(56, __c7, 0) as any as S.Schema<GetProjectBudgetRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<ProjectBudget>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -920,8 +988,8 @@ export const getProjectDataPolicy: API.OperationMethod<
   GetProjectDataPolicyError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<GetProjectDataPolicyRequest>,
-  output: __S(66, __c8, 2) as any as S.Schema<ProjectDataPolicy>,
+  input: __S(72, __c9, 0) as any as S.Schema<GetProjectDataPolicyRequest>,
+  output: __S(82, __c10, 2) as any as S.Schema<ProjectDataPolicy>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout, SearchUnavailable],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -943,8 +1011,8 @@ export const getProjectLifecyclePolicy: API.OperationMethod<
   GetProjectLifecyclePolicyError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<GetProjectLifecyclePolicyRequest>,
-  output: __S(87, __c10, 7) as any as S.Schema<ProjectLifecyclePolicy>,
+  input: __S(88, __c11, 0) as any as S.Schema<GetProjectLifecyclePolicyRequest>,
+  output: __S(103, __c12, 7) as any as S.Schema<ProjectLifecyclePolicy>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -959,15 +1027,15 @@ export type GetProjectLimitsError =
   | LimitExceeded
   | DeleteLockTimeout
   | DaytonaOpError;
-/** Get the project limits A null limit means the project has no limit of its own. The organization's limits apply on top: a sandbox is created only when it fits under both. */
+/** Get the project limits A null limit means the project has no limit of its own. The organization's limits apply on top: a sandbox is created, or a Mac reservation bought, only when it fits under both. */
 export const getProjectLimits: API.OperationMethod<
   GetProjectLimitsRequest,
   ProjectLimits,
   GetProjectLimitsError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<GetProjectLimitsRequest>,
-  output: __S(99, __c12, 3) as any as S.Schema<ProjectLimits>,
+  input: __S(104, __c13, 0) as any as S.Schema<GetProjectLimitsRequest>,
+  output: __S(116, __c14, 4) as any as S.Schema<ProjectLimits>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -991,8 +1059,8 @@ export const listProjectMembers: API.PaginatedOperationMethod<
   ProjectMember
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(104, __c13, 0) as any as S.Schema<ListProjectMembersRequest>,
-    output: __S(107, __c13, 3) as any as S.Schema<ProjectMemberPage>,
+    input: __S(120, __c15, 0) as any as S.Schema<ListProjectMembersRequest>,
+    output: __S(123, __c15, 3) as any as S.Schema<ProjectMemberPage>,
     errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
     serviceErrors: DaytonaServiceErrors,
     protocol: DaytonaProtocol,
@@ -1004,40 +1072,6 @@ export const listProjectMembers: API.PaginatedOperationMethod<
       inputToken: "cursor",
       outputToken: "next_cursor",
       items: "members",
-      pageSize: "limit",
-    } as const,
-  }),
-  paginateCursor,
-) as any;
-
-export type ListProjectsError =
-  | RateLimited
-  | Overloaded
-  | LimitExceeded
-  | DeleteLockTimeout
-  | DaytonaOpError;
-/** List organization projects Non-administrator members see the default project and projects where they have explicit membership. */
-export const listProjects: API.PaginatedOperationMethod<
-  ListProjectsRequest,
-  ProjectPage,
-  ListProjectsError,
-  DaytonaOpContext,
-  Project
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(112, __c14, 0) as any as S.Schema<ListProjectsRequest>,
-    output: __S(114, __c14, 2) as any as S.Schema<ProjectPage>,
-    errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
-    serviceErrors: DaytonaServiceErrors,
-    protocol: DaytonaProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "ListProjects",
-    pagination: {
-      mode: "cursor",
-      inputToken: "cursor",
-      outputToken: "next_cursor",
-      items: "projects",
       pageSize: "limit",
     } as const,
   }),
@@ -1059,8 +1093,8 @@ export const listProjectServiceAccounts: API.PaginatedOperationMethod<
   ProjectServiceAccount
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(120, __c15, 0) as any as S.Schema<ListProjectServiceAccountsRequest>,
-    output: __S(123, __c15, 3) as any as S.Schema<ProjectServiceAccountPage>,
+    input: __S(128, __c16, 0) as any as S.Schema<ListProjectServiceAccountsRequest>,
+    output: __S(131, __c16, 3) as any as S.Schema<ProjectServiceAccountPage>,
     errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
     serviceErrors: DaytonaServiceErrors,
     protocol: DaytonaProtocol,
@@ -1091,8 +1125,8 @@ export const removeProjectMember: API.OperationMethod<
   RemoveProjectMemberError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<RemoveProjectMemberRequest>,
-  output: __S(16, __c2, 0) as any as S.Schema<RemoveProjectMemberResponse>,
+  input: __S(136, __c17, 0) as any as S.Schema<RemoveProjectMemberRequest>,
+  output: __S(32, __c4, 0) as any as S.Schema<RemoveProjectMemberResponse>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -1114,8 +1148,8 @@ export const removeProjectServiceAccount: API.OperationMethod<
   RemoveProjectServiceAccountError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<RemoveProjectServiceAccountRequest>,
-  output: __S(16, __c2, 0) as any as S.Schema<RemoveProjectServiceAccountResponse>,
+  input: __S(144, __c18, 0) as any as S.Schema<RemoveProjectServiceAccountRequest>,
+  output: __S(32, __c4, 0) as any as S.Schema<RemoveProjectServiceAccountResponse>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -1123,6 +1157,49 @@ export const removeProjectServiceAccount: API.OperationMethod<
   telemetry: TELEMETRY,
   span: "RemoveProjectServiceAccount",
 }));
+
+export type SearchProjectsError =
+  | RateLimited
+  | Overloaded
+  | LimitExceeded
+  | DeleteLockTimeout
+  | SearchNotConfigured
+  | SearchUnavailable
+  | DaytonaOpError;
+/** Search organization projects Searches the organization's projects using the supplied filters. Non-administrator members see the default project and projects where they have explicit membership. Results may be briefly stale after a change. */
+export const searchProjects: API.PaginatedOperationMethod<
+  SearchProjectsRequest,
+  ProjectSearchPage,
+  SearchProjectsError,
+  DaytonaOpContext,
+  Project
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(152, __c19, 0) as any as S.Schema<SearchProjectsRequest>,
+    output: __S(154, __c19, 2) as any as S.Schema<ProjectSearchPage>,
+    errors: [
+      RateLimited,
+      Overloaded,
+      LimitExceeded,
+      DeleteLockTimeout,
+      SearchNotConfigured,
+      SearchUnavailable,
+    ],
+    serviceErrors: DaytonaServiceErrors,
+    protocol: DaytonaProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "SearchProjects",
+    pagination: {
+      mode: "cursor",
+      inputToken: "cursor",
+      outputToken: "next_cursor",
+      items: "projects",
+      pageSize: "limit",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
 
 export type SetProjectBudgetError =
   | EntitlementRequired
@@ -1138,8 +1215,8 @@ export const setProjectBudget: API.OperationMethod<
   SetProjectBudgetError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<SetProjectBudgetRequest>,
-  output: __S(48, __c6, 0) as any as S.Schema<ProjectBudget>,
+  input: __S(160, __c20, 0) as any as S.Schema<SetProjectBudgetRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<ProjectBudget>,
   errors: [EntitlementRequired, RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -1164,8 +1241,8 @@ export const setProjectDataPolicy: API.OperationMethod<
   SetProjectDataPolicyError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<SetProjectDataPolicyRequest>,
-  output: __S(66, __c8, 2) as any as S.Schema<ProjectDataPolicy>,
+  input: __S(168, __c21, 0) as any as S.Schema<SetProjectDataPolicyRequest>,
+  output: __S(82, __c10, 2) as any as S.Schema<ProjectDataPolicy>,
   errors: [
     FeatureNotEnabled,
     EntitlementRequired,
@@ -1195,8 +1272,8 @@ export const updateProject: API.OperationMethod<
   UpdateProjectError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<UpdateProjectRequest>,
-  output: __S(216, __c27, 0) as any as S.Schema<Project>,
+  input: __S(176, __c22, 0) as any as S.Schema<UpdateProjectRequest>,
+  output: __S(16, __c2, 0) as any as S.Schema<Project>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -1218,8 +1295,8 @@ export const updateProjectLifecyclePolicy: API.OperationMethod<
   UpdateProjectLifecyclePolicyError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(170, __c21, 2) as any as S.Schema<UpdateProjectLifecyclePolicyRequest>,
-  output: __S(87, __c10, 7) as any as S.Schema<ProjectLifecyclePolicy>,
+  input: __S(186, __c23, 2) as any as S.Schema<UpdateProjectLifecyclePolicyRequest>,
+  output: __S(103, __c12, 7) as any as S.Schema<ProjectLifecyclePolicy>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -1234,15 +1311,15 @@ export type UpdateProjectLimitsError =
   | LimitExceeded
   | DeleteLockTimeout
   | DaytonaOpError;
-/** Update the project limits A missing limit keeps the stored value, null removes the project's limit, and an integer from 0 to 2147483647 sets it. A limit of 0 stops the project creating any sandbox or image build that limit counts; what it already has keeps running, and lowering a limit never stops anything. `max_total_vms` and `max_persistent_vms` cannot be set on a project: send null or omit them. */
+/** Update the project limits A missing limit keeps the stored value, null removes the project's limit, and an integer from 0 to 2147483647 sets it. A limit of 0 stops the project creating any sandbox or image build, or buying any Mac reservation, that limit counts; what it already has keeps running, and lowering a limit never stops anything or ends a reservation. `max_total_vms` and `max_persistent_vms` cannot be set on a project: send null or omit them. */
 export const updateProjectLimits: API.OperationMethod<
   UpdateProjectLimitsRequest,
   ProjectLimits,
   UpdateProjectLimitsError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<UpdateProjectLimitsRequest>,
-  output: __S(99, __c12, 3) as any as S.Schema<ProjectLimits>,
+  input: __S(192, __c24, 0) as any as S.Schema<UpdateProjectLimitsRequest>,
+  output: __S(116, __c14, 4) as any as S.Schema<ProjectLimits>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -1279,18 +1356,49 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          project_id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "DELETE", uri: "/projects/{project_id}", code: 200 })),
-      ).annotate({ identifier: "DeleteProjectRequest" });
+          org_id: S.String.pipe(T.Label()),
+          name: S.String,
+          region_id: S.optional(S.NullOr(S.String)),
+        }).pipe(T.Http({ method: "POST", uri: "/orgs/{org_id}/projects", code: 200 })),
+      ).annotate({ identifier: "CreateProjectRequest" });
   }
 }
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteProjectResponse" });
+      return S.suspend(() =>
+        S.Struct({
+          created_at: S.String,
+          created_by: S.optional(S.NullOr(S.String)),
+          created_by_service_account_id: S.optional(S.NullOr(S.String)),
+          data_policy: S.optional(S.String),
+          default: S.Boolean,
+          id: S.String,
+          name: S.String,
+          org_id: S.String,
+          region_id: S.optional(S.NullOr(S.String)),
+          updated_at: S.String,
+        }),
+      ).annotate({ identifier: "Project" });
   }
 }
 function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/projects/{project_id}", code: 200 })),
+      ).annotate({ identifier: "DeleteProjectRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteProjectResponse" });
+  }
+}
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1300,7 +1408,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "DeleteProjectBudgetRequest" });
   }
 }
-function __c4(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1310,7 +1418,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "GetProjectRequest" });
   }
 }
-function __c5(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1320,7 +1428,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "GetProjectBudgetRequest" });
   }
 }
-function __c6(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1337,7 +1445,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "ProjectBudget" });
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1347,7 +1455,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "GetProjectDataPolicyRequest" });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1358,13 +1466,13 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "UncoveredResource" });
     case 1:
-      return S.Array(__S(64, __c8, 0));
+      return S.Array(__S(80, __c10, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           data_policy: S.String,
           effective_data_policy: S.String,
-          not_covered: __S(65, __c8, 1),
+          not_covered: __S(81, __c10, 1),
           not_covered_count: S.Number,
           notice: S.NullOr(S.String),
           project_id: S.String,
@@ -1373,7 +1481,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "ProjectDataPolicy" });
   }
 }
-function __c9(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1385,7 +1493,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "GetProjectLifecyclePolicyRequest" });
   }
 }
-function __c10(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1402,22 +1510,22 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ephemeral: __S(80, __c10, 0),
+          ephemeral: __S(96, __c12, 0),
         }),
       ).annotate({ identifier: "EffectiveGpuLifecyclePolicies" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          ephemeral: __S(80, __c10, 0),
-          persistent: __S(80, __c10, 0),
+          ephemeral: __S(96, __c12, 0),
+          persistent: __S(96, __c12, 0),
         }),
       ).annotate({ identifier: "EffectiveLinuxLifecyclePolicies" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          gpu: __S(81, __c10, 1),
-          linux: __S(82, __c10, 2),
-          macos: __S(82, __c10, 2),
+          gpu: __S(97, __c12, 1),
+          linux: __S(98, __c12, 2),
+          macos: __S(98, __c12, 2),
         }),
       ).annotate({ identifier: "EffectiveLifecyclePolicies" });
     case 4:
@@ -1440,20 +1548,20 @@ function __c10(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          ephemeral: __S(84, __c10, 4),
-          persistent: __S(85, __c10, 5),
+          ephemeral: __S(100, __c12, 4),
+          persistent: __S(101, __c12, 5),
         }),
       ).annotate({ identifier: "ProjectLifecycleDefaults" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          effective: __S(83, __c10, 3),
-          policy: __S(86, __c10, 6),
+          effective: __S(99, __c12, 3),
+          policy: __S(102, __c12, 6),
         }),
       ).annotate({ identifier: "ProjectLifecyclePolicy" });
   }
 }
-function __c11(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1463,7 +1571,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "GetProjectLimitsRequest" });
   }
 }
-function __c12(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1475,27 +1583,34 @@ function __c12(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          concurrent: __S(96, __c12, 0),
+          concurrent: __S(112, __c14, 0),
         }),
       ).annotate({ identifier: "ProjectImageBuildLimits" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          concurrent: __S(96, __c12, 0),
-          persistent: __S(96, __c12, 0),
-          total: __S(96, __c12, 0),
+          limit: S.NullOr(S.Number),
         }),
-      ).annotate({ identifier: "ProjectSandboxLimits" });
+      ).annotate({ identifier: "ProjectMacReservationLimits" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          image_builds: __S(97, __c12, 1),
-          sandboxes: __S(98, __c12, 2),
+          concurrent: __S(112, __c14, 0),
+          persistent: __S(112, __c14, 0),
+          total: __S(112, __c14, 0),
+        }),
+      ).annotate({ identifier: "ProjectSandboxLimits" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          image_builds: __S(113, __c14, 1),
+          mac_reservations: __S(114, __c14, 2),
+          sandboxes: __S(115, __c14, 3),
         }),
       ).annotate({ identifier: "ProjectLimits" });
   }
 }
-function __c13(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1516,38 +1631,17 @@ function __c13(j: number): any {
         }),
       ).annotate({ identifier: "ProjectMember" });
     case 2:
-      return S.Array(__S(105, __c13, 1));
+      return S.Array(__S(121, __c15, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          members: __S(106, __c13, 2),
+          members: __S(122, __c15, 2),
           next_cursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ProjectMemberPage" });
   }
 }
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          org_id: S.String.pipe(T.Label()),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/orgs/{org_id}/projects", code: 200 })),
-      ).annotate({ identifier: "ListProjectsRequest" });
-    case 1:
-      return S.Array(__S(216, __c27, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          next_cursor: S.optional(S.NullOr(S.String)),
-          projects: __S(113, __c14, 1),
-        }),
-      ).annotate({ identifier: "ProjectPage" });
-  }
-}
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1570,17 +1664,17 @@ function __c15(j: number): any {
         }),
       ).annotate({ identifier: "ProjectServiceAccount" });
     case 2:
-      return S.Array(__S(121, __c15, 1));
+      return S.Array(__S(129, __c16, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           next_cursor: S.optional(S.NullOr(S.String)),
-          service_accounts: __S(122, __c15, 2),
+          service_accounts: __S(130, __c16, 2),
         }),
       ).annotate({ identifier: "ProjectServiceAccountPage" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1593,7 +1687,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "RemoveProjectMemberRequest" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1610,7 +1704,40 @@ function __c17(j: number): any {
       ).annotate({ identifier: "RemoveProjectServiceAccountRequest" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          org_id: S.String.pipe(T.Label()),
+          q: S.optional(S.String.pipe(T.Query())),
+          name: S.optional(S.String.pipe(T.Query())),
+          name_prefix: S.optional(S.String.pipe(T.Query())),
+          ids: S.optional(S.String.pipe(T.Query())),
+          created_start_at: S.optional(S.String.pipe(T.Query())),
+          created_end_at: S.optional(S.String.pipe(T.Query())),
+          updated_start_at: S.optional(S.String.pipe(T.Query())),
+          updated_end_at: S.optional(S.String.pipe(T.Query())),
+          sort: S.optional(S.String.pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/orgs/{org_id}/projects/search", code: 200 })),
+      ).annotate({ identifier: "SearchProjectsRequest" });
+    case 1:
+      return S.Array(__S(16, __c2, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          next_cursor: S.optional(S.NullOr(S.String)),
+          projects: __S(153, __c19, 1),
+          total: S.Number,
+          total_relation: S.String,
+        }),
+      ).annotate({ identifier: "ProjectSearchPage" });
+  }
+}
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1621,7 +1748,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "SetProjectBudgetRequest" });
   }
 }
-function __c19(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1632,7 +1759,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "SetProjectDataPolicyRequest" });
   }
 }
-function __c20(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1643,7 +1770,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "UpdateProjectRequest" });
   }
 }
-function __c21(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1666,15 +1793,15 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          ephemeral: S.optional(S.NullOr(__S(168, __c21, 0))),
-          persistent: S.optional(S.NullOr(__S(169, __c21, 1))),
+          ephemeral: S.optional(S.NullOr(__S(184, __c23, 0))),
+          persistent: S.optional(S.NullOr(__S(185, __c23, 1))),
         }).pipe(
           T.Http({ method: "PATCH", uri: "/projects/{project_id}/lifecycle-policy", code: 200 }),
         ),
       ).annotate({ identifier: "UpdateProjectLifecyclePolicyRequest" });
   }
 }
-function __c22(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1682,36 +1809,37 @@ function __c22(j: number): any {
           project_id: S.String.pipe(T.Label()),
           max_concurrent_builds: S.optional(S.NullOr(S.Number)),
           max_concurrent_vms: S.optional(S.NullOr(S.Number)),
+          max_mac_reservations: S.optional(S.NullOr(S.Number)),
           max_persistent_vms: S.optional(S.NullOr(S.Number)),
           max_total_vms: S.optional(S.NullOr(S.Number)),
         }).pipe(T.Http({ method: "PATCH", uri: "/projects/{project_id}/limits", code: 200 })),
       ).annotate({ identifier: "UpdateProjectLimitsRequest" });
   }
 }
-function __c23(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          user_ids: __S(192, __c24, 0),
+          user_ids: __S(208, __c26, 0),
         }).pipe(T.Http({ method: "POST", uri: "/projects/{project_id}/members", code: 200 })),
       ).annotate({ identifier: "AddProjectMembersRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          added_user_ids: __S(192, __c24, 0),
+          added_user_ids: __S(208, __c26, 0),
         }),
       ).annotate({ identifier: "ProjectMemberList" });
   }
 }
-function __c24(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c25(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1725,37 +1853,9 @@ function __c25(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          added_service_account_ids: __S(192, __c24, 0),
+          added_service_account_ids: __S(208, __c26, 0),
         }),
       ).annotate({ identifier: "ProjectServiceAccountList" });
-  }
-}
-function __c26(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          org_id: S.String.pipe(T.Label()),
-          name: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/orgs/{org_id}/projects", code: 200 })),
-      ).annotate({ identifier: "CreateProjectRequest" });
-  }
-}
-function __c27(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          created_at: S.String,
-          created_by: S.optional(S.NullOr(S.String)),
-          data_policy: S.optional(S.String),
-          default: S.Boolean,
-          id: S.String,
-          name: S.String,
-          org_id: S.String,
-          updated_at: S.String,
-        }),
-      ).annotate({ identifier: "Project" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

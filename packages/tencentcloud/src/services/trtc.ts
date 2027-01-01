@@ -60,6 +60,7 @@ export interface AsyncTextToSpeechRequest {
   PronunciationDict?: PronunciationDictList | undefined;
   AlignmentMode?: number | undefined;
   LanguageCode?: string | undefined;
+  TextNormMode?: number | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -639,6 +640,21 @@ export interface VoiceConversationLLMConfig {
   CustomFields?: KeyValueItemList | undefined;
   HistoryMessages?: VoiceConversationHistoryMessageList | undefined;
 }
+export interface VoiceConversationADPConfig {
+  AppKey: Redacted.Redacted<string>;
+  Url: string;
+  ModelName?: string | undefined;
+  SystemRole?: string | undefined;
+  UserId?: string | undefined;
+  UserName?: string | undefined;
+  ConversationId?: string | undefined;
+  SearchNetwork?: string | undefined;
+  WorkflowStatus?: string | undefined;
+  Stream?: string | undefined;
+  StreamingThrottle?: number | undefined;
+  EnableMultiIntent?: boolean | undefined;
+  CustomVariables?: KeyValueItemList | undefined;
+}
 export type VoiceConversationTTSConfig = VoiceConversationSTTConfig;
 export interface VoiceConversationDialogConfig {
   InterruptMode?: number | undefined;
@@ -662,6 +678,7 @@ export interface CreateVoiceConversationRequest {
   S2SConfig?: VoiceConversationS2SConfig | undefined;
   STTConfig?: VoiceConversationSTTConfig | undefined;
   LLMConfig?: VoiceConversationLLMConfig | undefined;
+  ADPConfig?: VoiceConversationADPConfig | undefined;
   TTSConfig?: VoiceConversationSTTConfig | undefined;
   DialogConfig?: VoiceConversationDialogConfig | undefined;
   VisionConfig?: VoiceConversationVisionConfig | undefined;
@@ -1520,6 +1537,7 @@ export interface ModifyVoiceConversationRequest {
   TaskId: string;
   SequenceNumber: number;
   LLMConfig?: VoiceConversationLLMConfig | undefined;
+  ADPConfig?: VoiceConversationADPConfig | undefined;
   S2SConfig?: VoiceConversationS2SConfig | undefined;
   DialogConfig?: VoiceConversationDialogConfig | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -2086,6 +2104,7 @@ export interface TextToSpeechRequest {
   Language?: string | undefined;
   PronunciationDict?: PronunciationDictList | undefined;
   AlignmentMode?: number | undefined;
+  TextNormMode?: number | undefined;
   ExtraParams?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -2123,6 +2142,7 @@ export interface TextToSpeechSSERequest {
   Language?: string | undefined;
   PronunciationDict?: PronunciationDictList | undefined;
   AlignmentMode?: number | undefined;
+  TextNormMode?: number | undefined;
   ExtraParams?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -3992,6 +4012,7 @@ function __c0(j: number): any {
           PronunciationDict: S.optional(__S(35, __c1, 3)),
           AlignmentMode: S.optional(S.Number),
           LanguageCode: S.optional(S.String),
+          TextNormMode: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "trtc", version: "2019-07-22", action: "AsyncTextToSpeech" })),
       ).annotate({ identifier: "AsyncTextToSpeechRequest" });
@@ -4273,8 +4294,9 @@ function __c10(j: number): any {
           S2SConfig: S.optional(__S(352, __c11, 0)),
           STTConfig: S.optional(__S(321, __c10, 1)),
           LLMConfig: S.optional(__S(358, __c11, 6)),
+          ADPConfig: S.optional(__S(359, __c11, 7)),
           TTSConfig: S.optional(__S(321, __c10, 1)),
-          DialogConfig: S.optional(__S(359, __c11, 7)),
+          DialogConfig: S.optional(__S(360, __c11, 8)),
           VisionConfig: S.optional(__S(322, __c10, 2)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -4344,6 +4366,24 @@ function __c11(j: number): any {
         }),
       ).annotate({ identifier: "VoiceConversationLLMConfig" });
     case 7:
+      return S.suspend(() =>
+        S.Struct({
+          AppKey: S.String.pipe(T.SensitiveValue({})),
+          Url: S.String,
+          ModelName: S.optional(S.String),
+          SystemRole: S.optional(S.String),
+          UserId: S.optional(S.String),
+          UserName: S.optional(S.String),
+          ConversationId: S.optional(S.String),
+          SearchNetwork: S.optional(S.String),
+          WorkflowStatus: S.optional(S.String),
+          Stream: S.optional(S.String),
+          StreamingThrottle: S.optional(S.Number),
+          EnableMultiIntent: S.optional(S.Boolean),
+          CustomVariables: S.optional(__S(354, __c11, 2)),
+        }),
+      ).annotate({ identifier: "VoiceConversationADPConfig" });
+    case 8:
       return S.suspend(() =>
         S.Struct({
           InterruptMode: S.optional(S.Number),
@@ -6217,8 +6257,9 @@ function __c90(j: number): any {
           TaskId: S.String,
           SequenceNumber: S.Number,
           LLMConfig: S.optional(__S(358, __c11, 6)),
+          ADPConfig: S.optional(__S(359, __c11, 7)),
           S2SConfig: S.optional(__S(352, __c11, 0)),
-          DialogConfig: S.optional(__S(359, __c11, 7)),
+          DialogConfig: S.optional(__S(360, __c11, 8)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "trtc", version: "2019-07-22", action: "ModifyVoiceConversation" }),
@@ -7174,6 +7215,7 @@ function __c119(j: number): any {
           Language: S.optional(S.String),
           PronunciationDict: S.optional(__S(35, __c1, 3)),
           AlignmentMode: S.optional(S.Number),
+          TextNormMode: S.optional(S.Number),
           ExtraParams: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "trtc", version: "2019-07-22", action: "TextToSpeech" })),
@@ -7264,6 +7306,7 @@ function __c121(j: number): any {
           Language: S.optional(S.String),
           PronunciationDict: S.optional(__S(35, __c1, 3)),
           AlignmentMode: S.optional(S.Number),
+          TextNormMode: S.optional(S.Number),
           ExtraParams: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "trtc", version: "2019-07-22", action: "TextToSpeechSSE" })),

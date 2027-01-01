@@ -2,11 +2,6 @@
 /**
  * Mirrors the Convex API specs into ../specs/.
  *
- * Only the 3 files the distilled convex generator actually reads are
- * downloaded, straight from raw.githubusercontent.com — the upstream
- * repository is never cloned, so the mirror stays exactly as large as the
- * specs themselves.
- *
  * Usage:
  *   node fetch-specs.ts
  *
@@ -14,6 +9,10 @@
  *   ../specs/management-openapi.json
  *   ../specs/deployment-openapi.json
  *   ../specs/public-deployment-openapi.json
+ *   ../specs/cli-management-openapi.json
+ *   ../specs/function-logs-openapi.json
+ *   ../specs/dashboard-management-openapi.json
+ *   ../specs/dashboard-deployment-openapi.json
  */
 
 import { mkdirSync } from "fs";
@@ -24,19 +23,22 @@ const REPO = "convex/convex-backend";
 /** Branch (or tag/commit) to mirror. */
 const REF = "main";
 /** Directory within {@link REPO} holding the specs. */
-const DIR = "npm-packages/@convex-dev/platform";
+const DIR = "npm-packages";
 
-interface SpecFile {
-  /** File name within {@link DIR}, and within ../specs/. */
+type SpecFile = {
   name: string;
-  /** Fewest operations a real copy of this document can hold. */
-  minOperations: number;
-}
+  directory: string;
+} & ({ minOperations: number } | { minSchemas: number });
 
 const FILES: SpecFile[] = [
-  { name: "management-openapi.json", minOperations: 40 },
-  { name: "deployment-openapi.json", minOperations: 20 },
-  { name: "public-deployment-openapi.json", minOperations: 5 },
+  { directory: "@convex-dev/platform", name: "management-openapi.json", minOperations: 40 },
+  { directory: "@convex-dev/platform", name: "deployment-openapi.json", minOperations: 20 },
+  { directory: "@convex-dev/platform", name: "public-deployment-openapi.json", minOperations: 5 },
+  { directory: "convex", name: "cli-management-openapi.json", minOperations: 15 },
+  // Convex publishes the log schemas with an empty paths object.
+  { directory: "convex", name: "function-logs-openapi.json", minSchemas: 8 },
+  { directory: "dashboard", name: "dashboard-management-openapi.json", minOperations: 110 },
+  { directory: "dashboard", name: "dashboard-deployment-openapi.json", minOperations: 5 },
 ];
 
 const SPECS_DIR = "../specs";
@@ -58,7 +60,7 @@ const countOperations = (spec: any): number =>
 
 async function main() {
   for (const file of FILES) {
-    const url = rawUrl(file.name);
+    const url = rawUrl(file.directory + "/" + file.name);
     console.log(`Fetching ${url}...`);
 
     const response = await fetch(url);
@@ -70,13 +72,16 @@ async function main() {
     if (typeof spec.openapi !== "string" || spec.paths === undefined) {
       throw new Error(`${url} is not an OpenAPI document`);
     }
-    const operations = countOperations(spec);
-    if (operations < file.minOperations) {
-      throw new Error(`${url} has ${operations} operations, expected ${file.minOperations}+`);
+    const [count, minimum, unit] =
+      "minSchemas" in file
+        ? [Object.keys(spec.components?.schemas ?? {}).length, file.minSchemas, "schemas"]
+        : [countOperations(spec), file.minOperations, "operations"];
+    if (count < minimum) {
+      throw new Error(`${url} has ${count} ${unit}, expected ${minimum}+`);
     }
 
     const outputPath = `${SPECS_DIR}/${file.name}`;
-    console.log(`Writing ${outputPath} (${operations} operations)...`);
+    console.log(`Writing ${outputPath} (${count} ${unit})...`);
     await writeFile(outputPath, JSON.stringify(spec, null, 2) + "\n");
   }
 

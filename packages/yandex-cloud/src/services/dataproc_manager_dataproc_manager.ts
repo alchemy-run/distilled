@@ -3,11 +3,8 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { YandexCloudServiceErrors } from "../errors.ts";
-import {
-  YandexCloudGrpcProtocol,
-  type YandexCloudOpError,
-  type YandexCloudOpContext,
-} from "../protocol.ts";
+import { YandexCloudGrpcProtocol } from "../protocol-grpc.ts";
+import { type YandexCloudOpError, type YandexCloudOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -29,10 +26,10 @@ const TELEMETRY = {
 
 export interface HDFSNodeInfo {
   name?: string | undefined;
-  used?: string | undefined;
-  remaining?: string | undefined;
-  capacity?: string | undefined;
-  numBlocks?: string | undefined;
+  used?: bigint | undefined;
+  remaining?: bigint | undefined;
+  capacity?: bigint | undefined;
+  numBlocks?: bigint | undefined;
   state?: string | undefined;
 }
 export type HDFSNodeInfoList = Array<HDFSNodeInfo>;
@@ -40,11 +37,11 @@ export type StringList = Array<string>;
 export interface HDFSInfo {
   available?: boolean | undefined;
   percentRemaining?: number | undefined;
-  used?: string | undefined;
-  free?: string | undefined;
-  totalBlocks?: string | undefined;
-  missingBlocks?: string | undefined;
-  missingBlocksReplicaOne?: string | undefined;
+  used?: bigint | undefined;
+  free?: bigint | undefined;
+  totalBlocks?: bigint | undefined;
+  missingBlocks?: bigint | undefined;
+  missingBlocksReplicaOne?: bigint | undefined;
   liveNodes?: HDFSNodeInfoList | undefined;
   deadNodes?: HDFSNodeInfoList | undefined;
   safemode?: string | undefined;
@@ -56,10 +53,10 @@ export interface HDFSInfo {
 export interface YarnNodeInfo {
   name?: string | undefined;
   state?: string | undefined;
-  numContainers?: string | undefined;
-  usedMemoryMb?: string | undefined;
-  availableMemoryMb?: string | undefined;
-  updateTime?: string | undefined;
+  numContainers?: bigint | undefined;
+  usedMemoryMb?: bigint | undefined;
+  availableMemoryMb?: bigint | undefined;
+  updateTime?: bigint | undefined;
 }
 export type YarnNodeInfoList = Array<YarnNodeInfo>;
 export interface YarnInfo {
@@ -70,26 +67,26 @@ export interface YarnInfo {
 }
 export interface HiveInfo {
   available?: boolean | undefined;
-  queriesSucceeded?: string | undefined;
-  queriesFailed?: string | undefined;
-  queriesExecuting?: string | undefined;
-  sessionsOpen?: string | undefined;
-  sessionsActive?: string | undefined;
+  queriesSucceeded?: bigint | undefined;
+  queriesFailed?: bigint | undefined;
+  queriesExecuting?: bigint | undefined;
+  sessionsOpen?: bigint | undefined;
+  sessionsActive?: bigint | undefined;
 }
 export interface ZookeeperInfo {
   alive?: boolean | undefined;
 }
 export interface HbaseNodeInfo {
   name?: string | undefined;
-  requests?: string | undefined;
-  heapSizeMb?: string | undefined;
-  maxHeapSizeMb?: string | undefined;
+  requests?: bigint | undefined;
+  heapSizeMb?: bigint | undefined;
+  maxHeapSizeMb?: bigint | undefined;
 }
 export type HbaseNodeInfoList = Array<HbaseNodeInfo>;
 export interface HbaseInfo {
   available?: boolean | undefined;
-  regions?: string | undefined;
-  requests?: string | undefined;
+  regions?: bigint | undefined;
+  requests?: bigint | undefined;
   averageLoad?: number | undefined;
   liveNodes?: HbaseNodeInfoList | undefined;
   deadNodes?: HbaseNodeInfoList | undefined;
@@ -115,18 +112,18 @@ export interface Info {
   hbase?: HbaseInfo | undefined;
   oozie?: ZookeeperInfo | undefined;
   /** Report count is incremented every time report is sent by Yandex Data Processing Agent. So Worker can use this property to make sure that Yandex Data Processing Agent got data sent by Worker through Yandex Data Processing Manager for synchronization purposes */
-  reportCount?: string | undefined;
+  reportCount?: bigint | undefined;
   livy?: ZookeeperInfo | undefined;
   initActs?: InitActs | undefined;
 }
 export interface ReportDataprocManagerRequest {
   cid?: string | undefined;
-  topologyRevision?: string | undefined;
+  topologyRevision?: bigint | undefined;
   info?: Info | undefined;
   collectedAt?: string | undefined;
 }
 export interface ReportDataprocManagerResponse {
-  decommissionTimeout: string;
+  decommissionTimeout: bigint;
   yarnHostsToDecommission: StringList;
   hdfsHostsToDecommission: StringList;
 }
@@ -155,10 +152,10 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          used: S.optional(S.String),
-          remaining: S.optional(S.String),
-          capacity: S.optional(S.String),
-          numBlocks: S.optional(S.String),
+          used: S.optional(S.BigInt.pipe(T.BigIntString())),
+          remaining: S.optional(S.BigInt.pipe(T.BigIntString())),
+          capacity: S.optional(S.BigInt.pipe(T.BigIntString())),
+          numBlocks: S.optional(S.BigInt.pipe(T.BigIntString())),
           state: S.optional(S.String),
         }),
       ).annotate({ identifier: "HDFSNodeInfo" });
@@ -171,11 +168,11 @@ function __c0(j: number): any {
         S.Struct({
           available: S.optional(S.Boolean),
           percentRemaining: S.optional(S.Number),
-          used: S.optional(S.String),
-          free: S.optional(S.String),
-          totalBlocks: S.optional(S.String),
-          missingBlocks: S.optional(S.String),
-          missingBlocksReplicaOne: S.optional(S.String),
+          used: S.optional(S.BigInt.pipe(T.BigIntString())),
+          free: S.optional(S.BigInt.pipe(T.BigIntString())),
+          totalBlocks: S.optional(S.BigInt.pipe(T.BigIntString())),
+          missingBlocks: S.optional(S.BigInt.pipe(T.BigIntString())),
+          missingBlocksReplicaOne: S.optional(S.BigInt.pipe(T.BigIntString())),
           liveNodes: S.optional(__S(1, __c0, 1)),
           deadNodes: S.optional(__S(1, __c0, 1)),
           safemode: S.optional(S.String),
@@ -189,10 +186,10 @@ function __c0(j: number): any {
         S.Struct({
           name: S.optional(S.String),
           state: S.optional(S.String),
-          numContainers: S.optional(S.String),
-          usedMemoryMb: S.optional(S.String),
-          availableMemoryMb: S.optional(S.String),
-          updateTime: S.optional(S.String),
+          numContainers: S.optional(S.BigInt.pipe(T.BigIntString())),
+          usedMemoryMb: S.optional(S.BigInt.pipe(T.BigIntString())),
+          availableMemoryMb: S.optional(S.BigInt.pipe(T.BigIntString())),
+          updateTime: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "YarnNodeInfo" });
     case 5:
@@ -209,11 +206,11 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           available: S.optional(S.Boolean),
-          queriesSucceeded: S.optional(S.String),
-          queriesFailed: S.optional(S.String),
-          queriesExecuting: S.optional(S.String),
-          sessionsOpen: S.optional(S.String),
-          sessionsActive: S.optional(S.String),
+          queriesSucceeded: S.optional(S.BigInt.pipe(T.BigIntString())),
+          queriesFailed: S.optional(S.BigInt.pipe(T.BigIntString())),
+          queriesExecuting: S.optional(S.BigInt.pipe(T.BigIntString())),
+          sessionsOpen: S.optional(S.BigInt.pipe(T.BigIntString())),
+          sessionsActive: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "HiveInfo" });
     case 8:
@@ -226,9 +223,9 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          requests: S.optional(S.String),
-          heapSizeMb: S.optional(S.String),
-          maxHeapSizeMb: S.optional(S.String),
+          requests: S.optional(S.BigInt.pipe(T.BigIntString())),
+          heapSizeMb: S.optional(S.BigInt.pipe(T.BigIntString())),
+          maxHeapSizeMb: S.optional(S.BigInt.pipe(T.BigIntString())),
         }),
       ).annotate({ identifier: "HbaseNodeInfo" });
     case 10:
@@ -237,8 +234,8 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           available: S.optional(S.Boolean),
-          regions: S.optional(S.String),
-          requests: S.optional(S.String),
+          regions: S.optional(S.BigInt.pipe(T.BigIntString())),
+          requests: S.optional(S.BigInt.pipe(T.BigIntString())),
           averageLoad: S.optional(S.Number),
           liveNodes: S.optional(__S(10, __c0, 10)),
           deadNodes: S.optional(__S(10, __c0, 10)),
@@ -260,7 +257,7 @@ function __c0(j: number): any {
           zookeeper: S.optional(__S(8, __c0, 8)),
           hbase: S.optional(__S(11, __c0, 11)),
           oozie: S.optional(__S(8, __c0, 8)),
-          reportCount: S.optional(S.String),
+          reportCount: S.optional(S.BigInt.pipe(T.BigIntString())),
           livy: S.optional(__S(8, __c0, 8)),
           initActs: S.optional(__S(12, __c0, 12)),
         }),
@@ -269,7 +266,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           cid: S.optional(S.String),
-          topologyRevision: S.optional(S.String),
+          topologyRevision: S.optional(S.BigInt.pipe(T.BigIntString())),
           info: S.optional(__S(13, __c0, 13)),
           collectedAt: S.optional(S.String),
         }).pipe(
@@ -284,9 +281,9 @@ function __c0(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          decommissionTimeout: S.String,
-          yarnHostsToDecommission: __S(2, __c0, 2),
-          hdfsHostsToDecommission: __S(2, __c0, 2),
+          decommissionTimeout: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          yarnHostsToDecommission: __S(2, __c0, 2).pipe(S.withDecodingDefaultKey([])),
+          hdfsHostsToDecommission: __S(2, __c0, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ReportDataprocManagerResponse" });
   }

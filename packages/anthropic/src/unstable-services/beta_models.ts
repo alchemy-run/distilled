@@ -73,26 +73,18 @@ export type AnthropicBeta =
   | "message-threads-2026-08-12"
   | "analytics-usage-cost-2026-08-24"
   | "experimental-claude-tag-2026-10-21"
-  | "message-batches-2024-09-24"
-  | "prompt-caching-2024-07-31"
-  | "pdfs-2024-09-25"
-  | "token-counting-2024-11-01"
-  | "token-efficient-tools-2025-02-19"
-  | "files-api-2025-04-14"
-  | "extended-cache-ttl-2025-04-11"
-  | "skills-2025-10-02"
-  | "cache-diagnosis-2026-04-07"
-  | "ce-user-management-2026-07-13"
   | "admin-ip-allowlist-2026-10-22"
   | "ce-claude-code-managed-settings-2026-10-06"
   | "ce-connectors-2026-09-16"
   | "ce-project-tags-2026-10-09"
   | "efs-2026-10-01"
   | "google-managed-data-controls-2026-09-01"
+  | "mcp-client-2026-11-21"
   | "platform-efs-attestation-2026-11-05"
+  | "resumption-2026-10-08"
+  | "thinking-display-titles-2026-12-01"
   | "user-profiles-billing-2026-10-01"
   | (string & {});
-/** Optional header to specify the beta version(s) you want to use. */
 export type GetModelRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface GetModelRequest {
   /** Model identifier or alias. */
@@ -201,6 +193,8 @@ export interface BetaModelCapabilities {
 export type BetaModelInfoLifecycle = "active" | "deprecated" | "retired";
 /** A Claude model line, such as `opus` or `sonnet`. More lines may be added as new values. */
 export type BetaModelLine = "haiku" | "sonnet" | "opus" | "fable" | "mythos";
+/** Object type. For Models, this is always `"model"`. */
+export type BetaModelInfoType = "model";
 export interface BetaModelInfo {
   /** Model IDs this model accepts as `fallbacks[i].model` on the Messages API. An empty list means the `fallbacks` parameter is not supported for this model as primary. */
   allowed_fallback_models: BetaModelInfoAllowedFallbackModelsList | null;
@@ -225,12 +219,10 @@ export interface BetaModelInfo {
   /** RFC 3339 datetime string representing the model's currently scheduled retirement date. The schedule can be revised until retirement occurs; `null` while the model is `active` or while no retirement is scheduled. A past date on a `deprecated` model means retirement is overdue, not that it has occurred: `lifecycle` is the retirement signal. */
   retires_at: string | null;
   /** Object type. For Models, this is always `"model"`. */
-  type: string;
+  type: BetaModelInfoType;
 }
 export type ListModelsRequestLifecycleItem = "active" | "deprecated" | "retired";
-/** Filter the list to models in any of the given lifecycle stages (`active`, `deprecated`, or `retired`). Up to 3 values. When omitted, the list contains the `active` and `deprecated` models; `retired` models appear only when `retired` is requested explicitly. */
 export type ListModelsRequestLifecycleList = Array<ListModelsRequestLifecycleItem | (string & {})>;
-/** Optional header to specify the beta version(s) you want to use. */
 export type ListModelsRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ListModelsRequest {
   /** ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately before this object. */

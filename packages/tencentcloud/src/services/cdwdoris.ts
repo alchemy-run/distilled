@@ -678,6 +678,14 @@ export interface NodesSummary {
 export interface InstanceDetail {
   EnableAlarmStrategy?: boolean | undefined;
 }
+export interface KernelUpgradeInfo {
+  TargetVersion?: string | undefined;
+  TargetBuildVersion?: string | undefined;
+  UpgradeContent?: string | undefined;
+  RiskNotice?: string | undefined;
+  TaskId?: number | undefined;
+  ExecuteTime?: string | undefined;
+}
 export interface InstanceInfo {
   InstanceId?: string | undefined;
   InstanceName?: string | undefined;
@@ -742,6 +750,11 @@ export interface InstanceInfo {
   EnableSqlConv?: number | undefined;
   TimeZone?: string | undefined;
   CacheDiskType?: string | undefined;
+  SslFingerprint?: string | undefined;
+  SslExpireTime?: string | undefined;
+  SslCertSource?: string | undefined;
+  KernelUpgradeInfo?: KernelUpgradeInfo | undefined;
+  RangerDorisEnabled?: boolean | undefined;
 }
 export interface DescribeInstanceResponse {
   InstanceInfo?: InstanceInfo | undefined;
@@ -1375,6 +1388,7 @@ export interface RestartClusterForConfigsRequest {
   InstanceId: string;
   ConfigName: string;
   OperationType?: string | undefined;
+  GracefulWaitingTime?: number | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1389,6 +1403,7 @@ export interface RestartClusterForNodeRequest {
   BatchSize?: number | undefined;
   NodeList?: StringList | undefined;
   RollingRestart?: boolean | undefined;
+  GracefulWaitingTime?: number | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -3171,7 +3186,7 @@ function __c22(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          InstanceInfo: S.optional(__S(371, __c23, 3)),
+          InstanceInfo: S.optional(__S(372, __c23, 4)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeInstanceResponse" });
@@ -3214,6 +3229,17 @@ function __c23(j: number): any {
         }),
       ).annotate({ identifier: "InstanceDetail" });
     case 3:
+      return S.suspend(() =>
+        S.Struct({
+          TargetVersion: S.optional(S.String),
+          TargetBuildVersion: S.optional(S.String),
+          UpgradeContent: S.optional(S.String),
+          RiskNotice: S.optional(S.String),
+          TaskId: S.optional(S.Number),
+          ExecuteTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "KernelUpgradeInfo" });
+    case 4:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.optional(S.String),
@@ -3279,6 +3305,11 @@ function __c23(j: number): any {
           EnableSqlConv: S.optional(S.Number),
           TimeZone: S.optional(S.String),
           CacheDiskType: S.optional(S.String),
+          SslFingerprint: S.optional(S.String),
+          SslExpireTime: S.optional(S.String),
+          SslCertSource: S.optional(S.String),
+          KernelUpgradeInfo: S.optional(__S(371, __c23, 3)),
+          RangerDorisEnabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "InstanceInfo" });
   }
@@ -3506,7 +3537,7 @@ function __c29(j: number): any {
         ),
       ).annotate({ identifier: "DescribeInstancesRequest" });
     case 3:
-      return S.Array(__S(371, __c23, 3));
+      return S.Array(__S(372, __c23, 4));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -4472,6 +4503,7 @@ function __c65(j: number): any {
           InstanceId: S.String,
           ConfigName: S.String,
           OperationType: S.optional(S.String),
+          GracefulWaitingTime: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -4493,6 +4525,7 @@ function __c66(j: number): any {
           BatchSize: S.optional(S.Number),
           NodeList: S.optional(__S(48, __c3, 0)),
           RollingRestart: S.optional(S.Boolean),
+          GracefulWaitingTime: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "cdwdoris", version: "2021-12-28", action: "RestartClusterForNode" }),

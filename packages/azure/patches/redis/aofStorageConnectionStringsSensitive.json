@@ -1,0 +1,25 @@
+{
+  "description": "`aof-storage-connection-string-0` and `-1` are Azure Storage connection strings, which carry the account key (`AccountKey=\u2026`), like the sibling `rdb-storage-connection-string` the shared secret-name rule already marks. The trailing index hides the `connection string` phrase from that rule, so mark them sensitive here. Azure documents them as storage account connection strings: https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/cache-how-to-premium-persistence",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.azure.redis#RedisCommonPropertiesRedisConfiguration/members/aof_storage_connection_string_0/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.azure.redis#RedisCommonPropertiesRedisConfiguration/members/aof_storage_connection_string_1/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.azure.redis#RedisCommonPropertiesRedisConfigurationInput/members/aof_storage_connection_string_0/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.azure.redis#RedisCommonPropertiesRedisConfigurationInput/members/aof_storage_connection_string_1/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

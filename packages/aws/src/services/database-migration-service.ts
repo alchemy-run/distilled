@@ -111,7 +111,7 @@ export class CollectorNotFoundFault
     "CollectorNotFoundFault",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class FailedDependencyFault
   extends /*@__PURE__*/ S.TaggedError<FailedDependencyFault>()("FailedDependencyFault", {
     message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
@@ -402,7 +402,7 @@ export interface DataMigrationStatistics {
   StartTime?: Date | undefined;
   StopTime?: Date | undefined;
 }
-export type PublicIpAddressList = string[];
+export type PublicIpAddressList = redacted.Redacted<string>[];
 export type DataMigrationCidrBlock = string[];
 export interface DataMigration {
   DataMigrationName?: string | undefined;
@@ -418,7 +418,7 @@ export interface DataMigration {
   TargetDataSettings?: TargetDataSetting[] | undefined;
   DataMigrationStatistics?: DataMigrationStatistics | undefined;
   DataMigrationStatus?: string | undefined;
-  PublicIpAddresses?: string[] | undefined;
+  PublicIpAddresses?: redacted.Redacted<string>[] | undefined;
   DataMigrationCidrBlocks?: string[] | undefined;
   LastFailureMessage?: string | undefined;
   StopReason?: string | undefined;
@@ -8253,7 +8253,7 @@ function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ DataMigration: S.optional(__S(2278, __c71, 6)) }).pipe(ns),
+        S.Struct({ DataMigration: S.optional(__S(2279, __c71, 7)) }).pipe(ns),
       ).annotate({ identifier: "CreateDataMigrationResponse" });
   }
 }
@@ -8299,6 +8299,8 @@ function __c71(j: number): any {
         }),
       ).annotate({ identifier: "DataMigrationStatistics" });
     case 6:
+      return S.Array(SensitiveString);
+    case 7:
       return S.suspend(() =>
         S.Struct({
           DataMigrationName: S.optional(S.String),
@@ -8316,7 +8318,7 @@ function __c71(j: number): any {
           TargetDataSettings: S.optional(__S(2275, __c71, 3)),
           DataMigrationStatistics: S.optional(__S(2277, __c71, 5)),
           DataMigrationStatus: S.optional(S.String),
-          PublicIpAddresses: S.optional(__S(2208, __c69, 0)),
+          PublicIpAddresses: S.optional(__S(2278, __c71, 6)),
           DataMigrationCidrBlocks: S.optional(__S(2208, __c69, 0)),
           LastFailureMessage: S.optional(S.String),
           StopReason: S.optional(S.String),
@@ -9380,7 +9382,7 @@ function __c128(j: number): any {
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "DescribeDataMigrationsMessage" });
     case 1:
-      return S.Array(__S(2278, __c71, 6));
+      return S.Array(__S(2279, __c71, 7));
     case 2:
       return S.suspend(() =>
         S.Struct({

@@ -73,4 +73,4 @@ In a Cloudflare Worker, use `@distilled.cloud/core/grpc-transport-cloudflare-htt
 ## What is not covered
 
 - Streaming RPCs, such as streaming speech recognition.
-- Services the endpoint list has no host for: Managed Elasticsearch and SQL Server (discontinued), Load Testing, SpeechSense, Cloud Desktop, MCP Gateway, Foundation Models, OCR, TTS v3, datasets, tuning, batch inference, and the endpoint list service itself.
+- Services the endpoint list has no host for: Managed Elasticsearch and SQL Server (discontinued), Load Testing, SpeechSense, Cloud Desktop, IoT Core, MDB Proxy, Foundation Models, OCR, TTS v3, datasets, tuning, batch inference, and the endpoint list service itself.

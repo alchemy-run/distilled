@@ -4,9 +4,9 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { YandexCloudServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
+import { YandexCloudGrpcProtocol } from "../protocol-grpc.ts";
 import {
   YandexCloudProtocol,
-  YandexCloudGrpcProtocol,
   type YandexCloudOpError,
   type YandexCloudOpContext,
 } from "../protocol.ts";
@@ -48,6 +48,8 @@ export interface CreateOAuthClientRequest {
   profileId?: string | undefined;
   /** Whether PKCE (Proof Key for Code Exchange) is required for the oauth client during the authorization code flow. */
   pkceRequired?: boolean | undefined;
+  /** URI where third-party initiated login requests are sent to the oauth client. */
+  initiateLoginUri?: string | undefined;
 }
 export type DocumentList = Array<unknown>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). The error model is designed to be: - Simple to use and understand for most users - Flexible enough to meet unexpected needs # Overview The `Status` message contains three pieces of data: error code, error message, and error details. The error code should be an enum value of [google.rpc.Code][google.rpc.Code], but it may accept additional error codes if needed. The error message should be a developer-facing English message that helps developers *understand* and *resolve* the error. If a localized user-facing error message is needed, put the localized message in the error details or localize it in the client. The optional error details may contain arbitrary information about the error. There is a predefined set of error detail types in the package `google.rpc` that can be used for common error conditions. # Language mapping The `Status` message is the logical representation of the error model, but it is not necessarily the actual wire format. When the `Status` message is exposed in different client libraries and different wire protocols, it can be mapped differently. For example, it will likely be mapped to some exceptions in Java, but more likely mapped to some error codes in C. # Other uses The error model and the `Status` message can be used in a variety of environments, either with or without APIs, to provide a consistent developer experience across different environments. Example uses of this error model include: - Partial errors. If a service needs to return partial errors to the client, it may embed the `Status` in the normal response to indicate the partial errors. - Workflow errors. A typical workflow has multiple steps. Each step may have a `Status` message for error reporting. - Batch operations. If a client uses batch request and batch response, the `Status` message should be used directly inside batch response, one for each error sub-response. - Asynchronous operations. If an API call embeds asynchronous operation results in its response, the status of those operations should be represented directly using the `Status` message. - Logging. If some API errors are stored in logs, the message `Status` could be used directly after any stripping needed for security/privacy reasons. */
@@ -134,10 +136,12 @@ export interface GetOAuthClientResponse {
   profileId: string;
   /** Whether PKCE (Proof Key for Code Exchange) is required for the oauth client during the authorization code flow. */
   pkceRequired: boolean;
+  /** URI where third-party initiated login requests are sent to the oauth client. */
+  initiateLoginUri: string;
 }
 export interface ListOAuthClientsRequest {
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListOAuthClientsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListOAuthClientsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** ID of the folder to list oauth clients for To get the folder ID, use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
@@ -192,6 +196,8 @@ export interface UpdateOAuthClientRequest {
   postLogoutRedirectUris?: StringList | undefined;
   /** Whether PKCE (Proof Key for Code Exchange) is required for the oauth client during the authorization code flow. */
   pkceRequired?: boolean | undefined;
+  /** URI where third-party initiated login requests are sent to the oauth client. */
+  initiateLoginUri?: string | undefined;
 }
 export interface UpdateOAuthClientResponse {
   /** ID of the operation. */
@@ -345,6 +351,7 @@ function __c0(j: number): any {
           postLogoutRedirectUris: S.optional(__S(8, __c2, 0)),
           profileId: S.optional(S.String),
           pkceRequired: S.optional(S.Boolean),
+          initiateLoginUri: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "POST",
@@ -363,20 +370,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(4, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(5, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -425,16 +432,17 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          name: S.String,
-          redirectUris: __S(8, __c2, 0),
-          scopes: __S(8, __c2, 0),
-          folderId: S.String,
-          authenticationMethods: __S(8, __c2, 0),
-          status: S.String,
-          postLogoutRedirectUris: __S(8, __c2, 0),
-          profileId: S.String,
-          pkceRequired: S.Boolean,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          redirectUris: __S(8, __c2, 0).pipe(S.withDecodingDefaultKey([])),
+          scopes: __S(8, __c2, 0).pipe(S.withDecodingDefaultKey([])),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
+          authenticationMethods: __S(8, __c2, 0).pipe(S.withDecodingDefaultKey([])),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
+          postLogoutRedirectUris: __S(8, __c2, 0).pipe(S.withDecodingDefaultKey([])),
+          profileId: S.String.pipe(S.withDecodingDefaultKey("")),
+          pkceRequired: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          initiateLoginUri: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GetOAuthClientResponse" });
   }
@@ -444,7 +452,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           folderId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -459,8 +467,8 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          name: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "OAuthClientListView" });
     case 2:
@@ -468,8 +476,8 @@ function __c5(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          oauthClients: __S(22, __c5, 2),
-          nextPageToken: S.String,
+          oauthClients: __S(22, __c5, 2).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOAuthClientsResponse" });
   }
@@ -490,11 +498,11 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          authenticationMethodsAllowedValues: __S(8, __c2, 0),
-          authenticationMethodsDefaultValues: __S(8, __c2, 0),
-          pkceRequiredReadonly: S.Boolean,
-          pkceRequiredDefaultValue: S.Boolean,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          authenticationMethodsAllowedValues: __S(8, __c2, 0).pipe(S.withDecodingDefaultKey([])),
+          authenticationMethodsDefaultValues: __S(8, __c2, 0).pipe(S.withDecodingDefaultKey([])),
+          pkceRequiredReadonly: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          pkceRequiredDefaultValue: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "Profile" });
     case 2:
@@ -502,7 +510,7 @@ function __c6(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          profiles: __S(26, __c6, 2),
+          profiles: __S(26, __c6, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListProfilesResponse" });
   }
@@ -520,6 +528,7 @@ function __c7(j: number): any {
           authenticationMethods: S.optional(__S(8, __c2, 0)),
           postLogoutRedirectUris: S.optional(__S(8, __c2, 0)),
           pkceRequired: S.optional(S.Boolean),
+          initiateLoginUri: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "PATCH",

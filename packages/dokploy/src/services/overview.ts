@@ -71,7 +71,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -83,6 +83,8 @@ export class NotFound
 
 export interface GetOverviewBackupsRequest {}
 export type GetOverviewBackupsResponse = unknown;
+export interface GetOverviewBackupSchedulesRequest {}
+export type GetOverviewBackupSchedulesResponse = unknown;
 export interface GetOverviewDomainsRequest {}
 export type GetOverviewDomainsResponse = unknown;
 export interface GetOverviewServicesRequest {}
@@ -142,6 +144,23 @@ export const getOverviewBackups: API.OperationMethod<
   span: "GetOverviewBackups",
 }));
 
+export type GetOverviewBackupSchedulesError = BadRequest | Forbidden | NotFound | DokployOpError;
+export const getOverviewBackupSchedules: API.OperationMethod<
+  GetOverviewBackupSchedulesRequest,
+  GetOverviewBackupSchedulesResponse,
+  GetOverviewBackupSchedulesError,
+  DokployOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(12, __c3, 0) as any as S.Schema<GetOverviewBackupSchedulesRequest>,
+  output: __S(8, __c2, 0) as any as S.Schema<GetOverviewBackupSchedulesResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: DokployServiceErrors,
+  protocol: DokployProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetOverviewBackupSchedules",
+}));
+
 export type GetOverviewDomainsError = BadRequest | Forbidden | NotFound | DokployOpError;
 export const getOverviewDomains: API.OperationMethod<
   GetOverviewDomainsRequest,
@@ -149,7 +168,7 @@ export const getOverviewDomains: API.OperationMethod<
   GetOverviewDomainsError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<GetOverviewDomainsRequest>,
+  input: __S(16, __c4, 0) as any as S.Schema<GetOverviewDomainsRequest>,
   output: __S(8, __c2, 0) as any as S.Schema<GetOverviewDomainsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -166,7 +185,7 @@ export const getOverviewServices: API.OperationMethod<
   GetOverviewServicesError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<GetOverviewServicesRequest>,
+  input: __S(20, __c5, 0) as any as S.Schema<GetOverviewServicesRequest>,
   output: __S(8, __c2, 0) as any as S.Schema<GetOverviewServicesResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -217,11 +236,19 @@ function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/overview.backupSchedules", code: 200 })),
+      ).annotate({ identifier: "GetOverviewBackupSchedulesRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/overview.domains", code: 200 })),
       ).annotate({ identifier: "GetOverviewDomainsRequest" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

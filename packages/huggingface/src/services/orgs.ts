@@ -258,9 +258,10 @@ export interface ExportAuditLogResponseBodyItemAuthor {
   type: ExportAuditLogResponseBodyItemAuthorType;
   deleted?: boolean | undefined;
 }
+export type ExportAuditLogResponseBodyItemTokenType = "access_token";
 export type ExportAuditLogResponseBodyItemTokenRole = "read" | "write" | "fineGrained";
 export interface ExportAuditLogResponseBodyItemToken {
-  type: string;
+  type: ExportAuditLogResponseBodyItemTokenType;
   id: string;
   role?: ExportAuditLogResponseBodyItemTokenRole | undefined;
   last4?: string | undefined;
@@ -313,9 +314,10 @@ export type GetNetworkSecuritySettingsResponseBlockedContentsItemResourceCase0 =
   | "bucket"
   | "kernel"
   | "container";
+export type GetNetworkSecuritySettingsResponseBlockedContentsItemResourceCase1 = "*";
 export type GetNetworkSecuritySettingsResponseBlockedContentsItemResource =
   | GetNetworkSecuritySettingsResponseBlockedContentsItemResourceCase0
-  | string;
+  | GetNetworkSecuritySettingsResponseBlockedContentsItemResourceCase1;
 export interface GetNetworkSecuritySettingsResponseBlockedContentsItem {
   resource: GetNetworkSecuritySettingsResponseBlockedContentsItemResource;
   scope: string;
@@ -329,9 +331,10 @@ export type GetNetworkSecuritySettingsResponseAllowedContentsItemResourceCase0 =
   | "bucket"
   | "kernel"
   | "container";
+export type GetNetworkSecuritySettingsResponseAllowedContentsItemResourceCase1 = "*";
 export type GetNetworkSecuritySettingsResponseAllowedContentsItemResource =
   | GetNetworkSecuritySettingsResponseAllowedContentsItemResourceCase0
-  | string;
+  | GetNetworkSecuritySettingsResponseAllowedContentsItemResourceCase1;
 export interface GetNetworkSecuritySettingsResponseAllowedContentsItem {
   resource: GetNetworkSecuritySettingsResponseAllowedContentsItemResource;
   scope: string;
@@ -357,6 +360,7 @@ export interface GetOrganizationMembersRequest {
   limit?: number | undefined;
   includeExternal?: string | undefined;
 }
+export type GetOrganizationMembersResponseBodyItemType = "user";
 export type GetOrganizationMembersResponseBodyItemRole =
   | "admin"
   | "write"
@@ -390,7 +394,7 @@ export interface GetOrganizationMembersResponseBodyItem {
   fullname: string;
   isPro: boolean;
   user: string;
-  type: string;
+  type: GetOrganizationMembersResponseBodyItemType;
   isFollowing?: boolean | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
@@ -749,7 +753,8 @@ export type ListOrganizationRepositoriesResponseBodyItemType =
 export type ListOrganizationRepositoriesResponseBodyItemVisibility =
   | "public"
   | "private"
-  | "protected";
+  | "protected"
+  | "protected-listed";
 export interface ListOrganizationRepositoriesResponseBodyItem {
   id: string;
   type: ListOrganizationRepositoriesResponseBodyItemType;
@@ -865,9 +870,10 @@ export type UpdateNetworkSecurityRequestBlockedContentsItemResourceCase0 =
   | "bucket"
   | "kernel"
   | "container";
+export type UpdateNetworkSecurityRequestBlockedContentsItemResourceCase1 = "*";
 export type UpdateNetworkSecurityRequestBlockedContentsItemResource =
   | UpdateNetworkSecurityRequestBlockedContentsItemResourceCase0
-  | string;
+  | UpdateNetworkSecurityRequestBlockedContentsItemResourceCase1;
 export interface UpdateNetworkSecurityRequestBlockedContentsItem {
   resource: UpdateNetworkSecurityRequestBlockedContentsItemResource;
   scope: string;
@@ -881,9 +887,10 @@ export type UpdateNetworkSecurityRequestAllowedContentsItemResourceCase0 =
   | "bucket"
   | "kernel"
   | "container";
+export type UpdateNetworkSecurityRequestAllowedContentsItemResourceCase1 = "*";
 export type UpdateNetworkSecurityRequestAllowedContentsItemResource =
   | UpdateNetworkSecurityRequestAllowedContentsItemResourceCase0
-  | string;
+  | UpdateNetworkSecurityRequestAllowedContentsItemResourceCase1;
 export interface UpdateNetworkSecurityRequestAllowedContentsItem {
   resource: UpdateNetworkSecurityRequestAllowedContentsItemResource;
   scope: string;
@@ -900,7 +907,10 @@ export interface UpdateNetworkSecurityRequest {
   allowedContents?: UpdateNetworkSecurityRequestAllowedContentsList | undefined;
   keepReposMetadataVisible?: boolean | undefined;
 }
-export type UpdateNetworkSecurityResponseEnforceAuth = boolean | string;
+export type UpdateNetworkSecurityResponseEnforceAuthCase1 = "pending";
+export type UpdateNetworkSecurityResponseEnforceAuth =
+  | boolean
+  | UpdateNetworkSecurityResponseEnforceAuthCase1;
 export type UpdateNetworkSecurityResponseIpRangesList = Array<string>;
 export type UpdateNetworkSecurityResponseBlockedContentsItemResourceCase0 =
   | "dataset"
@@ -909,9 +919,10 @@ export type UpdateNetworkSecurityResponseBlockedContentsItemResourceCase0 =
   | "bucket"
   | "kernel"
   | "container";
+export type UpdateNetworkSecurityResponseBlockedContentsItemResourceCase1 = "*";
 export type UpdateNetworkSecurityResponseBlockedContentsItemResource =
   | UpdateNetworkSecurityResponseBlockedContentsItemResourceCase0
-  | string;
+  | UpdateNetworkSecurityResponseBlockedContentsItemResourceCase1;
 export interface UpdateNetworkSecurityResponseBlockedContentsItem {
   resource: UpdateNetworkSecurityResponseBlockedContentsItemResource;
   scope: string;
@@ -925,9 +936,10 @@ export type UpdateNetworkSecurityResponseAllowedContentsItemResourceCase0 =
   | "bucket"
   | "kernel"
   | "container";
+export type UpdateNetworkSecurityResponseAllowedContentsItemResourceCase1 = "*";
 export type UpdateNetworkSecurityResponseAllowedContentsItemResource =
   | UpdateNetworkSecurityResponseAllowedContentsItemResourceCase0
-  | string;
+  | UpdateNetworkSecurityResponseAllowedContentsItemResourceCase1;
 export interface UpdateNetworkSecurityResponseAllowedContentsItem {
   resource: UpdateNetworkSecurityResponseAllowedContentsItemResource;
   scope: string;

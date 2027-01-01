@@ -1,0 +1,276 @@
+{
+  "description": "Session routes of a runner. GET /sessions/{name}/metrics answers the object's metrics (nanocodexyz/nanocode-ts@build-405c3b6 src/cloudflare/App.ts:3291-3305); POST /sessions/{name}/warm takes the same model fields as a turn and answers 204 (nanocodexyz/nanocode-ts@build-405c3b6 src/cloudflare/internal/AppRunner.ts:5818-5884); POST /sessions/{name}/side_question takes { question } only and answers { text, usage }, 409 when the session has no conversation yet (nanocodexyz/nanocode-ts@build-405c3b6 src/cloudflare/internal/AppRunner.ts:5930-5979, nanocodexyz/nanocode-ts@build-405c3b6 src/Contracts.ts:326). Routes: nanocodexyz/nanocode-ts@build-405c3b6 src/cloudflare/App.ts:3684-3699.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#Nanocode/operations/-",
+      "value": {
+        "target": "xyz.nanocode.api#GetSessionMetrics"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#GetSessionMetricsRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "session": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Session name. Any nonempty string; the SDK encodes it as one path segment.",
+              "smithy.api#httpLabel": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#GetSessionMetricsResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "object_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "ID of the session's Durable Object."
+            }
+          },
+          "mode": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "attached_hands": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "alarm_at": {
+            "target": "smithy.api#Long",
+            "traits": {
+              "smithy.api#documentation": "When the object's next alarm fires, in milliseconds since the epoch.",
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "database_bytes": {
+            "target": "smithy.api#Long",
+            "traits": {}
+          },
+          "resident_runtimes": {
+            "target": "smithy.api#Integer",
+            "traits": {}
+          },
+          "runner_epoch": {
+            "target": "smithy.api#Document",
+            "traits": {}
+          },
+          "watched": {
+            "target": "smithy.api#Boolean",
+            "traits": {}
+          },
+          "counts": {
+            "target": "smithy.api#Document",
+            "traits": {}
+          },
+          "checkpoints": {
+            "target": "smithy.api#Document",
+            "traits": {}
+          },
+          "log": {
+            "target": "smithy.api#Document",
+            "traits": {}
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#GetSessionMetrics",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "xyz.nanocode.api#GetSessionMetricsRequest"
+        },
+        "output": {
+          "target": "xyz.nanocode.api#GetSessionMetricsResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "GET",
+            "uri": "/sessions/{session}/metrics",
+            "code": 200
+          },
+          "smithy.api#documentation": "Read the session object's metrics: attached hands, log and checkpoint sizes, and the runner epoch."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#Nanocode/operations/-",
+      "value": {
+        "target": "xyz.nanocode.api#WarmSession"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#WarmSessionRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "session": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Session name. Any nonempty string; the SDK encodes it as one path segment.",
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "provider": {
+            "target": "xyz.nanocode.api#Provider",
+            "traits": {
+              "smithy.api#documentation": "Model harness."
+            }
+          },
+          "model": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Model ID, e.g. `claude-opus-5-5`."
+            }
+          },
+          "thinking": {
+            "target": "xyz.nanocode.api#Thinking",
+            "traits": {
+              "smithy.api#documentation": "Reasoning effort."
+            }
+          },
+          "payer": {
+            "target": "xyz.nanocode.api#Payer",
+            "traits": {
+              "smithy.api#documentation": "Who pays for the model calls, from the payers the runner offers."
+            }
+          },
+          "hand": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Name of an attached hand that runs the turn's Code Mode cells and tools."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#WarmSession",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "xyz.nanocode.api#WarmSessionRequest"
+        },
+        "output": {
+          "target": "smithy.api#Unit"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/sessions/{session}/warm",
+            "code": 204
+          },
+          "smithy.api#documentation": "Prepare the session's runtime for the selected model before the first turn."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#Nanocode/operations/-",
+      "value": {
+        "target": "xyz.nanocode.api#AskSideQuestion"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#AskSideQuestionRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "session": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Session name. Any nonempty string; the SDK encodes it as one path segment.",
+              "smithy.api#httpLabel": {}
+            }
+          },
+          "question": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#AskSideQuestionResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "text": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "usage": {
+            "target": "smithy.api#Document",
+            "traits": {
+              "smithy.api#required": {},
+              "com.distilled.openapi#nullable": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/xyz.nanocode.api#AskSideQuestion",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "xyz.nanocode.api#AskSideQuestionRequest"
+        },
+        "output": {
+          "target": "xyz.nanocode.api#AskSideQuestionResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/sessions/{session}/side_question",
+            "code": 200
+          },
+          "smithy.api#documentation": "Ask a question about the session's conversation without adding a turn to it."
+        }
+      }
+    }
+  ]
+}

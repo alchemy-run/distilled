@@ -85,6 +85,7 @@ const spec: SdkSpec = {
     commonErrorType: "StackitOpError",
     serviceErrors: "StackitServiceErrors",
     protocol: "StackitProtocol",
+    noAuth: { protocol: "StackitPublicProtocol", contextType: "StackitPublicOpContext" },
     retry: "Retry.Retry",
   },
 

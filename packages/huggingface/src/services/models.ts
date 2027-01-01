@@ -443,6 +443,7 @@ export interface GetTrendingRequest {
   type?: GetTrendingRequestType | (string & {}) | undefined;
   limit?: number | undefined;
 }
+export type GetTrendingResponseRecentlyTrendingItemCase0RepoType = "dataset";
 export type GetTrendingResponseRecentlyTrendingItemCase0RepoDataDatasetsServerInfoViewer =
   | "preview"
   | "viewer-partial"
@@ -500,6 +501,7 @@ export interface GetTrendingResponseRecentlyTrendingItemCase0RepoDataDatasetsSer
   formats: GetTrendingResponseRecentlyTrendingItemCase0RepoDataDatasetsServerInfoFormatsList;
   modalities: GetTrendingResponseRecentlyTrendingItemCase0RepoDataDatasetsServerInfoModalitiesList;
 }
+export type GetTrendingResponseRecentlyTrendingItemCase0RepoDataRepoType = "dataset";
 export type GetTrendingResponseRecentlyTrendingItemCase0RepoDataGatedCase1 = "auto" | "manual";
 export type GetTrendingResponseRecentlyTrendingItemCase0RepoDataGated =
   | boolean
@@ -510,6 +512,11 @@ export interface GetTrendingResponseRecentlyTrendingItemCase0RepoDataResourceGro
   name: string;
   numUsers?: number | undefined;
 }
+/** The agent that created the repository, while the repository remains under the agent's owner */
+export interface GetTrendingResponseRecentlyTrendingItemCase0RepoDataAgent {
+  name: string;
+  avatarUrl: string;
+}
 export interface GetTrendingResponseRecentlyTrendingItemCase0RepoData {
   author: string;
   id: string;
@@ -519,19 +526,22 @@ export interface GetTrendingResponseRecentlyTrendingItemCase0RepoData {
     | GetTrendingResponseRecentlyTrendingItemCase0RepoDataDatasetsServerInfo
     | undefined;
   private: boolean;
-  repoType: string;
+  repoType: GetTrendingResponseRecentlyTrendingItemCase0RepoDataRepoType;
   downloads: number;
   gated: GetTrendingResponseRecentlyTrendingItemCase0RepoDataGated;
   lastModified: string;
   resourceGroup?: GetTrendingResponseRecentlyTrendingItemCase0RepoDataResourceGroup | undefined;
+  /** The agent that created the repository, while the repository remains under the agent's owner */
+  agent?: GetTrendingResponseRecentlyTrendingItemCase0RepoDataAgent | undefined;
   isBenchmark?: boolean | undefined;
   isTraces?: boolean | undefined;
   isEnvironment?: boolean | undefined;
 }
 export interface GetTrendingResponseRecentlyTrendingItemCase0 {
-  repoType: string;
+  repoType: GetTrendingResponseRecentlyTrendingItemCase0RepoType;
   repoData: GetTrendingResponseRecentlyTrendingItemCase0RepoData;
 }
+export type GetTrendingResponseRecentlyTrendingItemCase1RepoType = "model";
 export type GetTrendingResponseRecentlyTrendingItemCase1RepoDataAvailableInferenceProvidersItemProviderCase0 =
   | "baseten"
   | "cohere"
@@ -642,6 +652,8 @@ export type GetTrendingResponseRecentlyTrendingItemCase1RepoDataAvailableInferen
   | "video-to-video"
   | "other"
   | "conversational";
+export type GetTrendingResponseRecentlyTrendingItemCase1RepoDataAvailableInferenceProvidersItemAdapterType =
+  "lora";
 export interface GetTrendingResponseRecentlyTrendingItemCase1RepoDataAvailableInferenceProvidersItemFeatures {
   toolCalling?: boolean | undefined;
 }
@@ -650,7 +662,9 @@ export interface GetTrendingResponseRecentlyTrendingItemCase1RepoDataAvailableIn
   modelStatus: GetTrendingResponseRecentlyTrendingItemCase1RepoDataAvailableInferenceProvidersItemModelStatus;
   providerId: string;
   task: GetTrendingResponseRecentlyTrendingItemCase1RepoDataAvailableInferenceProvidersItemTask;
-  adapterType?: string | undefined;
+  adapterType?:
+    | GetTrendingResponseRecentlyTrendingItemCase1RepoDataAvailableInferenceProvidersItemAdapterType
+    | undefined;
   adapterWeightsPath?: string | undefined;
   features?:
     | GetTrendingResponseRecentlyTrendingItemCase1RepoDataAvailableInferenceProvidersItemFeatures
@@ -664,12 +678,17 @@ export interface GetTrendingResponseRecentlyTrendingItemCase1RepoDataAvailableIn
 }
 export type GetTrendingResponseRecentlyTrendingItemCase1RepoDataAvailableInferenceProvidersList =
   Array<GetTrendingResponseRecentlyTrendingItemCase1RepoDataAvailableInferenceProvidersItem>;
+export type GetTrendingResponseRecentlyTrendingItemCase1RepoDataRepoType = "model";
 export type GetTrendingResponseRecentlyTrendingItemCase1RepoDataGatedCase1 = "auto" | "manual";
 export type GetTrendingResponseRecentlyTrendingItemCase1RepoDataGated =
   | boolean
   | GetTrendingResponseRecentlyTrendingItemCase1RepoDataGatedCase1;
 export type GetTrendingResponseRecentlyTrendingItemCase1RepoDataResourceGroup =
   GetTrendingResponseRecentlyTrendingItemCase0RepoDataResourceGroup;
+/** The agent that created the repository, while the repository remains under the agent's owner */
+export type GetTrendingResponseRecentlyTrendingItemCase1RepoDataAgent =
+  GetTrendingResponseRecentlyTrendingItemCase0RepoDataAgent;
+export type GetTrendingResponseRecentlyTrendingItemCase1RepoDataAuthorDataCase0Type = "org";
 export type GetTrendingResponseRecentlyTrendingItemCase1RepoDataAuthorDataCase0Plan =
   | "team"
   | "enterprise"
@@ -685,10 +704,13 @@ export interface GetTrendingResponseRecentlyTrendingItemCase1RepoDataAuthorDataC
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetTrendingResponseRecentlyTrendingItemCase1RepoDataAuthorDataCase0Type;
   plan?: GetTrendingResponseRecentlyTrendingItemCase1RepoDataAuthorDataCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type GetTrendingResponseRecentlyTrendingItemCase1RepoDataAuthorDataCase1Type = "user";
+export type GetTrendingResponseRecentlyTrendingItemCase1RepoDataAuthorDataCase1PrimaryOrgType =
+  "org";
 export type GetTrendingResponseRecentlyTrendingItemCase1RepoDataAuthorDataCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -704,7 +726,7 @@ export interface GetTrendingResponseRecentlyTrendingItemCase1RepoDataAuthorDataC
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetTrendingResponseRecentlyTrendingItemCase1RepoDataAuthorDataCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?:
@@ -727,7 +749,7 @@ export interface GetTrendingResponseRecentlyTrendingItemCase1RepoDataAuthorDataC
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetTrendingResponseRecentlyTrendingItemCase1RepoDataAuthorDataCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?:
@@ -749,9 +771,11 @@ export interface GetTrendingResponseRecentlyTrendingItemCase1RepoData {
   likes: number;
   pipeline_tag?: string | undefined;
   private: boolean;
-  repoType: string;
+  repoType: GetTrendingResponseRecentlyTrendingItemCase1RepoDataRepoType;
   gated: GetTrendingResponseRecentlyTrendingItemCase1RepoDataGated;
   resourceGroup?: GetTrendingResponseRecentlyTrendingItemCase0RepoDataResourceGroup | undefined;
+  /** The agent that created the repository, while the repository remains under the agent's owner */
+  agent?: GetTrendingResponseRecentlyTrendingItemCase0RepoDataAgent | undefined;
   numParameters?: number | undefined;
   authorData?: GetTrendingResponseRecentlyTrendingItemCase1RepoDataAuthorData | undefined;
   widgetOutputUrls?:
@@ -760,9 +784,11 @@ export interface GetTrendingResponseRecentlyTrendingItemCase1RepoData {
   isPreRelease?: boolean | undefined;
 }
 export interface GetTrendingResponseRecentlyTrendingItemCase1 {
-  repoType: string;
+  repoType: GetTrendingResponseRecentlyTrendingItemCase1RepoType;
   repoData: GetTrendingResponseRecentlyTrendingItemCase1RepoData;
 }
+export type GetTrendingResponseRecentlyTrendingItemCase2RepoType = "space";
+export type GetTrendingResponseRecentlyTrendingItemCase2RepoDataRepoType = "space";
 export type GetTrendingResponseRecentlyTrendingItemCase2RepoDataSdk =
   | "gradio"
   | "docker"
@@ -846,9 +872,11 @@ export interface GetTrendingResponseRecentlyTrendingItemCase2RepoDataRuntimeHard
   current: GetTrendingResponseRecentlyTrendingItemCase2RepoDataRuntimeHardwareCurrent | null;
   requested: GetTrendingResponseRecentlyTrendingItemCase2RepoDataRuntimeHardwareRequested | null;
 }
+export type GetTrendingResponseRecentlyTrendingItemCase2RepoDataRuntimeReplicasRequestedCase1 =
+  "auto";
 export type GetTrendingResponseRecentlyTrendingItemCase2RepoDataRuntimeReplicasRequested =
   | number
-  | string;
+  | GetTrendingResponseRecentlyTrendingItemCase2RepoDataRuntimeReplicasRequestedCase1;
 export interface GetTrendingResponseRecentlyTrendingItemCase2RepoDataRuntimeReplicas {
   current?: number | null | undefined;
   requested: GetTrendingResponseRecentlyTrendingItemCase2RepoDataRuntimeReplicasRequested;
@@ -887,6 +915,7 @@ export interface GetTrendingResponseRecentlyTrendingItemCase2RepoDataRuntime {
     | GetTrendingResponseRecentlyTrendingItemCase2RepoDataRuntimeHotReloading
     | undefined;
 }
+export type GetTrendingResponseRecentlyTrendingItemCase2RepoDataOriginRepoAuthorCase0Type = "org";
 export type GetTrendingResponseRecentlyTrendingItemCase2RepoDataOriginRepoAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -902,10 +931,13 @@ export interface GetTrendingResponseRecentlyTrendingItemCase2RepoDataOriginRepoA
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetTrendingResponseRecentlyTrendingItemCase2RepoDataOriginRepoAuthorCase0Type;
   plan?: GetTrendingResponseRecentlyTrendingItemCase2RepoDataOriginRepoAuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type GetTrendingResponseRecentlyTrendingItemCase2RepoDataOriginRepoAuthorCase1Type = "user";
+export type GetTrendingResponseRecentlyTrendingItemCase2RepoDataOriginRepoAuthorCase1PrimaryOrgType =
+  "org";
 export type GetTrendingResponseRecentlyTrendingItemCase2RepoDataOriginRepoAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -921,7 +953,7 @@ export interface GetTrendingResponseRecentlyTrendingItemCase2RepoDataOriginRepoA
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetTrendingResponseRecentlyTrendingItemCase2RepoDataOriginRepoAuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?:
@@ -944,7 +976,7 @@ export interface GetTrendingResponseRecentlyTrendingItemCase2RepoDataOriginRepoA
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetTrendingResponseRecentlyTrendingItemCase2RepoDataOriginRepoAuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?:
@@ -960,7 +992,11 @@ export interface GetTrendingResponseRecentlyTrendingItemCase2RepoDataOriginRepo 
 }
 export type GetTrendingResponseRecentlyTrendingItemCase2RepoDataResourceGroup =
   GetTrendingResponseRecentlyTrendingItemCase0RepoDataResourceGroup;
+/** The agent that created the repository, while the repository remains under the agent's owner */
+export type GetTrendingResponseRecentlyTrendingItemCase2RepoDataAgent =
+  GetTrendingResponseRecentlyTrendingItemCase0RepoDataAgent;
 export type GetTrendingResponseRecentlyTrendingItemCase2RepoDataTagsList = Array<string>;
+export type GetTrendingResponseRecentlyTrendingItemCase2RepoDataAuthorDataCase0Type = "org";
 export type GetTrendingResponseRecentlyTrendingItemCase2RepoDataAuthorDataCase0Plan =
   | "team"
   | "enterprise"
@@ -976,10 +1012,13 @@ export interface GetTrendingResponseRecentlyTrendingItemCase2RepoDataAuthorDataC
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetTrendingResponseRecentlyTrendingItemCase2RepoDataAuthorDataCase0Type;
   plan?: GetTrendingResponseRecentlyTrendingItemCase2RepoDataAuthorDataCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type GetTrendingResponseRecentlyTrendingItemCase2RepoDataAuthorDataCase1Type = "user";
+export type GetTrendingResponseRecentlyTrendingItemCase2RepoDataAuthorDataCase1PrimaryOrgType =
+  "org";
 export type GetTrendingResponseRecentlyTrendingItemCase2RepoDataAuthorDataCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -995,7 +1034,7 @@ export interface GetTrendingResponseRecentlyTrendingItemCase2RepoDataAuthorDataC
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetTrendingResponseRecentlyTrendingItemCase2RepoDataAuthorDataCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?:
@@ -1018,7 +1057,7 @@ export interface GetTrendingResponseRecentlyTrendingItemCase2RepoDataAuthorDataC
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetTrendingResponseRecentlyTrendingItemCase2RepoDataAuthorDataCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?:
@@ -1031,7 +1070,8 @@ export type GetTrendingResponseRecentlyTrendingItemCase2RepoDataAuthorData =
 export type GetTrendingResponseRecentlyTrendingItemCase2RepoDataVisibility =
   | "public"
   | "private"
-  | "protected";
+  | "protected"
+  | "protected-listed";
 export interface GetTrendingResponseRecentlyTrendingItemCase2RepoData {
   author: string;
   colorFrom: string;
@@ -1044,7 +1084,7 @@ export interface GetTrendingResponseRecentlyTrendingItemCase2RepoData {
   likes: number;
   pinned: boolean;
   private: boolean;
-  repoType: string;
+  repoType: GetTrendingResponseRecentlyTrendingItemCase2RepoDataRepoType;
   title: string;
   sdk?: GetTrendingResponseRecentlyTrendingItemCase2RepoDataSdk | undefined;
   runtime: GetTrendingResponseRecentlyTrendingItemCase2RepoDataRuntime;
@@ -1054,6 +1094,8 @@ export interface GetTrendingResponseRecentlyTrendingItemCase2RepoData {
   ai_category?: string | undefined;
   trendingScore?: number | undefined;
   resourceGroup?: GetTrendingResponseRecentlyTrendingItemCase0RepoDataResourceGroup | undefined;
+  /** The agent that created the repository, while the repository remains under the agent's owner */
+  agent?: GetTrendingResponseRecentlyTrendingItemCase0RepoDataAgent | undefined;
   tags: GetTrendingResponseRecentlyTrendingItemCase2RepoDataTagsList;
   authorData?: GetTrendingResponseRecentlyTrendingItemCase2RepoDataAuthorData | undefined;
   shortDescription?: string | undefined;
@@ -1062,7 +1104,7 @@ export interface GetTrendingResponseRecentlyTrendingItemCase2RepoData {
   visibility: GetTrendingResponseRecentlyTrendingItemCase2RepoDataVisibility;
 }
 export interface GetTrendingResponseRecentlyTrendingItemCase2 {
-  repoType: string;
+  repoType: GetTrendingResponseRecentlyTrendingItemCase2RepoType;
   repoData: GetTrendingResponseRecentlyTrendingItemCase2RepoData;
 }
 export type GetTrendingResponseRecentlyTrendingItem =
@@ -1147,6 +1189,7 @@ export type ListAccessRequestsResponseBodyItemUserOrgsList =
 export interface ListAccessRequestsResponseBodyItemUserServiceAccount {
   orgName?: string | undefined;
 }
+export type ListAccessRequestsResponseBodyItemUserType = "user";
 export type ListAccessRequestsResponseBodyItemUserVerifiedOrgNamesList = Array<string>;
 /** Absent when the requester's profile is not shared */
 export interface ListAccessRequestsResponseBodyItemUser {
@@ -1175,7 +1218,7 @@ export interface ListAccessRequestsResponseBodyItemUser {
   primaryOrgAvatarUrl?: string | undefined;
   /** Present when the requester is a service account acting for an organization */
   serviceAccount?: ListAccessRequestsResponseBodyItemUserServiceAccount | undefined;
-  type: string;
+  type: ListAccessRequestsResponseBodyItemUserType;
   email?: string | undefined;
   verifiedOrgNames: ListAccessRequestsResponseBodyItemUserVerifiedOrgNamesList;
 }
@@ -1191,6 +1234,7 @@ export interface ListAccessRequestsResponseBodyItemGrantedByCase0ServiceAccount 
   orgAvatarUrl: string;
   description?: string | undefined;
 }
+export type ListAccessRequestsResponseBodyItemGrantedByCase0Type = "user";
 export interface ListAccessRequestsResponseBodyItemGrantedByCase0 {
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
@@ -1217,7 +1261,7 @@ export interface ListAccessRequestsResponseBodyItemGrantedByCase0 {
   primaryOrgAvatarUrl?: string | undefined;
   /** Set when the user is a service account */
   serviceAccount?: ListAccessRequestsResponseBodyItemGrantedByCase0ServiceAccount | undefined;
-  type: string;
+  type: ListAccessRequestsResponseBodyItemGrantedByCase0Type;
   email?: string | undefined;
 }
 export type ListAccessRequestsResponseBodyItemGrantedBy =
@@ -1543,6 +1587,8 @@ export interface ListLargeFilesRequest {
   sort?: ListLargeFilesRequestSort | (string & {}) | undefined;
   xet?: string | undefined;
 }
+export type ListLargeFilesResponseBodyItemPusherType = "user";
+export type ListLargeFilesResponseBodyItemPusherPrimaryOrgType = "org";
 export type ListLargeFilesResponseBodyItemPusherPrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -1558,7 +1604,7 @@ export interface ListLargeFilesResponseBodyItemPusherPrimaryOrg {
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: ListLargeFilesResponseBodyItemPusherPrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: ListLargeFilesResponseBodyItemPusherPrimaryOrgPlan | undefined;
@@ -1577,7 +1623,7 @@ export interface ListLargeFilesResponseBodyItemPusher {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: ListLargeFilesResponseBodyItemPusherType;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: ListLargeFilesResponseBodyItemPusherPrimaryOrg | undefined;
@@ -1890,13 +1936,15 @@ export interface RequestAccessRequest {
   body?: RequestAccessRequestBodyMap | undefined;
 }
 export interface RequestAccessResponse {}
+/** Returns json information about the XET file info - if the file is a xet file */
+export type ResolveFileRequestAccept = "application/vnd.xet-fileinfo+json";
 export interface ResolveFileRequest {
   namespace: string;
   repo: string;
   rev: string;
   path: string;
   range?: string | undefined;
-  accept?: string | undefined;
+  accept?: ResolveFileRequestAccept | (string & {}) | undefined;
 }
 export interface ResolveFileResponse {
   /** The XET hash of the file */
@@ -1910,13 +1958,15 @@ export interface ResolveFileResponse {
   /** The size of the file */
   size: number;
 }
+/** Returns json information about the XET file info - if the file is a xet file */
+export type ResolveFileCachedRequestAccept = "application/vnd.xet-fileinfo+json";
 export interface ResolveFileCachedRequest {
   namespace: string;
   repo: string;
   rev: string;
   path: string;
   range?: string | undefined;
-  accept?: string | undefined;
+  accept?: ResolveFileCachedRequestAccept | (string & {}) | undefined;
 }
 export interface ResolveFileCachedResponse {
   /** The XET hash of the file */
@@ -1940,8 +1990,12 @@ export interface SquashRefResponse {
   /** The new commit ID after the squash */
   commitId: string;
 }
-/** Repository visibility. `protected` is only supported for Spaces. */
-export type UpdateRepoSettingsRequestVisibility = "private" | "public" | "protected";
+/** Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces. */
+export type UpdateRepoSettingsRequestVisibility =
+  | "public"
+  | "private"
+  | "protected"
+  | "protected-listed";
 export type UpdateRepoSettingsRequestDiscussionsSorting =
   | "recently-created"
   | "trending"
@@ -1963,7 +2017,7 @@ export interface UpdateRepoSettingsRequest {
   namespace: string;
   repo: string;
   private?: boolean | undefined;
-  /** Repository visibility. `protected` is only supported for Spaces. */
+  /** Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces. */
   visibility?: UpdateRepoSettingsRequestVisibility | (string & {}) | undefined;
   discussionsDisabled?: boolean | undefined;
   discussionsSorting?: UpdateRepoSettingsRequestDiscussionsSorting | (string & {}) | undefined;
@@ -1978,8 +2032,12 @@ export interface UpdateRepoSettingsRequest {
     | (string & {})
     | undefined;
 }
-/** Repository visibility. `protected` is only supported for Spaces. */
-export type UpdateRepoSettingsResponseVisibility = "private" | "public" | "protected";
+/** Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces. */
+export type UpdateRepoSettingsResponseVisibility =
+  | "public"
+  | "private"
+  | "protected"
+  | "protected-listed";
 export type UpdateRepoSettingsResponseDiscussionsSorting =
   | "recently-created"
   | "trending"
@@ -1997,7 +2055,7 @@ export type UpdateRepoSettingsResponseGatedProfileSharing =
 export type UpdateRepoSettingsResponseGatedNotificationsMode = "bulk" | "real-time";
 export interface UpdateRepoSettingsResponse {
   private?: boolean | undefined;
-  /** Repository visibility. `protected` is only supported for Spaces. */
+  /** Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces. */
   visibility?: UpdateRepoSettingsResponseVisibility | undefined;
   discussionsDisabled?: boolean | undefined;
   discussionsSorting?: UpdateRepoSettingsResponseDiscussionsSorting | undefined;

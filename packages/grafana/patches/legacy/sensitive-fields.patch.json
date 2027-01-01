@@ -1,0 +1,20 @@
+{
+  "description": "`key` of `NewApiKeyResult` is the secret of a new service account token, but the spec marks nothing sensitive, and convert's name patterns skip a plain `key`. `POST /api/serviceaccounts/{serviceAccountId}/tokens` with `{\"name\":\"ci\"}` answered 200 `{\"id\":1,\"name\":\"ci\",\"key\":\"glsa_…\"}`, and that key signs in as `Authorization: Bearer` (`GET /api/org` answered 200). The values of a data source's `secureJsonData` (`basicAuthPassword`, `password`, `httpHeaderValue1`, …) are the secrets Grafana encrypts and never returns, but the request maps of `POST /api/datasources` and `PUT /api/datasources/uid/{uid}` type them as plain strings. Both answered 200 to a body with `\"secureJsonData\":{\"basicAuthPassword\":\"…\"}`, and each response lists only the name, `\"secureJsonFields\":{\"basicAuthPassword\":true}`. Grafana 13.4.0 in Docker, 2026-12-20.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#NewApiKeyResult/members/key/traits",
+      "value": { "smithy.api#sensitive": {} }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#AddDataSourceRequestSecureJsonDataMap/value/traits",
+      "value": { "smithy.api#sensitive": {} }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#UpdateDataSourceByUIDRequestSecureJsonDataMap/value/traits",
+      "value": { "smithy.api#sensitive": {} }
+    }
+  ]
+}

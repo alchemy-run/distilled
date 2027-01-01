@@ -39,7 +39,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -49,19 +49,21 @@ export class NotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+export type EncryptionCase0Mode = "customer-managed";
 /** The AWS KMS encryption context to send with every request that uses the key. Only supported on AWS, and must be enabled for your organization. Keys may not start with `tpuf:` or `aws:`. */
 export type EncryptionCase0EncryptionContextMap = { [key: string]: string | undefined };
 /** Encrypt the namespace with a customer-managed encryption key (CMEK). */
 export interface EncryptionCase0 {
-  mode: unknown;
+  mode: EncryptionCase0Mode;
   /** The identifier of the CMEK key to use for encryption. For GCP, the fully-qualified resource name of the key. For AWS, the ARN of the key. */
   key_name: string;
   /** The AWS KMS encryption context to send with every request that uses the key. Only supported on AWS, and must be enabled for your organization. Keys may not start with `tpuf:` or `aws:`. */
   encryption_context?: EncryptionCase0EncryptionContextMap | undefined;
 }
+export type EncryptionCase1Mode = "default";
 /** Use the default server-side encryption (SSE). */
 export interface EncryptionCase1 {
-  mode: unknown;
+  mode: EncryptionCase1Mode;
 }
 /** The encryption configuration for a namespace. */
 export type Encryption = EncryptionCase0 | EncryptionCase1;
@@ -131,13 +133,17 @@ export interface CreateNamespaceDebugRecallResponse {
   /** Ground truth data including query vectors and true nearest neighbors. Only included when include_ground_truth is true. */
   ground_truth?: CreateNamespaceDebugRecallResponseGroundTruthList | undefined;
 }
+/** The encoding to use for vectors in the response. Defaults to `float`. */
+export type VectorEncoding = "float" | "base64";
+export type CreateNamespaceExplainQueryRequestConsistencyCase0Level = "strong";
 /** Strong consistency. Requires a round-trip to object storage to fetch the latest writes. */
 export interface CreateNamespaceExplainQueryRequestConsistencyCase0 {
-  level: unknown;
+  level: CreateNamespaceExplainQueryRequestConsistencyCase0Level;
 }
+export type CreateNamespaceExplainQueryRequestConsistencyCase1Level = "eventual";
 /** Eventual consistency. Does not require a round-trip to object storage, but may not see the latest writes. */
 export interface CreateNamespaceExplainQueryRequestConsistencyCase1 {
-  level: unknown;
+  level: CreateNamespaceExplainQueryRequestConsistencyCase1Level;
   /** How long the query may reuse the node's cached view of the namespace before refreshing it from object storage. Defaults to 60. */
   max_staleness_seconds?: number | undefined;
 }
@@ -161,6 +167,8 @@ export type CreateNamespaceExplainQueryRequestGroupByList = Array<unknown>;
 export type CreateNamespaceExplainQueryRequestComputeAttributesMap = {
   [key: string]: unknown | undefined;
 };
+/** A function used to calculate vector similarity. */
+export type DistanceMetric = "cosine_distance" | "euclidean_squared";
 /** The attributes to include in the limit key. */
 export type LimitPerAttributesList = Array<string>;
 /** Limits the number of documents with the same value for a set of attributes (the "limit key") that can appear in the results. */
@@ -182,11 +190,13 @@ export type CreateNamespaceExplainQueryRequestLimit = number | Limit;
 export interface CreateNamespaceExplainQueryRequest {
   /** The name of the namespace. */
   namespace: string;
-  vector_encoding?: unknown | undefined;
+  vector_encoding?: VectorEncoding | (string & {}) | undefined;
   /** The consistency level for a query. */
   consistency?: CreateNamespaceExplainQueryRequestConsistency | undefined;
   /** How to rank the documents in the namespace. */
   rank_by?: unknown | undefined;
+  /** Alias of `rank_by`. Only one of the two can be set. */
+  order_by?: unknown | undefined;
   /** Alias for `limit.total`. The number of results to return. */
   top_k?: number | undefined;
   /** Number of documents to skip before returning results. Supported only in v2 queries with an explicit `rank_by` and `top_k` or `limit`. */
@@ -202,7 +212,7 @@ export interface CreateNamespaceExplainQueryRequest {
   group_by?: CreateNamespaceExplainQueryRequestGroupByList | undefined;
   /** Computes additional values on documents returned by a query. Each key is the name of the computed attribute; each value is an expression describing how to compute it. */
   compute_attributes?: CreateNamespaceExplainQueryRequestComputeAttributesMap | undefined;
-  distance_metric?: unknown | undefined;
+  distance_metric?: DistanceMetric | (string & {}) | undefined;
   /** Limits the documents returned. Either a total, or an object that can also limit how many documents share the same attribute values. With a model `rerank_by`, sets how many candidates to retrieve before reranking. */
   limit?: CreateNamespaceExplainQueryRequestLimit | undefined;
 }
@@ -210,16 +220,22 @@ export interface CreateNamespaceExplainQueryResponse {
   /** The textual representation of the query plan. */
   plan_text?: string | undefined;
 }
+export type CreateNamespaceQueryRequestConsistencyCase0Level = "strong";
 /** Strong consistency. Requires a round-trip to object storage to fetch the latest writes. */
-export type CreateNamespaceQueryRequestConsistencyCase0 =
-  CreateNamespaceExplainQueryRequestConsistencyCase0;
+export interface CreateNamespaceQueryRequestConsistencyCase0 {
+  level: CreateNamespaceQueryRequestConsistencyCase0Level;
+}
+export type CreateNamespaceQueryRequestConsistencyCase1Level = "eventual";
 /** Eventual consistency. Does not require a round-trip to object storage, but may not see the latest writes. */
-export type CreateNamespaceQueryRequestConsistencyCase1 =
-  CreateNamespaceExplainQueryRequestConsistencyCase1;
+export interface CreateNamespaceQueryRequestConsistencyCase1 {
+  level: CreateNamespaceQueryRequestConsistencyCase1Level;
+  /** How long the query may reuse the node's cached view of the namespace before refreshing it from object storage. Defaults to 60. */
+  max_staleness_seconds?: number | undefined;
+}
 /** The consistency level for a query. */
 export type CreateNamespaceQueryRequestConsistency =
-  | CreateNamespaceExplainQueryRequestConsistencyCase0
-  | CreateNamespaceExplainQueryRequestConsistencyCase1;
+  | CreateNamespaceQueryRequestConsistencyCase0
+  | CreateNamespaceQueryRequestConsistencyCase1;
 /** List of attribute names to exclude from the response. All other attributes will be included in the response. */
 export type CreateNamespaceQueryRequestExcludeAttributesList = Array<string>;
 /** Aggregations to compute over all documents in the namespace that match the filters. */
@@ -244,11 +260,13 @@ export interface RerankModelParams {
 export interface CreateNamespaceQueryRequest {
   /** The name of the namespace. */
   namespace: string;
-  vector_encoding?: unknown | undefined;
+  vector_encoding?: VectorEncoding | (string & {}) | undefined;
   /** The consistency level for a query. */
   consistency?: CreateNamespaceQueryRequestConsistency | undefined;
   /** How to rank the documents in the namespace. */
   rank_by?: unknown | undefined;
+  /** Alias of `rank_by`. Only one of the two can be set. */
+  order_by?: unknown | undefined;
   /** Alias for `limit.total`. The number of results to return. */
   top_k?: number | undefined;
   /** Number of documents to skip before returning results. Supported only in v2 queries with an explicit `rank_by` and `top_k` or `limit`. */
@@ -264,7 +282,7 @@ export interface CreateNamespaceQueryRequest {
   group_by?: CreateNamespaceQueryRequestGroupByList | undefined;
   /** Computes additional values on documents returned by a query. Each key is the name of the computed attribute; each value is an expression describing how to compute it. */
   compute_attributes?: CreateNamespaceQueryRequestComputeAttributesMap | undefined;
-  distance_metric?: unknown | undefined;
+  distance_metric?: DistanceMetric | (string & {}) | undefined;
   /** Limits the documents returned. Either a total, or an object that can also limit how many documents share the same attribute values. With a model `rerank_by`, sets how many candidates to retrieve before reranking. */
   limit?: CreateNamespaceQueryRequestLimit | undefined;
   rerank_by?: RerankModelParams | undefined;
@@ -313,16 +331,22 @@ export interface CreateNamespaceQueryResponse {
   performance: QueryPerformance;
   billing: QueryBilling;
 }
+export type CreateNamespaceQueryRequestConsistencyCase0Level2 = "strong";
 /** Strong consistency. Requires a round-trip to object storage to fetch the latest writes. */
-export type CreateNamespaceQueryRequestConsistencyCase02 =
-  CreateNamespaceExplainQueryRequestConsistencyCase0;
+export interface CreateNamespaceQueryRequestConsistencyCase02 {
+  level: CreateNamespaceQueryRequestConsistencyCase0Level2;
+}
+export type CreateNamespaceQueryRequestConsistencyCase1Level2 = "eventual";
 /** Eventual consistency. Does not require a round-trip to object storage, but may not see the latest writes. */
-export type CreateNamespaceQueryRequestConsistencyCase12 =
-  CreateNamespaceExplainQueryRequestConsistencyCase1;
+export interface CreateNamespaceQueryRequestConsistencyCase12 {
+  level: CreateNamespaceQueryRequestConsistencyCase1Level2;
+  /** How long the query may reuse the node's cached view of the namespace before refreshing it from object storage. Defaults to 60. */
+  max_staleness_seconds?: number | undefined;
+}
 /** The consistency level for a query. */
 export type CreateNamespaceQueryRequestConsistency2 =
-  | CreateNamespaceExplainQueryRequestConsistencyCase0
-  | CreateNamespaceExplainQueryRequestConsistencyCase1;
+  | CreateNamespaceQueryRequestConsistencyCase02
+  | CreateNamespaceQueryRequestConsistencyCase12;
 /** List of attribute names to exclude from the response. All other attributes will be included in the response. */
 export type QueryExcludeAttributesList = Array<string>;
 /** Aggregations to compute over all documents in the namespace that match the filters. */
@@ -337,6 +361,8 @@ export type QueryLimit = number | Limit;
 export interface Query {
   /** How to rank the documents in the namespace. */
   rank_by?: unknown | undefined;
+  /** Alias of `rank_by`. Only one of the two can be set. */
+  order_by?: unknown | undefined;
   /** Alias for `limit.total`. The number of results to return. */
   top_k?: number | undefined;
   /** Number of documents to skip before returning results. Supported only in v2 queries with an explicit `rank_by` and `top_k` or `limit`. */
@@ -352,7 +378,7 @@ export interface Query {
   group_by?: QueryGroupByList | undefined;
   /** Computes additional values on documents returned by a query. Each key is the name of the computed attribute; each value is an expression describing how to compute it. */
   compute_attributes?: QueryComputeAttributesMap | undefined;
-  distance_metric?: unknown | undefined;
+  distance_metric?: DistanceMetric | (string & {}) | undefined;
   /** Limits the documents returned. Either a total, or an object that can also limit how many documents share the same attribute values. With a model `rerank_by`, sets how many candidates to retrieve before reranking. */
   limit?: QueryLimit | undefined;
 }
@@ -368,7 +394,7 @@ export type CreateNamespaceQueryRequestLimit2 = number | RerankLimit;
 export interface CreateNamespaceQueryRequest2 {
   /** The name of the namespace. */
   namespace: string;
-  vector_encoding?: unknown | undefined;
+  vector_encoding?: VectorEncoding | (string & {}) | undefined;
   /** The consistency level for a query. */
   consistency?: CreateNamespaceQueryRequestConsistency2 | undefined;
   /** The queries to run. Each query has the same parameters as a single query. */
@@ -404,13 +430,45 @@ export interface MultiQueryResult {
   performance: QueryPerformance;
   billing: QueryBilling;
 }
+/** Describes the language of a text attribute. Defaults to `english`. */
+export type Language =
+  | "arabic"
+  | "danish"
+  | "dutch"
+  | "english"
+  | "finnish"
+  | "french"
+  | "german"
+  | "greek"
+  | "hungarian"
+  | "italian"
+  | "norwegian"
+  | "portuguese"
+  | "romanian"
+  | "russian"
+  | "spanish"
+  | "swedish"
+  | "tamil"
+  | "turkish";
+/** The tokenizer to use for full-text search on an attribute. Defaults to `word_v4` for new namespaces. */
+export type Tokenizer =
+  | "pre_tokenized_array"
+  | "word_v0"
+  | "word_v1"
+  | "word_v2"
+  | "word_v3"
+  | "word_v4"
+  | "whitespace"
+  | "smartcn"
+  | "kuromoji"
+  | "nori";
 /** Configuration options for full-text search. */
 export interface FullTextSearchConfig {
   /** The `k1` term saturation parameter for BM25. Defaults to `1.2`. */
   k1?: number | undefined;
   /** The `b` document length normalization parameter for BM25. Defaults to `0.75`. */
   b?: number | undefined;
-  language?: unknown | undefined;
+  language?: Language | (string & {}) | undefined;
   /** Language-specific stemming for the text. Defaults to `false` (i.e., do not stem). */
   stemming?: boolean | undefined;
   /** Removes common words from the text based on language. Defaults to `true` (i.e. remove common words). */
@@ -421,21 +479,23 @@ export interface FullTextSearchConfig {
   case_sensitive?: boolean | undefined;
   /** Maximum length of a token in bytes. Tokens larger than this value during tokenization will be filtered out. Has to be between `1` and `254` (inclusive). Defaults to `39`. */
   max_token_length?: number | undefined;
-  tokenizer?: unknown | undefined;
+  tokenizer?: Tokenizer | (string & {}) | undefined;
 }
 /** Whether this attribute can be used as part of a BM25 full-text search. Requires the `string` or `[]string` type, and by default, BM25-enabled attributes are not filterable. You can override this by setting `filterable: true`. */
 export type FullTextSearch = boolean | FullTextSearchConfig;
 /** Configuration options for ANN (Approximate Nearest Neighbor) indexing. */
 export interface AnnConfig {
-  distance_metric?: unknown | undefined;
+  distance_metric?: DistanceMetric | (string & {}) | undefined;
   /** Opt in to late-interaction (MUVERA) indexing. Only valid on fixed-dim `[][N]f32` vector array attributes, and is required to enable an ANN index on such attributes. Defaults to `false`. */
   late_interaction?: boolean | undefined;
 }
 /** Whether to create an approximate nearest neighbor index for the attribute. Can be a boolean or a detailed configuration object. */
 export type Ann = boolean | AnnConfig;
+/** Defined as `sum(x * y)`. Higher is better. */
+export type SparseDistanceMetric = "dot_product";
 /** Whether to create a sparse kNN index for the attribute. Requires the `{}f16` type. */
 export interface SparseKnn {
-  distance_metric: unknown;
+  distance_metric: SparseDistanceMetric | (string & {});
 }
 /** Configuration options for automatic embedding. */
 export interface AttributeEmbedConfig {
@@ -487,17 +547,21 @@ export interface DeleteNamespaceRequest {
   /** The name of the namespace. */
   namespace: string;
 }
+/** The status of the request. */
+export type DeleteNamespaceResponseStatus = "OK";
 export interface DeleteNamespaceResponse {
   /** The status of the request. */
-  status: unknown;
+  status: DeleteNamespaceResponseStatus;
 }
 export interface GetNamespaceHintCacheWarmRequest {
   /** The name of the namespace. */
   namespace: string;
 }
+/** The status of the request. */
+export type GetNamespaceHintCacheWarmResponseStatus = "ACCEPTED";
 export interface GetNamespaceHintCacheWarmResponse {
   /** The status of the request. */
-  status: unknown;
+  status: GetNamespaceHintCacheWarmResponseStatus;
   /** A message describing the result of the request. */
   message?: string | undefined;
 }
@@ -507,13 +571,15 @@ export interface GetNamespaceMetadataRequest {
 }
 /** The schema of the namespace. */
 export type NamespaceMetadataSchemaMap = { [key: string]: AttributeSchemaConfig | undefined };
+export type NamespaceMetadataIndexCase0Status = "up-to-date";
 /** Every document in the namespace is indexed. */
 export interface NamespaceMetadataIndexCase0 {
-  status: unknown;
+  status: NamespaceMetadataIndexCase0Status;
 }
+export type NamespaceMetadataIndexCase1Status = "updating";
 /** Some documents are in the write-ahead log and haven't been indexed yet. */
 export interface NamespaceMetadataIndexCase1 {
-  status: unknown;
+  status: NamespaceMetadataIndexCase1Status;
   /** The number of bytes in the namespace that are in the write-ahead log but have not yet been indexed. */
   unindexed_bytes: number;
   /** The number of rows in the write-ahead log that have not yet been indexed. */
@@ -569,16 +635,22 @@ export interface GetNamespaceOperationRequest {
   /** The name of the namespace. */
   namespace: string;
   /** The operation token obtained when starting the copy. */
-  token: string;
+  token: Redacted.Redacted<string>;
 }
+export type CopyFromNamespaceOperationCase0Status = "running";
 /** The copy is still in progress. */
 export interface CopyFromNamespaceOperationCase0 {
-  status: unknown;
+  status: CopyFromNamespaceOperationCase0Status;
   /** The time at which the operation started. */
   start_time: string;
   /** A freeform description of the operation's progress. May be absent, and its format may change. */
   progress?: string | undefined;
+  /** A best-effort estimation of the percentage of work completed, from 0 to 100. May not be present. */
+  progress_percent?: number | undefined;
 }
+export type CopyFromNamespaceOperationCase1Status = "finished";
+/** The status of the request. */
+export type WriteResultStatus = "OK";
 /** The IDs of documents that were upserted. Only included when `return_affected_ids` is true and at least one document was upserted. */
 export type WriteResultUpsertedIdsList = Array<Id>;
 /** The IDs of documents that were patched. Only included when `return_affected_ids` is true and at least one document was patched. */
@@ -603,7 +675,7 @@ export interface WritePerformance {
 /** The response to a successful write request. */
 export interface WriteResult {
   /** The status of the request. */
-  status: unknown;
+  status: WriteResultStatus;
   /** A message describing the result of the write request. */
   message: string;
   /** The number of rows affected by the write request. */
@@ -630,10 +702,12 @@ export interface CopyFromNamespaceOperationResultCase0 {
   /** The copy succeeded, with the result of its write. */
   success: WriteResult;
 }
+/** The status of the request. */
+export type ErrorResponseStatus = "error";
 /** The response to an unsuccessful request. */
 export interface ErrorResponse {
   /** The status of the request. */
-  status: unknown;
+  status: ErrorResponseStatus;
   /** The error message. */
   error: string;
   /** A link to the docs page that explains the error. Only present on some errors. */
@@ -656,7 +730,7 @@ export type CopyFromNamespaceOperationResult =
   | CopyFromNamespaceOperationResultCase1;
 /** The copy has finished, successfully or not. */
 export interface CopyFromNamespaceOperationCase1 {
-  status: unknown;
+  status: CopyFromNamespaceOperationCase1Status;
   /** The time at which the operation started. */
   start_time: string;
   /** The time at which the operation finished. */
@@ -767,7 +841,7 @@ export interface UpdateNamespaceRequest {
   patch_condition?: unknown | undefined;
   /** A condition evaluated against the current value of each document targeted by a delete write. Only documents that pass the condition are deleted. */
   delete_condition?: unknown | undefined;
-  distance_metric?: unknown | undefined;
+  distance_metric?: DistanceMetric | (string & {}) | undefined;
   /** The schema of the attributes attached to the documents. */
   schema?: UpdateNamespaceRequestSchemaMap | undefined;
   branch_from_namespace?: BranchFromNamespaceParams | undefined;
@@ -998,7 +1072,7 @@ export const getNamespaceOperation: API.OperationMethod<
   protocol: TurbopufferProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetNamespaceOperation",
+  span: { op: "GetNamespaceOperation", input: { token: [] } },
 }));
 
 export type GetNamespaceSchemaError = TurbopufferOpError;
@@ -1115,7 +1189,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          status: S.Unknown,
+          status: S.String,
           error: S.String,
           help_url: S.optional(S.String),
         }),
@@ -1148,7 +1222,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           namespace: S.String.pipe(T.Label()),
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1231,7 +1305,7 @@ function __c5(j: number): any {
           upsert_condition: S.optional(S.Unknown),
           patch_condition: S.optional(S.Unknown),
           delete_condition: S.optional(S.Unknown),
-          distance_metric: S.optional(S.Unknown),
+          distance_metric: S.optional(S.String),
           schema: S.optional(__S(168, __c21, 0)),
           branch_from_namespace: S.optional(S.Unknown),
           copy_from_namespace: S.optional(S.Unknown),
@@ -1270,7 +1344,7 @@ function __c6(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          status: S.Unknown,
+          status: S.String,
           message: S.String,
           rows_affected: S.Number,
           rows_upserted: S.optional(S.Number),
@@ -1382,9 +1456,10 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           namespace: S.String.pipe(T.Label()),
-          vector_encoding: S.optional(S.Unknown),
+          vector_encoding: S.optional(S.String),
           consistency: S.optional(S.Unknown),
           rank_by: S.optional(S.Unknown),
+          order_by: S.optional(S.Unknown),
           top_k: S.optional(S.Number),
           offset: S.optional(S.Number),
           filters: S.optional(S.Unknown),
@@ -1393,7 +1468,7 @@ function __c12(j: number): any {
           aggregate_by: S.optional(__S(112, __c14, 0)),
           group_by: S.optional(__S(105, __c13, 1)),
           compute_attributes: S.optional(__S(112, __c14, 0)),
-          distance_metric: S.optional(S.Unknown),
+          distance_metric: S.optional(S.String),
           limit: S.optional(S.Unknown),
         }).pipe(
           T.Http({ method: "POST", uri: "/v2/namespaces/{namespace}/explain_query", code: 200 }),
@@ -1435,9 +1510,10 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           namespace: S.String.pipe(T.Label()),
-          vector_encoding: S.optional(S.Unknown),
+          vector_encoding: S.optional(S.String),
           consistency: S.optional(S.Unknown),
           rank_by: S.optional(S.Unknown),
+          order_by: S.optional(S.Unknown),
           top_k: S.optional(S.Number),
           offset: S.optional(S.Number),
           filters: S.optional(S.Unknown),
@@ -1446,7 +1522,7 @@ function __c15(j: number): any {
           aggregate_by: S.optional(__S(112, __c14, 0)),
           group_by: S.optional(__S(105, __c13, 1)),
           compute_attributes: S.optional(__S(112, __c14, 0)),
-          distance_metric: S.optional(S.Unknown),
+          distance_metric: S.optional(S.String),
           limit: S.optional(S.Unknown),
           rerank_by: S.optional(__S(120, __c15, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v2/namespaces/{namespace}/query", code: 200 })),
@@ -1499,6 +1575,7 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           rank_by: S.optional(S.Unknown),
+          order_by: S.optional(S.Unknown),
           top_k: S.optional(S.Number),
           offset: S.optional(S.Number),
           filters: S.optional(S.Unknown),
@@ -1507,7 +1584,7 @@ function __c18(j: number): any {
           aggregate_by: S.optional(__S(112, __c14, 0)),
           group_by: S.optional(__S(105, __c13, 1)),
           compute_attributes: S.optional(__S(112, __c14, 0)),
-          distance_metric: S.optional(S.Unknown),
+          distance_metric: S.optional(S.String),
           limit: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "Query" });
@@ -1517,7 +1594,7 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           namespace: S.String.pipe(T.Label()),
-          vector_encoding: S.optional(S.Unknown),
+          vector_encoding: S.optional(S.String),
           consistency: S.optional(S.Unknown),
           queries: __S(145, __c18, 1),
           rerank_by: S.optional(S.Unknown),
@@ -1575,7 +1652,7 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          distance_metric: S.Unknown,
+          distance_metric: S.String,
         }),
       ).annotate({ identifier: "SparseKnn" });
     case 1:
@@ -1607,7 +1684,7 @@ function __c23(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          status: S.Unknown,
+          status: S.String,
         }),
       ).annotate({ identifier: "DeleteNamespaceResponse" });
   }
@@ -1625,7 +1702,7 @@ function __c24(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          status: S.Unknown,
+          status: S.String,
           message: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetNamespaceHintCacheWarmResponse" });

@@ -52,7 +52,7 @@ export interface IdentityConfigurationProperties {
   /** The name of the authentication policy registered in ADB2C for the Community Training Resource */
   b2cAuthenticationPolicy?: string | undefined;
   /** The name of the password reset policy registered in ADB2C for the Community Training Resource */
-  b2cPasswordResetPolicy?: Redacted.Redacted<string> | undefined;
+  b2cPasswordResetPolicy?: string | undefined;
   /** The custom login parameters for the Community Training Resource */
   customLoginParameters?: string | undefined;
 }
@@ -318,7 +318,7 @@ export interface IdentityConfigurationPropertiesUpdate {
   /** The name of the authentication policy registered in ADB2C for the Community Training Resource */
   b2cAuthenticationPolicy?: string | undefined;
   /** The name of the password reset policy registered in ADB2C for the Community Training Resource */
-  b2cPasswordResetPolicy?: Redacted.Redacted<string> | undefined;
+  b2cPasswordResetPolicy?: string | undefined;
   /** The custom login parameters for the Community Training Resource */
   customLoginParameters?: string | undefined;
 }
@@ -566,7 +566,7 @@ function __c1(j: number): any {
           clientId: S.String,
           clientSecret: S.String.pipe(T.SensitiveValue({})),
           b2cAuthenticationPolicy: S.optional(S.String),
-          b2cPasswordResetPolicy: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          b2cPasswordResetPolicy: S.optional(S.String),
           customLoginParameters: S.optional(S.String),
         }),
       ).annotate({ identifier: "IdentityConfigurationProperties" });
@@ -778,7 +778,7 @@ function __c9(j: number): any {
           clientId: S.optional(S.String),
           clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           b2cAuthenticationPolicy: S.optional(S.String),
-          b2cPasswordResetPolicy: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          b2cPasswordResetPolicy: S.optional(S.String),
           customLoginParameters: S.optional(S.String),
         }),
       ).annotate({ identifier: "IdentityConfigurationPropertiesUpdate" });

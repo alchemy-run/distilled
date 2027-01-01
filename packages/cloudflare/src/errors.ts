@@ -147,3 +147,23 @@ export const CloudflareServiceErrors = [
   CloudflareError,
 ] as const;
 export type CloudflareServiceError = InstanceType<(typeof CloudflareServiceErrors)[number]>;
+
+/** A SIP call event whose `Webhook-Signature` doesn't match the signing secret, or is stale. */
+export class CloudflareSipWebhookSignatureError
+  extends /*@__PURE__*/ Schema.TaggedError<CloudflareSipWebhookSignatureError>()(
+    "CloudflareSipWebhookSignatureError",
+    {
+      message: Schema.String,
+      cause: /*@__PURE__*/ Schema.optional(Schema.Unknown),
+    },
+  ).pipe(Category.withAuthError) {}
+
+/** A signed SIP call event whose body is not a call event. */
+export class CloudflareSipWebhookPayloadParseError
+  extends /*@__PURE__*/ Schema.TaggedError<CloudflareSipWebhookPayloadParseError>()(
+    "CloudflareSipWebhookPayloadParseError",
+    {
+      message: Schema.String,
+      cause: /*@__PURE__*/ Schema.optional(Schema.Unknown),
+    },
+  ).pipe(Category.withParseError) {}

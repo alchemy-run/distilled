@@ -1977,7 +1977,7 @@ export type DeletePrefixServiceBindingError =
   | InvalidAccountId
   | PrefixNotFound
   | CloudflareOpError;
-/** Delete Service Binding Delete a Service Binding */
+/** Delete Service Binding Delete an eligible CDN or Spectrum service binding. Some legacy bindings cannot be deleted through this endpoint. Contact Cloudflare Support to request manual deletion. */
 export const deletePrefixServiceBinding: API.OperationMethod<
   DeletePrefixServiceBindingRequest,
   DeletePrefixBgpPrefixResponse,

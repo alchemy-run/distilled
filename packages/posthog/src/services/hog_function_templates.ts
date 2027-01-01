@@ -4,7 +4,13 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { PosthogServiceErrors } from "../errors.ts";
-import { PosthogProtocol, type PosthogOpError, type PosthogOpContext } from "../protocol.ts";
+import {
+  PosthogProtocol,
+  PosthogPublicProtocol,
+  type PosthogPublicOpContext,
+  type PosthogOpError,
+  type PosthogOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -66,7 +72,7 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -199,13 +205,13 @@ export const listPublicHogFunctionTemplates: API.OperationMethod<
   ListPublicHogFunctionTemplatesRequest,
   PaginatedHogFunctionTemplateList,
   ListPublicHogFunctionTemplatesError,
-  PosthogOpContext
+  PosthogPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c4, 0) as any as S.Schema<ListPublicHogFunctionTemplatesRequest>,
   output: __S(13, __c3, 1) as any as S.Schema<PaginatedHogFunctionTemplateList>,
   errors: [BadRequest, Forbidden],
   serviceErrors: PosthogServiceErrors,
-  protocol: PosthogProtocol,
+  protocol: PosthogPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPublicHogFunctionTemplates",

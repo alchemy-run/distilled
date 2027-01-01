@@ -5,7 +5,13 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { WhopServiceErrors } from "../errors.ts";
 import { paginateRelay } from "../pagination.ts";
-import { WhopProtocol, type WhopOpError, type WhopOpContext } from "../protocol.ts";
+import {
+  WhopProtocol,
+  WhopPublicProtocol,
+  type WhopPublicOpContext,
+  type WhopOpError,
+  type WhopOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -92,7 +98,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1, __c0, 1)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -216,6 +222,8 @@ export interface CreateProductRequest {
   tax_category?: CreateProductRequestTaxCategory | (string & {}) | undefined;
   /** The display name of the product. Maximum 80 characters. */
   title: string;
+  /** Whether customers can transfer their memberships to another user from their billing portal. Defaults to `true`. When `false`, buyers cannot create transfer links. You can still transfer memberships on their behalf. */
+  transferable?: boolean | undefined;
   /** Whether the product is visible to customers. */
   visibility?: string | undefined;
   /** Weight of one item, excluding packaging. Replaces the whole weight. Send `null` to clear it. */
@@ -591,6 +599,8 @@ export interface Product {
   tax_category_set_by: ProductTaxCategorySetBy | null;
   /** Product display name shown to customers. */
   title: string;
+  /** Whether customers can transfer their memberships to another user. When `false`, buyers cannot create transfer links. Sellers can still transfer on their behalf. */
+  transferable: boolean;
   /** When the product was last updated, as an ISO 8601 timestamp. */
   updated_at: string;
   /** The option set the product's variants span, as a map of attribute name to the values in use, e.g. `{"color": ["Blue", "Red"], "size": ["S", "M", "L"]}`. Derived from the visible, non-invoice variants that carry `attributes`: keys alphabetical, values in the order the variants were created. Read-only. `null` when the product has no variants. */
@@ -709,6 +719,8 @@ export interface ProductListItem {
   route: string;
   /** Product display name shown to customers. */
   title: string;
+  /** Whether customers can transfer their memberships to another user. When `false`, buyers cannot create transfer links. Sellers can still transfer on their behalf. */
+  transferable: boolean;
   /** When the product was last updated, as an ISO 8601 timestamp. */
   updated_at: string;
   /** The option set the product's variants span, as a map of attribute name to the values in use, e.g. `{"color": ["Blue", "Red"], "size": ["S", "M", "L"]}`. Derived from the visible, non-invoice variants that carry `attributes`: keys alphabetical, values in the order the variants were created. Read-only. `null` when the product has no variants. */
@@ -826,6 +838,8 @@ export interface UpdateProductRequest {
   tax_category?: UpdateProductRequestTaxCategory | (string & {}) | undefined;
   /** The display name of the product. Maximum 80 characters. */
   title?: string | undefined;
+  /** Whether customers can transfer their memberships to another user from their billing portal. Defaults to `true`. When `false`, buyers cannot create transfer links. You can still transfer memberships on their behalf. */
+  transferable?: boolean | undefined;
   /** Whether the product is visible to customers. */
   visibility?: string | undefined;
   /** Weight of one item, excluding packaging. Replaces the whole weight. Send `null` to clear it. */
@@ -884,13 +898,13 @@ export const getProduct: API.OperationMethod<
   GetProductRequest,
   Product,
   GetProductError,
-  WhopOpContext
+  WhopPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(112, __c7, 0) as any as S.Schema<GetProductRequest>,
   output: __S(89, __c5, 9) as any as S.Schema<Product>,
   errors: [NotFound],
   serviceErrors: WhopServiceErrors,
-  protocol: WhopProtocol,
+  protocol: WhopPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetProduct",
@@ -1016,6 +1030,7 @@ function __c1(j: number): any {
           send_welcome_message: S.optional(S.NullOr(S.Boolean)),
           tax_category: S.optional(S.String),
           title: S.optional(S.String),
+          transferable: S.optional(S.Boolean),
           visibility: S.optional(S.String),
           weight: S.optional(S.NullOr(__S(66, __c4, 2))),
         }).pipe(T.Http({ method: "PATCH", uri: "/products/{id}", code: 200 })),
@@ -1048,6 +1063,7 @@ function __c2(j: number): any {
           send_welcome_message: S.optional(S.NullOr(S.Boolean)),
           tax_category: S.optional(S.String),
           title: S.String,
+          transferable: S.optional(S.Boolean),
           visibility: S.optional(S.String),
           weight: S.optional(S.NullOr(__S(66, __c4, 2))),
           idempotency_key: S.optional(
@@ -1280,6 +1296,7 @@ function __c5(j: number): any {
           tax_category: S.NullOr(S.String),
           tax_category_set_by: S.NullOr(S.String),
           title: S.String,
+          transferable: S.Boolean,
           updated_at: S.String,
           variant_attributes: S.NullOr(S.Unknown),
           variants: S.NullOr(__S(88, __c5, 8)),
@@ -1366,6 +1383,7 @@ function __c8(j: number): any {
           published_reviews_count: S.Number,
           route: S.String,
           title: S.String,
+          transferable: S.Boolean,
           updated_at: S.String,
           variant_attributes: S.NullOr(S.Unknown),
           verified: S.Boolean,

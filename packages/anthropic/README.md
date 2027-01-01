@@ -100,6 +100,20 @@ carries `anthropic-version`: `2026-10-21` by default, or `ANTHROPIC_VERSION`.
 `Anthropic.credentials({ apiKey: Redacted.make(key), apiBaseUrl?, version? })` builds the same
 layer in code.
 
+Some endpoints take a bearer token and answer 401 to an API key: a self-hosted environment's
+worker endpoints (poll, acknowledge, heartbeat and list work) take the environment key, and
+the service-account and federation operations take an OAuth access token with the `org:admin`
+scope. Set `ANTHROPIC_AUTH_TOKEN` with `ANTHROPIC_API_KEY` unset (the key wins when both are
+set, as in Anthropic's own SDKs), or pass `Anthropic.credentials({ authToken })`: the token is
+sent as `Authorization: Bearer` and no `x-api-key` goes with it.
+
+A workload with no stored credential signs in by workload identity federation.
+`Anthropic.fromFederation({ identityToken, federationRuleId, organizationId })` reads the
+workload's own signed OIDC token, exchanges it at `/v1/oauth/token` for a short-lived access
+token, and reuses that until a minute before it expires. Every operation can then fail with
+`FederationTokenRefused` when the rule does not accept the token, or `FederationExchangeFailed`
+for any other failed exchange.
+
 Each operation also takes the request headers the spec declares as optional members:
 `anthropicBeta` (sent comma-separated as `anthropic-beta`), `anthropicWorkspaceId`,
 `anthropicUserProfileId`, and `anthropicVersion`, which overrides the version for one call.

@@ -7,7 +7,9 @@
  * `PLAID-SECRET`, and `Plaid-Version` headers.
  */
 
+import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -50,15 +52,17 @@ export const fromApiKey = (config: {
   readonly plaidVersion?: string;
   readonly apiBaseUrl?: string;
   readonly env?: string;
-}): Layer.Layer<Credentials> =>
-  Layer.succeed(
+}): Layer.Layer<Credentials, ConfigError> =>
+  Layer.effect(
     Credentials,
-    Effect.succeed({
-      clientId: config.clientId,
-      secret: config.secret,
-      plaidVersion: config.plaidVersion ?? DEFAULT_PLAID_VERSION,
-      apiBaseUrl: resolveBaseUrl(config),
-    }),
+    Effect.map(checkBaseUrl("Plaid apiBaseUrl", resolveBaseUrl(config)), (apiBaseUrl) =>
+      Effect.succeed({
+        clientId: config.clientId,
+        secret: config.secret,
+        plaidVersion: config.plaidVersion ?? DEFAULT_PLAID_VERSION,
+        apiBaseUrl,
+      }),
+    ),
   );
 
 /**
@@ -71,8 +75,8 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
   Credentials,
   /*@__PURE__*/ Effect.map(
     /*@__PURE__*/ Effect.gen(function* () {
-      const clientId = process.env.PLAID_CLIENT_ID;
-      const secret = process.env.PLAID_SECRET;
+      const clientId = yield* EffectConfig.get("PLAID_CLIENT_ID");
+      const secret = yield* EffectConfig.get("PLAID_SECRET");
 
       if (!clientId || !secret) {
         return yield* new ConfigError({
@@ -83,11 +87,14 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
       return {
         clientId,
         secret: Redacted.make(secret),
-        plaidVersion: process.env.PLAID_VERSION ?? DEFAULT_PLAID_VERSION,
-        apiBaseUrl: resolveBaseUrl({
-          apiBaseUrl: process.env.PLAID_API_BASE_URL,
-          env: process.env.PLAID_ENV,
-        }),
+        plaidVersion: (yield* EffectConfig.get("PLAID_VERSION")) ?? DEFAULT_PLAID_VERSION,
+        apiBaseUrl: yield* checkBaseUrl(
+          "PLAID_API_BASE_URL",
+          resolveBaseUrl({
+            apiBaseUrl: yield* EffectConfig.get("PLAID_API_BASE_URL"),
+            env: yield* EffectConfig.get("PLAID_ENV"),
+          }),
+        ),
       };
     }),
     (config) => Effect.succeed(config),

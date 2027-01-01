@@ -27,6 +27,24 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
+/** The request's deadline passed after the new actor was created, while its database copy goes on (`actor.fork_pending`). `metadata.actor_id` in the body names the new actor: read it with `getActor` later. Do not send the fork again; each one creates another actor. */
+export class ActorForkPending
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<ActorForkPending>()("ActorForkPending", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withTimeoutError),
+    [{ status: 504, headers: { "x-rivet-error": "actor.fork_pending" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 /** A storage command timed out inside the control plane (its outcome may be unknown): answered while the control plane is still forming or under load. Retry after a short delay. */
 export class CommandDeadlineElapsed
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -111,18 +129,24 @@ export interface Actor {
   pool: string;
   /** When the actor was created, in Unix milliseconds. */
   create_ts: number;
-  /** When the actor first started. Not recorded by this version, so always `null`. */
+  /** When the actor first started. Not recorded, so always `null`. */
   start_ts: number | null;
-  /** When the actor started waiting for a node. Not recorded by this version, so always `null`. */
+  /** When the actor started waiting for a node. Not recorded, so always `null`. An actor waiting on its pool's scale-up endpoint reports it in `pending_scale_up_ts`. */
   pending_allocation_ts: number | null;
-  /** When the actor last became connectable. Not recorded by this version, so always `null`. */
+  /** Experimental, and may change in any release. When the actor began waiting on its pool's scale-up endpoint, in Unix milliseconds: nothing could start the actor because no node was connected, so the control plane called the pool's `scale_up_experimental` endpoint and waits for its answer or timeout. `null` otherwise. See [Scale up on demand](/docs/nodes#scale-up-on-demand). */
+  pending_scale_up_ts?: number | null | undefined;
+  /** When a running actor became connectable, in Unix milliseconds. `null` while the actor is not running, and for an actor that has not started since the engine began recording it. */
   connectable_ts: number | null;
-  /** When the actor went to sleep. Not recorded by this version, so always `null`. */
+  /** When a sleeping actor went to sleep, in Unix milliseconds. `null` while the actor is not asleep, and for an actor that has not slept since the engine began recording it. */
   sleep_ts: number | null;
-  /** When the actor will next try to allocate. Not recorded by this version, so always `null`. */
+  /** When the actor will next try to allocate. Not recorded, so always `null`. */
   reschedule_ts: number | null;
   /** When the actor was destroyed, in Unix milliseconds. Only set in listings that include destroyed actors; otherwise `null`. */
   destroy_ts: number | null;
+  /** When the engine recorded the actor lost, in Unix milliseconds: its wake attempts kept failing, or a fired alarm was never acknowledged by the runtime. `null` while the actor is not lost. A lost actor is listed by [List Lost Actors](/docs/api/actors/list-lost) until a request, a reschedule or [Wake Lost Actors](/docs/api/actors/wake-lost) wakes it. */
+  lost_ts: number | null;
+  /** ID of the source actor this actor's database was forked from, or `null` for an actor that was not made by [Fork Actor](/docs/api/actors/fork). */
+  forked_from: string | null;
 }
 export interface ActorsCreateResponse {
   actor: Actor;
@@ -136,6 +160,19 @@ export interface DeleteActorRequest {
   namespace?: string | undefined;
 }
 export type DeleteActorResponse = unknown;
+export interface ForkActorRequest {
+  /** ID of the source actor. */
+  actor_id: string;
+  /** Name of the namespace to operate in. Defaults to `default`. */
+  namespace?: string | undefined;
+  /** Key of the new actor in canonical slash-separated form, at most 1024 bytes. Omit for an actor without a key. */
+  key?: string | null | undefined;
+  /** Fork input as standard base64 (with padding), passed to the new actor's `onFork` hook. It comes from the caller, so `onFork` must validate it like any client input. */
+  input?: string | null | undefined;
+}
+export interface ActorsForkResponse {
+  actor: Actor;
+}
 export interface GetActorRequest {
   /** ID of the actor. */
   actor_id: string;
@@ -205,6 +242,19 @@ export interface ActorsListResponse {
   actors: ActorsListResponseActorsList;
   pagination: Pagination;
 }
+export interface ListLostActorsRequest {
+  /** Name of the namespace to operate in. Defaults to `default`. */
+  namespace?: string | undefined;
+  /** Maximum number of actors to return, from 1 to 100. Defaults to 100. A page can hold fewer actors even when more remain. */
+  limit?: number | undefined;
+  /** Opaque cursor from the previous response's `pagination.cursor`. */
+  cursor?: string | undefined;
+}
+export type ActorsListLostResponseActorsList = Array<Actor>;
+export interface ActorsListLostResponse {
+  actors: ActorsListLostResponseActorsList;
+  pagination: Pagination;
+}
 export interface RescheduleActorRequest {
   /** ID of the actor. */
   actor_id: string;
@@ -219,6 +269,25 @@ export interface SleepActorRequest {
   namespace?: string | undefined;
 }
 export type SleepActorResponse = unknown;
+export interface WakeLostActorsRequest {
+  /** Name of the namespace to operate in. Defaults to `default`. */
+  namespace?: string | undefined;
+  /** Maximum number of lost actors to wake from the page, from 1 to 100. Defaults to 100. */
+  limit?: number | null | undefined;
+  /** Opaque cursor from a previous [List Lost Actors](/docs/api/actors/list-lost) or wake response's `pagination.cursor`, to continue from that page. */
+  cursor?: string | null | undefined;
+}
+/** IDs of the actors sent a start attempt. */
+export type ActorsWakeLostResponseWokenList = Array<string>;
+/** IDs of listed actors the namespace no longer holds, for example actors destroyed since they were listed; they were not woken. */
+export type ActorsWakeLostResponseSkippedList = Array<string>;
+export interface ActorsWakeLostResponse {
+  /** IDs of the actors sent a start attempt. */
+  woken: ActorsWakeLostResponseWokenList;
+  /** IDs of listed actors the namespace no longer holds, for example actors destroyed since they were listed; they were not woken. */
+  skipped: ActorsWakeLostResponseSkippedList;
+  pagination: Pagination;
+}
 /** A structured error. The response also carries an `x-rivet-error: <group>.<code>` header. */
 export interface ErrorResponse {
   /** Error group, for example `actor`. */
@@ -227,7 +296,7 @@ export interface ErrorResponse {
   code: string;
   /** Human-readable error message. */
   message: string;
-  /** Extra details. Only present on some errors raised while authenticating or authorizing the request. */
+  /** Extra details on some errors, for example the retry hint of a refusal or the new actor of a pending fork. */
   metadata?: unknown | undefined;
 }
 export type CreateActorError =
@@ -242,8 +311,8 @@ export const createActor: API.OperationMethod<
   CreateActorError,
   RivetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<CreateActorRequest>,
-  output: __S(32, __c4, 0) as any as S.Schema<ActorsCreateResponse>,
+  input: __S(64, __c8, 0) as any as S.Schema<CreateActorRequest>,
+  output: __S(80, __c10, 0) as any as S.Schema<ActorsCreateResponse>,
   errors: [StorageOverloaded, StorageCommandCapacity, CommandDeadlineElapsed],
   serviceErrors: RivetServiceErrors,
   protocol: RivetProtocol,
@@ -264,14 +333,32 @@ export const deleteActor: API.OperationMethod<
   DeleteActorError,
   RivetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<DeleteActorRequest>,
-  output: __S(48, __c6, 0) as any as S.Schema<DeleteActorResponse>,
+  input: __S(88, __c11, 0) as any as S.Schema<DeleteActorRequest>,
+  output: __S(96, __c12, 0) as any as S.Schema<DeleteActorResponse>,
   errors: [StorageOverloaded, StorageCommandCapacity, CommandDeadlineElapsed],
   serviceErrors: RivetServiceErrors,
   protocol: RivetProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteActor",
+}));
+
+export type ForkActorError = ActorForkPending | StorageOverloaded | RivetOpError;
+/** Forks an actor: creates a new actor in the same namespace, with the source's name and pool, whose database is a copy of the source's latest committed state, and starts it. Answers once the copy finished. */
+export const forkActor: API.OperationMethod<
+  ForkActorRequest,
+  ActorsForkResponse,
+  ForkActorError,
+  RivetOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(104, __c13, 0) as any as S.Schema<ForkActorRequest>,
+  output: __S(112, __c14, 0) as any as S.Schema<ActorsForkResponse>,
+  errors: [ActorForkPending, StorageOverloaded],
+  serviceErrors: RivetServiceErrors,
+  protocol: RivetProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ForkActor",
 }));
 
 export type GetActorError =
@@ -286,8 +373,8 @@ export const getActor: API.OperationMethod<
   GetActorError,
   RivetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<GetActorRequest>,
-  output: __S(57, __c7, 1) as any as S.Schema<ActorsGetResponse>,
+  input: __S(120, __c15, 0) as any as S.Schema<GetActorRequest>,
+  output: __S(112, __c14, 0) as any as S.Schema<ActorsGetResponse>,
   errors: [StorageOverloaded, StorageCommandCapacity, CommandDeadlineElapsed],
   serviceErrors: RivetServiceErrors,
   protocol: RivetProtocol,
@@ -308,8 +395,8 @@ export const getOrCreateActor: API.OperationMethod<
   GetOrCreateActorError,
   RivetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<GetOrCreateActorRequest>,
-  output: __S(32, __c4, 0) as any as S.Schema<ActorsGetOrCreateResponse>,
+  input: __S(128, __c16, 0) as any as S.Schema<GetOrCreateActorRequest>,
+  output: __S(80, __c10, 0) as any as S.Schema<ActorsGetOrCreateResponse>,
   errors: [StorageOverloaded, StorageCommandCapacity, CommandDeadlineElapsed],
   serviceErrors: RivetServiceErrors,
   protocol: RivetProtocol,
@@ -330,8 +417,8 @@ export const listActorNames: API.OperationMethod<
   ListActorNamesError,
   RivetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<ListActorNamesRequest>,
-  output: __S(76, __c9, 4) as any as S.Schema<ActorsListNamesResponse>,
+  input: __S(136, __c17, 0) as any as S.Schema<ListActorNamesRequest>,
+  output: __S(140, __c17, 4) as any as S.Schema<ActorsListNamesResponse>,
   errors: [StorageOverloaded, StorageCommandCapacity, CommandDeadlineElapsed],
   serviceErrors: RivetServiceErrors,
   protocol: RivetProtocol,
@@ -354,8 +441,8 @@ export const listActors: API.PaginatedOperationMethod<
   Actor
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(80, __c10, 0) as any as S.Schema<ListActorsRequest>,
-    output: __S(83, __c10, 3) as any as S.Schema<ActorsListResponse>,
+    input: __S(8, __c1, 0) as any as S.Schema<ListActorsRequest>,
+    output: __S(17, __c2, 1) as any as S.Schema<ActorsListResponse>,
     errors: [StorageOverloaded, StorageCommandCapacity, CommandDeadlineElapsed],
     serviceErrors: RivetServiceErrors,
     protocol: RivetProtocol,
@@ -373,20 +460,53 @@ export const listActors: API.PaginatedOperationMethod<
   paginateCursor,
 ) as any;
 
+export type ListLostActorsError =
+  | StorageOverloaded
+  | CommandDeadlineElapsed
+  | StorageCommandCapacity
+  | RivetOpError;
+/** Lists the namespace's lost actors, newest first: actors whose wake retries ran out or whose fired alarm the runtime never acknowledged, so the engine stopped retrying until they are woken. */
+export const listLostActors: API.PaginatedOperationMethod<
+  ListLostActorsRequest,
+  ActorsListLostResponse,
+  ListLostActorsError,
+  RivetOpContext,
+  Actor
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(32, __c4, 0) as any as S.Schema<ListLostActorsRequest>,
+    output: __S(17, __c2, 1) as any as S.Schema<ActorsListLostResponse>,
+    errors: [StorageOverloaded, CommandDeadlineElapsed, StorageCommandCapacity],
+    serviceErrors: RivetServiceErrors,
+    protocol: RivetProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListLostActors",
+    pagination: {
+      mode: "cursor",
+      inputToken: "cursor",
+      outputToken: "pagination.cursor",
+      items: "actors",
+      pageSize: "limit",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
+
 export type RescheduleActorError =
   | StorageOverloaded
   | StorageCommandCapacity
   | CommandDeadlineElapsed
   | RivetOpError;
-/** Moves an actor to a new allocation. A running or stopping actor is stopped and allocated again, and a sleeping actor is allocated now. An actor that is still starting, or is destroyed, is left as is. The request body is ignored. */
+/** Moves an actor to a new allocation, whatever state it is in. A running or stopping actor is stopped and allocated again, a sleeping actor is allocated now, and an actor still starting is stopped and allocated again once it runs. A destroyed actor ignores the request. The request body is ignored. */
 export const rescheduleActor: API.OperationMethod<
   RescheduleActorRequest,
   RescheduleActorResponse,
   RescheduleActorError,
   RivetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<RescheduleActorRequest>,
-  output: __S(48, __c6, 0) as any as S.Schema<RescheduleActorResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<RescheduleActorRequest>,
+  output: __S(96, __c12, 0) as any as S.Schema<RescheduleActorResponse>,
   errors: [StorageOverloaded, StorageCommandCapacity, CommandDeadlineElapsed],
   serviceErrors: RivetServiceErrors,
   protocol: RivetProtocol,
@@ -407,14 +527,36 @@ export const sleepActor: API.OperationMethod<
   SleepActorError,
   RivetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<SleepActorRequest>,
-  output: __S(48, __c6, 0) as any as S.Schema<SleepActorResponse>,
+  input: __S(48, __c6, 0) as any as S.Schema<SleepActorRequest>,
+  output: __S(96, __c12, 0) as any as S.Schema<SleepActorResponse>,
   errors: [StorageOverloaded, StorageCommandCapacity, CommandDeadlineElapsed],
   serviceErrors: RivetServiceErrors,
   protocol: RivetProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SleepActor",
+}));
+
+export type WakeLostActorsError =
+  | StorageOverloaded
+  | CommandDeadlineElapsed
+  | StorageCommandCapacity
+  | RivetOpError;
+/** Wakes one page of the namespace's lost actor index, selected by `limit` and `cursor`. Each actor is sent a start attempt and leaves the index when it wakes; an actor the namespace no longer holds is reported as skipped. Wake a single actor through its reschedule endpoint instead. */
+export const wakeLostActors: API.OperationMethod<
+  WakeLostActorsRequest,
+  ActorsWakeLostResponse,
+  WakeLostActorsError,
+  RivetOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(56, __c7, 0) as any as S.Schema<WakeLostActorsRequest>,
+  output: __S(58, __c7, 2) as any as S.Schema<ActorsWakeLostResponse>,
+  errors: [StorageOverloaded, CommandDeadlineElapsed, StorageCommandCapacity],
+  serviceErrors: RivetServiceErrors,
+  protocol: RivetProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "WakeLostActors",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -436,13 +578,98 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          namespace: S.optional(S.String.pipe(T.Query())),
+          name: S.optional(S.String.pipe(T.Query())),
+          key: S.optional(S.String.pipe(T.Query())),
+          actor_ids: S.optional(S.String.pipe(T.Query())),
+          actor_id: S.optional(S.String.pipe(T.Query())),
+          include_destroyed: S.optional(S.Boolean.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/actors", code: 200 })),
+      ).annotate({ identifier: "ListActorsRequest" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(72, __c9, 0));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          actors: __S(16, __c2, 0),
+          pagination: __S(24, __c3, 0),
+        }),
+      ).annotate({ identifier: "ActorsListResponse" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          cursor: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "Pagination" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          namespace: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/actors/lost", code: 200 })),
+      ).annotate({ identifier: "ListLostActorsRequest" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          actor_id: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "POST", uri: "/actors/{actor_id}/reschedule", code: 200 })),
+      ).annotate({ identifier: "RescheduleActorRequest" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           actor_id: S.String.pipe(T.Label()),
           namespace: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "POST", uri: "/actors/{actor_id}/sleep", code: 200 })),
       ).annotate({ identifier: "SleepActorRequest" });
   }
 }
-function __c2(j: number): any {
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          namespace: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.NullOr(S.Number)),
+          cursor: S.optional(S.NullOr(S.String)),
+        }).pipe(T.Http({ method: "POST", uri: "/actors/lost/wake", code: 200 })),
+      ).annotate({ identifier: "WakeLostActorsRequest" });
+    case 1:
+      return S.Array(S.String);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          woken: __S(57, __c7, 1),
+          skipped: __S(57, __c7, 1),
+          pagination: __S(24, __c3, 0),
+        }),
+      ).annotate({ identifier: "ActorsWakeLostResponse" });
+  }
+}
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -456,7 +683,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "CreateActorRequest" });
   }
 }
-function __c3(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -469,26 +696,29 @@ function __c3(j: number): any {
           create_ts: S.Number,
           start_ts: S.NullOr(S.Number),
           pending_allocation_ts: S.NullOr(S.Number),
+          pending_scale_up_ts: S.optional(S.NullOr(S.Number)),
           connectable_ts: S.NullOr(S.Number),
           sleep_ts: S.NullOr(S.Number),
           reschedule_ts: S.NullOr(S.Number),
           destroy_ts: S.NullOr(S.Number),
+          lost_ts: S.NullOr(S.Number),
+          forked_from: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "Actor" });
   }
 }
-function __c4(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          actor: __S(24, __c3, 0),
+          actor: __S(72, __c9, 0),
           created: S.Boolean,
         }),
       ).annotate({ identifier: "ActorsCreateResponse" });
   }
 }
-function __c5(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -499,7 +729,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "DeleteActorRequest" });
   }
 }
-function __c6(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
@@ -507,7 +737,30 @@ function __c6(j: number): any {
       });
   }
 }
-function __c7(j: number): any {
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          actor_id: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Query())),
+          key: S.optional(S.NullOr(S.String)),
+          input: S.optional(S.NullOr(S.String)),
+        }).pipe(T.Http({ method: "POST", uri: "/actors/{actor_id}/fork", code: 200 })),
+      ).annotate({ identifier: "ForkActorRequest" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          actor: __S(72, __c9, 0),
+        }),
+      ).annotate({ identifier: "ActorsForkResponse" });
+  }
+}
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -516,15 +769,9 @@ function __c7(j: number): any {
           namespace: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/actors/{actor_id}", code: 200 })),
       ).annotate({ identifier: "GetActorRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          actor: __S(24, __c3, 0),
-        }),
-      ).annotate({ identifier: "ActorsGetResponse" });
   }
 }
-function __c8(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -538,7 +785,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "GetOrCreateActorRequest" });
   }
 }
-function __c9(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -551,60 +798,17 @@ function __c9(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          metadata: __S(73, __c9, 1),
+          metadata: __S(137, __c17, 1),
         }),
       ).annotate({ identifier: "ActorName" });
     case 3:
-      return S.Record(S.String, __S(74, __c9, 2));
+      return S.Record(S.String, __S(138, __c17, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          names: __S(75, __c9, 3),
+          names: __S(139, __c17, 3),
         }),
       ).annotate({ identifier: "ActorsListNamesResponse" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          namespace: S.optional(S.String.pipe(T.Query())),
-          name: S.optional(S.String.pipe(T.Query())),
-          key: S.optional(S.String.pipe(T.Query())),
-          actor_ids: S.optional(S.String.pipe(T.Query())),
-          actor_id: S.optional(S.String.pipe(T.Query())),
-          include_destroyed: S.optional(S.Boolean.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/actors", code: 200 })),
-      ).annotate({ identifier: "ListActorsRequest" });
-    case 1:
-      return S.Array(__S(24, __c3, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          cursor: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "Pagination" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          actors: __S(81, __c10, 1),
-          pagination: __S(82, __c10, 2),
-        }),
-      ).annotate({ identifier: "ActorsListResponse" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          actor_id: S.String.pipe(T.Label()),
-          namespace: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "POST", uri: "/actors/{actor_id}/reschedule", code: 200 })),
-      ).annotate({ identifier: "RescheduleActorRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

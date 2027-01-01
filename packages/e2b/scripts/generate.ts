@@ -30,6 +30,7 @@ import {
   NULLABLE_TRAIT,
   RAW_RESPONSE_TRAIT,
 } from "@distilled.cloud/dev/codegen/openapi";
+import { PROTO_PRELUDE, TS_PROTO_PRELUDE } from "@distilled.cloud/dev/codegen/prelude";
 
 const SENSITIVE_TRAIT = "smithy.api#sensitive";
 
@@ -56,10 +57,16 @@ const protocolFor = (model: any) => {
   if (namespace === VOLUME_CONTENT_NAMESPACE) {
     return { protocol: "VolumeContentProtocol", contextType: "VolumeContentOpContext" };
   }
-  return { protocol: "E2BProtocol", contextType: "E2BOpContext" };
+  return {
+    protocol: "E2BProtocol",
+    contextType: "E2BOpContext",
+    noAuth: { protocol: "E2BPublicProtocol", contextType: "E2BPublicOpContext" },
+  };
 };
 
 const baseSpec: SdkSpec = {
+  prelude: PROTO_PRELUDE,
+  tsPrelude: TS_PROTO_PRELUDE,
   nullableTrait: NULLABLE_TRAIT,
   errorMatchersTrait: ERROR_MATCHERS_TRAIT,
 

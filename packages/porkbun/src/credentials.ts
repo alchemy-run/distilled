@@ -8,7 +8,9 @@
  * request on the calling fiber).
  */
 
+import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -38,14 +40,18 @@ export const fromApiKey = (config: {
   readonly apiKey: Redacted.Redacted<string>;
   readonly secretApiKey: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
-}): Layer.Layer<Credentials> =>
-  Layer.succeed(
+}): Layer.Layer<Credentials, ConfigError> =>
+  Layer.effect(
     Credentials,
-    Effect.succeed({
-      apiKey: config.apiKey,
-      secretApiKey: config.secretApiKey,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
-    }),
+    Effect.map(
+      checkBaseUrl("Porkbun apiBaseUrl", config.apiBaseUrl ?? DEFAULT_API_BASE_URL),
+      (apiBaseUrl) =>
+        Effect.succeed({
+          apiKey: config.apiKey,
+          secretApiKey: config.secretApiKey,
+          apiBaseUrl,
+        }),
+    ),
   );
 
 /**
@@ -59,8 +65,8 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
   Credentials,
   /*@__PURE__*/ Effect.map(
     /*@__PURE__*/ Effect.gen(function* () {
-      const apiKey = process.env.PORKBUN_API_KEY;
-      const secretApiKey = process.env.PORKBUN_SECRET_API_KEY;
+      const apiKey = yield* EffectConfig.get("PORKBUN_API_KEY");
+      const secretApiKey = yield* EffectConfig.get("PORKBUN_SECRET_API_KEY");
 
       if (!apiKey || !secretApiKey) {
         return yield* new ConfigError({
@@ -71,7 +77,10 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
       return {
         apiKey: Redacted.make(apiKey),
         secretApiKey: Redacted.make(secretApiKey),
-        apiBaseUrl: process.env.PORKBUN_API_BASE_URL ?? DEFAULT_API_BASE_URL,
+        apiBaseUrl: yield* checkBaseUrl(
+          "PORKBUN_API_BASE_URL",
+          (yield* EffectConfig.get("PORKBUN_API_BASE_URL")) ?? DEFAULT_API_BASE_URL,
+        ),
       };
     }),
     (config) => Effect.succeed(config),

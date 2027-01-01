@@ -1,0 +1,34 @@
+{
+  "description": "Expose PUSH_TOO_MANY_EXPERIENCE_IDS on send: the page's \"Request errors\" section says \"`PUSH_TOO_MANY_EXPERIENCE_IDS`: You are trying to send push notifications to different Expo experiences, for example, `@username/projectAAA` and `@username/projectBBB`. Check the `details` field for a mapping of experience names to their associated push tokens from the request, and remove any from another experience.\" A failed request answers `{ errors: [{ code, message, ... }] }` (live probe 2026-12-14, VALIDATION_ERROR). Not yet confirmed with a live probe: it needs push tokens of two projects. The page gives no status; 400 is the status of the other validation failures.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/host.exp.push#TooManyExperienceIds",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": { "target": "smithy.api#String" },
+          "details": {
+            "target": "smithy.api#Document",
+            "traits": {
+              "smithy.api#documentation": "Each experience (`@owner/project`) with the push tokens of the request that belong to it."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "smithy.api#documentation": "The messages are for more than one project (Expo PUSH_TOO_MANY_EXPERIENCE_IDS). Send each project's messages in a request of its own.",
+          "com.distilled.openapi#errorMatchers": [
+            { "body": { "/errors/0/code": "PUSH_TOO_MANY_EXPERIENCE_IDS" } }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/host.exp.push#Send/errors",
+      "value": [{ "target": "host.exp.push#TooManyExperienceIds" }]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "description": "GET /v1/bundleIds/{id}/bundleIdCapabilities and GET /v1/bundleIds/{id}/relationships/bundleIdCapabilities take no `limit`, although Apple's document lists it. Live requests with `limit` on 2026-12-30 failed with 400 PARAMETER_ERROR.ILLEGAL: \"The parameter 'limit' can not be used with this request : This relationship does not support this parameter.\" Without it both return every capability.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.apple.appstoreconnect.bundleIds#BundleIdsBundleIdCapabilitiesGetToManyRelatedRequest/members/limit"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.apple.appstoreconnect.bundleIds#BundleIdsBundleIdCapabilitiesGetToManyRelated/traits/smithy.api#paginated/pageSize"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.apple.appstoreconnect.bundleIds#BundleIdsBundleIdCapabilitiesGetToManyRelationshipRequest/members/limit"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.apple.appstoreconnect.bundleIds#BundleIdsBundleIdCapabilitiesGetToManyRelationship/traits/smithy.api#paginated/pageSize"
+    }
+  ]
+}

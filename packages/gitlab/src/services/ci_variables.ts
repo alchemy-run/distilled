@@ -110,12 +110,14 @@ export interface DeleteAdminCiVariableRequest {
   /** Key of the instance variable. Must be 255 characters or fewer and contain only `A-Z`, `a-z`, `0-9`, and `_`. */
   key: string;
 }
+export interface DeleteAdminCiVariableResponse {}
 export interface DeleteGroupVariableRequest {
   /** ID or URL-encoded path of the group. */
   id: string;
   /** Key of the group variable. Must be 255 characters or fewer and contain only `A-Z`, `a-z`, `0-9`, and `_`. */
   key: string;
 }
+export interface DeleteGroupVariableResponse {}
 export interface DeleteProjectVariableRequest {
   /** ID or URL-encoded path of the project. */
   id: string;
@@ -126,6 +128,7 @@ export interface DeleteProjectVariableRequest {
   /** Environment scope of the variable. */
   filter_environment_scope_?: string | undefined;
 }
+export interface DeleteProjectVariableResponse {}
 export interface GetAdminCiVariableRequest {
   /** Key of the instance variable. Must be 255 characters or fewer and contain only `A-Z`, `a-z`, `0-9`, and `_`. */
   key: string;
@@ -301,12 +304,12 @@ export type DeleteAdminCiVariableError = GitLabOpError;
 /** Delete instance variable Deletes a specified instance variable. */
 export const deleteAdminCiVariable: API.OperationMethod<
   DeleteAdminCiVariableRequest,
-  APIEntitiesCiVariable,
+  DeleteAdminCiVariableResponse,
   DeleteAdminCiVariableError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(18, __c9, 0) as any as S.Schema<DeleteAdminCiVariableRequest>,
-  output: __S(2, __c1, 0) as any as S.Schema<APIEntitiesCiVariable>,
+  output: __S(20, __c10, 0) as any as S.Schema<DeleteAdminCiVariableResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -319,12 +322,12 @@ export type DeleteGroupVariableError = GitLabOpError;
 /** Delete a group variable Deletes a specified group variable. If there are multiple variables with the same key, use `filter` to select the correct `environment_scope`. */
 export const deleteGroupVariable: API.OperationMethod<
   DeleteGroupVariableRequest,
-  APIEntitiesCiVariable,
+  DeleteGroupVariableResponse,
   DeleteGroupVariableError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c10, 0) as any as S.Schema<DeleteGroupVariableRequest>,
-  output: __S(2, __c1, 0) as any as S.Schema<APIEntitiesCiVariable>,
+  input: __S(22, __c11, 0) as any as S.Schema<DeleteGroupVariableRequest>,
+  output: __S(20, __c10, 0) as any as S.Schema<DeleteGroupVariableResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -337,12 +340,12 @@ export type DeleteProjectVariableError = GitLabOpError;
 /** Delete a variable Deletes a project variable. If there are multiple variables with the same key, use `filter` to select the correct `environment_scope`. */
 export const deleteProjectVariable: API.OperationMethod<
   DeleteProjectVariableRequest,
-  APIEntitiesCiVariable,
+  DeleteProjectVariableResponse,
   DeleteProjectVariableError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(22, __c11, 0) as any as S.Schema<DeleteProjectVariableRequest>,
-  output: __S(2, __c1, 0) as any as S.Schema<APIEntitiesCiVariable>,
+  input: __S(24, __c12, 0) as any as S.Schema<DeleteProjectVariableRequest>,
+  output: __S(20, __c10, 0) as any as S.Schema<DeleteProjectVariableResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -359,7 +362,7 @@ export const getAdminCiVariable: API.OperationMethod<
   GetAdminCiVariableError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c12, 0) as any as S.Schema<GetAdminCiVariableRequest>,
+  input: __S(26, __c13, 0) as any as S.Schema<GetAdminCiVariableRequest>,
   output: __S(2, __c1, 0) as any as S.Schema<APIEntitiesCiVariable>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -379,8 +382,8 @@ export const getAdminCiVariables: API.PaginatedOperationMethod<
   APIEntitiesCiVariable
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(26, __c13, 0) as any as S.Schema<GetAdminCiVariablesRequest>,
-    output: __S(29, __c14, 1) as any as S.Schema<GetAdminCiVariablesResponse>,
+    input: __S(28, __c14, 0) as any as S.Schema<GetAdminCiVariablesRequest>,
+    output: __S(31, __c15, 1) as any as S.Schema<GetAdminCiVariablesResponse>,
     errors: [],
     serviceErrors: GitLabServiceErrors,
     protocol: GitLabProtocol,
@@ -400,7 +403,7 @@ export const getGroupVariable: API.OperationMethod<
   GetGroupVariableError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30, __c15, 0) as any as S.Schema<GetGroupVariableRequest>,
+  input: __S(32, __c16, 0) as any as S.Schema<GetGroupVariableRequest>,
   output: __S(2, __c1, 0) as any as S.Schema<APIEntitiesCiVariable>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
@@ -420,8 +423,8 @@ export const getGroupVariables: API.PaginatedOperationMethod<
   APIEntitiesCiVariable
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(32, __c16, 0) as any as S.Schema<GetGroupVariablesRequest>,
-    output: __S(29, __c14, 1) as any as S.Schema<GetGroupVariablesResponse>,
+    input: __S(34, __c17, 0) as any as S.Schema<GetGroupVariablesRequest>,
+    output: __S(31, __c15, 1) as any as S.Schema<GetGroupVariablesResponse>,
     errors: [],
     serviceErrors: GitLabServiceErrors,
     protocol: GitLabProtocol,
@@ -462,7 +465,7 @@ export const getProjectVariables: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(8, __c4, 0) as any as S.Schema<GetProjectVariablesRequest>,
-    output: __S(29, __c14, 1) as any as S.Schema<GetProjectVariablesResponse>,
+    output: __S(31, __c15, 1) as any as S.Schema<GetProjectVariablesResponse>,
     errors: [],
     serviceErrors: GitLabServiceErrors,
     protocol: GitLabProtocol,
@@ -700,6 +703,14 @@ function __c9(j: number): any {
 function __c10(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() => S.Struct({})).annotate({
+        identifier: "DeleteAdminCiVariableResponse",
+      });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
@@ -710,7 +721,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "DeleteGroupVariableRequest" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -727,7 +738,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "DeleteProjectVariableRequest" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -737,7 +748,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "GetAdminCiVariableRequest" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -748,17 +759,17 @@ function __c13(j: number): any {
       ).annotate({ identifier: "GetAdminCiVariablesRequest" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(2, __c1, 0));
     case 1:
-      return S.suspend(() => __S(28, __c14, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(30, __c15, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetAdminCiVariablesResponse",
       });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -769,7 +780,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "GetGroupVariableRequest" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

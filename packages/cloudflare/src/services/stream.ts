@@ -649,7 +649,7 @@ export interface CreateVideosDirectUploadRequest {
   creator?: string | undefined;
   /** Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first. */
   encodingMode?: EncodingMode | (string & {}) | undefined;
-  /** The date and time after upload when videos will not be accepted. */
+  /** The date and time after upload when videos will not be accepted. Defaults to 30 minutes from creation. */
   expiry?: string | undefined;
   /** The maximum duration in seconds for a video upload. Can be set for a video that is not yet uploaded to limit its duration. Uploads that exceed the specified duration will fail during processing. A value of `-1` means the value is unknown. */
   maxDurationSeconds: number;

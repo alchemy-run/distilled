@@ -6,7 +6,7 @@ the mirror saves the Markdown version of the documentation that Meta serves for 
 in [`llms.txt`](https://developers.facebook.com/documentation/threads/llms.txt)): the reference
 pages, one section and parameter table per endpoint, and the guides, with the fields and the
 example responses of each endpoint, for the
-[`@distilled.cloud/meta-threads`](https://github.com/alchemy-run/distilled) generator to read.
+[`@distilled.cloud/meta`](https://github.com/alchemy-run/distilled) generator to read.
 
 - `specs/_manifest.json` — every page, sorted
 - `specs/llms.txt` — Meta's index of the pages

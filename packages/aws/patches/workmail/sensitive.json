@@ -1,0 +1,10 @@
+{
+  "description": "The AWS API reference documents Token as a credential, a key or a one-time code, and the model does not mark it sensitive.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.workmail#AssumeImpersonationRoleResponse/members/Token/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

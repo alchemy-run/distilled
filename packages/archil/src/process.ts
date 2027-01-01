@@ -1,5 +1,7 @@
 /**
- * Archil sandbox processes -- hand-written.
+ * Archil sandbox processes. The messages are generated from
+ * `manual-specs/process.messages.json` and the patches in `patches/process/`;
+ * the connection is hand-written.
  *
  * `createSandboxConnection` mints a short-lived WebSocket URL; the process
  * protocol runs over that socket (the same protocol the official `disk` SDK
@@ -16,24 +18,49 @@
  *                             answered by `{type:"killed"|"resized"}`
  *
  * Offsets are positions in the process's combined output, so a reconnect
- * with `attach({ offset })` resumes without duplicating output. Processes
+ * with `attach` at an offset resumes without duplicating output. Processes
  * keep running when a socket closes.
+ *
+ * {@link run} and {@link attach} open a process's socket, as layers;
+ * {@link output}, {@link exit}, {@link write}, {@link closeStdin} and
+ * {@link id} are operations on the process provided to them.
+ *
+ * @example
+ * ```ts
+ * import * as Process from "@distilled.cloud/archil/Process";
+ *
+ * const program = Effect.gen(function* () {
+ *   yield* Process.write({ data: "hello\n" });
+ *   yield* Process.closeStdin();
+ *   return yield* Process.exit();
+ * }).pipe(Effect.provide(Process.run(sandbox.sid, "cat")));
+ * ```
  */
 
-import * as Category from "@distilled.cloud/core/category";
-import * as Cause from "effect/Cause";
+import * as Duplex from "@distilled.cloud/core/duplex";
+import { openWebSocket } from "@distilled.cloud/core/websocket";
+import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
-import * as Queue from "effect/Queue";
+import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
-import * as Schema from "effect/Schema";
+import * as Result from "effect/Result";
+import * as Socket from "effect/socket/Socket";
 import * as Stream from "effect/Stream";
+import { ProcessConnection, ProcessError } from "./process-protocol.ts";
 import { createSandboxConnection } from "./services/archil.ts";
+import {
+  attachProcess,
+  closeProcessStdin,
+  EVENTS,
+  killProcess,
+  processFrames,
+  resizeProcess,
+  startProcess,
+  type ProcessExited,
+  type ProcessFrame,
+} from "./services/process.ts";
 
-/** The process socket failed, or the runtime reported an error. */
-export class ProcessError extends Schema.TaggedError<ProcessError>()("ProcessError", {
-  message: Schema.String,
-  error: Schema.optional(Schema.String),
-}).pipe(Category.withServerError) {}
+export { ProcessError };
 
 export interface RunOptions {
   /** Working directory inside the sandbox. */
@@ -69,35 +96,24 @@ export interface ProcessResult extends ProcessExit {
 }
 
 /**
- * A process attached over one socket. The socket closes with the scope that
- * opened it; the process keeps running and can be re-attached by `id`.
+ * A process attached over one socket; {@link run} or {@link attach} opens it.
+ * The socket closes with the layer's scope; the process keeps running and can
+ * be re-attached by {@link id}.
  */
-export interface Process {
-  readonly id: string;
-  /** Output frames until the process exits. Consume once. */
-  readonly output: Stream.Stream<ProcessOutput, ProcessError>;
-  /** Wait for the process to exit. */
-  readonly exit: Effect.Effect<ProcessExit, ProcessError>;
-  /** Write to stdin. Strings are UTF-8 encoded. */
-  write(data: string | Uint8Array): Effect.Effect<void, ProcessError>;
-  /** Close stdin. */
-  readonly closeStdin: Effect.Effect<void, ProcessError>;
-}
+export class Process
+  extends /*@__PURE__*/ Context.Service<
+    Process,
+    {
+      readonly id: string;
+      readonly output: Stream.Stream<ProcessOutput, ProcessError>;
+      readonly exit: Effect.Effect<ProcessExit, ProcessError>;
+      readonly write: (data: string | Uint8Array) => Effect.Effect<void, ProcessError>;
+      readonly closeStdin: Effect.Effect<void, ProcessError>;
+    }
+  >()("ArchilProcess") {}
 
 const STDIN_CHUNK_BYTES = 1024 * 1024;
 const utf8 = new TextEncoder();
-
-type Event =
-  | { readonly type: "started" | "attached"; readonly process_id: string }
-  | {
-      readonly type: "exit";
-      readonly status: string;
-      readonly exit_code?: number | null;
-      readonly exit_reason?: string | null;
-      readonly cursor: number;
-    }
-  | { readonly type: "error"; readonly error: string; readonly message: string }
-  | { readonly type: "killed" | "resized" };
 
 const connectionUrl = (sid: string) =>
   createSandboxConnection({ sid }).pipe(
@@ -105,151 +121,149 @@ const connectionUrl = (sid: string) =>
   );
 
 const openSocket = (url: string) =>
-  Effect.acquireRelease(
-    Effect.callback<WebSocket, ProcessError>((resume) => {
-      const socket = new WebSocket(url);
-      socket.binaryType = "arraybuffer";
-      const onOpen = () => {
-        cleanup();
-        resume(Effect.succeed(socket));
-      };
-      const onError = () => {
-        cleanup();
-        resume(Effect.fail(new ProcessError({ message: "Process connection failed" })));
-      };
-      const cleanup = () => {
-        socket.removeEventListener("open", onOpen);
-        socket.removeEventListener("error", onError);
-      };
-      socket.addEventListener("open", onOpen);
-      socket.addEventListener("error", onError);
-      return Effect.sync(() => {
-        cleanup();
-        socket.close();
-      });
-    }),
-    (socket) => Effect.sync(() => socket.close()),
-    { interruptible: true },
+  openWebSocket(url).pipe(
+    Effect.mapError(() => new ProcessError({ message: "Process connection failed" })),
+    Effect.provide(Socket.layerWebSocketConstructorGlobal),
   );
 
-const parseOutput = (data: ArrayBuffer): ProcessOutput | ProcessError => {
-  const bytes = new Uint8Array(data);
-  if (bytes.byteLength < 9 || (bytes[0] !== 1 && bytes[0] !== 2)) {
-    return new ProcessError({ message: "Invalid process output frame" });
-  }
-  return {
-    stream: bytes[0] === 1 ? "stdout" : "stderr",
-    offset: Number(new DataView(data).getBigUint64(1)),
-    data: bytes.subarray(9),
-  };
-};
-
 /**
- * A text frame as an event, or the error for a frame that is none: text that
- * is not JSON, or JSON with no `type` to read (`null`, a number, an array).
+ * The runtime numbers no message: a reply answers the one request that waits.
+ * `cursor` is where the output already delivered ends.
  */
-const parseEvent = (data: unknown): Event | ProcessError => {
-  const text = String(data);
-  const invalid = () =>
-    new ProcessError({ message: `Invalid process event frame: ${text.slice(0, 200)}` });
-  try {
-    const event: unknown = JSON.parse(text);
-    return typeof (event as { readonly type?: unknown } | null)?.type === "string"
-      ? (event as Event)
-      : invalid();
-  } catch {
-    return invalid();
-  }
+const wire = (cursor: number): Duplex.Wire<ProcessError> => {
+  let waiting: Duplex.MessageId | undefined;
+  const frame = (payload: ProcessFrame): Incoming => [
+    { _tag: "Notification", method: "frame", payload },
+  ];
+  const answer = (reply: Extract<Incoming[number], { _tag: "Reply" }>["reply"]): Incoming => {
+    if (waiting === undefined) return [];
+    const id = waiting;
+    waiting = undefined;
+    return [{ _tag: "Reply", id, reply }];
+  };
+  const onOutput = (bytes: Uint8Array): Effect.Effect<Incoming, ProcessError> => {
+    if (bytes.byteLength < 9 || (bytes[0] !== 1 && bytes[0] !== 2)) {
+      return Effect.fail(new ProcessError({ message: "Invalid process output frame" }));
+    }
+    const offset = Number(new DataView(bytes.buffer, bytes.byteOffset).getBigUint64(1));
+    const data = bytes.subarray(9);
+    const end = offset + data.byteLength;
+    if (end <= cursor) return Effect.succeed([]);
+    const skip = Math.max(0, cursor - offset);
+    cursor = end;
+    return Effect.succeed(
+      frame({
+        type: "output",
+        stream: bytes[0] === 1 ? "stdout" : "stderr",
+        offset: offset + skip,
+        data: data.subarray(skip),
+      }),
+    );
+  };
+  const onMessage = (message: Duplex.TypedMessage): Effect.Effect<Incoming, ProcessError> => {
+    switch (message.type) {
+      case "started":
+      case "attached":
+      case "killed":
+      case "resized":
+        return Effect.succeed(answer({ _tag: "Success", value: message }));
+      case "exit":
+        return Effect.succeed(
+          frame({
+            ...message,
+            cursor: Math.max(cursor, message.cursor),
+          } as unknown as ProcessExited),
+        );
+      case "error":
+        return waiting === undefined
+          ? Effect.fail(new ProcessError({ message: message.message, error: message.error }))
+          : Effect.succeed(answer({ _tag: "Failure", error: message }));
+      default:
+        return Effect.succeed([]);
+    }
+  };
+  return Duplex.typedJson({
+    onUnreadable: ({ body }) =>
+      new ProcessError({
+        message:
+          body === undefined
+            ? "Process message can't be sent"
+            : `Invalid process event frame: ${String(Redacted.value(body)).slice(0, 200)}`,
+      }),
+    write: (message) => {
+      if (message._tag === "Request") waiting = message.id;
+      return undefined;
+    },
+    read: onMessage,
+    readBinary: onOutput,
+  });
 };
 
-const connect = Effect.fn(function* (sid: string, request: Record<string, unknown>) {
-  const url = yield* connectionUrl(sid);
-  const socket = yield* openSocket(url);
-  const output = yield* Queue.make<ProcessOutput, ProcessError | Cause.Done>();
-  let exited: ProcessExit | undefined;
-  let cursor = typeof request.offset === "number" ? request.offset : 0;
+type Incoming = ReadonlyArray<Duplex.IncomingMessage<ProcessError>>;
 
-  const ready = yield* Effect.callback<string, ProcessError>((resume) => {
-    let settled = false;
-    const settle = (effect: Effect.Effect<string, ProcessError>) => {
-      if (settled) return;
-      settled = true;
-      resume(effect);
-    };
-    socket.addEventListener("message", (message) => {
-      if (typeof message.data !== "string") {
-        const frame = parseOutput(message.data as ArrayBuffer);
-        if (frame instanceof ProcessError) {
-          Queue.failCauseUnsafe(output, Cause.fail(frame));
-          return;
-        }
-        // Skip bytes already delivered before a reconnect.
-        const end = frame.offset + frame.data.byteLength;
-        if (end <= cursor) return;
-        const skip = Math.max(0, cursor - frame.offset);
-        cursor = end;
-        Queue.offerUnsafe(output, {
-          ...frame,
-          offset: frame.offset + skip,
-          data: frame.data.subarray(skip),
-        });
-        return;
-      }
-      const event = parseEvent(message.data);
-      if (event instanceof ProcessError) {
-        // Nothing more can be read from this connection.
-        settle(Effect.fail(event));
-        Queue.failCauseUnsafe(output, Cause.fail(event));
-        socket.close();
-        return;
-      }
-      switch (event.type) {
-        case "started":
-        case "attached":
-          settle(Effect.succeed(event.process_id));
-          return;
-        case "exit":
-          exited = {
-            status: event.status,
-            exitCode: event.exit_code ?? undefined,
-            exitReason: event.exit_reason ?? undefined,
-            cursor: Math.max(cursor, event.cursor),
-          };
-          Queue.endUnsafe(output);
-          return;
-        case "error": {
-          const error = new ProcessError({ message: event.message, error: event.error });
-          settle(Effect.fail(error));
-          Queue.failCauseUnsafe(output, Cause.fail(error));
-          return;
-        }
-      }
-    });
-    socket.addEventListener("close", () => {
-      settle(Effect.fail(new ProcessError({ message: "Process connection closed before ready" })));
-      if (exited === undefined) {
-        Queue.failCauseUnsafe(
-          output,
-          Cause.fail(new ProcessError({ message: "Process connection closed before exit" })),
-        );
-      }
-    });
-    // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- the request holds the caller's strings, numbers and booleans, by their types (`RunOptions`, a process id, an offset, a size): they always serialize
-    socket.send(JSON.stringify(request));
+/** A new socket to the sandbox's processes. `closed` says what a close interrupts. */
+const open = Effect.fn(function* (sid: string, offset: number, closed: () => string) {
+  const socket = yield* openSocket(yield* connectionUrl(sid));
+  const connection = yield* Duplex.open<ProcessError>({
+    events: EVENTS(),
+    wire: wire(offset),
+    transport: {
+      pull: Effect.mapError(socket.pull, () => new ProcessError({ message: closed() })),
+      write: (frame) =>
+        Effect.mapError(
+          socket.write(frame),
+          () => new ProcessError({ message: "Process is disconnected" }),
+        ),
+      close: Effect.ignore(socket.close, { log: "Debug" }),
+    },
+    // The socket's reader is this buffer's only bound: output waits here until it is read.
+    eventBuffer: Number.MAX_SAFE_INTEGER,
+    onInvalid: ({ type, cause }) =>
+      new ProcessError({ message: `Invalid process ${type} message: ${String(cause)}` }),
+    onClosed: () => new ProcessError({ message: "Process is disconnected" }),
+    onOverflow: () => new ProcessError({ message: "Process output is not being read" }),
   });
+  return { connection, socket };
+});
 
-  const send = (data: string | Uint8Array) =>
-    Effect.try({
-      try: () => socket.send(typeof data === "string" ? data : new Uint8Array(data)),
-      catch: () => new ProcessError({ message: "Process is disconnected" }),
-    });
-
-  const outputStream = Stream.fromQueue(output);
-  const process: Process = {
-    id: ready,
-    output: outputStream,
-    exit: outputStream.pipe(
-      Stream.runDrain,
+const connect = Effect.fn(function* <E, R>(
+  sid: string,
+  offset: number,
+  first: Effect.Effect<{ readonly process_id: string }, E, R | ProcessConnection>,
+) {
+  let awaiting: "ready" | "exit" = "ready";
+  const { connection, socket } = yield* open(
+    sid,
+    offset,
+    () => `Process connection closed before ${awaiting}`,
+  );
+  const { process_id: id } = yield* Effect.provideService(first, ProcessConnection, connection);
+  awaiting = "exit";
+  let exited: ProcessExit | undefined;
+  const output = Stream.provideService(processFrames(), ProcessConnection, connection).pipe(
+    Stream.mapEffect(Effect.fromResult),
+    Stream.takeUntil((frame) => frame.type === "exit"),
+    Stream.filterMap((frame) => {
+      if (frame.type === "output") {
+        return Result.succeed<ProcessOutput>({
+          stream: frame.stream as ProcessOutput["stream"],
+          offset: frame.offset,
+          data: frame.data,
+        });
+      }
+      exited = {
+        status: frame.status,
+        exitCode: frame.exit_code ?? undefined,
+        exitReason: frame.exit_reason ?? undefined,
+        cursor: frame.cursor,
+      };
+      return Result.failVoid;
+    }),
+  );
+  return {
+    id,
+    output,
+    exit: Effect.suspend(() => (exited === undefined ? Stream.runDrain(output) : Effect.void)).pipe(
       Effect.flatMap(() =>
         exited
           ? Effect.succeed(exited)
@@ -259,92 +273,90 @@ const connect = Effect.fn(function* (sid: string, request: Record<string, unknow
     write: Effect.fn(function* (data: string | Uint8Array) {
       const bytes = typeof data === "string" ? utf8.encode(data) : data;
       for (let offset = 0; offset < bytes.byteLength; offset += STDIN_CHUNK_BYTES) {
-        yield* send(bytes.subarray(offset, offset + STDIN_CHUNK_BYTES));
+        yield* Effect.mapError(
+          socket.write(bytes.subarray(offset, offset + STDIN_CHUNK_BYTES)),
+          () => new ProcessError({ message: "Process is disconnected" }),
+        );
       }
     }),
-    closeStdin: send('{"type":"close_stdin"}'),
+    closeStdin: Effect.provideService(closeProcessStdin(), ProcessConnection, connection),
   };
-  return process;
 });
 
+const start = (sid: string, command: string, options: RunOptions = {}) =>
+  connect(
+    sid,
+    0,
+    startProcess({
+      command,
+      cwd: options.cwd,
+      env: options.env ?? {},
+      terminal:
+        typeof options.terminal === "object"
+          ? { cols: options.terminal.cols ?? 80, rows: options.terminal.rows ?? 24 }
+          : options.terminal,
+      timeout_seconds: options.timeoutSeconds,
+    }),
+  );
+
 /**
- * Start a command in a running sandbox and attach to it. The socket closes
- * with the scope; the process keeps running.
+ * Start a command in a running sandbox and attach to it. The command starts
+ * each time the layer is built. The socket closes with the layer's scope; the
+ * process keeps running.
  */
 export const run = (sid: string, command: string, options: RunOptions = {}) =>
-  connect(sid, {
-    type: "start",
-    command,
-    cwd: options.cwd,
-    env: options.env ?? {},
-    terminal:
-      typeof options.terminal === "object"
-        ? { cols: options.terminal.cols ?? 80, rows: options.terminal.rows ?? 24 }
-        : options.terminal,
-    timeout_seconds: options.timeoutSeconds,
-  });
+  Layer.effect(Process, start(sid, command, options));
 
 /** Re-attach to a running process, resuming its output at `offset`. */
 export const attach = (sid: string, processId: string, offset = 0) =>
-  connect(sid, { type: "attach", process_id: processId, offset });
+  Layer.effect(Process, connect(sid, offset, attachProcess({ process_id: processId, offset })));
 
-const control = Effect.fn(function* (
+/** The process's id, for a later {@link attach}, {@link kill} or {@link resize}. */
+export const id = (): Effect.Effect<string, never, Process> =>
+  Process.use((process) => Effect.succeed(process.id));
+
+/** Output frames until the process exits. Consume once. */
+export const output = (): Stream.Stream<ProcessOutput, ProcessError, Process> =>
+  Stream.unwrap(Process.use((process) => Effect.succeed(process.output)));
+
+/** Wait for the process to exit, dropping the output not read yet. */
+export const exit = (): Effect.Effect<ProcessExit, ProcessError, Process> =>
+  Process.use((process) => process.exit);
+
+/** Write to stdin. Strings are UTF-8 encoded. */
+export const write = (input: {
+  readonly data: string | Uint8Array;
+}): Effect.Effect<void, ProcessError, Process> =>
+  Process.use((process) => process.write(input.data));
+
+/** Close stdin. */
+export const closeStdin = (): Effect.Effect<void, ProcessError, Process> =>
+  Process.use((process) => process.closeStdin);
+
+/** Sends one request on a socket of its own. */
+const control = <A, E, R>(
   sid: string,
-  request: {
-    readonly type: "kill" | "resize";
-    readonly process_id: string;
-    readonly cols?: number;
-    readonly rows?: number;
-  },
-) {
-  const url = yield* connectionUrl(sid);
-  const expected = request.type === "kill" ? "killed" : "resized";
-  yield* Effect.scoped(
-    Effect.gen(function* () {
-      const socket = yield* openSocket(url);
-      yield* Effect.callback<void, ProcessError>((resume) => {
-        socket.addEventListener(
-          "message",
-          (message) => {
-            const event = parseEvent(message.data);
-            if (event instanceof ProcessError) {
-              resume(Effect.fail(event));
-            } else if (event.type === "error") {
-              resume(Effect.fail(new ProcessError({ message: event.message, error: event.error })));
-            } else if (event.type !== expected) {
-              resume(
-                Effect.fail(
-                  new ProcessError({ message: `Expected ${expected}, received ${event.type}` }),
-                ),
-              );
-            } else {
-              resume(Effect.void);
-            }
-          },
-          { once: true },
-        );
-        socket.addEventListener("close", () =>
-          resume(
-            Effect.fail(new ProcessError({ message: `Process ${request.type} connection closed` })),
-          ),
-        );
-        // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- the request holds the caller's strings, numbers and booleans, by their types (`RunOptions`, a process id, an offset, a size): they always serialize
-        socket.send(JSON.stringify(request));
-      });
-    }),
+  what: "kill" | "resize",
+  request: Effect.Effect<A, E, R | ProcessConnection>,
+) =>
+  Effect.scoped(
+    Effect.flatMap(
+      open(sid, 0, () => `Process ${what} connection closed`),
+      ({ connection }) =>
+        Effect.asVoid(Effect.provideService(request, ProcessConnection, connection)),
+    ),
   );
-});
 
 /** Kill a running process. */
 export const kill = (sid: string, processId: string) =>
-  control(sid, { type: "kill", process_id: processId });
+  control(sid, "kill", killProcess({ process_id: processId }));
 
 /** Resize a running process's pseudo-terminal. */
 export const resize = (
   sid: string,
   processId: string,
   size: { readonly cols: number; readonly rows: number },
-) => control(sid, { type: "resize", process_id: processId, ...size });
+) => control(sid, "resize", resizeProcess({ process_id: processId, ...size }));
 
 const utf8Decoder = () => new TextDecoder();
 
@@ -352,7 +364,7 @@ const utf8Decoder = () => new TextDecoder();
 export const exec = Effect.fn(function* (sid: string, command: string, options: RunOptions = {}) {
   return yield* Effect.scoped(
     Effect.gen(function* () {
-      const process = yield* run(sid, command, options);
+      const process = yield* start(sid, command, options);
       const out = utf8Decoder();
       const err = utf8Decoder();
       let stdout = "";
@@ -377,6 +389,7 @@ export const exec = Effect.fn(function* (sid: string, command: string, options: 
 
 const UPLOAD_COMMAND = `set -eu
 mkdir -p "$ARCHIL_FILE_PARENT"
+umask 077
 trap 'rm -f "$ARCHIL_FILE_TEMP"' EXIT HUP INT TERM
 : > "$ARCHIL_FILE_TEMP"
 cat > "$ARCHIL_FILE_TEMP"
@@ -384,7 +397,7 @@ chmod "$ARCHIL_FILE_MODE" "$ARCHIL_FILE_TEMP"
 mv -f "$ARCHIL_FILE_TEMP" "$ARCHIL_FILE_TARGET"
 trap - EXIT HUP INT TERM`;
 
-const transferId = () => Math.random().toString(36).slice(2, 12);
+const transferId = () => globalThis.crypto.randomUUID();
 
 const splitPath = (remotePath: string) => {
   const path = remotePath.startsWith("/") ? remotePath : `/${remotePath}`;
@@ -411,7 +424,7 @@ export const uploadFile = Effect.fn(function* (
   const { path, parent } = splitPath(remotePath);
   yield* Effect.scoped(
     Effect.gen(function* () {
-      const process = yield* run(sid, UPLOAD_COMMAND, {
+      const process = yield* start(sid, UPLOAD_COMMAND, {
         env: {
           ARCHIL_FILE_PARENT: parent,
           ARCHIL_FILE_TARGET: path,
@@ -440,7 +453,7 @@ export const downloadFile = Effect.fn(function* (sid: string, remotePath: string
   const { path } = splitPath(remotePath);
   return yield* Effect.scoped(
     Effect.gen(function* () {
-      const process = yield* run(sid, `cat -- "$ARCHIL_FILE_PATH"`, {
+      const process = yield* start(sid, `cat -- "$ARCHIL_FILE_PATH"`, {
         env: { ARCHIL_FILE_PATH: path },
       });
       const chunks: Uint8Array[] = [];

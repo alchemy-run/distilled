@@ -134,7 +134,7 @@ export class ResourceNotFoundException
       errorCode: /*@__PURE__*/ S.optional(S.String),
     },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ServiceQuotaExceededException
   extends /*@__PURE__*/ S.TaggedError<ServiceQuotaExceededException>()(
     "ServiceQuotaExceededException",
@@ -973,13 +973,13 @@ export type IntegrationType =
   | "GITHUB_ENTERPRISE"
   | (string & {});
 export interface OAuthCodeCredential {
-  authCode: string;
+  authCode: redacted.Redacted<string>;
 }
 export type SensitiveString = redacted.Redacted<string>;
 export interface OAuthClientCredential {
-  clientId: string;
+  clientId: redacted.Redacted<string>;
   clientSecret: redacted.Redacted<string>;
-  providerId?: string | undefined;
+  providerId?: redacted.Redacted<string> | undefined;
 }
 export interface ApiKeyCredential {
   apiKeyValue: redacted.Redacted<string>;
@@ -6314,15 +6314,15 @@ function __c26(j: number): any {
 function __c27(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ authCode: S.String })).annotate({
+      return S.suspend(() => S.Struct({ authCode: SensitiveString })).annotate({
         identifier: "OAuthCodeCredential",
       });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          clientId: S.String,
+          clientId: SensitiveString,
           clientSecret: SensitiveString,
-          providerId: S.optional(S.String),
+          providerId: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "OAuthClientCredential" });
     case 2:

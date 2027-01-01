@@ -13,7 +13,9 @@
  * self-hosted Sentry URL).
  */
 
+import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -35,13 +37,17 @@ export class Credentials
 export const fromApiKey = (config: {
   readonly apiKey: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
-}): Layer.Layer<Credentials> =>
-  Layer.succeed(
+}): Layer.Layer<Credentials, ConfigError> =>
+  Layer.effect(
     Credentials,
-    Effect.succeed({
-      apiKey: config.apiKey,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
-    }),
+    Effect.map(
+      checkBaseUrl("Sentry apiBaseUrl", config.apiBaseUrl ?? DEFAULT_API_BASE_URL),
+      (apiBaseUrl) =>
+        Effect.succeed({
+          apiKey: config.apiKey,
+          apiBaseUrl,
+        }),
+    ),
   );
 
 /**
@@ -54,7 +60,9 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
   Credentials,
   /*@__PURE__*/ Effect.map(
     /*@__PURE__*/ Effect.gen(function* () {
-      const apiKey = process.env.SENTRY_AUTH_TOKEN ?? process.env.SENTRY_API_KEY;
+      const apiKey =
+        (yield* EffectConfig.get("SENTRY_AUTH_TOKEN")) ??
+        (yield* EffectConfig.get("SENTRY_API_KEY"));
 
       if (!apiKey) {
         return yield* new ConfigError({
@@ -64,8 +72,12 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
 
       return {
         apiKey: Redacted.make(apiKey),
-        apiBaseUrl:
-          process.env.SENTRY_URL ?? process.env.SENTRY_API_BASE_URL ?? DEFAULT_API_BASE_URL,
+        apiBaseUrl: yield* checkBaseUrl(
+          "SENTRY_URL (or SENTRY_API_BASE_URL)",
+          (yield* EffectConfig.get("SENTRY_URL")) ??
+            (yield* EffectConfig.get("SENTRY_API_BASE_URL")) ??
+            DEFAULT_API_BASE_URL,
+        ),
       };
     }),
     (config) => Effect.succeed(config),

@@ -3,11 +3,8 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { YandexCloudServiceErrors } from "../errors.ts";
-import {
-  YandexCloudGrpcProtocol,
-  type YandexCloudOpError,
-  type YandexCloudOpContext,
-} from "../protocol.ts";
+import { YandexCloudGrpcProtocol } from "../protocol-grpc.ts";
+import { type YandexCloudOpError, type YandexCloudOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -31,15 +28,15 @@ export interface GetCloudMigrationStatusDashboardRequest {
   /** ID of the cloud. */
   cloudId?: string | undefined;
   /** Maximum number of failed registry dashboards to return. */
-  failedRegistriesLimit?: string | undefined;
+  failedRegistriesLimit?: bigint | undefined;
   /** Maximum number of in-progress registry dashboards to return. */
-  inProgressRegistriesLimit?: string | undefined;
+  inProgressRegistriesLimit?: bigint | undefined;
   /** Maximum number of failed repositories to return for each registry dashboard. */
-  failedRepositoriesLimit?: string | undefined;
+  failedRepositoriesLimit?: bigint | undefined;
   /** Maximum number of failed tags to return for each registry dashboard. */
-  failedTagsLimit?: string | undefined;
+  failedTagsLimit?: bigint | undefined;
   /** Maximum number of in-progress repositories to return for each registry dashboard. */
-  inProgressRepositoriesLimit?: string | undefined;
+  inProgressRepositoriesLimit?: bigint | undefined;
 }
 /** Migration status. */
 export type MigrationStatus =
@@ -53,19 +50,19 @@ export type MigrationStatus =
 /** Migration counters grouped by status. */
 export interface MigrationCounters {
   /** Total number of migration records. */
-  total: string;
+  total: bigint;
   /** Number of completed migration records. */
-  completed: string;
+  completed: bigint;
   /** Number of migration records currently in progress. */
-  inProgress: string;
+  inProgress: bigint;
   /** Number of created migration records. */
-  created: string;
+  created: bigint;
   /** Number of scheduled migration records. */
-  scheduled: string;
+  scheduled: bigint;
   /** Number of failed migration records. */
-  failed: string;
+  failed: bigint;
   /** Number of migration records whose source resource was not found. */
-  notFound: string;
+  notFound: bigint;
 }
 /** Cloud migration progress counters. */
 export interface CloudMigrationProgressCounters {
@@ -141,15 +138,15 @@ export interface GetFolderMigrationStatusDashboardRequest {
   /** ID of the folder. */
   folderId?: string | undefined;
   /** Maximum number of failed registry dashboards to return. */
-  failedRegistriesLimit?: string | undefined;
+  failedRegistriesLimit?: bigint | undefined;
   /** Maximum number of in-progress registry dashboards to return. */
-  inProgressRegistriesLimit?: string | undefined;
+  inProgressRegistriesLimit?: bigint | undefined;
   /** Maximum number of failed repositories to return for each registry dashboard. */
-  failedRepositoriesLimit?: string | undefined;
+  failedRepositoriesLimit?: bigint | undefined;
   /** Maximum number of failed tags to return for each registry dashboard. */
-  failedTagsLimit?: string | undefined;
+  failedTagsLimit?: bigint | undefined;
   /** Maximum number of in-progress repositories to return for each registry dashboard. */
-  inProgressRepositoriesLimit?: string | undefined;
+  inProgressRepositoriesLimit?: bigint | undefined;
 }
 export interface GetFolderMigrationStatusDashboardResponse {
   /** ID of the folder. */
@@ -436,11 +433,11 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           cloudId: S.optional(S.String),
-          failedRegistriesLimit: S.optional(S.String),
-          inProgressRegistriesLimit: S.optional(S.String),
-          failedRepositoriesLimit: S.optional(S.String),
-          failedTagsLimit: S.optional(S.String),
-          inProgressRepositoriesLimit: S.optional(S.String),
+          failedRegistriesLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
+          inProgressRegistriesLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
+          failedRepositoriesLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
+          failedTagsLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
+          inProgressRepositoriesLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -453,11 +450,11 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          cloudId: S.String,
-          status: S.String,
+          cloudId: S.String.pipe(S.withDecodingDefaultKey("")),
+          status: S.String.pipe(S.withDecodingDefaultKey("MIGRATION_STATUS_UNSPECIFIED")),
           progress: S.optional(__S(17, __c1, 1)),
-          topFailedRegistries: __S(24, __c1, 8),
-          topInProgressRegistries: __S(24, __c1, 8),
+          topFailedRegistries: __S(24, __c1, 8).pipe(S.withDecodingDefaultKey([])),
+          topInProgressRegistries: __S(24, __c1, 8).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetCloudMigrationStatusDashboardResponse" });
   }
@@ -467,13 +464,13 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          total: S.String,
-          completed: S.String,
-          inProgress: S.String,
-          created: S.String,
-          scheduled: S.String,
-          failed: S.String,
-          notFound: S.String,
+          total: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          completed: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          inProgress: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          created: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          scheduled: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          failed: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          notFound: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "MigrationCounters" });
     case 1:
@@ -494,10 +491,10 @@ function __c1(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          repositoryName: S.String,
-          status: S.String,
-          errorCode: S.String,
-          errorMessage: S.String,
+          repositoryName: S.String.pipe(S.withDecodingDefaultKey("")),
+          status: S.String.pipe(S.withDecodingDefaultKey("MIGRATION_STATUS_UNSPECIFIED")),
+          errorCode: S.String.pipe(S.withDecodingDefaultKey("")),
+          errorMessage: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "RepositoryMigrationStatus" });
     case 4:
@@ -505,11 +502,11 @@ function __c1(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          repositoryName: S.String,
-          tag: S.String,
-          status: S.String,
-          errorCode: S.String,
-          errorMessage: S.String,
+          repositoryName: S.String.pipe(S.withDecodingDefaultKey("")),
+          tag: S.String.pipe(S.withDecodingDefaultKey("")),
+          status: S.String.pipe(S.withDecodingDefaultKey("MIGRATION_STATUS_UNSPECIFIED")),
+          errorCode: S.String.pipe(S.withDecodingDefaultKey("")),
+          errorMessage: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "TagMigrationStatus" });
     case 6:
@@ -517,12 +514,12 @@ function __c1(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          registryId: S.String,
-          status: S.String,
+          registryId: S.String.pipe(S.withDecodingDefaultKey("")),
+          status: S.String.pipe(S.withDecodingDefaultKey("MIGRATION_STATUS_UNSPECIFIED")),
           progress: S.optional(__S(18, __c1, 2)),
-          topFailedRepositories: __S(20, __c1, 4),
-          topFailedTags: __S(22, __c1, 6),
-          topInProgressRepositories: __S(20, __c1, 4),
+          topFailedRepositories: __S(20, __c1, 4).pipe(S.withDecodingDefaultKey([])),
+          topFailedTags: __S(22, __c1, 6).pipe(S.withDecodingDefaultKey([])),
+          topInProgressRepositories: __S(20, __c1, 4).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "MigrationStatusDashboard" });
     case 8:
@@ -535,11 +532,11 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String),
-          failedRegistriesLimit: S.optional(S.String),
-          inProgressRegistriesLimit: S.optional(S.String),
-          failedRepositoriesLimit: S.optional(S.String),
-          failedTagsLimit: S.optional(S.String),
-          inProgressRepositoriesLimit: S.optional(S.String),
+          failedRegistriesLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
+          inProgressRegistriesLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
+          failedRepositoriesLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
+          failedTagsLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
+          inProgressRepositoriesLimit: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -552,11 +549,11 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          folderId: S.String,
-          status: S.String,
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
+          status: S.String.pipe(S.withDecodingDefaultKey("MIGRATION_STATUS_UNSPECIFIED")),
           progress: S.optional(__S(17, __c1, 1)),
-          topFailedRegistries: __S(24, __c1, 8),
-          topInProgressRegistries: __S(24, __c1, 8),
+          topFailedRegistries: __S(24, __c1, 8).pipe(S.withDecodingDefaultKey([])),
+          topInProgressRegistries: __S(24, __c1, 8).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetFolderMigrationStatusDashboardResponse" });
   }
@@ -586,20 +583,20 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(64, __c4, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(64, __c4, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(65, __c4, 1)),
           response: S.optional(S.Unknown),

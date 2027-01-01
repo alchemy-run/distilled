@@ -17,11 +17,16 @@
  */
 
 import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
+import {
+  restProtocol,
+  type RestErrorInfo,
+  type RestParseErrorInfo,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
-import { Credentials } from "./credentials.ts";
+import { ApiBaseUrl, Credentials } from "./credentials.ts";
 import {
   UnknownApacheSupersetError,
   ApacheSupersetParseError,
@@ -38,10 +43,19 @@ import {
  */
 export type ApacheSupersetOpError =
   | ApacheSupersetServiceError
-  | ErrorOf<typeof ApacheSupersetProtocol>;
+  | ErrorOf<typeof ApacheSupersetProtocol | typeof ApacheSupersetPublicProtocol>;
 
-/** Context (requirements) shared by every generated Apache Superset operation. */
+/** Context (requirements) of every Apache Superset operation that sends credentials. */
 export type ApacheSupersetOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the operations the spec marks public, which send no credentials. */
+export type ApacheSupersetPublicOpContext = HttpClient.HttpClient;
+
+const failures = {
+  unknownError: (info: RestErrorInfo) => new UnknownApacheSupersetError(unknownErrorProps(info)),
+  parseError: ({ body, cause }: RestParseErrorInfo) =>
+    new ApacheSupersetParseError({ body, cause }),
+};
 
 export const ApacheSupersetProtocol = /*@__PURE__*/ restProtocol({
   // The Credentials service holds an effect -- resolving it here (per
@@ -51,6 +65,12 @@ export const ApacheSupersetProtocol = /*@__PURE__*/ restProtocol({
   headers: (creds) => ({
     Authorization: `Bearer ${Redacted.value(creds.apiKey)}`,
   }),
-  unknownError: (info) => new UnknownApacheSupersetError(unknownErrorProps(info)),
-  parseError: ({ body, cause }) => new ApacheSupersetParseError({ body, cause }),
+  ...failures,
+});
+
+export const ApacheSupersetPublicProtocol = /*@__PURE__*/ restProtocol({
+  credentials: /*@__PURE__*/ Effect.flatten(ApiBaseUrl),
+  baseUrl: (apiBaseUrl) => apiBaseUrl,
+  headers: () => ({}),
+  ...failures,
 });

@@ -129,9 +129,9 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          secretId: S.String,
-          versionId: S.String,
-          entries: __S(2, __c0, 2),
+          secretId: S.String.pipe(S.withDecodingDefaultKey("")),
+          versionId: S.String.pipe(S.withDecodingDefaultKey("")),
+          entries: __S(2, __c0, 2).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "GetExResponse" });
   }
@@ -157,7 +157,7 @@ function __c1(j: number): any {
         S.Struct({
           textValue: S.optional(S.String),
           binaryValue: S.optional(S.String),
-          key: S.String,
+          key: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "PayloadEntry" });
     case 2:
@@ -165,8 +165,8 @@ function __c1(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          versionId: S.String,
-          entries: __S(6, __c1, 2),
+          versionId: S.String.pipe(S.withDecodingDefaultKey("")),
+          entries: __S(6, __c1, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetPayloadResponse" });
   }

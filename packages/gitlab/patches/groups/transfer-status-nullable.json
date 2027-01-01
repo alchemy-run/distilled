@@ -1,0 +1,20 @@
+{
+  "description": "getGroupTransfer answers `null` in fields the spec types as plain strings. The spec's own descriptions say so: `status` is \"`null` if no transfer was requested, or if the latest transfer succeeded\", `scheduled_at` is \"`null` unless `status` is `scheduled` or `in_progress`\" and `error` is \"`null` unless `status` is `failed`\".",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.gitlab.groups#APIEntitiesNamespaceTransferStatus/members/status/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gitlab.groups#APIEntitiesNamespaceTransferStatus/members/scheduled_at/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gitlab.groups#APIEntitiesNamespaceTransferStatus/members/error/traits/com.distilled.openapi#nullable",
+      "value": {}
+    }
+  ]
+}

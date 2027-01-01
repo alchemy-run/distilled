@@ -8,6 +8,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -31,6 +32,22 @@ export class Credentials
     "WorkosCredentials",
   ) {}
 
+/** Base URL of the operations that send no credentials; `credentials` and `CredentialsFromEnv` set it. */
+export const ApiBaseUrl = /*@__PURE__*/ Context.Reference<Effect.Effect<string>>(
+  "WorkosApiBaseUrl",
+  { defaultValue: () => Effect.succeed(DEFAULT_API_BASE_URL) },
+);
+
+const layerOf = (config: Config): Layer.Layer<Credentials, ConfigError> =>
+  Layer.unwrap(
+    Effect.map(checkBaseUrl("Workos apiBaseUrl", config.apiBaseUrl), (apiBaseUrl) =>
+      Layer.mergeAll(
+        Layer.succeed(Credentials, Effect.succeed({ ...config, apiBaseUrl })),
+        Layer.succeed(ApiBaseUrl, Effect.succeed(apiBaseUrl)),
+      ),
+    ),
+  );
+
 const envConfig = /*@__PURE__*/ EffectConfig.all({
   apiKey: /*@__PURE__*/ EffectConfig.String("WORKOS_API_KEY"),
   apiBaseUrl: /*@__PURE__*/ EffectConfig.String("WORKOS_API_URL").pipe(
@@ -42,8 +59,7 @@ const envConfig = /*@__PURE__*/ EffectConfig.all({
  * Its configuration is read and checked once, when the layer is built: a
  * problem there fails the layer with `ConfigError`.
  */
-export const CredentialsFromEnv = /*@__PURE__*/ Layer.effect(
-  Credentials,
+export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.unwrap(
   /*@__PURE__*/ Effect.map(
     /*@__PURE__*/ envConfig.pipe(
       /*@__PURE__*/ Effect.mapError(
@@ -57,7 +73,7 @@ export const CredentialsFromEnv = /*@__PURE__*/ Layer.effect(
         apiBaseUrl,
       })),
     ),
-    (config) => Effect.succeed(config),
+    layerOf,
   ),
 );
 
@@ -65,11 +81,8 @@ export const CredentialsFromEnv = /*@__PURE__*/ Layer.effect(
 export const credentials = (config: {
   readonly apiKey: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
-}): Layer.Layer<Credentials> =>
-  Layer.succeed(
-    Credentials,
-    Effect.succeed({
-      apiKey: config.apiKey,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
-    }),
-  );
+}): Layer.Layer<Credentials, ConfigError> =>
+  layerOf({
+    apiKey: config.apiKey,
+    apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
+  });

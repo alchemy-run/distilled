@@ -4,9 +4,9 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { YandexCloudServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
+import { YandexCloudGrpcProtocol } from "../protocol-grpc.ts";
 import {
   YandexCloudProtocol,
-  YandexCloudGrpcProtocol,
   type YandexCloudOpError,
   type YandexCloudOpContext,
 } from "../protocol.ts";
@@ -34,14 +34,14 @@ export type StringMap = { [key: string]: string | undefined };
 /** Fixed Scale Policy. */
 export interface ScalePolicyFixedScale {
   /** Fixed Size. */
-  size?: string | undefined;
+  size?: bigint | undefined;
 }
 /** Auto Scale Policy. */
 export interface ScalePolicyAutoScale {
   /** Min Size. */
-  minSize?: string | undefined;
+  minSize?: bigint | undefined;
   /** Max Size. */
-  maxSize?: string | undefined;
+  maxSize?: bigint | undefined;
 }
 /** Scale Policy. */
 export interface ScalePolicy {
@@ -110,13 +110,13 @@ export interface NetworkConfig {
 export interface LoggingConfigMoniumLoggingConfig {}
 /** Logging Config. */
 export interface LoggingConfig {
-  /** Unsupported. Ignored. Configure monium to enable delivery. To disable delivery on update, clear logging with the logging update mask. */
+  /** Deprecated. Use monium instead. On create, true enables Monium delivery to the cluster folder. To disable delivery on update, clear logging with the logging update mask. */
   enabled?: boolean | undefined;
-  /** Logs should be written to default log group for specified folder. Unsupported. Requests specifying this destination are rejected. Use monium instead. */
+  /** Legacy Cloud Logging folder ID. Ignored on create. */
   folderId?: string | undefined;
-  /** Logging Group ID. Unsupported. Requests specifying this destination are rejected. Use monium instead. */
+  /** Deprecated. Use monium to enable log delivery. This Cloud Logging group ID is ignored on create. */
   logGroupId?: string | undefined;
-  /** Required to enable log delivery. An empty Monium configuration uses the default cluster. */
+  /** Enables log delivery to Monium. An empty configuration uses the default cluster. */
   monium?: LoggingConfigMoniumLoggingConfig | undefined;
 }
 export type AnytimeMaintenanceWindow = LoggingConfigMoniumLoggingConfig;
@@ -133,7 +133,7 @@ export type WeeklyMaintenanceWindowWeekDay =
 export interface WeeklyMaintenanceWindow {
   day?: WeeklyMaintenanceWindowWeekDay | undefined;
   /** Hour of the day in UTC. */
-  hour?: string | undefined;
+  hour?: bigint | undefined;
 }
 export interface MaintenanceWindow {
   anytime?: LoggingConfigMoniumLoggingConfig | undefined;
@@ -333,7 +333,7 @@ export interface ListAccessBindingsRequest {
   /** ID of the resource to list access bindings for. To get the resource ID, use a corresponding List request. For example, use the [yandex.cloud.resourcemanager.v1.CloudService.List] request to get the Cloud resource ID. */
   resourceId: string;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than [page_size], the service returns a [ListAccessBindingsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set [page_token] to the [ListAccessBindingsResponse.next_page_token] returned by a previous list request to get the next page of results. */
   pageToken?: string | undefined;
 }
@@ -363,7 +363,7 @@ export interface ListClustersRequest {
   /** ID of the folder to list Spark clusters in. */
   folderId?: string | undefined;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than `page_size`, the service returns a `next_page_token` that can be used to get the next page of results in subsequent ListClusters requests. Acceptable values are 0 to 1000, inclusive. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set `page_token` to the `next_page_token` returned by a previous ListClusters request to get the next page of results. */
   pageToken?: string | undefined;
   /** String that describes a display filter. */
@@ -417,7 +417,7 @@ export interface ListOperationsRequest {
   /** ID of the Spark cluster. */
   clusterId?: string | undefined;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than `page_size`, the service returns a `next_page_token` that can be used to get the next page of results in subsequent ListOperations requests. Acceptable values are 0 to 1000, inclusive. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set `page_token` to the `next_page_token` returned by a previous ListOperations request to get the next page of results. */
   pageToken?: string | undefined;
 }
@@ -562,7 +562,20 @@ export interface UpdateAccessBindingsResponse {
   response?: unknown | undefined;
 }
 /** Cluster Update Configuration. */
-export type UpdateClusterConfigSpec = ClusterConfig;
+export interface UpdateClusterConfigSpec {
+  /** Resource Pools. */
+  resourcePools?: ResourcePools | undefined;
+  /** Configuration for HistoryServer. */
+  historyServer?: HistoryServerConfig | undefined;
+  /** Container custom environment dependencies. */
+  dependencies?: Dependencies | undefined;
+  /** Metastore Cluster. */
+  metastore?: Metastore | undefined;
+  /** Spark version. Format: "Major.Minor". */
+  sparkVersion?: string | undefined;
+  /** Job Environment ID. */
+  environmentId?: string | undefined;
+}
 /** Network Update Configuration. */
 export interface UpdateNetworkConfigSpec {
   /** User security groups. */
@@ -579,7 +592,7 @@ export interface UpdateClusterRequest {
   /** Cluster Labels. */
   labels?: StringMap | undefined;
   /** Cluster Update Configuration. */
-  configSpec?: ClusterConfig | undefined;
+  configSpec?: UpdateClusterConfigSpec | undefined;
   /** Network Update Configuration. */
   networkSpec?: UpdateNetworkConfigSpec | undefined;
   /** Deletion Protection inhibits deletion of the cluster. */
@@ -831,7 +844,7 @@ export const updateCluster: API.OperationMethod<
   UpdateClusterError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(161, __c5, 1) as any as S.Schema<UpdateClusterRequest>,
+  input: __S(162, __c5, 2) as any as S.Schema<UpdateClusterRequest>,
   output: __S(34, __c1, 2) as any as S.Schema<UpdateClusterResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -851,13 +864,13 @@ function __c0(j: number): any {
           name: S.optional(S.String),
           description: S.optional(S.String),
           labels: S.optional(__S(96, __c3, 0)),
-          config: S.optional(__S(106, __c3, 10)),
-          network: S.optional(__S(64, __c2, 0)),
+          config: S.optional(__S(64, __c2, 0)),
+          network: S.optional(__S(65, __c2, 1)),
           deletionProtection: S.optional(S.Boolean),
           serviceAccountId: S.optional(S.String),
-          logging: S.optional(__S(108, __c3, 12)),
-          maintenanceWindow: S.optional(__S(110, __c3, 14)),
-          maintenanceWindows: S.optional(__S(115, __c3, 19)),
+          logging: S.optional(__S(107, __c3, 11)),
+          maintenanceWindow: S.optional(__S(109, __c3, 13)),
+          maintenanceWindows: S.optional(__S(114, __c3, 18)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -876,20 +889,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(32, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(32, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(33, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -902,8 +915,19 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          subnetIds: S.optional(__S(103, __c3, 7)),
-          securityGroupIds: S.optional(__S(103, __c3, 7)),
+          resourcePools: S.optional(__S(101, __c3, 5)),
+          historyServer: S.optional(__S(102, __c3, 6)),
+          dependencies: S.optional(__S(104, __c3, 8)),
+          metastore: S.optional(__S(105, __c3, 9)),
+          sparkVersion: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          environmentId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+        }),
+      ).annotate({ identifier: "ClusterConfig" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          subnetIds: S.optional(__S(103, __c3, 7)).pipe(S.withDecodingDefaultKey([])),
+          securityGroupIds: S.optional(__S(103, __c3, 7)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "NetworkConfig" });
   }
@@ -915,14 +939,14 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          size: S.optional(S.String),
+          size: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ScalePolicyFixedScale" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          minSize: S.optional(S.String),
-          maxSize: S.optional(S.String),
+          minSize: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          maxSize: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ScalePolicyAutoScale" });
     case 3:
@@ -935,9 +959,9 @@ function __c3(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          resourcePresetId: S.optional(S.String),
+          resourcePresetId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           scalePolicy: S.optional(__S(99, __c3, 3)),
-          preemptible: S.optional(S.Boolean),
+          preemptible: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "ResourcePool" });
     case 5:
@@ -950,7 +974,7 @@ function __c3(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
+          enabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "HistoryServerConfig" });
     case 7:
@@ -958,85 +982,74 @@ function __c3(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          pipPackages: S.optional(__S(103, __c3, 7)),
-          debPackages: S.optional(__S(103, __c3, 7)),
+          pipPackages: S.optional(__S(103, __c3, 7)).pipe(S.withDecodingDefaultKey([])),
+          debPackages: S.optional(__S(103, __c3, 7)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Dependencies" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          clusterId: S.optional(S.String),
+          clusterId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Metastore" });
     case 10:
-      return S.suspend(() =>
-        S.Struct({
-          resourcePools: S.optional(__S(101, __c3, 5)),
-          historyServer: S.optional(__S(102, __c3, 6)),
-          dependencies: S.optional(__S(104, __c3, 8)),
-          metastore: S.optional(__S(105, __c3, 9)),
-          sparkVersion: S.optional(S.String),
-          environmentId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ClusterConfig" });
-    case 11:
       return S.suspend(() => S.Struct({})).annotate({
         identifier: "LoggingConfigMoniumLoggingConfig",
       });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          folderId: S.optional(S.String),
+          logGroupId: S.optional(S.String),
+          monium: S.optional(__S(106, __c3, 10)),
+        }),
+      ).annotate({ identifier: "LoggingConfig" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
-          folderId: S.optional(S.String),
-          logGroupId: S.optional(S.String),
-          monium: S.optional(__S(107, __c3, 11)),
+          day: S.optional(S.String).pipe(S.withDecodingDefaultKey("WEEK_DAY_UNSPECIFIED")),
+          hour: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
-      ).annotate({ identifier: "LoggingConfig" });
+      ).annotate({ identifier: "WeeklyMaintenanceWindow" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          day: S.optional(S.String),
-          hour: S.optional(S.String),
+          anytime: S.optional(__S(106, __c3, 10)),
+          weeklyMaintenanceWindow: S.optional(__S(108, __c3, 12)),
         }),
-      ).annotate({ identifier: "WeeklyMaintenanceWindow" });
+      ).annotate({ identifier: "MaintenanceWindow" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          anytime: S.optional(__S(107, __c3, 11)),
-          weeklyMaintenanceWindow: S.optional(__S(109, __c3, 13)),
+          hours: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          minutes: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          seconds: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          nanos: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
         }),
-      ).annotate({ identifier: "MaintenanceWindow" });
+      ).annotate({ identifier: "TimeOfDay" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          hours: S.optional(S.Number),
-          minutes: S.optional(S.Number),
-          seconds: S.optional(S.Number),
-          nanos: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "TimeOfDay" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          day: S.optional(S.String),
-          startTime: S.optional(__S(111, __c3, 15)),
+          day: S.optional(S.String).pipe(S.withDecodingDefaultKey("DAY_OF_WEEK_UNSPECIFIED")),
+          startTime: S.optional(__S(110, __c3, 14)),
           duration: S.optional(S.String),
-          allowTemporaryUnavailability: S.optional(S.Boolean),
+          allowTemporaryUnavailability: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "MaintenanceWindowSlot" });
+    case 16:
+      return S.Array(__S(111, __c3, 15));
     case 17:
-      return S.Array(__S(112, __c3, 16));
+      return S.suspend(() =>
+        S.Struct({
+          slots: S.optional(__S(112, __c3, 16)).pipe(S.withDecodingDefaultKey([])),
+        }),
+      ).annotate({ identifier: "WeeklyMaintenanceSchedule" });
     case 18:
       return S.suspend(() =>
         S.Struct({
-          slots: S.optional(__S(113, __c3, 17)),
-        }),
-      ).annotate({ identifier: "WeeklyMaintenanceSchedule" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          anytime: S.optional(__S(107, __c3, 11)),
-          weeklyMaintenanceSchedule: S.optional(__S(114, __c3, 18)),
+          anytime: S.optional(__S(106, __c3, 10)),
+          weeklyMaintenanceSchedule: S.optional(__S(113, __c3, 17)),
         }),
       ).annotate({ identifier: "MaintenanceWindows" });
   }
@@ -1063,10 +1076,21 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          resourcePools: S.optional(__S(101, __c3, 5)),
+          historyServer: S.optional(__S(102, __c3, 6)),
+          dependencies: S.optional(__S(104, __c3, 8)),
+          metastore: S.optional(__S(105, __c3, 9)),
+          sparkVersion: S.optional(S.String),
+          environmentId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UpdateClusterConfigSpec" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           securityGroupIds: S.optional(__S(103, __c3, 7)),
         }),
       ).annotate({ identifier: "UpdateNetworkConfigSpec" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           clusterId: S.optional(S.String),
@@ -1074,13 +1098,13 @@ function __c5(j: number): any {
           name: S.optional(S.String),
           description: S.optional(S.String),
           labels: S.optional(__S(96, __c3, 0)),
-          configSpec: S.optional(__S(106, __c3, 10)),
-          networkSpec: S.optional(__S(160, __c5, 0)),
+          configSpec: S.optional(__S(160, __c5, 0)),
+          networkSpec: S.optional(__S(161, __c5, 1)),
           deletionProtection: S.optional(S.Boolean),
           serviceAccountId: S.optional(S.String),
-          logging: S.optional(__S(108, __c3, 12)),
-          maintenanceWindow: S.optional(__S(110, __c3, 14)),
-          maintenanceWindows: S.optional(__S(115, __c3, 19)),
+          logging: S.optional(__S(107, __c3, 11)),
+          maintenanceWindow: S.optional(__S(109, __c3, 13)),
+          maintenanceWindows: S.optional(__S(114, __c3, 18)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1114,8 +1138,8 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          url: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          url: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "UILink" });
     case 1:
@@ -1123,7 +1147,7 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          info: S.String,
+          info: S.String.pipe(S.withDecodingDefaultKey("")),
           delayedUntil: S.optional(S.String),
           latestMaintenanceTime: S.optional(S.String),
           nextMaintenanceWindowTime: S.optional(S.String),
@@ -1132,23 +1156,23 @@ function __c7(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(96, __c3, 0),
-          config: S.optional(__S(106, __c3, 10)),
-          status: S.String,
-          network: S.optional(__S(64, __c2, 0)),
-          deletionProtection: S.Boolean,
-          serviceAccountId: S.String,
-          logging: S.optional(__S(108, __c3, 12)),
-          health: S.String,
-          links: __S(225, __c7, 1),
-          maintenanceWindow: S.optional(__S(110, __c3, 14)),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(96, __c3, 0).pipe(S.withDecodingDefaultKey({})),
+          config: S.optional(__S(64, __c2, 0)),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNKNOWN")),
+          network: S.optional(__S(65, __c2, 1)),
+          deletionProtection: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          serviceAccountId: S.String.pipe(S.withDecodingDefaultKey("")),
+          logging: S.optional(__S(107, __c3, 11)),
+          health: S.String.pipe(S.withDecodingDefaultKey("HEALTH_UNKNOWN")),
+          links: __S(225, __c7, 1).pipe(S.withDecodingDefaultKey([])),
+          maintenanceWindow: S.optional(__S(109, __c3, 13)),
           plannedOperation: S.optional(__S(226, __c7, 2)),
-          maintenanceWindows: S.optional(__S(115, __c3, 19)),
+          maintenanceWindows: S.optional(__S(114, __c3, 18)),
         }),
       ).annotate({ identifier: "GetClusterResponse" });
   }
@@ -1159,7 +1183,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1173,8 +1197,8 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: __S(288, __c9, 0),
-          nextPageToken: S.String,
+          accessBindings: __S(288, __c9, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAccessBindingsResponse" });
   }
@@ -1190,16 +1214,16 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          type: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Subject" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          roleId: S.optional(S.String),
+          roleId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           subject: S.optional(__S(320, __c10, 0)),
-          celExpression: S.optional(S.String),
+          celExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AccessBinding" });
   }
@@ -1210,7 +1234,7 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String),
-          pageSize: S.optional(S.String),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           pageToken: S.optional(S.String),
           filter: S.optional(S.String),
         }).pipe(
@@ -1227,8 +1251,8 @@ function __c11(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          clusters: __S(353, __c11, 1),
-          nextPageToken: S.String,
+          clusters: __S(353, __c11, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListClustersResponse" });
   }
@@ -1239,7 +1263,7 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.optional(S.String),
-          pageSize: S.optional(S.String),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           pageToken: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -1255,8 +1279,8 @@ function __c12(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(385, __c12, 1),
-          nextPageToken: S.String,
+          operations: __S(385, __c12, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }

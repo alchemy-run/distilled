@@ -3,11 +3,8 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { YandexCloudServiceErrors } from "../errors.ts";
-import {
-  YandexCloudGrpcProtocol,
-  type YandexCloudOpError,
-  type YandexCloudOpContext,
-} from "../protocol.ts";
+import { YandexCloudGrpcProtocol } from "../protocol-grpc.ts";
+import { type YandexCloudOpError, type YandexCloudOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).

@@ -1,12 +1,9 @@
 # spec-mirror-limrun
 
-A git mirror of the Limrun API's [OpenAPI description](https://github.com/limrun-inc/go-sdk/blob/main/testdata/openapi.yaml), reduced to exactly the file the
+A git mirror of the Limrun API's [OpenAPI description](https://limrun.com/openapi.json), reduced to exactly the file the
 [`@distilled.cloud/limrun`](https://github.com/alchemy-run/distilled) generator reads:
 
-- `specs/openapi.yaml` — `testdata/openapi.yaml` from `limrun-inc/go-sdk`
-
-Nothing else from `limrun-inc/go-sdk` is mirrored, so this repository stays small
-enough to use as a git submodule — the upstream repository is never cloned.
+- `specs/openapi.json` — https://limrun.com/openapi.json
 
 The mirror is updated every 24 hours by
 [`.github/workflows/update-specs.yml`](./.github/workflows/update-specs.yml).

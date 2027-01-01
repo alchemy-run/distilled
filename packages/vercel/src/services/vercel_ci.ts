@@ -66,7 +66,7 @@ export class Forbidden
       code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(193, __c12, 1)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(305, __c19, 1)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
@@ -86,7 +86,7 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -96,6 +96,73 @@ export class NotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+export class PaymentRequired
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<PaymentRequired>()("PaymentRequired", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withQuotaError),
+    [{ status: 402 }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export interface CancelVercelCiInvocationRequest {
+  /** Invocation ID, with or without the `invo1_` prefix (for example, the ID from a `vercel.com/<team>/~/ci/<id>` URL). */
+  invocationId: string;
+  attempt: string;
+  slug?: string | undefined;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+}
+/** "cancel" starts no new work and lets work that is already running finish. "stop" also interrupts the work that is running. */
+export type CancelVercelCiInvocationResponseCancellationMode = "cancel" | "stop";
+export interface CancelVercelCiInvocationResponseCancellationRequestedByCase0 {
+  userId: string;
+}
+export interface CancelVercelCiInvocationResponseCancellationRequestedByCase1 {
+  staff: boolean;
+}
+/** The team user who asked, or `{ "staff": true }` when Vercel staff asked. */
+export type CancelVercelCiInvocationResponseCancellationRequestedBy =
+  | CancelVercelCiInvocationResponseCancellationRequestedByCase0
+  | CancelVercelCiInvocationResponseCancellationRequestedByCase1;
+export type CancelVercelCiInvocationResponseCancellationRaisedToStopRaisedByCase0 =
+  CancelVercelCiInvocationResponseCancellationRequestedByCase0;
+export type CancelVercelCiInvocationResponseCancellationRaisedToStopRaisedByCase1 =
+  CancelVercelCiInvocationResponseCancellationRequestedByCase1;
+/** The team user who asked, or `{ "staff": true }` when Vercel staff asked. */
+export type CancelVercelCiInvocationResponseCancellationRaisedToStopRaisedBy =
+  | CancelVercelCiInvocationResponseCancellationRequestedByCase0
+  | CancelVercelCiInvocationResponseCancellationRequestedByCase1;
+/** Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel. */
+export interface CancelVercelCiInvocationResponseCancellationRaisedToStop {
+  raisedAt: number;
+  /** The team user who asked, or `{ "staff": true }` when Vercel staff asked. */
+  raisedBy: CancelVercelCiInvocationResponseCancellationRaisedToStopRaisedBy;
+}
+/** Who asked to end the invocation early, when, and how. Present from the moment of the request, so an invocation that has it and is still in progress is being canceled or stopped. */
+export interface CancelVercelCiInvocationResponseCancellation {
+  /** "cancel" starts no new work and lets work that is already running finish. "stop" also interrupts the work that is running. */
+  mode: CancelVercelCiInvocationResponseCancellationMode;
+  requestedAt: number;
+  /** The team user who asked, or `{ "staff": true }` when Vercel staff asked. */
+  requestedBy: CancelVercelCiInvocationResponseCancellationRequestedBy;
+  /** Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel. */
+  raisedToStop?: CancelVercelCiInvocationResponseCancellationRaisedToStop | undefined;
+}
+export interface CancelVercelCiInvocationResponse {
+  invocationId: string;
+  attempt: number;
+  /** Who asked to end the invocation early, when, and how. Present from the moment of the request, so an invocation that has it and is still in progress is being canceled or stopped. */
+  cancellation: CancelVercelCiInvocationResponseCancellation;
+}
 export interface CreateVercelCiTaskAnalysisRequest {
   /** The Team identifier to perform the request on behalf of. */
   teamId?: string | undefined;
@@ -104,9 +171,10 @@ export interface CreateVercelCiTaskAnalysisRequest {
   owner: string;
   repo: string;
 }
+export type CreateVercelCiTaskAnalysisResponseStatus = "pending" | "completed" | "failed";
 export interface CreateVercelCiTaskAnalysisResponse {
   analysisId: string;
-  status: string;
+  status: CreateVercelCiTaskAnalysisResponseStatus;
 }
 export interface CreateVercelCiTaskConfigurationPullRequestRequestTasksItem {
   name: string;
@@ -136,11 +204,13 @@ export interface GetVercelCiInvocationRequest {
   /** The Team slug to perform the request on behalf of. */
   slug?: string | undefined;
 }
+export type GetVercelCiInvocationResponseInvocationSourceCase0Type = "vercel-ci";
 export interface GetVercelCiInvocationResponseInvocationSourceCase0 {
-  type: string;
+  type: GetVercelCiInvocationResponseInvocationSourceCase0Type;
 }
+export type GetVercelCiInvocationResponseInvocationSourceCase1Type = "vercel-native-checks";
 export interface GetVercelCiInvocationResponseInvocationSourceCase1 {
-  type: string;
+  type: GetVercelCiInvocationResponseInvocationSourceCase1Type;
   deploymentId: string;
   projectId: string;
   deploymentTargetSlug: string;
@@ -167,40 +237,59 @@ export interface GetVercelCiInvocationResponseInvocationSandboxNamed {
   readyAt?: number | undefined;
 }
 export type GetVercelCiInvocationResponseInvocationJobDefinitionsCreatedNamesList = Array<string>;
+export type GetVercelCiInvocationResponseInvocationJobDefinitionsCreatedSource =
+  | "turbo-json"
+  | "vercel-ci-config"
+  | "project-settings";
 export interface GetVercelCiInvocationResponseInvocationJobDefinitionsCreated {
   names: GetVercelCiInvocationResponseInvocationJobDefinitionsCreatedNamesList;
-  source?: string | undefined;
+  source?: GetVercelCiInvocationResponseInvocationJobDefinitionsCreatedSource | undefined;
   scheduledAt?: number | undefined;
 }
+export type GetVercelCiInvocationResponseInvocationCompletedConclusion =
+  | "succeeded"
+  | "failed"
+  | "skipped"
+  | "canceled";
 export interface GetVercelCiInvocationResponseInvocationCompleted {
   completedAt: number;
-  conclusion?: string | undefined;
+  conclusion?: GetVercelCiInvocationResponseInvocationCompletedConclusion | undefined;
 }
+export type GetVercelCiInvocationResponseInvocationSetupConclusionResult =
+  | "succeeded"
+  | "failed"
+  | "skipped";
 /** The terminal setup result. Omitted while invocation setup is still running, and when the invocation was canceled before setup finished. */
 export interface GetVercelCiInvocationResponseInvocationSetupConclusion {
-  result: string;
+  result: GetVercelCiInvocationResponseInvocationSetupConclusionResult;
 }
+export type GetVercelCiInvocationResponseInvocationRunConclusionResult =
+  | "succeeded"
+  | "failed"
+  | "skipped"
+  | "canceled";
 /** The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job -> "canceled"; else any failed job -> "failed"; any (non-cascade) skipped job -> "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows. */
-export type GetVercelCiInvocationResponseInvocationRunConclusion =
-  GetVercelCiInvocationResponseInvocationSetupConclusion;
-export interface GetVercelCiInvocationResponseInvocationCancellationRequestedByCase0 {
-  userId: string;
+export interface GetVercelCiInvocationResponseInvocationRunConclusion {
+  result: GetVercelCiInvocationResponseInvocationRunConclusionResult;
 }
-export interface GetVercelCiInvocationResponseInvocationCancellationRequestedByCase1 {
-  staff: boolean;
-}
+/** "cancel" starts no new work and lets work that is already running finish. "stop" also interrupts the work that is running. */
+export type GetVercelCiInvocationResponseInvocationCancellationMode = "cancel" | "stop";
+export type GetVercelCiInvocationResponseInvocationCancellationRequestedByCase0 =
+  CancelVercelCiInvocationResponseCancellationRequestedByCase0;
+export type GetVercelCiInvocationResponseInvocationCancellationRequestedByCase1 =
+  CancelVercelCiInvocationResponseCancellationRequestedByCase1;
 /** The team user who asked, or `{ "staff": true }` when Vercel staff asked. */
 export type GetVercelCiInvocationResponseInvocationCancellationRequestedBy =
-  | GetVercelCiInvocationResponseInvocationCancellationRequestedByCase0
-  | GetVercelCiInvocationResponseInvocationCancellationRequestedByCase1;
+  | CancelVercelCiInvocationResponseCancellationRequestedByCase0
+  | CancelVercelCiInvocationResponseCancellationRequestedByCase1;
 export type GetVercelCiInvocationResponseInvocationCancellationRaisedToStopRaisedByCase0 =
-  GetVercelCiInvocationResponseInvocationCancellationRequestedByCase0;
+  CancelVercelCiInvocationResponseCancellationRequestedByCase0;
 export type GetVercelCiInvocationResponseInvocationCancellationRaisedToStopRaisedByCase1 =
-  GetVercelCiInvocationResponseInvocationCancellationRequestedByCase1;
+  CancelVercelCiInvocationResponseCancellationRequestedByCase1;
 /** The team user who asked, or `{ "staff": true }` when Vercel staff asked. */
 export type GetVercelCiInvocationResponseInvocationCancellationRaisedToStopRaisedBy =
-  | GetVercelCiInvocationResponseInvocationCancellationRequestedByCase0
-  | GetVercelCiInvocationResponseInvocationCancellationRequestedByCase1;
+  | CancelVercelCiInvocationResponseCancellationRequestedByCase0
+  | CancelVercelCiInvocationResponseCancellationRequestedByCase1;
 /** Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel. */
 export interface GetVercelCiInvocationResponseInvocationCancellationRaisedToStop {
   raisedAt: number;
@@ -210,13 +299,28 @@ export interface GetVercelCiInvocationResponseInvocationCancellationRaisedToStop
 /** Who asked to end the invocation early, when, and how. Present from the moment of the request, so an invocation that has it and is still in progress is being canceled or stopped. */
 export interface GetVercelCiInvocationResponseInvocationCancellation {
   /** "cancel" starts no new work and lets work that is already running finish. "stop" also interrupts the work that is running. */
-  mode: string;
+  mode: GetVercelCiInvocationResponseInvocationCancellationMode;
   requestedAt: number;
   /** The team user who asked, or `{ "staff": true }` when Vercel staff asked. */
   requestedBy: GetVercelCiInvocationResponseInvocationCancellationRequestedBy;
   /** Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel. */
   raisedToStop?: GetVercelCiInvocationResponseInvocationCancellationRaisedToStop | undefined;
 }
+export type GetVercelCiInvocationResponseInvocationStatus =
+  | "new"
+  | "awaiting_admission"
+  | "awaiting_approval"
+  | "skipped"
+  | "bootstrapping"
+  | "bootstrapping_failed"
+  | "snapshotted"
+  | "sandbox_named"
+  | "jobs_on_hive_clone_dispatched"
+  | "jobs_on_hive_dispatched"
+  | "jobs_on_hive_completed"
+  | "jobs_on_hive_failed"
+  | "awaiting_jobs"
+  | "completed";
 export interface GetVercelCiInvocationResponseInvocation {
   invocationId: string;
   attempt: number;
@@ -236,10 +340,10 @@ export interface GetVercelCiInvocationResponseInvocation {
   /** The terminal setup result. Omitted while invocation setup is still running, and when the invocation was canceled before setup finished. */
   setupConclusion?: GetVercelCiInvocationResponseInvocationSetupConclusion | undefined;
   /** The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job -> "canceled"; else any failed job -> "failed"; any (non-cascade) skipped job -> "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows. */
-  runConclusion?: GetVercelCiInvocationResponseInvocationSetupConclusion | undefined;
+  runConclusion?: GetVercelCiInvocationResponseInvocationRunConclusion | undefined;
   /** Who asked to end the invocation early, when, and how. Present from the moment of the request, so an invocation that has it and is still in progress is being canceled or stopped. */
   cancellation?: GetVercelCiInvocationResponseInvocationCancellation | undefined;
-  status: string;
+  status: GetVercelCiInvocationResponseInvocationStatus;
 }
 export interface GetVercelCiInvocationResponse {
   invocation: GetVercelCiInvocationResponseInvocation;
@@ -293,13 +397,20 @@ export interface GetVercelCiInvocationTreeRequest {
   /** The Team slug to perform the request on behalf of. */
   slug?: string | undefined;
 }
-export type GetVercelCiInvocationTreeResponseInvocationSourceCase0 =
-  GetVercelCiInvocationResponseInvocationSourceCase0;
-export type GetVercelCiInvocationTreeResponseInvocationSourceCase1 =
-  GetVercelCiInvocationResponseInvocationSourceCase1;
+export type GetVercelCiInvocationTreeResponseInvocationSourceCase0Type = "vercel-ci";
+export interface GetVercelCiInvocationTreeResponseInvocationSourceCase0 {
+  type: GetVercelCiInvocationTreeResponseInvocationSourceCase0Type;
+}
+export type GetVercelCiInvocationTreeResponseInvocationSourceCase1Type = "vercel-native-checks";
+export interface GetVercelCiInvocationTreeResponseInvocationSourceCase1 {
+  type: GetVercelCiInvocationTreeResponseInvocationSourceCase1Type;
+  deploymentId: string;
+  projectId: string;
+  deploymentTargetSlug: string;
+}
 export type GetVercelCiInvocationTreeResponseInvocationSource =
-  | GetVercelCiInvocationResponseInvocationSourceCase0
-  | GetVercelCiInvocationResponseInvocationSourceCase1;
+  | GetVercelCiInvocationTreeResponseInvocationSourceCase0
+  | GetVercelCiInvocationTreeResponseInvocationSourceCase1;
 export type GetVercelCiInvocationTreeResponseInvocationSkipped =
   GetVercelCiInvocationResponseInvocationSkipped;
 export type GetVercelCiInvocationTreeResponseInvocationBootstrappingStarted =
@@ -312,35 +423,59 @@ export type GetVercelCiInvocationTreeResponseInvocationSandboxNamed =
   GetVercelCiInvocationResponseInvocationSandboxNamed;
 export type GetVercelCiInvocationTreeResponseInvocationJobDefinitionsCreatedNamesList =
   Array<string>;
+export type GetVercelCiInvocationTreeResponseInvocationJobDefinitionsCreatedSource =
+  | "turbo-json"
+  | "vercel-ci-config"
+  | "project-settings";
 export interface GetVercelCiInvocationTreeResponseInvocationJobDefinitionsCreated {
   names: GetVercelCiInvocationTreeResponseInvocationJobDefinitionsCreatedNamesList;
-  source?: string | undefined;
+  source?: GetVercelCiInvocationTreeResponseInvocationJobDefinitionsCreatedSource | undefined;
   scheduledAt?: number | undefined;
 }
-export type GetVercelCiInvocationTreeResponseInvocationCompleted =
-  GetVercelCiInvocationResponseInvocationCompleted;
+export type GetVercelCiInvocationTreeResponseInvocationCompletedConclusion =
+  | "succeeded"
+  | "failed"
+  | "skipped"
+  | "canceled";
+export interface GetVercelCiInvocationTreeResponseInvocationCompleted {
+  completedAt: number;
+  conclusion?: GetVercelCiInvocationTreeResponseInvocationCompletedConclusion | undefined;
+}
+export type GetVercelCiInvocationTreeResponseInvocationSetupConclusionResult =
+  | "succeeded"
+  | "failed"
+  | "skipped";
 /** The terminal setup result. Omitted while invocation setup is still running, and when the invocation was canceled before setup finished. */
-export type GetVercelCiInvocationTreeResponseInvocationSetupConclusion =
-  GetVercelCiInvocationResponseInvocationSetupConclusion;
+export interface GetVercelCiInvocationTreeResponseInvocationSetupConclusion {
+  result: GetVercelCiInvocationTreeResponseInvocationSetupConclusionResult;
+}
+export type GetVercelCiInvocationTreeResponseInvocationRunConclusionResult =
+  | "succeeded"
+  | "failed"
+  | "skipped"
+  | "canceled";
 /** The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job -> "canceled"; else any failed job -> "failed"; any (non-cascade) skipped job -> "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows. */
-export type GetVercelCiInvocationTreeResponseInvocationRunConclusion =
-  GetVercelCiInvocationResponseInvocationSetupConclusion;
+export interface GetVercelCiInvocationTreeResponseInvocationRunConclusion {
+  result: GetVercelCiInvocationTreeResponseInvocationRunConclusionResult;
+}
+/** "cancel" starts no new work and lets work that is already running finish. "stop" also interrupts the work that is running. */
+export type GetVercelCiInvocationTreeResponseInvocationCancellationMode = "cancel" | "stop";
 export type GetVercelCiInvocationTreeResponseInvocationCancellationRequestedByCase0 =
-  GetVercelCiInvocationResponseInvocationCancellationRequestedByCase0;
+  CancelVercelCiInvocationResponseCancellationRequestedByCase0;
 export type GetVercelCiInvocationTreeResponseInvocationCancellationRequestedByCase1 =
-  GetVercelCiInvocationResponseInvocationCancellationRequestedByCase1;
+  CancelVercelCiInvocationResponseCancellationRequestedByCase1;
 /** The team user who asked, or `{ "staff": true }` when Vercel staff asked. */
 export type GetVercelCiInvocationTreeResponseInvocationCancellationRequestedBy =
-  | GetVercelCiInvocationResponseInvocationCancellationRequestedByCase0
-  | GetVercelCiInvocationResponseInvocationCancellationRequestedByCase1;
+  | CancelVercelCiInvocationResponseCancellationRequestedByCase0
+  | CancelVercelCiInvocationResponseCancellationRequestedByCase1;
 export type GetVercelCiInvocationTreeResponseInvocationCancellationRaisedToStopRaisedByCase0 =
-  GetVercelCiInvocationResponseInvocationCancellationRequestedByCase0;
+  CancelVercelCiInvocationResponseCancellationRequestedByCase0;
 export type GetVercelCiInvocationTreeResponseInvocationCancellationRaisedToStopRaisedByCase1 =
-  GetVercelCiInvocationResponseInvocationCancellationRequestedByCase1;
+  CancelVercelCiInvocationResponseCancellationRequestedByCase1;
 /** The team user who asked, or `{ "staff": true }` when Vercel staff asked. */
 export type GetVercelCiInvocationTreeResponseInvocationCancellationRaisedToStopRaisedBy =
-  | GetVercelCiInvocationResponseInvocationCancellationRequestedByCase0
-  | GetVercelCiInvocationResponseInvocationCancellationRequestedByCase1;
+  | CancelVercelCiInvocationResponseCancellationRequestedByCase0
+  | CancelVercelCiInvocationResponseCancellationRequestedByCase1;
 /** Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel. */
 export interface GetVercelCiInvocationTreeResponseInvocationCancellationRaisedToStop {
   raisedAt: number;
@@ -350,13 +485,28 @@ export interface GetVercelCiInvocationTreeResponseInvocationCancellationRaisedTo
 /** Who asked to end the invocation early, when, and how. Present from the moment of the request, so an invocation that has it and is still in progress is being canceled or stopped. */
 export interface GetVercelCiInvocationTreeResponseInvocationCancellation {
   /** "cancel" starts no new work and lets work that is already running finish. "stop" also interrupts the work that is running. */
-  mode: string;
+  mode: GetVercelCiInvocationTreeResponseInvocationCancellationMode;
   requestedAt: number;
   /** The team user who asked, or `{ "staff": true }` when Vercel staff asked. */
   requestedBy: GetVercelCiInvocationTreeResponseInvocationCancellationRequestedBy;
   /** Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel. */
   raisedToStop?: GetVercelCiInvocationTreeResponseInvocationCancellationRaisedToStop | undefined;
 }
+export type GetVercelCiInvocationTreeResponseInvocationStatus =
+  | "new"
+  | "awaiting_admission"
+  | "awaiting_approval"
+  | "skipped"
+  | "bootstrapping"
+  | "bootstrapping_failed"
+  | "snapshotted"
+  | "sandbox_named"
+  | "jobs_on_hive_clone_dispatched"
+  | "jobs_on_hive_dispatched"
+  | "jobs_on_hive_completed"
+  | "jobs_on_hive_failed"
+  | "awaiting_jobs"
+  | "completed";
 export interface GetVercelCiInvocationTreeResponseInvocation {
   invocationId: string;
   attempt: number;
@@ -374,38 +524,46 @@ export interface GetVercelCiInvocationTreeResponseInvocation {
   jobDefinitionsCreated?:
     | GetVercelCiInvocationTreeResponseInvocationJobDefinitionsCreated
     | undefined;
-  completed?: GetVercelCiInvocationResponseInvocationCompleted | undefined;
+  completed?: GetVercelCiInvocationTreeResponseInvocationCompleted | undefined;
   /** The terminal setup result. Omitted while invocation setup is still running, and when the invocation was canceled before setup finished. */
-  setupConclusion?: GetVercelCiInvocationResponseInvocationSetupConclusion | undefined;
+  setupConclusion?: GetVercelCiInvocationTreeResponseInvocationSetupConclusion | undefined;
   /** The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job -> "canceled"; else any failed job -> "failed"; any (non-cascade) skipped job -> "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows. */
-  runConclusion?: GetVercelCiInvocationResponseInvocationSetupConclusion | undefined;
+  runConclusion?: GetVercelCiInvocationTreeResponseInvocationRunConclusion | undefined;
   /** Who asked to end the invocation early, when, and how. Present from the moment of the request, so an invocation that has it and is still in progress is being canceled or stopped. */
   cancellation?: GetVercelCiInvocationTreeResponseInvocationCancellation | undefined;
-  status: string;
+  status: GetVercelCiInvocationTreeResponseInvocationStatus;
 }
+export type GetVercelCiInvocationTreeResponseJobsItemDefinitionKind = "command" | "turbo";
 export interface GetVercelCiInvocationTreeResponseJobsItemDefinition {
   invocationId: string;
   invocationAttempt: number;
   jobDefinitionId: string;
-  kind: string;
+  kind: GetVercelCiInvocationTreeResponseJobsItemDefinitionKind;
   name: string;
   command: string;
   createdAt: number;
 }
 export type GetVercelCiInvocationTreeResponseJobsItemRunStarted =
   GetVercelCiInvocationResponseInvocationBootstrappingStarted;
-export type GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionCase0 =
-  GetVercelCiInvocationResponseInvocationSetupConclusion;
+export type GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionCase0Result =
+  "succeeded";
+export interface GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionCase0 {
+  result: GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionCase0Result;
+}
+export type GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionCase1Result = "failed";
 export interface GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionCase1 {
-  result: string;
+  result: GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionCase1Result;
   reason: string;
 }
-export type GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionCase2 =
-  GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionCase1;
+export type GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionCase2Result = "skipped";
+export interface GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionCase2 {
+  result: GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionCase2Result;
+  reason: string;
+}
 export type GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusion =
-  | GetVercelCiInvocationResponseInvocationSetupConclusion
+  | GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionCase0
   | GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionCase1
-  | GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionCase1;
+  | GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionCase2;
 export interface GetVercelCiInvocationTreeResponseJobsItemRunCompleted {
   completedAt: number;
   conclusion: GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusion;
@@ -419,14 +577,21 @@ export interface GetVercelCiInvocationTreeResponseJobsItemRun {
   started?: GetVercelCiInvocationResponseInvocationBootstrappingStarted | undefined;
   completed?: GetVercelCiInvocationTreeResponseJobsItemRunCompleted | undefined;
 }
+export type GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperationCase0Kind =
+  "command";
 export interface GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperationCase0 {
-  kind: string;
+  kind: GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperationCase0Kind;
   command: string;
 }
+export type GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperationCase1Kind =
+  "deployment";
+export type GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperationCase1Target =
+  | "production"
+  | "preview";
 export interface GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperationCase1 {
-  kind: string;
+  kind: GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperationCase1Kind;
   projectId: string;
-  target: string;
+  target: GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperationCase1Target;
 }
 export type GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperation =
   | GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperationCase0
@@ -447,19 +612,34 @@ export interface GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinition {
 }
 export type GetVercelCiInvocationTreeResponseJobsItemTasksItemRunStarted =
   GetVercelCiInvocationResponseInvocationBootstrappingStarted;
-export type GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionCase0 =
-  GetVercelCiInvocationResponseInvocationSetupConclusion;
-export type GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionCase1 =
-  GetVercelCiInvocationResponseInvocationSetupConclusion;
-export type GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionCase2 =
-  GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionCase1;
-export type GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionCase3 =
-  GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionCase1;
+export type GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionCase0Result =
+  "succeeded";
+export interface GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionCase0 {
+  result: GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionCase0Result;
+}
+export type GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionCase1Result =
+  "cached";
+export interface GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionCase1 {
+  result: GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionCase1Result;
+}
+export type GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionCase2Result =
+  "failed";
+export interface GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionCase2 {
+  result: GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionCase2Result;
+  reason: string;
+  message?: string | undefined;
+}
+export type GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionCase3Result =
+  "skipped";
+export interface GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionCase3 {
+  result: GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionCase3Result;
+  reason: string;
+}
 export type GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusion =
-  | GetVercelCiInvocationResponseInvocationSetupConclusion
-  | GetVercelCiInvocationResponseInvocationSetupConclusion
-  | GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionCase1
-  | GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionCase1;
+  | GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionCase0
+  | GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionCase1
+  | GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionCase2
+  | GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionCase3;
 export interface GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompleted {
   completedAt: number;
   conclusion: GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusion;
@@ -512,10 +692,18 @@ export interface GetVercelCiJobDefinitionRequest {
   /** The Team slug to perform the request on behalf of. */
   slug?: string | undefined;
 }
-export type GetVercelCiJobDefinitionResponseJobDefinition =
-  GetVercelCiInvocationTreeResponseJobsItemDefinition;
+export type GetVercelCiJobDefinitionResponseJobDefinitionKind = "command" | "turbo";
+export interface GetVercelCiJobDefinitionResponseJobDefinition {
+  invocationId: string;
+  invocationAttempt: number;
+  jobDefinitionId: string;
+  kind: GetVercelCiJobDefinitionResponseJobDefinitionKind;
+  name: string;
+  command: string;
+  createdAt: number;
+}
 export interface GetVercelCiJobDefinitionResponse {
-  jobDefinition: GetVercelCiInvocationTreeResponseJobsItemDefinition;
+  jobDefinition: GetVercelCiJobDefinitionResponseJobDefinition;
 }
 export interface GetVercelCiJobRunRequest {
   /** Invocation ID, with or without the `invo1_` prefix (for example, the ID from a `vercel.com/<team>/~/ci/<id>` URL). */
@@ -530,16 +718,24 @@ export interface GetVercelCiJobRunRequest {
 }
 export type GetVercelCiJobRunResponseJobRunStarted =
   GetVercelCiInvocationResponseInvocationBootstrappingStarted;
-export type GetVercelCiJobRunResponseJobRunCompletedConclusionCase0 =
-  GetVercelCiInvocationResponseInvocationSetupConclusion;
-export type GetVercelCiJobRunResponseJobRunCompletedConclusionCase1 =
-  GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionCase1;
-export type GetVercelCiJobRunResponseJobRunCompletedConclusionCase2 =
-  GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionCase1;
+export type GetVercelCiJobRunResponseJobRunCompletedConclusionCase0Result = "succeeded";
+export interface GetVercelCiJobRunResponseJobRunCompletedConclusionCase0 {
+  result: GetVercelCiJobRunResponseJobRunCompletedConclusionCase0Result;
+}
+export type GetVercelCiJobRunResponseJobRunCompletedConclusionCase1Result = "failed";
+export interface GetVercelCiJobRunResponseJobRunCompletedConclusionCase1 {
+  result: GetVercelCiJobRunResponseJobRunCompletedConclusionCase1Result;
+  reason: string;
+}
+export type GetVercelCiJobRunResponseJobRunCompletedConclusionCase2Result = "skipped";
+export interface GetVercelCiJobRunResponseJobRunCompletedConclusionCase2 {
+  result: GetVercelCiJobRunResponseJobRunCompletedConclusionCase2Result;
+  reason: string;
+}
 export type GetVercelCiJobRunResponseJobRunCompletedConclusion =
-  | GetVercelCiInvocationResponseInvocationSetupConclusion
-  | GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionCase1
-  | GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionCase1;
+  | GetVercelCiJobRunResponseJobRunCompletedConclusionCase0
+  | GetVercelCiJobRunResponseJobRunCompletedConclusionCase1
+  | GetVercelCiJobRunResponseJobRunCompletedConclusionCase2;
 export interface GetVercelCiJobRunResponseJobRunCompleted {
   completedAt: number;
   conclusion: GetVercelCiJobRunResponseJobRunCompletedConclusion;
@@ -607,8 +803,15 @@ export interface GetVercelCiRepositorySettingsRequest {
   /** The Team slug to perform the request on behalf of. */
   slug?: string | undefined;
 }
+export type GetVercelCiRepositorySettingsResponseProvider =
+  | "bitbucket"
+  | "cursor-origin"
+  | "entire"
+  | "github"
+  | "gitlab"
+  | "vercel";
 export interface GetVercelCiRepositorySettingsResponse {
-  provider: string;
+  provider: GetVercelCiRepositorySettingsResponseProvider;
   organizationId: string;
   repository: string;
   ciEnabled: boolean;
@@ -622,9 +825,10 @@ export interface GetVercelCiTaskAnalysisRequest {
   /** The Team slug to perform the request on behalf of. */
   slug?: string | undefined;
 }
+export type GetVercelCiTaskAnalysisResponseStatus = "pending" | "completed" | "failed";
 export interface GetVercelCiTaskAnalysisResponse {
   analysisId: string;
-  status: string;
+  status: GetVercelCiTaskAnalysisResponseStatus;
   failureReason?: string | undefined;
 }
 /** Only return tasks with one of these names (e.g., "web#test"). */
@@ -670,19 +874,30 @@ export interface GetVercelCiTaskLogsRequest {
   /** The Team slug to perform the request on behalf of. */
   slug?: string | undefined;
 }
-export type GetVercelCiTaskLogsResponseTasksItemConclusionCase0 =
-  GetVercelCiInvocationResponseInvocationSetupConclusion;
-export type GetVercelCiTaskLogsResponseTasksItemConclusionCase1 =
-  GetVercelCiInvocationResponseInvocationSetupConclusion;
-export type GetVercelCiTaskLogsResponseTasksItemConclusionCase2 =
-  GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionCase1;
-export type GetVercelCiTaskLogsResponseTasksItemConclusionCase3 =
-  GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionCase1;
+export type GetVercelCiTaskLogsResponseTasksItemConclusionCase0Result = "succeeded";
+export interface GetVercelCiTaskLogsResponseTasksItemConclusionCase0 {
+  result: GetVercelCiTaskLogsResponseTasksItemConclusionCase0Result;
+}
+export type GetVercelCiTaskLogsResponseTasksItemConclusionCase1Result = "cached";
+export interface GetVercelCiTaskLogsResponseTasksItemConclusionCase1 {
+  result: GetVercelCiTaskLogsResponseTasksItemConclusionCase1Result;
+}
+export type GetVercelCiTaskLogsResponseTasksItemConclusionCase2Result = "failed";
+export interface GetVercelCiTaskLogsResponseTasksItemConclusionCase2 {
+  result: GetVercelCiTaskLogsResponseTasksItemConclusionCase2Result;
+  reason: string;
+  message?: string | undefined;
+}
+export type GetVercelCiTaskLogsResponseTasksItemConclusionCase3Result = "skipped";
+export interface GetVercelCiTaskLogsResponseTasksItemConclusionCase3 {
+  result: GetVercelCiTaskLogsResponseTasksItemConclusionCase3Result;
+  reason: string;
+}
 export type GetVercelCiTaskLogsResponseTasksItemConclusion =
-  | GetVercelCiInvocationResponseInvocationSetupConclusion
-  | GetVercelCiInvocationResponseInvocationSetupConclusion
-  | GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionCase1
-  | GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionCase1;
+  | GetVercelCiTaskLogsResponseTasksItemConclusionCase0
+  | GetVercelCiTaskLogsResponseTasksItemConclusionCase1
+  | GetVercelCiTaskLogsResponseTasksItemConclusionCase2
+  | GetVercelCiTaskLogsResponseTasksItemConclusionCase3;
 export type GetVercelCiTaskLogsResponseTasksItemLinesItem =
   GetVercelCiInvocationLogsResponseLinesItem;
 export type GetVercelCiTaskLogsResponseTasksItemLinesList =
@@ -767,13 +982,21 @@ export interface ListVercelCiInvocationAttemptsRequest {
   /** The Team slug to perform the request on behalf of. */
   slug?: string | undefined;
 }
-export type ListVercelCiInvocationAttemptsResponseAttemptsItemSourceCase0 =
-  GetVercelCiInvocationResponseInvocationSourceCase0;
-export type ListVercelCiInvocationAttemptsResponseAttemptsItemSourceCase1 =
-  GetVercelCiInvocationResponseInvocationSourceCase1;
+export type ListVercelCiInvocationAttemptsResponseAttemptsItemSourceCase0Type = "vercel-ci";
+export interface ListVercelCiInvocationAttemptsResponseAttemptsItemSourceCase0 {
+  type: ListVercelCiInvocationAttemptsResponseAttemptsItemSourceCase0Type;
+}
+export type ListVercelCiInvocationAttemptsResponseAttemptsItemSourceCase1Type =
+  "vercel-native-checks";
+export interface ListVercelCiInvocationAttemptsResponseAttemptsItemSourceCase1 {
+  type: ListVercelCiInvocationAttemptsResponseAttemptsItemSourceCase1Type;
+  deploymentId: string;
+  projectId: string;
+  deploymentTargetSlug: string;
+}
 export type ListVercelCiInvocationAttemptsResponseAttemptsItemSource =
-  | GetVercelCiInvocationResponseInvocationSourceCase0
-  | GetVercelCiInvocationResponseInvocationSourceCase1;
+  | ListVercelCiInvocationAttemptsResponseAttemptsItemSourceCase0
+  | ListVercelCiInvocationAttemptsResponseAttemptsItemSourceCase1;
 export type ListVercelCiInvocationAttemptsResponseAttemptsItemSkipped =
   GetVercelCiInvocationResponseInvocationSkipped;
 export type ListVercelCiInvocationAttemptsResponseAttemptsItemBootstrappingStarted =
@@ -786,35 +1009,61 @@ export type ListVercelCiInvocationAttemptsResponseAttemptsItemSandboxNamed =
   GetVercelCiInvocationResponseInvocationSandboxNamed;
 export type ListVercelCiInvocationAttemptsResponseAttemptsItemJobDefinitionsCreatedNamesList =
   Array<string>;
+export type ListVercelCiInvocationAttemptsResponseAttemptsItemJobDefinitionsCreatedSource =
+  | "turbo-json"
+  | "vercel-ci-config"
+  | "project-settings";
 export interface ListVercelCiInvocationAttemptsResponseAttemptsItemJobDefinitionsCreated {
   names: ListVercelCiInvocationAttemptsResponseAttemptsItemJobDefinitionsCreatedNamesList;
-  source?: string | undefined;
+  source?:
+    | ListVercelCiInvocationAttemptsResponseAttemptsItemJobDefinitionsCreatedSource
+    | undefined;
   scheduledAt?: number | undefined;
 }
-export type ListVercelCiInvocationAttemptsResponseAttemptsItemCompleted =
-  GetVercelCiInvocationResponseInvocationCompleted;
+export type ListVercelCiInvocationAttemptsResponseAttemptsItemCompletedConclusion =
+  | "succeeded"
+  | "failed"
+  | "skipped"
+  | "canceled";
+export interface ListVercelCiInvocationAttemptsResponseAttemptsItemCompleted {
+  completedAt: number;
+  conclusion?: ListVercelCiInvocationAttemptsResponseAttemptsItemCompletedConclusion | undefined;
+}
+export type ListVercelCiInvocationAttemptsResponseAttemptsItemSetupConclusionResult =
+  | "succeeded"
+  | "failed"
+  | "skipped";
 /** The terminal setup result. Omitted while invocation setup is still running, and when the invocation was canceled before setup finished. */
-export type ListVercelCiInvocationAttemptsResponseAttemptsItemSetupConclusion =
-  GetVercelCiInvocationResponseInvocationSetupConclusion;
+export interface ListVercelCiInvocationAttemptsResponseAttemptsItemSetupConclusion {
+  result: ListVercelCiInvocationAttemptsResponseAttemptsItemSetupConclusionResult;
+}
+export type ListVercelCiInvocationAttemptsResponseAttemptsItemRunConclusionResult =
+  | "succeeded"
+  | "failed"
+  | "skipped"
+  | "canceled";
 /** The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job -> "canceled"; else any failed job -> "failed"; any (non-cascade) skipped job -> "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows. */
-export type ListVercelCiInvocationAttemptsResponseAttemptsItemRunConclusion =
-  GetVercelCiInvocationResponseInvocationSetupConclusion;
+export interface ListVercelCiInvocationAttemptsResponseAttemptsItemRunConclusion {
+  result: ListVercelCiInvocationAttemptsResponseAttemptsItemRunConclusionResult;
+}
+/** "cancel" starts no new work and lets work that is already running finish. "stop" also interrupts the work that is running. */
+export type ListVercelCiInvocationAttemptsResponseAttemptsItemCancellationMode = "cancel" | "stop";
 export type ListVercelCiInvocationAttemptsResponseAttemptsItemCancellationRequestedByCase0 =
-  GetVercelCiInvocationResponseInvocationCancellationRequestedByCase0;
+  CancelVercelCiInvocationResponseCancellationRequestedByCase0;
 export type ListVercelCiInvocationAttemptsResponseAttemptsItemCancellationRequestedByCase1 =
-  GetVercelCiInvocationResponseInvocationCancellationRequestedByCase1;
+  CancelVercelCiInvocationResponseCancellationRequestedByCase1;
 /** The team user who asked, or `{ "staff": true }` when Vercel staff asked. */
 export type ListVercelCiInvocationAttemptsResponseAttemptsItemCancellationRequestedBy =
-  | GetVercelCiInvocationResponseInvocationCancellationRequestedByCase0
-  | GetVercelCiInvocationResponseInvocationCancellationRequestedByCase1;
+  | CancelVercelCiInvocationResponseCancellationRequestedByCase0
+  | CancelVercelCiInvocationResponseCancellationRequestedByCase1;
 export type ListVercelCiInvocationAttemptsResponseAttemptsItemCancellationRaisedToStopRaisedByCase0 =
-  GetVercelCiInvocationResponseInvocationCancellationRequestedByCase0;
+  CancelVercelCiInvocationResponseCancellationRequestedByCase0;
 export type ListVercelCiInvocationAttemptsResponseAttemptsItemCancellationRaisedToStopRaisedByCase1 =
-  GetVercelCiInvocationResponseInvocationCancellationRequestedByCase1;
+  CancelVercelCiInvocationResponseCancellationRequestedByCase1;
 /** The team user who asked, or `{ "staff": true }` when Vercel staff asked. */
 export type ListVercelCiInvocationAttemptsResponseAttemptsItemCancellationRaisedToStopRaisedBy =
-  | GetVercelCiInvocationResponseInvocationCancellationRequestedByCase0
-  | GetVercelCiInvocationResponseInvocationCancellationRequestedByCase1;
+  | CancelVercelCiInvocationResponseCancellationRequestedByCase0
+  | CancelVercelCiInvocationResponseCancellationRequestedByCase1;
 /** Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel. */
 export interface ListVercelCiInvocationAttemptsResponseAttemptsItemCancellationRaisedToStop {
   raisedAt: number;
@@ -824,7 +1073,7 @@ export interface ListVercelCiInvocationAttemptsResponseAttemptsItemCancellationR
 /** Who asked to end the invocation early, when, and how. Present from the moment of the request, so an invocation that has it and is still in progress is being canceled or stopped. */
 export interface ListVercelCiInvocationAttemptsResponseAttemptsItemCancellation {
   /** "cancel" starts no new work and lets work that is already running finish. "stop" also interrupts the work that is running. */
-  mode: string;
+  mode: ListVercelCiInvocationAttemptsResponseAttemptsItemCancellationMode;
   requestedAt: number;
   /** The team user who asked, or `{ "staff": true }` when Vercel staff asked. */
   requestedBy: ListVercelCiInvocationAttemptsResponseAttemptsItemCancellationRequestedBy;
@@ -833,6 +1082,21 @@ export interface ListVercelCiInvocationAttemptsResponseAttemptsItemCancellation 
     | ListVercelCiInvocationAttemptsResponseAttemptsItemCancellationRaisedToStop
     | undefined;
 }
+export type ListVercelCiInvocationAttemptsResponseAttemptsItemStatus =
+  | "new"
+  | "awaiting_admission"
+  | "awaiting_approval"
+  | "skipped"
+  | "bootstrapping"
+  | "bootstrapping_failed"
+  | "snapshotted"
+  | "sandbox_named"
+  | "jobs_on_hive_clone_dispatched"
+  | "jobs_on_hive_dispatched"
+  | "jobs_on_hive_completed"
+  | "jobs_on_hive_failed"
+  | "awaiting_jobs"
+  | "completed";
 export interface ListVercelCiInvocationAttemptsResponseAttemptsItem {
   invocationId: string;
   attempt: number;
@@ -850,14 +1114,14 @@ export interface ListVercelCiInvocationAttemptsResponseAttemptsItem {
   jobDefinitionsCreated?:
     | ListVercelCiInvocationAttemptsResponseAttemptsItemJobDefinitionsCreated
     | undefined;
-  completed?: GetVercelCiInvocationResponseInvocationCompleted | undefined;
+  completed?: ListVercelCiInvocationAttemptsResponseAttemptsItemCompleted | undefined;
   /** The terminal setup result. Omitted while invocation setup is still running, and when the invocation was canceled before setup finished. */
-  setupConclusion?: GetVercelCiInvocationResponseInvocationSetupConclusion | undefined;
+  setupConclusion?: ListVercelCiInvocationAttemptsResponseAttemptsItemSetupConclusion | undefined;
   /** The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job -> "canceled"; else any failed job -> "failed"; any (non-cascade) skipped job -> "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows. */
-  runConclusion?: GetVercelCiInvocationResponseInvocationSetupConclusion | undefined;
+  runConclusion?: ListVercelCiInvocationAttemptsResponseAttemptsItemRunConclusion | undefined;
   /** Who asked to end the invocation early, when, and how. Present from the moment of the request, so an invocation that has it and is still in progress is being canceled or stopped. */
   cancellation?: ListVercelCiInvocationAttemptsResponseAttemptsItemCancellation | undefined;
-  status: string;
+  status: ListVercelCiInvocationAttemptsResponseAttemptsItemStatus;
 }
 export type ListVercelCiInvocationAttemptsResponseAttemptsList =
   Array<ListVercelCiInvocationAttemptsResponseAttemptsItem>;
@@ -929,13 +1193,20 @@ export interface ListVercelCiInvocationsRequest {
   /** The Team slug to perform the request on behalf of. */
   slug?: string | undefined;
 }
-export type ListVercelCiInvocationsResponseInvocationsItemSourceCase0 =
-  GetVercelCiInvocationResponseInvocationSourceCase0;
-export type ListVercelCiInvocationsResponseInvocationsItemSourceCase1 =
-  GetVercelCiInvocationResponseInvocationSourceCase1;
+export type ListVercelCiInvocationsResponseInvocationsItemSourceCase0Type = "vercel-ci";
+export interface ListVercelCiInvocationsResponseInvocationsItemSourceCase0 {
+  type: ListVercelCiInvocationsResponseInvocationsItemSourceCase0Type;
+}
+export type ListVercelCiInvocationsResponseInvocationsItemSourceCase1Type = "vercel-native-checks";
+export interface ListVercelCiInvocationsResponseInvocationsItemSourceCase1 {
+  type: ListVercelCiInvocationsResponseInvocationsItemSourceCase1Type;
+  deploymentId: string;
+  projectId: string;
+  deploymentTargetSlug: string;
+}
 export type ListVercelCiInvocationsResponseInvocationsItemSource =
-  | GetVercelCiInvocationResponseInvocationSourceCase0
-  | GetVercelCiInvocationResponseInvocationSourceCase1;
+  | ListVercelCiInvocationsResponseInvocationsItemSourceCase0
+  | ListVercelCiInvocationsResponseInvocationsItemSourceCase1;
 export type ListVercelCiInvocationsResponseInvocationsItemSkipped =
   GetVercelCiInvocationResponseInvocationSkipped;
 export type ListVercelCiInvocationsResponseInvocationsItemBootstrappingStarted =
@@ -948,35 +1219,59 @@ export type ListVercelCiInvocationsResponseInvocationsItemSandboxNamed =
   GetVercelCiInvocationResponseInvocationSandboxNamed;
 export type ListVercelCiInvocationsResponseInvocationsItemJobDefinitionsCreatedNamesList =
   Array<string>;
+export type ListVercelCiInvocationsResponseInvocationsItemJobDefinitionsCreatedSource =
+  | "turbo-json"
+  | "vercel-ci-config"
+  | "project-settings";
 export interface ListVercelCiInvocationsResponseInvocationsItemJobDefinitionsCreated {
   names: ListVercelCiInvocationsResponseInvocationsItemJobDefinitionsCreatedNamesList;
-  source?: string | undefined;
+  source?: ListVercelCiInvocationsResponseInvocationsItemJobDefinitionsCreatedSource | undefined;
   scheduledAt?: number | undefined;
 }
-export type ListVercelCiInvocationsResponseInvocationsItemCompleted =
-  GetVercelCiInvocationResponseInvocationCompleted;
+export type ListVercelCiInvocationsResponseInvocationsItemCompletedConclusion =
+  | "succeeded"
+  | "failed"
+  | "skipped"
+  | "canceled";
+export interface ListVercelCiInvocationsResponseInvocationsItemCompleted {
+  completedAt: number;
+  conclusion?: ListVercelCiInvocationsResponseInvocationsItemCompletedConclusion | undefined;
+}
+export type ListVercelCiInvocationsResponseInvocationsItemSetupConclusionResult =
+  | "succeeded"
+  | "failed"
+  | "skipped";
 /** The terminal setup result. Omitted while invocation setup is still running, and when the invocation was canceled before setup finished. */
-export type ListVercelCiInvocationsResponseInvocationsItemSetupConclusion =
-  GetVercelCiInvocationResponseInvocationSetupConclusion;
+export interface ListVercelCiInvocationsResponseInvocationsItemSetupConclusion {
+  result: ListVercelCiInvocationsResponseInvocationsItemSetupConclusionResult;
+}
+export type ListVercelCiInvocationsResponseInvocationsItemRunConclusionResult =
+  | "succeeded"
+  | "failed"
+  | "skipped"
+  | "canceled";
 /** The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job -> "canceled"; else any failed job -> "failed"; any (non-cascade) skipped job -> "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows. */
-export type ListVercelCiInvocationsResponseInvocationsItemRunConclusion =
-  GetVercelCiInvocationResponseInvocationSetupConclusion;
+export interface ListVercelCiInvocationsResponseInvocationsItemRunConclusion {
+  result: ListVercelCiInvocationsResponseInvocationsItemRunConclusionResult;
+}
+/** "cancel" starts no new work and lets work that is already running finish. "stop" also interrupts the work that is running. */
+export type ListVercelCiInvocationsResponseInvocationsItemCancellationMode = "cancel" | "stop";
 export type ListVercelCiInvocationsResponseInvocationsItemCancellationRequestedByCase0 =
-  GetVercelCiInvocationResponseInvocationCancellationRequestedByCase0;
+  CancelVercelCiInvocationResponseCancellationRequestedByCase0;
 export type ListVercelCiInvocationsResponseInvocationsItemCancellationRequestedByCase1 =
-  GetVercelCiInvocationResponseInvocationCancellationRequestedByCase1;
+  CancelVercelCiInvocationResponseCancellationRequestedByCase1;
 /** The team user who asked, or `{ "staff": true }` when Vercel staff asked. */
 export type ListVercelCiInvocationsResponseInvocationsItemCancellationRequestedBy =
-  | GetVercelCiInvocationResponseInvocationCancellationRequestedByCase0
-  | GetVercelCiInvocationResponseInvocationCancellationRequestedByCase1;
+  | CancelVercelCiInvocationResponseCancellationRequestedByCase0
+  | CancelVercelCiInvocationResponseCancellationRequestedByCase1;
 export type ListVercelCiInvocationsResponseInvocationsItemCancellationRaisedToStopRaisedByCase0 =
-  GetVercelCiInvocationResponseInvocationCancellationRequestedByCase0;
+  CancelVercelCiInvocationResponseCancellationRequestedByCase0;
 export type ListVercelCiInvocationsResponseInvocationsItemCancellationRaisedToStopRaisedByCase1 =
-  GetVercelCiInvocationResponseInvocationCancellationRequestedByCase1;
+  CancelVercelCiInvocationResponseCancellationRequestedByCase1;
 /** The team user who asked, or `{ "staff": true }` when Vercel staff asked. */
 export type ListVercelCiInvocationsResponseInvocationsItemCancellationRaisedToStopRaisedBy =
-  | GetVercelCiInvocationResponseInvocationCancellationRequestedByCase0
-  | GetVercelCiInvocationResponseInvocationCancellationRequestedByCase1;
+  | CancelVercelCiInvocationResponseCancellationRequestedByCase0
+  | CancelVercelCiInvocationResponseCancellationRequestedByCase1;
 /** Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel. */
 export interface ListVercelCiInvocationsResponseInvocationsItemCancellationRaisedToStop {
   raisedAt: number;
@@ -986,13 +1281,28 @@ export interface ListVercelCiInvocationsResponseInvocationsItemCancellationRaise
 /** Who asked to end the invocation early, when, and how. Present from the moment of the request, so an invocation that has it and is still in progress is being canceled or stopped. */
 export interface ListVercelCiInvocationsResponseInvocationsItemCancellation {
   /** "cancel" starts no new work and lets work that is already running finish. "stop" also interrupts the work that is running. */
-  mode: string;
+  mode: ListVercelCiInvocationsResponseInvocationsItemCancellationMode;
   requestedAt: number;
   /** The team user who asked, or `{ "staff": true }` when Vercel staff asked. */
   requestedBy: ListVercelCiInvocationsResponseInvocationsItemCancellationRequestedBy;
   /** Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel. */
   raisedToStop?: ListVercelCiInvocationsResponseInvocationsItemCancellationRaisedToStop | undefined;
 }
+export type ListVercelCiInvocationsResponseInvocationsItemStatus =
+  | "new"
+  | "awaiting_admission"
+  | "awaiting_approval"
+  | "skipped"
+  | "bootstrapping"
+  | "bootstrapping_failed"
+  | "snapshotted"
+  | "sandbox_named"
+  | "jobs_on_hive_clone_dispatched"
+  | "jobs_on_hive_dispatched"
+  | "jobs_on_hive_completed"
+  | "jobs_on_hive_failed"
+  | "awaiting_jobs"
+  | "completed";
 export interface ListVercelCiInvocationsResponseInvocationsItem {
   invocationId: string;
   attempt: number;
@@ -1010,14 +1320,14 @@ export interface ListVercelCiInvocationsResponseInvocationsItem {
   jobDefinitionsCreated?:
     | ListVercelCiInvocationsResponseInvocationsItemJobDefinitionsCreated
     | undefined;
-  completed?: GetVercelCiInvocationResponseInvocationCompleted | undefined;
+  completed?: ListVercelCiInvocationsResponseInvocationsItemCompleted | undefined;
   /** The terminal setup result. Omitted while invocation setup is still running, and when the invocation was canceled before setup finished. */
-  setupConclusion?: GetVercelCiInvocationResponseInvocationSetupConclusion | undefined;
+  setupConclusion?: ListVercelCiInvocationsResponseInvocationsItemSetupConclusion | undefined;
   /** The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job -> "canceled"; else any failed job -> "failed"; any (non-cascade) skipped job -> "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows. */
-  runConclusion?: GetVercelCiInvocationResponseInvocationSetupConclusion | undefined;
+  runConclusion?: ListVercelCiInvocationsResponseInvocationsItemRunConclusion | undefined;
   /** Who asked to end the invocation early, when, and how. Present from the moment of the request, so an invocation that has it and is still in progress is being canceled or stopped. */
   cancellation?: ListVercelCiInvocationsResponseInvocationsItemCancellation | undefined;
-  status: string;
+  status: ListVercelCiInvocationsResponseInvocationsItemStatus;
 }
 export type ListVercelCiInvocationsResponseInvocationsList =
   Array<ListVercelCiInvocationsResponseInvocationsItem>;
@@ -1038,10 +1348,18 @@ export interface ListVercelCiJobDefinitionsRequest {
   /** The Team slug to perform the request on behalf of. */
   slug?: string | undefined;
 }
-export type ListVercelCiJobDefinitionsResponseJobDefinitionsItem =
-  GetVercelCiInvocationTreeResponseJobsItemDefinition;
+export type ListVercelCiJobDefinitionsResponseJobDefinitionsItemKind = "command" | "turbo";
+export interface ListVercelCiJobDefinitionsResponseJobDefinitionsItem {
+  invocationId: string;
+  invocationAttempt: number;
+  jobDefinitionId: string;
+  kind: ListVercelCiJobDefinitionsResponseJobDefinitionsItemKind;
+  name: string;
+  command: string;
+  createdAt: number;
+}
 export type ListVercelCiJobDefinitionsResponseJobDefinitionsList =
-  Array<GetVercelCiInvocationTreeResponseJobsItemDefinition>;
+  Array<ListVercelCiJobDefinitionsResponseJobDefinitionsItem>;
 export interface ListVercelCiJobDefinitionsResponse {
   jobDefinitions: ListVercelCiJobDefinitionsResponseJobDefinitionsList;
 }
@@ -1057,16 +1375,24 @@ export interface ListVercelCiJobRunsRequest {
 }
 export type ListVercelCiJobRunsResponseJobRunsItemStarted =
   GetVercelCiInvocationResponseInvocationBootstrappingStarted;
-export type ListVercelCiJobRunsResponseJobRunsItemCompletedConclusionCase0 =
-  GetVercelCiInvocationResponseInvocationSetupConclusion;
-export type ListVercelCiJobRunsResponseJobRunsItemCompletedConclusionCase1 =
-  GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionCase1;
-export type ListVercelCiJobRunsResponseJobRunsItemCompletedConclusionCase2 =
-  GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionCase1;
+export type ListVercelCiJobRunsResponseJobRunsItemCompletedConclusionCase0Result = "succeeded";
+export interface ListVercelCiJobRunsResponseJobRunsItemCompletedConclusionCase0 {
+  result: ListVercelCiJobRunsResponseJobRunsItemCompletedConclusionCase0Result;
+}
+export type ListVercelCiJobRunsResponseJobRunsItemCompletedConclusionCase1Result = "failed";
+export interface ListVercelCiJobRunsResponseJobRunsItemCompletedConclusionCase1 {
+  result: ListVercelCiJobRunsResponseJobRunsItemCompletedConclusionCase1Result;
+  reason: string;
+}
+export type ListVercelCiJobRunsResponseJobRunsItemCompletedConclusionCase2Result = "skipped";
+export interface ListVercelCiJobRunsResponseJobRunsItemCompletedConclusionCase2 {
+  result: ListVercelCiJobRunsResponseJobRunsItemCompletedConclusionCase2Result;
+  reason: string;
+}
 export type ListVercelCiJobRunsResponseJobRunsItemCompletedConclusion =
-  | GetVercelCiInvocationResponseInvocationSetupConclusion
-  | GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionCase1
-  | GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionCase1;
+  | ListVercelCiJobRunsResponseJobRunsItemCompletedConclusionCase0
+  | ListVercelCiJobRunsResponseJobRunsItemCompletedConclusionCase1
+  | ListVercelCiJobRunsResponseJobRunsItemCompletedConclusionCase2;
 export interface ListVercelCiJobRunsResponseJobRunsItemCompleted {
   completedAt: number;
   conclusion: ListVercelCiJobRunsResponseJobRunsItemCompletedConclusion;
@@ -1118,13 +1444,23 @@ export interface ListVercelCiTaskDefinitionsRequest {
   /** The Team slug to perform the request on behalf of. */
   slug?: string | undefined;
 }
-export type ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationCase0 =
-  GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperationCase0;
-export type ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationCase1 =
-  GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperationCase1;
+export type ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationCase0Kind = "command";
+export interface ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationCase0 {
+  kind: ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationCase0Kind;
+  command: string;
+}
+export type ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationCase1Kind = "deployment";
+export type ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationCase1Target =
+  | "production"
+  | "preview";
+export interface ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationCase1 {
+  kind: ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationCase1Kind;
+  projectId: string;
+  target: ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationCase1Target;
+}
 export type ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperation =
-  | GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperationCase0
-  | GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperationCase1;
+  | ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationCase0
+  | ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperationCase1;
 export type ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemDependencyTaskDefinitionIdsList =
   Array<string>;
 export interface ListVercelCiTaskDefinitionsResponseTaskDefinitionsItem {
@@ -1158,19 +1494,30 @@ export interface ListVercelCiTaskRunsRequest {
 }
 export type ListVercelCiTaskRunsResponseTaskRunsItemStarted =
   GetVercelCiInvocationResponseInvocationBootstrappingStarted;
-export type ListVercelCiTaskRunsResponseTaskRunsItemCompletedConclusionCase0 =
-  GetVercelCiInvocationResponseInvocationSetupConclusion;
-export type ListVercelCiTaskRunsResponseTaskRunsItemCompletedConclusionCase1 =
-  GetVercelCiInvocationResponseInvocationSetupConclusion;
-export type ListVercelCiTaskRunsResponseTaskRunsItemCompletedConclusionCase2 =
-  GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionCase1;
-export type ListVercelCiTaskRunsResponseTaskRunsItemCompletedConclusionCase3 =
-  GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionCase1;
+export type ListVercelCiTaskRunsResponseTaskRunsItemCompletedConclusionCase0Result = "succeeded";
+export interface ListVercelCiTaskRunsResponseTaskRunsItemCompletedConclusionCase0 {
+  result: ListVercelCiTaskRunsResponseTaskRunsItemCompletedConclusionCase0Result;
+}
+export type ListVercelCiTaskRunsResponseTaskRunsItemCompletedConclusionCase1Result = "cached";
+export interface ListVercelCiTaskRunsResponseTaskRunsItemCompletedConclusionCase1 {
+  result: ListVercelCiTaskRunsResponseTaskRunsItemCompletedConclusionCase1Result;
+}
+export type ListVercelCiTaskRunsResponseTaskRunsItemCompletedConclusionCase2Result = "failed";
+export interface ListVercelCiTaskRunsResponseTaskRunsItemCompletedConclusionCase2 {
+  result: ListVercelCiTaskRunsResponseTaskRunsItemCompletedConclusionCase2Result;
+  reason: string;
+  message?: string | undefined;
+}
+export type ListVercelCiTaskRunsResponseTaskRunsItemCompletedConclusionCase3Result = "skipped";
+export interface ListVercelCiTaskRunsResponseTaskRunsItemCompletedConclusionCase3 {
+  result: ListVercelCiTaskRunsResponseTaskRunsItemCompletedConclusionCase3Result;
+  reason: string;
+}
 export type ListVercelCiTaskRunsResponseTaskRunsItemCompletedConclusion =
-  | GetVercelCiInvocationResponseInvocationSetupConclusion
-  | GetVercelCiInvocationResponseInvocationSetupConclusion
-  | GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionCase1
-  | GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionCase1;
+  | ListVercelCiTaskRunsResponseTaskRunsItemCompletedConclusionCase0
+  | ListVercelCiTaskRunsResponseTaskRunsItemCompletedConclusionCase1
+  | ListVercelCiTaskRunsResponseTaskRunsItemCompletedConclusionCase2
+  | ListVercelCiTaskRunsResponseTaskRunsItemCompletedConclusionCase3;
 export interface ListVercelCiTaskRunsResponseTaskRunsItemCompleted {
   completedAt: number;
   conclusion: ListVercelCiTaskRunsResponseTaskRunsItemCompletedConclusion;
@@ -1236,19 +1583,30 @@ export interface SearchVercelCiLogsRequest {
   /** The Team slug to perform the request on behalf of. */
   slug?: string | undefined;
 }
-export type SearchVercelCiLogsResponseInvocationsItemTasksItemConclusionCase0 =
-  GetVercelCiInvocationResponseInvocationSetupConclusion;
-export type SearchVercelCiLogsResponseInvocationsItemTasksItemConclusionCase1 =
-  GetVercelCiInvocationResponseInvocationSetupConclusion;
-export type SearchVercelCiLogsResponseInvocationsItemTasksItemConclusionCase2 =
-  GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionCase1;
-export type SearchVercelCiLogsResponseInvocationsItemTasksItemConclusionCase3 =
-  GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionCase1;
+export type SearchVercelCiLogsResponseInvocationsItemTasksItemConclusionCase0Result = "succeeded";
+export interface SearchVercelCiLogsResponseInvocationsItemTasksItemConclusionCase0 {
+  result: SearchVercelCiLogsResponseInvocationsItemTasksItemConclusionCase0Result;
+}
+export type SearchVercelCiLogsResponseInvocationsItemTasksItemConclusionCase1Result = "cached";
+export interface SearchVercelCiLogsResponseInvocationsItemTasksItemConclusionCase1 {
+  result: SearchVercelCiLogsResponseInvocationsItemTasksItemConclusionCase1Result;
+}
+export type SearchVercelCiLogsResponseInvocationsItemTasksItemConclusionCase2Result = "failed";
+export interface SearchVercelCiLogsResponseInvocationsItemTasksItemConclusionCase2 {
+  result: SearchVercelCiLogsResponseInvocationsItemTasksItemConclusionCase2Result;
+  reason: string;
+  message?: string | undefined;
+}
+export type SearchVercelCiLogsResponseInvocationsItemTasksItemConclusionCase3Result = "skipped";
+export interface SearchVercelCiLogsResponseInvocationsItemTasksItemConclusionCase3 {
+  result: SearchVercelCiLogsResponseInvocationsItemTasksItemConclusionCase3Result;
+  reason: string;
+}
 export type SearchVercelCiLogsResponseInvocationsItemTasksItemConclusion =
-  | GetVercelCiInvocationResponseInvocationSetupConclusion
-  | GetVercelCiInvocationResponseInvocationSetupConclusion
-  | GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionCase1
-  | GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionCase1;
+  | SearchVercelCiLogsResponseInvocationsItemTasksItemConclusionCase0
+  | SearchVercelCiLogsResponseInvocationsItemTasksItemConclusionCase1
+  | SearchVercelCiLogsResponseInvocationsItemTasksItemConclusionCase2
+  | SearchVercelCiLogsResponseInvocationsItemTasksItemConclusionCase3;
 export type SearchVercelCiLogsResponseInvocationsItemTasksItemLinesItem =
   GetVercelCiInvocationLogsResponseLinesItem;
 export type SearchVercelCiLogsResponseInvocationsItemTasksItemLinesList =
@@ -1287,6 +1645,54 @@ export interface SearchVercelCiLogsResponse {
   /** Whether more than 1000 lines matched. The newest lines are returned. */
   hasMore: boolean;
 }
+export interface StopVercelCiInvocationRequest {
+  /** Invocation ID, with or without the `invo1_` prefix (for example, the ID from a `vercel.com/<team>/~/ci/<id>` URL). */
+  invocationId: string;
+  attempt: string;
+  slug?: string | undefined;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+}
+/** "cancel" starts no new work and lets work that is already running finish. "stop" also interrupts the work that is running. */
+export type StopVercelCiInvocationResponseCancellationMode = "cancel" | "stop";
+export type StopVercelCiInvocationResponseCancellationRequestedByCase0 =
+  CancelVercelCiInvocationResponseCancellationRequestedByCase0;
+export type StopVercelCiInvocationResponseCancellationRequestedByCase1 =
+  CancelVercelCiInvocationResponseCancellationRequestedByCase1;
+/** The team user who asked, or `{ "staff": true }` when Vercel staff asked. */
+export type StopVercelCiInvocationResponseCancellationRequestedBy =
+  | CancelVercelCiInvocationResponseCancellationRequestedByCase0
+  | CancelVercelCiInvocationResponseCancellationRequestedByCase1;
+export type StopVercelCiInvocationResponseCancellationRaisedToStopRaisedByCase0 =
+  CancelVercelCiInvocationResponseCancellationRequestedByCase0;
+export type StopVercelCiInvocationResponseCancellationRaisedToStopRaisedByCase1 =
+  CancelVercelCiInvocationResponseCancellationRequestedByCase1;
+/** The team user who asked, or `{ "staff": true }` when Vercel staff asked. */
+export type StopVercelCiInvocationResponseCancellationRaisedToStopRaisedBy =
+  | CancelVercelCiInvocationResponseCancellationRequestedByCase0
+  | CancelVercelCiInvocationResponseCancellationRequestedByCase1;
+/** Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel. */
+export interface StopVercelCiInvocationResponseCancellationRaisedToStop {
+  raisedAt: number;
+  /** The team user who asked, or `{ "staff": true }` when Vercel staff asked. */
+  raisedBy: StopVercelCiInvocationResponseCancellationRaisedToStopRaisedBy;
+}
+/** Who asked to end the invocation early, when, and how. Present from the moment of the request, so an invocation that has it and is still in progress is being canceled or stopped. */
+export interface StopVercelCiInvocationResponseCancellation {
+  /** "cancel" starts no new work and lets work that is already running finish. "stop" also interrupts the work that is running. */
+  mode: StopVercelCiInvocationResponseCancellationMode;
+  requestedAt: number;
+  /** The team user who asked, or `{ "staff": true }` when Vercel staff asked. */
+  requestedBy: StopVercelCiInvocationResponseCancellationRequestedBy;
+  /** Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel. */
+  raisedToStop?: StopVercelCiInvocationResponseCancellationRaisedToStop | undefined;
+}
+export interface StopVercelCiInvocationResponse {
+  invocationId: string;
+  attempt: number;
+  /** Who asked to end the invocation early, when, and how. Present from the moment of the request, so an invocation that has it and is still in progress is being canceled or stopped. */
+  cancellation: StopVercelCiInvocationResponseCancellation;
+}
 export type UpdateVercelCiRepositorySettingsRequestProvider =
   | "bitbucket"
   | "cursor-origin"
@@ -1304,8 +1710,15 @@ export interface UpdateVercelCiRepositorySettingsRequest {
   slug?: string | undefined;
   ciEnabled: boolean;
 }
+export type UpdateVercelCiRepositorySettingsResponseProvider =
+  | "bitbucket"
+  | "cursor-origin"
+  | "entire"
+  | "github"
+  | "gitlab"
+  | "vercel";
 export interface UpdateVercelCiRepositorySettingsResponse {
-  provider: string;
+  provider: UpdateVercelCiRepositorySettingsResponseProvider;
   organizationId: string;
   repository: string;
   ciEnabled: boolean;
@@ -1319,8 +1732,32 @@ export interface Error401BodyError {
 export interface Error401Body {
   error: Error401BodyError;
 }
+export type CancelVercelCiInvocationError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | VercelOpError;
+/** Cancel an in-progress Vercel CI invocation attempt Cancel Invocation No new work starts. Work that is already running finishes and keeps its result. */
+export const cancelVercelCiInvocation: API.OperationMethod<
+  CancelVercelCiInvocationRequest,
+  CancelVercelCiInvocationResponse,
+  CancelVercelCiInvocationError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(496, __c31, 0) as any as S.Schema<CancelVercelCiInvocationRequest>,
+  output: __S(512, __c32, 0) as any as S.Schema<CancelVercelCiInvocationResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CancelVercelCiInvocation",
+}));
+
 export type CreateVercelCiTaskAnalysisError =
   | BadRequest
+  | PaymentRequired
   | Forbidden
   | NotFound
   | Conflict
@@ -1332,9 +1769,9 @@ export const createVercelCiTaskAnalysis: API.OperationMethod<
   CreateVercelCiTaskAnalysisError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<CreateVercelCiTaskAnalysisRequest>,
-  output: __S(321, __c20, 1) as any as S.Schema<CreateVercelCiTaskAnalysisResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  input: __S(544, __c34, 0) as any as S.Schema<CreateVercelCiTaskAnalysisRequest>,
+  output: __S(545, __c34, 1) as any as S.Schema<CreateVercelCiTaskAnalysisResponse>,
+  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
@@ -1355,8 +1792,8 @@ export const createVercelCiTaskConfigurationPullRequest: API.OperationMethod<
   CreateVercelCiTaskConfigurationPullRequestError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(338, __c21, 2) as any as S.Schema<CreateVercelCiTaskConfigurationPullRequestRequest>,
-  output: __S(339, __c21, 3) as any as S.Schema<CreateVercelCiTaskConfigurationPullRequestResponse>,
+  input: __S(562, __c35, 2) as any as S.Schema<CreateVercelCiTaskConfigurationPullRequestRequest>,
+  output: __S(563, __c35, 3) as any as S.Schema<CreateVercelCiTaskConfigurationPullRequestResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1373,8 +1810,8 @@ export const getVercelCiInvocation: API.OperationMethod<
   GetVercelCiInvocationError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<GetVercelCiInvocationRequest>,
-  output: __S(372, __c23, 4) as any as S.Schema<GetVercelCiInvocationResponse>,
+  input: __S(592, __c37, 0) as any as S.Schema<GetVercelCiInvocationRequest>,
+  output: __S(593, __c37, 1) as any as S.Schema<GetVercelCiInvocationResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1391,8 +1828,8 @@ export const getVercelCiInvocationLogs: API.OperationMethod<
   GetVercelCiInvocationLogsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<GetVercelCiInvocationLogsRequest>,
-  output: __S(464, __c29, 0) as any as S.Schema<GetVercelCiInvocationLogsResponse>,
+  input: __S(656, __c41, 0) as any as S.Schema<GetVercelCiInvocationLogsRequest>,
+  output: __S(704, __c44, 0) as any as S.Schema<GetVercelCiInvocationLogsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1409,8 +1846,8 @@ export const getVercelCiInvocationTree: API.OperationMethod<
   GetVercelCiInvocationTreeError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<GetVercelCiInvocationTreeRequest>,
-  output: __S(493, __c30, 13) as any as S.Schema<GetVercelCiInvocationTreeResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<GetVercelCiInvocationTreeRequest>,
+  output: __S(5, __c0, 5) as any as S.Schema<GetVercelCiInvocationTreeResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1427,8 +1864,8 @@ export const getVercelCiJobDefinition: API.OperationMethod<
   GetVercelCiJobDefinitionError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<GetVercelCiJobDefinitionRequest>,
-  output: __S(529, __c33, 1) as any as S.Schema<GetVercelCiJobDefinitionResponse>,
+  input: __S(112, __c7, 0) as any as S.Schema<GetVercelCiJobDefinitionRequest>,
+  output: __S(113, __c7, 1) as any as S.Schema<GetVercelCiJobDefinitionResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1445,8 +1882,8 @@ export const getVercelCiJobRun: API.OperationMethod<
   GetVercelCiJobRunError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<GetVercelCiJobRunRequest>,
-  output: __S(3, __c0, 3) as any as S.Schema<GetVercelCiJobRunResponse>,
+  input: __S(128, __c8, 0) as any as S.Schema<GetVercelCiJobRunRequest>,
+  output: __S(129, __c8, 1) as any as S.Schema<GetVercelCiJobRunResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1463,8 +1900,8 @@ export const getVercelCiJobRunLogs: API.OperationMethod<
   GetVercelCiJobRunLogsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c1, 0) as any as S.Schema<GetVercelCiJobRunLogsRequest>,
-  output: __S(464, __c29, 0) as any as S.Schema<GetVercelCiJobRunLogsResponse>,
+  input: __S(144, __c9, 0) as any as S.Schema<GetVercelCiJobRunLogsRequest>,
+  output: __S(704, __c44, 0) as any as S.Schema<GetVercelCiJobRunLogsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1486,8 +1923,8 @@ export const getVercelCiRepositorySettings: API.OperationMethod<
   GetVercelCiRepositorySettingsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<GetVercelCiRepositorySettingsRequest>,
-  output: __S(48, __c3, 0) as any as S.Schema<GetVercelCiRepositorySettingsResponse>,
+  input: __S(160, __c10, 0) as any as S.Schema<GetVercelCiRepositorySettingsRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<GetVercelCiRepositorySettingsResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1504,8 +1941,8 @@ export const getVercelCiTaskAnalysis: API.OperationMethod<
   GetVercelCiTaskAnalysisError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<GetVercelCiTaskAnalysisRequest>,
-  output: __S(65, __c4, 1) as any as S.Schema<GetVercelCiTaskAnalysisResponse>,
+  input: __S(192, __c12, 0) as any as S.Schema<GetVercelCiTaskAnalysisRequest>,
+  output: __S(193, __c12, 1) as any as S.Schema<GetVercelCiTaskAnalysisResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1522,8 +1959,8 @@ export const getVercelCiTaskLogs: API.OperationMethod<
   GetVercelCiTaskLogsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<GetVercelCiTaskLogsRequest>,
-  output: __S(83, __c5, 3) as any as S.Schema<GetVercelCiTaskLogsResponse>,
+  input: __S(208, __c13, 0) as any as S.Schema<GetVercelCiTaskLogsRequest>,
+  output: __S(209, __c13, 1) as any as S.Schema<GetVercelCiTaskLogsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1540,8 +1977,8 @@ export const getVercelCiTaskRunLogs: API.OperationMethod<
   GetVercelCiTaskRunLogsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<GetVercelCiTaskRunLogsRequest>,
-  output: __S(464, __c29, 0) as any as S.Schema<GetVercelCiTaskRunLogsResponse>,
+  input: __S(240, __c15, 0) as any as S.Schema<GetVercelCiTaskRunLogsRequest>,
+  output: __S(704, __c44, 0) as any as S.Schema<GetVercelCiTaskRunLogsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1558,8 +1995,8 @@ export const listVercelCiBranches: API.OperationMethod<
   ListVercelCiBranchesError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<ListVercelCiBranchesRequest>,
-  output: __S(115, __c7, 3) as any as S.Schema<ListVercelCiBranchesResponse>,
+  input: __S(256, __c16, 0) as any as S.Schema<ListVercelCiBranchesRequest>,
+  output: __S(259, __c16, 3) as any as S.Schema<ListVercelCiBranchesResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1576,8 +2013,8 @@ export const listVercelCiInvocationAttempts: API.OperationMethod<
   ListVercelCiInvocationAttemptsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<ListVercelCiInvocationAttemptsRequest>,
-  output: __S(133, __c8, 5) as any as S.Schema<ListVercelCiInvocationAttemptsResponse>,
+  input: __S(272, __c17, 0) as any as S.Schema<ListVercelCiInvocationAttemptsRequest>,
+  output: __S(273, __c17, 1) as any as S.Schema<ListVercelCiInvocationAttemptsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1594,8 +2031,8 @@ export const listVercelCiInvocations: API.OperationMethod<
   ListVercelCiInvocationsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<ListVercelCiInvocationsRequest>,
-  output: __S(149, __c9, 5) as any as S.Schema<ListVercelCiInvocationsResponse>,
+  input: __S(320, __c20, 0) as any as S.Schema<ListVercelCiInvocationsRequest>,
+  output: __S(321, __c20, 1) as any as S.Schema<ListVercelCiInvocationsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1612,8 +2049,8 @@ export const listVercelCiJobDefinitions: API.OperationMethod<
   ListVercelCiJobDefinitionsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<ListVercelCiJobDefinitionsRequest>,
-  output: __S(178, __c11, 2) as any as S.Schema<ListVercelCiJobDefinitionsResponse>,
+  input: __S(352, __c22, 0) as any as S.Schema<ListVercelCiJobDefinitionsRequest>,
+  output: __S(354, __c22, 2) as any as S.Schema<ListVercelCiJobDefinitionsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1630,8 +2067,8 @@ export const listVercelCiJobRuns: API.OperationMethod<
   ListVercelCiJobRunsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<ListVercelCiJobRunsRequest>,
-  output: __S(212, __c13, 4) as any as S.Schema<ListVercelCiJobRunsResponse>,
+  input: __S(368, __c23, 0) as any as S.Schema<ListVercelCiJobRunsRequest>,
+  output: __S(370, __c23, 2) as any as S.Schema<ListVercelCiJobRunsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1653,8 +2090,8 @@ export const listVercelCiTaskAnalysisTasks: API.OperationMethod<
   ListVercelCiTaskAnalysisTasksError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<ListVercelCiTaskAnalysisTasksRequest>,
-  output: __S(227, __c14, 3) as any as S.Schema<ListVercelCiTaskAnalysisTasksResponse>,
+  input: __S(384, __c24, 0) as any as S.Schema<ListVercelCiTaskAnalysisTasksRequest>,
+  output: __S(387, __c24, 3) as any as S.Schema<ListVercelCiTaskAnalysisTasksResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1671,8 +2108,8 @@ export const listVercelCiTaskDefinitions: API.OperationMethod<
   ListVercelCiTaskDefinitionsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<ListVercelCiTaskDefinitionsRequest>,
-  output: __S(243, __c15, 3) as any as S.Schema<ListVercelCiTaskDefinitionsResponse>,
+  input: __S(400, __c25, 0) as any as S.Schema<ListVercelCiTaskDefinitionsRequest>,
+  output: __S(402, __c25, 2) as any as S.Schema<ListVercelCiTaskDefinitionsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1689,8 +2126,8 @@ export const listVercelCiTaskRuns: API.OperationMethod<
   ListVercelCiTaskRunsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<ListVercelCiTaskRunsRequest>,
-  output: __S(260, __c16, 4) as any as S.Schema<ListVercelCiTaskRunsResponse>,
+  input: __S(416, __c26, 0) as any as S.Schema<ListVercelCiTaskRunsRequest>,
+  output: __S(418, __c26, 2) as any as S.Schema<ListVercelCiTaskRunsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1701,6 +2138,7 @@ export const listVercelCiTaskRuns: API.OperationMethod<
 
 export type RetryVercelCiInvocationError =
   | BadRequest
+  | PaymentRequired
   | Forbidden
   | NotFound
   | Conflict
@@ -1712,9 +2150,9 @@ export const retryVercelCiInvocation: API.OperationMethod<
   RetryVercelCiInvocationError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<RetryVercelCiInvocationRequest>,
-  output: __S(273, __c17, 1) as any as S.Schema<RetryVercelCiInvocationResponse>,
-  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  input: __S(432, __c27, 0) as any as S.Schema<RetryVercelCiInvocationRequest>,
+  output: __S(433, __c27, 1) as any as S.Schema<RetryVercelCiInvocationResponse>,
+  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
@@ -1730,14 +2168,37 @@ export const searchVercelCiLogs: API.OperationMethod<
   SearchVercelCiLogsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<SearchVercelCiLogsRequest>,
-  output: __S(293, __c18, 5) as any as S.Schema<SearchVercelCiLogsResponse>,
+  input: __S(448, __c28, 0) as any as S.Schema<SearchVercelCiLogsRequest>,
+  output: __S(451, __c28, 3) as any as S.Schema<SearchVercelCiLogsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchVercelCiLogs",
+}));
+
+export type StopVercelCiInvocationError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | VercelOpError;
+/** Stop an in-progress Vercel CI invocation attempt Stop Invocation No new work starts, and commands that are running are interrupted. */
+export const stopVercelCiInvocation: API.OperationMethod<
+  StopVercelCiInvocationRequest,
+  StopVercelCiInvocationResponse,
+  StopVercelCiInvocationError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(464, __c29, 0) as any as S.Schema<StopVercelCiInvocationRequest>,
+  output: __S(512, __c32, 0) as any as S.Schema<StopVercelCiInvocationResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "StopVercelCiInvocation",
 }));
 
 export type UpdateVercelCiRepositorySettingsError =
@@ -1753,8 +2214,8 @@ export const updateVercelCiRepositorySettings: API.OperationMethod<
   UpdateVercelCiRepositorySettingsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<UpdateVercelCiRepositorySettingsRequest>,
-  output: __S(48, __c3, 0) as any as S.Schema<UpdateVercelCiRepositorySettingsResponse>,
+  input: __S(480, __c30, 0) as any as S.Schema<UpdateVercelCiRepositorySettingsRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<UpdateVercelCiRepositorySettingsResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1765,6 +2226,226 @@ export const updateVercelCiRepositorySettings: API.OperationMethod<
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          invocationId: S.String.pipe(T.Label()),
+          attempt: S.optional(S.String.pipe(T.Query())),
+          follow: S.optional(S.Number.pipe(T.Query())),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/vercel-ci/invocations/{invocationId}/tree",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetVercelCiInvocationTreeRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          definition: __S(83, __c5, 3),
+          run: S.optional(__S(98, __c6, 2)),
+        }),
+      ).annotate({ identifier: "GetVercelCiInvocationTreeResponseJobsItemTasksItem" });
+    case 2:
+      return S.Array(__S(1, __c0, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          definition: __S(16, __c1, 0),
+          run: S.optional(__S(50, __c3, 2)),
+          tasks: __S(2, __c0, 2),
+        }),
+      ).annotate({ identifier: "GetVercelCiInvocationTreeResponseJobsItem" });
+    case 4:
+      return S.Array(__S(3, __c0, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          invocation: __S(648, __c40, 8),
+          repositories: S.Unknown,
+          jobs: __S(4, __c0, 4),
+        }),
+      ).annotate({ identifier: "GetVercelCiInvocationTreeResponse" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          invocationId: S.String,
+          invocationAttempt: S.Number,
+          jobDefinitionId: S.String,
+          kind: S.String,
+          name: S.String,
+          command: S.String,
+          createdAt: S.Number,
+        }),
+      ).annotate({ identifier: "GetVercelCiInvocationTreeResponseJobsItemDefinition" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          result: S.String,
+          reason: S.String,
+        }),
+      ).annotate({
+        identifier: "GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusionCase1",
+      });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([__S(608, __c38, 0), __S(32, __c2, 0), __S(32, __c2, 0)]);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          completedAt: S.Number,
+          conclusion: __S(48, __c3, 0),
+        }),
+      ).annotate({ identifier: "GetVercelCiInvocationTreeResponseJobsItemRunCompleted" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          invocationId: S.String,
+          invocationAttempt: S.Number,
+          jobDefinitionId: S.String,
+          attempt: S.Number,
+          createdAt: S.Number,
+          started: S.optional(__S(624, __c39, 0)),
+          completed: S.optional(__S(49, __c3, 1)),
+        }),
+      ).annotate({ identifier: "GetVercelCiInvocationTreeResponseJobsItemRun" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          result: S.String,
+          reason: S.String,
+          message: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier: "GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusionCase2",
+      });
+    case 1:
+      return S.Union([__S(608, __c38, 0), __S(608, __c38, 0), __S(64, __c4, 0), __S(32, __c2, 0)]);
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          command: S.String,
+        }),
+      ).annotate({
+        identifier: "GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperationCase0",
+      });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          projectId: S.String,
+          target: S.String,
+        }),
+      ).annotate({
+        identifier: "GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperationCase1",
+      });
+    case 2:
+      return S.Union([__S(80, __c5, 0), __S(81, __c5, 1)]);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          invocationId: S.String,
+          invocationAttempt: S.Number,
+          jobDefinitionId: S.String,
+          jobRunAttempt: S.Number,
+          taskDefinitionId: S.String,
+          name: S.String,
+          packageDirectory: S.optional(S.String),
+          operation: __S(82, __c5, 2),
+          dependencyTaskDefinitionIds: __S(576, __c36, 0),
+          createdAt: S.Number,
+        }),
+      ).annotate({ identifier: "GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinition" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          completedAt: S.Number,
+          conclusion: __S(65, __c4, 1),
+        }),
+      ).annotate({ identifier: "GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompleted" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          deploymentId: S.String,
+          deploymentCreatedAt: S.Number,
+          eventAt: S.Number,
+          readyState: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier: "GetVercelCiInvocationTreeResponseJobsItemTasksItemRunDeploymentBinding",
+      });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          invocationId: S.String,
+          invocationAttempt: S.Number,
+          jobDefinitionId: S.String,
+          jobRunAttempt: S.Number,
+          taskDefinitionId: S.String,
+          attempt: S.Number,
+          createdAt: S.Number,
+          started: S.optional(__S(624, __c39, 0)),
+          completed: S.optional(__S(96, __c6, 0)),
+          deploymentBinding: S.optional(__S(97, __c6, 1)),
+        }),
+      ).annotate({ identifier: "GetVercelCiInvocationTreeResponseJobsItemTasksItemRun" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          invocationId: S.String.pipe(T.Label()),
+          attempt: S.String.pipe(T.Label()),
+          jobDefinitionId: S.String.pipe(T.Label()),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}/job-definitions/{jobDefinitionId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetVercelCiJobDefinitionRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          jobDefinition: __S(16, __c1, 0),
+        }),
+      ).annotate({ identifier: "GetVercelCiJobDefinitionResponse" });
+  }
+}
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1786,31 +2467,12 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          completedAt: S.Number,
-          conclusion: S.Unknown,
-        }),
-      ).annotate({ identifier: "GetVercelCiJobRunResponseJobRunCompleted" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          invocationId: S.String,
-          invocationAttempt: S.Number,
-          jobDefinitionId: S.String,
-          attempt: S.Number,
-          createdAt: S.Number,
-          started: S.optional(__S(384, __c24, 0)),
-          completed: S.optional(__S(1, __c0, 1)),
-        }),
-      ).annotate({ identifier: "GetVercelCiJobRunResponseJobRun" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          jobRun: __S(2, __c0, 2),
+          jobRun: __S(50, __c3, 2),
         }),
       ).annotate({ identifier: "GetVercelCiJobRunResponse" });
   }
 }
-function __c1(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1821,7 +2483,7 @@ function __c1(j: number): any {
           runAttempt: S.String.pipe(T.Label()),
           follow: S.optional(S.Number.pipe(T.Query())),
           since: S.optional(S.Number.pipe(T.Query())),
-          level: S.optional(__S(432, __c27, 0).pipe(T.Query())),
+          level: S.optional(__S(672, __c42, 0).pipe(T.Query())),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1834,7 +2496,7 @@ function __c1(j: number): any {
       ).annotate({ identifier: "GetVercelCiJobRunLogsRequest" });
   }
 }
-function __c2(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1848,7 +2510,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "GetVercelCiRepositorySettingsRequest" });
   }
 }
-function __c3(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1863,7 +2525,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "GetVercelCiRepositorySettingsResponse" });
   }
 }
-function __c4(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1885,16 +2547,16 @@ function __c4(j: number): any {
       ).annotate({ identifier: "GetVercelCiTaskAnalysisResponse" });
   }
 }
-function __c5(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           invocationId: S.String.pipe(T.Label()),
           attempt: S.String.pipe(T.Label()),
-          task: S.optional(__S(352, __c22, 0).pipe(T.Query())),
-          conclusion: S.optional(__S(432, __c27, 0).pipe(T.Query())),
-          level: S.optional(__S(432, __c27, 0).pipe(T.Query())),
+          task: S.optional(__S(576, __c36, 0).pipe(T.Query())),
+          conclusion: S.optional(__S(672, __c42, 0).pipe(T.Query())),
+          level: S.optional(__S(672, __c42, 0).pipe(T.Query())),
           search: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           teamId: S.optional(S.String.pipe(T.Query())),
@@ -1910,28 +2572,32 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          tasks: __S(225, __c14, 1),
+          hasMore: S.Boolean,
+        }),
+      ).annotate({ identifier: "GetVercelCiTaskLogsResponse" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           jobDefinitionId: S.String,
           jobName: S.String,
           jobRunAttempt: S.Number,
           taskDefinitionId: S.String,
           taskName: S.String,
           taskRunAttempt: S.optional(S.Number),
-          conclusion: S.optional(S.Unknown),
-          lines: __S(449, __c28, 1),
+          conclusion: S.optional(__S(65, __c4, 1)),
+          lines: __S(689, __c43, 1),
         }),
       ).annotate({ identifier: "GetVercelCiTaskLogsResponseTasksItem" });
-    case 2:
-      return S.Array(__S(81, __c5, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          tasks: __S(82, __c5, 2),
-          hasMore: S.Boolean,
-        }),
-      ).annotate({ identifier: "GetVercelCiTaskLogsResponse" });
+    case 1:
+      return S.Array(__S(224, __c14, 0));
   }
 }
-function __c6(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1944,7 +2610,7 @@ function __c6(j: number): any {
           taskRunAttempt: S.String.pipe(T.Label()),
           follow: S.optional(S.Number.pipe(T.Query())),
           since: S.optional(S.Number.pipe(T.Query())),
-          level: S.optional(__S(432, __c27, 0).pipe(T.Query())),
+          level: S.optional(__S(672, __c42, 0).pipe(T.Query())),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1957,7 +2623,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "GetVercelCiTaskRunLogsRequest" });
   }
 }
-function __c7(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1976,16 +2642,16 @@ function __c7(j: number): any {
         }),
       ).annotate({ identifier: "ListVercelCiBranchesResponseBranchesItem" });
     case 2:
-      return S.Array(__S(113, __c7, 1));
+      return S.Array(__S(257, __c16, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          branches: __S(114, __c7, 2),
+          branches: __S(258, __c16, 2),
         }),
       ).annotate({ identifier: "ListVercelCiBranchesResponse" });
   }
 }
-function __c8(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2004,57 +2670,36 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          raisedAt: S.Number,
-          raisedBy: S.Unknown,
-        }),
-      ).annotate({
-        identifier: "ListVercelCiInvocationAttemptsResponseAttemptsItemCancellationRaisedToStop",
-      });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          mode: S.String,
-          requestedAt: S.Number,
-          requestedBy: S.Unknown,
-          raisedToStop: S.optional(__S(129, __c8, 1)),
-        }),
-      ).annotate({ identifier: "ListVercelCiInvocationAttemptsResponseAttemptsItemCancellation" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          invocationId: S.String,
-          attempt: S.Number,
-          teamId: S.String,
-          source: S.Unknown,
-          createdAt: S.Number,
-          repositoryKey: S.String,
-          ref: S.String,
-          commitSha: S.String,
-          skipped: S.optional(__S(400, __c25, 0)),
-          bootstrappingStarted: S.optional(__S(384, __c24, 0)),
-          bootstrappingFailed: S.optional(__S(400, __c25, 0)),
-          sandboxSnapshotted: S.optional(__S(401, __c25, 1)),
-          sandboxNamed: S.optional(__S(402, __c25, 2)),
-          jobDefinitionsCreated: S.optional(__S(403, __c25, 3)),
-          completed: S.optional(__S(404, __c25, 4)),
-          setupConclusion: S.optional(__S(405, __c25, 5)),
-          runConclusion: S.optional(__S(405, __c25, 5)),
-          cancellation: S.optional(__S(130, __c8, 2)),
-          status: S.String,
-        }),
-      ).annotate({ identifier: "ListVercelCiInvocationAttemptsResponseAttemptsItem" });
-    case 4:
-      return S.Array(__S(131, __c8, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          attempts: __S(132, __c8, 4),
+          attempts: __S(288, __c18, 0),
           repositories: S.Unknown,
         }),
       ).annotate({ identifier: "ListVercelCiInvocationAttemptsResponse" });
   }
 }
-function __c9(j: number): any {
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(648, __c40, 8));
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.String,
+          message: S.String,
+        }),
+      ).annotate({ identifier: "Error401BodyError" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          error: __S(304, __c19, 0),
+        }),
+      ).annotate({ identifier: "Error401Body" });
+  }
+}
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2063,9 +2708,9 @@ function __c9(j: number): any {
           repository: S.optional(S.String.pipe(T.Query())),
           branchName: S.optional(S.String.pipe(T.Query())),
           snapshot: S.optional(S.String.pipe(T.Query())),
-          status: S.optional(__S(432, __c27, 0).pipe(T.Query())),
-          conclusion: S.optional(__S(432, __c27, 0).pipe(T.Query())),
-          source: S.optional(__S(432, __c27, 0).pipe(T.Query())),
+          status: S.optional(__S(672, __c42, 0).pipe(T.Query())),
+          conclusion: S.optional(__S(672, __c42, 0).pipe(T.Query())),
+          source: S.optional(__S(672, __c42, 0).pipe(T.Query())),
           authorGitHubId: S.optional(S.String.pipe(T.Query())),
           author: S.optional(S.String.pipe(T.Query())),
           createdAfter: S.optional(S.Number.pipe(T.Query())),
@@ -2079,58 +2724,14 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          raisedAt: S.Number,
-          raisedBy: S.Unknown,
-        }),
-      ).annotate({
-        identifier: "ListVercelCiInvocationsResponseInvocationsItemCancellationRaisedToStop",
-      });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          mode: S.String,
-          requestedAt: S.Number,
-          requestedBy: S.Unknown,
-          raisedToStop: S.optional(__S(145, __c9, 1)),
-        }),
-      ).annotate({ identifier: "ListVercelCiInvocationsResponseInvocationsItemCancellation" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          invocationId: S.String,
-          attempt: S.Number,
-          teamId: S.String,
-          source: S.Unknown,
-          createdAt: S.Number,
-          repositoryKey: S.String,
-          ref: S.String,
-          commitSha: S.String,
-          skipped: S.optional(__S(400, __c25, 0)),
-          bootstrappingStarted: S.optional(__S(384, __c24, 0)),
-          bootstrappingFailed: S.optional(__S(400, __c25, 0)),
-          sandboxSnapshotted: S.optional(__S(401, __c25, 1)),
-          sandboxNamed: S.optional(__S(402, __c25, 2)),
-          jobDefinitionsCreated: S.optional(__S(403, __c25, 3)),
-          completed: S.optional(__S(404, __c25, 4)),
-          setupConclusion: S.optional(__S(405, __c25, 5)),
-          runConclusion: S.optional(__S(405, __c25, 5)),
-          cancellation: S.optional(__S(146, __c9, 2)),
-          status: S.String,
-        }),
-      ).annotate({ identifier: "ListVercelCiInvocationsResponseInvocationsItem" });
-    case 4:
-      return S.Array(__S(147, __c9, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          invocations: __S(148, __c9, 4),
+          invocations: __S(288, __c18, 0),
           repositories: S.Unknown,
-          pagination: __S(160, __c10, 0),
+          pagination: __S(336, __c21, 0),
         }),
       ).annotate({ identifier: "ListVercelCiInvocationsResponse" });
   }
 }
-function __c10(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2140,7 +2741,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "ListVercelCiInvocationsResponsePagination" });
   }
 }
-function __c11(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2158,33 +2759,16 @@ function __c11(j: number): any {
         ),
       ).annotate({ identifier: "ListVercelCiJobDefinitionsRequest" });
     case 1:
-      return S.Array(__S(512, __c32, 0));
+      return S.Array(__S(16, __c1, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          jobDefinitions: __S(177, __c11, 1),
+          jobDefinitions: __S(353, __c22, 1),
         }),
       ).annotate({ identifier: "ListVercelCiJobDefinitionsResponse" });
   }
 }
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          code: S.String,
-          message: S.String,
-        }),
-      ).annotate({ identifier: "Error401BodyError" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          error: __S(192, __c12, 0),
-        }),
-      ).annotate({ identifier: "Error401Body" });
-  }
-}
-function __c13(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2203,35 +2787,16 @@ function __c13(j: number): any {
         ),
       ).annotate({ identifier: "ListVercelCiJobRunsRequest" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          completedAt: S.Number,
-          conclusion: S.Unknown,
-        }),
-      ).annotate({ identifier: "ListVercelCiJobRunsResponseJobRunsItemCompleted" });
+      return S.Array(__S(50, __c3, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          invocationId: S.String,
-          invocationAttempt: S.Number,
-          jobDefinitionId: S.String,
-          attempt: S.Number,
-          createdAt: S.Number,
-          started: S.optional(__S(384, __c24, 0)),
-          completed: S.optional(__S(209, __c13, 1)),
-        }),
-      ).annotate({ identifier: "ListVercelCiJobRunsResponseJobRunsItem" });
-    case 3:
-      return S.Array(__S(210, __c13, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          jobRuns: __S(211, __c13, 3),
+          jobRuns: __S(369, __c23, 1),
         }),
       ).annotate({ identifier: "ListVercelCiJobRunsResponse" });
   }
 }
-function __c14(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2254,21 +2819,21 @@ function __c14(j: number): any {
         S.Struct({
           name: S.String,
           configPath: S.String,
-          recommendationReasons: __S(352, __c22, 0),
+          recommendationReasons: __S(576, __c36, 0),
         }),
       ).annotate({ identifier: "ListVercelCiTaskAnalysisTasksResponseTasksItem" });
     case 2:
-      return S.Array(__S(225, __c14, 1));
+      return S.Array(__S(385, __c24, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          tasks: __S(226, __c14, 2),
-          pagination: __S(160, __c10, 0),
+          tasks: __S(386, __c24, 2),
+          pagination: __S(336, __c21, 0),
         }),
       ).annotate({ identifier: "ListVercelCiTaskAnalysisTasksResponse" });
   }
 }
-function __c15(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2288,31 +2853,16 @@ function __c15(j: number): any {
         ),
       ).annotate({ identifier: "ListVercelCiTaskDefinitionsRequest" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          invocationId: S.String,
-          invocationAttempt: S.Number,
-          jobDefinitionId: S.String,
-          jobRunAttempt: S.Number,
-          taskDefinitionId: S.String,
-          name: S.String,
-          packageDirectory: S.optional(S.String),
-          operation: S.Unknown,
-          dependencyTaskDefinitionIds: __S(352, __c22, 0),
-          createdAt: S.Number,
-        }),
-      ).annotate({ identifier: "ListVercelCiTaskDefinitionsResponseTaskDefinitionsItem" });
+      return S.Array(__S(83, __c5, 3));
     case 2:
-      return S.Array(__S(241, __c15, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
-          taskDefinitions: __S(242, __c15, 2),
+          taskDefinitions: __S(401, __c25, 1),
         }),
       ).annotate({ identifier: "ListVercelCiTaskDefinitionsResponse" });
   }
 }
-function __c16(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2333,38 +2883,16 @@ function __c16(j: number): any {
         ),
       ).annotate({ identifier: "ListVercelCiTaskRunsRequest" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          completedAt: S.Number,
-          conclusion: S.Unknown,
-        }),
-      ).annotate({ identifier: "ListVercelCiTaskRunsResponseTaskRunsItemCompleted" });
+      return S.Array(__S(98, __c6, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          invocationId: S.String,
-          invocationAttempt: S.Number,
-          jobDefinitionId: S.String,
-          jobRunAttempt: S.Number,
-          taskDefinitionId: S.String,
-          attempt: S.Number,
-          createdAt: S.Number,
-          started: S.optional(__S(384, __c24, 0)),
-          completed: S.optional(__S(257, __c16, 1)),
-          deploymentBinding: S.optional(__S(496, __c31, 0)),
-        }),
-      ).annotate({ identifier: "ListVercelCiTaskRunsResponseTaskRunsItem" });
-    case 3:
-      return S.Array(__S(258, __c16, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          taskRuns: __S(259, __c16, 3),
+          taskRuns: __S(417, __c26, 1),
         }),
       ).annotate({ identifier: "ListVercelCiTaskRunsResponse" });
   }
 }
-function __c17(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2390,14 +2918,14 @@ function __c17(j: number): any {
       ).annotate({ identifier: "RetryVercelCiInvocationResponse" });
   }
 }
-function __c18(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          invocation: __S(352, __c22, 0).pipe(T.Query()),
+          invocation: __S(576, __c36, 0).pipe(T.Query()),
           search: S.String.pipe(T.Query()),
-          level: S.optional(__S(432, __c27, 0).pipe(T.Query())),
+          level: S.optional(__S(672, __c42, 0).pipe(T.Query())),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/vercel-ci/log-search", code: 200 })),
@@ -2405,39 +2933,43 @@ function __c18(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          jobDefinitionId: S.String,
-          jobName: S.String,
-          jobRunAttempt: S.Number,
-          taskDefinitionId: S.String,
-          taskName: S.String,
-          taskRunAttempt: S.optional(S.Number),
-          conclusion: S.optional(S.Unknown),
-          lines: __S(449, __c28, 1),
+          invocationId: S.String,
+          attempt: S.Number,
+          tasks: __S(225, __c14, 1),
+          setup: S.optional(__S(704, __c44, 0)),
         }),
-      ).annotate({ identifier: "SearchVercelCiLogsResponseInvocationsItemTasksItem" });
+      ).annotate({ identifier: "SearchVercelCiLogsResponseInvocationsItem" });
     case 2:
-      return S.Array(__S(289, __c18, 1));
+      return S.Array(__S(449, __c28, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          invocationId: S.String,
-          attempt: S.Number,
-          tasks: __S(290, __c18, 2),
-          setup: S.optional(__S(464, __c29, 0)),
-        }),
-      ).annotate({ identifier: "SearchVercelCiLogsResponseInvocationsItem" });
-    case 4:
-      return S.Array(__S(291, __c18, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          invocations: __S(292, __c18, 4),
+          invocations: __S(450, __c28, 2),
           hasMore: S.Boolean,
         }),
       ).annotate({ identifier: "SearchVercelCiLogsResponse" });
   }
 }
-function __c19(j: number): any {
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          invocationId: S.String.pipe(T.Label()),
+          attempt: S.String.pipe(T.Label()),
+          slug: S.optional(S.String.pipe(T.Query())),
+          teamId: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}/stop",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "StopVercelCiInvocationRequest" });
+  }
+}
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2452,7 +2984,72 @@ function __c19(j: number): any {
       ).annotate({ identifier: "UpdateVercelCiRepositorySettingsRequest" });
   }
 }
-function __c20(j: number): any {
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          invocationId: S.String.pipe(T.Label()),
+          attempt: S.String.pipe(T.Label()),
+          slug: S.optional(S.String.pipe(T.Query())),
+          teamId: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}/cancel",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CancelVercelCiInvocationRequest" });
+  }
+}
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          invocationId: S.String,
+          attempt: S.Number,
+          cancellation: __S(532, __c33, 4),
+        }),
+      ).annotate({ identifier: "CancelVercelCiInvocationResponse" });
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          userId: S.String,
+        }),
+      ).annotate({ identifier: "CancelVercelCiInvocationResponseCancellationRequestedByCase0" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          staff: S.Boolean,
+        }),
+      ).annotate({ identifier: "CancelVercelCiInvocationResponseCancellationRequestedByCase1" });
+    case 2:
+      return S.Union([__S(528, __c33, 0), __S(529, __c33, 1)]);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          raisedAt: S.Number,
+          raisedBy: __S(530, __c33, 2),
+        }),
+      ).annotate({ identifier: "CancelVercelCiInvocationResponseCancellationRaisedToStop" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          mode: S.String,
+          requestedAt: S.Number,
+          requestedBy: __S(530, __c33, 2),
+          raisedToStop: S.optional(__S(531, __c33, 3)),
+        }),
+      ).annotate({ identifier: "CancelVercelCiInvocationResponseCancellation" });
+  }
+}
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2472,7 +3069,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "CreateVercelCiTaskAnalysisResponse" });
   }
 }
-function __c21(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2482,14 +3079,14 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "CreateVercelCiTaskConfigurationPullRequestRequestTasksItem" });
     case 1:
-      return S.Array(__S(336, __c21, 0));
+      return S.Array(__S(560, __c35, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           analysisId: S.String.pipe(T.Label()),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-          tasks: __S(337, __c21, 1),
+          tasks: __S(561, __c35, 1),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2502,18 +3099,18 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           url: S.String,
-          changedTaskNames: __S(352, __c22, 0),
+          changedTaskNames: __S(576, __c36, 0),
         }),
       ).annotate({ identifier: "CreateVercelCiTaskConfigurationPullRequestResponse" });
   }
 }
-function __c22(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c23(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2533,53 +3130,23 @@ function __c23(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          raisedAt: S.Number,
-          raisedBy: S.Unknown,
-        }),
-      ).annotate({ identifier: "GetVercelCiInvocationResponseInvocationCancellationRaisedToStop" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          mode: S.String,
-          requestedAt: S.Number,
-          requestedBy: S.Unknown,
-          raisedToStop: S.optional(__S(369, __c23, 1)),
-        }),
-      ).annotate({ identifier: "GetVercelCiInvocationResponseInvocationCancellation" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          invocationId: S.String,
-          attempt: S.Number,
-          teamId: S.String,
-          source: S.Unknown,
-          createdAt: S.Number,
-          repositoryKey: S.String,
-          ref: S.String,
-          commitSha: S.String,
-          skipped: S.optional(__S(400, __c25, 0)),
-          bootstrappingStarted: S.optional(__S(384, __c24, 0)),
-          bootstrappingFailed: S.optional(__S(400, __c25, 0)),
-          sandboxSnapshotted: S.optional(__S(401, __c25, 1)),
-          sandboxNamed: S.optional(__S(402, __c25, 2)),
-          jobDefinitionsCreated: S.optional(__S(403, __c25, 3)),
-          completed: S.optional(__S(404, __c25, 4)),
-          setupConclusion: S.optional(__S(405, __c25, 5)),
-          runConclusion: S.optional(__S(405, __c25, 5)),
-          cancellation: S.optional(__S(370, __c23, 2)),
-          status: S.String,
-        }),
-      ).annotate({ identifier: "GetVercelCiInvocationResponseInvocation" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          invocation: __S(371, __c23, 3),
+          invocation: __S(648, __c40, 8),
           repositories: S.Unknown,
         }),
       ).annotate({ identifier: "GetVercelCiInvocationResponse" });
   }
 }
-function __c24(j: number): any {
+function __c38(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          result: S.String,
+        }),
+      ).annotate({ identifier: "GetVercelCiInvocationResponseInvocationSetupConclusion" });
+  }
+}
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2589,15 +3156,32 @@ function __c24(j: number): any {
       ).annotate({ identifier: "GetVercelCiInvocationResponseInvocationBootstrappingStarted" });
   }
 }
-function __c25(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+        }),
+      ).annotate({ identifier: "GetVercelCiInvocationResponseInvocationSourceCase0" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          deploymentId: S.String,
+          projectId: S.String,
+          deploymentTargetSlug: S.String,
+        }),
+      ).annotate({ identifier: "GetVercelCiInvocationResponseInvocationSourceCase1" });
+    case 2:
+      return S.Union([__S(640, __c40, 0), __S(641, __c40, 1)]);
+    case 3:
       return S.suspend(() =>
         S.Struct({
           reason: S.String,
         }),
       ).annotate({ identifier: "GetVercelCiInvocationResponseInvocationSkipped" });
-    case 1:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           sandboxSnapshotId: S.String,
@@ -2605,7 +3189,7 @@ function __c25(j: number): any {
           snapshottedAt: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GetVercelCiInvocationResponseInvocationSandboxSnapshotted" });
-    case 2:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           sandboxName: S.String,
@@ -2613,37 +3197,55 @@ function __c25(j: number): any {
           readyAt: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GetVercelCiInvocationResponseInvocationSandboxNamed" });
-    case 3:
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          names: __S(352, __c22, 0),
+          names: __S(576, __c36, 0),
           source: S.optional(S.String),
           scheduledAt: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GetVercelCiInvocationResponseInvocationJobDefinitionsCreated" });
-    case 4:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           completedAt: S.Number,
           conclusion: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetVercelCiInvocationResponseInvocationCompleted" });
-    case 5:
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          result: S.String,
+          invocationId: S.String,
+          attempt: S.Number,
+          teamId: S.String,
+          source: __S(642, __c40, 2),
+          createdAt: S.Number,
+          repositoryKey: S.String,
+          ref: S.String,
+          commitSha: S.String,
+          skipped: S.optional(__S(643, __c40, 3)),
+          bootstrappingStarted: S.optional(__S(624, __c39, 0)),
+          bootstrappingFailed: S.optional(__S(643, __c40, 3)),
+          sandboxSnapshotted: S.optional(__S(644, __c40, 4)),
+          sandboxNamed: S.optional(__S(645, __c40, 5)),
+          jobDefinitionsCreated: S.optional(__S(646, __c40, 6)),
+          completed: S.optional(__S(647, __c40, 7)),
+          setupConclusion: S.optional(__S(608, __c38, 0)),
+          runConclusion: S.optional(__S(608, __c38, 0)),
+          cancellation: S.optional(__S(532, __c33, 4)),
+          status: S.String,
         }),
-      ).annotate({ identifier: "GetVercelCiInvocationResponseInvocationSetupConclusion" });
+      ).annotate({ identifier: "GetVercelCiInvocationResponseInvocation" });
   }
 }
-function __c26(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           invocationId: S.String.pipe(T.Label()),
           attempt: S.String.pipe(T.Label()),
-          level: S.optional(__S(432, __c27, 0).pipe(T.Query())),
+          level: S.optional(__S(672, __c42, 0).pipe(T.Query())),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -2656,13 +3258,13 @@ function __c26(j: number): any {
       ).annotate({ identifier: "GetVercelCiInvocationLogsRequest" });
   }
 }
-function __c27(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c28(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2673,219 +3275,17 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "GetVercelCiInvocationLogsResponseLinesItem" });
     case 1:
-      return S.Array(__S(448, __c28, 0));
+      return S.Array(__S(688, __c43, 0));
   }
 }
-function __c29(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          lines: __S(449, __c28, 1),
+          lines: __S(689, __c43, 1),
         }),
       ).annotate({ identifier: "GetVercelCiInvocationLogsResponse" });
-  }
-}
-function __c30(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          invocationId: S.String.pipe(T.Label()),
-          attempt: S.optional(S.String.pipe(T.Query())),
-          follow: S.optional(S.Number.pipe(T.Query())),
-          teamId: S.optional(S.String.pipe(T.Query())),
-          slug: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1/vercel-ci/invocations/{invocationId}/tree",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetVercelCiInvocationTreeRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          raisedAt: S.Number,
-          raisedBy: S.Unknown,
-        }),
-      ).annotate({
-        identifier: "GetVercelCiInvocationTreeResponseInvocationCancellationRaisedToStop",
-      });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          mode: S.String,
-          requestedAt: S.Number,
-          requestedBy: S.Unknown,
-          raisedToStop: S.optional(__S(481, __c30, 1)),
-        }),
-      ).annotate({ identifier: "GetVercelCiInvocationTreeResponseInvocationCancellation" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          invocationId: S.String,
-          attempt: S.Number,
-          teamId: S.String,
-          source: S.Unknown,
-          createdAt: S.Number,
-          repositoryKey: S.String,
-          ref: S.String,
-          commitSha: S.String,
-          skipped: S.optional(__S(400, __c25, 0)),
-          bootstrappingStarted: S.optional(__S(384, __c24, 0)),
-          bootstrappingFailed: S.optional(__S(400, __c25, 0)),
-          sandboxSnapshotted: S.optional(__S(401, __c25, 1)),
-          sandboxNamed: S.optional(__S(402, __c25, 2)),
-          jobDefinitionsCreated: S.optional(__S(403, __c25, 3)),
-          completed: S.optional(__S(404, __c25, 4)),
-          setupConclusion: S.optional(__S(405, __c25, 5)),
-          runConclusion: S.optional(__S(405, __c25, 5)),
-          cancellation: S.optional(__S(482, __c30, 2)),
-          status: S.String,
-        }),
-      ).annotate({ identifier: "GetVercelCiInvocationTreeResponseInvocation" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          completedAt: S.Number,
-          conclusion: S.Unknown,
-        }),
-      ).annotate({ identifier: "GetVercelCiInvocationTreeResponseJobsItemRunCompleted" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          invocationId: S.String,
-          invocationAttempt: S.Number,
-          jobDefinitionId: S.String,
-          attempt: S.Number,
-          createdAt: S.Number,
-          started: S.optional(__S(384, __c24, 0)),
-          completed: S.optional(__S(484, __c30, 4)),
-        }),
-      ).annotate({ identifier: "GetVercelCiInvocationTreeResponseJobsItemRun" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          invocationId: S.String,
-          invocationAttempt: S.Number,
-          jobDefinitionId: S.String,
-          jobRunAttempt: S.Number,
-          taskDefinitionId: S.String,
-          name: S.String,
-          packageDirectory: S.optional(S.String),
-          operation: S.Unknown,
-          dependencyTaskDefinitionIds: __S(352, __c22, 0),
-          createdAt: S.Number,
-        }),
-      ).annotate({ identifier: "GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinition" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          completedAt: S.Number,
-          conclusion: S.Unknown,
-        }),
-      ).annotate({ identifier: "GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompleted" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          invocationId: S.String,
-          invocationAttempt: S.Number,
-          jobDefinitionId: S.String,
-          jobRunAttempt: S.Number,
-          taskDefinitionId: S.String,
-          attempt: S.Number,
-          createdAt: S.Number,
-          started: S.optional(__S(384, __c24, 0)),
-          completed: S.optional(__S(487, __c30, 7)),
-          deploymentBinding: S.optional(__S(496, __c31, 0)),
-        }),
-      ).annotate({ identifier: "GetVercelCiInvocationTreeResponseJobsItemTasksItemRun" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          definition: __S(486, __c30, 6),
-          run: S.optional(__S(488, __c30, 8)),
-        }),
-      ).annotate({ identifier: "GetVercelCiInvocationTreeResponseJobsItemTasksItem" });
-    case 10:
-      return S.Array(__S(489, __c30, 9));
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          definition: __S(512, __c32, 0),
-          run: S.optional(__S(485, __c30, 5)),
-          tasks: __S(490, __c30, 10),
-        }),
-      ).annotate({ identifier: "GetVercelCiInvocationTreeResponseJobsItem" });
-    case 12:
-      return S.Array(__S(491, __c30, 11));
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          invocation: __S(483, __c30, 3),
-          repositories: S.Unknown,
-          jobs: __S(492, __c30, 12),
-        }),
-      ).annotate({ identifier: "GetVercelCiInvocationTreeResponse" });
-  }
-}
-function __c31(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          deploymentId: S.String,
-          deploymentCreatedAt: S.Number,
-          eventAt: S.Number,
-          readyState: S.optional(S.String),
-        }),
-      ).annotate({
-        identifier: "GetVercelCiInvocationTreeResponseJobsItemTasksItemRunDeploymentBinding",
-      });
-  }
-}
-function __c32(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          invocationId: S.String,
-          invocationAttempt: S.Number,
-          jobDefinitionId: S.String,
-          kind: S.String,
-          name: S.String,
-          command: S.String,
-          createdAt: S.Number,
-        }),
-      ).annotate({ identifier: "GetVercelCiInvocationTreeResponseJobsItemDefinition" });
-  }
-}
-function __c33(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          invocationId: S.String.pipe(T.Label()),
-          attempt: S.String.pipe(T.Label()),
-          jobDefinitionId: S.String.pipe(T.Label()),
-          teamId: S.optional(S.String.pipe(T.Query())),
-          slug: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}/job-definitions/{jobDefinitionId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetVercelCiJobDefinitionRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          jobDefinition: __S(512, __c32, 0),
-        }),
-      ).annotate({ identifier: "GetVercelCiJobDefinitionResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

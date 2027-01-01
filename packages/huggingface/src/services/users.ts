@@ -143,6 +143,7 @@ export interface ListFollowedOrganizationsRequest {
   username: string;
   cursor?: string | undefined;
 }
+export type ListFollowedOrganizationsResponseBodyItemType = "org";
 export type ListFollowedOrganizationsResponseBodyItemOrgType =
   | "company"
   | "university"
@@ -167,7 +168,7 @@ export interface ListFollowedOrganizationsResponseBodyItem {
   avatarUrl: string;
   name: string;
   fullname: string;
-  type: string;
+  type: ListFollowedOrganizationsResponseBodyItemType;
   isHf: boolean;
   orgType?: ListFollowedOrganizationsResponseBodyItemOrgType | undefined;
   plan?: ListFollowedOrganizationsResponseBodyItemPlan | undefined;
@@ -200,6 +201,7 @@ export interface ListFollowedUsersResponseBodyItemServiceAccount {
   orgAvatarUrl: string;
   description?: string | undefined;
 }
+export type ListFollowedUsersResponseBodyItemType = "user";
 export interface ListFollowedUsersResponseBodyItem {
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
@@ -226,7 +228,7 @@ export interface ListFollowedUsersResponseBodyItem {
   primaryOrgAvatarUrl?: string | undefined;
   /** Set when the user is a service account */
   serviceAccount?: ListFollowedUsersResponseBodyItemServiceAccount | undefined;
-  type: string;
+  type: ListFollowedUsersResponseBodyItemType;
 }
 export type ListFollowedUsersResponseBodyList = Array<ListFollowedUsersResponseBodyItem>;
 export type ListFollowedUsersResponse = ListFollowedUsersResponseBodyList;
@@ -247,6 +249,7 @@ export type ListUserFollowersResponseBodyItemCase0OrgsList =
 /** Set when the user is a service account */
 export type ListUserFollowersResponseBodyItemCase0ServiceAccount =
   ListFollowedUsersResponseBodyItemServiceAccount;
+export type ListUserFollowersResponseBodyItemCase0Type = "user";
 export interface ListUserFollowersResponseBodyItemCase0 {
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
@@ -273,7 +276,7 @@ export interface ListUserFollowersResponseBodyItemCase0 {
   primaryOrgAvatarUrl?: string | undefined;
   /** Set when the user is a service account */
   serviceAccount?: ListFollowedUsersResponseBodyItemServiceAccount | undefined;
-  type: string;
+  type: ListUserFollowersResponseBodyItemCase0Type;
 }
 /** Returned when `expand=followedAt` is set */
 export interface ListUserFollowersResponseBodyItemCase1 {
@@ -334,7 +337,11 @@ export type ListUserRepositoriesResponseBodyItemType =
   | "bucket"
   | "kernel"
   | "container";
-export type ListUserRepositoriesResponseBodyItemVisibility = "public" | "private" | "protected";
+export type ListUserRepositoriesResponseBodyItemVisibility =
+  | "public"
+  | "private"
+  | "protected"
+  | "protected-listed";
 export interface ListUserRepositoriesResponseBodyItem {
   id: string;
   type: ListUserRepositoriesResponseBodyItemType;
@@ -377,6 +384,7 @@ export type UserOverviewResponseOrgsItem = ListFollowedUsersResponseBodyItemOrgs
 export type UserOverviewResponseOrgsList = Array<ListFollowedUsersResponseBodyItemOrgsItem>;
 /** Set when the user is a service account */
 export type UserOverviewResponseServiceAccount = ListFollowedUsersResponseBodyItemServiceAccount;
+export type UserOverviewResponseType = "user";
 /** Hardware SKU as [type, vendor, model] */
 export type UserOverviewResponseHardwareItemsItemSkuList = Array<unknown>;
 export interface UserOverviewResponseHardwareItemsItem {
@@ -416,7 +424,7 @@ export interface UserOverviewResponse {
   primaryOrgAvatarUrl?: string | undefined;
   /** Set when the user is a service account */
   serviceAccount?: ListFollowedUsersResponseBodyItemServiceAccount | undefined;
-  type: string;
+  type: UserOverviewResponseType;
   createdAt: string;
   /** The user's hardware items, unless the user set them as private */
   hardwareItems?: UserOverviewResponseHardwareItemsList | undefined;

@@ -12,6 +12,7 @@ import { ConfigError } from "@distilled.cloud/core/errors";
 import { GrpcTransport } from "@distilled.cloud/core/grpc-transport";
 import * as CloudflareHttp2 from "@distilled.cloud/core/grpc-transport-cloudflare-http2";
 import * as NodeHttp2 from "@distilled.cloud/core/grpc-transport-node-http2";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
@@ -101,8 +102,7 @@ const envConfig = /*@__PURE__*/ EffectConfig.all({
  * Its configuration is read and checked once, when the layer is built: a
  * problem there fails the layer with `ConfigError`.
  */
-export const CredentialsFromEnv = /*@__PURE__*/ Layer.effect(
-  Credentials,
+export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.unwrap(
   /*@__PURE__*/ Effect.map(
     /*@__PURE__*/ envConfig.pipe(
       /*@__PURE__*/ Effect.mapError(
@@ -112,23 +112,46 @@ export const CredentialsFromEnv = /*@__PURE__*/ Layer.effect(
           }),
       ),
     ),
-    (config) => Effect.succeed(config),
+    (config) => credentials(config),
   ),
 );
+
+/**
+ * The control-plane origin of the operations that send no credentials (the
+ * token flow, `oIDCTokenExchange`, `cliCommandSuggest`). Default
+ * {@link DEFAULT_API_BASE_URL}; `credentials`, `CredentialsFromEnv` and
+ * `anonymous` set it to their `apiBaseUrl`.
+ */
+export const ApiBaseUrl = /*@__PURE__*/ Context.Reference<Effect.Effect<string>>(
+  "ModalApiBaseUrl",
+  { defaultValue: () => Effect.succeed(DEFAULT_API_BASE_URL) },
+);
+
+const apiBaseUrlLayer = (apiBaseUrl: string) =>
+  Layer.succeed(ApiBaseUrl, Effect.succeed(apiBaseUrl));
 
 /** Convenience layer from a token pair + optional base URL. */
 export const credentials = (config: {
   readonly tokenId: Redacted.Redacted<string>;
   readonly tokenSecret: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
-}): Layer.Layer<Credentials> =>
-  Layer.succeed(
-    Credentials,
-    Effect.succeed({
-      tokenId: config.tokenId,
-      tokenSecret: config.tokenSecret,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
-    }),
+}): Layer.Layer<Credentials, ConfigError> =>
+  Layer.unwrap(
+    Effect.map(
+      checkBaseUrl("Modal apiBaseUrl", config.apiBaseUrl ?? DEFAULT_API_BASE_URL),
+      (apiBaseUrl) =>
+        Layer.mergeAll(
+          Layer.succeed(
+            Credentials,
+            Effect.succeed({
+              tokenId: config.tokenId,
+              tokenSecret: config.tokenSecret,
+              apiBaseUrl,
+            }),
+          ),
+          apiBaseUrlLayer(apiBaseUrl),
+        ),
+    ),
   );
 
 /** Modal's API socket inside its containers, from `MODAL_SERVER_URL`. */
@@ -188,21 +211,17 @@ export const fromContainer: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*
 );
 
 /**
- * Credentials with no token, for the calls Modal serves before one exists:
- * the browser token flow (`createTokenFlow` / `waitTokenFlow`), which is how
- * `modal token new` gets a token pair.
+ * The origin for the operations that send no credentials, for a program
+ * with no token yet (the browser token flow, which is how `modal token new`
+ * gets a token pair). Those operations need no layer at the default origin.
  *
  * @example
  * ```ts
- * const flow = yield* Modal.createTokenFlow({}).pipe(Effect.provide(Modal.anonymous()));
+ * const flow = yield* Modal.createTokenFlow({}).pipe(Effect.provide(Modal.anonymous(url)));
  * ```
  */
-export const anonymous = (apiBaseUrl?: string): Layer.Layer<Credentials> =>
-  credentials({
-    tokenId: Redacted.make(""),
-    tokenSecret: Redacted.make(""),
-    apiBaseUrl,
-  });
+export const anonymous = (apiBaseUrl: string = DEFAULT_API_BASE_URL): Layer.Layer<never> =>
+  apiBaseUrlLayer(apiBaseUrl);
 
 /**
  * Run `effect` against a sandbox's task command router: the
@@ -213,8 +232,8 @@ export const anonymous = (apiBaseUrl?: string): Layer.Layer<Credentials> =>
  * runs with one of core's HTTP/2 gRPC transports: `node:http2`, or on a
  * Cloudflare Worker, HTTP/2 over a `cloudflare:sockets` socket.
  *
- * A server-streaming router call follows its output as it arrives with
- * `.stream` (`taskExecStdioRead.stream({ taskId, execId, offset: "0", ... })`);
+ * A server-streaming router call returns a stream that follows its output as
+ * it arrives (`taskExecStdioRead({ taskId, execId, offset: 0n, ... })`);
  * bound any call with core's `Deadline`.
  *
  * @example
@@ -239,14 +258,17 @@ export const withTaskCommandRouter =
     ) as Effect.Effect<A, E, Exclude<R, Credentials | HttpClient.HttpClient>>;
 
 /**
- * {@link withTaskCommandRouter} for a server-streaming router call's
- * `.stream(...)`, which emits each message as it arrives.
+ * {@link withTaskCommandRouter} for a server-streaming router call's stream,
+ * which emits each message as it arrives.
  *
  * @example
  * ```ts
- * const stdout = Modal.taskExecStdioRead
- *   .stream({ taskId, execId, offset: "0", fileDescriptor: "TASK_EXEC_STDIO_FILE_DESCRIPTOR_STDOUT" })
- *   .pipe(Modal.streamTaskCommandRouter(access));
+ * const stdout = Modal.taskExecStdioRead({
+ *   taskId,
+ *   execId,
+ *   offset: 0n,
+ *   fileDescriptor: "TASK_EXEC_STDIO_FILE_DESCRIPTOR_STDOUT",
+ * }).pipe(Modal.streamTaskCommandRouter(access));
  * ```
  */
 export const streamTaskCommandRouter =

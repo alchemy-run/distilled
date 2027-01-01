@@ -1,0 +1,45 @@
+{
+  "description": "The pinned Retrieve Member operation documents 204 success and 404 absence; the official Terraform client GetGroupMember checks status only and does not decode a payload. GetGroupByName sends name as a query parameter. Group membership entries contain type and slug in the official GroupMember struct. See https://github.com/DopplerHQ/terraform-provider-doppler/blob/f42855182d0d695ffdd3011da7a8134d498239b1/doppler/api.go and models.go.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#GroupsListRequest/members/name",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpQuery": "name",
+          "smithy.api#documentation": "Filter groups by name."
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.doppler.api#RetrieveMember/output/target",
+      "value": "smithy.api#Unit"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.doppler.api#RetrieveMember/traits/smithy.api#http/code",
+      "value": 204
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.doppler.api#RetrieveMember/traits/smithy.api#documentation",
+      "value": "Check that the specified member belongs to the group. HTTP 204 means the membership exists; NotFound means it does not."
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#GroupsGetResponseGroupMembersItem/members/type/traits",
+      "value": {
+        "smithy.api#required": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#GroupsGetResponseGroupMembersItem/members/slug/traits",
+      "value": {
+        "smithy.api#required": {}
+      }
+    }
+  ]
+}

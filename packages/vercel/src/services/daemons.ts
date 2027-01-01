@@ -84,7 +84,7 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -112,6 +112,8 @@ export interface GetProjectBoxesRequest {
   /** The Team slug to perform the request on behalf of. */
   slug?: string | undefined;
 }
+/** Target CPU architecture. Defaults to amd64. */
+export type GetProjectBoxesResponseDaemonsItemConfigArchitecture = "amd64" | "arm64";
 export type GetProjectBoxesResponseDaemonsItemConfigCommandList = Array<string>;
 /** Configured instances before the overrides. Present only when overrides exist. */
 export type GetProjectBoxesResponseDaemonsItemConfigConfiguredInstancesCase1Map = {
@@ -161,6 +163,8 @@ export interface GetProjectBoxesResponseDaemonsItemConfigResources {
   requests: GetProjectBoxesResponseDaemonsItemConfigResourcesRequests;
 }
 export interface GetProjectBoxesResponseDaemonsItemConfig {
+  /** Target CPU architecture. Defaults to amd64. */
+  architecture?: GetProjectBoxesResponseDaemonsItemConfigArchitecture | undefined;
   command?: GetProjectBoxesResponseDaemonsItemConfigCommandList | undefined;
   configuredInstances?: GetProjectBoxesResponseDaemonsItemConfigConfiguredInstances | undefined;
   image: GetProjectBoxesResponseDaemonsItemConfigImage;
@@ -171,6 +175,8 @@ export interface GetProjectBoxesResponseDaemonsItemConfig {
   resources: GetProjectBoxesResponseDaemonsItemConfigResources;
   terminationGracePeriodSeconds?: number | undefined;
 }
+/** CPU architecture at launch. Defaults to amd64. */
+export type GetProjectBoxesResponseDaemonsItemInstancesItemsItemArchitecture = "amd64" | "arm64";
 /** Quick restarts of the user container in a row. Absent when there are none. */
 export interface GetProjectBoxesResponseDaemonsItemInstancesItemsItemProcess {
   lastExitCode?: number | undefined;
@@ -179,6 +185,8 @@ export interface GetProjectBoxesResponseDaemonsItemInstancesItemsItemProcess {
 }
 export interface GetProjectBoxesResponseDaemonsItemInstancesItemsItem {
   alive?: boolean | undefined;
+  /** CPU architecture at launch. Defaults to amd64. */
+  architecture?: GetProjectBoxesResponseDaemonsItemInstancesItemsItemArchitecture | undefined;
   id: string;
   image?: string | undefined;
   lastCheckedAt?: string | undefined;
@@ -293,7 +301,7 @@ export const getProjectBoxes: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<GetProjectBoxesRequest>,
-  output: __S(17, __c0, 17) as any as S.Schema<GetProjectBoxesResponse>,
+  output: __S(22, __c0, 22) as any as S.Schema<GetProjectBoxesResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -366,13 +374,17 @@ function __c0(j: number): any {
     case 1:
       return S.Array(S.String);
     case 2:
+      return S.Record(S.String, S.Number);
+    case 3:
+      return S.Union([S.Number, __S(2, __c0, 2)]);
+    case 4:
       return S.suspend(() =>
         S.Struct({
           requested: S.String,
           resolved: S.String,
         }),
       ).annotate({ identifier: "GetProjectBoxesResponseDaemonsItemConfigImage" });
-    case 3:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
@@ -381,55 +393,56 @@ function __c0(j: number): any {
       ).annotate({
         identifier: "GetProjectBoxesResponseDaemonsItemConfigLivenessProbeHttpGetHttpHeadersItem",
       });
-    case 4:
-      return S.Array(__S(3, __c0, 3));
-    case 5:
+    case 6:
+      return S.Array(__S(5, __c0, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           host: S.optional(S.String),
-          httpHeaders: S.optional(__S(4, __c0, 4)),
+          httpHeaders: S.optional(__S(6, __c0, 6)),
           path: S.String,
           port: S.Number,
           scheme: S.String,
         }),
       ).annotate({ identifier: "GetProjectBoxesResponseDaemonsItemConfigLivenessProbeHttpGet" });
-    case 6:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           failureThreshold: S.optional(S.Number),
-          httpGet: __S(5, __c0, 5),
+          httpGet: __S(7, __c0, 7),
           initialDelaySeconds: S.optional(S.Number),
           periodSeconds: S.optional(S.Number),
           successThreshold: S.optional(S.Number),
           timeoutSeconds: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GetProjectBoxesResponseDaemonsItemConfigLivenessProbe" });
-    case 7:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           memory: S.String,
         }),
       ).annotate({ identifier: "GetProjectBoxesResponseDaemonsItemConfigResourcesRequests" });
-    case 8:
+    case 10:
       return S.suspend(() =>
         S.Struct({
-          requests: __S(7, __c0, 7),
+          requests: __S(9, __c0, 9),
         }),
       ).annotate({ identifier: "GetProjectBoxesResponseDaemonsItemConfigResources" });
-    case 9:
+    case 11:
       return S.suspend(() =>
         S.Struct({
+          architecture: S.optional(S.String),
           command: S.optional(__S(1, __c0, 1)),
-          configuredInstances: S.optional(S.Unknown),
-          image: __S(2, __c0, 2),
-          instances: S.Unknown,
-          livenessProbe: S.optional(__S(6, __c0, 6)),
+          configuredInstances: S.optional(__S(3, __c0, 3)),
+          image: __S(4, __c0, 4),
+          instances: __S(3, __c0, 3),
+          livenessProbe: S.optional(__S(8, __c0, 8)),
           perimeter: S.optional(S.String),
-          resources: __S(8, __c0, 8),
+          resources: __S(10, __c0, 10),
           terminationGracePeriodSeconds: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GetProjectBoxesResponseDaemonsItemConfig" });
-    case 10:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           lastExitCode: S.optional(S.Number),
@@ -437,58 +450,75 @@ function __c0(j: number): any {
           crashLooping: S.Boolean,
         }),
       ).annotate({ identifier: "GetProjectBoxesResponseDaemonsItemInstancesItemsItemProcess" });
-    case 11:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           alive: S.optional(S.Boolean),
+          architecture: S.optional(S.String),
           id: S.String,
           image: S.optional(S.String),
           lastCheckedAt: S.optional(S.String),
           memoryMiB: S.optional(S.Number),
-          process: S.optional(__S(10, __c0, 10)),
+          process: S.optional(__S(12, __c0, 12)),
           region: S.String,
           startedAt: S.String,
           stoppedAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetProjectBoxesResponseDaemonsItemInstancesItemsItem" });
-    case 12:
-      return S.Array(__S(11, __c0, 11));
-    case 13:
+    case 14:
+      return S.Array(__S(13, __c0, 13));
+    case 15:
       return S.suspend(() =>
         S.Struct({
           desired: S.Number,
-          items: __S(12, __c0, 12),
+          items: __S(14, __c0, 14),
           ready: S.Number,
           total: S.Number,
         }),
       ).annotate({ identifier: "GetProjectBoxesResponseDaemonsItemInstances" });
-    case 14:
+    case 16:
       return S.suspend(() =>
         S.Struct({
-          config: __S(9, __c0, 9),
+          type: S.String,
+          value: S.String,
+        }),
+      ).annotate({ identifier: "GetProjectBoxesResponseDaemonsItemScopeCase0" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          value: S.String,
+        }),
+      ).annotate({ identifier: "GetProjectBoxesResponseDaemonsItemScopeCase1" });
+    case 18:
+      return S.Union([__S(16, __c0, 16), __S(17, __c0, 17), __S(17, __c0, 17)]);
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          config: __S(11, __c0, 11),
           createdAt: S.String,
           deploymentId: S.optional(S.String),
-          instances: __S(13, __c0, 13),
+          instances: __S(15, __c0, 15),
           name: S.String,
-          scope: S.Unknown,
+          scope: __S(18, __c0, 18),
           status: S.String,
           updatedAt: S.String,
         }),
       ).annotate({ identifier: "GetProjectBoxesResponseDaemonsItem" });
-    case 15:
-      return S.Array(__S(14, __c0, 14));
-    case 16:
+    case 20:
+      return S.Array(__S(19, __c0, 19));
+    case 21:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetProjectBoxesResponsePagination" });
-    case 17:
+    case 22:
       return S.suspend(() =>
         S.Struct({
-          daemons: __S(15, __c0, 15),
-          pagination: __S(16, __c0, 16),
+          daemons: __S(20, __c0, 20),
+          pagination: __S(21, __c0, 21),
         }),
       ).annotate({ identifier: "GetProjectBoxesResponse" });
   }

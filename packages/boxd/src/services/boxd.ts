@@ -53,7 +53,7 @@ export interface AgentEventsRequest {
   vmId?: string | undefined;
   sessionId?: string | undefined;
   /** Start after this event; 0: from the session's first event. */
-  afterSeq?: string | undefined;
+  afterSeq?: bigint | undefined;
   /** Keep the stream open and carry new events as they happen. */
   follow?: boolean | undefined;
 }
@@ -122,10 +122,10 @@ export interface AgentPlan {
 }
 /** Tokens the turn has used so far, as the agent reports them; sent at least once per turn, before it finishes. */
 export interface AgentUsage {
-  inputTokens: string;
-  outputTokens: string;
-  cacheReadTokens: string;
-  cacheWriteTokens: string;
+  inputTokens: bigint;
+  outputTokens: bigint;
+  cacheReadTokens: bigint;
+  cacheWriteTokens: bigint;
 }
 export type AgentFinishReason =
   | "AGENT_FINISH_REASON_UNSPECIFIED"
@@ -145,10 +145,10 @@ export interface AgentTurnFinished {
 }
 /** What happened in a session, in order. A session's events are numbered 1, 2, 3... (`seq`), so a client that reconnects asks for `after_seq` = the last one it saw and misses nothing. Their kinds are typed and look the same for every agent. New kinds may be added later: a client skips the ones it doesn't know. */
 export interface AgentEvent {
-  seq: string;
+  seq: bigint;
   /** The turn it belongs to. */
-  turn: string;
-  timeMs: string;
+  turn: bigint;
+  timeMs: bigint;
   turnStarted?: AgentTurnStarted | undefined;
   userMessage?: AgentUserMessage | undefined;
   messageDelta?: AgentMessageDelta | undefined;
@@ -208,6 +208,8 @@ export interface CompleteAgentLoginRequest {
   handle?: string | undefined;
   /** as in StartAgentLogin */
   org?: string | undefined;
+  /** Claude Code only: also turn Remote Control on (SetAgentLoginRemoteControl). False leaves it as it is: off for a new sign-in. */
+  remoteControl?: boolean | undefined;
 }
 /** Your sign-in to one agent in one organization. */
 export interface AgentLogin {
@@ -218,7 +220,9 @@ export interface AgentLogin {
   /** the organization it's kept in */
   orgId: string;
   /** the last sign-in or refresh; 0 when signed out */
-  updatedAtMs: string;
+  updatedAtMs: bigint;
+  /** Claude Code: Remote Control is on, so your private machines in this organization show up in the Claude apps (SetAgentLoginRemoteControl). */
+  remoteControl: boolean;
 }
 export interface CompleteAgentLoginResponse {
   /** DEVICE_CODE: not approved yet; ask again in `interval_secs`. */
@@ -353,7 +357,7 @@ export interface CopyPathResponse {}
 export interface CreateApiKeyRequest {
   name?: string | undefined;
   /** 0 = no expiry */
-  expiresInSecs?: string | undefined;
+  expiresInSecs?: bigint | undefined;
   /** Org (by name) the key is fenced to; "" = your own org. Every key is scoped to exactly one org -- a key never grants account-wide access. */
   org?: string | undefined;
   /** "member" (default): acts as you within the org. "org": userless service credential -- the org's SHARED fleet only; requires org admin. */
@@ -364,7 +368,7 @@ export interface CreateApiKeyResponse {
   /** raw key, shown once -- never stored */
   apiKey: Redacted.Redacted<string>;
   /** 0 = no expiry */
-  expiresAt: string;
+  expiresAt: bigint;
 }
 export interface CreateBillingPortalSessionRequest {
   /** optional override */
@@ -397,12 +401,12 @@ export interface CreateCheckpointResponse {
 export interface CreateDiskRequest {
   name?: string | undefined;
   /** disk size in bytes */
-  sizeBytes?: string | undefined;
+  sizeBytes?: bigint | undefined;
 }
 export interface CreateDiskResponse {
   diskId: string;
   name: string;
-  sizeBytes: string;
+  sizeBytes: bigint;
   status: string;
 }
 export type StringList = Array<string>;
@@ -410,13 +414,13 @@ export interface CreateMachineTokenRequest {
   /** at least one, at most 100 */
   machines?: StringList | undefined;
   /** 0 = 1 hour; at most 24 hours */
-  expiresInSecs?: string | undefined;
+  expiresInSecs?: bigint | undefined;
 }
 export interface CreateMachineTokenResponse {
   /** starts with "bxdm_"; use it as a bearer token, shown once */
   token: Redacted.Redacted<string>;
   /** unix seconds */
-  expiresAt: string;
+  expiresAt: bigint;
   /** the token's id, for RevokeToken */
   jti: string;
   /** the machines it acts on, in request order */
@@ -442,12 +446,18 @@ export interface CreateProxyRequest {
   port?: number | undefined;
   /** Machine id OR name. Preferred over `vm_name`. */
   vm?: string | undefined;
+  /** Require a boxd sign-in: "on" | "off" | "inherit"; "" = inherit (the org default). */
+  auth?: string | undefined;
 }
 export interface CreateProxyResponse {
   name: string;
   vmName: string;
   domain: string;
   port: number;
+  /** The new proxy's sign-in, see ProxyInfo.auth / auth_setting / auth_source. A server that predates proxy sign-in leaves `auth_setting` empty: it ignored `CreateProxyRequest.auth`, so the proxy requires no sign-in. */
+  auth: boolean;
+  authSetting: string;
+  authSource: string;
 }
 export interface CreateSnapshotRequest {
   /** source VM name or id (owned by the caller, must be running) */
@@ -459,7 +469,7 @@ export interface CreateSnapshotResponse {
   snapshotId: string;
   name: string;
   /** the version being captured */
-  version: string;
+  version: bigint;
   /** "pending" until the artifact lands on the origin */
   status: string;
   /** How many of the source machine's automations this version captured . Every machine created from it is born with them paused, as a fork is, so nothing runs twice; `run restart <id>` inside that machine starts one there. 0 when the source has none running. */
@@ -475,7 +485,7 @@ export interface CreateStagedSnapshotResponse {
   snapshotId: string;
   name: string;
   /** the version being captured */
-  version: string;
+  version: bigint;
   /** "pending" until the artifact lands on the origin */
   status: string;
   /** How many of the source machine's automations this version captured . Every machine created from it is born with them paused, as a fork is, so nothing runs twice; `run restart <id>` inside that machine starts one there. 0 when the source has none running. */
@@ -493,7 +503,7 @@ export interface TeamMemberInfo {
   displayName: string;
   githubUsername: string;
   /** unix epoch milliseconds */
-  addedAt: string;
+  addedAt: bigint;
 }
 export type TeamMemberInfoList = Array<TeamMemberInfo>;
 export interface CreateTeamResponse {
@@ -503,7 +513,7 @@ export interface CreateTeamResponse {
   /** "" if the creating user no longer exists */
   createdByUserId: string;
   /** unix epoch milliseconds */
-  createdAt: string;
+  createdAt: bigint;
   /** caller has team-admin authority */
   isAdmin: boolean;
   members: TeamMemberInfoList;
@@ -511,11 +521,11 @@ export interface CreateTeamResponse {
   defaultSnapshotId: string;
 }
 export interface CreateTokenRequest {
-  expiresInSecs?: string | undefined;
+  expiresInSecs?: bigint | undefined;
 }
 export interface CreateTokenResponse {
   token: Redacted.Redacted<string>;
-  expiresAt: string;
+  expiresAt: bigint;
 }
 export interface EnvVar {
   key?: string | undefined;
@@ -532,6 +542,8 @@ export interface ProxyEntry {
   name?: string | undefined;
   /** 0 = auto-detect */
   port?: number | undefined;
+  /** Require a boxd sign-in: "on" | "off" | "inherit"; "" = inherit (the org default). On a create from a snapshot that already has this route, "on" or "off" replaces the snapshot's setting. */
+  auth?: string | undefined;
 }
 export type ProxyEntryList = Array<ProxyEntry>;
 export interface NetworkConfig {
@@ -552,13 +564,13 @@ export interface VmConfig {
   /** 0 = the org's default; else one of the size classes below */
   vcpu?: number | undefined;
   /** 0 = the org's default; else one of the size classes below */
-  memoryBytes?: string | undefined;
+  memoryBytes?: bigint | undefined;
   /** must be 0 (or exactly the fixed 100 GiB); per-machine disk sizing is refused */
-  diskBytes?: string | undefined;
+  diskBytes?: bigint | undefined;
   srf?: SrfConfig | undefined;
   network?: NetworkConfig | undefined;
   volumes?: VolumeMountList | undefined;
-  /** Only traffic on connections opened TO the machine (SSH, HTTPS, a peer) resets the auto-suspend / auto-hibernate idle clock; connections the machine opened itself don't keep it awake. `optional`: set (true or false) is this machine's value. Unset means "not requested": a new machine takes its org's default (SetOrgIdleIgnoreOutboundDefault, the platform's setting when the org has none, off until an operator sets one), and a fork or restore-from-snapshot keeps the source's value. SetIdleIgnoreOutbound changes it afterwards. Was a plain bool in older versions: a client built against that never sends false on the wire, so it reads as unset here. */
+  /** Only traffic on connections opened TO the machine (SSH, HTTPS, a peer) resets the auto-suspend / auto-hibernate idle clock; connections the machine opened itself don't keep it awake. `optional`: set (true or false) is this machine's value. Unset means "not requested": a new machine takes its org's default (SetOrgIdleIgnoreOutboundDefault, the platform's setting when the org has none; until an operator sets one, off for Linux and on for Windows), and a fork or restore-from-snapshot keeps the source's value. SetIdleIgnoreOutbound changes it afterwards. Was a plain bool in older versions: a client built against that never sends false on the wire, so it reads as unset here. */
   idleIgnoreOutbound?: boolean | undefined;
 }
 export type StringMap = { [key: string]: string | undefined };
@@ -621,7 +633,7 @@ export interface CreateVmRequest {
   /** Create the machine from a machine spec: one resolved description of what it boots from, its size, labels, networks, isolation, egress, env and the integrations it needs. The machine keeps the spec (GetVmResponse `spec` and `created_spec`). A spec can't be combined with the fields it covers: `image_ref`, `team`, `labels`, `networks`, `isolated`, `env` and `config.vcpu`/`config.memory_bytes`; a create that sets one of them is refused, naming it. A spec whose base is a snapshot restores that snapshot, as CreateVmFromSnapshot does. */
   spec?: MachineSpec | undefined;
   /** Delete-after timer the machine is born with, written together with the machine itself, so it never exists without the timer: permanently delete it `delete_after_secs` seconds of wall-clock time after it is created, or at the next match of `delete_after_cron` (UTC, e.g. "0 18 * * *"). Same rules and errors as SetDeleteAfter: one or the other, not both. Unset, zero or empty: no timer. Refused for a machine created for someone else (`spec.assign_to`): it is theirs to manage. Change or clear the timer later with SetDeleteAfter. The response's `machine` shows it (`delete_at_ms`, `delete_after_cron`). A server from before these fields ignores them and answers without `machine`: a client that gets no `machine` back sets the timer with SetDeleteAfter itself. */
-  deleteAfterSecs?: string | undefined;
+  deleteAfterSecs?: bigint | undefined;
   deleteAfterCron?: string | undefined;
   /** The guest OS: "" or "linux" (every machine so far), or "windows" (plans/2026-11-10-windows-guests.md): a firmware boot of the cluster's Windows image, which the operator registers. Needs a license with Windows guests (else PERMISSION_DENIED with a sentence to show), and in this release no `image_ref`, `config.volumes`, `spec` or team default snapshot (INVALID_ARGUMENT/FAILED_PRECONDITION). A Windows machine has no takeoff: no exec, cp or SSH through the proxy yet; RDP and the guest's own sshd through port forwards. It hibernates, and its snapshot is its disk alone (running, hibernated or stopped; a running one's crash-consistent), which CreateVmFromSnapshot boots as a new Windows machine (the snapshot decides the OS: leave `os` out of a restore). Its fork (ForkVm) is a copy of its disk too, generalized (its own SID) and booted cold as a new Windows machine, `starting` until Windows is up; its checkpoint is its disk alone, restored in place by a cold boot. The response's `machine.os` says what it boots. A server from before this field ignores it and creates a Linux machine: a client checks `machine.os` in the answer. */
   os?: string | undefined;
@@ -633,7 +645,7 @@ export interface VmSource {
   /** The source VM's name (fork) or the snapshot's name (snapshot). */
   name: string;
   /** The snapshot version. 0 for a fork. */
-  version: string;
+  version: bigint;
   /** The source VM's id (fork) or the snapshot's id (snapshot). PROVENANCE, NOT A LIVE REFERENCE. A fork's parent may since have been destroyed and a snapshot may since have been deleted, so this id is not guaranteed to resolve -- treat a lookup miss as normal, not as an error. Empty when the id is genuinely unrecoverable: a machine restored from a snapshot before the id was persisted (migration 0077) reports its name and version with an empty id, because `source_snapshot`'s "<name>:<version>" string cannot be resolved back to a row safely (snapshot names are unique per owner and can be re-created). */
   id: string;
 }
@@ -669,8 +681,8 @@ export interface MachinePackage {
   /** Why it failed without an exit code (a timeout, an interrupted run, the machine stopping), why a pending one won't run (a fork), why it was skipped, or where a done one ran (the snapshot it was restored from). Empty otherwise. */
   reason: string;
   /** Unix milliseconds; 0 until it started / finished. */
-  startedAtMs: string;
-  finishedAtMs: string;
+  startedAtMs: bigint;
+  finishedAtMs: bigint;
 }
 export type MachinePackageList = Array<MachinePackage>;
 /** VM name or id */
@@ -683,7 +695,7 @@ export interface GetVmResponse {
   status: string;
   restartPolicy: string;
   /** The machine's fixed disk ALLOCATION, always the platform constant (100 GiB) -- per-machine disk sizing is not offered. This is not a usage figure: it does not move as the machine fills its disk, and it is the same on every machine. There is no "disk used" field on this API yet. */
-  diskBytes: string;
+  diskBytes: bigint;
   /** 0 = disabled/unset; always concrete on the wire */
   autoSuspendTimeoutSecs: number;
   /** per-VM SSH port on the proxy IP (0 = not yet allocated) */
@@ -699,16 +711,16 @@ export interface GetVmResponse {
   source: string;
   /** --- Sizing. The machine's EFFECTIVE vCPU/RAM, resolved exactly like the spawn path (`Repository::vm_resources`): the VM's own override if it has one, else its billing org's quota, else the platform default. Never the raw nullable column, which reads 0 for a VM sized purely by its org. */
   vcpu: number;
-  memoryBytes: string;
+  memoryBytes: bigint;
   /** Wall-clock unix SECONDS the VM was created. 0 = unknown: the row predates migration 0076 and was deliberately not backfilled with a fabricated time. */
-  createdAt: string;
+  createdAt: bigint;
   /** Wall-clock unix MILLISECONDS the VM entered `hibernated`. 0 = not hibernated (or hibernated before the column was recorded). */
-  hibernatedAtMs: string;
+  hibernatedAtMs: bigint;
   /** Idle seconds before the VM is auto-destroyed. 0 = disabled/unset. */
   autoDestroyTimeoutSecs: number;
   /** Last boot duration in MILLISECONDS (0 = never booted / not recorded) and the wall-clock unix MILLISECONDS of the last client connection to the VM (0 = never connected). */
-  bootTimeMs: string;
-  lastConnectedMs: string;
+  bootTimeMs: bigint;
+  lastConnectedMs: bigint;
   /** Ids for the orgs named by `org` / `billing_org` above, so a caller can round-trip to an org-addressed call without a name->id lookup. Same emptiness rules as the names they sit beside. */
   orgId: string;
   billingOrgId: string;
@@ -725,10 +737,10 @@ export interface GetVmResponse {
   /** Bot protection: an HTTPS request to `<vm>.<domain>` or `www.<vm>.<domain>` must pass a Cloudflare Turnstile challenge first. True for both protecting modes; `bot_protection_mode` says which. */
   botProtection: boolean;
   /** Delete-after timer: wall-clock unix MILLISECONDS at which the control plane destroys this machine, whatever state it is in. 0 = no timer. Set/replaced/cleared with SetDeleteAfter. Independent of `auto_destroy_timeout_secs`, which counts from each (re)start. */
-  deleteAtMs: string;
+  deleteAtMs: bigint;
   /** When the timer was set with a cron expression (SetDeleteAfter `delete_after_cron`), that expression; `delete_at_ms` is its next match. Empty for a duration or no timer. */
   deleteAfterCron: string;
-  /** The idle clock behind auto-suspend and auto-hibernate ignores connections the machine opened itself; only inbound connections keep it awake. Default false. See VmConfig.idle_ignore_outbound. */
+  /** The idle clock behind auto-suspend and auto-hibernate ignores connections the machine opened itself; only inbound connections keep it awake. See VmConfig.idle_ignore_outbound for the default. */
   idleIgnoreOutbound: boolean;
   /** How far bot protection reaches: "on" - challenged in every state, running included. A request without a clearance cookie never reaches the machine, so crawlers can't keep it awake. "sleep_only" - challenged only when the request would wake the machine from standby or hibernation. "off" - never challenged. Set with SetBotProtection. A fork or a restore inherits the source's; a plain create gets the org's default (SetOrgBotProtectionDefault), else the cluster's setting for new machines. */
   botProtectionMode: string;
@@ -754,6 +766,8 @@ export interface GetVmResponse {
   rdpPort: number;
   rdpDisabled: boolean;
   rdpPasswordSet: boolean;
+  /** Why the machine is `failed`: a sentence from the step that failed it ("the create failed: ...", "Windows didn't report ready within 15 minutes ..."). "" when it isn't failed, failed with no reason given (before every node of the cluster could record one), or on a server from before this field. */
+  failureReason: string;
 }
 export interface CreateVmResponse {
   vmId: string;
@@ -762,7 +776,7 @@ export interface CreateVmResponse {
   url: string;
   image: string;
   status: string;
-  bootTimeMs: string;
+  bootTimeMs: bigint;
   /** How many automations the machine was born with paused: set when it was created from a snapshot, including a team's default one. A snapshot carries its source's automations, like a fork, but the new machine does not run them, so the same schedule or webhook is not handled twice; `run restart <id>` inside it starts one there. 0 for a plain create, or a snapshot that captured none. */
   pausedAutomations: number;
   /** The new machine, as GetVm returns it, delete-after timer included, so a create needs no GetVm after it. Unset when the server could not read the machine back in time (rare) or the caller may not read it (a machine created for someone else), and from servers older than this field: call GetVm then. */
@@ -784,10 +798,10 @@ export interface CreateVmFromSnapshotRequest {
   /** A machine spec merged on top of the snapshot's own spec (see MachineSpec). Its base, if set, must be this snapshot. Can't be combined with `labels` or `isolated`; put them in the spec. */
   spec?: MachineSpec | undefined;
   /** Delete-after timer the machine is born with. A snapshot carries no timer, so unset means none. See CreateVmRequest.delete_after_secs. */
-  deleteAfterSecs?: string | undefined;
+  deleteAfterSecs?: bigint | undefined;
   deleteAfterCron?: string | undefined;
   /** The version to create from; unset = the snapshot's current one. One of the versions ListSnapshotVersions shows as "ready" and "local": NOT_FOUND for a version the snapshot does not keep, FAILED_PRECONDITION for one still being saved or not on local disk. `snapshot` may name it instead, as "<name>@<version>" ("base@4"): the whole string is tried as a name first, so a snapshot whose own name ends that way still resolves. */
-  version?: string | undefined;
+  version?: bigint | undefined;
 }
 export interface CreateVmFromSnapshotResponse {
   vmId: string;
@@ -796,7 +810,7 @@ export interface CreateVmFromSnapshotResponse {
   url: string;
   image: string;
   status: string;
-  bootTimeMs: string;
+  bootTimeMs: bigint;
   /** How many automations the machine was born with paused: set when it was created from a snapshot, including a team's default one. A snapshot carries its source's automations, like a fork, but the new machine does not run them, so the same schedule or webhook is not handled twice; `run restart <id>` inside it starts one there. 0 for a plain create, or a snapshot that captured none. */
   pausedAutomations: number;
   /** The new machine, as GetVm returns it, delete-after timer included, so a create needs no GetVm after it. Unset when the server could not read the machine back in time (rare) or the caller may not read it (a machine created for someone else), and from servers older than this field: call GetVm then. */
@@ -879,7 +893,7 @@ export interface DownloadFileStreamRequest {
 }
 /** One frame of a `DownloadFileStream`. `total_size` is set on the FIRST frame only (0 thereafter); `data` carries file bytes in order on every frame, including the first. The stream ending is completion -- the client checks the concatenated length against `total_size`. */
 export interface DownloadFileChunk {
-  totalSize: string;
+  totalSize: bigint;
   data: string;
 }
 export type DownloadFileChunkList = Array<DownloadFileChunk>;
@@ -940,7 +954,7 @@ export interface ForkVmRequest {
   /** Machine labels. The fork inherits the source's labels; these are merged over them key by key. Same rules as CreateVmRequest.labels. */
   labels?: StringMap | undefined;
   /** Delete-after timer for the fork. Both unset: the fork inherits its source's timer, re-armed from the moment of the fork. Either set: this timer instead, written together with the fork (see CreateVmRequest.delete_after_secs); zero and empty give the fork no timer. Same rules and errors as SetDeleteAfter. A server from before these fields ignores them and answers without `machine`. */
-  deleteAfterSecs?: string | undefined;
+  deleteAfterSecs?: bigint | undefined;
   deleteAfterCron?: string | undefined;
 }
 export interface ForkVmResponse {
@@ -951,7 +965,7 @@ export interface ForkVmResponse {
   image: string;
   status: string;
   forkedFrom: string;
-  bootTimeMs: string;
+  bootTimeMs: bigint;
   /** How many of the source's automations the fork inherited paused. A fork carries its source's automations but does not run them, so the same schedule or webhook is not handled twice; `run restart <id>` inside the fork starts one there. 0 when the source has none. */
   pausedAutomations: number;
   /** The fork, as GetVm returns it. Same as CreateVmResponse.machine. */
@@ -981,11 +995,11 @@ export interface FsEntry {
   type: FsEntryType;
   /** What the entry resolves to after following symlinks: the same as `type` for anything but a symlink, UNSPECIFIED when a symlink dangles or loops. */
   targetType: FsEntryType;
-  size: string;
+  size: bigint;
   /** permission bits, e.g. 0o644 */
   mode: number;
   /** Modification time in nanoseconds since the Unix epoch. Too large for a JavaScript number, so JavaScript code generators read it as a string. */
-  mtimeNs: string;
+  mtimeNs: bigint;
   uid: number;
   gid: number;
   /** what a symlink points to, as stored; empty otherwise */
@@ -1013,9 +1027,9 @@ export interface FsReadRequest {
   vmId?: string | undefined;
   path?: string | undefined;
   /** first byte to read */
-  offset?: string | undefined;
+  offset?: bigint | undefined;
   /** bytes to read from `offset`; unset reads to the end */
-  length?: string | undefined;
+  length?: bigint | undefined;
 }
 export interface FsReadChunk {
   /** first chunk only */
@@ -1024,7 +1038,7 @@ export interface FsReadChunk {
   /** last chunk: everything was sent */
   eof: boolean;
   /** on the last chunk: total bytes sent */
-  bytesRead: string;
+  bytesRead: bigint;
 }
 export type FsReadChunkList = Array<FsReadChunk>;
 export interface FsReadStream {
@@ -1078,7 +1092,9 @@ export interface GetAgentLoginResponse {
   /** the organization it's kept in */
   orgId: string;
   /** the last sign-in or refresh; 0 when signed out */
-  updatedAtMs: string;
+  updatedAtMs: bigint;
+  /** Claude Code: Remote Control is on, so your private machines in this organization show up in the Claude apps (SetAgentLoginRemoteControl). */
+  remoteControl: boolean;
 }
 export interface GetAgentSessionRequest {
   /** machine name or id */
@@ -1103,12 +1119,12 @@ export interface GetAgentSessionResponse {
   cwd: string;
   state: AgentSessionState;
   /** The turn running now, or the last one; 0 before the first. */
-  turn: string;
+  turn: bigint;
   /** Messages waiting for the running turn to end, each its own turn. */
   queued: number;
   /** The latest event's `seq`; 0 before the first. */
-  lastSeq: string;
-  createdAtMs: string;
+  lastSeq: bigint;
+  createdAtMs: bigint;
   /** For a failed session: what went wrong and what to do about it. */
   error: string;
   /** The reasoning effort it was started with; empty: the agent's default. */
@@ -1124,9 +1140,9 @@ export interface GetBackupScheduleResponse {
   scheduleValue: string;
   retentionSecs: number;
   /** unix ms */
-  nextBackupAt: string;
+  nextBackupAt: bigint;
   /** unix ms; 0 = never */
-  lastBackupAt: string;
+  lastBackupAt: bigint;
 }
 export interface GetBillingRequest {}
 /** Current billing state for the caller, mirrored from users.{stripe_*, subscription_status, past_due_since}. Empty stripe_*\/past_due_since when the user has never upgraded. */
@@ -1134,21 +1150,21 @@ export interface BillingInfo {
   /** Field 2 removed (shape). Old clients decode it as "" -- benign. */
   subscriptionStatus: string;
   /** Fields 4/5 removed (stripe_customer_id, stripe_subscription_id) -- payment processor identifiers, inert without our secret key and useless to a client: CreateBillingPortalSession is the sanctioned way to reach Stripe. Operators still see them via boxd-admin, which reads the replica directly. Old clients decode them as "" -- benign. */
-  pastDueSince: string;
+  pastDueSince: bigint;
   /** effective quota */
   maxVms: number;
   /** The size a machine created WITHOUT an explicit size gets in the home org: the org's stored default, else its operator-set quota, else the platform 2 vCPU / 8 GiB. Kept as the effective default (not the ceiling) so scripts that keyed on the removed shape label still read what a default machine is. */
   vcpu: number;
-  memoryBytes: string;
+  memoryBytes: bigint;
   /** Credit-billing balance in micro-units (1e-6) of `currency` -- e.g. 5_000_000 = U+20AC5.00 for a EUR org, $5.00 for a USD org. 0 for stripe orgs (not meaningful there). Renamed from `balance_micro_eur` (2026-09-07, same field number, wire-compatible) when USD billing landed. */
-  balanceMicro: string;
+  balanceMicro: bigint;
   /** 'stripe' (Stripe subscription, the pre-credits default) | 'credits' (pay-as-you-go balance, no subscription). */
   billingMode: string;
   /** The org's billing currency, lower-case ISO 4217 ('eur' | 'usd'). Every micro-unit amount in this message is denominated in it. */
   currency: string;
   /** The largest machine an explicit request in the home org may ask for: the operator-set quota, else the platform 8 vCPU / 32 GiB. 0 from servers that predate the field -- fall back to vcpu/memory_bytes. */
   ceilingVcpu: number;
-  ceilingMemoryBytes: string;
+  ceilingMemoryBytes: bigint;
 }
 export interface GetBillingResponse {
   billing?: BillingInfo | undefined;
@@ -1191,22 +1207,22 @@ export interface GetOrgBillingResponse {
   maxVms: number;
   /** The size a machine created in this org WITHOUT an explicit size gets: the org's stored default, else its operator-set quota, else the platform 2 vCPU / 8 GiB. Not the ceiling -- see ceiling_vcpu / ceiling_memory_bytes. */
   vcpu: number;
-  memoryBytes: string;
+  memoryBytes: bigint;
   /** Non-destroyed VMs billed to the org -- shared + private org-billed (the count enforced against max_vms). */
   vmCount: number;
   /** Per-VM billing line items (admin only; empty for plain members). This is management/billing visibility, never access: an admin sees that a private org-billed VM exists and who owns it, but cannot reach it. */
   vms: OrgBilledVmList;
   /** Credit balance in micro-units (1e-6) of `currency`. 0 for stripe orgs (credit billing never touched them) -- render only when billing_mode='credits'. Visible to every org member: the balance is operating state, unlike the per-VM lines above, which stay admin-only. Renamed from `balance_micro_eur` (2026-09-07, same number). */
-  balanceMicro: string;
+  balanceMicro: bigint;
   /** 'stripe' (subscription) | 'credits' (usage-based). */
   billingMode: string;
   /** Usage accrued but not yet charged, micro-units of `currency` -- priced with the sweeper's own integrals and the org's currency's rates over buckets after its watermark, so the balance and the usage numbers can never look like they disagree. Display-only approximation; absent on stripe orgs and when the pricing read fails (render nothing rather than a wrong number). Renamed from `accruing_micro_eur` (2026-09-07). */
-  accruingMicro?: string | undefined;
+  accruingMicro?: bigint | undefined;
   /** The org's billing currency, lower-case ISO 4217 ('eur' | 'usd'). */
   currency: string;
   /** The largest machine an explicit request in this org may ask for: the operator-set quota, else the platform 8 vCPU / 32 GiB. 0 from servers that predate the field -- fall back to vcpu/memory_bytes. */
   ceilingVcpu: number;
-  ceilingMemoryBytes: string;
+  ceilingMemoryBytes: bigint;
   /** The org is on a custom plan managed by boxd and is never charged, so its balance means nothing to its members and can run negative. Render no balance for it, as the console does. False from servers that predate the field. */
   comped: boolean;
 }
@@ -1258,7 +1274,7 @@ export interface GetOrgMachineDefaultsRequest {
 }
 export interface GrantedMachineSize {
   vcpu: number;
-  memoryBytes: string;
+  memoryBytes: bigint;
 }
 export type GrantedMachineSizeList = Array<GrantedMachineSize>;
 export interface GetOrgMachineDefaultsResponse {
@@ -1266,10 +1282,10 @@ export interface GetOrgMachineDefaultsResponse {
   set: boolean;
   /** effective default (= ceiling when unset) */
   vcpu: number;
-  memoryBytes: string;
+  memoryBytes: bigint;
   /** the org quota -- for gating size options */
   ceilingVcpu: number;
-  ceilingMemoryBytes: string;
+  ceilingMemoryBytes: bigint;
   /** Sizes an operator granted to this org on top of the cluster's list. The org may name them whatever its ceiling. Smallest memory first; empty for almost every org. */
   grantedSizes: GrantedMachineSizeList;
   /** The org's default region for new machines and disks; "" = none set (clients then use the closest of the org's regions). */
@@ -1289,13 +1305,20 @@ export interface GetOrgMachineLimitResponse {
   /** the caller is the org's owner, who may ask for more */
   isOwner: boolean;
   /** The open request for a higher limit, if any: when it was made (unix seconds; 0 = none open) and the limit it asks for (0 when none is open, or for a request that named no number). */
-  requestedAt: string;
+  requestedAt: bigint;
   requestedMaxVms: number;
 }
 export interface GetOrgMembersRequest {
   /** name or id; "" = your home org */
   orgId?: string | undefined;
 }
+export interface OrgMemberMachine {
+  id: string;
+  name: string;
+  /** shared with the org; false = private to its owner */
+  shared: boolean;
+}
+export type OrgMemberMachineList = Array<OrgMemberMachine>;
 export interface OrgMemberInfo {
   userId: string;
   /** "owner" | "admin" | "member" */
@@ -1304,6 +1327,8 @@ export interface OrgMemberInfo {
   displayName: string;
   /** "" when not signed in via GitHub */
   githubUsername: string;
+  /** The machines this member owns that the org pays for, shared and private, by name: what removing them would delete with `RemoveOrgMemberRequest.delete_machines`. Filled for an org admin's session or API key, which see the same machines in GetOrgUsage; empty for a plain member and for a credential from inside a machine. */
+  machines: OrgMemberMachineList;
 }
 export type OrgMemberInfoList = Array<OrgMemberInfo>;
 export interface OrgInviteInfo {
@@ -1311,9 +1336,9 @@ export interface OrgInviteInfo {
   email: string;
   acceptUrl: string;
   /** unix epoch seconds */
-  createdAt: string;
+  createdAt: bigint;
   /** unix epoch seconds */
-  expiresAt: string;
+  expiresAt: bigint;
   /** "admin" | "member" -- role the invitee lands with */
   role: string;
   /** What happened to the invite email, latest first: "sent" (handed to the mail provider), "failed" (the send was refused), "not_configured" (this cluster sends no email), then the provider's delivery reports: "delivered", "delivery_delayed", "bounced", "complained", "opened", "clicked". "" = unknown (the invite predates this field). Whatever it says, accept_url works: share it yourself if the email didn't arrive. */
@@ -1324,6 +1349,14 @@ export interface GetOrgMembersResponse {
   members: OrgMemberInfoList;
   /** Populated for org admins only; empty for a plain member (matches the console: pending invites aren't roster information). */
   invites: OrgInviteInfoList;
+}
+export interface GetOrgProxyAuthDefaultRequest {
+  /** name or id; "" = your home org */
+  orgId?: string | undefined;
+}
+export interface GetOrgProxyAuthDefaultResponse {
+  /** Whether the org's inheriting proxies require a boxd sign-in. */
+  enabled: boolean;
 }
 export interface GetOrgRdpDefaultRequest {
   /** name or id; "" = your home org */
@@ -1353,25 +1386,25 @@ export interface GetOrgUsageRequest {
   /** Org name or id; "" = your default org (for an API key: the key's org). */
   org?: string | undefined;
   /** Window start, unix seconds, inclusive. 0 = the 28 days before `until`. */
-  since?: string | undefined;
+  since?: bigint | undefined;
   /** Window end, unix seconds, exclusive. 0 = now; later than now is clamped. The window may span at most 366 days. */
-  until?: string | undefined;
+  until?: bigint | undefined;
 }
 /** --- Usage and cost --- Costs are priced at the org's CURRENT rates over the window, from the same per-machine meter the balance is charged from, so they track billing activity closely but are an estimate: billing activity (ListBillingActivity) is what was actually charged. Every money field is micro-units (1e-6) of `currency`. A window is unix seconds, [since, until). Usage is metered in 15-minute buckets, and a bucket counts when it starts inside the window. No window is the calendar month an org is invoiced for, so label totals with the window they cover. Rates the costs were priced at, micro-units of `currency` per unit-hour. */
 export interface UsageRates {
   /** per vCPU-hour of CPU time used */
-  vcpuHourMicro: string;
+  vcpuHourMicro: bigint;
   /** per GiB-hour of resident RAM (running or standby) */
-  ramGibHourMicro: string;
+  ramGibHourMicro: bigint;
   /** per GiB-hour of used disk (every state) */
-  diskGibHourMicro: string;
+  diskGibHourMicro: bigint;
 }
 /** Seconds a machine spent in each state over the window. */
 export interface StateSeconds {
-  running: string;
-  standby: string;
-  hibernated: string;
-  stopped: string;
+  running: bigint;
+  standby: bigint;
+  hibernated: bigint;
+  stopped: bigint;
 }
 /** One machine's usage over a window. */
 export interface VmUsage {
@@ -1388,14 +1421,14 @@ export interface VmUsage {
   status: string;
   /** Size now (or when last seen, if deleted). */
   vcpu: number;
-  memoryBytes: string;
-  diskBytes: string;
+  memoryBytes: bigint;
+  diskBytes: bigint;
   seconds?: StateSeconds | undefined;
   /** What the cost is computed from, in the rates' units: vCPU-hours of CPU time used (a 2 vCPU machine busy 10% of an hour is 0.2), GiB-hours of resident RAM while running or in standby, GiB-hours of used disk in every state. cost_micro is these times `rates`, rounded up per component. */
   vcpuHours: number;
   ramGibHours: number;
   diskGibHours: number;
-  costMicro: string;
+  costMicro: bigint;
   /** All of this machine's usage in the window has been metered: the figures above won't grow. Metering lags by up to ~25 minutes, so a machine read right after it is deleted is not complete yet; one that still exists never is in a window that runs to now. Store a cost once this is true. */
   complete: boolean;
 }
@@ -1405,13 +1438,13 @@ export interface GetOrgUsageResponse {
   /** display name */
   org: string;
   /** the window resolved, unix seconds [start, end) */
-  periodStart: string;
-  periodEnd: string;
+  periodStart: bigint;
+  periodEnd: bigint;
   /** lower-case ISO 4217 ('eur' | 'usd') */
   currency: string;
   rates?: UsageRates | undefined;
   /** sum of the machines' cost_micro */
-  totalCostMicro: string;
+  totalCostMicro: bigint;
   /** Every machine that used anything in the window, most expensive first, including machines deleted since. */
   vms: VmUsageList;
   /** Every machine above is complete, so the total won't grow. */
@@ -1428,20 +1461,20 @@ export interface SnapshotInfo {
   snapshotId: string;
   name: string;
   /** current (latest ready) version; 0 = none yet */
-  version: string;
+  version: bigint;
   /** "pending" | "ready" | "failed" */
   status: string;
   /** Fields 5/6 removed (ready_replicas, desired_replicas) -- internal artifact-replication state. `status` already answers the only question a caller has: is it usable yet. Old clients decode them as 0. */
-  sizeBytes: string;
+  sizeBytes: bigint;
   /** epoch MILLISECONDS; moves with every new version */
-  updatedAt: string;
+  updatedAt: bigint;
   vcpu: number;
-  memoryBytes: string;
-  useCount: string;
+  memoryBytes: bigint;
+  useCount: bigint;
   /** Wall-clock unix epoch MILLISECONDS the snapshot was first captured (`updated_at` above moves with every new version; this one does not). */
-  createdAt: string;
+  createdAt: bigint;
   /** Highest version whose save failed (0 = none), and why. A save of version N failed iff failed_version >= N; `version` stays on the last ready one, and `status` is "failed" only when there is no ready version at all. */
-  failedVersion: string;
+  failedVersion: bigint;
   failureReason: string;
   /** Where the snapshot's bytes are. "local": on a worker's disk. "archiving": being copied to object storage. "archived": in object storage only. "unarchiving": being restored to a worker's disk. Machines can't be created from it unless it is local; `archived` is true for the other three. UnarchiveSnapshot brings an archived one back, and so does creating a machine from it: that create fails with FAILED_PRECONDITION and starts the restore, to be tried again once the storage is "local". An archived snapshot can be saved over: the new version is saved to local disk and the snapshot is local once it is ready. While it is "archiving" or "unarchiving" a save is refused. */
   archived: boolean;
@@ -1464,7 +1497,7 @@ export interface GetTeamResponse {
   /** "" if the creating user no longer exists */
   createdByUserId: string;
   /** unix epoch milliseconds */
-  createdAt: string;
+  createdAt: bigint;
   /** caller has team-admin authority */
   isAdmin: boolean;
   members: TeamMemberInfoList;
@@ -1483,7 +1516,7 @@ export interface GetVmResponse2 {
   status: string;
   restartPolicy: string;
   /** The machine's fixed disk ALLOCATION, always the platform constant (100 GiB) -- per-machine disk sizing is not offered. This is not a usage figure: it does not move as the machine fills its disk, and it is the same on every machine. There is no "disk used" field on this API yet. */
-  diskBytes: string;
+  diskBytes: bigint;
   /** 0 = disabled/unset; always concrete on the wire */
   autoSuspendTimeoutSecs: number;
   /** per-VM SSH port on the proxy IP (0 = not yet allocated) */
@@ -1499,16 +1532,16 @@ export interface GetVmResponse2 {
   source: string;
   /** --- Sizing. The machine's EFFECTIVE vCPU/RAM, resolved exactly like the spawn path (`Repository::vm_resources`): the VM's own override if it has one, else its billing org's quota, else the platform default. Never the raw nullable column, which reads 0 for a VM sized purely by its org. */
   vcpu: number;
-  memoryBytes: string;
+  memoryBytes: bigint;
   /** Wall-clock unix SECONDS the VM was created. 0 = unknown: the row predates migration 0076 and was deliberately not backfilled with a fabricated time. */
-  createdAt: string;
+  createdAt: bigint;
   /** Wall-clock unix MILLISECONDS the VM entered `hibernated`. 0 = not hibernated (or hibernated before the column was recorded). */
-  hibernatedAtMs: string;
+  hibernatedAtMs: bigint;
   /** Idle seconds before the VM is auto-destroyed. 0 = disabled/unset. */
   autoDestroyTimeoutSecs: number;
   /** Last boot duration in MILLISECONDS (0 = never booted / not recorded) and the wall-clock unix MILLISECONDS of the last client connection to the VM (0 = never connected). */
-  bootTimeMs: string;
-  lastConnectedMs: string;
+  bootTimeMs: bigint;
+  lastConnectedMs: bigint;
   /** Ids for the orgs named by `org` / `billing_org` above, so a caller can round-trip to an org-addressed call without a name->id lookup. Same emptiness rules as the names they sit beside. */
   orgId: string;
   billingOrgId: string;
@@ -1525,10 +1558,10 @@ export interface GetVmResponse2 {
   /** Bot protection: an HTTPS request to `<vm>.<domain>` or `www.<vm>.<domain>` must pass a Cloudflare Turnstile challenge first. True for both protecting modes; `bot_protection_mode` says which. */
   botProtection: boolean;
   /** Delete-after timer: wall-clock unix MILLISECONDS at which the control plane destroys this machine, whatever state it is in. 0 = no timer. Set/replaced/cleared with SetDeleteAfter. Independent of `auto_destroy_timeout_secs`, which counts from each (re)start. */
-  deleteAtMs: string;
+  deleteAtMs: bigint;
   /** When the timer was set with a cron expression (SetDeleteAfter `delete_after_cron`), that expression; `delete_at_ms` is its next match. Empty for a duration or no timer. */
   deleteAfterCron: string;
-  /** The idle clock behind auto-suspend and auto-hibernate ignores connections the machine opened itself; only inbound connections keep it awake. Default false. See VmConfig.idle_ignore_outbound. */
+  /** The idle clock behind auto-suspend and auto-hibernate ignores connections the machine opened itself; only inbound connections keep it awake. See VmConfig.idle_ignore_outbound for the default. */
   idleIgnoreOutbound: boolean;
   /** How far bot protection reaches: "on" - challenged in every state, running included. A request without a clearance cookie never reaches the machine, so crawlers can't keep it awake. "sleep_only" - challenged only when the request would wake the machine from standby or hibernation. "off" - never challenged. Set with SetBotProtection. A fork or a restore inherits the source's; a plain create gets the org's default (SetOrgBotProtectionDefault), else the cluster's setting for new machines. */
   botProtectionMode: string;
@@ -1554,20 +1587,22 @@ export interface GetVmResponse2 {
   rdpPort: number;
   rdpDisabled: boolean;
   rdpPasswordSet: boolean;
+  /** Why the machine is `failed`: a sentence from the step that failed it ("the create failed: ...", "Windows didn't report ready within 15 minutes ..."). "" when it isn't failed, failed with no reason given (before every node of the cluster could record one), or on a server from before this field. */
+  failureReason: string;
 }
 export interface GetVmUsageRequest {
   /** Machine name or id. A machine that no longer exists is found in the usage history of `org`, by its id or a name it had; when several deleted machines had that name the call fails listing their ids. */
   vmId?: string | undefined;
   /** Window start, unix seconds, inclusive. 0 = since the machine was created (at most 366 days back). */
-  since?: string | undefined;
+  since?: bigint | undefined;
   /** Window end, unix seconds, exclusive. 0 = now (for a deleted machine: when it was last metered). */
-  until?: string | undefined;
+  until?: bigint | undefined;
   /** Org (name or id) whose usage history is searched when no existing machine matches; "" = your default org (for an API key: the key's org). Ignored for a machine that exists. */
   org?: string | undefined;
 }
 export interface GetVmUsageResponse {
-  periodStart: string;
-  periodEnd: string;
+  periodStart: bigint;
+  periodEnd: bigint;
   currency: string;
   rates?: UsageRates | undefined;
   /** All-zero seconds and cost when the machine used nothing in the window. */
@@ -1584,11 +1619,11 @@ export interface InterruptAgentRequest {
   /** Also drop the messages waiting for the next turns. Without it, the next waiting message starts its turn once the interrupted one has ended. */
   clearQueue?: boolean | undefined;
   /** Only this turn: stopped if it is the one running, taken out of the queue if its message is still waiting (it then ends as interrupted without having run), and left alone if it is neither (it has ended). 0: the running turn, whichever it is. Not together with `clear_queue`. */
-  turn?: string | undefined;
+  turn?: bigint | undefined;
 }
 export interface InterruptAgentResponse {
   /** The turn that was interrupted, or with `turn` taken out of the queue; 0 when none was. */
-  turn: string;
+  turn: bigint;
 }
 export interface InviteOrgMemberRequest {
   /** name or id; "" = your home org */
@@ -1601,9 +1636,9 @@ export interface InviteOrgMemberResponse {
   token: Redacted.Redacted<string>;
   acceptUrl: string;
   /** unix epoch seconds */
-  expiresAt: string;
+  expiresAt: bigint;
   /** unix epoch seconds */
-  createdAt: string;
+  createdAt: bigint;
   /** Whether accept_url was also emailed to the invitee: "sent", "failed" (the send was refused; share accept_url yourself) or "not_configured" (this cluster sends no email). "" = a server that predates this field. */
   emailStatus: string;
 }
@@ -1623,7 +1658,7 @@ export interface ListAgentRunsRequest {
   /** Only this session's runs. */
   sessionId?: string | undefined;
   /** Only runs that ended at or after this time (ms since the epoch). 0: all that's kept (30 days). */
-  sinceMs?: string | undefined;
+  sinceMs?: bigint | undefined;
   /** At most this many. 0: 50; at most 500. */
   limit?: number | undefined;
   /** `next_page_token` from the previous page. */
@@ -1638,14 +1673,14 @@ export interface AgentRun {
   harness: string;
   harnessVersion: string;
   model: string;
-  turn: string;
+  turn: bigint;
   /** `message` (a message started it), `queued` (it waited for the turn before it) or `by_agent` (the agent started it, as Claude Code does to report a background command's end). */
   startedBy: string;
   reason: AgentFinishReason;
   /** For FAILED and some INTERRUPTED: what went wrong, its first 500 characters. */
   error: string;
-  startedAtMs: string;
-  endedAtMs: string;
+  startedAtMs: bigint;
+  endedAtMs: bigint;
   /** Model calls (Claude Code) or tool calls (Codex, Antigravity) in the turn. */
   steps: number;
   usage?: AgentUsage | undefined;
@@ -1675,12 +1710,12 @@ export interface AgentSession {
   cwd: string;
   state: AgentSessionState;
   /** The turn running now, or the last one; 0 before the first. */
-  turn: string;
+  turn: bigint;
   /** Messages waiting for the running turn to end, each its own turn. */
   queued: number;
   /** The latest event's `seq`; 0 before the first. */
-  lastSeq: string;
-  createdAtMs: string;
+  lastSeq: bigint;
+  createdAtMs: bigint;
   /** For a failed session: what went wrong and what to do about it. */
   error: string;
   /** The reasoning effort it was started with; empty: the agent's default. */
@@ -1695,11 +1730,11 @@ export interface ApiKeyInfo {
   id: string;
   name: string;
   keyPrefix: string;
-  createdAt: string;
+  createdAt: bigint;
   /** 0 = never */
-  lastUsedAt: string;
+  lastUsedAt: bigint;
   /** 0 = no expiry */
-  expiresAt: string;
+  expiresAt: bigint;
   /** org name the key is fenced to */
   org: string;
   /** "member" | "org" */
@@ -1721,15 +1756,15 @@ export interface BackupInfo {
   /** "pending" | "ready" | "dedup" | "failed" */
   status: string;
   /** 0 for pending/dedup/failed */
-  sizeBytes: string;
+  sizeBytes: bigint;
   /** sha256, hex; empty for pending/dedup/failed */
   checksum: string;
   /** set iff status == "dedup" */
   pointsToBackupId: string;
   /** unix ms */
-  createdAt: string;
+  createdAt: bigint;
   /** unix ms */
-  expiresAt: string;
+  expiresAt: bigint;
 }
 export type BackupInfoList = Array<BackupInfo>;
 export interface ListBackupsResponse {
@@ -1744,8 +1779,8 @@ export interface ListBillingActivityRequest {
   /** as GetOrgUsageRequest.org */
   org?: string | undefined;
   /** Optional window, unix seconds [since, until); both 0 = the whole history. In daily granularity, any UTC day overlapping [since, until) is included so mid-day windows never hide usage; non-usage entries use [since, until) as given. In 15m granularity, [since, until) bounds each bucket's start. */
-  since?: string | undefined;
-  until?: string | undefined;
+  since?: bigint | undefined;
+  until?: bigint | undefined;
   /** The previous response's next_page_token, unchanged; "" = the newest page. */
   pageToken?: string | undefined;
   /** Entries per page; 0 = 500, at most 1000. */
@@ -1758,9 +1793,9 @@ export interface BillingActivityEntry {
   /** 'usage_charge' | 'topup' | 'grant' | 'signup' | 'promo' | 'adjustment' | 'operator_credit'. New kinds may appear; show an unknown one as-is. In daily granularity, a 'usage_charge' entry summarizes one UTC day (entry_id 'usage-day:<org>:<YYYY-MM-DD>', created_at = that day's UTC midnight). Today's daily entry is NOT final until the UTC day finishes: the same entry_id returns with a larger amount_micro and charges count on each read until charged_through passes the end of that UTC day. Clients that poll must replace entries by entry_id rather than adding amounts. In 15m granularity, each 'usage_charge' entry is one 15-minute bucket (entry_id 'usage:<org>:<bucket>', created_at = the bucket's start). */
   kind: string;
   /** signed: credits positive, charges negative */
-  amountMicro: string;
+  amountMicro: bigint;
   /** unix seconds (UTC midnight for daily usage; bucket start for 15m usage) */
-  createdAt: string;
+  createdAt: bigint;
   /** Number of 15-minute charges summed in this entry (0 for non-usage entries, 1 for a 15-minute usage entry, >= 1 for a daily usage entry). */
   charges: number;
 }
@@ -1768,7 +1803,7 @@ export type BillingActivityEntryList = Array<BillingActivityEntry>;
 export interface ListBillingActivityResponse {
   currency: string;
   /** the org's balance now */
-  balanceMicro: string;
+  balanceMicro: bigint;
   /** newest first */
   entries: BillingActivityEntryList;
   /** Pass as page_token for the next (older) page; "" = this was the last. */
@@ -1776,7 +1811,7 @@ export interface ListBillingActivityResponse {
   /** The org is on a custom plan managed by boxd and is never charged, so render no balance (as GetOrgBillingResponse.comped). */
   comped: boolean;
   /** End of the last charged 15-minute bucket, unix seconds (0 if not metered yet). In daily granularity, a day whose end is past charged_through may still grow; in 15m granularity, very recent buckets may lag briefly. */
-  chargedThrough: string;
+  chargedThrough: bigint;
 }
 export interface ListCheckpointsRequest {
   /** VM name or id (owned by the caller) */
@@ -1787,9 +1822,9 @@ export interface CheckpointInfo {
   name: string;
   /** "pending" | "ready" | "failed" */
   status: string;
-  sizeBytes: string;
+  sizeBytes: bigint;
   /** unix ms */
-  createdAt: string;
+  createdAt: bigint;
   createdBy: string;
   /** Restorable right now: `status == "ready"` AND the checkpoint's worker is still the VM's worker (a still-`pending`/`failed` checkpoint, or a `ready` one stranded on a since-migrated/dead worker, both list as unavailable). This is a read-only mirror of `restore()`'s own gate, not an independently-tracked flag -- poll `status` for `"ready"` (or just this field; they can't disagree) before calling restore. */
   available: boolean;
@@ -1798,7 +1833,10 @@ export type CheckpointInfoList = Array<CheckpointInfo>;
 export interface ListCheckpointsResponse {
   checkpoints: CheckpointInfoList;
 }
-export interface ListCustomDomainsRequest {}
+export interface ListCustomDomainsRequest {
+  /** Org context (name or id), like ListVms: empty = the caller's default org (for an API key fenced to an org: that org). The caller must be a member. */
+  org?: string | undefined;
+}
 export interface ListCustomDomainsResponse {
   domains: CustomDomainInfoList;
 }
@@ -1813,13 +1851,13 @@ export interface DirEntry {
   name: string;
   isDir: boolean;
   /** Meaningless for a directory (always 0) -- the guest's own subtree size isn't cheap to compute recursively, so this only ever reflects a regular file's byte size. */
-  sizeBytes: string;
+  sizeBytes: bigint;
   /** ls-style, e.g. "-rw-r--r--" or "drwxr-xr-x" */
   permissions: string;
   /** unix seconds, mtime */
-  modifiedAt: string;
+  modifiedAt: bigint;
   /** "Added" is approximated with ctime (last inode/metadata change) -- Linux has no reliably-available true birth/creation time across filesystems, and ctime is the closest existing stand-in most file managers fall back to. It also bumps on rename/chmod/chown, not just creation. */
-  addedAt: string;
+  addedAt: bigint;
 }
 export type DirEntryList = Array<DirEntry>;
 export interface ListDirResponse {
@@ -1842,19 +1880,19 @@ export type DiskAttachmentList = Array<DiskAttachment>;
 export interface DiskInfo {
   diskId: string;
   name: string;
-  sizeBytes: string;
+  sizeBytes: bigint;
   status: string;
   /** Field 5 removed (worker_id) -- which host holds the disk is placement detail; exposing it leaked fleet size, the node naming scheme, and which of a customer's machines are co-located. Old clients decode it as "". */
   attachments: DiskAttachmentList;
   /** Wall-clock unix epoch MILLISECONDS the disk was created. */
-  createdAt: string;
+  createdAt: bigint;
   /** The region the disk lives in; "" when boxd runs in one place. */
   region: string;
 }
 export type DiskInfoList = Array<DiskInfo>;
 export interface RegionCount {
   region: string;
-  count: string;
+  count: bigint;
 }
 export type RegionCountList = Array<RegionCount>;
 export interface ListDisksResponse {
@@ -1948,6 +1986,12 @@ export interface ProxyInfo {
   portMode: string;
   /** The port traffic is actually forwarded to -- identical to the number rendered inside `port_display`, and to what the proxy picks: the locked port when port_mode="locked", else the detected port, falling back to 8000. */
   effectivePort: number;
+  /** Authenticated proxies. `auth`: whether a visitor must be signed in to boxd, with access to the machine, before this proxy forwards anything. `auth_setting`: the proxy's own setting, "on" | "off" | "inherit". `auth_source`: where `auth` comes from, "proxy" (its own setting) or "org" (it inherits the org default). */
+  auth: boolean;
+  authSetting: string;
+  authSource: string;
+  /** Whether boxd answers CORS preflights (an OPTIONS with Origin and Access-Control-Request-Method) for this proxy without a sign-in, so a page on another address of the same machine can call it with the visitor's sign-in. Preflights from any other origin are refused, and none reaches the app. Only matters while `auth`. */
+  authPreflight: boolean;
 }
 export type ProxyInfoList = Array<ProxyInfo>;
 export interface ListProxiesResponse {
@@ -2011,19 +2055,19 @@ export interface ListSnapshotVersionsRequest {
 }
 /** One version of a snapshot. */
 export interface SnapshotVersionInfo {
-  version: string;
+  version: bigint;
   /** The version a create that names none uses. The newest ordinary save, unless SetSnapshotCurrentVersion chose another. */
   current: boolean;
   /** "ready", or "saving" for a save still in flight. */
   status: string;
   /** Where its bytes are, as SnapshotInfo.storage: a machine can be created from it only while "local". */
   storage: string;
-  sizeBytes: string;
+  sizeBytes: bigint;
   /** when it was saved; epoch MILLISECONDS */
-  createdAt: string;
+  createdAt: bigint;
   /** The size of a machine created from it. */
   vcpu: number;
-  memoryBytes: string;
+  memoryBytes: bigint;
   /** The guest OS of the machine it was saved from: "linux" or "windows". */
   os: string;
   /** Ready, and above the current version: saved staged (CreateStagedSnapshot), or set aside when an older version was made current. A machine is created from it only by naming it; SetSnapshotCurrentVersion makes it current. */
@@ -2048,7 +2092,7 @@ export interface TeamInfo {
   /** "" if the creating user no longer exists */
   createdByUserId: string;
   /** unix epoch milliseconds */
-  createdAt: string;
+  createdAt: bigint;
   /** caller has team-admin authority */
   isAdmin: boolean;
   members: TeamMemberInfoList;
@@ -2062,8 +2106,8 @@ export interface ListTeamsResponse {
 export interface ListTokensRequest {}
 export interface TokenInfo {
   jti: string;
-  createdAt: string;
-  expiresAt: string;
+  createdAt: bigint;
+  expiresAt: bigint;
 }
 export type TokenInfoList = Array<TokenInfo>;
 export interface ListTokensResponse {
@@ -2099,6 +2143,8 @@ export interface ListVmsRequest {
   labelSelector?: StringList | undefined;
   /** Also count the org's machines in its other regions (`elsewhere`). */
   withElsewhere?: boolean | undefined;
+  /** Only the machines this person owns: a user id, or a GitHub username (without the @). Empty = everyone's. It narrows what the caller can already list; another member's private machines stay out of it. */
+  owner?: string | undefined;
 }
 export type GetVmResponseList = Array<GetVmResponse>;
 export interface ListVmsResponse {
@@ -2126,8 +2172,13 @@ export interface RemoveOrgMemberRequest {
   /** name or id; "" = your home org */
   orgId?: string | undefined;
   userId?: string | undefined;
+  /** Delete every machine the member owns that this org pays for, shared and private, then remove them. Without it the removal is refused while they own any (FAILED_PRECONDITION, naming the machines). Deleting is permanent. */
+  deleteMachines?: boolean | undefined;
 }
-export interface RemoveOrgMemberResponse {}
+export interface RemoveOrgMemberResponse {
+  /** The names of the machines `delete_machines` deleted; empty when it deleted none. */
+  deletedMachines: StringList;
+}
 export interface RemoveTeamMemberRequest {
   teamId?: string | undefined;
   userId?: string | undefined;
@@ -2176,7 +2227,7 @@ export interface RequestOrgMachineLimitRequest {
 }
 export interface RequestOrgMachineLimitResponse {
   /** unix seconds */
-  requestedAt: string;
+  requestedAt: bigint;
   requestedMaxVms: number;
 }
 export interface RequestOrgRegionRequest {
@@ -2203,12 +2254,12 @@ export interface ResizeVmRequest {
   /** names a size class (0 = derive from memory_bytes) */
   vcpu?: number | undefined;
   /** names a size class (0 = derive from vcpu) */
-  memoryBytes?: string | undefined;
+  memoryBytes?: bigint | undefined;
 }
 export interface ResizeVmResponse {
   /** the size now persisted */
   vcpu: number;
-  memoryBytes: string;
+  memoryBytes: bigint;
   /** the machine was running and was rebooted to apply it */
   rebooted: boolean;
 }
@@ -2228,7 +2279,7 @@ export interface ResumeVmRequest {
   vmId?: string | undefined;
 }
 export interface ResumeVmResponse {
-  resumeUs: string;
+  resumeUs: bigint;
 }
 export interface RevokeOrgInviteRequest {
   token?: Redacted.Redacted<string> | undefined;
@@ -2257,8 +2308,26 @@ export interface SendToAgentRequest {
 }
 export interface SendToAgentResponse {
   /** The turn the message started or joined, or the one it will start. */
-  turn: string;
+  turn: bigint;
   delivery: AgentDelivery;
+}
+export interface SetAgentLoginRemoteControlRequest {
+  vmId?: string | undefined;
+  harness?: string | undefined;
+  org?: string | undefined;
+  remoteControl?: boolean | undefined;
+}
+export interface SetAgentLoginRemoteControlResponse {
+  harness: string;
+  signedIn: boolean;
+  /** the account's email, when the provider says */
+  account: string;
+  /** the organization it's kept in */
+  orgId: string;
+  /** the last sign-in or refresh; 0 when signed out */
+  updatedAtMs: bigint;
+  /** Claude Code: Remote Control is on, so your private machines in this organization show up in the Claude apps (SetAgentLoginRemoteControl). */
+  remoteControl: boolean;
 }
 export interface SetAutoHibernateTimeoutRequest {
   /** accepts VM name or id; resolved server-side */
@@ -2297,13 +2366,13 @@ export interface SetDeleteAfterRequest {
   /** VM name or id */
   vmId?: string | undefined;
   /** 0 = not a duration */
-  deleteAfterSecs?: string | undefined;
+  deleteAfterSecs?: bigint | undefined;
   /** empty = not a cron expression */
   deleteAfterCron?: string | undefined;
 }
 export interface SetDeleteAfterResponse {
   /** the new deadline, wall-clock unix ms; 0 = cleared */
-  deleteAtMs: string;
+  deleteAtMs: bigint;
 }
 export interface SetIdleIgnoreOutboundRequest {
   /** name or id */
@@ -2374,7 +2443,7 @@ export interface SetOrgMachineDefaultsRequest {
   orgId?: string | undefined;
   /** Both absent (or 0) clears the org default (default machines size at the org quota). Otherwise names a size class, like a create or resize: one dimension snaps to its class (vcpu 1 = 1 vCPU / 4 GiB); must be within the org quota ceiling and at or above the boot floor (512 MiB, 1 vCPU). */
   vcpu?: number | undefined;
-  memoryBytes?: string | undefined;
+  memoryBytes?: bigint | undefined;
   /** The org's default region for new machines and disks: one of its enabled regions, or "" to clear it. Absent leaves it as it is. */
   region?: string | undefined;
 }
@@ -2387,6 +2456,12 @@ export interface SetOrgMemberRoleRequest {
   role?: string | undefined;
 }
 export interface SetOrgMemberRoleResponse {}
+export interface SetOrgProxyAuthDefaultRequest {
+  /** name or id; "" = your home org */
+  orgId?: string | undefined;
+  enabled?: boolean | undefined;
+}
+export interface SetOrgProxyAuthDefaultResponse {}
 export interface SetOrgRdpDefaultRequest {
   /** name or id; "" = your home org */
   orgId?: string | undefined;
@@ -2420,6 +2495,23 @@ export interface SetOrgSnapshotVersionsKeepResponse {
   /** How many versions of the org's snapshots are deleted because of this change (older ones, and staged ones beyond the count), on the platform's next cleanup pass (within a minute). With `dry_run`, how many would be. */
   versionsDeleted: number;
 }
+export interface SetProxyAuthRequest {
+  /** machine id OR name */
+  vm?: string | undefined;
+  /** The proxy's name; "" or "@" (or the machine's name) is the default proxy, which also serves `www.<vm>`. */
+  name?: string | undefined;
+  /** "on" | "off" | "inherit" (follow the org default); "" leaves it as it is. At least one of `auth` and `allow_preflight` is required. */
+  auth?: string | undefined;
+  /** Answer CORS preflights from the machine's other addresses without a sign-in, see ProxyInfo.auth_preflight. Absent leaves it as it is. */
+  allowPreflight?: boolean | undefined;
+}
+export interface SetProxyAuthResponse {
+  /** The proxy as it now resolves, see ProxyInfo.auth / auth_setting / auth_source / auth_preflight. */
+  auth: boolean;
+  authSetting: string;
+  authSource: string;
+  authPreflight: boolean;
+}
 export interface SetProxyPortRequest {
   name?: string | undefined;
   /** use `vm` */
@@ -2451,14 +2543,14 @@ export interface SetSnapshotCurrentVersionRequest {
   /** org context (name or id); empty = active/anchor */
   org?: string | undefined;
   /** The version to make current, when `snapshot` names none. Naming two different ones is INVALID_ARGUMENT, and so is naming none. */
-  version?: string | undefined;
+  version?: bigint | undefined;
 }
 export interface SetSnapshotCurrentVersionResponse {
   snapshotId: string;
   name: string;
   /** the current version now */
-  version: string;
-  previousVersion: string;
+  version: bigint;
+  previousVersion: bigint;
   /** false when it was the current version already */
   changed: boolean;
 }
@@ -2534,7 +2626,7 @@ export interface StartAgentLoginResponse {
   /** DEVICE_CODE: pass it to CompleteAgentLogin */
   handle: string;
   /** DEVICE_CODE: when `user_code` stops working */
-  expiresAtMs: string;
+  expiresAtMs: bigint;
   /** DEVICE_CODE: how often to ask */
   intervalSecs: number;
 }
@@ -2567,12 +2659,12 @@ export interface StartAgentSessionResponse {
   cwd: string;
   state: AgentSessionState;
   /** The turn running now, or the last one; 0 before the first. */
-  turn: string;
+  turn: bigint;
   /** Messages waiting for the running turn to end, each its own turn. */
   queued: number;
   /** The latest event's `seq`; 0 before the first. */
-  lastSeq: string;
-  createdAtMs: string;
+  lastSeq: bigint;
+  createdAtMs: bigint;
   /** For a failed session: what went wrong and what to do about it. */
   error: string;
   /** The reasoning effort it was started with; empty: the agent's default. */
@@ -2606,7 +2698,7 @@ export interface SuspendVmRequest {
   vmId?: string | undefined;
 }
 export interface SuspendVmResponse {
-  suspendUs: string;
+  suspendUs: bigint;
 }
 export interface TriggerBackupRequest {
   /** VM name or id */
@@ -2713,7 +2805,7 @@ export interface UploadFileRequest {
 }
 export interface UploadFileResponse {
   /** Bytes the server confirmed it wrote (verified via stat after upload). Older servers that don't perform verification leave this as 0; CLIs should fall back to the local file size in that case. */
-  bytesWritten: string;
+  bytesWritten: bigint;
 }
 export interface WakeVmRequest {
   vmId?: string | undefined;
@@ -2771,8 +2863,8 @@ export const agentEvents: API.StreamingOperationMethod<
   AgentEventsError,
   BoxdOpContext
 > = /*@__PURE__*/ API.makeStreaming(() => ({
-  input: __S(1168, __c73, 0) as any as S.Schema<AgentEventsRequest>,
-  output: __S(1180, __c73, 12) as any as S.Schema<AgentEventsStream>,
+  input: __S(1248, __c78, 0) as any as S.Schema<AgentEventsRequest>,
+  output: __S(1260, __c78, 12) as any as S.Schema<AgentEventsStream>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -2788,7 +2880,7 @@ export const attachDisk: API.OperationMethod<
   AttachDiskError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c92, 0) as any as S.Schema<AttachDiskRequest>,
+  input: __S(1552, __c97, 0) as any as S.Schema<AttachDiskRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<AttachDiskResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -2805,7 +2897,7 @@ export const clearBackupSchedule: API.OperationMethod<
   ClearBackupScheduleError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1680, __c105, 0) as any as S.Schema<ClearBackupScheduleRequest>,
+  input: __S(1760, __c110, 0) as any as S.Schema<ClearBackupScheduleRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<ClearBackupScheduleResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -2822,7 +2914,7 @@ export const clearOrgDomain: API.OperationMethod<
   ClearOrgDomainError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c118, 0) as any as S.Schema<ClearOrgDomainRequest>,
+  input: __S(1968, __c123, 0) as any as S.Schema<ClearOrgDomainRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<ClearOrgDomainResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -2840,8 +2932,8 @@ export const closeAgentSession: API.OperationMethod<
   CloseAgentSessionError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c132, 0) as any as S.Schema<CloseAgentSessionRequest>,
-  output: __S(2113, __c132, 1) as any as S.Schema<CloseAgentSessionResponse>,
+  input: __S(2192, __c137, 0) as any as S.Schema<CloseAgentSessionRequest>,
+  output: __S(2193, __c137, 1) as any as S.Schema<CloseAgentSessionResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -2857,8 +2949,8 @@ export const completeAgentLogin: API.OperationMethod<
   CompleteAgentLoginError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2320, __c145, 0) as any as S.Schema<CompleteAgentLoginRequest>,
-  output: __S(2321, __c145, 1) as any as S.Schema<CompleteAgentLoginResponse>,
+  input: __S(2400, __c150, 0) as any as S.Schema<CompleteAgentLoginRequest>,
+  output: __S(2401, __c150, 1) as any as S.Schema<CompleteAgentLoginResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -2875,8 +2967,8 @@ export const computerAction: API.OperationMethod<
   ComputerActionError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2525, __c157, 13) as any as S.Schema<ComputerActionRequest>,
-  output: __S(2527, __c157, 15) as any as S.Schema<ComputerActionResponse>,
+  input: __S(2605, __c162, 13) as any as S.Schema<ComputerActionRequest>,
+  output: __S(2607, __c162, 15) as any as S.Schema<ComputerActionResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -2893,7 +2985,7 @@ export const copyPath: API.OperationMethod<
   CopyPathError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2704, __c169, 0) as any as S.Schema<CopyPathRequest>,
+  input: __S(2784, __c174, 0) as any as S.Schema<CopyPathRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<CopyPathResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -2928,8 +3020,8 @@ export const createBillingPortalSession: API.OperationMethod<
   CreateBillingPortalSessionError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<CreateBillingPortalSessionRequest>,
-  output: __S(257, __c16, 1) as any as S.Schema<CreateBillingPortalSessionResponse>,
+  input: __S(272, __c17, 0) as any as S.Schema<CreateBillingPortalSessionRequest>,
+  output: __S(273, __c17, 1) as any as S.Schema<CreateBillingPortalSessionResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -2945,8 +3037,8 @@ export const createCheckoutSession: API.OperationMethod<
   CreateCheckoutSessionError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<CreateCheckoutSessionRequest>,
-  output: __S(433, __c27, 1) as any as S.Schema<CreateCheckoutSessionResponse>,
+  input: __S(448, __c28, 0) as any as S.Schema<CreateCheckoutSessionRequest>,
+  output: __S(449, __c28, 1) as any as S.Schema<CreateCheckoutSessionResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -2963,8 +3055,8 @@ export const createCheckpoint: API.OperationMethod<
   CreateCheckpointError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<CreateCheckpointRequest>,
-  output: __S(625, __c39, 1) as any as S.Schema<CreateCheckpointResponse>,
+  input: __S(640, __c40, 0) as any as S.Schema<CreateCheckpointRequest>,
+  output: __S(641, __c40, 1) as any as S.Schema<CreateCheckpointResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -2981,8 +3073,8 @@ export const createDisk: API.OperationMethod<
   CreateDiskError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<CreateDiskRequest>,
-  output: __S(801, __c50, 1) as any as S.Schema<CreateDiskResponse>,
+  input: __S(816, __c51, 0) as any as S.Schema<CreateDiskRequest>,
+  output: __S(817, __c51, 1) as any as S.Schema<CreateDiskResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -2999,8 +3091,8 @@ export const createMachineToken: API.OperationMethod<
   CreateMachineTokenError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c61, 0) as any as S.Schema<CreateMachineTokenRequest>,
-  output: __S(977, __c61, 1) as any as S.Schema<CreateMachineTokenResponse>,
+  input: __S(992, __c62, 0) as any as S.Schema<CreateMachineTokenRequest>,
+  output: __S(993, __c62, 1) as any as S.Schema<CreateMachineTokenResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -3016,8 +3108,8 @@ export const createNetwork: API.OperationMethod<
   CreateNetworkError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c68, 0) as any as S.Schema<CreateNetworkRequest>,
-  output: __S(1089, __c68, 1) as any as S.Schema<CreateNetworkResponse>,
+  input: __S(1168, __c73, 0) as any as S.Schema<CreateNetworkRequest>,
+  output: __S(1169, __c73, 1) as any as S.Schema<CreateNetworkResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -3034,8 +3126,8 @@ export const createOrg: API.OperationMethod<
   CreateOrgError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1104, __c69, 0) as any as S.Schema<CreateOrgRequest>,
-  output: __S(1105, __c69, 1) as any as S.Schema<CreateOrgResponse>,
+  input: __S(1184, __c74, 0) as any as S.Schema<CreateOrgRequest>,
+  output: __S(1185, __c74, 1) as any as S.Schema<CreateOrgResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -3051,8 +3143,8 @@ export const createProxy: API.OperationMethod<
   CreateProxyError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c70, 0) as any as S.Schema<CreateProxyRequest>,
-  output: __S(1121, __c70, 1) as any as S.Schema<CreateProxyResponse>,
+  input: __S(1200, __c75, 0) as any as S.Schema<CreateProxyRequest>,
+  output: __S(1201, __c75, 1) as any as S.Schema<CreateProxyResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -3069,8 +3161,8 @@ export const createSnapshot: API.OperationMethod<
   CreateSnapshotError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1136, __c71, 0) as any as S.Schema<CreateSnapshotRequest>,
-  output: __S(1152, __c72, 0) as any as S.Schema<CreateSnapshotResponse>,
+  input: __S(1216, __c76, 0) as any as S.Schema<CreateSnapshotRequest>,
+  output: __S(1232, __c77, 0) as any as S.Schema<CreateSnapshotResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -3087,8 +3179,8 @@ export const createStagedSnapshot: API.OperationMethod<
   CreateStagedSnapshotError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1200, __c75, 0) as any as S.Schema<CreateStagedSnapshotRequest>,
-  output: __S(1152, __c72, 0) as any as S.Schema<CreateStagedSnapshotResponse>,
+  input: __S(1280, __c80, 0) as any as S.Schema<CreateStagedSnapshotRequest>,
+  output: __S(1232, __c77, 0) as any as S.Schema<CreateStagedSnapshotResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -3104,8 +3196,8 @@ export const createTeam: API.OperationMethod<
   CreateTeamError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c76, 0) as any as S.Schema<CreateTeamRequest>,
-  output: __S(1234, __c77, 2) as any as S.Schema<CreateTeamResponse>,
+  input: __S(1296, __c81, 0) as any as S.Schema<CreateTeamRequest>,
+  output: __S(1314, __c82, 2) as any as S.Schema<CreateTeamResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -3121,8 +3213,8 @@ export const createToken: API.OperationMethod<
   CreateTokenError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c78, 0) as any as S.Schema<CreateTokenRequest>,
-  output: __S(1249, __c78, 1) as any as S.Schema<CreateTokenResponse>,
+  input: __S(1328, __c83, 0) as any as S.Schema<CreateTokenRequest>,
+  output: __S(1329, __c83, 1) as any as S.Schema<CreateTokenResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -3138,8 +3230,8 @@ export const createVm: API.OperationMethod<
   CreateVmError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1266, __c79, 2) as any as S.Schema<CreateVmRequest>,
-  output: __S(1280, __c80, 0) as any as S.Schema<CreateVmResponse>,
+  input: __S(1346, __c84, 2) as any as S.Schema<CreateVmRequest>,
+  output: __S(1360, __c85, 0) as any as S.Schema<CreateVmResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -3155,8 +3247,8 @@ export const createVmFromSnapshot: API.OperationMethod<
   CreateVmFromSnapshotError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c86, 0) as any as S.Schema<CreateVmFromSnapshotRequest>,
-  output: __S(1280, __c80, 0) as any as S.Schema<CreateVmFromSnapshotResponse>,
+  input: __S(1456, __c91, 0) as any as S.Schema<CreateVmFromSnapshotRequest>,
+  output: __S(1360, __c85, 0) as any as S.Schema<CreateVmFromSnapshotResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -3173,7 +3265,7 @@ export const deleteAgentLogin: API.OperationMethod<
   DeleteAgentLoginError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1392, __c87, 0) as any as S.Schema<DeleteAgentLoginRequest>,
+  input: __S(1472, __c92, 0) as any as S.Schema<DeleteAgentLoginRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<DeleteAgentLoginResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -3190,7 +3282,7 @@ export const deleteApiKey: API.OperationMethod<
   DeleteApiKeyError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c88, 0) as any as S.Schema<DeleteApiKeyRequest>,
+  input: __S(1488, __c93, 0) as any as S.Schema<DeleteApiKeyRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<DeleteApiKeyResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -3208,7 +3300,7 @@ export const deleteBackup: API.OperationMethod<
   DeleteBackupError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1424, __c89, 0) as any as S.Schema<DeleteBackupRequest>,
+  input: __S(1504, __c94, 0) as any as S.Schema<DeleteBackupRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<DeleteBackupResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -3225,7 +3317,7 @@ export const deleteCheckpoint: API.OperationMethod<
   DeleteCheckpointError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c90, 0) as any as S.Schema<DeleteCheckpointRequest>,
+  input: __S(1520, __c95, 0) as any as S.Schema<DeleteCheckpointRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<DeleteCheckpointResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -3242,7 +3334,7 @@ export const deletePath: API.OperationMethod<
   DeletePathError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1456, __c91, 0) as any as S.Schema<DeletePathRequest>,
+  input: __S(1536, __c96, 0) as any as S.Schema<DeletePathRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<DeletePathResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -3259,7 +3351,7 @@ export const deleteProxy: API.OperationMethod<
   DeleteProxyError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1488, __c93, 0) as any as S.Schema<DeleteProxyRequest>,
+  input: __S(1568, __c98, 0) as any as S.Schema<DeleteProxyRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<DeleteProxyResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -3276,7 +3368,7 @@ export const deleteSnapshot: API.OperationMethod<
   DeleteSnapshotError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c94, 0) as any as S.Schema<DeleteSnapshotRequest>,
+  input: __S(1584, __c99, 0) as any as S.Schema<DeleteSnapshotRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<DeleteSnapshotResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -3293,7 +3385,7 @@ export const destroyDisk: API.OperationMethod<
   DestroyDiskError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1520, __c95, 0) as any as S.Schema<DestroyDiskRequest>,
+  input: __S(1600, __c100, 0) as any as S.Schema<DestroyDiskRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<DestroyDiskResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -3310,7 +3402,7 @@ export const destroyTeam: API.OperationMethod<
   DestroyTeamError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c96, 0) as any as S.Schema<DestroyTeamRequest>,
+  input: __S(1616, __c101, 0) as any as S.Schema<DestroyTeamRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<DestroyTeamResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -3327,7 +3419,7 @@ export const destroyVm: API.OperationMethod<
   DestroyVmError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1552, __c97, 0) as any as S.Schema<DestroyVmRequest>,
+  input: __S(1632, __c102, 0) as any as S.Schema<DestroyVmRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<DestroyVmResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -3344,7 +3436,7 @@ export const detachDisk: API.OperationMethod<
   DetachDiskError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c98, 0) as any as S.Schema<DetachDiskRequest>,
+  input: __S(1648, __c103, 0) as any as S.Schema<DetachDiskRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<DetachDiskResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -3361,8 +3453,8 @@ export const downloadFile: API.OperationMethod<
   DownloadFileError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1584, __c99, 0) as any as S.Schema<DownloadFileRequest>,
-  output: __S(1600, __c100, 0) as any as S.Schema<DownloadFileResponse>,
+  input: __S(1664, __c104, 0) as any as S.Schema<DownloadFileRequest>,
+  output: __S(1680, __c105, 0) as any as S.Schema<DownloadFileResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -3379,8 +3471,8 @@ export const downloadFileStream: API.StreamingOperationMethod<
   DownloadFileStreamError,
   BoxdOpContext
 > = /*@__PURE__*/ API.makeStreaming(() => ({
-  input: __S(1616, __c101, 0) as any as S.Schema<DownloadFileStreamRequest>,
-  output: __S(1619, __c101, 3) as any as S.Schema<DownloadFileStreamStream>,
+  input: __S(1696, __c106, 0) as any as S.Schema<DownloadFileStreamRequest>,
+  output: __S(1699, __c106, 3) as any as S.Schema<DownloadFileStreamStream>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -3396,8 +3488,8 @@ export const exposePort: API.OperationMethod<
   ExposePortError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c102, 0) as any as S.Schema<ExposePortRequest>,
-  output: __S(1648, __c103, 0) as any as S.Schema<ExposePortResponse>,
+  input: __S(1712, __c107, 0) as any as S.Schema<ExposePortRequest>,
+  output: __S(1728, __c108, 0) as any as S.Schema<ExposePortResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -3414,8 +3506,8 @@ export const findElsewhere: API.OperationMethod<
   FindElsewhereError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c104, 0) as any as S.Schema<FindElsewhereRequest>,
-  output: __S(1667, __c104, 3) as any as S.Schema<FindElsewhereResponse>,
+  input: __S(1744, __c109, 0) as any as S.Schema<FindElsewhereRequest>,
+  output: __S(1747, __c109, 3) as any as S.Schema<FindElsewhereResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -3431,8 +3523,8 @@ export const forkVm: API.OperationMethod<
   ForkVmError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c106, 0) as any as S.Schema<ForkVmRequest>,
-  output: __S(1697, __c106, 1) as any as S.Schema<ForkVmResponse>,
+  input: __S(1776, __c111, 0) as any as S.Schema<ForkVmRequest>,
+  output: __S(1777, __c111, 1) as any as S.Schema<ForkVmResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -3449,8 +3541,8 @@ export const fsList: API.StreamingOperationMethod<
   FsListError,
   BoxdOpContext
 > = /*@__PURE__*/ API.makeStreaming(() => ({
-  input: __S(1712, __c107, 0) as any as S.Schema<FsListRequest>,
-  output: __S(1716, __c107, 4) as any as S.Schema<FsListStream>,
+  input: __S(1792, __c112, 0) as any as S.Schema<FsListRequest>,
+  output: __S(1796, __c112, 4) as any as S.Schema<FsListStream>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -3467,7 +3559,7 @@ export const fsMkdir: API.OperationMethod<
   FsMkdirError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1744, __c109, 0) as any as S.Schema<FsMkdirRequest>,
+  input: __S(1824, __c114, 0) as any as S.Schema<FsMkdirRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<FsMkdirResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -3485,8 +3577,8 @@ export const fsRead: API.StreamingOperationMethod<
   FsReadError,
   BoxdOpContext
 > = /*@__PURE__*/ API.makeStreaming(() => ({
-  input: __S(1760, __c110, 0) as any as S.Schema<FsReadRequest>,
-  output: __S(1763, __c110, 3) as any as S.Schema<FsReadStream>,
+  input: __S(1840, __c115, 0) as any as S.Schema<FsReadRequest>,
+  output: __S(1843, __c115, 3) as any as S.Schema<FsReadStream>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -3503,8 +3595,8 @@ export const fsRealpath: API.OperationMethod<
   FsRealpathError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1776, __c111, 0) as any as S.Schema<FsRealpathRequest>,
-  output: __S(1777, __c111, 1) as any as S.Schema<FsRealpathResponse>,
+  input: __S(1856, __c116, 0) as any as S.Schema<FsRealpathRequest>,
+  output: __S(1857, __c116, 1) as any as S.Schema<FsRealpathResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -3521,7 +3613,7 @@ export const fsRemove: API.OperationMethod<
   FsRemoveError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c112, 0) as any as S.Schema<FsRemoveRequest>,
+  input: __S(1872, __c117, 0) as any as S.Schema<FsRemoveRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<FsRemoveResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -3538,7 +3630,7 @@ export const fsRename: API.OperationMethod<
   FsRenameError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1808, __c113, 0) as any as S.Schema<FsRenameRequest>,
+  input: __S(1888, __c118, 0) as any as S.Schema<FsRenameRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<FsRenameResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -3555,8 +3647,8 @@ export const fsStat: API.OperationMethod<
   FsStatError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c114, 0) as any as S.Schema<FsStatRequest>,
-  output: __S(1825, __c114, 1) as any as S.Schema<FsStatResponse>,
+  input: __S(1904, __c119, 0) as any as S.Schema<FsStatRequest>,
+  output: __S(1905, __c119, 1) as any as S.Schema<FsStatResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -3573,8 +3665,8 @@ export const getAgentLogin: API.OperationMethod<
   GetAgentLoginError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1840, __c115, 0) as any as S.Schema<GetAgentLoginRequest>,
-  output: __S(2336, __c146, 0) as any as S.Schema<GetAgentLoginResponse>,
+  input: __S(1920, __c120, 0) as any as S.Schema<GetAgentLoginRequest>,
+  output: __S(2416, __c151, 0) as any as S.Schema<GetAgentLoginResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -3590,8 +3682,8 @@ export const getAgentSession: API.OperationMethod<
   GetAgentSessionError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c116, 0) as any as S.Schema<GetAgentSessionRequest>,
-  output: __S(1872, __c117, 0) as any as S.Schema<GetAgentSessionResponse>,
+  input: __S(1936, __c121, 0) as any as S.Schema<GetAgentSessionRequest>,
+  output: __S(1952, __c122, 0) as any as S.Schema<GetAgentSessionResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -3607,8 +3699,8 @@ export const getBackupSchedule: API.OperationMethod<
   GetBackupScheduleError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1904, __c119, 0) as any as S.Schema<GetBackupScheduleRequest>,
-  output: __S(1905, __c119, 1) as any as S.Schema<GetBackupScheduleResponse>,
+  input: __S(1984, __c124, 0) as any as S.Schema<GetBackupScheduleRequest>,
+  output: __S(1985, __c124, 1) as any as S.Schema<GetBackupScheduleResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -3625,8 +3717,8 @@ export const getBilling: API.OperationMethod<
   GetBillingError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c120, 0) as any as S.Schema<GetBillingRequest>,
-  output: __S(1921, __c120, 1) as any as S.Schema<GetBillingResponse>,
+  input: __S(2000, __c125, 0) as any as S.Schema<GetBillingRequest>,
+  output: __S(2001, __c125, 1) as any as S.Schema<GetBillingResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -3642,8 +3734,8 @@ export const getConfig: API.OperationMethod<
   GetConfigError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c122, 0) as any as S.Schema<GetConfigRequest>,
-  output: __S(1953, __c122, 1) as any as S.Schema<GetConfigResponse>,
+  input: __S(2032, __c127, 0) as any as S.Schema<GetConfigRequest>,
+  output: __S(2033, __c127, 1) as any as S.Schema<GetConfigResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -3659,8 +3751,8 @@ export const getOrgBackupsDefault: API.OperationMethod<
   GetOrgBackupsDefaultError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1968, __c123, 0) as any as S.Schema<GetOrgBackupsDefaultRequest>,
-  output: __S(1984, __c124, 0) as any as S.Schema<GetOrgBackupsDefaultResponse>,
+  input: __S(2048, __c128, 0) as any as S.Schema<GetOrgBackupsDefaultRequest>,
+  output: __S(2064, __c129, 0) as any as S.Schema<GetOrgBackupsDefaultResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -3677,8 +3769,8 @@ export const getOrgBilling: API.OperationMethod<
   GetOrgBillingError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2000, __c125, 0) as any as S.Schema<GetOrgBillingRequest>,
-  output: __S(2003, __c125, 3) as any as S.Schema<GetOrgBillingResponse>,
+  input: __S(2080, __c130, 0) as any as S.Schema<GetOrgBillingRequest>,
+  output: __S(2083, __c130, 3) as any as S.Schema<GetOrgBillingResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -3694,8 +3786,8 @@ export const getOrgBotProtectionDefault: API.OperationMethod<
   GetOrgBotProtectionDefaultError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c126, 0) as any as S.Schema<GetOrgBotProtectionDefaultRequest>,
-  output: __S(2017, __c126, 1) as any as S.Schema<GetOrgBotProtectionDefaultResponse>,
+  input: __S(2096, __c131, 0) as any as S.Schema<GetOrgBotProtectionDefaultRequest>,
+  output: __S(2097, __c131, 1) as any as S.Schema<GetOrgBotProtectionDefaultResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -3711,8 +3803,8 @@ export const getOrgDomain: API.OperationMethod<
   GetOrgDomainError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2032, __c127, 0) as any as S.Schema<GetOrgDomainRequest>,
-  output: __S(2049, __c128, 1) as any as S.Schema<GetOrgDomainResponse>,
+  input: __S(2112, __c132, 0) as any as S.Schema<GetOrgDomainRequest>,
+  output: __S(2129, __c133, 1) as any as S.Schema<GetOrgDomainResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -3728,8 +3820,8 @@ export const getOrgIdleIgnoreOutboundDefault: API.OperationMethod<
   GetOrgIdleIgnoreOutboundDefaultError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2064, __c129, 0) as any as S.Schema<GetOrgIdleIgnoreOutboundDefaultRequest>,
-  output: __S(2065, __c129, 1) as any as S.Schema<GetOrgIdleIgnoreOutboundDefaultResponse>,
+  input: __S(2144, __c134, 0) as any as S.Schema<GetOrgIdleIgnoreOutboundDefaultRequest>,
+  output: __S(2145, __c134, 1) as any as S.Schema<GetOrgIdleIgnoreOutboundDefaultResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -3745,8 +3837,8 @@ export const getOrgMachineDefaults: API.OperationMethod<
   GetOrgMachineDefaultsError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c130, 0) as any as S.Schema<GetOrgMachineDefaultsRequest>,
-  output: __S(2083, __c130, 3) as any as S.Schema<GetOrgMachineDefaultsResponse>,
+  input: __S(2160, __c135, 0) as any as S.Schema<GetOrgMachineDefaultsRequest>,
+  output: __S(2163, __c135, 3) as any as S.Schema<GetOrgMachineDefaultsResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -3763,8 +3855,8 @@ export const getOrgMachineLimit: API.OperationMethod<
   GetOrgMachineLimitError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2096, __c131, 0) as any as S.Schema<GetOrgMachineLimitRequest>,
-  output: __S(2097, __c131, 1) as any as S.Schema<GetOrgMachineLimitResponse>,
+  input: __S(2176, __c136, 0) as any as S.Schema<GetOrgMachineLimitRequest>,
+  output: __S(2177, __c136, 1) as any as S.Schema<GetOrgMachineLimitResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -3780,14 +3872,31 @@ export const getOrgMembers: API.OperationMethod<
   GetOrgMembersError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2128, __c133, 0) as any as S.Schema<GetOrgMembersRequest>,
-  output: __S(2133, __c133, 5) as any as S.Schema<GetOrgMembersResponse>,
+  input: __S(2208, __c138, 0) as any as S.Schema<GetOrgMembersRequest>,
+  output: __S(2215, __c138, 7) as any as S.Schema<GetOrgMembersResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetOrgMembers",
+}));
+
+export type GetOrgProxyAuthDefaultError = BoxdOpError;
+export const getOrgProxyAuthDefault: API.OperationMethod<
+  GetOrgProxyAuthDefaultRequest & MaxMessageBytesInput,
+  GetOrgProxyAuthDefaultResponse,
+  GetOrgProxyAuthDefaultError,
+  BoxdOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2224, __c139, 0) as any as S.Schema<GetOrgProxyAuthDefaultRequest>,
+  output: __S(2225, __c139, 1) as any as S.Schema<GetOrgProxyAuthDefaultResponse>,
+  errors: [],
+  serviceErrors: BoxdServiceErrors,
+  protocol: BoxdProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetOrgProxyAuthDefault",
 }));
 
 export type GetOrgRdpDefaultError = BoxdOpError;
@@ -3797,8 +3906,8 @@ export const getOrgRdpDefault: API.OperationMethod<
   GetOrgRdpDefaultError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c134, 0) as any as S.Schema<GetOrgRdpDefaultRequest>,
-  output: __S(2145, __c134, 1) as any as S.Schema<GetOrgRdpDefaultResponse>,
+  input: __S(2240, __c140, 0) as any as S.Schema<GetOrgRdpDefaultRequest>,
+  output: __S(2241, __c140, 1) as any as S.Schema<GetOrgRdpDefaultResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -3814,8 +3923,8 @@ export const getOrgSnapshotVersionsKeep: API.OperationMethod<
   GetOrgSnapshotVersionsKeepError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2160, __c135, 0) as any as S.Schema<GetOrgSnapshotVersionsKeepRequest>,
-  output: __S(2161, __c135, 1) as any as S.Schema<GetOrgSnapshotVersionsKeepResponse>,
+  input: __S(2256, __c141, 0) as any as S.Schema<GetOrgSnapshotVersionsKeepRequest>,
+  output: __S(2257, __c141, 1) as any as S.Schema<GetOrgSnapshotVersionsKeepResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -3832,8 +3941,8 @@ export const getOrgUsage: API.OperationMethod<
   GetOrgUsageError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c136, 0) as any as S.Schema<GetOrgUsageRequest>,
-  output: __S(2178, __c136, 2) as any as S.Schema<GetOrgUsageResponse>,
+  input: __S(2272, __c142, 0) as any as S.Schema<GetOrgUsageRequest>,
+  output: __S(2274, __c142, 2) as any as S.Schema<GetOrgUsageResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -3849,8 +3958,8 @@ export const getSnapshot: API.OperationMethod<
   GetSnapshotError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c138, 0) as any as S.Schema<GetSnapshotRequest>,
-  output: __S(2209, __c138, 1) as any as S.Schema<GetSnapshotResponse>,
+  input: __S(2304, __c144, 0) as any as S.Schema<GetSnapshotRequest>,
+  output: __S(2305, __c144, 1) as any as S.Schema<GetSnapshotResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -3866,8 +3975,8 @@ export const getTeam: API.OperationMethod<
   GetTeamError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c140, 0) as any as S.Schema<GetTeamRequest>,
-  output: __S(1234, __c77, 2) as any as S.Schema<GetTeamResponse>,
+  input: __S(2336, __c146, 0) as any as S.Schema<GetTeamRequest>,
+  output: __S(1314, __c82, 2) as any as S.Schema<GetTeamResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -3884,8 +3993,8 @@ export const getVm: API.OperationMethod<
   GetVmError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2256, __c141, 0) as any as S.Schema<GetVmRequest>,
-  output: __S(1333, __c83, 5) as any as S.Schema<GetVmResponse2>,
+  input: __S(2352, __c147, 0) as any as S.Schema<GetVmRequest>,
+  output: __S(1413, __c88, 5) as any as S.Schema<GetVmResponse2>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -3901,8 +4010,8 @@ export const getVmUsage: API.OperationMethod<
   GetVmUsageError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c142, 0) as any as S.Schema<GetVmUsageRequest>,
-  output: __S(2273, __c142, 1) as any as S.Schema<GetVmUsageResponse>,
+  input: __S(2368, __c148, 0) as any as S.Schema<GetVmUsageRequest>,
+  output: __S(2369, __c148, 1) as any as S.Schema<GetVmUsageResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -3918,7 +4027,7 @@ export const hibernateVm: API.OperationMethod<
   HibernateVmError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2288, __c143, 0) as any as S.Schema<HibernateVmRequest>,
+  input: __S(2384, __c149, 0) as any as S.Schema<HibernateVmRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<HibernateVmResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -3936,8 +4045,8 @@ export const interruptAgent: API.OperationMethod<
   InterruptAgentError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c144, 0) as any as S.Schema<InterruptAgentRequest>,
-  output: __S(2305, __c144, 1) as any as S.Schema<InterruptAgentResponse>,
+  input: __S(2432, __c152, 0) as any as S.Schema<InterruptAgentRequest>,
+  output: __S(2433, __c152, 1) as any as S.Schema<InterruptAgentResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -3954,8 +4063,8 @@ export const inviteOrgMember: API.OperationMethod<
   InviteOrgMemberError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2352, __c147, 0) as any as S.Schema<InviteOrgMemberRequest>,
-  output: __S(2353, __c147, 1) as any as S.Schema<InviteOrgMemberResponse>,
+  input: __S(2448, __c153, 0) as any as S.Schema<InviteOrgMemberRequest>,
+  output: __S(2449, __c153, 1) as any as S.Schema<InviteOrgMemberResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -3972,7 +4081,7 @@ export const linkSshKey: API.OperationMethod<
   LinkSshKeyError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c148, 0) as any as S.Schema<LinkSshKeyRequest>,
+  input: __S(2464, __c154, 0) as any as S.Schema<LinkSshKeyRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<LinkSshKeyResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -3990,8 +4099,8 @@ export const listAgentRuns: API.OperationMethod<
   ListAgentRunsError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2384, __c149, 0) as any as S.Schema<ListAgentRunsRequest>,
-  output: __S(2387, __c149, 3) as any as S.Schema<ListAgentRunsResponse>,
+  input: __S(2480, __c155, 0) as any as S.Schema<ListAgentRunsRequest>,
+  output: __S(2483, __c155, 3) as any as S.Schema<ListAgentRunsResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -4007,8 +4116,8 @@ export const listAgentSessions: API.OperationMethod<
   ListAgentSessionsError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c150, 0) as any as S.Schema<ListAgentSessionsRequest>,
-  output: __S(2402, __c150, 2) as any as S.Schema<ListAgentSessionsResponse>,
+  input: __S(2496, __c156, 0) as any as S.Schema<ListAgentSessionsRequest>,
+  output: __S(2498, __c156, 2) as any as S.Schema<ListAgentSessionsResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -4024,8 +4133,8 @@ export const listApiKeys: API.OperationMethod<
   ListApiKeysError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2416, __c151, 0) as any as S.Schema<ListApiKeysRequest>,
-  output: __S(2419, __c151, 3) as any as S.Schema<ListApiKeysResponse>,
+  input: __S(2512, __c157, 0) as any as S.Schema<ListApiKeysRequest>,
+  output: __S(2515, __c157, 3) as any as S.Schema<ListApiKeysResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -4041,8 +4150,8 @@ export const listBackups: API.OperationMethod<
   ListBackupsError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c152, 0) as any as S.Schema<ListBackupsRequest>,
-  output: __S(2435, __c152, 3) as any as S.Schema<ListBackupsResponse>,
+  input: __S(2528, __c158, 0) as any as S.Schema<ListBackupsRequest>,
+  output: __S(2531, __c158, 3) as any as S.Schema<ListBackupsResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -4058,8 +4167,8 @@ export const listBillingActivity: API.OperationMethod<
   ListBillingActivityError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2448, __c153, 0) as any as S.Schema<ListBillingActivityRequest>,
-  output: __S(2451, __c153, 3) as any as S.Schema<ListBillingActivityResponse>,
+  input: __S(2544, __c159, 0) as any as S.Schema<ListBillingActivityRequest>,
+  output: __S(2547, __c159, 3) as any as S.Schema<ListBillingActivityResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -4075,8 +4184,8 @@ export const listCheckpoints: API.OperationMethod<
   ListCheckpointsError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c154, 0) as any as S.Schema<ListCheckpointsRequest>,
-  output: __S(2467, __c154, 3) as any as S.Schema<ListCheckpointsResponse>,
+  input: __S(2560, __c160, 0) as any as S.Schema<ListCheckpointsRequest>,
+  output: __S(2563, __c160, 3) as any as S.Schema<ListCheckpointsResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -4092,8 +4201,8 @@ export const listCustomDomains: API.OperationMethod<
   ListCustomDomainsError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2480, __c155, 0) as any as S.Schema<ListCustomDomainsRequest>,
-  output: __S(2481, __c155, 1) as any as S.Schema<ListCustomDomainsResponse>,
+  input: __S(2576, __c161, 0) as any as S.Schema<ListCustomDomainsRequest>,
+  output: __S(2577, __c161, 1) as any as S.Schema<ListCustomDomainsResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -4110,8 +4219,8 @@ export const listDir: API.OperationMethod<
   ListDirError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c156, 0) as any as S.Schema<ListDirRequest>,
-  output: __S(2499, __c156, 3) as any as S.Schema<ListDirResponse>,
+  input: __S(2608, __c163, 0) as any as S.Schema<ListDirRequest>,
+  output: __S(2611, __c163, 3) as any as S.Schema<ListDirResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -4127,8 +4236,8 @@ export const listDisks: API.OperationMethod<
   ListDisksError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2528, __c158, 0) as any as S.Schema<ListDisksRequest>,
-  output: __S(2533, __c158, 5) as any as S.Schema<ListDisksResponse>,
+  input: __S(2624, __c164, 0) as any as S.Schema<ListDisksRequest>,
+  output: __S(2629, __c164, 5) as any as S.Schema<ListDisksResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -4144,8 +4253,8 @@ export const listExposedPorts: API.OperationMethod<
   ListExposedPortsError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2560, __c160, 0) as any as S.Schema<ListExposedPortsRequest>,
-  output: __S(2562, __c160, 2) as any as S.Schema<ListExposedPortsResponse>,
+  input: __S(2656, __c166, 0) as any as S.Schema<ListExposedPortsRequest>,
+  output: __S(2658, __c166, 2) as any as S.Schema<ListExposedPortsResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -4162,8 +4271,8 @@ export const listHarnesses: API.OperationMethod<
   ListHarnessesError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2576, __c161, 0) as any as S.Schema<ListHarnessesRequest>,
-  output: __S(2579, __c161, 3) as any as S.Schema<ListHarnessesResponse>,
+  input: __S(2672, __c167, 0) as any as S.Schema<ListHarnessesRequest>,
+  output: __S(2675, __c167, 3) as any as S.Schema<ListHarnessesResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -4179,8 +4288,8 @@ export const listNetworks: API.OperationMethod<
   ListNetworksError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2592, __c162, 0) as any as S.Schema<ListNetworksRequest>,
-  output: __S(2595, __c162, 3) as any as S.Schema<ListNetworksResponse>,
+  input: __S(2688, __c168, 0) as any as S.Schema<ListNetworksRequest>,
+  output: __S(2691, __c168, 3) as any as S.Schema<ListNetworksResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -4197,8 +4306,8 @@ export const listOrgs: API.OperationMethod<
   ListOrgsError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2608, __c163, 0) as any as S.Schema<ListOrgsRequest>,
-  output: __S(2611, __c163, 3) as any as S.Schema<ListOrgsResponse>,
+  input: __S(2704, __c169, 0) as any as S.Schema<ListOrgsRequest>,
+  output: __S(2707, __c169, 3) as any as S.Schema<ListOrgsResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -4214,8 +4323,8 @@ export const listProxies: API.OperationMethod<
   ListProxiesError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2624, __c164, 0) as any as S.Schema<ListProxiesRequest>,
-  output: __S(2627, __c164, 3) as any as S.Schema<ListProxiesResponse>,
+  input: __S(2720, __c170, 0) as any as S.Schema<ListProxiesRequest>,
+  output: __S(2723, __c170, 3) as any as S.Schema<ListProxiesResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -4232,8 +4341,8 @@ export const listProxyNodes: API.OperationMethod<
   ListProxyNodesError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2640, __c165, 0) as any as S.Schema<ListProxyNodesRequest>,
-  output: __S(2643, __c165, 3) as any as S.Schema<ListProxyNodesResponse>,
+  input: __S(2736, __c171, 0) as any as S.Schema<ListProxyNodesRequest>,
+  output: __S(2739, __c171, 3) as any as S.Schema<ListProxyNodesResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -4250,8 +4359,8 @@ export const listRegions: API.OperationMethod<
   ListRegionsError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c166, 0) as any as S.Schema<ListRegionsRequest>,
-  output: __S(2659, __c166, 3) as any as S.Schema<ListRegionsResponse>,
+  input: __S(2752, __c172, 0) as any as S.Schema<ListRegionsRequest>,
+  output: __S(2755, __c172, 3) as any as S.Schema<ListRegionsResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -4267,8 +4376,8 @@ export const listSnapshots: API.OperationMethod<
   ListSnapshotsError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2672, __c167, 0) as any as S.Schema<ListSnapshotsRequest>,
-  output: __S(2674, __c167, 2) as any as S.Schema<ListSnapshotsResponse>,
+  input: __S(2768, __c173, 0) as any as S.Schema<ListSnapshotsRequest>,
+  output: __S(2770, __c173, 2) as any as S.Schema<ListSnapshotsResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -4285,8 +4394,8 @@ export const listSnapshotVersions: API.OperationMethod<
   ListSnapshotVersionsError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2688, __c168, 0) as any as S.Schema<ListSnapshotVersionsRequest>,
-  output: __S(2691, __c168, 3) as any as S.Schema<ListSnapshotVersionsResponse>,
+  input: __S(2800, __c175, 0) as any as S.Schema<ListSnapshotVersionsRequest>,
+  output: __S(2803, __c175, 3) as any as S.Schema<ListSnapshotVersionsResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -4303,8 +4412,8 @@ export const listTeams: API.OperationMethod<
   ListTeamsError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2720, __c170, 0) as any as S.Schema<ListTeamsRequest>,
-  output: __S(2722, __c170, 2) as any as S.Schema<ListTeamsResponse>,
+  input: __S(2816, __c176, 0) as any as S.Schema<ListTeamsRequest>,
+  output: __S(2818, __c176, 2) as any as S.Schema<ListTeamsResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -4320,8 +4429,8 @@ export const listTokens: API.OperationMethod<
   ListTokensError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2736, __c171, 0) as any as S.Schema<ListTokensRequest>,
-  output: __S(2739, __c171, 3) as any as S.Schema<ListTokensResponse>,
+  input: __S(2832, __c177, 0) as any as S.Schema<ListTokensRequest>,
+  output: __S(2835, __c177, 3) as any as S.Schema<ListTokensResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -4337,8 +4446,8 @@ export const listVars: API.OperationMethod<
   ListVarsError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2752, __c172, 0) as any as S.Schema<ListVarsRequest>,
-  output: __S(2755, __c172, 3) as any as S.Schema<ListVarsResponse>,
+  input: __S(2848, __c178, 0) as any as S.Schema<ListVarsRequest>,
+  output: __S(2851, __c178, 3) as any as S.Schema<ListVarsResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -4354,8 +4463,8 @@ export const listVms: API.OperationMethod<
   ListVmsError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2768, __c173, 0) as any as S.Schema<ListVmsRequest>,
-  output: __S(2770, __c173, 2) as any as S.Schema<ListVmsResponse>,
+  input: __S(2864, __c179, 0) as any as S.Schema<ListVmsRequest>,
+  output: __S(2866, __c179, 2) as any as S.Schema<ListVmsResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -4372,7 +4481,7 @@ export const mkdir: API.OperationMethod<
   MkdirError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c174, 0) as any as S.Schema<MkdirRequest>,
+  input: __S(2880, __c180, 0) as any as S.Schema<MkdirRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<MkdirResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -4389,7 +4498,7 @@ export const rebootVm: API.OperationMethod<
   RebootVmError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2800, __c175, 0) as any as S.Schema<RebootVmRequest>,
+  input: __S(2896, __c181, 0) as any as S.Schema<RebootVmRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<RebootVmResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -4406,7 +4515,7 @@ export const removeCustomDomain: API.OperationMethod<
   RemoveCustomDomainError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2816, __c176, 0) as any as S.Schema<RemoveCustomDomainRequest>,
+  input: __S(2912, __c182, 0) as any as S.Schema<RemoveCustomDomainRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<RemoveCustomDomainResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -4417,15 +4526,15 @@ export const removeCustomDomain: API.OperationMethod<
 }));
 
 export type RemoveOrgMemberError = BoxdOpError;
-/** Refused for an org owner/admin (only the platform can remove those) or a member who still owns VMs billed to this org -- same guardrails as the console. */
+/** Refused for an org owner/admin (only the platform can remove those). A member who still owns machines billed to this org (shared or private) is refused too, with the machines named, unless `delete_machines` asks for them to be deleted with the removal. Same rules as the console. */
 export const removeOrgMember: API.OperationMethod<
   RemoveOrgMemberRequest & MaxMessageBytesInput,
   RemoveOrgMemberResponse,
   RemoveOrgMemberError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2832, __c177, 0) as any as S.Schema<RemoveOrgMemberRequest>,
-  output: __S(48, __c3, 0) as any as S.Schema<RemoveOrgMemberResponse>,
+  input: __S(2928, __c183, 0) as any as S.Schema<RemoveOrgMemberRequest>,
+  output: __S(2929, __c183, 1) as any as S.Schema<RemoveOrgMemberResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -4441,7 +4550,7 @@ export const removeTeamMember: API.OperationMethod<
   RemoveTeamMemberError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2848, __c178, 0) as any as S.Schema<RemoveTeamMemberRequest>,
+  input: __S(2944, __c184, 0) as any as S.Schema<RemoveTeamMemberRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<RemoveTeamMemberResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -4458,8 +4567,8 @@ export const removeVar: API.OperationMethod<
   RemoveVarError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2864, __c179, 0) as any as S.Schema<RemoveVarRequest>,
-  output: __S(2880, __c180, 0) as any as S.Schema<RemoveVarResponse>,
+  input: __S(80, __c5, 0) as any as S.Schema<RemoveVarRequest>,
+  output: __S(96, __c6, 0) as any as S.Schema<RemoveVarResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -4475,7 +4584,7 @@ export const renameOrg: API.OperationMethod<
   RenameOrgError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<RenameOrgRequest>,
+  input: __S(112, __c7, 0) as any as S.Schema<RenameOrgRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<RenameOrgResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -4492,7 +4601,7 @@ export const renamePath: API.OperationMethod<
   RenamePathError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<RenamePathRequest>,
+  input: __S(128, __c8, 0) as any as S.Schema<RenamePathRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<RenamePathResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -4509,7 +4618,7 @@ export const renameTeam: API.OperationMethod<
   RenameTeamError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<RenameTeamRequest>,
+  input: __S(144, __c9, 0) as any as S.Schema<RenameTeamRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<RenameTeamResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -4526,8 +4635,8 @@ export const renameVm: API.OperationMethod<
   RenameVmError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<RenameVmRequest>,
-  output: __S(144, __c9, 0) as any as S.Schema<RenameVmResponse>,
+  input: __S(160, __c10, 0) as any as S.Schema<RenameVmRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<RenameVmResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -4543,8 +4652,8 @@ export const requestOrgMachineLimit: API.OperationMethod<
   RequestOrgMachineLimitError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<RequestOrgMachineLimitRequest>,
-  output: __S(161, __c10, 1) as any as S.Schema<RequestOrgMachineLimitResponse>,
+  input: __S(192, __c12, 0) as any as S.Schema<RequestOrgMachineLimitRequest>,
+  output: __S(193, __c12, 1) as any as S.Schema<RequestOrgMachineLimitResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -4560,8 +4669,8 @@ export const requestOrgRegion: API.OperationMethod<
   RequestOrgRegionError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<RequestOrgRegionRequest>,
-  output: __S(177, __c11, 1) as any as S.Schema<RequestOrgRegionResponse>,
+  input: __S(208, __c13, 0) as any as S.Schema<RequestOrgRegionRequest>,
+  output: __S(209, __c13, 1) as any as S.Schema<RequestOrgRegionResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -4577,8 +4686,8 @@ export const resetRdpPassword: API.OperationMethod<
   ResetRdpPasswordError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<ResetRdpPasswordRequest>,
-  output: __S(193, __c12, 1) as any as S.Schema<ResetRdpPasswordResponse>,
+  input: __S(224, __c14, 0) as any as S.Schema<ResetRdpPasswordRequest>,
+  output: __S(225, __c14, 1) as any as S.Schema<ResetRdpPasswordResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -4595,8 +4704,8 @@ export const resizeVm: API.OperationMethod<
   ResizeVmError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<ResizeVmRequest>,
-  output: __S(209, __c13, 1) as any as S.Schema<ResizeVmResponse>,
+  input: __S(240, __c15, 0) as any as S.Schema<ResizeVmRequest>,
+  output: __S(241, __c15, 1) as any as S.Schema<ResizeVmResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -4613,7 +4722,7 @@ export const restoreBackup: API.OperationMethod<
   RestoreBackupError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<RestoreBackupRequest>,
+  input: __S(256, __c16, 0) as any as S.Schema<RestoreBackupRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<RestoreBackupResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -4630,7 +4739,7 @@ export const restoreCheckpoint: API.OperationMethod<
   RestoreCheckpointError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<RestoreCheckpointRequest>,
+  input: __S(288, __c18, 0) as any as S.Schema<RestoreCheckpointRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<RestoreCheckpointResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -4647,8 +4756,8 @@ export const resumeVm: API.OperationMethod<
   ResumeVmError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<ResumeVmRequest>,
-  output: __S(273, __c17, 1) as any as S.Schema<ResumeVmResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<ResumeVmRequest>,
+  output: __S(305, __c19, 1) as any as S.Schema<ResumeVmResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -4664,7 +4773,7 @@ export const revokeOrgInvite: API.OperationMethod<
   RevokeOrgInviteError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<RevokeOrgInviteRequest>,
+  input: __S(320, __c20, 0) as any as S.Schema<RevokeOrgInviteRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<RevokeOrgInviteResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -4681,7 +4790,7 @@ export const revokeToken: API.OperationMethod<
   RevokeTokenError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<RevokeTokenRequest>,
+  input: __S(336, __c21, 0) as any as S.Schema<RevokeTokenRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<RevokeTokenResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -4698,14 +4807,32 @@ export const sendToAgent: API.OperationMethod<
   SendToAgentError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<SendToAgentRequest>,
-  output: __S(321, __c20, 1) as any as S.Schema<SendToAgentResponse>,
+  input: __S(352, __c22, 0) as any as S.Schema<SendToAgentRequest>,
+  output: __S(353, __c22, 1) as any as S.Schema<SendToAgentResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SendToAgent",
+}));
+
+export type SetAgentLoginRemoteControlError = BoxdOpError;
+/** Claude Code only: turn Remote Control on or off for your sign-in in an organization. While it's on, every private machine of yours there runs Claude Code's Remote Control and shows up in the Claude apps (claude.ai, the desktop app and the mobile app), so you can start Claude Code sessions on it from there. A machine running it doesn't go to sleep on its own: it keeps running until you stop it or turn Remote Control off. Off by default; signing out (DeleteAgentLogin) turns it off. */
+export const setAgentLoginRemoteControl: API.OperationMethod<
+  SetAgentLoginRemoteControlRequest & MaxMessageBytesInput,
+  SetAgentLoginRemoteControlResponse,
+  SetAgentLoginRemoteControlError,
+  BoxdOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(368, __c23, 0) as any as S.Schema<SetAgentLoginRemoteControlRequest>,
+  output: __S(2416, __c151, 0) as any as S.Schema<SetAgentLoginRemoteControlResponse>,
+  errors: [],
+  serviceErrors: BoxdServiceErrors,
+  protocol: BoxdProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SetAgentLoginRemoteControl",
 }));
 
 export type SetAutoHibernateTimeoutError = BoxdOpError;
@@ -4715,7 +4842,7 @@ export const setAutoHibernateTimeout: API.OperationMethod<
   SetAutoHibernateTimeoutError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<SetAutoHibernateTimeoutRequest>,
+  input: __S(384, __c24, 0) as any as S.Schema<SetAutoHibernateTimeoutRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<SetAutoHibernateTimeoutResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -4732,7 +4859,7 @@ export const setAutoSuspendTimeout: API.OperationMethod<
   SetAutoSuspendTimeoutError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<SetAutoSuspendTimeoutRequest>,
+  input: __S(400, __c25, 0) as any as S.Schema<SetAutoSuspendTimeoutRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<SetAutoSuspendTimeoutResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -4750,7 +4877,7 @@ export const setBackupSchedule: API.OperationMethod<
   SetBackupScheduleError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<SetBackupScheduleRequest>,
+  input: __S(416, __c26, 0) as any as S.Schema<SetBackupScheduleRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<SetBackupScheduleResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -4767,7 +4894,7 @@ export const setBotProtection: API.OperationMethod<
   SetBotProtectionError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<SetBotProtectionRequest>,
+  input: __S(432, __c27, 0) as any as S.Schema<SetBotProtectionRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<SetBotProtectionResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -4784,8 +4911,8 @@ export const setDeleteAfter: API.OperationMethod<
   SetDeleteAfterError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<SetDeleteAfterRequest>,
-  output: __S(401, __c25, 1) as any as S.Schema<SetDeleteAfterResponse>,
+  input: __S(464, __c29, 0) as any as S.Schema<SetDeleteAfterRequest>,
+  output: __S(465, __c29, 1) as any as S.Schema<SetDeleteAfterResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -4801,7 +4928,7 @@ export const setIdleIgnoreOutbound: API.OperationMethod<
   SetIdleIgnoreOutboundError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<SetIdleIgnoreOutboundRequest>,
+  input: __S(480, __c30, 0) as any as S.Schema<SetIdleIgnoreOutboundRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<SetIdleIgnoreOutboundResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -4819,8 +4946,8 @@ export const setOrgBackupsDefault: API.OperationMethod<
   SetOrgBackupsDefaultError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<SetOrgBackupsDefaultRequest>,
-  output: __S(1984, __c124, 0) as any as S.Schema<SetOrgBackupsDefaultResponse>,
+  input: __S(496, __c31, 0) as any as S.Schema<SetOrgBackupsDefaultRequest>,
+  output: __S(2064, __c129, 0) as any as S.Schema<SetOrgBackupsDefaultResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -4837,8 +4964,8 @@ export const setOrgBotProtectionDefault: API.OperationMethod<
   SetOrgBotProtectionDefaultError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<SetOrgBotProtectionDefaultRequest>,
-  output: __S(465, __c29, 1) as any as S.Schema<SetOrgBotProtectionDefaultResponse>,
+  input: __S(512, __c32, 0) as any as S.Schema<SetOrgBotProtectionDefaultRequest>,
+  output: __S(513, __c32, 1) as any as S.Schema<SetOrgBotProtectionDefaultResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -4855,8 +4982,8 @@ export const setOrgDomain: API.OperationMethod<
   SetOrgDomainError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<SetOrgDomainRequest>,
-  output: __S(2049, __c128, 1) as any as S.Schema<SetOrgDomainResponse>,
+  input: __S(528, __c33, 0) as any as S.Schema<SetOrgDomainRequest>,
+  output: __S(2129, __c133, 1) as any as S.Schema<SetOrgDomainResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -4873,8 +5000,8 @@ export const setOrgIdleIgnoreOutboundDefault: API.OperationMethod<
   SetOrgIdleIgnoreOutboundDefaultError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<SetOrgIdleIgnoreOutboundDefaultRequest>,
-  output: __S(512, __c32, 0) as any as S.Schema<SetOrgIdleIgnoreOutboundDefaultResponse>,
+  input: __S(544, __c34, 0) as any as S.Schema<SetOrgIdleIgnoreOutboundDefaultRequest>,
+  output: __S(560, __c35, 0) as any as S.Schema<SetOrgIdleIgnoreOutboundDefaultResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -4891,7 +5018,7 @@ export const setOrgMachineDefaults: API.OperationMethod<
   SetOrgMachineDefaultsError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<SetOrgMachineDefaultsRequest>,
+  input: __S(576, __c36, 0) as any as S.Schema<SetOrgMachineDefaultsRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<SetOrgMachineDefaultsResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -4909,7 +5036,7 @@ export const setOrgMemberRole: API.OperationMethod<
   SetOrgMemberRoleError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<SetOrgMemberRoleRequest>,
+  input: __S(592, __c37, 0) as any as S.Schema<SetOrgMemberRoleRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<SetOrgMemberRoleResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -4919,6 +5046,24 @@ export const setOrgMemberRole: API.OperationMethod<
   span: "SetOrgMemberRole",
 }));
 
+export type SetOrgProxyAuthDefaultError = BoxdOpError;
+/** The org's default proxy sign-in: whether the proxies of the org's machines that inherit (ProxyInfo.auth_setting "inherit", every proxy until someone sets its own) require a boxd sign-in. It is not copied onto proxies: a change reaches every inheriting proxy at once, and a proxy with its own setting keeps it. Set requires org admin; Get is readable by any member. */
+export const setOrgProxyAuthDefault: API.OperationMethod<
+  SetOrgProxyAuthDefaultRequest & MaxMessageBytesInput,
+  SetOrgProxyAuthDefaultResponse,
+  SetOrgProxyAuthDefaultError,
+  BoxdOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(608, __c38, 0) as any as S.Schema<SetOrgProxyAuthDefaultRequest>,
+  output: __S(48, __c3, 0) as any as S.Schema<SetOrgProxyAuthDefaultResponse>,
+  errors: [],
+  serviceErrors: BoxdServiceErrors,
+  protocol: BoxdProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SetOrgProxyAuthDefault",
+}));
+
 export type SetOrgRdpDefaultError = BoxdOpError;
 export const setOrgRdpDefault: API.OperationMethod<
   SetOrgRdpDefaultRequest & MaxMessageBytesInput,
@@ -4926,8 +5071,8 @@ export const setOrgRdpDefault: API.OperationMethod<
   SetOrgRdpDefaultError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<SetOrgRdpDefaultRequest>,
-  output: __S(512, __c32, 0) as any as S.Schema<SetOrgRdpDefaultResponse>,
+  input: __S(624, __c39, 0) as any as S.Schema<SetOrgRdpDefaultRequest>,
+  output: __S(560, __c35, 0) as any as S.Schema<SetOrgRdpDefaultResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -4944,14 +5089,32 @@ export const setOrgSnapshotVersionsKeep: API.OperationMethod<
   SetOrgSnapshotVersionsKeepError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<SetOrgSnapshotVersionsKeepRequest>,
-  output: __S(577, __c36, 1) as any as S.Schema<SetOrgSnapshotVersionsKeepResponse>,
+  input: __S(656, __c41, 0) as any as S.Schema<SetOrgSnapshotVersionsKeepRequest>,
+  output: __S(657, __c41, 1) as any as S.Schema<SetOrgSnapshotVersionsKeepResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SetOrgSnapshotVersionsKeep",
+}));
+
+export type SetProxyAuthError = BoxdOpError;
+/** Whether a proxy requires a boxd sign-in: "on", "off", or "inherit" (follow the org default, see SetOrgProxyAuthDefault). Whoever may manage the machine may set it. */
+export const setProxyAuth: API.OperationMethod<
+  SetProxyAuthRequest & MaxMessageBytesInput,
+  SetProxyAuthResponse,
+  SetProxyAuthError,
+  BoxdOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(672, __c42, 0) as any as S.Schema<SetProxyAuthRequest>,
+  output: __S(673, __c42, 1) as any as S.Schema<SetProxyAuthResponse>,
+  errors: [],
+  serviceErrors: BoxdServiceErrors,
+  protocol: BoxdProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SetProxyAuth",
 }));
 
 export type SetProxyPortError = BoxdOpError;
@@ -4961,7 +5124,7 @@ export const setProxyPort: API.OperationMethod<
   SetProxyPortError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Schema<SetProxyPortRequest>,
+  input: __S(688, __c43, 0) as any as S.Schema<SetProxyPortRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<SetProxyPortResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -4978,7 +5141,7 @@ export const setRdp: API.OperationMethod<
   SetRdpError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<SetRdpRequest>,
+  input: __S(704, __c44, 0) as any as S.Schema<SetRdpRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<SetRdpResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -4995,8 +5158,8 @@ export const setSecretScope: API.OperationMethod<
   SetSecretScopeError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<SetSecretScopeRequest>,
-  output: __S(2880, __c180, 0) as any as S.Schema<SetSecretScopeResponse>,
+  input: __S(720, __c45, 0) as any as S.Schema<SetSecretScopeRequest>,
+  output: __S(96, __c6, 0) as any as S.Schema<SetSecretScopeResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -5013,8 +5176,8 @@ export const setSnapshotCurrentVersion: API.OperationMethod<
   SetSnapshotCurrentVersionError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<SetSnapshotCurrentVersionRequest>,
-  output: __S(657, __c41, 1) as any as S.Schema<SetSnapshotCurrentVersionResponse>,
+  input: __S(736, __c46, 0) as any as S.Schema<SetSnapshotCurrentVersionRequest>,
+  output: __S(737, __c46, 1) as any as S.Schema<SetSnapshotCurrentVersionResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -5030,7 +5193,7 @@ export const setSsh: API.OperationMethod<
   SetSshError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<SetSshRequest>,
+  input: __S(752, __c47, 0) as any as S.Schema<SetSshRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<SetSshResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -5048,7 +5211,7 @@ export const setTeamDefaultSnapshot: API.OperationMethod<
   SetTeamDefaultSnapshotError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<SetTeamDefaultSnapshotRequest>,
+  input: __S(768, __c48, 0) as any as S.Schema<SetTeamDefaultSnapshotRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<SetTeamDefaultSnapshotResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -5065,7 +5228,7 @@ export const setTeamMemberRole: API.OperationMethod<
   SetTeamMemberRoleError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<SetTeamMemberRoleRequest>,
+  input: __S(784, __c49, 0) as any as S.Schema<SetTeamMemberRoleRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<SetTeamMemberRoleResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -5083,8 +5246,8 @@ export const setVar: API.OperationMethod<
   SetVarError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c45, 0) as any as S.Schema<SetVarRequest>,
-  output: __S(2880, __c180, 0) as any as S.Schema<SetVarResponse>,
+  input: __S(800, __c50, 0) as any as S.Schema<SetVarRequest>,
+  output: __S(96, __c6, 0) as any as S.Schema<SetVarResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -5101,8 +5264,8 @@ export const setVmEgressAllow: API.OperationMethod<
   SetVmEgressAllowError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Schema<SetVmEgressAllowRequest>,
-  output: __S(737, __c46, 1) as any as S.Schema<SetVmEgressAllowResponse>,
+  input: __S(832, __c52, 0) as any as S.Schema<SetVmEgressAllowRequest>,
+  output: __S(833, __c52, 1) as any as S.Schema<SetVmEgressAllowResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -5119,8 +5282,8 @@ export const setVmNetworks: API.OperationMethod<
   SetVmNetworksError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<SetVmNetworksRequest>,
-  output: __S(753, __c47, 1) as any as S.Schema<SetVmNetworksResponse>,
+  input: __S(848, __c53, 0) as any as S.Schema<SetVmNetworksRequest>,
+  output: __S(849, __c53, 1) as any as S.Schema<SetVmNetworksResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -5137,7 +5300,7 @@ export const shareVm: API.OperationMethod<
   ShareVmError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<ShareVmRequest>,
+  input: __S(864, __c54, 0) as any as S.Schema<ShareVmRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<ShareVmResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -5155,8 +5318,8 @@ export const startAgentLogin: API.OperationMethod<
   StartAgentLoginError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Schema<StartAgentLoginRequest>,
-  output: __S(785, __c49, 1) as any as S.Schema<StartAgentLoginResponse>,
+  input: __S(880, __c55, 0) as any as S.Schema<StartAgentLoginRequest>,
+  output: __S(881, __c55, 1) as any as S.Schema<StartAgentLoginResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -5172,8 +5335,8 @@ export const startAgentSession: API.OperationMethod<
   StartAgentSessionError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<StartAgentSessionRequest>,
-  output: __S(1872, __c117, 0) as any as S.Schema<StartAgentSessionResponse>,
+  input: __S(896, __c56, 0) as any as S.Schema<StartAgentSessionRequest>,
+  output: __S(1952, __c122, 0) as any as S.Schema<StartAgentSessionResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -5189,7 +5352,7 @@ export const startVm: API.OperationMethod<
   StartVmError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<StartVmRequest>,
+  input: __S(912, __c57, 0) as any as S.Schema<StartVmRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<StartVmResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -5206,7 +5369,7 @@ export const stopVm: API.OperationMethod<
   StopVmError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c53, 0) as any as S.Schema<StopVmRequest>,
+  input: __S(928, __c58, 0) as any as S.Schema<StopVmRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<StopVmResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -5223,8 +5386,8 @@ export const streamLogs: API.StreamingOperationMethod<
   StreamLogsError,
   BoxdOpContext
 > = /*@__PURE__*/ API.makeStreaming(() => ({
-  input: __S(864, __c54, 0) as any as S.Schema<StreamLogsRequest>,
-  output: __S(866, __c54, 2) as any as S.Schema<StreamLogsStream>,
+  input: __S(944, __c59, 0) as any as S.Schema<StreamLogsRequest>,
+  output: __S(946, __c59, 2) as any as S.Schema<StreamLogsStream>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -5241,8 +5404,8 @@ export const suggestVmName: API.OperationMethod<
   SuggestVmNameError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<SuggestVmNameRequest>,
-  output: __S(144, __c9, 0) as any as S.Schema<SuggestVmNameResponse>,
+  input: __S(960, __c60, 0) as any as S.Schema<SuggestVmNameRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<SuggestVmNameResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -5258,8 +5421,8 @@ export const suspendVm: API.OperationMethod<
   SuspendVmError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<SuspendVmRequest>,
-  output: __S(897, __c56, 1) as any as S.Schema<SuspendVmResponse>,
+  input: __S(976, __c61, 0) as any as S.Schema<SuspendVmRequest>,
+  output: __S(977, __c61, 1) as any as S.Schema<SuspendVmResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -5276,8 +5439,8 @@ export const triggerBackup: API.OperationMethod<
   TriggerBackupError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(912, __c57, 0) as any as S.Schema<TriggerBackupRequest>,
-  output: __S(913, __c57, 1) as any as S.Schema<TriggerBackupResponse>,
+  input: __S(1024, __c64, 0) as any as S.Schema<TriggerBackupRequest>,
+  output: __S(1025, __c64, 1) as any as S.Schema<TriggerBackupResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -5294,8 +5457,8 @@ export const unarchiveSnapshot: API.OperationMethod<
   UnarchiveSnapshotError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Schema<UnarchiveSnapshotRequest>,
-  output: __S(929, __c58, 1) as any as S.Schema<UnarchiveSnapshotResponse>,
+  input: __S(1040, __c65, 0) as any as S.Schema<UnarchiveSnapshotRequest>,
+  output: __S(1041, __c65, 1) as any as S.Schema<UnarchiveSnapshotResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -5311,8 +5474,8 @@ export const unexposePort: API.OperationMethod<
   UnexposePortError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(944, __c59, 0) as any as S.Schema<UnexposePortRequest>,
-  output: __S(945, __c59, 1) as any as S.Schema<UnexposePortResponse>,
+  input: __S(1056, __c66, 0) as any as S.Schema<UnexposePortRequest>,
+  output: __S(1057, __c66, 1) as any as S.Schema<UnexposePortResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -5328,7 +5491,7 @@ export const unshareVm: API.OperationMethod<
   UnshareVmError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Schema<UnshareVmRequest>,
+  input: __S(1072, __c67, 0) as any as S.Schema<UnshareVmRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<UnshareVmResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -5346,8 +5509,8 @@ export const updateMachineSpec: API.OperationMethod<
   UpdateMachineSpecError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1008, __c63, 0) as any as S.Schema<UpdateMachineSpecRequest>,
-  output: __S(1011, __c63, 3) as any as S.Schema<UpdateMachineSpecResponse>,
+  input: __S(1088, __c68, 0) as any as S.Schema<UpdateMachineSpecRequest>,
+  output: __S(1091, __c68, 3) as any as S.Schema<UpdateMachineSpecResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -5364,8 +5527,8 @@ export const updateVmLabels: API.OperationMethod<
   UpdateVmLabelsError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c64, 0) as any as S.Schema<UpdateVmLabelsRequest>,
-  output: __S(1025, __c64, 1) as any as S.Schema<UpdateVmLabelsResponse>,
+  input: __S(1104, __c69, 0) as any as S.Schema<UpdateVmLabelsRequest>,
+  output: __S(1105, __c69, 1) as any as S.Schema<UpdateVmLabelsResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -5381,8 +5544,8 @@ export const uploadFile: API.OperationMethod<
   UploadFileError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1040, __c65, 0) as any as S.Schema<UploadFileRequest>,
-  output: __S(1041, __c65, 1) as any as S.Schema<UploadFileResponse>,
+  input: __S(1120, __c70, 0) as any as S.Schema<UploadFileRequest>,
+  output: __S(1121, __c70, 1) as any as S.Schema<UploadFileResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -5398,7 +5561,7 @@ export const wakeVm: API.OperationMethod<
   WakeVmError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c66, 0) as any as S.Schema<WakeVmRequest>,
+  input: __S(1136, __c71, 0) as any as S.Schema<WakeVmRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<WakeVmResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
@@ -5415,8 +5578,8 @@ export const whoami: API.OperationMethod<
   WhoamiError,
   BoxdOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1072, __c67, 0) as any as S.Schema<WhoamiRequest>,
-  output: __S(1073, __c67, 1) as any as S.Schema<WhoamiResponse>,
+  input: __S(1152, __c72, 0) as any as S.Schema<WhoamiRequest>,
+  output: __S(1153, __c72, 1) as any as S.Schema<WhoamiResponse>,
   errors: [],
   serviceErrors: BoxdServiceErrors,
   protocol: BoxdProtocol,
@@ -5480,7 +5643,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          expiresInSecs: S.optional(S.String),
+          expiresInSecs: S.optional(S.BigInt.pipe(T.BigIntString())),
           org: S.optional(S.String),
           kind: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/CreateApiKey", code: 200 })),
@@ -5490,12 +5653,35 @@ function __c4(j: number): any {
         S.Struct({
           id: S.String,
           apiKey: S.String.pipe(T.SensitiveValue({})),
-          expiresAt: S.String,
+          expiresAt: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "CreateApiKeyResponse" });
   }
 }
 function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          org: S.optional(S.String),
+          kind: S.optional(S.String),
+          name: S.optional(S.String),
+          scope: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/RemoveVar", code: 200 })),
+      ).annotate({ identifier: "RemoveVarRequest" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          message: S.String,
+        }),
+      ).annotate({ identifier: "RemoveVarResponse" });
+  }
+}
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5506,7 +5692,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "RenameOrgRequest" });
   }
 }
-function __c6(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5518,7 +5704,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "RenamePathRequest" });
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5529,7 +5715,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "RenameTeamRequest" });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5540,7 +5726,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "RenameVmRequest" });
   }
 }
-function __c9(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5550,7 +5736,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "RenameVmResponse" });
   }
 }
-function __c10(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5565,13 +5751,13 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          requestedAt: S.String,
+          requestedAt: S.BigInt.pipe(T.BigIntString()),
           requestedMaxVms: S.Number,
         }),
       ).annotate({ identifier: "RequestOrgMachineLimitResponse" });
   }
 }
-function __c11(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5590,7 +5776,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "RequestOrgRegionResponse" });
   }
 }
-function __c12(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5609,27 +5795,27 @@ function __c12(j: number): any {
       ).annotate({ identifier: "ResetRdpPasswordResponse" });
   }
 }
-function __c13(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           vmId: S.optional(S.String),
           vcpu: S.optional(S.Number),
-          memoryBytes: S.optional(S.String),
+          memoryBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/ResizeVm", code: 200 })),
       ).annotate({ identifier: "ResizeVmRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           vcpu: S.Number,
-          memoryBytes: S.String,
+          memoryBytes: S.BigInt.pipe(T.BigIntString()),
           rebooted: S.Boolean,
         }),
       ).annotate({ identifier: "ResizeVmResponse" });
   }
 }
-function __c14(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5640,20 +5826,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "RestoreBackupRequest" });
   }
 }
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          vm: S.optional(S.String),
-          name: S.optional(S.String),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/RestoreCheckpoint", code: 200 }),
-        ),
-      ).annotate({ identifier: "RestoreCheckpointRequest" });
-  }
-}
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5675,7 +5848,20 @@ function __c16(j: number): any {
       ).annotate({ identifier: "CreateBillingPortalSessionResponse" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          vm: S.optional(S.String),
+          name: S.optional(S.String),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/RestoreCheckpoint", code: 200 }),
+        ),
+      ).annotate({ identifier: "RestoreCheckpointRequest" });
+  }
+}
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5686,12 +5872,12 @@ function __c17(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          resumeUs: S.String,
+          resumeUs: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "ResumeVmResponse" });
   }
 }
-function __c18(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5701,7 +5887,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "RevokeOrgInviteRequest" });
   }
 }
-function __c19(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5711,7 +5897,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "RevokeTokenRequest" });
   }
 }
-function __c20(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5728,13 +5914,32 @@ function __c20(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          turn: S.String,
+          turn: S.BigInt.pipe(T.BigIntString()),
           delivery: S.String,
         }),
       ).annotate({ identifier: "SendToAgentResponse" });
   }
 }
-function __c21(j: number): any {
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          vmId: S.optional(S.String),
+          harness: S.optional(S.String),
+          org: S.optional(S.String),
+          remoteControl: S.optional(S.Boolean),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/boxd.api.v1.BoxdApi/SetAgentLoginRemoteControl",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "SetAgentLoginRemoteControlRequest" });
+  }
+}
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5751,7 +5956,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "SetAutoHibernateTimeoutRequest" });
   }
 }
-function __c22(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5764,7 +5969,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "SetAutoSuspendTimeoutRequest" });
   }
 }
-function __c23(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5779,7 +5984,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "SetBackupScheduleRequest" });
   }
 }
-function __c24(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5793,38 +5998,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "SetBotProtectionRequest" });
   }
 }
-function __c25(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          vmId: S.optional(S.String),
-          deleteAfterSecs: S.optional(S.String),
-          deleteAfterCron: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/SetDeleteAfter", code: 200 })),
-      ).annotate({ identifier: "SetDeleteAfterRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          deleteAtMs: S.String,
-        }),
-      ).annotate({ identifier: "SetDeleteAfterResponse" });
-  }
-}
-function __c26(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          vmId: S.optional(S.String),
-          enabled: S.optional(S.Boolean),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/SetIdleIgnoreOutbound", code: 200 }),
-        ),
-      ).annotate({ identifier: "SetIdleIgnoreOutboundRequest" });
-  }
-}
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5843,7 +6017,38 @@ function __c27(j: number): any {
       ).annotate({ identifier: "CreateCheckoutSessionResponse" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          vmId: S.optional(S.String),
+          deleteAfterSecs: S.optional(S.BigInt.pipe(T.BigIntString())),
+          deleteAfterCron: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/SetDeleteAfter", code: 200 })),
+      ).annotate({ identifier: "SetDeleteAfterRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          deleteAtMs: S.BigInt.pipe(T.BigIntString()),
+        }),
+      ).annotate({ identifier: "SetDeleteAfterResponse" });
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          vmId: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/SetIdleIgnoreOutbound", code: 200 }),
+        ),
+      ).annotate({ identifier: "SetIdleIgnoreOutboundRequest" });
+  }
+}
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5857,7 +6062,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "SetOrgBackupsDefaultRequest" });
   }
 }
-function __c29(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5884,7 +6089,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "SetOrgBotProtectionDefaultResponse" });
   }
 }
-function __c30(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5896,7 +6101,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "SetOrgDomainRequest" });
   }
 }
-function __c31(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5915,7 +6120,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "SetOrgIdleIgnoreOutboundDefaultRequest" });
   }
 }
-function __c32(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5927,14 +6132,14 @@ function __c32(j: number): any {
       ).annotate({ identifier: "SetOrgIdleIgnoreOutboundDefaultResponse" });
   }
 }
-function __c33(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           orgId: S.optional(S.String),
           vcpu: S.optional(S.Number),
-          memoryBytes: S.optional(S.String),
+          memoryBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
           region: S.optional(S.String),
         }).pipe(
           T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/SetOrgMachineDefaults", code: 200 }),
@@ -5942,7 +6147,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "SetOrgMachineDefaultsRequest" });
   }
 }
-function __c34(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5956,7 +6161,20 @@ function __c34(j: number): any {
       ).annotate({ identifier: "SetOrgMemberRoleRequest" });
   }
 }
-function __c35(j: number): any {
+function __c38(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          orgId: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/SetOrgProxyAuthDefault", code: 200 }),
+        ),
+      ).annotate({ identifier: "SetOrgProxyAuthDefaultRequest" });
+  }
+}
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5970,7 +6188,28 @@ function __c35(j: number): any {
       ).annotate({ identifier: "SetOrgRdpDefaultRequest" });
   }
 }
-function __c36(j: number): any {
+function __c40(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          vm: S.optional(S.String),
+          name: S.optional(S.String),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/CreateCheckpoint", code: 200 }),
+        ),
+      ).annotate({ identifier: "CreateCheckpointRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          checkpointId: S.String,
+          name: S.String,
+          status: S.String,
+        }),
+      ).annotate({ identifier: "CreateCheckpointResponse" });
+  }
+}
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5998,7 +6237,29 @@ function __c36(j: number): any {
       ).annotate({ identifier: "SetOrgSnapshotVersionsKeepResponse" });
   }
 }
-function __c37(j: number): any {
+function __c42(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          vm: S.optional(S.String),
+          name: S.optional(S.String),
+          auth: S.optional(S.String),
+          allowPreflight: S.optional(S.Boolean),
+        }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/SetProxyAuth", code: 200 })),
+      ).annotate({ identifier: "SetProxyAuthRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          auth: S.Boolean,
+          authSetting: S.String,
+          authSource: S.String,
+          authPreflight: S.Boolean,
+        }),
+      ).annotate({ identifier: "SetProxyAuthResponse" });
+  }
+}
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6011,7 +6272,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "SetProxyPortRequest" });
   }
 }
-function __c38(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6022,28 +6283,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "SetRdpRequest" });
   }
 }
-function __c39(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          vm: S.optional(S.String),
-          name: S.optional(S.String),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/CreateCheckpoint", code: 200 }),
-        ),
-      ).annotate({ identifier: "CreateCheckpointRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          checkpointId: S.String,
-          name: S.String,
-          status: S.String,
-        }),
-      ).annotate({ identifier: "CreateCheckpointResponse" });
-  }
-}
-function __c40(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6056,14 +6296,14 @@ function __c40(j: number): any {
       ).annotate({ identifier: "SetSecretScopeRequest" });
   }
 }
-function __c41(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           snapshot: S.optional(S.String),
           org: S.optional(S.String),
-          version: S.optional(S.String),
+          version: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -6077,14 +6317,14 @@ function __c41(j: number): any {
         S.Struct({
           snapshotId: S.String,
           name: S.String,
-          version: S.String,
-          previousVersion: S.String,
+          version: S.BigInt.pipe(T.BigIntString()),
+          previousVersion: S.BigInt.pipe(T.BigIntString()),
           changed: S.Boolean,
         }),
       ).annotate({ identifier: "SetSnapshotCurrentVersionResponse" });
   }
 }
-function __c42(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6095,7 +6335,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "SetSshRequest" });
   }
 }
-function __c43(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6108,7 +6348,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "SetTeamDefaultSnapshotRequest" });
   }
 }
-function __c44(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6122,7 +6362,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "SetTeamMemberRoleRequest" });
   }
 }
-function __c45(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6132,19 +6372,39 @@ function __c45(j: number): any {
           name: S.optional(S.String),
           value: S.optional(S.String.pipe(T.SensitiveValue({}))),
           scope: S.optional(S.String),
-          domains: S.optional(__S(992, __c62, 0)),
-          replaceIn: S.optional(__S(992, __c62, 0)),
+          domains: S.optional(__S(1008, __c63, 0)),
+          replaceIn: S.optional(__S(1008, __c63, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/SetVar", code: 200 })),
       ).annotate({ identifier: "SetVarRequest" });
   }
 }
-function __c46(j: number): any {
+function __c51(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          sizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+        }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/CreateDisk", code: 200 })),
+      ).annotate({ identifier: "CreateDiskRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          diskId: S.String,
+          name: S.String,
+          sizeBytes: S.BigInt.pipe(T.BigIntString()),
+          status: S.String,
+        }),
+      ).annotate({ identifier: "CreateDiskResponse" });
+  }
+}
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           vm: S.optional(S.String),
-          entries: S.optional(__S(992, __c62, 0)),
+          entries: S.optional(__S(1008, __c63, 0)),
         }).pipe(
           T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/SetVmEgressAllow", code: 200 }),
         ),
@@ -6152,29 +6412,29 @@ function __c46(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          entries: __S(992, __c62, 0),
+          entries: __S(1008, __c63, 0),
         }),
       ).annotate({ identifier: "SetVmEgressAllowResponse" });
   }
 }
-function __c47(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           vmId: S.optional(S.String),
-          networks: S.optional(__S(992, __c62, 0)),
+          networks: S.optional(__S(1008, __c63, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/SetVmNetworks", code: 200 })),
       ).annotate({ identifier: "SetVmNetworksRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          networks: __S(992, __c62, 0),
+          networks: __S(1008, __c63, 0),
         }),
       ).annotate({ identifier: "SetVmNetworksResponse" });
   }
 }
-function __c48(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6184,7 +6444,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "ShareVmRequest" });
   }
 }
-function __c49(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6201,33 +6461,13 @@ function __c49(j: number): any {
           url: S.String,
           userCode: S.String,
           handle: S.String,
-          expiresAtMs: S.String,
+          expiresAtMs: S.BigInt.pipe(T.BigIntString()),
           intervalSecs: S.Number,
         }),
       ).annotate({ identifier: "StartAgentLoginResponse" });
   }
 }
-function __c50(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          sizeBytes: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/CreateDisk", code: 200 })),
-      ).annotate({ identifier: "CreateDiskRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          diskId: S.String,
-          name: S.String,
-          sizeBytes: S.String,
-          status: S.String,
-        }),
-      ).annotate({ identifier: "CreateDiskResponse" });
-  }
-}
-function __c51(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6237,7 +6477,7 @@ function __c51(j: number): any {
           model: S.optional(S.String),
           cwd: S.optional(S.String),
           instructions: S.optional(S.String),
-          env: S.optional(__S(1344, __c84, 0)),
+          env: S.optional(__S(1424, __c89, 0)),
           requestId: S.optional(S.String),
           effort: S.optional(S.String),
         }).pipe(
@@ -6246,7 +6486,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "StartAgentSessionRequest" });
   }
 }
-function __c52(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6256,7 +6496,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "StartVmRequest" });
   }
 }
-function __c53(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6266,7 +6506,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "StopVmRequest" });
   }
 }
-function __c54(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6276,16 +6516,16 @@ function __c54(j: number): any {
         }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/StreamLogs", code: 200 })),
       ).annotate({ identifier: "StreamLogsRequest" });
     case 1:
-      return S.Array(__S(1600, __c100, 0));
+      return S.Array(__S(1680, __c105, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(865, __c54, 1),
+          items: __S(945, __c59, 1),
         }),
       ).annotate({ identifier: "StreamLogsStream" });
   }
 }
-function __c55(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6295,7 +6535,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "SuggestVmNameRequest" });
   }
 }
-function __c56(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6306,12 +6546,40 @@ function __c56(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          suspendUs: S.String,
+          suspendUs: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "SuspendVmResponse" });
   }
 }
-function __c57(j: number): any {
+function __c62(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          machines: S.optional(__S(1008, __c63, 0)),
+          expiresInSecs: S.optional(S.BigInt.pipe(T.BigIntString())),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/CreateMachineToken", code: 200 }),
+        ),
+      ).annotate({ identifier: "CreateMachineTokenRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          token: S.String.pipe(T.SensitiveValue({})),
+          expiresAt: S.BigInt.pipe(T.BigIntString()),
+          jti: S.String,
+          machineIds: __S(1008, __c63, 0),
+        }),
+      ).annotate({ identifier: "CreateMachineTokenResponse" });
+  }
+}
+function __c63(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6327,7 +6595,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "TriggerBackupResponse" });
   }
 }
-function __c58(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6341,13 +6609,13 @@ function __c58(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          snapshot: S.optional(__S(2224, __c139, 0)),
+          snapshot: S.optional(__S(2320, __c145, 0)),
           message: S.String,
         }),
       ).annotate({ identifier: "UnarchiveSnapshotResponse" });
   }
 }
-function __c59(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6360,12 +6628,12 @@ function __c59(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          forward: S.optional(__S(1648, __c103, 0)),
+          forward: S.optional(__S(1728, __c108, 0)),
         }),
       ).annotate({ identifier: "UnexposePortResponse" });
   }
 }
-function __c60(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6375,35 +6643,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "UnshareVmRequest" });
   }
 }
-function __c61(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          machines: S.optional(__S(992, __c62, 0)),
-          expiresInSecs: S.optional(S.String),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/CreateMachineToken", code: 200 }),
-        ),
-      ).annotate({ identifier: "CreateMachineTokenRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          token: S.String.pipe(T.SensitiveValue({})),
-          expiresAt: S.String,
-          jti: S.String,
-          machineIds: __S(992, __c62, 0),
-        }),
-      ).annotate({ identifier: "CreateMachineTokenResponse" });
-  }
-}
-function __c62(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c63(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6423,26 +6663,26 @@ function __c63(j: number): any {
         S.Struct({
           field: S.String,
           apply: S.String,
-          added: __S(992, __c62, 0),
-          removed: __S(992, __c62, 0),
-          changed: __S(992, __c62, 0),
+          added: __S(1008, __c63, 0),
+          removed: __S(1008, __c63, 0),
+          changed: __S(1008, __c63, 0),
           before: S.String,
           after: S.String,
           note: S.String,
-          warnings: __S(992, __c62, 0),
-          skipped: __S(992, __c62, 0),
-          unskipped: __S(992, __c62, 0),
+          warnings: __S(1008, __c63, 0),
+          skipped: __S(1008, __c63, 0),
+          unskipped: __S(1008, __c63, 0),
         }),
       ).annotate({ identifier: "MachineSpecChange" });
     case 2:
-      return S.Array(__S(1009, __c63, 1));
+      return S.Array(__S(1089, __c68, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          changes: __S(1010, __c63, 2),
+          changes: __S(1090, __c68, 2),
           rebootRequired: S.Boolean,
           rebootRecommended: S.Boolean,
-          spec: S.optional(__S(1361, __c85, 1)),
+          spec: S.optional(__S(1441, __c90, 1)),
           applied: S.Boolean,
           rebooted: S.Boolean,
           resizeError: S.String,
@@ -6450,26 +6690,26 @@ function __c63(j: number): any {
       ).annotate({ identifier: "UpdateMachineSpecResponse" });
   }
 }
-function __c64(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           vm: S.optional(S.String),
-          set: S.optional(__S(1344, __c84, 0)),
-          remove: S.optional(__S(992, __c62, 0)),
+          set: S.optional(__S(1424, __c89, 0)),
+          remove: S.optional(__S(1008, __c63, 0)),
           replaceAll: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/UpdateVmLabels", code: 200 })),
       ).annotate({ identifier: "UpdateVmLabelsRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          labels: __S(1344, __c84, 0),
+          labels: __S(1424, __c89, 0),
         }),
       ).annotate({ identifier: "UpdateVmLabelsResponse" });
   }
 }
-function __c65(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6482,12 +6722,12 @@ function __c65(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          bytesWritten: S.String,
+          bytesWritten: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "UploadFileResponse" });
   }
 }
-function __c66(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6497,7 +6737,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "WakeVmRequest" });
   }
 }
-function __c67(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6509,14 +6749,14 @@ function __c67(j: number): any {
       return S.suspend(() =>
         S.Struct({
           userId: S.String,
-          pubkeyFingerprints: __S(992, __c62, 0),
-          billing: S.optional(__S(1936, __c121, 0)),
+          pubkeyFingerprints: __S(1008, __c63, 0),
+          billing: S.optional(__S(2016, __c126, 0)),
           displayName: S.String,
         }),
       ).annotate({ identifier: "WhoamiResponse" });
   }
 }
-function __c68(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6532,7 +6772,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "CreateNetworkResponse" });
   }
 }
-function __c69(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6549,7 +6789,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "CreateOrgResponse" });
   }
 }
-function __c70(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6558,6 +6798,7 @@ function __c70(j: number): any {
           vmName: S.optional(S.String),
           port: S.optional(S.Number),
           vm: S.optional(S.String),
+          auth: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/CreateProxy", code: 200 })),
       ).annotate({ identifier: "CreateProxyRequest" });
     case 1:
@@ -6567,11 +6808,14 @@ function __c70(j: number): any {
           vmName: S.String,
           domain: S.String,
           port: S.Number,
+          auth: S.Boolean,
+          authSetting: S.String,
+          authSource: S.String,
         }),
       ).annotate({ identifier: "CreateProxyResponse" });
   }
 }
-function __c71(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6582,28 +6826,28 @@ function __c71(j: number): any {
       ).annotate({ identifier: "CreateSnapshotRequest" });
   }
 }
-function __c72(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           snapshotId: S.String,
           name: S.String,
-          version: S.String,
+          version: S.BigInt.pipe(T.BigIntString()),
           status: S.String,
           pausedAutomations: S.Number,
         }),
       ).annotate({ identifier: "CreateSnapshotResponse" });
   }
 }
-function __c73(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           vmId: S.optional(S.String),
           sessionId: S.optional(S.String),
-          afterSeq: S.optional(S.String),
+          afterSeq: S.optional(S.BigInt.pipe(T.BigIntString())),
           follow: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/AgentEvents", code: 200 })),
       ).annotate({ identifier: "AgentEventsRequest" });
@@ -6652,11 +6896,11 @@ function __c73(j: number): any {
         }),
       ).annotate({ identifier: "AgentPlanItem" });
     case 7:
-      return S.Array(__S(1174, __c73, 6));
+      return S.Array(__S(1254, __c78, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          items: __S(1175, __c73, 7),
+          items: __S(1255, __c78, 7),
         }),
       ).annotate({ identifier: "AgentPlan" });
     case 9:
@@ -6669,46 +6913,46 @@ function __c73(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          seq: S.String,
-          turn: S.String,
-          timeMs: S.String,
+          seq: S.BigInt.pipe(T.BigIntString()),
+          turn: S.BigInt.pipe(T.BigIntString()),
+          timeMs: S.BigInt.pipe(T.BigIntString()),
           turnStarted: S.optional(__S(48, __c3, 0)),
-          userMessage: S.optional(__S(1169, __c73, 1)),
-          messageDelta: S.optional(__S(1170, __c73, 2)),
-          message: S.optional(__S(1170, __c73, 2)),
-          thinkingDelta: S.optional(__S(1170, __c73, 2)),
-          toolStarted: S.optional(__S(1171, __c73, 3)),
-          toolOutput: S.optional(__S(1172, __c73, 4)),
-          toolFinished: S.optional(__S(1173, __c73, 5)),
-          plan: S.optional(__S(1176, __c73, 8)),
-          usage: S.optional(__S(1184, __c74, 0)),
-          turnFinished: S.optional(__S(1177, __c73, 9)),
+          userMessage: S.optional(__S(1249, __c78, 1)),
+          messageDelta: S.optional(__S(1250, __c78, 2)),
+          message: S.optional(__S(1250, __c78, 2)),
+          thinkingDelta: S.optional(__S(1250, __c78, 2)),
+          toolStarted: S.optional(__S(1251, __c78, 3)),
+          toolOutput: S.optional(__S(1252, __c78, 4)),
+          toolFinished: S.optional(__S(1253, __c78, 5)),
+          plan: S.optional(__S(1256, __c78, 8)),
+          usage: S.optional(__S(1264, __c79, 0)),
+          turnFinished: S.optional(__S(1257, __c78, 9)),
         }),
       ).annotate({ identifier: "AgentEvent" });
     case 11:
-      return S.Array(__S(1178, __c73, 10));
+      return S.Array(__S(1258, __c78, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          items: __S(1179, __c73, 11),
+          items: __S(1259, __c78, 11),
         }),
       ).annotate({ identifier: "AgentEventsStream" });
   }
 }
-function __c74(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          inputTokens: S.String,
-          outputTokens: S.String,
-          cacheReadTokens: S.String,
-          cacheWriteTokens: S.String,
+          inputTokens: S.BigInt.pipe(T.BigIntString()),
+          outputTokens: S.BigInt.pipe(T.BigIntString()),
+          cacheReadTokens: S.BigInt.pipe(T.BigIntString()),
+          cacheWriteTokens: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "AgentUsage" });
   }
 }
-function __c75(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6721,7 +6965,7 @@ function __c75(j: number): any {
       ).annotate({ identifier: "CreateStagedSnapshotRequest" });
   }
 }
-function __c76(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6732,7 +6976,7 @@ function __c76(j: number): any {
       ).annotate({ identifier: "CreateTeamRequest" });
   }
 }
-function __c77(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6741,11 +6985,11 @@ function __c77(j: number): any {
           role: S.String,
           displayName: S.String,
           githubUsername: S.String,
-          addedAt: S.String,
+          addedAt: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "TeamMemberInfo" });
     case 1:
-      return S.Array(__S(1232, __c77, 0));
+      return S.Array(__S(1312, __c82, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -6753,32 +6997,32 @@ function __c77(j: number): any {
           orgId: S.String,
           name: S.String,
           createdByUserId: S.String,
-          createdAt: S.String,
+          createdAt: S.BigInt.pipe(T.BigIntString()),
           isAdmin: S.Boolean,
-          members: __S(1233, __c77, 1),
+          members: __S(1313, __c82, 1),
           defaultSnapshotId: S.String,
         }),
       ).annotate({ identifier: "CreateTeamResponse" });
   }
 }
-function __c78(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          expiresInSecs: S.optional(S.String),
+          expiresInSecs: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/CreateToken", code: 200 })),
       ).annotate({ identifier: "CreateTokenRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           token: S.String.pipe(T.SensitiveValue({})),
-          expiresAt: S.String,
+          expiresAt: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "CreateTokenResponse" });
   }
 }
-function __c79(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6788,31 +7032,31 @@ function __c79(j: number): any {
         }),
       ).annotate({ identifier: "EnvVar" });
     case 1:
-      return S.Array(__S(1264, __c79, 0));
+      return S.Array(__S(1344, __c84, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           imageRef: S.optional(S.String),
-          env: S.optional(__S(1265, __c79, 1)),
-          cmd: S.optional(__S(992, __c62, 0)),
+          env: S.optional(__S(1345, __c84, 1)),
+          cmd: S.optional(__S(1008, __c63, 0)),
           restartPolicy: S.optional(S.String),
-          config: S.optional(__S(1302, __c81, 6)),
+          config: S.optional(__S(1382, __c86, 6)),
           org: S.optional(S.String),
           shared: S.optional(S.Boolean),
-          networks: S.optional(__S(992, __c62, 0)),
+          networks: S.optional(__S(1008, __c63, 0)),
           isolated: S.optional(S.Boolean),
           team: S.optional(S.String),
-          labels: S.optional(__S(1344, __c84, 0)),
-          spec: S.optional(__S(1361, __c85, 1)),
-          deleteAfterSecs: S.optional(S.String),
+          labels: S.optional(__S(1424, __c89, 0)),
+          spec: S.optional(__S(1441, __c90, 1)),
+          deleteAfterSecs: S.optional(S.BigInt.pipe(T.BigIntString())),
           deleteAfterCron: S.optional(S.String),
           os: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/CreateVm", code: 200 })),
       ).annotate({ identifier: "CreateVmRequest" });
   }
 }
-function __c80(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6823,14 +7067,14 @@ function __c80(j: number): any {
           url: S.String,
           image: S.String,
           status: S.String,
-          bootTimeMs: S.String,
+          bootTimeMs: S.BigInt.pipe(T.BigIntString()),
           pausedAutomations: S.Number,
-          machine: S.optional(__S(1333, __c83, 5)),
+          machine: S.optional(__S(1413, __c88, 5)),
         }),
       ).annotate({ identifier: "CreateVmResponse" });
   }
 }
-function __c81(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6844,15 +7088,16 @@ function __c81(j: number): any {
         S.Struct({
           name: S.optional(S.String),
           port: S.optional(S.Number),
+          auth: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProxyEntry" });
     case 2:
-      return S.Array(__S(1297, __c81, 1));
+      return S.Array(__S(1377, __c86, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           ssh: S.optional(S.Boolean),
-          proxies: S.optional(__S(1298, __c81, 2)),
+          proxies: S.optional(__S(1378, __c86, 2)),
           rdp: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "NetworkConfig" });
@@ -6865,35 +7110,35 @@ function __c81(j: number): any {
         }),
       ).annotate({ identifier: "VolumeMount" });
     case 5:
-      return S.Array(__S(1300, __c81, 4));
+      return S.Array(__S(1380, __c86, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           vcpu: S.optional(S.Number),
-          memoryBytes: S.optional(S.String),
-          diskBytes: S.optional(S.String),
-          srf: S.optional(__S(1296, __c81, 0)),
-          network: S.optional(__S(1299, __c81, 3)),
-          volumes: S.optional(__S(1301, __c81, 5)),
+          memoryBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          diskBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          srf: S.optional(__S(1376, __c86, 0)),
+          network: S.optional(__S(1379, __c86, 3)),
+          volumes: S.optional(__S(1381, __c86, 5)),
           idleIgnoreOutbound: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "VmConfig" });
   }
 }
-function __c82(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(16, __c1, 0));
   }
 }
-function __c83(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           kind: S.String,
           name: S.String,
-          version: S.String,
+          version: S.BigInt.pipe(T.BigIntString()),
           id: S.String,
         }),
       ).annotate({ identifier: "VmSource" });
@@ -6910,7 +7155,7 @@ function __c83(j: number): any {
         }),
       ).annotate({ identifier: "MachineRequirement" });
     case 2:
-      return S.Array(__S(1329, __c83, 1));
+      return S.Array(__S(1409, __c88, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -6919,12 +7164,12 @@ function __c83(j: number): any {
           exitCode: S.optional(S.Number),
           outputTail: S.String,
           reason: S.String,
-          startedAtMs: S.String,
-          finishedAtMs: S.String,
+          startedAtMs: S.BigInt.pipe(T.BigIntString()),
+          finishedAtMs: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "MachinePackage" });
     case 4:
-      return S.Array(__S(1331, __c83, 3));
+      return S.Array(__S(1411, __c88, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -6934,7 +7179,7 @@ function __c83(j: number): any {
           publicIp: S.String,
           status: S.String,
           restartPolicy: S.String,
-          diskBytes: S.String,
+          diskBytes: S.BigInt.pipe(T.BigIntString()),
           autoSuspendTimeoutSecs: S.Number,
           sshPort: S.Number,
           org: S.String,
@@ -6943,48 +7188,49 @@ function __c83(j: number): any {
           autoHibernateTimeoutSecs: S.Number,
           source: S.String,
           vcpu: S.Number,
-          memoryBytes: S.String,
-          createdAt: S.String,
-          hibernatedAtMs: S.String,
+          memoryBytes: S.BigInt.pipe(T.BigIntString()),
+          createdAt: S.BigInt.pipe(T.BigIntString()),
+          hibernatedAtMs: S.BigInt.pipe(T.BigIntString()),
           autoDestroyTimeoutSecs: S.Number,
-          bootTimeMs: S.String,
-          lastConnectedMs: S.String,
+          bootTimeMs: S.BigInt.pipe(T.BigIntString()),
+          lastConnectedMs: S.BigInt.pipe(T.BigIntString()),
           orgId: S.String,
           billingOrgId: S.String,
-          sourceInfo: S.optional(__S(1328, __c83, 0)),
-          networks: __S(992, __c62, 0),
+          sourceInfo: S.optional(__S(1408, __c88, 0)),
+          networks: __S(1008, __c63, 0),
           isolated: S.Boolean,
-          customDomains: __S(1312, __c82, 0),
-          egressAllow: __S(992, __c62, 0),
+          customDomains: __S(1392, __c87, 0),
+          egressAllow: __S(1008, __c63, 0),
           botProtection: S.Boolean,
-          deleteAtMs: S.String,
+          deleteAtMs: S.BigInt.pipe(T.BigIntString()),
           deleteAfterCron: S.String,
           idleIgnoreOutbound: S.Boolean,
           botProtectionMode: S.String,
-          labels: __S(1344, __c84, 0),
-          spec: S.optional(__S(1361, __c85, 1)),
-          createdSpec: S.optional(__S(1361, __c85, 1)),
+          labels: __S(1424, __c89, 0),
+          spec: S.optional(__S(1441, __c90, 1)),
+          createdSpec: S.optional(__S(1441, __c90, 1)),
           createdBy: S.String,
           createdByName: S.String,
-          requirements: __S(1330, __c83, 2),
-          packages: __S(1332, __c83, 4),
+          requirements: __S(1410, __c88, 2),
+          packages: __S(1412, __c88, 4),
           sshDisabled: S.Boolean,
           region: S.String,
           os: S.String,
           rdpPort: S.Number,
           rdpDisabled: S.Boolean,
           rdpPasswordSet: S.Boolean,
+          failureReason: S.String,
         }),
       ).annotate({ identifier: "GetVmResponse" });
   }
 }
-function __c84(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c85(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6997,44 +7243,44 @@ function __c85(j: number): any {
       return S.suspend(() =>
         S.Struct({
           version: S.optional(S.Number),
-          base: S.optional(__S(1360, __c85, 0)),
+          base: S.optional(__S(1440, __c90, 0)),
           size: S.optional(S.String),
-          labels: S.optional(__S(1344, __c84, 0)),
-          networks: S.optional(__S(992, __c62, 0)),
+          labels: S.optional(__S(1424, __c89, 0)),
+          networks: S.optional(__S(1008, __c63, 0)),
           isolated: S.optional(S.Boolean),
-          egress: S.optional(__S(992, __c62, 0)),
-          env: S.optional(__S(1344, __c84, 0)),
-          connections: S.optional(__S(1344, __c84, 0)),
-          agents: S.optional(__S(992, __c62, 0)),
+          egress: S.optional(__S(1008, __c63, 0)),
+          env: S.optional(__S(1424, __c89, 0)),
+          connections: S.optional(__S(1424, __c89, 0)),
+          agents: S.optional(__S(1008, __c63, 0)),
           assignTo: S.optional(S.String),
-          secrets: S.optional(__S(992, __c62, 0)),
-          packages: S.optional(__S(992, __c62, 0)),
+          secrets: S.optional(__S(1008, __c63, 0)),
+          packages: S.optional(__S(1008, __c63, 0)),
         }),
       ).annotate({ identifier: "MachineSpec" });
   }
 }
-function __c86(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           snapshot: S.optional(S.String),
           name: S.optional(S.String),
-          config: S.optional(__S(1302, __c81, 6)),
+          config: S.optional(__S(1382, __c86, 6)),
           org: S.optional(S.String),
           isolated: S.optional(S.Boolean),
-          labels: S.optional(__S(1344, __c84, 0)),
-          spec: S.optional(__S(1361, __c85, 1)),
-          deleteAfterSecs: S.optional(S.String),
+          labels: S.optional(__S(1424, __c89, 0)),
+          spec: S.optional(__S(1441, __c90, 1)),
+          deleteAfterSecs: S.optional(S.BigInt.pipe(T.BigIntString())),
           deleteAfterCron: S.optional(S.String),
-          version: S.optional(S.String),
+          version: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(
           T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/CreateVmFromSnapshot", code: 200 }),
         ),
       ).annotate({ identifier: "CreateVmFromSnapshotRequest" });
   }
 }
-function __c87(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7048,7 +7294,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "DeleteAgentLoginRequest" });
   }
 }
-function __c88(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7058,7 +7304,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "DeleteApiKeyRequest" });
   }
 }
-function __c89(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7069,7 +7315,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "DeleteBackupRequest" });
   }
 }
-function __c90(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7082,7 +7328,7 @@ function __c90(j: number): any {
       ).annotate({ identifier: "DeleteCheckpointRequest" });
   }
 }
-function __c91(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7093,7 +7339,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "DeletePathRequest" });
   }
 }
-function __c92(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7106,7 +7352,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "AttachDiskRequest" });
   }
 }
-function __c93(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7118,7 +7364,7 @@ function __c93(j: number): any {
       ).annotate({ identifier: "DeleteProxyRequest" });
   }
 }
-function __c94(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7129,7 +7375,7 @@ function __c94(j: number): any {
       ).annotate({ identifier: "DeleteSnapshotRequest" });
   }
 }
-function __c95(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7139,7 +7385,7 @@ function __c95(j: number): any {
       ).annotate({ identifier: "DestroyDiskRequest" });
   }
 }
-function __c96(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7149,7 +7395,7 @@ function __c96(j: number): any {
       ).annotate({ identifier: "DestroyTeamRequest" });
   }
 }
-function __c97(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7159,7 +7405,7 @@ function __c97(j: number): any {
       ).annotate({ identifier: "DestroyVmRequest" });
   }
 }
-function __c98(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7170,7 +7416,7 @@ function __c98(j: number): any {
       ).annotate({ identifier: "DetachDiskRequest" });
   }
 }
-function __c99(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7181,7 +7427,7 @@ function __c99(j: number): any {
       ).annotate({ identifier: "DownloadFileRequest" });
   }
 }
-function __c100(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7191,7 +7437,7 @@ function __c100(j: number): any {
       ).annotate({ identifier: "DownloadFileResponse" });
   }
 }
-function __c101(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7205,21 +7451,21 @@ function __c101(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          totalSize: S.String,
+          totalSize: S.BigInt.pipe(T.BigIntString()),
           data: S.String,
         }),
       ).annotate({ identifier: "DownloadFileChunk" });
     case 2:
-      return S.Array(__S(1617, __c101, 1));
+      return S.Array(__S(1697, __c106, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(1618, __c101, 2),
+          items: __S(1698, __c106, 2),
         }),
       ).annotate({ identifier: "DownloadFileStreamStream" });
   }
 }
-function __c102(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7232,7 +7478,7 @@ function __c102(j: number): any {
       ).annotate({ identifier: "ExposePortRequest" });
   }
 }
-function __c103(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7247,7 +7493,7 @@ function __c103(j: number): any {
       ).annotate({ identifier: "ExposePortResponse" });
   }
 }
-function __c104(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7267,18 +7513,18 @@ function __c104(j: number): any {
         }),
       ).annotate({ identifier: "ElsewhereItem" });
     case 2:
-      return S.Array(__S(1665, __c104, 1));
+      return S.Array(__S(1745, __c109, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          exact: __S(1666, __c104, 2),
-          close: __S(1666, __c104, 2),
-          unavailable: __S(992, __c62, 0),
+          exact: __S(1746, __c109, 2),
+          close: __S(1746, __c109, 2),
+          unavailable: __S(1008, __c63, 0),
         }),
       ).annotate({ identifier: "FindElsewhereResponse" });
   }
 }
-function __c105(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7290,19 +7536,19 @@ function __c105(j: number): any {
       ).annotate({ identifier: "ClearBackupScheduleRequest" });
   }
 }
-function __c106(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           sourceVmId: S.optional(S.String),
           name: S.optional(S.String),
-          config: S.optional(__S(1302, __c81, 6)),
+          config: S.optional(__S(1382, __c86, 6)),
           shared: S.optional(S.Boolean),
-          networks: S.optional(__S(992, __c62, 0)),
+          networks: S.optional(__S(1008, __c63, 0)),
           isolated: S.optional(S.Boolean),
-          labels: S.optional(__S(1344, __c84, 0)),
-          deleteAfterSecs: S.optional(S.String),
+          labels: S.optional(__S(1424, __c89, 0)),
+          deleteAfterSecs: S.optional(S.BigInt.pipe(T.BigIntString())),
           deleteAfterCron: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/ForkVm", code: 200 })),
       ).annotate({ identifier: "ForkVmRequest" });
@@ -7316,14 +7562,14 @@ function __c106(j: number): any {
           image: S.String,
           status: S.String,
           forkedFrom: S.String,
-          bootTimeMs: S.String,
+          bootTimeMs: S.BigInt.pipe(T.BigIntString()),
           pausedAutomations: S.Number,
-          machine: S.optional(__S(1333, __c83, 5)),
+          machine: S.optional(__S(1413, __c88, 5)),
         }),
       ).annotate({ identifier: "ForkVmResponse" });
   }
 }
-function __c107(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7333,24 +7579,24 @@ function __c107(j: number): any {
         }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/FsList", code: 200 })),
       ).annotate({ identifier: "FsListRequest" });
     case 1:
-      return S.Array(__S(1728, __c108, 0));
+      return S.Array(__S(1808, __c113, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          entries: __S(1713, __c107, 1),
+          entries: __S(1793, __c112, 1),
         }),
       ).annotate({ identifier: "FsListChunk" });
     case 3:
-      return S.Array(__S(1714, __c107, 2));
+      return S.Array(__S(1794, __c112, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          items: __S(1715, __c107, 3),
+          items: __S(1795, __c112, 3),
         }),
       ).annotate({ identifier: "FsListStream" });
   }
 }
-function __c108(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7359,9 +7605,9 @@ function __c108(j: number): any {
           path: S.String,
           type: S.String,
           targetType: S.String,
-          size: S.String,
+          size: S.BigInt.pipe(T.BigIntString()),
           mode: S.Number,
-          mtimeNs: S.String,
+          mtimeNs: S.BigInt.pipe(T.BigIntString()),
           uid: S.Number,
           gid: S.Number,
           symlinkTarget: S.String,
@@ -7369,7 +7615,7 @@ function __c108(j: number): any {
       ).annotate({ identifier: "FsEntry" });
   }
 }
-function __c109(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7381,37 +7627,37 @@ function __c109(j: number): any {
       ).annotate({ identifier: "FsMkdirRequest" });
   }
 }
-function __c110(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           vmId: S.optional(S.String),
           path: S.optional(S.String),
-          offset: S.optional(S.String),
-          length: S.optional(S.String),
+          offset: S.optional(S.BigInt.pipe(T.BigIntString())),
+          length: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/FsRead", code: 200 })),
       ).annotate({ identifier: "FsReadRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          entry: S.optional(__S(1728, __c108, 0)),
+          entry: S.optional(__S(1808, __c113, 0)),
           data: S.String,
           eof: S.Boolean,
-          bytesRead: S.String,
+          bytesRead: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "FsReadChunk" });
     case 2:
-      return S.Array(__S(1761, __c110, 1));
+      return S.Array(__S(1841, __c115, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(1762, __c110, 2),
+          items: __S(1842, __c115, 2),
         }),
       ).annotate({ identifier: "FsReadStream" });
   }
 }
-function __c111(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7428,7 +7674,7 @@ function __c111(j: number): any {
       ).annotate({ identifier: "FsRealpathResponse" });
   }
 }
-function __c112(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7440,7 +7686,7 @@ function __c112(j: number): any {
       ).annotate({ identifier: "FsRemoveRequest" });
   }
 }
-function __c113(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7453,7 +7699,7 @@ function __c113(j: number): any {
       ).annotate({ identifier: "FsRenameRequest" });
   }
 }
-function __c114(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7465,12 +7711,12 @@ function __c114(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          entry: S.optional(__S(1728, __c108, 0)),
+          entry: S.optional(__S(1808, __c113, 0)),
         }),
       ).annotate({ identifier: "FsStatResponse" });
   }
 }
-function __c115(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7482,7 +7728,7 @@ function __c115(j: number): any {
       ).annotate({ identifier: "GetAgentLoginRequest" });
   }
 }
-function __c116(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7493,7 +7739,7 @@ function __c116(j: number): any {
       ).annotate({ identifier: "GetAgentSessionRequest" });
   }
 }
-function __c117(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7505,17 +7751,17 @@ function __c117(j: number): any {
           model: S.String,
           cwd: S.String,
           state: S.String,
-          turn: S.String,
+          turn: S.BigInt.pipe(T.BigIntString()),
           queued: S.Number,
-          lastSeq: S.String,
-          createdAtMs: S.String,
+          lastSeq: S.BigInt.pipe(T.BigIntString()),
+          createdAtMs: S.BigInt.pipe(T.BigIntString()),
           error: S.String,
           effort: S.String,
         }),
       ).annotate({ identifier: "GetAgentSessionResponse" });
   }
 }
-function __c118(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7526,7 +7772,7 @@ function __c118(j: number): any {
       ).annotate({ identifier: "ClearOrgDomainRequest" });
   }
 }
-function __c119(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7543,13 +7789,13 @@ function __c119(j: number): any {
           scheduleKind: S.String,
           scheduleValue: S.String,
           retentionSecs: S.Number,
-          nextBackupAt: S.String,
-          lastBackupAt: S.String,
+          nextBackupAt: S.BigInt.pipe(T.BigIntString()),
+          lastBackupAt: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "GetBackupScheduleResponse" });
   }
 }
-function __c120(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7560,31 +7806,31 @@ function __c120(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          billing: S.optional(__S(1936, __c121, 0)),
+          billing: S.optional(__S(2016, __c126, 0)),
         }),
       ).annotate({ identifier: "GetBillingResponse" });
   }
 }
-function __c121(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           subscriptionStatus: S.String,
-          pastDueSince: S.String,
+          pastDueSince: S.BigInt.pipe(T.BigIntString()),
           maxVms: S.Number,
           vcpu: S.Number,
-          memoryBytes: S.String,
-          balanceMicro: S.String,
+          memoryBytes: S.BigInt.pipe(T.BigIntString()),
+          balanceMicro: S.BigInt.pipe(T.BigIntString()),
           billingMode: S.String,
           currency: S.String,
           ceilingVcpu: S.Number,
-          ceilingMemoryBytes: S.String,
+          ceilingMemoryBytes: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "BillingInfo" });
   }
 }
-function __c122(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7601,7 +7847,7 @@ function __c122(j: number): any {
       ).annotate({ identifier: "GetConfigResponse" });
   }
 }
-function __c123(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7613,7 +7859,7 @@ function __c123(j: number): any {
       ).annotate({ identifier: "GetOrgBackupsDefaultRequest" });
   }
 }
-function __c124(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7625,7 +7871,7 @@ function __c124(j: number): any {
       ).annotate({ identifier: "GetOrgBackupsDefaultResponse" });
   }
 }
-function __c125(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7644,7 +7890,7 @@ function __c125(j: number): any {
         }),
       ).annotate({ identifier: "OrgBilledVm" });
     case 2:
-      return S.Array(__S(2001, __c125, 1));
+      return S.Array(__S(2081, __c130, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -7653,21 +7899,21 @@ function __c125(j: number): any {
           isAdmin: S.Boolean,
           maxVms: S.Number,
           vcpu: S.Number,
-          memoryBytes: S.String,
+          memoryBytes: S.BigInt.pipe(T.BigIntString()),
           vmCount: S.Number,
-          vms: __S(2002, __c125, 2),
-          balanceMicro: S.String,
+          vms: __S(2082, __c130, 2),
+          balanceMicro: S.BigInt.pipe(T.BigIntString()),
           billingMode: S.String,
-          accruingMicro: S.optional(S.String),
+          accruingMicro: S.optional(S.BigInt.pipe(T.BigIntString())),
           currency: S.String,
           ceilingVcpu: S.Number,
-          ceilingMemoryBytes: S.String,
+          ceilingMemoryBytes: S.BigInt.pipe(T.BigIntString()),
           comped: S.Boolean,
         }),
       ).annotate({ identifier: "GetOrgBillingResponse" });
   }
 }
-function __c126(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7691,7 +7937,7 @@ function __c126(j: number): any {
       ).annotate({ identifier: "GetOrgBotProtectionDefaultResponse" });
   }
 }
-function __c127(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7702,7 +7948,7 @@ function __c127(j: number): any {
       ).annotate({ identifier: "GetOrgDomainRequest" });
   }
 }
-function __c128(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7717,12 +7963,12 @@ function __c128(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          domain: S.optional(__S(2048, __c128, 0)),
+          domain: S.optional(__S(2128, __c133, 0)),
         }),
       ).annotate({ identifier: "GetOrgDomainResponse" });
   }
 }
-function __c129(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7746,7 +7992,7 @@ function __c129(j: number): any {
       ).annotate({ identifier: "GetOrgIdleIgnoreOutboundDefaultResponse" });
   }
 }
-function __c130(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7760,26 +8006,26 @@ function __c130(j: number): any {
       return S.suspend(() =>
         S.Struct({
           vcpu: S.Number,
-          memoryBytes: S.String,
+          memoryBytes: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "GrantedMachineSize" });
     case 2:
-      return S.Array(__S(2081, __c130, 1));
+      return S.Array(__S(2161, __c135, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           set: S.Boolean,
           vcpu: S.Number,
-          memoryBytes: S.String,
+          memoryBytes: S.BigInt.pipe(T.BigIntString()),
           ceilingVcpu: S.Number,
-          ceilingMemoryBytes: S.String,
-          grantedSizes: __S(2082, __c130, 2),
+          ceilingMemoryBytes: S.BigInt.pipe(T.BigIntString()),
+          grantedSizes: __S(2162, __c135, 2),
           region: S.String,
         }),
       ).annotate({ identifier: "GetOrgMachineDefaultsResponse" });
   }
 }
-function __c131(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7797,13 +8043,13 @@ function __c131(j: number): any {
           maxVms: S.Number,
           vmCount: S.Number,
           isOwner: S.Boolean,
-          requestedAt: S.String,
+          requestedAt: S.BigInt.pipe(T.BigIntString()),
           requestedMaxVms: S.Number,
         }),
       ).annotate({ identifier: "GetOrgMachineLimitResponse" });
   }
 }
-function __c132(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7824,7 +8070,7 @@ function __c132(j: number): any {
       ).annotate({ identifier: "CloseAgentSessionResponse" });
   }
 }
-function __c133(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7835,38 +8081,67 @@ function __c133(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
+          name: S.String,
+          shared: S.Boolean,
+        }),
+      ).annotate({ identifier: "OrgMemberMachine" });
+    case 2:
+      return S.Array(__S(2209, __c138, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           userId: S.String,
           role: S.String,
           displayName: S.String,
           githubUsername: S.String,
+          machines: __S(2210, __c138, 2),
         }),
       ).annotate({ identifier: "OrgMemberInfo" });
-    case 2:
-      return S.Array(__S(2129, __c133, 1));
-    case 3:
+    case 4:
+      return S.Array(__S(2211, __c138, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           token: S.String.pipe(T.SensitiveValue({})),
           email: S.String,
           acceptUrl: S.String,
-          createdAt: S.String,
-          expiresAt: S.String,
+          createdAt: S.BigInt.pipe(T.BigIntString()),
+          expiresAt: S.BigInt.pipe(T.BigIntString()),
           role: S.String,
           emailStatus: S.String,
         }),
       ).annotate({ identifier: "OrgInviteInfo" });
-    case 4:
-      return S.Array(__S(2131, __c133, 3));
-    case 5:
+    case 6:
+      return S.Array(__S(2213, __c138, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          members: __S(2130, __c133, 2),
-          invites: __S(2132, __c133, 4),
+          members: __S(2212, __c138, 4),
+          invites: __S(2214, __c138, 6),
         }),
       ).annotate({ identifier: "GetOrgMembersResponse" });
   }
 }
-function __c134(j: number): any {
+function __c139(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          orgId: S.optional(S.String),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/GetOrgProxyAuthDefault", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetOrgProxyAuthDefaultRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+        }),
+      ).annotate({ identifier: "GetOrgProxyAuthDefaultResponse" });
+  }
+}
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7885,7 +8160,7 @@ function __c134(j: number): any {
       ).annotate({ identifier: "GetOrgRdpDefaultResponse" });
   }
 }
-function __c135(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7910,51 +8185,51 @@ function __c135(j: number): any {
       ).annotate({ identifier: "GetOrgSnapshotVersionsKeepResponse" });
   }
 }
-function __c136(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           org: S.optional(S.String),
-          since: S.optional(S.String),
-          until: S.optional(S.String),
+          since: S.optional(S.BigInt.pipe(T.BigIntString())),
+          until: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/GetOrgUsage", code: 200 })),
       ).annotate({ identifier: "GetOrgUsageRequest" });
     case 1:
-      return S.Array(__S(2194, __c137, 2));
+      return S.Array(__S(2290, __c143, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
           orgId: S.String,
           org: S.String,
-          periodStart: S.String,
-          periodEnd: S.String,
+          periodStart: S.BigInt.pipe(T.BigIntString()),
+          periodEnd: S.BigInt.pipe(T.BigIntString()),
           currency: S.String,
-          rates: S.optional(__S(2192, __c137, 0)),
-          totalCostMicro: S.String,
-          vms: __S(2177, __c136, 1),
+          rates: S.optional(__S(2288, __c143, 0)),
+          totalCostMicro: S.BigInt.pipe(T.BigIntString()),
+          vms: __S(2273, __c142, 1),
           complete: S.Boolean,
         }),
       ).annotate({ identifier: "GetOrgUsageResponse" });
   }
 }
-function __c137(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          vcpuHourMicro: S.String,
-          ramGibHourMicro: S.String,
-          diskGibHourMicro: S.String,
+          vcpuHourMicro: S.BigInt.pipe(T.BigIntString()),
+          ramGibHourMicro: S.BigInt.pipe(T.BigIntString()),
+          diskGibHourMicro: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "UsageRates" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          running: S.String,
-          standby: S.String,
-          hibernated: S.String,
-          stopped: S.String,
+          running: S.BigInt.pipe(T.BigIntString()),
+          standby: S.BigInt.pipe(T.BigIntString()),
+          hibernated: S.BigInt.pipe(T.BigIntString()),
+          stopped: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "StateSeconds" });
     case 2:
@@ -7967,19 +8242,19 @@ function __c137(j: number): any {
           sharing: S.String,
           status: S.String,
           vcpu: S.Number,
-          memoryBytes: S.String,
-          diskBytes: S.String,
-          seconds: S.optional(__S(2193, __c137, 1)),
+          memoryBytes: S.BigInt.pipe(T.BigIntString()),
+          diskBytes: S.BigInt.pipe(T.BigIntString()),
+          seconds: S.optional(__S(2289, __c143, 1)),
           vcpuHours: S.Number,
           ramGibHours: S.Number,
           diskGibHours: S.Number,
-          costMicro: S.String,
+          costMicro: S.BigInt.pipe(T.BigIntString()),
           complete: S.Boolean,
         }),
       ).annotate({ identifier: "VmUsage" });
   }
 }
-function __c138(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7991,27 +8266,27 @@ function __c138(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          snapshot: S.optional(__S(2224, __c139, 0)),
+          snapshot: S.optional(__S(2320, __c145, 0)),
         }),
       ).annotate({ identifier: "GetSnapshotResponse" });
   }
 }
-function __c139(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           snapshotId: S.String,
           name: S.String,
-          version: S.String,
+          version: S.BigInt.pipe(T.BigIntString()),
           status: S.String,
-          sizeBytes: S.String,
-          updatedAt: S.String,
+          sizeBytes: S.BigInt.pipe(T.BigIntString()),
+          updatedAt: S.BigInt.pipe(T.BigIntString()),
           vcpu: S.Number,
-          memoryBytes: S.String,
-          useCount: S.String,
-          createdAt: S.String,
-          failedVersion: S.String,
+          memoryBytes: S.BigInt.pipe(T.BigIntString()),
+          useCount: S.BigInt.pipe(T.BigIntString()),
+          createdAt: S.BigInt.pipe(T.BigIntString()),
+          failedVersion: S.BigInt.pipe(T.BigIntString()),
           failureReason: S.String,
           archived: S.Boolean,
           storage: S.String,
@@ -8021,7 +8296,7 @@ function __c139(j: number): any {
       ).annotate({ identifier: "SnapshotInfo" });
   }
 }
-function __c140(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8031,7 +8306,7 @@ function __c140(j: number): any {
       ).annotate({ identifier: "GetTeamRequest" });
   }
 }
-function __c141(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8041,30 +8316,30 @@ function __c141(j: number): any {
       ).annotate({ identifier: "GetVmRequest" });
   }
 }
-function __c142(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           vmId: S.optional(S.String),
-          since: S.optional(S.String),
-          until: S.optional(S.String),
+          since: S.optional(S.BigInt.pipe(T.BigIntString())),
+          until: S.optional(S.BigInt.pipe(T.BigIntString())),
           org: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/GetVmUsage", code: 200 })),
       ).annotate({ identifier: "GetVmUsageRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          periodStart: S.String,
-          periodEnd: S.String,
+          periodStart: S.BigInt.pipe(T.BigIntString()),
+          periodEnd: S.BigInt.pipe(T.BigIntString()),
           currency: S.String,
-          rates: S.optional(__S(2192, __c137, 0)),
-          usage: S.optional(__S(2194, __c137, 2)),
+          rates: S.optional(__S(2288, __c143, 0)),
+          usage: S.optional(__S(2290, __c143, 2)),
         }),
       ).annotate({ identifier: "GetVmUsageResponse" });
   }
 }
-function __c143(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8074,26 +8349,7 @@ function __c143(j: number): any {
       ).annotate({ identifier: "HibernateVmRequest" });
   }
 }
-function __c144(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          vmId: S.optional(S.String),
-          sessionId: S.optional(S.String),
-          clearQueue: S.optional(S.Boolean),
-          turn: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/InterruptAgent", code: 200 })),
-      ).annotate({ identifier: "InterruptAgentRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          turn: S.String,
-        }),
-      ).annotate({ identifier: "InterruptAgentResponse" });
-  }
-}
-function __c145(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8103,6 +8359,7 @@ function __c145(j: number): any {
           code: S.optional(S.String),
           handle: S.optional(S.String),
           org: S.optional(S.String),
+          remoteControl: S.optional(S.Boolean),
         }).pipe(
           T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/CompleteAgentLogin", code: 200 }),
         ),
@@ -8111,12 +8368,12 @@ function __c145(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pending: S.Boolean,
-          login: S.optional(__S(2336, __c146, 0)),
+          login: S.optional(__S(2416, __c151, 0)),
         }),
       ).annotate({ identifier: "CompleteAgentLoginResponse" });
   }
 }
-function __c146(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8125,12 +8382,32 @@ function __c146(j: number): any {
           signedIn: S.Boolean,
           account: S.String,
           orgId: S.String,
-          updatedAtMs: S.String,
+          updatedAtMs: S.BigInt.pipe(T.BigIntString()),
+          remoteControl: S.Boolean,
         }),
       ).annotate({ identifier: "AgentLogin" });
   }
 }
-function __c147(j: number): any {
+function __c152(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          vmId: S.optional(S.String),
+          sessionId: S.optional(S.String),
+          clearQueue: S.optional(S.Boolean),
+          turn: S.optional(S.BigInt.pipe(T.BigIntString())),
+        }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/InterruptAgent", code: 200 })),
+      ).annotate({ identifier: "InterruptAgentRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          turn: S.BigInt.pipe(T.BigIntString()),
+        }),
+      ).annotate({ identifier: "InterruptAgentResponse" });
+  }
+}
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8145,14 +8422,14 @@ function __c147(j: number): any {
         S.Struct({
           token: S.String.pipe(T.SensitiveValue({})),
           acceptUrl: S.String,
-          expiresAt: S.String,
-          createdAt: S.String,
+          expiresAt: S.BigInt.pipe(T.BigIntString()),
+          createdAt: S.BigInt.pipe(T.BigIntString()),
           emailStatus: S.String,
         }),
       ).annotate({ identifier: "InviteOrgMemberResponse" });
   }
 }
-function __c148(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8164,7 +8441,7 @@ function __c148(j: number): any {
       ).annotate({ identifier: "LinkSshKeyRequest" });
   }
 }
-function __c149(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8172,7 +8449,7 @@ function __c149(j: number): any {
           org: S.optional(S.String),
           vmId: S.optional(S.String),
           sessionId: S.optional(S.String),
-          sinceMs: S.optional(S.String),
+          sinceMs: S.optional(S.BigInt.pipe(T.BigIntString())),
           limit: S.optional(S.Number),
           pageToken: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/ListAgentRuns", code: 200 })),
@@ -8186,29 +8463,29 @@ function __c149(j: number): any {
           harness: S.String,
           harnessVersion: S.String,
           model: S.String,
-          turn: S.String,
+          turn: S.BigInt.pipe(T.BigIntString()),
           startedBy: S.String,
           reason: S.String,
           error: S.String,
-          startedAtMs: S.String,
-          endedAtMs: S.String,
+          startedAtMs: S.BigInt.pipe(T.BigIntString()),
+          endedAtMs: S.BigInt.pipe(T.BigIntString()),
           steps: S.Number,
-          usage: S.optional(__S(1184, __c74, 0)),
+          usage: S.optional(__S(1264, __c79, 0)),
           effort: S.String,
         }),
       ).annotate({ identifier: "AgentRun" });
     case 2:
-      return S.Array(__S(2385, __c149, 1));
+      return S.Array(__S(2481, __c155, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          runs: __S(2386, __c149, 2),
+          runs: __S(2482, __c155, 2),
           nextPageToken: S.String,
         }),
       ).annotate({ identifier: "ListAgentRunsResponse" });
   }
 }
-function __c150(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8220,16 +8497,16 @@ function __c150(j: number): any {
         ),
       ).annotate({ identifier: "ListAgentSessionsRequest" });
     case 1:
-      return S.Array(__S(1872, __c117, 0));
+      return S.Array(__S(1952, __c122, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          sessions: __S(2401, __c150, 1),
+          sessions: __S(2497, __c156, 1),
         }),
       ).annotate({ identifier: "ListAgentSessionsResponse" });
   }
 }
-function __c151(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8243,9 +8520,9 @@ function __c151(j: number): any {
           id: S.String,
           name: S.String,
           keyPrefix: S.String,
-          createdAt: S.String,
-          lastUsedAt: S.String,
-          expiresAt: S.String,
+          createdAt: S.BigInt.pipe(T.BigIntString()),
+          lastUsedAt: S.BigInt.pipe(T.BigIntString()),
+          expiresAt: S.BigInt.pipe(T.BigIntString()),
           org: S.String,
           kind: S.String,
           createdBy: S.String,
@@ -8253,16 +8530,16 @@ function __c151(j: number): any {
         }),
       ).annotate({ identifier: "ApiKeyInfo" });
     case 2:
-      return S.Array(__S(2417, __c151, 1));
+      return S.Array(__S(2513, __c157, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          keys: __S(2418, __c151, 2),
+          keys: __S(2514, __c157, 2),
         }),
       ).annotate({ identifier: "ListApiKeysResponse" });
   }
 }
-function __c152(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8275,31 +8552,31 @@ function __c152(j: number): any {
         S.Struct({
           backupId: S.String,
           status: S.String,
-          sizeBytes: S.String,
+          sizeBytes: S.BigInt.pipe(T.BigIntString()),
           checksum: S.String,
           pointsToBackupId: S.String,
-          createdAt: S.String,
-          expiresAt: S.String,
+          createdAt: S.BigInt.pipe(T.BigIntString()),
+          expiresAt: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "BackupInfo" });
     case 2:
-      return S.Array(__S(2433, __c152, 1));
+      return S.Array(__S(2529, __c158, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          backups: __S(2434, __c152, 2),
+          backups: __S(2530, __c158, 2),
         }),
       ).annotate({ identifier: "ListBackupsResponse" });
   }
 }
-function __c153(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           org: S.optional(S.String),
-          since: S.optional(S.String),
-          until: S.optional(S.String),
+          since: S.optional(S.BigInt.pipe(T.BigIntString())),
+          until: S.optional(S.BigInt.pipe(T.BigIntString())),
           pageToken: S.optional(S.String),
           pageSize: S.optional(S.Number),
           granularity: S.optional(S.String),
@@ -8312,27 +8589,27 @@ function __c153(j: number): any {
         S.Struct({
           entryId: S.String,
           kind: S.String,
-          amountMicro: S.String,
-          createdAt: S.String,
+          amountMicro: S.BigInt.pipe(T.BigIntString()),
+          createdAt: S.BigInt.pipe(T.BigIntString()),
           charges: S.Number,
         }),
       ).annotate({ identifier: "BillingActivityEntry" });
     case 2:
-      return S.Array(__S(2449, __c153, 1));
+      return S.Array(__S(2545, __c159, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           currency: S.String,
-          balanceMicro: S.String,
-          entries: __S(2450, __c153, 2),
+          balanceMicro: S.BigInt.pipe(T.BigIntString()),
+          entries: __S(2546, __c159, 2),
           nextPageToken: S.String,
           comped: S.Boolean,
-          chargedThrough: S.String,
+          chargedThrough: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "ListBillingActivityResponse" });
   }
 }
-function __c154(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8346,70 +8623,41 @@ function __c154(j: number): any {
           checkpointId: S.String,
           name: S.String,
           status: S.String,
-          sizeBytes: S.String,
-          createdAt: S.String,
+          sizeBytes: S.BigInt.pipe(T.BigIntString()),
+          createdAt: S.BigInt.pipe(T.BigIntString()),
           createdBy: S.String,
           available: S.Boolean,
         }),
       ).annotate({ identifier: "CheckpointInfo" });
     case 2:
-      return S.Array(__S(2465, __c154, 1));
+      return S.Array(__S(2561, __c160, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          checkpoints: __S(2466, __c154, 2),
+          checkpoints: __S(2562, __c160, 2),
         }),
       ).annotate({ identifier: "ListCheckpointsResponse" });
   }
 }
-function __c155(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(
+        S.Struct({
+          org: S.optional(S.String),
+        }).pipe(
           T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/ListCustomDomains", code: 200 }),
         ),
       ).annotate({ identifier: "ListCustomDomainsRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          domains: __S(1312, __c82, 0),
+          domains: __S(1392, __c87, 0),
         }),
       ).annotate({ identifier: "ListCustomDomainsResponse" });
   }
 }
-function __c156(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          vmId: S.optional(S.String),
-          path: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/ListDir", code: 200 })),
-      ).annotate({ identifier: "ListDirRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          isDir: S.Boolean,
-          sizeBytes: S.String,
-          permissions: S.String,
-          modifiedAt: S.String,
-          addedAt: S.String,
-        }),
-      ).annotate({ identifier: "DirEntry" });
-    case 2:
-      return S.Array(__S(2497, __c156, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          entries: __S(2498, __c156, 2),
-          truncated: S.Boolean,
-        }),
-      ).annotate({ identifier: "ListDirResponse" });
-  }
-}
-function __c157(j: number): any {
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8421,13 +8669,13 @@ function __c157(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          to: S.optional(__S(2512, __c157, 0)),
+          to: S.optional(__S(2592, __c162, 0)),
         }),
       ).annotate({ identifier: "ComputerMouseMove" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          at: S.optional(__S(2512, __c157, 0)),
+          at: S.optional(__S(2592, __c162, 0)),
           button: S.optional(S.String),
           count: S.optional(S.Number),
           modifiers: S.optional(S.String),
@@ -8436,16 +8684,16 @@ function __c157(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          at: S.optional(__S(2512, __c157, 0)),
+          at: S.optional(__S(2592, __c162, 0)),
           button: S.optional(S.String),
         }),
       ).annotate({ identifier: "ComputerMouseButton" });
     case 4:
-      return S.Array(__S(2512, __c157, 0));
+      return S.Array(__S(2592, __c162, 0));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          path: S.optional(__S(2516, __c157, 4)),
+          path: S.optional(__S(2596, __c162, 4)),
           button: S.optional(S.String),
           modifiers: S.optional(S.String),
         }),
@@ -8453,7 +8701,7 @@ function __c157(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          at: S.optional(__S(2512, __c157, 0)),
+          at: S.optional(__S(2592, __c162, 0)),
           deltaX: S.optional(S.Number),
           deltaY: S.optional(S.Number),
           modifiers: S.optional(S.String),
@@ -8502,7 +8750,7 @@ function __c157(j: number): any {
           quality: S.optional(S.Number),
           maxWidth: S.optional(S.Number),
           maxHeight: S.optional(S.Number),
-          region: S.optional(__S(2523, __c157, 11)),
+          region: S.optional(__S(2603, __c162, 11)),
           delayMs: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ComputerScreenshotOptions" });
@@ -8512,18 +8760,18 @@ function __c157(j: number): any {
           vmId: S.optional(S.String),
           screenshot: S.optional(__S(48, __c3, 0)),
           cursorPosition: S.optional(__S(48, __c3, 0)),
-          mouseMove: S.optional(__S(2513, __c157, 1)),
-          click: S.optional(__S(2514, __c157, 2)),
-          mouseDown: S.optional(__S(2515, __c157, 3)),
-          mouseUp: S.optional(__S(2515, __c157, 3)),
-          drag: S.optional(__S(2517, __c157, 5)),
-          scroll: S.optional(__S(2518, __c157, 6)),
-          type: S.optional(__S(2519, __c157, 7)),
-          key: S.optional(__S(2520, __c157, 8)),
-          wait: S.optional(__S(2521, __c157, 9)),
-          setScreenSize: S.optional(__S(2522, __c157, 10)),
+          mouseMove: S.optional(__S(2593, __c162, 1)),
+          click: S.optional(__S(2594, __c162, 2)),
+          mouseDown: S.optional(__S(2595, __c162, 3)),
+          mouseUp: S.optional(__S(2595, __c162, 3)),
+          drag: S.optional(__S(2597, __c162, 5)),
+          scroll: S.optional(__S(2598, __c162, 6)),
+          type: S.optional(__S(2599, __c162, 7)),
+          key: S.optional(__S(2600, __c162, 8)),
+          wait: S.optional(__S(2601, __c162, 9)),
+          setScreenSize: S.optional(__S(2602, __c162, 10)),
           returnScreenshot: S.optional(S.Boolean),
-          screenshotOptions: S.optional(__S(2524, __c157, 12)),
+          screenshotOptions: S.optional(__S(2604, __c162, 12)),
         }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/ComputerAction", code: 200 })),
       ).annotate({ identifier: "ComputerActionRequest" });
     case 14:
@@ -8540,14 +8788,45 @@ function __c157(j: number): any {
         S.Struct({
           screenWidth: S.Number,
           screenHeight: S.Number,
-          cursor: S.optional(__S(2512, __c157, 0)),
-          screenshot: S.optional(__S(2526, __c157, 14)),
+          cursor: S.optional(__S(2592, __c162, 0)),
+          screenshot: S.optional(__S(2606, __c162, 14)),
           screenHeld: S.Boolean,
         }),
       ).annotate({ identifier: "ComputerActionResponse" });
   }
 }
-function __c158(j: number): any {
+function __c163(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          vmId: S.optional(S.String),
+          path: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/ListDir", code: 200 })),
+      ).annotate({ identifier: "ListDirRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          isDir: S.Boolean,
+          sizeBytes: S.BigInt.pipe(T.BigIntString()),
+          permissions: S.String,
+          modifiedAt: S.BigInt.pipe(T.BigIntString()),
+          addedAt: S.BigInt.pipe(T.BigIntString()),
+        }),
+      ).annotate({ identifier: "DirEntry" });
+    case 2:
+      return S.Array(__S(2609, __c163, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          entries: __S(2610, __c163, 2),
+          truncated: S.Boolean,
+        }),
+      ).annotate({ identifier: "ListDirResponse" });
+  }
+}
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8565,44 +8844,44 @@ function __c158(j: number): any {
         }),
       ).annotate({ identifier: "DiskAttachment" });
     case 2:
-      return S.Array(__S(2529, __c158, 1));
+      return S.Array(__S(2625, __c164, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           diskId: S.String,
           name: S.String,
-          sizeBytes: S.String,
+          sizeBytes: S.BigInt.pipe(T.BigIntString()),
           status: S.String,
-          attachments: __S(2530, __c158, 2),
-          createdAt: S.String,
+          attachments: __S(2626, __c164, 2),
+          createdAt: S.BigInt.pipe(T.BigIntString()),
           region: S.String,
         }),
       ).annotate({ identifier: "DiskInfo" });
     case 4:
-      return S.Array(__S(2531, __c158, 3));
+      return S.Array(__S(2627, __c164, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          disks: __S(2532, __c158, 4),
-          elsewhere: __S(2545, __c159, 1),
+          disks: __S(2628, __c164, 4),
+          elsewhere: __S(2641, __c165, 1),
         }),
       ).annotate({ identifier: "ListDisksResponse" });
   }
 }
-function __c159(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           region: S.String,
-          count: S.String,
+          count: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "RegionCount" });
     case 1:
-      return S.Array(__S(2544, __c159, 0));
+      return S.Array(__S(2640, __c165, 0));
   }
 }
-function __c160(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8613,16 +8892,16 @@ function __c160(j: number): any {
         ),
       ).annotate({ identifier: "ListExposedPortsRequest" });
     case 1:
-      return S.Array(__S(1648, __c103, 0));
+      return S.Array(__S(1728, __c108, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          forwards: __S(2561, __c160, 1),
+          forwards: __S(2657, __c166, 1),
         }),
       ).annotate({ identifier: "ListExposedPortsResponse" });
   }
 }
-function __c161(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8636,22 +8915,22 @@ function __c161(j: number): any {
           id: S.String,
           version: S.String,
           midTurnInput: S.Boolean,
-          models: __S(992, __c62, 0),
-          efforts: __S(992, __c62, 0),
+          models: __S(1008, __c63, 0),
+          efforts: __S(1008, __c63, 0),
           apiKeyEnv: S.String,
         }),
       ).annotate({ identifier: "Harness" });
     case 2:
-      return S.Array(__S(2577, __c161, 1));
+      return S.Array(__S(2673, __c167, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          harnesses: __S(2578, __c161, 2),
+          harnesses: __S(2674, __c167, 2),
         }),
       ).annotate({ identifier: "ListHarnessesResponse" });
   }
 }
-function __c162(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8668,16 +8947,16 @@ function __c162(j: number): any {
         }),
       ).annotate({ identifier: "NetworkInfo" });
     case 2:
-      return S.Array(__S(2593, __c162, 1));
+      return S.Array(__S(2689, __c168, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          networks: __S(2594, __c162, 2),
+          networks: __S(2690, __c168, 2),
         }),
       ).annotate({ identifier: "ListNetworksResponse" });
   }
 }
-function __c163(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8695,17 +8974,17 @@ function __c163(j: number): any {
         }),
       ).annotate({ identifier: "OrgSummary" });
     case 2:
-      return S.Array(__S(2609, __c163, 1));
+      return S.Array(__S(2705, __c169, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          orgs: __S(2610, __c163, 2),
+          orgs: __S(2706, __c169, 2),
           defaultOrgId: S.String,
         }),
       ).annotate({ identifier: "ListOrgsResponse" });
   }
 }
-function __c164(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8726,19 +9005,23 @@ function __c164(j: number): any {
           vmId: S.String,
           portMode: S.String,
           effectivePort: S.Number,
+          auth: S.Boolean,
+          authSetting: S.String,
+          authSource: S.String,
+          authPreflight: S.Boolean,
         }),
       ).annotate({ identifier: "ProxyInfo" });
     case 2:
-      return S.Array(__S(2625, __c164, 1));
+      return S.Array(__S(2721, __c170, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          proxies: __S(2626, __c164, 2),
+          proxies: __S(2722, __c170, 2),
         }),
       ).annotate({ identifier: "ListProxiesResponse" });
   }
 }
-function __c165(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8754,16 +9037,16 @@ function __c165(j: number): any {
         }),
       ).annotate({ identifier: "ProxyNodeInfo" });
     case 2:
-      return S.Array(__S(2641, __c165, 1));
+      return S.Array(__S(2737, __c171, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          proxies: __S(2642, __c165, 2),
+          proxies: __S(2738, __c171, 2),
         }),
       ).annotate({ identifier: "ListProxyNodesResponse" });
   }
 }
-function __c166(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8786,18 +9069,18 @@ function __c166(j: number): any {
         }),
       ).annotate({ identifier: "Region" });
     case 2:
-      return S.Array(__S(2657, __c166, 1));
+      return S.Array(__S(2753, __c172, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          regions: __S(2658, __c166, 2),
+          regions: __S(2754, __c172, 2),
           orgId: S.String,
           thisRegion: S.String,
         }),
       ).annotate({ identifier: "ListRegionsResponse" });
   }
 }
-function __c167(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8807,17 +9090,29 @@ function __c167(j: number): any {
         }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/ListSnapshots", code: 200 })),
       ).annotate({ identifier: "ListSnapshotsRequest" });
     case 1:
-      return S.Array(__S(2224, __c139, 0));
+      return S.Array(__S(2320, __c145, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          snapshots: __S(2673, __c167, 1),
-          elsewhere: __S(2545, __c159, 1),
+          snapshots: __S(2769, __c173, 1),
+          elsewhere: __S(2641, __c165, 1),
         }),
       ).annotate({ identifier: "ListSnapshotsResponse" });
   }
 }
-function __c168(j: number): any {
+function __c174(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          vmId: S.optional(S.String),
+          oldPath: S.optional(S.String),
+          newPath: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/CopyPath", code: 200 })),
+      ).annotate({ identifier: "CopyPathRequest" });
+  }
+}
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8831,43 +9126,31 @@ function __c168(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          version: S.String,
+          version: S.BigInt.pipe(T.BigIntString()),
           current: S.Boolean,
           status: S.String,
           storage: S.String,
-          sizeBytes: S.String,
-          createdAt: S.String,
+          sizeBytes: S.BigInt.pipe(T.BigIntString()),
+          createdAt: S.BigInt.pipe(T.BigIntString()),
           vcpu: S.Number,
-          memoryBytes: S.String,
+          memoryBytes: S.BigInt.pipe(T.BigIntString()),
           os: S.String,
           staged: S.Boolean,
         }),
       ).annotate({ identifier: "SnapshotVersionInfo" });
     case 2:
-      return S.Array(__S(2689, __c168, 1));
+      return S.Array(__S(2801, __c175, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           snapshotId: S.String,
           name: S.String,
-          versions: __S(2690, __c168, 2),
+          versions: __S(2802, __c175, 2),
         }),
       ).annotate({ identifier: "ListSnapshotVersionsResponse" });
   }
 }
-function __c169(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          vmId: S.optional(S.String),
-          oldPath: S.optional(S.String),
-          newPath: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/CopyPath", code: 200 })),
-      ).annotate({ identifier: "CopyPathRequest" });
-  }
-}
-function __c170(j: number): any {
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8876,16 +9159,16 @@ function __c170(j: number): any {
         }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/ListTeams", code: 200 })),
       ).annotate({ identifier: "ListTeamsRequest" });
     case 1:
-      return S.Array(__S(1234, __c77, 2));
+      return S.Array(__S(1314, __c82, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          teams: __S(2721, __c170, 1),
+          teams: __S(2817, __c176, 1),
         }),
       ).annotate({ identifier: "ListTeamsResponse" });
   }
 }
-function __c171(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8897,21 +9180,21 @@ function __c171(j: number): any {
       return S.suspend(() =>
         S.Struct({
           jti: S.String,
-          createdAt: S.String,
-          expiresAt: S.String,
+          createdAt: S.BigInt.pipe(T.BigIntString()),
+          expiresAt: S.BigInt.pipe(T.BigIntString()),
         }),
       ).annotate({ identifier: "TokenInfo" });
     case 2:
-      return S.Array(__S(2737, __c171, 1));
+      return S.Array(__S(2833, __c177, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          tokens: __S(2738, __c171, 2),
+          tokens: __S(2834, __c177, 2),
         }),
       ).annotate({ identifier: "ListTokensResponse" });
   }
 }
-function __c172(j: number): any {
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8927,45 +9210,46 @@ function __c172(j: number): any {
           kind: S.String,
           scope: S.String,
           value: S.String,
-          domains: __S(992, __c62, 0),
+          domains: __S(1008, __c63, 0),
           boundMachines: S.Number,
-          replaceIn: __S(992, __c62, 0),
+          replaceIn: __S(1008, __c63, 0),
         }),
       ).annotate({ identifier: "VarItem" });
     case 2:
-      return S.Array(__S(2753, __c172, 1));
+      return S.Array(__S(2849, __c178, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          vars: __S(2754, __c172, 2),
+          vars: __S(2850, __c178, 2),
         }),
       ).annotate({ identifier: "ListVarsResponse" });
   }
 }
-function __c173(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           org: S.optional(S.String),
           allContexts: S.optional(S.Boolean),
-          labelSelector: S.optional(__S(992, __c62, 0)),
+          labelSelector: S.optional(__S(1008, __c63, 0)),
           withElsewhere: S.optional(S.Boolean),
+          owner: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/ListVms", code: 200 })),
       ).annotate({ identifier: "ListVmsRequest" });
     case 1:
-      return S.Array(__S(1333, __c83, 5));
+      return S.Array(__S(1413, __c88, 5));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          vms: __S(2769, __c173, 1),
+          vms: __S(2865, __c179, 1),
           sshHostKey: S.String,
-          elsewhere: __S(2545, __c159, 1),
+          elsewhere: __S(2641, __c165, 1),
         }),
       ).annotate({ identifier: "ListVmsResponse" });
   }
 }
-function __c174(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8976,7 +9260,7 @@ function __c174(j: number): any {
       ).annotate({ identifier: "MkdirRequest" });
   }
 }
-function __c175(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8986,7 +9270,7 @@ function __c175(j: number): any {
       ).annotate({ identifier: "RebootVmRequest" });
   }
 }
-function __c176(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8998,18 +9282,25 @@ function __c176(j: number): any {
       ).annotate({ identifier: "RemoveCustomDomainRequest" });
   }
 }
-function __c177(j: number): any {
+function __c183(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           orgId: S.optional(S.String),
           userId: S.optional(S.String),
+          deleteMachines: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/RemoveOrgMember", code: 200 })),
       ).annotate({ identifier: "RemoveOrgMemberRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          deletedMachines: __S(1008, __c63, 0),
+        }),
+      ).annotate({ identifier: "RemoveOrgMemberResponse" });
   }
 }
-function __c178(j: number): any {
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9020,29 +9311,6 @@ function __c178(j: number): any {
           T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/RemoveTeamMember", code: 200 }),
         ),
       ).annotate({ identifier: "RemoveTeamMemberRequest" });
-  }
-}
-function __c179(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          org: S.optional(S.String),
-          kind: S.optional(S.String),
-          name: S.optional(S.String),
-          scope: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/boxd.api.v1.BoxdApi/RemoveVar", code: 200 })),
-      ).annotate({ identifier: "RemoveVarRequest" });
-  }
-}
-function __c180(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          message: S.String,
-        }),
-      ).annotate({ identifier: "RemoveVarResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

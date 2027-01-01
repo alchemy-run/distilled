@@ -3,10 +3,8 @@
   "patches": [
     {
       "op": "add",
-      "path": "/shapes/com.limrun#IOSDeviceStateRestoreStatus/members/downloadUrl/traits",
-      "value": {
-        "smithy.api#sensitive": {}
-      }
+      "path": "/shapes/com.limrun#IOSDeviceStateRestoreStatus/members/downloadUrl/traits/smithy.api#sensitive",
+      "value": {}
     },
     {
       "op": "add",

@@ -1,0 +1,12 @@
+{
+  "description": "`GET /library/{libraryId}/videos/{videoId}/storage` is the one read the library's read-only API key may not make, and the spec lists no 403 for it. Observed live on video.bunnycdn.com, 2026-12-19: with `AccessKey: <VideoLibrary.ReadOnlyApiKey>` it answers 403 `{\"Success\":false,\"Message\":\"Forbidden: You do not have required permissions.\",\"StatusCode\":403}` (for an existing video and for a missing one), while the same request with `AccessKey: <VideoLibrary.ApiKey>` answers 200 `{\"data\":{\"encoded\":{},\"thumbnails\":0,...},\"success\":true,\"message\":\"OK\",\"statusCode\":200}`. The read-only key reads the video, the list, play data, heatmap, statistics, oEmbed and the collections (all 200 in the same run).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoGetVideoStorageSize/errors/-",
+      "value": {
+        "target": "net.bunny.stream#Forbidden"
+      }
+    }
+  ]
+}

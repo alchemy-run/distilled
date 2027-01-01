@@ -63,6 +63,7 @@ const coinbaseSpec: SdkSpec = {
     serviceErrors: "CoinbaseServiceErrors",
     protocol: "CoinbaseProtocol",
     retry: "Retry.Retry",
+    noAuth: { protocol: "CoinbasePublicProtocol", contextType: "CoinbasePublicOpContext" },
   },
 
   sourceNote: ".generated-specs (specs/spec-mirror-coinbase/specs/openapi.yaml)",

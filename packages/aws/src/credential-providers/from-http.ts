@@ -90,86 +90,90 @@ let httpWarningsEmitted = false;
  * an `Authorization` token from `AWS_CONTAINER_AUTHORIZATION_TOKEN[_FILE]`.
  */
 export const httpSource = (options: FromHttpOptions = {}): CredentialSource =>
-  Effect.suspend(() => {
-    const relative = env(ENV_CMDS_RELATIVE_URI);
-    const full = env(ENV_CMDS_FULL_URI);
-    const token = env(ENV_CMDS_AUTH_TOKEN);
-    const tokenFile = env(ENV_CMDS_AUTH_TOKEN_FILE);
-    if (!httpWarningsEmitted) {
-      if (relative && full) {
-        httpWarningsEmitted = true;
-        console.warn(
-          `Both ${ENV_CMDS_RELATIVE_URI} and ${ENV_CMDS_FULL_URI} are set; ${ENV_CMDS_RELATIVE_URI} takes precedence.`,
-        );
+  Effect.flatMap(
+    Effect.all([
+      env(ENV_CMDS_RELATIVE_URI),
+      env(ENV_CMDS_FULL_URI),
+      env(ENV_CMDS_AUTH_TOKEN),
+      env(ENV_CMDS_AUTH_TOKEN_FILE),
+    ]),
+    ([relative, full, token, tokenFile]) => {
+      if (!httpWarningsEmitted) {
+        if (relative && full) {
+          httpWarningsEmitted = true;
+          console.warn(
+            `Both ${ENV_CMDS_RELATIVE_URI} and ${ENV_CMDS_FULL_URI} are set; ${ENV_CMDS_RELATIVE_URI} takes precedence.`,
+          );
+        }
+        if (token && tokenFile) {
+          httpWarningsEmitted = true;
+          console.warn(
+            `Both ${ENV_CMDS_AUTH_TOKEN} and ${ENV_CMDS_AUTH_TOKEN_FILE} are set; ${ENV_CMDS_AUTH_TOKEN_FILE} takes precedence.`,
+          );
+        }
       }
-      if (token && tokenFile) {
-        httpWarningsEmitted = true;
-        console.warn(
-          `Both ${ENV_CMDS_AUTH_TOKEN} and ${ENV_CMDS_AUTH_TOKEN_FILE} are set; ${ENV_CMDS_AUTH_TOKEN_FILE} takes precedence.`,
-        );
-      }
-    }
-    const host = relative ? `${DEFAULT_LINK_LOCAL_HOST}${relative}` : full;
-    if (!host) {
-      return Effect.fail(
-        new CredentialSourceError({
-          message: `No HTTP credential provider host provided.
+      const host = relative ? `${DEFAULT_LINK_LOCAL_HOST}${relative}` : full;
+      if (!host) {
+        return Effect.fail(
+          new CredentialSourceError({
+            message: `No HTTP credential provider host provided.
 Set ${ENV_CMDS_FULL_URI} or ${ENV_CMDS_RELATIVE_URI}.`,
-        }),
-      );
-    }
-    let url: URL;
-    try {
-      url = new URL(host);
-    } catch (cause) {
-      return Effect.fail(
-        new CredentialSourceError({
-          message: `${host} is not a valid credential provider URL`,
-          cause,
-        }),
-      );
-    }
-    if (relative && !isEcsHostUrl(url)) {
-      return Effect.fail(new CredentialSourceError({ message: notEcsHostMessage(relative) }));
-    }
-    const rejected = checkUrl(url);
-    if (rejected) return Effect.fail(rejected);
+          }),
+        );
+      }
+      let url: URL;
+      try {
+        url = new URL(host);
+      } catch (cause) {
+        return Effect.fail(
+          new CredentialSourceError({
+            message: `${host} is not a valid credential provider URL`,
+            cause,
+          }),
+        );
+      }
+      if (relative && !isEcsHostUrl(url)) {
+        return Effect.fail(new CredentialSourceError({ message: notEcsHostMessage(relative) }));
+      }
+      const rejected = checkUrl(url);
+      if (rejected) return Effect.fail(rejected);
 
-    const timeoutMs = options.timeout ?? DEFAULT_TIMEOUT_MS;
-    const authorization: Effect.Effect<string | undefined, CredentialSourceError> = tokenFile
-      ? options.readFile
-        ? options.readFile(tokenFile).pipe(
-            Effect.mapError(
-              (cause) =>
-                new CredentialSourceError({
-                  message: `Could not read ${ENV_CMDS_AUTH_TOKEN_FILE} ${tokenFile}.`,
-                  cause,
-                }),
+      const timeoutMs = options.timeout ?? DEFAULT_TIMEOUT_MS;
+      const authorization: Effect.Effect<string | undefined, CredentialSourceError> = tokenFile
+        ? options.readFile
+          ? options.readFile(tokenFile).pipe(
+              Effect.mapError(
+                (cause) =>
+                  new CredentialSourceError({
+                    message: `Could not read ${ENV_CMDS_AUTH_TOKEN_FILE} ${tokenFile}.`,
+                    cause,
+                  }),
+              ),
+              Effect.flatMap(validateToken),
+            )
+          : Effect.fail(
+              new CredentialSourceError({
+                message: `${ENV_CMDS_AUTH_TOKEN_FILE} is not supported in this runtime.`,
+              }),
+            )
+        : token
+          ? validateToken(token)
+          : Effect.succeed(undefined);
+
+      const attempt = authorization.pipe(
+        Effect.flatMap((auth) => getHttpCredentials(url, auth, timeoutMs)),
+      );
+      // Like the SDK: up to `maxRetries` retries, waiting `timeout` between.
+      const maxRetries = options.maxRetries ?? 3;
+      return maxRetries > 0
+        ? Effect.retry(attempt, {
+            schedule: Schedule.spaced(Duration.millis(timeoutMs)).pipe(
+              Schedule.upTo({ times: maxRetries }),
             ),
-            Effect.flatMap(validateToken),
-          )
-        : Effect.fail(
-            new CredentialSourceError({
-              message: `${ENV_CMDS_AUTH_TOKEN_FILE} is not supported in this runtime.`,
-            }),
-          )
-      : token
-        ? validateToken(token)
-        : Effect.succeed(undefined);
-
-    const attempt = authorization.pipe(
-      Effect.flatMap((auth) => getHttpCredentials(url, auth, timeoutMs)),
-    );
-    // Like the SDK: up to `maxRetries` retries, waiting `timeout` between.
-    const maxRetries = options.maxRetries ?? 3;
-    return maxRetries > 0
-      ? Effect.retry(attempt, {
-          schedule: Schedule.spaced(Duration.millis(timeoutMs)).pipe(
-            Schedule.upTo({ times: maxRetries }),
-          ),
-        })
-      : attempt;
-  });
+          })
+        : attempt;
+    },
+  );
 
 const hints = ["Ensure the configured credential endpoint is reachable."];
 

@@ -35,17 +35,19 @@
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
-import { checkLabel } from "@distilled.cloud/core/protocol-http";
+import { baseUrlFromConfig } from "@distilled.cloud/core/protocol-http";
+import { reveal } from "@distilled.cloud/core/redacted";
+import { responseStatusOf } from "@distilled.cloud/core/response-status";
+import { lenient } from "@distilled.cloud/core/response-validation";
+import { loadModule } from "@distilled.cloud/core/sdk-error";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
-import * as HttpClientRequest from "effect/http/HttpClientRequest";
-import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
-import * as Schema from "effect/Schema";
+import { invalidSandboxId } from "../sandbox-id.ts";
 import { TokenRequestFailed } from "./errors.ts";
 
 /** Daytona Cloud's v2 API. */
@@ -75,7 +77,7 @@ export interface Config {
    * `token` is a sandbox access token (`Sandboxes.mintSandboxAccessToken`),
    * set by {@link withSandbox} with a `sandboxToken` and by `withSandboxToken`
    * when it minted one. Only such a token travels in a URL
-   * (`attachPty`'s `?daytona_token=`).
+   * (`Pty.connect`'s `?daytona_token=`).
    */
   readonly isSandboxToken?: boolean;
 }
@@ -109,6 +111,16 @@ export class Credentials
     Effect.Effect<Checked<Config>, TokenRequestFailed>
   >()("DaytonaV2Credentials") {}
 
+/**
+ * The v2 API root of the operations that send no credentials. Default
+ * {@link DEFAULT_API_BASE_URL}; `fromApiKey`, `fromJwt` and
+ * `CredentialsFromEnv` set it to their checked `apiBaseUrl`.
+ */
+export const ApiBaseUrl = /*@__PURE__*/ Context.Reference<Effect.Effect<string>>(
+  "DaytonaV2ApiBaseUrl",
+  { defaultValue: () => Effect.succeed(DEFAULT_API_BASE_URL) },
+);
+
 // ============================================================================
 // Checks
 // ============================================================================
@@ -132,7 +144,7 @@ export const resolveToolboxBaseUrl = (toolboxBaseUrl: string, sandboxId: string)
 const invalid = (message: string) => Effect.fail(new ConfigError({ message }));
 
 /**
- * An http(s) URL with a host and no query or fragment, as a base URL: the
+ * An http(s) URL with a host and no user, query or fragment, as a base URL: the
  * trailing `/` removed, any path kept. `{...}` placeholders may appear in the
  * path only, and only when `placeholders` allows them.
  */
@@ -147,25 +159,19 @@ const baseUrl = (
   const authorityEnd = rest.search(/[/?#]/);
   const authority = authorityEnd >= 0 ? rest.slice(0, authorityEnd) : rest;
   const afterAuthority = authorityEnd >= 0 ? rest.slice(authorityEnd) : "";
-  if (/[?#]/.test(afterAuthority)) {
-    return invalid(`${name} must not have a query or fragment: ${trimmed}`);
-  }
   if (/[{}]/.test(authority) || /[{}]/.test(trimmed.slice(0, Math.max(schemeEnd, 0)))) {
-    return invalid(`${name} may hold a {sandboxId} placeholder in its path only: ${trimmed}`);
+    return invalid(`${name} may hold a {sandboxId} placeholder in its path only`);
   }
   if (!placeholders && /[{}]/.test(afterAuthority)) {
-    return invalid(`${name} must not hold a placeholder: ${trimmed}`);
+    return invalid(`${name} must not hold a placeholder`);
   }
   // Parse with the placeholders masked: WHATWG `URL` would encode the braces.
   const masked = trimmed.replace(/\{[^{}/]*\}/g, "placeholder");
   if (/[{}]/.test(masked)) {
-    return invalid(`${name} has an unbalanced placeholder: ${trimmed}`);
+    return invalid(`${name} has an unbalanced placeholder`);
   }
-  if (!URL.canParse(masked)) return invalid(`${name} is not a URL: ${trimmed}`);
-  const url = new URL(masked);
-  if ((url.protocol !== "https:" && url.protocol !== "http:") || url.hostname === "") {
-    return invalid(`${name} must be an http(s) URL with a host: ${trimmed}`);
-  }
+  const checked = baseUrlFromConfig(name, masked);
+  if (typeof checked !== "string") return Effect.fail(checked);
   return Effect.succeed(trimmed.replace(/\/+$/, ""));
 };
 
@@ -175,21 +181,9 @@ const checkToken = (
 ): Effect.Effect<Redacted.Redacted<string>, ConfigError> =>
   Redacted.value(token).trim() === "" ? invalid(`Daytona ${name} is empty`) : Effect.succeed(token);
 
-/** Whether `value` holds a C0 control character or DEL. */
-const hasControl = (value: string): boolean =>
-  Array.from(value).some((c) => c.charCodeAt(0) < 0x20 || c.charCodeAt(0) === 0x7f);
-
-/**
- * A sandbox id goes into the toolbox URL's path as one segment: not blank,
- * no `/`, `?`, `#` or control character, and none of what core's
- * `checkLabel` refuses (`.`, `..`, a lone UTF-16 surrogate).
- */
 const checkSandboxId = (sandboxId: string | undefined): Effect.Effect<void, ConfigError> => {
-  if (sandboxId === undefined) return Effect.void;
-  const message = `Daytona sandboxId must be one non-empty path segment, got ${JSON.stringify(String(sandboxId))}`;
-  return sandboxId.trim() === "" || /[/?#]/.test(sandboxId) || hasControl(sandboxId)
-    ? invalid(message)
-    : checkLabel("sandboxId", sandboxId).pipe(Effect.mapError(() => new ConfigError({ message })));
+  const refused = sandboxId === undefined ? undefined : invalidSandboxId(sandboxId);
+  return refused === undefined ? Effect.void : Effect.fail(refused);
 };
 
 /** A region goes into the `x-daytona-region` header. */
@@ -238,6 +232,19 @@ export interface Endpoints {
   readonly region?: string;
 }
 
+const layerOf = (
+  endpoints: Endpoints,
+  credentials: Effect.Effect<Checked<Config>, TokenRequestFailed>,
+): Effect.Effect<Layer.Layer<Credentials>, ConfigError> =>
+  Effect.map(
+    baseUrl("Daytona apiBaseUrl", endpoints.apiBaseUrl ?? DEFAULT_API_BASE_URL, false),
+    (apiBaseUrl) =>
+      Layer.mergeAll(
+        Layer.succeed(Credentials, credentials),
+        Layer.succeed(ApiBaseUrl, Effect.succeed(apiBaseUrl)),
+      ),
+  );
+
 const configOf = (token: Redacted.Redacted<string>, endpoints: Endpoints): Config => {
   const apiBaseUrl = endpoints.apiBaseUrl ?? DEFAULT_API_BASE_URL;
   return {
@@ -263,9 +270,10 @@ export interface ApiKeyConfig extends Endpoints {
 
 /** A layer from a bearer credential, checked when the layer is built. */
 export const fromApiKey = (config: ApiKeyConfig): Layer.Layer<Credentials, ConfigError> =>
-  Layer.effect(
-    Credentials,
-    Effect.map(check(configOf(config.apiKey, config)), (checked) => Effect.succeed(checked)),
+  Layer.unwrap(
+    Effect.flatMap(check(configOf(config.apiKey, config)), (checked) =>
+      layerOf(config, Effect.succeed(checked)),
+    ),
   );
 
 /** Alias of {@link fromApiKey}. */
@@ -291,12 +299,6 @@ const JWT_TOKEN_TYPE = "urn:ietf:params:oauth:token-type:jwt";
 /** Exchange again this long before the platform token expires. */
 const TOKEN_REFRESH_WINDOW_MS = 30_000;
 
-/** A successful exchange; `access_token` is redacted as it is decoded. */
-const TokenExchange = Schema.Struct({
-  access_token: Schema.Redacted(Schema.String),
-  expires_in: Schema.Number,
-});
-
 /**
  * How long a platform token is reused: until 30 seconds before
  * `expires_in`, but at least half its lifetime, so a short-lived token is
@@ -309,8 +311,9 @@ const reuseFor = (expiresInSeconds: number): number => {
 
 /**
  * Builds the JWT token-exchange cache. The configuration is checked here,
- * once. The returned effect posts `POST <apiBaseUrl>/auth/token` through the
- * captured `HttpClient` on first use, reuses the platform token until shortly
+ * once. The returned effect calls `Auth.exchangeToken`
+ * (`POST <apiBaseUrl>/auth/token`) through the captured `HttpClient` on first
+ * use, reuses the platform token until shortly
  * before it expires, and concurrent resolutions of a cold or stale token
  * share one exchange (core `refreshing`). A failed exchange fails the
  * returned effect with {@link TokenRequestFailed} and is not cached.
@@ -330,41 +333,41 @@ export const makeJwtCredentials = (
       return yield* new ConfigError({ message: "Daytona JWT credentials need a projectId" });
     }
     const url = `${base.apiBaseUrl}/auth/token`;
-    const requestFailed = (reason: string, status: number | undefined) =>
-      new TokenRequestFailed({
-        message: `Daytona token exchange at ${url} failed: ${reason}`,
-        status,
-      });
-    const exchange = client
-      .execute(
-        HttpClientRequest.post(url).pipe(
-          HttpClientRequest.acceptJson,
-          // `subject_token` must match the bearer token on the request.
-          HttpClientRequest.bearerToken(config.jwtToken),
-          HttpClientRequest.setHeader("X-Daytona-Source", "distilled"),
-          HttpClientRequest.bodyJsonUnsafe({
+    const mint = Effect.suspend(() => {
+      const failed = (reason: string, status?: number) =>
+        new TokenRequestFailed({
+          message: `Daytona token exchange at ${url} failed: ${reason}`,
+          ...(status !== undefined ? { status } : {}),
+        });
+      return loadModule(() => import("./token-operation.ts")).pipe(
+        Effect.flatMap(({ exchangeToken }) =>
+          exchangeToken({
             grant_type: TOKEN_EXCHANGE_GRANT_TYPE,
-            subject_token: Redacted.value(config.jwtToken),
+            // `subject_token` must match the bearer token on the request.
+            subject_token: config.jwtToken,
             subject_token_type: JWT_TOKEN_TYPE,
             project_id: config.projectId,
             audience: "daytona:api",
-          }),
-        ),
-      )
-      .pipe(
-        Effect.flatMap(HttpClientResponse.filterStatusOk),
-        Effect.mapError((cause) => requestFailed(cause.message, cause.response?.status)),
-        Effect.flatMap((response) =>
-          HttpClientResponse.schemaBodyJson(TokenExchange)(response).pipe(
-            Effect.mapError((cause) => requestFailed(cause.message, response.status)),
+          }).pipe(
+            Effect.provide(lenient),
+            Effect.provideService(Credentials, Effect.succeed(base)),
+            Effect.provideService(HttpClient.HttpClient, client),
           ),
         ),
+        Effect.mapError((cause) => failed(cause.message || cause._tag, responseStatusOf(cause))),
+        Effect.flatMap((issued) => {
+          const token = reveal(issued?.access_token);
+          if (typeof token !== "string" || typeof issued.expires_in !== "number") {
+            return Effect.fail(failed("the response has no access_token and expires_in"));
+          }
+          return Effect.succeed({
+            // The exchanged token replaces the sign-in token; the rest was checked.
+            config: { ...base, token: Redacted.make(token) },
+            refreshAt: Date.now() + reuseFor(issued.expires_in),
+          });
+        }),
       );
-    const mint = Effect.map(exchange, (token) => ({
-      // The exchanged token replaces the sign-in token; the rest was checked.
-      config: { ...base, token: token.access_token },
-      refreshAt: Date.now() + reuseFor(token.expires_in),
-    }));
+    });
     return refreshing(mint, (cached) => cached.refreshAt, {
       onTimeout: (timeoutMs) =>
         new TokenRequestFailed({
@@ -381,7 +384,9 @@ export const makeJwtCredentials = (
 export const fromJwt = (
   config: JwtConfig,
 ): Layer.Layer<Credentials, ConfigError, HttpClient.HttpClient> =>
-  Layer.effect(Credentials, makeJwtCredentials(config));
+  Layer.unwrap(
+    Effect.flatMap(makeJwtCredentials(config), (credentials) => layerOf(config, credentials)),
+  );
 
 // ============================================================================
 // Environment
@@ -429,8 +434,7 @@ const envConfig = /*@__PURE__*/ EffectConfig.all({
  * with `ConfigError`. The JWT token cache belongs to the layer.
  */
 export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError, HttpClient.HttpClient> =
-  /*@__PURE__*/ Layer.effect(
-    Credentials,
+  /*@__PURE__*/ Layer.unwrap(
     /*@__PURE__*/ Effect.gen(function* () {
       const env = yield* envConfig.pipe(
         Effect.mapError(
@@ -452,7 +456,8 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError, HttpClien
         });
       }
       if (apiKey !== undefined) {
-        return Effect.succeed(yield* check(configOf(apiKey, withoutUndefined(endpoints))));
+        const checked = yield* check(configOf(apiKey, withoutUndefined(endpoints)));
+        return yield* layerOf(endpoints, Effect.succeed(checked));
       }
       if (jwtToken !== undefined) {
         const projectId = Option.getOrUndefined(env.projectId);
@@ -461,7 +466,12 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError, HttpClien
             message: "DAYTONA_JWT_TOKEN requires DAYTONA_PROJECT_ID",
           });
         }
-        return yield* makeJwtCredentials({ jwtToken, projectId, ...withoutUndefined(endpoints) });
+        const credentials = yield* makeJwtCredentials({
+          jwtToken,
+          projectId,
+          ...withoutUndefined(endpoints),
+        });
+        return yield* layerOf(endpoints, credentials);
       }
       return yield* new ConfigError({
         message: "DAYTONA_API_KEY, or DAYTONA_JWT_TOKEN and DAYTONA_PROJECT_ID, is required",

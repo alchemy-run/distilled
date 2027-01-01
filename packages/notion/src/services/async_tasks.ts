@@ -27,6 +27,7 @@ const TELEMETRY = {
 export interface GetAsyncTaskRequest {
   task_id: string;
 }
+export type GetAsyncTaskResponseBodyCase0Object = "async_task";
 export type GetAsyncTaskResponseBodyCase0OperationSurface = "rest" | "mcp";
 export interface GetAsyncTaskResponseBodyCase0Operation {
   surface: GetAsyncTaskResponseBodyCase0OperationSurface;
@@ -34,7 +35,7 @@ export interface GetAsyncTaskResponseBodyCase0Operation {
 }
 export type GetAsyncTaskResponseBodyCase0Status = "queued" | "running" | "retrying";
 export interface GetAsyncTaskResponseBodyCase0 {
-  object: string;
+  object: GetAsyncTaskResponseBodyCase0Object;
   id: string;
   status_url: string;
   created_time: string;
@@ -42,11 +43,13 @@ export interface GetAsyncTaskResponseBodyCase0 {
   status: GetAsyncTaskResponseBodyCase0Status;
   poll_after_seconds: number;
 }
+export type GetAsyncTaskResponseBodyCase1Object = "async_task";
 export type GetAsyncTaskResponseBodyCase1OperationSurface = "rest" | "mcp";
 export interface GetAsyncTaskResponseBodyCase1Operation {
   surface: GetAsyncTaskResponseBodyCase1OperationSurface;
   name: string;
 }
+export type GetAsyncTaskResponseBodyCase1Status = "succeeded";
 export type PublicApiAsyncTaskStatusResultJsonValueCase3List =
   Array<PublicApiAsyncTaskStatusResultJsonValue>;
 export type PublicApiAsyncTaskStatusResultJsonValueCase4Map = {
@@ -62,19 +65,23 @@ export type GetAsyncTaskResponseBodyCase1ResultMap = {
   [key: string]: PublicApiAsyncTaskStatusResultJsonValue | null | undefined;
 };
 export interface GetAsyncTaskResponseBodyCase1 {
-  object: string;
+  object: GetAsyncTaskResponseBodyCase1Object;
   id: string;
   status_url: string;
   created_time: string;
   operation: GetAsyncTaskResponseBodyCase1Operation;
-  status: string;
+  status: GetAsyncTaskResponseBodyCase1Status;
   result: GetAsyncTaskResponseBodyCase1ResultMap;
 }
+export type GetAsyncTaskResponseBodyCase2Object = "async_task";
 export type GetAsyncTaskResponseBodyCase2OperationSurface = "rest" | "mcp";
 export interface GetAsyncTaskResponseBodyCase2Operation {
   surface: GetAsyncTaskResponseBodyCase2OperationSurface;
   name: string;
 }
+export type GetAsyncTaskResponseBodyCase2Status = "failed";
+export type GetAsyncTaskResponseBodyCase2ErrorCase0Object = "error";
+export type GetAsyncTaskResponseBodyCase2ErrorCase0Code = "invalid_json";
 export type GetAsyncTaskResponseBodyCase2ErrorCase0AdditionalDataValueCase1List = Array<string>;
 export type GetAsyncTaskResponseBodyCase2ErrorCase0AdditionalDataValue =
   | string
@@ -83,12 +90,14 @@ export type GetAsyncTaskResponseBodyCase2ErrorCase0AdditionalDataMap = {
   [key: string]: GetAsyncTaskResponseBodyCase2ErrorCase0AdditionalDataValue | undefined;
 };
 export interface GetAsyncTaskResponseBodyCase2ErrorCase0 {
-  object: string;
+  object: GetAsyncTaskResponseBodyCase2ErrorCase0Object;
   status: number;
-  code: string;
+  code: GetAsyncTaskResponseBodyCase2ErrorCase0Code;
   message: string;
   additional_data?: GetAsyncTaskResponseBodyCase2ErrorCase0AdditionalDataMap | undefined;
 }
+export type GetAsyncTaskResponseBodyCase2ErrorCase1Object = "error";
+export type GetAsyncTaskResponseBodyCase2ErrorCase1Code = "invalid_request_url";
 export type GetAsyncTaskResponseBodyCase2ErrorCase1AdditionalDataValueCase1List = Array<string>;
 export type GetAsyncTaskResponseBodyCase2ErrorCase1AdditionalDataValue =
   | string
@@ -97,12 +106,14 @@ export type GetAsyncTaskResponseBodyCase2ErrorCase1AdditionalDataMap = {
   [key: string]: GetAsyncTaskResponseBodyCase2ErrorCase1AdditionalDataValue | undefined;
 };
 export interface GetAsyncTaskResponseBodyCase2ErrorCase1 {
-  object: string;
+  object: GetAsyncTaskResponseBodyCase2ErrorCase1Object;
   status: number;
-  code: string;
+  code: GetAsyncTaskResponseBodyCase2ErrorCase1Code;
   message: string;
   additional_data?: GetAsyncTaskResponseBodyCase2ErrorCase1AdditionalDataMap | undefined;
 }
+export type GetAsyncTaskResponseBodyCase2ErrorCase2Object = "error";
+export type GetAsyncTaskResponseBodyCase2ErrorCase2Code = "invalid_request";
 export type GetAsyncTaskResponseBodyCase2ErrorCase2AdditionalDataValueCase1List = Array<string>;
 export type GetAsyncTaskResponseBodyCase2ErrorCase2AdditionalDataValue =
   | string
@@ -111,12 +122,14 @@ export type GetAsyncTaskResponseBodyCase2ErrorCase2AdditionalDataMap = {
   [key: string]: GetAsyncTaskResponseBodyCase2ErrorCase2AdditionalDataValue | undefined;
 };
 export interface GetAsyncTaskResponseBodyCase2ErrorCase2 {
-  object: string;
+  object: GetAsyncTaskResponseBodyCase2ErrorCase2Object;
   status: number;
-  code: string;
+  code: GetAsyncTaskResponseBodyCase2ErrorCase2Code;
   message: string;
   additional_data?: GetAsyncTaskResponseBodyCase2ErrorCase2AdditionalDataMap | undefined;
 }
+export type GetAsyncTaskResponseBodyCase2ErrorCase3Object = "error";
+export type GetAsyncTaskResponseBodyCase2ErrorCase3Code = "missing_version";
 export type GetAsyncTaskResponseBodyCase2ErrorCase3AdditionalDataValueCase1List = Array<string>;
 export type GetAsyncTaskResponseBodyCase2ErrorCase3AdditionalDataValue =
   | string
@@ -125,12 +138,14 @@ export type GetAsyncTaskResponseBodyCase2ErrorCase3AdditionalDataMap = {
   [key: string]: GetAsyncTaskResponseBodyCase2ErrorCase3AdditionalDataValue | undefined;
 };
 export interface GetAsyncTaskResponseBodyCase2ErrorCase3 {
-  object: string;
+  object: GetAsyncTaskResponseBodyCase2ErrorCase3Object;
   status: number;
-  code: string;
+  code: GetAsyncTaskResponseBodyCase2ErrorCase3Code;
   message: string;
   additional_data?: GetAsyncTaskResponseBodyCase2ErrorCase3AdditionalDataMap | undefined;
 }
+export type GetAsyncTaskResponseBodyCase2ErrorCase4Object = "error";
+export type GetAsyncTaskResponseBodyCase2ErrorCase4Code = "invalid_beta";
 export type GetAsyncTaskResponseBodyCase2ErrorCase4AdditionalDataValueCase1List = Array<string>;
 export type GetAsyncTaskResponseBodyCase2ErrorCase4AdditionalDataValue =
   | string
@@ -139,12 +154,14 @@ export type GetAsyncTaskResponseBodyCase2ErrorCase4AdditionalDataMap = {
   [key: string]: GetAsyncTaskResponseBodyCase2ErrorCase4AdditionalDataValue | undefined;
 };
 export interface GetAsyncTaskResponseBodyCase2ErrorCase4 {
-  object: string;
+  object: GetAsyncTaskResponseBodyCase2ErrorCase4Object;
   status: number;
-  code: string;
+  code: GetAsyncTaskResponseBodyCase2ErrorCase4Code;
   message: string;
   additional_data?: GetAsyncTaskResponseBodyCase2ErrorCase4AdditionalDataMap | undefined;
 }
+export type GetAsyncTaskResponseBodyCase2ErrorCase5Object = "error";
+export type GetAsyncTaskResponseBodyCase2ErrorCase5Code = "validation_error";
 export type GetAsyncTaskResponseBodyCase2ErrorCase5AdditionalDataValueCase1List = Array<string>;
 export type GetAsyncTaskResponseBodyCase2ErrorCase5AdditionalDataValue =
   | string
@@ -153,12 +170,14 @@ export type GetAsyncTaskResponseBodyCase2ErrorCase5AdditionalDataMap = {
   [key: string]: GetAsyncTaskResponseBodyCase2ErrorCase5AdditionalDataValue | undefined;
 };
 export interface GetAsyncTaskResponseBodyCase2ErrorCase5 {
-  object: string;
+  object: GetAsyncTaskResponseBodyCase2ErrorCase5Object;
   status: number;
-  code: string;
+  code: GetAsyncTaskResponseBodyCase2ErrorCase5Code;
   message: string;
   additional_data?: GetAsyncTaskResponseBodyCase2ErrorCase5AdditionalDataMap | undefined;
 }
+export type GetAsyncTaskResponseBodyCase2ErrorCase6Object = "error";
+export type GetAsyncTaskResponseBodyCase2ErrorCase6Code = "unauthorized";
 export type GetAsyncTaskResponseBodyCase2ErrorCase6AdditionalDataValueCase1List = Array<string>;
 export type GetAsyncTaskResponseBodyCase2ErrorCase6AdditionalDataValue =
   | string
@@ -167,12 +186,14 @@ export type GetAsyncTaskResponseBodyCase2ErrorCase6AdditionalDataMap = {
   [key: string]: GetAsyncTaskResponseBodyCase2ErrorCase6AdditionalDataValue | undefined;
 };
 export interface GetAsyncTaskResponseBodyCase2ErrorCase6 {
-  object: string;
+  object: GetAsyncTaskResponseBodyCase2ErrorCase6Object;
   status: number;
-  code: string;
+  code: GetAsyncTaskResponseBodyCase2ErrorCase6Code;
   message: string;
   additional_data?: GetAsyncTaskResponseBodyCase2ErrorCase6AdditionalDataMap | undefined;
 }
+export type GetAsyncTaskResponseBodyCase2ErrorCase7Object = "error";
+export type GetAsyncTaskResponseBodyCase2ErrorCase7Code = "restricted_resource";
 export type GetAsyncTaskResponseBodyCase2ErrorCase7AdditionalDataValueCase1List = Array<string>;
 export type GetAsyncTaskResponseBodyCase2ErrorCase7AdditionalDataValue =
   | string
@@ -181,12 +202,14 @@ export type GetAsyncTaskResponseBodyCase2ErrorCase7AdditionalDataMap = {
   [key: string]: GetAsyncTaskResponseBodyCase2ErrorCase7AdditionalDataValue | undefined;
 };
 export interface GetAsyncTaskResponseBodyCase2ErrorCase7 {
-  object: string;
+  object: GetAsyncTaskResponseBodyCase2ErrorCase7Object;
   status: number;
-  code: string;
+  code: GetAsyncTaskResponseBodyCase2ErrorCase7Code;
   message: string;
   additional_data?: GetAsyncTaskResponseBodyCase2ErrorCase7AdditionalDataMap | undefined;
 }
+export type GetAsyncTaskResponseBodyCase2ErrorCase8Object = "error";
+export type GetAsyncTaskResponseBodyCase2ErrorCase8Code = "object_not_found";
 export type GetAsyncTaskResponseBodyCase2ErrorCase8AdditionalDataValueCase1List = Array<string>;
 export type GetAsyncTaskResponseBodyCase2ErrorCase8AdditionalDataValue =
   | string
@@ -195,12 +218,14 @@ export type GetAsyncTaskResponseBodyCase2ErrorCase8AdditionalDataMap = {
   [key: string]: GetAsyncTaskResponseBodyCase2ErrorCase8AdditionalDataValue | undefined;
 };
 export interface GetAsyncTaskResponseBodyCase2ErrorCase8 {
-  object: string;
+  object: GetAsyncTaskResponseBodyCase2ErrorCase8Object;
   status: number;
-  code: string;
+  code: GetAsyncTaskResponseBodyCase2ErrorCase8Code;
   message: string;
   additional_data?: GetAsyncTaskResponseBodyCase2ErrorCase8AdditionalDataMap | undefined;
 }
+export type GetAsyncTaskResponseBodyCase2ErrorCase9Object = "error";
+export type GetAsyncTaskResponseBodyCase2ErrorCase9Code = "directory_not_found";
 export type GetAsyncTaskResponseBodyCase2ErrorCase9AdditionalDataValueCase1List = Array<string>;
 export type GetAsyncTaskResponseBodyCase2ErrorCase9AdditionalDataValue =
   | string
@@ -209,12 +234,14 @@ export type GetAsyncTaskResponseBodyCase2ErrorCase9AdditionalDataMap = {
   [key: string]: GetAsyncTaskResponseBodyCase2ErrorCase9AdditionalDataValue | undefined;
 };
 export interface GetAsyncTaskResponseBodyCase2ErrorCase9 {
-  object: string;
+  object: GetAsyncTaskResponseBodyCase2ErrorCase9Object;
   status: number;
-  code: string;
+  code: GetAsyncTaskResponseBodyCase2ErrorCase9Code;
   message: string;
   additional_data?: GetAsyncTaskResponseBodyCase2ErrorCase9AdditionalDataMap | undefined;
 }
+export type GetAsyncTaskResponseBodyCase2ErrorCase10Object = "error";
+export type GetAsyncTaskResponseBodyCase2ErrorCase10Code = "rate_limited";
 export type GetAsyncTaskResponseBodyCase2ErrorCase10AdditionalDataValueCase1List = Array<string>;
 export type GetAsyncTaskResponseBodyCase2ErrorCase10AdditionalDataValue =
   | string
@@ -223,12 +250,14 @@ export type GetAsyncTaskResponseBodyCase2ErrorCase10AdditionalDataMap = {
   [key: string]: GetAsyncTaskResponseBodyCase2ErrorCase10AdditionalDataValue | undefined;
 };
 export interface GetAsyncTaskResponseBodyCase2ErrorCase10 {
-  object: string;
+  object: GetAsyncTaskResponseBodyCase2ErrorCase10Object;
   status: number;
-  code: string;
+  code: GetAsyncTaskResponseBodyCase2ErrorCase10Code;
   message: string;
   additional_data?: GetAsyncTaskResponseBodyCase2ErrorCase10AdditionalDataMap | undefined;
 }
+export type GetAsyncTaskResponseBodyCase2ErrorCase11Object = "error";
+export type GetAsyncTaskResponseBodyCase2ErrorCase11Code = "service_overload";
 export type GetAsyncTaskResponseBodyCase2ErrorCase11AdditionalDataValueCase1List = Array<string>;
 export type GetAsyncTaskResponseBodyCase2ErrorCase11AdditionalDataValue =
   | string
@@ -237,12 +266,14 @@ export type GetAsyncTaskResponseBodyCase2ErrorCase11AdditionalDataMap = {
   [key: string]: GetAsyncTaskResponseBodyCase2ErrorCase11AdditionalDataValue | undefined;
 };
 export interface GetAsyncTaskResponseBodyCase2ErrorCase11 {
-  object: string;
+  object: GetAsyncTaskResponseBodyCase2ErrorCase11Object;
   status: number;
-  code: string;
+  code: GetAsyncTaskResponseBodyCase2ErrorCase11Code;
   message: string;
   additional_data?: GetAsyncTaskResponseBodyCase2ErrorCase11AdditionalDataMap | undefined;
 }
+export type GetAsyncTaskResponseBodyCase2ErrorCase12Object = "error";
+export type GetAsyncTaskResponseBodyCase2ErrorCase12Code = "internal_server_error";
 export type GetAsyncTaskResponseBodyCase2ErrorCase12AdditionalDataValueCase1List = Array<string>;
 export type GetAsyncTaskResponseBodyCase2ErrorCase12AdditionalDataValue =
   | string
@@ -251,12 +282,14 @@ export type GetAsyncTaskResponseBodyCase2ErrorCase12AdditionalDataMap = {
   [key: string]: GetAsyncTaskResponseBodyCase2ErrorCase12AdditionalDataValue | undefined;
 };
 export interface GetAsyncTaskResponseBodyCase2ErrorCase12 {
-  object: string;
+  object: GetAsyncTaskResponseBodyCase2ErrorCase12Object;
   status: number;
-  code: string;
+  code: GetAsyncTaskResponseBodyCase2ErrorCase12Code;
   message: string;
   additional_data?: GetAsyncTaskResponseBodyCase2ErrorCase12AdditionalDataMap | undefined;
 }
+export type GetAsyncTaskResponseBodyCase2ErrorCase13Object = "error";
+export type GetAsyncTaskResponseBodyCase2ErrorCase13Code = "service_unavailable";
 export type GetAsyncTaskResponseBodyCase2ErrorCase13AdditionalDataValueCase1List = Array<string>;
 export type GetAsyncTaskResponseBodyCase2ErrorCase13AdditionalDataValue =
   | string
@@ -265,12 +298,14 @@ export type GetAsyncTaskResponseBodyCase2ErrorCase13AdditionalDataMap = {
   [key: string]: GetAsyncTaskResponseBodyCase2ErrorCase13AdditionalDataValue | undefined;
 };
 export interface GetAsyncTaskResponseBodyCase2ErrorCase13 {
-  object: string;
+  object: GetAsyncTaskResponseBodyCase2ErrorCase13Object;
   status: number;
-  code: string;
+  code: GetAsyncTaskResponseBodyCase2ErrorCase13Code;
   message: string;
   additional_data?: GetAsyncTaskResponseBodyCase2ErrorCase13AdditionalDataMap | undefined;
 }
+export type GetAsyncTaskResponseBodyCase2ErrorCase14Object = "error";
+export type GetAsyncTaskResponseBodyCase2ErrorCase14Code = "gateway_timeout";
 export type GetAsyncTaskResponseBodyCase2ErrorCase14AdditionalDataValueCase1List = Array<string>;
 export type GetAsyncTaskResponseBodyCase2ErrorCase14AdditionalDataValue =
   | string
@@ -279,12 +314,14 @@ export type GetAsyncTaskResponseBodyCase2ErrorCase14AdditionalDataMap = {
   [key: string]: GetAsyncTaskResponseBodyCase2ErrorCase14AdditionalDataValue | undefined;
 };
 export interface GetAsyncTaskResponseBodyCase2ErrorCase14 {
-  object: string;
+  object: GetAsyncTaskResponseBodyCase2ErrorCase14Object;
   status: number;
-  code: string;
+  code: GetAsyncTaskResponseBodyCase2ErrorCase14Code;
   message: string;
   additional_data?: GetAsyncTaskResponseBodyCase2ErrorCase14AdditionalDataMap | undefined;
 }
+export type GetAsyncTaskResponseBodyCase2ErrorCase15Object = "error";
+export type GetAsyncTaskResponseBodyCase2ErrorCase15Code = "conflict_error";
 export type GetAsyncTaskResponseBodyCase2ErrorCase15AdditionalDataValueCase1List = Array<string>;
 export type GetAsyncTaskResponseBodyCase2ErrorCase15AdditionalDataValue =
   | string
@@ -293,12 +330,14 @@ export type GetAsyncTaskResponseBodyCase2ErrorCase15AdditionalDataMap = {
   [key: string]: GetAsyncTaskResponseBodyCase2ErrorCase15AdditionalDataValue | undefined;
 };
 export interface GetAsyncTaskResponseBodyCase2ErrorCase15 {
-  object: string;
+  object: GetAsyncTaskResponseBodyCase2ErrorCase15Object;
   status: number;
-  code: string;
+  code: GetAsyncTaskResponseBodyCase2ErrorCase15Code;
   message: string;
   additional_data?: GetAsyncTaskResponseBodyCase2ErrorCase15AdditionalDataMap | undefined;
 }
+export type GetAsyncTaskResponseBodyCase2ErrorCase16Object = "error";
+export type GetAsyncTaskResponseBodyCase2ErrorCase16Code = "idempotency_key_reused";
 export type GetAsyncTaskResponseBodyCase2ErrorCase16AdditionalDataValueCase1List = Array<string>;
 export type GetAsyncTaskResponseBodyCase2ErrorCase16AdditionalDataValue =
   | string
@@ -307,12 +346,14 @@ export type GetAsyncTaskResponseBodyCase2ErrorCase16AdditionalDataMap = {
   [key: string]: GetAsyncTaskResponseBodyCase2ErrorCase16AdditionalDataValue | undefined;
 };
 export interface GetAsyncTaskResponseBodyCase2ErrorCase16 {
-  object: string;
+  object: GetAsyncTaskResponseBodyCase2ErrorCase16Object;
   status: number;
-  code: string;
+  code: GetAsyncTaskResponseBodyCase2ErrorCase16Code;
   message: string;
   additional_data?: GetAsyncTaskResponseBodyCase2ErrorCase16AdditionalDataMap | undefined;
 }
+export type GetAsyncTaskResponseBodyCase2ErrorCase17Object = "error";
+export type GetAsyncTaskResponseBodyCase2ErrorCase17Code = "row_limit_exceeded";
 export type GetAsyncTaskResponseBodyCase2ErrorCase17AdditionalDataValueCase1List = Array<string>;
 export type GetAsyncTaskResponseBodyCase2ErrorCase17AdditionalDataValue =
   | string
@@ -321,12 +362,14 @@ export type GetAsyncTaskResponseBodyCase2ErrorCase17AdditionalDataMap = {
   [key: string]: GetAsyncTaskResponseBodyCase2ErrorCase17AdditionalDataValue | undefined;
 };
 export interface GetAsyncTaskResponseBodyCase2ErrorCase17 {
-  object: string;
+  object: GetAsyncTaskResponseBodyCase2ErrorCase17Object;
   status: number;
-  code: string;
+  code: GetAsyncTaskResponseBodyCase2ErrorCase17Code;
   message: string;
   additional_data?: GetAsyncTaskResponseBodyCase2ErrorCase17AdditionalDataMap | undefined;
 }
+export type GetAsyncTaskResponseBodyCase2ErrorCase18Object = "error";
+export type GetAsyncTaskResponseBodyCase2ErrorCase18Code = "status_change_not_allowed";
 export type GetAsyncTaskResponseBodyCase2ErrorCase18AdditionalDataValueCase1List = Array<string>;
 export type GetAsyncTaskResponseBodyCase2ErrorCase18AdditionalDataValue =
   | string
@@ -335,12 +378,14 @@ export type GetAsyncTaskResponseBodyCase2ErrorCase18AdditionalDataMap = {
   [key: string]: GetAsyncTaskResponseBodyCase2ErrorCase18AdditionalDataValue | undefined;
 };
 export interface GetAsyncTaskResponseBodyCase2ErrorCase18 {
-  object: string;
+  object: GetAsyncTaskResponseBodyCase2ErrorCase18Object;
   status: number;
-  code: string;
+  code: GetAsyncTaskResponseBodyCase2ErrorCase18Code;
   message: string;
   additional_data?: GetAsyncTaskResponseBodyCase2ErrorCase18AdditionalDataMap | undefined;
 }
+export type GetAsyncTaskResponseBodyCase2ErrorCase19Object = "error";
+export type GetAsyncTaskResponseBodyCase2ErrorCase19Code = "agent_deleted";
 export type GetAsyncTaskResponseBodyCase2ErrorCase19AdditionalDataValueCase1List = Array<string>;
 export type GetAsyncTaskResponseBodyCase2ErrorCase19AdditionalDataValue =
   | string
@@ -349,12 +394,14 @@ export type GetAsyncTaskResponseBodyCase2ErrorCase19AdditionalDataMap = {
   [key: string]: GetAsyncTaskResponseBodyCase2ErrorCase19AdditionalDataValue | undefined;
 };
 export interface GetAsyncTaskResponseBodyCase2ErrorCase19 {
-  object: string;
+  object: GetAsyncTaskResponseBodyCase2ErrorCase19Object;
   status: number;
-  code: string;
+  code: GetAsyncTaskResponseBodyCase2ErrorCase19Code;
   message: string;
   additional_data?: GetAsyncTaskResponseBodyCase2ErrorCase19AdditionalDataMap | undefined;
 }
+export type GetAsyncTaskResponseBodyCase2ErrorCase20Object = "error";
+export type GetAsyncTaskResponseBodyCase2ErrorCase20Code = "invalid_credit_limit";
 export type GetAsyncTaskResponseBodyCase2ErrorCase20AdditionalDataValueCase1List = Array<string>;
 export type GetAsyncTaskResponseBodyCase2ErrorCase20AdditionalDataValue =
   | string
@@ -363,12 +410,14 @@ export type GetAsyncTaskResponseBodyCase2ErrorCase20AdditionalDataMap = {
   [key: string]: GetAsyncTaskResponseBodyCase2ErrorCase20AdditionalDataValue | undefined;
 };
 export interface GetAsyncTaskResponseBodyCase2ErrorCase20 {
-  object: string;
+  object: GetAsyncTaskResponseBodyCase2ErrorCase20Object;
   status: number;
-  code: string;
+  code: GetAsyncTaskResponseBodyCase2ErrorCase20Code;
   message: string;
   additional_data?: GetAsyncTaskResponseBodyCase2ErrorCase20AdditionalDataMap | undefined;
 }
+export type GetAsyncTaskResponseBodyCase2ErrorCase21Object = "error";
+export type GetAsyncTaskResponseBodyCase2ErrorCase21Code = "workspace_credits_exhausted";
 export type GetAsyncTaskResponseBodyCase2ErrorCase21AdditionalDataValueCase1List = Array<string>;
 export type GetAsyncTaskResponseBodyCase2ErrorCase21AdditionalDataValue =
   | string
@@ -377,12 +426,14 @@ export type GetAsyncTaskResponseBodyCase2ErrorCase21AdditionalDataMap = {
   [key: string]: GetAsyncTaskResponseBodyCase2ErrorCase21AdditionalDataValue | undefined;
 };
 export interface GetAsyncTaskResponseBodyCase2ErrorCase21 {
-  object: string;
+  object: GetAsyncTaskResponseBodyCase2ErrorCase21Object;
   status: number;
-  code: string;
+  code: GetAsyncTaskResponseBodyCase2ErrorCase21Code;
   message: string;
   additional_data?: GetAsyncTaskResponseBodyCase2ErrorCase21AdditionalDataMap | undefined;
 }
+export type GetAsyncTaskResponseBodyCase2ErrorCase22Object = "error";
+export type GetAsyncTaskResponseBodyCase2ErrorCase22Code = "agent_credit_limit_reached";
 export type GetAsyncTaskResponseBodyCase2ErrorCase22AdditionalDataValueCase1List = Array<string>;
 export type GetAsyncTaskResponseBodyCase2ErrorCase22AdditionalDataValue =
   | string
@@ -391,9 +442,9 @@ export type GetAsyncTaskResponseBodyCase2ErrorCase22AdditionalDataMap = {
   [key: string]: GetAsyncTaskResponseBodyCase2ErrorCase22AdditionalDataValue | undefined;
 };
 export interface GetAsyncTaskResponseBodyCase2ErrorCase22 {
-  object: string;
+  object: GetAsyncTaskResponseBodyCase2ErrorCase22Object;
   status: number;
-  code: string;
+  code: GetAsyncTaskResponseBodyCase2ErrorCase22Code;
   message: string;
   additional_data?: GetAsyncTaskResponseBodyCase2ErrorCase22AdditionalDataMap | undefined;
 }
@@ -422,12 +473,12 @@ export type GetAsyncTaskResponseBodyCase2Error =
   | GetAsyncTaskResponseBodyCase2ErrorCase21
   | GetAsyncTaskResponseBodyCase2ErrorCase22;
 export interface GetAsyncTaskResponseBodyCase2 {
-  object: string;
+  object: GetAsyncTaskResponseBodyCase2Object;
   id: string;
   status_url: string;
   created_time: string;
   operation: GetAsyncTaskResponseBodyCase2Operation;
-  status: string;
+  status: GetAsyncTaskResponseBodyCase2Status;
   error: GetAsyncTaskResponseBodyCase2Error;
 }
 export type GetAsyncTaskResponseBody =

@@ -1,0 +1,64 @@
+{
+  "description": "The spec declares this PATCH body only as application/merge-patch+json, which the converter does not read, so the operation had no body. Add the body of the spec's DurableConnectionPatchJSON and a Content-Type header member that names the patch type. The token is a write-only secret.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.entire.cell.durable_sessions#UpdateDurableConnectionRequest/members/name",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "A new label, 1 to 64 characters without control characters. Omitted keeps it; null is refused."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.entire.cell.durable_sessions#UpdateDurableConnectionRequest/members/on_by_default",
+      "value": {
+        "target": "smithy.api#Boolean",
+        "traits": {
+          "smithy.api#documentation": "Whether sessions you create from now on start with it on. Omitted keeps it; null is refused. It changes no existing session and checks nothing."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.entire.cell.durable_sessions#UpdateDurableConnectionRequest/members/token",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "com.distilled.openapi#nullable": {},
+          "smithy.api#sensitive": {},
+          "smithy.api#documentation": "A new bearer token, replacing the stored one and any sign-in, or null to remove both; either way the connection is checked again. Omitted keeps it. Write-only."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.entire.cell.durable_sessions#MergePatchType",
+      "value": {
+        "type": "enum",
+        "members": {
+          "APPLICATION_MERGE_PATCH_JSON": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "application/merge-patch+json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.entire.cell.durable_sessions#UpdateDurableConnectionRequest/members/contentType",
+      "value": {
+        "target": "com.entire.cell.durable_sessions#MergePatchType",
+        "traits": {
+          "smithy.api#httpHeader": "Content-Type",
+          "smithy.api#required": {},
+          "smithy.api#documentation": "Media type of the body: a JSON merge patch."
+        }
+      }
+    }
+  ]
+}

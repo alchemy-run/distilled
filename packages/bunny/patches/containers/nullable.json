@@ -1,0 +1,87 @@
+{
+  "description": "Members the spec declares as plain values that the wire sends as `null` (live, api.bunny.net/mc, 2026-12-18/19). `GET /apps/<id>`, `GET /apps/by-slug/<slug>` and `GET /apps` answer `\"displayEndpoint\":null` for an application with no endpoint. Every container template (`GET /apps/<id>`, `GET|PATCH /apps/<id>/containers/<cid>`, `PUT .../env`, `POST /apps/<id>/containers`) answers `\"probes\":{\"startup\":null,\"readiness\":null,\"liveness\":null}` when no probe is set. A CDN endpoint without sticky sessions answers `\"stickySessions\":null` and `\"portMappings\":[{\"containerPort\":80,\"exposedPort\":null,\"protocols\":[\"tcp\"]}]` in `GET /apps/<id>/endpoints` and inside `GET /apps/<id>`. `GET /apps/<id>/overview` answers `\"targetLatency\":{\"indicator\":0,\"statusGrade\":null}`. `POST /registries/image-config` and `POST /registries/config-suggestions` (library/nginx:alpine on registry 1155) answer endpoint suggestions with `\"cdn\":{...,\"stickySessions\":null,...}` and `\"anycast\":null`, and config-suggestions answers `\"probeSuggestions\":null`. Under strict response validation each of these failed the call with a parse error.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#Application/members/displayEndpoint/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#AppListItem/members/displayEndpoint/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#ContainerProbes/members/startup/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#ContainerProbes/members/readiness/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#ContainerProbes/members/liveness/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#ContainerEndpoint/members/stickySessions/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#EndpointListItem/members/stickySessions/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#EndpointPortMapping/members/exposedPort/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#DoubleStatusIndicator/members/statusGrade/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#ContainerConfigSuggestions/members/probeSuggestions/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#CdnEndpointRequest/members/stickySessions/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#EndpointRequest/members/anycast/traits",
+      "value": {
+        "com.distilled.openapi#nullable": {}
+      }
+    }
+  ]
+}

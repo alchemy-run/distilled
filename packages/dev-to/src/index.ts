@@ -30,9 +30,11 @@ export * from "./errors.ts";
 export * as T from "./traits.ts";
 export {
   DevToProtocol,
+  DevToPublicProtocol,
   FOREM_API_V1_ACCEPT,
   type DevToOpError,
   type DevToOpContext,
+  type DevToPublicOpContext,
 } from "./protocol.ts";
 export { paginatePageNumber } from "./pagination.ts";
 export * as Retry from "./retry.ts";

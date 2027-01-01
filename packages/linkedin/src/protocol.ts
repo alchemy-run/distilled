@@ -24,9 +24,9 @@
  * (`urn:li:comment:(urn:li:activity:1,2)`) as a compound key and answers
  * 400, so this protocol escapes them in each key it wrote.
  *
- * The OAuth 2.0 token endpoint (`T.Http({ server: "oauth" })`) is on
- * `https://www.linkedin.com` and takes a form: it gets none of these
- * headers.
+ * The OAuth 2.0 token endpoint (`createAccessToken`) is on
+ * `https://www.linkedin.com`, takes a form and no access token: it goes
+ * through {@link LinkedInPublicProtocol}, which sends none of these headers.
  *
  * Failures are Rest.li's error object, `{ status, serviceErrorCode, code,
  * message }`, or OAuth's `{ error, error_description }`, mapped by status;
@@ -37,17 +37,21 @@ import type { Checked } from "@distilled.cloud/core/config";
 import type { ErrorOf, Protocol, ProtocolOf } from "@distilled.cloud/core/protocol";
 import { getAnn, getProps, hasPropAnn, nameOf } from "@distilled.cloud/core/protocol-http";
 import {
+  restProtocol,
   restProtocolMethods,
+  type RestErrorInfo,
+  type RestParseErrorInfo,
   unknownErrorProps,
   unwrapRedactedDeep,
 } from "@distilled.cloud/core/protocol-rest";
-import { httpSymbol, labelSymbol, querySymbol, type HttpTrait } from "@distilled.cloud/core/trait";
+import { labelSymbol, querySymbol } from "@distilled.cloud/core/trait";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
+import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
 import type * as AST from "effect/SchemaAST";
-import { Credentials, type Config } from "./credentials.ts";
+import { Credentials, DEFAULT_OAUTH_BASE_URL, type Config } from "./credentials.ts";
 import { LinkedInParseError, UnknownLinkedInError, type LinkedInServiceError } from "./errors.ts";
 import { restliMethodSymbol } from "./traits.ts";
 
@@ -59,13 +63,15 @@ import { restliMethodSymbol } from "./traits.ts";
  * declares, core's REST errors, and what resolving the credentials fails
  * with).
  */
-export type LinkedInOpError = LinkedInServiceError | ErrorOf<typeof LinkedInProtocol>;
+export type LinkedInOpError =
+  | LinkedInServiceError
+  | ErrorOf<typeof LinkedInProtocol | typeof LinkedInPublicProtocol>;
 
 /** Context (requirements) shared by every generated LinkedIn operation. */
 export type LinkedInOpContext = Credentials | HttpClient.HttpClient;
 
-/** The server name of the OAuth 2.0 endpoints (`T.Http({ server })`). */
-const OAUTH_SERVER = "oauth";
+/** Context of `createAccessToken`, which sends no credentials. */
+export type LinkedInPublicOpContext = HttpClient.HttpClient;
 
 const isRecord = (v: unknown): v is Record<string, unknown> =>
   typeof v === "object" && v !== null && !Array.isArray(v);
@@ -181,22 +187,24 @@ const splitQuery = (input: unknown, inputAst: AST.AST): { input: unknown; pairs:
 // Protocol
 // ---------------------------------------------------------------------------
 
+const failures = {
+  errorEnvelope: linkedInError,
+  unknownError: (info: RestErrorInfo) => new UnknownLinkedInError(unknownErrorProps(info)),
+  parseError: ({ body, cause }: RestParseErrorInfo) => new LinkedInParseError({ body, cause }),
+};
+
 const rest = /*@__PURE__*/ restProtocolMethods({
   // Resolved on the calling fiber per request.
   credentials: /*@__PURE__*/ Effect.flatten(Credentials),
-  baseUrl: (creds: Checked<Config>, { server }) =>
-    server === OAUTH_SERVER ? creds.oauthBaseUrl : creds.apiBaseUrl,
+  baseUrl: (creds: Checked<Config>) => creds.apiBaseUrl,
   headers: (creds: Checked<Config>): Record<string, string> => ({
     ...(creds.accessToken === undefined
       ? {}
       : { Authorization: `Bearer ${Redacted.value(creds.accessToken)}` }),
     "LinkedIn-Version": creds.apiVersion,
     "X-Restli-Protocol-Version": "2.0.0",
-    Accept: "application/json",
   }),
-  errorEnvelope: linkedInError,
-  unknownError: (info) => new UnknownLinkedInError(unknownErrorProps(info)),
-  parseError: ({ body, cause }) => new LinkedInParseError({ body, cause }),
+  ...failures,
 });
 
 /** The request core built, with the Rest.li query and headers. */
@@ -210,15 +218,6 @@ const finish = (
   if (pairs.length > 0) {
     const url = out.url;
     out = HttpClientRequest.setUrl(out, `${url}${url.includes("?") ? "&" : "?"}${pairs.join("&")}`);
-  }
-  const http = getAnn(inputAst, httpSymbol) as HttpTrait | undefined;
-  if (http?.server === OAUTH_SERVER) {
-    // The token endpoint takes the app's credentials in its form.
-    return out.pipe(
-      HttpClientRequest.removeHeader("authorization"),
-      HttpClientRequest.removeHeader("linkedin-version"),
-      HttpClientRequest.removeHeader("x-restli-protocol-version"),
-    );
   }
   const method = getAnn(inputAst, restliMethodSymbol);
   return typeof method === "string"
@@ -237,3 +236,22 @@ const methods = {
 } satisfies Protocol<unknown, unknown>;
 
 export const LinkedInProtocol: ProtocolOf<typeof methods> = methods;
+
+/**
+ * The OAuth 2.0 origin for a call that sends no credentials: the
+ * credentials' `oauthBaseUrl` when a layer provides them, else the default.
+ */
+const publicBaseUrl = /*@__PURE__*/ Effect.flatMap(
+  /*@__PURE__*/ Effect.serviceOption(Credentials),
+  (creds) =>
+    Option.isSome(creds)
+      ? Effect.map(creds.value, (config) => config.oauthBaseUrl)
+      : Effect.succeed(DEFAULT_OAUTH_BASE_URL),
+);
+
+export const LinkedInPublicProtocol = /*@__PURE__*/ restProtocol({
+  credentials: publicBaseUrl,
+  baseUrl: (oauthBaseUrl) => oauthBaseUrl,
+  headers: () => ({}),
+  ...failures,
+});

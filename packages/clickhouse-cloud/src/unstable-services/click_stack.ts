@@ -46,6 +46,8 @@ export class FeatureUnavailable
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+/** Tags for finding the app, as on dashboards. Exact duplicates are removed. On Update App, an omitted value clears them. */
+export type ClickStackCreateAppRequestTagsList = Array<string>;
 export interface ClickStackCreateAppRequest {
   /** ID of the organization that owns the service. */
   organizationId: string;
@@ -55,11 +57,15 @@ export interface ClickStackCreateAppRequest {
   name: string;
   /** Whether the whole team can see and edit the app. When false, only the app's creator (the API key's user) can. Only the creator can change it. */
   isShared?: boolean | undefined;
+  /** Tags for finding the app, as on dashboards. Exact duplicates are removed. On Update App, an omitted value clears them. */
+  tags?: ClickStackCreateAppRequestTagsList | undefined;
   /** The app's TSX source. It must default-export a React component and import only modules the app runtime provides. */
   code: string;
   /** What the app is for, who it helps, and how to use it. Shown on the app's About page and used as context when the app is edited in the app builder. */
   purpose?: string | undefined;
 }
+/** The app's tags */
+export type ClickStackAppTagsList = Array<string>;
 /** What users asked for in the app builder, oldest first. Empty for versions saved through this API. */
 export type ClickStackAppManifestRequestsList = Array<string>;
 export interface ClickStackAppManifestQuery {
@@ -97,6 +103,8 @@ export interface ClickStackApp {
   name: string;
   /** Whether the whole team can see and edit the app */
   isShared: boolean;
+  /** The app's tags */
+  tags: ClickStackAppTagsList;
   /** Id of the current version. Changes whenever code or purpose changes. */
   versionId: string | null;
   /** Creation timestamp */
@@ -133,6 +141,7 @@ export interface ClickStackGetAppRequest {
   /** id parameter */
   clickStackAppId: string;
 }
+export type ClickStackListAppsRequestTagsList = Array<string>;
 export interface ClickStackListAppsRequest {
   /** ID of the organization that owns the service. */
   organizationId: string;
@@ -142,7 +151,11 @@ export interface ClickStackListAppsRequest {
   limit?: number | undefined;
   /** Number of results to skip before returning. */
   offset?: number | undefined;
+  /** Only return apps that have every one of the given tags. Repeat the parameter to pass several tags. `totalCount` counts only the matching apps. */
+  tags?: ClickStackListAppsRequestTagsList | undefined;
 }
+/** The app's tags */
+export type ClickStackAppListItemTagsList = Array<string>;
 export interface ClickStackAppListItem {
   /** App ID */
   id: string;
@@ -150,6 +163,8 @@ export interface ClickStackAppListItem {
   name: string;
   /** Whether the whole team can see and edit the app */
   isShared: boolean;
+  /** The app's tags */
+  tags: ClickStackAppListItemTagsList;
   /** Id of the current version. Changes whenever code or purpose changes. */
   versionId: string | null;
   /** Creation timestamp */
@@ -1145,6 +1160,8 @@ export interface ClickStackUnsilenceAlertResponse {
   /** Unique id assigned to every request. UUIDv4 */
   requestId?: string | undefined;
 }
+/** Tags for finding the app, as on dashboards. Exact duplicates are removed. On Update App, an omitted value clears them. */
+export type ClickStackUpdateAppRequestTagsList = Array<string>;
 export interface ClickStackUpdateAppRequest {
   /** ID of the organization that owns the service. */
   organizationId: string;
@@ -1156,11 +1173,15 @@ export interface ClickStackUpdateAppRequest {
   name: string;
   /** Whether the whole team can see and edit the app. When false, only the app's creator (the API key's user) can. Only the creator can change it. */
   isShared: boolean;
+  /** Tags for finding the app, as on dashboards. Exact duplicates are removed. On Update App, an omitted value clears them. */
+  tags?: ClickStackUpdateAppRequestTagsList | undefined;
   /** The app's TSX source. It must default-export a React component and import only modules the app runtime provides. */
   code: string;
   /** What the app is for, who it helps, and how to use it. Shown on the app's About page and used as context when the app is edited in the app builder. */
   purpose?: string | undefined;
 }
+/** Tags for finding the app, as on dashboards. Exact duplicates are removed. On Update App, an omitted value clears them. */
+export type ClickStackValidateAppRequestTagsList = Array<string>;
 export interface ClickStackValidateAppRequest {
   /** ID of the organization that owns the service. */
   organizationId: string;
@@ -1170,6 +1191,8 @@ export interface ClickStackValidateAppRequest {
   name: string;
   /** Whether the whole team can see and edit the app. When false, only the app's creator (the API key's user) can. Only the creator can change it. */
   isShared?: boolean | undefined;
+  /** Tags for finding the app, as on dashboards. Exact duplicates are removed. On Update App, an omitted value clears them. */
+  tags?: ClickStackValidateAppRequestTagsList | undefined;
   /** The app's TSX source. It must default-export a React component and import only modules the app runtime provides. */
   code: string;
   /** What the app is for, who it helps, and how to use it. Shown on the app's About page and used as context when the app is edited in the app builder. */
@@ -1184,11 +1207,15 @@ export interface ClickStackAppValidateResponseErrorsItem {
 /** Validation errors. Empty when valid is true. */
 export type ClickStackAppValidateResponseErrorsList =
   Array<ClickStackAppValidateResponseErrorsItem>;
+/** Tags for finding the app, as on dashboards. Exact duplicates are removed. On Update App, an omitted value clears them. */
+export type ClickStackAppInputTagsList = Array<string>;
 export interface ClickStackAppInput {
   /** App name. Must not be blank or start or end with whitespace. */
   name: string;
   /** Whether the whole team can see and edit the app. When false, only the app's creator (the API key's user) can. Only the creator can change it. */
   isShared?: boolean | undefined;
+  /** Tags for finding the app, as on dashboards. Exact duplicates are removed. On Update App, an omitted value clears them. */
+  tags?: ClickStackAppInputTagsList | undefined;
   /** The app's TSX source. It must default-export a React component and import only modules the app runtime provides. */
   code: string;
   /** What the app is for, who it helps, and how to use it. Shown on the app's About page and used as context when the app is edited in the app builder. */
@@ -2459,7 +2486,7 @@ export interface ClickStackPrometheusLabelFilterInput {
 }
 /** Discriminator. Must be "SOURCE_FILTER". */
 export type ClickStackSourceFilterInputType = "SOURCE_FILTER";
-/** Optional list of source IDs this filter broadcasts to. Omit or provide an empty array to apply the selection to ALL tiles regardless of source; a non-empty array restricts it to tiles whose source ID is in the list. */
+/** Optional list of source IDs, or `$name` of DATA_SOURCE filters, this filter broadcasts to. Omit or provide an empty array to apply the selection to ALL tiles regardless of source; a non-empty array restricts it to tiles whose source ID is in the list. */
 export type ClickStackSourceFilterInputAppliesToSourceIdsList = Array<string>;
 /** Minimum number of values that must be selected before tiles load. Set to 1 to make the filter required. Only 0 and 1 are accepted. Omit the field (or send 0) for the default optional behavior. */
 export type ClickStackSourceFilterInputMinSelections = 0 | 1;
@@ -2470,11 +2497,11 @@ export interface ClickStackSourceFilterInput {
   type: ClickStackSourceFilterInputType;
   /** Display name for the dashboard filter */
   name: string;
-  /** Id of the source whose filterSettings declares this column. Read filterSettings from GET /api/v2/sources to see which columns a source declares. */
+  /** Id of the source whose filterSettings declares this column, or `$name` of a DATA_SOURCE filter on the dashboard so the values follow the selected source. Read filterSettings from GET /api/v2/sources to see which columns a source declares. The column is not checked for `$name`; the dashboard shows an error while the selected source does not declare it. */
   sourceId: string;
   /** Column this filter selects values for. Must match one of the source's filterSettings.columns[].name values, and is the expression the selection is broadcast on. */
   expression: string;
-  /** Optional list of source IDs this filter broadcasts to. Omit or provide an empty array to apply the selection to ALL tiles regardless of source; a non-empty array restricts it to tiles whose source ID is in the list. */
+  /** Optional list of source IDs, or `$name` of DATA_SOURCE filters, this filter broadcasts to. Omit or provide an empty array to apply the selection to ALL tiles regardless of source; a non-empty array restricts it to tiles whose source ID is in the list. */
   appliesToSourceIds?: ClickStackSourceFilterInputAppliesToSourceIdsList | undefined;
   /** Must be true if provided, and is true when omitted -- a source filter should always broadcast to at least its own source. Allowed values: true. */
   isBroadcastEnabled?: boolean | undefined;
@@ -2497,6 +2524,18 @@ export type ClickStackDataSourceFilterInputMinSelections = 1;
 export type ClickStackDataSourceFilterInputMaxSelections = 1;
 /** Kinds of sources offered. A field can reference the variable if it accepts at least one listed kind. A tile whose selected source is a kind it cannot use shows an error instead of running. */
 export type ClickStackDataSourceFilterInputAllowedSourceKindsList = Array<string>;
+/** How options are matched. */
+export type ClickStackDashboardFilterOptionsFilterType = "regex";
+/** What each option is compared on. `label` is the source or connection name. */
+export type ClickStackDashboardFilterOptionsFilterTarget = "label";
+export interface ClickStackDashboardFilterOptionsFilter {
+  /** How options are matched. */
+  type: ClickStackDashboardFilterOptionsFilterType | (string & {});
+  /** JavaScript regex. The dropdown only offers options whose target it matches (partial match, ignoring case; write it as `/regex/` to match case). It may reference other variables: `$env` inserts their values regex-escaped, `${env:csv}` inserts them raw, and `${src.name}` inserts the name a data source or connection variable selects. Variables must not depend on themselves through patterns or connectionId. */
+  pattern: string;
+  /** What each option is compared on. `label` is the source or connection name. */
+  target: ClickStackDashboardFilterOptionsFilterTarget | (string & {});
+}
 export interface ClickStackDataSourceFilterInput {
   /** Filter type discriminator. Must be "DATA_SOURCE". */
   type: ClickStackDataSourceFilterInputType;
@@ -2518,6 +2557,7 @@ export interface ClickStackDataSourceFilterInput {
   allowedSourceKinds: ClickStackDataSourceFilterInputAllowedSourceKindsList;
   /** Optional connection the offered sources are limited to: a connection ID, or `$name` of a CONNECTION filter on the dashboard. */
   connectionId?: string | undefined;
+  optionsFilter?: ClickStackDashboardFilterOptionsFilter | undefined;
 }
 /** Filter type discriminator. Must be "CONNECTION". */
 export type ClickStackConnectionFilterInputType = "CONNECTION";
@@ -2534,6 +2574,7 @@ export interface ClickStackConnectionFilterInput {
   variableName?: string | undefined;
   /** Blocks every tile on the dashboard until a value is selected. False (the default) blocks only the tiles that reference the variable. */
   isGlobalRequirement?: boolean | undefined;
+  optionsFilter?: ClickStackDashboardFilterOptionsFilter | undefined;
   /** Must be 1 if provided. The variable always requires a selection. */
   minSelections?: ClickStackConnectionFilterInputMinSelections | (number & {}) | undefined;
   /** Must be 1 if provided. The variable is always single-select. */
@@ -2665,6 +2706,27 @@ export type ClickStackSavedFilterValue =
 /** Optional default dashboard filter values to persist on the dashboard. */
 export type CreateClickStackDashboardRequestSavedFilterValuesList =
   Array<ClickStackSavedFilterValue>;
+/** Range kind. */
+export type ClickStackRelativeSavedDateRangeType = "relative";
+export interface ClickStackRelativeSavedDateRange {
+  /** Range kind. */
+  type: ClickStackRelativeSavedDateRangeType;
+  /** Duration in seconds. */
+  value: number;
+}
+/** Range kind. */
+export type ClickStackHistoricalSavedDateRangeType = "historical";
+/** [startMs, endMs] in epoch milliseconds, start before end. */
+export type ClickStackHistoricalSavedDateRangeValueList = Array<number>;
+export interface ClickStackHistoricalSavedDateRange {
+  /** Range kind. */
+  type: ClickStackHistoricalSavedDateRangeType;
+  /** [startMs, endMs] in epoch milliseconds, start before end. */
+  value: ClickStackHistoricalSavedDateRangeValueList;
+}
+export type ClickStackSavedDateRange =
+  | ClickStackRelativeSavedDateRange
+  | ClickStackHistoricalSavedDateRange;
 export interface ClickStackDashboardContainerTab {
   /** Unique identifier for the tab within its container. */
   id: string;
@@ -2712,6 +2774,7 @@ export interface CreateClickStackDashboardRequest {
     | undefined;
   /** Optional default dashboard filter values to persist on the dashboard. */
   savedFilterValues?: CreateClickStackDashboardRequestSavedFilterValuesList | undefined;
+  savedDateRange?: ClickStackSavedDateRange | null | undefined;
   /** Optional grouping containers. Each tile may join a container via tile.containerId, and a tab inside it via tile.tabId. */
   containers?: CreateClickStackDashboardRequestContainersList | undefined;
 }
@@ -2855,7 +2918,7 @@ export interface ClickStackPrometheusLabelFilter {
 }
 /** Discriminator. Must be "SOURCE_FILTER". */
 export type ClickStackSourceFilterType = "SOURCE_FILTER";
-/** Optional list of source IDs this filter broadcasts to. Omit or provide an empty array to apply the selection to ALL tiles regardless of source; a non-empty array restricts it to tiles whose source ID is in the list. */
+/** Optional list of source IDs, or `$name` of DATA_SOURCE filters, this filter broadcasts to. Omit or provide an empty array to apply the selection to ALL tiles regardless of source; a non-empty array restricts it to tiles whose source ID is in the list. */
 export type ClickStackSourceFilterAppliesToSourceIdsList = Array<string>;
 /** Minimum number of values that must be selected before tiles load. Set to 1 to make the filter required. Only 0 and 1 are accepted. Omit the field (or send 0) for the default optional behavior. */
 export type ClickStackSourceFilterMinSelections = 0 | 1;
@@ -2866,11 +2929,11 @@ export interface ClickStackSourceFilter {
   type: ClickStackSourceFilterType;
   /** Display name for the dashboard filter */
   name: string;
-  /** Id of the source whose filterSettings declares this column. Read filterSettings from GET /api/v2/sources to see which columns a source declares. */
+  /** Id of the source whose filterSettings declares this column, or `$name` of a DATA_SOURCE filter on the dashboard so the values follow the selected source. Read filterSettings from GET /api/v2/sources to see which columns a source declares. The column is not checked for `$name`; the dashboard shows an error while the selected source does not declare it. */
   sourceId: string;
   /** Column this filter selects values for. Must match one of the source's filterSettings.columns[].name values, and is the expression the selection is broadcast on. */
   expression: string;
-  /** Optional list of source IDs this filter broadcasts to. Omit or provide an empty array to apply the selection to ALL tiles regardless of source; a non-empty array restricts it to tiles whose source ID is in the list. */
+  /** Optional list of source IDs, or `$name` of DATA_SOURCE filters, this filter broadcasts to. Omit or provide an empty array to apply the selection to ALL tiles regardless of source; a non-empty array restricts it to tiles whose source ID is in the list. */
   appliesToSourceIds?: ClickStackSourceFilterAppliesToSourceIdsList | undefined;
   /** Must be true if provided, and is true when omitted -- a source filter should always broadcast to at least its own source. Allowed values: true. */
   isBroadcastEnabled?: boolean | undefined;
@@ -2916,6 +2979,7 @@ export interface ClickStackDataSourceFilter {
   allowedSourceKinds: ClickStackDataSourceFilterAllowedSourceKindsList;
   /** Optional connection the offered sources are limited to: a connection ID, or `$name` of a CONNECTION filter on the dashboard. */
   connectionId?: string | undefined;
+  optionsFilter?: ClickStackDashboardFilterOptionsFilter | undefined;
   /** Unique dashboard filter key ID */
   id: string;
 }
@@ -2934,6 +2998,7 @@ export interface ClickStackConnectionFilter {
   variableName?: string | undefined;
   /** Blocks every tile on the dashboard until a value is selected. False (the default) blocks only the tiles that reference the variable. */
   isGlobalRequirement?: boolean | undefined;
+  optionsFilter?: ClickStackDashboardFilterOptionsFilter | undefined;
   /** Must be 1 if provided. The variable always requires a selection. */
   minSelections?: ClickStackConnectionFilterMinSelections | (number & {}) | undefined;
   /** Must be 1 if provided. The variable is always single-select. */
@@ -3043,6 +3108,7 @@ export interface ClickStackDashboardResponse {
   savedQueryLanguage?: ClickStackDashboardResponseSavedQueryLanguage | null | undefined;
   /** Optional default dashboard filter values restored when loading the dashboard. */
   savedFilterValues?: ClickStackDashboardResponseSavedFilterValuesList | undefined;
+  savedDateRange?: ClickStackSavedDateRange | null | undefined;
   /** Optional grouping containers. Each tile may join a container via tile.containerId, and a tab inside it via tile.tabId. */
   containers?: ClickStackDashboardResponseContainersList | undefined;
 }
@@ -3596,6 +3662,8 @@ export interface ClickStackSessionSource {
   traceSourceId: string;
   /** Expression to extract resource-level attributes. */
   resourceAttributesExpression?: string | undefined;
+  /** When true, the replay player applies skipped events directly to the page when seeking forward instead of through rrweb's virtual DOM. Long jumps may be slower. Defaults to false. */
+  disableReplayVirtualDom?: boolean | undefined;
 }
 /** Source kind discriminator. Must be "promql" for PromQL sources. */
 export type ClickStackPromqlSourceKind = "promql";
@@ -4096,6 +4164,7 @@ export interface UpdateClickStackDashboardRequest {
     | undefined;
   /** Optional default dashboard filter values to persist on the dashboard. */
   savedFilterValues?: UpdateClickStackDashboardRequestSavedFilterValuesList | undefined;
+  savedDateRange?: ClickStackSavedDateRange | null | undefined;
   /** Optional grouping containers. Each tile may join a container via tile.containerId, and a tab inside it via tile.tabId. */
   containers?: UpdateClickStackDashboardRequestContainersList | undefined;
 }
@@ -4216,6 +4285,7 @@ export interface ValidateClickStackDashboardRequest {
     | undefined;
   /** Optional default dashboard filter values to persist on the dashboard. */
   savedFilterValues?: ValidateClickStackDashboardRequestSavedFilterValuesList | undefined;
+  savedDateRange?: ClickStackSavedDateRange | null | undefined;
   /** Optional grouping containers. Each tile may join a container via tile.containerId, and a tab inside it via tile.tabId. */
   containers?: ValidateClickStackDashboardRequestContainersList | undefined;
 }
@@ -4321,7 +4391,7 @@ export const clickStackGetApp: API.OperationMethod<
 }));
 
 export type ClickStackListAppsError = ClickHouseCloudOpError;
-/** ClickStack: List Apps **This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: **Beta.** Lists the apps the caller can see: their own and those shared with the team. Code, purpose, and manifest are omitted; get an app by id for them. Results are capped at `limit` (default and maximum 1000). When `totalCount` exceeds the number of returned items, page with `limit`/`offset` to retrieve them all. */
+/** ClickStack: List Apps **This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: **Beta.** Lists the apps the caller can see: their own and those shared with the team. Code, purpose, and manifest are omitted; get an app by id for them. Pass `tags` to list only apps with every one of those tags. Results are capped at `limit` (default and maximum 1000). When `totalCount` exceeds the number of returned items, page with `limit`/`offset` to retrieve them all. */
 export const clickStackListApps: API.OperationMethod<
   ClickStackListAppsRequest,
   ClickStackListAppsResponse,
@@ -4375,7 +4445,7 @@ export const clickStackUnsilenceAlert: API.OperationMethod<
 }));
 
 export type ClickStackUpdateAppError = ClickHouseCloudOpError;
-/** ClickStack: Update App **This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: **Beta.** Replaces an app's name, sharing, code, and purpose. `isShared` is required; an omitted purpose resets to empty. The manifest can't be set: its queries are read from the code. When the code or purpose changes, a new version is saved; the old one stays in the app's version history. The last write wins: a build running in the app builder can replace the version afterwards. */
+/** ClickStack: Update App **This endpoint is in beta.** API contract is stable, and no breaking changes are expected in the future. <br /><br /> ClickStack: **Beta.** Replaces an app's name, sharing, tags, code, and purpose. `isShared` is required; an omitted purpose or tags reset to empty. The manifest can't be set: its queries are read from the code. When the code or purpose changes, a new version is saved; the old one stays in the app's version history. The last write wins: a build running in the app builder can replace the version afterwards. */
 export const clickStackUpdateApp: API.OperationMethod<
   ClickStackUpdateAppRequest,
   ClickStackApp,
@@ -4978,6 +5048,7 @@ function __c0(j: number): any {
           serviceId: S.String.pipe(T.Label()),
           name: S.String,
           isShared: S.optional(S.Boolean),
+          tags: S.optional(__S(32, __c1, 0)),
           code: S.String,
           purpose: S.optional(S.String),
         }).pipe(
@@ -5027,6 +5098,7 @@ function __c2(j: number): any {
           id: S.String,
           name: S.String,
           isShared: S.Boolean,
+          tags: __S(32, __c1, 0),
           versionId: S.NullOr(S.String),
           createdAt: S.String,
           updatedAt: S.String,
@@ -5051,8 +5123,9 @@ function __c3(j: number): any {
           filters: S.optional(__S(297, __c9, 9)),
           savedQuery: S.optional(S.NullOr(S.String)),
           savedQueryLanguage: S.optional(S.NullOr(S.String)),
-          savedFilterValues: S.optional(__S(245, __c7, 21)),
-          containers: S.optional(__S(249, __c7, 25)),
+          savedFilterValues: S.optional(__S(246, __c7, 22)),
+          savedDateRange: S.optional(S.NullOr(__S(249, __c7, 25))),
+          containers: S.optional(__S(253, __c7, 29)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -5176,6 +5249,7 @@ function __c5(j: number): any {
           isVariableEnabled: S.optional(S.Boolean),
           allowedSourceKinds: __S(32, __c1, 0),
           connectionId: S.optional(S.String),
+          optionsFilter: S.optional(__S(240, __c7, 16)),
           id: S.String,
         }),
       ).annotate({ identifier: "ClickStackDataSourceFilter" });
@@ -5186,6 +5260,7 @@ function __c5(j: number): any {
           name: S.String,
           variableName: S.optional(S.String),
           isGlobalRequirement: S.optional(S.Boolean),
+          optionsFilter: S.optional(__S(240, __c7, 16)),
           minSelections: S.optional(S.Number),
           maxSelections: S.optional(S.Number),
           isBroadcastEnabled: S.optional(S.Boolean),
@@ -5250,8 +5325,9 @@ function __c5(j: number): any {
           filters: S.optional(__S(171, __c5, 11)),
           savedQuery: S.optional(S.NullOr(S.String)),
           savedQueryLanguage: S.optional(S.NullOr(S.String)),
-          savedFilterValues: S.optional(__S(245, __c7, 21)),
-          containers: S.optional(__S(249, __c7, 25)),
+          savedFilterValues: S.optional(__S(246, __c7, 22)),
+          savedDateRange: S.optional(S.NullOr(__S(249, __c7, 25))),
+          containers: S.optional(__S(253, __c7, 29)),
         }),
       ).annotate({ identifier: "ClickStackDashboardResponse" });
   }
@@ -5709,12 +5785,20 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.String,
+          pattern: S.String,
+          target: S.String,
+        }),
+      ).annotate({ identifier: "ClickStackDashboardFilterOptionsFilter" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
           name: S.String,
           values: __S(32, __c1, 0),
           all: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ClickStackVariableSavedFilterValue" });
-    case 17:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           key: S.String,
@@ -5722,30 +5806,46 @@ function __c7(j: number): any {
           value: S.String,
         }),
       ).annotate({ identifier: "ClickStackAdhocFilterCondition" });
-    case 18:
-      return S.Array(__S(241, __c7, 17));
     case 19:
+      return S.Array(__S(242, __c7, 18));
+    case 20:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           name: S.String,
-          conditions: __S(242, __c7, 18),
+          conditions: __S(243, __c7, 19),
         }),
       ).annotate({ identifier: "ClickStackAdhocSavedFilterValue" });
-    case 20:
-      return S.Union([__S(128, __c4, 0), __S(240, __c7, 16), __S(243, __c7, 19)]);
     case 21:
-      return S.Array(__S(244, __c7, 20));
+      return S.Union([__S(128, __c4, 0), __S(241, __c7, 17), __S(244, __c7, 20)]);
     case 22:
+      return S.Array(__S(245, __c7, 21));
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          value: S.Number,
+        }),
+      ).annotate({ identifier: "ClickStackRelativeSavedDateRange" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          value: __S(1704, __c53, 8),
+        }),
+      ).annotate({ identifier: "ClickStackHistoricalSavedDateRange" });
+    case 25:
+      return S.Union([__S(247, __c7, 23), __S(248, __c7, 24)]);
+    case 26:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           title: S.String,
         }),
       ).annotate({ identifier: "ClickStackDashboardContainerTab" });
-    case 23:
-      return S.Array(__S(246, __c7, 22));
-    case 24:
+    case 27:
+      return S.Array(__S(250, __c7, 26));
+    case 28:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -5753,11 +5853,11 @@ function __c7(j: number): any {
           collapsed: S.Boolean,
           collapsible: S.optional(S.Boolean),
           bordered: S.optional(S.Boolean),
-          tabs: S.optional(__S(247, __c7, 23)),
+          tabs: S.optional(__S(251, __c7, 27)),
         }),
       ).annotate({ identifier: "ClickStackDashboardContainer" });
-    case 25:
-      return S.Array(__S(248, __c7, 24));
+    case 29:
+      return S.Array(__S(252, __c7, 28));
   }
 }
 function __c8(j: number): any {
@@ -5943,6 +6043,7 @@ function __c9(j: number): any {
           isVariableEnabled: S.optional(S.Boolean),
           allowedSourceKinds: __S(32, __c1, 0),
           connectionId: S.optional(S.String),
+          optionsFilter: S.optional(__S(240, __c7, 16)),
         }),
       ).annotate({ identifier: "ClickStackDataSourceFilterInput" });
     case 5:
@@ -5952,6 +6053,7 @@ function __c9(j: number): any {
           name: S.String,
           variableName: S.optional(S.String),
           isGlobalRequirement: S.optional(S.Boolean),
+          optionsFilter: S.optional(__S(240, __c7, 16)),
           minSelections: S.optional(S.Number),
           maxSelections: S.optional(S.Number),
           isBroadcastEnabled: S.optional(S.Boolean),
@@ -6372,6 +6474,7 @@ function __c16(j: number): any {
           timestampValueExpression: S.optional(S.NullOr(S.String)),
           traceSourceId: S.String,
           resourceAttributesExpression: S.optional(S.String),
+          disableReplayVirtualDom: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ClickStackSessionSource" });
     case 18:
@@ -6934,8 +7037,9 @@ function __c43(j: number): any {
           filters: S.optional(__S(171, __c5, 11)),
           savedQuery: S.optional(S.NullOr(S.String)),
           savedQueryLanguage: S.optional(S.NullOr(S.String)),
-          savedFilterValues: S.optional(__S(245, __c7, 21)),
-          containers: S.optional(__S(249, __c7, 25)),
+          savedFilterValues: S.optional(__S(246, __c7, 22)),
+          savedDateRange: S.optional(S.NullOr(__S(249, __c7, 25))),
+          containers: S.optional(__S(253, __c7, 29)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -7051,8 +7155,9 @@ function __c48(j: number): any {
           filters: S.optional(__S(297, __c9, 9)),
           savedQuery: S.optional(S.NullOr(S.String)),
           savedQueryLanguage: S.optional(S.NullOr(S.String)),
-          savedFilterValues: S.optional(__S(245, __c7, 21)),
-          containers: S.optional(__S(249, __c7, 25)),
+          savedFilterValues: S.optional(__S(246, __c7, 22)),
+          savedDateRange: S.optional(S.NullOr(__S(249, __c7, 25))),
+          containers: S.optional(__S(253, __c7, 29)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -7109,6 +7214,7 @@ function __c51(j: number): any {
           serviceId: S.String.pipe(T.Label()),
           limit: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
+          tags: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7123,6 +7229,7 @@ function __c51(j: number): any {
           id: S.String,
           name: S.String,
           isShared: S.Boolean,
+          tags: __S(32, __c1, 0),
           versionId: S.NullOr(S.String),
           createdAt: S.String,
           updatedAt: S.String,
@@ -7604,6 +7711,7 @@ function __c56(j: number): any {
           clickStackAppId: S.String.pipe(T.Label()),
           name: S.String,
           isShared: S.Boolean,
+          tags: S.optional(__S(32, __c1, 0)),
           code: S.String,
           purpose: S.optional(S.String),
         }).pipe(
@@ -7625,6 +7733,7 @@ function __c57(j: number): any {
           serviceId: S.String.pipe(T.Label()),
           name: S.String,
           isShared: S.optional(S.Boolean),
+          tags: S.optional(__S(32, __c1, 0)),
           code: S.String,
           purpose: S.optional(S.String),
         }).pipe(
@@ -7640,6 +7749,7 @@ function __c57(j: number): any {
         S.Struct({
           name: S.String,
           isShared: S.optional(S.Boolean),
+          tags: S.optional(__S(32, __c1, 0)),
           code: S.String,
           purpose: S.optional(S.String),
         }),

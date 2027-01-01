@@ -1,0 +1,14 @@
+{
+  "description": "Fly's POST /v1/apps declares both an Idempotency-Key header and a body idempotency_key, and the spec says the header is 'Same as idempotency_key in the request body; if both are sent, they must match.' Core fills a missing idempotency token once per call, so keeping both would send a random header next to a caller-supplied body key (or a random body key next to a caller-supplied header) and Fly would reject the mismatch. The body field is the documented input ('When set, makes a retry of this exact request safe...'), so drop the header member and mark idempotency_key as the idempotency token instead.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.machines#AppsCreateRequest/members/idempotencyKey"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#AppsCreateRequest/members/idempotency_key/traits/smithy.api#idempotencyToken",
+      "value": {}
+    }
+  ]
+}

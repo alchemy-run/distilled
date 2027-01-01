@@ -3,6 +3,7 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import * as TxXray from "@distilled.cloud/core/telemetry-xray";
 import type * as HttpClient from "effect/http/HttpClient";
+import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
@@ -10,6 +11,7 @@ import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
+import { SensitiveString } from "../sensitive.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
@@ -124,9 +126,9 @@ export interface GetRoleCredentialsRequest {
   sessionDuration?: number | undefined;
 }
 export interface ProgrammaticAccessDetails {
-  accessKeyId: string;
-  secretAccessKey: string;
-  sessionToken: string;
+  accessKeyId: redacted.Redacted<string>;
+  secretAccessKey: redacted.Redacted<string>;
+  sessionToken: redacted.Redacted<string>;
   expiresAt?: Date | undefined;
 }
 export type CredentialsDetails = { programmaticAccess: ProgrammaticAccessDetails };
@@ -246,9 +248,9 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessKeyId: S.String,
-          secretAccessKey: S.String,
-          sessionToken: S.String,
+          accessKeyId: SensitiveString,
+          secretAccessKey: SensitiveString,
+          sessionToken: SensitiveString,
           expiresAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }),
       ).annotate({ identifier: "ProgrammaticAccessDetails" });

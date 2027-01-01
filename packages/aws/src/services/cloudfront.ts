@@ -275,7 +275,7 @@ export class EntityNotFound
     "EntityNotFound",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class EntitySizeLimitExceeded
   extends /*@__PURE__*/ S.TaggedError<EntitySizeLimitExceeded>()(
     "EntitySizeLimitExceeded",
@@ -545,103 +545,103 @@ export class NoSuchCachePolicy
     "NoSuchCachePolicy",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class NoSuchCloudFrontOriginAccessIdentity
   extends /*@__PURE__*/ S.TaggedError<NoSuchCloudFrontOriginAccessIdentity>()(
     "NoSuchCloudFrontOriginAccessIdentity",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class NoSuchContinuousDeploymentPolicy
   extends /*@__PURE__*/ S.TaggedError<NoSuchContinuousDeploymentPolicy>()(
     "NoSuchContinuousDeploymentPolicy",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class NoSuchDistribution
   extends /*@__PURE__*/ S.TaggedError<NoSuchDistribution>()(
     "NoSuchDistribution",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class NoSuchFieldLevelEncryptionConfig
   extends /*@__PURE__*/ S.TaggedError<NoSuchFieldLevelEncryptionConfig>()(
     "NoSuchFieldLevelEncryptionConfig",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class NoSuchFieldLevelEncryptionProfile
   extends /*@__PURE__*/ S.TaggedError<NoSuchFieldLevelEncryptionProfile>()(
     "NoSuchFieldLevelEncryptionProfile",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class NoSuchFunctionExists
   extends /*@__PURE__*/ S.TaggedError<NoSuchFunctionExists>()(
     "NoSuchFunctionExists",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class NoSuchInvalidation
   extends /*@__PURE__*/ S.TaggedError<NoSuchInvalidation>()(
     "NoSuchInvalidation",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class NoSuchMonitoringSubscription
   extends /*@__PURE__*/ S.TaggedError<NoSuchMonitoringSubscription>()(
     "NoSuchMonitoringSubscription",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class NoSuchOrigin
   extends /*@__PURE__*/ S.TaggedError<NoSuchOrigin>()(
     "NoSuchOrigin",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class NoSuchOriginAccessControl
   extends /*@__PURE__*/ S.TaggedError<NoSuchOriginAccessControl>()(
     "NoSuchOriginAccessControl",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class NoSuchOriginRequestPolicy
   extends /*@__PURE__*/ S.TaggedError<NoSuchOriginRequestPolicy>()(
     "NoSuchOriginRequestPolicy",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class NoSuchPublicKey
   extends /*@__PURE__*/ S.TaggedError<NoSuchPublicKey>()(
     "NoSuchPublicKey",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class NoSuchRealtimeLogConfig
   extends /*@__PURE__*/ S.TaggedError<NoSuchRealtimeLogConfig>()(
     "NoSuchRealtimeLogConfig",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class NoSuchResource
   extends /*@__PURE__*/ S.TaggedError<NoSuchResource>()(
     "NoSuchResource",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class NoSuchResponseHeadersPolicy
   extends /*@__PURE__*/ S.TaggedError<NoSuchResponseHeadersPolicy>()(
     "NoSuchResponseHeadersPolicy",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class NoSuchStreamingDistribution
   extends /*@__PURE__*/ S.TaggedError<NoSuchStreamingDistribution>()(
     "NoSuchStreamingDistribution",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class OriginAccessControlAlreadyExists
   extends /*@__PURE__*/ S.TaggedError<OriginAccessControlAlreadyExists>()(
     "OriginAccessControlAlreadyExists",
@@ -1829,9 +1829,20 @@ export interface CreateDistributionTenantRequest {
   OnDomainTakeover?: OnDomainTakeover | undefined;
 }
 export type DomainStatus = "active" | "inactive" | (string & {});
+export type StatusReasonCode =
+  | "domain-control-not-established"
+  | "http-only-no-covering-certificate"
+  | "http-only-expired-tenant-certificate"
+  | "http-only-expired-distribution-certificate"
+  | "https-distribution-certificate"
+  | "https-tenant-certificate"
+  | "not-evaluated"
+  | (string & {});
 export interface DomainResult {
   Domain: string;
   Status?: DomainStatus | undefined;
+  StatusReasonCode?: StatusReasonCode | undefined;
+  StatusReason?: string | undefined;
   ServeOn?: ServeOn | undefined;
 }
 export type DomainResultList = DomainResult[];
@@ -3578,11 +3589,11 @@ export interface TestConnectionFunctionRequest {
   Stage?: FunctionStage | undefined;
   ConnectionObject: redacted.Redacted<Uint8Array>;
 }
-export type FunctionExecutionLogList = string[];
+export type FunctionExecutionLogList = redacted.Redacted<string>[];
 export interface ConnectionFunctionTestResult {
   ConnectionFunctionSummary?: ConnectionFunctionSummary | undefined;
   ComputeUtilization?: string | undefined;
-  ConnectionFunctionExecutionLogs?: string[] | undefined;
+  ConnectionFunctionExecutionLogs?: redacted.Redacted<string>[] | undefined;
   ConnectionFunctionErrorMessage?: redacted.Redacted<string> | undefined;
   ConnectionFunctionOutput?: redacted.Redacted<string> | undefined;
 }
@@ -3598,7 +3609,7 @@ export interface TestFunctionRequest {
 export interface TestResult {
   FunctionSummary?: FunctionSummary | undefined;
   ComputeUtilization?: string | undefined;
-  FunctionExecutionLogs?: string[] | undefined;
+  FunctionExecutionLogs?: redacted.Redacted<string>[] | undefined;
   FunctionErrorMessage?: redacted.Redacted<string> | undefined;
   FunctionOutput?: redacted.Redacted<string> | undefined;
 }
@@ -11024,7 +11035,13 @@ function __c36(j: number): any {
       ).annotate({ identifier: "Customizations" });
     case 4:
       return S.suspend(() =>
-        S.Struct({ Domain: S.String, Status: S.optional(S.String), ServeOn: S.optional(S.String) }),
+        S.Struct({
+          Domain: S.String,
+          Status: S.optional(S.String),
+          StatusReasonCode: S.optional(S.String),
+          StatusReason: S.optional(S.String),
+          ServeOn: S.optional(S.String),
+        }),
       ).annotate({ identifier: "DomainResult" });
     case 5:
       return S.Array(__S(1156, __c36, 4));
@@ -15966,7 +15983,7 @@ function __c199(j: number): any {
 function __c200(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.Array(SensitiveString);
   }
 }
 function __c201(j: number): any {

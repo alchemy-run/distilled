@@ -30,8 +30,10 @@
  *               1. ARM envelope `{ error: { code, message, target } }` (flat
  *                  `{ code, message }` fallback) -> `AZURE_ERROR_CODE_MAP`
  *                  dispatch on `error.code`
- *               2. core's class for the status (Retry-After honored via
- *                  `parseRetryAfterForStatus`)
+ *               2. core's class for the status
+ *             Every step sets the server's wait (`azureRetryAfter`:
+ *             `retry-after-ms`, `x-ms-retry-after-ms`, `Retry-After`) on the
+ *             classes that declare `retryAfter`.
  *               3. any other 5xx -> retryable `InternalServerError`
  *               4. `UnknownAzureError` catch-all
  *             The classes of steps 1 and 2 are the service's errors
@@ -90,6 +92,9 @@ export type AzureOpError =
 /** Context (requirements) shared by every generated Azure operation. */
 export type AzureOpContext = Credentials | HttpClient.HttpClient;
 
+/** Context of an operation that takes no credentials (`AzurePublicDataPlaneProtocol`). */
+export type AzurePublicOpContext = HttpClient.HttpClient;
+
 /** `url` with `pair` appended to its query. */
 const withQuery = (url: string, pair: string): string =>
   `${url}${url.includes("?") ? "&" : "?"}${pair}`;
@@ -142,16 +147,19 @@ const encode = ({ input, inputAst }: EncodeArgs) =>
       ...http?.headers,
     };
 
-    // The next page: GET its `nextLink` as-is with the same auth. The link
-    // already carries `api-version` and the skip token; a version is added
-    // only when the link has none.
+    // The next page: GET its `nextLink` as-is with the same auth, or POST
+    // when the operation's `nextLinkMethod` says so. The link already
+    // carries `api-version` and the skip token; a version is added only
+    // when the link has none.
     if (nextUrl !== undefined) {
       const url =
         http?.apiVersion && !/[?&]api-version=/.test(nextUrl)
           ? // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `apiVersion` is the SDK's own data: the version the generator put in the operation's Http trait
             withQuery(nextUrl, `api-version=${encodeURIComponent(http.apiVersion)}`)
           : nextUrl;
-      return HttpClientRequest.setHeaders(HttpClientRequest.get(url), headers);
+      const next =
+        http?.nextLinkMethod === "POST" ? HttpClientRequest.post(url) : HttpClientRequest.get(url);
+      return HttpClientRequest.setHeaders(next, headers);
     }
 
     let request = yield* buildRequest({ input: fields, inputAst, baseUrl, headers });

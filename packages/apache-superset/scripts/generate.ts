@@ -64,6 +64,10 @@ const apacheSupersetSpec: SdkSpec = {
     serviceErrors: "ApacheSupersetServiceErrors",
     protocol: "ApacheSupersetProtocol",
     retry: "Retry.Retry",
+    noAuth: {
+      protocol: "ApacheSupersetPublicProtocol",
+      contextType: "ApacheSupersetPublicOpContext",
+    },
   },
 
   sourceNote: ".generated-specs (specs/spec-mirror-apache-superset)",

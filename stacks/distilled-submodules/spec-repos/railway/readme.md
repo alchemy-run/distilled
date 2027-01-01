@@ -7,6 +7,7 @@ The mirror is updated every 24 hours and is designed to be used as a stable git 
 ## Spec source(s)
 
 - https://backboard.railway.com/graphql/v2 (graphql)
+- https://backboard.railway.com/schema/environment.schema.json (json-schema)
 
 ## Authentication
 

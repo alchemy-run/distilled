@@ -200,7 +200,7 @@ const resolveAssumeRoleCredentials = (
       return yield* new CredentialSourceError({
         message:
           `Detected a cycle attempting to resolve credentials for profile` +
-          ` ${getProfileName(options.profile)}. Profiles visited: ` +
+          ` ${yield* getProfileName(options.profile)}. Profiles visited: ` +
           [...visited].join(", "),
       });
     }
@@ -226,10 +226,8 @@ const resolveAssumeRoleCredentials = (
     };
     if (profile.mfa_serial) {
       params.SerialNumber = profile.mfa_serial;
-      params.TokenCode = yield* mfaCode(
-        profile.mfa_serial,
-        `Profile ${profileName}`,
-        options.mfaCodeProvider,
+      params.TokenCode = Redacted.make(
+        yield* mfaCode(profile.mfa_serial, `Profile ${profileName}`, options.mfaCodeProvider),
       );
     }
     const sourceCredentials = yield* source;
@@ -245,7 +243,9 @@ const resolveAssumeRoleCredentials = (
  */
 export const iniSource = (options: FromIniOptions = {}): CredentialSource =>
   Effect.flatMap(loadProfiles(), (profiles) =>
-    resolveProfileData(getProfileName(options.profile), profiles, options, new Set()),
+    Effect.flatMap(getProfileName(options.profile), (profileName) =>
+      resolveProfileData(profileName, profiles, options, new Set()),
+    ),
   );
 
 const hints = ["Check ~/.aws/credentials and ~/.aws/config for the profile."];

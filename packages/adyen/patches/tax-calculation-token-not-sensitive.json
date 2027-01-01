@@ -1,9 +1,13 @@
 {
-  "description": "calculateTax returns `taxCalculationToken`, \"the opaque, encrypted, and signed token that represents the complete canonical calculation. Required in /payments\" (Checkout API v72 spec). It is a signed copy of the calculation that the merchant passes back unchanged, and grants no access on its own. The converter marks every member whose name ends in `token` sensitive; this removes the mark so the value stays a plain string.",
+  "description": "calculateTax returns `taxCalculationToken`, \"the opaque, encrypted, and signed token that represents the complete canonical calculation. Required in /payments\" (Checkout API v72 spec). It is a signed copy of the calculation that the merchant passes back unchanged, and grants no access on its own. The converter marks every member whose name ends in `token` sensitive; this removes the mark on the response and on the `/payments` request member so the value stays a plain string. The request member sits in the `taxCalculation` oneOf, which the generator encodes with `S.Unknown`, so a `Redacted` value there would be sent as \"<redacted>\".",
   "patches": [
     {
       "op": "remove",
       "path": "/shapes/com.adyen.checkout#CalculateTaxResponse/members/taxCalculationToken/traits/smithy.api#sensitive"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.adyen.checkout#TokenizedTaxCalculation/members/taxCalculationToken/traits/smithy.api#sensitive"
     }
   ]
 }

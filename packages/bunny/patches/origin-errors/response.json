@@ -1,0 +1,83 @@
+{
+  "description": "The spec's `LogResponse` has only `logs`, and its `LogEntry.labels` only `ErrorCode`, `StatusCode` and `ServerZone`. Observed live on cdn-origin-logging.bunny.net, 2026-12-18/19 (`GET /{pullZoneId}/{dateTime}` for a throwaway pull zone whose origin does not resolve, after four requests): 200 `{\"logs\":[{\"logId\":\"fa5d4a88-...\",\"timestamp\":1797638509309,\"log\":\"{...}\",\"labels\":{\"Country\":\"CH\",\"ServerId\":\"889\",\"Method\":\"GET\",\"ErrorCode\":\"dns_lookup\",\"StatusCode\":\"502\",\"ServerZone\":\"CH\"}}],\"hasMoreData\":false,\"continuationToken\":\"...\",\"startToken\":\"...\"}`; the three top-level members are there on a day with no errors too (`\"logs\":[]`), both tokens as strings. Add them, and the three labels. The spec declares only a 401, but a pull zone the key does not own and a wrong key both answer 403 `text/plain` `403 - Authorization Failed`: add `Forbidden`. The spec documents no request parameter that takes `continuationToken`, so the operation is not marked paginated.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.originerrors#LogResponse/members/hasMoreData",
+      "value": {
+        "target": "smithy.api#Boolean",
+        "traits": {
+          "smithy.api#documentation": "Whether the day has more entries than this response holds."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.originerrors#LogResponse/members/continuationToken",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "Where the next entries start."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.originerrors#LogResponse/members/startToken",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "Where this response's entries start."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.originerrors#LogEntryLabels/members/Country",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.originerrors#LogEntryLabels/members/ServerId",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.originerrors#LogEntryLabels/members/Method",
+      "value": {
+        "target": "smithy.api#String"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.originerrors#Forbidden",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 403,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 403
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.originerrors#GetPullZoneIdDateTime/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "net.bunny.originerrors#Forbidden"
+        }
+      ]
+    }
+  ]
+}

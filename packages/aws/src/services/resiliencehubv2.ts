@@ -3,6 +3,7 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import * as TxXray from "@distilled.cloud/core/telemetry-xray";
 import type * as HttpClient from "effect/http/HttpClient";
+import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
@@ -10,6 +11,7 @@ import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
+import { SensitiveString } from "../sensitive.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
@@ -120,7 +122,7 @@ export class ResourceNotFoundException
       resourceType: /*@__PURE__*/ S.optional(S.String),
     },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ServiceQuotaExceededException
   extends /*@__PURE__*/ S.TaggedError<ServiceQuotaExceededException>()(
     "ServiceQuotaExceededException",
@@ -147,7 +149,7 @@ export class ValidationException
         }),
       ),
       fieldList: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.suspend(() => __S(2401, __c75, 1)).annotate({
+        /*@__PURE__*/ S.suspend(() => __S(2433, __c76, 1)).annotate({
           identifier: "ValidationExceptionFieldList",
         }),
       ),
@@ -188,7 +190,7 @@ export type EksNamespace = string;
 export type EksNamespaceList = string[];
 export type EksLabelKey = string;
 export type EksLabelValue = string;
-export type EksLabelMap = { [key: string]: string | undefined };
+export type EksLabelMap = { [key: string]: redacted.Redacted<string> | undefined };
 export type EksLabelSelectorOperator =
   | "IN"
   | "NOT_IN"
@@ -203,7 +205,7 @@ export interface EksLabelSelectorRequirement {
 }
 export type EksLabelSelectorRequirementList = EksLabelSelectorRequirement[];
 export interface EksLabelSelector {
-  matchLabels?: { [key: string]: string | undefined } | undefined;
+  matchLabels?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   matchExpressions?: EksLabelSelectorRequirement[] | undefined;
 }
 export interface EksSource {
@@ -290,7 +292,7 @@ export interface DataRecoveryTargets {
   timeBetweenBackupsInMinutes?: number | undefined;
 }
 export type KmsKeyId = string;
-export type TagMap = { [key: string]: string | undefined };
+export type TagMap = { [key: string]: redacted.Redacted<string> | undefined };
 export interface CreatePolicyRequest {
   name: string;
   description?: string | undefined;
@@ -300,7 +302,7 @@ export interface CreatePolicyRequest {
   dataRecovery?: DataRecoveryTargets | undefined;
   sharingEnabled?: boolean | undefined;
   kmsKeyId?: string | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   clientToken?: string | undefined;
 }
 export type OrganizationId = string;
@@ -315,7 +317,7 @@ export interface Policy {
   sharingEnabled?: boolean | undefined;
   organizationId?: string | undefined;
   kmsKeyId?: string | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   associatedServiceCount?: number | undefined;
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
@@ -409,7 +411,7 @@ export interface CreateServiceRequest {
   reportConfiguration?: ServiceReportConfiguration | undefined;
   kmsKeyId?: string | undefined;
   devOpsAgentConfiguration?: DevOpsAgentConfiguration | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   clientToken?: string | undefined;
 }
 export type DependencyDiscoveryStatus = "ENABLED" | "INITIALIZING" | "DISABLED" | (string & {});
@@ -571,7 +573,7 @@ export interface Service {
   achievability?: Achievability | undefined;
   reportConfiguration?: ServiceReportConfiguration | undefined;
   kmsKeyId?: string | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   estimatedAssessmentCost?: AssessmentCost | undefined;
   resourceDiscovery?: ResourceDiscoveryStatus | undefined;
   assessmentStatus?: AssessmentStatus | undefined;
@@ -631,7 +633,7 @@ export interface CreateSystemRequest {
   description?: string | undefined;
   sharingEnabled?: boolean | undefined;
   kmsKeyId?: string | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   clientToken?: string | undefined;
 }
 export type SystemId = string;
@@ -641,7 +643,7 @@ export interface System {
   name: string;
   description?: string | undefined;
   sharingEnabled?: boolean | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   kmsKeyId?: string | undefined;
   organizationId?: string | undefined;
   ouId?: string | undefined;
@@ -734,7 +736,7 @@ export interface CreateTestTemplateRequest {
   testBoundary: TestTemplateTestBoundary;
   evaluationCriteria: TestTemplateEvaluationCriteria;
   actions: TestTemplateActionInput[];
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   sharingEnabled?: boolean | undefined;
   clientToken?: string | undefined;
 }
@@ -762,7 +764,7 @@ export interface TestTemplate {
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
   versionCreatedAt?: Date | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   sharingEnabled?: boolean | undefined;
   organizationId?: string | undefined;
 }
@@ -1179,7 +1181,7 @@ export interface ImportAppRequest {
   kmsKeyId?: string | undefined;
   skipManuallyAddedResources?: boolean | undefined;
   associatedSystems?: AssociatedSystem[] | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   clientToken?: string | undefined;
 }
 export interface ImportAppResponse {
@@ -1191,7 +1193,7 @@ export interface ImportPolicyRequest {
   availabilitySlo?: AvailabilitySlo | undefined;
   multiAzDisasterRecoveryApproach?: MultiAzDisasterRecoveryApproach | undefined;
   multiRegionDisasterRecoveryApproach?: MultiRegionDisasterRecoveryApproach | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   clientToken?: string | undefined;
 }
 export interface ImportPolicyResponse {
@@ -1222,6 +1224,7 @@ export interface ListDependenciesRequest {
 export interface QueryDataPoint {
   timestamp: Date;
   queryCount: number;
+  attributedResourceCount?: number | undefined;
 }
 export type QueryDataPointList = QueryDataPoint[];
 export interface QueryRange {
@@ -1231,6 +1234,14 @@ export interface QueryRange {
   dataPoints: QueryDataPoint[];
 }
 export type DependencyCriticality = "HARD" | "SOFT" | "UNKNOWN" | (string & {});
+export interface AttributedResource {
+  identifier: string;
+  resourceType: string;
+  awsRegion: string;
+  name?: string | undefined;
+  queryCount: number;
+}
+export type TopAttributedResourceList = AttributedResource[];
 export interface DependencySummary {
   dependencyId: string;
   serviceArn: string;
@@ -1243,6 +1254,8 @@ export interface DependencySummary {
   queryRange: QueryRange;
   criticality: DependencyCriticality;
   comment?: string | undefined;
+  topAttributedResources?: AttributedResource[] | undefined;
+  attributedResourceCount?: number | undefined;
 }
 export type DependencySummaryList = DependencySummary[];
 export interface ListDependenciesResponse {
@@ -2383,7 +2396,7 @@ export interface ListTagsForResourceRequest {
   resourceArn: string;
 }
 export interface ListTagsForResourceResponse {
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface ListTestRunDependenciesRequest {
   testRunId: string;
@@ -2675,13 +2688,13 @@ export interface StopTestRunResponse {
 }
 export interface TagResourceRequest {
   resourceArn: string;
-  tags: { [key: string]: string | undefined };
+  tags: { [key: string]: redacted.Redacted<string> | undefined };
 }
 export interface TagResourceResponse {}
-export type TagKeyList = string[];
+export type TagKeyList = redacted.Redacted<string>[];
 export interface UntagResourceRequest {
   resourceArn: string;
-  tagKeys: string[];
+  tagKeys: redacted.Redacted<string>[];
 }
 export interface UntagResourceResponse {}
 export interface UpdateAssertionRequest {
@@ -2818,8 +2831,8 @@ export const createAssertion: API.OperationMethod<
   CreateAssertionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2752, __c86, 0) as any as S.Schema<CreateAssertionRequest>,
-  output: __S(2816, __c88, 0) as any as S.Schema<CreateAssertionResponse>,
+  input: __S(2784, __c87, 0) as any as S.Schema<CreateAssertionRequest>,
+  output: __S(2848, __c89, 0) as any as S.Schema<CreateAssertionResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -2853,8 +2866,8 @@ export const createInputSource: API.OperationMethod<
   CreateInputSourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3169, __c99, 1) as any as S.Schema<CreateInputSourceRequest>,
-  output: __S(3232, __c101, 0) as any as S.Schema<CreateInputSourceResponse>,
+  input: __S(3201, __c100, 1) as any as S.Schema<CreateInputSourceRequest>,
+  output: __S(3264, __c102, 0) as any as S.Schema<CreateInputSourceResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -2888,8 +2901,8 @@ export const createPolicy: API.OperationMethod<
   CreatePolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3616, __c113, 0) as any as S.Schema<CreatePolicyRequest>,
-  output: __S(3681, __c115, 1) as any as S.Schema<CreatePolicyResponse>,
+  input: __S(3648, __c114, 0) as any as S.Schema<CreatePolicyRequest>,
+  output: __S(3713, __c116, 1) as any as S.Schema<CreatePolicyResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -3096,7 +3109,7 @@ export const createTest: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(544, __c17, 0) as any as S.Schema<CreateTestRequest>,
-  output: __S(641, __c20, 1) as any as S.Schema<CreateTestResponse>,
+  output: __S(673, __c21, 1) as any as S.Schema<CreateTestResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -3131,8 +3144,8 @@ export const createTestTemplate: API.OperationMethod<
   CreateTestTemplateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<CreateTestTemplateRequest>,
-  output: __S(739, __c23, 3) as any as S.Schema<CreateTestTemplateResponse>,
+  input: __S(704, __c22, 0) as any as S.Schema<CreateTestTemplateRequest>,
+  output: __S(771, __c24, 3) as any as S.Schema<CreateTestTemplateResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -3168,8 +3181,8 @@ export const createTestTemplateVersion: API.OperationMethod<
   CreateTestTemplateVersionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<CreateTestTemplateVersionRequest>,
-  output: __S(739, __c23, 3) as any as S.Schema<CreateTestTemplateVersionResponse>,
+  input: __S(800, __c25, 0) as any as S.Schema<CreateTestTemplateVersionRequest>,
+  output: __S(771, __c24, 3) as any as S.Schema<CreateTestTemplateVersionResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -3203,8 +3216,8 @@ export const createUserJourney: API.OperationMethod<
   CreateUserJourneyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<CreateUserJourneyRequest>,
-  output: __S(833, __c26, 1) as any as S.Schema<CreateUserJourneyResponse>,
+  input: __S(832, __c26, 0) as any as S.Schema<CreateUserJourneyRequest>,
+  output: __S(865, __c27, 1) as any as S.Schema<CreateUserJourneyResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -3236,8 +3249,8 @@ export const deleteAssertion: API.OperationMethod<
   DeleteAssertionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<DeleteAssertionRequest>,
-  output: __S(865, __c27, 1) as any as S.Schema<DeleteAssertionResponse>,
+  input: __S(896, __c28, 0) as any as S.Schema<DeleteAssertionRequest>,
+  output: __S(897, __c28, 1) as any as S.Schema<DeleteAssertionResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3267,8 +3280,8 @@ export const deleteInputSource: API.OperationMethod<
   DeleteInputSourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<DeleteInputSourceRequest>,
-  output: __S(3232, __c101, 0) as any as S.Schema<DeleteInputSourceResponse>,
+  input: __S(928, __c29, 0) as any as S.Schema<DeleteInputSourceRequest>,
+  output: __S(3264, __c102, 0) as any as S.Schema<DeleteInputSourceResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3299,8 +3312,8 @@ export const deletePolicy: API.OperationMethod<
   DeletePolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<DeletePolicyRequest>,
-  output: __S(929, __c29, 1) as any as S.Schema<DeletePolicyResponse>,
+  input: __S(960, __c30, 0) as any as S.Schema<DeletePolicyRequest>,
+  output: __S(961, __c30, 1) as any as S.Schema<DeletePolicyResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -3332,8 +3345,8 @@ export const deleteService: API.OperationMethod<
   DeleteServiceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c30, 0) as any as S.Schema<DeleteServiceRequest>,
-  output: __S(961, __c30, 1) as any as S.Schema<DeleteServiceResponse>,
+  input: __S(992, __c31, 0) as any as S.Schema<DeleteServiceRequest>,
+  output: __S(993, __c31, 1) as any as S.Schema<DeleteServiceResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -3365,8 +3378,8 @@ export const deleteServiceFunction: API.OperationMethod<
   DeleteServiceFunctionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<DeleteServiceFunctionRequest>,
-  output: __S(993, __c31, 1) as any as S.Schema<DeleteServiceFunctionResponse>,
+  input: __S(1024, __c32, 0) as any as S.Schema<DeleteServiceFunctionRequest>,
+  output: __S(1025, __c32, 1) as any as S.Schema<DeleteServiceFunctionResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -3398,7 +3411,7 @@ export const deleteServiceFunctionResources: API.OperationMethod<
   DeleteServiceFunctionResourcesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<DeleteServiceFunctionResourcesRequest>,
+  input: __S(1056, __c33, 0) as any as S.Schema<DeleteServiceFunctionResourcesRequest>,
   output: __S(448, __c14, 0) as any as S.Schema<DeleteServiceFunctionResourcesResponse>,
   errors: [
     AccessDeniedException,
@@ -3431,8 +3444,8 @@ export const deleteSystem: API.OperationMethod<
   DeleteSystemError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<DeleteSystemRequest>,
-  output: __S(1057, __c33, 1) as any as S.Schema<DeleteSystemResponse>,
+  input: __S(1088, __c34, 0) as any as S.Schema<DeleteSystemRequest>,
+  output: __S(1089, __c34, 1) as any as S.Schema<DeleteSystemResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -3464,8 +3477,8 @@ export const deleteTest: API.OperationMethod<
   DeleteTestError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<DeleteTestRequest>,
-  output: __S(1089, __c34, 1) as any as S.Schema<DeleteTestResponse>,
+  input: __S(1120, __c35, 0) as any as S.Schema<DeleteTestRequest>,
+  output: __S(1121, __c35, 1) as any as S.Schema<DeleteTestResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -3497,8 +3510,8 @@ export const deleteTestSources: API.OperationMethod<
   DeleteTestSourcesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c35, 0) as any as S.Schema<DeleteTestSourcesRequest>,
-  output: __S(1152, __c36, 0) as any as S.Schema<DeleteTestSourcesResponse>,
+  input: __S(1152, __c36, 0) as any as S.Schema<DeleteTestSourcesRequest>,
+  output: __S(1184, __c37, 0) as any as S.Schema<DeleteTestSourcesResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -3531,8 +3544,8 @@ export const deleteTestTemplate: API.OperationMethod<
   DeleteTestTemplateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c38, 0) as any as S.Schema<DeleteTestTemplateRequest>,
-  output: __S(1217, __c38, 1) as any as S.Schema<DeleteTestTemplateResponse>,
+  input: __S(1248, __c39, 0) as any as S.Schema<DeleteTestTemplateRequest>,
+  output: __S(1249, __c39, 1) as any as S.Schema<DeleteTestTemplateResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -3565,8 +3578,8 @@ export const deleteUserJourney: API.OperationMethod<
   DeleteUserJourneyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<DeleteUserJourneyRequest>,
-  output: __S(1249, __c39, 1) as any as S.Schema<DeleteUserJourneyResponse>,
+  input: __S(1280, __c40, 0) as any as S.Schema<DeleteUserJourneyRequest>,
+  output: __S(1281, __c40, 1) as any as S.Schema<DeleteUserJourneyResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -3598,8 +3611,8 @@ export const getDependencyInsights: API.OperationMethod<
   GetDependencyInsightsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<GetDependencyInsightsRequest>,
-  output: __S(1283, __c40, 3) as any as S.Schema<GetDependencyInsightsResponse>,
+  input: __S(1312, __c41, 0) as any as S.Schema<GetDependencyInsightsRequest>,
+  output: __S(1315, __c41, 3) as any as S.Schema<GetDependencyInsightsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3630,8 +3643,8 @@ export const getFailureModeFinding: API.OperationMethod<
   GetFailureModeFindingError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c41, 0) as any as S.Schema<GetFailureModeFindingRequest>,
-  output: __S(1347, __c42, 3) as any as S.Schema<GetFailureModeFindingResponse>,
+  input: __S(1344, __c42, 0) as any as S.Schema<GetFailureModeFindingRequest>,
+  output: __S(1379, __c43, 3) as any as S.Schema<GetFailureModeFindingResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3661,8 +3674,8 @@ export const getPolicy: API.OperationMethod<
   GetPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c43, 0) as any as S.Schema<GetPolicyRequest>,
-  output: __S(3681, __c115, 1) as any as S.Schema<GetPolicyResponse>,
+  input: __S(1408, __c44, 0) as any as S.Schema<GetPolicyRequest>,
+  output: __S(3713, __c116, 1) as any as S.Schema<GetPolicyResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3693,8 +3706,8 @@ export const getResilienceScore: API.OperationMethod<
   GetResilienceScoreError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c44, 0) as any as S.Schema<GetResilienceScoreRequest>,
-  output: __S(1409, __c44, 1) as any as S.Schema<GetResilienceScoreResponse>,
+  input: __S(1440, __c45, 0) as any as S.Schema<GetResilienceScoreRequest>,
+  output: __S(1441, __c45, 1) as any as S.Schema<GetResilienceScoreResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3724,8 +3737,8 @@ export const getScoringConfiguration: API.OperationMethod<
   GetScoringConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c46, 0) as any as S.Schema<GetScoringConfigurationRequest>,
-  output: __S(1505, __c47, 1) as any as S.Schema<GetScoringConfigurationResponse>,
+  input: __S(1504, __c47, 0) as any as S.Schema<GetScoringConfigurationRequest>,
+  output: __S(1537, __c48, 1) as any as S.Schema<GetScoringConfigurationResponse>,
   errors: [AccessDeniedException, InternalServerException, ValidationException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -3750,7 +3763,7 @@ export const getService: API.OperationMethod<
   GetServiceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c48, 0) as any as S.Schema<GetServiceRequest>,
+  input: __S(1568, __c49, 0) as any as S.Schema<GetServiceRequest>,
   output: __S(260, __c8, 4) as any as S.Schema<GetServiceResponse>,
   errors: [
     AccessDeniedException,
@@ -3781,7 +3794,7 @@ export const getSystem: API.OperationMethod<
   GetSystemError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c49, 0) as any as S.Schema<GetSystemRequest>,
+  input: __S(1600, __c50, 0) as any as S.Schema<GetSystemRequest>,
   output: __S(513, __c16, 1) as any as S.Schema<GetSystemResponse>,
   errors: [
     AccessDeniedException,
@@ -3812,8 +3825,8 @@ export const getTest: API.OperationMethod<
   GetTestError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c50, 0) as any as S.Schema<GetTestRequest>,
-  output: __S(641, __c20, 1) as any as S.Schema<GetTestResponse>,
+  input: __S(1632, __c51, 0) as any as S.Schema<GetTestRequest>,
+  output: __S(673, __c21, 1) as any as S.Schema<GetTestResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3843,8 +3856,8 @@ export const getTestRun: API.OperationMethod<
   GetTestRunError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c51, 0) as any as S.Schema<GetTestRunRequest>,
-  output: __S(1639, __c51, 7) as any as S.Schema<GetTestRunResponse>,
+  input: __S(1664, __c52, 0) as any as S.Schema<GetTestRunRequest>,
+  output: __S(1671, __c52, 7) as any as S.Schema<GetTestRunResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3875,8 +3888,8 @@ export const getTestTemplate: API.OperationMethod<
   GetTestTemplateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c52, 0) as any as S.Schema<GetTestTemplateRequest>,
-  output: __S(739, __c23, 3) as any as S.Schema<GetTestTemplateResponse>,
+  input: __S(1696, __c53, 0) as any as S.Schema<GetTestTemplateRequest>,
+  output: __S(771, __c24, 3) as any as S.Schema<GetTestTemplateResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3907,8 +3920,8 @@ export const getUserJourney: API.OperationMethod<
   GetUserJourneyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c53, 0) as any as S.Schema<GetUserJourneyRequest>,
-  output: __S(833, __c26, 1) as any as S.Schema<GetUserJourneyResponse>,
+  input: __S(1728, __c54, 0) as any as S.Schema<GetUserJourneyRequest>,
+  output: __S(865, __c27, 1) as any as S.Schema<GetUserJourneyResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3940,7 +3953,7 @@ export const importApp: API.OperationMethod<
   ImportAppError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c54, 0) as any as S.Schema<ImportAppRequest>,
+  input: __S(1760, __c55, 0) as any as S.Schema<ImportAppRequest>,
   output: __S(260, __c8, 4) as any as S.Schema<ImportAppResponse>,
   errors: [
     AccessDeniedException,
@@ -3975,8 +3988,8 @@ export const importPolicy: API.OperationMethod<
   ImportPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<ImportPolicyRequest>,
-  output: __S(3681, __c115, 1) as any as S.Schema<ImportPolicyResponse>,
+  input: __S(1792, __c56, 0) as any as S.Schema<ImportPolicyRequest>,
+  output: __S(3713, __c116, 1) as any as S.Schema<ImportPolicyResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -4009,8 +4022,8 @@ export const listAssertions: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   Assertion
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<ListAssertionsRequest>,
-  output: __S(1794, __c56, 2) as any as S.Schema<ListAssertionsResponse>,
+  input: __S(1824, __c57, 0) as any as S.Schema<ListAssertionsRequest>,
+  output: __S(1826, __c57, 2) as any as S.Schema<ListAssertionsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4047,8 +4060,8 @@ export const listDependencies: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   DependencySummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1824, __c57, 0) as any as S.Schema<ListDependenciesRequest>,
-  output: __S(1830, __c57, 6) as any as S.Schema<ListDependenciesResponse>,
+  input: __S(1856, __c58, 0) as any as S.Schema<ListDependenciesRequest>,
+  output: __S(1864, __c58, 8) as any as S.Schema<ListDependenciesResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4085,8 +4098,8 @@ export const listFailureModeAssessments: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   AssessmentSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1856, __c58, 0) as any as S.Schema<ListFailureModeAssessmentsRequest>,
-  output: __S(1859, __c58, 3) as any as S.Schema<ListFailureModeAssessmentsResponse>,
+  input: __S(1888, __c59, 0) as any as S.Schema<ListFailureModeAssessmentsRequest>,
+  output: __S(1891, __c59, 3) as any as S.Schema<ListFailureModeAssessmentsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4123,8 +4136,8 @@ export const listFailureModeFindings: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   FindingSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1920, __c60, 0) as any as S.Schema<ListFailureModeFindingsRequest>,
-  output: __S(1923, __c60, 3) as any as S.Schema<ListFailureModeFindingsResponse>,
+  input: __S(1952, __c61, 0) as any as S.Schema<ListFailureModeFindingsRequest>,
+  output: __S(1955, __c61, 3) as any as S.Schema<ListFailureModeFindingsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4161,8 +4174,8 @@ export const listInputSources: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   InputSourceSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1952, __c61, 0) as any as S.Schema<ListInputSourcesRequest>,
-  output: __S(1955, __c61, 3) as any as S.Schema<ListInputSourcesResponse>,
+  input: __S(1984, __c62, 0) as any as S.Schema<ListInputSourcesRequest>,
+  output: __S(1987, __c62, 3) as any as S.Schema<ListInputSourcesResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4198,8 +4211,8 @@ export const listPolicies: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   PolicySummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<ListPoliciesRequest>,
-  output: __S(1987, __c62, 3) as any as S.Schema<ListPoliciesResponse>,
+  input: __S(2016, __c63, 0) as any as S.Schema<ListPoliciesRequest>,
+  output: __S(2019, __c63, 3) as any as S.Schema<ListPoliciesResponse>,
   errors: [AccessDeniedException, InternalServerException, ValidationException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -4231,8 +4244,8 @@ export const listPolicyEvents: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   PolicyEvent
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2016, __c63, 0) as any as S.Schema<ListPolicyEventsRequest>,
-  output: __S(2023, __c63, 7) as any as S.Schema<ListPolicyEventsResponse>,
+  input: __S(2048, __c64, 0) as any as S.Schema<ListPolicyEventsRequest>,
+  output: __S(2055, __c64, 7) as any as S.Schema<ListPolicyEventsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4270,8 +4283,8 @@ export const listReports: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ReportGenerationResult
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2080, __c65, 0) as any as S.Schema<ListReportsRequest>,
-  output: __S(2082, __c65, 2) as any as S.Schema<ListReportsResponse>,
+  input: __S(2112, __c66, 0) as any as S.Schema<ListReportsRequest>,
+  output: __S(2114, __c66, 2) as any as S.Schema<ListReportsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4309,8 +4322,8 @@ export const listResolvedTestRunTargetResources: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ResolvedTargetResource
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2112, __c66, 0) as any as S.Schema<ListResolvedTestRunTargetResourcesRequest>,
-  output: __S(2115, __c66, 3) as any as S.Schema<ListResolvedTestRunTargetResourcesResponse>,
+  input: __S(2144, __c67, 0) as any as S.Schema<ListResolvedTestRunTargetResourcesRequest>,
+  output: __S(2147, __c67, 3) as any as S.Schema<ListResolvedTestRunTargetResourcesResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4347,8 +4360,8 @@ export const listResources: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ServiceResource
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2144, __c67, 0) as any as S.Schema<ListResourcesRequest>,
-  output: __S(2149, __c67, 5) as any as S.Schema<ListResourcesResponse>,
+  input: __S(2176, __c68, 0) as any as S.Schema<ListResourcesRequest>,
+  output: __S(2181, __c68, 5) as any as S.Schema<ListResourcesResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4385,8 +4398,8 @@ export const listServiceEvents: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ServiceEvent
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2176, __c68, 0) as any as S.Schema<ListServiceEventsRequest>,
-  output: __S(2192, __c68, 16) as any as S.Schema<ListServiceEventsResponse>,
+  input: __S(2208, __c69, 0) as any as S.Schema<ListServiceEventsRequest>,
+  output: __S(2224, __c69, 16) as any as S.Schema<ListServiceEventsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4423,8 +4436,8 @@ export const listServiceFunctions: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ServiceFunction
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2208, __c69, 0) as any as S.Schema<ListServiceFunctionsRequest>,
-  output: __S(2210, __c69, 2) as any as S.Schema<ListServiceFunctionsResponse>,
+  input: __S(2240, __c70, 0) as any as S.Schema<ListServiceFunctionsRequest>,
+  output: __S(2242, __c70, 2) as any as S.Schema<ListServiceFunctionsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4460,8 +4473,8 @@ export const listServices: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ServiceSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2240, __c70, 0) as any as S.Schema<ListServicesRequest>,
-  output: __S(2244, __c70, 4) as any as S.Schema<ListServicesResponse>,
+  input: __S(2272, __c71, 0) as any as S.Schema<ListServicesRequest>,
+  output: __S(2276, __c71, 4) as any as S.Schema<ListServicesResponse>,
   errors: [AccessDeniedException, InternalServerException, ValidationException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -4493,8 +4506,8 @@ export const listServiceScoreEvents: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ServiceScoreEvent
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2272, __c71, 0) as any as S.Schema<ListServiceScoreEventsRequest>,
-  output: __S(2276, __c71, 4) as any as S.Schema<ListServiceScoreEventsResponse>,
+  input: __S(2304, __c72, 0) as any as S.Schema<ListServiceScoreEventsRequest>,
+  output: __S(2308, __c72, 4) as any as S.Schema<ListServiceScoreEventsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4530,8 +4543,8 @@ export const listServiceTopologyEdges: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ServiceTopologyEdgeSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2304, __c72, 0) as any as S.Schema<ListServiceTopologyEdgesRequest>,
-  output: __S(2309, __c72, 5) as any as S.Schema<ListServiceTopologyEdgesResponse>,
+  input: __S(2336, __c73, 0) as any as S.Schema<ListServiceTopologyEdgesRequest>,
+  output: __S(2341, __c73, 5) as any as S.Schema<ListServiceTopologyEdgesResponse>,
   errors: [AccessDeniedException, InternalServerException, ValidationException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -4563,8 +4576,8 @@ export const listSystemEvents: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   SystemEvent
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2336, __c73, 0) as any as S.Schema<ListSystemEventsRequest>,
-  output: __S(2352, __c73, 16) as any as S.Schema<ListSystemEventsResponse>,
+  input: __S(2368, __c74, 0) as any as S.Schema<ListSystemEventsRequest>,
+  output: __S(2384, __c74, 16) as any as S.Schema<ListSystemEventsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4600,8 +4613,8 @@ export const listSystems: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   SystemSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2368, __c74, 0) as any as S.Schema<ListSystemsRequest>,
-  output: __S(2371, __c74, 3) as any as S.Schema<ListSystemsResponse>,
+  input: __S(2400, __c75, 0) as any as S.Schema<ListSystemsRequest>,
+  output: __S(2403, __c75, 3) as any as S.Schema<ListSystemsResponse>,
   errors: [AccessDeniedException, InternalServerException, ValidationException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -4633,8 +4646,8 @@ export const listTagsForResource: API.OperationMethod<
   ListTagsForResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c76, 0) as any as S.Schema<ListTagsForResourceRequest>,
-  output: __S(2433, __c76, 1) as any as S.Schema<ListTagsForResourceResponse>,
+  input: __S(2464, __c77, 0) as any as S.Schema<ListTagsForResourceRequest>,
+  output: __S(2465, __c77, 1) as any as S.Schema<ListTagsForResourceResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4666,8 +4679,8 @@ export const listTestRunDependencies: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   TestRunDependencySummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2464, __c77, 0) as any as S.Schema<ListTestRunDependenciesRequest>,
-  output: __S(2467, __c77, 3) as any as S.Schema<ListTestRunDependenciesResponse>,
+  input: __S(2496, __c78, 0) as any as S.Schema<ListTestRunDependenciesRequest>,
+  output: __S(2499, __c78, 3) as any as S.Schema<ListTestRunDependenciesResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4704,8 +4717,8 @@ export const listTestRunEvents: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   TestRunEvent
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2496, __c78, 0) as any as S.Schema<ListTestRunEventsRequest>,
-  output: __S(2499, __c78, 3) as any as S.Schema<ListTestRunEventsResponse>,
+  input: __S(2528, __c79, 0) as any as S.Schema<ListTestRunEventsRequest>,
+  output: __S(2531, __c79, 3) as any as S.Schema<ListTestRunEventsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4742,8 +4755,8 @@ export const listTestRuns: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   TestRunSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2528, __c79, 0) as any as S.Schema<ListTestRunsRequest>,
-  output: __S(2531, __c79, 3) as any as S.Schema<ListTestRunsResponse>,
+  input: __S(2560, __c80, 0) as any as S.Schema<ListTestRunsRequest>,
+  output: __S(2563, __c80, 3) as any as S.Schema<ListTestRunsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4780,8 +4793,8 @@ export const listTestRunSourceEvents: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   TestRunSourceEvent
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2560, __c80, 0) as any as S.Schema<ListTestRunSourceEventsRequest>,
-  output: __S(2566, __c80, 6) as any as S.Schema<ListTestRunSourceEventsResponse>,
+  input: __S(2592, __c81, 0) as any as S.Schema<ListTestRunSourceEventsRequest>,
+  output: __S(2598, __c81, 6) as any as S.Schema<ListTestRunSourceEventsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4818,8 +4831,8 @@ export const listTestRunSources: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   TestRunSourceSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2592, __c81, 0) as any as S.Schema<ListTestRunSourcesRequest>,
-  output: __S(2597, __c81, 5) as any as S.Schema<ListTestRunSourcesResponse>,
+  input: __S(2624, __c82, 0) as any as S.Schema<ListTestRunSourcesRequest>,
+  output: __S(2629, __c82, 5) as any as S.Schema<ListTestRunSourcesResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4856,8 +4869,8 @@ export const listTests: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   TestSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2624, __c82, 0) as any as S.Schema<ListTestsRequest>,
-  output: __S(2627, __c82, 3) as any as S.Schema<ListTestsResponse>,
+  input: __S(2656, __c83, 0) as any as S.Schema<ListTestsRequest>,
+  output: __S(2659, __c83, 3) as any as S.Schema<ListTestsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4894,8 +4907,8 @@ export const listTestSources: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   TestSourceSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2656, __c83, 0) as any as S.Schema<ListTestSourcesRequest>,
-  output: __S(2660, __c83, 4) as any as S.Schema<ListTestSourcesResponse>,
+  input: __S(2688, __c84, 0) as any as S.Schema<ListTestSourcesRequest>,
+  output: __S(2692, __c84, 4) as any as S.Schema<ListTestSourcesResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4932,8 +4945,8 @@ export const listTestTemplates: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   TestTemplateSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2688, __c84, 0) as any as S.Schema<ListTestTemplatesRequest>,
-  output: __S(2691, __c84, 3) as any as S.Schema<ListTestTemplatesResponse>,
+  input: __S(2720, __c85, 0) as any as S.Schema<ListTestTemplatesRequest>,
+  output: __S(2723, __c85, 3) as any as S.Schema<ListTestTemplatesResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4971,8 +4984,8 @@ export const listTestTemplateVersions: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   TestTemplateVersionSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2720, __c85, 0) as any as S.Schema<ListTestTemplateVersionsRequest>,
-  output: __S(2723, __c85, 3) as any as S.Schema<ListTestTemplateVersionsResponse>,
+  input: __S(2752, __c86, 0) as any as S.Schema<ListTestTemplateVersionsRequest>,
+  output: __S(2755, __c86, 3) as any as S.Schema<ListTestTemplateVersionsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -5010,8 +5023,8 @@ export const listUserJourneys: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   UserJourneySummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2848, __c89, 0) as any as S.Schema<ListUserJourneysRequest>,
-  output: __S(2851, __c89, 3) as any as S.Schema<ListUserJourneysResponse>,
+  input: __S(2880, __c90, 0) as any as S.Schema<ListUserJourneysRequest>,
+  output: __S(2883, __c90, 3) as any as S.Schema<ListUserJourneysResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -5046,8 +5059,8 @@ export const putScoringConfiguration: API.OperationMethod<
   PutScoringConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2880, __c90, 0) as any as S.Schema<PutScoringConfigurationRequest>,
-  output: __S(1505, __c47, 1) as any as S.Schema<PutScoringConfigurationResponse>,
+  input: __S(2912, __c91, 0) as any as S.Schema<PutScoringConfigurationRequest>,
+  output: __S(1537, __c48, 1) as any as S.Schema<PutScoringConfigurationResponse>,
   errors: [AccessDeniedException, InternalServerException, ValidationException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -5074,8 +5087,8 @@ export const putTestSources: API.OperationMethod<
   PutTestSourcesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2912, __c91, 0) as any as S.Schema<PutTestSourcesRequest>,
-  output: __S(1152, __c36, 0) as any as S.Schema<PutTestSourcesResponse>,
+  input: __S(2944, __c92, 0) as any as S.Schema<PutTestSourcesRequest>,
+  output: __S(1184, __c37, 0) as any as S.Schema<PutTestSourcesResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -5109,8 +5122,8 @@ export const startDependencyInsights: API.OperationMethod<
   StartDependencyInsightsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2944, __c92, 0) as any as S.Schema<StartDependencyInsightsRequest>,
-  output: __S(2945, __c92, 1) as any as S.Schema<StartDependencyInsightsResponse>,
+  input: __S(2976, __c93, 0) as any as S.Schema<StartDependencyInsightsRequest>,
+  output: __S(2977, __c93, 1) as any as S.Schema<StartDependencyInsightsResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -5144,8 +5157,8 @@ export const startFailureModeAssessment: API.OperationMethod<
   StartFailureModeAssessmentError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c93, 0) as any as S.Schema<StartFailureModeAssessmentRequest>,
-  output: __S(2977, __c93, 1) as any as S.Schema<StartFailureModeAssessmentResponse>,
+  input: __S(3008, __c94, 0) as any as S.Schema<StartFailureModeAssessmentRequest>,
+  output: __S(3009, __c94, 1) as any as S.Schema<StartFailureModeAssessmentResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -5178,8 +5191,8 @@ export const startTestRun: API.OperationMethod<
   StartTestRunError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3008, __c94, 0) as any as S.Schema<StartTestRunRequest>,
-  output: __S(3009, __c94, 1) as any as S.Schema<StartTestRunResponse>,
+  input: __S(3040, __c95, 0) as any as S.Schema<StartTestRunRequest>,
+  output: __S(3041, __c95, 1) as any as S.Schema<StartTestRunResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -5211,8 +5224,8 @@ export const stopTestRun: API.OperationMethod<
   StopTestRunError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3040, __c95, 0) as any as S.Schema<StopTestRunRequest>,
-  output: __S(3041, __c95, 1) as any as S.Schema<StopTestRunResponse>,
+  input: __S(3072, __c96, 0) as any as S.Schema<StopTestRunRequest>,
+  output: __S(3073, __c96, 1) as any as S.Schema<StopTestRunResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -5244,8 +5257,8 @@ export const tagResource: API.OperationMethod<
   TagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3072, __c96, 0) as any as S.Schema<TagResourceRequest>,
-  output: __S(1152, __c36, 0) as any as S.Schema<TagResourceResponse>,
+  input: __S(3104, __c97, 0) as any as S.Schema<TagResourceRequest>,
+  output: __S(1184, __c37, 0) as any as S.Schema<TagResourceResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -5277,8 +5290,8 @@ export const untagResource: API.OperationMethod<
   UntagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3104, __c97, 0) as any as S.Schema<UntagResourceRequest>,
-  output: __S(1152, __c36, 0) as any as S.Schema<UntagResourceResponse>,
+  input: __S(3137, __c98, 1) as any as S.Schema<UntagResourceRequest>,
+  output: __S(1184, __c37, 0) as any as S.Schema<UntagResourceResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -5310,8 +5323,8 @@ export const updateAssertion: API.OperationMethod<
   UpdateAssertionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3136, __c98, 0) as any as S.Schema<UpdateAssertionRequest>,
-  output: __S(2816, __c88, 0) as any as S.Schema<UpdateAssertionResponse>,
+  input: __S(3168, __c99, 0) as any as S.Schema<UpdateAssertionRequest>,
+  output: __S(2848, __c89, 0) as any as S.Schema<UpdateAssertionResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -5343,8 +5356,8 @@ export const updateDependency: API.OperationMethod<
   UpdateDependencyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3328, __c104, 0) as any as S.Schema<UpdateDependencyRequest>,
-  output: __S(3329, __c104, 1) as any as S.Schema<UpdateDependencyResponse>,
+  input: __S(3360, __c105, 0) as any as S.Schema<UpdateDependencyRequest>,
+  output: __S(3361, __c105, 1) as any as S.Schema<UpdateDependencyResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -5376,8 +5389,8 @@ export const updateFailureModeFinding: API.OperationMethod<
   UpdateFailureModeFindingError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3360, __c105, 0) as any as S.Schema<UpdateFailureModeFindingRequest>,
-  output: __S(1347, __c42, 3) as any as S.Schema<UpdateFailureModeFindingResponse>,
+  input: __S(3392, __c106, 0) as any as S.Schema<UpdateFailureModeFindingRequest>,
+  output: __S(1379, __c43, 3) as any as S.Schema<UpdateFailureModeFindingResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -5409,8 +5422,8 @@ export const updatePolicy: API.OperationMethod<
   UpdatePolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3392, __c106, 0) as any as S.Schema<UpdatePolicyRequest>,
-  output: __S(3681, __c115, 1) as any as S.Schema<UpdatePolicyResponse>,
+  input: __S(3424, __c107, 0) as any as S.Schema<UpdatePolicyRequest>,
+  output: __S(3713, __c116, 1) as any as S.Schema<UpdatePolicyResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -5443,7 +5456,7 @@ export const updateService: API.OperationMethod<
   UpdateServiceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3424, __c107, 0) as any as S.Schema<UpdateServiceRequest>,
+  input: __S(3456, __c108, 0) as any as S.Schema<UpdateServiceRequest>,
   output: __S(260, __c8, 4) as any as S.Schema<UpdateServiceResponse>,
   errors: [
     AccessDeniedException,
@@ -5477,7 +5490,7 @@ export const updateServiceFunction: API.OperationMethod<
   UpdateServiceFunctionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3456, __c108, 0) as any as S.Schema<UpdateServiceFunctionRequest>,
+  input: __S(3488, __c109, 0) as any as S.Schema<UpdateServiceFunctionRequest>,
   output: __S(384, __c12, 0) as any as S.Schema<UpdateServiceFunctionResponse>,
   errors: [
     AccessDeniedException,
@@ -5510,7 +5523,7 @@ export const updateSystem: API.OperationMethod<
   UpdateSystemError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c109, 0) as any as S.Schema<UpdateSystemRequest>,
+  input: __S(3520, __c110, 0) as any as S.Schema<UpdateSystemRequest>,
   output: __S(513, __c16, 1) as any as S.Schema<UpdateSystemResponse>,
   errors: [
     AccessDeniedException,
@@ -5543,8 +5556,8 @@ export const updateTest: API.OperationMethod<
   UpdateTestError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3520, __c110, 0) as any as S.Schema<UpdateTestRequest>,
-  output: __S(641, __c20, 1) as any as S.Schema<UpdateTestResponse>,
+  input: __S(3552, __c111, 0) as any as S.Schema<UpdateTestRequest>,
+  output: __S(673, __c21, 1) as any as S.Schema<UpdateTestResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -5577,8 +5590,8 @@ export const updateTestTemplate: API.OperationMethod<
   UpdateTestTemplateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3552, __c111, 0) as any as S.Schema<UpdateTestTemplateRequest>,
-  output: __S(739, __c23, 3) as any as S.Schema<UpdateTestTemplateResponse>,
+  input: __S(3584, __c112, 0) as any as S.Schema<UpdateTestTemplateRequest>,
+  output: __S(771, __c24, 3) as any as S.Schema<UpdateTestTemplateResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -5611,8 +5624,8 @@ export const updateUserJourney: API.OperationMethod<
   UpdateUserJourneyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3584, __c112, 0) as any as S.Schema<UpdateUserJourneyRequest>,
-  output: __S(833, __c26, 1) as any as S.Schema<UpdateUserJourneyResponse>,
+  input: __S(3616, __c113, 0) as any as S.Schema<UpdateUserJourneyRequest>,
+  output: __S(865, __c27, 1) as any as S.Schema<UpdateUserJourneyResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -5687,13 +5700,13 @@ function __c2(j: number): any {
           description: S.optional(S.String),
           associatedSystems: S.optional(__S(225, __c7, 1)),
           policyArn: S.optional(S.String),
-          regions: __S(3200, __c100, 0),
+          regions: __S(3232, __c101, 0),
           permissionModel: __S(130, __c4, 2),
           dependencyDiscovery: S.optional(S.String),
           reportConfiguration: S.optional(__S(256, __c8, 0)),
           kmsKeyId: S.optional(S.String),
           devOpsAgentConfiguration: S.optional(__S(288, __c9, 0)),
-          tags: S.optional(__S(3296, __c103, 0)),
+          tags: S.optional(__S(3328, __c104, 0)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(
@@ -5841,7 +5854,7 @@ function __c7(j: number): any {
         S.Struct({
           systemArn: S.String,
           systemName: S.optional(S.String),
-          userJourneyIds: S.optional(__S(3200, __c100, 0)),
+          userJourneyIds: S.optional(__S(3232, __c101, 0)),
         }),
       ).annotate({ identifier: "AssociatedSystem" });
     case 1:
@@ -5892,14 +5905,14 @@ function __c8(j: number): any {
           description: S.optional(S.String),
           associatedSystems: S.optional(__S(225, __c7, 1)),
           policyArn: S.optional(S.String),
-          regions: S.optional(__S(3200, __c100, 0)),
+          regions: S.optional(__S(3232, __c101, 0)),
           permissionModel: S.optional(__S(130, __c4, 2)),
           dependencyDiscovery: S.optional(__S(226, __c7, 2)),
           effectivePolicyValues: S.optional(__S(136, __c4, 8)),
           achievability: S.optional(__S(160, __c5, 0)),
           reportConfiguration: S.optional(__S(256, __c8, 0)),
           kmsKeyId: S.optional(S.String),
-          tags: S.optional(__S(3296, __c103, 0)),
+          tags: S.optional(__S(3328, __c104, 0)),
           estimatedAssessmentCost: S.optional(__S(192, __c6, 0)),
           resourceDiscovery: S.optional(__S(257, __c8, 1)),
           assessmentStatus: S.optional(S.String),
@@ -5985,7 +5998,7 @@ function __c13(j: number): any {
         S.Struct({
           serviceArn: S.String,
           serviceFunctionId: S.String,
-          resources: __S(3200, __c100, 0),
+          resources: __S(3232, __c101, 0),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/v2/create-service-function-resources" }),
@@ -6006,7 +6019,7 @@ function __c14(j: number): any {
         S.Struct({
           serviceArn: S.optional(S.String),
           serviceFunctionId: S.optional(S.String),
-          resources: S.optional(__S(3200, __c100, 0)),
+          resources: S.optional(__S(3232, __c101, 0)),
         }),
       ).annotate({ identifier: "CreateServiceFunctionResourcesResponse" });
   }
@@ -6020,7 +6033,7 @@ function __c15(j: number): any {
           description: S.optional(S.String),
           sharingEnabled: S.optional(S.Boolean),
           kmsKeyId: S.optional(S.String),
-          tags: S.optional(__S(3296, __c103, 0)),
+          tags: S.optional(__S(3328, __c104, 0)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/v2/create-system" }), svc, auth, proto, ver, rules),
@@ -6038,7 +6051,7 @@ function __c16(j: number): any {
           name: S.String,
           description: S.optional(S.String),
           sharingEnabled: S.optional(S.Boolean),
-          tags: S.optional(__S(3296, __c103, 0)),
+          tags: S.optional(__S(3328, __c104, 0)),
           kmsKeyId: S.optional(S.String),
           organizationId: S.optional(S.String),
           ouId: S.optional(S.String),
@@ -6059,10 +6072,10 @@ function __c17(j: number): any {
         S.Struct({
           serviceArn: S.String,
           testTemplateArn: S.String,
-          loggingConfiguration: S.optional(__S(608, __c19, 0)),
-          stopConditions: S.optional(__S(610, __c19, 2)),
+          loggingConfiguration: S.optional(__S(640, __c20, 0)),
+          stopConditions: S.optional(__S(642, __c20, 2)),
           roleName: S.optional(S.String),
-          parameters: S.optional(__S(611, __c19, 3)),
+          parameters: S.optional(__S(643, __c20, 3)),
           testTemplateVersion: S.optional(S.String),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/v2/create-test" }), svc, auth, proto, ver, rules),
@@ -6073,21 +6086,27 @@ function __c17(j: number): any {
 function __c18(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           actionId: S.String,
           description: S.optional(S.String),
           resourceType: S.String,
           actionName: S.optional(S.String),
-          parameters: S.optional(__S(3296, __c103, 0)),
-          startAfter: S.optional(__S(3200, __c100, 0)),
+          parameters: S.optional(__S(576, __c18, 0)),
+          startAfter: S.optional(__S(3232, __c101, 0)),
         }),
       ).annotate({ identifier: "TestAction" });
     case 1:
-      return S.Array(__S(576, __c18, 0));
+      return S.Array(__S(608, __c19, 0));
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6102,12 +6121,12 @@ function __c19(j: number): any {
         identifier: "StopCondition",
       });
     case 2:
-      return S.Array(__S(609, __c19, 1));
+      return S.Array(__S(641, __c20, 1));
     case 3:
-      return S.Record(S.String, /*@__PURE__*/ __S(3200, __c100, 0).pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ __S(3232, __c101, 0).pipe(S.optional));
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6117,11 +6136,11 @@ function __c20(j: number): any {
           testTemplateVersion: S.optional(S.String),
           serviceArn: S.String,
           name: S.String,
-          actions: S.optional(__S(577, __c18, 1)),
-          loggingConfiguration: S.optional(__S(608, __c19, 0)),
-          stopConditions: S.optional(__S(610, __c19, 2)),
+          actions: S.optional(__S(609, __c19, 1)),
+          loggingConfiguration: S.optional(__S(640, __c20, 0)),
+          stopConditions: S.optional(__S(642, __c20, 2)),
           roleName: S.optional(S.String),
-          parameters: S.optional(__S(611, __c19, 3)),
+          parameters: S.optional(__S(643, __c20, 3)),
           evaluationCriteria: S.optional(S.String),
           testBoundary: S.optional(S.String),
           maxDurationInMinutes: S.optional(S.Number),
@@ -6131,12 +6150,12 @@ function __c20(j: number): any {
         }),
       ).annotate({ identifier: "Test" });
     case 1:
-      return S.suspend(() => S.Struct({ test: __S(640, __c20, 0) })).annotate({
+      return S.suspend(() => S.Struct({ test: __S(672, __c21, 0) })).annotate({
         identifier: "CreateTestResponse",
       });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6145,8 +6164,8 @@ function __c21(j: number): any {
           description: S.String,
           testBoundary: S.String,
           evaluationCriteria: S.String,
-          actions: __S(705, __c22, 1),
-          tags: S.optional(__S(3296, __c103, 0)),
+          actions: __S(737, __c23, 1),
+          tags: S.optional(__S(3328, __c104, 0)),
           sharingEnabled: S.optional(S.Boolean),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
@@ -6162,22 +6181,22 @@ function __c21(j: number): any {
       ).annotate({ identifier: "CreateTestTemplateRequest" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           actionName: S.String,
           actionId: S.String,
-          parameters: S.optional(__S(3296, __c103, 0)),
-          startAfter: S.optional(__S(3200, __c100, 0)),
+          parameters: S.optional(__S(576, __c18, 0)),
+          startAfter: S.optional(__S(3232, __c101, 0)),
         }),
       ).annotate({ identifier: "TestTemplateActionInput" });
     case 1:
-      return S.Array(__S(704, __c22, 0));
+      return S.Array(__S(736, __c23, 0));
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6191,7 +6210,7 @@ function __c23(j: number): any {
         }),
       ).annotate({ identifier: "TestTemplateParameter" });
     case 1:
-      return S.Array(__S(736, __c23, 0));
+      return S.Array(__S(768, __c24, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -6201,32 +6220,32 @@ function __c23(j: number): any {
           evaluationCriteria: S.optional(S.String),
           description: S.optional(S.String),
           versionDescription: S.optional(S.String),
-          parameters: S.optional(__S(737, __c23, 1)),
-          actions: S.optional(__S(577, __c18, 1)),
+          parameters: S.optional(__S(769, __c24, 1)),
+          actions: S.optional(__S(609, __c19, 1)),
           maxDurationInMinutes: S.optional(S.Number),
           version: S.optional(S.String),
           createdAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           updatedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           versionCreatedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          tags: S.optional(__S(3296, __c103, 0)),
+          tags: S.optional(__S(3328, __c104, 0)),
           sharingEnabled: S.optional(S.Boolean),
           organizationId: S.optional(S.String),
         }),
       ).annotate({ identifier: "TestTemplate" });
     case 3:
-      return S.suspend(() => S.Struct({ testTemplate: __S(738, __c23, 2) })).annotate({
+      return S.suspend(() => S.Struct({ testTemplate: __S(770, __c24, 2) })).annotate({
         identifier: "CreateTestTemplateResponse",
       });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           testTemplateArn: S.String,
           evaluationCriteria: S.optional(S.String),
-          actions: S.optional(__S(705, __c22, 1)),
+          actions: S.optional(__S(737, __c23, 1)),
           versionDescription: S.optional(S.String),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
@@ -6242,7 +6261,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "CreateTestTemplateVersionRequest" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6265,7 +6284,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "CreateUserJourneyRequest" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6279,12 +6298,12 @@ function __c26(j: number): any {
         }),
       ).annotate({ identifier: "UserJourney" });
     case 1:
-      return S.suspend(() => S.Struct({ userJourney: __S(832, __c26, 0) })).annotate({
+      return S.suspend(() => S.Struct({ userJourney: __S(864, __c27, 0) })).annotate({
         identifier: "CreateUserJourneyResponse",
       });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6305,7 +6324,7 @@ function __c27(j: number): any {
       });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6322,7 +6341,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "DeleteInputSourceRequest" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6336,7 +6355,7 @@ function __c29(j: number): any {
       });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6357,7 +6376,7 @@ function __c30(j: number): any {
       });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6378,14 +6397,14 @@ function __c31(j: number): any {
       });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           serviceArn: S.String,
           serviceFunctionId: S.String,
-          resources: __S(3200, __c100, 0),
+          resources: __S(3232, __c101, 0),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/v2/delete-service-function-resources" }),
@@ -6399,7 +6418,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "DeleteServiceFunctionResourcesRequest" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6413,7 +6432,7 @@ function __c33(j: number): any {
       });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6427,11 +6446,11 @@ function __c34(j: number): any {
       });
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ testId: S.String, serviceArn: S.String, testSources: __S(1186, __c37, 2) }).pipe(
+        S.Struct({ testId: S.String, serviceArn: S.String, testSources: __S(1218, __c38, 2) }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/v2/delete-test-sources" }),
             svc,
@@ -6444,13 +6463,13 @@ function __c35(j: number): any {
       ).annotate({ identifier: "DeleteTestSourcesRequest" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteTestSourcesResponse" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ alarmArn: S.String })).annotate({
@@ -6458,14 +6477,14 @@ function __c37(j: number): any {
       });
     case 1:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ successCriteriaAlarm: __S(1184, __c37, 0) }),
-        /*@__PURE__*/ S.Struct({ observabilityAlarm: __S(1184, __c37, 0) }),
+        /*@__PURE__*/ S.Struct({ successCriteriaAlarm: __S(1216, __c38, 0) }),
+        /*@__PURE__*/ S.Struct({ observabilityAlarm: __S(1216, __c38, 0) }),
       ]);
     case 2:
-      return S.Array(__S(1185, __c37, 1));
+      return S.Array(__S(1217, __c38, 1));
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6486,7 +6505,7 @@ function __c38(j: number): any {
       });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6507,7 +6526,7 @@ function __c39(j: number): any {
       });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6527,12 +6546,12 @@ function __c40(j: number): any {
         identifier: "DependencyInsight",
       });
     case 2:
-      return S.Array(__S(1281, __c40, 1));
+      return S.Array(__S(1313, __c41, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           overview: S.optional(S.String),
-          insights: S.optional(__S(1282, __c40, 2)),
+          insights: S.optional(__S(1314, __c41, 2)),
           status: S.String,
           createdAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           errorCode: S.optional(S.String),
@@ -6541,7 +6560,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "GetDependencyInsightsResponse" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6561,14 +6580,14 @@ function __c41(j: number): any {
       ).annotate({ identifier: "GetFailureModeFindingRequest" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ suggestedChanges: S.optional(__S(3200, __c100, 0)) }),
+        S.Struct({ suggestedChanges: S.optional(__S(3232, __c101, 0)) }),
       ).annotate({ identifier: "InfrastructureAndCodeRecommendation" });
     case 1:
-      return S.Array(__S(1344, __c42, 0));
+      return S.Array(__S(1376, __c43, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -6580,22 +6599,22 @@ function __c42(j: number): any {
           reasoning: S.optional(S.String),
           comment: S.optional(S.String),
           severity: S.optional(S.String),
-          serviceFunctions: S.optional(__S(3200, __c100, 0)),
+          serviceFunctions: S.optional(__S(3232, __c101, 0)),
           policyComponent: S.optional(S.String),
-          infrastructureAndCodeRecommendations: S.optional(__S(1345, __c42, 1)),
-          observabilityRecommendations: S.optional(__S(1345, __c42, 1)),
-          testingRecommendations: S.optional(__S(1345, __c42, 1)),
+          infrastructureAndCodeRecommendations: S.optional(__S(1377, __c43, 1)),
+          observabilityRecommendations: S.optional(__S(1377, __c43, 1)),
+          testingRecommendations: S.optional(__S(1377, __c43, 1)),
           updatedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           investigationDeepLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "Finding" });
     case 3:
-      return S.suspend(() => S.Struct({ finding: S.optional(__S(1346, __c42, 2)) })).annotate({
+      return S.suspend(() => S.Struct({ finding: S.optional(__S(1378, __c43, 2)) })).annotate({
         identifier: "GetFailureModeFindingResponse",
       });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6605,14 +6624,14 @@ function __c43(j: number): any {
       ).annotate({ identifier: "GetPolicyRequest" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           serviceArn: S.String,
-          signals: S.optional(__S(1445, __c45, 5)),
-          scoreThresholds: S.optional(__S(1446, __c45, 6)),
+          signals: S.optional(__S(1477, __c46, 5)),
+          scoreThresholds: S.optional(__S(1478, __c46, 6)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/v2/get-resilience-score" }),
@@ -6630,7 +6649,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "GetResilienceScoreResponse" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6655,21 +6674,21 @@ function __c45(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          failureModeFindingSeverity: S.optional(__S(1440, __c45, 0)),
-          failureModeFindingResolutionRate: S.optional(__S(1441, __c45, 1)),
-          policyAchievability: S.optional(__S(1440, __c45, 0)),
-          failureModeAssessmentRecency: S.optional(__S(1442, __c45, 2)),
+          failureModeFindingSeverity: S.optional(__S(1472, __c46, 0)),
+          failureModeFindingResolutionRate: S.optional(__S(1473, __c46, 1)),
+          policyAchievability: S.optional(__S(1472, __c46, 0)),
+          failureModeAssessmentRecency: S.optional(__S(1474, __c46, 2)),
         }),
       ).annotate({ identifier: "FailureModeAssessmentSignals" });
     case 4:
       return S.suspend(() =>
-        S.Struct({ testRunSuccessRate: S.optional(__S(1440, __c45, 0)) }),
+        S.Struct({ testRunSuccessRate: S.optional(__S(1472, __c46, 0)) }),
       ).annotate({ identifier: "ResilienceTestingSignals" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          failureModeAssessment: S.optional(__S(1443, __c45, 3)),
-          resilienceTesting: S.optional(__S(1444, __c45, 4)),
+          failureModeAssessment: S.optional(__S(1475, __c46, 3)),
+          resilienceTesting: S.optional(__S(1476, __c46, 4)),
         }),
       ).annotate({ identifier: "ScoringSignals" });
     case 6:
@@ -6678,7 +6697,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "ScoreThresholds" });
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6695,7 +6714,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "GetScoringConfigurationRequest" });
   }
 }
-function __c47(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6703,18 +6722,18 @@ function __c47(j: number): any {
           status: S.String,
           scope: S.optional(S.String),
           source: S.optional(S.String),
-          signals: S.optional(__S(1445, __c45, 5)),
-          scoreThresholds: S.optional(__S(1446, __c45, 6)),
+          signals: S.optional(__S(1477, __c46, 5)),
+          scoreThresholds: S.optional(__S(1478, __c46, 6)),
           updatedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }),
       ).annotate({ identifier: "ScoringConfiguration" });
     case 1:
-      return S.suspend(() => S.Struct({ scoringConfiguration: __S(1504, __c47, 0) })).annotate({
+      return S.suspend(() => S.Struct({ scoringConfiguration: __S(1536, __c48, 0) })).annotate({
         identifier: "GetScoringConfigurationResponse",
       });
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6724,7 +6743,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "GetServiceRequest" });
   }
 }
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6734,7 +6753,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "GetSystemRequest" });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6747,7 +6766,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "GetTestRequest" });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6763,7 +6782,7 @@ function __c51(j: number): any {
         S.Struct({ experimentArn: S.String, details: S.optional(S.String) }),
       ).annotate({ identifier: "ExperimentDetails" });
     case 2:
-      return S.Array(__S(1633, __c51, 1));
+      return S.Array(__S(1665, __c52, 1));
     case 3:
       return S.suspend(() => S.Struct({ reportOutput: __S(133, __c4, 5) })).annotate({
         identifier: "TestRunReportConfiguration",
@@ -6773,10 +6792,10 @@ function __c51(j: number): any {
         S.Struct({
           policyArn: S.optional(S.String),
           name: S.optional(S.String),
-          availabilitySlo: S.optional(__S(3648, __c114, 0)),
-          multiAz: S.optional(__S(3649, __c114, 1)),
-          multiRegion: S.optional(__S(3649, __c114, 1)),
-          dataRecovery: S.optional(__S(3650, __c114, 2)),
+          availabilitySlo: S.optional(__S(3680, __c115, 0)),
+          multiAz: S.optional(__S(3681, __c115, 1)),
+          multiRegion: S.optional(__S(3681, __c115, 1)),
+          dataRecovery: S.optional(__S(3682, __c115, 2)),
         }),
       ).annotate({ identifier: "TestRunPolicySnapshot" });
     case 5:
@@ -6798,36 +6817,36 @@ function __c51(j: number): any {
           serviceArn: S.optional(S.String),
           startedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           endedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          experiments: S.optional(__S(1634, __c51, 2)),
+          experiments: S.optional(__S(1666, __c52, 2)),
           eventCount: S.optional(S.Number),
-          parameters: S.optional(__S(611, __c19, 3)),
+          parameters: S.optional(__S(643, __c20, 3)),
           maxDurationInMinutes: S.optional(S.Number),
           errorMessage: S.optional(S.String),
           reasonCode: S.optional(S.String),
-          stopConditions: S.optional(__S(610, __c19, 2)),
-          loggingConfiguration: S.optional(__S(608, __c19, 0)),
+          stopConditions: S.optional(__S(642, __c20, 2)),
+          loggingConfiguration: S.optional(__S(640, __c20, 0)),
           roleName: S.optional(S.String),
           testTemplateArn: S.String,
           testTemplateVersion: S.optional(S.String),
-          reportConfiguration: S.optional(__S(1635, __c51, 3)),
-          policy: S.optional(__S(1636, __c51, 4)),
+          reportConfiguration: S.optional(__S(1667, __c52, 3)),
+          policy: S.optional(__S(1668, __c52, 4)),
           effectivePolicyValues: S.optional(__S(136, __c4, 8)),
           reportOutput: S.optional(__S(35, __c1, 3)),
           regionSwitchPlanArn: S.optional(S.String),
           regionSwitchExecutionId: S.optional(S.String),
           permissionModel: S.optional(__S(130, __c4, 2)),
-          regions: S.optional(__S(3200, __c100, 0)),
+          regions: S.optional(__S(3232, __c101, 0)),
           accountTargeting: S.optional(S.String),
-          devOpsAgentInvestigation: S.optional(__S(1637, __c51, 5)),
+          devOpsAgentInvestigation: S.optional(__S(1669, __c52, 5)),
         }),
       ).annotate({ identifier: "TestRun" });
     case 7:
-      return S.suspend(() => S.Struct({ testRun: __S(1638, __c51, 6) })).annotate({
+      return S.suspend(() => S.Struct({ testRun: __S(1670, __c52, 6) })).annotate({
         identifier: "GetTestRunResponse",
       });
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6847,7 +6866,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "GetTestTemplateRequest" });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6867,7 +6886,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "GetUserJourneyRequest" });
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6877,7 +6896,7 @@ function __c54(j: number): any {
           kmsKeyId: S.optional(S.String),
           skipManuallyAddedResources: S.optional(S.Boolean),
           associatedSystems: S.optional(__S(225, __c7, 1)),
-          tags: S.optional(__S(3296, __c103, 0)),
+          tags: S.optional(__S(3328, __c104, 0)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/v2/import-app" }), svc, auth, proto, ver, rules),
@@ -6885,17 +6904,17 @@ function __c54(j: number): any {
       ).annotate({ identifier: "ImportAppRequest" });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           v1PolicyArn: S.String,
           kmsKeyId: S.optional(S.String),
-          availabilitySlo: S.optional(__S(3648, __c114, 0)),
+          availabilitySlo: S.optional(__S(3680, __c115, 0)),
           multiAzDisasterRecoveryApproach: S.optional(S.String),
           multiRegionDisasterRecoveryApproach: S.optional(S.String),
-          tags: S.optional(__S(3296, __c103, 0)),
+          tags: S.optional(__S(3328, __c104, 0)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/v2/import-policy" }), svc, auth, proto, ver, rules),
@@ -6903,7 +6922,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "ImportPolicyRequest" });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6924,14 +6943,14 @@ function __c56(j: number): any {
         ),
       ).annotate({ identifier: "ListAssertionsRequest" });
     case 1:
-      return S.Array(__S(2784, __c87, 0));
+      return S.Array(__S(2816, __c88, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({ assertions: __S(1793, __c56, 1), nextToken: S.optional(S.String) }),
+        S.Struct({ assertions: __S(1825, __c57, 1), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListAssertionsResponse" });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6962,20 +6981,33 @@ function __c57(j: number): any {
         S.Struct({
           timestamp: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           queryCount: S.Number,
+          attributedResourceCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "QueryDataPoint" });
     case 2:
-      return S.Array(__S(1825, __c57, 1));
+      return S.Array(__S(1857, __c58, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           startTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           endTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           granularity: S.String,
-          dataPoints: __S(1826, __c57, 2),
+          dataPoints: __S(1858, __c58, 2),
         }),
       ).annotate({ identifier: "QueryRange" });
     case 4:
+      return S.suspend(() =>
+        S.Struct({
+          identifier: S.String,
+          resourceType: S.String,
+          awsRegion: S.String,
+          name: S.optional(S.String),
+          queryCount: S.Number,
+        }),
+      ).annotate({ identifier: "AttributedResource" });
+    case 5:
+      return S.Array(__S(1860, __c58, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           dependencyId: S.String,
@@ -6984,28 +7016,30 @@ function __c57(j: number): any {
           dnsName: S.String,
           location: S.String,
           lastDetectedTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
-          sourceRegions: __S(3200, __c100, 0),
+          sourceRegions: __S(3232, __c101, 0),
           provider: S.optional(S.String),
-          queryRange: __S(1827, __c57, 3),
+          queryRange: __S(1859, __c58, 3),
           criticality: S.String,
           comment: S.optional(S.String),
+          topAttributedResources: S.optional(__S(1861, __c58, 5)),
+          attributedResourceCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "DependencySummary" });
-    case 5:
-      return S.Array(__S(1828, __c57, 4));
-    case 6:
+    case 7:
+      return S.Array(__S(1862, __c58, 6));
+    case 8:
       return S.suspend(() =>
-        S.Struct({ dependencySummaries: __S(1829, __c57, 5), nextToken: S.optional(S.String) }),
+        S.Struct({ dependencySummaries: __S(1863, __c58, 7), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListDependenciesResponse" });
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           serviceArn: S.String.pipe(T.HttpQuery("serviceArn")),
-          assessmentStatuses: S.optional(__S(1888, __c59, 0)).pipe(
+          assessmentStatuses: S.optional(__S(1920, __c60, 0)).pipe(
             T.HttpQuery("assessmentStatuses"),
           ),
           startedAfter: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))).pipe(
@@ -7047,20 +7081,20 @@ function __c58(j: number): any {
         }),
       ).annotate({ identifier: "AssessmentSummary" });
     case 2:
-      return S.Array(__S(1857, __c58, 1));
+      return S.Array(__S(1889, __c59, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ assessmentSummaries: __S(1858, __c58, 2), nextToken: S.optional(S.String) }),
+        S.Struct({ assessmentSummaries: __S(1890, __c59, 2), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListFailureModeAssessmentsResponse" });
   }
 }
-function __c59(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c60(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7098,14 +7132,14 @@ function __c60(j: number): any {
         }),
       ).annotate({ identifier: "FindingSummary" });
     case 2:
-      return S.Array(__S(1921, __c60, 1));
+      return S.Array(__S(1953, __c61, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ findingsSummary: __S(1922, __c60, 2), nextToken: S.optional(S.String) }),
+        S.Struct({ findingsSummary: __S(1954, __c61, 2), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListFailureModeFindingsResponse" });
   }
 }
-function __c61(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7130,23 +7164,23 @@ function __c61(j: number): any {
         S.Struct({
           inputSourceId: S.String,
           type: S.optional(S.String),
-          resourceTags: S.optional(__S(3265, __c102, 1)),
+          resourceTags: S.optional(__S(3297, __c103, 1)),
           cfnStackArn: S.optional(S.String),
           tfStateFileUrl: S.optional(S.String),
-          eks: S.optional(__S(3269, __c102, 5)),
+          eks: S.optional(__S(3301, __c103, 5)),
           designFileS3Url: S.optional(S.String),
           createdAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }),
       ).annotate({ identifier: "InputSourceSummary" });
     case 2:
-      return S.Array(__S(1953, __c61, 1));
+      return S.Array(__S(1985, __c62, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ inputSourceSummaries: __S(1954, __c61, 2), nextToken: S.optional(S.String) }),
+        S.Struct({ inputSourceSummaries: __S(1986, __c62, 2), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListInputSourcesResponse" });
   }
 }
-function __c62(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7163,10 +7197,10 @@ function __c62(j: number): any {
         S.Struct({
           policyArn: S.String,
           name: S.String,
-          availabilitySlo: S.optional(__S(3648, __c114, 0)),
-          multiAz: S.optional(__S(3649, __c114, 1)),
-          multiRegion: S.optional(__S(3649, __c114, 1)),
-          dataRecovery: S.optional(__S(3650, __c114, 2)),
+          availabilitySlo: S.optional(__S(3680, __c115, 0)),
+          multiAz: S.optional(__S(3681, __c115, 1)),
+          multiRegion: S.optional(__S(3681, __c115, 1)),
+          dataRecovery: S.optional(__S(3682, __c115, 2)),
           sharingEnabled: S.optional(S.Boolean),
           organizationId: S.optional(S.String),
           associatedServiceCount: S.optional(S.Number),
@@ -7175,20 +7209,20 @@ function __c62(j: number): any {
         }),
       ).annotate({ identifier: "PolicySummary" });
     case 2:
-      return S.Array(__S(1985, __c62, 1));
+      return S.Array(__S(2017, __c63, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ policySummaries: __S(1986, __c62, 2), nextToken: S.optional(S.String) }),
+        S.Struct({ policySummaries: __S(2018, __c63, 2), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListPoliciesResponse" });
   }
 }
-function __c63(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           policyArn: S.String.pipe(T.HttpQuery("policyArn")),
-          eventTypes: S.optional(__S(1888, __c59, 0)).pipe(T.HttpQuery("eventTypes")),
+          eventTypes: S.optional(__S(1920, __c60, 0)).pipe(T.HttpQuery("eventTypes")),
           startTime: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))).pipe(
             T.HttpQuery("startTime"),
           ),
@@ -7218,17 +7252,17 @@ function __c63(j: number): any {
       });
     case 3:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ policyAttachedToService: __S(2017, __c63, 1) }),
-        /*@__PURE__*/ S.Struct({ policyDetachedFromService: __S(2017, __c63, 1) }),
-        /*@__PURE__*/ S.Struct({ policySharingRevoked: __S(2018, __c63, 2) }),
-        /*@__PURE__*/ S.Struct({ policyDeleted: __S(2018, __c63, 2) }),
+        /*@__PURE__*/ S.Struct({ policyAttachedToService: __S(2049, __c64, 1) }),
+        /*@__PURE__*/ S.Struct({ policyDetachedFromService: __S(2049, __c64, 1) }),
+        /*@__PURE__*/ S.Struct({ policySharingRevoked: __S(2050, __c64, 2) }),
+        /*@__PURE__*/ S.Struct({ policyDeleted: __S(2050, __c64, 2) }),
       ]);
     case 4:
       return S.suspend(() =>
         S.Struct({
           title: S.String,
           description: S.String,
-          eventMetadata: S.optional(__S(2019, __c63, 3)),
+          eventMetadata: S.optional(__S(2051, __c64, 3)),
         }),
       ).annotate({ identifier: "PolicyEventDetails" });
     case 5:
@@ -7238,19 +7272,19 @@ function __c63(j: number): any {
           timestamp: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           eventType: S.String,
           policyArn: S.String,
-          actor: __S(2048, __c64, 0),
-          eventDetails: __S(2020, __c63, 4),
+          actor: __S(2080, __c65, 0),
+          eventDetails: __S(2052, __c64, 4),
         }),
       ).annotate({ identifier: "PolicyEvent" });
     case 6:
-      return S.Array(__S(2021, __c63, 5));
+      return S.Array(__S(2053, __c64, 5));
     case 7:
       return S.suspend(() =>
-        S.Struct({ events: __S(2022, __c63, 6), nextToken: S.optional(S.String) }),
+        S.Struct({ events: __S(2054, __c64, 6), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListPolicyEventsResponse" });
   }
 }
-function __c64(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7263,7 +7297,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "EventActor" });
   }
 }
-function __c65(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7281,11 +7315,11 @@ function __c65(j: number): any {
       return S.Array(__S(35, __c1, 3));
     case 2:
       return S.suspend(() =>
-        S.Struct({ reportGenerationResults: __S(2081, __c65, 1), nextToken: S.optional(S.String) }),
+        S.Struct({ reportGenerationResults: __S(2113, __c66, 1), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListReportsResponse" });
   }
 }
-function __c66(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7310,18 +7344,18 @@ function __c66(j: number): any {
         S.Struct({
           resourceType: S.String,
           targetName: S.String,
-          targetInformation: __S(3296, __c103, 0),
+          targetInformation: __S(576, __c18, 0),
         }),
       ).annotate({ identifier: "ResolvedTargetResource" });
     case 2:
-      return S.Array(__S(2113, __c66, 1));
+      return S.Array(__S(2145, __c67, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ resolvedTargetResources: __S(2114, __c66, 2), nextToken: S.optional(S.String) }),
+        S.Struct({ resolvedTargetResources: __S(2146, __c67, 2), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListResolvedTestRunTargetResourcesResponse" });
   }
 }
-function __c67(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7329,7 +7363,7 @@ function __c67(j: number): any {
           serviceArn: S.String.pipe(T.HttpQuery("serviceArn")),
           serviceFunctionId: S.optional(S.String).pipe(T.HttpQuery("serviceFunctionId")),
           awsRegion: S.optional(S.String).pipe(T.HttpQuery("awsRegion")),
-          resourceTypes: S.optional(__S(3200, __c100, 0)).pipe(T.HttpQuery("resourceTypes")),
+          resourceTypes: S.optional(__S(3232, __c101, 0)).pipe(T.HttpQuery("resourceTypes")),
           billable: S.optional(S.Boolean).pipe(T.HttpQuery("billable")),
           maxResults: S.optional(S.Number).pipe(T.HttpQuery("maxResults")),
           nextToken: S.optional(S.String).pipe(T.HttpQuery("nextToken")),
@@ -7358,29 +7392,29 @@ function __c67(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceIdentifier: S.String,
-          inputSource: S.optional(__S(2145, __c67, 1)),
-          resource: __S(2146, __c67, 2),
+          inputSource: S.optional(__S(2177, __c68, 1)),
+          resource: __S(2178, __c68, 2),
         }),
       ).annotate({ identifier: "ServiceResource" });
     case 4:
-      return S.Array(__S(2147, __c67, 3));
+      return S.Array(__S(2179, __c68, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           serviceFunctionId: S.optional(S.String),
-          serviceResources: S.optional(__S(2148, __c67, 4)),
+          serviceResources: S.optional(__S(2180, __c68, 4)),
           nextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListResourcesResponse" });
   }
 }
-function __c68(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           serviceArn: S.String.pipe(T.HttpQuery("serviceArn")),
-          eventTypes: S.optional(__S(1888, __c59, 0)).pipe(T.HttpQuery("eventTypes")),
+          eventTypes: S.optional(__S(1920, __c60, 0)).pipe(T.HttpQuery("eventTypes")),
           startTime: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))).pipe(
             T.HttpQuery("startTime"),
           ),
@@ -7416,7 +7450,7 @@ function __c68(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceCount: S.optional(S.Number),
-          resourceTypes: S.optional(__S(3200, __c100, 0)),
+          resourceTypes: S.optional(__S(3232, __c101, 0)),
         }),
       ).annotate({ identifier: "ServiceResourcesAssociatedMetadata" });
     case 4:
@@ -7450,8 +7484,8 @@ function __c68(j: number): any {
         S.Struct({
           serviceFunctionId: S.optional(S.String),
           serviceFunctionName: S.optional(S.String),
-          resourcesAdded: S.optional(__S(3200, __c100, 0)),
-          resourcesRemoved: S.optional(__S(3200, __c100, 0)),
+          resourcesAdded: S.optional(__S(3232, __c101, 0)),
+          resourcesRemoved: S.optional(__S(3232, __c101, 0)),
         }),
       ).annotate({ identifier: "ServiceFunctionUpdatedMetadata" });
     case 8:
@@ -7459,7 +7493,7 @@ function __c68(j: number): any {
         S.Struct({
           serviceFunctionId: S.optional(S.String),
           serviceFunctionName: S.optional(S.String),
-          resourcesAdded: S.optional(__S(3200, __c100, 0)),
+          resourcesAdded: S.optional(__S(3232, __c101, 0)),
         }),
       ).annotate({ identifier: "ServiceFunctionResourcesAddedMetadata" });
     case 9:
@@ -7467,7 +7501,7 @@ function __c68(j: number): any {
         S.Struct({
           serviceFunctionId: S.optional(S.String),
           serviceFunctionName: S.optional(S.String),
-          resourcesRemoved: S.optional(__S(3200, __c100, 0)),
+          resourcesRemoved: S.optional(__S(3232, __c101, 0)),
         }),
       ).annotate({ identifier: "ServiceFunctionResourcesRemovedMetadata" });
     case 10:
@@ -7486,32 +7520,32 @@ function __c68(j: number): any {
       ).annotate({ identifier: "AssertionCreatedMetadata" });
     case 12:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ serviceCreated: __S(1152, __c36, 0) }),
-        /*@__PURE__*/ S.Struct({ serviceDeleted: __S(1152, __c36, 0) }),
-        /*@__PURE__*/ S.Struct({ serviceSystemAssociated: __S(2177, __c68, 1) }),
-        /*@__PURE__*/ S.Struct({ serviceSystemDisassociated: __S(2178, __c68, 2) }),
-        /*@__PURE__*/ S.Struct({ serviceResourcesAssociated: __S(2179, __c68, 3) }),
-        /*@__PURE__*/ S.Struct({ serviceResourcesDisassociated: __S(2179, __c68, 3) }),
-        /*@__PURE__*/ S.Struct({ serviceWorkflowUpdated: __S(2180, __c68, 4) }),
-        /*@__PURE__*/ S.Struct({ serviceInputSourcesUpdated: __S(1152, __c36, 0) }),
-        /*@__PURE__*/ S.Struct({ servicePolicyAssociated: __S(2181, __c68, 5) }),
-        /*@__PURE__*/ S.Struct({ servicePolicyDisassociated: __S(2182, __c68, 6) }),
-        /*@__PURE__*/ S.Struct({ serviceFunctionCreated: __S(2180, __c68, 4) }),
-        /*@__PURE__*/ S.Struct({ serviceFunctionUpdated: __S(2183, __c68, 7) }),
-        /*@__PURE__*/ S.Struct({ serviceFunctionDeleted: __S(2180, __c68, 4) }),
-        /*@__PURE__*/ S.Struct({ serviceFunctionResourcesAdded: __S(2184, __c68, 8) }),
-        /*@__PURE__*/ S.Struct({ serviceFunctionResourcesRemoved: __S(2185, __c68, 9) }),
-        /*@__PURE__*/ S.Struct({ serviceAchievabilityUpdated: __S(2186, __c68, 10) }),
-        /*@__PURE__*/ S.Struct({ assertionCreated: __S(2187, __c68, 11) }),
-        /*@__PURE__*/ S.Struct({ assertionUpdated: __S(2187, __c68, 11) }),
-        /*@__PURE__*/ S.Struct({ assertionDeleted: __S(2187, __c68, 11) }),
+        /*@__PURE__*/ S.Struct({ serviceCreated: __S(1184, __c37, 0) }),
+        /*@__PURE__*/ S.Struct({ serviceDeleted: __S(1184, __c37, 0) }),
+        /*@__PURE__*/ S.Struct({ serviceSystemAssociated: __S(2209, __c69, 1) }),
+        /*@__PURE__*/ S.Struct({ serviceSystemDisassociated: __S(2210, __c69, 2) }),
+        /*@__PURE__*/ S.Struct({ serviceResourcesAssociated: __S(2211, __c69, 3) }),
+        /*@__PURE__*/ S.Struct({ serviceResourcesDisassociated: __S(2211, __c69, 3) }),
+        /*@__PURE__*/ S.Struct({ serviceWorkflowUpdated: __S(2212, __c69, 4) }),
+        /*@__PURE__*/ S.Struct({ serviceInputSourcesUpdated: __S(1184, __c37, 0) }),
+        /*@__PURE__*/ S.Struct({ servicePolicyAssociated: __S(2213, __c69, 5) }),
+        /*@__PURE__*/ S.Struct({ servicePolicyDisassociated: __S(2214, __c69, 6) }),
+        /*@__PURE__*/ S.Struct({ serviceFunctionCreated: __S(2212, __c69, 4) }),
+        /*@__PURE__*/ S.Struct({ serviceFunctionUpdated: __S(2215, __c69, 7) }),
+        /*@__PURE__*/ S.Struct({ serviceFunctionDeleted: __S(2212, __c69, 4) }),
+        /*@__PURE__*/ S.Struct({ serviceFunctionResourcesAdded: __S(2216, __c69, 8) }),
+        /*@__PURE__*/ S.Struct({ serviceFunctionResourcesRemoved: __S(2217, __c69, 9) }),
+        /*@__PURE__*/ S.Struct({ serviceAchievabilityUpdated: __S(2218, __c69, 10) }),
+        /*@__PURE__*/ S.Struct({ assertionCreated: __S(2219, __c69, 11) }),
+        /*@__PURE__*/ S.Struct({ assertionUpdated: __S(2219, __c69, 11) }),
+        /*@__PURE__*/ S.Struct({ assertionDeleted: __S(2219, __c69, 11) }),
       ]);
     case 13:
       return S.suspend(() =>
         S.Struct({
           title: S.String,
           description: S.String,
-          eventMetadata: S.optional(__S(2188, __c68, 12)),
+          eventMetadata: S.optional(__S(2220, __c69, 12)),
         }),
       ).annotate({ identifier: "ServiceEventDetails" });
     case 14:
@@ -7521,19 +7555,19 @@ function __c68(j: number): any {
           timestamp: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           eventType: S.String,
           serviceArn: S.String,
-          actor: __S(2048, __c64, 0),
-          eventDetails: __S(2189, __c68, 13),
+          actor: __S(2080, __c65, 0),
+          eventDetails: __S(2221, __c69, 13),
         }),
       ).annotate({ identifier: "ServiceEvent" });
     case 15:
-      return S.Array(__S(2190, __c68, 14));
+      return S.Array(__S(2222, __c69, 14));
     case 16:
       return S.suspend(() =>
-        S.Struct({ events: __S(2191, __c68, 15), nextToken: S.optional(S.String) }),
+        S.Struct({ events: __S(2223, __c69, 15), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListServiceEventsResponse" });
   }
 }
-function __c69(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7549,11 +7583,11 @@ function __c69(j: number): any {
       return S.Array(__S(352, __c11, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({ serviceFunctions: __S(2209, __c69, 1), nextToken: S.optional(S.String) }),
+        S.Struct({ serviceFunctions: __S(2241, __c70, 1), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListServiceFunctionsResponse" });
   }
 }
-function __c70(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7580,7 +7614,7 @@ function __c70(j: number): any {
           serviceArn: S.String,
           name: S.String,
           associatedSystems: S.optional(__S(225, __c7, 1)),
-          regions: S.optional(__S(3200, __c100, 0)),
+          regions: S.optional(__S(3232, __c101, 0)),
           policyArn: S.optional(S.String),
           assessmentStatus: S.optional(S.String),
           devOpsAgentStatus: S.optional(S.String),
@@ -7592,20 +7626,20 @@ function __c70(j: number): any {
           organizationId: S.optional(S.String),
           ouId: S.optional(S.String),
           accountId: S.optional(S.String),
-          resilienceScore: S.optional(__S(2241, __c70, 1)),
+          resilienceScore: S.optional(__S(2273, __c71, 1)),
           createdAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           updatedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }),
       ).annotate({ identifier: "ServiceSummary" });
     case 3:
-      return S.Array(__S(2242, __c70, 2));
+      return S.Array(__S(2274, __c71, 2));
     case 4:
       return S.suspend(() =>
-        S.Struct({ serviceSummaries: __S(2243, __c70, 3), nextToken: S.optional(S.String) }),
+        S.Struct({ serviceSummaries: __S(2275, __c71, 3), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListServicesResponse" });
   }
 }
-function __c71(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7644,18 +7678,18 @@ function __c71(j: number): any {
           oldScore: S.optional(S.Number),
           newScore: S.optional(S.Number),
           band: S.optional(S.String),
-          eventDetails: S.optional(__S(2273, __c71, 1)),
+          eventDetails: S.optional(__S(2305, __c72, 1)),
         }),
       ).annotate({ identifier: "ServiceScoreEvent" });
     case 3:
-      return S.Array(__S(2274, __c71, 2));
+      return S.Array(__S(2306, __c72, 2));
     case 4:
       return S.suspend(() =>
-        S.Struct({ events: __S(2275, __c71, 3), nextToken: S.optional(S.String) }),
+        S.Struct({ events: __S(2307, __c72, 3), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListServiceScoreEventsResponse" });
   }
 }
-function __c72(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7679,7 +7713,7 @@ function __c72(j: number): any {
         S.Struct({ topologyType: S.optional(S.String), label: S.optional(S.String) }),
       ).annotate({ identifier: "EdgePropertySummary" });
     case 2:
-      return S.Array(__S(2305, __c72, 1));
+      return S.Array(__S(2337, __c73, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -7689,27 +7723,27 @@ function __c72(j: number): any {
           destinationRegion: S.optional(S.String),
           sourceAccount: S.optional(S.String),
           destinationAccount: S.optional(S.String),
-          properties: S.optional(__S(2306, __c72, 2)),
+          properties: S.optional(__S(2338, __c73, 2)),
         }),
       ).annotate({ identifier: "ServiceTopologyEdgeSummary" });
     case 4:
-      return S.Array(__S(2307, __c72, 3));
+      return S.Array(__S(2339, __c73, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          serviceTopologyEdgeSummaries: S.optional(__S(2308, __c72, 4)),
+          serviceTopologyEdgeSummaries: S.optional(__S(2340, __c73, 4)),
           nextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListServiceTopologyEdgesResponse" });
   }
 }
-function __c73(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           systemArn: S.String.pipe(T.HttpQuery("systemArn")),
-          eventTypes: S.optional(__S(1888, __c59, 0)).pipe(T.HttpQuery("eventTypes")),
+          eventTypes: S.optional(__S(1920, __c60, 0)).pipe(T.HttpQuery("eventTypes")),
           startTime: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))).pipe(
             T.HttpQuery("startTime"),
           ),
@@ -7734,12 +7768,12 @@ function __c73(j: number): any {
         S.Struct({ serviceId: S.optional(S.String), serviceName: S.optional(S.String) }),
       ).annotate({ identifier: "ServiceReference" });
     case 2:
-      return S.Array(__S(2337, __c73, 1));
+      return S.Array(__S(2369, __c74, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           userJourneyName: S.optional(S.String),
-          associatedServices: S.optional(__S(2338, __c73, 2)),
+          associatedServices: S.optional(__S(2370, __c74, 2)),
         }),
       ).annotate({ identifier: "SystemUserJourneyCreatedMetadata" });
     case 4:
@@ -7749,29 +7783,29 @@ function __c73(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          added: S.optional(__S(2338, __c73, 2)),
-          removed: S.optional(__S(2338, __c73, 2)),
+          added: S.optional(__S(2370, __c74, 2)),
+          removed: S.optional(__S(2370, __c74, 2)),
         }),
       ).annotate({ identifier: "ServiceReferenceChanges" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          journeyDescription: S.optional(__S(2340, __c73, 4)),
-          associatedServices: S.optional(__S(2341, __c73, 5)),
+          journeyDescription: S.optional(__S(2372, __c74, 4)),
+          associatedServices: S.optional(__S(2373, __c74, 5)),
         }),
       ).annotate({ identifier: "UserJourneyChanges" });
     case 7:
       return S.suspend(() =>
         S.Struct({
           userJourneyName: S.optional(S.String),
-          changes: S.optional(__S(2342, __c73, 6)),
+          changes: S.optional(__S(2374, __c74, 6)),
         }),
       ).annotate({ identifier: "SystemUserJourneyUpdatedMetadata" });
     case 8:
       return S.suspend(() =>
         S.Struct({
           userJourneyName: S.optional(S.String),
-          associatedServicesAtDeletion: S.optional(__S(2338, __c73, 2)),
+          associatedServicesAtDeletion: S.optional(__S(2370, __c74, 2)),
         }),
       ).annotate({ identifier: "SystemUserJourneyDeletedMetadata" });
     case 9:
@@ -7779,7 +7813,7 @@ function __c73(j: number): any {
         S.Struct({
           serviceName: S.optional(S.String),
           serviceArn: S.optional(S.String),
-          userJourneys: S.optional(__S(3200, __c100, 0)),
+          userJourneys: S.optional(__S(3232, __c101, 0)),
         }),
       ).annotate({ identifier: "SystemServiceAssociatedMetadata" });
     case 10:
@@ -7787,7 +7821,7 @@ function __c73(j: number): any {
         S.Struct({
           serviceName: S.optional(S.String),
           serviceArn: S.optional(S.String),
-          userJourneysAffected: S.optional(__S(3200, __c100, 0)),
+          userJourneysAffected: S.optional(__S(3232, __c101, 0)),
           comment: S.optional(S.String),
         }),
       ).annotate({ identifier: "SystemServiceDisassociatedMetadata" });
@@ -7797,22 +7831,22 @@ function __c73(j: number): any {
       ).annotate({ identifier: "SystemPolicyAssociatedMetadata" });
     case 12:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ systemCreated: __S(1152, __c36, 0) }),
-        /*@__PURE__*/ S.Struct({ systemDeleted: __S(1152, __c36, 0) }),
-        /*@__PURE__*/ S.Struct({ systemUserJourneyCreated: __S(2339, __c73, 3) }),
-        /*@__PURE__*/ S.Struct({ systemUserJourneyUpdated: __S(2343, __c73, 7) }),
-        /*@__PURE__*/ S.Struct({ systemUserJourneyDeleted: __S(2344, __c73, 8) }),
-        /*@__PURE__*/ S.Struct({ systemServiceAssociated: __S(2345, __c73, 9) }),
-        /*@__PURE__*/ S.Struct({ systemServiceDisassociated: __S(2346, __c73, 10) }),
-        /*@__PURE__*/ S.Struct({ systemPolicyAssociated: __S(2347, __c73, 11) }),
-        /*@__PURE__*/ S.Struct({ systemPolicyDisassociated: __S(2347, __c73, 11) }),
+        /*@__PURE__*/ S.Struct({ systemCreated: __S(1184, __c37, 0) }),
+        /*@__PURE__*/ S.Struct({ systemDeleted: __S(1184, __c37, 0) }),
+        /*@__PURE__*/ S.Struct({ systemUserJourneyCreated: __S(2371, __c74, 3) }),
+        /*@__PURE__*/ S.Struct({ systemUserJourneyUpdated: __S(2375, __c74, 7) }),
+        /*@__PURE__*/ S.Struct({ systemUserJourneyDeleted: __S(2376, __c74, 8) }),
+        /*@__PURE__*/ S.Struct({ systemServiceAssociated: __S(2377, __c74, 9) }),
+        /*@__PURE__*/ S.Struct({ systemServiceDisassociated: __S(2378, __c74, 10) }),
+        /*@__PURE__*/ S.Struct({ systemPolicyAssociated: __S(2379, __c74, 11) }),
+        /*@__PURE__*/ S.Struct({ systemPolicyDisassociated: __S(2379, __c74, 11) }),
       ]);
     case 13:
       return S.suspend(() =>
         S.Struct({
           title: S.String,
           description: S.String,
-          eventMetadata: S.optional(__S(2348, __c73, 12)),
+          eventMetadata: S.optional(__S(2380, __c74, 12)),
         }),
       ).annotate({ identifier: "SystemEventDetails" });
     case 14:
@@ -7822,19 +7856,19 @@ function __c73(j: number): any {
           timestamp: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           eventType: S.String,
           systemArn: S.String,
-          actor: __S(2048, __c64, 0),
-          eventDetails: __S(2349, __c73, 13),
+          actor: __S(2080, __c65, 0),
+          eventDetails: __S(2381, __c74, 13),
         }),
       ).annotate({ identifier: "SystemEvent" });
     case 15:
-      return S.Array(__S(2350, __c73, 14));
+      return S.Array(__S(2382, __c74, 14));
     case 16:
       return S.suspend(() =>
-        S.Struct({ events: __S(2351, __c73, 15), nextToken: S.optional(S.String) }),
+        S.Struct({ events: __S(2383, __c74, 15), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListSystemEventsResponse" });
   }
 }
-function __c74(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7861,24 +7895,24 @@ function __c74(j: number): any {
         }),
       ).annotate({ identifier: "SystemSummary" });
     case 2:
-      return S.Array(__S(2369, __c74, 1));
+      return S.Array(__S(2401, __c75, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ systemSummaries: __S(2370, __c74, 2), nextToken: S.optional(S.String) }),
+        S.Struct({ systemSummaries: __S(2402, __c75, 2), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListSystemsResponse" });
   }
 }
-function __c75(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ name: S.String, message: S.String })).annotate({
         identifier: "ValidationExceptionField",
       });
     case 1:
-      return S.Array(__S(2400, __c75, 0));
+      return S.Array(__S(2432, __c76, 0));
   }
 }
-function __c76(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7894,12 +7928,12 @@ function __c76(j: number): any {
         ),
       ).annotate({ identifier: "ListTagsForResourceRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ tags: S.optional(__S(3296, __c103, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ tags: S.optional(__S(3328, __c104, 0)) })).annotate({
         identifier: "ListTagsForResourceResponse",
       });
   }
 }
-function __c77(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7928,19 +7962,19 @@ function __c77(j: number): any {
           criticality: S.String,
           source: S.String,
           location: S.optional(S.String),
-          sourceRegions: S.optional(__S(3200, __c100, 0)),
+          sourceRegions: S.optional(__S(3232, __c101, 0)),
           provider: S.optional(S.String),
         }),
       ).annotate({ identifier: "TestRunDependencySummary" });
     case 2:
-      return S.Array(__S(2465, __c77, 1));
+      return S.Array(__S(2497, __c78, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ dependencies: __S(2466, __c77, 2), nextToken: S.optional(S.String) }),
+        S.Struct({ dependencies: __S(2498, __c78, 2), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListTestRunDependenciesResponse" });
   }
 }
-function __c78(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7973,18 +8007,18 @@ function __c78(j: number): any {
           eventType: S.String,
           message: S.String,
           timestamp: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
-          attributes: S.optional(__S(3296, __c103, 0)),
+          attributes: S.optional(__S(576, __c18, 0)),
         }),
       ).annotate({ identifier: "TestRunEvent" });
     case 2:
-      return S.Array(__S(2497, __c78, 1));
+      return S.Array(__S(2529, __c79, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ events: __S(2498, __c78, 2), nextToken: S.optional(S.String) }),
+        S.Struct({ events: __S(2530, __c79, 2), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListTestRunEventsResponse" });
   }
 }
-function __c79(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8013,14 +8047,14 @@ function __c79(j: number): any {
         }),
       ).annotate({ identifier: "TestRunSummary" });
     case 2:
-      return S.Array(__S(2529, __c79, 1));
+      return S.Array(__S(2561, __c80, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ testRuns: __S(2530, __c79, 2), nextToken: S.optional(S.String) }),
+        S.Struct({ testRuns: __S(2562, __c80, 2), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListTestRunsResponse" });
   }
 }
-function __c80(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8055,8 +8089,8 @@ function __c80(j: number): any {
       });
     case 3:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ alarmStateChange: __S(2561, __c80, 1) }),
-        /*@__PURE__*/ S.Struct({ error: __S(2562, __c80, 2) }),
+        /*@__PURE__*/ S.Struct({ alarmStateChange: __S(2593, __c81, 1) }),
+        /*@__PURE__*/ S.Struct({ error: __S(2594, __c81, 2) }),
       ]);
     case 4:
       return S.suspend(() =>
@@ -8064,18 +8098,18 @@ function __c80(j: number): any {
           timestamp: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           sourceArn: S.String,
           eventType: S.String,
-          detail: __S(2563, __c80, 3),
+          detail: __S(2595, __c81, 3),
         }),
       ).annotate({ identifier: "TestRunSourceEvent" });
     case 5:
-      return S.Array(__S(2564, __c80, 4));
+      return S.Array(__S(2596, __c81, 4));
     case 6:
       return S.suspend(() =>
-        S.Struct({ testRunSourceEvents: __S(2565, __c80, 5), nextToken: S.optional(S.String) }),
+        S.Struct({ testRunSourceEvents: __S(2597, __c81, 5), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListTestRunSourceEventsResponse" });
   }
 }
-function __c81(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8118,18 +8152,18 @@ function __c81(j: number): any {
       ).annotate({ identifier: "TestRunObservabilityAlarmSummary" });
     case 3:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ successCriteriaAlarm: __S(2593, __c81, 1) }),
-        /*@__PURE__*/ S.Struct({ observabilityAlarm: __S(2594, __c81, 2) }),
+        /*@__PURE__*/ S.Struct({ successCriteriaAlarm: __S(2625, __c82, 1) }),
+        /*@__PURE__*/ S.Struct({ observabilityAlarm: __S(2626, __c82, 2) }),
       ]);
     case 4:
-      return S.Array(__S(2595, __c81, 3));
+      return S.Array(__S(2627, __c82, 3));
     case 5:
       return S.suspend(() =>
-        S.Struct({ testRunSources: __S(2596, __c81, 4), nextToken: S.optional(S.String) }),
+        S.Struct({ testRunSources: __S(2628, __c82, 4), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListTestRunSourcesResponse" });
   }
 }
-function __c82(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8154,14 +8188,14 @@ function __c82(j: number): any {
         }),
       ).annotate({ identifier: "TestSummary" });
     case 2:
-      return S.Array(__S(2625, __c82, 1));
+      return S.Array(__S(2657, __c83, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ tests: __S(2626, __c82, 2), nextToken: S.optional(S.String) }),
+        S.Struct({ tests: __S(2658, __c83, 2), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListTestsResponse" });
   }
 }
-function __c83(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8194,18 +8228,18 @@ function __c83(j: number): any {
       ).annotate({ identifier: "SuccessCriteriaAlarmSummary" });
     case 2:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ successCriteriaAlarm: __S(2657, __c83, 1) }),
-        /*@__PURE__*/ S.Struct({ observabilityAlarm: __S(2657, __c83, 1) }),
+        /*@__PURE__*/ S.Struct({ successCriteriaAlarm: __S(2689, __c84, 1) }),
+        /*@__PURE__*/ S.Struct({ observabilityAlarm: __S(2689, __c84, 1) }),
       ]);
     case 3:
-      return S.Array(__S(2658, __c83, 2));
+      return S.Array(__S(2690, __c84, 2));
     case 4:
       return S.suspend(() =>
-        S.Struct({ testSources: __S(2659, __c83, 3), nextToken: S.optional(S.String) }),
+        S.Struct({ testSources: __S(2691, __c84, 3), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListTestSourcesResponse" });
   }
 }
-function __c84(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8239,14 +8273,14 @@ function __c84(j: number): any {
         }),
       ).annotate({ identifier: "TestTemplateSummary" });
     case 2:
-      return S.Array(__S(2689, __c84, 1));
+      return S.Array(__S(2721, __c85, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ testTemplates: __S(2690, __c84, 2), nextToken: S.optional(S.String) }),
+        S.Struct({ testTemplates: __S(2722, __c85, 2), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListTestTemplatesResponse" });
   }
 }
-function __c85(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8277,14 +8311,14 @@ function __c85(j: number): any {
         }),
       ).annotate({ identifier: "TestTemplateVersionSummary" });
     case 2:
-      return S.Array(__S(2721, __c85, 1));
+      return S.Array(__S(2753, __c86, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ testTemplateVersions: __S(2722, __c85, 2), nextToken: S.optional(S.String) }),
+        S.Struct({ testTemplateVersions: __S(2754, __c86, 2), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListTestTemplateVersionsResponse" });
   }
 }
-function __c86(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8305,7 +8339,7 @@ function __c86(j: number): any {
       ).annotate({ identifier: "CreateAssertionRequest" });
   }
 }
-function __c87(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8320,15 +8354,15 @@ function __c87(j: number): any {
       ).annotate({ identifier: "Assertion" });
   }
 }
-function __c88(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ assertion: __S(2784, __c87, 0) })).annotate({
+      return S.suspend(() => S.Struct({ assertion: __S(2816, __c88, 0) })).annotate({
         identifier: "CreateAssertionResponse",
       });
   }
 }
-function __c89(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8357,22 +8391,22 @@ function __c89(j: number): any {
         }),
       ).annotate({ identifier: "UserJourneySummary" });
     case 2:
-      return S.Array(__S(2849, __c89, 1));
+      return S.Array(__S(2881, __c90, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ userJourneySummaries: __S(2850, __c89, 2), nextToken: S.optional(S.String) }),
+        S.Struct({ userJourneySummaries: __S(2882, __c90, 2), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListUserJourneysResponse" });
   }
 }
-function __c90(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           status: S.String,
           scope: S.String,
-          signals: S.optional(__S(1445, __c45, 5)),
-          scoreThresholds: S.optional(__S(1446, __c45, 6)),
+          signals: S.optional(__S(1477, __c46, 5)),
+          scoreThresholds: S.optional(__S(1478, __c46, 6)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/v2/put-scoring-configuration" }),
@@ -8386,11 +8420,11 @@ function __c90(j: number): any {
       ).annotate({ identifier: "PutScoringConfigurationRequest" });
   }
 }
-function __c91(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ testId: S.String, serviceArn: S.String, testSources: __S(1186, __c37, 2) }).pipe(
+        S.Struct({ testId: S.String, serviceArn: S.String, testSources: __S(1218, __c38, 2) }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/v2/put-test-sources" }),
             svc,
@@ -8403,7 +8437,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "PutTestSourcesRequest" });
   }
 }
-function __c92(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8427,7 +8461,7 @@ function __c92(j: number): any {
       });
   }
 }
-function __c93(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8456,7 +8490,7 @@ function __c93(j: number): any {
       ).annotate({ identifier: "StartFailureModeAssessmentResponse" });
   }
 }
-function __c94(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8473,11 +8507,11 @@ function __c94(j: number): any {
       ).annotate({ identifier: "StartTestRunRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ testRunId: S.String, status: S.String, experimentArns: __S(3200, __c100, 0) }),
+        S.Struct({ testRunId: S.String, status: S.String, experimentArns: __S(3232, __c101, 0) }),
       ).annotate({ identifier: "StartTestRunResponse" });
   }
 }
-function __c95(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8491,13 +8525,13 @@ function __c95(j: number): any {
       });
   }
 }
-function __c96(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           resourceArn: S.String.pipe(T.HttpLabel("resourceArn")),
-          tags: __S(3296, __c103, 0),
+          tags: __S(3328, __c104, 0),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/v2/tags/{resourceArn}" }),
@@ -8511,13 +8545,15 @@ function __c96(j: number): any {
       ).annotate({ identifier: "TagResourceRequest" });
   }
 }
-function __c97(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(SensitiveString);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           resourceArn: S.String.pipe(T.HttpLabel("resourceArn")),
-          tagKeys: __S(3200, __c100, 0).pipe(T.HttpQuery("tagKeys")),
+          tagKeys: __S(3136, __c98, 0).pipe(T.HttpQuery("tagKeys")),
         }).pipe(
           T.all(
             T.Http({ method: "DELETE", uri: "/v2/tags/{resourceArn}" }),
@@ -8531,7 +8567,7 @@ function __c97(j: number): any {
       ).annotate({ identifier: "UntagResourceRequest" });
   }
 }
-function __c98(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8548,21 +8584,21 @@ function __c98(j: number): any {
       ).annotate({ identifier: "UpdateAssertionRequest" });
   }
 }
-function __c99(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ resourceTags: __S(3265, __c102, 1) }),
+        /*@__PURE__*/ S.Struct({ resourceTags: __S(3297, __c103, 1) }),
         /*@__PURE__*/ S.Struct({ cfnStackArn: S.String }),
         /*@__PURE__*/ S.Struct({ tfStateFileUrl: S.String }),
-        /*@__PURE__*/ S.Struct({ eks: __S(3269, __c102, 5) }),
+        /*@__PURE__*/ S.Struct({ eks: __S(3301, __c103, 5) }),
         /*@__PURE__*/ S.Struct({ designFileS3Url: S.String }),
       ]);
     case 1:
       return S.suspend(() =>
         S.Struct({
           serviceArn: S.String,
-          resourceConfiguration: __S(3168, __c99, 0),
+          resourceConfiguration: __S(3200, __c100, 0),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(
@@ -8577,13 +8613,13 @@ function __c99(j: number): any {
       ).annotate({ identifier: "CreateInputSourceRequest" });
   }
 }
-function __c100(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c101(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ serviceArn: S.String, inputSourceId: S.String })).annotate({
@@ -8591,44 +8627,44 @@ function __c101(j: number): any {
       });
   }
 }
-function __c102(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ key: S.String, values: __S(3200, __c100, 0) })).annotate({
+      return S.suspend(() => S.Struct({ key: S.String, values: __S(3232, __c101, 0) })).annotate({
         identifier: "ResourceTag",
       });
     case 1:
-      return S.Array(__S(3264, __c102, 0));
+      return S.Array(__S(3296, __c103, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({ key: S.String, operator: S.String, values: S.optional(__S(3200, __c100, 0)) }),
+        S.Struct({ key: S.String, operator: S.String, values: S.optional(__S(3232, __c101, 0)) }),
       ).annotate({ identifier: "EksLabelSelectorRequirement" });
     case 3:
-      return S.Array(__S(3266, __c102, 2));
+      return S.Array(__S(3298, __c103, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          matchLabels: S.optional(__S(3296, __c103, 0)),
-          matchExpressions: S.optional(__S(3267, __c102, 3)),
+          matchLabels: S.optional(__S(3328, __c104, 0)),
+          matchExpressions: S.optional(__S(3299, __c103, 3)),
         }),
       ).annotate({ identifier: "EksLabelSelector" });
     case 5:
       return S.suspend(() =>
         S.Struct({
           clusterArn: S.String,
-          namespaces: __S(3200, __c100, 0),
-          labelSelector: S.optional(__S(3268, __c102, 4)),
+          namespaces: __S(3232, __c101, 0),
+          labelSelector: S.optional(__S(3300, __c103, 4)),
         }),
       ).annotate({ identifier: "EksSource" });
   }
 }
-function __c103(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ SensitiveString.pipe(S.optional));
   }
 }
-function __c104(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8662,7 +8698,7 @@ function __c104(j: number): any {
       ).annotate({ identifier: "UpdateDependencyResponse" });
   }
 }
-function __c105(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8684,17 +8720,17 @@ function __c105(j: number): any {
       ).annotate({ identifier: "UpdateFailureModeFindingRequest" });
   }
 }
-function __c106(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           policyArn: S.String,
           description: S.optional(S.String),
-          availabilitySlo: S.optional(__S(3648, __c114, 0)),
-          multiAz: S.optional(__S(3649, __c114, 1)),
-          multiRegion: S.optional(__S(3649, __c114, 1)),
-          dataRecovery: S.optional(__S(3650, __c114, 2)),
+          availabilitySlo: S.optional(__S(3680, __c115, 0)),
+          multiAz: S.optional(__S(3681, __c115, 1)),
+          multiRegion: S.optional(__S(3681, __c115, 1)),
+          dataRecovery: S.optional(__S(3682, __c115, 2)),
           sharingEnabled: S.optional(S.Boolean),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/v2/update-policy" }), svc, auth, proto, ver, rules),
@@ -8702,7 +8738,7 @@ function __c106(j: number): any {
       ).annotate({ identifier: "UpdatePolicyRequest" });
   }
 }
-function __c107(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8711,7 +8747,7 @@ function __c107(j: number): any {
           description: S.optional(S.String),
           associatedSystems: S.optional(__S(225, __c7, 1)),
           policyArn: S.optional(S.String),
-          regions: S.optional(__S(3200, __c100, 0)),
+          regions: S.optional(__S(3232, __c101, 0)),
           permissionModel: S.optional(__S(130, __c4, 2)),
           dependencyDiscovery: S.optional(S.String),
           reportConfiguration: S.optional(__S(256, __c8, 0)),
@@ -8729,7 +8765,7 @@ function __c107(j: number): any {
       ).annotate({ identifier: "UpdateServiceRequest" });
   }
 }
-function __c108(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8752,7 +8788,7 @@ function __c108(j: number): any {
       ).annotate({ identifier: "UpdateServiceFunctionRequest" });
   }
 }
-function __c109(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8766,17 +8802,17 @@ function __c109(j: number): any {
       ).annotate({ identifier: "UpdateSystemRequest" });
   }
 }
-function __c110(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           testId: S.String,
           serviceArn: S.String,
-          loggingConfiguration: S.optional(__S(608, __c19, 0)),
-          stopConditions: S.optional(__S(610, __c19, 2)),
+          loggingConfiguration: S.optional(__S(640, __c20, 0)),
+          stopConditions: S.optional(__S(642, __c20, 2)),
           roleName: S.optional(S.String),
-          parameters: S.optional(__S(611, __c19, 3)),
+          parameters: S.optional(__S(643, __c20, 3)),
           testTemplateVersion: S.optional(S.String),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/v2/update-test" }), svc, auth, proto, ver, rules),
@@ -8784,7 +8820,7 @@ function __c110(j: number): any {
       ).annotate({ identifier: "UpdateTestRequest" });
   }
 }
-function __c111(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8805,7 +8841,7 @@ function __c111(j: number): any {
       ).annotate({ identifier: "UpdateTestTemplateRequest" });
   }
 }
-function __c112(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8828,20 +8864,20 @@ function __c112(j: number): any {
       ).annotate({ identifier: "UpdateUserJourneyRequest" });
   }
 }
-function __c113(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
           description: S.optional(S.String),
-          availabilitySlo: S.optional(__S(3648, __c114, 0)),
-          multiAz: S.optional(__S(3649, __c114, 1)),
-          multiRegion: S.optional(__S(3649, __c114, 1)),
-          dataRecovery: S.optional(__S(3650, __c114, 2)),
+          availabilitySlo: S.optional(__S(3680, __c115, 0)),
+          multiAz: S.optional(__S(3681, __c115, 1)),
+          multiRegion: S.optional(__S(3681, __c115, 1)),
+          dataRecovery: S.optional(__S(3682, __c115, 2)),
           sharingEnabled: S.optional(S.Boolean),
           kmsKeyId: S.optional(S.String),
-          tags: S.optional(__S(3296, __c103, 0)),
+          tags: S.optional(__S(3328, __c104, 0)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/v2/create-policy" }), svc, auth, proto, ver, rules),
@@ -8849,7 +8885,7 @@ function __c113(j: number): any {
       ).annotate({ identifier: "CreatePolicyRequest" });
   }
 }
-function __c114(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ target: S.optional(S.Number) })).annotate({
@@ -8869,7 +8905,7 @@ function __c114(j: number): any {
       ).annotate({ identifier: "DataRecoveryTargets" });
   }
 }
-function __c115(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8877,21 +8913,21 @@ function __c115(j: number): any {
           policyArn: S.String,
           name: S.String,
           description: S.optional(S.String),
-          availabilitySlo: S.optional(__S(3648, __c114, 0)),
-          multiAz: S.optional(__S(3649, __c114, 1)),
-          multiRegion: S.optional(__S(3649, __c114, 1)),
-          dataRecovery: S.optional(__S(3650, __c114, 2)),
+          availabilitySlo: S.optional(__S(3680, __c115, 0)),
+          multiAz: S.optional(__S(3681, __c115, 1)),
+          multiRegion: S.optional(__S(3681, __c115, 1)),
+          dataRecovery: S.optional(__S(3682, __c115, 2)),
           sharingEnabled: S.optional(S.Boolean),
           organizationId: S.optional(S.String),
           kmsKeyId: S.optional(S.String),
-          tags: S.optional(__S(3296, __c103, 0)),
+          tags: S.optional(__S(3328, __c104, 0)),
           associatedServiceCount: S.optional(S.Number),
           createdAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           updatedAt: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }),
       ).annotate({ identifier: "Policy" });
     case 1:
-      return S.suspend(() => S.Struct({ policy: __S(3680, __c115, 0) })).annotate({
+      return S.suspend(() => S.Struct({ policy: __S(3712, __c116, 0) })).annotate({
         identifier: "CreatePolicyResponse",
       });
   }

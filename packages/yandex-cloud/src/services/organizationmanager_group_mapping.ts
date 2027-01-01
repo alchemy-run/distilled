@@ -5,7 +5,7 @@ import * as __L from "@distilled.cloud/core/schema-lite";
 import { YandexCloudServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
 import {
-  YandexCloudGrpcProtocol,
+  YandexCloudProtocol,
   type YandexCloudOpError,
   type YandexCloudOpContext,
 } from "../protocol.ts";
@@ -25,12 +25,13 @@ const TELEMETRY = {
   ],
   prefix: "YandexCloud",
   service: "GroupMappingService",
+  labels: "yandex_cloud",
   propagate: "w3c",
 } as const;
 
 export interface CreateGroupMappingRequest {
   /** Federation the group mapping will be created for */
-  federationId?: string | undefined;
+  federationId: string;
   /** Synchronization status. */
   enabled?: boolean | undefined;
 }
@@ -66,7 +67,7 @@ export interface CreateGroupMappingResponse {
 }
 export interface DeleteGroupMappingRequest {
   /** Federation the group mapping deletion is requested */
-  federationId?: string | undefined;
+  federationId: string;
 }
 export interface DeleteGroupMappingResponse {
   /** ID of the operation. */
@@ -89,7 +90,8 @@ export interface DeleteGroupMappingResponse {
   response?: unknown | undefined;
 }
 export interface GetGroupMappingRequest {
-  federationId?: string | undefined;
+  /** ID of the federation. */
+  federationId: string;
 }
 /** Group synchronization status for a specific federation Absence of this object for a federation means that there is no group synchronization set of for the federation. */
 export interface GroupMapping {
@@ -99,12 +101,17 @@ export interface GroupMapping {
   enabled: boolean;
 }
 export interface GetGroupMappingResponse {
+  /** Group mapping for the federation. */
   groupMapping?: GroupMapping | undefined;
 }
 export interface ListItemsRequest {
-  federationId?: string | undefined;
-  pageSize?: string | undefined;
+  /** ID of the federation. */
+  federationId: string;
+  /** Maximum number of items to return. */
+  pageSize?: bigint | undefined;
+  /** Page token from the previous list response. */
   pageToken?: string | undefined;
+  /** Filter by `external_group_id` or `internal_group_id`. */
   filter?: string | undefined;
 }
 /** Group mapping represents which external (federated) groups should match which internal (cloud) groups */
@@ -116,12 +123,14 @@ export interface GroupMappingItem {
 }
 export type GroupMappingItemList = Array<GroupMappingItem>;
 export interface ListItemsResponse {
+  /** Group mapping items for the federation. */
   groupMappingItems: GroupMappingItemList;
+  /** Token for the next page. Empty when there are no more results. */
   nextPageToken: string;
 }
 export interface UpdateGroupMappingRequest {
   /** Federation the group mapping update is requested */
-  federationId?: string | undefined;
+  federationId: string;
   /** A set of fields that should be updated */
   updateMask?: string | undefined;
   /** A new state of synchronization to update (if mentioned in update_mask). */
@@ -150,13 +159,15 @@ export interface UpdateGroupMappingResponse {
 export type GroupMappingItemDeltaAction = "ACTION_UNSPECIFIED" | "ADD" | "REMOVE" | (string & {});
 /** Message describes the user's request to change (add or remove) a single group mapping. */
 export interface GroupMappingItemDelta {
+  /** Group mapping item to add or remove. */
   item?: GroupMappingItem | undefined;
+  /** Action to apply to the item. */
   action?: GroupMappingItemDeltaAction | undefined;
 }
 export type GroupMappingItemDeltaList = Array<GroupMappingItemDelta>;
 export interface UpdateItemsRequest {
   /** Federation the group mapping update is requested */
-  federationId?: string | undefined;
+  federationId: string;
   /** A collection of mapping items to add or remove (ignores update_fields). */
   groupMappingItemDeltas?: GroupMappingItemDeltaList | undefined;
 }
@@ -192,7 +203,7 @@ export const createGroupMapping: API.OperationMethod<
   output: __S(6, __c1, 2) as any as S.Schema<CreateGroupMappingResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
-  protocol: YandexCloudGrpcProtocol,
+  protocol: YandexCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateGroupMapping",
@@ -210,7 +221,7 @@ export const deleteGroupMapping: API.OperationMethod<
   output: __S(6, __c1, 2) as any as S.Schema<DeleteGroupMappingResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
-  protocol: YandexCloudGrpcProtocol,
+  protocol: YandexCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteGroupMapping",
@@ -228,7 +239,7 @@ export const getGroupMapping: API.OperationMethod<
   output: __S(14, __c3, 2) as any as S.Schema<GetGroupMappingResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
-  protocol: YandexCloudGrpcProtocol,
+  protocol: YandexCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetGroupMapping",
@@ -248,7 +259,7 @@ export const listItems: API.PaginatedOperationMethod<
     output: __S(18, __c4, 2) as any as S.Schema<ListItemsResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
-    protocol: YandexCloudGrpcProtocol,
+    protocol: YandexCloudProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "ListItems",
@@ -274,7 +285,7 @@ export const updateGroupMapping: API.OperationMethod<
   output: __S(6, __c1, 2) as any as S.Schema<UpdateGroupMappingResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
-  protocol: YandexCloudGrpcProtocol,
+  protocol: YandexCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateGroupMapping",
@@ -292,7 +303,7 @@ export const updateItems: API.OperationMethod<
   output: __S(6, __c1, 2) as any as S.Schema<UpdateItemsResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
-  protocol: YandexCloudGrpcProtocol,
+  protocol: YandexCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateItems",
@@ -304,12 +315,12 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          federationId: S.optional(S.String),
+          federationId: S.String.pipe(T.Label()),
           enabled: S.optional(S.Boolean),
         }).pipe(
           T.Http({
             method: "POST",
-            uri: "/yandex.cloud.organizationmanager.v1.GroupMappingService/Create",
+            uri: "/organization-manager/v1/saml/federations/{federationId}/groupMapping",
             code: 200,
             server: "organization-manager.api.cloud.yandex.net",
           }),
@@ -324,20 +335,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(4, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(5, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -350,11 +361,11 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          federationId: S.optional(S.String),
+          federationId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
-            method: "POST",
-            uri: "/yandex.cloud.organizationmanager.v1.GroupMappingService/Delete",
+            method: "DELETE",
+            uri: "/organization-manager/v1/saml/federations/{federationId}/groupMapping",
             code: 200,
             server: "organization-manager.api.cloud.yandex.net",
           }),
@@ -367,11 +378,11 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          federationId: S.optional(S.String),
+          federationId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
-            method: "POST",
-            uri: "/yandex.cloud.organizationmanager.v1.GroupMappingService/Get",
+            method: "GET",
+            uri: "/organization-manager/v1/saml/federations/{federationId}/groupMapping",
             code: 200,
             server: "organization-manager.api.cloud.yandex.net",
           }),
@@ -380,8 +391,8 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          federationId: S.String,
-          enabled: S.Boolean,
+          federationId: S.String.pipe(S.withDecodingDefaultKey("")),
+          enabled: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "GroupMapping" });
     case 2:
@@ -397,14 +408,14 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          federationId: S.optional(S.String),
-          pageSize: S.optional(S.String),
-          pageToken: S.optional(S.String),
-          filter: S.optional(S.String),
+          federationId: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
-            method: "POST",
-            uri: "/yandex.cloud.organizationmanager.v1.GroupMappingService/ListItems",
+            method: "GET",
+            uri: "/organization-manager/v1/saml/federations/{federationId}/groupMapping/items",
             code: 200,
             server: "organization-manager.api.cloud.yandex.net",
           }),
@@ -415,8 +426,8 @@ function __c4(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          groupMappingItems: __S(17, __c4, 1),
-          nextPageToken: S.String,
+          groupMappingItems: __S(17, __c4, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListItemsResponse" });
   }
@@ -426,8 +437,8 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          externalGroupId: S.optional(S.String),
-          internalGroupId: S.optional(S.String),
+          externalGroupId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          internalGroupId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GroupMappingItem" });
   }
@@ -437,13 +448,13 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          federationId: S.optional(S.String),
+          federationId: S.String.pipe(T.Label()),
           updateMask: S.optional(S.String),
           enabled: S.optional(S.Boolean),
         }).pipe(
           T.Http({
-            method: "POST",
-            uri: "/yandex.cloud.organizationmanager.v1.GroupMappingService/Update",
+            method: "PATCH",
+            uri: "/organization-manager/v1/saml/federations/{federationId}/groupMapping",
             code: 200,
             server: "organization-manager.api.cloud.yandex.net",
           }),
@@ -465,12 +476,12 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          federationId: S.optional(S.String),
+          federationId: S.String.pipe(T.Label()),
           groupMappingItemDeltas: S.optional(__S(29, __c7, 1)),
         }).pipe(
           T.Http({
-            method: "POST",
-            uri: "/yandex.cloud.organizationmanager.v1.GroupMappingService/UpdateItems",
+            method: "PATCH",
+            uri: "/organization-manager/v1/saml/federations/{federationId}/groupMapping/items",
             code: 200,
             server: "organization-manager.api.cloud.yandex.net",
           }),

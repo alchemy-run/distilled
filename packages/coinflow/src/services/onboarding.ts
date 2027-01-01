@@ -83,7 +83,7 @@ export interface OnboardingSummary {
   applicationReopenedAt?: string | undefined;
 }
 export type GetOnboardingError = CoinflowOpError;
-/** Get Onboarding The sub-merchant's overall onboarding status and the steps that apply to it. Call with your API key and the `x-coinflow-submerchant-id` header. New step keys, step statuses and onboarding statuses may be added at any time: ignore steps you don't recognize and treat unknown statuses as still in progress. */
+/** Get Onboarding The sub-merchant's overall onboarding status and the steps that apply to it, for the embedded onboarding session. With your API key, call `GET /submerchant/{submerchantId}/onboarding` instead. New step keys, step statuses and onboarding statuses may be added at any time: ignore steps you don't recognize and treat unknown statuses as still in progress. */
 export const getOnboarding: API.OperationMethod<
   GetOnboardingRequest,
   OnboardingSummary,

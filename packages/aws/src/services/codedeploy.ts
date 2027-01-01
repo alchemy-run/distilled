@@ -891,6 +891,10 @@ export type AutoScalingGroupProcessesToSuspendList = AutoScalingGroupProcess[];
 export interface EC2DeploymentOptions {
   autoScalingGroupProcessesToSuspend?: AutoScalingGroupProcess[] | undefined;
 }
+export type DeploymentQueueStatus = "ENABLED" | "DISABLED" | (string & {});
+export interface DeploymentQueue {
+  status?: DeploymentQueueStatus | undefined;
+}
 export interface DeploymentGroupInfo {
   applicationName?: string | undefined;
   deploymentGroupId?: string | undefined;
@@ -915,6 +919,7 @@ export interface DeploymentGroupInfo {
   computePlatform?: ComputePlatform | undefined;
   ecsServices?: ECSService[] | undefined;
   ec2DeploymentOptions?: EC2DeploymentOptions | undefined;
+  deploymentQueue?: DeploymentQueue | undefined;
   terminationHookEnabled?: boolean | undefined;
 }
 export type DeploymentGroupInfoList = DeploymentGroupInfo[];
@@ -1024,6 +1029,7 @@ export type ErrorCode =
   | "THROTTLED"
   | "TIMEOUT"
   | "CLOUDFORMATION_STACK_FAILURE"
+  | "DEPLOYMENT_PREEMPTED"
   | (string & {});
 export interface ErrorInformation {
   code?: ErrorCode | undefined;
@@ -1068,6 +1074,12 @@ export interface RelatedDeployments {
   autoUpdateOutdatedInstancesRootDeploymentId?: string | undefined;
   autoUpdateOutdatedInstancesDeploymentIds?: string[] | undefined;
 }
+export type DeploymentWaitReason = "TARGET_BUSY" | (string & {});
+export interface DeploymentWaitInfo {
+  reason: DeploymentWaitReason;
+  waitingBehindDeploymentId?: string | undefined;
+}
+export type DeploymentPriority = "NORMAL" | "EXPEDITED" | (string & {});
 export interface DeploymentInfo {
   applicationName?: string | undefined;
   deploymentGroupName?: string | undefined;
@@ -1101,6 +1113,8 @@ export interface DeploymentInfo {
   relatedDeployments?: RelatedDeployments | undefined;
   overrideAlarmConfiguration?: AlarmConfiguration | undefined;
   ec2DeploymentOptions?: EC2DeploymentOptions | undefined;
+  waitInfo?: DeploymentWaitInfo | undefined;
+  priority?: DeploymentPriority | undefined;
 }
 export type DeploymentsInfoList = DeploymentInfo[];
 export interface BatchGetDeploymentsOutput {
@@ -1249,6 +1263,7 @@ export interface CreateDeploymentInput {
   deploymentMode?: DeploymentMode | undefined;
   overrideAlarmConfiguration?: AlarmConfiguration | undefined;
   ec2DeploymentOptions?: EC2DeploymentOptions | undefined;
+  priority?: DeploymentPriority | undefined;
 }
 export interface CreateDeploymentOutput {
   deploymentId?: string | undefined;
@@ -1322,6 +1337,7 @@ export interface CreateDeploymentGroupInput {
   onPremisesTagSet?: OnPremisesTagSet | undefined;
   tags?: Tag[] | undefined;
   ec2DeploymentOptions?: EC2DeploymentOptions | undefined;
+  deploymentQueue?: DeploymentQueue | undefined;
   terminationHookEnabled?: boolean | undefined;
 }
 export interface CreateDeploymentGroupOutput {
@@ -1609,6 +1625,7 @@ export interface UpdateDeploymentGroupInput {
   ecsServices?: ECSService[] | undefined;
   onPremisesTagSet?: OnPremisesTagSet | undefined;
   ec2DeploymentOptions?: EC2DeploymentOptions | undefined;
+  deploymentQueue?: DeploymentQueue | undefined;
   terminationHookEnabled?: boolean | undefined;
 }
 export interface UpdateDeploymentGroupOutput {
@@ -3232,7 +3249,7 @@ export type StopDeploymentError =
   | UnsupportedActionForDeploymentTypeException
   | CommonErrors;
 /**
- * Attempts to stop an ongoing deployment.
+ * Attempts to stop an ongoing deployment, or a deployment that is waiting to start.
  */
 export const stopDeployment: API.OperationMethod<
   StopDeploymentInput & RegionInput,
@@ -3755,6 +3772,10 @@ function __c16(j: number): any {
       ).annotate({ identifier: "ECSService" });
     case 4:
       return S.Array(__S(259, __c16, 3));
+    case 5:
+      return S.suspend(() => S.Struct({ status: S.optional(S.String) })).annotate({
+        identifier: "DeploymentQueue",
+      });
   }
 }
 function __c17(j: number): any {
@@ -3808,6 +3829,7 @@ function __c18(j: number): any {
           computePlatform: S.optional(S.String),
           ecsServices: S.optional(__S(260, __c16, 4)),
           ec2DeploymentOptions: S.optional(__S(229, __c14, 5)),
+          deploymentQueue: S.optional(__S(261, __c16, 5)),
           terminationHookEnabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "DeploymentGroupInfo" });
@@ -3881,7 +3903,7 @@ function __c22(j: number): any {
         ),
       ).annotate({ identifier: "BatchGetDeploymentsInput" });
     case 1:
-      return S.Array(__S(388, __c24, 4));
+      return S.Array(__S(389, __c24, 5));
     case 2:
       return S.suspend(() =>
         S.Struct({ deploymentsInfo: S.optional(__S(353, __c22, 1)) }).pipe(ns),
@@ -3934,6 +3956,10 @@ function __c24(j: number): any {
       ).annotate({ identifier: "RelatedDeployments" });
     case 4:
       return S.suspend(() =>
+        S.Struct({ reason: S.String, waitingBehindDeploymentId: S.optional(S.String) }),
+      ).annotate({ identifier: "DeploymentWaitInfo" });
+    case 5:
+      return S.suspend(() =>
         S.Struct({
           applicationName: S.optional(S.String),
           deploymentGroupName: S.optional(S.String),
@@ -3967,6 +3993,8 @@ function __c24(j: number): any {
           relatedDeployments: S.optional(__S(387, __c24, 3)),
           overrideAlarmConfiguration: S.optional(__S(225, __c14, 1)),
           ec2DeploymentOptions: S.optional(__S(229, __c14, 5)),
+          waitInfo: S.optional(__S(388, __c24, 4)),
+          priority: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeploymentInfo" });
   }
@@ -4151,6 +4179,7 @@ function __c31(j: number): any {
           deploymentMode: S.optional(S.String),
           overrideAlarmConfiguration: S.optional(__S(225, __c14, 1)),
           ec2DeploymentOptions: S.optional(__S(229, __c14, 5)),
+          priority: S.optional(S.String),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateDeploymentInput" });
     case 1:
@@ -4233,6 +4262,7 @@ function __c34(j: number): any {
           onPremisesTagSet: S.optional(__S(258, __c16, 2)),
           tags: S.optional(__S(33, __c2, 1)),
           ec2DeploymentOptions: S.optional(__S(229, __c14, 5)),
+          deploymentQueue: S.optional(__S(261, __c16, 5)),
           terminationHookEnabled: S.optional(S.Boolean),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateDeploymentGroupInput" });
@@ -4356,7 +4386,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "GetDeploymentInput" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ deploymentInfo: S.optional(__S(388, __c24, 4)) }).pipe(ns),
+        S.Struct({ deploymentInfo: S.optional(__S(389, __c24, 5)) }).pipe(ns),
       ).annotate({ identifier: "GetDeploymentOutput" });
   }
 }
@@ -4765,6 +4795,7 @@ function __c69(j: number): any {
           ecsServices: S.optional(__S(260, __c16, 4)),
           onPremisesTagSet: S.optional(__S(258, __c16, 2)),
           ec2DeploymentOptions: S.optional(__S(229, __c14, 5)),
+          deploymentQueue: S.optional(__S(261, __c16, 5)),
           terminationHookEnabled: S.optional(S.Boolean),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateDeploymentGroupInput" });

@@ -15,21 +15,25 @@ import * as HttpBody from "effect/http/HttpBody";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import type * as AST from "effect/SchemaAST";
 import type * as Stream from "effect/Stream";
-import { getAnn, getProps, resolveNode } from "./annotations.ts";
+import { getAnn, getProps, resolveNode, someBelow } from "./annotations.ts";
+import type { BigIntCodec } from "./bigint.ts";
 import * as Category from "./category.ts";
 import { ConfigError } from "./config.ts";
 import { isEffectStream, isOpaqueValue } from "./plain-values.ts";
 import { parseServerRetryHint } from "./retry-after.ts";
+import { decodingDefaultOf, hasDecodingDefault } from "./schema-lite-impl.ts";
 import * as Schema from "./schema-lite-typed.ts";
 import { SdkError } from "./sdk-error.ts";
 import { restoreStack, suppressStack } from "./telemetry.ts";
 import {
+  bigIntSymbol,
   bodySymbol,
   commaDelimitedSymbol,
   deepObjectSymbol,
   deepQuerySymbol,
   formDataFileSymbol,
   getErrorMatchers,
+  headerJsonSymbol,
   headerSymbol,
   httpBodySymbol,
   httpSymbol,
@@ -71,6 +75,8 @@ export interface ResponseHeaderMember {
   readonly wire: string;
   /** The member is a number; the header's text is parsed. */
   readonly number: boolean;
+  /** The member's type, when the header carries it as JSON (`T.Header(name, { json: true })`). */
+  readonly json: AST.AST | undefined;
 }
 
 const noHeaderMembers: ReadonlyArray<ResponseHeaderMember> = [];
@@ -87,6 +93,7 @@ export const responseHeaderMembers = (outputAst: AST.AST): ReadonlyArray<Respons
       key: String(prop.name),
       wire: nameOf(prop, headerSymbol).toLowerCase(),
       number: resolveNode(prop.type)._tag === "Number",
+      json: hasPropAnn(prop, headerJsonSymbol) ? prop.type : undefined,
     });
   }
   members = found.length === 0 ? noHeaderMembers : found;
@@ -96,9 +103,11 @@ export const responseHeaderMembers = (outputAst: AST.AST): ReadonlyArray<Respons
 
 /**
  * Copy the response headers an output declares onto its decoded body. A
- * number member gets the header parsed; text that is not a number is kept
- * as sent, so strict validation reports it. A body that is not an object
- * (a raw root) is returned as is -- generators bind no headers there.
+ * number member gets the header parsed, and a JSON member gets it parsed
+ * and its keys mapped to their TS names; text that is not a number or not
+ * JSON is kept as sent, so strict validation reports it. A body that is not
+ * an object (a raw root) is returned as is -- generators bind no headers
+ * there.
  */
 export const withResponseHeaders = (
   members: ReadonlyArray<ResponseHeaderMember>,
@@ -113,11 +122,36 @@ export const withResponseHeaders = (
     const raw = headers[m.wire];
     if (raw === undefined) continue;
     result ??= { ...(body as Record<string, unknown>) };
+    if (m.json !== undefined) {
+      result[m.key] = jsonHeaderValue(m.json, raw);
+      continue;
+    }
     const parsed = m.number && raw.trim() !== "" ? Number(raw) : Number.NaN;
     result[m.key] = Number.isNaN(parsed) ? raw : parsed;
   }
   return result ?? body;
 };
+
+const jsonHeaderValue = (type: AST.AST, raw: string): unknown => {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return raw;
+  }
+  return mapKeys(type, parsed, "decode");
+};
+
+/**
+ * `value` as JSON text a header can carry: every character outside
+ * printable ASCII (DEL and above) escaped as `\uXXXX`, a character beyond
+ * U+FFFF as its two surrogate escapes. Throws what `JSON.stringify` throws.
+ */
+const jsonHeaderTextOrThrow = (value: unknown): string =>
+  JSON.stringify(value).replace(
+    /[\u007f-\uffff]/g,
+    (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`,
+  );
 //#endregion
 
 //#region Recursive wire-name mapping
@@ -208,11 +242,35 @@ export const mapKeysByDictionary = (
 const stringEncode = (value: unknown): unknown =>
   value === null ? null : Array.isArray(value) ? value.map(stringEncode) : String(value);
 
+/** The codec of a member marked `T.BigInt` or `T.BigIntString`, through its wrappers. */
+const bigIntOf = (ast: AST.AST): BigIntCodec | undefined =>
+  (getAnn(ast, bigIntSymbol) ?? getAnn(resolveNode(ast), bigIntSymbol)) as BigIntCodec | undefined;
+
+const bigInts = /*@__PURE__*/ new WeakMap<AST.AST, BigIntCodec | null>();
+
+/**
+ * The codec of a 64-bit integer a value of the type `root` can hold, or
+ * `undefined`. One that parses the body itself wins over one that doesn't.
+ */
+export const bigIntsBelow = (root: AST.AST): BigIntCodec | undefined => {
+  const cached = bigInts.get(root);
+  if (cached !== undefined) return cached ?? undefined;
+  let found: BigIntCodec | undefined;
+  someBelow(root, (ast) => {
+    const codec = bigIntOf(ast);
+    found = codec ?? found;
+    return codec?.parse !== undefined;
+  });
+  bigInts.set(root, found ?? null);
+  return found;
+};
+
 /**
  * Whether {@link mapKeys} returns every value of `root` unchanged (as a deep
  * copy) in `direction` with no fallback dictionary: no member is renamed,
  * string-encoded (encode) or picked by `T.UnionCases` (decode, or encode for
- * a union whose cases carry member dictionaries), and no
+ * a union whose cases carry member dictionaries), no member is a marked
+ * 64-bit integer, and no
  * `T.KeyDictionary` is in scope anywhere below `root`. Protocols use it to
  * skip the walk. Computed once per schema node and direction.
  */
@@ -239,6 +297,10 @@ export const mapsVerbatim = (root: AST.AST, direction: "encode" | "decode"): boo
       result = false;
       break;
     }
+    if (bigIntOf(ast) !== undefined) {
+      result = false;
+      break;
+    }
     const node = resolveNode(ast);
     if (node._tag === "Union") {
       for (const t of (node as AST.Union).types) stack.push(resolveNode(t));
@@ -249,7 +311,8 @@ export const mapsVerbatim = (root: AST.AST, direction: "encode" | "decode"): boo
       for (const p of (node as any).propertySignatures as readonly AST.PropertySignature[]) {
         if (
           nameOf(p, bodySymbol) !== String(p.name) ||
-          (direction === "encode" && hasPropAnn(p, stringEncodedSymbol))
+          (direction === "encode" && hasPropAnn(p, stringEncodedSymbol)) ||
+          (direction === "decode" && hasDecodingDefault(p.type))
         ) {
           result = false;
           break walk;
@@ -264,6 +327,13 @@ export const mapsVerbatim = (root: AST.AST, direction: "encode" | "decode"): boo
   cache.set(root, result);
   return result;
 };
+
+/** A union's arms, resolved, with those of a union nested in it. */
+const unionArms = (node: AST.Union): ReadonlyArray<AST.AST> =>
+  node.types.flatMap((type) => {
+    const arm = resolveNode(type);
+    return arm._tag === "Union" ? unionArms(arm as AST.Union) : [arm];
+  });
 
 /** The value `T.UnionCases` annotates. */
 interface UnionCasesValue {
@@ -326,19 +396,28 @@ export const mapKeys = (
   value: unknown,
   direction: "encode" | "decode",
   fallback?: KeyDictionaryEntries,
+  bigInts?: boolean,
 ): unknown =>
   fallback === undefined && direction === "decode" && mapsVerbatim(ast, "decode")
     ? value
-    : walkKeys(ast, value, direction, fallback);
+    : walkKeys(ast, value, direction, fallback, bigInts);
 
 const walkKeys = (
   ast: AST.AST,
   value: unknown,
   direction: "encode" | "decode",
   fallback?: KeyDictionaryEntries,
+  bigInts?: boolean,
 ): unknown => {
   if (value === null || value === undefined || typeof value !== "object" || isOpaqueValue(value)) {
-    return value;
+    if (bigInts !== true) return value;
+    const codec = bigIntOf(ast);
+    if (codec === undefined) return value;
+    return direction === "decode"
+      ? codec.decode(value)
+      : typeof value === "bigint"
+        ? codec.encode(value)
+        : value;
   }
   const facts = factsOf(ast);
   const dict = facts.dict ?? fallback;
@@ -418,16 +497,17 @@ const walkKeys = (
   // on a member's type -- see the codegen's response-union merge): pick the
   // arm that explains the value best and map with it. Object values score
   // arms by how many of their declared keys are present; array values take
-  // the first array arm. Anything unmatched deep-renames via the dictionary
+  // the first array arm. An arm that is itself a union counts as its arms.
+  // Anything unmatched deep-renames via the dictionary
   // fallback, like other opaque content. (Single-real-member unions --
   // optional/null wrappers -- were already collapsed by resolveNode; the
   // opaque `T.UnionCases` mechanism never produces a Union node and is
   // handled above.)
   if (node._tag === "Union") {
-    const arms = (node as AST.Union).types.map(resolveNode);
+    const arms = unionArms(node as AST.Union);
     if (Array.isArray(value)) {
       const arr = arms.find((t) => t._tag === "Arrays");
-      if (arr) return walkKeys(arr, value, direction, dict);
+      if (arr) return walkKeys(arr, value, direction, dict, bigInts);
     } else {
       let best: AST.AST | undefined;
       let bestScore = 0;
@@ -443,7 +523,7 @@ const walkKeys = (
           bestScore = score;
         }
       }
-      if (best) return walkKeys(best, value, direction, dict);
+      if (best) return walkKeys(best, value, direction, dict, bigInts);
     }
     return dict ? mapKeysByDictionary(dict, value, direction) : value;
   }
@@ -452,7 +532,7 @@ const walkKeys = (
     if (!Array.isArray(value)) return value;
     const elem = (node as any).rest?.[0] as AST.AST | undefined;
     return elem
-      ? value.map((v) => walkKeys(elem, v, direction, dict))
+      ? value.map((v) => walkKeys(elem, v, direction, dict, bigInts))
       : dict
         ? mapKeysByDictionary(dict, value, direction)
         : value;
@@ -471,14 +551,21 @@ const walkKeys = (
       const from = direction === "encode" ? tsName : wire;
       const to = direction === "encode" ? wire : tsName;
       const v = (value as Record<string, unknown>)[from];
-      if (v === undefined) continue;
+      if (v === undefined) {
+        if (direction === "decode" && hasDecodingDefault(type)) {
+          const value = decodingDefaultOf(type.decodingDefault);
+          // The default is in its JSON form: `"0"` for a 64-bit integer.
+          out[to] = bigInts === true ? (bigIntOf(type)?.decode(value) ?? value) : value;
+        }
+        continue;
+      }
       // A `StringEncoded()` member nested in a body struct (e.g. Azure's
       // `hardwareProfile.dynamicMemoryEnabled`) stringifies here -- the
       // top-level pass in `buildRequest` only sees the outermost member.
       out[to] =
         direction === "encode" && stringEncoded
           ? stringEncode(v)
-          : walkKeys(type, v, direction, dict);
+          : walkKeys(type, v, direction, dict, bigInts);
     }
     for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
       if (consumed.has(k) || v === undefined) continue;
@@ -490,7 +577,7 @@ const walkKeys = (
 
       out[typeof renamed === "string" ? renamed : renamed[0]] =
         isigs && isigs.length
-          ? walkKeys(isigs[0]!.type, v, direction, dict)
+          ? walkKeys(isigs[0]!.type, v, direction, dict, bigInts)
           : dict
             ? mapKeysByDictionary(dict, v, direction)
             : v;
@@ -573,6 +660,12 @@ export interface BuildRequestOptions {
    * members keep their own spelling.
    */
   readonly queryStyle?: "dotted" | "brackets";
+  /**
+   * The `Accept` header to send when nothing else sets one: neither a
+   * modeled `Accept` member, `headers`, nor the operation's `Http({ accept })`.
+   * The REST protocol passes the media type of the operation's response.
+   */
+  readonly accept?: string;
 }
 
 /**
@@ -636,6 +729,8 @@ interface MemberPlan {
   /** The schema marks the member optional (`S.optional`). */
   readonly optional: boolean;
   readonly stringEncoded: boolean;
+  /** A header member sent as JSON text (`T.Header(name, { json: true })`). */
+  readonly json: boolean;
   /** A list query member sent as one comma-separated parameter. */
   readonly commaDelimited: boolean;
   /** An object query member sent in bracket notation (`k[a]=1`). */
@@ -644,6 +739,8 @@ interface MemberPlan {
   readonly queryParams: boolean;
   /** `mapKeys(type, value, "encode", rootDict)` returns the value unchanged. */
   readonly verbatim: boolean;
+  /** A JSON body member that can hold a marked 64-bit integer. */
+  readonly bigInts: boolean;
   /** A binary raw body (see {@link binaryBodySymbol}). */
   readonly binary: boolean;
 }
@@ -709,10 +806,15 @@ const planFor = (inputAst: AST.AST): RequestPlan | SdkError => {
       greedy,
       optional: prop.type.context?.isOptional === true,
       stringEncoded: hasPropAnn(prop, stringEncodedSymbol),
+      json: hasPropAnn(prop, headerJsonSymbol),
       commaDelimited: hasPropAnn(prop, commaDelimitedSymbol),
       deepObject: hasPropAnn(prop, deepObjectSymbol),
       queryParams: hasPropAnn(prop, queryParamsSymbol),
       verbatim: rootDict === undefined && mapsVerbatim(prop.type, "encode"),
+      bigInts:
+        (bind === "body" || bind === "httpBody") &&
+        http.contentType === undefined &&
+        bigIntsBelow(prop.type) !== undefined,
       binary: hasPropAnn(prop, binaryBodySymbol),
     });
   }
@@ -890,38 +992,67 @@ export const invalidHostLabelConfig = (
         message: `${name} ${JSON.stringify(String(value))} cannot go into a host name: it must be ${allowSubDomains ? "DNS labels separated by dots, each" : "one DNS label:"} letters, digits and hyphens, at most 63 characters`,
       });
 
+/** `value`, a URL from credentials config, as a refusal shows it: without the parts that can hold a secret. */
+const quotedUrl = (value: string): string =>
+  JSON.stringify(
+    String(value.replace(/^([a-z][a-z0-9+.-]*:\/\/)?.*[^/]@/is, "$1").replace(/[?#].*$/s, "")),
+  );
+
+/**
+ * The base URL that a value read from credentials config names, without a
+ * trailing slash, or the `ConfigError` refusing it. It is an `http(s)` URL
+ * that may have a path (`https://api.openai.com/v1`), and has no user,
+ * password, query or fragment. The refusal quotes the value without those.
+ *
+ * An SDK that needs more, such as `https` only, checks the returned URL. For
+ * a base URL that is only a host, use {@link originFromConfig}.
+ */
+export const baseUrlFromConfig = (name: string, value: string): string | ConfigError => {
+  const refuse = (reason: string) =>
+    new ConfigError({ message: `${name} ${quotedUrl(value)} ${reason}` });
+  const trimmed = value.trim();
+  const notAUrl = "must be an absolute URL with http or https, such as https://example.com";
+  if (!/^https?:\/\//i.test(trimmed)) return refuse(notAUrl);
+  if (!URL.canParse(trimmed)) return refuse(notAUrl);
+  const url = new URL(trimmed);
+  if (url.username !== "" || url.password !== "" || /[?#]/.test(trimmed)) {
+    return refuse("must have no user, password, query or fragment");
+  }
+  return `${url.origin}${url.pathname}`.replace(/\/+$/, "");
+};
+
+/** {@link baseUrlFromConfig} as an Effect, for a credentials layer. */
+export const checkBaseUrl = (name: string, value: string): Effect.Effect<string, ConfigError> => {
+  const baseUrl = baseUrlFromConfig(name, value);
+  return typeof baseUrl === "string" ? Effect.succeed(baseUrl) : Effect.fail(baseUrl);
+};
+
 /**
  * The origin (`https://host[:port]`) that a host or origin read from
  * credentials config names, or the `ConfigError` refusing it. The value is
  * a host (`acme.zendesk.com`, `udm.lan:8443`, given `defaultScheme`) or an
- * origin (`https://acme.zendesk.com/`). It picks the host and nothing else:
- * a user, path, query or fragment, a scheme other than `http`/`https`, or a
- * host name that is not DNS labels ({@link isHostLabel}) or an IPv6 literal
- * is refused.
+ * origin (`https://acme.zendesk.com/`). On top of {@link baseUrlFromConfig},
+ * it refuses a path and a host name that is not DNS labels
+ * ({@link isHostLabel}) or an IPv6 literal.
  */
 export const originFromConfig = (
   name: string,
   value: string,
   defaultScheme: "https" | "http" = "https",
 ): string | ConfigError => {
+  const baseUrl = baseUrlFromConfig(
+    name,
+    /^[a-z][a-z0-9+.-]*:\/\//i.test(value) ? value : `${defaultScheme}://${value}`,
+  );
+  if (typeof baseUrl !== "string") return baseUrl;
   const refuse = (reason: string) =>
-    new ConfigError({ message: `${name} ${JSON.stringify(String(value))} ${reason}` });
-  const trimmed = value.replace(/\/+$/, "");
-  const candidate = /^[a-z][a-z0-9+.-]*:\/\//i.test(trimmed)
-    ? trimmed
-    : `${defaultScheme}://${trimmed}`;
-  if (!URL.canParse(candidate)) return refuse("is not a host name or origin");
-  const url = new URL(candidate);
-  if (url.protocol !== "https:" && url.protocol !== "http:") {
-    return refuse("must use https:// or http://");
-  }
-  if (url.href !== `${url.origin}/`) {
-    return refuse("must be a host, such as example.com, with no user, path, query or fragment");
-  }
-  if (!url.hostname.startsWith("[") && !isHostLabel(url.hostname, true)) {
+    new ConfigError({ message: `${name} ${quotedUrl(value)} ${reason}` });
+  const host = baseUrl.replace(/^https?:\/\//, "");
+  if (host.includes("/")) return refuse("must be a host, such as example.com, with no path");
+  if (!host.startsWith("[") && !isHostLabel(host.replace(/:\d+$/, ""), true)) {
     return refuse("cannot be a host name: each label must be letters, digits and hyphens");
   }
-  return url.origin;
+  return baseUrl;
 };
 
 /**
@@ -944,11 +1075,15 @@ export const originFromConfig = (
  * is `""` and the schema marks it required, or holds half of a character (a
  * lone UTF-16 surrogate), and when building the request throws
  * ({@link unsendable}): a JSON body or a multipart part holds a value JSON
- * cannot carry (a `BigInt`, an object that contains itself), or `unwrap`
- * throws on the input.
+ * cannot carry (a `bigint` past 64 bits or that no trait marks, an object
+ * that contains itself), or `unwrap` throws on the input.
  * Fails with {@link SdkError} when the input schema is missing the `Http()`
  * trait (a codegen bug the generator refuses).
  */
+/** The operation's `T.Http` uri, with its `{label}` names: the `template` of `Send.send`. */
+export const uriTemplate = (inputAst: AST.AST): string | undefined =>
+  (getAnn(inputAst, httpSymbol) as HttpTrait | undefined)?.uri;
+
 export const buildRequest = (
   options: BuildRequestOptions,
 ): Effect.Effect<HttpClientRequest.HttpClientRequest, InvalidInput | SdkError> =>
@@ -980,6 +1115,7 @@ const requestOrThrow = (
     unknownKeyToWire,
     emptyJsonBody,
     queryStyle,
+    accept: defaultAccept,
   }: BuildRequestOptions,
   plan: RequestPlan,
   inputObj: Record<string, unknown>,
@@ -1025,7 +1161,9 @@ const requestOrThrow = (
         break;
       }
       case "header": {
-        const hVal = String(value);
+        const hVal = m.json
+          ? jsonHeaderTextOrThrow(m.verbatim ? value : mapKeys(m.type, value, "encode", rootDict))
+          : String(value);
         headers[m.name] = mapMemberHeader ? mapMemberHeader(m.name, hVal) : hVal;
         if (m.name === "content-type") memberContentType = headers[m.name];
         break;
@@ -1074,7 +1212,7 @@ const requestOrThrow = (
         }
         break;
       case "httpBody":
-        rawBody = m.verbatim ? value : mapKeys(m.type, value, "encode", rootDict);
+        rawBody = m.verbatim ? value : mapKeys(m.type, value, "encode", rootDict, m.bigInts);
         rawBinary = m.binary;
         break;
       default:
@@ -1086,7 +1224,7 @@ const requestOrThrow = (
           ? stringEncode(value)
           : m.verbatim
             ? value
-            : mapKeys(m.type, value, "encode", rootDict);
+            : mapKeys(m.type, value, "encode", rootDict, m.bigInts);
         bodyKeys++;
     }
   }
@@ -1105,6 +1243,11 @@ const requestOrThrow = (
       : value;
     bodyKeys++;
     hasBodyMembers = true;
+  }
+
+  const accept = http.accept ?? defaultAccept;
+  if (accept !== undefined && !Object.keys(headers).some((k) => k.toLowerCase() === "accept")) {
+    headers.accept = accept;
   }
 
   const qs = query === undefined ? "" : query.toString();
@@ -1138,9 +1281,25 @@ const requestOrThrow = (
         form.append(key, new Blob([bytes]), key);
       }
     };
+    const appendBracketed = (key: string, value: unknown): void => {
+      if (value === undefined || value === null) return;
+      if (isBinary(value)) {
+        appendBinary(key, value);
+      } else if (Array.isArray(value)) {
+        for (const element of value) appendBracketed(`${key}[]`, element);
+      } else if (typeof value === "object") {
+        for (const [name, field] of Object.entries(value)) {
+          appendBracketed(`${key}[${name}]`, field);
+        }
+      } else {
+        form.append(key, String(value));
+      }
+    };
     for (const [key, value] of Object.entries(parts)) {
       if (value === undefined || value === null) continue;
-      if (isBinary(value)) {
+      if (http.formStyle === "brackets") {
+        appendBracketed(key, value);
+      } else if (isBinary(value)) {
         appendBinary(key, value);
       } else if (Array.isArray(value) && value.length > 0 && value.every(isBinary)) {
         for (const element of value) appendBinary(key, element);

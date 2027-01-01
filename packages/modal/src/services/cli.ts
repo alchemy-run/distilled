@@ -4,7 +4,12 @@ import type { MaxMessageBytesInput } from "@distilled.cloud/core/max-message-byt
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { ModalServiceErrors } from "../errors.ts";
-import { ModalProtocol, type ModalOpError, type ModalOpContext } from "../protocol.ts";
+import {
+  ModalPublicProtocol,
+  type ModalPublicOpContext,
+  type ModalOpError,
+  type ModalOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -43,13 +48,13 @@ export const cliCommandSuggest: API.OperationMethod<
   CliCommandSuggestRequest & MaxMessageBytesInput,
   CliCommandSuggestResponse,
   CliCommandSuggestError,
-  ModalOpContext
+  ModalPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1, __c0, 1) as any as S.Schema<CliCommandSuggestRequest>,
   output: __S(2, __c0, 2) as any as S.Schema<CliCommandSuggestResponse>,
   errors: [],
   serviceErrors: ModalServiceErrors,
-  protocol: ModalProtocol,
+  protocol: ModalPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CliCommandSuggest",

@@ -261,7 +261,7 @@ export class NoSuchFunctionException
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/error/type": "NoSuchFunctionException" } }],
   )
 {
@@ -284,7 +284,7 @@ export class NoSuchNamespaceException
         ]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [
       { status: 404, body: { "/error/type": "NoSuchNamespaceException" } },
       { status: 404, body: { "/error/type": "NamespaceActionForbidden" } },
@@ -306,7 +306,7 @@ export class NoSuchPlanIdException
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/error/type": "NoSuchPlanIdException" } }],
   )
 {
@@ -325,7 +325,7 @@ export class NoSuchPlanTaskException
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/error/type": "NoSuchPlanTaskException" } }],
   )
 {
@@ -344,7 +344,7 @@ export class NoSuchTableException
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [
       { status: 404, body: { "/error/type": "NoSuchTableException" } },
       { status: 404, body: { "/error/type": "TableActionForbidden" } },
@@ -366,7 +366,7 @@ export class NoSuchViewException
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(64, __c2, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/error/type": "NoSuchViewException" } }],
   )
 {
@@ -385,7 +385,7 @@ export class NoSuchWarehouseException
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/error/type": "NoSuchWarehouseException" } }],
   )
 {
@@ -529,26 +529,31 @@ export interface UpgradeFormatVersionUpdate {
   format_version: number;
 }
 export type AddSchemaUpdateInputAction = "add-schema";
+export type SchemaInputType = "struct";
+export type VariantType = "variant";
+export type StructTypeType = "struct";
 export type StructTypeFieldsList = Array<StructField>;
 export interface StructType {
-  type: string;
+  type: StructTypeType;
   fields: StructTypeFieldsList;
 }
+export type ListTypeType = "list";
 export interface ListType {
-  type: string;
+  type: ListTypeType;
   element_id: number;
   element: Type;
   element_required: boolean;
 }
+export type MapTypeType = "map";
 export interface MapType {
-  type: string;
+  type: MapTypeType;
   key_id: number;
   key: Type;
   value_id: number;
   value: Type;
   value_required: boolean;
 }
-export type Type = string | StructType | ListType | MapType;
+export type Type = VariantType | string | StructType | ListType | MapType;
 export type PrimitiveTypeValue = boolean | number | number | string;
 export interface StructField {
   id: number;
@@ -562,7 +567,7 @@ export interface StructField {
 export type SchemaInputFieldsList = Array<StructField>;
 export type SchemaInputIdentifierFieldIdsList = Array<number>;
 export interface SchemaInput {
-  type: string;
+  type: SchemaInputType | (string & {});
   fields: SchemaInputFieldsList;
   identifier_field_ids?: SchemaInputIdentifierFieldIdsList | undefined;
 }
@@ -836,10 +841,11 @@ export interface CreateTableRequest {
   properties?: CreateTableRequestPropertiesMap | undefined;
 }
 export type TableMetadataPropertiesMap = { [key: string]: string | undefined };
+export type SchemaType = "struct";
 export type SchemaFieldsList = Array<StructField>;
 export type SchemaIdentifierFieldIdsList = Array<number>;
 export interface Schema {
-  type: string;
+  type: SchemaType;
   fields: SchemaFieldsList;
   schema_id?: number | undefined;
   identifier_field_ids?: SchemaIdentifierFieldIdsList | undefined;
@@ -1016,25 +1022,29 @@ export interface NotPredicate {
   type: string;
   child: Predicate;
 }
+export type LiteralCase1Type = "literal";
 export interface LiteralCase1 {
-  type: string;
+  type: LiteralCase1Type;
   value: PrimitiveTypeValue;
   data_type?: string | undefined;
 }
 /** A literal is either a bare value, an untyped literal object, or a typed literal object. */
 export type Literal = PrimitiveTypeValue | LiteralCase1;
+export type IdReferenceType = "reference";
 /** A bound reference to a field by field ID. */
 export interface IdReference {
-  type: string;
+  type: IdReferenceType;
   id: number;
 }
+export type NamedReferenceType = "reference";
 /** An unbound reference to a field by name. */
 export interface NamedReference {
-  type: string;
+  type: NamedReferenceType;
   name: string;
 }
 /** A reference to a field. Either a bound reference (by field ID) or an unbound reference (by name). The context in which an expression is used determines which form is valid. */
 export type Reference = IdReference | NamedReference;
+export type ApplyType = "apply";
 /** Reference to a catalog object (for example, table, view, or namespace) as an ordered list of hierarchical levels. The object kind is determined by context (e.g. the endpoint or a companion type discriminator), not by the identifier structure alone. */
 export type CatalogObjectIdentifier = Array<string>;
 export interface ApplyFunctionCase2 {
@@ -1046,15 +1056,16 @@ export type FunctionArgument = ValueExpression | Predicate;
 export type ApplyArgumentsList = Array<FunctionArgument>;
 /** A function application on zero or more value expressions or predicates. */
 export interface Apply {
-  type: string;
+  type: ApplyType;
   function: ApplyFunction;
   arguments: ApplyArgumentsList;
 }
 /** A value expression: a literal, a field reference, or a function application. */
 export type ValueExpression = Literal | Reference | Apply;
+export type TransformTermType = "transform";
 /** Deprecated. Legacy transform-applied-to-a-term form. Use Apply with a Reference argument instead. */
 export interface TransformTerm {
-  type: string;
+  type: TransformTermType;
   transform: string;
   term: string;
 }
@@ -1078,9 +1089,10 @@ export interface ComparisonPredicate {
   value?: Literal | undefined;
 }
 export type LiteralsCase0List = Array<Literal>;
+export type LiteralsCase1Type = "literals";
 export type LiteralsCase1ValuesList = Array<PrimitiveTypeValue>;
 export interface LiteralsCase1 {
-  type: string;
+  type: LiteralsCase1Type;
   values: LiteralsCase1ValuesList;
   data_type: string;
 }
@@ -1517,17 +1529,20 @@ export interface LoadFunctionRequest {
   /** A function name */
   function: string;
 }
+export type FunctionListTypeType = "list";
 /** UDF list type object. */
 export interface FunctionListType {
-  type: string;
+  type: FunctionListTypeType;
   element: FunctionDataType;
 }
+export type FunctionMapTypeType = "map";
 /** UDF map type object. */
 export interface FunctionMapType {
-  type: string;
+  type: FunctionMapTypeType;
   key: FunctionDataType;
   value: FunctionDataType;
 }
+export type FunctionStructTypeType = "struct";
 /** UDF struct field. */
 export interface FunctionStructField {
   name: string;
@@ -1536,7 +1551,7 @@ export interface FunctionStructField {
 export type FunctionStructTypeFieldsList = Array<FunctionStructField>;
 /** UDF struct type object. */
 export interface FunctionStructType {
-  type: string;
+  type: FunctionStructTypeType;
   fields: FunctionStructTypeFieldsList;
 }
 /** A type for function parameters or return value. It is encoded either as a type string or as a JSON object for nested types (struct, list, map) following the UDF spec Types section. Primitive and semi-structured type strings are encoded based on the Iceberg type JSON representation (e.g., "int", "string", "timestamp", "decimal(9,2)", "variant"). Type strings must contain no spaces or quote characters. Nested types are based on the Iceberg type JSON representation, but the UDF spec only requires a subset of fields (e.g., list requires `type` and `element`; map requires `type`, `key`, and `value`; struct requires `type` and `fields`). Any other fields must be ignored. */
@@ -1549,8 +1564,9 @@ export interface FunctionParameter {
 }
 /** Ordered list of function parameters. Invocation order must match this list. */
 export type FunctionDefinitionParametersList = Array<FunctionParameter>;
+export type FunctionSQLRepresentationType = "sql";
 export interface FunctionSQLRepresentation {
-  type: string;
+  type: FunctionSQLRepresentationType;
   /** SQL dialect identifier (e.g., "spark", "trino"). */
   dialect: string;
   /** SQL expression text. */
@@ -1791,9 +1807,10 @@ export interface RenameViewRequest {
   destination: TableIdentifier;
 }
 export interface RenameViewResponse {}
+export type AssertViewUUIDType = "assert-view-uuid";
 /** The view UUID must match the requirement's `uuid` */
 export interface AssertViewUUID {
-  type: string;
+  type: AssertViewUUIDType | (string & {});
   uuid: string;
 }
 export type ReplaceViewRequestRequirementsList = Array<AssertViewUUID>;
@@ -3812,7 +3829,7 @@ function __c45(j: number): any {
           type: S.String,
           uuid: S.String,
         }),
-      ).annotate({ identifier: "AssertViewUUID" });
+      ).annotate({ identifier: "AssertTableUUID" });
     case 1:
       return S.Array(__S(1440, __c45, 0));
     case 2:

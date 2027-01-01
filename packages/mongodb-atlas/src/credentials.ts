@@ -19,17 +19,21 @@
  * variable is a `ConfigError` at setup, and no call fails for it.
  */
 
+import { toBase64 } from "@distilled.cloud/core/base64";
+import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
+import { reveal } from "@distilled.cloud/core/redacted";
+import { responseStatusOf } from "@distilled.cloud/core/response-status";
+import { lenient } from "@distilled.cloud/core/response-validation";
+import { loadModule } from "@distilled.cloud/core/sdk-error";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Equal from "effect/Equal";
 import * as HttpClient from "effect/http/HttpClient";
-import * as HttpClientRequest from "effect/http/HttpClientRequest";
-import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
-import * as Schema from "effect/Schema";
 import { TokenRequestFailed } from "./errors.ts";
 
 export const DEFAULT_API_BASE_URL = "https://cloud.mongodb.com";
@@ -38,6 +42,12 @@ export const DEFAULT_API_BASE_URL = "https://cloud.mongodb.com";
 const TOKEN_REFRESH_WINDOW_MS = 60_000;
 /** Assumed lifetime when the token response omits `expires_in`. */
 const DEFAULT_TOKEN_TTL_SECONDS = 3600;
+
+/** The API root a credentials layer's token exchange is sent to. */
+export const TokenApiBaseUrl = /*@__PURE__*/ Context.Reference<string | undefined>(
+  "@distilled.cloud/mongodb-atlas/TokenApiBaseUrl",
+  { defaultValue: () => undefined },
+);
 
 export interface Config {
   readonly accessToken: Redacted.Redacted<string>;
@@ -62,17 +72,12 @@ interface ResolvedClientCredentials {
   readonly apiBaseUrl: string;
 }
 
-const TokenResponse = /*@__PURE__*/ Schema.Struct({
-  access_token: Schema.String,
-  expires_in: /*@__PURE__*/ Schema.optional(Schema.Number),
-});
-
 const exchangeFailed = (reason: string, status?: number) =>
   new TokenRequestFailed({ message: `OAuth2 token exchange failed: ${reason}`, status });
 
 /**
- * Exchange service-account credentials for an OAuth2 access token, through
- * the caller's `HttpClient` (so it is traced, interruptible and testable).
+ * Exchange service-account credentials for an OAuth2 access token with the
+ * `createOAuthToken` operation, through the caller's `HttpClient`.
  */
 const exchangeToken = (
   client: HttpClient.HttpClient,
@@ -81,41 +86,41 @@ const exchangeToken = (
   { accessToken: Redacted.Redacted<string>; expiresInSeconds: number },
   TokenRequestFailed
 > =>
-  Effect.gen(function* () {
-    const response = yield* client
-      .execute(
-        HttpClientRequest.post(`${config.apiBaseUrl}/api/oauth/token`).pipe(
-          HttpClientRequest.basicAuth(config.clientId, config.clientSecret),
-          HttpClientRequest.bodyUrlParams({ grant_type: "client_credentials" }),
+  loadModule(() => import("./token-operation.ts")).pipe(
+    Effect.flatMap(({ createOAuthToken }) =>
+      createOAuthToken({
+        authorization: Redacted.make(
+          `Basic ${toBase64(`${config.clientId}:${Redacted.value(config.clientSecret)}`)}`,
         ),
-      )
-      .pipe(Effect.mapError((error) => exchangeFailed(error.message)));
-
-    if (response.status < 200 || response.status >= 300) {
-      const body = yield* response.text.pipe(
-        Effect.mapError((error) =>
-          exchangeFailed(
-            `${response.status}, and its body could not be read: ${error.message}`,
-            response.status,
-          ),
-        ),
-      );
-      return yield* exchangeFailed(`${response.status} ${body}`, response.status);
-    }
-
-    const token = yield* HttpClientResponse.schemaBodyJson(TokenResponse)(response).pipe(
-      Effect.mapError((error) =>
-        exchangeFailed(`unexpected token response: ${error.message}`, response.status),
+        grant_type: "client_credentials",
+      }).pipe(
+        Effect.provide(lenient),
+        Effect.provideService(TokenApiBaseUrl, config.apiBaseUrl),
+        Effect.provideService(HttpClient.HttpClient, client),
       ),
-    );
-    return {
-      accessToken: Redacted.make(token.access_token),
-      expiresInSeconds:
-        token.expires_in !== undefined && token.expires_in > 0
-          ? token.expires_in
-          : DEFAULT_TOKEN_TTL_SECONDS,
-    };
-  });
+    ),
+    Effect.mapError((cause) => {
+      const status = responseStatusOf(cause);
+      return exchangeFailed(
+        status !== undefined && cause.message
+          ? `${status} ${cause.message}`
+          : cause.message || cause._tag,
+        status,
+      );
+    }),
+    Effect.flatMap((token) => {
+      const accessToken = reveal(token?.access_token);
+      if (typeof accessToken !== "string" || accessToken === "") {
+        return Effect.fail(exchangeFailed("unexpected token response: no access_token"));
+      }
+      const expiresIn = token.expires_in;
+      return Effect.succeed({
+        accessToken: Redacted.make(accessToken),
+        expiresInSeconds:
+          typeof expiresIn === "number" && expiresIn > 0 ? expiresIn : DEFAULT_TOKEN_TTL_SECONDS,
+      });
+    }),
+  );
 
 /**
  * A per-layer cached resolver: exchanges once, reuses the token until
@@ -192,26 +197,29 @@ const cachedTokenLayer = (
  */
 export const fromClientCredentials = (
   config: ClientCredentialsConfig,
-): Layer.Layer<Credentials, never, HttpClient.HttpClient> => {
-  const resolveWith = cachedTokenEffect({
-    clientId: config.clientId,
-    clientSecret: config.clientSecret,
-    apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
-  });
-  return Layer.effect(Credentials, Effect.map(HttpClient.HttpClient, resolveWith));
-};
+): Layer.Layer<Credentials, ConfigError, HttpClient.HttpClient> =>
+  cachedTokenLayer(
+    Effect.map(
+      checkBaseUrl("MongoDB Atlas apiBaseUrl", config.apiBaseUrl ?? DEFAULT_API_BASE_URL),
+      (apiBaseUrl) => ({
+        clientId: config.clientId,
+        clientSecret: config.clientSecret,
+        apiBaseUrl,
+      }),
+    ),
+  );
 
 /** Layer from an already-obtained bearer access token. */
 export const fromAccessToken = (config: {
   readonly accessToken: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
-}): Layer.Layer<Credentials> =>
-  Layer.succeed(
+}): Layer.Layer<Credentials, ConfigError> =>
+  Layer.effect(
     Credentials,
-    Effect.succeed({
-      accessToken: config.accessToken,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
-    }),
+    Effect.map(
+      checkBaseUrl("MongoDB Atlas apiBaseUrl", config.apiBaseUrl ?? DEFAULT_API_BASE_URL),
+      (apiBaseUrl) => Effect.succeed({ accessToken: config.accessToken, apiBaseUrl }),
+    ),
   );
 
 /**
@@ -222,22 +230,23 @@ export const fromAccessToken = (config: {
  */
 export const fromEnv = (): Layer.Layer<Credentials, ConfigError, HttpClient.HttpClient> =>
   cachedTokenLayer(
-    Effect.suspend(() => {
-      const clientId = process.env.MONGODB_ATLAS_CLIENT_ID;
-      const clientSecret = process.env.MONGODB_ATLAS_CLIENT_SECRET;
+    Effect.gen(function* () {
+      const clientId = yield* EffectConfig.get("MONGODB_ATLAS_CLIENT_ID");
+      const clientSecret = yield* EffectConfig.get("MONGODB_ATLAS_CLIENT_SECRET");
       if (!clientId || !clientSecret) {
-        return Effect.fail(
-          new ConfigError({
-            message:
-              "MONGODB_ATLAS_CLIENT_ID and MONGODB_ATLAS_CLIENT_SECRET environment variables are required",
-          }),
-        );
+        return yield* new ConfigError({
+          message:
+            "MONGODB_ATLAS_CLIENT_ID and MONGODB_ATLAS_CLIENT_SECRET environment variables are required",
+        });
       }
-      return Effect.succeed({
+      return {
         clientId,
         clientSecret: Redacted.make(clientSecret),
-        apiBaseUrl: process.env.MONGODB_ATLAS_API_BASE_URL ?? DEFAULT_API_BASE_URL,
-      });
+        apiBaseUrl: yield* checkBaseUrl(
+          "MONGODB_ATLAS_API_BASE_URL",
+          (yield* EffectConfig.get("MONGODB_ATLAS_API_BASE_URL")) ?? DEFAULT_API_BASE_URL,
+        ),
+      };
     }),
   );
 

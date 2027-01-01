@@ -259,7 +259,7 @@ const PROVIDERS: Readonly<
   customerio: { prefix: "CustomerIo" },
   digitalocean: { prefix: "DigitalOcean" },
   "fly-io": { prefix: "Fly", headers: ["fly-request-id"] },
-  gcp: {
+  google: {
     prefix: "service",
     headers: ["x-goog-request-id"],
     // `gcp.client.service`: the service domain's first label

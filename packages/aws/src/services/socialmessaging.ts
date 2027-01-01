@@ -142,7 +142,7 @@ export class ResourceNotFoundException
     "ResourceNotFoundException",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ThrottledRequestException
   extends /*@__PURE__*/ S.TaggedError<ThrottledRequestException>()(
     "ThrottledRequestException",
@@ -339,8 +339,8 @@ export interface CreateWhatsAppMessageTemplateFromLibraryOutput {
   category?: string | undefined;
 }
 export interface S3File {
-  bucketName: string;
-  key: string;
+  bucketName: redacted.Redacted<string>;
+  key: redacted.Redacted<string>;
 }
 export interface CreateWhatsAppMessageTemplateMediaInput {
   id: string;
@@ -576,7 +576,7 @@ export interface GetWhatsAppFlowPreviewOutput {
 }
 export type Headers = { [key: string]: string | undefined };
 export interface S3PresignedUrl {
-  url: string;
+  url: redacted.Redacted<string>;
   headers: { [key: string]: string | undefined };
 }
 export interface GetWhatsAppMessageMediaInput {
@@ -2675,9 +2675,9 @@ function __c13(j: number): any {
 function __c14(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ bucketName: S.String, key: S.String })).annotate({
-        identifier: "S3File",
-      });
+      return S.suspend(() =>
+        S.Struct({ bucketName: SensitiveString, key: SensitiveString }),
+      ).annotate({ identifier: "S3File" });
   }
 }
 function __c15(j: number): any {
@@ -3119,9 +3119,9 @@ function __c30(j: number): any {
 function __c31(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ url: S.String, headers: __S(176, __c11, 0) })).annotate({
-        identifier: "S3PresignedUrl",
-      });
+      return S.suspend(() =>
+        S.Struct({ url: SensitiveString, headers: __S(176, __c11, 0) }),
+      ).annotate({ identifier: "S3PresignedUrl" });
   }
 }
 function __c32(j: number): any {

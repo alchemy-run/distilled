@@ -4,11 +4,8 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { YandexCloudServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
-import {
-  YandexCloudGrpcProtocol,
-  type YandexCloudOpError,
-  type YandexCloudOpContext,
-} from "../protocol.ts";
+import { YandexCloudGrpcProtocol } from "../protocol-grpc.ts";
+import { type YandexCloudOpError, type YandexCloudOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -88,7 +85,7 @@ export interface ListRawSessionStatesRequest {
   /** End of the period for which you need to request data (in the [RFC3339](https://www.ietf.org/rfc/rfc3339.txt) text format). */
   toTime?: string | undefined;
   /** The maximum number of results per page to return. If the number of the results is larger than [page_size], the service returns [ListRawSessionStatesResponse.next_page_token]. You can use it to get the next page of the results in subsequent requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListRawSessionStatesResponse.next_page_token] returned by the previous PostgreSQL session list request. */
   pageToken?: string | undefined;
   /** Filters session states by the specified fields, values, and comparison operators. Multiple filters are combined using the logical AND operator. */
@@ -100,7 +97,7 @@ export interface SessionState {
   /** Host of the connected client. */
   host: string;
   /** Server process ID. For client connections, this is a client connection ID. */
-  pid: string;
+  pid: bigint;
   /** Database ID. */
   database: string;
   /** User ID. */
@@ -130,11 +127,11 @@ export interface SessionState {
   /** Host name of the connected client (relevant for IP connections). */
   clientHostname: string;
   /** TCP port number that the client is using for communication with the server. Returns [-1] if the client is connected via a Unix socket on the server. Returns [NULL] if a given process is internal (for example, autovacuum). */
-  clientPort: string;
+  clientPort: bigint;
   /** Top-level transaction ID, if any. */
-  backendXid: string;
+  backendXid: bigint;
   /** Current [xmin horizon]. */
-  backendXmin: string;
+  backendXmin: bigint;
   /** Process IDs that are blocking a given server process ID. */
   blockingPids: string;
   /** Query ID. */
@@ -155,7 +152,7 @@ export interface ListRawStatementsRequest {
   /** End of the period for which you need to request data (in the [RFC3339](https://www.ietf.org/rfc/rfc3339.txt) text format). */
   toTime?: string | undefined;
   /** The maximum number of results per page to return. If the number of the results is larger than [page_size], the service returns [ListRawStatementsResponse.next_page_token]. You can use it to get the next page of the results in subsequent requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListRawStatementsResponse.next_page_token] returned by the previous SQL statement list request. */
   pageToken?: string | undefined;
 }
@@ -183,7 +180,7 @@ export interface QueryStats {
   /** Example of a query execution plan (without normalization). */
   examplePlan: string;
   /** Number of times that a query was planned. The parameter returns a non-zero value if the [pg_stat_statements.track_planning](https://www.postgresql.org/docs/current/pgstatstatements.html#id-1.11.7.41.9) parameter is enabled. */
-  plans: string;
+  plans: bigint;
   /** Total time taken to plan a query, in milliseconds. The parameter returns a non-zero value if the [pg_stat_statements.track_planning] parameter is enabled. */
   totalPlanTime: number;
   /** Minimum time taken to plan a query, in milliseconds. The parameter returns a non-zero value if the [pg_stat_statements.track_planning] parameter is enabled. */
@@ -195,7 +192,7 @@ export interface QueryStats {
   /** Population standard deviation of the time taken to plan a query, in milliseconds. The parameter returns a non-zero value if the [pg_stat_statements.track_planning] parameter is enabled. */
   stddevPlanTime: number;
   /** Number of times that a query was executed. */
-  calls: string;
+  calls: bigint;
   /** Total time taken to execute a query, in milliseconds. */
   totalTime: number;
   /** Minimum time taken to execute a query, in milliseconds. */
@@ -207,27 +204,27 @@ export interface QueryStats {
   /** Population standard deviation of the time taken to execute a query, in milliseconds. */
   stddevTime: number;
   /** Number of retrieved or affected rows. */
-  rows: string;
+  rows: bigint;
   /** Number of shared blocks that are hit from cache. */
-  sharedBlksHit: string;
+  sharedBlksHit: bigint;
   /** Number of read shared blocks. */
-  sharedBlksRead: string;
+  sharedBlksRead: bigint;
   /** Number of 'dirtied' shared blocks. */
-  sharedBlksDirtied: string;
+  sharedBlksDirtied: bigint;
   /** Number of written shared blocks. */
-  sharedBlksWritten: string;
+  sharedBlksWritten: bigint;
   /** Number of local blocks that are hit from cache. */
-  localBlksHit: string;
+  localBlksHit: bigint;
   /** Number of read local blocks. */
-  localBlksRead: string;
+  localBlksRead: bigint;
   /** Number of 'dirtied' local blocks. */
-  localBlksDirtied: string;
+  localBlksDirtied: bigint;
   /** Number of written local blocks. */
-  localBlksWritten: string;
+  localBlksWritten: bigint;
   /** Number of read temporary blocks. */
-  tempBlksRead: string;
+  tempBlksRead: bigint;
   /** Number of written temporary blocks. */
-  tempBlksWritten: string;
+  tempBlksWritten: bigint;
   /** Time taken to read data blocks, in milliseconds. The parameter returns a non-zero value if the [track_io_timing](https://www.postgresql.org/docs/current/runtime-config-statistics.html#GUC-TRACK-IO-TIMING) parameter is enabled. */
   blkReadTime: number;
   /** Time taken to record data blocks, in milliseconds. The parameter returns a non-zero value if the [track_io_timing] parameter is enabled. */
@@ -237,39 +234,39 @@ export interface QueryStats {
   /** Time taken to record temporary data blocks, in milliseconds. The parameter returns a non-zero value if the [track_io_timing] parameter is enabled. */
   tempBlkWriteTime: number;
   /** Number of WAL records generated during a given period. */
-  walRecords: string;
+  walRecords: bigint;
   /** Number of WAL full page images generated during a given period. */
-  walFpi: string;
+  walFpi: bigint;
   /** Number of WAL logs generated during a given period, in bytes. */
-  walBytes: string;
+  walBytes: bigint;
   /** Number of JIT-compiled functions. */
-  jitFunctions: string;
+  jitFunctions: bigint;
   /** Time taken to generate JIT code, in milliseconds. */
   jitGenerationTime: number;
   /** Number of times that functions have been inlined. */
-  jitInliningCount: string;
+  jitInliningCount: bigint;
   /** Time taken to inline functions, in milliseconds. */
   jitInliningTime: number;
   /** Number of times that a query was optimized. */
-  jitOptimizationCount: string;
+  jitOptimizationCount: bigint;
   /** Time taken to optimize a query, in milliseconds. */
   jitOptimizationTime: number;
   /** Number of times that code was emitted. */
-  jitEmissionCount: string;
+  jitEmissionCount: bigint;
   /** Time taken to emit code. */
   jitEmissionTime: number;
   /** Cost of receiving a response to a query before the first row of the response is issued. */
-  startupCost: string;
+  startupCost: bigint;
   /** Cost of receiving a response to a query when all the rows of the response are issued. */
-  totalCost: string;
+  totalCost: bigint;
   /** Expected number of rows that a given plan node should issue. */
-  planRows: string;
+  planRows: bigint;
   /** Expected average size of rows that a given plan node should issue. */
-  planWidth: string;
+  planWidth: bigint;
   /** Number of bytes that the filesystem layer has read. */
-  reads: string;
+  reads: bigint;
   /** Number of bytes that the filesystem layer has written. */
-  writes: string;
+  writes: bigint;
   /** User CPU time used. */
   userTime: number;
   /** System CPU time used. */
@@ -365,7 +362,7 @@ function __c0(j: number): any {
           clusterId: S.optional(S.String),
           fromTime: S.optional(S.String),
           toTime: S.optional(S.String),
-          pageSize: S.optional(S.String),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           pageToken: S.optional(S.String),
           extendedFilter: S.optional(__S(1, __c0, 1)),
         }).pipe(
@@ -381,27 +378,27 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           time: S.optional(S.String),
-          host: S.String,
-          pid: S.String,
-          database: S.String,
-          user: S.String,
-          applicationName: S.String,
+          host: S.String.pipe(S.withDecodingDefaultKey("")),
+          pid: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          database: S.String.pipe(S.withDecodingDefaultKey("")),
+          user: S.String.pipe(S.withDecodingDefaultKey("")),
+          applicationName: S.String.pipe(S.withDecodingDefaultKey("")),
           backendStart: S.optional(S.String),
           xactStart: S.optional(S.String),
           queryStart: S.optional(S.String),
           stateChange: S.optional(S.String),
-          waitEventType: S.String,
-          waitEvent: S.String,
-          state: S.String,
-          query: S.String,
-          backendType: S.String,
-          clientAddr: S.String,
-          clientHostname: S.String,
-          clientPort: S.String,
-          backendXid: S.String,
-          backendXmin: S.String,
-          blockingPids: S.String,
-          queryId: S.String,
+          waitEventType: S.String.pipe(S.withDecodingDefaultKey("")),
+          waitEvent: S.String.pipe(S.withDecodingDefaultKey("")),
+          state: S.String.pipe(S.withDecodingDefaultKey("")),
+          query: S.String.pipe(S.withDecodingDefaultKey("")),
+          backendType: S.String.pipe(S.withDecodingDefaultKey("")),
+          clientAddr: S.String.pipe(S.withDecodingDefaultKey("")),
+          clientHostname: S.String.pipe(S.withDecodingDefaultKey("")),
+          clientPort: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          backendXid: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          backendXmin: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          blockingPids: S.String.pipe(S.withDecodingDefaultKey("")),
+          queryId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "SessionState" });
     case 4:
@@ -409,8 +406,8 @@ function __c0(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          sessionStates: __S(4, __c0, 4),
-          nextPageToken: S.String,
+          sessionStates: __S(4, __c0, 4).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListRawSessionStatesResponse" });
   }
@@ -423,7 +420,7 @@ function __c1(j: number): any {
           clusterId: S.optional(S.String),
           fromTime: S.optional(S.String),
           toTime: S.optional(S.String),
-          pageSize: S.optional(S.String),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           pageToken: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -437,68 +434,68 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          host: S.String,
-          user: S.String,
-          database: S.String,
-          toplevel: S.Boolean,
-          queryId: S.String,
-          planId: S.String,
+          host: S.String.pipe(S.withDecodingDefaultKey("")),
+          user: S.String.pipe(S.withDecodingDefaultKey("")),
+          database: S.String.pipe(S.withDecodingDefaultKey("")),
+          toplevel: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          queryId: S.String.pipe(S.withDecodingDefaultKey("")),
+          planId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "PrimaryKey" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           time: S.optional(S.String),
-          query: S.String,
-          normalizedPlan: S.String,
-          examplePlan: S.String,
-          plans: S.String,
-          totalPlanTime: S.Number,
-          minPlanTime: S.Number,
-          maxPlanTime: S.Number,
-          meanPlanTime: S.Number,
-          stddevPlanTime: S.Number,
-          calls: S.String,
-          totalTime: S.Number,
-          minTime: S.Number,
-          maxTime: S.Number,
-          meanTime: S.Number,
-          stddevTime: S.Number,
-          rows: S.String,
-          sharedBlksHit: S.String,
-          sharedBlksRead: S.String,
-          sharedBlksDirtied: S.String,
-          sharedBlksWritten: S.String,
-          localBlksHit: S.String,
-          localBlksRead: S.String,
-          localBlksDirtied: S.String,
-          localBlksWritten: S.String,
-          tempBlksRead: S.String,
-          tempBlksWritten: S.String,
-          blkReadTime: S.Number,
-          blkWriteTime: S.Number,
-          tempBlkReadTime: S.Number,
-          tempBlkWriteTime: S.Number,
-          walRecords: S.String,
-          walFpi: S.String,
-          walBytes: S.String,
-          jitFunctions: S.String,
-          jitGenerationTime: S.Number,
-          jitInliningCount: S.String,
-          jitInliningTime: S.Number,
-          jitOptimizationCount: S.String,
-          jitOptimizationTime: S.Number,
-          jitEmissionCount: S.String,
-          jitEmissionTime: S.Number,
-          startupCost: S.String,
-          totalCost: S.String,
-          planRows: S.String,
-          planWidth: S.String,
-          reads: S.String,
-          writes: S.String,
-          userTime: S.Number,
-          systemTime: S.Number,
-          cacheHitRatio: S.Number,
+          query: S.String.pipe(S.withDecodingDefaultKey("")),
+          normalizedPlan: S.String.pipe(S.withDecodingDefaultKey("")),
+          examplePlan: S.String.pipe(S.withDecodingDefaultKey("")),
+          plans: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          totalPlanTime: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          minPlanTime: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          maxPlanTime: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          meanPlanTime: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          stddevPlanTime: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          calls: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          totalTime: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          minTime: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          maxTime: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          meanTime: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          stddevTime: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          rows: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          sharedBlksHit: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          sharedBlksRead: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          sharedBlksDirtied: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          sharedBlksWritten: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          localBlksHit: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          localBlksRead: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          localBlksDirtied: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          localBlksWritten: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          tempBlksRead: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          tempBlksWritten: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          blkReadTime: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          blkWriteTime: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          tempBlkReadTime: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          tempBlkWriteTime: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          walRecords: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          walFpi: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          walBytes: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          jitFunctions: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          jitGenerationTime: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          jitInliningCount: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          jitInliningTime: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          jitOptimizationCount: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          jitOptimizationTime: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          jitEmissionCount: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          jitEmissionTime: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          startupCost: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          totalCost: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          planRows: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          planWidth: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          reads: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          writes: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          userTime: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          systemTime: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          cacheHitRatio: S.Number.pipe(S.withDecodingDefaultKey(0)),
         }),
       ).annotate({ identifier: "QueryStats" });
     case 3:
@@ -513,8 +510,8 @@ function __c1(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          statements: __S(12, __c1, 4),
-          nextPageToken: S.String,
+          statements: __S(12, __c1, 4).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListRawStatementsResponse" });
   }

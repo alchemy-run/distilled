@@ -84,7 +84,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.limrun#GetV1AndroidInstancesId/errors",
+      "path": "/shapes/com.limrun#GetAndroidInstanceV1/errors",
       "before": "traits",
       "value": [
         {
@@ -97,7 +97,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.limrun#DeleteV1AndroidInstancesId/errors",
+      "path": "/shapes/com.limrun#DeleteAndroidInstanceV1/errors",
       "before": "traits",
       "value": [
         {
@@ -107,7 +107,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.limrun#GetV1AndroidInstances/errors",
+      "path": "/shapes/com.limrun#ListAndroidInstancesV1/errors",
       "before": "traits",
       "value": [
         {
@@ -117,7 +117,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.limrun#GetV1IosInstancesId/errors",
+      "path": "/shapes/com.limrun#GetIOSInstance/errors",
       "before": "traits",
       "value": [
         {
@@ -130,7 +130,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.limrun#DeleteV1IosInstancesId/errors",
+      "path": "/shapes/com.limrun#DeleteIOSInstance/errors",
       "before": "traits",
       "value": [
         {
@@ -140,7 +140,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.limrun#GetV1IosInstances/errors",
+      "path": "/shapes/com.limrun#ListIOSInstances/errors",
       "before": "traits",
       "value": [
         {
@@ -150,7 +150,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.limrun#GetV1XcodeInstancesId/errors",
+      "path": "/shapes/com.limrun#GetXcodeInstance/errors",
       "before": "traits",
       "value": [
         {
@@ -163,7 +163,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.limrun#DeleteV1XcodeInstancesId/errors",
+      "path": "/shapes/com.limrun#DeleteXcodeInstance/errors",
       "before": "traits",
       "value": [
         {
@@ -173,7 +173,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.limrun#GetV1XcodeInstances/errors",
+      "path": "/shapes/com.limrun#ListXcodeInstances/errors",
       "before": "traits",
       "value": [
         {
@@ -183,7 +183,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.limrun#GetV1GradleInstancesId/errors",
+      "path": "/shapes/com.limrun#GetGradleInstance/errors",
       "before": "traits",
       "value": [
         {
@@ -196,7 +196,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.limrun#DeleteV1GradleInstancesId/errors",
+      "path": "/shapes/com.limrun#DeleteGradleInstance/errors",
       "before": "traits",
       "value": [
         {
@@ -206,7 +206,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.limrun#GetV1GradleInstances/errors",
+      "path": "/shapes/com.limrun#ListGradleInstances/errors",
       "before": "traits",
       "value": [
         {
@@ -216,7 +216,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.limrun#GetV1MacosInstancesId/errors",
+      "path": "/shapes/com.limrun#GetMacOSInstance/errors",
       "before": "traits",
       "value": [
         {
@@ -229,7 +229,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.limrun#DeleteV1MacosInstancesId/errors",
+      "path": "/shapes/com.limrun#DeleteMacOSInstance/errors",
       "before": "traits",
       "value": [
         {
@@ -239,7 +239,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.limrun#GetV1MacosInstances/errors",
+      "path": "/shapes/com.limrun#ListMacOSInstances/errors",
       "before": "traits",
       "value": [
         {

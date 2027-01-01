@@ -1,0 +1,10 @@
+{
+  "description": "The OAuth 2.0 token endpoint takes the app's client id and secret in its form and no access token: the sample request of https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow (step 3) sends only `Content-Type: application/x-www-form-urlencoded`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.linkedin#CreateAccessToken/traits/smithy.api#auth",
+      "value": []
+    }
+  ]
+}

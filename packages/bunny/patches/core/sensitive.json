@@ -1,0 +1,35 @@
+{
+  "description": "Secrets the spec leaves unmarked, so they decode as plain strings and print in logs. Observed live (2026-12-19): `GET /pullzone`, `GET /pullzone/{id}`, `POST /pullzone` and `POST /pullzone/{id}` return `ZoneSecurityKey`, the token-authentication signing key, as a 36-character string; `GET /pullzone/{id}?includeCertificate=true` returns `Hostnames[].CertificateKey`, the private key of an uploaded certificate, as a 2280-character string (`null` without the flag); `GET /apikey` returns `Items[].Key`, the account's full 72-character API key. The request sides carry the same secrets: `CertificateKey` on `POST /pullzone/{id}/addCertificate` is the private key file, and `SecurityKey` on `POST /pullzone/{id}/resetSecurityKey` becomes the zone's `ZoneSecurityKey` (sent a known value, read it back). `CreateScopedApiKeyResponse.Key` is marked from the spec's own text, not a call: \"The scoped API key itself ... It's returned only once and can't be retrieved later.\" `PullZoneTagModel.Key` is a tag name and stays plain.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZoneModel/members/ZoneSecurityKey/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#HostnameModel/members/CertificateKey/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#PullZonePublicAddCertificateRequest/members/CertificateKey/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#ResetSecurityKeyEndpointResetSecurityKeyRequest/members/SecurityKey/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#ApiKeyModel/members/Key/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#CreateScopedApiKeyResponse/members/Key/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

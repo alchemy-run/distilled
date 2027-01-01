@@ -226,6 +226,7 @@ export interface CreateRemoteDisksRequest {
   region?: string | undefined;
 }
 export interface CreateRemoteDisksResponse {
+  RemoteDiskIdSet?: StringList | undefined;
   RequestId?: string | undefined;
 }
 export interface CreateSnapshotRequest {
@@ -268,6 +269,16 @@ export interface DeleteDiskBackupsRequest {
   region?: string | undefined;
 }
 export interface DeleteDiskBackupsResponse {
+  RequestId?: string | undefined;
+}
+export interface DeleteDiskSecurityConfigurationsRequest {
+  BindAutoSnapshotPolicy?: boolean | undefined;
+  BackupDeleteDisk?: boolean | undefined;
+  ConfigurationTypes?: StringList | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface DeleteDiskSecurityConfigurationsResponse {
   RequestId?: string | undefined;
 }
 export interface DeleteSnapshotGroupRequest {
@@ -495,6 +506,21 @@ export interface DescribeDisksResponse {
   DiskSet?: DiskList | undefined;
   RequestId?: string | undefined;
 }
+export interface DescribeDiskSecurityConfigurationsRequest {
+  ConfigurationTypes?: StringList | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface DefaultEncryption {
+  KmsKeyId?: string | undefined;
+  State?: string | undefined;
+}
+export interface DescribeDiskSecurityConfigurationsResponse {
+  BindAutoSnapshotPolicy?: StringList | undefined;
+  BackupDeleteDisk?: StringList | undefined;
+  DefaultEncryption?: DefaultEncryption | undefined;
+  RequestId?: string | undefined;
+}
 export interface DescribeDiskStoragePoolRequest {
   Limit?: number | undefined;
   CdcIds?: StringList | undefined;
@@ -551,6 +577,7 @@ export interface DescribeRemoteDiskConfigQuotaResponse {
 }
 export interface DescribeRemoteDisksRequest {
   Filters?: FilterList | undefined;
+  RemoteDiskIds?: StringList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -883,6 +910,20 @@ export interface ModifyDisksChargeTypeRequest {
 export interface ModifyDisksChargeTypeResponse {
   RequestId?: string | undefined;
 }
+export interface DefaultEncryptionInput {
+  KmsKeyId?: string | undefined;
+}
+export interface ModifyDiskSecurityConfigurationsRequest {
+  BindAutoSnapshotPolicy?: StringList | undefined;
+  BackupDeleteDisk?: StringList | undefined;
+  DefaultEncryption?: DefaultEncryptionInput | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface ModifyDiskSecurityConfigurationsResponse {
+  DefaultEncryption?: DefaultEncryption | undefined;
+  RequestId?: string | undefined;
+}
 export interface ModifyDisksRenewFlagRequest {
   DiskIds: StringList;
   RenewFlag: string;
@@ -1086,7 +1127,7 @@ export const bindAutoSnapshotPolicy: API.OperationMethod<
   BindAutoSnapshotPolicyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(456, __c57, 0) as any as S.Schema<BindAutoSnapshotPolicyRequest>,
+  input: __S(464, __c58, 0) as any as S.Schema<BindAutoSnapshotPolicyRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<BindAutoSnapshotPolicyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1103,8 +1144,8 @@ export const copyAutoSnapshotPolicyCrossAccount: API.OperationMethod<
   CopyAutoSnapshotPolicyCrossAccountError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c68, 0) as any as S.Schema<CopyAutoSnapshotPolicyCrossAccountRequest>,
-  output: __S(545, __c68, 1) as any as S.Schema<CopyAutoSnapshotPolicyCrossAccountResponse>,
+  input: __S(552, __c69, 0) as any as S.Schema<CopyAutoSnapshotPolicyCrossAccountRequest>,
+  output: __S(553, __c69, 1) as any as S.Schema<CopyAutoSnapshotPolicyCrossAccountResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1120,8 +1161,8 @@ export const copySnapshotCrossRegions: API.OperationMethod<
   CopySnapshotCrossRegionsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c70, 0) as any as S.Schema<CopySnapshotCrossRegionsRequest>,
-  output: __S(563, __c70, 3) as any as S.Schema<CopySnapshotCrossRegionsResponse>,
+  input: __S(592, __c74, 0) as any as S.Schema<CopySnapshotCrossRegionsRequest>,
+  output: __S(595, __c74, 3) as any as S.Schema<CopySnapshotCrossRegionsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1137,8 +1178,8 @@ export const createAutoSnapshotPolicy: API.OperationMethod<
   CreateAutoSnapshotPolicyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(568, __c71, 0) as any as S.Schema<CreateAutoSnapshotPolicyRequest>,
-  output: __S(569, __c71, 1) as any as S.Schema<CreateAutoSnapshotPolicyResponse>,
+  input: __S(600, __c75, 0) as any as S.Schema<CreateAutoSnapshotPolicyRequest>,
+  output: __S(601, __c75, 1) as any as S.Schema<CreateAutoSnapshotPolicyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1154,8 +1195,8 @@ export const createDiskBackup: API.OperationMethod<
   CreateDiskBackupError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c74, 0) as any as S.Schema<CreateDiskBackupRequest>,
-  output: __S(593, __c74, 1) as any as S.Schema<CreateDiskBackupResponse>,
+  input: __S(624, __c78, 0) as any as S.Schema<CreateDiskBackupRequest>,
+  output: __S(625, __c78, 1) as any as S.Schema<CreateDiskBackupResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1189,7 +1230,7 @@ export const createRemoteDisks: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(56, __c7, 0) as any as S.Schema<CreateRemoteDisksRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<CreateRemoteDisksResponse>,
+  output: __S(57, __c7, 1) as any as S.Schema<CreateRemoteDisksResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1266,6 +1307,23 @@ export const deleteDiskBackups: API.OperationMethod<
   span: "DeleteDiskBackups",
 }));
 
+export type DeleteDiskSecurityConfigurationsError = TencentCloudOpError;
+export const deleteDiskSecurityConfigurations: API.OperationMethod<
+  DeleteDiskSecurityConfigurationsRequest,
+  DeleteDiskSecurityConfigurationsResponse,
+  DeleteDiskSecurityConfigurationsError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(104, __c13, 0) as any as S.Schema<DeleteDiskSecurityConfigurationsRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<DeleteDiskSecurityConfigurationsResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteDiskSecurityConfigurations",
+}));
+
 export type DeleteSnapshotGroupError = TencentCloudOpError;
 export const deleteSnapshotGroup: API.OperationMethod<
   DeleteSnapshotGroupRequest,
@@ -1273,7 +1331,7 @@ export const deleteSnapshotGroup: API.OperationMethod<
   DeleteSnapshotGroupError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<DeleteSnapshotGroupRequest>,
+  input: __S(112, __c14, 0) as any as S.Schema<DeleteSnapshotGroupRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<DeleteSnapshotGroupResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1290,7 +1348,7 @@ export const deleteSnapshots: API.OperationMethod<
   DeleteSnapshotsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<DeleteSnapshotsRequest>,
+  input: __S(120, __c15, 0) as any as S.Schema<DeleteSnapshotsRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<DeleteSnapshotsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1307,8 +1365,8 @@ export const describeAutoSnapshotPolicies: API.OperationMethod<
   DescribeAutoSnapshotPoliciesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<DescribeAutoSnapshotPoliciesRequest>,
-  output: __S(131, __c16, 3) as any as S.Schema<DescribeAutoSnapshotPoliciesResponse>,
+  input: __S(128, __c16, 0) as any as S.Schema<DescribeAutoSnapshotPoliciesRequest>,
+  output: __S(139, __c17, 3) as any as S.Schema<DescribeAutoSnapshotPoliciesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1324,8 +1382,8 @@ export const describeDedicatedClusterDiskStatistics: API.OperationMethod<
   DescribeDedicatedClusterDiskStatisticsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<DescribeDedicatedClusterDiskStatisticsRequest>,
-  output: __S(147, __c18, 3) as any as S.Schema<DescribeDedicatedClusterDiskStatisticsResponse>,
+  input: __S(160, __c20, 0) as any as S.Schema<DescribeDedicatedClusterDiskStatisticsRequest>,
+  output: __S(163, __c20, 3) as any as S.Schema<DescribeDedicatedClusterDiskStatisticsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1341,8 +1399,8 @@ export const describeDiskAssociatedAutoSnapshotPolicy: API.OperationMethod<
   DescribeDiskAssociatedAutoSnapshotPolicyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<DescribeDiskAssociatedAutoSnapshotPolicyRequest>,
-  output: __S(131, __c16, 3) as any as S.Schema<DescribeDiskAssociatedAutoSnapshotPolicyResponse>,
+  input: __S(168, __c21, 0) as any as S.Schema<DescribeDiskAssociatedAutoSnapshotPolicyRequest>,
+  output: __S(139, __c17, 3) as any as S.Schema<DescribeDiskAssociatedAutoSnapshotPolicyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1358,8 +1416,8 @@ export const describeDiskBackups: API.OperationMethod<
   DescribeDiskBackupsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c21, 0) as any as S.Schema<DescribeDiskBackupsRequest>,
-  output: __S(171, __c21, 3) as any as S.Schema<DescribeDiskBackupsResponse>,
+  input: __S(176, __c22, 0) as any as S.Schema<DescribeDiskBackupsRequest>,
+  output: __S(179, __c22, 3) as any as S.Schema<DescribeDiskBackupsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1375,8 +1433,8 @@ export const describeDiskConfigQuota: API.OperationMethod<
   DescribeDiskConfigQuotaError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<DescribeDiskConfigQuotaRequest>,
-  output: __S(179, __c22, 3) as any as S.Schema<DescribeDiskConfigQuotaResponse>,
+  input: __S(184, __c23, 0) as any as S.Schema<DescribeDiskConfigQuotaRequest>,
+  output: __S(187, __c23, 3) as any as S.Schema<DescribeDiskConfigQuotaResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1392,14 +1450,31 @@ export const describeDisks: API.OperationMethod<
   DescribeDisksError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<DescribeDisksRequest>,
-  output: __S(195, __c24, 3) as any as S.Schema<DescribeDisksResponse>,
+  input: __S(200, __c25, 0) as any as S.Schema<DescribeDisksRequest>,
+  output: __S(203, __c25, 3) as any as S.Schema<DescribeDisksResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DescribeDisks",
+}));
+
+export type DescribeDiskSecurityConfigurationsError = TencentCloudOpError;
+export const describeDiskSecurityConfigurations: API.OperationMethod<
+  DescribeDiskSecurityConfigurationsRequest,
+  DescribeDiskSecurityConfigurationsResponse,
+  DescribeDiskSecurityConfigurationsError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(208, __c26, 0) as any as S.Schema<DescribeDiskSecurityConfigurationsRequest>,
+  output: __S(209, __c26, 1) as any as S.Schema<DescribeDiskSecurityConfigurationsResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DescribeDiskSecurityConfigurations",
 }));
 
 export type DescribeDiskStoragePoolError = TencentCloudOpError;
@@ -1409,8 +1484,8 @@ export const describeDiskStoragePool: API.OperationMethod<
   DescribeDiskStoragePoolError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<DescribeDiskStoragePoolRequest>,
-  output: __S(204, __c25, 4) as any as S.Schema<DescribeDiskStoragePoolResponse>,
+  input: __S(224, __c28, 0) as any as S.Schema<DescribeDiskStoragePoolRequest>,
+  output: __S(228, __c28, 4) as any as S.Schema<DescribeDiskStoragePoolResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1426,8 +1501,8 @@ export const describeInstancesDiskNum: API.OperationMethod<
   DescribeInstancesDiskNumError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<DescribeInstancesDiskNumRequest>,
-  output: __S(211, __c26, 3) as any as S.Schema<DescribeInstancesDiskNumResponse>,
+  input: __S(232, __c29, 0) as any as S.Schema<DescribeInstancesDiskNumRequest>,
+  output: __S(235, __c29, 3) as any as S.Schema<DescribeInstancesDiskNumResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1443,7 +1518,7 @@ export const describeRemoteDiskConfigQuota: API.OperationMethod<
   DescribeRemoteDiskConfigQuotaError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<DescribeRemoteDiskConfigQuotaRequest>,
+  input: __S(240, __c30, 0) as any as S.Schema<DescribeRemoteDiskConfigQuotaRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<DescribeRemoteDiskConfigQuotaResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1460,8 +1535,8 @@ export const describeRemoteDisks: API.OperationMethod<
   DescribeRemoteDisksError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c28, 0) as any as S.Schema<DescribeRemoteDisksRequest>,
-  output: __S(227, __c28, 3) as any as S.Schema<DescribeRemoteDisksResponse>,
+  input: __S(248, __c31, 0) as any as S.Schema<DescribeRemoteDisksRequest>,
+  output: __S(251, __c31, 3) as any as S.Schema<DescribeRemoteDisksResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1477,7 +1552,7 @@ export const describeRemoteDisksDeniedActions: API.OperationMethod<
   DescribeRemoteDisksDeniedActionsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c29, 0) as any as S.Schema<DescribeRemoteDisksDeniedActionsRequest>,
+  input: __S(272, __c34, 0) as any as S.Schema<DescribeRemoteDisksDeniedActionsRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<DescribeRemoteDisksDeniedActionsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1494,8 +1569,8 @@ export const describeSnapshotGroups: API.OperationMethod<
   DescribeSnapshotGroupsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c30, 0) as any as S.Schema<DescribeSnapshotGroupsRequest>,
-  output: __S(243, __c30, 3) as any as S.Schema<DescribeSnapshotGroupsResponse>,
+  input: __S(280, __c35, 0) as any as S.Schema<DescribeSnapshotGroupsRequest>,
+  output: __S(283, __c35, 3) as any as S.Schema<DescribeSnapshotGroupsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1511,8 +1586,8 @@ export const describeSnapshotOverview: API.OperationMethod<
   DescribeSnapshotOverviewError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c34, 0) as any as S.Schema<DescribeSnapshotOverviewRequest>,
-  output: __S(273, __c34, 1) as any as S.Schema<DescribeSnapshotOverviewResponse>,
+  input: __S(296, __c37, 0) as any as S.Schema<DescribeSnapshotOverviewRequest>,
+  output: __S(297, __c37, 1) as any as S.Schema<DescribeSnapshotOverviewResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1528,8 +1603,8 @@ export const describeSnapshots: API.OperationMethod<
   DescribeSnapshotsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(280, __c35, 0) as any as S.Schema<DescribeSnapshotsRequest>,
-  output: __S(283, __c35, 3) as any as S.Schema<DescribeSnapshotsResponse>,
+  input: __S(304, __c38, 0) as any as S.Schema<DescribeSnapshotsRequest>,
+  output: __S(307, __c38, 3) as any as S.Schema<DescribeSnapshotsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1545,8 +1620,8 @@ export const describeSnapshotSharePermission: API.OperationMethod<
   DescribeSnapshotSharePermissionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c36, 0) as any as S.Schema<DescribeSnapshotSharePermissionRequest>,
-  output: __S(291, __c36, 3) as any as S.Schema<DescribeSnapshotSharePermissionResponse>,
+  input: __S(312, __c39, 0) as any as S.Schema<DescribeSnapshotSharePermissionRequest>,
+  output: __S(315, __c39, 3) as any as S.Schema<DescribeSnapshotSharePermissionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1562,7 +1637,7 @@ export const detachDisks: API.OperationMethod<
   DetachDisksError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(296, __c37, 0) as any as S.Schema<DetachDisksRequest>,
+  input: __S(320, __c40, 0) as any as S.Schema<DetachDisksRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<DetachDisksResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1579,7 +1654,7 @@ export const detachRemoteDisks: API.OperationMethod<
   DetachRemoteDisksError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c38, 0) as any as S.Schema<DetachRemoteDisksRequest>,
+  input: __S(328, __c41, 0) as any as S.Schema<DetachRemoteDisksRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<DetachRemoteDisksResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1596,8 +1671,8 @@ export const getSnapOverview: API.OperationMethod<
   GetSnapOverviewError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(312, __c39, 0) as any as S.Schema<GetSnapOverviewRequest>,
-  output: __S(313, __c39, 1) as any as S.Schema<GetSnapOverviewResponse>,
+  input: __S(336, __c42, 0) as any as S.Schema<GetSnapOverviewRequest>,
+  output: __S(337, __c42, 1) as any as S.Schema<GetSnapOverviewResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1613,7 +1688,7 @@ export const initializeDisks: API.OperationMethod<
   InitializeDisksError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c40, 0) as any as S.Schema<InitializeDisksRequest>,
+  input: __S(344, __c43, 0) as any as S.Schema<InitializeDisksRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<InitializeDisksResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1630,7 +1705,7 @@ export const inquirePriceCreateRemoteDisks: API.OperationMethod<
   InquirePriceCreateRemoteDisksError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(328, __c41, 0) as any as S.Schema<InquirePriceCreateRemoteDisksRequest>,
+  input: __S(352, __c44, 0) as any as S.Schema<InquirePriceCreateRemoteDisksRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<InquirePriceCreateRemoteDisksResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1647,8 +1722,8 @@ export const inquirePriceModifyDiskBackupQuota: API.OperationMethod<
   InquirePriceModifyDiskBackupQuotaError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c42, 0) as any as S.Schema<InquirePriceModifyDiskBackupQuotaRequest>,
-  output: __S(344, __c43, 0) as any as S.Schema<InquirePriceModifyDiskBackupQuotaResponse>,
+  input: __S(368, __c46, 0) as any as S.Schema<InquirePriceModifyDiskBackupQuotaRequest>,
+  output: __S(376, __c47, 0) as any as S.Schema<InquirePriceModifyDiskBackupQuotaResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1664,8 +1739,8 @@ export const inquirePriceModifyDiskExtraPerformance: API.OperationMethod<
   InquirePriceModifyDiskExtraPerformanceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c44, 0) as any as S.Schema<InquirePriceModifyDiskExtraPerformanceRequest>,
-  output: __S(344, __c43, 0) as any as S.Schema<InquirePriceModifyDiskExtraPerformanceResponse>,
+  input: __S(384, __c48, 0) as any as S.Schema<InquirePriceModifyDiskExtraPerformanceRequest>,
+  output: __S(376, __c47, 0) as any as S.Schema<InquirePriceModifyDiskExtraPerformanceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1681,7 +1756,7 @@ export const inquirePriceRenewRemoteDisks: API.OperationMethod<
   InquirePriceRenewRemoteDisksError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(369, __c46, 1) as any as S.Schema<InquirePriceRenewRemoteDisksRequest>,
+  input: __S(393, __c49, 1) as any as S.Schema<InquirePriceRenewRemoteDisksRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<InquirePriceRenewRemoteDisksResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1698,8 +1773,8 @@ export const inquiryPriceCreateDisks: API.OperationMethod<
   InquiryPriceCreateDisksError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(376, __c47, 0) as any as S.Schema<InquiryPriceCreateDisksRequest>,
-  output: __S(344, __c43, 0) as any as S.Schema<InquiryPriceCreateDisksResponse>,
+  input: __S(400, __c50, 0) as any as S.Schema<InquiryPriceCreateDisksRequest>,
+  output: __S(376, __c47, 0) as any as S.Schema<InquiryPriceCreateDisksResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1715,8 +1790,8 @@ export const inquiryPriceRenewDisks: API.OperationMethod<
   InquiryPriceRenewDisksError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(385, __c48, 1) as any as S.Schema<InquiryPriceRenewDisksRequest>,
-  output: __S(395, __c49, 3) as any as S.Schema<InquiryPriceRenewDisksResponse>,
+  input: __S(409, __c51, 1) as any as S.Schema<InquiryPriceRenewDisksRequest>,
+  output: __S(419, __c52, 3) as any as S.Schema<InquiryPriceRenewDisksResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1732,8 +1807,8 @@ export const inquiryPriceResizeDisk: API.OperationMethod<
   InquiryPriceResizeDiskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c50, 0) as any as S.Schema<InquiryPriceResizeDiskRequest>,
-  output: __S(395, __c49, 3) as any as S.Schema<InquiryPriceResizeDiskResponse>,
+  input: __S(424, __c53, 0) as any as S.Schema<InquiryPriceResizeDiskRequest>,
+  output: __S(419, __c52, 3) as any as S.Schema<InquiryPriceResizeDiskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -1749,7 +1824,7 @@ export const modifyAutoSnapshotPolicyAttribute: API.OperationMethod<
   ModifyAutoSnapshotPolicyAttributeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(408, __c51, 0) as any as S.Schema<ModifyAutoSnapshotPolicyAttributeRequest>,
+  input: __S(432, __c54, 0) as any as S.Schema<ModifyAutoSnapshotPolicyAttributeRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ModifyAutoSnapshotPolicyAttributeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1766,7 +1841,7 @@ export const modifyDiskAttributes: API.OperationMethod<
   ModifyDiskAttributesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c52, 0) as any as S.Schema<ModifyDiskAttributesRequest>,
+  input: __S(440, __c55, 0) as any as S.Schema<ModifyDiskAttributesRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ModifyDiskAttributesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1783,7 +1858,7 @@ export const modifyDiskBackupQuota: API.OperationMethod<
   ModifyDiskBackupQuotaError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(424, __c53, 0) as any as S.Schema<ModifyDiskBackupQuotaRequest>,
+  input: __S(448, __c56, 0) as any as S.Schema<ModifyDiskBackupQuotaRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ModifyDiskBackupQuotaResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1800,7 +1875,7 @@ export const modifyDiskExtraPerformance: API.OperationMethod<
   ModifyDiskExtraPerformanceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c54, 0) as any as S.Schema<ModifyDiskExtraPerformanceRequest>,
+  input: __S(456, __c57, 0) as any as S.Schema<ModifyDiskExtraPerformanceRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ModifyDiskExtraPerformanceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1817,7 +1892,7 @@ export const modifyDisksChargeType: API.OperationMethod<
   ModifyDisksChargeTypeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(440, __c55, 0) as any as S.Schema<ModifyDisksChargeTypeRequest>,
+  input: __S(472, __c59, 0) as any as S.Schema<ModifyDisksChargeTypeRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ModifyDisksChargeTypeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1827,6 +1902,23 @@ export const modifyDisksChargeType: API.OperationMethod<
   span: "ModifyDisksChargeType",
 }));
 
+export type ModifyDiskSecurityConfigurationsError = TencentCloudOpError;
+export const modifyDiskSecurityConfigurations: API.OperationMethod<
+  ModifyDiskSecurityConfigurationsRequest,
+  ModifyDiskSecurityConfigurationsResponse,
+  ModifyDiskSecurityConfigurationsError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(481, __c60, 1) as any as S.Schema<ModifyDiskSecurityConfigurationsRequest>,
+  output: __S(482, __c60, 2) as any as S.Schema<ModifyDiskSecurityConfigurationsResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ModifyDiskSecurityConfigurations",
+}));
+
 export type ModifyDisksRenewFlagError = TencentCloudOpError;
 export const modifyDisksRenewFlag: API.OperationMethod<
   ModifyDisksRenewFlagRequest,
@@ -1834,7 +1926,7 @@ export const modifyDisksRenewFlag: API.OperationMethod<
   ModifyDisksRenewFlagError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c56, 0) as any as S.Schema<ModifyDisksRenewFlagRequest>,
+  input: __S(488, __c61, 0) as any as S.Schema<ModifyDisksRenewFlagRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ModifyDisksRenewFlagResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1851,7 +1943,7 @@ export const modifyRemoteDiskAttributes: API.OperationMethod<
   ModifyRemoteDiskAttributesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c58, 0) as any as S.Schema<ModifyRemoteDiskAttributesRequest>,
+  input: __S(496, __c62, 0) as any as S.Schema<ModifyRemoteDiskAttributesRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ModifyRemoteDiskAttributesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1868,7 +1960,7 @@ export const modifySnapshotAttribute: API.OperationMethod<
   ModifySnapshotAttributeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(472, __c59, 0) as any as S.Schema<ModifySnapshotAttributeRequest>,
+  input: __S(504, __c63, 0) as any as S.Schema<ModifySnapshotAttributeRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ModifySnapshotAttributeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1885,7 +1977,7 @@ export const modifySnapshotsSharePermission: API.OperationMethod<
   ModifySnapshotsSharePermissionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c60, 0) as any as S.Schema<ModifySnapshotsSharePermissionRequest>,
+  input: __S(512, __c64, 0) as any as S.Schema<ModifySnapshotsSharePermissionRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ModifySnapshotsSharePermissionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1902,7 +1994,7 @@ export const renewDisk: API.OperationMethod<
   RenewDiskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(488, __c61, 0) as any as S.Schema<RenewDiskRequest>,
+  input: __S(520, __c65, 0) as any as S.Schema<RenewDiskRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<RenewDiskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1919,7 +2011,7 @@ export const renewRemoteDisk: API.OperationMethod<
   RenewRemoteDiskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c62, 0) as any as S.Schema<RenewRemoteDiskRequest>,
+  input: __S(528, __c66, 0) as any as S.Schema<RenewRemoteDiskRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<RenewRemoteDiskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1936,7 +2028,7 @@ export const resizeDisk: API.OperationMethod<
   ResizeDiskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(504, __c63, 0) as any as S.Schema<ResizeDiskRequest>,
+  input: __S(536, __c67, 0) as any as S.Schema<ResizeDiskRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<ResizeDiskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1953,7 +2045,7 @@ export const switchParameterCreateRemoteDisks: API.OperationMethod<
   SwitchParameterCreateRemoteDisksError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c64, 0) as any as S.Schema<SwitchParameterCreateRemoteDisksRequest>,
+  input: __S(544, __c68, 0) as any as S.Schema<SwitchParameterCreateRemoteDisksRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<SwitchParameterCreateRemoteDisksResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1970,7 +2062,7 @@ export const switchParameterRenewRemoteDisks: API.OperationMethod<
   SwitchParameterRenewRemoteDisksError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(520, __c65, 0) as any as S.Schema<SwitchParameterRenewRemoteDisksRequest>,
+  input: __S(560, __c70, 0) as any as S.Schema<SwitchParameterRenewRemoteDisksRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<SwitchParameterRenewRemoteDisksResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -1987,7 +2079,7 @@ export const terminateDisks: API.OperationMethod<
   TerminateDisksError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c66, 0) as any as S.Schema<TerminateDisksRequest>,
+  input: __S(568, __c71, 0) as any as S.Schema<TerminateDisksRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<TerminateDisksResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2004,7 +2096,7 @@ export const terminateRemoteDisks: API.OperationMethod<
   TerminateRemoteDisksError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(536, __c67, 0) as any as S.Schema<TerminateRemoteDisksRequest>,
+  input: __S(576, __c72, 0) as any as S.Schema<TerminateRemoteDisksRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<TerminateRemoteDisksResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2021,7 +2113,7 @@ export const unbindAutoSnapshotPolicy: API.OperationMethod<
   UnbindAutoSnapshotPolicyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(552, __c69, 0) as any as S.Schema<UnbindAutoSnapshotPolicyRequest>,
+  input: __S(584, __c73, 0) as any as S.Schema<UnbindAutoSnapshotPolicyRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<UnbindAutoSnapshotPolicyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2170,6 +2262,13 @@ function __c7(j: number): any {
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "cbs", version: "2017-03-12", action: "CreateRemoteDisks" })),
       ).annotate({ identifier: "CreateRemoteDisksRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          RemoteDiskIdSet: S.optional(__S(264, __c33, 0)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateRemoteDisksResponse" });
   }
 }
 function __c8(j: number): any {
@@ -2257,6 +2356,25 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          BindAutoSnapshotPolicy: S.optional(S.Boolean),
+          BackupDeleteDisk: S.optional(S.Boolean),
+          ConfigurationTypes: S.optional(__S(264, __c33, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "cbs",
+            version: "2017-03-12",
+            action: "DeleteDiskSecurityConfigurations",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteDiskSecurityConfigurationsRequest" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           SnapshotGroupId: S.optional(S.String),
           SnapshotGroupIds: S.optional(__S(264, __c33, 0)),
           DeleteBindImages: S.optional(S.Boolean),
@@ -2265,7 +2383,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "DeleteSnapshotGroupRequest" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2277,13 +2395,13 @@ function __c14(j: number): any {
       ).annotate({ identifier: "DeleteSnapshotsRequest" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           AutoSnapshotPolicyIds: S.optional(__S(264, __c33, 0)),
-          Filters: S.optional(__S(137, __c17, 1)),
+          Filters: S.optional(__S(145, __c18, 1)),
           Limit: S.optional(S.Number),
           Offset: S.optional(S.Number),
           Order: S.optional(S.String),
@@ -2299,7 +2417,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "DescribeAutoSnapshotPoliciesRequest" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2321,31 +2439,31 @@ function __c16(j: number): any {
           NextTriggerTime: S.optional(S.String),
           AutoSnapshotPolicyName: S.optional(S.String),
           AutoSnapshotPolicyId: S.optional(S.String),
-          Policy: S.optional(__S(585, __c73, 1)),
+          Policy: S.optional(__S(617, __c77, 1)),
           CreateTime: S.optional(S.String),
           RetentionDays: S.optional(S.Number),
           CopyToAccountUin: S.optional(S.NullOr(S.String)),
           InstanceIdSet: S.optional(__S(264, __c33, 0)),
           RetentionMonths: S.optional(S.Number),
           RetentionAmount: S.optional(S.Number),
-          AdvancedRetentionPolicy: S.optional(S.NullOr(__S(128, __c16, 0))),
+          AdvancedRetentionPolicy: S.optional(S.NullOr(__S(136, __c17, 0))),
           CopyFromAccountUin: S.optional(S.NullOr(S.String)),
           Tags: S.optional(__S(41, __c5, 1)),
         }),
       ).annotate({ identifier: "AutoSnapshotPolicy" });
     case 2:
-      return S.Array(__S(129, __c16, 1));
+      return S.Array(__S(137, __c17, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          AutoSnapshotPolicySet: S.optional(__S(130, __c16, 2)),
+          AutoSnapshotPolicySet: S.optional(__S(138, __c17, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeAutoSnapshotPoliciesResponse" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2355,42 +2473,7 @@ function __c17(j: number): any {
         }),
       ).annotate({ identifier: "Filter" });
     case 1:
-      return S.Array(__S(136, __c17, 0));
-  }
-}
-function __c18(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          DedicatedClusterId: S.String,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "cbs",
-            version: "2017-03-12",
-            action: "DescribeDedicatedClusterDiskStatistics",
-          }),
-        ),
-      ).annotate({ identifier: "DescribeDedicatedClusterDiskStatisticsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          DiskType: S.optional(S.String),
-          TotalDiskSize: S.optional(S.Number),
-          UsedDiskSize: S.optional(S.Number),
-          AvailableDiskSize: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "DedicatedClusterDiskStatistic" });
-    case 2:
-      return S.Array(__S(145, __c18, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          DedicatedClusterDiskStatisticSet: S.optional(__S(146, __c18, 2)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeDedicatedClusterDiskStatisticsResponse" });
+      return S.Array(__S(144, __c18, 0));
   }
 }
 function __c19(j: number): any {
@@ -2421,6 +2504,41 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          DedicatedClusterId: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "cbs",
+            version: "2017-03-12",
+            action: "DescribeDedicatedClusterDiskStatistics",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeDedicatedClusterDiskStatisticsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          DiskType: S.optional(S.String),
+          TotalDiskSize: S.optional(S.Number),
+          UsedDiskSize: S.optional(S.Number),
+          AvailableDiskSize: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "DedicatedClusterDiskStatistic" });
+    case 2:
+      return S.Array(__S(161, __c20, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          DedicatedClusterDiskStatisticSet: S.optional(__S(162, __c20, 2)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeDedicatedClusterDiskStatisticsResponse" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           DiskId: S.String,
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -2433,13 +2551,13 @@ function __c20(j: number): any {
       ).annotate({ identifier: "DescribeDiskAssociatedAutoSnapshotPolicyRequest" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           DiskBackupIds: S.optional(__S(264, __c33, 0)),
-          Filters: S.optional(__S(137, __c17, 1)),
+          Filters: S.optional(__S(145, __c18, 1)),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           Order: S.optional(S.String),
@@ -2462,18 +2580,18 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "DiskBackup" });
     case 2:
-      return S.Array(__S(169, __c21, 1));
+      return S.Array(__S(177, __c22, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          DiskBackupSet: S.optional(__S(170, __c21, 2)),
+          DiskBackupSet: S.optional(__S(178, __c22, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeDiskBackupsResponse" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2501,26 +2619,26 @@ function __c22(j: number): any {
           InstanceFamily: S.optional(S.NullOr(S.String)),
           DiskType: S.optional(S.String),
           StepSize: S.optional(S.Number),
-          ExtraPerformanceRange: S.optional(S.NullOr(__S(576, __c72, 0))),
+          ExtraPerformanceRange: S.optional(S.NullOr(__S(608, __c76, 0))),
           DeviceClass: S.optional(S.NullOr(S.String)),
           DiskUsage: S.optional(S.String),
           MinDiskSize: S.optional(S.Number),
           MaxDiskSize: S.optional(S.Number),
-          Price: S.optional(__S(184, __c23, 0)),
+          Price: S.optional(__S(192, __c24, 0)),
         }),
       ).annotate({ identifier: "DiskConfig" });
     case 2:
-      return S.Array(__S(177, __c22, 1));
+      return S.Array(__S(185, __c23, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          DiskConfigSet: S.optional(__S(178, __c22, 2)),
+          DiskConfigSet: S.optional(__S(186, __c23, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeDiskConfigQuotaResponse" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2538,12 +2656,12 @@ function __c23(j: number): any {
       ).annotate({ identifier: "Price" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Filters: S.optional(__S(137, __c17, 1)),
+          Filters: S.optional(__S(145, __c18, 1)),
           Limit: S.optional(S.Number),
           OrderField: S.optional(S.String),
           Offset: S.optional(S.Number),
@@ -2603,25 +2721,62 @@ function __c24(j: number): any {
         }),
       ).annotate({ identifier: "Disk" });
     case 2:
-      return S.Array(__S(193, __c24, 1));
+      return S.Array(__S(201, __c25, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          DiskSet: S.optional(__S(194, __c24, 2)),
+          DiskSet: S.optional(__S(202, __c25, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeDisksResponse" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ConfigurationTypes: S.optional(__S(264, __c33, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "cbs",
+            version: "2017-03-12",
+            action: "DescribeDiskSecurityConfigurations",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeDiskSecurityConfigurationsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          BindAutoSnapshotPolicy: S.optional(__S(264, __c33, 0)),
+          BackupDeleteDisk: S.optional(__S(264, __c33, 0)),
+          DefaultEncryption: S.optional(__S(216, __c27, 0)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeDiskSecurityConfigurationsResponse" });
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          KmsKeyId: S.optional(S.String),
+          State: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DefaultEncryption" });
+  }
+}
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Limit: S.optional(S.Number),
           CdcIds: S.optional(__S(264, __c33, 0)),
-          Filters: S.optional(__S(137, __c17, 1)),
+          Filters: S.optional(__S(145, __c18, 1)),
           Offset: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -2642,7 +2797,7 @@ function __c25(j: number): any {
           CdcState: S.optional(S.String),
           Zone: S.optional(S.String),
           CdcName: S.optional(S.String),
-          CdcResource: S.optional(__S(201, __c25, 1)),
+          CdcResource: S.optional(__S(225, __c28, 1)),
           CdcId: S.optional(S.String),
           DiskType: S.optional(S.String),
           ExpiredTime: S.optional(S.String),
@@ -2651,19 +2806,19 @@ function __c25(j: number): any {
         }),
       ).annotate({ identifier: "Cdc" });
     case 3:
-      return S.Array(__S(202, __c25, 2));
+      return S.Array(__S(226, __c28, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          CdcSet: S.optional(__S(203, __c25, 3)),
-          DiskStoragePoolSet: S.optional(__S(203, __c25, 3)),
+          CdcSet: S.optional(__S(227, __c28, 3)),
+          DiskStoragePoolSet: S.optional(__S(227, __c28, 3)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeDiskStoragePoolResponse" });
   }
 }
-function __c26(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2683,22 +2838,22 @@ function __c26(j: number): any {
         }),
       ).annotate({ identifier: "AttachDetail" });
     case 2:
-      return S.Array(__S(209, __c26, 1));
+      return S.Array(__S(233, __c29, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          AttachDetail: S.optional(__S(210, __c26, 2)),
+          AttachDetail: S.optional(__S(234, __c29, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeInstancesDiskNumResponse" });
   }
 }
-function __c27(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Filters: S.optional(__S(137, __c17, 1)),
+          Filters: S.optional(__S(145, __c18, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -2710,12 +2865,13 @@ function __c27(j: number): any {
       ).annotate({ identifier: "DescribeRemoteDiskConfigQuotaRequest" });
   }
 }
-function __c28(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Filters: S.optional(__S(137, __c17, 1)),
+          Filters: S.optional(__S(145, __c18, 1)),
+          RemoteDiskIds: S.optional(__S(264, __c33, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "cbs", version: "2017-03-12", action: "DescribeRemoteDisks" })),
       ).annotate({ identifier: "DescribeRemoteDisksRequest" });
@@ -2736,89 +2892,15 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "RemoteDiskDetail" });
     case 2:
-      return S.Array(__S(225, __c28, 1));
+      return S.Array(__S(249, __c31, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          RemoteDiskSet: S.optional(__S(226, __c28, 2)),
+          RemoteDiskSet: S.optional(__S(250, __c31, 2)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRemoteDisksResponse" });
-  }
-}
-function __c29(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          RemoteDiskIds: __S(264, __c33, 0),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "cbs",
-            version: "2017-03-12",
-            action: "DescribeRemoteDisksDeniedActions",
-          }),
-        ),
-      ).annotate({ identifier: "DescribeRemoteDisksDeniedActionsRequest" });
-  }
-}
-function __c30(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Filters: S.optional(__S(137, __c17, 1)),
-          Offset: S.optional(S.Number),
-          Limit: S.optional(S.Number),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "cbs", version: "2017-03-12", action: "DescribeSnapshotGroups" }),
-        ),
-      ).annotate({ identifier: "DescribeSnapshotGroupsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          SnapshotGroupId: S.optional(S.String),
-          SnapshotGroupType: S.optional(S.String),
-          ContainRootSnapshot: S.optional(S.Boolean),
-          SnapshotIdSet: S.optional(__S(264, __c33, 0)),
-          SnapshotGroupState: S.optional(S.String),
-          Percent: S.optional(S.Number),
-          CreateTime: S.optional(S.String),
-          ModifyTime: S.optional(S.String),
-          Images: S.optional(__S(249, __c31, 1)),
-          SnapshotGroupName: S.optional(S.String),
-          ImageCount: S.optional(S.Number),
-          IsPermanent: S.optional(S.Boolean),
-          DeadlineTime: S.optional(S.NullOr(S.String)),
-          AutoSnapshotPolicyId: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "SnapshotGroup" });
-    case 2:
-      return S.Array(__S(241, __c30, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          TotalCount: S.optional(S.Number),
-          SnapshotGroupSet: S.optional(__S(242, __c30, 2)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeSnapshotGroupsResponse" });
-  }
-}
-function __c31(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ImageName: S.optional(S.String),
-          ImageId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Image" });
-    case 1:
-      return S.Array(__S(248, __c31, 0));
   }
 }
 function __c32(j: number): any {
@@ -2846,6 +2928,80 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          RemoteDiskIds: __S(264, __c33, 0),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "cbs",
+            version: "2017-03-12",
+            action: "DescribeRemoteDisksDeniedActions",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeRemoteDisksDeniedActionsRequest" });
+  }
+}
+function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Filters: S.optional(__S(145, __c18, 1)),
+          Offset: S.optional(S.Number),
+          Limit: S.optional(S.Number),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "cbs", version: "2017-03-12", action: "DescribeSnapshotGroups" }),
+        ),
+      ).annotate({ identifier: "DescribeSnapshotGroupsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          SnapshotGroupId: S.optional(S.String),
+          SnapshotGroupType: S.optional(S.String),
+          ContainRootSnapshot: S.optional(S.Boolean),
+          SnapshotIdSet: S.optional(__S(264, __c33, 0)),
+          SnapshotGroupState: S.optional(S.String),
+          Percent: S.optional(S.Number),
+          CreateTime: S.optional(S.String),
+          ModifyTime: S.optional(S.String),
+          Images: S.optional(__S(289, __c36, 1)),
+          SnapshotGroupName: S.optional(S.String),
+          ImageCount: S.optional(S.Number),
+          IsPermanent: S.optional(S.Boolean),
+          DeadlineTime: S.optional(S.NullOr(S.String)),
+          AutoSnapshotPolicyId: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "SnapshotGroup" });
+    case 2:
+      return S.Array(__S(281, __c35, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          TotalCount: S.optional(S.Number),
+          SnapshotGroupSet: S.optional(__S(282, __c35, 2)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeSnapshotGroupsResponse" });
+  }
+}
+function __c36(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ImageName: S.optional(S.String),
+          ImageId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Image" });
+    case 1:
+      return S.Array(__S(288, __c36, 0));
+  }
+}
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "cbs", version: "2017-03-12", action: "DescribeSnapshotOverview" }),
@@ -2863,13 +3019,13 @@ function __c34(j: number): any {
       ).annotate({ identifier: "DescribeSnapshotOverviewResponse" });
   }
 }
-function __c35(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           SnapshotIds: S.optional(__S(264, __c33, 0)),
-          Filters: S.optional(__S(137, __c17, 1)),
+          Filters: S.optional(__S(145, __c18, 1)),
           Limit: S.optional(S.Number),
           OrderField: S.optional(S.String),
           Offset: S.optional(S.Number),
@@ -2887,7 +3043,7 @@ function __c35(j: number): any {
           SnapshotName: S.optional(S.String),
           DeadlineTime: S.optional(S.String),
           Percent: S.optional(S.Number),
-          Images: S.optional(__S(249, __c31, 1)),
+          Images: S.optional(__S(289, __c36, 1)),
           ShareReference: S.optional(S.Number),
           SnapshotType: S.optional(S.String),
           DiskSize: S.optional(S.Number),
@@ -2907,18 +3063,18 @@ function __c35(j: number): any {
         }),
       ).annotate({ identifier: "Snapshot" });
     case 2:
-      return S.Array(__S(281, __c35, 1));
+      return S.Array(__S(305, __c38, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          SnapshotSet: S.optional(__S(282, __c35, 2)),
+          SnapshotSet: S.optional(__S(306, __c38, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeSnapshotsResponse" });
   }
 }
-function __c36(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2941,17 +3097,17 @@ function __c36(j: number): any {
         }),
       ).annotate({ identifier: "SharePermission" });
     case 2:
-      return S.Array(__S(289, __c36, 1));
+      return S.Array(__S(313, __c39, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          SharePermissionSet: S.optional(__S(290, __c36, 2)),
+          SharePermissionSet: S.optional(__S(314, __c39, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeSnapshotSharePermissionResponse" });
   }
 }
-function __c37(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2963,7 +3119,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "DetachDisksRequest" });
   }
 }
-function __c38(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2976,7 +3132,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "DetachRemoteDisksRequest" });
   }
 }
-function __c39(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2996,7 +3152,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "GetSnapOverviewResponse" });
   }
 }
-function __c40(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3007,7 +3163,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "InitializeDisksRequest" });
   }
 }
-function __c41(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3027,7 +3183,19 @@ function __c41(j: number): any {
       ).annotate({ identifier: "InquirePriceCreateRemoteDisksRequest" });
   }
 }
-function __c42(j: number): any {
+function __c45(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String,
+          RemoteDiskIds: __S(264, __c33, 0),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "cbs", version: "2017-03-12", action: "AttachRemoteDisks" })),
+      ).annotate({ identifier: "AttachRemoteDisksRequest" });
+  }
+}
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3045,18 +3213,18 @@ function __c42(j: number): any {
       ).annotate({ identifier: "InquirePriceModifyDiskBackupQuotaRequest" });
   }
 }
-function __c43(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          DiskPrice: S.optional(__S(184, __c23, 0)),
+          DiskPrice: S.optional(__S(192, __c24, 0)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "InquirePriceModifyDiskBackupQuotaResponse" });
   }
 }
-function __c44(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3074,26 +3242,14 @@ function __c44(j: number): any {
       ).annotate({ identifier: "InquirePriceModifyDiskExtraPerformanceRequest" });
   }
 }
-function __c45(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          InstanceId: S.String,
-          RemoteDiskIds: __S(264, __c33, 0),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "cbs", version: "2017-03-12", action: "AttachRemoteDisks" })),
-      ).annotate({ identifier: "AttachRemoteDisksRequest" });
-  }
-}
-function __c46(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(64, __c8, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          DiskChargePrepaidSet: __S(368, __c46, 0),
+          DiskChargePrepaidSet: __S(392, __c49, 0),
           RemoteDiskIds: __S(264, __c33, 0),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -3106,7 +3262,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "InquirePriceRenewRemoteDisksRequest" });
   }
 }
-function __c47(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3126,7 +3282,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "InquiryPriceCreateDisksRequest" });
   }
 }
-function __c48(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(48, __c6, 0));
@@ -3134,7 +3290,7 @@ function __c48(j: number): any {
       return S.suspend(() =>
         S.Struct({
           DiskIds: __S(264, __c33, 0),
-          DiskChargePrepaids: S.optional(__S(384, __c48, 0)),
+          DiskChargePrepaids: S.optional(__S(408, __c51, 0)),
           NewDeadline: S.optional(S.String),
           ProjectId: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -3144,7 +3300,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "InquiryPriceRenewDisksRequest" });
   }
 }
-function __c49(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3163,7 +3319,7 @@ function __c49(j: number): any {
         }),
       ).annotate({ identifier: "DetailPrice" });
     case 1:
-      return S.Array(__S(392, __c49, 0));
+      return S.Array(__S(416, __c52, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3176,19 +3332,19 @@ function __c49(j: number): any {
           UnitPriceDiscountHigh: S.optional(S.NullOr(S.String)),
           DiscountPriceHigh: S.optional(S.NullOr(S.String)),
           UnitPrice: S.optional(S.NullOr(S.Number)),
-          DetailPrices: S.optional(__S(393, __c49, 1)),
+          DetailPrices: S.optional(__S(417, __c52, 1)),
         }),
       ).annotate({ identifier: "PrepayPrice" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          DiskPrice: S.optional(__S(394, __c49, 2)),
+          DiskPrice: S.optional(__S(418, __c52, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "InquiryPriceRenewDisksResponse" });
   }
 }
-function __c50(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3204,7 +3360,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "InquiryPriceResizeDiskRequest" });
   }
 }
-function __c51(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3213,7 +3369,7 @@ function __c51(j: number): any {
           IsActivated: S.optional(S.Boolean),
           IsPermanent: S.optional(S.Boolean),
           AutoSnapshotPolicyName: S.optional(S.String),
-          Policy: S.optional(__S(585, __c73, 1)),
+          Policy: S.optional(__S(617, __c77, 1)),
           RetentionDays: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -3226,7 +3382,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "ModifyAutoSnapshotPolicyAttributeRequest" });
   }
 }
-function __c52(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3245,7 +3401,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "ModifyDiskAttributesRequest" });
   }
 }
-function __c53(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3259,7 +3415,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "ModifyDiskBackupQuotaRequest" });
   }
 }
-function __c54(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3273,7 +3429,21 @@ function __c54(j: number): any {
       ).annotate({ identifier: "ModifyDiskExtraPerformanceRequest" });
   }
 }
-function __c55(j: number): any {
+function __c58(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          AutoSnapshotPolicyId: S.String,
+          DiskIds: S.optional(__S(264, __c33, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "cbs", version: "2017-03-12", action: "BindAutoSnapshotPolicy" }),
+        ),
+      ).annotate({ identifier: "BindAutoSnapshotPolicyRequest" });
+  }
+}
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3288,7 +3458,39 @@ function __c55(j: number): any {
       ).annotate({ identifier: "ModifyDisksChargeTypeRequest" });
   }
 }
-function __c56(j: number): any {
+function __c60(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          KmsKeyId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DefaultEncryptionInput" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          BindAutoSnapshotPolicy: S.optional(__S(264, __c33, 0)),
+          BackupDeleteDisk: S.optional(__S(264, __c33, 0)),
+          DefaultEncryption: S.optional(__S(480, __c60, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "cbs",
+            version: "2017-03-12",
+            action: "ModifyDiskSecurityConfigurations",
+          }),
+        ),
+      ).annotate({ identifier: "ModifyDiskSecurityConfigurationsRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          DefaultEncryption: S.optional(__S(216, __c27, 0)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ModifyDiskSecurityConfigurationsResponse" });
+  }
+}
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3303,21 +3505,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "ModifyDisksRenewFlagRequest" });
   }
 }
-function __c57(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          AutoSnapshotPolicyId: S.String,
-          DiskIds: S.optional(__S(264, __c33, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "cbs", version: "2017-03-12", action: "BindAutoSnapshotPolicy" }),
-        ),
-      ).annotate({ identifier: "BindAutoSnapshotPolicyRequest" });
-  }
-}
-function __c58(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3333,7 +3521,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "ModifyRemoteDiskAttributesRequest" });
   }
 }
-function __c59(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3349,7 +3537,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "ModifySnapshotAttributeRequest" });
   }
 }
-function __c60(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3368,7 +3556,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "ModifySnapshotsSharePermissionRequest" });
   }
 }
-function __c61(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3380,7 +3568,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "RenewDiskRequest" });
   }
 }
-function __c62(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3392,7 +3580,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "RenewRemoteDiskRequest" });
   }
 }
-function __c63(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3404,7 +3592,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "ResizeDiskRequest" });
   }
 }
-function __c64(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3421,48 +3609,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "SwitchParameterCreateRemoteDisksRequest" });
   }
 }
-function __c65(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "cbs",
-            version: "2017-03-12",
-            action: "SwitchParameterRenewRemoteDisks",
-          }),
-        ),
-      ).annotate({ identifier: "SwitchParameterRenewRemoteDisksRequest" });
-  }
-}
-function __c66(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          DiskIds: __S(264, __c33, 0),
-          DeleteSnapshot: S.optional(S.Number),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "cbs", version: "2017-03-12", action: "TerminateDisks" })),
-      ).annotate({ identifier: "TerminateDisksRequest" });
-  }
-}
-function __c67(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          RemoteDiskIds: __S(264, __c33, 0),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "cbs", version: "2017-03-12", action: "TerminateRemoteDisks" }),
-        ),
-      ).annotate({ identifier: "TerminateRemoteDisksRequest" });
-  }
-}
-function __c68(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3488,7 +3635,48 @@ function __c68(j: number): any {
       ).annotate({ identifier: "CopyAutoSnapshotPolicyCrossAccountResponse" });
   }
 }
-function __c69(j: number): any {
+function __c70(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "cbs",
+            version: "2017-03-12",
+            action: "SwitchParameterRenewRemoteDisks",
+          }),
+        ),
+      ).annotate({ identifier: "SwitchParameterRenewRemoteDisksRequest" });
+  }
+}
+function __c71(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          DiskIds: __S(264, __c33, 0),
+          DeleteSnapshot: S.optional(S.Number),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "cbs", version: "2017-03-12", action: "TerminateDisks" })),
+      ).annotate({ identifier: "TerminateDisksRequest" });
+  }
+}
+function __c72(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          RemoteDiskIds: __S(264, __c33, 0),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "cbs", version: "2017-03-12", action: "TerminateRemoteDisks" }),
+        ),
+      ).annotate({ identifier: "TerminateRemoteDisksRequest" });
+  }
+}
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3503,7 +3691,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "UnbindAutoSnapshotPolicyRequest" });
   }
 }
-function __c70(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3526,22 +3714,22 @@ function __c70(j: number): any {
         }),
       ).annotate({ identifier: "SnapshotCopyResult" });
     case 2:
-      return S.Array(__S(561, __c70, 1));
+      return S.Array(__S(593, __c74, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          SnapshotCopyResultSet: S.optional(__S(562, __c70, 2)),
+          SnapshotCopyResultSet: S.optional(__S(594, __c74, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CopySnapshotCrossRegionsResponse" });
   }
 }
-function __c71(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Policy: __S(585, __c73, 1),
+          Policy: __S(617, __c77, 1),
           DryRun: S.optional(S.Boolean),
           IsActivated: S.optional(S.Boolean),
           AutoSnapshotPolicyName: S.optional(S.String),
@@ -3562,28 +3750,28 @@ function __c71(j: number): any {
       ).annotate({ identifier: "CreateAutoSnapshotPolicyResponse" });
   }
 }
-function __c72(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
   }
 }
-function __c73(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Hour: __S(576, __c72, 0),
-          DayOfWeek: S.optional(__S(576, __c72, 0)),
-          DayOfMonth: S.optional(__S(576, __c72, 0)),
+          Hour: __S(608, __c76, 0),
+          DayOfWeek: S.optional(__S(608, __c76, 0)),
+          DayOfMonth: S.optional(__S(608, __c76, 0)),
           IntervalDays: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Policy" });
     case 1:
-      return S.Array(__S(584, __c73, 0));
+      return S.Array(__S(616, __c77, 0));
   }
 }
-function __c74(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

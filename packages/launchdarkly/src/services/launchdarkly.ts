@@ -115,7 +115,7 @@ export class NotFound
         ]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -368,7 +368,7 @@ export interface MetricDenominatorRep {
   unitAggregationField?: string | undefined;
   /** For a numeric denominator, the column holding the numeric value */
   valueColumn?: string | undefined;
-  /** The data source for the denominator events. Uses 'launchdarkly-hosted' for SDK-tracked events. */
+  /** The data source for the denominator events. Omit to use the numerator's data source. For a warehouse numerator, the denominator always uses a warehouse data source; 'launchdarkly-hosted' applies only when the numerator is LD-hosted. */
   dataSource?: MetricDataSourceRefRep | undefined;
   /** Optional filters to narrow which denominator events are included */
   filters?: Filter | undefined;
@@ -2226,9 +2226,9 @@ export interface CreateTokenRequest {
   serviceToken?: boolean | undefined;
   /** The default API version for this token */
   defaultApiVersion?: number | undefined;
-  /** Timestamp of when the access token should expire, as a Unix epoch time in milliseconds. If omitted, the token gets the account's default expiry for its token type, if one is set, and otherwise does not expire. */
+  /** Timestamp of when the access token should expire, as a Unix epoch time in milliseconds. If omitted, the token gets the account's default expiry for its token type. If there is no default but there is a maximum, the token gets the maximum. If neither is set, the token does not expire. */
   expiry?: number | undefined;
-  /** Set to true to create a token that does not expire, instead of one that gets the account's default expiry. Cannot be combined with expiry. Rejected when the account requires tokens of this type to expire. */
+  /** Set to true to create a token that does not expire, instead of one that gets the account's default or maximum expiry. Cannot be combined with expiry. Rejected when a maximum expiry is set for this token type. */
   neverExpires?: boolean | undefined;
 }
 /** A list of custom role IDs to use as access limits for the access token */
@@ -3184,9 +3184,13 @@ export interface GetAdaptiveTriggerRequest {
 }
 export type AdaptiveTriggerResourceKind = "flag" | "ai-config";
 export type ObservabilityAlertSourceType = "observabilityAlert";
+/** Optional list of alert group-by values that can fire this trigger. When omitted or empty, all groups fire the trigger. */
+export type ObservabilityAlertSourceGroupByValuesList = Array<string>;
 export interface ObservabilityAlertSource {
   type: ObservabilityAlertSourceType | (string & {});
   alertId: number;
+  /** Optional list of alert group-by values that can fire this trigger. When omitted or empty, all groups fire the trigger. */
+  groupByValues?: ObservabilityAlertSourceGroupByValuesList | undefined;
 }
 export type VariationAdaptiveTriggerInstructionKind =
   | "updateFallthroughVariationOrRollout"
@@ -3372,7 +3376,7 @@ export interface GetAgentSkillRequest {
   /** The agent skill key */
   skillKey: string;
 }
-export interface MaintainerMember {
+export interface AIConfigMaintainerMaintainerMember {
   /** The member ID */
   _id: string;
   /** The member email address */
@@ -3383,15 +3387,19 @@ export interface MaintainerMember {
   lastName?: string | undefined;
   /** The member role */
   role: string;
+  kind: string;
 }
-export interface AiConfigsMaintainerTeam {
+export interface AIConfigMaintainerAiConfigsMaintainerTeam {
   /** The team key */
   key: string;
   /** The team name */
   name: string;
+  kind: string;
 }
 /** The member or team that maintains this resource */
-export type AIConfigMaintainer = MaintainerMember | AiConfigsMaintainerTeam;
+export type AIConfigMaintainer =
+  | AIConfigMaintainerMaintainerMember
+  | AIConfigMaintainerAiConfigsMaintainerTeam;
 /** Tags for the agent skill. Tags can be used in custom role policies. */
 export type AgentSkillTagsList = Array<string>;
 /** A version of an AI tool in the same project that an agent skill version pins. */
@@ -4934,7 +4942,7 @@ export interface CallerIdentityRep {
   clientName?: string | undefined;
   /** The resources (RFC 8707) the OAuth access token was issued for. Only present for OAuth access tokens issued for a specific resource. */
   audience?: CallerIdentityRepAudienceList | undefined;
-  /** When the OAuth access token expires. Only present for OAuth access tokens. */
+  /** When the identified token expires. Present for OAuth access tokens and for API access tokens that have an expiry. Omitted when that token does not expire, and when authenticating with a child access token so the child's short lifetime is not attributed to the parent tokenId. */
   expiresAt?: number | undefined;
   tokenName?: string | undefined;
   tokenId?: string | undefined;
@@ -6277,6 +6285,8 @@ export interface ModelConfig {
   costPerOutputToken?: number | undefined;
   /** Cost per cached input token in USD */
   costPerCachedInputToken?: number | undefined;
+  /** Cost per input token written to the prompt cache in USD */
+  costPerCacheCreationInputToken?: number | undefined;
   /** Whether the model is on the project's restricted list. Config variations cannot select a restricted model. To change this, use the add or remove restricted models endpoints. */
   isRestricted: boolean;
   /** Number of distinct AgentControl configs that reference this model */
@@ -8642,7 +8652,7 @@ export interface DenominatorPost {
   eventName?: string | undefined;
   /** Whether the denominator aggregates a numeric value. Required. */
   isNumeric?: boolean | undefined;
-  /** Warehouse data source for the denominator events. Omit or use 'launchdarkly-hosted' for SDK-tracked events. */
+  /** The data source for the denominator events. Omit to use the numerator's data source. For a warehouse numerator, the denominator always uses a warehouse data source; 'launchdarkly-hosted' applies only when the numerator is LD-hosted. */
   dataSource?: MetricDataSourceRefRep | undefined;
   /** How the denominator's events are aggregated per unit. One of: average, sum, count_distinct. Required. */
   unitAggregationType?: string | undefined;
@@ -9584,7 +9594,7 @@ export const createTeamMember: API.OperationMethod<
 }));
 
 export type CreateTokenError = BadRequest | Forbidden | LaunchDarklyOpError;
-/** Create access token Create a new access token. */
+/** Create access token Create a new access token. If you omit both `expiry` and `neverExpires`, the token gets the account's default expiry for its token type. If there is no default but there is a maximum, the token gets the maximum. If neither is set, the token does not expire. If a maximum is set, `neverExpires` and any `expiry` beyond the maximum are rejected. In the LaunchDarkly UI, the Create and Clone forms preselect 30 days when neither a default nor a maximum is set. To get that lifetime from the API, send `expiry` explicitly. */
 export const createToken: API.OperationMethod<
   CreateTokenRequest,
   Token,
@@ -14281,7 +14291,7 @@ export type UpdateTokenError =
   | Conflict
   | UnprocessableEntity
   | LaunchDarklyOpError;
-/** Patch access token Update an access token's settings. Updating an access token uses a [JSON patch](https://datatracker.ietf.org/doc/html/rfc6902) representation of the desired changes. To learn more, read [Updates](https://launchdarkly.com/docs/api#updates). */
+/** Patch access token Update an access token's settings. Updating an access token uses a [JSON patch](https://datatracker.ietf.org/doc/html/rfc6902) representation of the desired changes. To learn more, read [Updates](https://launchdarkly.com/docs/api#updates). <br /><br />Changing `expiry` requires the `updateAccessTokenExpiry` action. */
 export const updateToken: API.OperationMethod<
   UpdateTokenRequest,
   Token,
@@ -15744,6 +15754,7 @@ function __c53(j: number): any {
           costPerInputToken: S.optional(S.Number),
           costPerOutputToken: S.optional(S.Number),
           costPerCachedInputToken: S.optional(S.Number),
+          costPerCacheCreationInputToken: S.optional(S.Number),
           isRestricted: S.Boolean,
           usedInCount: S.optional(S.Number),
         }),
@@ -21516,6 +21527,7 @@ function __c314(j: number): any {
         S.Struct({
           type: S.String,
           alertId: S.Number,
+          groupByValues: S.optional(__S(9280, __c290, 0)),
         }),
       ).annotate({ identifier: "ObservabilityAlertSource" });
     case 1:
@@ -22532,13 +22544,6 @@ function __c348(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          key: S.String,
-          name: S.String,
-        }),
-      ).annotate({ identifier: "AiConfigsMaintainerTeam" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           name: S.String,
           kind: S.String,
           description: S.optional(S.String),
@@ -22559,6 +22564,13 @@ function __c348(j: number): any {
           defaults: S.optional(__S(9440, __c295, 0)),
         }),
       ).annotate({ identifier: "ExpandedFlagRep" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "AIConfigRep" });
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -22571,9 +22583,9 @@ function __c348(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kind: S.String,
-          aiConfig: S.optional(__S(11136, __c348, 0)),
+          aiConfig: S.optional(__S(11137, __c348, 1)),
           experiment: S.optional(__S(11138, __c348, 2)),
-          flag: S.optional(__S(11137, __c348, 1)),
+          flag: S.optional(__S(11136, __c348, 0)),
           segment: S.optional(__S(11237, __c351, 5)),
         }),
       ).annotate({ identifier: "ExpandedResourceRep" });
@@ -22606,7 +22618,7 @@ function __c348(j: number): any {
           approvalSettings: S.optional(__S(10592, __c331, 0)),
           project: S.optional(__S(11200, __c350, 0)),
           environments: S.optional(__S(3680, __c115, 0)),
-          flag: S.optional(__S(11137, __c348, 1)),
+          flag: S.optional(__S(11136, __c348, 0)),
           resource: S.optional(__S(11139, __c348, 3)),
         }),
       ).annotate({ identifier: "ExpandableApprovalRequestResponse" });

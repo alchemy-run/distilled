@@ -4,9 +4,9 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { YandexCloudServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
+import { YandexCloudGrpcProtocol } from "../protocol-grpc.ts";
 import {
   YandexCloudProtocol,
-  YandexCloudGrpcProtocol,
   type YandexCloudOpError,
   type YandexCloudOpContext,
 } from "../protocol.ts";
@@ -50,7 +50,7 @@ export interface CreateEpisodeRequest {
   /** Episode finish time. */
   finishTime?: string | undefined;
   /** Enables episode DVR mode. Determines how many last seconds of the stream are available. Possible values: * `0`: infinite dvr size, the full length of the stream allowed to display * `>0`: size of dvr window in seconds, the minimum value is 30s */
-  dvrSeconds?: string | undefined;
+  dvrSeconds?: bigint | undefined;
   /** ID of the style preset. */
   stylePresetId?: string | undefined;
   /** Episode is publicly available. */
@@ -200,7 +200,7 @@ export interface Episode {
   /** Timestamp marking the end of the episode content. */
   finishTime?: string | undefined;
   /** Controls the Digital Video Recording (DVR) functionality for the episode. Determines how many seconds of the stream are available for time-shifted viewing. Possible values: * `0`: Infinite DVR size, the full length of the stream is available for viewing. * `>0`: Size of DVR window in seconds, the minimum value is 30s. */
-  dvrSeconds: string;
+  dvrSeconds: bigint;
   /** Current visibility status controlling whether the episode is publicly available. */
   visibilityStatus: EpisodeVisibilityStatus;
   /** Identifier of the style preset used in the player during episode playback. */
@@ -241,7 +241,7 @@ export interface GetEpisodeResponse {
   /** Timestamp marking the end of the episode content. */
   finishTime?: string | undefined;
   /** Controls the Digital Video Recording (DVR) functionality for the episode. Determines how many seconds of the stream are available for time-shifted viewing. Possible values: * `0`: Infinite DVR size, the full length of the stream is available for viewing. * `>0`: Size of DVR window in seconds, the minimum value is 30s. */
-  dvrSeconds: string;
+  dvrSeconds: bigint;
   /** Current visibility status controlling whether the episode is publicly available. */
   visibilityStatus: EpisodeVisibilityStatus;
   /** Identifier of the style preset used in the player during episode playback. */
@@ -301,7 +301,7 @@ export interface ListEpisodesRequest {
   /** ID of the stream line containing the episodes to list. */
   lineId?: string | undefined;
   /** The maximum number of episodes to return per page. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token for retrieving the next page of results. This token is obtained from the next_page_token field in the previous ListEpisodesResponse. */
   pageToken?: string | undefined;
   /** Specifies the ordering of results. Format is "<field> <order>" (e.g., "createdAt desc"). Default: "id asc". Supported fields: ["id", "createdAt", "updatedAt"]. Both snake_case and camelCase field names are supported. */
@@ -363,7 +363,7 @@ export interface UpdateEpisodeRequest {
   /** Episode finish time. */
   finishTime?: string | undefined;
   /** Enables episode DVR mode. Determines how many last seconds of the stream are available. Possible values: * `0`: infinite dvr size, the full length of the stream allowed to display * `>0`: size of dvr window in seconds, the minimum value is 30s */
-  dvrSeconds?: string | undefined;
+  dvrSeconds?: bigint | undefined;
   /** New ID of the style preset to be applied to the episode player. */
   stylePresetId?: string | undefined;
   /** Episode is publicly available. */
@@ -612,7 +612,7 @@ function __c0(j: number): any {
           thumbnailId: S.optional(S.String),
           startTime: S.optional(S.String),
           finishTime: S.optional(S.String),
-          dvrSeconds: S.optional(S.String),
+          dvrSeconds: S.optional(S.BigInt.pipe(T.BigIntString())),
           stylePresetId: S.optional(S.String),
           publicAccess: S.optional(__S(8, __c2, 0)),
           signUrlAccess: S.optional(__S(8, __c2, 0)),
@@ -634,20 +634,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(4, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(5, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -698,7 +698,7 @@ function __c5(j: number): any {
           thumbnailId: S.optional(S.String),
           startTime: S.optional(S.String),
           finishTime: S.optional(S.String),
-          dvrSeconds: S.optional(S.String),
+          dvrSeconds: S.optional(S.BigInt.pipe(T.BigIntString())),
           stylePresetId: S.optional(S.String),
           publicAccess: S.optional(__S(8, __c2, 0)),
           signUrlAccess: S.optional(__S(8, __c2, 0)),
@@ -766,7 +766,7 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          episodes: __S(40, __c10, 0),
+          episodes: __S(40, __c10, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetBatchResponse" });
   }
@@ -776,17 +776,19 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          streamId: S.String,
-          lineId: S.String,
-          title: S.String,
-          description: S.String,
-          thumbnailId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          streamId: S.String.pipe(S.withDecodingDefaultKey("")),
+          lineId: S.String.pipe(S.withDecodingDefaultKey("")),
+          title: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          thumbnailId: S.String.pipe(S.withDecodingDefaultKey("")),
           startTime: S.optional(S.String),
           finishTime: S.optional(S.String),
-          dvrSeconds: S.String,
-          visibilityStatus: S.String,
-          stylePresetId: S.String,
+          dvrSeconds: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          visibilityStatus: S.String.pipe(
+            S.withDecodingDefaultKey("VISIBILITY_STATUS_UNSPECIFIED"),
+          ),
+          stylePresetId: S.String.pipe(S.withDecodingDefaultKey("")),
           publicAccess: S.optional(__S(8, __c2, 0)),
           signUrlAccess: S.optional(__S(8, __c2, 0)),
           createdAt: S.optional(S.String),
@@ -836,8 +838,8 @@ function __c12(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          url: S.String,
-          type: S.String,
+          url: S.String.pipe(S.withDecodingDefaultKey("")),
+          type: S.String.pipe(S.withDecodingDefaultKey("MANIFEST_TYPE_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "Manifest" });
     case 2:
@@ -845,7 +847,7 @@ function __c12(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          manifests: __S(50, __c12, 2),
+          manifests: __S(50, __c12, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetManifestsResponse" });
   }
@@ -878,8 +880,8 @@ function __c13(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          playerUrl: S.String,
-          html: S.String,
+          playerUrl: S.String.pipe(S.withDecodingDefaultKey("")),
+          html: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GetPlayerURLResponse" });
   }
@@ -891,7 +893,7 @@ function __c14(j: number): any {
         S.Struct({
           streamId: S.optional(S.String.pipe(T.Query())),
           lineId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -907,8 +909,8 @@ function __c14(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          episodes: __S(40, __c10, 0),
-          nextPageToken: S.String,
+          episodes: __S(40, __c10, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListEpisodesResponse" });
   }

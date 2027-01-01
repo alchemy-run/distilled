@@ -37,6 +37,30 @@ export type CreateContainerRequestSecretEnvironmentVariablesMap = {
 export type ContainerPrivacy = "unknown_privacy" | "public" | "private";
 export type ContainerProtocol = "unknown_protocol" | "http1" | "h2c";
 export type ContainerSandbox = "unknown_sandbox" | "v1" | "v2";
+export interface ContainerScalingOption {
+  /** Scale depending on the number of concurrent requests being processed per container instance. The threshold value is the number of concurrent requests above which the container will be scaled up. One of concurrent_requests_threshold, cpu_usage_threshold, memory_usage_threshold is required. */
+  concurrent_requests_threshold?: number | null | undefined;
+  /** Scale depending on the CPU usage of a container instance. The threshold value is the percentage of CPU usage above which the container will be scaled up. One of concurrent_requests_threshold, cpu_usage_threshold, memory_usage_threshold is required. */
+  cpu_usage_threshold?: number | null | undefined;
+  /** Scale depending on the memory usage of a container instance. The threshold value is the percentage of memory usage above which the container will be scaled up. One of concurrent_requests_threshold, cpu_usage_threshold, memory_usage_threshold is required. */
+  memory_usage_threshold?: number | null | undefined;
+}
+export interface ContainerProbeHTTPProbe {
+  /** HTTP path to perform the check on. */
+  path?: string | undefined;
+}
+export interface ContainerProbe {
+  /** Number of consecutive failures before considering the container as unhealthy. Unhealthy containers do not receive traffic from incoming requests. */
+  failure_threshold?: number | undefined;
+  /** Time interval between checks. (in seconds) */
+  interval?: string | null | undefined;
+  /** Duration before the check times out. (in seconds) */
+  timeout?: string | null | undefined;
+  /** Perform TCP check on the container. The check is successful if a TCP connection can be established with the container within the specified timeout. One of tcp, http is required. */
+  tcp?: unknown | null | undefined;
+  /** Perform HTTP check on the container. The check is successful if an HTTP request to the specified path returns a successful status code (e.g. 2XX or 3XX) within the specified timeout. One of tcp, http is required. */
+  http?: ContainerProbeHTTPProbe | null | undefined;
+}
 /** Tags of the Serverless Container. */
 export type CreateContainerRequestTagsList = Array<string>;
 /** Container command. Command executed when the container starts. This overrides the default command defined in the container image. This is usually the main executable, or ENTRYPOINT script to run. */
@@ -81,11 +105,11 @@ export interface CreateContainerRequest {
   /** Local storage limit of the container (in bytes). (in bytes) */
   local_storage_limit_bytes?: number | null | undefined;
   /** Parameter used to decide when to scale up or down. */
-  scaling_option?: unknown | undefined;
+  scaling_option?: ContainerScalingOption | undefined;
   /** Defines how to check if the container is running and healthy. If the liveness probe fails, the container will be marked as unhealthy, and won't receive traffic anymore. It is performed periodically during the container's lifetime. The liveness probe is not executed until the startup probe (if defined) is successful. Possible check types: - http: Perform HTTP check on the container with the specified path. - tcp: Perform TCP check on the container. */
-  liveness_probe?: unknown | undefined;
+  liveness_probe?: ContainerProbe | undefined;
   /** Defines how to check if the container has started successfully. If the startup probe fails, the container will be restarted. This check is useful for applications that might take a long time to start. It is only performed when the container is starting. Possible check types: - http: Perform HTTP check on the container with the specified path. - tcp: Perform TCP check on the container. */
-  startup_probe?: unknown | undefined;
+  startup_probe?: ContainerProbe | undefined;
   /** Tags of the Serverless Container. */
   tags?: CreateContainerRequestTagsList | undefined;
   /** ID of the Private Network the container is connected to. When connected to a Private Network, the container can access other Scaleway resources in this Private Network. */
@@ -167,11 +191,11 @@ export interface Container {
   /** Execution environment of the container. */
   sandbox?: ContainerSandbox | undefined;
   /** Parameter used to decide when to scale up or down. */
-  scaling_option?: unknown | undefined;
+  scaling_option?: ContainerScalingOption | undefined;
   /** Defines how to check if the container is running and healthy. If the liveness probe fails, the container will be marked as unhealthy, and won't receive traffic anymore. It is performed periodically during the container's lifetime. The liveness probe is not executed until the startup probe (if defined) is successful. Possible check types: - http: Perform HTTP check on the container with the specified path. - tcp: Perform TCP check on the container. */
-  liveness_probe?: unknown | undefined;
+  liveness_probe?: ContainerProbe | undefined;
   /** Defines how to check if the container has started successfully. If the startup probe fails, the container will be restarted. This check is useful for applications that might take a long time to start. It is only performed when the container is starting. Possible check types: - http: Perform HTTP check on the container with the specified path. - tcp: Perform TCP check on the container. */
-  startup_probe?: unknown | undefined;
+  startup_probe?: ContainerProbe | undefined;
   /** Tags of the Serverless Container. */
   tags?: ContainerTagsList | undefined;
   /** ID of the Private Network the container is connected to. When connected to a Private Network, the container can access other Scaleway resources in this Private Network. (UUID format) */
@@ -707,9 +731,9 @@ export interface UpdateContainerRequest {
   /** Local storage limit of the container (in bytes). (in bytes) */
   local_storage_limit_bytes?: number | null | undefined;
   /** Parameter used to decide when to scale up or down. */
-  scaling_option?: unknown | undefined;
+  scaling_option?: ContainerScalingOption | undefined;
   /** Defines how to check if the container is running and healthy. If the liveness probe fails, the container will be marked as unhealthy, and won't receive traffic anymore. It is performed periodically during the container's lifetime. The liveness probe is not executed until the startup probe (if defined) is successful. Possible check types: - http: Perform HTTP check on the container with the specified path. - tcp: Perform TCP check on the container. */
-  liveness_probe?: unknown | undefined;
+  liveness_probe?: ContainerProbe | undefined;
   /** Defines how to check if the container has started successfully. If the startup probe fails, the container will be restarted. This check is useful for applications that might take a long time to start. It is only performed when the container is starting. Possible check types: - http: Perform HTTP check on the container with the specified path. - tcp: Perform TCP check on the container. */
   startup_probe?: UpdateContainerRequestProbe | undefined;
   /** Tags of the Serverless Container. */
@@ -841,7 +865,7 @@ export const createContainer: API.OperationMethod<
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateContainerRequest>,
-  output: __S(32, __c4, 0) as any as S.Schema<Container>,
+  output: __S(35, __c4, 3) as any as S.Schema<Container>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -913,7 +937,7 @@ export const deleteContainer: API.OperationMethod<
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(200, __c25, 0) as any as S.Schema<DeleteContainerRequest>,
-  output: __S(32, __c4, 0) as any as S.Schema<Container>,
+  output: __S(35, __c4, 3) as any as S.Schema<Container>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -985,7 +1009,7 @@ export const getContainer: API.OperationMethod<
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(232, __c29, 0) as any as S.Schema<GetContainerRequest>,
-  output: __S(32, __c4, 0) as any as S.Schema<Container>,
+  output: __S(35, __c4, 3) as any as S.Schema<Container>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -1209,7 +1233,7 @@ export const redeployContainer: API.OperationMethod<
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(120, __c15, 0) as any as S.Schema<RedeployContainerRequest>,
-  output: __S(32, __c4, 0) as any as S.Schema<Container>,
+  output: __S(35, __c4, 3) as any as S.Schema<Container>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -1227,7 +1251,7 @@ export const updateContainer: API.OperationMethod<
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(130, __c16, 2) as any as S.Schema<UpdateContainerRequest>,
-  output: __S(32, __c4, 0) as any as S.Schema<Container>,
+  output: __S(35, __c4, 3) as any as S.Schema<Container>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -1314,9 +1338,9 @@ function __c0(j: number): any {
           https_connections_only: S.optional(S.NullOr(S.Boolean)),
           sandbox: S.optional(S.String),
           local_storage_limit_bytes: S.optional(S.NullOr(S.Number)),
-          scaling_option: S.optional(S.Unknown),
-          liveness_probe: S.optional(S.Unknown),
-          startup_probe: S.optional(S.Unknown),
+          scaling_option: S.optional(__S(32, __c4, 0)),
+          liveness_probe: S.optional(__S(34, __c4, 2)),
+          startup_probe: S.optional(__S(34, __c4, 2)),
           tags: S.optional(__S(8, __c1, 0)),
           private_network_id: S.optional(S.NullOr(S.String)),
           command: S.optional(__S(8, __c1, 0)),
@@ -1357,6 +1381,30 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          concurrent_requests_threshold: S.optional(S.NullOr(S.Number)),
+          cpu_usage_threshold: S.optional(S.NullOr(S.Number)),
+          memory_usage_threshold: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "ContainerScalingOption" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          path: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ContainerProbeHTTPProbe" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          failure_threshold: S.optional(S.Number),
+          interval: S.optional(S.NullOr(S.String)),
+          timeout: S.optional(S.NullOr(S.String)),
+          tcp: S.optional(S.NullOr(S.Unknown)),
+          http: S.optional(S.NullOr(__S(33, __c4, 1))),
+        }),
+      ).annotate({ identifier: "ContainerProbe" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           id: S.optional(S.String),
           srn: S.optional(S.String),
           name: S.optional(S.String),
@@ -1380,9 +1428,9 @@ function __c4(j: number): any {
           port: S.optional(S.Number),
           https_connections_only: S.optional(S.Boolean),
           sandbox: S.optional(S.String),
-          scaling_option: S.optional(S.Unknown),
-          liveness_probe: S.optional(S.Unknown),
-          startup_probe: S.optional(S.Unknown),
+          scaling_option: S.optional(__S(32, __c4, 0)),
+          liveness_probe: S.optional(__S(34, __c4, 2)),
+          startup_probe: S.optional(__S(34, __c4, 2)),
           tags: S.optional(__S(8, __c1, 0)),
           private_network_id: S.optional(S.NullOr(S.String)),
           command: S.optional(__S(8, __c1, 0)),
@@ -1543,7 +1591,7 @@ function __c11(j: number): any {
         ),
       ).annotate({ identifier: "ListContainersRequest" });
     case 1:
-      return S.Array(__S(32, __c4, 0));
+      return S.Array(__S(35, __c4, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1708,8 +1756,8 @@ function __c16(j: number): any {
           https_connection_only: S.optional(S.NullOr(S.Boolean)),
           sandbox: S.optional(S.String),
           local_storage_limit_bytes: S.optional(S.NullOr(S.Number)),
-          scaling_option: S.optional(S.Unknown),
-          liveness_probe: S.optional(S.Unknown),
+          scaling_option: S.optional(__S(32, __c4, 0)),
+          liveness_probe: S.optional(__S(34, __c4, 2)),
           startup_probe: S.optional(__S(129, __c16, 1)),
           tags: S.optional(S.NullOr(__S(136, __c17, 0))),
           private_network_id: S.optional(S.NullOr(S.String)),

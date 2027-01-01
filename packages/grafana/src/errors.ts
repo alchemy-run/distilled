@@ -46,6 +46,17 @@ export class GrafanaParseError
   }).pipe(Category.withParseError) {}
 
 /**
+ * An `/apis` call without a namespace asked Grafana for the credentials'
+ * namespace (`GET /apis/iam.grafana.app/v0alpha1/whoami`), and Grafana did
+ * not answer one. `status` is the HTTP status, when there is one.
+ */
+export class NamespaceLookupFailed
+  extends /*@__PURE__*/ Schema.TaggedError<NamespaceLookupFailed>()("NamespaceLookupFailed", {
+    message: Schema.String,
+    status: /*@__PURE__*/ Schema.optional(Schema.Number),
+  }).pipe(Category.withAuthError) {}
+
+/**
  * The errors declared on the Grafana service: any operation can return them,
  * and every generated operation lists them as its `serviceErrors`. Today that
  * is each of core's status classes (401, 403, 404, 429, the 5xx ...).

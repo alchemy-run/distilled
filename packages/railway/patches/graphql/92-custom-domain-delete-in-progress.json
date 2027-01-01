@@ -1,5 +1,5 @@
 {
-  "description": "customDomainDelete during an in-flight domain operation answers \"Cannot delete custom domain: an operation is already in progress\" under a validation code (Alchemy Railway CustomDomainDns live test, 2026-12-01). Match the message without a code, which outranks the global code-only RailwayValidationError, and declare the tag on the field so a delete can wait for the operation.",
+  "description": "customDomainDelete during an in-flight domain operation answers \"Cannot delete custom domain: an operation is already in progress\" under a validation code (Alchemy Railway CustomDomainDns live test, 2026-12-01), serviceDomainDelete answers \"Cannot delete service domain: an operation is already in progress\" under BAD_USER_INPUT (live test, 2026-12-11, traceId 8303490641007780894), and serviceDomainUpdate answers \"Cannot update service domain: an operation is already in progress\" under BAD_USER_INPUT (live test, 2026-12-16, traceId 4644803280750815723). Match the message without a code, which outranks the global code-only RailwayValidationError, and declare the tag on all three fields so callers can wait for the operation.",
   "patches": [
     {
       "op": "add",
@@ -9,6 +9,16 @@
     {
       "op": "add",
       "path": "/types/Mutation/fields/customDomainDelete/errors/-",
+      "value": "RailwayOperationInProgress"
+    },
+    {
+      "op": "add",
+      "path": "/types/Mutation/fields/serviceDomainDelete/errors/-",
+      "value": "RailwayOperationInProgress"
+    },
+    {
+      "op": "add",
+      "path": "/types/Mutation/fields/serviceDomainUpdate/errors/-",
       "value": "RailwayOperationInProgress"
     }
   ]

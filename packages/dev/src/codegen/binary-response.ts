@@ -15,15 +15,23 @@ const BLOB = "smithy.api#Blob";
 export const CONTENT_TYPE_MEMBER = "contentType";
 
 /**
- * Whether `def` is an output whose only member is a raw `Blob` body: the
- * shape a binary response converts to.
+ * Whether `def` is an output whose only body is a raw `Blob`: the shape a
+ * binary response converts to. Its other members, if any, are response
+ * headers, and none of them is already `Content-Type`.
  */
 const isBareBinaryOutput = (def: any): boolean => {
   if (def?.type !== "structure") return false;
-  const names = Object.keys(def.members ?? {});
-  if (names.length !== 1) return false;
-  const member = def.members[names[0]!];
-  return member?.target === BLOB && member.traits?.[RAW_RESPONSE_TRAIT] !== undefined;
+  const members = Object.values<any>(def.members ?? {});
+  const bodies = members.filter((m) => m?.traits?.["smithy.api#httpHeader"] === undefined);
+  return (
+    bodies.length === 1 &&
+    bodies[0].target === BLOB &&
+    bodies[0].traits?.[RAW_RESPONSE_TRAIT] !== undefined &&
+    !(CONTENT_TYPE_MEMBER in def.members) &&
+    !members.some(
+      (m) => String(m.traits?.["smithy.api#httpHeader"]).toLowerCase() === "content-type",
+    )
+  );
 };
 
 /**

@@ -1,0 +1,15 @@
+{
+  "description": "The spec makes `RepositoryStatus.webhook` and `SyncStatus.message` required and non-null, but Grafana sends both as `null` until a webhook is registered and a sync has run, so strict response validation refused every repository. On Grafana 13.4.0, 2026-12-19, a local repository (`spec.local.path: conf/provisioning`, sync off) answered `\"webhook\": null` and `\"sync\": { \"state\": \"\", \"message\": null }` on create (201), get, list, merge update, replace and `GET …/status`; no other field of those responses was null. Both members are nullable. Before this patch, those six SDK calls failed under strict response validation with `GrafanaParseError` (`Expected a union member, got an object at [\"status\"]`); after it, all six decode. `SyncStatus` and `WebhookStatus` are used only by `RepositoryStatus`. Connections and jobs share neither: a pull job's create answered no null field, and no connection was created (a GitHub connection needs a private key).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.provisioning.v0alpha1#RepositoryStatus/members/webhook/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.provisioning.v0alpha1#SyncStatus/members/message/traits/com.distilled.openapi#nullable",
+      "value": {}
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "description": "The AWS API reference documents grafanaToken as a credential, a key or a one-time code, and the model does not mark it sensitive.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.grafana#AssociateLicenseRequest/members/grafanaToken/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.grafana#WorkspaceDescription/members/grafanaToken/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.grafana#WorkspaceSummary/members/grafanaToken/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

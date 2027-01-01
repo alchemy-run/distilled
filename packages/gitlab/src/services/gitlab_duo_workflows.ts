@@ -76,7 +76,7 @@ export interface CreateAiDuoWorkflowsAgentWorkflowRequest {
     | CreateAiDuoWorkflowsAgentWorkflowRequestAdditionalContextList
     | null
     | undefined;
-  /** Internal ID of the issue that the workflow is associated with. Requires `project_id`. */
+  /** Internal ID of the issue that the workflow is associated with. Requires `project_id`, or `namespace_id` of a group for a work item of that group, such as an epic. */
   issue_id?: number | null | undefined;
   /** Internal ID of the merge request that the workflow is associated with. Requires `project_id`. */
   merge_request_id?: number | null | undefined;
@@ -203,7 +203,7 @@ export interface CreateAiDuoWorkflowsWorkflowRequest {
   ai_catalog_item_version_id?: number | null | undefined;
   /** Additional context for the flow. Each element is an object with at least `Category` and `Content` keys. `Content` is a JSON-serialized string. */
   additional_context?: CreateAiDuoWorkflowsWorkflowRequestAdditionalContextList | null | undefined;
-  /** Internal ID of the issue to associate the flow with. Requires `project_id`. */
+  /** Internal ID of the issue to associate the flow with. Requires `project_id`, or `namespace_id` of a group for a work item of that group, such as an epic. */
   issue_id?: number | null | undefined;
   /** Internal ID of the merge request to associate the flow with. Requires `project_id`. */
   merge_request_id?: number | null | undefined;
@@ -243,7 +243,7 @@ export interface APIEntitiesAiDuoWorkflowsWorkflow {
     | undefined;
   /** Flow type identifier. */
   workflow_definition?: string | undefined;
-  /** Current flow status. Possible values: `created`, `running`, `paused`, `finished`, `failed`, `stopped`, `input_required`, `plan_approval_required`, `tool_call_approval_required`, or `idle`. GitLab might add new values. */
+  /** Current flow status, in lowercase. For the possible values, see the `DuoWorkflowStatus` enum in the GraphQL API reference. GitLab might add new values. */
   status?: string | undefined;
   /** Short text summary of the workflow. */
   summary?: string | undefined;
@@ -808,7 +808,7 @@ export const createAiDuoWorkflowsToolsRiskAssessmentResult: API.OperationMethod<
 }));
 
 export type CreateAiDuoWorkflowsWorkflowError = GitLabOpError;
-/** Create a flow Creates and starts a flow. Returns `403 Forbidden` if the user must complete identity verification before using GitLab Duo Agent Platform. If `start_workflow` is `true` and the project has an empty repository, returns `422 Unprocessable entity` with `reason` set to `repository_empty`. If `start_workflow` is `true`, the flow must have a composite identity service account, either configured for the flow in the AI Catalog or behind the request's composite identity. This requirement is behind a feature flag named `enforce_composite_identity_for_api_started_workflows`, disabled by default. If the flow resolves a SAST vulnerability that already has a resolution in progress, returns `409 Conflict` with `reason` set to `resolution_in_progress` or `resolution_merge_request_open`. A resolution is in progress when a session for it is `created` or `running`, or when the vulnerability has an open merge request from a resolution. This check is behind a feature flag named `prevent_duplicate_sast_vulnerability_resolutions`, enabled by default. If the flow detects SAST false positives and a session of the flow is already running for the vulnerability, returns `409 Conflict` with `reason` set to `session_in_flight`. This check is behind a feature flag named `sast_fp_detection_one_session_per_vulnerability`, disabled by default. */
+/** Create a flow Creates and starts a flow. Returns `403 Forbidden` if the user must complete identity verification before using GitLab Duo Agent Platform. If `start_workflow` is `true` and the project has an empty repository, returns `422 Unprocessable entity` with `reason` set to `repository_empty`. If `start_workflow` is `true` and the flow resolves a SAST vulnerability detected on a branch that was deleted, returns `422 Unprocessable entity` with `reason` set to `branch_deleted`. If `start_workflow` is `true`, the flow must have a composite identity service account, either configured for the flow in the AI Catalog or behind the request's composite identity. If the flow resolves a SAST vulnerability that already has a resolution in progress, returns `409 Conflict` with `reason` set to `resolution_in_progress` or `resolution_merge_request_open`. A resolution is in progress when a session for it is `created` or `running`, or when the vulnerability has an open merge request from a resolution. If the flow detects SAST false positives and a session of the flow is already running for the vulnerability, returns `409 Conflict` with `reason` set to `session_in_flight`. This check is behind a feature flag named `sast_fp_detection_one_session_per_vulnerability`, enabled by default. */
 export const createAiDuoWorkflowsWorkflow: API.OperationMethod<
   CreateAiDuoWorkflowsWorkflowRequest,
   APIEntitiesAiDuoWorkflowsWorkflow,
@@ -968,7 +968,7 @@ export const createAiDuoWorkflowsWorkflowExecute: API.OperationMethod<
 }));
 
 export type CreateAiDuoWorkflowsWorkflowRestartError = GitLabOpError;
-/** Restart a failed or stopped workflow as a new session Creates and starts a new session with the flow, goal, noteable, source, privileges and trigger of the given workflow. The new session runs from the beginning. The original workflow is not modified and keeps its `failed` or `stopped` status. Only project-level workflows with a `failed` or `stopped` status can be restarted. Other workflows return `403 Forbidden`. Restarting a workflow while a restart of it is in progress returns `409 Conflict`, as does restarting a SAST vulnerability resolution while another resolution of the vulnerability is in progress, or a SAST false positive detection while another session of the flow is running for the vulnerability. The response describes the new session, so `id` is the ID of the new session. */
+/** Restart a failed or stopped workflow as a new session Creates and starts a new session with the flow, goal, noteable, source, privileges and trigger of the given workflow. The new session runs from the beginning. The original workflow is not modified and keeps its `failed` or `stopped` status. Only project-level workflows with a `failed` or `stopped` status can be restarted. Other workflows return `403 Forbidden`. Restarting a workflow while a restart of it is in progress returns `409 Conflict`, as does restarting a SAST vulnerability resolution while another resolution of the vulnerability is in progress, or a SAST false positive detection while another session of the flow is running for the vulnerability. Restarting a SAST vulnerability resolution whose vulnerability was detected on a deleted branch returns `422 Unprocessable entity` with `reason` set to `branch_deleted`. The response describes the new session, so `id` is the ID of the new session. */
 export const createAiDuoWorkflowsWorkflowRestart: API.OperationMethod<
   CreateAiDuoWorkflowsWorkflowRestartRequest,
   CreateAiDuoWorkflowsWorkflowRestartResponse,

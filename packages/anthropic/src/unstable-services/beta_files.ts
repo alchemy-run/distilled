@@ -74,26 +74,18 @@ export type AnthropicBeta =
   | "message-threads-2026-08-12"
   | "analytics-usage-cost-2026-08-24"
   | "experimental-claude-tag-2026-10-21"
-  | "message-batches-2024-09-24"
-  | "prompt-caching-2024-07-31"
-  | "pdfs-2024-09-25"
-  | "token-counting-2024-11-01"
-  | "token-efficient-tools-2025-02-19"
-  | "files-api-2025-04-14"
-  | "extended-cache-ttl-2025-04-11"
-  | "skills-2025-10-02"
-  | "cache-diagnosis-2026-04-07"
-  | "ce-user-management-2026-07-13"
   | "admin-ip-allowlist-2026-10-22"
   | "ce-claude-code-managed-settings-2026-10-06"
   | "ce-connectors-2026-09-16"
   | "ce-project-tags-2026-10-09"
   | "efs-2026-10-01"
   | "google-managed-data-controls-2026-09-01"
+  | "mcp-client-2026-11-21"
   | "platform-efs-attestation-2026-11-05"
+  | "resumption-2026-10-08"
+  | "thinking-display-titles-2026-12-01"
   | "user-profiles-billing-2026-10-01"
   | (string & {});
-/** Optional header to specify the beta version(s) you want to use. */
 export type DeleteFileRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface DeleteFileRequest {
   /** ID of the File. */
@@ -105,13 +97,14 @@ export interface DeleteFileRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+/** Deleted object type. For file deletion, this is always `"file_deleted"`. */
+export type BetaFileDeleteResponseType = "file_deleted";
 export interface BetaFileDeleteResponse {
   /** ID of the deleted file. */
   id: string;
   /** Deleted object type. For file deletion, this is always `"file_deleted"`. */
-  type?: string | undefined;
+  type?: BetaFileDeleteResponseType | undefined;
 }
-/** Optional header to specify the beta version(s) you want to use. */
 export type DownloadFileRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface DownloadFileRequest {
   /** ID of the File. */
@@ -128,7 +121,6 @@ export interface DownloadFileResponse {
   /** Media type of the body, from the response's `Content-Type` header (e.g. `image/jpeg`). */
   contentType?: string | undefined;
 }
-/** Optional header to specify the beta version(s) you want to use. */
 export type GetFileMetadataRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface GetFileMetadataRequest {
   /** ID of the File. */
@@ -140,12 +132,16 @@ export interface GetFileMetadataRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+/** The type of scope (e.g., `"session"`). */
+export type BetaFileScopeType = "session";
 export interface BetaFileScope {
   /** The ID of the scoping resource (e.g., the session ID). */
   id: string;
   /** The type of scope (e.g., `"session"`). */
-  type: string;
+  type: BetaFileScopeType;
 }
+/** Object type. For files, this is always `"file"`. */
+export type BetaFileMetadataSchemaType = "file";
 export interface BetaFileMetadataSchema {
   /** RFC 3339 datetime string representing when the file was created. */
   created_at: string;
@@ -164,10 +160,9 @@ export interface BetaFileMetadataSchema {
   /** Size of the file in bytes. */
   size_bytes: number;
   /** Object type. For files, this is always `"file"`. */
-  type: string;
+  type: BetaFileMetadataSchemaType;
 }
 export type ListFilesRequestIdsList = Array<string>;
-/** Optional header to specify the beta version(s) you want to use. */
 export type ListFilesRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ListFilesRequest {
   /** Opaque page cursor returned in a prior list response's `next_page`. Prefixed `page_`. */
@@ -193,7 +188,6 @@ export interface BetaFileListResponse {
   /** Opaque cursor for the next page. Supply as `?page=` to fetch the next page; null when there are no more results. */
   next_page?: string | null | undefined;
 }
-/** Optional header to specify the beta version(s) you want to use. */
 export type UploadFileRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface UploadFileRequest {
   /** Optional header to specify the beta version(s) you want to use. */

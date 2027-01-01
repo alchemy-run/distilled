@@ -142,7 +142,7 @@ export class ResourceNotFoundException
     "ResourceNotFoundException",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ServiceUnavailableException
   extends /*@__PURE__*/ S.TaggedError<ServiceUnavailableException>()(
     "ServiceUnavailableException",
@@ -179,7 +179,7 @@ export interface AssumedRoleUser {
 export interface Credentials {
   sessionToken: redacted.Redacted<string>;
   secretAccessKey: redacted.Redacted<string>;
-  accessKeyId: string;
+  accessKeyId: redacted.Redacted<string>;
   expiration: Date;
 }
 export interface AssumeRoleForPodIdentityResponse {
@@ -272,7 +272,7 @@ function __c0(j: number): any {
         S.Struct({
           sessionToken: SensitiveString,
           secretAccessKey: SensitiveString,
-          accessKeyId: S.String,
+          accessKeyId: SensitiveString,
           expiration: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
         }),
       ).annotate({ identifier: "Credentials" });

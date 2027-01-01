@@ -726,16 +726,22 @@ export interface CreateRouteByNetworkResponse {
   /** UUID of the virtual network. */
   virtualNetworkId?: string | null | undefined;
 }
+/** Whether the route matches only its hostname (`exact`) or also all of its subdomains (`suffix`). Routes created before match types were introduced use `suffix`. */
+export type CreateRouteHostnameRequestMatchType = "suffix" | "exact";
 export interface CreateRouteHostnameRequest {
   /** Cloudflare account ID */
   accountId: string;
   /** An optional description of the hostname route. */
   comment?: string | undefined;
-  /** The hostname of the route. */
+  /** The hostname of the route. Exact routes require a canonical lowercase ASCII/Punycode hostname, without a trailing dot or wildcards. Suffix routes normalize the hostname when it is written. */
   hostname?: string | undefined;
+  /** Whether the route matches only its hostname (`exact`) or also all of its subdomains (`suffix`). Routes created before match types were introduced use `suffix`. */
+  matchType?: CreateRouteHostnameRequestMatchType | (string & {}) | undefined;
   /** UUID of the tunnel. */
   tunnelId?: string | undefined;
 }
+/** Whether the route matches only its hostname (`exact`) or also all of its subdomains (`suffix`). Routes created before match types were introduced use `suffix`. */
+export type HostnameRouteMatchType = "suffix" | "exact";
 /** The type of tunnel. */
 export type CreateRouteHostnameResponseTunType = "cfd_tunnel" | "warp_connector";
 export interface CreateRouteHostnameResponse {
@@ -745,15 +751,17 @@ export interface CreateRouteHostnameResponse {
   createdAt?: string | null | undefined;
   /** Timestamp of when the resource was deleted. If `null`, the resource has not been deleted. */
   deletedAt?: string | null | undefined;
-  /** The hostname of the route. */
+  /** The hostname of the route. Exact routes require a canonical lowercase ASCII/Punycode hostname, without a trailing dot or wildcards. Suffix routes normalize the hostname when it is written. */
   hostname?: string | null | undefined;
   /** The hostname route ID. */
   id?: string | null | undefined;
+  /** Whether the route matches only its hostname (`exact`) or also all of its subdomains (`suffix`). Routes created before match types were introduced use `suffix`. */
+  matchType?: HostnameRouteMatchType | null | undefined;
   /** The type of tunnel. */
   tunType?: CreateRouteHostnameResponseTunType | null | undefined;
   /** UUID of the tunnel. */
   tunnelId?: string | null | undefined;
-  /** A user-friendly name for a tunnel. */
+  /** The name of the tunnel the route points to. Returned only by the list and resolve operations. */
   tunnelName?: string | null | undefined;
 }
 export interface CreateSubnetWarpRequest {
@@ -897,15 +905,17 @@ export interface DeleteRouteHostnameResponse {
   createdAt?: string | null | undefined;
   /** Timestamp of when the resource was deleted. If `null`, the resource has not been deleted. */
   deletedAt?: string | null | undefined;
-  /** The hostname of the route. */
+  /** The hostname of the route. Exact routes require a canonical lowercase ASCII/Punycode hostname, without a trailing dot or wildcards. Suffix routes normalize the hostname when it is written. */
   hostname?: string | null | undefined;
   /** The hostname route ID. */
   id?: string | null | undefined;
+  /** Whether the route matches only its hostname (`exact`) or also all of its subdomains (`suffix`). Routes created before match types were introduced use `suffix`. */
+  matchType?: HostnameRouteMatchType | null | undefined;
   /** The type of tunnel. */
   tunType?: DeleteRouteHostnameResponseTunType | null | undefined;
   /** UUID of the tunnel. */
   tunnelId?: string | null | undefined;
-  /** A user-friendly name for a tunnel. */
+  /** The name of the tunnel the route points to. Returned only by the list and resolve operations. */
   tunnelName?: string | null | undefined;
 }
 export interface DeleteSubnetWarpRequest {
@@ -1013,8 +1023,10 @@ export interface EditRouteHostnameRequest {
   hostnameRouteId: string;
   /** An optional description of the hostname route. */
   comment?: string | undefined;
-  /** The hostname of the route. */
+  /** The hostname of the route. Exact routes require a canonical lowercase ASCII/Punycode hostname, without a trailing dot or wildcards. Suffix routes normalize the hostname when it is written. */
   hostname?: string | undefined;
+  /** Whether the route matches only its hostname (`exact`) or also all of its subdomains (`suffix`). Routes created before match types were introduced use `suffix`. */
+  matchType?: HostnameRouteMatchType | (string & {}) | undefined;
   /** UUID of the tunnel. */
   tunnelId?: string | undefined;
 }
@@ -1027,15 +1039,17 @@ export interface EditRouteHostnameResponse {
   createdAt?: string | null | undefined;
   /** Timestamp of when the resource was deleted. If `null`, the resource has not been deleted. */
   deletedAt?: string | null | undefined;
-  /** The hostname of the route. */
+  /** The hostname of the route. Exact routes require a canonical lowercase ASCII/Punycode hostname, without a trailing dot or wildcards. Suffix routes normalize the hostname when it is written. */
   hostname?: string | null | undefined;
   /** The hostname route ID. */
   id?: string | null | undefined;
+  /** Whether the route matches only its hostname (`exact`) or also all of its subdomains (`suffix`). Routes created before match types were introduced use `suffix`. */
+  matchType?: HostnameRouteMatchType | null | undefined;
   /** The type of tunnel. */
   tunType?: EditRouteHostnameResponseTunType | null | undefined;
   /** UUID of the tunnel. */
   tunnelId?: string | null | undefined;
-  /** A user-friendly name for a tunnel. */
+  /** The name of the tunnel the route points to. Returned only by the list and resolve operations. */
   tunnelName?: string | null | undefined;
 }
 /** IP address family, either `v4` (IPv4) or `v6` (IPv6) */
@@ -1167,15 +1181,17 @@ export interface GetRouteHostnameResponse {
   createdAt?: string | null | undefined;
   /** Timestamp of when the resource was deleted. If `null`, the resource has not been deleted. */
   deletedAt?: string | null | undefined;
-  /** The hostname of the route. */
+  /** The hostname of the route. Exact routes require a canonical lowercase ASCII/Punycode hostname, without a trailing dot or wildcards. Suffix routes normalize the hostname when it is written. */
   hostname?: string | null | undefined;
   /** The hostname route ID. */
   id?: string | null | undefined;
+  /** Whether the route matches only its hostname (`exact`) or also all of its subdomains (`suffix`). Routes created before match types were introduced use `suffix`. */
+  matchType?: HostnameRouteMatchType | null | undefined;
   /** The type of tunnel. */
   tunType?: GetRouteHostnameResponseTunType | null | undefined;
   /** UUID of the tunnel. */
   tunnelId?: string | null | undefined;
-  /** A user-friendly name for a tunnel. */
+  /** The name of the tunnel the route points to. Returned only by the list and resolve operations. */
   tunnelName?: string | null | undefined;
 }
 /** IP address family, either `v4` (IPv4) or `v6` (IPv6) */
@@ -1343,6 +1359,10 @@ export interface ListRouteHostnameRequest {
   id?: string | undefined;
   /** If set, only list hostname routes that contain a substring of the given value, the filter is case-insensitive. */
   hostname?: string | undefined;
+  /** If set, only list hostname routes with the given match type. If omitted, return both exact and suffix routes. */
+  matchType?: HostnameRouteMatchType | (string & {}) | undefined;
+  /** If set, only list routes whose hostname is the given name or a subdomain of it, on DNS label boundaries. For example, `example.com` matches `example.com` and `ssh.example.com`, but not `notexample.com`. The filter is normalized to a canonical hostname and applies to both exact and suffix routes. */
+  hostnameSuffix?: string | undefined;
   /** If set, only list hostname routes that point to a specific tunnel. */
   tunnelId?: string | undefined;
   /** If set, only list hostname routes with the given comment. */
@@ -1365,15 +1385,17 @@ export interface HostnameRoute {
   createdAt?: string | null | undefined;
   /** Timestamp of when the resource was deleted. If `null`, the resource has not been deleted. */
   deletedAt?: string | null | undefined;
-  /** The hostname of the route. */
+  /** The hostname of the route. Exact routes require a canonical lowercase ASCII/Punycode hostname, without a trailing dot or wildcards. Suffix routes normalize the hostname when it is written. */
   hostname?: string | null | undefined;
   /** The hostname route ID. */
   id?: string | null | undefined;
+  /** Whether the route matches only its hostname (`exact`) or also all of its subdomains (`suffix`). Routes created before match types were introduced use `suffix`. */
+  matchType?: HostnameRouteMatchType | null | undefined;
   /** The type of tunnel. */
   tunType?: HostnameRouteTunType | null | undefined;
   /** UUID of the tunnel. */
   tunnelId?: string | null | undefined;
-  /** A user-friendly name for a tunnel. */
+  /** The name of the tunnel the route points to. Returned only by the list and resolve operations. */
   tunnelName?: string | null | undefined;
 }
 export type ListRouteHostnameResponseResult = Array<HostnameRoute>;
@@ -1543,6 +1565,24 @@ export interface ResolveRouteResponse {
   /** A user-friendly name for the virtual network. */
   virtualNetworkName?: string | null | undefined;
 }
+export interface ResolveRouteHostnameRequest {
+  /** Cloudflare account ID */
+  accountId: string;
+  /** The hostname to look up. ASCII letters are lowercased and one trailing dot is removed. Otherwise, the name must already be canonical ASCII/Punycode, without wildcards or percent-encoded hostname characters. */
+  hostname: string;
+}
+/** All covering routes in precedence order, with an exact route first and suffix routes from longest to shortest hostname. Empty if no route matches. */
+export type ResolveRouteHostnameResponseCoveringRoutes = Array<HostnameRoute>;
+export interface ResolveRouteHostnameResponse {
+  /** All covering routes in precedence order, with an exact route first and suffix routes from longest to shortest hostname. Empty if no route matches. */
+  coveringRoutes: ResolveRouteHostnameResponseCoveringRoutes;
+  /** The first covering route, or `null` if no configured route covers the hostname. */
+  effectiveRoute: HostnameRoute | null;
+  /** The normalized lookup hostname. */
+  hostname: string;
+  /** An account-scoped identifier equal to the normalized lookup hostname, even when no route matches. This is not a hostname route UUID. */
+  id: string;
+}
 export type CreateRouteError = CloudflareOpError;
 /** Create a tunnel route Routes a private network through a Cloudflare Tunnel. */
 export const createRoute: API.OperationMethod<
@@ -1551,8 +1591,8 @@ export const createRoute: API.OperationMethod<
   CreateRouteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c23, 0) as any as S.Schema<CreateRouteRequest>,
-  output: __S(192, __c24, 0) as any as S.Schema<CreateRouteResponse>,
+  input: __S(200, __c25, 0) as any as S.Schema<CreateRouteRequest>,
+  output: __S(208, __c26, 0) as any as S.Schema<CreateRouteResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1569,8 +1609,8 @@ export const createRouteByNetwork: API.OperationMethod<
   CreateRouteByNetworkError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<CreateRouteByNetworkRequest>,
-  output: __S(192, __c24, 0) as any as S.Schema<CreateRouteByNetworkResponse>,
+  input: __S(216, __c27, 0) as any as S.Schema<CreateRouteByNetworkRequest>,
+  output: __S(208, __c26, 0) as any as S.Schema<CreateRouteByNetworkResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1580,15 +1620,15 @@ export const createRouteByNetwork: API.OperationMethod<
 }));
 
 export type CreateRouteHostnameError = HostnameRouteAlreadyRouted | Forbidden | CloudflareOpError;
-/** Create hostname route Create a hostname route. */
+/** Create hostname route Create a hostname route. If `match_type` is omitted, the route matches the hostname and all of its subdomains (`suffix`). */
 export const createRouteHostname: API.OperationMethod<
   CreateRouteHostnameRequest,
   CreateRouteHostnameResponse,
   CreateRouteHostnameError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<CreateRouteHostnameRequest>,
-  output: __S(216, __c27, 0) as any as S.Schema<CreateRouteHostnameResponse>,
+  input: __S(224, __c28, 0) as any as S.Schema<CreateRouteHostnameRequest>,
+  output: __S(232, __c29, 0) as any as S.Schema<CreateRouteHostnameResponse>,
   errors: [HostnameRouteAlreadyRouted, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1605,8 +1645,8 @@ export const createSubnetWarp: API.OperationMethod<
   CreateSubnetWarpError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c28, 0) as any as S.Schema<CreateSubnetWarpRequest>,
-  output: __S(240, __c30, 0) as any as S.Schema<CreateSubnetWarpResponse>,
+  input: __S(240, __c30, 0) as any as S.Schema<CreateSubnetWarpRequest>,
+  output: __S(256, __c32, 0) as any as S.Schema<CreateSubnetWarpResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1623,8 +1663,8 @@ export const createVirtualNetwork: API.OperationMethod<
   CreateVirtualNetworkError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(248, __c31, 0) as any as S.Schema<CreateVirtualNetworkRequest>,
-  output: __S(256, __c32, 0) as any as S.Schema<CreateVirtualNetworkResponse>,
+  input: __S(264, __c33, 0) as any as S.Schema<CreateVirtualNetworkRequest>,
+  output: __S(272, __c34, 0) as any as S.Schema<CreateVirtualNetworkResponse>,
   errors: [VirtualNetworkConflict],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1642,7 +1682,7 @@ export const deleteRoute: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<DeleteRouteRequest>,
-  output: __S(192, __c24, 0) as any as S.Schema<DeleteRouteResponse>,
+  output: __S(208, __c26, 0) as any as S.Schema<DeleteRouteResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1660,7 +1700,7 @@ export const deleteRouteByNetwork: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c1, 0) as any as S.Schema<DeleteRouteByNetworkRequest>,
-  output: __S(192, __c24, 0) as any as S.Schema<DeleteRouteByNetworkResponse>,
+  output: __S(208, __c26, 0) as any as S.Schema<DeleteRouteByNetworkResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1678,7 +1718,7 @@ export const deleteRouteHostname: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c2, 0) as any as S.Schema<DeleteRouteHostnameRequest>,
-  output: __S(216, __c27, 0) as any as S.Schema<DeleteRouteHostnameResponse>,
+  output: __S(232, __c29, 0) as any as S.Schema<DeleteRouteHostnameResponse>,
   errors: [HostnameRouteNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1696,7 +1736,7 @@ export const deleteSubnetWarp: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(24, __c3, 0) as any as S.Schema<DeleteSubnetWarpRequest>,
-  output: __S(240, __c30, 0) as any as S.Schema<DeleteSubnetWarpResponse>,
+  output: __S(256, __c32, 0) as any as S.Schema<DeleteSubnetWarpResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1714,7 +1754,7 @@ export const deleteVirtualNetwork: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c4, 0) as any as S.Schema<DeleteVirtualNetworkRequest>,
-  output: __S(256, __c32, 0) as any as S.Schema<DeleteVirtualNetworkResponse>,
+  output: __S(272, __c34, 0) as any as S.Schema<DeleteVirtualNetworkResponse>,
   errors: [VirtualNetworkNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1732,7 +1772,7 @@ export const editRoute: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(40, __c5, 0) as any as S.Schema<EditRouteRequest>,
-  output: __S(192, __c24, 0) as any as S.Schema<EditRouteResponse>,
+  output: __S(208, __c26, 0) as any as S.Schema<EditRouteResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1750,7 +1790,7 @@ export const editRouteByNetwork: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c6, 0) as any as S.Schema<EditRouteByNetworkRequest>,
-  output: __S(192, __c24, 0) as any as S.Schema<EditRouteByNetworkResponse>,
+  output: __S(208, __c26, 0) as any as S.Schema<EditRouteByNetworkResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1764,7 +1804,7 @@ export type EditRouteHostnameError =
   | HostnameRouteAlreadyRouted
   | Forbidden
   | CloudflareOpError;
-/** Update hostname route Updates a hostname route. */
+/** Update hostname route Updates a hostname route in place. If `match_type` is omitted, the existing match type is preserved. */
 export const editRouteHostname: API.OperationMethod<
   EditRouteHostnameRequest,
   EditRouteHostnameResponse,
@@ -1772,7 +1812,7 @@ export const editRouteHostname: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(56, __c7, 0) as any as S.Schema<EditRouteHostnameRequest>,
-  output: __S(216, __c27, 0) as any as S.Schema<EditRouteHostnameResponse>,
+  output: __S(232, __c29, 0) as any as S.Schema<EditRouteHostnameResponse>,
   errors: [HostnameRouteNotFound, HostnameRouteAlreadyRouted, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1790,7 +1830,7 @@ export const editSubnetCloudflareSource: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c8, 0) as any as S.Schema<EditSubnetCloudflareSourceRequest>,
-  output: __S(240, __c30, 0) as any as S.Schema<EditSubnetCloudflareSourceResponse>,
+  output: __S(256, __c32, 0) as any as S.Schema<EditSubnetCloudflareSourceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1808,7 +1848,7 @@ export const editSubnetWarp: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(72, __c9, 0) as any as S.Schema<EditSubnetWarpRequest>,
-  output: __S(240, __c30, 0) as any as S.Schema<EditSubnetWarpResponse>,
+  output: __S(256, __c32, 0) as any as S.Schema<EditSubnetWarpResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1826,7 +1866,7 @@ export const editVirtualNetwork: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(80, __c10, 0) as any as S.Schema<EditVirtualNetworkRequest>,
-  output: __S(256, __c32, 0) as any as S.Schema<EditVirtualNetworkResponse>,
+  output: __S(272, __c34, 0) as any as S.Schema<EditVirtualNetworkResponse>,
   errors: [VirtualNetworkNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1844,7 +1884,7 @@ export const getRouteCidr: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(88, __c11, 0) as any as S.Schema<GetRouteCidrRequest>,
-  output: __S(192, __c24, 0) as any as S.Schema<GetRouteCidrResponse>,
+  output: __S(208, __c26, 0) as any as S.Schema<GetRouteCidrResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1862,7 +1902,7 @@ export const getRouteHostname: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c12, 0) as any as S.Schema<GetRouteHostnameRequest>,
-  output: __S(216, __c27, 0) as any as S.Schema<GetRouteHostnameResponse>,
+  output: __S(232, __c29, 0) as any as S.Schema<GetRouteHostnameResponse>,
   errors: [HostnameRouteNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1880,7 +1920,7 @@ export const getSubnetCloudflareSource: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(104, __c13, 0) as any as S.Schema<GetSubnetCloudflareSourceRequest>,
-  output: __S(240, __c30, 0) as any as S.Schema<GetSubnetCloudflareSourceResponse>,
+  output: __S(256, __c32, 0) as any as S.Schema<GetSubnetCloudflareSourceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1898,7 +1938,7 @@ export const getSubnetInitialResolvedIp: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(112, __c14, 0) as any as S.Schema<GetSubnetInitialResolvedIpRequest>,
-  output: __S(240, __c30, 0) as any as S.Schema<GetSubnetInitialResolvedIpResponse>,
+  output: __S(256, __c32, 0) as any as S.Schema<GetSubnetInitialResolvedIpResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1916,7 +1956,7 @@ export const getSubnetWarp: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(120, __c15, 0) as any as S.Schema<GetSubnetWarpRequest>,
-  output: __S(240, __c30, 0) as any as S.Schema<GetSubnetWarpResponse>,
+  output: __S(256, __c32, 0) as any as S.Schema<GetSubnetWarpResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1934,7 +1974,7 @@ export const getVirtualNetwork: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c16, 0) as any as S.Schema<GetVirtualNetworkRequest>,
-  output: __S(256, __c32, 0) as any as S.Schema<GetVirtualNetworkResponse>,
+  output: __S(272, __c34, 0) as any as S.Schema<GetVirtualNetworkResponse>,
   errors: [VirtualNetworkNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1983,7 +2023,7 @@ export const listRouteHostname: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(144, __c18, 0) as any as S.Schema<ListRouteHostnameRequest>,
-    output: __S(147, __c18, 3) as any as S.Schema<ListRouteHostnameResponse>,
+    output: __S(145, __c18, 1) as any as S.Schema<ListRouteHostnameResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2011,8 +2051,8 @@ export const listSubnets: API.PaginatedOperationMethod<
   TunnelSubnet
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(152, __c19, 0) as any as S.Schema<ListSubnetsRequest>,
-    output: __S(155, __c19, 3) as any as S.Schema<ListSubnetsResponse>,
+    input: __S(160, __c20, 0) as any as S.Schema<ListSubnetsRequest>,
+    output: __S(163, __c20, 3) as any as S.Schema<ListSubnetsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2040,8 +2080,8 @@ export const listVirtualNetworks: API.PaginatedOperationMethod<
   VirtualNetwork
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(160, __c20, 0) as any as S.Schema<ListVirtualNetworksRequest>,
-    output: __S(163, __c20, 3) as any as S.Schema<ListVirtualNetworksResponse>,
+    input: __S(168, __c21, 0) as any as S.Schema<ListVirtualNetworksRequest>,
+    output: __S(171, __c21, 3) as any as S.Schema<ListVirtualNetworksResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2061,8 +2101,8 @@ export const replaceSubnetInitialResolvedIp: API.OperationMethod<
   ReplaceSubnetInitialResolvedIpError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c21, 0) as any as S.Schema<ReplaceSubnetInitialResolvedIpRequest>,
-  output: __S(240, __c30, 0) as any as S.Schema<ReplaceSubnetInitialResolvedIpResponse>,
+  input: __S(176, __c22, 0) as any as S.Schema<ReplaceSubnetInitialResolvedIpRequest>,
+  output: __S(256, __c32, 0) as any as S.Schema<ReplaceSubnetInitialResolvedIpResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2079,14 +2119,32 @@ export const resolveRoute: API.OperationMethod<
   ResolveRouteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<ResolveRouteRequest>,
-  output: __S(177, __c22, 1) as any as S.Schema<ResolveRouteResponse>,
+  input: __S(184, __c23, 0) as any as S.Schema<ResolveRouteRequest>,
+  output: __S(185, __c23, 1) as any as S.Schema<ResolveRouteResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ResolveRoute",
+}));
+
+export type ResolveRouteHostnameError = CloudflareOpError;
+/** Resolve hostname routes Returns matching Tunnel hostname routes in precedence order: exact first, then longest suffix. Does not perform DNS resolution. */
+export const resolveRouteHostname: API.OperationMethod<
+  ResolveRouteHostnameRequest,
+  ResolveRouteHostnameResponse,
+  ResolveRouteHostnameError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(192, __c24, 0) as any as S.Schema<ResolveRouteHostnameRequest>,
+  output: __S(193, __c24, 1) as any as S.Schema<ResolveRouteHostnameResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ResolveRouteHostname",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -2239,6 +2297,7 @@ function __c7(j: number): any {
           hostnameRouteId: S.String.pipe(T.Label("hostname_route_id")),
           comment: S.optional(S.String),
           hostname: S.optional(S.String),
+          matchType: S.optional(S.String.pipe(T.Body("match_type"))),
           tunnelId: S.optional(S.String.pipe(T.Body("tunnel_id"))),
         })
           .pipe(
@@ -2489,6 +2548,8 @@ function __c18(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           id: S.optional(S.String.pipe(T.Query())),
           hostname: S.optional(S.String.pipe(T.Query())),
+          matchType: S.optional(S.String.pipe(T.Query("match_type"))),
+          hostnameSuffix: S.optional(S.String.pipe(T.Query("hostname_suffix"))),
           tunnelId: S.optional(S.String.pipe(T.Query("tunnel_id"))),
           comment: S.optional(S.String.pipe(T.Query())),
           existedAt: S.optional(S.String.pipe(T.Query("existed_at"))),
@@ -2508,28 +2569,33 @@ function __c18(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          comment: S.optional(S.NullOr(S.String)),
-          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
-          deletedAt: S.optional(S.NullOr(S.String).pipe(T.Body("deleted_at"))),
-          hostname: S.optional(S.NullOr(S.String)),
-          id: S.optional(S.NullOr(S.String)),
-          tunType: S.optional(S.NullOr(S.String).pipe(T.Body("tun_type"))),
-          tunnelId: S.optional(S.NullOr(S.String).pipe(T.Body("tunnel_id"))),
-          tunnelName: S.optional(S.NullOr(S.String).pipe(T.Body("tunnel_name"))),
-        }),
-      ).annotate({ identifier: "HostnameRoute" });
-    case 2:
-      return S.Array(__S(145, __c18, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(146, __c18, 2).pipe(T.EnvelopePayload()),
+          result: __S(153, __c19, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListRouteHostnameResponse" });
   }
 }
 function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          comment: S.optional(S.NullOr(S.String)),
+          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
+          deletedAt: S.optional(S.NullOr(S.String).pipe(T.Body("deleted_at"))),
+          hostname: S.optional(S.NullOr(S.String)),
+          id: S.optional(S.NullOr(S.String)),
+          matchType: S.optional(S.NullOr(S.String).pipe(T.Body("match_type"))),
+          tunType: S.optional(S.NullOr(S.String).pipe(T.Body("tun_type"))),
+          tunnelId: S.optional(S.NullOr(S.String).pipe(T.Body("tunnel_id"))),
+          tunnelName: S.optional(S.NullOr(S.String).pipe(T.Body("tunnel_name"))),
+        }),
+      ).annotate({ identifier: "HostnameRoute" });
+    case 1:
+      return S.Array(__S(152, __c19, 0));
+  }
+}
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2555,7 +2621,7 @@ function __c19(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          capacity: S.optional(S.NullOr(__S(232, __c29, 0))),
+          capacity: S.optional(S.NullOr(__S(248, __c31, 0))),
           comment: S.optional(S.NullOr(S.String)),
           createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
           deletedAt: S.optional(S.NullOr(S.String).pipe(T.Body("deleted_at"))),
@@ -2567,17 +2633,17 @@ function __c19(j: number): any {
         }),
       ).annotate({ identifier: "TunnelSubnet" });
     case 2:
-      return S.Array(__S(153, __c19, 1));
+      return S.Array(__S(161, __c20, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(154, __c19, 2).pipe(T.EnvelopePayload()),
+          result: __S(162, __c20, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSubnetsResponse" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2612,17 +2678,17 @@ function __c20(j: number): any {
         }),
       ).annotate({ identifier: "VirtualNetwork" });
     case 2:
-      return S.Array(__S(161, __c20, 1));
+      return S.Array(__S(169, __c21, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(162, __c20, 2).pipe(T.EnvelopePayload()),
+          result: __S(170, __c21, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListVirtualNetworksResponse" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2644,7 +2710,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "ReplaceSubnetInitialResolvedIpRequest" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2682,7 +2748,35 @@ function __c22(j: number): any {
       ).annotate({ identifier: "ResolveRouteResponse" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          hostname: S.String.pipe(T.Label()),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/zerotrust/routes/hostname/resolve/{hostname}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ResolveRouteHostnameRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          coveringRoutes: __S(153, __c19, 1).pipe(T.Body("covering_routes")),
+          effectiveRoute: S.NullOr(__S(152, __c19, 0)).pipe(T.Body("effective_route")),
+          hostname: S.String,
+          id: S.String,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ResolveRouteHostnameResponse" });
+  }
+}
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2698,7 +2792,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "CreateRouteRequest" });
   }
 }
-function __c24(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2714,7 +2808,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "CreateRouteResponse" });
   }
 }
-function __c25(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2735,7 +2829,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "CreateRouteByNetworkRequest" });
   }
 }
-function __c26(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2743,6 +2837,7 @@ function __c26(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           comment: S.optional(S.String),
           hostname: S.optional(S.String),
+          matchType: S.optional(S.String.pipe(T.Body("match_type"))),
           tunnelId: S.optional(S.String.pipe(T.Body("tunnel_id"))),
         })
           .pipe(
@@ -2756,7 +2851,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "CreateRouteHostnameRequest" });
   }
 }
-function __c27(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2766,6 +2861,7 @@ function __c27(j: number): any {
           deletedAt: S.optional(S.NullOr(S.String).pipe(T.Body("deleted_at"))),
           hostname: S.optional(S.NullOr(S.String)),
           id: S.optional(S.NullOr(S.String)),
+          matchType: S.optional(S.NullOr(S.String).pipe(T.Body("match_type"))),
           tunType: S.optional(S.NullOr(S.String).pipe(T.Body("tun_type"))),
           tunnelId: S.optional(S.NullOr(S.String).pipe(T.Body("tunnel_id"))),
           tunnelName: S.optional(S.NullOr(S.String).pipe(T.Body("tunnel_name"))),
@@ -2773,7 +2869,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "CreateRouteHostnameResponse" });
   }
 }
-function __c28(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2795,7 +2891,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "CreateSubnetWarpRequest" });
   }
 }
-function __c29(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2806,12 +2902,12 @@ function __c29(j: number): any {
       ).annotate({ identifier: "SubnetCapacity" });
   }
 }
-function __c30(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          capacity: S.optional(S.NullOr(__S(232, __c29, 0))),
+          capacity: S.optional(S.NullOr(__S(248, __c31, 0))),
           comment: S.optional(S.NullOr(S.String)),
           createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
           deletedAt: S.optional(S.NullOr(S.String).pipe(T.Body("deleted_at"))),
@@ -2824,7 +2920,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "CreateSubnetWarpResponse" });
   }
 }
-function __c31(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2846,7 +2942,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "CreateVirtualNetworkRequest" });
   }
 }
-function __c32(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

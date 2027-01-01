@@ -63,19 +63,6 @@ export interface TaskInput {
 export type TaskInputList = Array<TaskInput>;
 export interface User {
   UserId?: string | undefined;
-  AccountType?: string | undefined;
-  Nickname?: string | undefined;
-  Gender?: number | undefined;
-  Age?: number | undefined;
-  Level?: number | undefined;
-  Phone?: string | undefined;
-  Desc?: string | undefined;
-  HeadUrl?: string | undefined;
-  RoomId?: string | undefined;
-  GroupId?: string | undefined;
-  GroupSize?: number | undefined;
-  ReceiverId?: string | undefined;
-  SendTime?: string | undefined;
 }
 export interface CreateVideoModerationTaskRequest {
   BizType: string;
@@ -85,6 +72,7 @@ export interface CreateVideoModerationTaskRequest {
   CallbackUrl?: string | undefined;
   Priority?: number | undefined;
   User?: User | undefined;
+  BizTag?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -381,6 +369,7 @@ export interface DescribeTaskDetailResponse {
   SegmentCosUrlList?: SegmentCosUrlList | undefined;
   VideoSegments?: VideoSegmentList | undefined;
   HitSnippetInfos?: HitSnippetInfoList | undefined;
+  BizTag?: string | undefined;
   RequestId?: string | undefined;
 }
 export interface TaskFilter {
@@ -548,19 +537,6 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           UserId: S.optional(S.String),
-          AccountType: S.optional(S.String),
-          Nickname: S.optional(S.String),
-          Gender: S.optional(S.Number),
-          Age: S.optional(S.Number),
-          Level: S.optional(S.Number),
-          Phone: S.optional(S.String),
-          Desc: S.optional(S.String),
-          HeadUrl: S.optional(S.String),
-          RoomId: S.optional(S.String),
-          GroupId: S.optional(S.String),
-          GroupSize: S.optional(S.Number),
-          ReceiverId: S.optional(S.String),
-          SendTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "User" });
     case 6:
@@ -573,6 +549,7 @@ function __c1(j: number): any {
           CallbackUrl: S.optional(S.String),
           Priority: S.optional(S.Number),
           User: S.optional(__S(37, __c1, 5)),
+          BizTag: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "vm", version: "2021-09-22", action: "CreateVideoModerationTask" }),
@@ -960,6 +937,7 @@ function __c4(j: number): any {
           SegmentCosUrlList: S.optional(__S(134, __c4, 6)),
           VideoSegments: S.optional(__S(139, __c4, 11)),
           HitSnippetInfos: S.optional(__S(111, __c3, 15)),
+          BizTag: S.optional(S.String),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeTaskDetailResponse" });

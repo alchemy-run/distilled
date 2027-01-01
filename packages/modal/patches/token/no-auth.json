@@ -1,0 +1,15 @@
+{
+  "description": "The browser token flow runs before a token exists, so it takes no credentials. Modal's Python client calls TokenFlowCreate and TokenFlowWait on `_Client.anonymous`, a client with `credentials=None` (https://github.com/modal-labs/modal-client/blob/3a738d67d61c83090cb07a07accea82a2dda3744/py/modal/token_flow.py#L99, https://github.com/modal-labs/modal-client/blob/3a738d67d61c83090cb07a07accea82a2dda3744/py/modal/client.py#L336-L341), and its test servicer lists both as methods that don't require authentication (https://github.com/modal-labs/modal-client/blob/3a738d67d61c83090cb07a07accea82a2dda3744/py/test/conftest.py#L1287-L1293).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.modal.token#TokenFlowCreate/traits/smithy.api#auth",
+      "value": []
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.modal.token#TokenFlowWait/traits/smithy.api#auth",
+      "value": []
+    }
+  ]
+}

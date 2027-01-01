@@ -85,7 +85,7 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -159,6 +159,7 @@ export interface CreateTeamDsyncRoleRequestRolesValueCase1 {
 }
 export type CreateTeamDsyncRoleRequestRolesValue =
   | CreateTeamDsyncRoleRequestRolesValueCase0
+  | (string & {})
   | CreateTeamDsyncRoleRequestRolesValueCase1;
 /** Directory groups to role or access group mappings. */
 export type CreateTeamDsyncRoleRequestRolesMap = {
@@ -244,7 +245,7 @@ export interface TeamDefaultDeploymentProtection {
   passwordProtection?: TeamDefaultDeploymentProtectionPasswordProtection | null | undefined;
   ssoProtection?: TeamDefaultDeploymentProtectionPasswordProtection | null | undefined;
 }
-/** Default deployment expiration settings for this team */
+/** Deprecated. Use /v1/settings/deployment-retention instead. */
 export interface TeamDefaultExpirationSettings {
   /** Minimum number of production deployments to keep for this project, even if they are over the production expiration limit. */
   deploymentsToKeep?: number | undefined;
@@ -459,6 +460,10 @@ export type TeamDeploymentStorageRolloutMeterReason =
 /** Pro deployment-storage pricing rollout cohort and milestones. Absent when the team has not been placed in a rollout cohort yet. */
 export interface TeamDeploymentStorageRollout {
   cohort: TeamDeploymentStorageRolloutCohort;
+  /** When a temporary 100% storage discount was applied ahead of metering. */
+  discountAppliedAt?: number | undefined;
+  /** How many days that discount was granted for. */
+  discountDays?: number | undefined;
   /** When team-wide metering was recorded for this rollout. */
   meteredAt?: number | undefined;
   meterReason?: TeamDeploymentStorageRolloutMeterReason | undefined;
@@ -777,7 +782,7 @@ export interface Team {
   defaultContinuousUsageKind?: TeamDefaultContinuousUsageKind | undefined;
   /** Deployment protection defaults for new projects in this team. When no Vercel Authentication default is saved, `ssoProtection` shows Standard Protection. An explicitly saved `null` remains disabled. Organization policy may override the team default during project creation. */
   defaultDeploymentProtection: TeamDefaultDeploymentProtection;
-  /** Default deployment expiration settings for this team */
+  /** Deprecated. Use /v1/settings/deployment-retention instead. */
   defaultExpirationSettings?: TeamDefaultExpirationSettings | undefined;
   /** Default Passport configuration for new projects in this team. */
   defaultPassport?: TeamDefaultPassport | null | undefined;
@@ -1596,6 +1601,7 @@ export type UpdateTeamRequestSamlRolesValueCase0 =
 export type UpdateTeamRequestSamlRolesValueCase1 = CreateTeamDsyncRoleRequestRolesValueCase1;
 export type UpdateTeamRequestSamlRolesValue =
   | UpdateTeamRequestSamlRolesValueCase0
+  | (string & {})
   | CreateTeamDsyncRoleRequestRolesValueCase1;
 /** Directory groups to role or access group mappings. */
 export type UpdateTeamRequestSamlRolesMap = {
@@ -1710,6 +1716,7 @@ export type UpdateTeamRequestDefaultExpirationSettingsExpirationErrored =
   | "1w"
   | "1d"
   | "unlimited";
+/** Deprecated. Use /v1/settings/deployment-retention instead. */
 export interface UpdateTeamRequestDefaultExpirationSettings {
   /** The time period to keep non-production deployments for */
   expiration?: UpdateTeamRequestDefaultExpirationSettingsExpiration | (string & {}) | undefined;
@@ -1938,6 +1945,7 @@ export interface UpdateTeamRequest {
   defaultDeploymentProtection?: UpdateTeamRequestDefaultDeploymentProtection | undefined;
   /** Default Passport configuration for new projects. */
   defaultPassport?: UpdateTeamRequestDefaultPassport | null | undefined;
+  /** Deprecated. Use /v1/settings/deployment-retention instead. */
   defaultExpirationSettings?: UpdateTeamRequestDefaultExpirationSettings | undefined;
   deploymentPolicy?: UpdateTeamRequestDeploymentPolicy | undefined;
   /** When enabled, deployment protection settings require stricter permissions (owner-only). */
@@ -2013,7 +2021,7 @@ export interface UpdateTeamMemberResponse {
   /** ID of the team. */
   id: string;
 }
-export type CreateTeamError = BadRequest | Forbidden | NotFound | VercelOpError;
+export type CreateTeamError = BadRequest | Forbidden | NotFound | Conflict | VercelOpError;
 /** Create a Team Create a new Team under your account. You need to send a POST request with the desired Team slug, and optionally the Team name. To create a team in an organization, use `POST /v1/organizations/{organizationId}/teams`. */
 export const createTeam: API.OperationMethod<
   CreateTeamRequest,
@@ -2021,9 +2029,9 @@ export const createTeam: API.OperationMethod<
   CreateTeamError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(514, __c16, 2) as any as S.Schema<CreateTeamRequest>,
-  output: __S(515, __c16, 3) as any as S.Schema<CreateTeamResponse>,
-  errors: [BadRequest, Forbidden, NotFound],
+  input: __S(546, __c17, 2) as any as S.Schema<CreateTeamRequest>,
+  output: __S(547, __c17, 3) as any as S.Schema<CreateTeamResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
@@ -2039,8 +2047,8 @@ export const createTeamDsyncRole: API.OperationMethod<
   CreateTeamDsyncRoleError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(545, __c17, 1) as any as S.Schema<CreateTeamDsyncRoleRequest>,
-  output: __S(546, __c17, 2) as any as S.Schema<CreateTeamDsyncRoleResponse>,
+  input: __S(576, __c18, 0) as any as S.Schema<CreateTeamDsyncRoleRequest>,
+  output: __S(577, __c18, 1) as any as S.Schema<CreateTeamDsyncRoleResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -2057,8 +2065,8 @@ export const deleteMicrofrontendsGroup: API.OperationMethod<
   DeleteMicrofrontendsGroupError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<DeleteMicrofrontendsGroupRequest>,
-  output: __S(577, __c18, 1) as any as S.Schema<DeleteMicrofrontendsGroupResponse>,
+  input: __S(672, __c21, 0) as any as S.Schema<DeleteMicrofrontendsGroupRequest>,
+  output: __S(673, __c21, 1) as any as S.Schema<DeleteMicrofrontendsGroupResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -2074,15 +2082,15 @@ export type DeleteTeamError =
   | NotFound
   | Conflict
   | VercelOpError;
-/** Delete a Team Delete a team under your account. You need to send a `DELETE` request with the desired team `id`. An optional array of reasons for deletion may also be sent. Enterprise teams can only be deleted in test billing mode and when not linked to an organization. Enterprise children of an organization cannot be deleted. */
+/** Delete a Team Delete a team under your account. You need to send a `DELETE` request with the desired team `id`. An optional array of reasons for deletion may also be sent. Enterprise teams can only be deleted in test billing mode and when not linked to an organization. Enterprise children of an organization cannot be deleted. The root team of an organization cannot be deleted while the organization exists. */
 export const deleteTeam: API.OperationMethod<
   DeleteTeamRequest,
   DeleteTeamResponse,
   DeleteTeamError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(610, __c19, 2) as any as S.Schema<DeleteTeamRequest>,
-  output: __S(611, __c19, 3) as any as S.Schema<DeleteTeamResponse>,
+  input: __S(706, __c22, 2) as any as S.Schema<DeleteTeamRequest>,
+  output: __S(707, __c22, 3) as any as S.Schema<DeleteTeamResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -2099,8 +2107,8 @@ export const deleteTeamInviteCode: API.OperationMethod<
   DeleteTeamInviteCodeError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<DeleteTeamInviteCodeRequest>,
-  output: __S(672, __c21, 0) as any as S.Schema<DeleteTeamInviteCodeResponse>,
+  input: __S(736, __c23, 0) as any as S.Schema<DeleteTeamInviteCodeRequest>,
+  output: __S(768, __c24, 0) as any as S.Schema<DeleteTeamInviteCodeResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -2114,7 +2122,7 @@ export type GetTeamError = BadRequest | Forbidden | NotFound | VercelOpError;
 export const getTeam: API.OperationMethod<GetTeamRequest, Team, GetTeamError, VercelOpContext> =
   /*@__PURE__*/ API.make(() => ({
     input: __S(0, __c0, 0) as any as S.Schema<GetTeamRequest>,
-    output: __S(129, __c4, 1) as any as S.Schema<Team>,
+    output: __S(167, __c5, 7) as any as S.Schema<Team>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: VercelServiceErrors,
     protocol: VercelProtocol,
@@ -2131,8 +2139,8 @@ export const getTeamAccessRequest: API.OperationMethod<
   GetTeamAccessRequestError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<GetTeamAccessRequestRequest>,
-  output: __S(162, __c5, 2) as any as S.Schema<GetTeamAccessRequestResponse>,
+  input: __S(192, __c6, 0) as any as S.Schema<GetTeamAccessRequestRequest>,
+  output: __S(193, __c6, 1) as any as S.Schema<GetTeamAccessRequestResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -2149,8 +2157,8 @@ export const getTeamMembers: API.OperationMethod<
   GetTeamMembersError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<GetTeamMembersRequest>,
-  output: __S(234, __c7, 10) as any as S.Schema<GetTeamMembersResponse>,
+  input: __S(256, __c8, 0) as any as S.Schema<GetTeamMembersRequest>,
+  output: __S(265, __c8, 9) as any as S.Schema<GetTeamMembersResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -2167,8 +2175,8 @@ export const getTeams: API.OperationMethod<
   GetTeamsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<GetTeamsRequest>,
-  output: __S(257, __c8, 1) as any as S.Schema<GetTeamsResponse>,
+  input: __S(288, __c9, 0) as any as S.Schema<GetTeamsRequest>,
+  output: __S(298, __c9, 10) as any as S.Schema<GetTeamsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -2177,7 +2185,7 @@ export const getTeams: API.OperationMethod<
   span: "GetTeams",
 }));
 
-export type InviteUserToTeamError = BadRequest | Forbidden | NotFound | VercelOpError;
+export type InviteUserToTeamError = BadRequest | Forbidden | NotFound | Conflict | VercelOpError;
 /** Invite a user Invite a user to join the team specified in the URL. The authenticated user needs to be an `OWNER` in order to successfully invoke this endpoint. The user to be invited must be specified by email. */
 export const inviteUserToTeam: API.OperationMethod<
   InviteUserToTeamRequest,
@@ -2185,9 +2193,9 @@ export const inviteUserToTeam: API.OperationMethod<
   InviteUserToTeamError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(292, __c9, 4) as any as S.Schema<InviteUserToTeamRequest>,
-  output: __S(293, __c9, 5) as any as S.Schema<InvitedTeamMember>,
-  errors: [BadRequest, Forbidden, NotFound],
+  input: __S(324, __c10, 4) as any as S.Schema<InviteUserToTeamRequest>,
+  output: __S(325, __c10, 5) as any as S.Schema<InvitedTeamMember>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
@@ -2209,8 +2217,8 @@ export const joinTeam: API.OperationMethod<
   JoinTeamError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<JoinTeamRequest>,
-  output: __S(321, __c10, 1) as any as S.Schema<JoinTeamResponse>,
+  input: __S(352, __c11, 0) as any as S.Schema<JoinTeamRequest>,
+  output: __S(353, __c11, 1) as any as S.Schema<JoinTeamResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -2227,8 +2235,8 @@ export const removeTeamMember: API.OperationMethod<
   RemoveTeamMemberError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<RemoveTeamMemberRequest>,
-  output: __S(672, __c21, 0) as any as S.Schema<RemoveTeamMemberResponse>,
+  input: __S(384, __c12, 0) as any as S.Schema<RemoveTeamMemberRequest>,
+  output: __S(768, __c24, 0) as any as S.Schema<RemoveTeamMemberResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -2237,7 +2245,7 @@ export const removeTeamMember: API.OperationMethod<
   span: "RemoveTeamMember",
 }));
 
-export type RequestAccessToTeamError = BadRequest | Forbidden | NotFound | VercelOpError;
+export type RequestAccessToTeamError = BadRequest | Forbidden | NotFound | Conflict | VercelOpError;
 /** Request access to a team Request access to a team as a member. An owner has to approve the request. Only 100 users can request access to a team at the same time. Organization-directory access must be granted through the directory administrator. */
 export const requestAccessToTeam: API.OperationMethod<
   RequestAccessToTeamRequest,
@@ -2245,9 +2253,9 @@ export const requestAccessToTeam: API.OperationMethod<
   RequestAccessToTeamError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(385, __c12, 1) as any as S.Schema<RequestAccessToTeamRequest>,
-  output: __S(387, __c12, 3) as any as S.Schema<RequestAccessToTeamResponse>,
-  errors: [BadRequest, Forbidden, NotFound],
+  input: __S(417, __c13, 1) as any as S.Schema<RequestAccessToTeamRequest>,
+  output: __S(418, __c13, 2) as any as S.Schema<RequestAccessToTeamResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
@@ -2263,8 +2271,8 @@ export const updateMicrofrontendsGroup: API.OperationMethod<
   UpdateMicrofrontendsGroupError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<UpdateMicrofrontendsGroupRequest>,
-  output: __S(418, __c13, 2) as any as S.Schema<UpdateMicrofrontendsGroupResponse>,
+  input: __S(448, __c14, 0) as any as S.Schema<UpdateMicrofrontendsGroupRequest>,
+  output: __S(450, __c14, 2) as any as S.Schema<UpdateMicrofrontendsGroupResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -2287,8 +2295,8 @@ export const updateTeam: API.OperationMethod<
   UpdateTeamError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(457, __c14, 9) as any as S.Schema<UpdateTeamRequest>,
-  output: __S(129, __c4, 1) as any as S.Schema<Team>,
+  input: __S(507, __c15, 27) as any as S.Schema<UpdateTeamRequest>,
+  output: __S(167, __c5, 7) as any as S.Schema<Team>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -2311,8 +2319,8 @@ export const updateTeamMember: API.OperationMethod<
   UpdateTeamMemberError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(483, __c15, 3) as any as S.Schema<UpdateTeamMemberRequest>,
-  output: __S(672, __c21, 0) as any as S.Schema<UpdateTeamMemberResponse>,
+  input: __S(515, __c16, 3) as any as S.Schema<UpdateTeamMemberRequest>,
+  output: __S(768, __c24, 0) as any as S.Schema<UpdateTeamMemberResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -2336,7 +2344,24 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.Union([S.String, S.Number]);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          commitId: S.optional(S.String),
+          dsyncConnectedAt: S.optional(S.Number),
+          dsyncUserId: S.optional(S.String),
+          gitUserId: S.optional(__S(32, __c1, 0)),
+          gitUserLogin: S.optional(S.String),
+          idpUserId: S.optional(S.String),
+          origin: S.String,
+          repoId: S.optional(S.String),
+          repoPath: S.optional(S.String),
+          ssoConnectedAt: S.optional(S.Number),
+          ssoIdFingerprint: S.optional(S.String),
+          ssoUserId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TeamMembershipJoinedFrom" });
   }
 }
 function __c2(j: number): any {
@@ -2346,6 +2371,12 @@ function __c2(j: number): any {
   }
 }
 function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2368,8 +2399,8 @@ function __c3(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          passwordProtection: S.optional(S.NullOr(__S(98, __c3, 2))),
-          ssoProtection: S.optional(S.NullOr(__S(98, __c3, 2))),
+          passwordProtection: S.optional(S.NullOr(__S(130, __c4, 2))),
+          ssoProtection: S.optional(S.NullOr(__S(130, __c4, 2))),
         }),
       ).annotate({ identifier: "TeamDefaultDeploymentProtection" });
     case 4:
@@ -2392,72 +2423,106 @@ function __c3(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          targets: __S(64, __c2, 0),
+          targets: __S(96, __c3, 0),
         }),
       ).annotate({ identifier: "TeamDefaultProjectJobsFlagDefinitionsPresent" });
     case 7:
       return S.suspend(() =>
         S.Struct({
           flag_definitions_present: S.optional(
-            __S(102, __c3, 6).pipe(T.Body("flag-definitions-present")),
+            __S(134, __c4, 6).pipe(T.Body("flag-definitions-present")),
           ),
-          health_check: S.optional(__S(102, __c3, 6).pipe(T.Body("health-check"))),
-          lint: S.optional(__S(102, __c3, 6)),
-          mfe_config_present: S.optional(__S(102, __c3, 6).pipe(T.Body("mfe-config-present"))),
-          typecheck: S.optional(__S(102, __c3, 6)),
+          health_check: S.optional(__S(134, __c4, 6).pipe(T.Body("health-check"))),
+          lint: S.optional(__S(134, __c4, 6)),
+          mfe_config_present: S.optional(__S(134, __c4, 6).pipe(T.Body("mfe-config-present"))),
+          typecheck: S.optional(__S(134, __c4, 6)),
         }),
       ).annotate({ identifier: "TeamDefaultProjectJobs" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          teamPermissions: S.optional(__S(32, __c1, 0)),
-          teamRoles: S.optional(__S(32, __c1, 0)),
+          teamPermissions: S.optional(__S(64, __c2, 0)),
+          teamRoles: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "TeamDefaultRoles" });
     case 9:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          target: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "TeamDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCase0" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.Boolean,
-          environments: __S(105, __c3, 9),
-          sources: __S(32, __c1, 0),
+          environmentId: S.String,
+          type: S.String,
         }),
-      ).annotate({ identifier: "TeamDeploymentPolicyDeploymentSourcesItem" });
+      ).annotate({ identifier: "TeamDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCase1" });
     case 11:
-      return S.Array(__S(106, __c3, 10));
+      return S.Union([__S(137, __c4, 9), __S(138, __c4, 10)]);
     case 12:
-      return S.Array(S.Unknown);
+      return S.Array(__S(139, __c4, 11));
     case 13:
-      return S.Array(S.Unknown);
-    case 14:
       return S.suspend(() =>
         S.Struct({
           enabled: S.Boolean,
-          environments: __S(108, __c3, 12),
-          sources: __S(109, __c3, 13),
+          environments: __S(140, __c4, 12),
+          sources: __S(64, __c2, 0),
         }),
-      ).annotate({ identifier: "TeamDeploymentPolicyGitSourcesItem" });
+      ).annotate({ identifier: "TeamDeploymentPolicyDeploymentSourcesItem" });
+    case 14:
+      return S.Array(__S(141, __c4, 13));
     case 15:
-      return S.Array(__S(110, __c3, 14));
+      return S.suspend(() =>
+        S.Struct({
+          org: S.String,
+          provider: S.String,
+          repo: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TeamDeploymentPolicyGitSourcesItemSourcesItemCase0" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          deploymentSources: S.optional(__S(107, __c3, 11)),
-          gitSources: S.optional(__S(111, __c3, 15)),
+          namespace: S.String,
+          project: S.optional(S.String),
+          provider: S.String,
+        }),
+      ).annotate({ identifier: "TeamDeploymentPolicyGitSourcesItemSourcesItemCase1" });
+    case 17:
+      return S.Union([__S(143, __c4, 15), __S(144, __c4, 16)]);
+    case 18:
+      return S.Array(__S(145, __c4, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          environments: __S(140, __c4, 12),
+          sources: __S(146, __c4, 18),
+        }),
+      ).annotate({ identifier: "TeamDeploymentPolicyGitSourcesItem" });
+    case 20:
+      return S.Array(__S(147, __c4, 19));
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          deploymentSources: S.optional(__S(142, __c4, 14)),
+          gitSources: S.optional(__S(148, __c4, 20)),
         }),
       ).annotate({ identifier: "TeamDeploymentPolicy" });
-    case 17:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           cohort: S.String,
+          discountAppliedAt: S.optional(S.Number),
+          discountDays: S.optional(S.Number),
           meteredAt: S.optional(S.Number),
           meterReason: S.optional(S.String),
           retentionAppliedAt: S.optional(S.Number),
           retentionOptOutAt: S.optional(S.Number),
         }),
       ).annotate({ identifier: "TeamDeploymentStorageRollout" });
-    case 18:
+    case 23:
       return S.suspend(() =>
         S.Struct({
           bucket: S.String,
@@ -2465,75 +2530,58 @@ function __c3(j: number): any {
           supportUntil: S.optional(S.Number),
         }),
       ).annotate({ identifier: "TeamIpBucketsItem" });
-    case 19:
-      return S.Array(__S(114, __c3, 18));
-    case 20:
+    case 24:
+      return S.Array(__S(151, __c4, 23));
+    case 25:
       return S.suspend(() =>
         S.Struct({
           entitlement: S.String,
         }),
       ).annotate({ identifier: "TeamMembershipEntitlementsItem" });
-    case 21:
-      return S.Array(__S(116, __c3, 20));
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          commitId: S.optional(S.String),
-          dsyncConnectedAt: S.optional(S.Number),
-          dsyncUserId: S.optional(S.String),
-          gitUserId: S.optional(S.Unknown),
-          gitUserLogin: S.optional(S.String),
-          idpUserId: S.optional(S.String),
-          origin: S.String,
-          repoId: S.optional(S.String),
-          repoPath: S.optional(S.String),
-          ssoConnectedAt: S.optional(S.Number),
-          ssoIdFingerprint: S.optional(S.String),
-          ssoUserId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TeamMembershipJoinedFrom" });
-    case 23:
+    case 26:
+      return S.Array(__S(153, __c4, 25));
+    case 27:
       return S.suspend(() =>
         S.Struct({
           accessRequestedAt: S.optional(S.Number),
           confirmed: S.Boolean,
           created: S.Number,
           createdAt: S.Number,
-          entitlements: S.optional(__S(117, __c3, 21)),
+          entitlements: S.optional(__S(154, __c4, 26)),
           isOrgBackingTeamMembership: S.optional(S.Boolean),
-          joinedFrom: S.optional(__S(118, __c3, 22)),
+          joinedFrom: S.optional(__S(33, __c1, 1)),
           organizationId: S.optional(S.String),
           role: S.String,
           teamId: S.optional(S.String),
-          teamPermissions: S.optional(__S(32, __c1, 0)),
-          teamRoles: S.optional(__S(32, __c1, 0)),
+          teamPermissions: S.optional(__S(64, __c2, 0)),
+          teamRoles: S.optional(__S(64, __c2, 0)),
           uid: S.optional(S.String),
         }),
       ).annotate({ identifier: "TeamMembership" });
-    case 24:
+    case 28:
       return S.suspend(() =>
         S.Struct({
           preference: S.String,
         }),
       ).annotate({ identifier: "TeamNsnbConfig" });
-    case 25:
+    case 29:
       return S.suspend(() =>
         S.Struct({
           enhancedBuilds: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "TeamResourceConfigBuildEntitlements" });
-    case 26:
+    case 30:
       return S.suspend(() =>
         S.Struct({
           default: S.optional(S.String),
         }),
       ).annotate({ identifier: "TeamResourceConfigBuildMachine" });
-    case 27:
+    case 31:
       return S.suspend(() =>
         S.Struct({
           blobStores: S.optional(S.Number),
-          buildEntitlements: S.optional(__S(121, __c3, 25)),
-          buildMachine: S.optional(__S(122, __c3, 26)),
+          buildEntitlements: S.optional(__S(157, __c4, 29)),
+          buildMachine: S.optional(__S(158, __c4, 30)),
           concurrentBuilds: S.optional(S.Number),
           customEnvironmentsPerProject: S.optional(S.Number),
           edgeConfigs: S.optional(S.Number),
@@ -2544,7 +2592,11 @@ function __c3(j: number): any {
           serverlessFunctionMaxMemorySize: S.optional(S.Number),
         }),
       ).annotate({ identifier: "TeamResourceConfig" });
-    case 28:
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           connectedAt: S.Number,
@@ -2556,7 +2608,7 @@ function __c3(j: number): any {
           status: S.String,
         }),
       ).annotate({ identifier: "TeamSamlConnection" });
-    case 29:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           connectedAt: S.Number,
@@ -2567,48 +2619,53 @@ function __c3(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "TeamSamlDirectory" });
-    case 30:
-      return S.Record(S.String, S.Unknown);
-    case 31:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          connection: S.optional(__S(124, __c3, 28)),
+          teamPermissions: S.optional(__S(64, __c2, 0)),
+          teamRoles: __S(64, __c2, 0),
+        }),
+      ).annotate({ identifier: "TeamSamlRolesValueCase1" });
+    case 3:
+      return S.Union([__S(608, __c19, 0), __S(162, __c5, 2), S.String]);
+    case 4:
+      return S.Record(S.String, __S(163, __c5, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          connection: S.optional(__S(160, __c5, 0)),
           defaultRedirectUri: S.optional(S.String),
-          directory: S.optional(__S(125, __c3, 29)),
+          directory: S.optional(__S(161, __c5, 1)),
           enforced: S.Boolean,
-          roles: S.optional(__S(126, __c3, 30)),
+          roles: S.optional(__S(164, __c5, 4)),
         }),
       ).annotate({ identifier: "TeamSaml" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           enabled: S.Boolean,
           updatedAt: S.Number,
         }),
       ).annotate({ identifier: "TeamStrictConnectors" });
-    case 1:
+    case 7:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             apiKeysInvalidatedAt: S.optional(S.Number),
             appTokensInvalidatedAt: S.optional(S.Number),
             avatar: S.NullOr(S.String),
-            billing: S.NullOr(__S(96, __c3, 0)),
-            connect: S.optional(__S(97, __c3, 1)),
+            billing: S.NullOr(__S(128, __c4, 0)),
+            connect: S.optional(__S(129, __c4, 1)),
             createdAt: S.Number,
             creatorId: S.String,
             defaultContinuousUsageKind: S.optional(S.String),
-            defaultDeploymentProtection: __S(99, __c3, 3),
-            defaultExpirationSettings: S.optional(__S(100, __c3, 4)),
-            defaultPassport: S.optional(S.NullOr(__S(101, __c3, 5))),
-            defaultProjectJobs: S.optional(__S(103, __c3, 7)),
-            defaultRoles: S.optional(__S(104, __c3, 8)),
-            deploymentPolicy: S.optional(__S(112, __c3, 16)),
-            deploymentStorageRollout: S.optional(__S(113, __c3, 17)),
+            defaultDeploymentProtection: __S(131, __c4, 3),
+            defaultExpirationSettings: S.optional(__S(132, __c4, 4)),
+            defaultPassport: S.optional(S.NullOr(__S(133, __c4, 5))),
+            defaultProjectJobs: S.optional(__S(135, __c4, 7)),
+            defaultRoles: S.optional(__S(136, __c4, 8)),
+            deploymentPolicy: S.optional(__S(149, __c4, 21)),
+            deploymentStorageRollout: S.optional(__S(150, __c4, 22)),
             description: S.NullOr(S.String),
             directorySyncSource: S.String,
             directorySyncType: S.optional(S.String),
@@ -2623,27 +2680,27 @@ function __c4(j: number): any {
             id: S.String,
             integrationTokensInvalidatedAt: S.optional(S.Number),
             inviteCode: S.optional(S.String),
-            ipBuckets: S.optional(__S(115, __c3, 19)),
+            ipBuckets: S.optional(__S(152, __c4, 24)),
             limited: S.Boolean,
-            membership: S.optional(__S(119, __c3, 23)),
+            membership: S.optional(__S(155, __c4, 27)),
             name: S.NullOr(S.String),
-            nsnbConfig: S.optional(__S(120, __c3, 24)),
+            nsnbConfig: S.optional(__S(156, __c4, 28)),
             orgRootTeamId: S.optional(S.String),
             parentId: S.optional(S.String),
             personalAccessTokensInvalidatedAt: S.optional(S.Number),
             platform: S.optional(S.Boolean),
             previewDeploymentSuffix: S.optional(S.NullOr(S.String)),
-            remoteCaching: S.optional(__S(97, __c3, 1)),
+            remoteCaching: S.optional(__S(129, __c4, 1)),
             requireVerifiedCommits: S.optional(S.Boolean),
-            resourceConfig: S.optional(__S(123, __c3, 27)),
-            saml: S.optional(__S(127, __c3, 31)),
+            resourceConfig: S.optional(__S(159, __c4, 31)),
+            saml: S.optional(__S(165, __c5, 5)),
             sensitiveEnvironmentVariablePolicy: S.optional(S.NullOr(S.String)),
             slug: S.String,
             stagingPrefix: S.String,
-            strictConnectors: S.optional(__S(128, __c4, 0)),
-            strictDeploymentProtectionSettings: S.optional(__S(128, __c4, 0)),
-            strictPasswordProtectionSettings: S.optional(__S(128, __c4, 0)),
-            strictShareableLinks: S.optional(__S(128, __c4, 0)),
+            strictConnectors: S.optional(__S(166, __c5, 6)),
+            strictDeploymentProtectionSettings: S.optional(__S(166, __c5, 6)),
+            strictPasswordProtectionSettings: S.optional(__S(166, __c5, 6)),
+            strictShareableLinks: S.optional(__S(166, __c5, 6)),
             updatedAt: S.Number,
           }),
           [S.Record(S.String, S.Unknown)],
@@ -2651,7 +2708,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "Team" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2663,36 +2720,19 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          commitId: S.optional(S.String),
-          dsyncConnectedAt: S.optional(S.Number),
-          dsyncUserId: S.optional(S.String),
-          gitUserId: S.optional(S.Unknown),
-          gitUserLogin: S.optional(S.String),
-          idpUserId: S.optional(S.String),
-          origin: S.String,
-          repoId: S.optional(S.String),
-          repoPath: S.optional(S.String),
-          ssoConnectedAt: S.optional(S.Number),
-          ssoIdFingerprint: S.optional(S.String),
-          ssoUserId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GetTeamAccessRequestResponseJoinedFrom" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           accessRequestedAt: S.Number,
-          bitbucket: S.NullOr(__S(192, __c6, 0)),
+          bitbucket: S.NullOr(__S(224, __c7, 0)),
           confirmed: S.Boolean,
-          github: S.NullOr(__S(192, __c6, 0)),
-          gitlab: S.NullOr(__S(192, __c6, 0)),
-          joinedFrom: __S(161, __c5, 1),
+          github: S.NullOr(__S(224, __c7, 0)),
+          gitlab: S.NullOr(__S(224, __c7, 0)),
+          joinedFrom: __S(33, __c1, 1),
           teamName: S.String,
           teamSlug: S.String,
         }),
       ).annotate({ identifier: "GetTeamAccessRequestResponse" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2702,7 +2742,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "GetTeamAccessRequestResponseBitbucket" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2723,39 +2763,22 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          accessGroups: S.optional(__S(64, __c2, 0)),
+          accessGroups: S.optional(__S(96, __c3, 0)),
           createdAt: S.optional(S.Number),
           email: S.optional(S.String),
-          entitlements: S.optional(__S(64, __c2, 0)),
+          entitlements: S.optional(__S(96, __c3, 0)),
           expired: S.optional(S.Boolean),
           id: S.String,
           isDSyncUser: S.Boolean,
-          projects: S.optional(__S(225, __c7, 1)),
+          projects: S.optional(__S(257, __c8, 1)),
           role: S.optional(S.String),
-          teamPermissions: S.optional(__S(32, __c1, 0)),
-          teamRoles: S.optional(__S(32, __c1, 0)),
+          teamPermissions: S.optional(__S(64, __c2, 0)),
+          teamRoles: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "GetTeamMembersResponseEmailInviteCodesItem" });
     case 3:
-      return S.Array(__S(226, __c7, 2));
+      return S.Array(__S(258, __c8, 2));
     case 4:
-      return S.suspend(() =>
-        S.Struct({
-          commitId: S.optional(S.String),
-          dsyncConnectedAt: S.optional(S.Number),
-          dsyncUserId: S.optional(S.String),
-          gitUserId: S.optional(S.Unknown),
-          gitUserLogin: S.optional(S.String),
-          idpUserId: S.optional(S.String),
-          origin: S.String,
-          repoId: S.optional(S.String),
-          repoPath: S.optional(S.String),
-          ssoConnectedAt: S.optional(S.Number),
-          ssoIdFingerprint: S.optional(S.String),
-          ssoUserId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GetTeamMembersResponseMembersItemJoinedFrom" });
-    case 5:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -2763,32 +2786,32 @@ function __c7(j: number): any {
           role: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetTeamMembersResponseMembersItemProjectsItem" });
+    case 5:
+      return S.Array(__S(260, __c8, 4));
     case 6:
-      return S.Array(__S(229, __c7, 5));
-    case 7:
       return S.suspend(() =>
         S.Struct({
           accessRequestedAt: S.optional(S.Number),
           avatar: S.optional(S.String),
-          bitbucket: S.optional(__S(192, __c6, 0)),
+          bitbucket: S.optional(__S(224, __c7, 0)),
           confirmed: S.Boolean,
           createdAt: S.Number,
           email: S.String,
-          github: S.optional(__S(192, __c6, 0)),
-          gitlab: S.optional(__S(192, __c6, 0)),
+          github: S.optional(__S(224, __c7, 0)),
+          gitlab: S.optional(__S(224, __c7, 0)),
           isEnterpriseManaged: S.optional(S.Boolean),
-          joinedFrom: S.optional(__S(228, __c7, 4)),
+          joinedFrom: S.optional(__S(33, __c1, 1)),
           membershipSource: S.String,
           name: S.optional(S.String),
-          projects: S.optional(__S(230, __c7, 6)),
+          projects: S.optional(__S(261, __c8, 5)),
           role: S.String,
           uid: S.String,
           username: S.String,
         }),
       ).annotate({ identifier: "GetTeamMembersResponseMembersItem" });
+    case 7:
+      return S.Array(__S(262, __c8, 6));
     case 8:
-      return S.Array(__S(231, __c7, 7));
-    case 9:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
@@ -2797,17 +2820,17 @@ function __c7(j: number): any {
           prev: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "GetTeamMembersResponsePagination" });
-    case 10:
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          emailInviteCodes: S.optional(__S(227, __c7, 3)),
-          members: __S(232, __c7, 8),
-          pagination: __S(233, __c7, 9),
+          emailInviteCodes: S.optional(__S(259, __c8, 3)),
+          members: __S(263, __c8, 7),
+          pagination: __S(264, __c8, 8),
         }),
       ).annotate({ identifier: "GetTeamMembersResponse" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2818,12 +2841,68 @@ function __c8(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v2/teams", code: 200 })),
       ).annotate({ identifier: "GetTeamsRequest" });
     case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() =>
+        S.Struct({
+          count: S.Number,
+          next: S.NullOr(S.Number),
+          prev: S.NullOr(S.Number),
+        }),
+      ).annotate({ identifier: "Pagination" });
+    case 2:
+      return S.Array(__S(167, __c5, 7));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          pagination: __S(289, __c9, 1),
+          teams: __S(290, __c9, 2),
+        }),
+      ).annotate({ identifier: "GetTeamsResponseBodyCase0" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          connection: S.optional(__S(160, __c5, 0)),
+          directory: S.optional(__S(161, __c5, 1)),
+          enforced: S.Boolean,
+        }),
+      ).annotate({ identifier: "TeamLimitedSaml" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          avatar: S.NullOr(S.String),
+          createdAt: S.Number,
+          directorySyncSource: S.String,
+          directorySyncType: S.optional(S.String),
+          id: S.String,
+          limited: S.Boolean,
+          limitedBy: __S(64, __c2, 0),
+          membership: S.optional(__S(155, __c4, 27)),
+          name: S.NullOr(S.String),
+          orgRootTeamId: S.optional(S.String),
+          parentId: S.optional(S.String),
+          saml: S.optional(__S(292, __c9, 4)),
+          slug: S.String,
+        }),
+      ).annotate({ identifier: "TeamLimited" });
+    case 6:
+      return S.Union([__S(167, __c5, 7), __S(293, __c9, 5)]);
+    case 7:
+      return S.Array(__S(294, __c9, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          pagination: __S(289, __c9, 1),
+          teams: __S(295, __c9, 7),
+        }),
+      ).annotate({ identifier: "GetTeamsResponseBodyCase1" });
+    case 9:
+      return S.Union([__S(291, __c9, 3), __S(296, __c9, 8)]);
+    case 10:
+      return S.suspend(() => __S(297, __c9, 9).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetTeamsResponse",
       });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2833,23 +2912,23 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "InviteUserToTeamRequestBodyItemProjectsItem" });
     case 1:
-      return S.Array(__S(288, __c9, 0));
+      return S.Array(__S(320, __c10, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           email: S.String,
           role: S.optional(S.String),
-          projects: S.optional(__S(289, __c9, 1)),
+          projects: S.optional(__S(321, __c10, 1)),
         }),
       ).annotate({ identifier: "InviteUserToTeamRequestBodyItem" });
     case 3:
-      return S.Array(__S(290, __c9, 2));
+      return S.Array(__S(322, __c10, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           teamId: S.String.pipe(T.Label()),
           slug: S.optional(S.String.pipe(T.Query())),
-          body: S.optional(__S(291, __c9, 3).pipe(T.HttpBody())),
+          body: S.optional(__S(323, __c10, 3).pipe(T.HttpBody())),
         }).pipe(T.Http({ method: "POST", uri: "/v2/teams/{teamId}/members", code: 200 })),
       ).annotate({ identifier: "InviteUserToTeamRequest" });
     case 5:
@@ -2857,15 +2936,15 @@ function __c9(j: number): any {
         S.Struct({
           email: S.String,
           role: S.String,
-          teamPermissions: S.optional(__S(32, __c1, 0)),
-          teamRoles: S.optional(__S(32, __c1, 0)),
+          teamPermissions: S.optional(__S(64, __c2, 0)),
+          teamRoles: S.optional(__S(64, __c2, 0)),
           uid: S.String,
           username: S.String,
         }),
       ).annotate({ identifier: "InvitedTeamMember" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2887,7 +2966,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "JoinTeamResponse" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2899,7 +2978,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "RemoveTeamMemberRequest" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2908,7 +2987,7 @@ function __c12(j: number): any {
           commitId: S.optional(S.String),
           repoId: S.optional(S.String),
           repoPath: S.optional(S.String),
-          gitUserId: S.optional(S.Unknown),
+          gitUserId: S.optional(__S(32, __c1, 0)),
           gitUserLogin: S.optional(S.String),
         }),
       ).annotate({ identifier: "RequestAccessToTeamRequestJoinedFrom" });
@@ -2916,42 +2995,25 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           teamId: S.String.pipe(T.Label()),
-          joinedFrom: __S(384, __c12, 0),
+          joinedFrom: __S(416, __c13, 0),
         }).pipe(T.Http({ method: "POST", uri: "/v1/teams/{teamId}/request", code: 200 })),
       ).annotate({ identifier: "RequestAccessToTeamRequest" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          commitId: S.optional(S.String),
-          dsyncConnectedAt: S.optional(S.Number),
-          dsyncUserId: S.optional(S.String),
-          gitUserId: S.optional(S.Unknown),
-          gitUserLogin: S.optional(S.String),
-          idpUserId: S.optional(S.String),
-          origin: S.String,
-          repoId: S.optional(S.String),
-          repoPath: S.optional(S.String),
-          ssoConnectedAt: S.optional(S.Number),
-          ssoIdFingerprint: S.optional(S.String),
-          ssoUserId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RequestAccessToTeamResponseJoinedFrom" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
           accessRequestedAt: S.optional(S.Number),
-          bitbucket: S.NullOr(__S(192, __c6, 0)),
+          bitbucket: S.NullOr(__S(224, __c7, 0)),
           confirmed: S.Boolean,
-          github: S.NullOr(__S(192, __c6, 0)),
-          gitlab: S.NullOr(__S(192, __c6, 0)),
-          joinedFrom: S.optional(__S(386, __c12, 2)),
+          github: S.NullOr(__S(224, __c7, 0)),
+          gitlab: S.NullOr(__S(224, __c7, 0)),
+          joinedFrom: S.optional(__S(33, __c1, 1)),
           teamName: S.String,
           teamSlug: S.String,
         }),
       ).annotate({ identifier: "RequestAccessToTeamResponse" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2983,50 +3045,48 @@ function __c13(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          updatedMicrofrontendsGroup: __S(417, __c13, 1),
+          updatedMicrofrontendsGroup: __S(449, __c14, 1),
         }),
       ).annotate({ identifier: "UpdateMicrofrontendsGroupResponse" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.Unknown);
-    case 1:
       return S.suspend(() =>
         S.Struct({
           enforced: S.optional(S.Boolean),
-          roles: S.optional(__S(448, __c14, 0)),
+          roles: S.optional(__S(641, __c20, 1)),
         }),
       ).annotate({ identifier: "UpdateTeamRequestSaml" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           deploymentType: S.String,
           password: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "UpdateTeamRequestDefaultDeploymentProtectionPasswordProtection" });
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           deploymentType: S.String,
         }),
       ).annotate({ identifier: "UpdateTeamRequestDefaultDeploymentProtectionSsoProtection" });
-    case 4:
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          passwordProtection: S.optional(S.NullOr(__S(450, __c14, 2))),
-          ssoProtection: S.optional(S.NullOr(__S(451, __c14, 3))),
+          passwordProtection: S.optional(S.NullOr(__S(481, __c15, 1))),
+          ssoProtection: S.optional(S.NullOr(__S(482, __c15, 2))),
         }),
       ).annotate({ identifier: "UpdateTeamRequestDefaultDeploymentProtection" });
-    case 5:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           connectorId: S.String,
           deploymentType: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpdateTeamRequestDefaultPassport" });
-    case 6:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           expiration: S.optional(S.String),
@@ -3037,19 +3097,113 @@ function __c14(j: number): any {
           acknowledgeStorageBilling: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "UpdateTeamRequestDefaultExpirationSettings" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          target: S.String,
+        }),
+      ).annotate({
+        identifier:
+          "UpdateTeamRequestDeploymentPolicyCase0GitSourcesCase0ItemEnvironmentsItemCase0",
+      });
     case 7:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          environmentId: S.String,
+        }),
+      ).annotate({
+        identifier:
+          "UpdateTeamRequestDeploymentPolicyCase0GitSourcesCase0ItemEnvironmentsItemCase1",
+      });
+    case 8:
+      return S.Union([__S(486, __c15, 6), __S(487, __c15, 7)]);
+    case 9:
+      return S.Array(__S(488, __c15, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          provider: S.String,
+          org: S.String,
+          repo: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier: "UpdateTeamRequestDeploymentPolicyCase0GitSourcesCase0ItemSourcesItemCase0",
+      });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          provider: S.String,
+          namespace: S.String,
+          project: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier: "UpdateTeamRequestDeploymentPolicyCase0GitSourcesCase0ItemSourcesItemCase1",
+      });
+    case 12:
+      return S.Union([__S(490, __c15, 10), __S(491, __c15, 11)]);
+    case 13:
+      return S.Array(__S(492, __c15, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          environments: __S(489, __c15, 9),
+          sources: __S(493, __c15, 13),
+        }),
+      ).annotate({ identifier: "UpdateTeamRequestDeploymentPolicyCase0GitSourcesCase0Item" });
+    case 15:
+      return S.Array(__S(494, __c15, 14));
+    case 16:
+      return S.Union([__S(495, __c15, 15), S.String]);
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          environments: __S(489, __c15, 9),
+          sources: __S(64, __c2, 0),
+        }),
+      ).annotate({
+        identifier: "UpdateTeamRequestDeploymentPolicyCase0DeploymentSourcesCase0Item",
+      });
+    case 18:
+      return S.Array(__S(497, __c15, 17));
+    case 19:
+      return S.Union([__S(498, __c15, 18), S.String]);
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          gitSources: S.optional(__S(496, __c15, 16)),
+          deploymentSources: S.optional(__S(499, __c15, 19)),
+        }),
+      ).annotate({ identifier: "UpdateTeamRequestDeploymentPolicyCase0" });
+    case 21:
+      return S.Union([__S(500, __c15, 20), S.String]);
+    case 22:
       return S.suspend(() =>
         S.Struct({
           enabled: S.Boolean,
         }),
       ).annotate({ identifier: "UpdateTeamRequestStrictDeploymentProtectionSettings" });
-    case 8:
+    case 23:
+      return S.Union([__S(156, __c4, 28), S.String]);
+    case 24:
       return S.suspend(() =>
         S.Struct({
-          buildMachine: S.optional(__S(122, __c3, 26)),
+          lint: S.optional(__S(134, __c4, 6)),
+          typecheck: S.optional(__S(134, __c4, 6)),
+        }),
+      ).annotate({ identifier: "UpdateTeamRequestDefaultProjectJobsCase0" });
+    case 25:
+      return S.Union([__S(504, __c15, 24), S.String]);
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          buildMachine: S.optional(__S(158, __c4, 30)),
         }),
       ).annotate({ identifier: "UpdateTeamRequestResourceConfig" });
-    case 9:
+    case 27:
       return S.suspend(() =>
         S.Struct({
           teamId: S.String.pipe(T.Label()),
@@ -3060,33 +3214,33 @@ function __c14(j: number): any {
           name: S.optional(S.String),
           previewDeploymentSuffix: S.optional(S.NullOr(S.String)),
           regenerateInviteCode: S.optional(S.Boolean),
-          saml: S.optional(__S(449, __c14, 1)),
+          saml: S.optional(__S(480, __c15, 0)),
           enablePreviewFeedback: S.optional(S.String),
           enableProductionFeedback: S.optional(S.String),
           sensitiveEnvironmentVariablePolicy: S.optional(S.String),
           disjunctiveProductionSecretPolicy: S.optional(S.String),
-          remoteCaching: S.optional(__S(97, __c3, 1)),
+          remoteCaching: S.optional(__S(129, __c4, 1)),
           hideIpAddresses: S.optional(S.Boolean),
           hideIpAddressesInLogDrains: S.optional(S.Boolean),
           dpAccessRequestsMode: S.optional(S.String),
           requireVerifiedCommits: S.optional(S.Boolean),
           disableRepositoryDispatchEvents: S.optional(S.Boolean),
-          defaultDeploymentProtection: S.optional(__S(452, __c14, 4)),
-          defaultPassport: S.optional(S.NullOr(__S(453, __c14, 5))),
-          defaultExpirationSettings: S.optional(__S(454, __c14, 6)),
-          deploymentPolicy: S.optional(S.Unknown),
-          strictDeploymentProtectionSettings: S.optional(__S(455, __c14, 7)),
-          strictShareableLinks: S.optional(__S(455, __c14, 7)),
-          strictPasswordProtectionSettings: S.optional(__S(455, __c14, 7)),
-          strictConnectors: S.optional(__S(455, __c14, 7)),
-          nsnbConfig: S.optional(S.Unknown),
-          defaultProjectJobs: S.optional(S.Unknown),
-          resourceConfig: S.optional(__S(456, __c14, 8)),
+          defaultDeploymentProtection: S.optional(__S(483, __c15, 3)),
+          defaultPassport: S.optional(S.NullOr(__S(484, __c15, 4))),
+          defaultExpirationSettings: S.optional(__S(485, __c15, 5)),
+          deploymentPolicy: S.optional(__S(501, __c15, 21)),
+          strictDeploymentProtectionSettings: S.optional(__S(502, __c15, 22)),
+          strictShareableLinks: S.optional(__S(502, __c15, 22)),
+          strictPasswordProtectionSettings: S.optional(__S(502, __c15, 22)),
+          strictConnectors: S.optional(__S(502, __c15, 22)),
+          nsnbConfig: S.optional(__S(503, __c15, 23)),
+          defaultProjectJobs: S.optional(__S(505, __c15, 25)),
+          resourceConfig: S.optional(__S(506, __c15, 26)),
         }).pipe(T.Http({ method: "PATCH", uri: "/v2/teams/{teamId}", code: 200 })),
       ).annotate({ identifier: "UpdateTeamRequest" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3096,7 +3250,7 @@ function __c15(j: number): any {
         }),
       ).annotate({ identifier: "UpdateTeamMemberRequestProjectsItem" });
     case 1:
-      return S.Array(__S(480, __c15, 0));
+      return S.Array(__S(512, __c16, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3110,14 +3264,14 @@ function __c15(j: number): any {
           uid: S.String.pipe(T.Label()),
           confirmed: S.optional(S.Boolean),
           role: S.optional(S.String),
-          teamPermissions: S.optional(__S(32, __c1, 0)),
-          projects: S.optional(__S(481, __c15, 1)),
-          joinedFrom: S.optional(__S(482, __c15, 2)),
+          teamPermissions: S.optional(__S(64, __c2, 0)),
+          projects: S.optional(__S(513, __c16, 1)),
+          joinedFrom: S.optional(__S(514, __c16, 2)),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/teams/{teamId}/members/{uid}", code: 200 })),
       ).annotate({ identifier: "UpdateTeamMemberRequest" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3134,7 +3288,7 @@ function __c16(j: number): any {
           sessionReferrer: S.optional(S.String),
           landingPage: S.optional(S.String),
           pageBeforeConversionPage: S.optional(S.String),
-          utm: S.optional(__S(512, __c16, 0)),
+          utm: S.optional(__S(544, __c17, 0)),
         }),
       ).annotate({ identifier: "CreateTeamRequestAttribution" });
     case 2:
@@ -3142,7 +3296,7 @@ function __c16(j: number): any {
         S.Struct({
           slug: S.String,
           name: S.optional(S.String),
-          attribution: S.optional(__S(513, __c16, 1)),
+          attribution: S.optional(__S(545, __c17, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/teams", code: 200 })),
       ).annotate({ identifier: "CreateTeamRequest" });
     case 3:
@@ -3154,19 +3308,17 @@ function __c16(j: number): any {
       ).annotate({ identifier: "CreateTeamResponse" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.Unknown);
-    case 1:
       return S.suspend(() =>
         S.Struct({
           teamId: S.String.pipe(T.Label()),
           slug: S.optional(S.String.pipe(T.Query())),
-          roles: __S(544, __c17, 0),
+          roles: __S(641, __c20, 1),
         }).pipe(T.Http({ method: "POST", uri: "/v1/teams/{teamId}/dsync-roles", code: 200 })),
       ).annotate({ identifier: "CreateTeamDsyncRoleRequest" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
@@ -3174,7 +3326,25 @@ function __c17(j: number): any {
       ).annotate({ identifier: "CreateTeamDsyncRoleResponse" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accessGroupId: S.String,
+        }),
+      ).annotate({ identifier: "CreateTeamDsyncRoleRequestRolesValueCase1" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([S.String, __S(608, __c19, 0)]);
+    case 1:
+      return S.Record(S.String, __S(640, __c20, 0));
+  }
+}
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3196,7 +3366,7 @@ function __c18(j: number): any {
       });
   }
 }
-function __c19(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3206,14 +3376,14 @@ function __c19(j: number): any {
         }),
       ).annotate({ identifier: "DeleteTeamRequestReasonsItem" });
     case 1:
-      return S.Array(__S(608, __c19, 0));
+      return S.Array(__S(704, __c22, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           teamId: S.String.pipe(T.Label()),
           newDefaultTeamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-          reasons: S.optional(__S(609, __c19, 1)),
+          reasons: S.optional(__S(705, __c22, 1)),
         }).pipe(T.Http({ method: "DELETE", uri: "/v1/teams/{teamId}", code: 200 })),
       ).annotate({ identifier: "DeleteTeamRequest" });
     case 3:
@@ -3225,7 +3395,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "DeleteTeamResponse" });
   }
 }
-function __c20(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3238,7 +3408,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "DeleteTeamInviteCodeRequest" });
   }
 }
-function __c21(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

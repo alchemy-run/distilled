@@ -1,0 +1,80 @@
+{
+  "description": "Match live Machines API response fields and nulls observed 2026-12-18 against api.machines.dev under ResponseValidation.strict: App returns cname_target and app_role; ImageRef returns labels: null; Machine returns incomplete_config: null; Volume returns host_dedication_key and attached_alloc_id/attached_machine_id: null; CertificateDetail, CertificateCheckResponse, and DestroyCustomCertificateResponse return rate_limited_until: null; DNSRecords returns acme_challenge_cname: null and ownership_txt: null.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#App/members/app_role",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "Role assigned to the app, or empty string when none is set."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#App/members/cname_target",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "CNAME target hostname for the app."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#ImageRef/members/labels/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#Machine/members/incomplete_config/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#Volume/members/attached_alloc_id/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#Volume/members/attached_machine_id/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#Volume/members/host_dedication_key",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "Dedicated host key for the volume, or empty string when not dedicated."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#CertificateDetail/members/rate_limited_until/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#CertificateCheckResponse/members/rate_limited_until/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#DestroyCustomCertificateResponse/members/rate_limited_until/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#DNSRecords/members/acme_challenge_cname/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#DNSRecords/members/ownership_txt/traits/com.distilled.openapi#nullable",
+      "value": {}
+    }
+  ]
+}

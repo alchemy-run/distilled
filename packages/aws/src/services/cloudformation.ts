@@ -3,6 +3,7 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import * as TxXray from "@distilled.cloud/core/telemetry-xray";
 import type * as HttpClient from "effect/http/HttpClient";
+import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
@@ -10,6 +11,7 @@ import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
+import { SensitiveString } from "../sensitive.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
@@ -124,7 +126,7 @@ export class ChangeSetNotFoundException
       /*@__PURE__*/ T.AwsQueryError({ code: "ChangeSetNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ConcurrentResourcesLimitExceededException
   extends /*@__PURE__*/ S.TaggedError<ConcurrentResourcesLimitExceededException>()(
     "ConcurrentResourcesLimitExceededException",
@@ -154,7 +156,7 @@ export class GeneratedTemplateNotFoundException
       /*@__PURE__*/ T.AwsQueryError({ code: "GeneratedTemplateNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class HookResultNotFoundException
   extends /*@__PURE__*/ S.TaggedError<HookResultNotFoundException>()(
     "HookResultNotFoundException",
@@ -163,7 +165,7 @@ export class HookResultNotFoundException
       /*@__PURE__*/ T.AwsQueryError({ code: "HookResultNotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class InsufficientCapabilitiesException
   extends /*@__PURE__*/ S.TaggedError<InsufficientCapabilitiesException>()(
     "InsufficientCapabilitiesException",
@@ -262,7 +264,7 @@ export class OperationNotFoundException
       /*@__PURE__*/ T.AwsQueryError({ code: "OperationNotFoundException", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class OperationStatusCheckFailedException
   extends /*@__PURE__*/ S.TaggedError<OperationStatusCheckFailedException>()(
     "OperationStatusCheckFailedException",
@@ -310,7 +312,7 @@ export class StackInstanceNotFoundException
       }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class StackNotFound
   extends /*@__PURE__*/ S.TaggedError<StackNotFound>()(
     "StackNotFound",
@@ -328,7 +330,7 @@ export class StackNotFoundException
       /*@__PURE__*/ T.AwsQueryError({ code: "StackNotFoundException", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class StackRefactorNotFoundException
   extends /*@__PURE__*/ S.TaggedError<StackRefactorNotFoundException>()(
     "StackRefactorNotFoundException",
@@ -340,7 +342,7 @@ export class StackRefactorNotFoundException
       }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class StackSetNotEmptyException
   extends /*@__PURE__*/ S.TaggedError<StackSetNotEmptyException>()(
     "StackSetNotEmptyException",
@@ -358,7 +360,7 @@ export class StackSetNotFoundException
       /*@__PURE__*/ T.AwsQueryError({ code: "StackSetNotFoundException", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class StaleRequestException
   extends /*@__PURE__*/ S.TaggedError<StaleRequestException>()(
     "StaleRequestException",
@@ -388,7 +390,7 @@ export class TypeConfigurationNotFoundException
       }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class TypeNotFoundException
   extends /*@__PURE__*/ S.TaggedError<TypeNotFoundException>()(
     "TypeNotFoundException",
@@ -397,7 +399,7 @@ export class TypeNotFoundException
       /*@__PURE__*/ T.AwsQueryError({ code: "TypeNotFoundException", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class TypePolicyNotFoundException
   extends /*@__PURE__*/ S.TaggedError<TypePolicyNotFoundException>()(
     "TypePolicyNotFoundException",
@@ -406,7 +408,7 @@ export class TypePolicyNotFoundException
       /*@__PURE__*/ T.AwsQueryError({ code: "TypePolicyNotFoundException", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ValidationException
   extends /*@__PURE__*/ S.TaggedError<ValidationException>()(
     "ValidationException",
@@ -2465,6 +2467,7 @@ export interface StackSummary {
   RootId?: string | undefined;
   DriftInformation?: StackDriftInformationSummary | undefined;
   LastOperations?: OperationEntry[] | undefined;
+  AliasName?: string | undefined;
 }
 export type StackSummaries = StackSummary[];
 export interface ListStacksOutput {
@@ -2697,7 +2700,7 @@ export type HandlerErrorCode =
   | (string & {});
 export type ResourceModel = string;
 export interface RecordHandlerProgressInput {
-  BearerToken?: string | undefined;
+  BearerToken?: redacted.Redacted<string> | undefined;
   OperationStatus?: OperationStatus | undefined;
   CurrentOperationStatus?: OperationStatus | undefined;
   StatusMessage?: string | undefined;
@@ -6245,7 +6248,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          BearerToken: S.optional(S.String),
+          BearerToken: S.optional(SensitiveString),
           OperationStatus: S.optional(S.String),
           CurrentOperationStatus: S.optional(S.String),
           StatusMessage: S.optional(S.String),
@@ -9042,6 +9045,7 @@ function __c124(j: number): any {
           RootId: S.optional(S.String),
           DriftInformation: S.optional(__S(1986, __c124, 2)),
           LastOperations: S.optional(__S(1409, __c88, 1)),
+          AliasName: S.optional(S.String),
         }),
       ).annotate({ identifier: "StackSummary" });
     case 4:

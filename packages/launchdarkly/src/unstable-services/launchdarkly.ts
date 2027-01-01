@@ -132,7 +132,7 @@ export class NotFound
         ]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -1354,7 +1354,7 @@ export interface CoreLink {
   href: string;
   type: string;
 }
-export interface MaintainerMember {
+export interface AgentGraphMaintainerMaintainerMember {
   /** The member ID */
   _id: string;
   /** The member email address */
@@ -1365,15 +1365,19 @@ export interface MaintainerMember {
   lastName?: string | undefined;
   /** The member role */
   role: string;
+  kind?: string | undefined;
 }
-export interface AiConfigsMaintainerTeam {
+export interface AgentGraphMaintainerAiConfigsMaintainerTeam {
   /** The team key */
   key: string;
   /** The team name */
   name: string;
+  kind?: string | undefined;
 }
 /** The member or team that maintains this agent graph */
-export type AgentGraphMaintainer = MaintainerMember | AiConfigsMaintainerTeam;
+export type AgentGraphMaintainer =
+  | AgentGraphMaintainerMaintainerMember
+  | AgentGraphMaintainerAiConfigsMaintainerTeam;
 /** An edge in an agent graph connecting two configs */
 export interface AgentGraphEdge {
   /** A unique key for this edge within the graph */

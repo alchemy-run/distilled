@@ -23,6 +23,8 @@ import type { ErrorOf } from "@distilled.cloud/core/protocol";
 import {
   restProtocol,
   type RestErrorEnvelope,
+  type RestErrorInfo,
+  type RestParseErrorInfo,
   unknownErrorProps,
 } from "@distilled.cloud/core/protocol-rest";
 import { SdkError } from "@distilled.cloud/core/sdk-error";
@@ -30,11 +32,12 @@ import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
 import {
+  ApiBaseUrls,
+  type BaseUrls,
   Credentials,
   DEFAULT_ACTIONS_BASE_URL,
   DEFAULT_INFERENCE_BASE_URL,
   FunctionsCredentials,
-  type Config,
 } from "./credentials.ts";
 import {
   UnknownDigitalOceanError,
@@ -52,10 +55,15 @@ import {
  */
 export type DigitalOceanOpError =
   | DigitalOceanServiceError
-  | ErrorOf<typeof DigitalOceanProtocol | typeof FunctionsProtocol>;
+  | ErrorOf<
+      typeof DigitalOceanProtocol | typeof DigitalOceanPublicProtocol | typeof FunctionsProtocol
+    >;
 
 /** Context (requirements) shared by every generated DigitalOcean operation. */
 export type DigitalOceanOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the operations that send no credentials (`DigitalOceanPublicProtocol`). */
+export type DigitalOceanPublicOpContext = HttpClient.HttpClient;
 
 /**
  * DigitalOcean error bodies are `{ id, message, request_id? }` -- `id` is the
@@ -79,7 +87,7 @@ const errorEnvelope = (body: unknown): RestErrorEnvelope | undefined => {
  * runs on `apiBaseUrl`. The URL always comes from the credentials.
  */
 const baseUrlFor = (
-  creds: Config,
+  creds: BaseUrls,
   server: string | undefined,
 ): string | Effect.Effect<never, SdkError> => {
   switch (server) {
@@ -99,6 +107,12 @@ const baseUrlFor = (
   }
 };
 
+const failures = {
+  errorEnvelope,
+  unknownError: (info: RestErrorInfo) => new UnknownDigitalOceanError(unknownErrorProps(info)),
+  parseError: ({ body, cause }: RestParseErrorInfo) => new DigitalOceanParseError({ body, cause }),
+};
+
 export const DigitalOceanProtocol = /*@__PURE__*/ restProtocol({
   // The Credentials service holds an effect -- resolving it here (per
   // request, on the calling fiber) picks up context-provided credentials.
@@ -110,9 +124,15 @@ export const DigitalOceanProtocol = /*@__PURE__*/ restProtocol({
     Authorization: `Bearer ${Redacted.value(creds.apiKey)}`,
     "Content-Type": "application/json",
   }),
-  errorEnvelope,
-  unknownError: (info) => new UnknownDigitalOceanError(unknownErrorProps(info)),
-  parseError: ({ body, cause }) => new DigitalOceanParseError({ body, cause }),
+  ...failures,
+});
+
+/** The operations the spec marks public (`security: []`): no `Authorization` header. */
+export const DigitalOceanPublicProtocol = /*@__PURE__*/ restProtocol({
+  credentials: /*@__PURE__*/ Effect.flatten(ApiBaseUrls),
+  baseUrl: (baseUrls, target) => baseUrlFor(baseUrls, target.server),
+  headers: () => ({ "Content-Type": "application/json" }),
+  ...failures,
 });
 
 /** Context (requirements) of the generated Functions (OpenWhisk) operations. */

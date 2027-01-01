@@ -5,7 +5,9 @@
  *   request:  credentials -> `Authorization: Basic ...` (API token) or
  *             `Bearer ...` (OAuth token) + base URL (the site URL, or the
  *             API gateway for a cloud ID) + `/wiki/api/v2`, resolved from
- *             the calling fiber on every request
+ *             the calling fiber on every request. The OAuth token
+ *             operation takes no credentials: it goes through
+ *             {@link ConfluencePublicProtocol} to `TokenBaseUrl`.
  *
  *   response: 2xx JSON is the payload; non-2xx `{ errors: [...] }` bodies
  *             map to the operation's typed error classes, then the shared
@@ -16,12 +18,14 @@ import type { ErrorOf } from "@distilled.cloud/core/protocol";
 import {
   restProtocol,
   type RestErrorEnvelope,
+  type RestErrorInfo,
+  type RestParseErrorInfo,
   unknownErrorProps,
 } from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
-import { Credentials } from "./credentials.ts";
+import { Credentials, TokenBaseUrl } from "./credentials.ts";
 import {
   ConfluenceParseError,
   UnknownConfluenceError,
@@ -46,10 +50,15 @@ export const API_PATH = "/wiki/api/v2";
  * explicitly so the compiler never infers these back out of the schema
  * generics.
  */
-export type ConfluenceOpError = ConfluenceServiceError | ErrorOf<typeof ConfluenceProtocol>;
+export type ConfluenceOpError =
+  | ConfluenceServiceError
+  | ErrorOf<typeof ConfluenceProtocol | typeof ConfluencePublicProtocol>;
 
 /** Context (requirements) shared by every generated Confluence operation. */
 export type ConfluenceOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the OAuth token operation, which sends no credentials. */
+export type ConfluencePublicOpContext = HttpClient.HttpClient;
 
 const str = (value: unknown): string | undefined =>
   typeof value === "string" && value !== "" ? value : undefined;
@@ -60,7 +69,8 @@ const str = (value: unknown): string | undefined =>
  * `ContentPermissionErrorResponse` and `DatabaseErrorResponse`). The code is
  * the first error's `code`; the message is each error's `title`, with its
  * `detail` after a colon, joined with `; `. The API gateway
- * (`api.atlassian.com`) answers `{ code, message }` instead.
+ * (`api.atlassian.com`) answers `{ code, message }` instead, and the OAuth
+ * token endpoint `{ error, error_description }`.
  */
 const errorEnvelope = (body: unknown): RestErrorEnvelope | undefined => {
   if (body === null || typeof body !== "object") return undefined;
@@ -78,11 +88,17 @@ const errorEnvelope = (body: unknown): RestErrorEnvelope | undefined => {
       if (text !== undefined) parts.push(text);
     }
   }
-  code ??= str(rec.code) ?? (typeof rec.code === "number" ? rec.code : undefined);
-  const message = str(rec.message);
+  code ??= str(rec.code) ?? (typeof rec.code === "number" ? rec.code : undefined) ?? str(rec.error);
+  const message = str(rec.message) ?? str(rec.error_description);
   if (message !== undefined) parts.push(message);
   if (parts.length === 0 && code === undefined) return undefined;
   return { code, message: parts.length === 0 ? undefined : parts.join("; ") };
+};
+
+const failures = {
+  errorEnvelope,
+  unknownError: (info: RestErrorInfo) => new UnknownConfluenceError(unknownErrorProps(info)),
+  parseError: ({ body, cause }: RestParseErrorInfo) => new ConfluenceParseError({ body, cause }),
 };
 
 export const ConfluenceProtocol = /*@__PURE__*/ restProtocol({
@@ -93,7 +109,12 @@ export const ConfluenceProtocol = /*@__PURE__*/ restProtocol({
   headers: (creds) => ({
     Authorization: Redacted.value(creds.authorization),
   }),
-  errorEnvelope,
-  unknownError: (info) => new UnknownConfluenceError(unknownErrorProps(info)),
-  parseError: ({ body, cause }) => new ConfluenceParseError({ body, cause }),
+  ...failures,
+});
+
+export const ConfluencePublicProtocol = /*@__PURE__*/ restProtocol({
+  credentials: /*@__PURE__*/ Effect.flatMap(TokenBaseUrl, (url) => Effect.succeed(url)),
+  baseUrl: (tokenBaseUrl: string) => tokenBaseUrl,
+  headers: () => ({}),
+  ...failures,
 });

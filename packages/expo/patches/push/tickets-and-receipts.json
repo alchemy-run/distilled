@@ -1,0 +1,202 @@
+{
+  "description": "Type push tickets and push receipts. (1) Name them, and the error entry both responses share: the page calls each item of the send response a push ticket and each value of the receipts response a push receipt (\"Push ticket format\", \"Push receipt response format\"); Expo's Node client types them `ExpoPushTicket` and `ExpoPushReceipt` (expo/expo-server-sdk-node src/ExpoClient.ts). (2) `details` is an object with `error` and `expoPushToken`: the page's \"Individual errors\" section says \"Inside both push tickets and push receipts, look for a `details` object with an `error` field\" and lists DeviceNotRegistered, MessageTooBig, MessageRateExceeded, MismatchSenderId and InvalidCredentials; the Node client's `ExpoPushErrorReceipt` types `details?: { error?: 'DeveloperError' | 'DeviceNotRegistered' | 'ExpoError' | 'InvalidCredentials' | 'MessageRateExceeded' | 'MessageTooBig' | 'ProviderError'; expoPushToken?: string }`. A live send to an unregistered token (2026-12-14) answered `{ \"status\": \"error\", \"message\": \"...is not a registered push notification recipient...\", \"details\": { \"error\": \"DeviceNotRegistered\", \"expoPushToken\": \"ExponentPushToken[...]\" } }`.",
+  "patches": [
+    {
+      "op": "move",
+      "from": "/shapes/host.exp.push#SendResponseDataItem",
+      "path": "/shapes/host.exp.push#PushTicket"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/host.exp.push#SendResponseDataList/member/target",
+      "value": "host.exp.push#PushTicket"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/host.exp.push#PushTicket/traits",
+      "value": {
+        "smithy.api#documentation": "Whether Expo received one message for one push token. `ok` with an `id` means Expo queued it; check the receipt with that `id` later. `error` means Expo refused it: see `message` and `details.error`."
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/host.exp.push#PushTicket/members/id/traits",
+      "value": {
+        "smithy.api#documentation": "The receipt ID, when `status` is `ok`. Pass it to `getPushNotificationReceipts` about 15 minutes later."
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/host.exp.push#PushTicket/members/message/traits",
+      "value": {
+        "smithy.api#documentation": "Why Expo refused the message, when `status` is `error`."
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/host.exp.push#PushTicket/members/details/target",
+      "value": "host.exp.push#PushErrorDetails"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/host.exp.push#SendResponseDataItemStatus",
+      "path": "/shapes/host.exp.push#PushTicketStatus"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/host.exp.push#PushTicket/members/status/target",
+      "value": "host.exp.push#PushTicketStatus"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/host.exp.push#GetReceiptsResponseDataValue",
+      "path": "/shapes/host.exp.push#PushReceipt"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/host.exp.push#GetReceiptsResponseDataMap/value/target",
+      "value": "host.exp.push#PushReceipt"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/host.exp.push#PushReceipt/traits",
+      "value": {
+        "smithy.api#documentation": "Whether FCM or APNs received one message. `ok` means the push service took it, not that the device showed it. `error` means delivery failed: see `message` and `details.error`; on `DeviceNotRegistered`, stop sending to that push token."
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/host.exp.push#PushReceipt/members/message/traits",
+      "value": {
+        "smithy.api#documentation": "Why delivery failed, when `status` is `error`."
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/host.exp.push#PushReceipt/members/details/target",
+      "value": "host.exp.push#PushErrorDetails"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/host.exp.push#GetReceiptsResponseDataValueStatus",
+      "path": "/shapes/host.exp.push#PushReceiptStatus"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/host.exp.push#PushReceipt/members/status/target",
+      "value": "host.exp.push#PushReceiptStatus"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/host.exp.push#PushErrorDetails",
+      "value": {
+        "type": "structure",
+        "members": {
+          "error": {
+            "target": "host.exp.push#PushErrorCode",
+            "traits": {
+              "smithy.api#documentation": "What went wrong."
+            }
+          },
+          "expoPushToken": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The push token the message was for."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The error of a push ticket or push receipt. For a receipt, Expo may add details from FCM or APNs."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/host.exp.push#PushErrorCode",
+      "value": {
+        "type": "enum",
+        "members": {
+          "DeviceNotRegistered": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "DeviceNotRegistered",
+              "smithy.api#documentation": "The device cannot receive push notifications anymore. Stop sending messages to this push token."
+            }
+          },
+          "MessageTooBig": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "MessageTooBig",
+              "smithy.api#documentation": "The total notification payload was more than 4096 bytes."
+            }
+          },
+          "MessageRateExceeded": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "MessageRateExceeded",
+              "smithy.api#documentation": "Messages to this device are too frequent. Back off and retry slowly."
+            }
+          },
+          "MismatchSenderId": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "MismatchSenderId",
+              "smithy.api#documentation": "The FCM push credentials and google-services.json have different sender IDs."
+            }
+          },
+          "InvalidCredentials": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "InvalidCredentials",
+              "smithy.api#documentation": "The app's push notification credentials are invalid, for example revoked."
+            }
+          },
+          "DeveloperError": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "DeveloperError"
+            }
+          },
+          "ExpoError": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "ExpoError"
+            }
+          },
+          "ProviderError": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "ProviderError"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "move",
+      "from": "/shapes/host.exp.push#SendResponseErrorsItem",
+      "path": "/shapes/host.exp.push#PushRequestError"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/host.exp.push#PushRequestError/traits",
+      "value": {
+        "smithy.api#documentation": "Why Expo refused the whole request."
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/host.exp.push#SendResponseErrorsList/member/target",
+      "value": "host.exp.push#PushRequestError"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/host.exp.push#GetReceiptsResponseErrorsItem"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/host.exp.push#GetReceiptsResponseErrorsList/member/target",
+      "value": "host.exp.push#PushRequestError"
+    }
+  ]
+}

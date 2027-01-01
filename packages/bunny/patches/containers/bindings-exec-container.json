@@ -1,0 +1,37 @@
+{
+  "description": "`POST /apps/<id>/exec` answers a 404 for a container that is not in the pod, the status an unknown application (`ApplicationNotFound`) and an unknown pod (`PodNotFound`) also use, so a caller could not tell which of the three names is wrong. Observed live (api.bunny.net/mc, 2026-12-19): `POST /apps/B8duGLTH6qaiFMp/exec` `{\"podName\":\"K6qnWEBo33yiM0\",\"containerName\":\"app\"}` -> 404 `{\"title\":\"Not Found\",\"status\":404,\"detail\":\"Container 'app' not found in pod 'K6qnWEBo33yiM0'\",\"instance\":\"/v3/apps/B8duGLTH6qaiFMp/exec\"}`: `containerName` is the container template's id, not its name. The same request with `\"containerName\":\"B8duGLTH6qaiFMp-BV7j\"` -> 200 `{\"url\":\"wss://api.bunny.net/mc/exec/<session>/B8duGLTH6qaiFMp-BV7j\",\"token\":\"<redacted>\"}`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#PodContainerNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "message": {
+                "matches": "^Container '.*' not found in pod"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["NotFoundError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#PostAppsAppIdExec/errors/-",
+      "value": {
+        "target": "net.bunny.containers#PodContainerNotFound"
+      }
+    }
+  ]
+}

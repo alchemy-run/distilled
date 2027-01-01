@@ -4,9 +4,9 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { YandexCloudServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
+import { YandexCloudGrpcProtocol } from "../protocol-grpc.ts";
 import {
   YandexCloudProtocol,
-  YandexCloudGrpcProtocol,
   type YandexCloudOpError,
   type YandexCloudOpContext,
 } from "../protocol.ts";
@@ -143,7 +143,7 @@ export interface HistoryEntry {
   /** Type of the Workflow step (for example, FunctionCall or HttpCall). */
   type: string;
   /** Number of attempts (including all retries of unsuccessful attempts). Value "1" means there were no retries. */
-  attempts: string;
+  attempts: bigint;
   /** Last received error details in case of retries. */
   lastError?: HistoryEntryError | undefined;
 }
@@ -158,7 +158,7 @@ export interface ListExecutionsRequest {
   /** ID of the Workflow. */
   workflowId?: string | undefined;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than `pageSize`, the service returns a [ListExecutionsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `pageToken` to the [ListExecutionsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. The expression must specify: 1. The field name. Currently filtering can be applied to the following fields: status, started_at, finished_at. 2. Operator: `=`, `<` or `>`. 3. The value. Must be sting and match the regular expression `[+:\.-a-z0-9]`. Examples of a filter: `status=ERROR`, `created_by=John.Doe`. */
@@ -340,12 +340,12 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          workflowId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          workflowId: S.String.pipe(S.withDecodingDefaultKey("")),
           input: S.optional(__S(16, __c2, 0)),
           result: S.optional(__S(1, __c0, 1)),
           error: S.optional(__S(8, __c1, 0)),
-          status: S.String,
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
           startedAt: S.optional(S.String),
           duration: S.optional(S.String),
         }),
@@ -363,8 +363,8 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          message: S.String,
-          errorCode: S.String,
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          errorCode: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ExecutionError" });
   }
@@ -410,17 +410,17 @@ function __c3(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          title: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          title: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           startedAt: S.optional(S.String),
           duration: S.optional(S.String),
           input: S.optional(__S(25, __c3, 1)),
           output: S.optional(__S(26, __c3, 2)),
           error: S.optional(__S(8, __c1, 0)),
-          status: S.String,
-          type: S.String,
-          attempts: S.String,
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
+          type: S.String.pipe(S.withDecodingDefaultKey("")),
+          attempts: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           lastError: S.optional(__S(8, __c1, 0)),
         }),
       ).annotate({ identifier: "HistoryEntry" });
@@ -430,7 +430,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           execution: S.optional(__S(32, __c4, 0)),
-          entries: __S(28, __c3, 4),
+          entries: __S(28, __c3, 4).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetHistoryResponse" });
   }
@@ -440,9 +440,9 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          workflowId: S.String,
-          status: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          workflowId: S.String.pipe(S.withDecodingDefaultKey("")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
           startedAt: S.optional(S.String),
           duration: S.optional(S.String),
         }),
@@ -455,7 +455,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           workflowId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -472,8 +472,8 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          executions: __S(41, __c5, 1),
-          nextPageToken: S.String,
+          executions: __S(41, __c5, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListExecutionsResponse" });
   }
@@ -501,7 +501,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          executionId: S.String,
+          executionId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "StartExecutionResponse" });
   }

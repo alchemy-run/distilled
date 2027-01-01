@@ -33,21 +33,46 @@ import { writeFile } from "fs/promises";
 
 mkdirSync(SPECS_DIR, { recursive: true });
 
+const MAX_ATTEMPTS = 3;
+const FETCH_TIMEOUT_MS = 30_000;
+
+class HttpError extends Error {
+  readonly status: number;
+  constructor(status: number, statusText: string) {
+    super(`HTTP ${status} ${statusText}`);
+    this.status = status;
+  }
+}
+
+const isTransient = (e: unknown): boolean =>
+  !(e instanceof HttpError) || e.status === 408 || e.status === 429 || e.status >= 500;
+
+async function fetchJson(url: string): Promise<unknown> {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const response = await fetch(url, {
+        headers: {
+          accept: "application/json",
+          "user-agent": "distilled.cloud-dokploy-spec-mirror",
+        },
+        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+      });
+      if (!response.ok) throw new HttpError(response.status, response.statusText);
+      return await response.json();
+    } catch (e) {
+      if (attempt >= MAX_ATTEMPTS || !isTransient(e)) {
+        throw new Error(`Failed to fetch ${url}: ${(e as Error).message}`, { cause: e });
+      }
+      console.log(`  attempt ${attempt} failed (${(e as Error).message}), retrying...`);
+      await new Promise((r) => setTimeout(r, 2000 * attempt));
+    }
+  }
+}
+
 async function main() {
   console.log(`Fetching OpenAPI spec from ${OPENAPI_SPEC_URL}...`);
 
-  const response = await fetch(OPENAPI_SPEC_URL, {
-    headers: {
-      accept: "application/json",
-      "user-agent": "distilled.cloud-dokploy-spec-mirror",
-    },
-  });
-
-  if (!response.ok) {
-    throw new Error(`Failed to fetch OpenAPI spec: ${response.status} ${response.statusText}`);
-  }
-
-  const spec = (await response.json()) as Record<string, unknown>;
+  const spec = (await fetchJson(OPENAPI_SPEC_URL)) as Record<string, unknown>;
 
   // Fail here rather than three steps later in the generator: an error page or
   // a gutted response is still valid JSON, but it is not an OpenAPI document.

@@ -1,0 +1,10 @@
+{
+  "description": "openid.connect.token takes no token: the app authenticates with client_id/client_secret. Its method page lists no `token` argument (https://docs.slack.dev/reference/methods/openid.connect.token), and Slack's official python-slack-sdk sends the call with HTTP Basic client credentials instead of a bearer token (WebClient.openid_connect_token passes `auth={client_id, client_secret}`). The operation sends no credentials.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.slack.openid#ConnectToken/traits/smithy.api#auth",
+      "value": []
+    }
+  ]
+}

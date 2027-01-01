@@ -4,11 +4,8 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { YandexCloudServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
-import {
-  YandexCloudGrpcProtocol,
-  type YandexCloudOpError,
-  type YandexCloudOpContext,
-} from "../protocol.ts";
+import { YandexCloudGrpcProtocol } from "../protocol-grpc.ts";
+import { type YandexCloudOpError, type YandexCloudOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -41,7 +38,7 @@ export interface GetCloudRequest {
   /** Optional. List of folder IDs to filter folders by. Note: folder_id filtering supports case-insensitive substring matching. No wildcards or regex patterns are supported - just simple substring matching. The filter works with partial folder IDs, and will match any folder where the provided substring appears anywhere in the folder_id. For example, filter "abc" will match folder_ids like "abc123", "123abc", or "1abc2". If empty, no filtering by folder ID is applied. */
   folderIds?: StringList | undefined;
   /** Optional. Page size for paginated results. Specifies the maximum number of Folder objects to return per page. If not specified or set to 0, defaults to 10. If greater than 10000, will be coerced down to 10000. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Optional. Page token for paginated results. Token from a previous GetCloudResponse used to retrieve the next page. If empty, retrieves the first page. The token encodes the pagination state. */
   pageToken?: string | undefined;
 }
@@ -94,7 +91,7 @@ export interface GetLabelRequest {
   /** Optional array of label values to filter results: Returns in response as is if label_value is not provided, otherwise returns empty label_value_filter */
   labelValueFilter?: StringList | undefined;
   /** Optional. Page size for paginated results. Specifies the maximum number of label values to return per page. If not specified or set to 0, defaults to 10. If greater than 10000, will be coerced down to 10000. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Optional. Page token for paginated results. Token from a previous GetLabelResponse used to retrieve the next page. If empty, retrieves the first page. */
   pageToken?: string | undefined;
 }
@@ -118,7 +115,7 @@ export interface GetResourcesRequest {
   /** Optional. List of resource IDs to filter resources by. Filtering is done using case-insensitive substring matching. The filter matches any resource where the provided substring appears anywhere in the resource_id. Example: filter "abc" matches "abc123", "123abc", "1abc2", etc. No wildcards or regex patterns are supported. If empty, no filtering by resource ID is applied. */
   resourceIds?: StringList | undefined;
   /** Optional. Page size for paginated results. Specifies the maximum number of resource IDs to return per page. If not specified or set to 0, defaults to 10. If greater than 10000, will be coerced down to 10000. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Optional. Page token for paginated results. Token from a previous GetResourceIDsResponse used to retrieve the next page. If empty, retrieves the first page. The token encodes the pagination state. */
   pageToken?: string | undefined;
 }
@@ -372,7 +369,7 @@ function __c0(j: number): any {
           endDate: S.optional(S.String),
           cloudIds: S.optional(__S(8, __c1, 0)),
           folderIds: S.optional(__S(8, __c1, 0)),
-          pageSize: S.optional(S.String),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           pageToken: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -387,7 +384,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           cloud: S.optional(__S(16, __c2, 0)),
-          folders: __S(18, __c2, 2),
+          folders: __S(18, __c2, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetCloudResponseCloudInfo" });
     case 2:
@@ -395,8 +392,8 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(2, __c0, 2),
-          nextPageToken: S.String,
+          items: __S(2, __c0, 2).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GetCloudResponse" });
   }
@@ -412,16 +409,16 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          name: S.String,
-          billingAccountId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          billingAccountId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Cloud" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          name: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Folder" });
     case 2:
@@ -441,7 +438,7 @@ function __c3(j: number): any {
           labelKey: S.optional(S.String),
           labelValue: S.optional(S.String),
           labelValueFilter: S.optional(__S(8, __c1, 0)),
-          pageSize: S.optional(S.String),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           pageToken: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -455,9 +452,9 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          labelValues: __S(8, __c1, 0),
-          labelValueFilter: __S(8, __c1, 0),
-          nextPageToken: S.String,
+          labelValues: __S(8, __c1, 0).pipe(S.withDecodingDefaultKey([])),
+          labelValueFilter: __S(8, __c1, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GetLabelResponse" });
   }
@@ -472,7 +469,7 @@ function __c4(j: number): any {
           endDate: S.optional(S.String),
           serviceInstancesIds: S.optional(__S(8, __c1, 0)),
           resourceIds: S.optional(__S(8, __c1, 0)),
-          pageSize: S.optional(S.String),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           pageToken: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -486,18 +483,18 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          service: S.String,
-          resourceType: S.String,
-          cloudId: S.String,
-          folderId: S.String,
+          service: S.String.pipe(S.withDecodingDefaultKey("")),
+          resourceType: S.String.pipe(S.withDecodingDefaultKey("")),
+          cloudId: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ResourceMeta" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          name: S.String,
-          serviceInstanceType: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          serviceInstanceType: S.String.pipe(S.withDecodingDefaultKey("")),
           meta: S.optional(__S(33, __c4, 1)),
         }),
       ).annotate({ identifier: "Resource" });
@@ -507,7 +504,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           serviceInstance: S.optional(__S(40, __c5, 0)),
-          resources: __S(35, __c4, 3),
+          resources: __S(35, __c4, 3).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetResourcesResponseServiceInstanceInfo" });
     case 5:
@@ -515,8 +512,8 @@ function __c4(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          items: __S(37, __c4, 5),
-          nextPageToken: S.String,
+          items: __S(37, __c4, 5).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GetResourcesResponse" });
   }
@@ -526,10 +523,10 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          type: S.String,
-          name: S.String,
-          billingAccountId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          type: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          billingAccountId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ServiceInstance" });
   }
@@ -557,7 +554,7 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          serviceInstances: __S(49, __c6, 1),
+          serviceInstances: __S(49, __c6, 1).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetServiceInstanceResponse" });
   }
@@ -588,9 +585,9 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          name: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Service" });
     case 3:
@@ -598,13 +595,13 @@ function __c7(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          name: S.String,
-          ruTranslation: S.String,
-          enTranslation: S.String,
-          translation: S.String,
-          pricingUnit: S.String,
-          serviceId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          ruTranslation: S.String.pipe(S.withDecodingDefaultKey("")),
+          enTranslation: S.String.pipe(S.withDecodingDefaultKey("")),
+          translation: S.String.pipe(S.withDecodingDefaultKey("")),
+          pricingUnit: S.String.pipe(S.withDecodingDefaultKey("")),
+          serviceId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "SKU" });
     case 5:
@@ -612,11 +609,11 @@ function __c7(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          clouds: __S(57, __c7, 1),
-          labelKeys: __S(8, __c1, 0),
-          services: __S(59, __c7, 3),
-          skus: __S(61, __c7, 5),
-          billingAccounts: __S(18, __c2, 2),
+          clouds: __S(57, __c7, 1).pipe(S.withDecodingDefaultKey([])),
+          labelKeys: __S(8, __c1, 0).pipe(S.withDecodingDefaultKey([])),
+          services: __S(59, __c7, 3).pipe(S.withDecodingDefaultKey([])),
+          skus: __S(61, __c7, 5).pipe(S.withDecodingDefaultKey([])),
+          billingAccounts: __S(18, __c2, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetUsageResponse" });
   }

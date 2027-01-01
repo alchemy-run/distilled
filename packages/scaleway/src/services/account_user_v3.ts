@@ -191,7 +191,8 @@ export type UserPreferencesPinnedProductsList = Array<string>;
 export type UserPreferencesSideBarTemplate =
   | "unknown_side_bar_template"
   | "default_template"
-  | "web_cloud";
+  | "web_cloud"
+  | "bare_metal";
 export type UserPreferencesProductsToDisplayProductsIdMap = { [key: string]: boolean | undefined };
 export interface UserPreferencesProductsToDisplay {
   products_id?: UserPreferencesProductsToDisplayProductsIdMap | undefined;
@@ -510,7 +511,7 @@ export interface ValidateMFAOTPRequest {
   otp?: Redacted.Redacted<string> | undefined;
 }
 /** Backup codes of the MFA OTP. */
-export type ValidateMFAOTPResponseBackupCodesList = Array<string>;
+export type ValidateMFAOTPResponseBackupCodesList = Array<Redacted.Redacted<string>>;
 export interface ValidateMFAOTPResponse {
   /** Backup codes of the MFA OTP. */
   backup_codes?: ValidateMFAOTPResponseBackupCodesList | undefined;
@@ -682,7 +683,7 @@ export const getUserPreferences: API.OperationMethod<
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(216, __c27, 0) as any as S.Schema<GetUserPreferencesRequest>,
-  output: __S(233, __c29, 1) as any as S.Schema<UserPreferences>,
+  output: __S(234, __c29, 2) as any as S.Schema<UserPreferences>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -905,7 +906,7 @@ export const updateUserPreferences: API.OperationMethod<
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(121, __c15, 1) as any as S.Schema<UpdateUserPreferencesRequest>,
-  output: __S(233, __c29, 1) as any as S.Schema<UserPreferences>,
+  output: __S(234, __c29, 2) as any as S.Schema<UserPreferences>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -941,7 +942,7 @@ export const validateMFAOTP: API.OperationMethod<
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(144, __c18, 0) as any as S.Schema<ValidateMFAOTPRequest>,
-  output: __S(145, __c18, 1) as any as S.Schema<ValidateMFAOTPResponse>,
+  output: __S(146, __c18, 2) as any as S.Schema<ValidateMFAOTPResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -1334,7 +1335,7 @@ function __c15(j: number): any {
           send_sms_new_ip_login: S.optional(S.NullOr(S.Boolean)),
           receive_sms_notifications: S.optional(S.NullOr(S.Boolean)),
           predefined_template: S.optional(S.NullOr(S.String)),
-          custom_template: S.optional(S.NullOr(__S(232, __c29, 0))),
+          custom_template: S.optional(S.NullOr(__S(233, __c29, 1))),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -1399,9 +1400,11 @@ function __c18(j: number): any {
         ),
       ).annotate({ identifier: "ValidateMFAOTPRequest" });
     case 1:
+      return S.Array(/*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.SensitiveValue({})));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          backup_codes: S.optional(__S(240, __c30, 0)),
+          backup_codes: S.optional(__S(145, __c18, 1)),
         }),
       ).annotate({ identifier: "ValidateMFAOTPResponse" });
   }
@@ -1626,29 +1629,25 @@ function __c28(j: number): any {
 function __c29(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           products_id: S.optional(__S(224, __c28, 0)),
         }),
       ).annotate({ identifier: "UserPreferencesProductsToDisplay" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           user_id: S.optional(S.String),
           console_theme: S.optional(S.String),
-          pinned_products: S.optional(__S(240, __c30, 0)),
+          pinned_products: S.optional(__S(232, __c29, 0)),
           send_sms_new_ip_login: S.optional(S.Boolean),
           receive_sms_notifications: S.optional(S.Boolean),
           predefined_template: S.optional(S.NullOr(S.String)),
-          custom_template: S.optional(S.NullOr(__S(232, __c29, 0))),
+          custom_template: S.optional(S.NullOr(__S(233, __c29, 1))),
         }),
       ).annotate({ identifier: "UserPreferences" });
-  }
-}
-function __c30(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

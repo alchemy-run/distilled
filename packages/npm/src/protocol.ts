@@ -15,11 +15,16 @@
  */
 
 import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
+import {
+  restProtocol,
+  type RestErrorInfo,
+  type RestParseErrorInfo,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
-import { Credentials } from "./credentials.ts";
+import { Credentials, RegistryUrl } from "./credentials.ts";
 import { NpmParseError, UnknownNpmError, type NpmServiceError } from "./errors.ts";
 
 /**
@@ -29,10 +34,18 @@ import { NpmParseError, UnknownNpmError, type NpmServiceError } from "./errors.t
  * `API.OperationMethod<I, O, NpmOpError, NpmOpContext>` explicitly so the
  * compiler never infers these back out of the schema generics.
  */
-export type NpmOpError = NpmServiceError | ErrorOf<typeof NpmProtocol>;
+export type NpmOpError = NpmServiceError | ErrorOf<typeof NpmProtocol | typeof NpmPublicProtocol>;
 
 /** Context (requirements) shared by every generated npm registry operation. */
 export type NpmOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the operations that send no credentials. */
+export type NpmPublicOpContext = HttpClient.HttpClient;
+
+const failures = {
+  unknownError: (info: RestErrorInfo) => new UnknownNpmError(unknownErrorProps(info)),
+  parseError: ({ body, cause }: RestParseErrorInfo) => new NpmParseError({ body, cause }),
+};
 
 export const NpmProtocol = /*@__PURE__*/ restProtocol({
   // Resolved on the calling fiber per request, so a rotated token is picked
@@ -41,6 +54,12 @@ export const NpmProtocol = /*@__PURE__*/ restProtocol({
   baseUrl: (creds) => creds.registryUrl,
   headers: (creds): Record<string, string> =>
     creds.token === undefined ? {} : { Authorization: `Bearer ${Redacted.value(creds.token)}` },
-  unknownError: (info) => new UnknownNpmError(unknownErrorProps(info)),
-  parseError: ({ body, cause }) => new NpmParseError({ body, cause }),
+  ...failures,
+});
+
+export const NpmPublicProtocol = /*@__PURE__*/ restProtocol({
+  credentials: /*@__PURE__*/ Effect.flatten(RegistryUrl),
+  baseUrl: (registryUrl) => registryUrl,
+  headers: () => ({}),
+  ...failures,
 });

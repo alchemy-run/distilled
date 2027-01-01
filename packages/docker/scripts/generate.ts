@@ -14,14 +14,17 @@
 
 import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
+import { streamsOutput } from "@distilled.cloud/dev/codegen/members";
 
 const NULLABLE_TRAIT = "com.distilled.openapi#nullable";
 const ERROR_MATCHERS_TRAIT = "com.distilled.openapi#errorMatchers";
 const RAW_RESPONSE_TRAIT = "com.distilled.openapi#rawResponse";
 const SENSITIVE_TRAIT = "smithy.api#sensitive";
+const PROGRESS_STREAM_TRAIT = "com.docker.engine#progressStream";
 
 /** Docker's provider spec for the shared smithy→SDK compiler. */
 const dockerSpec: SdkSpec = {
+  streams: true,
   nullableTrait: NULLABLE_TRAIT,
   errorMatchersTrait: ERROR_MATCHERS_TRAIT,
 
@@ -57,6 +60,12 @@ const dockerSpec: SdkSpec = {
     serviceErrors: "DockerServiceErrors",
     protocol: "DockerProtocol",
     retry: "Retry.Retry",
+    extraConfig: ({ op: { def } }) =>
+      !streamsOutput(def.traits)
+        ? []
+        : def.traits?.[PROGRESS_STREAM_TRAIT] !== undefined
+          ? ["framing: T.progressFrames"]
+          : ["framing: T.ndjson"],
   },
 
   sourceNote: ".generated-specs (specs/spec-mirror-docker/specs/swagger.json)",
@@ -75,8 +84,7 @@ runGeneratorCli({
   description: "Generate the Docker Effect SDK from the Smithy model",
   convert: () => import("./convert.ts"),
   root: `${import.meta.dirname}/..`,
-  // patches/ holds OpenAPI-document patches consumed by scripts/convert.ts;
-  // there is no smithy-model patch chain.
+  // scripts/convert.ts already applies the Smithy patches.
   patchesDir: false,
   spec: () => dockerSpec,
 });

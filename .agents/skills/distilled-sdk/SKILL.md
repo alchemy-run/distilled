@@ -28,6 +28,9 @@ description: Build or update a distilled SDK for an API provider — sourcing it
   packages/<pkg>/src/services/*.ts                                   (committed)
 ```
 
+An SDK supports only the latest version of its provider's API (`AGENTS.md`
+rule 21). Do not build version negotiation or fallbacks for older ones.
+
 Two facts follow from this and shape everything below:
 
 - **The generated output is committed.** PR CI fetches no spec. The merge
@@ -52,7 +55,7 @@ this table is the whole decision.
 | A few files inside a big git repo | `spec-repos/github`, `spec-repos/turso` | `raw.githubusercontent.com` per file — never clone |
 | Whole directories inside a huge git repo | `spec-repos/aws`, `spec-repos/azure` | blobless (`--filter=blob:none`) + `--no-checkout` clone, narrow sparse patterns from the tree, only then fetch blobs |
 | An index that enumerates many documents | `spec-repos/gcp` | crawl the discovery directory, write `_manifest.json` + one doc per entry |
-| A GraphQL endpoint | `spec-repos/railway`, `spec-repos/expo-eas` | introspection query → `schema.json` |
+| A GraphQL endpoint | `spec-repos/railway`, `spec-repos/expo` | introspection query → `schema.json` |
 | Only human docs (markdown/HTML) | `spec-repos/cloudflare` | crawl the docs sidebar, download each page's markdown twin, render the page HTML when that twin is truncated |
 
 A YAML spec does not have to be converted in the mirror: `spec-repos/coinbase`
@@ -130,7 +133,7 @@ OpenAPI package gets it for free — just declare the mirror path.
 
 Then register the package: `pnpm-workspace.yaml` needs nothing (it globs
 `packages/*`), but add both tsconfig references to the root `tsconfig.json`.
-The generator is the unpublished `@distilled.cloud/dev` package: the new
+The generator is the `@distilled.cloud/dev` package: the new
 package lists it in `devDependencies` (`"workspace:*"`) and its
 `tsconfig.scripts.json` references `../dev`. Copying an existing package
 carries both.
@@ -274,7 +277,7 @@ The protocol wires the parse error:
   `@distilled.cloud/core/response-validation` on every 2xx path that returns
   the operation output — after wire→TS key mapping, before `wrapSensitive`.
   `packages/core/src/protocol-rest.ts` is the reference. Its type is read
-  from its methods (copy `packages/gcp/src/protocol.ts`):
+  from its methods (copy `packages/google/src/protocol.ts`):
   `const methods = { encode, decode } satisfies Protocol<unknown, unknown>;
   export const <Pkg>Protocol: ProtocolOf<typeof methods> = methods;`
 
@@ -627,7 +630,3 @@ does not have, and `resolveSpecPath` says so rather than failing later.
 applies `patches/<sdkId>/` like every other package's patches. `cloudflare`
 takes its spec root as a `--specs` flag whose default is the mirror path, and
 resolves it through `resolveSpecPath` like everything else.
-
-`fly-io` is the one package that reads more than its mirror: `specs/sprites`,
-`specs/mpg` and `specs/addons` are small hand-maintained documents committed
-next to the submodule, because Fly publishes nothing to mirror for them.

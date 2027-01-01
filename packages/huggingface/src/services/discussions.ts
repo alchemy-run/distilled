@@ -49,6 +49,12 @@ export interface ChangeStatusResponseNewStatusAuthorCase0OauthApp {
   url?: string | undefined;
   name: string;
 }
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export interface ChangeStatusResponseNewStatusAuthorCase0Agent {
+  name: string;
+  avatarUrl: string;
+}
+export type ChangeStatusResponseNewStatusAuthorCase0Type = "org";
 export type ChangeStatusResponseNewStatusAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -59,6 +65,8 @@ export interface ChangeStatusResponseNewStatusAuthorCase0 {
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -68,7 +76,7 @@ export interface ChangeStatusResponseNewStatusAuthorCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: ChangeStatusResponseNewStatusAuthorCase0Type;
   plan?: ChangeStatusResponseNewStatusAuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
@@ -76,6 +84,11 @@ export type ChangeStatusResponseNewStatusAuthorCase1OauthAppImageData =
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type ChangeStatusResponseNewStatusAuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type ChangeStatusResponseNewStatusAuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type ChangeStatusResponseNewStatusAuthorCase1Type = "user";
+export type ChangeStatusResponseNewStatusAuthorCase1PrimaryOrgType = "org";
 export type ChangeStatusResponseNewStatusAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -91,7 +104,7 @@ export interface ChangeStatusResponseNewStatusAuthorCase1PrimaryOrg {
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: ChangeStatusResponseNewStatusAuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: ChangeStatusResponseNewStatusAuthorCase1PrimaryOrgPlan | undefined;
@@ -105,6 +118,8 @@ export interface ChangeStatusResponseNewStatusAuthorCase1 {
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -114,7 +129,7 @@ export interface ChangeStatusResponseNewStatusAuthorCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: ChangeStatusResponseNewStatusAuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: ChangeStatusResponseNewStatusAuthorCase1PrimaryOrg | undefined;
@@ -122,6 +137,7 @@ export interface ChangeStatusResponseNewStatusAuthorCase1 {
 export type ChangeStatusResponseNewStatusAuthor =
   | ChangeStatusResponseNewStatusAuthorCase0
   | ChangeStatusResponseNewStatusAuthorCase1;
+export type ChangeStatusResponseNewStatusType = "status-change";
 export type ChangeStatusResponseNewStatusDataStatus = "draft" | "open" | "closed" | "merged";
 export interface ChangeStatusResponseNewStatusData {
   status: ChangeStatusResponseNewStatusDataStatus;
@@ -131,7 +147,7 @@ export interface ChangeStatusResponseNewStatus {
   id: string;
   createdAt: string;
   author?: ChangeStatusResponseNewStatusAuthor | undefined;
-  type: string;
+  type: ChangeStatusResponseNewStatusType;
   data: ChangeStatusResponseNewStatusData;
 }
 export interface ChangeStatusResponse {
@@ -149,6 +165,10 @@ export type ChangeTitleResponseNewTitleAuthorCase0OauthAppImageData =
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type ChangeTitleResponseNewTitleAuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type ChangeTitleResponseNewTitleAuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type ChangeTitleResponseNewTitleAuthorCase0Type = "org";
 export type ChangeTitleResponseNewTitleAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -159,6 +179,8 @@ export interface ChangeTitleResponseNewTitleAuthorCase0 {
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -168,7 +190,7 @@ export interface ChangeTitleResponseNewTitleAuthorCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: ChangeTitleResponseNewTitleAuthorCase0Type;
   plan?: ChangeTitleResponseNewTitleAuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
@@ -176,6 +198,11 @@ export type ChangeTitleResponseNewTitleAuthorCase1OauthAppImageData =
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type ChangeTitleResponseNewTitleAuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type ChangeTitleResponseNewTitleAuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type ChangeTitleResponseNewTitleAuthorCase1Type = "user";
+export type ChangeTitleResponseNewTitleAuthorCase1PrimaryOrgType = "org";
 export type ChangeTitleResponseNewTitleAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -191,7 +218,7 @@ export interface ChangeTitleResponseNewTitleAuthorCase1PrimaryOrg {
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: ChangeTitleResponseNewTitleAuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: ChangeTitleResponseNewTitleAuthorCase1PrimaryOrgPlan | undefined;
@@ -205,6 +232,8 @@ export interface ChangeTitleResponseNewTitleAuthorCase1 {
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -214,7 +243,7 @@ export interface ChangeTitleResponseNewTitleAuthorCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: ChangeTitleResponseNewTitleAuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: ChangeTitleResponseNewTitleAuthorCase1PrimaryOrg | undefined;
@@ -222,6 +251,7 @@ export interface ChangeTitleResponseNewTitleAuthorCase1 {
 export type ChangeTitleResponseNewTitleAuthor =
   | ChangeTitleResponseNewTitleAuthorCase0
   | ChangeTitleResponseNewTitleAuthorCase1;
+export type ChangeTitleResponseNewTitleType = "title-change";
 export interface ChangeTitleResponseNewTitleData {
   from: string;
   to: string;
@@ -230,7 +260,7 @@ export interface ChangeTitleResponseNewTitle {
   id: string;
   createdAt: string;
   author?: ChangeTitleResponseNewTitleAuthor | undefined;
-  type: string;
+  type: ChangeTitleResponseNewTitleType;
   data: ChangeTitleResponseNewTitleData;
 }
 export interface ChangeTitleResponse {
@@ -244,6 +274,10 @@ export type CreateBlogCommentResponseNewMessageAuthorCase0OauthAppImageData =
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type CreateBlogCommentResponseNewMessageAuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type CreateBlogCommentResponseNewMessageAuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type CreateBlogCommentResponseNewMessageAuthorCase0Type = "org";
 export type CreateBlogCommentResponseNewMessageAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -254,6 +288,8 @@ export interface CreateBlogCommentResponseNewMessageAuthorCase0 {
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -263,7 +299,7 @@ export interface CreateBlogCommentResponseNewMessageAuthorCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: CreateBlogCommentResponseNewMessageAuthorCase0Type;
   plan?: CreateBlogCommentResponseNewMessageAuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
@@ -271,6 +307,11 @@ export type CreateBlogCommentResponseNewMessageAuthorCase1OauthAppImageData =
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type CreateBlogCommentResponseNewMessageAuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type CreateBlogCommentResponseNewMessageAuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type CreateBlogCommentResponseNewMessageAuthorCase1Type = "user";
+export type CreateBlogCommentResponseNewMessageAuthorCase1PrimaryOrgType = "org";
 export type CreateBlogCommentResponseNewMessageAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -286,7 +327,7 @@ export interface CreateBlogCommentResponseNewMessageAuthorCase1PrimaryOrg {
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: CreateBlogCommentResponseNewMessageAuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: CreateBlogCommentResponseNewMessageAuthorCase1PrimaryOrgPlan | undefined;
@@ -300,6 +341,8 @@ export interface CreateBlogCommentResponseNewMessageAuthorCase1 {
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -309,7 +352,7 @@ export interface CreateBlogCommentResponseNewMessageAuthorCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: CreateBlogCommentResponseNewMessageAuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: CreateBlogCommentResponseNewMessageAuthorCase1PrimaryOrg | undefined;
@@ -317,6 +360,7 @@ export interface CreateBlogCommentResponseNewMessageAuthorCase1 {
 export type CreateBlogCommentResponseNewMessageAuthor =
   | CreateBlogCommentResponseNewMessageAuthorCase0
   | CreateBlogCommentResponseNewMessageAuthorCase1;
+export type CreateBlogCommentResponseNewMessageType = "comment";
 export type CreateBlogCommentResponseNewMessageDataHiddenReason =
   | "Spam"
   | "Abuse"
@@ -324,6 +368,7 @@ export type CreateBlogCommentResponseNewMessageDataHiddenReason =
   | "Resolved"
   | "Off-Topic"
   | "Low Quality";
+export type CreateBlogCommentResponseNewMessageDataLatestAuthorCase0Type = "org";
 export type CreateBlogCommentResponseNewMessageDataLatestAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -339,10 +384,12 @@ export interface CreateBlogCommentResponseNewMessageDataLatestAuthorCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: CreateBlogCommentResponseNewMessageDataLatestAuthorCase0Type;
   plan?: CreateBlogCommentResponseNewMessageDataLatestAuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type CreateBlogCommentResponseNewMessageDataLatestAuthorCase1Type = "user";
+export type CreateBlogCommentResponseNewMessageDataLatestAuthorCase1PrimaryOrgType = "org";
 export type CreateBlogCommentResponseNewMessageDataLatestAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -358,7 +405,7 @@ export interface CreateBlogCommentResponseNewMessageDataLatestAuthorCase1Primary
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: CreateBlogCommentResponseNewMessageDataLatestAuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: CreateBlogCommentResponseNewMessageDataLatestAuthorCase1PrimaryOrgPlan | undefined;
@@ -377,7 +424,7 @@ export interface CreateBlogCommentResponseNewMessageDataLatestAuthorCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: CreateBlogCommentResponseNewMessageDataLatestAuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: CreateBlogCommentResponseNewMessageDataLatestAuthorCase1PrimaryOrg | undefined;
@@ -437,7 +484,7 @@ export interface CreateBlogCommentResponseNewMessage {
   id: string;
   createdAt: string;
   author?: CreateBlogCommentResponseNewMessageAuthor | undefined;
-  type: string;
+  type: CreateBlogCommentResponseNewMessageType;
   data: CreateBlogCommentResponseNewMessageData;
 }
 export interface CreateBlogCommentResponse {
@@ -452,6 +499,10 @@ export type CreateCommunityBlogCommentResponseNewMessageAuthorCase0OauthAppImage
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type CreateCommunityBlogCommentResponseNewMessageAuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type CreateCommunityBlogCommentResponseNewMessageAuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type CreateCommunityBlogCommentResponseNewMessageAuthorCase0Type = "org";
 export type CreateCommunityBlogCommentResponseNewMessageAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -462,6 +513,8 @@ export interface CreateCommunityBlogCommentResponseNewMessageAuthorCase0 {
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -471,7 +524,7 @@ export interface CreateCommunityBlogCommentResponseNewMessageAuthorCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: CreateCommunityBlogCommentResponseNewMessageAuthorCase0Type;
   plan?: CreateCommunityBlogCommentResponseNewMessageAuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
@@ -479,6 +532,11 @@ export type CreateCommunityBlogCommentResponseNewMessageAuthorCase1OauthAppImage
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type CreateCommunityBlogCommentResponseNewMessageAuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type CreateCommunityBlogCommentResponseNewMessageAuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type CreateCommunityBlogCommentResponseNewMessageAuthorCase1Type = "user";
+export type CreateCommunityBlogCommentResponseNewMessageAuthorCase1PrimaryOrgType = "org";
 export type CreateCommunityBlogCommentResponseNewMessageAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -494,7 +552,7 @@ export interface CreateCommunityBlogCommentResponseNewMessageAuthorCase1PrimaryO
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: CreateCommunityBlogCommentResponseNewMessageAuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: CreateCommunityBlogCommentResponseNewMessageAuthorCase1PrimaryOrgPlan | undefined;
@@ -508,6 +566,8 @@ export interface CreateCommunityBlogCommentResponseNewMessageAuthorCase1 {
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -517,7 +577,7 @@ export interface CreateCommunityBlogCommentResponseNewMessageAuthorCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: CreateCommunityBlogCommentResponseNewMessageAuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: CreateCommunityBlogCommentResponseNewMessageAuthorCase1PrimaryOrg | undefined;
@@ -525,6 +585,7 @@ export interface CreateCommunityBlogCommentResponseNewMessageAuthorCase1 {
 export type CreateCommunityBlogCommentResponseNewMessageAuthor =
   | CreateCommunityBlogCommentResponseNewMessageAuthorCase0
   | CreateCommunityBlogCommentResponseNewMessageAuthorCase1;
+export type CreateCommunityBlogCommentResponseNewMessageType = "comment";
 export type CreateCommunityBlogCommentResponseNewMessageDataHiddenReason =
   | "Spam"
   | "Abuse"
@@ -532,6 +593,7 @@ export type CreateCommunityBlogCommentResponseNewMessageDataHiddenReason =
   | "Resolved"
   | "Off-Topic"
   | "Low Quality";
+export type CreateCommunityBlogCommentResponseNewMessageDataLatestAuthorCase0Type = "org";
 export type CreateCommunityBlogCommentResponseNewMessageDataLatestAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -547,10 +609,12 @@ export interface CreateCommunityBlogCommentResponseNewMessageDataLatestAuthorCas
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: CreateCommunityBlogCommentResponseNewMessageDataLatestAuthorCase0Type;
   plan?: CreateCommunityBlogCommentResponseNewMessageDataLatestAuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type CreateCommunityBlogCommentResponseNewMessageDataLatestAuthorCase1Type = "user";
+export type CreateCommunityBlogCommentResponseNewMessageDataLatestAuthorCase1PrimaryOrgType = "org";
 export type CreateCommunityBlogCommentResponseNewMessageDataLatestAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -566,7 +630,7 @@ export interface CreateCommunityBlogCommentResponseNewMessageDataLatestAuthorCas
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: CreateCommunityBlogCommentResponseNewMessageDataLatestAuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?:
@@ -589,7 +653,7 @@ export interface CreateCommunityBlogCommentResponseNewMessageDataLatestAuthorCas
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: CreateCommunityBlogCommentResponseNewMessageDataLatestAuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?:
@@ -649,7 +713,7 @@ export interface CreateCommunityBlogCommentResponseNewMessage {
   id: string;
   createdAt: string;
   author?: CreateCommunityBlogCommentResponseNewMessageAuthor | undefined;
-  type: string;
+  type: CreateCommunityBlogCommentResponseNewMessageType;
   data: CreateCommunityBlogCommentResponseNewMessageData;
 }
 export interface CreateCommunityBlogCommentResponse {
@@ -686,6 +750,10 @@ export type CreateDiscussionCommentResponseNewMessageAuthorCase0OauthAppImageDat
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type CreateDiscussionCommentResponseNewMessageAuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type CreateDiscussionCommentResponseNewMessageAuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type CreateDiscussionCommentResponseNewMessageAuthorCase0Type = "org";
 export type CreateDiscussionCommentResponseNewMessageAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -696,6 +764,8 @@ export interface CreateDiscussionCommentResponseNewMessageAuthorCase0 {
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -705,7 +775,7 @@ export interface CreateDiscussionCommentResponseNewMessageAuthorCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: CreateDiscussionCommentResponseNewMessageAuthorCase0Type;
   plan?: CreateDiscussionCommentResponseNewMessageAuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
@@ -713,6 +783,11 @@ export type CreateDiscussionCommentResponseNewMessageAuthorCase1OauthAppImageDat
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type CreateDiscussionCommentResponseNewMessageAuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type CreateDiscussionCommentResponseNewMessageAuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type CreateDiscussionCommentResponseNewMessageAuthorCase1Type = "user";
+export type CreateDiscussionCommentResponseNewMessageAuthorCase1PrimaryOrgType = "org";
 export type CreateDiscussionCommentResponseNewMessageAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -728,7 +803,7 @@ export interface CreateDiscussionCommentResponseNewMessageAuthorCase1PrimaryOrg 
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: CreateDiscussionCommentResponseNewMessageAuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: CreateDiscussionCommentResponseNewMessageAuthorCase1PrimaryOrgPlan | undefined;
@@ -742,6 +817,8 @@ export interface CreateDiscussionCommentResponseNewMessageAuthorCase1 {
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -751,7 +828,7 @@ export interface CreateDiscussionCommentResponseNewMessageAuthorCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: CreateDiscussionCommentResponseNewMessageAuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: CreateDiscussionCommentResponseNewMessageAuthorCase1PrimaryOrg | undefined;
@@ -759,6 +836,7 @@ export interface CreateDiscussionCommentResponseNewMessageAuthorCase1 {
 export type CreateDiscussionCommentResponseNewMessageAuthor =
   | CreateDiscussionCommentResponseNewMessageAuthorCase0
   | CreateDiscussionCommentResponseNewMessageAuthorCase1;
+export type CreateDiscussionCommentResponseNewMessageType = "comment";
 export type CreateDiscussionCommentResponseNewMessageDataHiddenReason =
   | "Spam"
   | "Abuse"
@@ -766,6 +844,7 @@ export type CreateDiscussionCommentResponseNewMessageDataHiddenReason =
   | "Resolved"
   | "Off-Topic"
   | "Low Quality";
+export type CreateDiscussionCommentResponseNewMessageDataLatestAuthorCase0Type = "org";
 export type CreateDiscussionCommentResponseNewMessageDataLatestAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -781,10 +860,12 @@ export interface CreateDiscussionCommentResponseNewMessageDataLatestAuthorCase0 
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: CreateDiscussionCommentResponseNewMessageDataLatestAuthorCase0Type;
   plan?: CreateDiscussionCommentResponseNewMessageDataLatestAuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type CreateDiscussionCommentResponseNewMessageDataLatestAuthorCase1Type = "user";
+export type CreateDiscussionCommentResponseNewMessageDataLatestAuthorCase1PrimaryOrgType = "org";
 export type CreateDiscussionCommentResponseNewMessageDataLatestAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -800,7 +881,7 @@ export interface CreateDiscussionCommentResponseNewMessageDataLatestAuthorCase1P
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: CreateDiscussionCommentResponseNewMessageDataLatestAuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: CreateDiscussionCommentResponseNewMessageDataLatestAuthorCase1PrimaryOrgPlan | undefined;
@@ -821,7 +902,7 @@ export interface CreateDiscussionCommentResponseNewMessageDataLatestAuthorCase1 
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: CreateDiscussionCommentResponseNewMessageDataLatestAuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: CreateDiscussionCommentResponseNewMessageDataLatestAuthorCase1PrimaryOrg | undefined;
@@ -879,7 +960,7 @@ export interface CreateDiscussionCommentResponseNewMessage {
   id: string;
   createdAt: string;
   author?: CreateDiscussionCommentResponseNewMessageAuthor | undefined;
-  type: string;
+  type: CreateDiscussionCommentResponseNewMessageType;
   data: CreateDiscussionCommentResponseNewMessageData;
 }
 export interface CreateDiscussionCommentResponse {
@@ -893,6 +974,10 @@ export type CreatePaperCommentResponseNewMessageAuthorCase0OauthAppImageData =
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type CreatePaperCommentResponseNewMessageAuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type CreatePaperCommentResponseNewMessageAuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type CreatePaperCommentResponseNewMessageAuthorCase0Type = "org";
 export type CreatePaperCommentResponseNewMessageAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -903,6 +988,8 @@ export interface CreatePaperCommentResponseNewMessageAuthorCase0 {
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -912,7 +999,7 @@ export interface CreatePaperCommentResponseNewMessageAuthorCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: CreatePaperCommentResponseNewMessageAuthorCase0Type;
   plan?: CreatePaperCommentResponseNewMessageAuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
@@ -920,6 +1007,11 @@ export type CreatePaperCommentResponseNewMessageAuthorCase1OauthAppImageData =
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type CreatePaperCommentResponseNewMessageAuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type CreatePaperCommentResponseNewMessageAuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type CreatePaperCommentResponseNewMessageAuthorCase1Type = "user";
+export type CreatePaperCommentResponseNewMessageAuthorCase1PrimaryOrgType = "org";
 export type CreatePaperCommentResponseNewMessageAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -935,7 +1027,7 @@ export interface CreatePaperCommentResponseNewMessageAuthorCase1PrimaryOrg {
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: CreatePaperCommentResponseNewMessageAuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: CreatePaperCommentResponseNewMessageAuthorCase1PrimaryOrgPlan | undefined;
@@ -949,6 +1041,8 @@ export interface CreatePaperCommentResponseNewMessageAuthorCase1 {
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -958,7 +1052,7 @@ export interface CreatePaperCommentResponseNewMessageAuthorCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: CreatePaperCommentResponseNewMessageAuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: CreatePaperCommentResponseNewMessageAuthorCase1PrimaryOrg | undefined;
@@ -966,6 +1060,7 @@ export interface CreatePaperCommentResponseNewMessageAuthorCase1 {
 export type CreatePaperCommentResponseNewMessageAuthor =
   | CreatePaperCommentResponseNewMessageAuthorCase0
   | CreatePaperCommentResponseNewMessageAuthorCase1;
+export type CreatePaperCommentResponseNewMessageType = "comment";
 export type CreatePaperCommentResponseNewMessageDataHiddenReason =
   | "Spam"
   | "Abuse"
@@ -973,6 +1068,7 @@ export type CreatePaperCommentResponseNewMessageDataHiddenReason =
   | "Resolved"
   | "Off-Topic"
   | "Low Quality";
+export type CreatePaperCommentResponseNewMessageDataLatestAuthorCase0Type = "org";
 export type CreatePaperCommentResponseNewMessageDataLatestAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -988,10 +1084,12 @@ export interface CreatePaperCommentResponseNewMessageDataLatestAuthorCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: CreatePaperCommentResponseNewMessageDataLatestAuthorCase0Type;
   plan?: CreatePaperCommentResponseNewMessageDataLatestAuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type CreatePaperCommentResponseNewMessageDataLatestAuthorCase1Type = "user";
+export type CreatePaperCommentResponseNewMessageDataLatestAuthorCase1PrimaryOrgType = "org";
 export type CreatePaperCommentResponseNewMessageDataLatestAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -1007,7 +1105,7 @@ export interface CreatePaperCommentResponseNewMessageDataLatestAuthorCase1Primar
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: CreatePaperCommentResponseNewMessageDataLatestAuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: CreatePaperCommentResponseNewMessageDataLatestAuthorCase1PrimaryOrgPlan | undefined;
@@ -1028,7 +1126,7 @@ export interface CreatePaperCommentResponseNewMessageDataLatestAuthorCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: CreatePaperCommentResponseNewMessageDataLatestAuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: CreatePaperCommentResponseNewMessageDataLatestAuthorCase1PrimaryOrg | undefined;
@@ -1086,7 +1184,7 @@ export interface CreatePaperCommentResponseNewMessage {
   id: string;
   createdAt: string;
   author?: CreatePaperCommentResponseNewMessageAuthor | undefined;
-  type: string;
+  type: CreatePaperCommentResponseNewMessageType;
   data: CreatePaperCommentResponseNewMessageData;
 }
 export interface CreatePaperCommentResponse {
@@ -1101,6 +1199,10 @@ export type CreatePostCommentResponseNewMessageAuthorCase0OauthAppImageData =
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type CreatePostCommentResponseNewMessageAuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type CreatePostCommentResponseNewMessageAuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type CreatePostCommentResponseNewMessageAuthorCase0Type = "org";
 export type CreatePostCommentResponseNewMessageAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -1111,6 +1213,8 @@ export interface CreatePostCommentResponseNewMessageAuthorCase0 {
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -1120,7 +1224,7 @@ export interface CreatePostCommentResponseNewMessageAuthorCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: CreatePostCommentResponseNewMessageAuthorCase0Type;
   plan?: CreatePostCommentResponseNewMessageAuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
@@ -1128,6 +1232,11 @@ export type CreatePostCommentResponseNewMessageAuthorCase1OauthAppImageData =
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type CreatePostCommentResponseNewMessageAuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type CreatePostCommentResponseNewMessageAuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type CreatePostCommentResponseNewMessageAuthorCase1Type = "user";
+export type CreatePostCommentResponseNewMessageAuthorCase1PrimaryOrgType = "org";
 export type CreatePostCommentResponseNewMessageAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -1143,7 +1252,7 @@ export interface CreatePostCommentResponseNewMessageAuthorCase1PrimaryOrg {
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: CreatePostCommentResponseNewMessageAuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: CreatePostCommentResponseNewMessageAuthorCase1PrimaryOrgPlan | undefined;
@@ -1157,6 +1266,8 @@ export interface CreatePostCommentResponseNewMessageAuthorCase1 {
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -1166,7 +1277,7 @@ export interface CreatePostCommentResponseNewMessageAuthorCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: CreatePostCommentResponseNewMessageAuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: CreatePostCommentResponseNewMessageAuthorCase1PrimaryOrg | undefined;
@@ -1174,6 +1285,7 @@ export interface CreatePostCommentResponseNewMessageAuthorCase1 {
 export type CreatePostCommentResponseNewMessageAuthor =
   | CreatePostCommentResponseNewMessageAuthorCase0
   | CreatePostCommentResponseNewMessageAuthorCase1;
+export type CreatePostCommentResponseNewMessageType = "comment";
 export type CreatePostCommentResponseNewMessageDataHiddenReason =
   | "Spam"
   | "Abuse"
@@ -1181,6 +1293,7 @@ export type CreatePostCommentResponseNewMessageDataHiddenReason =
   | "Resolved"
   | "Off-Topic"
   | "Low Quality";
+export type CreatePostCommentResponseNewMessageDataLatestAuthorCase0Type = "org";
 export type CreatePostCommentResponseNewMessageDataLatestAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -1196,10 +1309,12 @@ export interface CreatePostCommentResponseNewMessageDataLatestAuthorCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: CreatePostCommentResponseNewMessageDataLatestAuthorCase0Type;
   plan?: CreatePostCommentResponseNewMessageDataLatestAuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type CreatePostCommentResponseNewMessageDataLatestAuthorCase1Type = "user";
+export type CreatePostCommentResponseNewMessageDataLatestAuthorCase1PrimaryOrgType = "org";
 export type CreatePostCommentResponseNewMessageDataLatestAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -1215,7 +1330,7 @@ export interface CreatePostCommentResponseNewMessageDataLatestAuthorCase1Primary
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: CreatePostCommentResponseNewMessageDataLatestAuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: CreatePostCommentResponseNewMessageDataLatestAuthorCase1PrimaryOrgPlan | undefined;
@@ -1234,7 +1349,7 @@ export interface CreatePostCommentResponseNewMessageDataLatestAuthorCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: CreatePostCommentResponseNewMessageDataLatestAuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: CreatePostCommentResponseNewMessageDataLatestAuthorCase1PrimaryOrg | undefined;
@@ -1292,7 +1407,7 @@ export interface CreatePostCommentResponseNewMessage {
   id: string;
   createdAt: string;
   author?: CreatePostCommentResponseNewMessageAuthor | undefined;
-  type: string;
+  type: CreatePostCommentResponseNewMessageType;
   data: CreatePostCommentResponseNewMessageData;
 }
 export interface CreatePostCommentResponse {
@@ -1326,6 +1441,7 @@ export interface GetDiscussionDetailsRequest {
   repo: string;
   num: string;
 }
+export type GetDiscussionDetailsResponseBodyCase0AuthorCase0Type = "org";
 export type GetDiscussionDetailsResponseBodyCase0AuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -1341,10 +1457,12 @@ export interface GetDiscussionDetailsResponseBodyCase0AuthorCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase0AuthorCase0Type;
   plan?: GetDiscussionDetailsResponseBodyCase0AuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type GetDiscussionDetailsResponseBodyCase0AuthorCase1Type = "user";
+export type GetDiscussionDetailsResponseBodyCase0AuthorCase1PrimaryOrgType = "org";
 export type GetDiscussionDetailsResponseBodyCase0AuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -1360,7 +1478,7 @@ export interface GetDiscussionDetailsResponseBodyCase0AuthorCase1PrimaryOrg {
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase0AuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: GetDiscussionDetailsResponseBodyCase0AuthorCase1PrimaryOrgPlan | undefined;
@@ -1379,7 +1497,7 @@ export interface GetDiscussionDetailsResponseBodyCase0AuthorCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase0AuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: GetDiscussionDetailsResponseBodyCase0AuthorCase1PrimaryOrg | undefined;
@@ -1387,6 +1505,10 @@ export interface GetDiscussionDetailsResponseBodyCase0AuthorCase1 {
 export type GetDiscussionDetailsResponseBodyCase0Author =
   | GetDiscussionDetailsResponseBodyCase0AuthorCase0
   | GetDiscussionDetailsResponseBodyCase0AuthorCase1;
+/** The agent of the author that opened the discussion */
+export type GetDiscussionDetailsResponseBodyCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type GetDiscussionDetailsResponseBodyCase0OrgType = "org";
 export type GetDiscussionDetailsResponseBodyCase0OrgPlan =
   | "team"
   | "enterprise"
@@ -1397,7 +1519,7 @@ export interface GetDiscussionDetailsResponseBodyCase0Org {
   email?: string | undefined;
   fullname: string;
   name: string;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase0OrgType;
   isHf: boolean;
   plan?: GetDiscussionDetailsResponseBodyCase0OrgPlan | undefined;
   details?: string | undefined;
@@ -1414,6 +1536,10 @@ export type GetDiscussionDetailsResponseBodyCase0EventsItemCase0AuthorCase0Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase0AuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase0AuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase0AuthorCase0Type = "org";
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase0AuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -1424,6 +1550,8 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase0AuthorCase0
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -1433,7 +1561,7 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase0AuthorCase0
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase0EventsItemCase0AuthorCase0Type;
   plan?: GetDiscussionDetailsResponseBodyCase0EventsItemCase0AuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
@@ -1441,6 +1569,11 @@ export type GetDiscussionDetailsResponseBodyCase0EventsItemCase0AuthorCase1Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase0AuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase0AuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase0AuthorCase1Type = "user";
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase0AuthorCase1PrimaryOrgType = "org";
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase0AuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -1456,7 +1589,7 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase0AuthorCase1
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase0EventsItemCase0AuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: GetDiscussionDetailsResponseBodyCase0EventsItemCase0AuthorCase1PrimaryOrgPlan | undefined;
@@ -1472,6 +1605,8 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase0AuthorCase1
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -1481,7 +1616,7 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase0AuthorCase1
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase0EventsItemCase0AuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?:
@@ -1491,6 +1626,7 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase0AuthorCase1
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase0Author =
   | GetDiscussionDetailsResponseBodyCase0EventsItemCase0AuthorCase0
   | GetDiscussionDetailsResponseBodyCase0EventsItemCase0AuthorCase1;
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase0Type = "comment";
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase0DataHiddenReason =
   | "Spam"
   | "Abuse"
@@ -1498,6 +1634,7 @@ export type GetDiscussionDetailsResponseBodyCase0EventsItemCase0DataHiddenReason
   | "Resolved"
   | "Off-Topic"
   | "Low Quality";
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase0DataLatestAuthorCase0Type = "org";
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase0DataLatestAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -1513,10 +1650,13 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase0DataLatestA
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase0EventsItemCase0DataLatestAuthorCase0Type;
   plan?: GetDiscussionDetailsResponseBodyCase0EventsItemCase0DataLatestAuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase0DataLatestAuthorCase1Type = "user";
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase0DataLatestAuthorCase1PrimaryOrgType =
+  "org";
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase0DataLatestAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -1532,7 +1672,7 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase0DataLatestA
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase0EventsItemCase0DataLatestAuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?:
@@ -1555,7 +1695,7 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase0DataLatestA
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase0EventsItemCase0DataLatestAuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?:
@@ -1617,13 +1757,17 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase0 {
   id: string;
   createdAt: string;
   author?: GetDiscussionDetailsResponseBodyCase0EventsItemCase0Author | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase0EventsItemCase0Type;
   data: GetDiscussionDetailsResponseBodyCase0EventsItemCase0Data;
 }
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase1AuthorCase0OauthAppImageData =
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase1AuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase1AuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase1AuthorCase0Type = "org";
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase1AuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -1634,6 +1778,8 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase1AuthorCase0
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -1643,7 +1789,7 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase1AuthorCase0
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase0EventsItemCase1AuthorCase0Type;
   plan?: GetDiscussionDetailsResponseBodyCase0EventsItemCase1AuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
@@ -1651,6 +1797,11 @@ export type GetDiscussionDetailsResponseBodyCase0EventsItemCase1AuthorCase1Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase1AuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase1AuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase1AuthorCase1Type = "user";
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase1AuthorCase1PrimaryOrgType = "org";
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase1AuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -1666,7 +1817,7 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase1AuthorCase1
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase0EventsItemCase1AuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: GetDiscussionDetailsResponseBodyCase0EventsItemCase1AuthorCase1PrimaryOrgPlan | undefined;
@@ -1682,6 +1833,8 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase1AuthorCase1
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -1691,7 +1844,7 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase1AuthorCase1
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase0EventsItemCase1AuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?:
@@ -1701,6 +1854,7 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase1AuthorCase1
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase1Author =
   | GetDiscussionDetailsResponseBodyCase0EventsItemCase1AuthorCase0
   | GetDiscussionDetailsResponseBodyCase0EventsItemCase1AuthorCase1;
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase1Type = "status-change";
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase1DataStatus =
   | "draft"
   | "open"
@@ -1714,13 +1868,17 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase1 {
   id: string;
   createdAt: string;
   author?: GetDiscussionDetailsResponseBodyCase0EventsItemCase1Author | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase0EventsItemCase1Type;
   data: GetDiscussionDetailsResponseBodyCase0EventsItemCase1Data;
 }
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase2AuthorCase0OauthAppImageData =
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase2AuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase2AuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase2AuthorCase0Type = "org";
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase2AuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -1731,6 +1889,8 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase2AuthorCase0
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -1740,7 +1900,7 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase2AuthorCase0
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase0EventsItemCase2AuthorCase0Type;
   plan?: GetDiscussionDetailsResponseBodyCase0EventsItemCase2AuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
@@ -1748,6 +1908,11 @@ export type GetDiscussionDetailsResponseBodyCase0EventsItemCase2AuthorCase1Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase2AuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase2AuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase2AuthorCase1Type = "user";
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase2AuthorCase1PrimaryOrgType = "org";
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase2AuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -1763,7 +1928,7 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase2AuthorCase1
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase0EventsItemCase2AuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: GetDiscussionDetailsResponseBodyCase0EventsItemCase2AuthorCase1PrimaryOrgPlan | undefined;
@@ -1779,6 +1944,8 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase2AuthorCase1
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -1788,7 +1955,7 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase2AuthorCase1
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase0EventsItemCase2AuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?:
@@ -1798,6 +1965,7 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase2AuthorCase1
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase2Author =
   | GetDiscussionDetailsResponseBodyCase0EventsItemCase2AuthorCase0
   | GetDiscussionDetailsResponseBodyCase0EventsItemCase2AuthorCase1;
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase2Type = "commit";
 export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase2Data {
   subject: string;
   oid: string;
@@ -1806,13 +1974,17 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase2 {
   id: string;
   createdAt: string;
   author?: GetDiscussionDetailsResponseBodyCase0EventsItemCase2Author | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase0EventsItemCase2Type;
   data: GetDiscussionDetailsResponseBodyCase0EventsItemCase2Data;
 }
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase3AuthorCase0OauthAppImageData =
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase3AuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase3AuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase3AuthorCase0Type = "org";
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase3AuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -1823,6 +1995,8 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase3AuthorCase0
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -1832,7 +2006,7 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase3AuthorCase0
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase0EventsItemCase3AuthorCase0Type;
   plan?: GetDiscussionDetailsResponseBodyCase0EventsItemCase3AuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
@@ -1840,6 +2014,11 @@ export type GetDiscussionDetailsResponseBodyCase0EventsItemCase3AuthorCase1Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase3AuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase3AuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase3AuthorCase1Type = "user";
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase3AuthorCase1PrimaryOrgType = "org";
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase3AuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -1855,7 +2034,7 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase3AuthorCase1
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase0EventsItemCase3AuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: GetDiscussionDetailsResponseBodyCase0EventsItemCase3AuthorCase1PrimaryOrgPlan | undefined;
@@ -1871,6 +2050,8 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase3AuthorCase1
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -1880,7 +2061,7 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase3AuthorCase1
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase0EventsItemCase3AuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?:
@@ -1890,19 +2071,24 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase3AuthorCase1
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase3Author =
   | GetDiscussionDetailsResponseBodyCase0EventsItemCase3AuthorCase0
   | GetDiscussionDetailsResponseBodyCase0EventsItemCase3AuthorCase1;
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase3Type = "title-change";
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase3Data =
   ChangeTitleResponseNewTitleData;
 export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase3 {
   id: string;
   createdAt: string;
   author?: GetDiscussionDetailsResponseBodyCase0EventsItemCase3Author | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase0EventsItemCase3Type;
   data: ChangeTitleResponseNewTitleData;
 }
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase4AuthorCase0OauthAppImageData =
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase4AuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase4AuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase4AuthorCase0Type = "org";
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase4AuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -1913,6 +2099,8 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase4AuthorCase0
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -1922,7 +2110,7 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase4AuthorCase0
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase0EventsItemCase4AuthorCase0Type;
   plan?: GetDiscussionDetailsResponseBodyCase0EventsItemCase4AuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
@@ -1930,6 +2118,11 @@ export type GetDiscussionDetailsResponseBodyCase0EventsItemCase4AuthorCase1Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase4AuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase4AuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase4AuthorCase1Type = "user";
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase4AuthorCase1PrimaryOrgType = "org";
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase4AuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -1945,7 +2138,7 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase4AuthorCase1
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase0EventsItemCase4AuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: GetDiscussionDetailsResponseBodyCase0EventsItemCase4AuthorCase1PrimaryOrgPlan | undefined;
@@ -1961,6 +2154,8 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase4AuthorCase1
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -1970,7 +2165,7 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase4AuthorCase1
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase0EventsItemCase4AuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?:
@@ -1980,6 +2175,7 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase4AuthorCase1
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase4Author =
   | GetDiscussionDetailsResponseBodyCase0EventsItemCase4AuthorCase0
   | GetDiscussionDetailsResponseBodyCase0EventsItemCase4AuthorCase1;
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase4Type = "pinning-change";
 export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase4Data {
   pinned: boolean;
 }
@@ -1987,13 +2183,17 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase4 {
   id: string;
   createdAt: string;
   author?: GetDiscussionDetailsResponseBodyCase0EventsItemCase4Author | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase0EventsItemCase4Type;
   data: GetDiscussionDetailsResponseBodyCase0EventsItemCase4Data;
 }
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase5AuthorCase0OauthAppImageData =
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase5AuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase5AuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase5AuthorCase0Type = "org";
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase5AuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -2004,6 +2204,8 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase5AuthorCase0
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -2013,7 +2215,7 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase5AuthorCase0
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase0EventsItemCase5AuthorCase0Type;
   plan?: GetDiscussionDetailsResponseBodyCase0EventsItemCase5AuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
@@ -2021,6 +2223,11 @@ export type GetDiscussionDetailsResponseBodyCase0EventsItemCase5AuthorCase1Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase5AuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase5AuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase5AuthorCase1Type = "user";
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase5AuthorCase1PrimaryOrgType = "org";
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase5AuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -2036,7 +2243,7 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase5AuthorCase1
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase0EventsItemCase5AuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: GetDiscussionDetailsResponseBodyCase0EventsItemCase5AuthorCase1PrimaryOrgPlan | undefined;
@@ -2052,6 +2259,8 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase5AuthorCase1
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -2061,7 +2270,7 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase5AuthorCase1
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase0EventsItemCase5AuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?:
@@ -2071,6 +2280,7 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase5AuthorCase1
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase5Author =
   | GetDiscussionDetailsResponseBodyCase0EventsItemCase5AuthorCase0
   | GetDiscussionDetailsResponseBodyCase0EventsItemCase5AuthorCase1;
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase5Type = "locking-change";
 export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase5Data {
   locked: boolean;
 }
@@ -2078,13 +2288,17 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase5 {
   id: string;
   createdAt: string;
   author?: GetDiscussionDetailsResponseBodyCase0EventsItemCase5Author | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase0EventsItemCase5Type;
   data: GetDiscussionDetailsResponseBodyCase0EventsItemCase5Data;
 }
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase6AuthorCase0OauthAppImageData =
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase6AuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase6AuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase6AuthorCase0Type = "org";
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase6AuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -2095,6 +2309,8 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase6AuthorCase0
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -2104,7 +2320,7 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase6AuthorCase0
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase0EventsItemCase6AuthorCase0Type;
   plan?: GetDiscussionDetailsResponseBodyCase0EventsItemCase6AuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
@@ -2112,6 +2328,11 @@ export type GetDiscussionDetailsResponseBodyCase0EventsItemCase6AuthorCase1Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase6AuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase6AuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase6AuthorCase1Type = "user";
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase6AuthorCase1PrimaryOrgType = "org";
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase6AuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -2127,7 +2348,7 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase6AuthorCase1
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase0EventsItemCase6AuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: GetDiscussionDetailsResponseBodyCase0EventsItemCase6AuthorCase1PrimaryOrgPlan | undefined;
@@ -2143,6 +2364,8 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase6AuthorCase1
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -2152,7 +2375,7 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase6AuthorCase1
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase0EventsItemCase6AuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?:
@@ -2162,6 +2385,7 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase6AuthorCase1
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase6Author =
   | GetDiscussionDetailsResponseBodyCase0EventsItemCase6AuthorCase0
   | GetDiscussionDetailsResponseBodyCase0EventsItemCase6AuthorCase1;
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase6Type = "report-status-change";
 export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase6Data {
   report: boolean;
 }
@@ -2169,13 +2393,17 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase6 {
   id: string;
   createdAt: string;
   author?: GetDiscussionDetailsResponseBodyCase0EventsItemCase6Author | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase0EventsItemCase6Type;
   data: GetDiscussionDetailsResponseBodyCase0EventsItemCase6Data;
 }
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase7AuthorCase0OauthAppImageData =
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase7AuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase7AuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase7AuthorCase0Type = "org";
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase7AuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -2186,6 +2414,8 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase7AuthorCase0
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -2195,7 +2425,7 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase7AuthorCase0
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase0EventsItemCase7AuthorCase0Type;
   plan?: GetDiscussionDetailsResponseBodyCase0EventsItemCase7AuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
@@ -2203,6 +2433,11 @@ export type GetDiscussionDetailsResponseBodyCase0EventsItemCase7AuthorCase1Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase7AuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase7AuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase7AuthorCase1Type = "user";
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase7AuthorCase1PrimaryOrgType = "org";
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase7AuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -2218,7 +2453,7 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase7AuthorCase1
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase0EventsItemCase7AuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: GetDiscussionDetailsResponseBodyCase0EventsItemCase7AuthorCase1PrimaryOrgPlan | undefined;
@@ -2234,6 +2469,8 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase7AuthorCase1
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -2243,7 +2480,7 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase7AuthorCase1
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase0EventsItemCase7AuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?:
@@ -2253,17 +2490,22 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase7AuthorCase1
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase7Author =
   | GetDiscussionDetailsResponseBodyCase0EventsItemCase7AuthorCase0
   | GetDiscussionDetailsResponseBodyCase0EventsItemCase7AuthorCase1;
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase7Type = "ref-deleted";
 export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase7 {
   id: string;
   createdAt: string;
   author?: GetDiscussionDetailsResponseBodyCase0EventsItemCase7Author | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase0EventsItemCase7Type;
   data: unknown;
 }
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase8AuthorCase0OauthAppImageData =
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase8AuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase8AuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase8AuthorCase0Type = "org";
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase8AuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -2274,6 +2516,8 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase8AuthorCase0
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -2283,7 +2527,7 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase8AuthorCase0
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase0EventsItemCase8AuthorCase0Type;
   plan?: GetDiscussionDetailsResponseBodyCase0EventsItemCase8AuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
@@ -2291,6 +2535,11 @@ export type GetDiscussionDetailsResponseBodyCase0EventsItemCase8AuthorCase1Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase8AuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase8AuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase8AuthorCase1Type = "user";
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase8AuthorCase1PrimaryOrgType = "org";
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase8AuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -2306,7 +2555,7 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase8AuthorCase1
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase0EventsItemCase8AuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: GetDiscussionDetailsResponseBodyCase0EventsItemCase8AuthorCase1PrimaryOrgPlan | undefined;
@@ -2322,6 +2571,8 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase8AuthorCase1
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -2331,7 +2582,7 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase8AuthorCase1
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase0EventsItemCase8AuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?:
@@ -2341,6 +2592,7 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase8AuthorCase1
 export type GetDiscussionDetailsResponseBodyCase0EventsItemCase8Author =
   | GetDiscussionDetailsResponseBodyCase0EventsItemCase8AuthorCase0
   | GetDiscussionDetailsResponseBodyCase0EventsItemCase8AuthorCase1;
+export type GetDiscussionDetailsResponseBodyCase0EventsItemCase8Type = "commits-truncated";
 export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase8Data {
   hiddenCommits: number;
   headOid: string;
@@ -2349,7 +2601,7 @@ export interface GetDiscussionDetailsResponseBodyCase0EventsItemCase8 {
   id: string;
   createdAt: string;
   author?: GetDiscussionDetailsResponseBodyCase0EventsItemCase8Author | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase0EventsItemCase8Type;
   data: GetDiscussionDetailsResponseBodyCase0EventsItemCase8Data;
 }
 export type GetDiscussionDetailsResponseBodyCase0EventsItem =
@@ -2375,6 +2627,8 @@ export interface GetDiscussionDetailsResponseBodyCase0 {
   _id: string;
   num?: number | undefined;
   author?: GetDiscussionDetailsResponseBodyCase0Author | undefined;
+  /** The agent of the author that opened the discussion */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   org?: GetDiscussionDetailsResponseBodyCase0Org | undefined;
   repo?: RepoId | undefined;
   title: string;
@@ -2387,6 +2641,7 @@ export interface GetDiscussionDetailsResponseBodyCase0 {
   isPullRequest: boolean;
   isReport: boolean;
 }
+export type GetDiscussionDetailsResponseBodyCase1AuthorCase0Type = "org";
 export type GetDiscussionDetailsResponseBodyCase1AuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -2402,10 +2657,12 @@ export interface GetDiscussionDetailsResponseBodyCase1AuthorCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase1AuthorCase0Type;
   plan?: GetDiscussionDetailsResponseBodyCase1AuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type GetDiscussionDetailsResponseBodyCase1AuthorCase1Type = "user";
+export type GetDiscussionDetailsResponseBodyCase1AuthorCase1PrimaryOrgType = "org";
 export type GetDiscussionDetailsResponseBodyCase1AuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -2421,7 +2678,7 @@ export interface GetDiscussionDetailsResponseBodyCase1AuthorCase1PrimaryOrg {
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase1AuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: GetDiscussionDetailsResponseBodyCase1AuthorCase1PrimaryOrgPlan | undefined;
@@ -2440,7 +2697,7 @@ export interface GetDiscussionDetailsResponseBodyCase1AuthorCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase1AuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: GetDiscussionDetailsResponseBodyCase1AuthorCase1PrimaryOrg | undefined;
@@ -2448,6 +2705,10 @@ export interface GetDiscussionDetailsResponseBodyCase1AuthorCase1 {
 export type GetDiscussionDetailsResponseBodyCase1Author =
   | GetDiscussionDetailsResponseBodyCase1AuthorCase0
   | GetDiscussionDetailsResponseBodyCase1AuthorCase1;
+/** The agent of the author that opened the discussion */
+export type GetDiscussionDetailsResponseBodyCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type GetDiscussionDetailsResponseBodyCase1OrgType = "org";
 export type GetDiscussionDetailsResponseBodyCase1OrgPlan =
   | "team"
   | "enterprise"
@@ -2458,7 +2719,7 @@ export interface GetDiscussionDetailsResponseBodyCase1Org {
   email?: string | undefined;
   fullname: string;
   name: string;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase1OrgType;
   isHf: boolean;
   plan?: GetDiscussionDetailsResponseBodyCase1OrgPlan | undefined;
   details?: string | undefined;
@@ -2470,6 +2731,10 @@ export type GetDiscussionDetailsResponseBodyCase1EventsItemCase0AuthorCase0Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase0AuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase0AuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase0AuthorCase0Type = "org";
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase0AuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -2480,6 +2745,8 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase0AuthorCase0
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -2489,7 +2756,7 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase0AuthorCase0
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase1EventsItemCase0AuthorCase0Type;
   plan?: GetDiscussionDetailsResponseBodyCase1EventsItemCase0AuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
@@ -2497,6 +2764,11 @@ export type GetDiscussionDetailsResponseBodyCase1EventsItemCase0AuthorCase1Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase0AuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase0AuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase0AuthorCase1Type = "user";
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase0AuthorCase1PrimaryOrgType = "org";
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase0AuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -2512,7 +2784,7 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase0AuthorCase1
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase1EventsItemCase0AuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: GetDiscussionDetailsResponseBodyCase1EventsItemCase0AuthorCase1PrimaryOrgPlan | undefined;
@@ -2528,6 +2800,8 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase0AuthorCase1
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -2537,7 +2811,7 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase0AuthorCase1
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase1EventsItemCase0AuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?:
@@ -2547,6 +2821,7 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase0AuthorCase1
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase0Author =
   | GetDiscussionDetailsResponseBodyCase1EventsItemCase0AuthorCase0
   | GetDiscussionDetailsResponseBodyCase1EventsItemCase0AuthorCase1;
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase0Type = "comment";
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase0DataHiddenReason =
   | "Spam"
   | "Abuse"
@@ -2554,6 +2829,7 @@ export type GetDiscussionDetailsResponseBodyCase1EventsItemCase0DataHiddenReason
   | "Resolved"
   | "Off-Topic"
   | "Low Quality";
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase0DataLatestAuthorCase0Type = "org";
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase0DataLatestAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -2569,10 +2845,13 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase0DataLatestA
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase1EventsItemCase0DataLatestAuthorCase0Type;
   plan?: GetDiscussionDetailsResponseBodyCase1EventsItemCase0DataLatestAuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase0DataLatestAuthorCase1Type = "user";
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase0DataLatestAuthorCase1PrimaryOrgType =
+  "org";
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase0DataLatestAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -2588,7 +2867,7 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase0DataLatestA
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase1EventsItemCase0DataLatestAuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?:
@@ -2611,7 +2890,7 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase0DataLatestA
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase1EventsItemCase0DataLatestAuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?:
@@ -2673,13 +2952,17 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase0 {
   id: string;
   createdAt: string;
   author?: GetDiscussionDetailsResponseBodyCase1EventsItemCase0Author | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase1EventsItemCase0Type;
   data: GetDiscussionDetailsResponseBodyCase1EventsItemCase0Data;
 }
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase1AuthorCase0OauthAppImageData =
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase1AuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase1AuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase1AuthorCase0Type = "org";
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase1AuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -2690,6 +2973,8 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase1AuthorCase0
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -2699,7 +2984,7 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase1AuthorCase0
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase1EventsItemCase1AuthorCase0Type;
   plan?: GetDiscussionDetailsResponseBodyCase1EventsItemCase1AuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
@@ -2707,6 +2992,11 @@ export type GetDiscussionDetailsResponseBodyCase1EventsItemCase1AuthorCase1Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase1AuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase1AuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase1AuthorCase1Type = "user";
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase1AuthorCase1PrimaryOrgType = "org";
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase1AuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -2722,7 +3012,7 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase1AuthorCase1
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase1EventsItemCase1AuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: GetDiscussionDetailsResponseBodyCase1EventsItemCase1AuthorCase1PrimaryOrgPlan | undefined;
@@ -2738,6 +3028,8 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase1AuthorCase1
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -2747,7 +3039,7 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase1AuthorCase1
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase1EventsItemCase1AuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?:
@@ -2757,6 +3049,7 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase1AuthorCase1
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase1Author =
   | GetDiscussionDetailsResponseBodyCase1EventsItemCase1AuthorCase0
   | GetDiscussionDetailsResponseBodyCase1EventsItemCase1AuthorCase1;
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase1Type = "status-change";
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase1DataStatus =
   | "draft"
   | "open"
@@ -2770,13 +3063,17 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase1 {
   id: string;
   createdAt: string;
   author?: GetDiscussionDetailsResponseBodyCase1EventsItemCase1Author | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase1EventsItemCase1Type;
   data: GetDiscussionDetailsResponseBodyCase1EventsItemCase1Data;
 }
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase2AuthorCase0OauthAppImageData =
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase2AuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase2AuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase2AuthorCase0Type = "org";
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase2AuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -2787,6 +3084,8 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase2AuthorCase0
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -2796,7 +3095,7 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase2AuthorCase0
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase1EventsItemCase2AuthorCase0Type;
   plan?: GetDiscussionDetailsResponseBodyCase1EventsItemCase2AuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
@@ -2804,6 +3103,11 @@ export type GetDiscussionDetailsResponseBodyCase1EventsItemCase2AuthorCase1Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase2AuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase2AuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase2AuthorCase1Type = "user";
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase2AuthorCase1PrimaryOrgType = "org";
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase2AuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -2819,7 +3123,7 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase2AuthorCase1
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase1EventsItemCase2AuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: GetDiscussionDetailsResponseBodyCase1EventsItemCase2AuthorCase1PrimaryOrgPlan | undefined;
@@ -2835,6 +3139,8 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase2AuthorCase1
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -2844,7 +3150,7 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase2AuthorCase1
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase1EventsItemCase2AuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?:
@@ -2854,19 +3160,24 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase2AuthorCase1
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase2Author =
   | GetDiscussionDetailsResponseBodyCase1EventsItemCase2AuthorCase0
   | GetDiscussionDetailsResponseBodyCase1EventsItemCase2AuthorCase1;
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase2Type = "commit";
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase2Data =
   GetDiscussionDetailsResponseBodyCase0EventsItemCase2Data;
 export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase2 {
   id: string;
   createdAt: string;
   author?: GetDiscussionDetailsResponseBodyCase1EventsItemCase2Author | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase1EventsItemCase2Type;
   data: GetDiscussionDetailsResponseBodyCase0EventsItemCase2Data;
 }
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase3AuthorCase0OauthAppImageData =
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase3AuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase3AuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase3AuthorCase0Type = "org";
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase3AuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -2877,6 +3188,8 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase3AuthorCase0
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -2886,7 +3199,7 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase3AuthorCase0
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase1EventsItemCase3AuthorCase0Type;
   plan?: GetDiscussionDetailsResponseBodyCase1EventsItemCase3AuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
@@ -2894,6 +3207,11 @@ export type GetDiscussionDetailsResponseBodyCase1EventsItemCase3AuthorCase1Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase3AuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase3AuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase3AuthorCase1Type = "user";
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase3AuthorCase1PrimaryOrgType = "org";
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase3AuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -2909,7 +3227,7 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase3AuthorCase1
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase1EventsItemCase3AuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: GetDiscussionDetailsResponseBodyCase1EventsItemCase3AuthorCase1PrimaryOrgPlan | undefined;
@@ -2925,6 +3243,8 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase3AuthorCase1
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -2934,7 +3254,7 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase3AuthorCase1
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase1EventsItemCase3AuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?:
@@ -2944,19 +3264,24 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase3AuthorCase1
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase3Author =
   | GetDiscussionDetailsResponseBodyCase1EventsItemCase3AuthorCase0
   | GetDiscussionDetailsResponseBodyCase1EventsItemCase3AuthorCase1;
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase3Type = "title-change";
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase3Data =
   ChangeTitleResponseNewTitleData;
 export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase3 {
   id: string;
   createdAt: string;
   author?: GetDiscussionDetailsResponseBodyCase1EventsItemCase3Author | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase1EventsItemCase3Type;
   data: ChangeTitleResponseNewTitleData;
 }
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase4AuthorCase0OauthAppImageData =
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase4AuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase4AuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase4AuthorCase0Type = "org";
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase4AuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -2967,6 +3292,8 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase4AuthorCase0
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -2976,7 +3303,7 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase4AuthorCase0
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase1EventsItemCase4AuthorCase0Type;
   plan?: GetDiscussionDetailsResponseBodyCase1EventsItemCase4AuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
@@ -2984,6 +3311,11 @@ export type GetDiscussionDetailsResponseBodyCase1EventsItemCase4AuthorCase1Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase4AuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase4AuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase4AuthorCase1Type = "user";
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase4AuthorCase1PrimaryOrgType = "org";
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase4AuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -2999,7 +3331,7 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase4AuthorCase1
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase1EventsItemCase4AuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: GetDiscussionDetailsResponseBodyCase1EventsItemCase4AuthorCase1PrimaryOrgPlan | undefined;
@@ -3015,6 +3347,8 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase4AuthorCase1
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -3024,7 +3358,7 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase4AuthorCase1
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase1EventsItemCase4AuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?:
@@ -3034,19 +3368,24 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase4AuthorCase1
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase4Author =
   | GetDiscussionDetailsResponseBodyCase1EventsItemCase4AuthorCase0
   | GetDiscussionDetailsResponseBodyCase1EventsItemCase4AuthorCase1;
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase4Type = "pinning-change";
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase4Data =
   GetDiscussionDetailsResponseBodyCase0EventsItemCase4Data;
 export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase4 {
   id: string;
   createdAt: string;
   author?: GetDiscussionDetailsResponseBodyCase1EventsItemCase4Author | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase1EventsItemCase4Type;
   data: GetDiscussionDetailsResponseBodyCase0EventsItemCase4Data;
 }
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase5AuthorCase0OauthAppImageData =
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase5AuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase5AuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase5AuthorCase0Type = "org";
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase5AuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -3057,6 +3396,8 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase5AuthorCase0
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -3066,7 +3407,7 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase5AuthorCase0
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase1EventsItemCase5AuthorCase0Type;
   plan?: GetDiscussionDetailsResponseBodyCase1EventsItemCase5AuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
@@ -3074,6 +3415,11 @@ export type GetDiscussionDetailsResponseBodyCase1EventsItemCase5AuthorCase1Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase5AuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase5AuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase5AuthorCase1Type = "user";
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase5AuthorCase1PrimaryOrgType = "org";
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase5AuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -3089,7 +3435,7 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase5AuthorCase1
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase1EventsItemCase5AuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: GetDiscussionDetailsResponseBodyCase1EventsItemCase5AuthorCase1PrimaryOrgPlan | undefined;
@@ -3105,6 +3451,8 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase5AuthorCase1
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -3114,7 +3462,7 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase5AuthorCase1
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase1EventsItemCase5AuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?:
@@ -3124,19 +3472,24 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase5AuthorCase1
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase5Author =
   | GetDiscussionDetailsResponseBodyCase1EventsItemCase5AuthorCase0
   | GetDiscussionDetailsResponseBodyCase1EventsItemCase5AuthorCase1;
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase5Type = "locking-change";
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase5Data =
   GetDiscussionDetailsResponseBodyCase0EventsItemCase5Data;
 export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase5 {
   id: string;
   createdAt: string;
   author?: GetDiscussionDetailsResponseBodyCase1EventsItemCase5Author | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase1EventsItemCase5Type;
   data: GetDiscussionDetailsResponseBodyCase0EventsItemCase5Data;
 }
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase6AuthorCase0OauthAppImageData =
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase6AuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase6AuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase6AuthorCase0Type = "org";
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase6AuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -3147,6 +3500,8 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase6AuthorCase0
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -3156,7 +3511,7 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase6AuthorCase0
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase1EventsItemCase6AuthorCase0Type;
   plan?: GetDiscussionDetailsResponseBodyCase1EventsItemCase6AuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
@@ -3164,6 +3519,11 @@ export type GetDiscussionDetailsResponseBodyCase1EventsItemCase6AuthorCase1Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase6AuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase6AuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase6AuthorCase1Type = "user";
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase6AuthorCase1PrimaryOrgType = "org";
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase6AuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -3179,7 +3539,7 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase6AuthorCase1
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase1EventsItemCase6AuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: GetDiscussionDetailsResponseBodyCase1EventsItemCase6AuthorCase1PrimaryOrgPlan | undefined;
@@ -3195,6 +3555,8 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase6AuthorCase1
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -3204,7 +3566,7 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase6AuthorCase1
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase1EventsItemCase6AuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?:
@@ -3214,19 +3576,24 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase6AuthorCase1
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase6Author =
   | GetDiscussionDetailsResponseBodyCase1EventsItemCase6AuthorCase0
   | GetDiscussionDetailsResponseBodyCase1EventsItemCase6AuthorCase1;
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase6Type = "report-status-change";
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase6Data =
   GetDiscussionDetailsResponseBodyCase0EventsItemCase6Data;
 export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase6 {
   id: string;
   createdAt: string;
   author?: GetDiscussionDetailsResponseBodyCase1EventsItemCase6Author | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase1EventsItemCase6Type;
   data: GetDiscussionDetailsResponseBodyCase0EventsItemCase6Data;
 }
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase7AuthorCase0OauthAppImageData =
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase7AuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase7AuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase7AuthorCase0Type = "org";
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase7AuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -3237,6 +3604,8 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase7AuthorCase0
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -3246,7 +3615,7 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase7AuthorCase0
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase1EventsItemCase7AuthorCase0Type;
   plan?: GetDiscussionDetailsResponseBodyCase1EventsItemCase7AuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
@@ -3254,6 +3623,11 @@ export type GetDiscussionDetailsResponseBodyCase1EventsItemCase7AuthorCase1Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase7AuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase7AuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase7AuthorCase1Type = "user";
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase7AuthorCase1PrimaryOrgType = "org";
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase7AuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -3269,7 +3643,7 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase7AuthorCase1
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase1EventsItemCase7AuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: GetDiscussionDetailsResponseBodyCase1EventsItemCase7AuthorCase1PrimaryOrgPlan | undefined;
@@ -3285,6 +3659,8 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase7AuthorCase1
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -3294,7 +3670,7 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase7AuthorCase1
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase1EventsItemCase7AuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?:
@@ -3304,17 +3680,22 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase7AuthorCase1
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase7Author =
   | GetDiscussionDetailsResponseBodyCase1EventsItemCase7AuthorCase0
   | GetDiscussionDetailsResponseBodyCase1EventsItemCase7AuthorCase1;
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase7Type = "ref-deleted";
 export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase7 {
   id: string;
   createdAt: string;
   author?: GetDiscussionDetailsResponseBodyCase1EventsItemCase7Author | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase1EventsItemCase7Type;
   data: unknown;
 }
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase8AuthorCase0OauthAppImageData =
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase8AuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase8AuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase8AuthorCase0Type = "org";
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase8AuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -3325,6 +3706,8 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase8AuthorCase0
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -3334,7 +3717,7 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase8AuthorCase0
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase1EventsItemCase8AuthorCase0Type;
   plan?: GetDiscussionDetailsResponseBodyCase1EventsItemCase8AuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
@@ -3342,6 +3725,11 @@ export type GetDiscussionDetailsResponseBodyCase1EventsItemCase8AuthorCase1Oauth
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase8AuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase8AuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase8AuthorCase1Type = "user";
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase8AuthorCase1PrimaryOrgType = "org";
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase8AuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -3357,7 +3745,7 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase8AuthorCase1
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase1EventsItemCase8AuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: GetDiscussionDetailsResponseBodyCase1EventsItemCase8AuthorCase1PrimaryOrgPlan | undefined;
@@ -3373,6 +3761,8 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase8AuthorCase1
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -3382,7 +3772,7 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase8AuthorCase1
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase1EventsItemCase8AuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?:
@@ -3392,13 +3782,14 @@ export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase8AuthorCase1
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase8Author =
   | GetDiscussionDetailsResponseBodyCase1EventsItemCase8AuthorCase0
   | GetDiscussionDetailsResponseBodyCase1EventsItemCase8AuthorCase1;
+export type GetDiscussionDetailsResponseBodyCase1EventsItemCase8Type = "commits-truncated";
 export type GetDiscussionDetailsResponseBodyCase1EventsItemCase8Data =
   GetDiscussionDetailsResponseBodyCase0EventsItemCase8Data;
 export interface GetDiscussionDetailsResponseBodyCase1EventsItemCase8 {
   id: string;
   createdAt: string;
   author?: GetDiscussionDetailsResponseBodyCase1EventsItemCase8Author | undefined;
-  type: string;
+  type: GetDiscussionDetailsResponseBodyCase1EventsItemCase8Type;
   data: GetDiscussionDetailsResponseBodyCase0EventsItemCase8Data;
 }
 export type GetDiscussionDetailsResponseBodyCase1EventsItem =
@@ -3413,6 +3804,7 @@ export type GetDiscussionDetailsResponseBodyCase1EventsItem =
   | GetDiscussionDetailsResponseBodyCase1EventsItemCase8;
 export type GetDiscussionDetailsResponseBodyCase1EventsList =
   Array<GetDiscussionDetailsResponseBodyCase1EventsItem>;
+export type GetDiscussionDetailsResponseBodyCase1Collection = "discussions";
 export type GetDiscussionDetailsResponseBodyCase1FilesWithConflictsCase0List = Array<string>;
 /** The list of files with conflicts. `true` means there are conflicts but we cannot list them. */
 export type GetDiscussionDetailsResponseBodyCase1FilesWithConflicts =
@@ -3432,6 +3824,8 @@ export interface GetDiscussionDetailsResponseBodyCase1 {
   _id: string;
   num?: number | undefined;
   author?: GetDiscussionDetailsResponseBodyCase1Author | undefined;
+  /** The agent of the author that opened the discussion */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   org?: GetDiscussionDetailsResponseBodyCase1Org | undefined;
   repo?: RepoId | undefined;
   title: string;
@@ -3440,7 +3834,7 @@ export interface GetDiscussionDetailsResponseBodyCase1 {
   events: GetDiscussionDetailsResponseBodyCase1EventsList;
   pinned: boolean;
   locked: boolean;
-  collection: string;
+  collection: GetDiscussionDetailsResponseBodyCase1Collection;
   isPullRequest: boolean;
   /** The list of files with conflicts. `true` means there are conflicts but we cannot list them. */
   filesWithConflicts: GetDiscussionDetailsResponseBodyCase1FilesWithConflicts;
@@ -3536,6 +3930,7 @@ export interface ListDiscussionsRequest {
   search?: string | undefined;
   sort?: ListDiscussionsRequestSort | (string & {}) | undefined;
 }
+export type ListDiscussionsResponseDiscussionsItemAuthorCase0Type = "org";
 export type ListDiscussionsResponseDiscussionsItemAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -3551,10 +3946,12 @@ export interface ListDiscussionsResponseDiscussionsItemAuthorCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: ListDiscussionsResponseDiscussionsItemAuthorCase0Type;
   plan?: ListDiscussionsResponseDiscussionsItemAuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type ListDiscussionsResponseDiscussionsItemAuthorCase1Type = "user";
+export type ListDiscussionsResponseDiscussionsItemAuthorCase1PrimaryOrgType = "org";
 export type ListDiscussionsResponseDiscussionsItemAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -3570,7 +3967,7 @@ export interface ListDiscussionsResponseDiscussionsItemAuthorCase1PrimaryOrg {
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: ListDiscussionsResponseDiscussionsItemAuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: ListDiscussionsResponseDiscussionsItemAuthorCase1PrimaryOrgPlan | undefined;
@@ -3589,7 +3986,7 @@ export interface ListDiscussionsResponseDiscussionsItemAuthorCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: ListDiscussionsResponseDiscussionsItemAuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: ListDiscussionsResponseDiscussionsItemAuthorCase1PrimaryOrg | undefined;
@@ -3597,6 +3994,9 @@ export interface ListDiscussionsResponseDiscussionsItemAuthorCase1 {
 export type ListDiscussionsResponseDiscussionsItemAuthor =
   | ListDiscussionsResponseDiscussionsItemAuthorCase0
   | ListDiscussionsResponseDiscussionsItemAuthorCase1;
+/** The agent of the author that opened the discussion */
+export type ListDiscussionsResponseDiscussionsItemAgent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
 export type ListDiscussionsResponseDiscussionsItemTopReactionsItemReaction =
   | "\ud83d\udd25"
   | "\ud83d\ude80"
@@ -3627,6 +4027,8 @@ export interface ListDiscussionsResponseDiscussionsItemRepoOwner {
 export interface ListDiscussionsResponseDiscussionsItem {
   num: number;
   author?: ListDiscussionsResponseDiscussionsItemAuthor | undefined;
+  /** The agent of the author that opened the discussion */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   repo: RepoId;
   title: string;
   createdAt: string;
@@ -3797,6 +4199,10 @@ export type ReplyToBlogCommentResponseNewMessageAuthorCase0OauthAppImageData =
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type ReplyToBlogCommentResponseNewMessageAuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type ReplyToBlogCommentResponseNewMessageAuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type ReplyToBlogCommentResponseNewMessageAuthorCase0Type = "org";
 export type ReplyToBlogCommentResponseNewMessageAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -3807,6 +4213,8 @@ export interface ReplyToBlogCommentResponseNewMessageAuthorCase0 {
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -3816,7 +4224,7 @@ export interface ReplyToBlogCommentResponseNewMessageAuthorCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: ReplyToBlogCommentResponseNewMessageAuthorCase0Type;
   plan?: ReplyToBlogCommentResponseNewMessageAuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
@@ -3824,6 +4232,11 @@ export type ReplyToBlogCommentResponseNewMessageAuthorCase1OauthAppImageData =
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type ReplyToBlogCommentResponseNewMessageAuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type ReplyToBlogCommentResponseNewMessageAuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type ReplyToBlogCommentResponseNewMessageAuthorCase1Type = "user";
+export type ReplyToBlogCommentResponseNewMessageAuthorCase1PrimaryOrgType = "org";
 export type ReplyToBlogCommentResponseNewMessageAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -3839,7 +4252,7 @@ export interface ReplyToBlogCommentResponseNewMessageAuthorCase1PrimaryOrg {
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: ReplyToBlogCommentResponseNewMessageAuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: ReplyToBlogCommentResponseNewMessageAuthorCase1PrimaryOrgPlan | undefined;
@@ -3853,6 +4266,8 @@ export interface ReplyToBlogCommentResponseNewMessageAuthorCase1 {
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -3862,7 +4277,7 @@ export interface ReplyToBlogCommentResponseNewMessageAuthorCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: ReplyToBlogCommentResponseNewMessageAuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: ReplyToBlogCommentResponseNewMessageAuthorCase1PrimaryOrg | undefined;
@@ -3870,6 +4285,7 @@ export interface ReplyToBlogCommentResponseNewMessageAuthorCase1 {
 export type ReplyToBlogCommentResponseNewMessageAuthor =
   | ReplyToBlogCommentResponseNewMessageAuthorCase0
   | ReplyToBlogCommentResponseNewMessageAuthorCase1;
+export type ReplyToBlogCommentResponseNewMessageType = "comment";
 export type ReplyToBlogCommentResponseNewMessageDataHiddenReason =
   | "Spam"
   | "Abuse"
@@ -3877,6 +4293,7 @@ export type ReplyToBlogCommentResponseNewMessageDataHiddenReason =
   | "Resolved"
   | "Off-Topic"
   | "Low Quality";
+export type ReplyToBlogCommentResponseNewMessageDataLatestAuthorCase0Type = "org";
 export type ReplyToBlogCommentResponseNewMessageDataLatestAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -3892,10 +4309,12 @@ export interface ReplyToBlogCommentResponseNewMessageDataLatestAuthorCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: ReplyToBlogCommentResponseNewMessageDataLatestAuthorCase0Type;
   plan?: ReplyToBlogCommentResponseNewMessageDataLatestAuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type ReplyToBlogCommentResponseNewMessageDataLatestAuthorCase1Type = "user";
+export type ReplyToBlogCommentResponseNewMessageDataLatestAuthorCase1PrimaryOrgType = "org";
 export type ReplyToBlogCommentResponseNewMessageDataLatestAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -3911,7 +4330,7 @@ export interface ReplyToBlogCommentResponseNewMessageDataLatestAuthorCase1Primar
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: ReplyToBlogCommentResponseNewMessageDataLatestAuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: ReplyToBlogCommentResponseNewMessageDataLatestAuthorCase1PrimaryOrgPlan | undefined;
@@ -3932,7 +4351,7 @@ export interface ReplyToBlogCommentResponseNewMessageDataLatestAuthorCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: ReplyToBlogCommentResponseNewMessageDataLatestAuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: ReplyToBlogCommentResponseNewMessageDataLatestAuthorCase1PrimaryOrg | undefined;
@@ -3990,7 +4409,7 @@ export interface ReplyToBlogCommentResponseNewMessage {
   id: string;
   createdAt: string;
   author?: ReplyToBlogCommentResponseNewMessageAuthor | undefined;
-  type: string;
+  type: ReplyToBlogCommentResponseNewMessageType;
   data: ReplyToBlogCommentResponseNewMessageData;
 }
 export interface ReplyToBlogCommentResponse {
@@ -4006,6 +4425,10 @@ export type ReplyToCommunityBlogCommentResponseNewMessageAuthorCase0OauthAppImag
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type ReplyToCommunityBlogCommentResponseNewMessageAuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type ReplyToCommunityBlogCommentResponseNewMessageAuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type ReplyToCommunityBlogCommentResponseNewMessageAuthorCase0Type = "org";
 export type ReplyToCommunityBlogCommentResponseNewMessageAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -4016,6 +4439,8 @@ export interface ReplyToCommunityBlogCommentResponseNewMessageAuthorCase0 {
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -4025,7 +4450,7 @@ export interface ReplyToCommunityBlogCommentResponseNewMessageAuthorCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: ReplyToCommunityBlogCommentResponseNewMessageAuthorCase0Type;
   plan?: ReplyToCommunityBlogCommentResponseNewMessageAuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
@@ -4033,6 +4458,11 @@ export type ReplyToCommunityBlogCommentResponseNewMessageAuthorCase1OauthAppImag
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type ReplyToCommunityBlogCommentResponseNewMessageAuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type ReplyToCommunityBlogCommentResponseNewMessageAuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type ReplyToCommunityBlogCommentResponseNewMessageAuthorCase1Type = "user";
+export type ReplyToCommunityBlogCommentResponseNewMessageAuthorCase1PrimaryOrgType = "org";
 export type ReplyToCommunityBlogCommentResponseNewMessageAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -4048,7 +4478,7 @@ export interface ReplyToCommunityBlogCommentResponseNewMessageAuthorCase1Primary
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: ReplyToCommunityBlogCommentResponseNewMessageAuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: ReplyToCommunityBlogCommentResponseNewMessageAuthorCase1PrimaryOrgPlan | undefined;
@@ -4062,6 +4492,8 @@ export interface ReplyToCommunityBlogCommentResponseNewMessageAuthorCase1 {
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -4071,7 +4503,7 @@ export interface ReplyToCommunityBlogCommentResponseNewMessageAuthorCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: ReplyToCommunityBlogCommentResponseNewMessageAuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: ReplyToCommunityBlogCommentResponseNewMessageAuthorCase1PrimaryOrg | undefined;
@@ -4079,6 +4511,7 @@ export interface ReplyToCommunityBlogCommentResponseNewMessageAuthorCase1 {
 export type ReplyToCommunityBlogCommentResponseNewMessageAuthor =
   | ReplyToCommunityBlogCommentResponseNewMessageAuthorCase0
   | ReplyToCommunityBlogCommentResponseNewMessageAuthorCase1;
+export type ReplyToCommunityBlogCommentResponseNewMessageType = "comment";
 export type ReplyToCommunityBlogCommentResponseNewMessageDataHiddenReason =
   | "Spam"
   | "Abuse"
@@ -4086,6 +4519,7 @@ export type ReplyToCommunityBlogCommentResponseNewMessageDataHiddenReason =
   | "Resolved"
   | "Off-Topic"
   | "Low Quality";
+export type ReplyToCommunityBlogCommentResponseNewMessageDataLatestAuthorCase0Type = "org";
 export type ReplyToCommunityBlogCommentResponseNewMessageDataLatestAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -4101,10 +4535,13 @@ export interface ReplyToCommunityBlogCommentResponseNewMessageDataLatestAuthorCa
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: ReplyToCommunityBlogCommentResponseNewMessageDataLatestAuthorCase0Type;
   plan?: ReplyToCommunityBlogCommentResponseNewMessageDataLatestAuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type ReplyToCommunityBlogCommentResponseNewMessageDataLatestAuthorCase1Type = "user";
+export type ReplyToCommunityBlogCommentResponseNewMessageDataLatestAuthorCase1PrimaryOrgType =
+  "org";
 export type ReplyToCommunityBlogCommentResponseNewMessageDataLatestAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -4120,7 +4557,7 @@ export interface ReplyToCommunityBlogCommentResponseNewMessageDataLatestAuthorCa
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: ReplyToCommunityBlogCommentResponseNewMessageDataLatestAuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?:
@@ -4143,7 +4580,7 @@ export interface ReplyToCommunityBlogCommentResponseNewMessageDataLatestAuthorCa
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: ReplyToCommunityBlogCommentResponseNewMessageDataLatestAuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?:
@@ -4203,7 +4640,7 @@ export interface ReplyToCommunityBlogCommentResponseNewMessage {
   id: string;
   createdAt: string;
   author?: ReplyToCommunityBlogCommentResponseNewMessageAuthor | undefined;
-  type: string;
+  type: ReplyToCommunityBlogCommentResponseNewMessageType;
   data: ReplyToCommunityBlogCommentResponseNewMessageData;
 }
 export interface ReplyToCommunityBlogCommentResponse {
@@ -4218,6 +4655,10 @@ export type ReplyToPaperCommentResponseNewMessageAuthorCase0OauthAppImageData =
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type ReplyToPaperCommentResponseNewMessageAuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type ReplyToPaperCommentResponseNewMessageAuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type ReplyToPaperCommentResponseNewMessageAuthorCase0Type = "org";
 export type ReplyToPaperCommentResponseNewMessageAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -4228,6 +4669,8 @@ export interface ReplyToPaperCommentResponseNewMessageAuthorCase0 {
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -4237,7 +4680,7 @@ export interface ReplyToPaperCommentResponseNewMessageAuthorCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: ReplyToPaperCommentResponseNewMessageAuthorCase0Type;
   plan?: ReplyToPaperCommentResponseNewMessageAuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
@@ -4245,6 +4688,11 @@ export type ReplyToPaperCommentResponseNewMessageAuthorCase1OauthAppImageData =
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type ReplyToPaperCommentResponseNewMessageAuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type ReplyToPaperCommentResponseNewMessageAuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type ReplyToPaperCommentResponseNewMessageAuthorCase1Type = "user";
+export type ReplyToPaperCommentResponseNewMessageAuthorCase1PrimaryOrgType = "org";
 export type ReplyToPaperCommentResponseNewMessageAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -4260,7 +4708,7 @@ export interface ReplyToPaperCommentResponseNewMessageAuthorCase1PrimaryOrg {
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: ReplyToPaperCommentResponseNewMessageAuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: ReplyToPaperCommentResponseNewMessageAuthorCase1PrimaryOrgPlan | undefined;
@@ -4274,6 +4722,8 @@ export interface ReplyToPaperCommentResponseNewMessageAuthorCase1 {
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -4283,7 +4733,7 @@ export interface ReplyToPaperCommentResponseNewMessageAuthorCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: ReplyToPaperCommentResponseNewMessageAuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: ReplyToPaperCommentResponseNewMessageAuthorCase1PrimaryOrg | undefined;
@@ -4291,6 +4741,7 @@ export interface ReplyToPaperCommentResponseNewMessageAuthorCase1 {
 export type ReplyToPaperCommentResponseNewMessageAuthor =
   | ReplyToPaperCommentResponseNewMessageAuthorCase0
   | ReplyToPaperCommentResponseNewMessageAuthorCase1;
+export type ReplyToPaperCommentResponseNewMessageType = "comment";
 export type ReplyToPaperCommentResponseNewMessageDataHiddenReason =
   | "Spam"
   | "Abuse"
@@ -4298,6 +4749,7 @@ export type ReplyToPaperCommentResponseNewMessageDataHiddenReason =
   | "Resolved"
   | "Off-Topic"
   | "Low Quality";
+export type ReplyToPaperCommentResponseNewMessageDataLatestAuthorCase0Type = "org";
 export type ReplyToPaperCommentResponseNewMessageDataLatestAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -4313,10 +4765,12 @@ export interface ReplyToPaperCommentResponseNewMessageDataLatestAuthorCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: ReplyToPaperCommentResponseNewMessageDataLatestAuthorCase0Type;
   plan?: ReplyToPaperCommentResponseNewMessageDataLatestAuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type ReplyToPaperCommentResponseNewMessageDataLatestAuthorCase1Type = "user";
+export type ReplyToPaperCommentResponseNewMessageDataLatestAuthorCase1PrimaryOrgType = "org";
 export type ReplyToPaperCommentResponseNewMessageDataLatestAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -4332,7 +4786,7 @@ export interface ReplyToPaperCommentResponseNewMessageDataLatestAuthorCase1Prima
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: ReplyToPaperCommentResponseNewMessageDataLatestAuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: ReplyToPaperCommentResponseNewMessageDataLatestAuthorCase1PrimaryOrgPlan | undefined;
@@ -4353,7 +4807,7 @@ export interface ReplyToPaperCommentResponseNewMessageDataLatestAuthorCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: ReplyToPaperCommentResponseNewMessageDataLatestAuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: ReplyToPaperCommentResponseNewMessageDataLatestAuthorCase1PrimaryOrg | undefined;
@@ -4411,7 +4865,7 @@ export interface ReplyToPaperCommentResponseNewMessage {
   id: string;
   createdAt: string;
   author?: ReplyToPaperCommentResponseNewMessageAuthor | undefined;
-  type: string;
+  type: ReplyToPaperCommentResponseNewMessageType;
   data: ReplyToPaperCommentResponseNewMessageData;
 }
 export interface ReplyToPaperCommentResponse {
@@ -4427,6 +4881,10 @@ export type ReplyToPostCommentResponseNewMessageAuthorCase0OauthAppImageData =
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type ReplyToPostCommentResponseNewMessageAuthorCase0OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type ReplyToPostCommentResponseNewMessageAuthorCase0Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type ReplyToPostCommentResponseNewMessageAuthorCase0Type = "org";
 export type ReplyToPostCommentResponseNewMessageAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -4437,6 +4895,8 @@ export interface ReplyToPostCommentResponseNewMessageAuthorCase0 {
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -4446,7 +4906,7 @@ export interface ReplyToPostCommentResponseNewMessageAuthorCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: ReplyToPostCommentResponseNewMessageAuthorCase0Type;
   plan?: ReplyToPostCommentResponseNewMessageAuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
@@ -4454,6 +4914,11 @@ export type ReplyToPostCommentResponseNewMessageAuthorCase1OauthAppImageData =
   ChangeStatusResponseNewStatusAuthorCase0OauthAppImageData;
 export type ReplyToPostCommentResponseNewMessageAuthorCase1OauthApp =
   ChangeStatusResponseNewStatusAuthorCase0OauthApp;
+/** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+export type ReplyToPostCommentResponseNewMessageAuthorCase1Agent =
+  ChangeStatusResponseNewStatusAuthorCase0Agent;
+export type ReplyToPostCommentResponseNewMessageAuthorCase1Type = "user";
+export type ReplyToPostCommentResponseNewMessageAuthorCase1PrimaryOrgType = "org";
 export type ReplyToPostCommentResponseNewMessageAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -4469,7 +4934,7 @@ export interface ReplyToPostCommentResponseNewMessageAuthorCase1PrimaryOrg {
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: ReplyToPostCommentResponseNewMessageAuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: ReplyToPostCommentResponseNewMessageAuthorCase1PrimaryOrgPlan | undefined;
@@ -4483,6 +4948,8 @@ export interface ReplyToPostCommentResponseNewMessageAuthorCase1 {
   isOrgMember?: boolean | undefined;
   isBlockedByMe?: boolean | undefined;
   oauthApp?: ChangeStatusResponseNewStatusAuthorCase0OauthApp | undefined;
+  /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
+  agent?: ChangeStatusResponseNewStatusAuthorCase0Agent | undefined;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   avatarUrl: string;
@@ -4492,7 +4959,7 @@ export interface ReplyToPostCommentResponseNewMessageAuthorCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: ReplyToPostCommentResponseNewMessageAuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: ReplyToPostCommentResponseNewMessageAuthorCase1PrimaryOrg | undefined;
@@ -4500,6 +4967,7 @@ export interface ReplyToPostCommentResponseNewMessageAuthorCase1 {
 export type ReplyToPostCommentResponseNewMessageAuthor =
   | ReplyToPostCommentResponseNewMessageAuthorCase0
   | ReplyToPostCommentResponseNewMessageAuthorCase1;
+export type ReplyToPostCommentResponseNewMessageType = "comment";
 export type ReplyToPostCommentResponseNewMessageDataHiddenReason =
   | "Spam"
   | "Abuse"
@@ -4507,6 +4975,7 @@ export type ReplyToPostCommentResponseNewMessageDataHiddenReason =
   | "Resolved"
   | "Off-Topic"
   | "Low Quality";
+export type ReplyToPostCommentResponseNewMessageDataLatestAuthorCase0Type = "org";
 export type ReplyToPostCommentResponseNewMessageDataLatestAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -4522,10 +4991,12 @@ export interface ReplyToPostCommentResponseNewMessageDataLatestAuthorCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: ReplyToPostCommentResponseNewMessageDataLatestAuthorCase0Type;
   plan?: ReplyToPostCommentResponseNewMessageDataLatestAuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type ReplyToPostCommentResponseNewMessageDataLatestAuthorCase1Type = "user";
+export type ReplyToPostCommentResponseNewMessageDataLatestAuthorCase1PrimaryOrgType = "org";
 export type ReplyToPostCommentResponseNewMessageDataLatestAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -4541,7 +5012,7 @@ export interface ReplyToPostCommentResponseNewMessageDataLatestAuthorCase1Primar
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: ReplyToPostCommentResponseNewMessageDataLatestAuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: ReplyToPostCommentResponseNewMessageDataLatestAuthorCase1PrimaryOrgPlan | undefined;
@@ -4562,7 +5033,7 @@ export interface ReplyToPostCommentResponseNewMessageDataLatestAuthorCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: ReplyToPostCommentResponseNewMessageDataLatestAuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: ReplyToPostCommentResponseNewMessageDataLatestAuthorCase1PrimaryOrg | undefined;
@@ -4620,7 +5091,7 @@ export interface ReplyToPostCommentResponseNewMessage {
   id: string;
   createdAt: string;
   author?: ReplyToPostCommentResponseNewMessageAuthor | undefined;
-  type: string;
+  type: ReplyToPostCommentResponseNewMessageType;
   data: ReplyToPostCommentResponseNewMessageData;
 }
 export interface ReplyToPostCommentResponse {
@@ -4698,8 +5169,8 @@ export const changeTitle: API.OperationMethod<
   ChangeTitleError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<ChangeTitleRequest>,
-  output: __S(11, __c1, 3) as any as S.Schema<ChangeTitleResponse>,
+  input: __S(16, __c1, 0) as any as S.Schema<ChangeTitleRequest>,
+  output: __S(19, __c1, 3) as any as S.Schema<ChangeTitleResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -4716,8 +5187,8 @@ export const createBlogComment: API.OperationMethod<
   CreateBlogCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<CreateBlogCommentRequest>,
-  output: __S(100, __c12, 4) as any as S.Schema<CreateBlogCommentResponse>,
+  input: __S(192, __c12, 0) as any as S.Schema<CreateBlogCommentRequest>,
+  output: __S(196, __c12, 4) as any as S.Schema<CreateBlogCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -4734,8 +5205,8 @@ export const createCommunityBlogComment: API.OperationMethod<
   CreateCommunityBlogCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<CreateCommunityBlogCommentRequest>,
-  output: __S(196, __c24, 4) as any as S.Schema<CreateCommunityBlogCommentResponse>,
+  input: __S(384, __c24, 0) as any as S.Schema<CreateCommunityBlogCommentRequest>,
+  output: __S(388, __c24, 4) as any as S.Schema<CreateCommunityBlogCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -4752,8 +5223,8 @@ export const createDiscussion: API.OperationMethod<
   CreateDiscussionError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(248, __c31, 0) as any as S.Schema<CreateDiscussionRequest>,
-  output: __S(250, __c31, 2) as any as S.Schema<CreateDiscussionResponse>,
+  input: __S(496, __c31, 0) as any as S.Schema<CreateDiscussionRequest>,
+  output: __S(498, __c31, 2) as any as S.Schema<CreateDiscussionResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -4770,8 +5241,8 @@ export const createDiscussionComment: API.OperationMethod<
   CreateDiscussionCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c32, 0) as any as S.Schema<CreateDiscussionCommentRequest>,
-  output: __S(260, __c32, 4) as any as S.Schema<CreateDiscussionCommentResponse>,
+  input: __S(512, __c32, 0) as any as S.Schema<CreateDiscussionCommentRequest>,
+  output: __S(516, __c32, 4) as any as S.Schema<CreateDiscussionCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -4788,8 +5259,8 @@ export const createPaperComment: API.OperationMethod<
   CreatePaperCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(264, __c33, 0) as any as S.Schema<CreatePaperCommentRequest>,
-  output: __S(268, __c33, 4) as any as S.Schema<CreatePaperCommentResponse>,
+  input: __S(528, __c33, 0) as any as S.Schema<CreatePaperCommentRequest>,
+  output: __S(532, __c33, 4) as any as S.Schema<CreatePaperCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -4806,8 +5277,8 @@ export const createPostComment: API.OperationMethod<
   CreatePostCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c34, 0) as any as S.Schema<CreatePostCommentRequest>,
-  output: __S(276, __c34, 4) as any as S.Schema<CreatePostCommentResponse>,
+  input: __S(544, __c34, 0) as any as S.Schema<CreatePostCommentRequest>,
+  output: __S(548, __c34, 4) as any as S.Schema<CreatePostCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -4824,8 +5295,8 @@ export const deleteDiscussion: API.OperationMethod<
   DeleteDiscussionError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(280, __c35, 0) as any as S.Schema<DeleteDiscussionRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<DeleteDiscussionResponse>,
+  input: __S(560, __c35, 0) as any as S.Schema<DeleteDiscussionRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<DeleteDiscussionResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -4842,8 +5313,8 @@ export const deletePost: API.OperationMethod<
   DeletePostError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(296, __c37, 0) as any as S.Schema<DeletePostRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<DeletePostResponse>,
+  input: __S(592, __c37, 0) as any as S.Schema<DeletePostRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<DeletePostResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -4860,8 +5331,8 @@ export const deletePrRef: API.OperationMethod<
   DeletePrRefError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<DeletePrRefRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<DeletePrRefResponse>,
+  input: __S(32, __c2, 0) as any as S.Schema<DeletePrRefRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<DeletePrRefResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -4878,8 +5349,8 @@ export const getDiscussionDetails: API.OperationMethod<
   GetDiscussionDetailsError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<GetDiscussionDetailsRequest>,
-  output: __S(25, __c3, 1) as any as S.Schema<GetDiscussionDetailsResponse>,
+  input: __S(48, __c3, 0) as any as S.Schema<GetDiscussionDetailsRequest>,
+  output: __S(49, __c3, 1) as any as S.Schema<GetDiscussionDetailsResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -4896,8 +5367,8 @@ export const hideBlogComment: API.OperationMethod<
   HideBlogCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<HideBlogCommentRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<HideBlogCommentResponse>,
+  input: __S(64, __c4, 0) as any as S.Schema<HideBlogCommentRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<HideBlogCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -4914,8 +5385,8 @@ export const hideCommunityBlogComment: API.OperationMethod<
   HideCommunityBlogCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<HideCommunityBlogCommentRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<HideCommunityBlogCommentResponse>,
+  input: __S(80, __c5, 0) as any as S.Schema<HideCommunityBlogCommentRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<HideCommunityBlogCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -4932,8 +5403,8 @@ export const hideDiscussionComment: API.OperationMethod<
   HideDiscussionCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<HideDiscussionCommentRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<HideDiscussionCommentResponse>,
+  input: __S(96, __c6, 0) as any as S.Schema<HideDiscussionCommentRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<HideDiscussionCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -4950,8 +5421,8 @@ export const hidePaperComment: API.OperationMethod<
   HidePaperCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<HidePaperCommentRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<HidePaperCommentResponse>,
+  input: __S(112, __c7, 0) as any as S.Schema<HidePaperCommentRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<HidePaperCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -4968,8 +5439,8 @@ export const hidePostComment: API.OperationMethod<
   HidePostCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<HidePostCommentRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<HidePostCommentResponse>,
+  input: __S(128, __c8, 0) as any as S.Schema<HidePostCommentRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<HidePostCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -4986,8 +5457,8 @@ export const listDiscussions: API.OperationMethod<
   ListDiscussionsError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(73, __c9, 1) as any as S.Schema<ListDiscussionsRequest>,
-  output: __S(79, __c9, 7) as any as S.Schema<ListDiscussionsResponse>,
+  input: __S(146, __c9, 2) as any as S.Schema<ListDiscussionsRequest>,
+  output: __S(152, __c9, 8) as any as S.Schema<ListDiscussionsResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5004,8 +5475,8 @@ export const mergePullRequest: API.OperationMethod<
   MergePullRequestError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<MergePullRequestRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<MergePullRequestResponse>,
+  input: __S(160, __c10, 0) as any as S.Schema<MergePullRequestRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<MergePullRequestResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5022,8 +5493,8 @@ export const pinDiscussion: API.OperationMethod<
   PinDiscussionError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<PinDiscussionRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<PinDiscussionResponse>,
+  input: __S(176, __c11, 0) as any as S.Schema<PinDiscussionRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<PinDiscussionResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5040,8 +5511,8 @@ export const prStorageEstimate: API.OperationMethod<
   PrStorageEstimateError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<PrStorageEstimateRequest>,
-  output: __S(113, __c14, 1) as any as S.Schema<PrStorageEstimateResponse>,
+  input: __S(224, __c14, 0) as any as S.Schema<PrStorageEstimateRequest>,
+  output: __S(225, __c14, 1) as any as S.Schema<PrStorageEstimateResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5058,8 +5529,8 @@ export const reactToBlogComment: API.OperationMethod<
   ReactToBlogCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<ReactToBlogCommentRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<ReactToBlogCommentResponse>,
+  input: __S(240, __c15, 0) as any as S.Schema<ReactToBlogCommentRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<ReactToBlogCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5076,8 +5547,8 @@ export const reactToCommunityBlogComment: API.OperationMethod<
   ReactToCommunityBlogCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<ReactToCommunityBlogCommentRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<ReactToCommunityBlogCommentResponse>,
+  input: __S(256, __c16, 0) as any as S.Schema<ReactToCommunityBlogCommentRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<ReactToCommunityBlogCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5094,8 +5565,8 @@ export const reactToDiscussionComment: API.OperationMethod<
   ReactToDiscussionCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<ReactToDiscussionCommentRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<ReactToDiscussionCommentResponse>,
+  input: __S(272, __c17, 0) as any as S.Schema<ReactToDiscussionCommentRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<ReactToDiscussionCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5112,8 +5583,8 @@ export const reactToPaperComment: API.OperationMethod<
   ReactToPaperCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<ReactToPaperCommentRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<ReactToPaperCommentResponse>,
+  input: __S(288, __c18, 0) as any as S.Schema<ReactToPaperCommentRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<ReactToPaperCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5130,8 +5601,8 @@ export const reactToPostComment: API.OperationMethod<
   ReactToPostCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<ReactToPostCommentRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<ReactToPostCommentResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<ReactToPostCommentRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<ReactToPostCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5148,8 +5619,8 @@ export const replyToBlogComment: API.OperationMethod<
   ReplyToBlogCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<ReplyToBlogCommentRequest>,
-  output: __S(164, __c20, 4) as any as S.Schema<ReplyToBlogCommentResponse>,
+  input: __S(320, __c20, 0) as any as S.Schema<ReplyToBlogCommentRequest>,
+  output: __S(324, __c20, 4) as any as S.Schema<ReplyToBlogCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5166,8 +5637,8 @@ export const replyToCommunityBlogComment: API.OperationMethod<
   ReplyToCommunityBlogCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c21, 0) as any as S.Schema<ReplyToCommunityBlogCommentRequest>,
-  output: __S(172, __c21, 4) as any as S.Schema<ReplyToCommunityBlogCommentResponse>,
+  input: __S(336, __c21, 0) as any as S.Schema<ReplyToCommunityBlogCommentRequest>,
+  output: __S(340, __c21, 4) as any as S.Schema<ReplyToCommunityBlogCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5184,8 +5655,8 @@ export const replyToPaperComment: API.OperationMethod<
   ReplyToPaperCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<ReplyToPaperCommentRequest>,
-  output: __S(180, __c22, 4) as any as S.Schema<ReplyToPaperCommentResponse>,
+  input: __S(352, __c22, 0) as any as S.Schema<ReplyToPaperCommentRequest>,
+  output: __S(356, __c22, 4) as any as S.Schema<ReplyToPaperCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5202,8 +5673,8 @@ export const replyToPostComment: API.OperationMethod<
   ReplyToPostCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c23, 0) as any as S.Schema<ReplyToPostCommentRequest>,
-  output: __S(188, __c23, 4) as any as S.Schema<ReplyToPostCommentResponse>,
+  input: __S(368, __c23, 0) as any as S.Schema<ReplyToPostCommentRequest>,
+  output: __S(372, __c23, 4) as any as S.Schema<ReplyToPostCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5220,8 +5691,8 @@ export const toggleIgnoreDiscussion: API.OperationMethod<
   ToggleIgnoreDiscussionError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<ToggleIgnoreDiscussionRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<ToggleIgnoreDiscussionResponse>,
+  input: __S(400, __c25, 0) as any as S.Schema<ToggleIgnoreDiscussionRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<ToggleIgnoreDiscussionResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5238,8 +5709,8 @@ export const updateBlogComment: API.OperationMethod<
   UpdateBlogCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<UpdateBlogCommentRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<UpdateBlogCommentResponse>,
+  input: __S(416, __c26, 0) as any as S.Schema<UpdateBlogCommentRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<UpdateBlogCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5256,8 +5727,8 @@ export const updateCommunityBlogComment: API.OperationMethod<
   UpdateCommunityBlogCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<UpdateCommunityBlogCommentRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<UpdateCommunityBlogCommentResponse>,
+  input: __S(432, __c27, 0) as any as S.Schema<UpdateCommunityBlogCommentRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<UpdateCommunityBlogCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5274,8 +5745,8 @@ export const updateDiscussionComment: API.OperationMethod<
   UpdateDiscussionCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c28, 0) as any as S.Schema<UpdateDiscussionCommentRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<UpdateDiscussionCommentResponse>,
+  input: __S(448, __c28, 0) as any as S.Schema<UpdateDiscussionCommentRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<UpdateDiscussionCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5292,8 +5763,8 @@ export const updatePaperComment: API.OperationMethod<
   UpdatePaperCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c29, 0) as any as S.Schema<UpdatePaperCommentRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<UpdatePaperCommentResponse>,
+  input: __S(464, __c29, 0) as any as S.Schema<UpdatePaperCommentRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<UpdatePaperCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5310,8 +5781,8 @@ export const updatePostComment: API.OperationMethod<
   UpdatePostCommentError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c30, 0) as any as S.Schema<UpdatePostCommentRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<UpdatePostCommentResponse>,
+  input: __S(480, __c30, 0) as any as S.Schema<UpdatePostCommentRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<UpdatePostCommentResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -5397,13 +5868,13 @@ function __c1(j: number): any {
           createdAt: S.String,
           author: S.optional(S.Unknown),
           type: S.String,
-          data: __S(9, __c1, 1),
+          data: __S(17, __c1, 1),
         }),
       ).annotate({ identifier: "ChangeTitleResponseNewTitle" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          newTitle: __S(10, __c1, 2),
+          newTitle: __S(18, __c1, 2),
         }),
       ).annotate({ identifier: "ChangeTitleResponse" });
   }
@@ -5547,10 +6018,17 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String,
+          avatarUrl: S.String,
+        }),
+      ).annotate({ identifier: "ChangeStatusResponseNewStatusAuthorCase0Agent" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
           type: S.String,
         }),
       ).annotate({ identifier: "RepoId" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           repoType: S.String.pipe(T.Label()),
@@ -5570,16 +6048,16 @@ function __c9(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListDiscussionsRequest" });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           reaction: S.String,
           count: S.Number,
         }),
       ).annotate({ identifier: "ListDiscussionsResponseDiscussionsItemTopReactionsItem" });
-    case 3:
-      return S.Array(__S(74, __c9, 2));
     case 4:
+      return S.Array(__S(147, __c9, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
@@ -5588,29 +6066,30 @@ function __c9(j: number): any {
           isDiscussionAuthor: S.Boolean,
         }),
       ).annotate({ identifier: "ListDiscussionsResponseDiscussionsItemRepoOwner" });
-    case 5:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           num: S.Number,
           author: S.optional(S.Unknown),
-          repo: __S(72, __c9, 0),
+          agent: S.optional(__S(144, __c9, 0)),
+          repo: __S(145, __c9, 1),
           title: S.String,
           createdAt: S.String,
-          topReactions: __S(75, __c9, 3),
+          topReactions: __S(148, __c9, 4),
           status: S.String,
           isPullRequest: S.Boolean,
           numComments: S.Number,
           numReactionUsers: S.Number,
           pinned: S.Boolean,
-          repoOwner: S.optional(__S(76, __c9, 4)),
+          repoOwner: S.optional(__S(149, __c9, 5)),
         }),
       ).annotate({ identifier: "ListDiscussionsResponseDiscussionsItem" });
-    case 6:
-      return S.Array(__S(77, __c9, 5));
     case 7:
+      return S.Array(__S(150, __c9, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          discussions: __S(78, __c9, 6),
+          discussions: __S(151, __c9, 7),
           count: S.Number,
           start: S.Number,
           numClosedDiscussions: S.optional(S.Number),
@@ -5683,12 +6162,12 @@ function __c12(j: number): any {
           hidden: S.Boolean,
           hiddenBy: S.optional(S.String),
           hiddenReason: S.optional(S.String),
-          latest: __S(97, __c12, 1),
+          latest: __S(193, __c12, 1),
           numEdits: S.Number,
-          editors: __S(104, __c13, 0),
-          editorAvatarUrls: __S(104, __c13, 0),
-          reactions: __S(106, __c13, 2),
-          identifiedLanguage: S.optional(__S(107, __c13, 3)),
+          editors: __S(208, __c13, 0),
+          editorAvatarUrls: __S(208, __c13, 0),
+          reactions: __S(210, __c13, 2),
+          identifiedLanguage: S.optional(__S(211, __c13, 3)),
           relatedEventId: S.optional(S.String),
           isReport: S.optional(S.Boolean),
           parentCommentId: S.optional(S.String),
@@ -5701,13 +6180,13 @@ function __c12(j: number): any {
           createdAt: S.String,
           author: S.optional(S.Unknown),
           type: S.String,
-          data: __S(98, __c12, 2),
+          data: __S(194, __c12, 2),
         }),
       ).annotate({ identifier: "CreateBlogCommentResponseNewMessage" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          newMessage: __S(99, __c12, 3),
+          newMessage: __S(195, __c12, 3),
         }),
       ).annotate({ identifier: "CreateBlogCommentResponse" });
   }
@@ -5720,12 +6199,12 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           reaction: S.String,
-          users: __S(104, __c13, 0),
+          users: __S(208, __c13, 0),
           count: S.Number,
         }),
       ).annotate({ identifier: "CreateBlogCommentResponseNewMessageDataReactionsItem" });
     case 2:
-      return S.Array(__S(105, __c13, 1));
+      return S.Array(__S(209, __c13, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -5889,12 +6368,12 @@ function __c20(j: number): any {
           hidden: S.Boolean,
           hiddenBy: S.optional(S.String),
           hiddenReason: S.optional(S.String),
-          latest: __S(161, __c20, 1),
+          latest: __S(321, __c20, 1),
           numEdits: S.Number,
-          editors: __S(104, __c13, 0),
-          editorAvatarUrls: __S(104, __c13, 0),
-          reactions: __S(106, __c13, 2),
-          identifiedLanguage: S.optional(__S(107, __c13, 3)),
+          editors: __S(208, __c13, 0),
+          editorAvatarUrls: __S(208, __c13, 0),
+          reactions: __S(210, __c13, 2),
+          identifiedLanguage: S.optional(__S(211, __c13, 3)),
           relatedEventId: S.optional(S.String),
           isReport: S.optional(S.Boolean),
           parentCommentId: S.optional(S.String),
@@ -5907,13 +6386,13 @@ function __c20(j: number): any {
           createdAt: S.String,
           author: S.optional(S.Unknown),
           type: S.String,
-          data: __S(162, __c20, 2),
+          data: __S(322, __c20, 2),
         }),
       ).annotate({ identifier: "ReplyToBlogCommentResponseNewMessage" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          newMessage: __S(163, __c20, 3),
+          newMessage: __S(323, __c20, 3),
         }),
       ).annotate({ identifier: "ReplyToBlogCommentResponse" });
   }
@@ -5951,12 +6430,12 @@ function __c21(j: number): any {
           hidden: S.Boolean,
           hiddenBy: S.optional(S.String),
           hiddenReason: S.optional(S.String),
-          latest: __S(169, __c21, 1),
+          latest: __S(337, __c21, 1),
           numEdits: S.Number,
-          editors: __S(104, __c13, 0),
-          editorAvatarUrls: __S(104, __c13, 0),
-          reactions: __S(106, __c13, 2),
-          identifiedLanguage: S.optional(__S(107, __c13, 3)),
+          editors: __S(208, __c13, 0),
+          editorAvatarUrls: __S(208, __c13, 0),
+          reactions: __S(210, __c13, 2),
+          identifiedLanguage: S.optional(__S(211, __c13, 3)),
           relatedEventId: S.optional(S.String),
           isReport: S.optional(S.Boolean),
           parentCommentId: S.optional(S.String),
@@ -5969,13 +6448,13 @@ function __c21(j: number): any {
           createdAt: S.String,
           author: S.optional(S.Unknown),
           type: S.String,
-          data: __S(170, __c21, 2),
+          data: __S(338, __c21, 2),
         }),
       ).annotate({ identifier: "ReplyToCommunityBlogCommentResponseNewMessage" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          newMessage: __S(171, __c21, 3),
+          newMessage: __S(339, __c21, 3),
         }),
       ).annotate({ identifier: "ReplyToCommunityBlogCommentResponse" });
   }
@@ -6012,12 +6491,12 @@ function __c22(j: number): any {
           hidden: S.Boolean,
           hiddenBy: S.optional(S.String),
           hiddenReason: S.optional(S.String),
-          latest: __S(177, __c22, 1),
+          latest: __S(353, __c22, 1),
           numEdits: S.Number,
-          editors: __S(104, __c13, 0),
-          editorAvatarUrls: __S(104, __c13, 0),
-          reactions: __S(106, __c13, 2),
-          identifiedLanguage: S.optional(__S(107, __c13, 3)),
+          editors: __S(208, __c13, 0),
+          editorAvatarUrls: __S(208, __c13, 0),
+          reactions: __S(210, __c13, 2),
+          identifiedLanguage: S.optional(__S(211, __c13, 3)),
           relatedEventId: S.optional(S.String),
           isReport: S.optional(S.Boolean),
           parentCommentId: S.optional(S.String),
@@ -6030,13 +6509,13 @@ function __c22(j: number): any {
           createdAt: S.String,
           author: S.optional(S.Unknown),
           type: S.String,
-          data: __S(178, __c22, 2),
+          data: __S(354, __c22, 2),
         }),
       ).annotate({ identifier: "ReplyToPaperCommentResponseNewMessage" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          newMessage: __S(179, __c22, 3),
+          newMessage: __S(355, __c22, 3),
         }),
       ).annotate({ identifier: "ReplyToPaperCommentResponse" });
   }
@@ -6074,12 +6553,12 @@ function __c23(j: number): any {
           hidden: S.Boolean,
           hiddenBy: S.optional(S.String),
           hiddenReason: S.optional(S.String),
-          latest: __S(185, __c23, 1),
+          latest: __S(369, __c23, 1),
           numEdits: S.Number,
-          editors: __S(104, __c13, 0),
-          editorAvatarUrls: __S(104, __c13, 0),
-          reactions: __S(106, __c13, 2),
-          identifiedLanguage: S.optional(__S(107, __c13, 3)),
+          editors: __S(208, __c13, 0),
+          editorAvatarUrls: __S(208, __c13, 0),
+          reactions: __S(210, __c13, 2),
+          identifiedLanguage: S.optional(__S(211, __c13, 3)),
           relatedEventId: S.optional(S.String),
           isReport: S.optional(S.Boolean),
           parentCommentId: S.optional(S.String),
@@ -6092,13 +6571,13 @@ function __c23(j: number): any {
           createdAt: S.String,
           author: S.optional(S.Unknown),
           type: S.String,
-          data: __S(186, __c23, 2),
+          data: __S(370, __c23, 2),
         }),
       ).annotate({ identifier: "ReplyToPostCommentResponseNewMessage" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          newMessage: __S(187, __c23, 3),
+          newMessage: __S(371, __c23, 3),
         }),
       ).annotate({ identifier: "ReplyToPostCommentResponse" });
   }
@@ -6129,12 +6608,12 @@ function __c24(j: number): any {
           hidden: S.Boolean,
           hiddenBy: S.optional(S.String),
           hiddenReason: S.optional(S.String),
-          latest: __S(193, __c24, 1),
+          latest: __S(385, __c24, 1),
           numEdits: S.Number,
-          editors: __S(104, __c13, 0),
-          editorAvatarUrls: __S(104, __c13, 0),
-          reactions: __S(106, __c13, 2),
-          identifiedLanguage: S.optional(__S(107, __c13, 3)),
+          editors: __S(208, __c13, 0),
+          editorAvatarUrls: __S(208, __c13, 0),
+          reactions: __S(210, __c13, 2),
+          identifiedLanguage: S.optional(__S(211, __c13, 3)),
           relatedEventId: S.optional(S.String),
           isReport: S.optional(S.Boolean),
           parentCommentId: S.optional(S.String),
@@ -6147,13 +6626,13 @@ function __c24(j: number): any {
           createdAt: S.String,
           author: S.optional(S.Unknown),
           type: S.String,
-          data: __S(194, __c24, 2),
+          data: __S(386, __c24, 2),
         }),
       ).annotate({ identifier: "CreateCommunityBlogCommentResponseNewMessage" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          newMessage: __S(195, __c24, 3),
+          newMessage: __S(387, __c24, 3),
         }),
       ).annotate({ identifier: "CreateCommunityBlogCommentResponse" });
   }
@@ -6301,7 +6780,7 @@ function __c31(j: number): any {
           url: S.String,
           num: S.Number,
           pullRequest: S.Boolean,
-          references: S.optional(__S(249, __c31, 1)),
+          references: S.optional(__S(497, __c31, 1)),
         }),
       ).annotate({ identifier: "CreateDiscussionResponse" });
   }
@@ -6340,12 +6819,12 @@ function __c32(j: number): any {
           hidden: S.Boolean,
           hiddenBy: S.optional(S.String),
           hiddenReason: S.optional(S.String),
-          latest: __S(257, __c32, 1),
+          latest: __S(513, __c32, 1),
           numEdits: S.Number,
-          editors: __S(104, __c13, 0),
-          editorAvatarUrls: __S(104, __c13, 0),
-          reactions: __S(106, __c13, 2),
-          identifiedLanguage: S.optional(__S(107, __c13, 3)),
+          editors: __S(208, __c13, 0),
+          editorAvatarUrls: __S(208, __c13, 0),
+          reactions: __S(210, __c13, 2),
+          identifiedLanguage: S.optional(__S(211, __c13, 3)),
           relatedEventId: S.optional(S.String),
           isReport: S.optional(S.Boolean),
           parentCommentId: S.optional(S.String),
@@ -6358,13 +6837,13 @@ function __c32(j: number): any {
           createdAt: S.String,
           author: S.optional(S.Unknown),
           type: S.String,
-          data: __S(258, __c32, 2),
+          data: __S(514, __c32, 2),
         }),
       ).annotate({ identifier: "CreateDiscussionCommentResponseNewMessage" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          newMessage: __S(259, __c32, 3),
+          newMessage: __S(515, __c32, 3),
         }),
       ).annotate({ identifier: "CreateDiscussionCommentResponse" });
   }
@@ -6394,12 +6873,12 @@ function __c33(j: number): any {
           hidden: S.Boolean,
           hiddenBy: S.optional(S.String),
           hiddenReason: S.optional(S.String),
-          latest: __S(265, __c33, 1),
+          latest: __S(529, __c33, 1),
           numEdits: S.Number,
-          editors: __S(104, __c13, 0),
-          editorAvatarUrls: __S(104, __c13, 0),
-          reactions: __S(106, __c13, 2),
-          identifiedLanguage: S.optional(__S(107, __c13, 3)),
+          editors: __S(208, __c13, 0),
+          editorAvatarUrls: __S(208, __c13, 0),
+          reactions: __S(210, __c13, 2),
+          identifiedLanguage: S.optional(__S(211, __c13, 3)),
           relatedEventId: S.optional(S.String),
           isReport: S.optional(S.Boolean),
           parentCommentId: S.optional(S.String),
@@ -6412,13 +6891,13 @@ function __c33(j: number): any {
           createdAt: S.String,
           author: S.optional(S.Unknown),
           type: S.String,
-          data: __S(266, __c33, 2),
+          data: __S(530, __c33, 2),
         }),
       ).annotate({ identifier: "CreatePaperCommentResponseNewMessage" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          newMessage: __S(267, __c33, 3),
+          newMessage: __S(531, __c33, 3),
         }),
       ).annotate({ identifier: "CreatePaperCommentResponse" });
   }
@@ -6451,12 +6930,12 @@ function __c34(j: number): any {
           hidden: S.Boolean,
           hiddenBy: S.optional(S.String),
           hiddenReason: S.optional(S.String),
-          latest: __S(273, __c34, 1),
+          latest: __S(545, __c34, 1),
           numEdits: S.Number,
-          editors: __S(104, __c13, 0),
-          editorAvatarUrls: __S(104, __c13, 0),
-          reactions: __S(106, __c13, 2),
-          identifiedLanguage: S.optional(__S(107, __c13, 3)),
+          editors: __S(208, __c13, 0),
+          editorAvatarUrls: __S(208, __c13, 0),
+          reactions: __S(210, __c13, 2),
+          identifiedLanguage: S.optional(__S(211, __c13, 3)),
           relatedEventId: S.optional(S.String),
           isReport: S.optional(S.Boolean),
           parentCommentId: S.optional(S.String),
@@ -6469,13 +6948,13 @@ function __c34(j: number): any {
           createdAt: S.String,
           author: S.optional(S.Unknown),
           type: S.String,
-          data: __S(274, __c34, 2),
+          data: __S(546, __c34, 2),
         }),
       ).annotate({ identifier: "CreatePostCommentResponseNewMessage" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          newMessage: __S(275, __c34, 3),
+          newMessage: __S(547, __c34, 3),
         }),
       ).annotate({ identifier: "CreatePostCommentResponse" });
   }

@@ -93,7 +93,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1, __c0, 1)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -414,7 +414,8 @@ export type AccountRequiredActionAction =
   | "enable_two_factor_authentication"
   | "respond_to_abuse_report"
   | "update_external_account"
-  | "negative_balance_repayment";
+  | "negative_balance_repayment"
+  | "review_sales_tax_thresholds";
 export type AccountRequiredActionBlockedCapabilitiesList = Array<string>;
 /** required (act now) or pending (under review) */
 export type AccountRequiredActionStatus = "required" | "pending";

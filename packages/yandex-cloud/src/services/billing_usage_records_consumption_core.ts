@@ -3,11 +3,8 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { YandexCloudServiceErrors } from "../errors.ts";
-import {
-  YandexCloudGrpcProtocol,
-  type YandexCloudOpError,
-  type YandexCloudOpContext,
-} from "../protocol.ts";
+import { YandexCloudGrpcProtocol } from "../protocol-grpc.ts";
+import { type YandexCloudOpError, type YandexCloudOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -760,7 +757,7 @@ function __c0(j: number): any {
           creditDetails: S.optional(__S(12, __c1, 4)),
           expense: S.optional(__S(11, __c1, 3)),
           billingAccount: S.optional(__S(16, __c2, 0)),
-          periodic: __S(14, __c1, 6),
+          periodic: __S(14, __c1, 6).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "BillingAccountUsageReportEntityData" });
     case 2:
@@ -768,11 +765,11 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          currency: S.String,
+          currency: S.String.pipe(S.withDecodingDefaultKey("CURRENCY_UNSPECIFIED")),
           cost: S.optional(__S(11, __c1, 3)),
           creditDetails: S.optional(__S(12, __c1, 4)),
           expense: S.optional(__S(11, __c1, 3)),
-          entitiesData: __S(2, __c0, 2),
+          entitiesData: __S(2, __c0, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetBillingAccountUsageReportResponse" });
   }
@@ -792,7 +789,7 @@ function __c1(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          value: S.String,
+          value: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "StringDecimal" });
     case 4:
@@ -823,8 +820,8 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          name: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "BillingAccount" });
   }
@@ -858,9 +855,9 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          name: S.String,
-          billingAccountId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          billingAccountId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Cloud" });
     case 2:
@@ -870,7 +867,7 @@ function __c3(j: number): any {
           creditDetails: S.optional(__S(12, __c1, 4)),
           expense: S.optional(__S(11, __c1, 3)),
           cloud: S.optional(__S(25, __c3, 1)),
-          periodic: __S(14, __c1, 6),
+          periodic: __S(14, __c1, 6).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "CloudUsageReportEntityData" });
     case 3:
@@ -878,11 +875,11 @@ function __c3(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          currency: S.String,
+          currency: S.String.pipe(S.withDecodingDefaultKey("CURRENCY_UNSPECIFIED")),
           cost: S.optional(__S(11, __c1, 3)),
           creditDetails: S.optional(__S(12, __c1, 4)),
           expense: S.optional(__S(11, __c1, 3)),
-          entitiesData: __S(27, __c3, 3),
+          entitiesData: __S(27, __c3, 3).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetCloudUsageReportResponse" });
   }
@@ -920,7 +917,7 @@ function __c4(j: number): any {
           creditDetails: S.optional(__S(12, __c1, 4)),
           expense: S.optional(__S(11, __c1, 3)),
           folder: S.optional(__S(16, __c2, 0)),
-          periodic: __S(14, __c1, 6),
+          periodic: __S(14, __c1, 6).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "FolderUsageReportEntityData" });
     case 2:
@@ -928,11 +925,11 @@ function __c4(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          currency: S.String,
+          currency: S.String.pipe(S.withDecodingDefaultKey("CURRENCY_UNSPECIFIED")),
           cost: S.optional(__S(11, __c1, 3)),
           creditDetails: S.optional(__S(12, __c1, 4)),
           expense: S.optional(__S(11, __c1, 3)),
-          entitiesData: __S(34, __c4, 2),
+          entitiesData: __S(34, __c4, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetFolderUsageReportResponse" });
   }
@@ -966,8 +963,8 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          key: S.String,
-          value: S.String,
+          key: S.String.pipe(S.withDecodingDefaultKey("")),
+          value: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Label" });
     case 2:
@@ -977,7 +974,7 @@ function __c5(j: number): any {
           creditDetails: S.optional(__S(12, __c1, 4)),
           expense: S.optional(__S(11, __c1, 3)),
           label: S.optional(__S(41, __c5, 1)),
-          periodic: __S(14, __c1, 6),
+          periodic: __S(14, __c1, 6).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "LabelUsageReportEntityData" });
     case 3:
@@ -985,11 +982,11 @@ function __c5(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          currency: S.String,
+          currency: S.String.pipe(S.withDecodingDefaultKey("CURRENCY_UNSPECIFIED")),
           cost: S.optional(__S(11, __c1, 3)),
           creditDetails: S.optional(__S(12, __c1, 4)),
           expense: S.optional(__S(11, __c1, 3)),
-          entitiesData: __S(43, __c5, 3),
+          entitiesData: __S(43, __c5, 3).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetLabelKeyUsageReportResponse" });
   }
@@ -1023,18 +1020,18 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          service: S.String,
-          resourceType: S.String,
-          cloudId: S.String,
-          folderId: S.String,
+          service: S.String.pipe(S.withDecodingDefaultKey("")),
+          resourceType: S.String.pipe(S.withDecodingDefaultKey("")),
+          cloudId: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ResourceMeta" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          name: S.String,
-          serviceInstanceType: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          serviceInstanceType: S.String.pipe(S.withDecodingDefaultKey("")),
           meta: S.optional(__S(49, __c6, 1)),
         }),
       ).annotate({ identifier: "Resource" });
@@ -1045,7 +1042,7 @@ function __c6(j: number): any {
           creditDetails: S.optional(__S(12, __c1, 4)),
           expense: S.optional(__S(11, __c1, 3)),
           resource: S.optional(__S(50, __c6, 2)),
-          periodic: __S(14, __c1, 6),
+          periodic: __S(14, __c1, 6).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ResourceUsageReportEntityData" });
     case 4:
@@ -1053,11 +1050,11 @@ function __c6(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          currency: S.String,
+          currency: S.String.pipe(S.withDecodingDefaultKey("CURRENCY_UNSPECIFIED")),
           cost: S.optional(__S(11, __c1, 3)),
           creditDetails: S.optional(__S(12, __c1, 4)),
           expense: S.optional(__S(11, __c1, 3)),
-          entitiesData: __S(52, __c6, 4),
+          entitiesData: __S(52, __c6, 4).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetResourceUsageReportResponse" });
   }
@@ -1091,10 +1088,10 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          type: S.String,
-          name: S.String,
-          billingAccountId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          type: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          billingAccountId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ServiceInstance" });
     case 2:
@@ -1104,7 +1101,7 @@ function __c7(j: number): any {
           creditDetails: S.optional(__S(12, __c1, 4)),
           expense: S.optional(__S(11, __c1, 3)),
           serviceInstance: S.optional(__S(57, __c7, 1)),
-          periodic: __S(14, __c1, 6),
+          periodic: __S(14, __c1, 6).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ServiceInstanceUsageReportEntityData" });
     case 3:
@@ -1112,11 +1109,11 @@ function __c7(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          currency: S.String,
+          currency: S.String.pipe(S.withDecodingDefaultKey("CURRENCY_UNSPECIFIED")),
           cost: S.optional(__S(11, __c1, 3)),
           creditDetails: S.optional(__S(12, __c1, 4)),
           expense: S.optional(__S(11, __c1, 3)),
-          entitiesData: __S(59, __c7, 3),
+          entitiesData: __S(59, __c7, 3).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetServiceInstanceUsageReportResponse" });
   }
@@ -1150,9 +1147,9 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          name: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Service" });
     case 2:
@@ -1162,7 +1159,7 @@ function __c8(j: number): any {
           creditDetails: S.optional(__S(12, __c1, 4)),
           expense: S.optional(__S(11, __c1, 3)),
           service: S.optional(__S(65, __c8, 1)),
-          periodic: __S(14, __c1, 6),
+          periodic: __S(14, __c1, 6).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ServiceUsageReportEntityData" });
     case 3:
@@ -1170,11 +1167,11 @@ function __c8(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          currency: S.String,
+          currency: S.String.pipe(S.withDecodingDefaultKey("CURRENCY_UNSPECIFIED")),
           cost: S.optional(__S(11, __c1, 3)),
           creditDetails: S.optional(__S(12, __c1, 4)),
           expense: S.optional(__S(11, __c1, 3)),
-          entitiesData: __S(67, __c8, 3),
+          entitiesData: __S(67, __c8, 3).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetServiceUsageReportResponse" });
   }
@@ -1208,13 +1205,13 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          name: S.String,
-          ruTranslation: S.String,
-          enTranslation: S.String,
-          translation: S.String,
-          pricingUnit: S.String,
-          serviceId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          ruTranslation: S.String.pipe(S.withDecodingDefaultKey("")),
+          enTranslation: S.String.pipe(S.withDecodingDefaultKey("")),
+          translation: S.String.pipe(S.withDecodingDefaultKey("")),
+          pricingUnit: S.String.pipe(S.withDecodingDefaultKey("")),
+          serviceId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "SKU" });
     case 2:
@@ -1225,7 +1222,7 @@ function __c9(j: number): any {
           expense: S.optional(__S(11, __c1, 3)),
           pricingQuantity: S.optional(__S(11, __c1, 3)),
           sku: S.optional(__S(73, __c9, 1)),
-          periodic: __S(14, __c1, 6),
+          periodic: __S(14, __c1, 6).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "SKUUsageReportEntityData" });
     case 3:
@@ -1233,11 +1230,11 @@ function __c9(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          currency: S.String,
+          currency: S.String.pipe(S.withDecodingDefaultKey("CURRENCY_UNSPECIFIED")),
           cost: S.optional(__S(11, __c1, 3)),
           creditDetails: S.optional(__S(12, __c1, 4)),
           expense: S.optional(__S(11, __c1, 3)),
-          entitiesData: __S(75, __c9, 3),
+          entitiesData: __S(75, __c9, 3).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetSKUUsageReportResponse" });
   }

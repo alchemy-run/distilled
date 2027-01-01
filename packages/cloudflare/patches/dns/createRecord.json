@@ -10,6 +10,9 @@
         },
         {
           "target": "com.cloudflare.dns#Forbidden"
+        },
+        {
+          "target": "com.cloudflare.dns#DnsRecordHostConflict"
         }
       ]
     }

@@ -1,0 +1,62 @@
+{
+  "description": "The `DynamicToolCallResponse` def (`DynamicToolCallResult` in Rust) mixes `anyOf` and `oneOf`, which the converter reads as any value, so the `onDynamicToolCall` handler would answer `{ body }`. The reply is one of three objects: content items, structured JSON, or an error message, each with `success`. Model it as one structure whose members are those three objects merged.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.openai.codex#DynamicToolCallResultContentItems",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.openai.codex#DynamicToolCallOutputContentItem"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.openai.codex#DynamicToolCallResult",
+      "value": {
+        "type": "structure",
+        "members": {
+          "success": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "contentItems": {
+            "target": "com.openai.codex#DynamicToolCallResultContentItems",
+            "traits": {
+              "smithy.api#documentation": "The tool output, when the reply carries content items."
+            }
+          },
+          "structuredContent": {
+            "target": "smithy.api#Document",
+            "traits": {
+              "smithy.api#documentation": "The tool output, when the reply carries structured JSON."
+            }
+          },
+          "errorMessage": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Why the call failed; `success` is then false."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "A dynamic tool reply carrying content items, structured JSON, or an error message."
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.openai.codex#DynamicToolCall/output",
+      "value": {
+        "target": "com.openai.codex#DynamicToolCallResult"
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.openai.codex#DynamicToolCallResponse2"
+    }
+  ]
+}

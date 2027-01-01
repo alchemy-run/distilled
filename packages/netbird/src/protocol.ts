@@ -15,11 +15,16 @@
  */
 
 import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
+import {
+  restProtocol,
+  type RestErrorInfo,
+  type RestParseErrorInfo,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
-import { Credentials } from "./credentials.ts";
+import { ApiBaseUrl, Credentials } from "./credentials.ts";
 import { UnknownNetBirdError, NetBirdParseError, type NetBirdServiceError } from "./errors.ts";
 
 /**
@@ -29,10 +34,22 @@ import { UnknownNetBirdError, NetBirdParseError, type NetBirdServiceError } from
  * `API.OperationMethod<I, O, NetBirdOpError, NetBirdOpContext>` explicitly so
  * the compiler never infers these back out of the schema generics.
  */
-export type NetBirdOpError = NetBirdServiceError | ErrorOf<typeof NetBirdProtocol>;
+export type NetBirdOpError =
+  | NetBirdServiceError
+  | ErrorOf<typeof NetBirdProtocol | typeof NetBirdPublicProtocol>;
 
 /** Context (requirements) shared by every generated NetBird operation. */
 export type NetBirdOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the operations that send no credentials. */
+export type NetBirdPublicOpContext = HttpClient.HttpClient;
+
+const failures = {
+  // NetBird's error body is `{ message, code }` -- the factory's default
+  // lenient envelope covers it.
+  unknownError: (info: RestErrorInfo) => new UnknownNetBirdError(unknownErrorProps(info)),
+  parseError: ({ body, cause }: RestParseErrorInfo) => new NetBirdParseError({ body, cause }),
+};
 
 export const NetBirdProtocol = /*@__PURE__*/ restProtocol({
   // The Credentials service holds an effect -- resolving it here (per
@@ -42,8 +59,12 @@ export const NetBirdProtocol = /*@__PURE__*/ restProtocol({
   headers: (creds) => ({
     Authorization: `Token ${Redacted.value(creds.apiToken)}`,
   }),
-  // NetBird's error body is `{ message, code }` -- the factory's default
-  // lenient envelope covers it.
-  unknownError: (info) => new UnknownNetBirdError(unknownErrorProps(info)),
-  parseError: ({ body, cause }) => new NetBirdParseError({ body, cause }),
+  ...failures,
+});
+
+export const NetBirdPublicProtocol = /*@__PURE__*/ restProtocol({
+  credentials: /*@__PURE__*/ Effect.flatten(ApiBaseUrl),
+  baseUrl: (apiBaseUrl) => apiBaseUrl,
+  headers: () => ({}),
+  ...failures,
 });

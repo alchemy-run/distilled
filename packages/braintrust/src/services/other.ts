@@ -5,7 +5,8 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { BraintrustServiceErrors } from "../errors.ts";
 import {
-  BraintrustProtocol,
+  BraintrustPublicProtocol,
+  type BraintrustPublicOpContext,
   type BraintrustOpError,
   type BraintrustOpContext,
 } from "../protocol.ts";
@@ -45,24 +46,24 @@ export class BadRequest
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export interface GetIndexRequest {}
-export interface GetIndexResponse {}
-export type GetIndexError = BadRequest | BraintrustOpError;
+export interface GetRootRequest {}
+export interface GetRootResponse {}
+export type GetRootError = BadRequest | BraintrustOpError;
 /** Hello world endpoint Default endpoint. Simply replies with 'Hello, World!'. Authorization is not required */
-export const getIndex: API.OperationMethod<
-  GetIndexRequest,
-  GetIndexResponse,
-  GetIndexError,
-  BraintrustOpContext
+export const getRoot: API.OperationMethod<
+  GetRootRequest,
+  GetRootResponse,
+  GetRootError,
+  BraintrustPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<GetIndexRequest>,
-  output: __S(1, __c0, 1) as any as S.Schema<GetIndexResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<GetRootRequest>,
+  output: __S(1, __c0, 1) as any as S.Schema<GetRootResponse>,
   errors: [BadRequest],
   serviceErrors: BraintrustServiceErrors,
-  protocol: BraintrustProtocol,
+  protocol: BraintrustPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetIndex",
+  span: "GetRoot",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -71,9 +72,9 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1", code: 200 })),
-      ).annotate({ identifier: "GetIndexRequest" });
+      ).annotate({ identifier: "GetRootRequest" });
     case 1:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "GetIndexResponse" });
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "GetRootResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

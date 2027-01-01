@@ -1,6 +1,6 @@
 {
   "name": "@distilled.cloud/cloudflare",
-  "version": "1.0.0-rc.24",
+  "version": "1.0.0-rc.25",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
@@ -55,6 +55,13 @@
       "worker": "./src/retry.ts",
       "workerd": "./src/retry.ts",
       "default": "./lib/retry.js"
+    },
+    "./SipWebhooks": {
+      "types": "./lib/sip-webhooks.d.ts",
+      "bun": "./src/sip-webhooks.ts",
+      "worker": "./src/sip-webhooks.ts",
+      "workerd": "./src/sip-webhooks.ts",
+      "default": "./lib/sip-webhooks.js"
     },
     "./abuse-reports": {
       "types": "./lib/services/abuse_reports.d.ts",
@@ -613,7 +620,7 @@
     "effect": "catalog:"
   },
   "distilled": {
-    "generatedAt": "2026-12-17",
-    "specUpdatedAt": "2026-12-13"
+    "generatedAt": "2027-01-01",
+    "specUpdatedAt": "2027-01-01"
   }
 }

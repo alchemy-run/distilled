@@ -489,14 +489,14 @@ export interface OsDiskImage {
   /** OS operating system type. */
   operatingSystem?: OperatingSystem | undefined;
   /** SAS key for source blob. */
-  sourceBlobSasUri?: string | undefined;
+  sourceBlobSasUri?: Redacted.Redacted<string> | undefined;
 }
 /** Data disk image. */
 export interface DataDiskImage {
   /** The LUN. */
   lun?: number | undefined;
   /** SAS key for source blob. */
-  sourceBlobSasUri?: string | undefined;
+  sourceBlobSasUri?: Redacted.Redacted<string> | undefined;
 }
 /** List of attached data disks. */
 export type ExtendedProductPropertiesDataDiskImagesList = Array<DataDiskImage>;
@@ -524,7 +524,7 @@ export interface ExtendedProductProperties {
 /** Extended description about the product required for installing it into Azure Stack. */
 export interface ExtendedProduct {
   /** The URI to the .azpkg file that provides information required for showing product in the gallery. */
-  galleryPackageBlobSasUri?: string | undefined;
+  galleryPackageBlobSasUri?: Redacted.Redacted<string> | undefined;
   /** Specifies the kind of the product (virtualMachine or virtualMachineExtension). */
   productKind?: string | undefined;
   /** Specifies additional properties describing the product. */
@@ -1408,14 +1408,14 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           operatingSystem: S.optional(S.String),
-          sourceBlobSasUri: S.optional(S.String),
+          sourceBlobSasUri: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "OsDiskImage" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           lun: S.optional(S.Number),
-          sourceBlobSasUri: S.optional(S.String),
+          sourceBlobSasUri: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "DataDiskImage" });
     case 4:
@@ -1437,7 +1437,7 @@ function __c9(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          galleryPackageBlobSasUri: S.optional(S.String),
+          galleryPackageBlobSasUri: S.optional(S.String.pipe(T.SensitiveValue({}))),
           productKind: S.optional(S.String),
           properties: S.optional(__S(77, __c9, 5)),
         }),

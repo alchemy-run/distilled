@@ -40,8 +40,38 @@ export const check = (config: Config): Effect.Effect<Checked<Config>, ConfigErro
     : Effect.fail(apiBaseUrl);
 };
 
+export type Instance = Pick<Config, "apiBaseUrl" | "headers">;
+
+/**
+ * The instance the operations that send no credentials call: its origin and
+ * the configured `headers`. `fromApiKey` and `CredentialsFromEnv` set it;
+ * without one of them such a call fails with `ConfigError`.
+ */
+export const PublicInstance = /*@__PURE__*/ Context.Reference<Effect.Effect<Instance, ConfigError>>(
+  "ExecutorPublicInstance",
+  {
+    defaultValue: () =>
+      Effect.fail(
+        new ConfigError({
+          message:
+            "Executor has no instance URL: provide Executor.fromApiKey or Executor.CredentialsFromEnv",
+        }),
+      ),
+  },
+);
+
 const layer = (config: Effect.Effect<Config, ConfigError>): Layer.Layer<Credentials, ConfigError> =>
-  Layer.effect(Credentials, Effect.map(Effect.flatMap(config, check), Effect.succeed));
+  Layer.unwrap(
+    Effect.map(Effect.flatMap(config, check), (checked) =>
+      Layer.mergeAll(
+        Layer.succeed(Credentials, Effect.succeed(checked)),
+        Layer.succeed(
+          PublicInstance,
+          Effect.succeed({ apiBaseUrl: checked.apiBaseUrl, headers: checked.headers }),
+        ),
+      ),
+    ),
+  );
 
 export const fromApiKey = (config: {
   readonly apiKey: Redacted.Redacted<string>;

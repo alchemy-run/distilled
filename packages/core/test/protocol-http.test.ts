@@ -2,7 +2,12 @@ import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
 import { describe, expect, test } from "vitest";
 import { InvalidInput } from "../src/errors.ts";
-import { buildRequest, mapKeys } from "../src/protocol-http.ts";
+import {
+  baseUrlFromConfig,
+  buildRequest,
+  mapKeys,
+  originFromConfig,
+} from "../src/protocol-http.ts";
 import { SensitiveValue, wrapSensitive } from "../src/protocol-rest.ts";
 import * as S from "../src/schema.ts";
 import * as T from "../src/trait.ts";
@@ -222,6 +227,48 @@ describe("multipart binary parts", () => {
       expect(part.name).toBe(zip instanceof File ? "bundle.zip" : "zip");
       expect(new Uint8Array(await part.arrayBuffer())).toEqual(new Uint8Array([80, 75, 255]));
     }
+  });
+});
+
+describe("multipart formStyle brackets", () => {
+  const Input = S.Struct({
+    file: S.Unknown,
+    tags: S.Unknown,
+    expires_after: S.Unknown,
+    images: S.Unknown,
+    empty: S.Unknown,
+  }).pipe(
+    T.Http({ method: "POST", uri: "/files", contentType: "multipart", formStyle: "brackets" }),
+  );
+
+  test("lists and objects are one part per value", async () => {
+    const request = Effect.runSync(
+      buildRequest({
+        input: {
+          file: new File(["x"], "a.txt"),
+          tags: ["a", "b"],
+          expires_after: { anchor: "created_at", seconds: 60, unset: undefined },
+          images: [new File(["1"], "1.png"), new File(["2"], "2.png")],
+          empty: null,
+        },
+        inputAst: Input.ast,
+        baseUrl: "https://api.example.com",
+      }),
+    );
+    if (request.body._tag !== "FormData") throw new Error("Expected multipart");
+    const parts = [...request.body.formData.entries()].map(([key, value]) => [
+      key,
+      typeof value === "string" ? value : value.name,
+    ]);
+    expect(parts).toEqual([
+      ["file", "a.txt"],
+      ["tags[]", "a"],
+      ["tags[]", "b"],
+      ["expires_after[anchor]", "created_at"],
+      ["expires_after[seconds]", "60"],
+      ["images[]", "1.png"],
+      ["images[]", "2.png"],
+    ]);
   });
 });
 
@@ -495,5 +542,62 @@ describe("key dictionary spellings", () => {
       id: "1",
       scriptName: "w",
     });
+  });
+});
+
+describe("originFromConfig", () => {
+  const refusal = (value: string) => {
+    const origin = originFromConfig("Base URL", value);
+    return typeof origin === "string" ? origin : origin.message;
+  };
+
+  test("a refusal quotes the value without its user and password", () => {
+    for (const [value, quoted] of [
+      ["https://admin:hunter2@acme.com", "https://acme.com"],
+      ["https://hunter2@acme.com/api", "https://acme.com/api"],
+      ["admin:hunter2@acme.com", "https://acme.com"],
+      ["https://admin:hunter2@acme.com:port", "https://acme.com:port"],
+      ["https://admin:hun/ter2@acme.com", "https://acme.com"],
+      ["https://admin:hun@ter2@acme.com", "https://acme.com"],
+      ["ftp://admin:hunter2@acme.com", "ftp://acme.com"],
+    ] as const) {
+      expect(refusal(value)).toContain(`Base URL ${JSON.stringify(quoted)} `);
+      expect(refusal(value)).not.toMatch(/admin|hun|ter2/);
+    }
+  });
+
+  test("a refusal keeps a path that starts with @", () => {
+    expect(refusal("https://mastodon.social/@me")).toContain('"https://mastodon.social/@me"');
+  });
+});
+
+describe("baseUrlFromConfig", () => {
+  test("keeps the path and drops the trailing slash", () => {
+    for (const [value, url] of [
+      ["https://api.acme.com/v1/", "https://api.acme.com/v1"],
+      [" http://localhost:8080 ", "http://localhost:8080"],
+      ["http://my_service:8080", "http://my_service:8080"],
+    ] as const) {
+      expect(baseUrlFromConfig("Base URL", value)).toBe(url);
+    }
+  });
+
+  test("refuses anything else with a ConfigError that quotes no secret", () => {
+    for (const value of [
+      "",
+      "acme.com",
+      "localhost:8080",
+      "ftp://acme.com",
+      "https://",
+      "https://admin:hunter2@acme.com/v1",
+      "https://hunter2@acme.com",
+      "https://acme.com/v1?token=hunter2",
+      "https://acme.com/v1#hunter2",
+      "https://acme.com?",
+    ]) {
+      const refused = baseUrlFromConfig("Base URL", value);
+      expect(refused).toMatchObject({ _tag: "ConfigError" });
+      expect(String((refused as Error).message)).not.toContain("hunter2");
+    }
   });
 });

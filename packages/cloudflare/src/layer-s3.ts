@@ -29,6 +29,7 @@
  */
 
 import * as CoreCrypto from "@distilled.cloud/core/crypto";
+import { invalidHostLabelConfig } from "@distilled.cloud/core/protocol-http";
 import { loadModule, type SdkError } from "@distilled.cloud/core/sdk-error";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import type * as S3Credentials from "@distilled.cloud/s3/Credentials";
@@ -95,8 +96,8 @@ export const layerS3 = (): Layer.Layer<
   S3CredentialsError,
   Credentials | HttpClient.HttpClient
 > =>
-  // The S3 runtime and the account APIs load when the layer is built, so
-  // importing `r2` costs neither.
+  // The S3 runtime and the three account operations load when the layer is
+  // built, so importing `r2` costs neither.
   Layer.unwrap(
     Effect.gen(function* () {
       const [{ Credentials: S3Keys }, { Endpoint }] = yield* loadModule(() =>
@@ -112,13 +113,17 @@ export const layerS3 = (): Layer.Layer<
           return yield* new S3CredentialsError({
             message: `R2's S3 API signs with an API token; the Cloudflare credentials are ${credentials.type === "apiKey" ? "a global API key" : "an OAuth token"}.`,
           });
-        const [Accounts, User] = yield* loadModule(() =>
-          Promise.all([import("./services/accounts.ts"), import("./services/user.ts")]),
+        const { listAccounts, verifyAccountToken, verifyUserToken } = yield* loadModule(
+          () => import("./layer-s3-operations.ts"),
         ).pipe(Effect.mapError(loadFailure));
-        const accountId = credentials.accountId ?? (yield* onlyAccount(Accounts.listAccounts({})));
+        const accountId = credentials.accountId ?? (yield* onlyAccount(listAccounts({})));
+        const host = yield* endpoint(
+          accountId,
+          Context.getOrUndefined(context, Jurisdiction) ?? "default",
+        );
         const token = yield* verifyApiToken(Redacted.value(credentials.apiToken), {
-          user: User.verifyToken({}),
-          account: Accounts.verifyToken({ accountId }),
+          user: verifyUserToken({}),
+          account: verifyAccountToken({ accountId }),
         });
         const crypto = yield* CoreCrypto.Crypto;
         const secret = yield* crypto.sha256(Redacted.value(credentials.apiToken));
@@ -129,7 +134,7 @@ export const layerS3 = (): Layer.Layer<
             sessionToken: undefined,
             region: "auto",
           },
-          endpoint: endpoint(accountId, Context.getOrUndefined(context, Jurisdiction) ?? "default"),
+          endpoint: host,
         } satisfies Resolved;
       }).pipe(
         Effect.provideContext(context),
@@ -164,8 +169,16 @@ export const layerS3 = (): Layer.Layer<
   );
 
 /** An account's R2 S3 endpoint in a jurisdiction. */
-const endpoint = (accountId: string, jurisdiction: string) =>
-  `https://${accountId}${jurisdiction === "default" ? "" : `.${jurisdiction}`}.r2.cloudflarestorage.com`;
+const endpoint = (accountId: string, jurisdiction: string) => {
+  const invalid =
+    invalidHostLabelConfig("Cloudflare accountId", accountId) ??
+    invalidHostLabelConfig("R2 jurisdiction", jurisdiction);
+  return invalid === undefined
+    ? Effect.succeed(
+        `https://${accountId}${jurisdiction === "default" ? "" : `.${jurisdiction}`}.r2.cloudflarestorage.com`,
+      )
+    : Effect.fail(new S3CredentialsError({ message: invalid.message, cause: invalid }));
+};
 
 /** The id of the one account `accounts` lists, or why there is no single one. */
 const onlyAccount = <E, R>(

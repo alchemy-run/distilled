@@ -1,0 +1,14 @@
+{
+  "description": "Forbidden (403) is what an account without RealtimeKit gets on every realtime/kit route (see listKitApps).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#ListKitMeetings/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.realtime#Forbidden"
+        }
+      ]
+    }
+  ]
+}

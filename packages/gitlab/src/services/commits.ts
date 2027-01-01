@@ -145,7 +145,7 @@ export interface APIEntitiesCommitDetail {
   extended_trailers?: unknown | undefined;
   /** URL to view the commit in the GitLab UI. */
   web_url?: string | undefined;
-  /** Number of lines added and deleted in the commit, and their total. Returned only when `stats` is `true`, which is the default where the endpoint supports it. */
+  /** Number of lines added and deleted in the commit, and their total. Returned only when `stats` is `true`, which is the default where the endpoint supports it. Omitted if the statistics cannot be loaded, for example because of a timeout on a large commit. */
   stats?: APIEntitiesCommitStats | undefined;
   /** Status of the latest pipeline for the commit. */
   status?: string | undefined;

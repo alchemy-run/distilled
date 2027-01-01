@@ -85,7 +85,7 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -267,6 +267,7 @@ export type CreateProjectRequestEnvironmentVariablesItemTargetCase1List = Array<
 /** Deployment Target or Targets in which the ENV variable will be used */
 export type CreateProjectRequestEnvironmentVariablesItemTarget =
   | CreateProjectRequestEnvironmentVariablesItemTargetCase0
+  | (string & {})
   | CreateProjectRequestEnvironmentVariablesItemTargetCase1List;
 /** Type of the ENV variable */
 export type CreateProjectRequestEnvironmentVariablesItemType =
@@ -352,6 +353,7 @@ export type CreateProjectRequestFramework =
   | "h3"
   | "koa"
   | "nestjs"
+  | "adonisjs"
   | "elysia"
   | "fastify"
   | "xmcp"
@@ -496,6 +498,13 @@ export interface CreateProjectRequestResourceConfigBuildQueue {
     | (string & {})
     | undefined;
 }
+export type CreateProjectRequestResourceConfigBuildMachineArchitecture = "x86_64" | "arm64";
+export interface CreateProjectRequestResourceConfigBuildMachine {
+  architecture?:
+    | CreateProjectRequestResourceConfigBuildMachineArchitecture
+    | (string & {})
+    | undefined;
+}
 /** Specifies resource override configuration for the project */
 export interface CreateProjectRequestResourceConfig {
   buildMachineType?: CreateProjectRequestResourceConfigBuildMachineType | (string & {}) | undefined;
@@ -525,6 +534,7 @@ export interface CreateProjectRequestResourceConfig {
   isNSNBDisabled?: boolean | undefined;
   buildQueue?: CreateProjectRequestResourceConfigBuildQueue | undefined;
   enableFunctionsBeta?: boolean | undefined;
+  buildMachine?: CreateProjectRequestResourceConfigBuildMachine | undefined;
 }
 export interface CreateProjectRequest {
   /** The Team identifier to perform the request on behalf of. */
@@ -918,6 +928,10 @@ export interface CreateProjectResponseDataCache {
   unlimited?: boolean | undefined;
   userDisabled: boolean;
 }
+export type CreateProjectResponseDefaultResourceConfigBuildMachineArchitecture = "arm64" | "x86_64";
+export interface CreateProjectResponseDefaultResourceConfigBuildMachine {
+  architecture?: CreateProjectResponseDefaultResourceConfigBuildMachineArchitecture | undefined;
+}
 export type CreateProjectResponseDefaultResourceConfigBuildMachineElasticReason =
   | "basic-floor"
   | "build-timeout-failure"
@@ -1000,6 +1014,7 @@ export type CreateProjectResponseDefaultResourceConfigBuildMachineType =
   | "turbo";
 /** Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`. */
 export interface CreateProjectResponseDefaultResourceConfig {
+  buildMachine?: CreateProjectResponseDefaultResourceConfigBuildMachine | undefined;
   buildMachineElasticLastUpdated?: number | undefined;
   buildMachineElasticReason?:
     | CreateProjectResponseDefaultResourceConfigBuildMachineElasticReason
@@ -1024,7 +1039,7 @@ export interface CreateProjectResponseDefaultResourceConfig {
   isNSNBDisabled?: boolean | undefined;
   buildMachineType?: CreateProjectResponseDefaultResourceConfigBuildMachineType | undefined;
 }
-/** Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects. */
+/** Deprecated. Use /v1/settings/deployment-retention instead. */
 export interface CreateProjectResponseDeploymentExpiration {
   /** Minimum number of production deployments to keep for this project, even if they are over the production expiration limit. */
   deploymentsToKeep?: number | undefined;
@@ -1329,6 +1344,7 @@ export interface CreateProjectResponseFeatures {
 }
 export type CreateProjectResponseFramework =
   | "actix-web"
+  | "adonisjs"
   | "angular"
   | "ash"
   | "astro"
@@ -1857,6 +1873,8 @@ export interface CreateProjectResponseMicrofrontendsCase1 {
   freeProjectForLegacyLimits?: boolean | undefined;
   /** The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together. */
   groupIds: CreateProjectResponseMicrofrontendsCase1GroupIdsList;
+  /** Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments. */
+  inheritStandardProtectionAsAll?: boolean | undefined;
   isDefaultApp?: boolean | undefined;
   /** Whether observability data should be routed to this microfrontend project or a root project. */
   routeObservabilityToThisProject?: boolean | undefined;
@@ -1945,6 +1963,8 @@ export type CreateProjectResponsePermissionsAiGatewayByokCredentialsList = Array
 export type CreateProjectResponsePermissionsAiGatewayCreditsList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type CreateProjectResponsePermissionsAiGatewayGuardrailsList = Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type CreateProjectResponsePermissionsAiGatewayInferenceHooksList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type CreateProjectResponsePermissionsAiGatewayPrivateModelsList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
@@ -2192,6 +2212,8 @@ export type CreateProjectResponsePermissionsKmsIssuerList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type CreateProjectResponsePermissionsKmsProjectGrantList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type CreateProjectResponsePermissionsKmsSignatureList = Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type CreateProjectResponsePermissionsLogDrainList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type CreateProjectResponsePermissionsLogsList = Array<ACLAction>;
@@ -2312,6 +2334,10 @@ export type CreateProjectResponsePermissionsPerimeterLinkList = Array<ACLAction>
 export type CreateProjectResponsePermissionsPermissionsList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type CreateProjectResponsePermissionsPostgresList = Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type CreateProjectResponsePermissionsPostgresDatabaseList = Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type CreateProjectResponsePermissionsPostgresDatabasePreviewList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type CreateProjectResponsePermissionsPostgresStoreTokenSetList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
@@ -2589,6 +2615,8 @@ export interface CreateProjectResponsePermissions {
   aiGatewayCredits?: CreateProjectResponsePermissionsAiGatewayCreditsList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   aiGatewayGuardrails?: CreateProjectResponsePermissionsAiGatewayGuardrailsList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  aiGatewayInferenceHooks?: CreateProjectResponsePermissionsAiGatewayInferenceHooksList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   aiGatewayPrivateModels?: CreateProjectResponsePermissionsAiGatewayPrivateModelsList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
@@ -2874,6 +2902,8 @@ export interface CreateProjectResponsePermissions {
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   kmsProjectGrant?: CreateProjectResponsePermissionsKmsProjectGrantList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  kmsSignature?: CreateProjectResponsePermissionsKmsSignatureList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   logDrain?: CreateProjectResponsePermissionsLogDrainList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   logs?: CreateProjectResponsePermissionsLogsList | undefined;
@@ -3025,6 +3055,10 @@ export interface CreateProjectResponsePermissions {
   permissions?: CreateProjectResponsePermissionsPermissionsList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   postgres?: CreateProjectResponsePermissionsPostgresList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  postgresDatabase?: CreateProjectResponsePermissionsPostgresDatabaseList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  postgresDatabasePreview?: CreateProjectResponsePermissionsPostgresDatabasePreviewList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   postgresStoreTokenSet?: CreateProjectResponsePermissionsPostgresStoreTokenSetList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
@@ -3329,6 +3363,10 @@ export interface CreateProjectResponseProtectionConfigSandboxUrls {
 export interface CreateProjectResponseProtectionConfig {
   sandboxUrls?: CreateProjectResponseProtectionConfigSandboxUrls | undefined;
 }
+export type CreateProjectResponseResourceConfigBuildMachineArchitecture = "arm64" | "x86_64";
+export interface CreateProjectResponseResourceConfigBuildMachine {
+  architecture?: CreateProjectResponseResourceConfigBuildMachineArchitecture | undefined;
+}
 export type CreateProjectResponseResourceConfigBuildMachineElasticReason =
   | "basic-floor"
   | "build-timeout-failure"
@@ -3411,6 +3449,7 @@ export type CreateProjectResponseResourceConfigBuildMachineType =
   | "turbo";
 /** Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`. */
 export interface CreateProjectResponseResourceConfig {
+  buildMachine?: CreateProjectResponseResourceConfigBuildMachine | undefined;
   buildMachineElasticLastUpdated?: number | undefined;
   buildMachineElasticReason?:
     | CreateProjectResponseResourceConfigBuildMachineElasticReason
@@ -3693,6 +3732,7 @@ export interface CreateProjectResponseSecurity {
 /** Framework slug, when the service has one (omitted otherwise). */
 export type CreateProjectResponseServicesItemFramework =
   | "actix-web"
+  | "adonisjs"
   | "angular"
   | "ash"
   | "astro"
@@ -4139,7 +4179,7 @@ export interface CreateProjectResponse {
   dataCache?: CreateProjectResponseDataCache | undefined;
   /** Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`. */
   defaultResourceConfig: CreateProjectResponseDefaultResourceConfig;
-  /** Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects. */
+  /** Deprecated. Use /v1/settings/deployment-retention instead. */
   deploymentExpiration: CreateProjectResponseDeploymentExpiration;
   /** Project shape. `null` on a rule list clears the project's override for that rule type (fall back to team for every env); omitting is equivalent. Setting `deploymentPolicy` itself to `null` clears every override at once. Kept structurally distinct from {@link TeamDeploymentPolicy} so the two storage locations don't share a type by accident. */
   deploymentPolicy?: CreateProjectResponseDeploymentPolicy | null | undefined;
@@ -4227,8 +4267,67 @@ export interface CreateProjectResponse {
   vercelFlags?: CreateProjectResponseVercelFlags | undefined;
   webAnalytics?: CreateProjectResponseWebAnalytics | undefined;
 }
-export type CreateProjectEnvRequestBodyCase1List = Array<unknown>;
-export type CreateProjectEnvRequestBody = unknown | CreateProjectEnvRequestBodyCase1List;
+/** The type of environment variable */
+export type CreateProjectEnvRequestBodyCase0Type = "system" | "encrypted" | "plain" | "sensitive";
+export type CreateProjectEnvRequestBodyCase0TargetItem = "production" | "preview" | "development";
+/** The target environment of the environment variable */
+export type CreateProjectEnvRequestBodyCase0TargetList = Array<
+  CreateProjectEnvRequestBodyCase0TargetItem | (string & {})
+>;
+/** The custom environment IDs associated with the environment variable */
+export type CreateProjectEnvRequestBodyCase0CustomEnvironmentIdsList = Array<string>;
+export interface CreateProjectEnvRequestBodyCase0 {
+  /** The name of the environment variable */
+  key: string;
+  /** The value of the environment variable */
+  value: Redacted.Redacted<string>;
+  /** The type of environment variable */
+  type: CreateProjectEnvRequestBodyCase0Type | (string & {});
+  /** The target environment of the environment variable */
+  target?: CreateProjectEnvRequestBodyCase0TargetList | undefined;
+  /** If defined, the git branch of the environment variable (must have target=preview) */
+  gitBranch?: string | null | undefined;
+  /** A comment to add context on what this environment variable is for */
+  comment?: string | undefined;
+  /** The custom environment IDs associated with the environment variable */
+  customEnvironmentIds?: CreateProjectEnvRequestBodyCase0CustomEnvironmentIdsList | undefined;
+}
+/** The type of environment variable */
+export type CreateProjectEnvRequestBodyCase1ItemType =
+  | "system"
+  | "encrypted"
+  | "plain"
+  | "sensitive";
+export type CreateProjectEnvRequestBodyCase1ItemTargetItem =
+  | "production"
+  | "preview"
+  | "development";
+/** The target environment of the environment variable */
+export type CreateProjectEnvRequestBodyCase1ItemTargetList = Array<
+  CreateProjectEnvRequestBodyCase1ItemTargetItem | (string & {})
+>;
+/** The custom environment IDs associated with the environment variable */
+export type CreateProjectEnvRequestBodyCase1ItemCustomEnvironmentIdsList = Array<string>;
+export interface CreateProjectEnvRequestBodyCase1Item {
+  /** The name of the environment variable */
+  key: string;
+  /** The value of the environment variable */
+  value: Redacted.Redacted<string>;
+  /** The type of environment variable */
+  type: CreateProjectEnvRequestBodyCase1ItemType | (string & {});
+  /** The target environment of the environment variable */
+  target?: CreateProjectEnvRequestBodyCase1ItemTargetList | undefined;
+  /** If defined, the git branch of the environment variable (must have target=preview) */
+  gitBranch?: string | null | undefined;
+  /** A comment to add context on what this environment variable is for */
+  comment?: string | undefined;
+  /** The custom environment IDs associated with the environment variable */
+  customEnvironmentIds?: CreateProjectEnvRequestBodyCase1ItemCustomEnvironmentIdsList | undefined;
+}
+export type CreateProjectEnvRequestBodyCase1List = Array<CreateProjectEnvRequestBodyCase1Item>;
+export type CreateProjectEnvRequestBody =
+  | CreateProjectEnvRequestBodyCase0
+  | CreateProjectEnvRequestBodyCase1List;
 export interface CreateProjectEnvRequest {
   /** The unique project identifier or the project name */
   idOrName: string;
@@ -4990,6 +5089,14 @@ export interface DeleteProjectAvatarResponseCustomEnvironmentsItem {
 export type DeleteProjectAvatarResponseCustomEnvironmentsList =
   Array<DeleteProjectAvatarResponseCustomEnvironmentsItem>;
 export type DeleteProjectAvatarResponseDataCache = CreateProjectResponseDataCache;
+export type DeleteProjectAvatarResponseDefaultResourceConfigBuildMachineArchitecture =
+  | "arm64"
+  | "x86_64";
+export interface DeleteProjectAvatarResponseDefaultResourceConfigBuildMachine {
+  architecture?:
+    | DeleteProjectAvatarResponseDefaultResourceConfigBuildMachineArchitecture
+    | undefined;
+}
 export type DeleteProjectAvatarResponseDefaultResourceConfigBuildMachineElasticReason =
   | "basic-floor"
   | "build-timeout-failure"
@@ -5080,6 +5187,7 @@ export type DeleteProjectAvatarResponseDefaultResourceConfigBuildMachineType =
   | "turbo";
 /** Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`. */
 export interface DeleteProjectAvatarResponseDefaultResourceConfig {
+  buildMachine?: DeleteProjectAvatarResponseDefaultResourceConfigBuildMachine | undefined;
   buildMachineElasticLastUpdated?: number | undefined;
   buildMachineElasticReason?:
     | DeleteProjectAvatarResponseDefaultResourceConfigBuildMachineElasticReason
@@ -5106,7 +5214,7 @@ export interface DeleteProjectAvatarResponseDefaultResourceConfig {
   isNSNBDisabled?: boolean | undefined;
   buildMachineType?: DeleteProjectAvatarResponseDefaultResourceConfigBuildMachineType | undefined;
 }
-/** Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects. */
+/** Deprecated. Use /v1/settings/deployment-retention instead. */
 export type DeleteProjectAvatarResponseDeploymentExpiration =
   CreateProjectResponseDeploymentExpiration;
 export type DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCase0Target =
@@ -5404,6 +5512,7 @@ export type DeleteProjectAvatarResponseExpiration =
 export type DeleteProjectAvatarResponseFeatures = CreateProjectResponseFeatures;
 export type DeleteProjectAvatarResponseFramework =
   | "actix-web"
+  | "adonisjs"
   | "angular"
   | "ash"
   | "astro"
@@ -5913,6 +6022,8 @@ export interface DeleteProjectAvatarResponseMicrofrontendsCase1 {
   freeProjectForLegacyLimits?: boolean | undefined;
   /** The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together. */
   groupIds: DeleteProjectAvatarResponseMicrofrontendsCase1GroupIdsList;
+  /** Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments. */
+  inheritStandardProtectionAsAll?: boolean | undefined;
   isDefaultApp?: boolean | undefined;
   /** Whether observability data should be routed to this microfrontend project or a root project. */
   routeObservabilityToThisProject?: boolean | undefined;
@@ -6000,6 +6111,8 @@ export type DeleteProjectAvatarResponsePermissionsAiGatewayByokCredentialsList =
 export type DeleteProjectAvatarResponsePermissionsAiGatewayCreditsList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type DeleteProjectAvatarResponsePermissionsAiGatewayGuardrailsList = Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type DeleteProjectAvatarResponsePermissionsAiGatewayInferenceHooksList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type DeleteProjectAvatarResponsePermissionsAiGatewayPrivateModelsList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
@@ -6257,6 +6370,8 @@ export type DeleteProjectAvatarResponsePermissionsKmsIssuerList = Array<ACLActio
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type DeleteProjectAvatarResponsePermissionsKmsProjectGrantList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type DeleteProjectAvatarResponsePermissionsKmsSignatureList = Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type DeleteProjectAvatarResponsePermissionsLogDrainList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type DeleteProjectAvatarResponsePermissionsLogsList = Array<ACLAction>;
@@ -6385,6 +6500,10 @@ export type DeleteProjectAvatarResponsePermissionsPerimeterLinkList = Array<ACLA
 export type DeleteProjectAvatarResponsePermissionsPermissionsList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type DeleteProjectAvatarResponsePermissionsPostgresList = Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type DeleteProjectAvatarResponsePermissionsPostgresDatabaseList = Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type DeleteProjectAvatarResponsePermissionsPostgresDatabasePreviewList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type DeleteProjectAvatarResponsePermissionsPostgresStoreTokenSetList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
@@ -6668,6 +6787,10 @@ export interface DeleteProjectAvatarResponsePermissions {
   aiGatewayCredits?: DeleteProjectAvatarResponsePermissionsAiGatewayCreditsList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   aiGatewayGuardrails?: DeleteProjectAvatarResponsePermissionsAiGatewayGuardrailsList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  aiGatewayInferenceHooks?:
+    | DeleteProjectAvatarResponsePermissionsAiGatewayInferenceHooksList
+    | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   aiGatewayPrivateModels?:
     | DeleteProjectAvatarResponsePermissionsAiGatewayPrivateModelsList
@@ -6977,6 +7100,8 @@ export interface DeleteProjectAvatarResponsePermissions {
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   kmsProjectGrant?: DeleteProjectAvatarResponsePermissionsKmsProjectGrantList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  kmsSignature?: DeleteProjectAvatarResponsePermissionsKmsSignatureList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   logDrain?: DeleteProjectAvatarResponsePermissionsLogDrainList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   logs?: DeleteProjectAvatarResponsePermissionsLogsList | undefined;
@@ -7144,6 +7269,12 @@ export interface DeleteProjectAvatarResponsePermissions {
   permissions?: DeleteProjectAvatarResponsePermissionsPermissionsList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   postgres?: DeleteProjectAvatarResponsePermissionsPostgresList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  postgresDatabase?: DeleteProjectAvatarResponsePermissionsPostgresDatabaseList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  postgresDatabasePreview?:
+    | DeleteProjectAvatarResponsePermissionsPostgresDatabasePreviewList
+    | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   postgresStoreTokenSet?:
     | DeleteProjectAvatarResponsePermissionsPostgresStoreTokenSetList
@@ -7478,6 +7609,10 @@ export type DeleteProjectAvatarResponseProtectionBypassMap = {
 export type DeleteProjectAvatarResponseProtectionConfigSandboxUrls =
   CreateProjectResponseProtectionConfigSandboxUrls;
 export type DeleteProjectAvatarResponseProtectionConfig = CreateProjectResponseProtectionConfig;
+export type DeleteProjectAvatarResponseResourceConfigBuildMachineArchitecture = "arm64" | "x86_64";
+export interface DeleteProjectAvatarResponseResourceConfigBuildMachine {
+  architecture?: DeleteProjectAvatarResponseResourceConfigBuildMachineArchitecture | undefined;
+}
 export type DeleteProjectAvatarResponseResourceConfigBuildMachineElasticReason =
   | "basic-floor"
   | "build-timeout-failure"
@@ -7560,6 +7695,7 @@ export type DeleteProjectAvatarResponseResourceConfigBuildMachineType =
   | "turbo";
 /** Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`. */
 export interface DeleteProjectAvatarResponseResourceConfig {
+  buildMachine?: DeleteProjectAvatarResponseResourceConfigBuildMachine | undefined;
   buildMachineElasticLastUpdated?: number | undefined;
   buildMachineElasticReason?:
     | DeleteProjectAvatarResponseResourceConfigBuildMachineElasticReason
@@ -7842,6 +7978,7 @@ export interface DeleteProjectAvatarResponseSecurity {
 /** Framework slug, when the service has one (omitted otherwise). */
 export type DeleteProjectAvatarResponseServicesItemFramework =
   | "actix-web"
+  | "adonisjs"
   | "angular"
   | "ash"
   | "astro"
@@ -8283,7 +8420,7 @@ export interface DeleteProjectAvatarResponse {
   dataCache?: CreateProjectResponseDataCache | undefined;
   /** Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`. */
   defaultResourceConfig: DeleteProjectAvatarResponseDefaultResourceConfig;
-  /** Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects. */
+  /** Deprecated. Use /v1/settings/deployment-retention instead. */
   deploymentExpiration: CreateProjectResponseDeploymentExpiration;
   /** Project shape. `null` on a rule list clears the project's override for that rule type (fall back to team for every env); omitting is equivalent. Setting `deploymentPolicy` itself to `null` clears every override at once. Kept structurally distinct from {@link TeamDeploymentPolicy} so the two storage locations don't share a type by accident. */
   deploymentPolicy?: DeleteProjectAvatarResponseDeploymentPolicy | null | undefined;
@@ -9401,6 +9538,10 @@ export interface GetProjectResponseCustomEnvironmentsItem {
 export type GetProjectResponseCustomEnvironmentsList =
   Array<GetProjectResponseCustomEnvironmentsItem>;
 export type GetProjectResponseDataCache = CreateProjectResponseDataCache;
+export type GetProjectResponseDefaultResourceConfigBuildMachineArchitecture = "arm64" | "x86_64";
+export interface GetProjectResponseDefaultResourceConfigBuildMachine {
+  architecture?: GetProjectResponseDefaultResourceConfigBuildMachineArchitecture | undefined;
+}
 export type GetProjectResponseDefaultResourceConfigBuildMachineElasticReason =
   | "basic-floor"
   | "build-timeout-failure"
@@ -9483,6 +9624,7 @@ export type GetProjectResponseDefaultResourceConfigBuildMachineType =
   | "turbo";
 /** Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`. */
 export interface GetProjectResponseDefaultResourceConfig {
+  buildMachine?: GetProjectResponseDefaultResourceConfigBuildMachine | undefined;
   buildMachineElasticLastUpdated?: number | undefined;
   buildMachineElasticReason?:
     | GetProjectResponseDefaultResourceConfigBuildMachineElasticReason
@@ -9505,7 +9647,7 @@ export interface GetProjectResponseDefaultResourceConfig {
   isNSNBDisabled?: boolean | undefined;
   buildMachineType?: GetProjectResponseDefaultResourceConfigBuildMachineType | undefined;
 }
-/** Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects. */
+/** Deprecated. Use /v1/settings/deployment-retention instead. */
 export type GetProjectResponseDeploymentExpiration = CreateProjectResponseDeploymentExpiration;
 export type GetProjectResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCase0Target =
   | "preview"
@@ -9785,6 +9927,7 @@ export type GetProjectResponseExpiration =
 export type GetProjectResponseFeatures = CreateProjectResponseFeatures;
 export type GetProjectResponseFramework =
   | "actix-web"
+  | "adonisjs"
   | "angular"
   | "ash"
   | "astro"
@@ -10300,6 +10443,8 @@ export interface GetProjectResponseMicrofrontendsCase1 {
   freeProjectForLegacyLimits?: boolean | undefined;
   /** The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together. */
   groupIds: GetProjectResponseMicrofrontendsCase1GroupIdsList;
+  /** Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments. */
+  inheritStandardProtectionAsAll?: boolean | undefined;
   isDefaultApp?: boolean | undefined;
   /** Whether observability data should be routed to this microfrontend project or a root project. */
   routeObservabilityToThisProject?: boolean | undefined;
@@ -10385,6 +10530,8 @@ export type GetProjectResponsePermissionsAiGatewayByokCredentialsList = Array<AC
 export type GetProjectResponsePermissionsAiGatewayCreditsList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type GetProjectResponsePermissionsAiGatewayGuardrailsList = Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type GetProjectResponsePermissionsAiGatewayInferenceHooksList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type GetProjectResponsePermissionsAiGatewayPrivateModelsList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
@@ -10632,6 +10779,8 @@ export type GetProjectResponsePermissionsKmsIssuerList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type GetProjectResponsePermissionsKmsProjectGrantList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type GetProjectResponsePermissionsKmsSignatureList = Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type GetProjectResponsePermissionsLogDrainList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type GetProjectResponsePermissionsLogsList = Array<ACLAction>;
@@ -10752,6 +10901,10 @@ export type GetProjectResponsePermissionsPerimeterLinkList = Array<ACLAction>;
 export type GetProjectResponsePermissionsPermissionsList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type GetProjectResponsePermissionsPostgresList = Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type GetProjectResponsePermissionsPostgresDatabaseList = Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type GetProjectResponsePermissionsPostgresDatabasePreviewList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type GetProjectResponsePermissionsPostgresStoreTokenSetList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
@@ -11022,6 +11175,8 @@ export interface GetProjectResponsePermissions {
   aiGatewayCredits?: GetProjectResponsePermissionsAiGatewayCreditsList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   aiGatewayGuardrails?: GetProjectResponsePermissionsAiGatewayGuardrailsList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  aiGatewayInferenceHooks?: GetProjectResponsePermissionsAiGatewayInferenceHooksList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   aiGatewayPrivateModels?: GetProjectResponsePermissionsAiGatewayPrivateModelsList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
@@ -11297,6 +11452,8 @@ export interface GetProjectResponsePermissions {
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   kmsProjectGrant?: GetProjectResponsePermissionsKmsProjectGrantList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  kmsSignature?: GetProjectResponsePermissionsKmsSignatureList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   logDrain?: GetProjectResponsePermissionsLogDrainList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   logs?: GetProjectResponsePermissionsLogsList | undefined;
@@ -11446,6 +11603,10 @@ export interface GetProjectResponsePermissions {
   permissions?: GetProjectResponsePermissionsPermissionsList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   postgres?: GetProjectResponsePermissionsPostgresList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  postgresDatabase?: GetProjectResponsePermissionsPostgresDatabaseList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  postgresDatabasePreview?: GetProjectResponsePermissionsPostgresDatabasePreviewList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   postgresStoreTokenSet?: GetProjectResponsePermissionsPostgresStoreTokenSetList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
@@ -11741,6 +11902,10 @@ export type GetProjectResponseProtectionBypassMap = {
 export type GetProjectResponseProtectionConfigSandboxUrls =
   CreateProjectResponseProtectionConfigSandboxUrls;
 export type GetProjectResponseProtectionConfig = CreateProjectResponseProtectionConfig;
+export type GetProjectResponseResourceConfigBuildMachineArchitecture = "arm64" | "x86_64";
+export interface GetProjectResponseResourceConfigBuildMachine {
+  architecture?: GetProjectResponseResourceConfigBuildMachineArchitecture | undefined;
+}
 export type GetProjectResponseResourceConfigBuildMachineElasticReason =
   | "basic-floor"
   | "build-timeout-failure"
@@ -11823,6 +11988,7 @@ export type GetProjectResponseResourceConfigBuildMachineType =
   | "turbo";
 /** Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`. */
 export interface GetProjectResponseResourceConfig {
+  buildMachine?: GetProjectResponseResourceConfigBuildMachine | undefined;
   buildMachineElasticLastUpdated?: number | undefined;
   buildMachineElasticReason?: GetProjectResponseResourceConfigBuildMachineElasticReason | undefined;
   buildMachineElasticTransition?:
@@ -12087,6 +12253,7 @@ export interface GetProjectResponseSecurity {
 /** Framework slug, when the service has one (omitted otherwise). */
 export type GetProjectResponseServicesItemFramework =
   | "actix-web"
+  | "adonisjs"
   | "angular"
   | "ash"
   | "astro"
@@ -12500,7 +12667,7 @@ export interface GetProjectResponse {
   dataCache?: CreateProjectResponseDataCache | undefined;
   /** Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`. */
   defaultResourceConfig: GetProjectResponseDefaultResourceConfig;
-  /** Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects. */
+  /** Deprecated. Use /v1/settings/deployment-retention instead. */
   deploymentExpiration: CreateProjectResponseDeploymentExpiration;
   /** Project shape. `null` on a rule list clears the project's override for that rule type (fall back to team for every env); omitting is equivalent. Setting `deploymentPolicy` itself to `null` clears every override at once. Kept structurally distinct from {@link TeamDeploymentPolicy} so the two storage locations don't share a type by accident. */
   deploymentPolicy?: GetProjectResponseDeploymentPolicy | null | undefined;
@@ -13450,7 +13617,7 @@ export type GetProjectsResponseBodyCase0ItemCreator =
   | GetProjectsResponseBodyCase0ItemCreatorCase2
   | GetProjectsResponseBodyCase0ItemCreatorCase3
   | GetProjectsResponseBodyCase0ItemCreatorCase4;
-/** Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects. */
+/** Deprecated. Use /v1/settings/deployment-retention instead. */
 export type GetProjectsResponseBodyCase0ItemDeploymentExpiration =
   CreateProjectResponseDeploymentExpiration;
 export type GetProjectsResponseBodyCase0ItemEnvItemContentHintCase0Type = "redis-url";
@@ -13634,6 +13801,7 @@ export type GetProjectsResponseBodyCase0ItemExpiration =
   | CreateProjectResponseExpirationCase1;
 export type GetProjectsResponseBodyCase0ItemFramework =
   | "actix-web"
+  | "adonisjs"
   | "angular"
   | "ash"
   | "astro"
@@ -14112,6 +14280,12 @@ export interface GetProjectsResponseBodyCase0ItemPassport {
   connectorId: string;
   deploymentType: GetProjectsResponseBodyCase0ItemPassportDeploymentType;
 }
+export type GetProjectsResponseBodyCase0ItemResourceConfigBuildMachineArchitecture =
+  | "arm64"
+  | "x86_64";
+export interface GetProjectsResponseBodyCase0ItemResourceConfigBuildMachine {
+  architecture?: GetProjectsResponseBodyCase0ItemResourceConfigBuildMachineArchitecture | undefined;
+}
 export type GetProjectsResponseBodyCase0ItemResourceConfigBuildMachineElasticReason =
   | "basic-floor"
   | "build-timeout-failure"
@@ -14200,6 +14374,7 @@ export type GetProjectsResponseBodyCase0ItemResourceConfigBuildMachineType =
   | "turbo";
 /** Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`. */
 export interface GetProjectsResponseBodyCase0ItemResourceConfig {
+  buildMachine?: GetProjectsResponseBodyCase0ItemResourceConfigBuildMachine | undefined;
   buildMachineElasticLastUpdated?: number | undefined;
   buildMachineElasticReason?:
     | GetProjectsResponseBodyCase0ItemResourceConfigBuildMachineElasticReason
@@ -14905,7 +15080,7 @@ export interface GetProjectsResponseBodyCase0Item {
   createdAt?: number | undefined;
   creator?: GetProjectsResponseBodyCase0ItemCreator | undefined;
   customerSupportCodeVisibility?: boolean | undefined;
-  /** Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects. */
+  /** Deprecated. Use /v1/settings/deployment-retention instead. */
   deploymentExpiration: CreateProjectResponseDeploymentExpiration;
   devCommand?: string | null | undefined;
   directoryListing: boolean;
@@ -15181,7 +15356,7 @@ export type GetProjectsResponseBodyCase1ProjectsItemCreator =
   | GetProjectsResponseBodyCase1ProjectsItemCreatorCase2
   | GetProjectsResponseBodyCase1ProjectsItemCreatorCase3
   | GetProjectsResponseBodyCase1ProjectsItemCreatorCase4;
-/** Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects. */
+/** Deprecated. Use /v1/settings/deployment-retention instead. */
 export type GetProjectsResponseBodyCase1ProjectsItemDeploymentExpiration =
   CreateProjectResponseDeploymentExpiration;
 export type GetProjectsResponseBodyCase1ProjectsItemEnvItemContentHintCase0Type = "redis-url";
@@ -15375,6 +15550,7 @@ export type GetProjectsResponseBodyCase1ProjectsItemExpiration =
   | CreateProjectResponseExpirationCase1;
 export type GetProjectsResponseBodyCase1ProjectsItemFramework =
   | "actix-web"
+  | "adonisjs"
   | "angular"
   | "ash"
   | "astro"
@@ -15864,6 +16040,14 @@ export interface GetProjectsResponseBodyCase1ProjectsItemPassport {
   connectorId: string;
   deploymentType: GetProjectsResponseBodyCase1ProjectsItemPassportDeploymentType;
 }
+export type GetProjectsResponseBodyCase1ProjectsItemResourceConfigBuildMachineArchitecture =
+  | "arm64"
+  | "x86_64";
+export interface GetProjectsResponseBodyCase1ProjectsItemResourceConfigBuildMachine {
+  architecture?:
+    | GetProjectsResponseBodyCase1ProjectsItemResourceConfigBuildMachineArchitecture
+    | undefined;
+}
 export type GetProjectsResponseBodyCase1ProjectsItemResourceConfigBuildMachineElasticReason =
   | "basic-floor"
   | "build-timeout-failure"
@@ -15961,6 +16145,7 @@ export type GetProjectsResponseBodyCase1ProjectsItemResourceConfigBuildMachineTy
   | "turbo";
 /** Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`. */
 export interface GetProjectsResponseBodyCase1ProjectsItemResourceConfig {
+  buildMachine?: GetProjectsResponseBodyCase1ProjectsItemResourceConfigBuildMachine | undefined;
   buildMachineElasticLastUpdated?: number | undefined;
   buildMachineElasticReason?:
     | GetProjectsResponseBodyCase1ProjectsItemResourceConfigBuildMachineElasticReason
@@ -16715,7 +16900,7 @@ export interface GetProjectsResponseBodyCase1ProjectsItem {
   createdAt?: number | undefined;
   creator?: GetProjectsResponseBodyCase1ProjectsItemCreator | undefined;
   customerSupportCodeVisibility?: boolean | undefined;
-  /** Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects. */
+  /** Deprecated. Use /v1/settings/deployment-retention instead. */
   deploymentExpiration: CreateProjectResponseDeploymentExpiration;
   devCommand?: string | null | undefined;
   directoryListing: boolean;
@@ -17126,6 +17311,14 @@ export interface GetProjectsResponseBodyCase2ProjectsItemCustomEnvironmentsItem 
 export type GetProjectsResponseBodyCase2ProjectsItemCustomEnvironmentsList =
   Array<GetProjectsResponseBodyCase2ProjectsItemCustomEnvironmentsItem>;
 export type GetProjectsResponseBodyCase2ProjectsItemDataCache = CreateProjectResponseDataCache;
+export type GetProjectsResponseBodyCase2ProjectsItemDefaultResourceConfigBuildMachineArchitecture =
+  | "arm64"
+  | "x86_64";
+export interface GetProjectsResponseBodyCase2ProjectsItemDefaultResourceConfigBuildMachine {
+  architecture?:
+    | GetProjectsResponseBodyCase2ProjectsItemDefaultResourceConfigBuildMachineArchitecture
+    | undefined;
+}
 export type GetProjectsResponseBodyCase2ProjectsItemDefaultResourceConfigBuildMachineElasticReason =
   | "basic-floor"
   | "build-timeout-failure"
@@ -17225,6 +17418,9 @@ export type GetProjectsResponseBodyCase2ProjectsItemDefaultResourceConfigBuildMa
   | "turbo";
 /** Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`. */
 export interface GetProjectsResponseBodyCase2ProjectsItemDefaultResourceConfig {
+  buildMachine?:
+    | GetProjectsResponseBodyCase2ProjectsItemDefaultResourceConfigBuildMachine
+    | undefined;
   buildMachineElasticLastUpdated?: number | undefined;
   buildMachineElasticReason?:
     | GetProjectsResponseBodyCase2ProjectsItemDefaultResourceConfigBuildMachineElasticReason
@@ -17253,7 +17449,7 @@ export interface GetProjectsResponseBodyCase2ProjectsItemDefaultResourceConfig {
     | GetProjectsResponseBodyCase2ProjectsItemDefaultResourceConfigBuildMachineType
     | undefined;
 }
-/** Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects. */
+/** Deprecated. Use /v1/settings/deployment-retention instead. */
 export type GetProjectsResponseBodyCase2ProjectsItemDeploymentExpiration =
   CreateProjectResponseDeploymentExpiration;
 export type GetProjectsResponseBodyCase2ProjectsItemDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCase0Target =
@@ -17576,6 +17772,7 @@ export type GetProjectsResponseBodyCase2ProjectsItemExpiration =
 export type GetProjectsResponseBodyCase2ProjectsItemFeatures = CreateProjectResponseFeatures;
 export type GetProjectsResponseBodyCase2ProjectsItemFramework =
   | "actix-web"
+  | "adonisjs"
   | "angular"
   | "ash"
   | "astro"
@@ -18114,6 +18311,8 @@ export interface GetProjectsResponseBodyCase2ProjectsItemMicrofrontendsCase1 {
   freeProjectForLegacyLimits?: boolean | undefined;
   /** The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together. */
   groupIds: GetProjectsResponseBodyCase2ProjectsItemMicrofrontendsCase1GroupIdsList;
+  /** Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments. */
+  inheritStandardProtectionAsAll?: boolean | undefined;
   isDefaultApp?: boolean | undefined;
   /** Whether observability data should be routed to this microfrontend project or a root project. */
   routeObservabilityToThisProject?: boolean | undefined;
@@ -18209,6 +18408,9 @@ export type GetProjectsResponseBodyCase2ProjectsItemPermissionsAiGatewayCreditsL
   Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type GetProjectsResponseBodyCase2ProjectsItemPermissionsAiGatewayGuardrailsList =
+  Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type GetProjectsResponseBodyCase2ProjectsItemPermissionsAiGatewayInferenceHooksList =
   Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type GetProjectsResponseBodyCase2ProjectsItemPermissionsAiGatewayPrivateModelsList =
@@ -18531,6 +18733,8 @@ export type GetProjectsResponseBodyCase2ProjectsItemPermissionsKmsIssuerList = A
 export type GetProjectsResponseBodyCase2ProjectsItemPermissionsKmsProjectGrantList =
   Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type GetProjectsResponseBodyCase2ProjectsItemPermissionsKmsSignatureList = Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type GetProjectsResponseBodyCase2ProjectsItemPermissionsLogDrainList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type GetProjectsResponseBodyCase2ProjectsItemPermissionsLogsList = Array<ACLAction>;
@@ -18696,6 +18900,12 @@ export type GetProjectsResponseBodyCase2ProjectsItemPermissionsPerimeterLinkList
 export type GetProjectsResponseBodyCase2ProjectsItemPermissionsPermissionsList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type GetProjectsResponseBodyCase2ProjectsItemPermissionsPostgresList = Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type GetProjectsResponseBodyCase2ProjectsItemPermissionsPostgresDatabaseList =
+  Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type GetProjectsResponseBodyCase2ProjectsItemPermissionsPostgresDatabasePreviewList =
+  Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type GetProjectsResponseBodyCase2ProjectsItemPermissionsPostgresStoreTokenSetList =
   Array<ACLAction>;
@@ -19049,6 +19259,10 @@ export interface GetProjectsResponseBodyCase2ProjectsItemPermissions {
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   aiGatewayGuardrails?:
     | GetProjectsResponseBodyCase2ProjectsItemPermissionsAiGatewayGuardrailsList
+    | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  aiGatewayInferenceHooks?:
+    | GetProjectsResponseBodyCase2ProjectsItemPermissionsAiGatewayInferenceHooksList
     | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   aiGatewayPrivateModels?:
@@ -19447,6 +19661,8 @@ export interface GetProjectsResponseBodyCase2ProjectsItemPermissions {
     | GetProjectsResponseBodyCase2ProjectsItemPermissionsKmsProjectGrantList
     | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  kmsSignature?: GetProjectsResponseBodyCase2ProjectsItemPermissionsKmsSignatureList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   logDrain?: GetProjectsResponseBodyCase2ProjectsItemPermissionsLogDrainList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   logs?: GetProjectsResponseBodyCase2ProjectsItemPermissionsLogsList | undefined;
@@ -19658,6 +19874,14 @@ export interface GetProjectsResponseBodyCase2ProjectsItemPermissions {
   permissions?: GetProjectsResponseBodyCase2ProjectsItemPermissionsPermissionsList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   postgres?: GetProjectsResponseBodyCase2ProjectsItemPermissionsPostgresList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  postgresDatabase?:
+    | GetProjectsResponseBodyCase2ProjectsItemPermissionsPostgresDatabaseList
+    | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  postgresDatabasePreview?:
+    | GetProjectsResponseBodyCase2ProjectsItemPermissionsPostgresDatabasePreviewList
+    | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   postgresStoreTokenSet?:
     | GetProjectsResponseBodyCase2ProjectsItemPermissionsPostgresStoreTokenSetList
@@ -20079,6 +20303,14 @@ export type GetProjectsResponseBodyCase2ProjectsItemProtectionConfigSandboxUrls 
   CreateProjectResponseProtectionConfigSandboxUrls;
 export type GetProjectsResponseBodyCase2ProjectsItemProtectionConfig =
   CreateProjectResponseProtectionConfig;
+export type GetProjectsResponseBodyCase2ProjectsItemResourceConfigBuildMachineArchitecture =
+  | "arm64"
+  | "x86_64";
+export interface GetProjectsResponseBodyCase2ProjectsItemResourceConfigBuildMachine {
+  architecture?:
+    | GetProjectsResponseBodyCase2ProjectsItemResourceConfigBuildMachineArchitecture
+    | undefined;
+}
 export type GetProjectsResponseBodyCase2ProjectsItemResourceConfigBuildMachineElasticReason =
   | "basic-floor"
   | "build-timeout-failure"
@@ -20176,6 +20408,7 @@ export type GetProjectsResponseBodyCase2ProjectsItemResourceConfigBuildMachineTy
   | "turbo";
 /** Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`. */
 export interface GetProjectsResponseBodyCase2ProjectsItemResourceConfig {
+  buildMachine?: GetProjectsResponseBodyCase2ProjectsItemResourceConfigBuildMachine | undefined;
   buildMachineElasticLastUpdated?: number | undefined;
   buildMachineElasticReason?:
     | GetProjectsResponseBodyCase2ProjectsItemResourceConfigBuildMachineElasticReason
@@ -20480,6 +20713,7 @@ export interface GetProjectsResponseBodyCase2ProjectsItemSecurity {
 /** Framework slug, when the service has one (omitted otherwise). */
 export type GetProjectsResponseBodyCase2ProjectsItemServicesItemFramework =
   | "actix-web"
+  | "adonisjs"
   | "angular"
   | "ash"
   | "astro"
@@ -20962,7 +21196,7 @@ export interface GetProjectsResponseBodyCase2ProjectsItem {
   dataCache?: CreateProjectResponseDataCache | undefined;
   /** Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`. */
   defaultResourceConfig: GetProjectsResponseBodyCase2ProjectsItemDefaultResourceConfig;
-  /** Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects. */
+  /** Deprecated. Use /v1/settings/deployment-retention instead. */
   deploymentExpiration: CreateProjectResponseDeploymentExpiration;
   /** Project shape. `null` on a rule list clears the project's override for that rule type (fall back to team for every env); omitting is equivalent. Setting `deploymentPolicy` itself to `null` clears every override at once. Kept structurally distinct from {@link TeamDeploymentPolicy} so the two storage locations don't share a type by accident. */
   deploymentPolicy?: GetProjectsResponseBodyCase2ProjectsItemDeploymentPolicy | null | undefined;
@@ -21154,6 +21388,145 @@ export interface GetProjectTraceResponseTrace {
 }
 export interface GetProjectTraceResponse {
   trace: GetProjectTraceResponseTrace;
+}
+export interface GetProjectTrustedSourcesRequest {
+  /** The unique project identifier or the project name */
+  idOrName: string;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+}
+export type GetProjectTrustedSourcesResponseTrustedSourcesOidcProvidersValueItemToCase0Preset =
+  "all-custom";
+/** System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project. */
+export type GetProjectTrustedSourcesResponseTrustedSourcesOidcProvidersValueItemToCase0SlugsList =
+  Array<string>;
+/** The target envs on the current project that may be accessed. */
+export interface GetProjectTrustedSourcesResponseTrustedSourcesOidcProvidersValueItemToCase0 {
+  preset?:
+    | GetProjectTrustedSourcesResponseTrustedSourcesOidcProvidersValueItemToCase0Preset
+    | undefined;
+  /** System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project. */
+  slugs: GetProjectTrustedSourcesResponseTrustedSourcesOidcProvidersValueItemToCase0SlugsList;
+}
+export type GetProjectTrustedSourcesResponseTrustedSourcesOidcProvidersValueItemToCase1Preset =
+  "all-custom";
+/** System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project. */
+export type GetProjectTrustedSourcesResponseTrustedSourcesOidcProvidersValueItemToCase1SlugsList =
+  Array<string>;
+/** The target envs on the current project that may be accessed. */
+export interface GetProjectTrustedSourcesResponseTrustedSourcesOidcProvidersValueItemToCase1 {
+  preset: GetProjectTrustedSourcesResponseTrustedSourcesOidcProvidersValueItemToCase1Preset;
+  /** System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project. */
+  slugs?:
+    | GetProjectTrustedSourcesResponseTrustedSourcesOidcProvidersValueItemToCase1SlugsList
+    | undefined;
+}
+export type GetProjectTrustedSourcesResponseTrustedSourcesOidcProvidersValueItemTo =
+  | GetProjectTrustedSourcesResponseTrustedSourcesOidcProvidersValueItemToCase0
+  | GetProjectTrustedSourcesResponseTrustedSourcesOidcProvidersValueItemToCase1;
+export type GetProjectTrustedSourcesResponseTrustedSourcesOidcProvidersValueItemClaimsValueList =
+  Array<string>;
+export type GetProjectTrustedSourcesResponseTrustedSourcesOidcProvidersValueItemClaimsMap = {
+  [key: string]:
+    | GetProjectTrustedSourcesResponseTrustedSourcesOidcProvidersValueItemClaimsValueList
+    | undefined;
+};
+export interface GetProjectTrustedSourcesResponseTrustedSourcesOidcProvidersValueItem {
+  to: GetProjectTrustedSourcesResponseTrustedSourcesOidcProvidersValueItemTo;
+  claims: GetProjectTrustedSourcesResponseTrustedSourcesOidcProvidersValueItemClaimsMap;
+  label?: string | undefined;
+}
+export type GetProjectTrustedSourcesResponseTrustedSourcesOidcProvidersValueList =
+  Array<GetProjectTrustedSourcesResponseTrustedSourcesOidcProvidersValueItem>;
+export type GetProjectTrustedSourcesResponseTrustedSourcesOidcProvidersMap = {
+  [key: string]: GetProjectTrustedSourcesResponseTrustedSourcesOidcProvidersValueList | undefined;
+};
+export type GetProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemFromCase0Preset =
+  "all-custom";
+/** System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project. */
+export type GetProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemFromCase0SlugsList =
+  Array<string>;
+/** The source envs on the trusted project that are allowed to access `to`. */
+export interface GetProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemFromCase0 {
+  preset?:
+    | GetProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemFromCase0Preset
+    | undefined;
+  /** System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project. */
+  slugs: GetProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemFromCase0SlugsList;
+}
+export type GetProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemFromCase1Preset =
+  "all-custom";
+/** System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project. */
+export type GetProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemFromCase1SlugsList =
+  Array<string>;
+/** The source envs on the trusted project that are allowed to access `to`. */
+export interface GetProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemFromCase1 {
+  preset: GetProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemFromCase1Preset;
+  /** System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project. */
+  slugs?:
+    | GetProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemFromCase1SlugsList
+    | undefined;
+}
+export type GetProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemFrom =
+  | GetProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemFromCase0
+  | GetProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemFromCase1;
+export type GetProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemToCase0Preset =
+  "all-custom";
+/** System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project. */
+export type GetProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemToCase0SlugsList =
+  Array<string>;
+/** The target envs on the current project that may be accessed. */
+export interface GetProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemToCase0 {
+  preset?:
+    | GetProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemToCase0Preset
+    | undefined;
+  /** System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project. */
+  slugs: GetProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemToCase0SlugsList;
+}
+export type GetProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemToCase1Preset =
+  "all-custom";
+/** System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project. */
+export type GetProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemToCase1SlugsList =
+  Array<string>;
+/** The target envs on the current project that may be accessed. */
+export interface GetProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemToCase1 {
+  preset: GetProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemToCase1Preset;
+  /** System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project. */
+  slugs?:
+    | GetProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemToCase1SlugsList
+    | undefined;
+}
+export type GetProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemTo =
+  | GetProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemToCase0
+  | GetProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemToCase1;
+/** Optional overrides for the default same-env-by-slug matching. Provide explicit rules to allow cross-env access or presets. An empty array denies all access and is only allowed for the current project. */
+export interface GetProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItem {
+  from: GetProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemFrom;
+  to: GetProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemTo;
+}
+/** Optional overrides for the default same-env-by-slug matching. Provide explicit rules to allow cross-env access or presets. An empty array denies all access and is only allowed for the current project. */
+export type GetProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowList =
+  Array<GetProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItem>;
+export interface GetProjectTrustedSourcesResponseTrustedSourcesProjectsValue {
+  /** Optional overrides for the default same-env-by-slug matching. Provide explicit rules to allow cross-env access or presets. An empty array denies all access and is only allowed for the current project. */
+  customAllow?:
+    | GetProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowList
+    | undefined;
+  label?: string | undefined;
+}
+export type GetProjectTrustedSourcesResponseTrustedSourcesProjectsMap = {
+  [key: string]: GetProjectTrustedSourcesResponseTrustedSourcesProjectsValue | undefined;
+};
+export interface GetProjectTrustedSourcesResponseTrustedSources {
+  /** Allow same-team Vercel CI access to preview and production deployments built from the CI run's repository, using the deployment source rather than the current project repository link. Defaults to enabled when not stored; omitted or null Trusted Sources updates preserve the stored value. */
+  enableVercelCiSameRepository?: boolean | undefined;
+  oidcProviders?: GetProjectTrustedSourcesResponseTrustedSourcesOidcProvidersMap | undefined;
+  projects?: GetProjectTrustedSourcesResponseTrustedSourcesProjectsMap | undefined;
+}
+export interface GetProjectTrustedSourcesResponse {
+  trustedSources: GetProjectTrustedSourcesResponseTrustedSources | null;
 }
 export interface ListPromoteAliasesRequest {
   projectId: string;
@@ -21811,6 +22184,8 @@ export interface UpdateMicrofrontendsRequest {
   doNotRouteWithMicrofrontendsRouting?: boolean | undefined;
   /** Whether requests routed to this project skip the default application's managed rulesets, so only this project's own managed rulesets apply. Can only be set for child applications. */
   doNotInheritDefaultAppManagedRules?: boolean | undefined;
+  /** Whether the default application's Standard Protection also protects this project's production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. Can only be set for child applications. */
+  inheritStandardProtectionAsAll?: boolean | undefined;
 }
 export type UpdateMicrofrontendsResponseAliasItemConfiguredBy = "A" | "CNAME" | "dns-01" | "http";
 export type UpdateMicrofrontendsResponseAliasItemDeploymentAliasList = Array<string>;
@@ -22127,6 +22502,14 @@ export interface UpdateMicrofrontendsResponseCustomEnvironmentsItem {
 export type UpdateMicrofrontendsResponseCustomEnvironmentsList =
   Array<UpdateMicrofrontendsResponseCustomEnvironmentsItem>;
 export type UpdateMicrofrontendsResponseDataCache = CreateProjectResponseDataCache;
+export type UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineArchitecture =
+  | "arm64"
+  | "x86_64";
+export interface UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachine {
+  architecture?:
+    | UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineArchitecture
+    | undefined;
+}
 export type UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineElasticReason =
   | "basic-floor"
   | "build-timeout-failure"
@@ -22218,6 +22601,7 @@ export type UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineType =
   | "turbo";
 /** Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`. */
 export interface UpdateMicrofrontendsResponseDefaultResourceConfig {
+  buildMachine?: UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachine | undefined;
   buildMachineElasticLastUpdated?: number | undefined;
   buildMachineElasticReason?:
     | UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineElasticReason
@@ -22244,7 +22628,7 @@ export interface UpdateMicrofrontendsResponseDefaultResourceConfig {
   isNSNBDisabled?: boolean | undefined;
   buildMachineType?: UpdateMicrofrontendsResponseDefaultResourceConfigBuildMachineType | undefined;
 }
-/** Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects. */
+/** Deprecated. Use /v1/settings/deployment-retention instead. */
 export type UpdateMicrofrontendsResponseDeploymentExpiration =
   CreateProjectResponseDeploymentExpiration;
 export type UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCase0Target =
@@ -22542,6 +22926,7 @@ export type UpdateMicrofrontendsResponseExpiration =
 export type UpdateMicrofrontendsResponseFeatures = CreateProjectResponseFeatures;
 export type UpdateMicrofrontendsResponseFramework =
   | "actix-web"
+  | "adonisjs"
   | "angular"
   | "ash"
   | "astro"
@@ -23053,6 +23438,8 @@ export interface UpdateMicrofrontendsResponseMicrofrontendsCase1 {
   freeProjectForLegacyLimits?: boolean | undefined;
   /** The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together. */
   groupIds: UpdateMicrofrontendsResponseMicrofrontendsCase1GroupIdsList;
+  /** Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments. */
+  inheritStandardProtectionAsAll?: boolean | undefined;
   isDefaultApp?: boolean | undefined;
   /** Whether observability data should be routed to this microfrontend project or a root project. */
   routeObservabilityToThisProject?: boolean | undefined;
@@ -23142,6 +23529,8 @@ export type UpdateMicrofrontendsResponsePermissionsAiGatewayByokCredentialsList 
 export type UpdateMicrofrontendsResponsePermissionsAiGatewayCreditsList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type UpdateMicrofrontendsResponsePermissionsAiGatewayGuardrailsList = Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type UpdateMicrofrontendsResponsePermissionsAiGatewayInferenceHooksList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type UpdateMicrofrontendsResponsePermissionsAiGatewayPrivateModelsList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
@@ -23400,6 +23789,8 @@ export type UpdateMicrofrontendsResponsePermissionsKmsIssuerList = Array<ACLActi
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type UpdateMicrofrontendsResponsePermissionsKmsProjectGrantList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type UpdateMicrofrontendsResponsePermissionsKmsSignatureList = Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type UpdateMicrofrontendsResponsePermissionsLogDrainList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type UpdateMicrofrontendsResponsePermissionsLogsList = Array<ACLAction>;
@@ -23532,6 +23923,10 @@ export type UpdateMicrofrontendsResponsePermissionsPerimeterLinkList = Array<ACL
 export type UpdateMicrofrontendsResponsePermissionsPermissionsList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type UpdateMicrofrontendsResponsePermissionsPostgresList = Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type UpdateMicrofrontendsResponsePermissionsPostgresDatabaseList = Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type UpdateMicrofrontendsResponsePermissionsPostgresDatabasePreviewList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type UpdateMicrofrontendsResponsePermissionsPostgresStoreTokenSetList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
@@ -23815,6 +24210,10 @@ export interface UpdateMicrofrontendsResponsePermissions {
   aiGatewayCredits?: UpdateMicrofrontendsResponsePermissionsAiGatewayCreditsList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   aiGatewayGuardrails?: UpdateMicrofrontendsResponsePermissionsAiGatewayGuardrailsList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  aiGatewayInferenceHooks?:
+    | UpdateMicrofrontendsResponsePermissionsAiGatewayInferenceHooksList
+    | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   aiGatewayPrivateModels?:
     | UpdateMicrofrontendsResponsePermissionsAiGatewayPrivateModelsList
@@ -24132,6 +24531,8 @@ export interface UpdateMicrofrontendsResponsePermissions {
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   kmsProjectGrant?: UpdateMicrofrontendsResponsePermissionsKmsProjectGrantList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  kmsSignature?: UpdateMicrofrontendsResponsePermissionsKmsSignatureList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   logDrain?: UpdateMicrofrontendsResponsePermissionsLogDrainList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   logs?: UpdateMicrofrontendsResponsePermissionsLogsList | undefined;
@@ -24303,6 +24704,12 @@ export interface UpdateMicrofrontendsResponsePermissions {
   permissions?: UpdateMicrofrontendsResponsePermissionsPermissionsList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   postgres?: UpdateMicrofrontendsResponsePermissionsPostgresList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  postgresDatabase?: UpdateMicrofrontendsResponsePermissionsPostgresDatabaseList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  postgresDatabasePreview?:
+    | UpdateMicrofrontendsResponsePermissionsPostgresDatabasePreviewList
+    | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   postgresStoreTokenSet?:
     | UpdateMicrofrontendsResponsePermissionsPostgresStoreTokenSetList
@@ -24645,6 +25052,10 @@ export type UpdateMicrofrontendsResponseProtectionBypassMap = {
 export type UpdateMicrofrontendsResponseProtectionConfigSandboxUrls =
   CreateProjectResponseProtectionConfigSandboxUrls;
 export type UpdateMicrofrontendsResponseProtectionConfig = CreateProjectResponseProtectionConfig;
+export type UpdateMicrofrontendsResponseResourceConfigBuildMachineArchitecture = "arm64" | "x86_64";
+export interface UpdateMicrofrontendsResponseResourceConfigBuildMachine {
+  architecture?: UpdateMicrofrontendsResponseResourceConfigBuildMachineArchitecture | undefined;
+}
 export type UpdateMicrofrontendsResponseResourceConfigBuildMachineElasticReason =
   | "basic-floor"
   | "build-timeout-failure"
@@ -24727,6 +25138,7 @@ export type UpdateMicrofrontendsResponseResourceConfigBuildMachineType =
   | "turbo";
 /** Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`. */
 export interface UpdateMicrofrontendsResponseResourceConfig {
+  buildMachine?: UpdateMicrofrontendsResponseResourceConfigBuildMachine | undefined;
   buildMachineElasticLastUpdated?: number | undefined;
   buildMachineElasticReason?:
     | UpdateMicrofrontendsResponseResourceConfigBuildMachineElasticReason
@@ -25009,6 +25421,7 @@ export interface UpdateMicrofrontendsResponseSecurity {
 /** Framework slug, when the service has one (omitted otherwise). */
 export type UpdateMicrofrontendsResponseServicesItemFramework =
   | "actix-web"
+  | "adonisjs"
   | "angular"
   | "ash"
   | "astro"
@@ -25454,7 +25867,7 @@ export interface UpdateMicrofrontendsResponse {
   dataCache?: CreateProjectResponseDataCache | undefined;
   /** Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`. */
   defaultResourceConfig: UpdateMicrofrontendsResponseDefaultResourceConfig;
-  /** Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects. */
+  /** Deprecated. Use /v1/settings/deployment-retention instead. */
   deploymentExpiration: CreateProjectResponseDeploymentExpiration;
   /** Project shape. `null` on a rule list clears the project's override for that rule type (fall back to team for every env); omitting is equivalent. Setting `deploymentPolicy` itself to `null` clears every override at once. Kept structurally distinct from {@link TeamDeploymentPolicy} so the two storage locations don't share a type by accident. */
   deploymentPolicy?: UpdateMicrofrontendsResponseDeploymentPolicy | null | undefined;
@@ -25607,6 +26020,7 @@ export type UpdateProjectRequestFramework =
   | "h3"
   | "koa"
   | "nestjs"
+  | "adonisjs"
   | "elysia"
   | "fastify"
   | "xmcp"
@@ -25675,6 +26089,13 @@ export interface UpdateProjectRequestResourceConfigBuildMachineElasticTransition
     | (string & {});
   algorithmVersion: string;
 }
+export type UpdateProjectRequestResourceConfigBuildMachineArchitecture = "x86_64" | "arm64";
+export interface UpdateProjectRequestResourceConfigBuildMachine {
+  architecture?:
+    | UpdateProjectRequestResourceConfigBuildMachineArchitecture
+    | (string & {})
+    | undefined;
+}
 /** Specifies resource override configuration for the project */
 export interface UpdateProjectRequestResourceConfig {
   buildMachineType?: UpdateProjectRequestResourceConfigBuildMachineType | (string & {}) | undefined;
@@ -25704,6 +26125,7 @@ export interface UpdateProjectRequestResourceConfig {
     | undefined;
   isNSNBDisabled?: boolean | undefined;
   enableFunctionsBeta?: boolean | undefined;
+  buildMachine?: UpdateProjectRequestResourceConfigBuildMachine | undefined;
 }
 /** Cross-site domains allowed to fetch skew-protected assets (hostnames, optionally with leading wildcard like *.example.com). */
 export type UpdateProjectRequestSkewProtectionAllowedDomainsList = Array<string>;
@@ -25879,11 +26301,33 @@ export interface UpdateProjectRequestTrustedIps {
   deploymentType: UpdateProjectRequestTrustedIpsDeploymentType | (string & {});
   addresses: UpdateProjectRequestTrustedIpsAddressesList;
 }
+export type UpdateProjectRequestTrustedSourcesProjectsValueCustomAllowItemToSlugsList =
+  Array<string>;
+export type UpdateProjectRequestTrustedSourcesProjectsValueCustomAllowItemToPreset = "all-custom";
+/** A set of environments, expressed as explicit slugs, a named preset, or both. At least one of `slugs` or `preset` must be set. */
+export interface UpdateProjectRequestTrustedSourcesProjectsValueCustomAllowItemTo {
+  slugs?: UpdateProjectRequestTrustedSourcesProjectsValueCustomAllowItemToSlugsList | undefined;
+  preset?:
+    | UpdateProjectRequestTrustedSourcesProjectsValueCustomAllowItemToPreset
+    | (string & {})
+    | undefined;
+}
+export type UpdateProjectRequestTrustedSourcesProjectsValueCustomAllowItemFromSlugsList =
+  Array<string>;
+export type UpdateProjectRequestTrustedSourcesProjectsValueCustomAllowItemFromPreset = "all-custom";
+/** A set of environments, expressed as explicit slugs, a named preset, or both. At least one of `slugs` or `preset` must be set. */
+export interface UpdateProjectRequestTrustedSourcesProjectsValueCustomAllowItemFrom {
+  slugs?: UpdateProjectRequestTrustedSourcesProjectsValueCustomAllowItemFromSlugsList | undefined;
+  preset?:
+    | UpdateProjectRequestTrustedSourcesProjectsValueCustomAllowItemFromPreset
+    | (string & {})
+    | undefined;
+}
 export interface UpdateProjectRequestTrustedSourcesProjectsValueCustomAllowItem {
   /** A set of environments, expressed as explicit slugs, a named preset, or both. At least one of `slugs` or `preset` must be set. */
-  to: unknown;
+  to: UpdateProjectRequestTrustedSourcesProjectsValueCustomAllowItemTo;
   /** A set of environments, expressed as explicit slugs, a named preset, or both. At least one of `slugs` or `preset` must be set. */
-  from: unknown;
+  from: UpdateProjectRequestTrustedSourcesProjectsValueCustomAllowItemFrom;
 }
 /** Optional overrides for the default same-env-by-slug matching. An empty array denies all access and is only allowed for the current project. */
 export type UpdateProjectRequestTrustedSourcesProjectsValueCustomAllowList =
@@ -25897,6 +26341,16 @@ export interface UpdateProjectRequestTrustedSourcesProjectsValue {
 export type UpdateProjectRequestTrustedSourcesProjectsMap = {
   [key: string]: UpdateProjectRequestTrustedSourcesProjectsValue | undefined;
 };
+export type UpdateProjectRequestTrustedSourcesOidcProvidersValueItemToSlugsList = Array<string>;
+export type UpdateProjectRequestTrustedSourcesOidcProvidersValueItemToPreset = "all-custom";
+/** A set of environments, expressed as explicit slugs, a named preset, or both. At least one of `slugs` or `preset` must be set. */
+export interface UpdateProjectRequestTrustedSourcesOidcProvidersValueItemTo {
+  slugs?: UpdateProjectRequestTrustedSourcesOidcProvidersValueItemToSlugsList | undefined;
+  preset?:
+    | UpdateProjectRequestTrustedSourcesOidcProvidersValueItemToPreset
+    | (string & {})
+    | undefined;
+}
 export type UpdateProjectRequestTrustedSourcesOidcProvidersValueItemClaimsValueList = Array<string>;
 export type UpdateProjectRequestTrustedSourcesOidcProvidersValueItemClaimsMap = {
   [key: string]:
@@ -25907,7 +26361,7 @@ export interface UpdateProjectRequestTrustedSourcesOidcProvidersValueItem {
   /** The label or description of the trusted source */
   label?: string | undefined;
   /** A set of environments, expressed as explicit slugs, a named preset, or both. At least one of `slugs` or `preset` must be set. */
-  to: unknown;
+  to: UpdateProjectRequestTrustedSourcesOidcProvidersValueItemTo;
   claims: UpdateProjectRequestTrustedSourcesOidcProvidersValueItemClaimsMap;
 }
 export type UpdateProjectRequestTrustedSourcesOidcProvidersValueList =
@@ -25915,7 +26369,7 @@ export type UpdateProjectRequestTrustedSourcesOidcProvidersValueList =
 export type UpdateProjectRequestTrustedSourcesOidcProvidersMap = {
   [key: string]: UpdateProjectRequestTrustedSourcesOidcProvidersValueList | undefined;
 };
-/** Deployment Protection Trusted Sources */
+/** Deprecated. Use `PATCH /v1/projects/{idOrName}/trusted-sources` instead. */
 export interface UpdateProjectRequestTrustedSources {
   /** Allow same-team Vercel CI access to preview and production deployments built from the same repository as the CI run. The deployment source repository, not the current project repository link, is authoritative. Defaults to enabled when not stored. Omitting this field preserves its stored value, including when trustedSources is cleared. Set true explicitly to re-enable. */
   enableVercelCiSameRepository?: boolean | undefined;
@@ -26166,7 +26620,7 @@ export interface UpdateProjectRequest {
   ssoProtection?: UpdateProjectRequestSsoProtection | null | undefined;
   /** Restricts access to deployments based on the incoming request IP address */
   trustedIps?: UpdateProjectRequestTrustedIps | null | undefined;
-  /** Deployment Protection Trusted Sources */
+  /** Deprecated. Use `PATCH /v1/projects/{idOrName}/trusted-sources` instead. */
   trustedSources?: UpdateProjectRequestTrustedSources | null | undefined;
   deploymentPolicy?: UpdateProjectRequestDeploymentPolicy | undefined;
   /** Specify a list of paths that should not be protected by Deployment Protection to enable Cors preflight requests */
@@ -26482,6 +26936,10 @@ export interface UpdateProjectResponseCustomEnvironmentsItem {
 export type UpdateProjectResponseCustomEnvironmentsList =
   Array<UpdateProjectResponseCustomEnvironmentsItem>;
 export type UpdateProjectResponseDataCache = CreateProjectResponseDataCache;
+export type UpdateProjectResponseDefaultResourceConfigBuildMachineArchitecture = "arm64" | "x86_64";
+export interface UpdateProjectResponseDefaultResourceConfigBuildMachine {
+  architecture?: UpdateProjectResponseDefaultResourceConfigBuildMachineArchitecture | undefined;
+}
 export type UpdateProjectResponseDefaultResourceConfigBuildMachineElasticReason =
   | "basic-floor"
   | "build-timeout-failure"
@@ -26564,6 +27022,7 @@ export type UpdateProjectResponseDefaultResourceConfigBuildMachineType =
   | "turbo";
 /** Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`. */
 export interface UpdateProjectResponseDefaultResourceConfig {
+  buildMachine?: UpdateProjectResponseDefaultResourceConfigBuildMachine | undefined;
   buildMachineElasticLastUpdated?: number | undefined;
   buildMachineElasticReason?:
     | UpdateProjectResponseDefaultResourceConfigBuildMachineElasticReason
@@ -26588,7 +27047,7 @@ export interface UpdateProjectResponseDefaultResourceConfig {
   isNSNBDisabled?: boolean | undefined;
   buildMachineType?: UpdateProjectResponseDefaultResourceConfigBuildMachineType | undefined;
 }
-/** Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects. */
+/** Deprecated. Use /v1/settings/deployment-retention instead. */
 export type UpdateProjectResponseDeploymentExpiration = CreateProjectResponseDeploymentExpiration;
 export type UpdateProjectResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCase0Target =
   | "preview"
@@ -26872,6 +27331,7 @@ export type UpdateProjectResponseExpiration =
 export type UpdateProjectResponseFeatures = CreateProjectResponseFeatures;
 export type UpdateProjectResponseFramework =
   | "actix-web"
+  | "adonisjs"
   | "angular"
   | "ash"
   | "astro"
@@ -27378,6 +27838,8 @@ export interface UpdateProjectResponseMicrofrontendsCase1 {
   freeProjectForLegacyLimits?: boolean | undefined;
   /** The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together. */
   groupIds: UpdateProjectResponseMicrofrontendsCase1GroupIdsList;
+  /** Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments. */
+  inheritStandardProtectionAsAll?: boolean | undefined;
   isDefaultApp?: boolean | undefined;
   /** Whether observability data should be routed to this microfrontend project or a root project. */
   routeObservabilityToThisProject?: boolean | undefined;
@@ -27463,6 +27925,8 @@ export type UpdateProjectResponsePermissionsAiGatewayByokCredentialsList = Array
 export type UpdateProjectResponsePermissionsAiGatewayCreditsList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type UpdateProjectResponsePermissionsAiGatewayGuardrailsList = Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type UpdateProjectResponsePermissionsAiGatewayInferenceHooksList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type UpdateProjectResponsePermissionsAiGatewayPrivateModelsList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
@@ -27710,6 +28174,8 @@ export type UpdateProjectResponsePermissionsKmsIssuerList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type UpdateProjectResponsePermissionsKmsProjectGrantList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type UpdateProjectResponsePermissionsKmsSignatureList = Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type UpdateProjectResponsePermissionsLogDrainList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type UpdateProjectResponsePermissionsLogsList = Array<ACLAction>;
@@ -27830,6 +28296,10 @@ export type UpdateProjectResponsePermissionsPerimeterLinkList = Array<ACLAction>
 export type UpdateProjectResponsePermissionsPermissionsList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type UpdateProjectResponsePermissionsPostgresList = Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type UpdateProjectResponsePermissionsPostgresDatabaseList = Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type UpdateProjectResponsePermissionsPostgresDatabasePreviewList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type UpdateProjectResponsePermissionsPostgresStoreTokenSetList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
@@ -28107,6 +28577,8 @@ export interface UpdateProjectResponsePermissions {
   aiGatewayCredits?: UpdateProjectResponsePermissionsAiGatewayCreditsList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   aiGatewayGuardrails?: UpdateProjectResponsePermissionsAiGatewayGuardrailsList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  aiGatewayInferenceHooks?: UpdateProjectResponsePermissionsAiGatewayInferenceHooksList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   aiGatewayPrivateModels?: UpdateProjectResponsePermissionsAiGatewayPrivateModelsList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
@@ -28392,6 +28864,8 @@ export interface UpdateProjectResponsePermissions {
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   kmsProjectGrant?: UpdateProjectResponsePermissionsKmsProjectGrantList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  kmsSignature?: UpdateProjectResponsePermissionsKmsSignatureList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   logDrain?: UpdateProjectResponsePermissionsLogDrainList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   logs?: UpdateProjectResponsePermissionsLogsList | undefined;
@@ -28543,6 +29017,10 @@ export interface UpdateProjectResponsePermissions {
   permissions?: UpdateProjectResponsePermissionsPermissionsList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   postgres?: UpdateProjectResponsePermissionsPostgresList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  postgresDatabase?: UpdateProjectResponsePermissionsPostgresDatabaseList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  postgresDatabasePreview?: UpdateProjectResponsePermissionsPostgresDatabasePreviewList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   postgresStoreTokenSet?: UpdateProjectResponsePermissionsPostgresStoreTokenSetList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
@@ -28844,6 +29322,10 @@ export type UpdateProjectResponseProtectionBypassMap = {
 export type UpdateProjectResponseProtectionConfigSandboxUrls =
   CreateProjectResponseProtectionConfigSandboxUrls;
 export type UpdateProjectResponseProtectionConfig = CreateProjectResponseProtectionConfig;
+export type UpdateProjectResponseResourceConfigBuildMachineArchitecture = "arm64" | "x86_64";
+export interface UpdateProjectResponseResourceConfigBuildMachine {
+  architecture?: UpdateProjectResponseResourceConfigBuildMachineArchitecture | undefined;
+}
 export type UpdateProjectResponseResourceConfigBuildMachineElasticReason =
   | "basic-floor"
   | "build-timeout-failure"
@@ -28926,6 +29408,7 @@ export type UpdateProjectResponseResourceConfigBuildMachineType =
   | "turbo";
 /** Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`. */
 export interface UpdateProjectResponseResourceConfig {
+  buildMachine?: UpdateProjectResponseResourceConfigBuildMachine | undefined;
   buildMachineElasticLastUpdated?: number | undefined;
   buildMachineElasticReason?:
     | UpdateProjectResponseResourceConfigBuildMachineElasticReason
@@ -29196,6 +29679,7 @@ export interface UpdateProjectResponseSecurity {
 /** Framework slug, when the service has one (omitted otherwise). */
 export type UpdateProjectResponseServicesItemFramework =
   | "actix-web"
+  | "adonisjs"
   | "angular"
   | "ash"
   | "astro"
@@ -29622,7 +30106,7 @@ export interface UpdateProjectResponse {
   dataCache?: CreateProjectResponseDataCache | undefined;
   /** Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`. */
   defaultResourceConfig: UpdateProjectResponseDefaultResourceConfig;
-  /** Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects. */
+  /** Deprecated. Use /v1/settings/deployment-retention instead. */
   deploymentExpiration: CreateProjectResponseDeploymentExpiration;
   /** Project shape. `null` on a rule list clears the project's override for that rule type (fall back to team for every env); omitting is equivalent. Setting `deploymentPolicy` itself to `null` clears every override at once. Kept structurally distinct from {@link TeamDeploymentPolicy} so the two storage locations don't share a type by accident. */
   deploymentPolicy?: UpdateProjectResponseDeploymentPolicy | null | undefined;
@@ -29836,6 +30320,237 @@ export interface UpdateProjectsByProjectIdRollbackByDeploymentIdUpdateDescriptio
   description?: string | undefined;
 }
 export interface UpdateProjectsByProjectIdRollbackByDeploymentIdUpdateDescriptionResponse {}
+export type UpdateProjectTrustedSourcesRequestTrustedSourcesProjectsValueCustomAllowItemToSlugsList =
+  Array<string>;
+export type UpdateProjectTrustedSourcesRequestTrustedSourcesProjectsValueCustomAllowItemToPreset =
+  "all-custom";
+/** A set of environments, expressed as explicit slugs, a named preset, or both. At least one of `slugs` or `preset` must be set. */
+export interface UpdateProjectTrustedSourcesRequestTrustedSourcesProjectsValueCustomAllowItemTo {
+  slugs?:
+    | UpdateProjectTrustedSourcesRequestTrustedSourcesProjectsValueCustomAllowItemToSlugsList
+    | undefined;
+  preset?:
+    | UpdateProjectTrustedSourcesRequestTrustedSourcesProjectsValueCustomAllowItemToPreset
+    | (string & {})
+    | undefined;
+}
+export type UpdateProjectTrustedSourcesRequestTrustedSourcesProjectsValueCustomAllowItemFromSlugsList =
+  Array<string>;
+export type UpdateProjectTrustedSourcesRequestTrustedSourcesProjectsValueCustomAllowItemFromPreset =
+  "all-custom";
+/** A set of environments, expressed as explicit slugs, a named preset, or both. At least one of `slugs` or `preset` must be set. */
+export interface UpdateProjectTrustedSourcesRequestTrustedSourcesProjectsValueCustomAllowItemFrom {
+  slugs?:
+    | UpdateProjectTrustedSourcesRequestTrustedSourcesProjectsValueCustomAllowItemFromSlugsList
+    | undefined;
+  preset?:
+    | UpdateProjectTrustedSourcesRequestTrustedSourcesProjectsValueCustomAllowItemFromPreset
+    | (string & {})
+    | undefined;
+}
+export interface UpdateProjectTrustedSourcesRequestTrustedSourcesProjectsValueCustomAllowItem {
+  /** A set of environments, expressed as explicit slugs, a named preset, or both. At least one of `slugs` or `preset` must be set. */
+  to: UpdateProjectTrustedSourcesRequestTrustedSourcesProjectsValueCustomAllowItemTo;
+  /** A set of environments, expressed as explicit slugs, a named preset, or both. At least one of `slugs` or `preset` must be set. */
+  from: UpdateProjectTrustedSourcesRequestTrustedSourcesProjectsValueCustomAllowItemFrom;
+}
+/** Optional overrides for the default same-env-by-slug matching. An empty array denies all access and is only allowed for the current project. */
+export type UpdateProjectTrustedSourcesRequestTrustedSourcesProjectsValueCustomAllowList =
+  Array<UpdateProjectTrustedSourcesRequestTrustedSourcesProjectsValueCustomAllowItem>;
+export interface UpdateProjectTrustedSourcesRequestTrustedSourcesProjectsValue {
+  /** The label or description of the trusted source */
+  label?: string | undefined;
+  /** Optional overrides for the default same-env-by-slug matching. An empty array denies all access and is only allowed for the current project. */
+  customAllow?:
+    | UpdateProjectTrustedSourcesRequestTrustedSourcesProjectsValueCustomAllowList
+    | undefined;
+}
+export type UpdateProjectTrustedSourcesRequestTrustedSourcesProjectsMap = {
+  [key: string]: UpdateProjectTrustedSourcesRequestTrustedSourcesProjectsValue | undefined;
+};
+export type UpdateProjectTrustedSourcesRequestTrustedSourcesOidcProvidersValueItemToSlugsList =
+  Array<string>;
+export type UpdateProjectTrustedSourcesRequestTrustedSourcesOidcProvidersValueItemToPreset =
+  "all-custom";
+/** A set of environments, expressed as explicit slugs, a named preset, or both. At least one of `slugs` or `preset` must be set. */
+export interface UpdateProjectTrustedSourcesRequestTrustedSourcesOidcProvidersValueItemTo {
+  slugs?:
+    | UpdateProjectTrustedSourcesRequestTrustedSourcesOidcProvidersValueItemToSlugsList
+    | undefined;
+  preset?:
+    | UpdateProjectTrustedSourcesRequestTrustedSourcesOidcProvidersValueItemToPreset
+    | (string & {})
+    | undefined;
+}
+export type UpdateProjectTrustedSourcesRequestTrustedSourcesOidcProvidersValueItemClaimsValueList =
+  Array<string>;
+export type UpdateProjectTrustedSourcesRequestTrustedSourcesOidcProvidersValueItemClaimsMap = {
+  [key: string]:
+    | UpdateProjectTrustedSourcesRequestTrustedSourcesOidcProvidersValueItemClaimsValueList
+    | undefined;
+};
+export interface UpdateProjectTrustedSourcesRequestTrustedSourcesOidcProvidersValueItem {
+  /** The label or description of the trusted source */
+  label?: string | undefined;
+  /** A set of environments, expressed as explicit slugs, a named preset, or both. At least one of `slugs` or `preset` must be set. */
+  to: UpdateProjectTrustedSourcesRequestTrustedSourcesOidcProvidersValueItemTo;
+  claims: UpdateProjectTrustedSourcesRequestTrustedSourcesOidcProvidersValueItemClaimsMap;
+}
+export type UpdateProjectTrustedSourcesRequestTrustedSourcesOidcProvidersValueList =
+  Array<UpdateProjectTrustedSourcesRequestTrustedSourcesOidcProvidersValueItem>;
+export type UpdateProjectTrustedSourcesRequestTrustedSourcesOidcProvidersMap = {
+  [key: string]: UpdateProjectTrustedSourcesRequestTrustedSourcesOidcProvidersValueList | undefined;
+};
+/** Deployment Protection Trusted Sources */
+export interface UpdateProjectTrustedSourcesRequestTrustedSources {
+  /** Allow same-team Vercel CI access to preview and production deployments built from the same repository as the CI run. The deployment source repository, not the current project repository link, is authoritative. Defaults to enabled when not stored. Omitting this field preserves its stored value, including when trustedSources is cleared. Set true explicitly to re-enable. */
+  enableVercelCiSameRepository?: boolean | undefined;
+  projects?: UpdateProjectTrustedSourcesRequestTrustedSourcesProjectsMap | undefined;
+  oidcProviders?: UpdateProjectTrustedSourcesRequestTrustedSourcesOidcProvidersMap | undefined;
+}
+export interface UpdateProjectTrustedSourcesRequest {
+  /** The unique project identifier or the project name */
+  idOrName: string;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+  /** Deployment Protection Trusted Sources */
+  trustedSources: UpdateProjectTrustedSourcesRequestTrustedSources | null;
+}
+export type UpdateProjectTrustedSourcesResponseTrustedSourcesOidcProvidersValueItemToCase0Preset =
+  "all-custom";
+/** System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project. */
+export type UpdateProjectTrustedSourcesResponseTrustedSourcesOidcProvidersValueItemToCase0SlugsList =
+  Array<string>;
+/** The target envs on the current project that may be accessed. */
+export interface UpdateProjectTrustedSourcesResponseTrustedSourcesOidcProvidersValueItemToCase0 {
+  preset?:
+    | UpdateProjectTrustedSourcesResponseTrustedSourcesOidcProvidersValueItemToCase0Preset
+    | undefined;
+  /** System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project. */
+  slugs: UpdateProjectTrustedSourcesResponseTrustedSourcesOidcProvidersValueItemToCase0SlugsList;
+}
+export type UpdateProjectTrustedSourcesResponseTrustedSourcesOidcProvidersValueItemToCase1Preset =
+  "all-custom";
+/** System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project. */
+export type UpdateProjectTrustedSourcesResponseTrustedSourcesOidcProvidersValueItemToCase1SlugsList =
+  Array<string>;
+/** The target envs on the current project that may be accessed. */
+export interface UpdateProjectTrustedSourcesResponseTrustedSourcesOidcProvidersValueItemToCase1 {
+  preset: UpdateProjectTrustedSourcesResponseTrustedSourcesOidcProvidersValueItemToCase1Preset;
+  /** System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project. */
+  slugs?:
+    | UpdateProjectTrustedSourcesResponseTrustedSourcesOidcProvidersValueItemToCase1SlugsList
+    | undefined;
+}
+export type UpdateProjectTrustedSourcesResponseTrustedSourcesOidcProvidersValueItemTo =
+  | UpdateProjectTrustedSourcesResponseTrustedSourcesOidcProvidersValueItemToCase0
+  | UpdateProjectTrustedSourcesResponseTrustedSourcesOidcProvidersValueItemToCase1;
+export type UpdateProjectTrustedSourcesResponseTrustedSourcesOidcProvidersValueItemClaimsValueList =
+  Array<string>;
+export type UpdateProjectTrustedSourcesResponseTrustedSourcesOidcProvidersValueItemClaimsMap = {
+  [key: string]:
+    | UpdateProjectTrustedSourcesResponseTrustedSourcesOidcProvidersValueItemClaimsValueList
+    | undefined;
+};
+export interface UpdateProjectTrustedSourcesResponseTrustedSourcesOidcProvidersValueItem {
+  to: UpdateProjectTrustedSourcesResponseTrustedSourcesOidcProvidersValueItemTo;
+  claims: UpdateProjectTrustedSourcesResponseTrustedSourcesOidcProvidersValueItemClaimsMap;
+  label?: string | undefined;
+}
+export type UpdateProjectTrustedSourcesResponseTrustedSourcesOidcProvidersValueList =
+  Array<UpdateProjectTrustedSourcesResponseTrustedSourcesOidcProvidersValueItem>;
+export type UpdateProjectTrustedSourcesResponseTrustedSourcesOidcProvidersMap = {
+  [key: string]:
+    | UpdateProjectTrustedSourcesResponseTrustedSourcesOidcProvidersValueList
+    | undefined;
+};
+export type UpdateProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemFromCase0Preset =
+  "all-custom";
+/** System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project. */
+export type UpdateProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemFromCase0SlugsList =
+  Array<string>;
+/** The source envs on the trusted project that are allowed to access `to`. */
+export interface UpdateProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemFromCase0 {
+  preset?:
+    | UpdateProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemFromCase0Preset
+    | undefined;
+  /** System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project. */
+  slugs: UpdateProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemFromCase0SlugsList;
+}
+export type UpdateProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemFromCase1Preset =
+  "all-custom";
+/** System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project. */
+export type UpdateProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemFromCase1SlugsList =
+  Array<string>;
+/** The source envs on the trusted project that are allowed to access `to`. */
+export interface UpdateProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemFromCase1 {
+  preset: UpdateProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemFromCase1Preset;
+  /** System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project. */
+  slugs?:
+    | UpdateProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemFromCase1SlugsList
+    | undefined;
+}
+export type UpdateProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemFrom =
+  | UpdateProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemFromCase0
+  | UpdateProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemFromCase1;
+export type UpdateProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemToCase0Preset =
+  "all-custom";
+/** System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project. */
+export type UpdateProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemToCase0SlugsList =
+  Array<string>;
+/** The target envs on the current project that may be accessed. */
+export interface UpdateProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemToCase0 {
+  preset?:
+    | UpdateProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemToCase0Preset
+    | undefined;
+  /** System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project. */
+  slugs: UpdateProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemToCase0SlugsList;
+}
+export type UpdateProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemToCase1Preset =
+  "all-custom";
+/** System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project. */
+export type UpdateProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemToCase1SlugsList =
+  Array<string>;
+/** The target envs on the current project that may be accessed. */
+export interface UpdateProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemToCase1 {
+  preset: UpdateProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemToCase1Preset;
+  /** System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project. */
+  slugs?:
+    | UpdateProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemToCase1SlugsList
+    | undefined;
+}
+export type UpdateProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemTo =
+  | UpdateProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemToCase0
+  | UpdateProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemToCase1;
+/** Optional overrides for the default same-env-by-slug matching. Provide explicit rules to allow cross-env access or presets. An empty array denies all access and is only allowed for the current project. */
+export interface UpdateProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItem {
+  from: UpdateProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemFrom;
+  to: UpdateProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItemTo;
+}
+/** Optional overrides for the default same-env-by-slug matching. Provide explicit rules to allow cross-env access or presets. An empty array denies all access and is only allowed for the current project. */
+export type UpdateProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowList =
+  Array<UpdateProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowItem>;
+export interface UpdateProjectTrustedSourcesResponseTrustedSourcesProjectsValue {
+  /** Optional overrides for the default same-env-by-slug matching. Provide explicit rules to allow cross-env access or presets. An empty array denies all access and is only allowed for the current project. */
+  customAllow?:
+    | UpdateProjectTrustedSourcesResponseTrustedSourcesProjectsValueCustomAllowList
+    | undefined;
+  label?: string | undefined;
+}
+export type UpdateProjectTrustedSourcesResponseTrustedSourcesProjectsMap = {
+  [key: string]: UpdateProjectTrustedSourcesResponseTrustedSourcesProjectsValue | undefined;
+};
+export interface UpdateProjectTrustedSourcesResponseTrustedSources {
+  /** Allow same-team Vercel CI access to preview and production deployments built from the CI run's repository, using the deployment source rather than the current project repository link. Defaults to enabled when not stored; omitted or null Trusted Sources updates preserve the stored value. */
+  enableVercelCiSameRepository?: boolean | undefined;
+  oidcProviders?: UpdateProjectTrustedSourcesResponseTrustedSourcesOidcProvidersMap | undefined;
+  projects?: UpdateProjectTrustedSourcesResponseTrustedSourcesProjectsMap | undefined;
+}
+export interface UpdateProjectTrustedSourcesResponse {
+  trustedSources: UpdateProjectTrustedSourcesResponseTrustedSources | null;
+}
 export interface UploadProjectAvatarRequest {
   /** The unique project identifier or the project name. */
   idOrName: string;
@@ -30157,6 +30872,14 @@ export interface UploadProjectAvatarResponseCustomEnvironmentsItem {
 export type UploadProjectAvatarResponseCustomEnvironmentsList =
   Array<UploadProjectAvatarResponseCustomEnvironmentsItem>;
 export type UploadProjectAvatarResponseDataCache = CreateProjectResponseDataCache;
+export type UploadProjectAvatarResponseDefaultResourceConfigBuildMachineArchitecture =
+  | "arm64"
+  | "x86_64";
+export interface UploadProjectAvatarResponseDefaultResourceConfigBuildMachine {
+  architecture?:
+    | UploadProjectAvatarResponseDefaultResourceConfigBuildMachineArchitecture
+    | undefined;
+}
 export type UploadProjectAvatarResponseDefaultResourceConfigBuildMachineElasticReason =
   | "basic-floor"
   | "build-timeout-failure"
@@ -30247,6 +30970,7 @@ export type UploadProjectAvatarResponseDefaultResourceConfigBuildMachineType =
   | "turbo";
 /** Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`. */
 export interface UploadProjectAvatarResponseDefaultResourceConfig {
+  buildMachine?: UploadProjectAvatarResponseDefaultResourceConfigBuildMachine | undefined;
   buildMachineElasticLastUpdated?: number | undefined;
   buildMachineElasticReason?:
     | UploadProjectAvatarResponseDefaultResourceConfigBuildMachineElasticReason
@@ -30273,7 +30997,7 @@ export interface UploadProjectAvatarResponseDefaultResourceConfig {
   isNSNBDisabled?: boolean | undefined;
   buildMachineType?: UploadProjectAvatarResponseDefaultResourceConfigBuildMachineType | undefined;
 }
-/** Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects. */
+/** Deprecated. Use /v1/settings/deployment-retention instead. */
 export type UploadProjectAvatarResponseDeploymentExpiration =
   CreateProjectResponseDeploymentExpiration;
 export type UploadProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCase0Target =
@@ -30571,6 +31295,7 @@ export type UploadProjectAvatarResponseExpiration =
 export type UploadProjectAvatarResponseFeatures = CreateProjectResponseFeatures;
 export type UploadProjectAvatarResponseFramework =
   | "actix-web"
+  | "adonisjs"
   | "angular"
   | "ash"
   | "astro"
@@ -31080,6 +31805,8 @@ export interface UploadProjectAvatarResponseMicrofrontendsCase1 {
   freeProjectForLegacyLimits?: boolean | undefined;
   /** The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together. */
   groupIds: UploadProjectAvatarResponseMicrofrontendsCase1GroupIdsList;
+  /** Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments. */
+  inheritStandardProtectionAsAll?: boolean | undefined;
   isDefaultApp?: boolean | undefined;
   /** Whether observability data should be routed to this microfrontend project or a root project. */
   routeObservabilityToThisProject?: boolean | undefined;
@@ -31167,6 +31894,8 @@ export type UploadProjectAvatarResponsePermissionsAiGatewayByokCredentialsList =
 export type UploadProjectAvatarResponsePermissionsAiGatewayCreditsList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type UploadProjectAvatarResponsePermissionsAiGatewayGuardrailsList = Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type UploadProjectAvatarResponsePermissionsAiGatewayInferenceHooksList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type UploadProjectAvatarResponsePermissionsAiGatewayPrivateModelsList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
@@ -31424,6 +32153,8 @@ export type UploadProjectAvatarResponsePermissionsKmsIssuerList = Array<ACLActio
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type UploadProjectAvatarResponsePermissionsKmsProjectGrantList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type UploadProjectAvatarResponsePermissionsKmsSignatureList = Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type UploadProjectAvatarResponsePermissionsLogDrainList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type UploadProjectAvatarResponsePermissionsLogsList = Array<ACLAction>;
@@ -31552,6 +32283,10 @@ export type UploadProjectAvatarResponsePermissionsPerimeterLinkList = Array<ACLA
 export type UploadProjectAvatarResponsePermissionsPermissionsList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type UploadProjectAvatarResponsePermissionsPostgresList = Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type UploadProjectAvatarResponsePermissionsPostgresDatabaseList = Array<ACLAction>;
+/** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+export type UploadProjectAvatarResponsePermissionsPostgresDatabasePreviewList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
 export type UploadProjectAvatarResponsePermissionsPostgresStoreTokenSetList = Array<ACLAction>;
 /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
@@ -31835,6 +32570,10 @@ export interface UploadProjectAvatarResponsePermissions {
   aiGatewayCredits?: UploadProjectAvatarResponsePermissionsAiGatewayCreditsList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   aiGatewayGuardrails?: UploadProjectAvatarResponsePermissionsAiGatewayGuardrailsList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  aiGatewayInferenceHooks?:
+    | UploadProjectAvatarResponsePermissionsAiGatewayInferenceHooksList
+    | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   aiGatewayPrivateModels?:
     | UploadProjectAvatarResponsePermissionsAiGatewayPrivateModelsList
@@ -32144,6 +32883,8 @@ export interface UploadProjectAvatarResponsePermissions {
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   kmsProjectGrant?: UploadProjectAvatarResponsePermissionsKmsProjectGrantList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  kmsSignature?: UploadProjectAvatarResponsePermissionsKmsSignatureList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   logDrain?: UploadProjectAvatarResponsePermissionsLogDrainList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   logs?: UploadProjectAvatarResponsePermissionsLogsList | undefined;
@@ -32311,6 +33052,12 @@ export interface UploadProjectAvatarResponsePermissions {
   permissions?: UploadProjectAvatarResponsePermissionsPermissionsList | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   postgres?: UploadProjectAvatarResponsePermissionsPostgresList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  postgresDatabase?: UploadProjectAvatarResponsePermissionsPostgresDatabaseList | undefined;
+  /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
+  postgresDatabasePreview?:
+    | UploadProjectAvatarResponsePermissionsPostgresDatabasePreviewList
+    | undefined;
   /** Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary. */
   postgresStoreTokenSet?:
     | UploadProjectAvatarResponsePermissionsPostgresStoreTokenSetList
@@ -32645,6 +33392,10 @@ export type UploadProjectAvatarResponseProtectionBypassMap = {
 export type UploadProjectAvatarResponseProtectionConfigSandboxUrls =
   CreateProjectResponseProtectionConfigSandboxUrls;
 export type UploadProjectAvatarResponseProtectionConfig = CreateProjectResponseProtectionConfig;
+export type UploadProjectAvatarResponseResourceConfigBuildMachineArchitecture = "arm64" | "x86_64";
+export interface UploadProjectAvatarResponseResourceConfigBuildMachine {
+  architecture?: UploadProjectAvatarResponseResourceConfigBuildMachineArchitecture | undefined;
+}
 export type UploadProjectAvatarResponseResourceConfigBuildMachineElasticReason =
   | "basic-floor"
   | "build-timeout-failure"
@@ -32727,6 +33478,7 @@ export type UploadProjectAvatarResponseResourceConfigBuildMachineType =
   | "turbo";
 /** Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`. */
 export interface UploadProjectAvatarResponseResourceConfig {
+  buildMachine?: UploadProjectAvatarResponseResourceConfigBuildMachine | undefined;
   buildMachineElasticLastUpdated?: number | undefined;
   buildMachineElasticReason?:
     | UploadProjectAvatarResponseResourceConfigBuildMachineElasticReason
@@ -33009,6 +33761,7 @@ export interface UploadProjectAvatarResponseSecurity {
 /** Framework slug, when the service has one (omitted otherwise). */
 export type UploadProjectAvatarResponseServicesItemFramework =
   | "actix-web"
+  | "adonisjs"
   | "angular"
   | "ash"
   | "astro"
@@ -33450,7 +34203,7 @@ export interface UploadProjectAvatarResponse {
   dataCache?: CreateProjectResponseDataCache | undefined;
   /** Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`. */
   defaultResourceConfig: UploadProjectAvatarResponseDefaultResourceConfig;
-  /** Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects. */
+  /** Deprecated. Use /v1/settings/deployment-retention instead. */
   deploymentExpiration: CreateProjectResponseDeploymentExpiration;
   /** Project shape. `null` on a rule list clears the project's override for that rule type (fall back to team for every env); omitting is equivalent. Setting `deploymentPolicy` itself to `null` clears every override at once. Kept structurally distinct from {@link TeamDeploymentPolicy} so the two storage locations don't share a type by accident. */
   deploymentPolicy?: UploadProjectAvatarResponseDeploymentPolicy | null | undefined;
@@ -33579,8 +34332,8 @@ export const acceptProjectTransferRequest: API.OperationMethod<
   AcceptProjectTransferRequestError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1155, __c36, 3) as any as S.Schema<AcceptProjectTransferRequestRequest>,
-  output: __S(1160, __c36, 8) as any as S.Schema<AcceptProjectTransferRequestResponse>,
+  input: __S(1219, __c38, 3) as any as S.Schema<AcceptProjectTransferRequestRequest>,
+  output: __S(1223, __c38, 7) as any as S.Schema<AcceptProjectTransferRequestResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -33603,8 +34356,8 @@ export const addProjectDomain: API.OperationMethod<
   AddProjectDomainError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c38, 0) as any as S.Schema<AddProjectDomainRequest>,
-  output: __S(1250, __c39, 2) as any as S.Schema<AddProjectDomainResponse>,
+  input: __S(1312, __c41, 0) as any as S.Schema<AddProjectDomainRequest>,
+  output: __S(1346, __c42, 2) as any as S.Schema<AddProjectDomainResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -33626,8 +34379,8 @@ export const batchRemoveProjectEnv: API.OperationMethod<
   BatchRemoveProjectEnvError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<BatchRemoveProjectEnvRequest>,
-  output: __S(1281, __c40, 1) as any as S.Schema<BatchRemoveProjectEnvResponse>,
+  input: __S(1376, __c43, 0) as any as S.Schema<BatchRemoveProjectEnvRequest>,
+  output: __S(1377, __c43, 1) as any as S.Schema<BatchRemoveProjectEnvResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -33650,8 +34403,8 @@ export const createProject: API.OperationMethod<
   CreateProjectError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1317, __c41, 5) as any as S.Schema<CreateProjectRequest>,
-  output: __S(1353, __c42, 9) as any as S.Schema<CreateProjectResponse>,
+  input: __S(1414, __c44, 6) as any as S.Schema<CreateProjectRequest>,
+  output: __S(1792, __c56, 0) as any as S.Schema<CreateProjectResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -33674,8 +34427,8 @@ export const createProjectEnv: API.OperationMethod<
   CreateProjectEnvError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<CreateProjectEnvRequest>,
-  output: __S(4, __c0, 4) as any as S.Schema<CreateProjectEnvResponse>,
+  input: __S(3, __c0, 3) as any as S.Schema<CreateProjectEnvRequest>,
+  output: __S(11, __c0, 11) as any as S.Schema<CreateProjectEnvResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -33757,7 +34510,7 @@ export const deleteProjectAvatar: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<DeleteProjectAvatarRequest>,
-  output: __S(228, __c7, 4) as any as S.Schema<DeleteProjectAvatarResponse>,
+  output: __S(1792, __c56, 0) as any as S.Schema<DeleteProjectAvatarResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -33774,8 +34527,8 @@ export const editProjectEnv: API.OperationMethod<
   EditProjectEnvError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<EditProjectEnvRequest>,
-  output: __S(257, __c8, 1) as any as S.Schema<EditProjectEnvResponse>,
+  input: __S(224, __c7, 0) as any as S.Schema<EditProjectEnvRequest>,
+  output: __S(256, __c8, 0) as any as S.Schema<EditProjectEnvResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -33793,7 +34546,7 @@ export const filterProjectEnvs: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c9, 0) as any as S.Schema<FilterProjectEnvsRequest>,
-  output: __S(289, __c9, 1) as any as S.Schema<FilterProjectEnvsResponse>,
+  output: __S(294, __c9, 6) as any as S.Schema<FilterProjectEnvsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -33810,8 +34563,8 @@ export const getProject: API.OperationMethod<
   GetProjectError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<GetProjectRequest>,
-  output: __S(360, __c11, 8) as any as S.Schema<GetProjectResponse>,
+  input: __S(352, __c11, 0) as any as S.Schema<GetProjectRequest>,
+  output: __S(357, __c11, 5) as any as S.Schema<GetProjectResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -33829,7 +34582,7 @@ export const getProjectDomain: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<GetProjectDomainRequest>,
-  output: __S(1250, __c39, 2) as any as S.Schema<GetProjectDomainResponse>,
+  output: __S(1346, __c42, 2) as any as S.Schema<GetProjectDomainResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -33847,7 +34600,7 @@ export const getProjectDomains: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<GetProjectDomainsRequest>,
-  output: __S(417, __c13, 1) as any as S.Schema<GetProjectDomainsResponse>,
+  output: __S(419, __c13, 3) as any as S.Schema<GetProjectDomainsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -33865,7 +34618,7 @@ export const getProjectEnv: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(448, __c14, 0) as any as S.Schema<GetProjectEnvRequest>,
-  output: __S(449, __c14, 1) as any as S.Schema<GetProjectEnvResponse>,
+  output: __S(452, __c14, 4) as any as S.Schema<GetProjectEnvResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -33883,7 +34636,7 @@ export const getProjects: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(480, __c15, 0) as any as S.Schema<GetProjectsRequest>,
-  output: __S(481, __c15, 1) as any as S.Schema<GetProjectsResponse>,
+  output: __S(501, __c15, 21) as any as S.Schema<GetProjectsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -33928,6 +34681,24 @@ export const getProjectTrace: API.OperationMethod<
   span: "GetProjectTrace",
 }));
 
+export type GetProjectTrustedSourcesError = BadRequest | Forbidden | NotFound | VercelOpError;
+/** Get Trusted Sources Get the Deployment Protection Trusted Sources of a project. */
+export const getProjectTrustedSources: API.OperationMethod<
+  GetProjectTrustedSourcesRequest,
+  GetProjectTrustedSourcesResponse,
+  GetProjectTrustedSourcesError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(576, __c18, 0) as any as S.Schema<GetProjectTrustedSourcesRequest>,
+  output: __S(608, __c19, 0) as any as S.Schema<GetProjectTrustedSourcesResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetProjectTrustedSources",
+}));
+
 export type ListPromoteAliasesError = BadRequest | Forbidden | NotFound | VercelOpError;
 /** Gets a list of aliases with status for the current promote Get a list of aliases related to the last promote request with their mapping status */
 export const listPromoteAliases: API.OperationMethod<
@@ -33936,8 +34707,8 @@ export const listPromoteAliases: API.OperationMethod<
   ListPromoteAliasesError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<ListPromoteAliasesRequest>,
-  output: __S(577, __c18, 1) as any as S.Schema<ListPromoteAliasesResponse>,
+  input: __S(640, __c20, 0) as any as S.Schema<ListPromoteAliasesRequest>,
+  output: __S(645, __c20, 5) as any as S.Schema<ListPromoteAliasesResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -33954,8 +34725,8 @@ export const moveProjectDomain: API.OperationMethod<
   MoveProjectDomainError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<MoveProjectDomainRequest>,
-  output: __S(1250, __c39, 2) as any as S.Schema<MoveProjectDomainResponse>,
+  input: __S(672, __c21, 0) as any as S.Schema<MoveProjectDomainRequest>,
+  output: __S(1346, __c42, 2) as any as S.Schema<MoveProjectDomainResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -33972,7 +34743,7 @@ export const pauseProject: API.OperationMethod<
   PauseProjectError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<PauseProjectRequest>,
+  input: __S(704, __c22, 0) as any as S.Schema<PauseProjectRequest>,
   output: __S(160, __c5, 0) as any as S.Schema<PauseProjectResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
@@ -33990,8 +34761,8 @@ export const removeProjectDomain: API.OperationMethod<
   RemoveProjectDomainError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<RemoveProjectDomainRequest>,
-  output: __S(673, __c21, 1) as any as S.Schema<RemoveProjectDomainResponse>,
+  input: __S(736, __c23, 0) as any as S.Schema<RemoveProjectDomainRequest>,
+  output: __S(737, __c23, 1) as any as S.Schema<RemoveProjectDomainResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -34008,8 +34779,8 @@ export const removeProjectEnv: API.OperationMethod<
   RemoveProjectEnvError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<RemoveProjectEnvRequest>,
-  output: __S(705, __c22, 1) as any as S.Schema<RemoveProjectEnvResponse>,
+  input: __S(768, __c24, 0) as any as S.Schema<RemoveProjectEnvRequest>,
+  output: __S(772, __c24, 4) as any as S.Schema<RemoveProjectEnvResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -34032,7 +34803,7 @@ export const requestPromote: API.OperationMethod<
   RequestPromoteError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<RequestPromoteRequest>,
+  input: __S(800, __c25, 0) as any as S.Schema<RequestPromoteRequest>,
   output: __S(160, __c5, 0) as any as S.Schema<RequestPromoteResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: VercelServiceErrors,
@@ -34057,7 +34828,7 @@ export const requestRollback: API.OperationMethod<
   RequestRollbackError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<RequestRollbackRequest>,
+  input: __S(832, __c26, 0) as any as S.Schema<RequestRollbackRequest>,
   output: __S(160, __c5, 0) as any as S.Schema<RequestRollbackResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: VercelServiceErrors,
@@ -34075,7 +34846,7 @@ export const unpauseProject: API.OperationMethod<
   UnpauseProjectError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<UnpauseProjectRequest>,
+  input: __S(864, __c27, 0) as any as S.Schema<UnpauseProjectRequest>,
   output: __S(160, __c5, 0) as any as S.Schema<UnpauseProjectResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
@@ -34098,8 +34869,8 @@ export const updateMicrofrontends: API.OperationMethod<
   UpdateMicrofrontendsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<UpdateMicrofrontendsRequest>,
-  output: __S(868, __c27, 4) as any as S.Schema<UpdateMicrofrontendsResponse>,
+  input: __S(896, __c28, 0) as any as S.Schema<UpdateMicrofrontendsRequest>,
+  output: __S(1792, __c56, 0) as any as S.Schema<UpdateMicrofrontendsResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -34122,8 +34893,8 @@ export const updateProject: API.OperationMethod<
   UpdateProjectError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(920, __c28, 24) as any as S.Schema<UpdateProjectRequest>,
-  output: __S(956, __c29, 28) as any as S.Schema<UpdateProjectResponse>,
+  input: __S(963, __c30, 3) as any as S.Schema<UpdateProjectRequest>,
+  output: __S(1792, __c56, 0) as any as S.Schema<UpdateProjectResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -34140,8 +34911,8 @@ export const updateProjectDomain: API.OperationMethod<
   UpdateProjectDomainError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c30, 0) as any as S.Schema<UpdateProjectDomainRequest>,
-  output: __S(1250, __c39, 2) as any as S.Schema<UpdateProjectDomainResponse>,
+  input: __S(1024, __c32, 0) as any as S.Schema<UpdateProjectDomainRequest>,
+  output: __S(1346, __c42, 2) as any as S.Schema<UpdateProjectDomainResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -34163,8 +34934,8 @@ export const updateProjectProtectionBypass: API.OperationMethod<
   UpdateProjectProtectionBypassError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(995, __c31, 3) as any as S.Schema<UpdateProjectProtectionBypassRequest>,
-  output: __S(997, __c31, 5) as any as S.Schema<UpdateProjectProtectionBypassResponse>,
+  input: __S(1059, __c33, 3) as any as S.Schema<UpdateProjectProtectionBypassRequest>,
+  output: __S(1060, __c33, 4) as any as S.Schema<UpdateProjectProtectionBypassResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -34188,8 +34959,8 @@ export const updateProjectsByProjectIdRollbackByDeploymentIdUpdateDescription: A
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1024,
-    __c32,
+    1088,
+    __c34,
     0,
   ) as any as S.Schema<UpdateProjectsByProjectIdRollbackByDeploymentIdUpdateDescriptionRequest>,
   output: __S(
@@ -34205,6 +34976,29 @@ export const updateProjectsByProjectIdRollbackByDeploymentIdUpdateDescription: A
   span: "UpdateProjectsByProjectIdRollbackByDeploymentIdUpdateDescription",
 }));
 
+export type UpdateProjectTrustedSourcesError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | VercelOpError;
+/** Update Trusted Sources Replace the Deployment Protection Trusted Sources of a project. Send `null` to clear them. */
+export const updateProjectTrustedSources: API.OperationMethod<
+  UpdateProjectTrustedSourcesRequest,
+  UpdateProjectTrustedSourcesResponse,
+  UpdateProjectTrustedSourcesError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1120, __c35, 0) as any as S.Schema<UpdateProjectTrustedSourcesRequest>,
+  output: __S(608, __c19, 0) as any as S.Schema<UpdateProjectTrustedSourcesResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateProjectTrustedSources",
+}));
+
 export type UploadProjectAvatarError = BadRequest | Forbidden | NotFound | VercelOpError;
 /** Upload a project avatar Upload an image as the avatar of the project identified by `idOrName`. The request body is the raw bytes of a JPG, PNG, or SVG image; the `Content-Type` header must declare which. SVG payloads are sanitized and optimized server-side before storage. The final SHA-1 of the stored bytes becomes the project's `avatar` value. By default, also clears `avatarDarkMode` so the uploaded image is used in both themes until a later deployment detects a dark icon. An explicit colorScheme updates only that variant. The actual upload pipeline (validation, sanitization, S3 write, conditional `updateProject`, and event emission) lives in the shared `@api/project-avatar-upload` helper so it can be reused by background workers. */
 export const uploadProjectAvatar: API.OperationMethod<
@@ -34213,8 +35007,8 @@ export const uploadProjectAvatar: API.OperationMethod<
   UploadProjectAvatarError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<UploadProjectAvatarRequest>,
-  output: __S(1092, __c34, 4) as any as S.Schema<UploadProjectAvatarResponse>,
+  input: __S(1152, __c36, 0) as any as S.Schema<UploadProjectAvatarRequest>,
+  output: __S(1792, __c56, 0) as any as S.Schema<UploadProjectAvatarResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -34224,15 +35018,15 @@ export const uploadProjectAvatar: API.OperationMethod<
 }));
 
 export type VerifyProjectDomainError = BadRequest | Forbidden | NotFound | VercelOpError;
-/** Verify project domain Attempts to verify a project domain with `verified = false` by checking the correctness of the project domain's `verification` challenge. */
+/** Verify project domain Attempts to verify a project domain with `verified = false` by checking the correctness of the project domain's `verification` challenge. When HTTP verification is enabled and both probes fail, a verification error can include `error.httpVerification.attempts`. The array has one entry for `http://` and one for `https://`. Each entry contains the challenge `url`, a failure `reason`, and the HTTP `status` when available. Possible reasons are `redirect`, `unexpected_status`, `timeout`, `body_mismatch`, `response_too_large`, and `request_failed`. */
 export const verifyProjectDomain: API.OperationMethod<
   VerifyProjectDomainRequest,
   VerifyProjectDomainResponse,
   VerifyProjectDomainError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c35, 0) as any as S.Schema<VerifyProjectDomainRequest>,
-  output: __S(1121, __c35, 1) as any as S.Schema<VerifyProjectDomainResponse>,
+  input: __S(1184, __c37, 0) as any as S.Schema<VerifyProjectDomainRequest>,
+  output: __S(1185, __c37, 1) as any as S.Schema<VerifyProjectDomainResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -34247,14 +35041,64 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          key: S.String,
+          value: S.String.pipe(T.SensitiveValue({})),
+          type: S.String,
+          target: S.optional(__S(1440, __c45, 0)),
+          gitBranch: S.optional(S.NullOr(S.String)),
+          comment: S.optional(S.String),
+          customEnvironmentIds: S.optional(__S(1248, __c39, 0)),
+        }),
+      ).annotate({ identifier: "CreateProjectEnvRequestBodyCase0" });
+    case 1:
+      return S.Array(__S(0, __c0, 0));
+    case 2:
+      return S.Union([__S(0, __c0, 0), __S(1, __c0, 1)]);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           idOrName: S.String.pipe(T.Label()),
           upsert: S.optional(S.String.pipe(T.Query())),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-          body: S.Unknown.pipe(T.HttpBody()),
+          body: __S(2, __c0, 2).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "POST", uri: "/v10/projects/{idOrName}/env", code: 200 })),
       ).annotate({ identifier: "CreateProjectEnvRequest" });
-    case 1:
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          comment: S.optional(S.String),
+          configurationId: S.optional(S.NullOr(S.String)),
+          contentHint: S.optional(S.NullOr(__S(1444, __c45, 4))),
+          createdAt: S.optional(S.Number),
+          createdBy: S.optional(S.NullOr(S.String)),
+          customEnvironmentIds: S.optional(__S(1248, __c39, 0)),
+          decrypted: S.optional(S.Boolean),
+          edgeConfigId: S.optional(S.NullOr(S.String)),
+          edgeConfigTokenId: S.optional(S.NullOr(S.String)),
+          gitBranch: S.optional(S.String),
+          id: S.optional(S.String),
+          internalContentHint: S.optional(S.NullOr(__S(1472, __c46, 0))),
+          key: S.String,
+          legacyValue: S.optional(S.String),
+          sunsetSecretId: S.optional(S.String),
+          target: S.optional(__S(1445, __c45, 5)),
+          type: S.String,
+          updatedAt: S.optional(S.Number),
+          updatedBy: S.optional(S.NullOr(S.String)),
+          value: S.String.pipe(T.SensitiveValue({})),
+          visibility: S.optional(S.String),
+          vsmValue: S.optional(S.String),
+          system: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "CreateProjectEnvResponseCreatedCase0" });
+    case 5:
+      return S.Array(__S(4, __c0, 4));
+    case 6:
+      return S.Union([__S(4, __c0, 4), __S(5, __c0, 5)]);
+    case 7:
+      return S.Union([S.String, __S(1440, __c45, 0)]);
+    case 8:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
@@ -34266,23 +35110,23 @@ function __c0(j: number): any {
           link: S.optional(S.String),
           message: S.String,
           project: S.optional(S.String),
-          target: S.optional(S.Unknown),
-          value: S.optional(S.Unknown),
+          target: S.optional(__S(1445, __c45, 5)),
+          value: S.optional(__S(7, __c0, 7)),
         }),
       ).annotate({ identifier: "CreateProjectEnvResponseFailedItemError" });
-    case 2:
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          error: __S(1, __c0, 1),
+          error: __S(8, __c0, 8),
         }),
       ).annotate({ identifier: "CreateProjectEnvResponseFailedItem" });
-    case 3:
-      return S.Array(__S(2, __c0, 2));
-    case 4:
+    case 10:
+      return S.Array(__S(9, __c0, 9));
+    case 11:
       return S.suspend(() =>
         S.Struct({
-          created: S.optional(S.Unknown),
-          failed: __S(3, __c0, 3),
+          created: S.optional(__S(6, __c0, 6)),
+          failed: __S(10, __c0, 10),
         }),
       ).annotate({ identifier: "CreateProjectEnvResponse" });
   }
@@ -34362,466 +35206,9 @@ function __c6(j: number): any {
           slug: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/v1/projects/{idOrName}/avatar", code: 200 })),
       ).annotate({ identifier: "DeleteProjectAvatarRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          alias: S.optional(__S(1184, __c37, 0)),
-          aliasAssigned: S.optional(S.NullOr(S.Unknown)),
-          aliasError: S.optional(S.NullOr(__S(1443, __c45, 3))),
-          aliasFinal: S.optional(S.NullOr(S.String)),
-          automaticAliases: S.optional(__S(1184, __c37, 0)),
-          branchMatcher: S.optional(__S(1444, __c45, 4)),
-          buildingAt: S.optional(S.Number),
-          builds: S.optional(__S(1446, __c45, 6)),
-          checksConclusion: S.optional(S.String),
-          checksState: S.optional(S.String),
-          connectBuildsEnabled: S.optional(S.Boolean),
-          connectConfigurationId: S.optional(S.String),
-          createdAt: S.Number,
-          createdIn: S.String,
-          creator: S.NullOr(__S(1447, __c45, 7)),
-          deletedAt: S.optional(S.Number),
-          deploymentHostname: S.String,
-          forced: S.optional(S.Boolean),
-          id: S.String,
-          meta: S.optional(__S(1408, __c44, 0)),
-          monorepoManager: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          oidcTokenClaims: S.optional(__S(1448, __c45, 8)),
-          plan: S.String,
-          previewCommentsEnabled: S.optional(S.Boolean),
-          private: S.Boolean,
-          readyAt: S.optional(S.Number),
-          readyState: S.String,
-          readySubstate: S.optional(S.String),
-          requestedAt: S.optional(S.Number),
-          target: S.optional(S.NullOr(S.String)),
-          teamId: S.optional(S.NullOr(S.String)),
-          type: S.String,
-          url: S.String,
-          userId: S.optional(S.String),
-          withCache: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "DeleteProjectAvatarResponseAliasItemDeployment" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          configuredBy: S.optional(S.NullOr(S.String)),
-          configuredChangedAt: S.optional(S.NullOr(S.Number)),
-          createdAt: S.optional(S.NullOr(S.Number)),
-          deployment: S.NullOr(__S(193, __c6, 1)),
-          domain: S.String,
-          environment: S.String,
-          gitBranch: S.optional(S.NullOr(S.String)),
-          redirect: S.optional(S.NullOr(S.String)),
-          redirectStatusCode: S.optional(S.NullOr(S.Number)),
-          target: S.String,
-        }),
-      ).annotate({ identifier: "DeleteProjectAvatarResponseAliasItem" });
-    case 3:
-      return S.Array(__S(194, __c6, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          buildMachineElasticLastUpdated: S.optional(S.Number),
-          buildMachineElasticReason: S.optional(S.String),
-          buildMachineElasticTransition: S.optional(__S(1461, __c45, 21)),
-          buildMachineSelection: S.optional(S.String),
-          buildQueue: S.optional(__S(1442, __c45, 2)),
-          elasticBuildMachine: S.optional(S.Unknown),
-          elasticConcurrencyEnabled: S.optional(S.Boolean),
-          enableFunctionsBeta: S.optional(S.Boolean),
-          fluid: S.optional(S.Boolean),
-          functionDefaultMemoryType: S.optional(S.String),
-          functionDefaultRegions: __S(1184, __c37, 0),
-          functionDefaultTimeout: S.optional(S.Number),
-          functionZeroConfigFailover: S.optional(S.Boolean),
-          isNSNBDisabled: S.optional(S.Boolean),
-          buildMachineType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DeleteProjectAvatarResponseDefaultResourceConfig" });
-    case 5:
-      return S.Array(S.Unknown);
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.Boolean,
-          environments: __S(197, __c6, 5),
-          sources: __S(1376, __c43, 0),
-        }),
-      ).annotate({
-        identifier: "DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItem",
-      });
-    case 7:
-      return S.Array(__S(198, __c6, 6));
-    case 8:
-      return S.Array(S.Unknown);
-    case 9:
-      return S.Array(S.Unknown);
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.Boolean,
-          environments: __S(200, __c6, 8),
-          sources: __S(201, __c6, 9),
-        }),
-      ).annotate({ identifier: "DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItem" });
-    case 11:
-      return S.Array(__S(202, __c6, 10));
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          deploymentSources: S.optional(S.NullOr(__S(199, __c6, 7))),
-          gitSources: S.optional(S.NullOr(__S(203, __c6, 11))),
-        }),
-      ).annotate({ identifier: "DeleteProjectAvatarResponseDeploymentPolicy" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.String,
-          dismissedAt: S.Number,
-          key: S.String,
-          value: S.NullOr(S.Unknown),
-        }),
-      ).annotate({ identifier: "DeleteProjectAvatarResponseDismissedToastsItem" });
-    case 14:
-      return S.Array(__S(205, __c6, 13));
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          comment: S.optional(S.String),
-          configurationId: S.optional(S.NullOr(S.String)),
-          contentHint: S.optional(S.NullOr(S.Unknown)),
-          createdAt: S.optional(S.Number),
-          createdBy: S.optional(S.NullOr(S.String)),
-          customEnvironmentIds: S.optional(__S(1184, __c37, 0)),
-          decrypted: S.optional(S.Boolean),
-          edgeConfigId: S.optional(S.NullOr(S.String)),
-          edgeConfigTokenId: S.optional(S.NullOr(S.String)),
-          gitBranch: S.optional(S.String),
-          id: S.optional(S.String),
-          internalContentHint: S.optional(S.NullOr(__S(1377, __c43, 1))),
-          key: S.String,
-          legacyValue: S.optional(S.String),
-          sunsetSecretId: S.optional(S.String),
-          target: S.optional(S.Unknown),
-          type: S.String,
-          updatedAt: S.optional(S.Number),
-          updatedBy: S.optional(S.NullOr(S.String)),
-          value: S.String.pipe(T.SensitiveValue({})),
-          visibility: S.optional(S.String),
-          vsmValue: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DeleteProjectAvatarResponseEnvItem" });
-    case 16:
-      return S.Array(__S(207, __c6, 15));
-    case 17:
-      return S.Array(S.Unknown);
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          alias: S.optional(__S(1184, __c37, 0)),
-          aliasAssigned: S.optional(S.NullOr(S.Unknown)),
-          aliasError: S.optional(S.NullOr(__S(1443, __c45, 3))),
-          aliasFinal: S.optional(S.NullOr(S.String)),
-          automaticAliases: S.optional(__S(1184, __c37, 0)),
-          branchMatcher: S.optional(__S(1444, __c45, 4)),
-          buildingAt: S.optional(S.Number),
-          builds: S.optional(__S(1446, __c45, 6)),
-          checksConclusion: S.optional(S.String),
-          checksState: S.optional(S.String),
-          connectBuildsEnabled: S.optional(S.Boolean),
-          connectConfigurationId: S.optional(S.String),
-          createdAt: S.Number,
-          createdIn: S.String,
-          creator: S.NullOr(__S(1447, __c45, 7)),
-          deletedAt: S.optional(S.Number),
-          deploymentHostname: S.String,
-          forced: S.optional(S.Boolean),
-          id: S.String,
-          meta: S.optional(__S(1408, __c44, 0)),
-          monorepoManager: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          oidcTokenClaims: S.optional(__S(1448, __c45, 8)),
-          plan: S.String,
-          previewCommentsEnabled: S.optional(S.Boolean),
-          private: S.Boolean,
-          readyAt: S.optional(S.Number),
-          readyState: S.String,
-          readySubstate: S.optional(S.String),
-          requestedAt: S.optional(S.Number),
-          target: S.optional(S.NullOr(S.String)),
-          teamId: S.optional(S.NullOr(S.String)),
-          type: S.String,
-          url: S.String,
-          userId: S.optional(S.String),
-          withCache: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "DeleteProjectAvatarResponseLatestDeploymentsItem" });
-    case 19:
-      return S.Array(__S(210, __c6, 18));
-    case 20:
-      return S.Record(S.String, S.Unknown);
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          buildMachineElasticLastUpdated: S.optional(S.Number),
-          buildMachineElasticReason: S.optional(S.String),
-          buildMachineElasticTransition: S.optional(__S(1461, __c45, 21)),
-          buildMachineSelection: S.optional(S.String),
-          buildQueue: S.optional(__S(1442, __c45, 2)),
-          elasticBuildMachine: S.optional(S.Unknown),
-          elasticConcurrencyEnabled: S.optional(S.Boolean),
-          enableFunctionsBeta: S.optional(S.Boolean),
-          fluid: S.optional(S.Boolean),
-          functionDefaultMemoryType: S.optional(S.String),
-          functionDefaultRegions: __S(1184, __c37, 0),
-          functionDefaultTimeout: S.optional(S.Number),
-          functionZeroConfigFailover: S.optional(S.Boolean),
-          isNSNBDisabled: S.optional(S.Boolean),
-          buildMachineType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DeleteProjectAvatarResponseResourceConfig" });
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          createdAt: S.Number,
-          description: S.String,
-          principal: S.optional(S.Unknown),
-          userId: S.optional(S.String),
-          username: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DeleteProjectAvatarResponseRollbackDescription" });
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.String,
-          actionDuration: S.optional(S.NullOr(S.String)),
-          bypassSystem: S.optional(S.NullOr(S.Boolean)),
-          logHeaders: S.optional(S.Unknown),
-          rateLimit: S.optional(S.NullOr(__S(1487, __c46, 15))),
-          redirect: S.optional(S.NullOr(__S(1488, __c46, 16))),
-        }),
-      ).annotate({ identifier: "DeleteProjectAvatarResponseSecurityRulesetsValue" });
-    case 24:
-      return S.Record(S.String, __S(215, __c6, 23));
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          attackModeActiveUntil: S.optional(S.NullOr(S.Number)),
-          attackModeEnabled: S.optional(S.Boolean),
-          attackModeUpdatedAt: S.optional(S.Number),
-          botIdEnabled: S.optional(S.Boolean),
-          botIdRoutes: S.optional(__S(1484, __c46, 12)),
-          firewallBypassIps: S.optional(__S(1184, __c37, 0)),
-          firewallConfigVersion: S.optional(S.Number),
-          firewallEnabled: S.optional(S.Boolean),
-          firewallSeawallEnabled: S.optional(S.Boolean),
-          firewallUpdatedAt: S.optional(S.Number),
-          ja3Enabled: S.optional(S.Boolean),
-          ja4Enabled: S.optional(S.Boolean),
-          log_headers: S.optional(S.Unknown),
-          managedRules: S.optional(S.NullOr(__S(1486, __c46, 14))),
-          pageIntegrityEnabled: S.optional(S.Boolean),
-          rulesets: S.optional(__S(216, __c6, 24)),
-        }),
-      ).annotate({ identifier: "DeleteProjectAvatarResponseSecurity" });
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          alias: S.optional(__S(1184, __c37, 0)),
-          aliasAssigned: S.optional(S.NullOr(S.Unknown)),
-          aliasError: S.optional(S.NullOr(__S(1443, __c45, 3))),
-          aliasFinal: S.optional(S.NullOr(S.String)),
-          automaticAliases: S.optional(__S(1184, __c37, 0)),
-          branchMatcher: S.optional(__S(1444, __c45, 4)),
-          buildingAt: S.optional(S.Number),
-          builds: S.optional(__S(1446, __c45, 6)),
-          checksConclusion: S.optional(S.String),
-          checksState: S.optional(S.String),
-          connectBuildsEnabled: S.optional(S.Boolean),
-          connectConfigurationId: S.optional(S.String),
-          createdAt: S.Number,
-          createdIn: S.String,
-          creator: S.NullOr(__S(1447, __c45, 7)),
-          deletedAt: S.optional(S.Number),
-          deploymentHostname: S.String,
-          forced: S.optional(S.Boolean),
-          id: S.String,
-          meta: S.optional(__S(1408, __c44, 0)),
-          monorepoManager: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          oidcTokenClaims: S.optional(__S(1448, __c45, 8)),
-          plan: S.String,
-          previewCommentsEnabled: S.optional(S.Boolean),
-          private: S.Boolean,
-          readyAt: S.optional(S.Number),
-          readyState: S.String,
-          readySubstate: S.optional(S.String),
-          requestedAt: S.optional(S.Number),
-          target: S.optional(S.NullOr(S.String)),
-          teamId: S.optional(S.NullOr(S.String)),
-          type: S.String,
-          url: S.String,
-          userId: S.optional(S.String),
-          withCache: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "DeleteProjectAvatarResponseTargetsValue" });
-    case 27:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(218, __c6, 26)));
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          to: S.Unknown,
-          claims: __S(1497, __c46, 25),
-          label: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DeleteProjectAvatarResponseTrustedSourcesOidcProvidersValueItem" });
-    case 29:
-      return S.Array(__S(220, __c6, 28));
-    case 30:
-      return S.Record(S.String, __S(221, __c6, 29));
-    case 31:
-      return S.suspend(() =>
-        S.Struct({
-          from: S.Unknown,
-          to: S.Unknown,
-        }),
-      ).annotate({
-        identifier: "DeleteProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItem",
-      });
   }
 }
 function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(223, __c6, 31));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          customAllow: S.optional(__S(224, __c7, 0)),
-          label: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DeleteProjectAvatarResponseTrustedSourcesProjectsValue" });
-    case 2:
-      return S.Record(S.String, __S(225, __c7, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          enableVercelCiSameRepository: S.optional(S.Boolean),
-          oidcProviders: S.optional(__S(222, __c6, 30)),
-          projects: S.optional(__S(226, __c7, 2)),
-        }),
-      ).annotate({ identifier: "DeleteProjectAvatarResponseTrustedSources" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String,
-          alias: __S(195, __c6, 3),
-          analytics: S.optional(__S(1449, __c45, 9)),
-          appliedCve55182Migration: S.optional(S.Boolean),
-          autoAssignCustomDomains: S.optional(S.Boolean),
-          autoAssignCustomDomainsUpdatedBy: S.optional(S.String),
-          autoExposeSystemEnvs: S.optional(S.Boolean),
-          avatar: S.optional(S.NullOr(S.String)),
-          avatarDarkMode: S.optional(S.NullOr(S.String)),
-          blobs: S.optional(__S(1450, __c45, 10)),
-          buildCommand: S.optional(S.NullOr(S.String)),
-          commandForIgnoringBuildStep: S.optional(S.NullOr(S.String)),
-          concurrencyBucketName: S.optional(S.String),
-          connectBuildsEnabled: S.optional(S.Boolean),
-          connectConfigurationId: S.optional(S.NullOr(S.String)),
-          connectConfigurations: S.optional(S.NullOr(__S(1453, __c45, 13))),
-          createdAt: S.optional(S.Number),
-          creator: S.optional(S.Unknown),
-          crons: S.optional(__S(1456, __c45, 16)),
-          customEnvironments: S.optional(__S(1459, __c45, 19)),
-          customerSupportCodeVisibility: S.optional(S.Boolean),
-          dataCache: S.optional(__S(1460, __c45, 20)),
-          defaultResourceConfig: __S(196, __c6, 4),
-          deploymentExpiration: __S(1462, __c45, 22),
-          deploymentPolicy: S.optional(S.NullOr(__S(204, __c6, 12))),
-          devCommand: S.optional(S.NullOr(S.String)),
-          directoryListing: S.Boolean,
-          dismissedToasts: S.optional(__S(206, __c6, 14)),
-          enableAffectedProjectsDeployments: S.optional(S.Boolean),
-          enableExternalRewriteCaching: S.optional(S.Boolean),
-          enablePreviewFeedback: S.optional(S.NullOr(S.Boolean)),
-          enableProductionFeedback: S.optional(S.NullOr(S.Boolean)),
-          env: S.optional(__S(208, __c6, 16)),
-          expiration: S.optional(S.Unknown),
-          features: S.optional(__S(1463, __c45, 23)),
-          framework: S.optional(S.NullOr(S.String)),
-          gitComments: S.optional(__S(1464, __c45, 24)),
-          gitForkProtection: S.optional(S.Boolean),
-          gitLFS: S.optional(S.Boolean),
-          gitProviderOptions: S.optional(__S(1466, __c45, 26)),
-          hasActiveBranches: S.optional(S.Boolean),
-          hasDeployments: S.optional(S.Boolean),
-          id: S.String,
-          installCommand: S.optional(S.NullOr(S.String)),
-          internalRoutes: S.optional(__S(209, __c6, 17)),
-          ipBuckets: S.optional(__S(1468, __c45, 28)),
-          jobs: S.optional(__S(1470, __c45, 30)),
-          lastAliasRequest: S.optional(S.NullOr(__S(1471, __c45, 31))),
-          lastRollbackTarget: S.optional(S.NullOr(S.Unknown)),
-          latestDeployments: S.optional(__S(211, __c6, 19)),
-          link: S.optional(S.Unknown),
-          live: S.optional(S.Boolean),
-          microfrontends: S.optional(S.Unknown),
-          name: S.String,
-          nodeVersion: S.String,
-          oidcTokenConfig: S.optional(__S(1441, __c45, 1)),
-          optionsAllowlist: S.optional(S.NullOr(__S(1474, __c46, 2))),
-          outputDirectory: S.optional(S.NullOr(S.String)),
-          passiveConnectConfigurationId: S.optional(S.NullOr(S.String)),
-          passport: S.optional(S.NullOr(__S(1475, __c46, 3))),
-          passwordProtection: S.optional(S.NullOr(__S(1440, __c45, 0))),
-          paused: S.optional(S.Boolean),
-          permissions: S.optional(__S(1476, __c46, 4)),
-          previewDeploymentsDisabled: S.optional(S.Boolean),
-          previewDeploymentSuffix: S.optional(S.NullOr(S.String)),
-          productionDeploymentsFastLane: S.optional(S.Boolean),
-          protectedSourcemaps: S.optional(S.Boolean),
-          protectionBypass: S.optional(__S(212, __c6, 20)),
-          protectionConfig: S.optional(__S(1478, __c46, 6)),
-          resourceConfig: __S(213, __c6, 21),
-          rollbackDescription: S.optional(__S(214, __c6, 22)),
-          rollingRelease: S.optional(S.NullOr(__S(1481, __c46, 9))),
-          rootDirectory: S.optional(S.NullOr(S.String)),
-          sandbox: S.optional(__S(1482, __c46, 10)),
-          security: S.optional(__S(217, __c6, 25)),
-          serverlessFunctionRegion: S.optional(S.String),
-          serverlessFunctionZeroConfigFailover: S.optional(S.Boolean),
-          services: S.optional(__S(1490, __c46, 18)),
-          skewProtectionAllowedDomains: S.optional(__S(1184, __c37, 0)),
-          skewProtectionBoundaryAt: S.optional(S.Number),
-          skewProtectionMaxAge: S.optional(S.Number),
-          skipGitConnectDuringLink: S.optional(S.Boolean),
-          sourceFilesOutsideRootDirectory: S.optional(S.Boolean),
-          speedInsights: S.optional(__S(1491, __c46, 19)),
-          ssoProtection: S.optional(S.NullOr(__S(1492, __c46, 20))),
-          staticIps: S.optional(__S(1493, __c46, 21)),
-          targets: S.optional(__S(219, __c6, 27)),
-          tier: S.optional(S.String),
-          tracing: S.optional(__S(1496, __c46, 24)),
-          transferCompletedAt: S.optional(S.Number),
-          transferredFromAccountId: S.optional(S.String),
-          transferStartedAt: S.optional(S.Number),
-          transferToAccountId: S.optional(S.String),
-          trustedIps: S.optional(S.NullOr(S.Unknown)),
-          trustedSources: S.optional(S.NullOr(__S(227, __c7, 3))),
-          updatedAt: S.optional(S.Number),
-          usageStatus: S.optional(__S(1498, __c46, 26)),
-          v0: S.optional(S.Boolean),
-          v0Created: S.optional(S.Boolean),
-          vercelFlags: S.optional(__S(1499, __c46, 27)),
-          webAnalytics: S.optional(__S(1500, __c46, 28)),
-        }),
-      ).annotate({ identifier: "DeleteProjectAvatarResponse" });
-  }
-}
-function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34831,33 +35218,37 @@ function __c8(j: number): any {
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
           key: S.optional(S.String),
-          target: S.optional(__S(1376, __c43, 0)),
+          target: S.optional(__S(1440, __c45, 0)),
           gitBranch: S.optional(S.NullOr(S.String)),
           type: S.optional(S.String),
           value: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          customEnvironmentIds: S.optional(__S(1184, __c37, 0)),
+          customEnvironmentIds: S.optional(__S(1248, __c39, 0)),
           comment: S.optional(S.String),
         }).pipe(T.Http({ method: "PATCH", uri: "/v9/projects/{idOrName}/env/{id}", code: 200 })),
       ).annotate({ identifier: "EditProjectEnvRequest" });
-    case 1:
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           comment: S.optional(S.String),
           configurationId: S.optional(S.NullOr(S.String)),
-          contentHint: S.optional(S.NullOr(S.Unknown)),
+          contentHint: S.optional(S.NullOr(__S(1444, __c45, 4))),
           createdAt: S.optional(S.Number),
           createdBy: S.optional(S.NullOr(S.String)),
-          customEnvironmentIds: S.optional(__S(1184, __c37, 0)),
+          customEnvironmentIds: S.optional(__S(1248, __c39, 0)),
           decrypted: S.optional(S.Boolean),
           edgeConfigId: S.optional(S.NullOr(S.String)),
           edgeConfigTokenId: S.optional(S.NullOr(S.String)),
           gitBranch: S.optional(S.String),
           id: S.optional(S.String),
-          internalContentHint: S.optional(S.NullOr(__S(1377, __c43, 1))),
+          internalContentHint: S.optional(S.NullOr(__S(1472, __c46, 0))),
           key: S.String,
           legacyValue: S.optional(S.String),
           sunsetSecretId: S.optional(S.String),
-          target: S.optional(S.Unknown),
+          target: S.optional(__S(1445, __c45, 5)),
           type: S.String,
           updatedAt: S.optional(S.Number),
           updatedBy: S.optional(S.NullOr(S.String)),
@@ -34883,12 +35274,68 @@ function __c9(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v10/projects/{idOrName}/env", code: 200 })),
       ).annotate({ identifier: "FilterProjectEnvsRequest" });
     case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() =>
+        S.Struct({
+          comment: S.optional(S.String),
+          configurationId: S.optional(S.NullOr(S.String)),
+          contentHint: S.optional(S.NullOr(__S(1444, __c45, 4))),
+          createdAt: S.optional(S.Number),
+          createdBy: S.optional(S.NullOr(S.String)),
+          customEnvironmentIds: S.optional(__S(1248, __c39, 0)),
+          decrypted: S.optional(S.Boolean),
+          edgeConfigId: S.optional(S.NullOr(S.String)),
+          edgeConfigTokenId: S.optional(S.NullOr(S.String)),
+          gitBranch: S.optional(S.String),
+          id: S.optional(S.String),
+          key: S.String,
+          securityIssues: __S(1440, __c45, 0),
+          sunsetSecretId: S.optional(S.String),
+          system: S.optional(S.Boolean),
+          target: S.optional(__S(1445, __c45, 5)),
+          type: S.String,
+          updatedAt: S.optional(S.Number),
+          updatedBy: S.optional(S.NullOr(S.String)),
+          value: S.String.pipe(T.SensitiveValue({})),
+          visibility: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FilterProjectEnvsResponseBodyCase0Item" });
+    case 2:
+      return S.Array(__S(289, __c9, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          envs: __S(290, __c9, 2),
+          pagination: __S(320, __c10, 0),
+        }),
+      ).annotate({ identifier: "FilterProjectEnvsResponseBodyCase1" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          envs: __S(290, __c9, 2),
+          hiddenProductionEnvCount: S.Number,
+        }),
+      ).annotate({ identifier: "FilterProjectEnvsResponseBodyCase2" });
+    case 5:
+      return S.Union([__S(290, __c9, 2), __S(291, __c9, 3), __S(292, __c9, 4)]);
+    case 6:
+      return S.suspend(() => __S(293, __c9, 5).pipe(T.RawResponseRoot())).annotate({
         identifier: "FilterProjectEnvsResponse",
       });
   }
 }
 function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.Number,
+          next: S.NullOr(S.Number),
+          prev: S.NullOr(S.Number),
+        }),
+      ).annotate({ identifier: "Pagination" });
+  }
+}
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -34902,472 +35349,125 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          alias: S.optional(__S(1184, __c37, 0)),
-          aliasAssigned: S.optional(S.NullOr(S.Unknown)),
-          aliasError: S.optional(S.NullOr(__S(1443, __c45, 3))),
-          aliasFinal: S.optional(S.NullOr(S.String)),
-          automaticAliases: S.optional(__S(1184, __c37, 0)),
-          branchMatcher: S.optional(__S(1444, __c45, 4)),
-          buildingAt: S.optional(S.Number),
-          builds: S.optional(__S(1446, __c45, 6)),
-          checksConclusion: S.optional(S.String),
-          checksState: S.optional(S.String),
-          connectBuildsEnabled: S.optional(S.Boolean),
-          connectConfigurationId: S.optional(S.String),
-          createdAt: S.Number,
-          createdIn: S.String,
-          creator: S.NullOr(__S(1447, __c45, 7)),
-          deletedAt: S.optional(S.Number),
-          deploymentHostname: S.String,
-          forced: S.optional(S.Boolean),
-          id: S.String,
-          meta: S.optional(__S(1408, __c44, 0)),
-          monorepoManager: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          oidcTokenClaims: S.optional(__S(1448, __c45, 8)),
-          plan: S.String,
-          previewCommentsEnabled: S.optional(S.Boolean),
-          private: S.Boolean,
-          readyAt: S.optional(S.Number),
-          readyState: S.String,
-          readySubstate: S.optional(S.String),
-          requestedAt: S.optional(S.Number),
-          target: S.optional(S.NullOr(S.String)),
-          teamId: S.optional(S.NullOr(S.String)),
-          type: S.String,
-          url: S.String,
-          userId: S.optional(S.String),
-          withCache: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "GetProjectResponseAliasItemDeployment" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          configuredBy: S.optional(S.NullOr(S.String)),
-          configuredChangedAt: S.optional(S.NullOr(S.Number)),
-          createdAt: S.optional(S.NullOr(S.Number)),
-          deployment: S.NullOr(__S(321, __c10, 1)),
-          domain: S.String,
-          environment: S.String,
-          gitBranch: S.optional(S.NullOr(S.String)),
-          redirect: S.optional(S.NullOr(S.String)),
-          redirectStatusCode: S.optional(S.NullOr(S.Number)),
-          target: S.String,
-        }),
-      ).annotate({ identifier: "GetProjectResponseAliasItem" });
-    case 3:
-      return S.Array(__S(322, __c10, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          buildMachineElasticLastUpdated: S.optional(S.Number),
-          buildMachineElasticReason: S.optional(S.String),
-          buildMachineElasticTransition: S.optional(__S(1461, __c45, 21)),
-          buildMachineSelection: S.optional(S.String),
-          buildQueue: S.optional(__S(1442, __c45, 2)),
-          elasticBuildMachine: S.optional(S.Unknown),
-          elasticConcurrencyEnabled: S.optional(S.Boolean),
-          enableFunctionsBeta: S.optional(S.Boolean),
-          fluid: S.optional(S.Boolean),
-          functionDefaultMemoryType: S.optional(S.String),
-          functionDefaultRegions: __S(1184, __c37, 0),
-          functionDefaultTimeout: S.optional(S.Number),
-          functionZeroConfigFailover: S.optional(S.Boolean),
-          isNSNBDisabled: S.optional(S.Boolean),
-          buildMachineType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GetProjectResponseDefaultResourceConfig" });
-    case 5:
-      return S.Array(S.Unknown);
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.Boolean,
-          environments: __S(325, __c10, 5),
-          sources: __S(1376, __c43, 0),
-        }),
-      ).annotate({ identifier: "GetProjectResponseDeploymentPolicyDeploymentSourcesItem" });
-    case 7:
-      return S.Array(__S(326, __c10, 6));
-    case 8:
-      return S.Array(S.Unknown);
-    case 9:
-      return S.Array(S.Unknown);
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.Boolean,
-          environments: __S(328, __c10, 8),
-          sources: __S(329, __c10, 9),
-        }),
-      ).annotate({ identifier: "GetProjectResponseDeploymentPolicyGitSourcesItem" });
-    case 11:
-      return S.Array(__S(330, __c10, 10));
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          deploymentSources: S.optional(S.NullOr(__S(327, __c10, 7))),
-          gitSources: S.optional(S.NullOr(__S(331, __c10, 11))),
-        }),
-      ).annotate({ identifier: "GetProjectResponseDeploymentPolicy" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.String,
-          dismissedAt: S.Number,
-          key: S.String,
-          value: S.NullOr(S.Unknown),
-        }),
-      ).annotate({ identifier: "GetProjectResponseDismissedToastsItem" });
-    case 14:
-      return S.Array(__S(333, __c10, 13));
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          comment: S.optional(S.String),
-          configurationId: S.optional(S.NullOr(S.String)),
-          contentHint: S.optional(S.NullOr(S.Unknown)),
-          createdAt: S.optional(S.Number),
-          createdBy: S.optional(S.NullOr(S.String)),
-          customEnvironmentIds: S.optional(__S(1184, __c37, 0)),
-          decrypted: S.optional(S.Boolean),
-          edgeConfigId: S.optional(S.NullOr(S.String)),
-          edgeConfigTokenId: S.optional(S.NullOr(S.String)),
-          gitBranch: S.optional(S.String),
-          id: S.optional(S.String),
-          internalContentHint: S.optional(S.NullOr(__S(1377, __c43, 1))),
-          key: S.String,
-          legacyValue: S.optional(S.String),
-          sunsetSecretId: S.optional(S.String),
-          target: S.optional(S.Unknown),
-          type: S.String,
-          updatedAt: S.optional(S.Number),
-          updatedBy: S.optional(S.NullOr(S.String)),
-          value: S.String.pipe(T.SensitiveValue({})),
-          visibility: S.optional(S.String),
-          vsmValue: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GetProjectResponseEnvItem" });
-    case 16:
-      return S.Array(__S(335, __c10, 15));
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
           externalResourceId: S.String,
         }),
       ).annotate({ identifier: "GetProjectResponseIntegrationsItemResourcesItem" });
-    case 18:
-      return S.Array(__S(337, __c10, 17));
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          installationId: S.String,
-          resources: S.optional(__S(338, __c10, 18)),
-        }),
-      ).annotate({ identifier: "GetProjectResponseIntegrationsItem" });
-    case 20:
-      return S.Array(__S(339, __c10, 19));
-    case 21:
-      return S.Array(S.Unknown);
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          alias: S.optional(__S(1184, __c37, 0)),
-          aliasAssigned: S.optional(S.NullOr(S.Unknown)),
-          aliasError: S.optional(S.NullOr(__S(1443, __c45, 3))),
-          aliasFinal: S.optional(S.NullOr(S.String)),
-          automaticAliases: S.optional(__S(1184, __c37, 0)),
-          branchMatcher: S.optional(__S(1444, __c45, 4)),
-          buildingAt: S.optional(S.Number),
-          builds: S.optional(__S(1446, __c45, 6)),
-          checksConclusion: S.optional(S.String),
-          checksState: S.optional(S.String),
-          connectBuildsEnabled: S.optional(S.Boolean),
-          connectConfigurationId: S.optional(S.String),
-          createdAt: S.Number,
-          createdIn: S.String,
-          creator: S.NullOr(__S(1447, __c45, 7)),
-          deletedAt: S.optional(S.Number),
-          deploymentHostname: S.String,
-          forced: S.optional(S.Boolean),
-          id: S.String,
-          meta: S.optional(__S(1408, __c44, 0)),
-          monorepoManager: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          oidcTokenClaims: S.optional(__S(1448, __c45, 8)),
-          plan: S.String,
-          previewCommentsEnabled: S.optional(S.Boolean),
-          private: S.Boolean,
-          readyAt: S.optional(S.Number),
-          readyState: S.String,
-          readySubstate: S.optional(S.String),
-          requestedAt: S.optional(S.Number),
-          target: S.optional(S.NullOr(S.String)),
-          teamId: S.optional(S.NullOr(S.String)),
-          type: S.String,
-          url: S.String,
-          userId: S.optional(S.String),
-          withCache: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "GetProjectResponseLatestDeploymentsItem" });
-    case 23:
-      return S.Array(__S(342, __c10, 22));
-    case 24:
-      return S.Record(S.String, S.Unknown);
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          buildMachineElasticLastUpdated: S.optional(S.Number),
-          buildMachineElasticReason: S.optional(S.String),
-          buildMachineElasticTransition: S.optional(__S(1461, __c45, 21)),
-          buildMachineSelection: S.optional(S.String),
-          buildQueue: S.optional(__S(1442, __c45, 2)),
-          elasticBuildMachine: S.optional(S.Unknown),
-          elasticConcurrencyEnabled: S.optional(S.Boolean),
-          enableFunctionsBeta: S.optional(S.Boolean),
-          fluid: S.optional(S.Boolean),
-          functionDefaultMemoryType: S.optional(S.String),
-          functionDefaultRegions: __S(1184, __c37, 0),
-          functionDefaultTimeout: S.optional(S.Number),
-          functionZeroConfigFailover: S.optional(S.Boolean),
-          isNSNBDisabled: S.optional(S.Boolean),
-          buildMachineType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GetProjectResponseResourceConfig" });
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          createdAt: S.Number,
-          description: S.String,
-          principal: S.optional(S.Unknown),
-          userId: S.optional(S.String),
-          username: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GetProjectResponseRollbackDescription" });
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.String,
-          actionDuration: S.optional(S.NullOr(S.String)),
-          bypassSystem: S.optional(S.NullOr(S.Boolean)),
-          logHeaders: S.optional(S.Unknown),
-          rateLimit: S.optional(S.NullOr(__S(1487, __c46, 15))),
-          redirect: S.optional(S.NullOr(__S(1488, __c46, 16))),
-        }),
-      ).annotate({ identifier: "GetProjectResponseSecurityRulesetsValue" });
-    case 28:
-      return S.Record(S.String, __S(347, __c10, 27));
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          attackModeActiveUntil: S.optional(S.NullOr(S.Number)),
-          attackModeEnabled: S.optional(S.Boolean),
-          attackModeUpdatedAt: S.optional(S.Number),
-          botIdEnabled: S.optional(S.Boolean),
-          botIdRoutes: S.optional(__S(1484, __c46, 12)),
-          firewallBypassIps: S.optional(__S(1184, __c37, 0)),
-          firewallConfigVersion: S.optional(S.Number),
-          firewallEnabled: S.optional(S.Boolean),
-          firewallSeawallEnabled: S.optional(S.Boolean),
-          firewallUpdatedAt: S.optional(S.Number),
-          ja3Enabled: S.optional(S.Boolean),
-          ja4Enabled: S.optional(S.Boolean),
-          log_headers: S.optional(S.Unknown),
-          managedRules: S.optional(S.NullOr(__S(1486, __c46, 14))),
-          pageIntegrityEnabled: S.optional(S.Boolean),
-          rulesets: S.optional(__S(348, __c10, 28)),
-        }),
-      ).annotate({ identifier: "GetProjectResponseSecurity" });
-    case 30:
-      return S.suspend(() =>
-        S.Struct({
-          alias: S.optional(__S(1184, __c37, 0)),
-          aliasAssigned: S.optional(S.NullOr(S.Unknown)),
-          aliasError: S.optional(S.NullOr(__S(1443, __c45, 3))),
-          aliasFinal: S.optional(S.NullOr(S.String)),
-          automaticAliases: S.optional(__S(1184, __c37, 0)),
-          branchMatcher: S.optional(__S(1444, __c45, 4)),
-          buildingAt: S.optional(S.Number),
-          builds: S.optional(__S(1446, __c45, 6)),
-          checksConclusion: S.optional(S.String),
-          checksState: S.optional(S.String),
-          connectBuildsEnabled: S.optional(S.Boolean),
-          connectConfigurationId: S.optional(S.String),
-          createdAt: S.Number,
-          createdIn: S.String,
-          creator: S.NullOr(__S(1447, __c45, 7)),
-          deletedAt: S.optional(S.Number),
-          deploymentHostname: S.String,
-          forced: S.optional(S.Boolean),
-          id: S.String,
-          meta: S.optional(__S(1408, __c44, 0)),
-          monorepoManager: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          oidcTokenClaims: S.optional(__S(1448, __c45, 8)),
-          plan: S.String,
-          previewCommentsEnabled: S.optional(S.Boolean),
-          private: S.Boolean,
-          readyAt: S.optional(S.Number),
-          readyState: S.String,
-          readySubstate: S.optional(S.String),
-          requestedAt: S.optional(S.Number),
-          target: S.optional(S.NullOr(S.String)),
-          teamId: S.optional(S.NullOr(S.String)),
-          type: S.String,
-          url: S.String,
-          userId: S.optional(S.String),
-          withCache: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "GetProjectResponseTargetsValue" });
-    case 31:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(350, __c10, 30)));
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          to: S.Unknown,
-          claims: __S(1497, __c46, 25),
-          label: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GetProjectResponseTrustedSourcesOidcProvidersValueItem" });
-    case 1:
-      return S.Array(__S(352, __c11, 0));
     case 2:
-      return S.Record(S.String, __S(353, __c11, 1));
+      return S.Array(__S(353, __c11, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          from: S.Unknown,
-          to: S.Unknown,
+          installationId: S.String,
+          resources: S.optional(__S(354, __c11, 2)),
         }),
-      ).annotate({ identifier: "GetProjectResponseTrustedSourcesProjectsValueCustomAllowItem" });
+      ).annotate({ identifier: "GetProjectResponseIntegrationsItem" });
     case 4:
       return S.Array(__S(355, __c11, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          customAllow: S.optional(__S(356, __c11, 4)),
-          label: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "GetProjectResponseTrustedSourcesProjectsValue" });
-    case 6:
-      return S.Record(S.String, __S(357, __c11, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          enableVercelCiSameRepository: S.optional(S.Boolean),
-          oidcProviders: S.optional(__S(354, __c11, 2)),
-          projects: S.optional(__S(358, __c11, 6)),
-        }),
-      ).annotate({ identifier: "GetProjectResponseTrustedSources" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
           accountId: S.String,
-          alias: __S(323, __c10, 3),
-          analytics: S.optional(__S(1449, __c45, 9)),
+          alias: __S(1645, __c51, 13),
+          analytics: S.optional(__S(1646, __c51, 14)),
           appliedCve55182Migration: S.optional(S.Boolean),
           autoAssignCustomDomains: S.optional(S.Boolean),
           autoAssignCustomDomainsUpdatedBy: S.optional(S.String),
           autoExposeSystemEnvs: S.optional(S.Boolean),
           avatar: S.optional(S.NullOr(S.String)),
           avatarDarkMode: S.optional(S.NullOr(S.String)),
-          blobs: S.optional(__S(1450, __c45, 10)),
+          blobs: S.optional(__S(1647, __c51, 15)),
           buildCommand: S.optional(S.NullOr(S.String)),
           commandForIgnoringBuildStep: S.optional(S.NullOr(S.String)),
           concurrencyBucketName: S.optional(S.String),
           connectBuildsEnabled: S.optional(S.Boolean),
           connectConfigurationId: S.optional(S.NullOr(S.String)),
-          connectConfigurations: S.optional(S.NullOr(__S(1453, __c45, 13))),
+          connectConfigurations: S.optional(S.NullOr(__S(1650, __c51, 18))),
           createdAt: S.optional(S.Number),
-          creator: S.optional(S.Unknown),
-          crons: S.optional(__S(1456, __c45, 16)),
-          customEnvironments: S.optional(__S(1459, __c45, 19)),
+          creator: S.optional(__S(1660, __c51, 28)),
+          crons: S.optional(__S(1663, __c51, 31)),
+          customEnvironments: S.optional(__S(1665, __c52, 1)),
           customerSupportCodeVisibility: S.optional(S.Boolean),
-          dataCache: S.optional(__S(1460, __c45, 20)),
-          defaultResourceConfig: __S(324, __c10, 4),
-          deploymentExpiration: __S(1462, __c45, 22),
-          deploymentPolicy: S.optional(S.NullOr(__S(332, __c10, 12))),
+          dataCache: S.optional(__S(1666, __c52, 2)),
+          defaultResourceConfig: __S(1670, __c52, 6),
+          deploymentExpiration: __S(1671, __c52, 7),
+          deploymentPolicy: S.optional(S.NullOr(__S(1684, __c52, 20))),
           devCommand: S.optional(S.NullOr(S.String)),
           directoryListing: S.Boolean,
-          dismissedToasts: S.optional(__S(334, __c10, 14)),
+          dismissedToasts: S.optional(__S(1689, __c52, 25)),
           enableAffectedProjectsDeployments: S.optional(S.Boolean),
           enableExternalRewriteCaching: S.optional(S.Boolean),
           enablePreviewFeedback: S.optional(S.NullOr(S.Boolean)),
           enableProductionFeedback: S.optional(S.NullOr(S.Boolean)),
-          env: S.optional(__S(336, __c10, 16)),
-          expiration: S.optional(S.Unknown),
-          features: S.optional(__S(1463, __c45, 23)),
+          env: S.optional(__S(1691, __c52, 27)),
+          expiration: S.optional(__S(1694, __c52, 30)),
+          features: S.optional(__S(1695, __c52, 31)),
           framework: S.optional(S.NullOr(S.String)),
-          gitComments: S.optional(__S(1464, __c45, 24)),
+          gitComments: S.optional(__S(1696, __c53, 0)),
           gitForkProtection: S.optional(S.Boolean),
           gitLFS: S.optional(S.Boolean),
-          gitProviderOptions: S.optional(__S(1466, __c45, 26)),
+          gitProviderOptions: S.optional(__S(1698, __c53, 2)),
           hasActiveBranches: S.optional(S.Boolean),
           hasDeployments: S.optional(S.Boolean),
           id: S.String,
           installCommand: S.optional(S.NullOr(S.String)),
-          integrations: S.optional(__S(340, __c10, 20)),
-          internalRoutes: S.optional(__S(341, __c10, 21)),
-          ipBuckets: S.optional(__S(1468, __c45, 28)),
-          jobs: S.optional(__S(1470, __c45, 30)),
-          lastAliasRequest: S.optional(S.NullOr(__S(1471, __c45, 31))),
+          integrations: S.optional(__S(356, __c11, 4)),
+          internalRoutes: S.optional(__S(1708, __c53, 12)),
+          ipBuckets: S.optional(__S(1710, __c53, 14)),
+          jobs: S.optional(__S(1712, __c53, 16)),
+          lastAliasRequest: S.optional(S.NullOr(__S(1713, __c53, 17))),
           lastRollbackTarget: S.optional(S.NullOr(S.Unknown)),
-          latestDeployments: S.optional(__S(343, __c10, 23)),
-          link: S.optional(S.Unknown),
+          latestDeployments: S.optional(__S(1714, __c53, 18)),
+          link: S.optional(__S(1724, __c53, 28)),
           live: S.optional(S.Boolean),
-          microfrontends: S.optional(S.Unknown),
+          microfrontends: S.optional(__S(1728, __c54, 0)),
           name: S.String,
           nodeVersion: S.String,
-          oidcTokenConfig: S.optional(__S(1441, __c45, 1)),
-          optionsAllowlist: S.optional(S.NullOr(__S(1474, __c46, 2))),
+          oidcTokenConfig: S.optional(__S(1633, __c51, 1)),
+          optionsAllowlist: S.optional(S.NullOr(__S(1731, __c54, 3))),
           outputDirectory: S.optional(S.NullOr(S.String)),
           passiveConnectConfigurationId: S.optional(S.NullOr(S.String)),
-          passport: S.optional(S.NullOr(__S(1475, __c46, 3))),
-          passwordProtection: S.optional(S.NullOr(__S(1440, __c45, 0))),
+          passport: S.optional(S.NullOr(__S(1732, __c54, 4))),
+          passwordProtection: S.optional(S.NullOr(__S(1632, __c51, 0))),
           paused: S.optional(S.Boolean),
-          permissions: S.optional(__S(1476, __c46, 4)),
+          permissions: S.optional(__S(1733, __c54, 5)),
           previewDeploymentsDisabled: S.optional(S.Boolean),
           previewDeploymentSuffix: S.optional(S.NullOr(S.String)),
           productionDeploymentsFastLane: S.optional(S.Boolean),
           protectedSourcemaps: S.optional(S.Boolean),
-          protectionBypass: S.optional(__S(344, __c10, 24)),
-          protectionConfig: S.optional(__S(1478, __c46, 6)),
-          resourceConfig: __S(345, __c10, 25),
-          rollbackDescription: S.optional(__S(346, __c10, 26)),
-          rollingRelease: S.optional(S.NullOr(__S(1481, __c46, 9))),
+          protectionBypass: S.optional(__S(1604, __c50, 4)),
+          protectionConfig: S.optional(__S(1735, __c54, 7)),
+          resourceConfig: __S(1670, __c52, 6),
+          rollbackDescription: S.optional(__S(1736, __c54, 8)),
+          rollingRelease: S.optional(S.NullOr(__S(1739, __c54, 11))),
           rootDirectory: S.optional(S.NullOr(S.String)),
-          sandbox: S.optional(__S(1482, __c46, 10)),
-          security: S.optional(__S(349, __c10, 29)),
+          sandbox: S.optional(__S(1740, __c54, 12)),
+          security: S.optional(__S(1750, __c54, 22)),
           serverlessFunctionRegion: S.optional(S.String),
           serverlessFunctionZeroConfigFailover: S.optional(S.Boolean),
-          services: S.optional(__S(1490, __c46, 18)),
-          skewProtectionAllowedDomains: S.optional(__S(1184, __c37, 0)),
+          services: S.optional(__S(1752, __c54, 24)),
+          skewProtectionAllowedDomains: S.optional(__S(1248, __c39, 0)),
           skewProtectionBoundaryAt: S.optional(S.Number),
           skewProtectionMaxAge: S.optional(S.Number),
           skipGitConnectDuringLink: S.optional(S.Boolean),
           sourceFilesOutsideRootDirectory: S.optional(S.Boolean),
-          speedInsights: S.optional(__S(1491, __c46, 19)),
-          ssoProtection: S.optional(S.NullOr(__S(1492, __c46, 20))),
-          staticIps: S.optional(__S(1493, __c46, 21)),
-          targets: S.optional(__S(351, __c10, 31)),
+          speedInsights: S.optional(__S(1753, __c54, 25)),
+          ssoProtection: S.optional(S.NullOr(__S(1754, __c54, 26))),
+          staticIps: S.optional(__S(1755, __c54, 27)),
+          targets: S.optional(__S(1756, __c54, 28)),
           tier: S.optional(S.String),
-          tracing: S.optional(__S(1496, __c46, 24)),
+          tracing: S.optional(__S(1759, __c54, 31)),
           transferCompletedAt: S.optional(S.Number),
           transferredFromAccountId: S.optional(S.String),
           transferStartedAt: S.optional(S.Number),
           transferToAccountId: S.optional(S.String),
-          trustedIps: S.optional(S.NullOr(S.Unknown)),
-          trustedSources: S.optional(S.NullOr(__S(359, __c11, 7))),
+          trustedIps: S.optional(S.NullOr(__S(1763, __c55, 3))),
+          trustedSources: S.optional(S.NullOr(__S(1579, __c49, 11))),
           updatedAt: S.optional(S.Number),
-          usageStatus: S.optional(__S(1498, __c46, 26)),
+          usageStatus: S.optional(__S(1764, __c55, 4)),
           v0: S.optional(S.Boolean),
           v0Created: S.optional(S.Boolean),
-          vercelFlags: S.optional(__S(1499, __c46, 27)),
-          webAnalytics: S.optional(__S(1500, __c46, 28)),
+          vercelFlags: S.optional(__S(1765, __c55, 5)),
+          webAnalytics: S.optional(__S(1766, __c55, 6)),
         }),
       ).annotate({ identifier: "GetProjectResponse" });
   }
@@ -35409,7 +35509,16 @@ function __c13(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v9/projects/{idOrName}/domains", code: 200 })),
       ).annotate({ identifier: "GetProjectDomainsRequest" });
     case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() =>
+        S.Struct({
+          domains: __S(1504, __c47, 0),
+          pagination: __S(320, __c10, 0),
+        }),
+      ).annotate({ identifier: "GetProjectDomainsResponseBodyCase0" });
+    case 2:
+      return S.Union([__S(417, __c13, 1), __S(417, __c13, 1)]);
+    case 3:
+      return S.suspend(() => __S(418, __c13, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetProjectDomainsResponse",
       });
   }
@@ -35426,7 +35535,56 @@ function __c14(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/projects/{idOrName}/env/{id}", code: 200 })),
       ).annotate({ identifier: "GetProjectEnvRequest" });
     case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() =>
+        S.Struct({
+          comment: S.optional(S.String),
+          configurationId: S.optional(S.NullOr(S.String)),
+          contentHint: S.optional(S.NullOr(__S(1444, __c45, 4))),
+          createdAt: S.optional(S.Number),
+          createdBy: S.optional(S.NullOr(S.String)),
+          customEnvironmentIds: S.optional(__S(1248, __c39, 0)),
+          decrypted: S.Boolean,
+          edgeConfigId: S.optional(S.NullOr(S.String)),
+          edgeConfigTokenId: S.optional(S.NullOr(S.String)),
+          gitBranch: S.optional(S.String),
+          id: S.optional(S.String),
+          key: S.String,
+          sunsetSecretId: S.optional(S.String),
+          target: S.optional(__S(1445, __c45, 5)),
+          type: S.String,
+          updatedAt: S.optional(S.Number),
+          updatedBy: S.optional(S.NullOr(S.String)),
+          visibility: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetProjectEnvResponseBodyCase0" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          comment: S.optional(S.String),
+          configurationId: S.optional(S.NullOr(S.String)),
+          contentHint: S.optional(S.NullOr(__S(1444, __c45, 4))),
+          createdAt: S.optional(S.Number),
+          createdBy: S.optional(S.NullOr(S.String)),
+          customEnvironmentIds: S.optional(__S(1248, __c39, 0)),
+          decrypted: S.Boolean,
+          edgeConfigId: S.optional(S.NullOr(S.String)),
+          edgeConfigTokenId: S.optional(S.NullOr(S.String)),
+          gitBranch: S.optional(S.String),
+          id: S.optional(S.String),
+          key: S.String,
+          sunsetSecretId: S.optional(S.String),
+          target: S.optional(__S(1445, __c45, 5)),
+          type: S.String,
+          updatedAt: S.optional(S.Number),
+          updatedBy: S.optional(S.NullOr(S.String)),
+          value: S.String.pipe(T.SensitiveValue({})),
+          visibility: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetProjectEnvResponseBodyCase1" });
+    case 3:
+      return S.Union([__S(449, __c14, 1), __S(450, __c14, 2), __S(256, __c8, 0)]);
+    case 4:
+      return S.suspend(() => __S(451, __c14, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetProjectEnvResponse",
       });
   }
@@ -35459,7 +35617,215 @@ function __c15(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v10/projects", code: 200 })),
       ).annotate({ identifier: "GetProjectsRequest" });
     case 1:
-      return S.suspend(() => S.NullOr(S.Unknown).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() =>
+        S.Struct({
+          eq: S.optional(S.String),
+          gt: S.optional(S.Number),
+          gte: S.optional(S.Number),
+          inc: S.optional(__S(1248, __c39, 0)),
+          list: S.optional(S.String),
+          lt: S.optional(S.Number),
+          lte: S.optional(S.Number),
+          neq: S.optional(S.String),
+          ninc: S.optional(__S(1248, __c39, 0)),
+          pre: S.optional(S.String),
+          re: S.optional(S.String),
+          suf: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier: "GetProjectsResponseBodyCase0ItemSecurityFirewallRoutesItemHasItemValueCase1",
+      });
+    case 2:
+      return S.Union([S.String, __S(481, __c15, 1)]);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.optional(S.String),
+          type: S.String,
+          value: S.optional(__S(482, __c15, 2)),
+        }),
+      ).annotate({
+        identifier: "GetProjectsResponseBodyCase0ItemSecurityFirewallRoutesItemHasItem",
+      });
+    case 4:
+      return S.Array(__S(483, __c15, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          algo: S.String,
+          keys: __S(1248, __c39, 0),
+          limit: S.Number,
+          window: S.Number,
+        }),
+      ).annotate({
+        identifier: "GetProjectsResponseBodyCase0ItemSecurityFirewallRoutesItemMitigateErl",
+      });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          erl: S.optional(__S(485, __c15, 5)),
+          log_headers: S.optional(__S(1743, __c54, 15)),
+          rule_id: S.String,
+          ttl: S.optional(S.Number),
+        }),
+      ).annotate({
+        identifier: "GetProjectsResponseBodyCase0ItemSecurityFirewallRoutesItemMitigate",
+      });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+        }),
+      ).annotate({
+        identifier:
+          "GetProjectsResponseBodyCase0ItemSecurityFirewallRoutesItemTransformsItemTarget",
+      });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          args: S.String,
+          op: S.String,
+          target: __S(487, __c15, 7),
+          type: S.String,
+        }),
+      ).annotate({
+        identifier: "GetProjectsResponseBodyCase0ItemSecurityFirewallRoutesItemTransformsItem",
+      });
+    case 9:
+      return S.Array(__S(488, __c15, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          dest: S.optional(S.String),
+          handle: S.optional(S.String),
+          has: S.optional(__S(484, __c15, 4)),
+          missing: S.optional(__S(484, __c15, 4)),
+          mitigate: S.optional(__S(486, __c15, 6)),
+          response_has: S.optional(__S(484, __c15, 4)),
+          response_missing: S.optional(__S(484, __c15, 4)),
+          src: S.optional(__S(482, __c15, 2)),
+          status: S.optional(S.Number),
+          tierRequirement: S.optional(S.String),
+          transforms: S.optional(__S(489, __c15, 9)),
+        }),
+      ).annotate({ identifier: "GetProjectsResponseBodyCase0ItemSecurityFirewallRoutesItem" });
+    case 11:
+      return S.Array(__S(490, __c15, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          attackModeActiveUntil: S.optional(S.NullOr(S.Number)),
+          attackModeEnabled: S.optional(S.Boolean),
+          attackModeUpdatedAt: S.optional(S.Number),
+          botIdEnabled: S.optional(S.Boolean),
+          botIdRoutes: S.optional(__S(1742, __c54, 14)),
+          firewallBypassIps: S.optional(__S(1248, __c39, 0)),
+          firewallConfigVersion: S.optional(S.Number),
+          firewallEnabled: S.optional(S.Boolean),
+          firewallRoutes: S.optional(__S(491, __c15, 11)),
+          firewallSeawallEnabled: S.optional(S.Boolean),
+          firewallUpdatedAt: S.optional(S.Number),
+          ja3Enabled: S.optional(S.Boolean),
+          ja4Enabled: S.optional(S.Boolean),
+          log_headers: S.optional(__S(1743, __c54, 15)),
+          managedRules: S.optional(S.NullOr(__S(1745, __c54, 17))),
+          pageIntegrityEnabled: S.optional(S.Boolean),
+          requestLogsKey: S.optional(__S(1248, __c39, 0)),
+          rulesets: S.optional(__S(1749, __c54, 21)),
+        }),
+      ).annotate({ identifier: "GetProjectsResponseBodyCase0ItemSecurity" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String,
+          alias: __S(1645, __c51, 13),
+          analytics: S.optional(__S(1646, __c51, 14)),
+          appliedCve55182Migration: S.optional(S.Boolean),
+          autoAssignCustomDomains: S.optional(S.Boolean),
+          autoAssignCustomDomainsUpdatedBy: S.optional(S.String),
+          autoExposeSystemEnvs: S.optional(S.Boolean),
+          buildCommand: S.optional(S.NullOr(S.String)),
+          commandForIgnoringBuildStep: S.optional(S.NullOr(S.String)),
+          createdAt: S.optional(S.Number),
+          creator: S.optional(__S(1660, __c51, 28)),
+          customerSupportCodeVisibility: S.optional(S.Boolean),
+          deploymentExpiration: __S(1671, __c52, 7),
+          devCommand: S.optional(S.NullOr(S.String)),
+          directoryListing: S.Boolean,
+          env: S.optional(__S(1691, __c52, 27)),
+          expiration: S.optional(__S(1694, __c52, 30)),
+          framework: S.optional(S.NullOr(S.String)),
+          gitComments: S.optional(__S(1696, __c53, 0)),
+          gitForkProtection: S.optional(S.Boolean),
+          gitProviderOptions: S.optional(__S(1698, __c53, 2)),
+          hasActiveBranches: S.optional(S.Boolean),
+          id: S.String,
+          installCommand: S.optional(S.NullOr(S.String)),
+          internalRoutes: S.optional(__S(1708, __c53, 12)),
+          ipBuckets: S.optional(__S(1710, __c53, 14)),
+          latestDeployments: S.optional(__S(1714, __c53, 18)),
+          link: S.optional(__S(1724, __c53, 28)),
+          live: S.optional(S.Boolean),
+          name: S.String,
+          nodeVersion: S.String,
+          oidcTokenConfig: S.optional(__S(1633, __c51, 1)),
+          outputDirectory: S.optional(S.NullOr(S.String)),
+          passport: S.optional(S.NullOr(__S(1732, __c54, 4))),
+          passwordProtection: S.optional(S.NullOr(S.Unknown)),
+          paused: S.optional(S.Boolean),
+          resourceConfig: __S(1670, __c52, 6),
+          rollingRelease: S.optional(S.NullOr(__S(1739, __c54, 11))),
+          rootDirectory: S.optional(S.NullOr(S.String)),
+          security: S.optional(__S(492, __c15, 12)),
+          serverlessFunctionRegion: S.String,
+          serverlessFunctionZeroConfigFailover: S.optional(S.Boolean),
+          skipGitConnectDuringLink: S.optional(S.Boolean),
+          sourceFilesOutsideRootDirectory: S.optional(S.Boolean),
+          speedInsights: S.optional(__S(1753, __c54, 25)),
+          ssoProtection: S.optional(S.NullOr(__S(1754, __c54, 26))),
+          targets: S.optional(__S(1756, __c54, 28)),
+          tier: S.optional(S.String),
+          transferCompletedAt: S.optional(S.Number),
+          transferredFromAccountId: S.optional(S.String),
+          transferStartedAt: S.optional(S.Number),
+          transferToAccountId: S.optional(S.String),
+          trustedSources: S.optional(S.NullOr(__S(1579, __c49, 11))),
+          updatedAt: S.optional(S.Number),
+          webAnalytics: S.optional(__S(1766, __c55, 6)),
+        }),
+      ).annotate({ identifier: "GetProjectsResponseBodyCase0Item" });
+    case 14:
+      return S.Array(__S(493, __c15, 13));
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.Number,
+          next: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "GetProjectsResponseBodyCase1PaginationCase0" });
+    case 16:
+      return S.Union([__S(495, __c15, 15), __S(320, __c10, 0)]);
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          pagination: __S(496, __c15, 16),
+          projects: __S(494, __c15, 14),
+        }),
+      ).annotate({ identifier: "GetProjectsResponseBodyCase1" });
+    case 18:
+      return S.Array(__S(1792, __c56, 0));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          pagination: __S(496, __c15, 16),
+          projects: __S(498, __c15, 18),
+        }),
+      ).annotate({ identifier: "GetProjectsResponseBodyCase2" });
+    case 20:
+      return S.Union([__S(494, __c15, 14), __S(497, __c15, 17), __S(499, __c15, 19)]);
+    case 21:
+      return S.suspend(() => S.NullOr(__S(500, __c15, 20)).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetProjectsResponse",
       });
   }
@@ -35491,7 +35857,7 @@ function __c17(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          attributes: __S(1408, __c44, 0),
+          attributes: __S(1536, __c48, 0),
           name: S.String,
         }),
       ).annotate({ identifier: "GetProjectTraceResponseTraceResourcesItem" });
@@ -35571,6 +35937,30 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          idOrName: S.String.pipe(T.Label()),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/v1/projects/{idOrName}/trusted-sources", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetProjectTrustedSourcesRequest" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          trustedSources: S.NullOr(__S(1579, __c49, 11)),
+        }),
+      ).annotate({ identifier: "GetProjectTrustedSourcesResponse" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           projectId: S.String.pipe(T.Label()),
           limit: S.optional(S.Number.pipe(T.Query())),
           since: S.optional(S.Number.pipe(T.Query())),
@@ -35583,12 +35973,31 @@ function __c18(j: number): any {
         ),
       ).annotate({ identifier: "ListPromoteAliasesRequest" });
     case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() =>
+        S.Struct({
+          alias: S.String,
+          id: S.String,
+          status: S.String,
+        }),
+      ).annotate({ identifier: "ListPromoteAliasesResponseBodyCase1AliasesItem" });
+    case 2:
+      return S.Array(__S(641, __c20, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          aliases: __S(642, __c20, 2),
+          pagination: __S(320, __c10, 0),
+        }),
+      ).annotate({ identifier: "ListPromoteAliasesResponseBodyCase1" });
+    case 4:
+      return S.Union([S.Unknown, __S(643, __c20, 3)]);
+    case 5:
+      return S.suspend(() => __S(644, __c20, 4).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListPromoteAliasesResponse",
       });
   }
 }
-function __c19(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35611,7 +36020,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "MoveProjectDomainRequest" });
   }
 }
-function __c20(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35623,7 +36032,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "PauseProjectRequest" });
   }
 }
-function __c21(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35643,7 +36052,7 @@ function __c21(j: number): any {
       });
   }
 }
-function __c22(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35656,12 +36065,43 @@ function __c22(j: number): any {
         }).pipe(T.Http({ method: "DELETE", uri: "/v9/projects/{idOrName}/env/{id}", code: 200 })),
       ).annotate({ identifier: "RemoveProjectEnvRequest" });
     case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+      return S.Array(__S(256, __c8, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          comment: S.optional(S.String),
+          configurationId: S.optional(S.NullOr(S.String)),
+          contentHint: S.optional(S.NullOr(__S(1444, __c45, 4))),
+          createdAt: S.optional(S.Number),
+          createdBy: S.optional(S.NullOr(S.String)),
+          customEnvironmentIds: S.optional(__S(1248, __c39, 0)),
+          decrypted: S.optional(S.Boolean),
+          edgeConfigId: S.optional(S.NullOr(S.String)),
+          edgeConfigTokenId: S.optional(S.NullOr(S.String)),
+          gitBranch: S.optional(S.String),
+          id: S.optional(S.String),
+          internalContentHint: S.optional(S.NullOr(__S(1472, __c46, 0))),
+          key: S.String,
+          legacyValue: S.optional(S.String),
+          sunsetSecretId: S.optional(S.String),
+          system: S.Boolean,
+          target: S.optional(__S(1445, __c45, 5)),
+          type: S.String,
+          updatedAt: S.optional(S.Number),
+          updatedBy: S.optional(S.NullOr(S.String)),
+          value: S.String.pipe(T.SensitiveValue({})),
+          visibility: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RemoveProjectEnvResponseBodyCase1" });
+    case 3:
+      return S.Union([__S(769, __c24, 1), __S(770, __c24, 2), __S(256, __c8, 0)]);
+    case 4:
+      return S.suspend(() => __S(771, __c24, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "RemoveProjectEnvResponse",
       });
   }
 }
-function __c23(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35680,7 +36120,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "RequestPromoteRequest" });
   }
 }
-function __c24(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35700,7 +36140,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "RequestRollbackRequest" });
   }
 }
-function __c25(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35712,7 +36152,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "UnpauseProjectRequest" });
   }
 }
-function __c26(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -35727,490 +36167,33 @@ function __c26(j: number): any {
           routeObservabilityToThisProject: S.optional(S.Boolean),
           doNotRouteWithMicrofrontendsRouting: S.optional(S.Boolean),
           doNotInheritDefaultAppManagedRules: S.optional(S.Boolean),
+          inheritStandardProtectionAsAll: S.optional(S.Boolean),
         }).pipe(
           T.Http({ method: "PATCH", uri: "/v1/projects/{projectId}/microfrontends", code: 200 }),
         ),
       ).annotate({ identifier: "UpdateMicrofrontendsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          alias: S.optional(__S(1184, __c37, 0)),
-          aliasAssigned: S.optional(S.NullOr(S.Unknown)),
-          aliasError: S.optional(S.NullOr(__S(1443, __c45, 3))),
-          aliasFinal: S.optional(S.NullOr(S.String)),
-          automaticAliases: S.optional(__S(1184, __c37, 0)),
-          branchMatcher: S.optional(__S(1444, __c45, 4)),
-          buildingAt: S.optional(S.Number),
-          builds: S.optional(__S(1446, __c45, 6)),
-          checksConclusion: S.optional(S.String),
-          checksState: S.optional(S.String),
-          connectBuildsEnabled: S.optional(S.Boolean),
-          connectConfigurationId: S.optional(S.String),
-          createdAt: S.Number,
-          createdIn: S.String,
-          creator: S.NullOr(__S(1447, __c45, 7)),
-          deletedAt: S.optional(S.Number),
-          deploymentHostname: S.String,
-          forced: S.optional(S.Boolean),
-          id: S.String,
-          meta: S.optional(__S(1408, __c44, 0)),
-          monorepoManager: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          oidcTokenClaims: S.optional(__S(1448, __c45, 8)),
-          plan: S.String,
-          previewCommentsEnabled: S.optional(S.Boolean),
-          private: S.Boolean,
-          readyAt: S.optional(S.Number),
-          readyState: S.String,
-          readySubstate: S.optional(S.String),
-          requestedAt: S.optional(S.Number),
-          target: S.optional(S.NullOr(S.String)),
-          teamId: S.optional(S.NullOr(S.String)),
-          type: S.String,
-          url: S.String,
-          userId: S.optional(S.String),
-          withCache: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "UpdateMicrofrontendsResponseAliasItemDeployment" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          configuredBy: S.optional(S.NullOr(S.String)),
-          configuredChangedAt: S.optional(S.NullOr(S.Number)),
-          createdAt: S.optional(S.NullOr(S.Number)),
-          deployment: S.NullOr(__S(833, __c26, 1)),
-          domain: S.String,
-          environment: S.String,
-          gitBranch: S.optional(S.NullOr(S.String)),
-          redirect: S.optional(S.NullOr(S.String)),
-          redirectStatusCode: S.optional(S.NullOr(S.Number)),
-          target: S.String,
-        }),
-      ).annotate({ identifier: "UpdateMicrofrontendsResponseAliasItem" });
-    case 3:
-      return S.Array(__S(834, __c26, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          buildMachineElasticLastUpdated: S.optional(S.Number),
-          buildMachineElasticReason: S.optional(S.String),
-          buildMachineElasticTransition: S.optional(__S(1461, __c45, 21)),
-          buildMachineSelection: S.optional(S.String),
-          buildQueue: S.optional(__S(1442, __c45, 2)),
-          elasticBuildMachine: S.optional(S.Unknown),
-          elasticConcurrencyEnabled: S.optional(S.Boolean),
-          enableFunctionsBeta: S.optional(S.Boolean),
-          fluid: S.optional(S.Boolean),
-          functionDefaultMemoryType: S.optional(S.String),
-          functionDefaultRegions: __S(1184, __c37, 0),
-          functionDefaultTimeout: S.optional(S.Number),
-          functionZeroConfigFailover: S.optional(S.Boolean),
-          isNSNBDisabled: S.optional(S.Boolean),
-          buildMachineType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UpdateMicrofrontendsResponseDefaultResourceConfig" });
-    case 5:
-      return S.Array(S.Unknown);
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.Boolean,
-          environments: __S(837, __c26, 5),
-          sources: __S(1376, __c43, 0),
-        }),
-      ).annotate({
-        identifier: "UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItem",
-      });
-    case 7:
-      return S.Array(__S(838, __c26, 6));
-    case 8:
-      return S.Array(S.Unknown);
-    case 9:
-      return S.Array(S.Unknown);
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.Boolean,
-          environments: __S(840, __c26, 8),
-          sources: __S(841, __c26, 9),
-        }),
-      ).annotate({ identifier: "UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItem" });
-    case 11:
-      return S.Array(__S(842, __c26, 10));
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          deploymentSources: S.optional(S.NullOr(__S(839, __c26, 7))),
-          gitSources: S.optional(S.NullOr(__S(843, __c26, 11))),
-        }),
-      ).annotate({ identifier: "UpdateMicrofrontendsResponseDeploymentPolicy" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.String,
-          dismissedAt: S.Number,
-          key: S.String,
-          value: S.NullOr(S.Unknown),
-        }),
-      ).annotate({ identifier: "UpdateMicrofrontendsResponseDismissedToastsItem" });
-    case 14:
-      return S.Array(__S(845, __c26, 13));
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          comment: S.optional(S.String),
-          configurationId: S.optional(S.NullOr(S.String)),
-          contentHint: S.optional(S.NullOr(S.Unknown)),
-          createdAt: S.optional(S.Number),
-          createdBy: S.optional(S.NullOr(S.String)),
-          customEnvironmentIds: S.optional(__S(1184, __c37, 0)),
-          decrypted: S.optional(S.Boolean),
-          edgeConfigId: S.optional(S.NullOr(S.String)),
-          edgeConfigTokenId: S.optional(S.NullOr(S.String)),
-          gitBranch: S.optional(S.String),
-          id: S.optional(S.String),
-          internalContentHint: S.optional(S.NullOr(__S(1377, __c43, 1))),
-          key: S.String,
-          legacyValue: S.optional(S.String),
-          sunsetSecretId: S.optional(S.String),
-          target: S.optional(S.Unknown),
-          type: S.String,
-          updatedAt: S.optional(S.Number),
-          updatedBy: S.optional(S.NullOr(S.String)),
-          value: S.String.pipe(T.SensitiveValue({})),
-          visibility: S.optional(S.String),
-          vsmValue: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UpdateMicrofrontendsResponseEnvItem" });
-    case 16:
-      return S.Array(__S(847, __c26, 15));
-    case 17:
-      return S.Array(S.Unknown);
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          alias: S.optional(__S(1184, __c37, 0)),
-          aliasAssigned: S.optional(S.NullOr(S.Unknown)),
-          aliasError: S.optional(S.NullOr(__S(1443, __c45, 3))),
-          aliasFinal: S.optional(S.NullOr(S.String)),
-          automaticAliases: S.optional(__S(1184, __c37, 0)),
-          branchMatcher: S.optional(__S(1444, __c45, 4)),
-          buildingAt: S.optional(S.Number),
-          builds: S.optional(__S(1446, __c45, 6)),
-          checksConclusion: S.optional(S.String),
-          checksState: S.optional(S.String),
-          connectBuildsEnabled: S.optional(S.Boolean),
-          connectConfigurationId: S.optional(S.String),
-          createdAt: S.Number,
-          createdIn: S.String,
-          creator: S.NullOr(__S(1447, __c45, 7)),
-          deletedAt: S.optional(S.Number),
-          deploymentHostname: S.String,
-          forced: S.optional(S.Boolean),
-          id: S.String,
-          meta: S.optional(__S(1408, __c44, 0)),
-          monorepoManager: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          oidcTokenClaims: S.optional(__S(1448, __c45, 8)),
-          plan: S.String,
-          previewCommentsEnabled: S.optional(S.Boolean),
-          private: S.Boolean,
-          readyAt: S.optional(S.Number),
-          readyState: S.String,
-          readySubstate: S.optional(S.String),
-          requestedAt: S.optional(S.Number),
-          target: S.optional(S.NullOr(S.String)),
-          teamId: S.optional(S.NullOr(S.String)),
-          type: S.String,
-          url: S.String,
-          userId: S.optional(S.String),
-          withCache: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "UpdateMicrofrontendsResponseLatestDeploymentsItem" });
-    case 19:
-      return S.Array(__S(850, __c26, 18));
-    case 20:
-      return S.Record(S.String, S.Unknown);
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          buildMachineElasticLastUpdated: S.optional(S.Number),
-          buildMachineElasticReason: S.optional(S.String),
-          buildMachineElasticTransition: S.optional(__S(1461, __c45, 21)),
-          buildMachineSelection: S.optional(S.String),
-          buildQueue: S.optional(__S(1442, __c45, 2)),
-          elasticBuildMachine: S.optional(S.Unknown),
-          elasticConcurrencyEnabled: S.optional(S.Boolean),
-          enableFunctionsBeta: S.optional(S.Boolean),
-          fluid: S.optional(S.Boolean),
-          functionDefaultMemoryType: S.optional(S.String),
-          functionDefaultRegions: __S(1184, __c37, 0),
-          functionDefaultTimeout: S.optional(S.Number),
-          functionZeroConfigFailover: S.optional(S.Boolean),
-          isNSNBDisabled: S.optional(S.Boolean),
-          buildMachineType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UpdateMicrofrontendsResponseResourceConfig" });
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          createdAt: S.Number,
-          description: S.String,
-          principal: S.optional(S.Unknown),
-          userId: S.optional(S.String),
-          username: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UpdateMicrofrontendsResponseRollbackDescription" });
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.String,
-          actionDuration: S.optional(S.NullOr(S.String)),
-          bypassSystem: S.optional(S.NullOr(S.Boolean)),
-          logHeaders: S.optional(S.Unknown),
-          rateLimit: S.optional(S.NullOr(__S(1487, __c46, 15))),
-          redirect: S.optional(S.NullOr(__S(1488, __c46, 16))),
-        }),
-      ).annotate({ identifier: "UpdateMicrofrontendsResponseSecurityRulesetsValue" });
-    case 24:
-      return S.Record(S.String, __S(855, __c26, 23));
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          attackModeActiveUntil: S.optional(S.NullOr(S.Number)),
-          attackModeEnabled: S.optional(S.Boolean),
-          attackModeUpdatedAt: S.optional(S.Number),
-          botIdEnabled: S.optional(S.Boolean),
-          botIdRoutes: S.optional(__S(1484, __c46, 12)),
-          firewallBypassIps: S.optional(__S(1184, __c37, 0)),
-          firewallConfigVersion: S.optional(S.Number),
-          firewallEnabled: S.optional(S.Boolean),
-          firewallSeawallEnabled: S.optional(S.Boolean),
-          firewallUpdatedAt: S.optional(S.Number),
-          ja3Enabled: S.optional(S.Boolean),
-          ja4Enabled: S.optional(S.Boolean),
-          log_headers: S.optional(S.Unknown),
-          managedRules: S.optional(S.NullOr(__S(1486, __c46, 14))),
-          pageIntegrityEnabled: S.optional(S.Boolean),
-          rulesets: S.optional(__S(856, __c26, 24)),
-        }),
-      ).annotate({ identifier: "UpdateMicrofrontendsResponseSecurity" });
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          alias: S.optional(__S(1184, __c37, 0)),
-          aliasAssigned: S.optional(S.NullOr(S.Unknown)),
-          aliasError: S.optional(S.NullOr(__S(1443, __c45, 3))),
-          aliasFinal: S.optional(S.NullOr(S.String)),
-          automaticAliases: S.optional(__S(1184, __c37, 0)),
-          branchMatcher: S.optional(__S(1444, __c45, 4)),
-          buildingAt: S.optional(S.Number),
-          builds: S.optional(__S(1446, __c45, 6)),
-          checksConclusion: S.optional(S.String),
-          checksState: S.optional(S.String),
-          connectBuildsEnabled: S.optional(S.Boolean),
-          connectConfigurationId: S.optional(S.String),
-          createdAt: S.Number,
-          createdIn: S.String,
-          creator: S.NullOr(__S(1447, __c45, 7)),
-          deletedAt: S.optional(S.Number),
-          deploymentHostname: S.String,
-          forced: S.optional(S.Boolean),
-          id: S.String,
-          meta: S.optional(__S(1408, __c44, 0)),
-          monorepoManager: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          oidcTokenClaims: S.optional(__S(1448, __c45, 8)),
-          plan: S.String,
-          previewCommentsEnabled: S.optional(S.Boolean),
-          private: S.Boolean,
-          readyAt: S.optional(S.Number),
-          readyState: S.String,
-          readySubstate: S.optional(S.String),
-          requestedAt: S.optional(S.Number),
-          target: S.optional(S.NullOr(S.String)),
-          teamId: S.optional(S.NullOr(S.String)),
-          type: S.String,
-          url: S.String,
-          userId: S.optional(S.String),
-          withCache: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "UpdateMicrofrontendsResponseTargetsValue" });
-    case 27:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(858, __c26, 26)));
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          to: S.Unknown,
-          claims: __S(1497, __c46, 25),
-          label: S.optional(S.String),
-        }),
-      ).annotate({
-        identifier: "UpdateMicrofrontendsResponseTrustedSourcesOidcProvidersValueItem",
-      });
-    case 29:
-      return S.Array(__S(860, __c26, 28));
-    case 30:
-      return S.Record(S.String, __S(861, __c26, 29));
-    case 31:
-      return S.suspend(() =>
-        S.Struct({
-          from: S.Unknown,
-          to: S.Unknown,
-        }),
-      ).annotate({
-        identifier: "UpdateMicrofrontendsResponseTrustedSourcesProjectsValueCustomAllowItem",
-      });
   }
 }
-function __c27(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(863, __c26, 31));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          customAllow: S.optional(__S(864, __c27, 0)),
-          label: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UpdateMicrofrontendsResponseTrustedSourcesProjectsValue" });
-    case 2:
-      return S.Record(S.String, __S(865, __c27, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          enableVercelCiSameRepository: S.optional(S.Boolean),
-          oidcProviders: S.optional(__S(862, __c26, 30)),
-          projects: S.optional(__S(866, __c27, 2)),
-        }),
-      ).annotate({ identifier: "UpdateMicrofrontendsResponseTrustedSources" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String,
-          alias: __S(835, __c26, 3),
-          analytics: S.optional(__S(1449, __c45, 9)),
-          appliedCve55182Migration: S.optional(S.Boolean),
-          autoAssignCustomDomains: S.optional(S.Boolean),
-          autoAssignCustomDomainsUpdatedBy: S.optional(S.String),
-          autoExposeSystemEnvs: S.optional(S.Boolean),
-          avatar: S.optional(S.NullOr(S.String)),
-          avatarDarkMode: S.optional(S.NullOr(S.String)),
-          blobs: S.optional(__S(1450, __c45, 10)),
-          buildCommand: S.optional(S.NullOr(S.String)),
-          commandForIgnoringBuildStep: S.optional(S.NullOr(S.String)),
-          concurrencyBucketName: S.optional(S.String),
-          connectBuildsEnabled: S.optional(S.Boolean),
-          connectConfigurationId: S.optional(S.NullOr(S.String)),
-          connectConfigurations: S.optional(S.NullOr(__S(1453, __c45, 13))),
-          createdAt: S.optional(S.Number),
-          creator: S.optional(S.Unknown),
-          crons: S.optional(__S(1456, __c45, 16)),
-          customEnvironments: S.optional(__S(1459, __c45, 19)),
-          customerSupportCodeVisibility: S.optional(S.Boolean),
-          dataCache: S.optional(__S(1460, __c45, 20)),
-          defaultResourceConfig: __S(836, __c26, 4),
-          deploymentExpiration: __S(1462, __c45, 22),
-          deploymentPolicy: S.optional(S.NullOr(__S(844, __c26, 12))),
-          devCommand: S.optional(S.NullOr(S.String)),
-          directoryListing: S.Boolean,
-          dismissedToasts: S.optional(__S(846, __c26, 14)),
-          enableAffectedProjectsDeployments: S.optional(S.Boolean),
-          enableExternalRewriteCaching: S.optional(S.Boolean),
-          enablePreviewFeedback: S.optional(S.NullOr(S.Boolean)),
-          enableProductionFeedback: S.optional(S.NullOr(S.Boolean)),
-          env: S.optional(__S(848, __c26, 16)),
-          expiration: S.optional(S.Unknown),
-          features: S.optional(__S(1463, __c45, 23)),
-          framework: S.optional(S.NullOr(S.String)),
-          gitComments: S.optional(__S(1464, __c45, 24)),
-          gitForkProtection: S.optional(S.Boolean),
-          gitLFS: S.optional(S.Boolean),
-          gitProviderOptions: S.optional(__S(1466, __c45, 26)),
-          hasActiveBranches: S.optional(S.Boolean),
-          hasDeployments: S.optional(S.Boolean),
-          id: S.String,
-          installCommand: S.optional(S.NullOr(S.String)),
-          internalRoutes: S.optional(__S(849, __c26, 17)),
-          ipBuckets: S.optional(__S(1468, __c45, 28)),
-          jobs: S.optional(__S(1470, __c45, 30)),
-          lastAliasRequest: S.optional(S.NullOr(__S(1471, __c45, 31))),
-          lastRollbackTarget: S.optional(S.NullOr(S.Unknown)),
-          latestDeployments: S.optional(__S(851, __c26, 19)),
-          link: S.optional(S.Unknown),
-          live: S.optional(S.Boolean),
-          microfrontends: S.optional(S.Unknown),
-          name: S.String,
-          nodeVersion: S.String,
-          oidcTokenConfig: S.optional(__S(1441, __c45, 1)),
-          optionsAllowlist: S.optional(S.NullOr(__S(1474, __c46, 2))),
-          outputDirectory: S.optional(S.NullOr(S.String)),
-          passiveConnectConfigurationId: S.optional(S.NullOr(S.String)),
-          passport: S.optional(S.NullOr(__S(1475, __c46, 3))),
-          passwordProtection: S.optional(S.NullOr(__S(1440, __c45, 0))),
-          paused: S.optional(S.Boolean),
-          permissions: S.optional(__S(1476, __c46, 4)),
-          previewDeploymentsDisabled: S.optional(S.Boolean),
-          previewDeploymentSuffix: S.optional(S.NullOr(S.String)),
-          productionDeploymentsFastLane: S.optional(S.Boolean),
-          protectedSourcemaps: S.optional(S.Boolean),
-          protectionBypass: S.optional(__S(852, __c26, 20)),
-          protectionConfig: S.optional(__S(1478, __c46, 6)),
-          resourceConfig: __S(853, __c26, 21),
-          rollbackDescription: S.optional(__S(854, __c26, 22)),
-          rollingRelease: S.optional(S.NullOr(__S(1481, __c46, 9))),
-          rootDirectory: S.optional(S.NullOr(S.String)),
-          sandbox: S.optional(__S(1482, __c46, 10)),
-          security: S.optional(__S(857, __c26, 25)),
-          serverlessFunctionRegion: S.optional(S.String),
-          serverlessFunctionZeroConfigFailover: S.optional(S.Boolean),
-          services: S.optional(__S(1490, __c46, 18)),
-          skewProtectionAllowedDomains: S.optional(__S(1184, __c37, 0)),
-          skewProtectionBoundaryAt: S.optional(S.Number),
-          skewProtectionMaxAge: S.optional(S.Number),
-          skipGitConnectDuringLink: S.optional(S.Boolean),
-          sourceFilesOutsideRootDirectory: S.optional(S.Boolean),
-          speedInsights: S.optional(__S(1491, __c46, 19)),
-          ssoProtection: S.optional(S.NullOr(__S(1492, __c46, 20))),
-          staticIps: S.optional(__S(1493, __c46, 21)),
-          targets: S.optional(__S(859, __c26, 27)),
-          tier: S.optional(S.String),
-          tracing: S.optional(__S(1496, __c46, 24)),
-          transferCompletedAt: S.optional(S.Number),
-          transferredFromAccountId: S.optional(S.String),
-          transferStartedAt: S.optional(S.Number),
-          transferToAccountId: S.optional(S.String),
-          trustedIps: S.optional(S.NullOr(S.Unknown)),
-          trustedSources: S.optional(S.NullOr(__S(867, __c27, 3))),
-          updatedAt: S.optional(S.Number),
-          usageStatus: S.optional(__S(1498, __c46, 26)),
-          v0: S.optional(S.Boolean),
-          v0Created: S.optional(S.Boolean),
-          vercelFlags: S.optional(__S(1499, __c46, 27)),
-          webAnalytics: S.optional(__S(1500, __c46, 28)),
-        }),
-      ).annotate({ identifier: "UpdateMicrofrontendsResponse" });
-  }
-}
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           buildMachineType: S.optional(S.String),
           buildMachineSelection: S.optional(S.String),
-          buildQueue: S.optional(__S(1442, __c45, 2)),
+          buildQueue: S.optional(__S(1634, __c51, 2)),
           fluid: S.optional(S.Boolean),
-          functionDefaultRegions: S.optional(__S(1184, __c37, 0)),
+          functionDefaultRegions: S.optional(__S(1248, __c39, 0)),
           functionDefaultTimeout: S.optional(S.Number),
           functionDefaultMemoryType: S.optional(S.String),
           functionZeroConfigFailover: S.optional(S.Boolean),
           elasticConcurrencyEnabled: S.optional(S.Boolean),
           buildMachineElasticLastUpdated: S.optional(S.Number),
           buildMachineElasticReason: S.optional(S.String),
-          buildMachineElasticTransition: S.optional(__S(1505, __c47, 1)),
+          buildMachineElasticTransition: S.optional(__S(1825, __c57, 1)),
           isNSNBDisabled: S.optional(S.Boolean),
           enableFunctionsBeta: S.optional(S.Boolean),
+          buildMachine: S.optional(__S(1635, __c51, 3)),
         }),
       ).annotate({ identifier: "UpdateProjectRequestResourceConfig" });
     case 1:
@@ -36229,13 +36212,13 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "UpdateProjectRequestTracingSamplingRulesItem" });
     case 3:
-      return S.Array(__S(898, __c28, 2));
+      return S.Array(__S(930, __c29, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           domains: S.optional(S.String),
-          ignorePaths: S.optional(__S(1184, __c37, 0)),
-          samplingRules: S.optional(__S(899, __c28, 3)),
+          ignorePaths: S.optional(__S(1248, __c39, 0)),
+          samplingRules: S.optional(__S(931, __c29, 3)),
         }),
       ).annotate({ identifier: "UpdateProjectRequestTracing" });
     case 5:
@@ -36276,53 +36259,98 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "UpdateProjectRequestTrustedIpsAddressesItem" });
     case 10:
-      return S.Array(__S(905, __c28, 9));
+      return S.Array(__S(937, __c29, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
           deploymentType: S.String,
-          addresses: __S(906, __c28, 10),
+          addresses: __S(938, __c29, 10),
         }),
       ).annotate({ identifier: "UpdateProjectRequestTrustedIps" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          to: S.Unknown,
-          from: S.Unknown,
+          type: S.String,
+          target: S.String,
         }),
-      ).annotate({ identifier: "UpdateProjectRequestTrustedSourcesProjectsValueCustomAllowItem" });
+      ).annotate({
+        identifier:
+          "UpdateProjectRequestDeploymentPolicyCase0GitSourcesCase0ItemEnvironmentsItemCase0",
+      });
     case 13:
-      return S.Array(__S(908, __c28, 12));
-    case 14:
       return S.suspend(() =>
         S.Struct({
-          label: S.optional(S.String),
-          customAllow: S.optional(__S(909, __c28, 13)),
+          type: S.String,
+          environmentId: S.String,
         }),
-      ).annotate({ identifier: "UpdateProjectRequestTrustedSourcesProjectsValue" });
+      ).annotate({
+        identifier:
+          "UpdateProjectRequestDeploymentPolicyCase0GitSourcesCase0ItemEnvironmentsItemCase1",
+      });
+    case 14:
+      return S.Union([__S(940, __c29, 12), __S(941, __c29, 13)]);
     case 15:
-      return S.Record(S.String, __S(910, __c28, 14));
+      return S.Array(__S(942, __c29, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
-          label: S.optional(S.String),
-          to: S.Unknown,
-          claims: __S(1497, __c46, 25),
+          provider: S.String,
+          org: S.String,
+          repo: S.optional(S.String),
         }),
-      ).annotate({ identifier: "UpdateProjectRequestTrustedSourcesOidcProvidersValueItem" });
+      ).annotate({
+        identifier: "UpdateProjectRequestDeploymentPolicyCase0GitSourcesCase0ItemSourcesItemCase0",
+      });
     case 17:
-      return S.Array(__S(912, __c28, 16));
-    case 18:
-      return S.Record(S.String, __S(913, __c28, 17));
-    case 19:
       return S.suspend(() =>
         S.Struct({
-          enableVercelCiSameRepository: S.optional(S.Boolean),
-          projects: S.optional(__S(911, __c28, 15)),
-          oidcProviders: S.optional(__S(914, __c28, 18)),
+          provider: S.String,
+          namespace: S.String,
+          project: S.optional(S.String),
         }),
-      ).annotate({ identifier: "UpdateProjectRequestTrustedSources" });
+      ).annotate({
+        identifier: "UpdateProjectRequestDeploymentPolicyCase0GitSourcesCase0ItemSourcesItemCase1",
+      });
+    case 18:
+      return S.Union([__S(944, __c29, 16), __S(945, __c29, 17)]);
+    case 19:
+      return S.Array(__S(946, __c29, 18));
     case 20:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          environments: __S(943, __c29, 15),
+          sources: __S(947, __c29, 19),
+        }),
+      ).annotate({ identifier: "UpdateProjectRequestDeploymentPolicyCase0GitSourcesCase0Item" });
+    case 21:
+      return S.Array(__S(948, __c29, 20));
+    case 22:
+      return S.Union([__S(949, __c29, 21), S.String]);
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          environments: __S(943, __c29, 15),
+          sources: __S(1440, __c45, 0),
+        }),
+      ).annotate({
+        identifier: "UpdateProjectRequestDeploymentPolicyCase0DeploymentSourcesCase0Item",
+      });
+    case 24:
+      return S.Array(__S(951, __c29, 23));
+    case 25:
+      return S.Union([__S(952, __c29, 24), S.String]);
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          gitSources: S.optional(__S(950, __c29, 22)),
+          deploymentSources: S.optional(__S(953, __c29, 25)),
+        }),
+      ).annotate({ identifier: "UpdateProjectRequestDeploymentPolicyCase0" });
+    case 27:
+      return S.Union([__S(954, __c29, 26), S.String]);
+    case 28:
       return S.suspend(() =>
         S.Struct({
           envId: S.String,
@@ -36331,20 +36359,35 @@ function __c28(j: number): any {
           buildsEnabled: S.Boolean,
         }),
       ).annotate({ identifier: "UpdateProjectRequestConnectConfigurationsItem" });
-    case 21:
-      return S.Array(__S(916, __c28, 20));
-    case 22:
+    case 29:
+      return S.Array(__S(956, __c29, 28));
+    case 30:
+      return S.Union([S.Number, S.Boolean, S.String]);
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          previousValue: __S(958, __c29, 30),
+          currentValue: __S(958, __c29, 30),
+        }),
+      ).annotate({ identifier: "UpdateProjectRequestDismissedToastsItemValueCase4" });
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([S.String, S.Boolean, S.Number, __S(959, __c29, 31)]);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           key: S.String,
           dismissedAt: S.Number,
           action: S.String,
-          value: S.Unknown,
+          value: __S(960, __c30, 0),
         }),
       ).annotate({ identifier: "UpdateProjectRequestDismissedToastsItem" });
-    case 23:
-      return S.Array(__S(918, __c28, 22));
-    case 24:
+    case 2:
+      return S.Array(__S(961, __c30, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           idOrName: S.String.pipe(T.Label()),
@@ -36368,493 +36411,91 @@ function __c28(j: number): any {
           outputDirectory: S.optional(S.NullOr(S.String)),
           previewDeploymentsDisabled: S.optional(S.NullOr(S.Boolean)),
           previewDeploymentSuffix: S.optional(S.NullOr(S.String)),
-          resourceConfig: S.optional(__S(896, __c28, 0)),
+          resourceConfig: S.optional(__S(928, __c29, 0)),
           publicSource: S.optional(S.NullOr(S.Boolean)),
           rootDirectory: S.optional(S.NullOr(S.String)),
           serverlessFunctionRegion: S.optional(S.NullOr(S.String)),
           serverlessFunctionZeroConfigFailover: S.optional(S.Boolean),
           skewProtectionBoundaryAt: S.optional(S.Number),
           skewProtectionMaxAge: S.optional(S.Number),
-          skewProtectionAllowedDomains: S.optional(__S(1184, __c37, 0)),
+          skewProtectionAllowedDomains: S.optional(__S(1248, __c39, 0)),
           skipGitConnectDuringLink: S.optional(S.Boolean),
           sourceFilesOutsideRootDirectory: S.optional(S.Boolean),
           enablePreviewFeedback: S.optional(S.NullOr(S.Boolean)),
           enableProductionFeedback: S.optional(S.NullOr(S.Boolean)),
           enableAffectedProjectsDeployments: S.optional(S.Boolean),
           enableExternalRewriteCaching: S.optional(S.Boolean),
-          staticIps: S.optional(__S(897, __c28, 1)),
-          tracing: S.optional(S.NullOr(__S(900, __c28, 4))),
-          gitComments: S.optional(S.NullOr(__S(901, __c28, 5))),
-          gitProviderOptions: S.optional(S.NullOr(__S(902, __c28, 6))),
-          oidcTokenConfig: S.optional(__S(1441, __c45, 1)),
-          passwordProtection: S.optional(S.NullOr(__S(903, __c28, 7))),
-          passport: S.optional(S.NullOr(__S(904, __c28, 8))),
-          sandbox: S.optional(__S(1504, __c47, 0)),
-          ssoProtection: S.optional(S.NullOr(__S(1440, __c45, 0))),
-          trustedIps: S.optional(S.NullOr(__S(907, __c28, 11))),
-          trustedSources: S.optional(S.NullOr(__S(915, __c28, 19))),
-          deploymentPolicy: S.optional(S.Unknown),
-          optionsAllowlist: S.optional(S.NullOr(__S(1474, __c46, 2))),
-          connectConfigurations: S.optional(S.NullOr(__S(917, __c28, 21))),
-          dismissedToasts: S.optional(__S(919, __c28, 23)),
+          staticIps: S.optional(__S(929, __c29, 1)),
+          tracing: S.optional(S.NullOr(__S(932, __c29, 4))),
+          gitComments: S.optional(S.NullOr(__S(933, __c29, 5))),
+          gitProviderOptions: S.optional(S.NullOr(__S(934, __c29, 6))),
+          oidcTokenConfig: S.optional(__S(1633, __c51, 1)),
+          passwordProtection: S.optional(S.NullOr(__S(935, __c29, 7))),
+          passport: S.optional(S.NullOr(__S(936, __c29, 8))),
+          sandbox: S.optional(__S(1824, __c57, 0)),
+          ssoProtection: S.optional(S.NullOr(__S(1632, __c51, 0))),
+          trustedIps: S.optional(S.NullOr(__S(939, __c29, 11))),
+          trustedSources: S.optional(S.NullOr(__S(1000, __c31, 8))),
+          deploymentPolicy: S.optional(__S(955, __c29, 27)),
+          optionsAllowlist: S.optional(S.NullOr(__S(1731, __c54, 3))),
+          connectConfigurations: S.optional(S.NullOr(__S(957, __c29, 29))),
+          dismissedToasts: S.optional(__S(962, __c30, 2)),
         }).pipe(T.Http({ method: "PATCH", uri: "/v9/projects/{idOrName}", code: 200 })),
       ).annotate({ identifier: "UpdateProjectRequest" });
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          alias: S.optional(__S(1184, __c37, 0)),
-          aliasAssigned: S.optional(S.NullOr(S.Unknown)),
-          aliasError: S.optional(S.NullOr(__S(1443, __c45, 3))),
-          aliasFinal: S.optional(S.NullOr(S.String)),
-          automaticAliases: S.optional(__S(1184, __c37, 0)),
-          branchMatcher: S.optional(__S(1444, __c45, 4)),
-          buildingAt: S.optional(S.Number),
-          builds: S.optional(__S(1446, __c45, 6)),
-          checksConclusion: S.optional(S.String),
-          checksState: S.optional(S.String),
-          connectBuildsEnabled: S.optional(S.Boolean),
-          connectConfigurationId: S.optional(S.String),
-          createdAt: S.Number,
-          createdIn: S.String,
-          creator: S.NullOr(__S(1447, __c45, 7)),
-          deletedAt: S.optional(S.Number),
-          deploymentHostname: S.String,
-          forced: S.optional(S.Boolean),
-          id: S.String,
-          meta: S.optional(__S(1408, __c44, 0)),
-          monorepoManager: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          oidcTokenClaims: S.optional(__S(1448, __c45, 8)),
-          plan: S.String,
-          previewCommentsEnabled: S.optional(S.Boolean),
-          private: S.Boolean,
-          readyAt: S.optional(S.Number),
-          readyState: S.String,
-          readySubstate: S.optional(S.String),
-          requestedAt: S.optional(S.Number),
-          target: S.optional(S.NullOr(S.String)),
-          teamId: S.optional(S.NullOr(S.String)),
-          type: S.String,
-          url: S.String,
-          userId: S.optional(S.String),
-          withCache: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "UpdateProjectResponseAliasItemDeployment" });
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          configuredBy: S.optional(S.NullOr(S.String)),
-          configuredChangedAt: S.optional(S.NullOr(S.Number)),
-          createdAt: S.optional(S.NullOr(S.Number)),
-          deployment: S.NullOr(__S(921, __c28, 25)),
-          domain: S.String,
-          environment: S.String,
-          gitBranch: S.optional(S.NullOr(S.String)),
-          redirect: S.optional(S.NullOr(S.String)),
-          redirectStatusCode: S.optional(S.NullOr(S.Number)),
-          target: S.String,
-        }),
-      ).annotate({ identifier: "UpdateProjectResponseAliasItem" });
-    case 27:
-      return S.Array(__S(922, __c28, 26));
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          buildMachineElasticLastUpdated: S.optional(S.Number),
-          buildMachineElasticReason: S.optional(S.String),
-          buildMachineElasticTransition: S.optional(__S(1461, __c45, 21)),
-          buildMachineSelection: S.optional(S.String),
-          buildQueue: S.optional(__S(1442, __c45, 2)),
-          elasticBuildMachine: S.optional(S.Unknown),
-          elasticConcurrencyEnabled: S.optional(S.Boolean),
-          enableFunctionsBeta: S.optional(S.Boolean),
-          fluid: S.optional(S.Boolean),
-          functionDefaultMemoryType: S.optional(S.String),
-          functionDefaultRegions: __S(1184, __c37, 0),
-          functionDefaultTimeout: S.optional(S.Number),
-          functionZeroConfigFailover: S.optional(S.Boolean),
-          isNSNBDisabled: S.optional(S.Boolean),
-          buildMachineType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UpdateProjectResponseDefaultResourceConfig" });
-    case 29:
-      return S.Array(S.Unknown);
-    case 30:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.Boolean,
-          environments: __S(925, __c28, 29),
-          sources: __S(1376, __c43, 0),
-        }),
-      ).annotate({ identifier: "UpdateProjectResponseDeploymentPolicyDeploymentSourcesItem" });
-    case 31:
-      return S.Array(__S(926, __c28, 30));
   }
 }
-function __c29(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          slugs: S.optional(__S(1248, __c39, 0)),
+          preset: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier: "UpdateProjectRequestTrustedSourcesProjectsValueCustomAllowItemTo",
+      });
     case 1:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          to: __S(992, __c31, 0),
+          from: __S(992, __c31, 0),
+        }),
+      ).annotate({ identifier: "UpdateProjectRequestTrustedSourcesProjectsValueCustomAllowItem" });
     case 2:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.Boolean,
-          environments: __S(928, __c29, 0),
-          sources: __S(929, __c29, 1),
-        }),
-      ).annotate({ identifier: "UpdateProjectResponseDeploymentPolicyGitSourcesItem" });
+      return S.Array(__S(993, __c31, 1));
     case 3:
-      return S.Array(__S(930, __c29, 2));
-    case 4:
       return S.suspend(() =>
         S.Struct({
-          deploymentSources: S.optional(S.NullOr(__S(927, __c28, 31))),
-          gitSources: S.optional(S.NullOr(__S(931, __c29, 3))),
+          label: S.optional(S.String),
+          customAllow: S.optional(__S(994, __c31, 2)),
         }),
-      ).annotate({ identifier: "UpdateProjectResponseDeploymentPolicy" });
+      ).annotate({ identifier: "UpdateProjectRequestTrustedSourcesProjectsValue" });
+    case 4:
+      return S.Record(S.String, __S(995, __c31, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          action: S.String,
-          dismissedAt: S.Number,
-          key: S.String,
-          value: S.NullOr(S.Unknown),
+          label: S.optional(S.String),
+          to: __S(992, __c31, 0),
+          claims: __S(1571, __c49, 3),
         }),
-      ).annotate({ identifier: "UpdateProjectResponseDismissedToastsItem" });
+      ).annotate({ identifier: "UpdateProjectRequestTrustedSourcesOidcProvidersValueItem" });
     case 6:
-      return S.Array(__S(933, __c29, 5));
+      return S.Array(__S(997, __c31, 5));
     case 7:
-      return S.suspend(() =>
-        S.Struct({
-          comment: S.optional(S.String),
-          configurationId: S.optional(S.NullOr(S.String)),
-          contentHint: S.optional(S.NullOr(S.Unknown)),
-          createdAt: S.optional(S.Number),
-          createdBy: S.optional(S.NullOr(S.String)),
-          customEnvironmentIds: S.optional(__S(1184, __c37, 0)),
-          decrypted: S.optional(S.Boolean),
-          edgeConfigId: S.optional(S.NullOr(S.String)),
-          edgeConfigTokenId: S.optional(S.NullOr(S.String)),
-          gitBranch: S.optional(S.String),
-          id: S.optional(S.String),
-          internalContentHint: S.optional(S.NullOr(__S(1377, __c43, 1))),
-          key: S.String,
-          legacyValue: S.optional(S.String),
-          sunsetSecretId: S.optional(S.String),
-          target: S.optional(S.Unknown),
-          type: S.String,
-          updatedAt: S.optional(S.Number),
-          updatedBy: S.optional(S.NullOr(S.String)),
-          value: S.String.pipe(T.SensitiveValue({})),
-          visibility: S.optional(S.String),
-          vsmValue: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UpdateProjectResponseEnvItem" });
+      return S.Record(S.String, __S(998, __c31, 6));
     case 8:
-      return S.Array(__S(935, __c29, 7));
-    case 9:
-      return S.Array(S.Unknown);
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          alias: S.optional(__S(1184, __c37, 0)),
-          aliasAssigned: S.optional(S.NullOr(S.Unknown)),
-          aliasError: S.optional(S.NullOr(__S(1443, __c45, 3))),
-          aliasFinal: S.optional(S.NullOr(S.String)),
-          automaticAliases: S.optional(__S(1184, __c37, 0)),
-          branchMatcher: S.optional(__S(1444, __c45, 4)),
-          buildingAt: S.optional(S.Number),
-          builds: S.optional(__S(1446, __c45, 6)),
-          checksConclusion: S.optional(S.String),
-          checksState: S.optional(S.String),
-          connectBuildsEnabled: S.optional(S.Boolean),
-          connectConfigurationId: S.optional(S.String),
-          createdAt: S.Number,
-          createdIn: S.String,
-          creator: S.NullOr(__S(1447, __c45, 7)),
-          deletedAt: S.optional(S.Number),
-          deploymentHostname: S.String,
-          forced: S.optional(S.Boolean),
-          id: S.String,
-          meta: S.optional(__S(1408, __c44, 0)),
-          monorepoManager: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          oidcTokenClaims: S.optional(__S(1448, __c45, 8)),
-          plan: S.String,
-          previewCommentsEnabled: S.optional(S.Boolean),
-          private: S.Boolean,
-          readyAt: S.optional(S.Number),
-          readyState: S.String,
-          readySubstate: S.optional(S.String),
-          requestedAt: S.optional(S.Number),
-          target: S.optional(S.NullOr(S.String)),
-          teamId: S.optional(S.NullOr(S.String)),
-          type: S.String,
-          url: S.String,
-          userId: S.optional(S.String),
-          withCache: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "UpdateProjectResponseLatestDeploymentsItem" });
-    case 11:
-      return S.Array(__S(938, __c29, 10));
-    case 12:
-      return S.Record(S.String, S.Unknown);
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          buildMachineElasticLastUpdated: S.optional(S.Number),
-          buildMachineElasticReason: S.optional(S.String),
-          buildMachineElasticTransition: S.optional(__S(1461, __c45, 21)),
-          buildMachineSelection: S.optional(S.String),
-          buildQueue: S.optional(__S(1442, __c45, 2)),
-          elasticBuildMachine: S.optional(S.Unknown),
-          elasticConcurrencyEnabled: S.optional(S.Boolean),
-          enableFunctionsBeta: S.optional(S.Boolean),
-          fluid: S.optional(S.Boolean),
-          functionDefaultMemoryType: S.optional(S.String),
-          functionDefaultRegions: __S(1184, __c37, 0),
-          functionDefaultTimeout: S.optional(S.Number),
-          functionZeroConfigFailover: S.optional(S.Boolean),
-          isNSNBDisabled: S.optional(S.Boolean),
-          buildMachineType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UpdateProjectResponseResourceConfig" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          createdAt: S.Number,
-          description: S.String,
-          principal: S.optional(S.Unknown),
-          userId: S.optional(S.String),
-          username: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UpdateProjectResponseRollbackDescription" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.String,
-          actionDuration: S.optional(S.NullOr(S.String)),
-          bypassSystem: S.optional(S.NullOr(S.Boolean)),
-          logHeaders: S.optional(S.Unknown),
-          rateLimit: S.optional(S.NullOr(__S(1487, __c46, 15))),
-          redirect: S.optional(S.NullOr(__S(1488, __c46, 16))),
-        }),
-      ).annotate({ identifier: "UpdateProjectResponseSecurityRulesetsValue" });
-    case 16:
-      return S.Record(S.String, __S(943, __c29, 15));
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          attackModeActiveUntil: S.optional(S.NullOr(S.Number)),
-          attackModeEnabled: S.optional(S.Boolean),
-          attackModeUpdatedAt: S.optional(S.Number),
-          botIdEnabled: S.optional(S.Boolean),
-          botIdRoutes: S.optional(__S(1484, __c46, 12)),
-          firewallBypassIps: S.optional(__S(1184, __c37, 0)),
-          firewallConfigVersion: S.optional(S.Number),
-          firewallEnabled: S.optional(S.Boolean),
-          firewallSeawallEnabled: S.optional(S.Boolean),
-          firewallUpdatedAt: S.optional(S.Number),
-          ja3Enabled: S.optional(S.Boolean),
-          ja4Enabled: S.optional(S.Boolean),
-          log_headers: S.optional(S.Unknown),
-          managedRules: S.optional(S.NullOr(__S(1486, __c46, 14))),
-          pageIntegrityEnabled: S.optional(S.Boolean),
-          rulesets: S.optional(__S(944, __c29, 16)),
-        }),
-      ).annotate({ identifier: "UpdateProjectResponseSecurity" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          alias: S.optional(__S(1184, __c37, 0)),
-          aliasAssigned: S.optional(S.NullOr(S.Unknown)),
-          aliasError: S.optional(S.NullOr(__S(1443, __c45, 3))),
-          aliasFinal: S.optional(S.NullOr(S.String)),
-          automaticAliases: S.optional(__S(1184, __c37, 0)),
-          branchMatcher: S.optional(__S(1444, __c45, 4)),
-          buildingAt: S.optional(S.Number),
-          builds: S.optional(__S(1446, __c45, 6)),
-          checksConclusion: S.optional(S.String),
-          checksState: S.optional(S.String),
-          connectBuildsEnabled: S.optional(S.Boolean),
-          connectConfigurationId: S.optional(S.String),
-          createdAt: S.Number,
-          createdIn: S.String,
-          creator: S.NullOr(__S(1447, __c45, 7)),
-          deletedAt: S.optional(S.Number),
-          deploymentHostname: S.String,
-          forced: S.optional(S.Boolean),
-          id: S.String,
-          meta: S.optional(__S(1408, __c44, 0)),
-          monorepoManager: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          oidcTokenClaims: S.optional(__S(1448, __c45, 8)),
-          plan: S.String,
-          previewCommentsEnabled: S.optional(S.Boolean),
-          private: S.Boolean,
-          readyAt: S.optional(S.Number),
-          readyState: S.String,
-          readySubstate: S.optional(S.String),
-          requestedAt: S.optional(S.Number),
-          target: S.optional(S.NullOr(S.String)),
-          teamId: S.optional(S.NullOr(S.String)),
-          type: S.String,
-          url: S.String,
-          userId: S.optional(S.String),
-          withCache: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "UpdateProjectResponseTargetsValue" });
-    case 19:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(946, __c29, 18)));
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          to: S.Unknown,
-          claims: __S(1497, __c46, 25),
-          label: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UpdateProjectResponseTrustedSourcesOidcProvidersValueItem" });
-    case 21:
-      return S.Array(__S(948, __c29, 20));
-    case 22:
-      return S.Record(S.String, __S(949, __c29, 21));
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          from: S.Unknown,
-          to: S.Unknown,
-        }),
-      ).annotate({ identifier: "UpdateProjectResponseTrustedSourcesProjectsValueCustomAllowItem" });
-    case 24:
-      return S.Array(__S(951, __c29, 23));
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          customAllow: S.optional(__S(952, __c29, 24)),
-          label: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UpdateProjectResponseTrustedSourcesProjectsValue" });
-    case 26:
-      return S.Record(S.String, __S(953, __c29, 25));
-    case 27:
       return S.suspend(() =>
         S.Struct({
           enableVercelCiSameRepository: S.optional(S.Boolean),
-          oidcProviders: S.optional(__S(950, __c29, 22)),
-          projects: S.optional(__S(954, __c29, 26)),
+          projects: S.optional(__S(996, __c31, 4)),
+          oidcProviders: S.optional(__S(999, __c31, 7)),
         }),
-      ).annotate({ identifier: "UpdateProjectResponseTrustedSources" });
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String,
-          alias: __S(923, __c28, 27),
-          analytics: S.optional(__S(1449, __c45, 9)),
-          appliedCve55182Migration: S.optional(S.Boolean),
-          autoAssignCustomDomains: S.optional(S.Boolean),
-          autoAssignCustomDomainsUpdatedBy: S.optional(S.String),
-          autoExposeSystemEnvs: S.optional(S.Boolean),
-          avatar: S.optional(S.NullOr(S.String)),
-          avatarDarkMode: S.optional(S.NullOr(S.String)),
-          blobs: S.optional(__S(1450, __c45, 10)),
-          buildCommand: S.optional(S.NullOr(S.String)),
-          commandForIgnoringBuildStep: S.optional(S.NullOr(S.String)),
-          concurrencyBucketName: S.optional(S.String),
-          connectBuildsEnabled: S.optional(S.Boolean),
-          connectConfigurationId: S.optional(S.NullOr(S.String)),
-          connectConfigurations: S.optional(S.NullOr(__S(1453, __c45, 13))),
-          createdAt: S.optional(S.Number),
-          creator: S.optional(S.Unknown),
-          crons: S.optional(__S(1456, __c45, 16)),
-          customEnvironments: S.optional(__S(1459, __c45, 19)),
-          customerSupportCodeVisibility: S.optional(S.Boolean),
-          dataCache: S.optional(__S(1460, __c45, 20)),
-          defaultResourceConfig: __S(924, __c28, 28),
-          deploymentExpiration: __S(1462, __c45, 22),
-          deploymentPolicy: S.optional(S.NullOr(__S(932, __c29, 4))),
-          devCommand: S.optional(S.NullOr(S.String)),
-          directoryListing: S.Boolean,
-          dismissedToasts: S.optional(__S(934, __c29, 6)),
-          enableAffectedProjectsDeployments: S.optional(S.Boolean),
-          enableExternalRewriteCaching: S.optional(S.Boolean),
-          enablePreviewFeedback: S.optional(S.NullOr(S.Boolean)),
-          enableProductionFeedback: S.optional(S.NullOr(S.Boolean)),
-          env: S.optional(__S(936, __c29, 8)),
-          expiration: S.optional(S.Unknown),
-          features: S.optional(__S(1463, __c45, 23)),
-          framework: S.optional(S.NullOr(S.String)),
-          gitComments: S.optional(__S(1464, __c45, 24)),
-          gitForkProtection: S.optional(S.Boolean),
-          gitLFS: S.optional(S.Boolean),
-          gitProviderOptions: S.optional(__S(1466, __c45, 26)),
-          hasActiveBranches: S.optional(S.Boolean),
-          hasDeployments: S.optional(S.Boolean),
-          id: S.String,
-          installCommand: S.optional(S.NullOr(S.String)),
-          internalRoutes: S.optional(__S(937, __c29, 9)),
-          ipBuckets: S.optional(__S(1468, __c45, 28)),
-          jobs: S.optional(__S(1470, __c45, 30)),
-          lastAliasRequest: S.optional(S.NullOr(__S(1471, __c45, 31))),
-          lastRollbackTarget: S.optional(S.NullOr(S.Unknown)),
-          latestDeployments: S.optional(__S(939, __c29, 11)),
-          link: S.optional(S.Unknown),
-          live: S.optional(S.Boolean),
-          microfrontends: S.optional(S.Unknown),
-          name: S.String,
-          nodeVersion: S.String,
-          oidcTokenConfig: S.optional(__S(1441, __c45, 1)),
-          optionsAllowlist: S.optional(S.NullOr(__S(1474, __c46, 2))),
-          outputDirectory: S.optional(S.NullOr(S.String)),
-          passiveConnectConfigurationId: S.optional(S.NullOr(S.String)),
-          passport: S.optional(S.NullOr(__S(1475, __c46, 3))),
-          passwordProtection: S.optional(S.NullOr(__S(1440, __c45, 0))),
-          paused: S.optional(S.Boolean),
-          permissions: S.optional(__S(1476, __c46, 4)),
-          previewDeploymentsDisabled: S.optional(S.Boolean),
-          previewDeploymentSuffix: S.optional(S.NullOr(S.String)),
-          productionDeploymentsFastLane: S.optional(S.Boolean),
-          protectedSourcemaps: S.optional(S.Boolean),
-          protectionBypass: S.optional(__S(940, __c29, 12)),
-          protectionConfig: S.optional(__S(1478, __c46, 6)),
-          resourceConfig: __S(941, __c29, 13),
-          rollbackDescription: S.optional(__S(942, __c29, 14)),
-          rollingRelease: S.optional(S.NullOr(__S(1481, __c46, 9))),
-          rootDirectory: S.optional(S.NullOr(S.String)),
-          sandbox: S.optional(__S(1482, __c46, 10)),
-          security: S.optional(__S(945, __c29, 17)),
-          serverlessFunctionRegion: S.optional(S.String),
-          serverlessFunctionZeroConfigFailover: S.optional(S.Boolean),
-          services: S.optional(__S(1490, __c46, 18)),
-          skewProtectionAllowedDomains: S.optional(__S(1184, __c37, 0)),
-          skewProtectionBoundaryAt: S.optional(S.Number),
-          skewProtectionMaxAge: S.optional(S.Number),
-          skipGitConnectDuringLink: S.optional(S.Boolean),
-          sourceFilesOutsideRootDirectory: S.optional(S.Boolean),
-          speedInsights: S.optional(__S(1491, __c46, 19)),
-          ssoProtection: S.optional(S.NullOr(__S(1492, __c46, 20))),
-          staticIps: S.optional(__S(1493, __c46, 21)),
-          targets: S.optional(__S(947, __c29, 19)),
-          tier: S.optional(S.String),
-          tracing: S.optional(__S(1496, __c46, 24)),
-          transferCompletedAt: S.optional(S.Number),
-          transferredFromAccountId: S.optional(S.String),
-          transferStartedAt: S.optional(S.Number),
-          transferToAccountId: S.optional(S.String),
-          trustedIps: S.optional(S.NullOr(S.Unknown)),
-          trustedSources: S.optional(S.NullOr(__S(955, __c29, 27))),
-          updatedAt: S.optional(S.Number),
-          usageStatus: S.optional(__S(1498, __c46, 26)),
-          v0: S.optional(S.Boolean),
-          v0Created: S.optional(S.Boolean),
-          vercelFlags: S.optional(__S(1499, __c46, 27)),
-          webAnalytics: S.optional(__S(1500, __c46, 28)),
-        }),
-      ).annotate({ identifier: "UpdateProjectResponse" });
+      ).annotate({ identifier: "UpdateProjectRequestTrustedSources" });
   }
 }
-function __c30(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36872,7 +36513,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "UpdateProjectDomainRequest" });
   }
 }
-function __c31(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36902,24 +36543,22 @@ function __c31(j: number): any {
           idOrName: S.String.pipe(T.Label()),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-          revoke: S.optional(__S(992, __c31, 0)),
-          generate: S.optional(__S(993, __c31, 1)),
-          update: S.optional(__S(994, __c31, 2)),
+          revoke: S.optional(__S(1056, __c33, 0)),
+          generate: S.optional(__S(1057, __c33, 1)),
+          update: S.optional(__S(1058, __c33, 2)),
         }).pipe(
           T.Http({ method: "PATCH", uri: "/v1/projects/{idOrName}/protection-bypass", code: 200 }),
         ),
       ).annotate({ identifier: "UpdateProjectProtectionBypassRequest" });
     case 4:
-      return S.Record(S.String, S.Unknown);
-    case 5:
       return S.suspend(() =>
         S.Struct({
-          protectionBypass: S.optional(__S(996, __c31, 4)),
+          protectionBypass: S.optional(__S(1604, __c50, 4)),
         }),
       ).annotate({ identifier: "UpdateProjectProtectionBypassResponse" });
   }
 }
-function __c32(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36939,7 +36578,22 @@ function __c32(j: number): any {
       });
   }
 }
-function __c33(j: number): any {
+function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          idOrName: S.String.pipe(T.Label()),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+          trustedSources: S.NullOr(__S(1000, __c31, 8)),
+        }).pipe(
+          T.Http({ method: "PATCH", uri: "/v1/projects/{idOrName}/trusted-sources", code: 200 }),
+        ),
+      ).annotate({ identifier: "UpdateProjectTrustedSourcesRequest" });
+  }
+}
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -36949,466 +36603,9 @@ function __c33(j: number): any {
           slug: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "POST", uri: "/v1/projects/{idOrName}/avatar", code: 200 })),
       ).annotate({ identifier: "UploadProjectAvatarRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          alias: S.optional(__S(1184, __c37, 0)),
-          aliasAssigned: S.optional(S.NullOr(S.Unknown)),
-          aliasError: S.optional(S.NullOr(__S(1443, __c45, 3))),
-          aliasFinal: S.optional(S.NullOr(S.String)),
-          automaticAliases: S.optional(__S(1184, __c37, 0)),
-          branchMatcher: S.optional(__S(1444, __c45, 4)),
-          buildingAt: S.optional(S.Number),
-          builds: S.optional(__S(1446, __c45, 6)),
-          checksConclusion: S.optional(S.String),
-          checksState: S.optional(S.String),
-          connectBuildsEnabled: S.optional(S.Boolean),
-          connectConfigurationId: S.optional(S.String),
-          createdAt: S.Number,
-          createdIn: S.String,
-          creator: S.NullOr(__S(1447, __c45, 7)),
-          deletedAt: S.optional(S.Number),
-          deploymentHostname: S.String,
-          forced: S.optional(S.Boolean),
-          id: S.String,
-          meta: S.optional(__S(1408, __c44, 0)),
-          monorepoManager: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          oidcTokenClaims: S.optional(__S(1448, __c45, 8)),
-          plan: S.String,
-          previewCommentsEnabled: S.optional(S.Boolean),
-          private: S.Boolean,
-          readyAt: S.optional(S.Number),
-          readyState: S.String,
-          readySubstate: S.optional(S.String),
-          requestedAt: S.optional(S.Number),
-          target: S.optional(S.NullOr(S.String)),
-          teamId: S.optional(S.NullOr(S.String)),
-          type: S.String,
-          url: S.String,
-          userId: S.optional(S.String),
-          withCache: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "UploadProjectAvatarResponseAliasItemDeployment" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          configuredBy: S.optional(S.NullOr(S.String)),
-          configuredChangedAt: S.optional(S.NullOr(S.Number)),
-          createdAt: S.optional(S.NullOr(S.Number)),
-          deployment: S.NullOr(__S(1057, __c33, 1)),
-          domain: S.String,
-          environment: S.String,
-          gitBranch: S.optional(S.NullOr(S.String)),
-          redirect: S.optional(S.NullOr(S.String)),
-          redirectStatusCode: S.optional(S.NullOr(S.Number)),
-          target: S.String,
-        }),
-      ).annotate({ identifier: "UploadProjectAvatarResponseAliasItem" });
-    case 3:
-      return S.Array(__S(1058, __c33, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          buildMachineElasticLastUpdated: S.optional(S.Number),
-          buildMachineElasticReason: S.optional(S.String),
-          buildMachineElasticTransition: S.optional(__S(1461, __c45, 21)),
-          buildMachineSelection: S.optional(S.String),
-          buildQueue: S.optional(__S(1442, __c45, 2)),
-          elasticBuildMachine: S.optional(S.Unknown),
-          elasticConcurrencyEnabled: S.optional(S.Boolean),
-          enableFunctionsBeta: S.optional(S.Boolean),
-          fluid: S.optional(S.Boolean),
-          functionDefaultMemoryType: S.optional(S.String),
-          functionDefaultRegions: __S(1184, __c37, 0),
-          functionDefaultTimeout: S.optional(S.Number),
-          functionZeroConfigFailover: S.optional(S.Boolean),
-          isNSNBDisabled: S.optional(S.Boolean),
-          buildMachineType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UploadProjectAvatarResponseDefaultResourceConfig" });
-    case 5:
-      return S.Array(S.Unknown);
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.Boolean,
-          environments: __S(1061, __c33, 5),
-          sources: __S(1376, __c43, 0),
-        }),
-      ).annotate({
-        identifier: "UploadProjectAvatarResponseDeploymentPolicyDeploymentSourcesItem",
-      });
-    case 7:
-      return S.Array(__S(1062, __c33, 6));
-    case 8:
-      return S.Array(S.Unknown);
-    case 9:
-      return S.Array(S.Unknown);
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.Boolean,
-          environments: __S(1064, __c33, 8),
-          sources: __S(1065, __c33, 9),
-        }),
-      ).annotate({ identifier: "UploadProjectAvatarResponseDeploymentPolicyGitSourcesItem" });
-    case 11:
-      return S.Array(__S(1066, __c33, 10));
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          deploymentSources: S.optional(S.NullOr(__S(1063, __c33, 7))),
-          gitSources: S.optional(S.NullOr(__S(1067, __c33, 11))),
-        }),
-      ).annotate({ identifier: "UploadProjectAvatarResponseDeploymentPolicy" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.String,
-          dismissedAt: S.Number,
-          key: S.String,
-          value: S.NullOr(S.Unknown),
-        }),
-      ).annotate({ identifier: "UploadProjectAvatarResponseDismissedToastsItem" });
-    case 14:
-      return S.Array(__S(1069, __c33, 13));
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          comment: S.optional(S.String),
-          configurationId: S.optional(S.NullOr(S.String)),
-          contentHint: S.optional(S.NullOr(S.Unknown)),
-          createdAt: S.optional(S.Number),
-          createdBy: S.optional(S.NullOr(S.String)),
-          customEnvironmentIds: S.optional(__S(1184, __c37, 0)),
-          decrypted: S.optional(S.Boolean),
-          edgeConfigId: S.optional(S.NullOr(S.String)),
-          edgeConfigTokenId: S.optional(S.NullOr(S.String)),
-          gitBranch: S.optional(S.String),
-          id: S.optional(S.String),
-          internalContentHint: S.optional(S.NullOr(__S(1377, __c43, 1))),
-          key: S.String,
-          legacyValue: S.optional(S.String),
-          sunsetSecretId: S.optional(S.String),
-          target: S.optional(S.Unknown),
-          type: S.String,
-          updatedAt: S.optional(S.Number),
-          updatedBy: S.optional(S.NullOr(S.String)),
-          value: S.String.pipe(T.SensitiveValue({})),
-          visibility: S.optional(S.String),
-          vsmValue: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UploadProjectAvatarResponseEnvItem" });
-    case 16:
-      return S.Array(__S(1071, __c33, 15));
-    case 17:
-      return S.Array(S.Unknown);
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          alias: S.optional(__S(1184, __c37, 0)),
-          aliasAssigned: S.optional(S.NullOr(S.Unknown)),
-          aliasError: S.optional(S.NullOr(__S(1443, __c45, 3))),
-          aliasFinal: S.optional(S.NullOr(S.String)),
-          automaticAliases: S.optional(__S(1184, __c37, 0)),
-          branchMatcher: S.optional(__S(1444, __c45, 4)),
-          buildingAt: S.optional(S.Number),
-          builds: S.optional(__S(1446, __c45, 6)),
-          checksConclusion: S.optional(S.String),
-          checksState: S.optional(S.String),
-          connectBuildsEnabled: S.optional(S.Boolean),
-          connectConfigurationId: S.optional(S.String),
-          createdAt: S.Number,
-          createdIn: S.String,
-          creator: S.NullOr(__S(1447, __c45, 7)),
-          deletedAt: S.optional(S.Number),
-          deploymentHostname: S.String,
-          forced: S.optional(S.Boolean),
-          id: S.String,
-          meta: S.optional(__S(1408, __c44, 0)),
-          monorepoManager: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          oidcTokenClaims: S.optional(__S(1448, __c45, 8)),
-          plan: S.String,
-          previewCommentsEnabled: S.optional(S.Boolean),
-          private: S.Boolean,
-          readyAt: S.optional(S.Number),
-          readyState: S.String,
-          readySubstate: S.optional(S.String),
-          requestedAt: S.optional(S.Number),
-          target: S.optional(S.NullOr(S.String)),
-          teamId: S.optional(S.NullOr(S.String)),
-          type: S.String,
-          url: S.String,
-          userId: S.optional(S.String),
-          withCache: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "UploadProjectAvatarResponseLatestDeploymentsItem" });
-    case 19:
-      return S.Array(__S(1074, __c33, 18));
-    case 20:
-      return S.Record(S.String, S.Unknown);
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          buildMachineElasticLastUpdated: S.optional(S.Number),
-          buildMachineElasticReason: S.optional(S.String),
-          buildMachineElasticTransition: S.optional(__S(1461, __c45, 21)),
-          buildMachineSelection: S.optional(S.String),
-          buildQueue: S.optional(__S(1442, __c45, 2)),
-          elasticBuildMachine: S.optional(S.Unknown),
-          elasticConcurrencyEnabled: S.optional(S.Boolean),
-          enableFunctionsBeta: S.optional(S.Boolean),
-          fluid: S.optional(S.Boolean),
-          functionDefaultMemoryType: S.optional(S.String),
-          functionDefaultRegions: __S(1184, __c37, 0),
-          functionDefaultTimeout: S.optional(S.Number),
-          functionZeroConfigFailover: S.optional(S.Boolean),
-          isNSNBDisabled: S.optional(S.Boolean),
-          buildMachineType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UploadProjectAvatarResponseResourceConfig" });
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          createdAt: S.Number,
-          description: S.String,
-          principal: S.optional(S.Unknown),
-          userId: S.optional(S.String),
-          username: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UploadProjectAvatarResponseRollbackDescription" });
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.String,
-          actionDuration: S.optional(S.NullOr(S.String)),
-          bypassSystem: S.optional(S.NullOr(S.Boolean)),
-          logHeaders: S.optional(S.Unknown),
-          rateLimit: S.optional(S.NullOr(__S(1487, __c46, 15))),
-          redirect: S.optional(S.NullOr(__S(1488, __c46, 16))),
-        }),
-      ).annotate({ identifier: "UploadProjectAvatarResponseSecurityRulesetsValue" });
-    case 24:
-      return S.Record(S.String, __S(1079, __c33, 23));
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          attackModeActiveUntil: S.optional(S.NullOr(S.Number)),
-          attackModeEnabled: S.optional(S.Boolean),
-          attackModeUpdatedAt: S.optional(S.Number),
-          botIdEnabled: S.optional(S.Boolean),
-          botIdRoutes: S.optional(__S(1484, __c46, 12)),
-          firewallBypassIps: S.optional(__S(1184, __c37, 0)),
-          firewallConfigVersion: S.optional(S.Number),
-          firewallEnabled: S.optional(S.Boolean),
-          firewallSeawallEnabled: S.optional(S.Boolean),
-          firewallUpdatedAt: S.optional(S.Number),
-          ja3Enabled: S.optional(S.Boolean),
-          ja4Enabled: S.optional(S.Boolean),
-          log_headers: S.optional(S.Unknown),
-          managedRules: S.optional(S.NullOr(__S(1486, __c46, 14))),
-          pageIntegrityEnabled: S.optional(S.Boolean),
-          rulesets: S.optional(__S(1080, __c33, 24)),
-        }),
-      ).annotate({ identifier: "UploadProjectAvatarResponseSecurity" });
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          alias: S.optional(__S(1184, __c37, 0)),
-          aliasAssigned: S.optional(S.NullOr(S.Unknown)),
-          aliasError: S.optional(S.NullOr(__S(1443, __c45, 3))),
-          aliasFinal: S.optional(S.NullOr(S.String)),
-          automaticAliases: S.optional(__S(1184, __c37, 0)),
-          branchMatcher: S.optional(__S(1444, __c45, 4)),
-          buildingAt: S.optional(S.Number),
-          builds: S.optional(__S(1446, __c45, 6)),
-          checksConclusion: S.optional(S.String),
-          checksState: S.optional(S.String),
-          connectBuildsEnabled: S.optional(S.Boolean),
-          connectConfigurationId: S.optional(S.String),
-          createdAt: S.Number,
-          createdIn: S.String,
-          creator: S.NullOr(__S(1447, __c45, 7)),
-          deletedAt: S.optional(S.Number),
-          deploymentHostname: S.String,
-          forced: S.optional(S.Boolean),
-          id: S.String,
-          meta: S.optional(__S(1408, __c44, 0)),
-          monorepoManager: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          oidcTokenClaims: S.optional(__S(1448, __c45, 8)),
-          plan: S.String,
-          previewCommentsEnabled: S.optional(S.Boolean),
-          private: S.Boolean,
-          readyAt: S.optional(S.Number),
-          readyState: S.String,
-          readySubstate: S.optional(S.String),
-          requestedAt: S.optional(S.Number),
-          target: S.optional(S.NullOr(S.String)),
-          teamId: S.optional(S.NullOr(S.String)),
-          type: S.String,
-          url: S.String,
-          userId: S.optional(S.String),
-          withCache: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "UploadProjectAvatarResponseTargetsValue" });
-    case 27:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(1082, __c33, 26)));
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          to: S.Unknown,
-          claims: __S(1497, __c46, 25),
-          label: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UploadProjectAvatarResponseTrustedSourcesOidcProvidersValueItem" });
-    case 29:
-      return S.Array(__S(1084, __c33, 28));
-    case 30:
-      return S.Record(S.String, __S(1085, __c33, 29));
-    case 31:
-      return S.suspend(() =>
-        S.Struct({
-          from: S.Unknown,
-          to: S.Unknown,
-        }),
-      ).annotate({
-        identifier: "UploadProjectAvatarResponseTrustedSourcesProjectsValueCustomAllowItem",
-      });
   }
 }
-function __c34(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(1087, __c33, 31));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          customAllow: S.optional(__S(1088, __c34, 0)),
-          label: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UploadProjectAvatarResponseTrustedSourcesProjectsValue" });
-    case 2:
-      return S.Record(S.String, __S(1089, __c34, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          enableVercelCiSameRepository: S.optional(S.Boolean),
-          oidcProviders: S.optional(__S(1086, __c33, 30)),
-          projects: S.optional(__S(1090, __c34, 2)),
-        }),
-      ).annotate({ identifier: "UploadProjectAvatarResponseTrustedSources" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String,
-          alias: __S(1059, __c33, 3),
-          analytics: S.optional(__S(1449, __c45, 9)),
-          appliedCve55182Migration: S.optional(S.Boolean),
-          autoAssignCustomDomains: S.optional(S.Boolean),
-          autoAssignCustomDomainsUpdatedBy: S.optional(S.String),
-          autoExposeSystemEnvs: S.optional(S.Boolean),
-          avatar: S.optional(S.NullOr(S.String)),
-          avatarDarkMode: S.optional(S.NullOr(S.String)),
-          blobs: S.optional(__S(1450, __c45, 10)),
-          buildCommand: S.optional(S.NullOr(S.String)),
-          commandForIgnoringBuildStep: S.optional(S.NullOr(S.String)),
-          concurrencyBucketName: S.optional(S.String),
-          connectBuildsEnabled: S.optional(S.Boolean),
-          connectConfigurationId: S.optional(S.NullOr(S.String)),
-          connectConfigurations: S.optional(S.NullOr(__S(1453, __c45, 13))),
-          createdAt: S.optional(S.Number),
-          creator: S.optional(S.Unknown),
-          crons: S.optional(__S(1456, __c45, 16)),
-          customEnvironments: S.optional(__S(1459, __c45, 19)),
-          customerSupportCodeVisibility: S.optional(S.Boolean),
-          dataCache: S.optional(__S(1460, __c45, 20)),
-          defaultResourceConfig: __S(1060, __c33, 4),
-          deploymentExpiration: __S(1462, __c45, 22),
-          deploymentPolicy: S.optional(S.NullOr(__S(1068, __c33, 12))),
-          devCommand: S.optional(S.NullOr(S.String)),
-          directoryListing: S.Boolean,
-          dismissedToasts: S.optional(__S(1070, __c33, 14)),
-          enableAffectedProjectsDeployments: S.optional(S.Boolean),
-          enableExternalRewriteCaching: S.optional(S.Boolean),
-          enablePreviewFeedback: S.optional(S.NullOr(S.Boolean)),
-          enableProductionFeedback: S.optional(S.NullOr(S.Boolean)),
-          env: S.optional(__S(1072, __c33, 16)),
-          expiration: S.optional(S.Unknown),
-          features: S.optional(__S(1463, __c45, 23)),
-          framework: S.optional(S.NullOr(S.String)),
-          gitComments: S.optional(__S(1464, __c45, 24)),
-          gitForkProtection: S.optional(S.Boolean),
-          gitLFS: S.optional(S.Boolean),
-          gitProviderOptions: S.optional(__S(1466, __c45, 26)),
-          hasActiveBranches: S.optional(S.Boolean),
-          hasDeployments: S.optional(S.Boolean),
-          id: S.String,
-          installCommand: S.optional(S.NullOr(S.String)),
-          internalRoutes: S.optional(__S(1073, __c33, 17)),
-          ipBuckets: S.optional(__S(1468, __c45, 28)),
-          jobs: S.optional(__S(1470, __c45, 30)),
-          lastAliasRequest: S.optional(S.NullOr(__S(1471, __c45, 31))),
-          lastRollbackTarget: S.optional(S.NullOr(S.Unknown)),
-          latestDeployments: S.optional(__S(1075, __c33, 19)),
-          link: S.optional(S.Unknown),
-          live: S.optional(S.Boolean),
-          microfrontends: S.optional(S.Unknown),
-          name: S.String,
-          nodeVersion: S.String,
-          oidcTokenConfig: S.optional(__S(1441, __c45, 1)),
-          optionsAllowlist: S.optional(S.NullOr(__S(1474, __c46, 2))),
-          outputDirectory: S.optional(S.NullOr(S.String)),
-          passiveConnectConfigurationId: S.optional(S.NullOr(S.String)),
-          passport: S.optional(S.NullOr(__S(1475, __c46, 3))),
-          passwordProtection: S.optional(S.NullOr(__S(1440, __c45, 0))),
-          paused: S.optional(S.Boolean),
-          permissions: S.optional(__S(1476, __c46, 4)),
-          previewDeploymentsDisabled: S.optional(S.Boolean),
-          previewDeploymentSuffix: S.optional(S.NullOr(S.String)),
-          productionDeploymentsFastLane: S.optional(S.Boolean),
-          protectedSourcemaps: S.optional(S.Boolean),
-          protectionBypass: S.optional(__S(1076, __c33, 20)),
-          protectionConfig: S.optional(__S(1478, __c46, 6)),
-          resourceConfig: __S(1077, __c33, 21),
-          rollbackDescription: S.optional(__S(1078, __c33, 22)),
-          rollingRelease: S.optional(S.NullOr(__S(1481, __c46, 9))),
-          rootDirectory: S.optional(S.NullOr(S.String)),
-          sandbox: S.optional(__S(1482, __c46, 10)),
-          security: S.optional(__S(1081, __c33, 25)),
-          serverlessFunctionRegion: S.optional(S.String),
-          serverlessFunctionZeroConfigFailover: S.optional(S.Boolean),
-          services: S.optional(__S(1490, __c46, 18)),
-          skewProtectionAllowedDomains: S.optional(__S(1184, __c37, 0)),
-          skewProtectionBoundaryAt: S.optional(S.Number),
-          skewProtectionMaxAge: S.optional(S.Number),
-          skipGitConnectDuringLink: S.optional(S.Boolean),
-          sourceFilesOutsideRootDirectory: S.optional(S.Boolean),
-          speedInsights: S.optional(__S(1491, __c46, 19)),
-          ssoProtection: S.optional(S.NullOr(__S(1492, __c46, 20))),
-          staticIps: S.optional(__S(1493, __c46, 21)),
-          targets: S.optional(__S(1083, __c33, 27)),
-          tier: S.optional(S.String),
-          tracing: S.optional(__S(1496, __c46, 24)),
-          transferCompletedAt: S.optional(S.Number),
-          transferredFromAccountId: S.optional(S.String),
-          transferStartedAt: S.optional(S.Number),
-          transferToAccountId: S.optional(S.String),
-          trustedIps: S.optional(S.NullOr(S.Unknown)),
-          trustedSources: S.optional(S.NullOr(__S(1091, __c34, 3))),
-          updatedAt: S.optional(S.Number),
-          usageStatus: S.optional(__S(1498, __c46, 26)),
-          v0: S.optional(S.Boolean),
-          v0Created: S.optional(S.Boolean),
-          vercelFlags: S.optional(__S(1499, __c46, 27)),
-          webAnalytics: S.optional(__S(1500, __c46, 28)),
-        }),
-      ).annotate({ identifier: "UploadProjectAvatarResponse" });
-  }
-}
-function __c35(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37442,7 +36639,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "VerifyProjectDomainResponse" });
   }
 }
-function __c36(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37463,7 +36660,7 @@ function __c36(j: number): any {
         ),
       ).annotate({ identifier: "AcceptProjectTransferRequestRequestAcceptedPoliciesValue" });
     case 2:
-      return S.Record(S.String, __S(1153, __c36, 1));
+      return S.Record(S.String, __S(1217, __c38, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -37471,8 +36668,8 @@ function __c36(j: number): any {
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
           newProjectName: S.optional(S.String),
-          paidFeatures: S.optional(__S(1152, __c36, 0)),
-          acceptedPolicies: S.optional(__S(1154, __c36, 2)),
+          paidFeatures: S.optional(__S(1216, __c38, 0)),
+          acceptedPolicies: S.optional(__S(1218, __c38, 2)),
         }).pipe(T.Http({ method: "PUT", uri: "/projects/transfer-request/{code}", code: 200 })),
       ).annotate({ identifier: "AcceptProjectTransferRequestRequest" });
     case 4:
@@ -37487,32 +36684,36 @@ function __c36(j: number): any {
       return S.suspend(() =>
         S.Struct({
           installationId: S.String,
-          resourceIds: __S(1184, __c37, 0),
-          result: __S(1156, __c36, 4),
+          resourceIds: __S(1248, __c39, 0),
+          result: __S(1220, __c38, 4),
         }),
       ).annotate({ identifier: "AcceptProjectTransferRequestResponsePartnerCallsItem" });
     case 6:
-      return S.Array(__S(1157, __c36, 5));
+      return S.Array(__S(1221, __c38, 5));
     case 7:
-      return S.Array(S.Unknown);
-    case 8:
       return S.suspend(() =>
         S.Struct({
-          partnerCalls: __S(1158, __c36, 6),
+          partnerCalls: __S(1222, __c38, 6),
           projectName: S.String,
-          resourceTransferErrors: __S(1159, __c36, 7),
-          transferredStoreIds: __S(1184, __c37, 0),
+          resourceTransferErrors: __S(1280, __c40, 0),
+          transferredStoreIds: __S(1248, __c39, 0),
         }),
       ).annotate({ identifier: "AcceptProjectTransferRequestResponse" });
   }
 }
-function __c37(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c38(j: number): any {
+function __c40(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Unknown);
+  }
+}
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37529,7 +36730,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "AddProjectDomainRequest" });
   }
 }
-function __c39(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37541,7 +36742,7 @@ function __c39(j: number): any {
         }),
       ).annotate({ identifier: "AddProjectDomainResponseVerificationItem" });
     case 1:
-      return S.Array(__S(1248, __c39, 0));
+      return S.Array(__S(1344, __c42, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -37554,13 +36755,13 @@ function __c39(j: number): any {
           redirect: S.optional(S.NullOr(S.String)),
           redirectStatusCode: S.optional(S.NullOr(S.Number)),
           updatedAt: S.optional(S.Number),
-          verification: S.optional(__S(1249, __c39, 1)),
+          verification: S.optional(__S(1345, __c42, 1)),
           verified: S.Boolean,
         }),
       ).annotate({ identifier: "AddProjectDomainResponse" });
   }
 }
-function __c40(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37568,19 +36769,19 @@ function __c40(j: number): any {
           idOrName: S.String.pipe(T.Label()),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-          ids: __S(1184, __c37, 0),
+          ids: __S(1248, __c39, 0),
         }).pipe(T.Http({ method: "DELETE", uri: "/v1/projects/{idOrName}/env", code: 200 })),
       ).annotate({ identifier: "BatchRemoveProjectEnvRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           deleted: S.Number,
-          ids: __S(1184, __c37, 0),
+          ids: __S(1248, __c39, 0),
         }),
       ).annotate({ identifier: "BatchRemoveProjectEnvResponse" });
   }
 }
-function __c41(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -37589,30 +36790,32 @@ function __c41(j: number): any {
         }),
       ).annotate({ identifier: "CreateProjectRequestExpiration" });
     case 1:
+      return S.Union([S.String, __S(1440, __c45, 0)]);
+    case 2:
       return S.suspend(() =>
         S.Struct({
           key: S.String,
-          target: S.Unknown,
+          target: __S(1409, __c44, 1),
           gitBranch: S.optional(S.String),
           type: S.optional(S.String),
           value: S.String.pipe(T.SensitiveValue({})),
         }),
       ).annotate({ identifier: "CreateProjectRequestEnvironmentVariablesItem" });
-    case 2:
-      return S.Array(__S(1313, __c41, 1));
     case 3:
+      return S.Array(__S(1410, __c44, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           repo: S.String,
           type: S.String,
         }),
       ).annotate({ identifier: "CreateProjectRequestGitRepository" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           buildMachineType: S.optional(S.String),
           fluid: S.optional(S.Boolean),
-          functionDefaultRegions: S.optional(__S(1184, __c37, 0)),
+          functionDefaultRegions: S.optional(__S(1248, __c39, 0)),
           functionDefaultTimeout: S.optional(S.Number),
           functionDefaultMemoryType: S.optional(S.String),
           functionZeroConfigFailover: S.optional(S.Boolean),
@@ -37620,503 +36823,101 @@ function __c41(j: number): any {
           buildMachineSelection: S.optional(S.String),
           buildMachineElasticLastUpdated: S.optional(S.Number),
           buildMachineElasticReason: S.optional(S.String),
-          buildMachineElasticTransition: S.optional(__S(1505, __c47, 1)),
+          buildMachineElasticTransition: S.optional(__S(1825, __c57, 1)),
           isNSNBDisabled: S.optional(S.Boolean),
-          buildQueue: S.optional(__S(1442, __c45, 2)),
+          buildQueue: S.optional(__S(1634, __c51, 2)),
           enableFunctionsBeta: S.optional(S.Boolean),
+          buildMachine: S.optional(__S(1635, __c51, 3)),
         }),
       ).annotate({ identifier: "CreateProjectRequestResourceConfig" });
-    case 5:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
           enablePreviewFeedback: S.optional(S.NullOr(S.Boolean)),
           enableProductionFeedback: S.optional(S.NullOr(S.Boolean)),
-          expiration: S.optional(__S(1312, __c41, 0)),
+          expiration: S.optional(__S(1408, __c44, 0)),
           previewDeploymentsDisabled: S.optional(S.NullOr(S.Boolean)),
           previewDeploymentSuffix: S.optional(S.NullOr(S.String)),
           buildCommand: S.optional(S.NullOr(S.String)),
           commandForIgnoringBuildStep: S.optional(S.NullOr(S.String)),
           devCommand: S.optional(S.NullOr(S.String)),
-          environmentVariables: S.optional(__S(1314, __c41, 2)),
+          environmentVariables: S.optional(__S(1411, __c44, 3)),
           framework: S.optional(S.String),
-          gitRepository: S.optional(__S(1315, __c41, 3)),
+          gitRepository: S.optional(__S(1412, __c44, 4)),
           installCommand: S.optional(S.NullOr(S.String)),
           name: S.String,
           skipGitConnectDuringLink: S.optional(S.Boolean),
-          ssoProtection: S.optional(S.NullOr(__S(1440, __c45, 0))),
-          sandbox: S.optional(__S(1504, __c47, 0)),
+          ssoProtection: S.optional(S.NullOr(__S(1632, __c51, 0))),
+          sandbox: S.optional(__S(1824, __c57, 0)),
           outputDirectory: S.optional(S.NullOr(S.String)),
           publicSource: S.optional(S.NullOr(S.Boolean)),
           rootDirectory: S.optional(S.NullOr(S.String)),
           serverlessFunctionRegion: S.optional(S.NullOr(S.String)),
           serverlessFunctionZeroConfigFailover: S.optional(S.Boolean),
-          oidcTokenConfig: S.optional(__S(1441, __c45, 1)),
+          oidcTokenConfig: S.optional(__S(1633, __c51, 1)),
           enableAffectedProjectsDeployments: S.optional(S.Boolean),
-          resourceConfig: S.optional(__S(1316, __c41, 4)),
+          resourceConfig: S.optional(__S(1413, __c44, 5)),
         }).pipe(T.Http({ method: "POST", uri: "/v11/projects", code: 200 })),
       ).annotate({ identifier: "CreateProjectRequest" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          alias: S.optional(__S(1184, __c37, 0)),
-          aliasAssigned: S.optional(S.NullOr(S.Unknown)),
-          aliasError: S.optional(S.NullOr(__S(1443, __c45, 3))),
-          aliasFinal: S.optional(S.NullOr(S.String)),
-          automaticAliases: S.optional(__S(1184, __c37, 0)),
-          branchMatcher: S.optional(__S(1444, __c45, 4)),
-          buildingAt: S.optional(S.Number),
-          builds: S.optional(__S(1446, __c45, 6)),
-          checksConclusion: S.optional(S.String),
-          checksState: S.optional(S.String),
-          connectBuildsEnabled: S.optional(S.Boolean),
-          connectConfigurationId: S.optional(S.String),
-          createdAt: S.Number,
-          createdIn: S.String,
-          creator: S.NullOr(__S(1447, __c45, 7)),
-          deletedAt: S.optional(S.Number),
-          deploymentHostname: S.String,
-          forced: S.optional(S.Boolean),
-          id: S.String,
-          meta: S.optional(__S(1408, __c44, 0)),
-          monorepoManager: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          oidcTokenClaims: S.optional(__S(1448, __c45, 8)),
-          plan: S.String,
-          previewCommentsEnabled: S.optional(S.Boolean),
-          private: S.Boolean,
-          readyAt: S.optional(S.Number),
-          readyState: S.String,
-          readySubstate: S.optional(S.String),
-          requestedAt: S.optional(S.Number),
-          target: S.optional(S.NullOr(S.String)),
-          teamId: S.optional(S.NullOr(S.String)),
-          type: S.String,
-          url: S.String,
-          userId: S.optional(S.String),
-          withCache: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "CreateProjectResponseAliasItemDeployment" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          configuredBy: S.optional(S.NullOr(S.String)),
-          configuredChangedAt: S.optional(S.NullOr(S.Number)),
-          createdAt: S.optional(S.NullOr(S.Number)),
-          deployment: S.NullOr(__S(1318, __c41, 6)),
-          domain: S.String,
-          environment: S.String,
-          gitBranch: S.optional(S.NullOr(S.String)),
-          redirect: S.optional(S.NullOr(S.String)),
-          redirectStatusCode: S.optional(S.NullOr(S.Number)),
-          target: S.String,
-        }),
-      ).annotate({ identifier: "CreateProjectResponseAliasItem" });
-    case 8:
-      return S.Array(__S(1319, __c41, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          buildMachineElasticLastUpdated: S.optional(S.Number),
-          buildMachineElasticReason: S.optional(S.String),
-          buildMachineElasticTransition: S.optional(__S(1461, __c45, 21)),
-          buildMachineSelection: S.optional(S.String),
-          buildQueue: S.optional(__S(1442, __c45, 2)),
-          elasticBuildMachine: S.optional(S.Unknown),
-          elasticConcurrencyEnabled: S.optional(S.Boolean),
-          enableFunctionsBeta: S.optional(S.Boolean),
-          fluid: S.optional(S.Boolean),
-          functionDefaultMemoryType: S.optional(S.String),
-          functionDefaultRegions: __S(1184, __c37, 0),
-          functionDefaultTimeout: S.optional(S.Number),
-          functionZeroConfigFailover: S.optional(S.Boolean),
-          isNSNBDisabled: S.optional(S.Boolean),
-          buildMachineType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateProjectResponseDefaultResourceConfig" });
-    case 10:
-      return S.Array(S.Unknown);
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.Boolean,
-          environments: __S(1322, __c41, 10),
-          sources: __S(1376, __c43, 0),
-        }),
-      ).annotate({ identifier: "CreateProjectResponseDeploymentPolicyDeploymentSourcesItem" });
-    case 12:
-      return S.Array(__S(1323, __c41, 11));
-    case 13:
-      return S.Array(S.Unknown);
-    case 14:
-      return S.Array(S.Unknown);
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.Boolean,
-          environments: __S(1325, __c41, 13),
-          sources: __S(1326, __c41, 14),
-        }),
-      ).annotate({ identifier: "CreateProjectResponseDeploymentPolicyGitSourcesItem" });
-    case 16:
-      return S.Array(__S(1327, __c41, 15));
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          deploymentSources: S.optional(S.NullOr(__S(1324, __c41, 12))),
-          gitSources: S.optional(S.NullOr(__S(1328, __c41, 16))),
-        }),
-      ).annotate({ identifier: "CreateProjectResponseDeploymentPolicy" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.String,
-          dismissedAt: S.Number,
-          key: S.String,
-          value: S.NullOr(S.Unknown),
-        }),
-      ).annotate({ identifier: "CreateProjectResponseDismissedToastsItem" });
-    case 19:
-      return S.Array(__S(1330, __c41, 18));
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          comment: S.optional(S.String),
-          configurationId: S.optional(S.NullOr(S.String)),
-          contentHint: S.optional(S.NullOr(S.Unknown)),
-          createdAt: S.optional(S.Number),
-          createdBy: S.optional(S.NullOr(S.String)),
-          customEnvironmentIds: S.optional(__S(1184, __c37, 0)),
-          decrypted: S.optional(S.Boolean),
-          edgeConfigId: S.optional(S.NullOr(S.String)),
-          edgeConfigTokenId: S.optional(S.NullOr(S.String)),
-          gitBranch: S.optional(S.String),
-          id: S.optional(S.String),
-          internalContentHint: S.optional(S.NullOr(__S(1377, __c43, 1))),
-          key: S.String,
-          legacyValue: S.optional(S.String),
-          sunsetSecretId: S.optional(S.String),
-          target: S.optional(S.Unknown),
-          type: S.String,
-          updatedAt: S.optional(S.Number),
-          updatedBy: S.optional(S.NullOr(S.String)),
-          value: S.String.pipe(T.SensitiveValue({})),
-          visibility: S.optional(S.String),
-          vsmValue: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateProjectResponseEnvItem" });
-    case 21:
-      return S.Array(__S(1332, __c41, 20));
-    case 22:
-      return S.Array(S.Unknown);
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          alias: S.optional(__S(1184, __c37, 0)),
-          aliasAssigned: S.optional(S.NullOr(S.Unknown)),
-          aliasError: S.optional(S.NullOr(__S(1443, __c45, 3))),
-          aliasFinal: S.optional(S.NullOr(S.String)),
-          automaticAliases: S.optional(__S(1184, __c37, 0)),
-          branchMatcher: S.optional(__S(1444, __c45, 4)),
-          buildingAt: S.optional(S.Number),
-          builds: S.optional(__S(1446, __c45, 6)),
-          checksConclusion: S.optional(S.String),
-          checksState: S.optional(S.String),
-          connectBuildsEnabled: S.optional(S.Boolean),
-          connectConfigurationId: S.optional(S.String),
-          createdAt: S.Number,
-          createdIn: S.String,
-          creator: S.NullOr(__S(1447, __c45, 7)),
-          deletedAt: S.optional(S.Number),
-          deploymentHostname: S.String,
-          forced: S.optional(S.Boolean),
-          id: S.String,
-          meta: S.optional(__S(1408, __c44, 0)),
-          monorepoManager: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          oidcTokenClaims: S.optional(__S(1448, __c45, 8)),
-          plan: S.String,
-          previewCommentsEnabled: S.optional(S.Boolean),
-          private: S.Boolean,
-          readyAt: S.optional(S.Number),
-          readyState: S.String,
-          readySubstate: S.optional(S.String),
-          requestedAt: S.optional(S.Number),
-          target: S.optional(S.NullOr(S.String)),
-          teamId: S.optional(S.NullOr(S.String)),
-          type: S.String,
-          url: S.String,
-          userId: S.optional(S.String),
-          withCache: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "CreateProjectResponseLatestDeploymentsItem" });
-    case 24:
-      return S.Array(__S(1335, __c41, 23));
-    case 25:
-      return S.Record(S.String, S.Unknown);
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          buildMachineElasticLastUpdated: S.optional(S.Number),
-          buildMachineElasticReason: S.optional(S.String),
-          buildMachineElasticTransition: S.optional(__S(1461, __c45, 21)),
-          buildMachineSelection: S.optional(S.String),
-          buildQueue: S.optional(__S(1442, __c45, 2)),
-          elasticBuildMachine: S.optional(S.Unknown),
-          elasticConcurrencyEnabled: S.optional(S.Boolean),
-          enableFunctionsBeta: S.optional(S.Boolean),
-          fluid: S.optional(S.Boolean),
-          functionDefaultMemoryType: S.optional(S.String),
-          functionDefaultRegions: __S(1184, __c37, 0),
-          functionDefaultTimeout: S.optional(S.Number),
-          functionZeroConfigFailover: S.optional(S.Boolean),
-          isNSNBDisabled: S.optional(S.Boolean),
-          buildMachineType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateProjectResponseResourceConfig" });
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          createdAt: S.Number,
-          description: S.String,
-          principal: S.optional(S.Unknown),
-          userId: S.optional(S.String),
-          username: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateProjectResponseRollbackDescription" });
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.String,
-          actionDuration: S.optional(S.NullOr(S.String)),
-          bypassSystem: S.optional(S.NullOr(S.Boolean)),
-          logHeaders: S.optional(S.Unknown),
-          rateLimit: S.optional(S.NullOr(__S(1487, __c46, 15))),
-          redirect: S.optional(S.NullOr(__S(1488, __c46, 16))),
-        }),
-      ).annotate({ identifier: "CreateProjectResponseSecurityRulesetsValue" });
-    case 29:
-      return S.Record(S.String, __S(1340, __c41, 28));
-    case 30:
-      return S.suspend(() =>
-        S.Struct({
-          attackModeActiveUntil: S.optional(S.NullOr(S.Number)),
-          attackModeEnabled: S.optional(S.Boolean),
-          attackModeUpdatedAt: S.optional(S.Number),
-          botIdEnabled: S.optional(S.Boolean),
-          botIdRoutes: S.optional(__S(1484, __c46, 12)),
-          firewallBypassIps: S.optional(__S(1184, __c37, 0)),
-          firewallConfigVersion: S.optional(S.Number),
-          firewallEnabled: S.optional(S.Boolean),
-          firewallSeawallEnabled: S.optional(S.Boolean),
-          firewallUpdatedAt: S.optional(S.Number),
-          ja3Enabled: S.optional(S.Boolean),
-          ja4Enabled: S.optional(S.Boolean),
-          log_headers: S.optional(S.Unknown),
-          managedRules: S.optional(S.NullOr(__S(1486, __c46, 14))),
-          pageIntegrityEnabled: S.optional(S.Boolean),
-          rulesets: S.optional(__S(1341, __c41, 29)),
-        }),
-      ).annotate({ identifier: "CreateProjectResponseSecurity" });
-    case 31:
-      return S.suspend(() =>
-        S.Struct({
-          alias: S.optional(__S(1184, __c37, 0)),
-          aliasAssigned: S.optional(S.NullOr(S.Unknown)),
-          aliasError: S.optional(S.NullOr(__S(1443, __c45, 3))),
-          aliasFinal: S.optional(S.NullOr(S.String)),
-          automaticAliases: S.optional(__S(1184, __c37, 0)),
-          branchMatcher: S.optional(__S(1444, __c45, 4)),
-          buildingAt: S.optional(S.Number),
-          builds: S.optional(__S(1446, __c45, 6)),
-          checksConclusion: S.optional(S.String),
-          checksState: S.optional(S.String),
-          connectBuildsEnabled: S.optional(S.Boolean),
-          connectConfigurationId: S.optional(S.String),
-          createdAt: S.Number,
-          createdIn: S.String,
-          creator: S.NullOr(__S(1447, __c45, 7)),
-          deletedAt: S.optional(S.Number),
-          deploymentHostname: S.String,
-          forced: S.optional(S.Boolean),
-          id: S.String,
-          meta: S.optional(__S(1408, __c44, 0)),
-          monorepoManager: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          oidcTokenClaims: S.optional(__S(1448, __c45, 8)),
-          plan: S.String,
-          previewCommentsEnabled: S.optional(S.Boolean),
-          private: S.Boolean,
-          readyAt: S.optional(S.Number),
-          readyState: S.String,
-          readySubstate: S.optional(S.String),
-          requestedAt: S.optional(S.Number),
-          target: S.optional(S.NullOr(S.String)),
-          teamId: S.optional(S.NullOr(S.String)),
-          type: S.String,
-          url: S.String,
-          userId: S.optional(S.String),
-          withCache: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "CreateProjectResponseTargetsValue" });
   }
 }
-function __c42(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(1343, __c41, 31)));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          to: S.Unknown,
-          claims: __S(1497, __c46, 25),
-          label: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateProjectResponseTrustedSourcesOidcProvidersValueItem" });
-    case 2:
-      return S.Array(__S(1345, __c42, 1));
-    case 3:
-      return S.Record(S.String, __S(1346, __c42, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          from: S.Unknown,
-          to: S.Unknown,
-        }),
-      ).annotate({ identifier: "CreateProjectResponseTrustedSourcesProjectsValueCustomAllowItem" });
-    case 5:
-      return S.Array(__S(1348, __c42, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          customAllow: S.optional(__S(1349, __c42, 5)),
-          label: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateProjectResponseTrustedSourcesProjectsValue" });
-    case 7:
-      return S.Record(S.String, __S(1350, __c42, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          enableVercelCiSameRepository: S.optional(S.Boolean),
-          oidcProviders: S.optional(__S(1347, __c42, 3)),
-          projects: S.optional(__S(1351, __c42, 7)),
-        }),
-      ).annotate({ identifier: "CreateProjectResponseTrustedSources" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String,
-          alias: __S(1320, __c41, 8),
-          analytics: S.optional(__S(1449, __c45, 9)),
-          appliedCve55182Migration: S.optional(S.Boolean),
-          autoAssignCustomDomains: S.optional(S.Boolean),
-          autoAssignCustomDomainsUpdatedBy: S.optional(S.String),
-          autoExposeSystemEnvs: S.optional(S.Boolean),
-          avatar: S.optional(S.NullOr(S.String)),
-          avatarDarkMode: S.optional(S.NullOr(S.String)),
-          blobs: S.optional(__S(1450, __c45, 10)),
-          buildCommand: S.optional(S.NullOr(S.String)),
-          commandForIgnoringBuildStep: S.optional(S.NullOr(S.String)),
-          concurrencyBucketName: S.optional(S.String),
-          connectBuildsEnabled: S.optional(S.Boolean),
-          connectConfigurationId: S.optional(S.NullOr(S.String)),
-          connectConfigurations: S.optional(S.NullOr(__S(1453, __c45, 13))),
-          createdAt: S.optional(S.Number),
-          creator: S.optional(S.Unknown),
-          crons: S.optional(__S(1456, __c45, 16)),
-          customEnvironments: S.optional(__S(1459, __c45, 19)),
-          customerSupportCodeVisibility: S.optional(S.Boolean),
-          dataCache: S.optional(__S(1460, __c45, 20)),
-          defaultResourceConfig: __S(1321, __c41, 9),
-          deploymentExpiration: __S(1462, __c45, 22),
-          deploymentPolicy: S.optional(S.NullOr(__S(1329, __c41, 17))),
-          devCommand: S.optional(S.NullOr(S.String)),
-          directoryListing: S.Boolean,
-          dismissedToasts: S.optional(__S(1331, __c41, 19)),
-          enableAffectedProjectsDeployments: S.optional(S.Boolean),
-          enableExternalRewriteCaching: S.optional(S.Boolean),
-          enablePreviewFeedback: S.optional(S.NullOr(S.Boolean)),
-          enableProductionFeedback: S.optional(S.NullOr(S.Boolean)),
-          env: S.optional(__S(1333, __c41, 21)),
-          expiration: S.optional(S.Unknown),
-          features: S.optional(__S(1463, __c45, 23)),
-          framework: S.optional(S.NullOr(S.String)),
-          gitComments: S.optional(__S(1464, __c45, 24)),
-          gitForkProtection: S.optional(S.Boolean),
-          gitLFS: S.optional(S.Boolean),
-          gitProviderOptions: S.optional(__S(1466, __c45, 26)),
-          hasActiveBranches: S.optional(S.Boolean),
-          hasDeployments: S.optional(S.Boolean),
-          id: S.String,
-          installCommand: S.optional(S.NullOr(S.String)),
-          internalRoutes: S.optional(__S(1334, __c41, 22)),
-          ipBuckets: S.optional(__S(1468, __c45, 28)),
-          jobs: S.optional(__S(1470, __c45, 30)),
-          lastAliasRequest: S.optional(S.NullOr(__S(1471, __c45, 31))),
-          lastRollbackTarget: S.optional(S.NullOr(S.Unknown)),
-          latestDeployments: S.optional(__S(1336, __c41, 24)),
-          link: S.optional(S.Unknown),
-          live: S.optional(S.Boolean),
-          microfrontends: S.optional(S.Unknown),
-          name: S.String,
-          nodeVersion: S.String,
-          oidcTokenConfig: S.optional(__S(1441, __c45, 1)),
-          optionsAllowlist: S.optional(S.NullOr(__S(1474, __c46, 2))),
-          outputDirectory: S.optional(S.NullOr(S.String)),
-          passiveConnectConfigurationId: S.optional(S.NullOr(S.String)),
-          passport: S.optional(S.NullOr(__S(1475, __c46, 3))),
-          passwordProtection: S.optional(S.NullOr(__S(1440, __c45, 0))),
-          paused: S.optional(S.Boolean),
-          permissions: S.optional(__S(1476, __c46, 4)),
-          previewDeploymentsDisabled: S.optional(S.Boolean),
-          previewDeploymentSuffix: S.optional(S.NullOr(S.String)),
-          productionDeploymentsFastLane: S.optional(S.Boolean),
-          protectedSourcemaps: S.optional(S.Boolean),
-          protectionBypass: S.optional(__S(1337, __c41, 25)),
-          protectionConfig: S.optional(__S(1478, __c46, 6)),
-          resourceConfig: __S(1338, __c41, 26),
-          rollbackDescription: S.optional(__S(1339, __c41, 27)),
-          rollingRelease: S.optional(S.NullOr(__S(1481, __c46, 9))),
-          rootDirectory: S.optional(S.NullOr(S.String)),
-          sandbox: S.optional(__S(1482, __c46, 10)),
-          security: S.optional(__S(1342, __c41, 30)),
-          serverlessFunctionRegion: S.optional(S.String),
-          serverlessFunctionZeroConfigFailover: S.optional(S.Boolean),
-          services: S.optional(__S(1490, __c46, 18)),
-          skewProtectionAllowedDomains: S.optional(__S(1184, __c37, 0)),
-          skewProtectionBoundaryAt: S.optional(S.Number),
-          skewProtectionMaxAge: S.optional(S.Number),
-          skipGitConnectDuringLink: S.optional(S.Boolean),
-          sourceFilesOutsideRootDirectory: S.optional(S.Boolean),
-          speedInsights: S.optional(__S(1491, __c46, 19)),
-          ssoProtection: S.optional(S.NullOr(__S(1492, __c46, 20))),
-          staticIps: S.optional(__S(1493, __c46, 21)),
-          targets: S.optional(__S(1344, __c42, 0)),
-          tier: S.optional(S.String),
-          tracing: S.optional(__S(1496, __c46, 24)),
-          transferCompletedAt: S.optional(S.Number),
-          transferredFromAccountId: S.optional(S.String),
-          transferStartedAt: S.optional(S.Number),
-          transferToAccountId: S.optional(S.String),
-          trustedIps: S.optional(S.NullOr(S.Unknown)),
-          trustedSources: S.optional(S.NullOr(__S(1352, __c42, 8))),
-          updatedAt: S.optional(S.Number),
-          usageStatus: S.optional(__S(1498, __c46, 26)),
-          v0: S.optional(S.Boolean),
-          v0Created: S.optional(S.Boolean),
-          vercelFlags: S.optional(__S(1499, __c46, 27)),
-          webAnalytics: S.optional(__S(1500, __c46, 28)),
-        }),
-      ).annotate({ identifier: "CreateProjectResponse" });
-  }
-}
-function __c43(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
     case 1:
+      return S.suspend(() =>
+        S.Struct({
+          storeId: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CreateProjectResponseEnvItemContentHintCase0" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          integrationConfigurationId: S.String,
+          integrationId: S.String,
+          integrationProductId: S.String,
+          storeId: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CreateProjectResponseEnvItemContentHintCase15" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CreateProjectResponseEnvItemContentHintCase16" });
+    case 4:
+      return S.Union([
+        __S(1441, __c45, 1),
+        __S(1441, __c45, 1),
+        __S(1441, __c45, 1),
+        __S(1441, __c45, 1),
+        __S(1441, __c45, 1),
+        __S(1441, __c45, 1),
+        __S(1441, __c45, 1),
+        __S(1441, __c45, 1),
+        __S(1441, __c45, 1),
+        __S(1441, __c45, 1),
+        __S(1441, __c45, 1),
+        __S(1441, __c45, 1),
+        __S(1441, __c45, 1),
+        __S(1441, __c45, 1),
+        __S(1441, __c45, 1),
+        __S(1442, __c45, 2),
+        __S(1443, __c45, 3),
+      ]);
+    case 5:
+      return S.Union([__S(1440, __c45, 0), S.String]);
+  }
+}
+function __c46(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           encryptedValue: S.String,
@@ -38125,13 +36926,120 @@ function __c43(j: number): any {
       ).annotate({ identifier: "CreateProjectResponseEnvItemInternalContentHint" });
   }
 }
-function __c44(j: number): any {
+function __c47(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(1346, __c42, 2));
+  }
+}
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c45(j: number): any {
+function __c49(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          preset: S.optional(S.String),
+          slugs: __S(1248, __c39, 0),
+        }),
+      ).annotate({
+        identifier: "CreateProjectResponseTrustedSourcesOidcProvidersValueItemToCase0",
+      });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          preset: S.String,
+          slugs: S.optional(__S(1248, __c39, 0)),
+        }),
+      ).annotate({
+        identifier: "CreateProjectResponseTrustedSourcesOidcProvidersValueItemToCase1",
+      });
+    case 2:
+      return S.Union([__S(1568, __c49, 0), __S(1569, __c49, 1)]);
+    case 3:
+      return S.Record(S.String, __S(1248, __c39, 0));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          to: __S(1570, __c49, 2),
+          claims: __S(1571, __c49, 3),
+          label: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateProjectResponseTrustedSourcesOidcProvidersValueItem" });
+    case 5:
+      return S.Array(__S(1572, __c49, 4));
+    case 6:
+      return S.Record(S.String, __S(1573, __c49, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          from: __S(1570, __c49, 2),
+          to: __S(1570, __c49, 2),
+        }),
+      ).annotate({ identifier: "CreateProjectResponseTrustedSourcesProjectsValueCustomAllowItem" });
+    case 8:
+      return S.Array(__S(1575, __c49, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          customAllow: S.optional(__S(1576, __c49, 8)),
+          label: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateProjectResponseTrustedSourcesProjectsValue" });
+    case 10:
+      return S.Record(S.String, __S(1577, __c49, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          enableVercelCiSameRepository: S.optional(S.Boolean),
+          oidcProviders: S.optional(__S(1574, __c49, 6)),
+          projects: S.optional(__S(1578, __c49, 10)),
+        }),
+      ).annotate({ identifier: "CreateProjectResponseTrustedSources" });
+  }
+}
+function __c50(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          configurationId: S.String,
+          createdAt: S.Number,
+          createdBy: S.String,
+          integrationId: S.String,
+          scope: S.String,
+        }),
+      ).annotate({ identifier: "CreateProjectResponseProtectionBypassValueCase0" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          appId: S.String,
+          createdAt: S.Number,
+          createdBy: S.String,
+          scope: S.String,
+        }),
+      ).annotate({ identifier: "CreateProjectResponseProtectionBypassValueCase1" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.Number,
+          createdBy: S.String,
+          isEnvVar: S.optional(S.Boolean),
+          note: S.optional(S.String),
+          scope: S.String,
+        }),
+      ).annotate({ identifier: "CreateProjectResponseProtectionBypassValueCase2" });
+    case 3:
+      return S.Union([__S(1600, __c50, 0), __S(1601, __c50, 1), __S(1602, __c50, 2)]);
+    case 4:
+      return S.Record(S.String, __S(1603, __c50, 3));
+  }
+}
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -38155,18 +37063,26 @@ function __c45(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
+          architecture: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateProjectRequestResourceConfigBuildMachine" });
+    case 4:
+      return S.Union([S.Number, S.Boolean]);
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
           code: S.String,
           message: S.String,
         }),
       ).annotate({ identifier: "CreateProjectResponseAliasItemDeploymentAliasError" });
-    case 4:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           pattern: S.String,
           type: S.String,
         }),
       ).annotate({ identifier: "CreateProjectResponseAliasItemDeploymentBranchMatcher" });
-    case 5:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           dest: S.optional(S.String),
@@ -38174,9 +37090,9 @@ function __c45(j: number): any {
           use: S.String,
         }),
       ).annotate({ identifier: "CreateProjectResponseAliasItemDeploymentBuildsItem" });
-    case 6:
-      return S.Array(__S(1445, __c45, 5));
-    case 7:
+    case 8:
+      return S.Array(__S(1639, __c51, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
           email: S.String,
@@ -38186,7 +37102,7 @@ function __c45(j: number): any {
           username: S.String,
         }),
       ).annotate({ identifier: "CreateProjectResponseAliasItemDeploymentCreator" });
-    case 8:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           aud: S.String,
@@ -38194,7 +37110,7 @@ function __c45(j: number): any {
           deployment_id: S.optional(S.String),
           environment: S.String,
           iss: S.String,
-          mfe_group_ids: S.optional(__S(1184, __c37, 0)),
+          mfe_group_ids: S.optional(__S(1248, __c39, 0)),
           owner: S.String,
           owner_id: S.String,
           plan: S.optional(S.String),
@@ -38205,7 +37121,65 @@ function __c45(j: number): any {
           sub: S.String,
         }),
       ).annotate({ identifier: "CreateProjectResponseAliasItemDeploymentOidcTokenClaims" });
-    case 9:
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          alias: S.optional(__S(1248, __c39, 0)),
+          aliasAssigned: S.optional(S.NullOr(__S(1636, __c51, 4))),
+          aliasError: S.optional(S.NullOr(__S(1637, __c51, 5))),
+          aliasFinal: S.optional(S.NullOr(S.String)),
+          automaticAliases: S.optional(__S(1248, __c39, 0)),
+          branchMatcher: S.optional(__S(1638, __c51, 6)),
+          buildingAt: S.optional(S.Number),
+          builds: S.optional(__S(1640, __c51, 8)),
+          checksConclusion: S.optional(S.String),
+          checksState: S.optional(S.String),
+          connectBuildsEnabled: S.optional(S.Boolean),
+          connectConfigurationId: S.optional(S.String),
+          createdAt: S.Number,
+          createdIn: S.String,
+          creator: S.NullOr(__S(1641, __c51, 9)),
+          deletedAt: S.optional(S.Number),
+          deploymentHostname: S.String,
+          forced: S.optional(S.Boolean),
+          id: S.String,
+          meta: S.optional(__S(1536, __c48, 0)),
+          monorepoManager: S.optional(S.NullOr(S.String)),
+          name: S.String,
+          oidcTokenClaims: S.optional(__S(1642, __c51, 10)),
+          plan: S.String,
+          previewCommentsEnabled: S.optional(S.Boolean),
+          private: S.Boolean,
+          readyAt: S.optional(S.Number),
+          readyState: S.String,
+          readySubstate: S.optional(S.String),
+          requestedAt: S.optional(S.Number),
+          target: S.optional(S.NullOr(S.String)),
+          teamId: S.optional(S.NullOr(S.String)),
+          type: S.String,
+          url: S.String,
+          userId: S.optional(S.String),
+          withCache: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "CreateProjectResponseAliasItemDeployment" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          configuredBy: S.optional(S.NullOr(S.String)),
+          configuredChangedAt: S.optional(S.NullOr(S.Number)),
+          createdAt: S.optional(S.NullOr(S.Number)),
+          deployment: S.NullOr(__S(1643, __c51, 11)),
+          domain: S.String,
+          environment: S.String,
+          gitBranch: S.optional(S.NullOr(S.String)),
+          redirect: S.optional(S.NullOr(S.String)),
+          redirectStatusCode: S.optional(S.NullOr(S.Number)),
+          target: S.String,
+        }),
+      ).annotate({ identifier: "CreateProjectResponseAliasItem" });
+    case 13:
+      return S.Array(__S(1644, __c51, 12));
+    case 14:
       return S.suspend(() =>
         S.Struct({
           canceledAt: S.optional(S.NullOr(S.Number)),
@@ -38217,23 +37191,23 @@ function __c45(j: number): any {
           spendLimitInDollars: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "CreateProjectResponseAnalytics" });
-    case 10:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           isDefaultApp: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CreateProjectResponseBlobs" });
-    case 11:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           securityGroupId: S.optional(S.String),
-          subnetIds: __S(1184, __c37, 0),
+          subnetIds: __S(1248, __c39, 0),
         }),
       ).annotate({ identifier: "CreateProjectResponseConnectConfigurationsItemAws" });
-    case 12:
+    case 17:
       return S.suspend(() =>
         S.Struct({
-          aws: S.optional(__S(1451, __c45, 11)),
+          aws: S.optional(__S(1648, __c51, 16)),
           buildsEnabled: S.Boolean,
           connectConfigurationId: S.String,
           createdAt: S.Number,
@@ -38243,9 +37217,74 @@ function __c45(j: number): any {
           updatedAt: S.Number,
         }),
       ).annotate({ identifier: "CreateProjectResponseConnectConfigurationsItem" });
-    case 13:
-      return S.Array(__S(1452, __c45, 12));
-    case 14:
+    case 18:
+      return S.Array(__S(1649, __c51, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          clientId: S.optional(S.String),
+          id: S.String,
+        }),
+      ).annotate({ identifier: "CreateProjectResponseCreatorCase0ViaCase0App" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          app: __S(1651, __c51, 19),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CreateProjectResponseCreatorCase0ViaCase0" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          configurationId: S.String,
+          integrationId: S.String,
+        }),
+      ).annotate({ identifier: "CreateProjectResponseCreatorCase0ViaCase1Integration" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          integration: __S(1653, __c51, 21),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CreateProjectResponseCreatorCase0ViaCase1" });
+    case 23:
+      return S.Union([__S(1652, __c51, 20), __S(1654, __c51, 22)]);
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+        }),
+      ).annotate({ identifier: "CreateProjectResponseCreatorCase0User" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          via: S.NullOr(__S(1655, __c51, 23)),
+          user: __S(1656, __c51, 24),
+        }),
+      ).annotate({ identifier: "CreateProjectResponseCreatorCase0" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          project: __S(1656, __c51, 24),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CreateProjectResponseCreatorCase1" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CreateProjectResponseCreatorCase4" });
+    case 28:
+      return S.Union([
+        __S(1657, __c51, 25),
+        __S(1658, __c51, 26),
+        __S(1652, __c51, 20),
+        __S(1654, __c51, 22),
+        __S(1659, __c51, 27),
+      ]);
+    case 29:
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.String),
@@ -38256,37 +37295,39 @@ function __c45(j: number): any {
           source: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateProjectResponseCronsDefinitionsItem" });
-    case 15:
-      return S.Array(__S(1454, __c45, 14));
-    case 16:
+    case 30:
+      return S.Array(__S(1661, __c51, 29));
+    case 31:
       return S.suspend(() =>
         S.Struct({
-          definitions: __S(1455, __c45, 15),
+          definitions: __S(1662, __c51, 30),
           deploymentId: S.NullOr(S.String),
           disabledAt: S.NullOr(S.Number),
           enabledAt: S.Number,
           updatedAt: S.Number,
         }),
       ).annotate({ identifier: "CreateProjectResponseCrons" });
-    case 17:
-      return S.Array(__S(1250, __c39, 2));
-    case 18:
+  }
+}
+function __c52(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
-          branchMatcher: S.optional(__S(1444, __c45, 4)),
+          branchMatcher: S.optional(__S(1638, __c51, 6)),
           createdAt: S.Number,
-          currentDeploymentAliases: S.optional(__S(1184, __c37, 0)),
+          currentDeploymentAliases: S.optional(__S(1248, __c39, 0)),
           description: S.optional(S.String),
-          domains: S.optional(__S(1457, __c45, 17)),
+          domains: S.optional(__S(1504, __c47, 0)),
           id: S.String,
           slug: S.String,
           type: S.String,
           updatedAt: S.Number,
         }),
       ).annotate({ identifier: "CreateProjectResponseCustomEnvironmentsItem" });
-    case 19:
-      return S.Array(__S(1458, __c45, 18));
-    case 20:
+    case 1:
+      return S.Array(__S(1664, __c52, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           storageSizeBytes: S.optional(S.NullOr(S.Number)),
@@ -38294,7 +37335,7 @@ function __c45(j: number): any {
           userDisabled: S.Boolean,
         }),
       ).annotate({ identifier: "CreateProjectResponseDataCache" });
-    case 21:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           algorithmVersion: S.String,
@@ -38304,7 +37345,45 @@ function __c45(j: number): any {
       ).annotate({
         identifier: "CreateProjectResponseDefaultResourceConfigBuildMachineElasticTransition",
       });
-    case 22:
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          cores: S.Number,
+          label: S.String,
+          memory: S.Number,
+        }),
+      ).annotate({
+        identifier: "CreateProjectResponseDefaultResourceConfigElasticBuildMachineCase0",
+      });
+    case 5:
+      return S.Union([
+        __S(1668, __c52, 4),
+        __S(1668, __c52, 4),
+        __S(1668, __c52, 4),
+        __S(1668, __c52, 4),
+      ]);
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          buildMachine: S.optional(__S(1635, __c51, 3)),
+          buildMachineElasticLastUpdated: S.optional(S.Number),
+          buildMachineElasticReason: S.optional(S.String),
+          buildMachineElasticTransition: S.optional(__S(1667, __c52, 3)),
+          buildMachineSelection: S.optional(S.String),
+          buildQueue: S.optional(__S(1634, __c51, 2)),
+          elasticBuildMachine: S.optional(__S(1669, __c52, 5)),
+          elasticConcurrencyEnabled: S.optional(S.Boolean),
+          enableFunctionsBeta: S.optional(S.Boolean),
+          fluid: S.optional(S.Boolean),
+          functionDefaultMemoryType: S.optional(S.String),
+          functionDefaultRegions: __S(1248, __c39, 0),
+          functionDefaultTimeout: S.optional(S.Number),
+          functionZeroConfigFailover: S.optional(S.Boolean),
+          isNSNBDisabled: S.optional(S.Boolean),
+          buildMachineType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateProjectResponseDefaultResourceConfig" });
+    case 7:
       return S.suspend(() =>
         S.Struct({
           deploymentsToKeep: S.optional(S.Number),
@@ -38314,20 +37393,165 @@ function __c45(j: number): any {
           expirationDaysProduction: S.optional(S.Number),
         }),
       ).annotate({ identifier: "CreateProjectResponseDeploymentExpiration" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          target: S.String,
+          type: S.String,
+        }),
+      ).annotate({
+        identifier:
+          "CreateProjectResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCase0",
+      });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          environmentId: S.String,
+          type: S.String,
+        }),
+      ).annotate({
+        identifier:
+          "CreateProjectResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItemCase1",
+      });
+    case 10:
+      return S.Union([__S(1672, __c52, 8), __S(1673, __c52, 9)]);
+    case 11:
+      return S.Array(__S(1674, __c52, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          environments: __S(1675, __c52, 11),
+          sources: __S(1440, __c45, 0),
+        }),
+      ).annotate({ identifier: "CreateProjectResponseDeploymentPolicyDeploymentSourcesItem" });
+    case 13:
+      return S.Array(__S(1676, __c52, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          org: S.String,
+          provider: S.String,
+          repo: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier: "CreateProjectResponseDeploymentPolicyGitSourcesItemSourcesItemCase0",
+      });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          namespace: S.String,
+          project: S.optional(S.String),
+          provider: S.String,
+        }),
+      ).annotate({
+        identifier: "CreateProjectResponseDeploymentPolicyGitSourcesItemSourcesItemCase1",
+      });
+    case 16:
+      return S.Union([__S(1678, __c52, 14), __S(1679, __c52, 15)]);
+    case 17:
+      return S.Array(__S(1680, __c52, 16));
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          environments: __S(1675, __c52, 11),
+          sources: __S(1681, __c52, 17),
+        }),
+      ).annotate({ identifier: "CreateProjectResponseDeploymentPolicyGitSourcesItem" });
+    case 19:
+      return S.Array(__S(1682, __c52, 18));
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          deploymentSources: S.optional(S.NullOr(__S(1677, __c52, 13))),
+          gitSources: S.optional(S.NullOr(__S(1683, __c52, 19))),
+        }),
+      ).annotate({ identifier: "CreateProjectResponseDeploymentPolicy" });
+    case 21:
+      return S.Union([S.String, S.Number, S.Boolean]);
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          currentValue: __S(1685, __c52, 21),
+          previousValue: __S(1685, __c52, 21),
+        }),
+      ).annotate({ identifier: "CreateProjectResponseDismissedToastsItemValueCase2" });
     case 23:
+      return S.Union([S.String, S.Number, __S(1686, __c52, 22), S.Boolean]);
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          dismissedAt: S.Number,
+          key: S.String,
+          value: S.NullOr(__S(1687, __c52, 23)),
+        }),
+      ).annotate({ identifier: "CreateProjectResponseDismissedToastsItem" });
+    case 25:
+      return S.Array(__S(1688, __c52, 24));
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          comment: S.optional(S.String),
+          configurationId: S.optional(S.NullOr(S.String)),
+          contentHint: S.optional(S.NullOr(__S(1444, __c45, 4))),
+          createdAt: S.optional(S.Number),
+          createdBy: S.optional(S.NullOr(S.String)),
+          customEnvironmentIds: S.optional(__S(1248, __c39, 0)),
+          decrypted: S.optional(S.Boolean),
+          edgeConfigId: S.optional(S.NullOr(S.String)),
+          edgeConfigTokenId: S.optional(S.NullOr(S.String)),
+          gitBranch: S.optional(S.String),
+          id: S.optional(S.String),
+          internalContentHint: S.optional(S.NullOr(__S(1472, __c46, 0))),
+          key: S.String,
+          legacyValue: S.optional(S.String),
+          sunsetSecretId: S.optional(S.String),
+          target: S.optional(__S(1445, __c45, 5)),
+          type: S.String,
+          updatedAt: S.optional(S.Number),
+          updatedBy: S.optional(S.NullOr(S.String)),
+          value: S.String.pipe(T.SensitiveValue({})),
+          visibility: S.optional(S.String),
+          vsmValue: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateProjectResponseEnvItem" });
+    case 27:
+      return S.Array(__S(1690, __c52, 26));
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          expiresAt: S.Number,
+        }),
+      ).annotate({ identifier: "CreateProjectResponseExpirationCase0" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          lockedAt: S.Number,
+          lockedBy: S.String,
+        }),
+      ).annotate({ identifier: "CreateProjectResponseExpirationCase1" });
+    case 30:
+      return S.Union([__S(1692, __c52, 28), __S(1693, __c52, 29)]);
+    case 31:
       return S.suspend(() =>
         S.Struct({
           webAnalytics: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CreateProjectResponseFeatures" });
-    case 24:
+  }
+}
+function __c53(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           onCommit: S.Boolean,
           onPullRequest: S.Boolean,
         }),
       ).annotate({ identifier: "CreateProjectResponseGitComments" });
-    case 25:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           enabled: S.Boolean,
@@ -38336,17 +37560,68 @@ function __c45(j: number): any {
       ).annotate({
         identifier: "CreateProjectResponseGitProviderOptionsConsolidatedGitCommitStatus",
       });
-    case 26:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          consolidatedGitCommitStatus: S.optional(__S(1465, __c45, 25)),
+          consolidatedGitCommitStatus: S.optional(__S(1697, __c53, 1)),
           createDeployments: S.String,
           disableRepositoryDispatchEvents: S.optional(S.Boolean),
           gitCommitStatus: S.optional(S.Boolean),
           requireVerifiedCommits: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CreateProjectResponseGitProviderOptions" });
-    case 27:
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          expiry: S.optional(S.Number),
+          src: S.String,
+          status: S.Number,
+        }),
+      ).annotate({ identifier: "CreateProjectResponseInternalRoutesItemCase0" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          eq: S.String,
+        }),
+      ).annotate({ identifier: "CreateProjectResponseInternalRoutesItemCase1HasItemCase0Value" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          type: S.String,
+          value: __S(1700, __c53, 4),
+        }),
+      ).annotate({ identifier: "CreateProjectResponseInternalRoutesItemCase1HasItemCase0" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          value: __S(1700, __c53, 4),
+        }),
+      ).annotate({ identifier: "CreateProjectResponseInternalRoutesItemCase1HasItemCase1" });
+    case 7:
+      return S.Union([__S(1701, __c53, 5), __S(1702, __c53, 6)]);
+    case 8:
+      return S.Array(__S(1703, __c53, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+        }),
+      ).annotate({ identifier: "CreateProjectResponseInternalRoutesItemCase1Mitigate" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          has: __S(1704, __c53, 8),
+          mitigate: __S(1705, __c53, 9),
+          src: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateProjectResponseInternalRoutesItemCase1" });
+    case 11:
+      return S.Union([__S(1699, __c53, 3), __S(1706, __c53, 10)]);
+    case 12:
+      return S.Array(__S(1707, __c53, 11));
+    case 13:
       return S.suspend(() =>
         S.Struct({
           bucket: S.String,
@@ -38354,27 +37629,27 @@ function __c45(j: number): any {
           supportUntil: S.optional(S.Number),
         }),
       ).annotate({ identifier: "CreateProjectResponseIpBucketsItem" });
-    case 28:
-      return S.Array(__S(1467, __c45, 27));
-    case 29:
+    case 14:
+      return S.Array(__S(1709, __c53, 13));
+    case 15:
       return S.suspend(() =>
         S.Struct({
-          targets: __S(1184, __c37, 0),
+          targets: __S(1248, __c39, 0),
         }),
       ).annotate({ identifier: "CreateProjectResponseJobsFlagDefinitionsPresent" });
-    case 30:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           flag_definitions_present: S.optional(
-            __S(1469, __c45, 29).pipe(T.Body("flag-definitions-present")),
+            __S(1711, __c53, 15).pipe(T.Body("flag-definitions-present")),
           ),
-          health_check: S.optional(__S(1469, __c45, 29).pipe(T.Body("health-check"))),
-          lint: S.optional(__S(1469, __c45, 29)),
-          mfe_config_present: S.optional(__S(1469, __c45, 29).pipe(T.Body("mfe-config-present"))),
-          typecheck: S.optional(__S(1469, __c45, 29)),
+          health_check: S.optional(__S(1711, __c53, 15).pipe(T.Body("health-check"))),
+          lint: S.optional(__S(1711, __c53, 15)),
+          mfe_config_present: S.optional(__S(1711, __c53, 15).pipe(T.Body("mfe-config-present"))),
+          typecheck: S.optional(__S(1711, __c53, 15)),
         }),
       ).annotate({ identifier: "CreateProjectResponseJobs" });
-    case 31:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           fromDeploymentId: S.NullOr(S.String),
@@ -38385,361 +37660,557 @@ function __c45(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "CreateProjectResponseLastAliasRequest" });
+    case 18:
+      return S.Array(__S(1643, __c51, 11));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.optional(S.Number),
+          id: S.String,
+          name: S.String,
+          ref: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "CreateProjectResponseLinkCase0DeployHooksItem" });
+    case 20:
+      return S.Array(__S(1715, __c53, 19));
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.optional(S.Number),
+          deployHooks: __S(1716, __c53, 20),
+          gitCredentialId: S.String,
+          org: S.String,
+          productionBranch: S.String,
+          repo: S.optional(S.String),
+          repoId: S.optional(S.Number),
+          repoOwnerId: S.optional(S.Number),
+          sourceless: S.optional(S.Boolean),
+          type: S.String,
+          updatedAt: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CreateProjectResponseLinkCase0" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.optional(S.Number),
+          deployHooks: __S(1716, __c53, 20),
+          gitCredentialId: S.String,
+          host: S.String,
+          org: S.String,
+          productionBranch: S.String,
+          repo: S.optional(S.String),
+          repoId: S.optional(S.Number),
+          repoOwnerId: S.optional(S.Number),
+          sourceless: S.optional(S.Boolean),
+          type: S.String,
+          updatedAt: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CreateProjectResponseLinkCase2" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.optional(S.Number),
+          deployHooks: __S(1716, __c53, 20),
+          gitCredentialId: S.String,
+          productionBranch: S.String,
+          projectId: S.String,
+          projectName: S.String,
+          projectNamespace: S.String,
+          projectNameWithNamespace: S.String,
+          projectOwnerId: S.optional(S.Number),
+          projectUrl: S.String,
+          sourceless: S.optional(S.Boolean),
+          type: S.String,
+          updatedAt: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CreateProjectResponseLinkCase3" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.optional(S.Number),
+          deployHooks: __S(1716, __c53, 20),
+          gitCredentialId: S.String,
+          name: S.String,
+          owner: S.String,
+          productionBranch: S.String,
+          slug: S.String,
+          sourceless: S.optional(S.Boolean),
+          type: S.String,
+          updatedAt: S.optional(S.Number),
+          uuid: S.String,
+          workspaceUuid: S.String,
+        }),
+      ).annotate({ identifier: "CreateProjectResponseLinkCase4" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.optional(S.Number),
+          deployHooks: __S(1716, __c53, 20),
+          gitCredentialId: S.String,
+          org: S.String,
+          productionBranch: S.String,
+          repo: S.String,
+          repoId: S.String,
+          sourceless: S.optional(S.Boolean),
+          type: S.String,
+          updatedAt: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CreateProjectResponseLinkCase5" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.optional(S.Number),
+          deployHooks: __S(1716, __c53, 20),
+          gitCredentialId: S.String,
+          owner: S.String,
+          ownerId: S.String,
+          productionBranch: S.String,
+          repo: S.String,
+          repoId: S.String,
+          sourceless: S.optional(S.Boolean),
+          type: S.String,
+          updatedAt: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CreateProjectResponseLinkCase7" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          apiBaseUrl: S.optional(S.String),
+          cloneUrl: S.optional(S.String),
+          createdAt: S.optional(S.Number),
+          deployHooks: __S(1716, __c53, 20),
+          entireCloneUrl: S.optional(S.String),
+          gitCredentialId: S.String,
+          owner: S.String,
+          ownerId: S.String,
+          path: S.optional(S.String),
+          productionBranch: S.String,
+          repo: S.String,
+          repoId: S.String,
+          sourceless: S.optional(S.Boolean),
+          type: S.String,
+          updatedAt: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CreateProjectResponseLinkCase8" });
+    case 28:
+      return S.Union([
+        __S(1717, __c53, 21),
+        __S(1717, __c53, 21),
+        __S(1718, __c53, 22),
+        __S(1719, __c53, 23),
+        __S(1720, __c53, 24),
+        __S(1721, __c53, 25),
+        __S(1721, __c53, 25),
+        __S(1722, __c53, 26),
+        __S(1723, __c53, 27),
+      ]);
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          defaultRoute: S.optional(S.String),
+          enabled: S.Boolean,
+          freeProjectForLegacyLimits: S.optional(S.Boolean),
+          groupIds: __S(1248, __c39, 0),
+          isDefaultApp: S.Boolean,
+          updatedAt: S.Number,
+        }),
+      ).annotate({ identifier: "CreateProjectResponseMicrofrontendsCase0" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          defaultRoute: S.optional(S.String),
+          doNotInheritDefaultAppManagedRules: S.optional(S.Boolean),
+          doNotRouteWithMicrofrontendsRouting: S.optional(S.Boolean),
+          enabled: S.Boolean,
+          freeProjectForLegacyLimits: S.optional(S.Boolean),
+          groupIds: __S(1248, __c39, 0),
+          inheritStandardProtectionAsAll: S.optional(S.Boolean),
+          isDefaultApp: S.optional(S.Boolean),
+          routeObservabilityToThisProject: S.optional(S.Boolean),
+          updatedAt: S.Number,
+        }),
+      ).annotate({ identifier: "CreateProjectResponseMicrofrontendsCase1" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          freeProjectForLegacyLimits: S.optional(S.Boolean),
+          groupIds: __S(1280, __c40, 0),
+          updatedAt: S.Number,
+        }),
+      ).annotate({ identifier: "CreateProjectResponseMicrofrontendsCase2" });
   }
 }
-function __c46(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
+      return S.Union([__S(1725, __c53, 29), __S(1726, __c53, 30), __S(1727, __c53, 31)]);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           value: S.String,
         }),
       ).annotate({ identifier: "CreateProjectResponseOptionsAllowlistPathsItem" });
-    case 1:
-      return S.Array(__S(1472, __c46, 0));
     case 2:
+      return S.Array(__S(1729, __c54, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          paths: __S(1473, __c46, 1),
+          paths: __S(1730, __c54, 2),
         }),
       ).annotate({ identifier: "CreateProjectResponseOptionsAllowlist" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           connectorId: S.String,
           deploymentType: S.String,
         }),
       ).annotate({ identifier: "CreateProjectResponsePassport" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          accessGroup: S.optional(__S(1376, __c43, 0)),
-          agent: S.optional(__S(1376, __c43, 0)),
-          aiGatewayApiKey: S.optional(__S(1376, __c43, 0)),
-          aiGatewayApiKeyBypassAll: S.optional(__S(1376, __c43, 0)),
-          aiGatewayApiKeyOwnedBySelf: S.optional(__S(1376, __c43, 0)),
-          aiGatewayApiKeySpendAttribution: S.optional(__S(1376, __c43, 0)),
-          aiGatewayApiKeyZdrExemption: S.optional(__S(1376, __c43, 0)),
-          aiGatewayBudget: S.optional(__S(1376, __c43, 0)),
-          aiGatewayBudgetOwnedBySelf: S.optional(__S(1376, __c43, 0)),
-          aiGatewayByokCredentials: S.optional(__S(1376, __c43, 0)),
-          aiGatewayCredits: S.optional(__S(1376, __c43, 0)),
-          aiGatewayGuardrails: S.optional(__S(1376, __c43, 0)),
-          aiGatewayPrivateModels: S.optional(__S(1376, __c43, 0)),
-          aiGatewayRules: S.optional(__S(1376, __c43, 0)),
-          aiGatewaySettings: S.optional(__S(1376, __c43, 0)),
-          aiGatewayTranscripts: S.optional(__S(1376, __c43, 0)),
-          aiGatewayTranscriptsSettings: S.optional(__S(1376, __c43, 0)),
-          aiGatewayUsage: S.optional(__S(1376, __c43, 0)),
-          aiGatewayVirtualModelConfigs: S.optional(__S(1376, __c43, 0)),
-          aiTranscriptsFromSelf: S.optional(__S(1376, __c43, 0)),
-          aiTranscriptsFromTeam: S.optional(__S(1376, __c43, 0)),
-          alertRules: S.optional(__S(1376, __c43, 0)),
-          alerts: S.optional(__S(1376, __c43, 0)),
-          aliasGlobal: S.optional(__S(1376, __c43, 0)),
-          aliasProject: S.optional(__S(1376, __c43, 0)),
-          aliasProtectionBypass: S.optional(__S(1376, __c43, 0)),
-          analytics: S.optional(__S(1376, __c43, 0)),
-          analyticsSampling: S.optional(__S(1376, __c43, 0)),
-          analyticsUsage: S.optional(__S(1376, __c43, 0)),
-          apiKey: S.optional(__S(1376, __c43, 0)),
-          apiKeyAiGateway: S.optional(__S(1376, __c43, 0)),
-          apiKeyOwnedBySelf: S.optional(__S(1376, __c43, 0)),
-          auditLog: S.optional(__S(1376, __c43, 0)),
-          automation: S.optional(__S(1376, __c43, 0)),
-          billingAddress: S.optional(__S(1376, __c43, 0)),
-          billingInformation: S.optional(__S(1376, __c43, 0)),
-          billingInvoice: S.optional(__S(1376, __c43, 0)),
-          billingInvoiceEmailRecipient: S.optional(__S(1376, __c43, 0)),
-          billingInvoiceLanguage: S.optional(__S(1376, __c43, 0)),
-          billingPlan: S.optional(__S(1376, __c43, 0)),
-          billingPurchaseOrder: S.optional(__S(1376, __c43, 0)),
-          billingRefund: S.optional(__S(1376, __c43, 0)),
-          billingTaxId: S.optional(__S(1376, __c43, 0)),
-          blob: S.optional(__S(1376, __c43, 0)),
-          blobStoreTokenSet: S.optional(__S(1376, __c43, 0)),
-          budget: S.optional(__S(1376, __c43, 0)),
-          buildMachine: S.optional(__S(1376, __c43, 0)),
-          buildMachineDefault: S.optional(__S(1376, __c43, 0)),
-          bulkRedirects: S.optional(__S(1376, __c43, 0)),
-          cacheArtifact: S.optional(__S(1376, __c43, 0)),
-          cacheArtifactUsageEvent: S.optional(__S(1376, __c43, 0)),
-          ciInvocations: S.optional(__S(1376, __c43, 0)),
-          ciLogs: S.optional(__S(1376, __c43, 0)),
-          ciRepository: S.optional(__S(1376, __c43, 0)),
-          codeChecks: S.optional(__S(1376, __c43, 0)),
-          codeOwners: S.optional(__S(1376, __c43, 0)),
-          concurrentBuilds: S.optional(__S(1376, __c43, 0)),
-          connect: S.optional(__S(1376, __c43, 0)),
-          connectConfiguration: S.optional(__S(1376, __c43, 0)),
-          connectConfigurationLink: S.optional(__S(1376, __c43, 0)),
-          connectLogs: S.optional(__S(1376, __c43, 0)),
-          connexClient: S.optional(__S(1376, __c43, 0)),
-          connexClientAccess: S.optional(__S(1376, __c43, 0)),
-          connexClientProject: S.optional(__S(1376, __c43, 0)),
-          connexContact: S.optional(__S(1376, __c43, 0)),
-          connexInstallation: S.optional(__S(1376, __c43, 0)),
-          connexToken: S.optional(__S(1376, __c43, 0)),
-          cursorOriginInstallation: S.optional(__S(1376, __c43, 0)),
-          dataCacheBillingSettings: S.optional(__S(1376, __c43, 0)),
-          dataCacheNamespace: S.optional(__S(1376, __c43, 0)),
-          defaultDeploymentProtection: S.optional(__S(1376, __c43, 0)),
-          deployment: S.optional(__S(1376, __c43, 0)),
-          deploymentBuildLogs: S.optional(__S(1376, __c43, 0)),
-          deploymentCheck: S.optional(__S(1376, __c43, 0)),
-          deploymentCheckPreview: S.optional(__S(1376, __c43, 0)),
-          deploymentCheckReRunFromProductionBranch: S.optional(__S(1376, __c43, 0)),
-          deploymentPolicy: S.optional(__S(1376, __c43, 0)),
-          deploymentPreview: S.optional(__S(1376, __c43, 0)),
-          deploymentPrivate: S.optional(__S(1376, __c43, 0)),
-          deploymentProductionGit: S.optional(__S(1376, __c43, 0)),
-          deploymentPromote: S.optional(__S(1376, __c43, 0)),
-          deploymentProtectionException: S.optional(__S(1376, __c43, 0)),
-          deploymentRollback: S.optional(__S(1376, __c43, 0)),
-          deploymentV0: S.optional(__S(1376, __c43, 0)),
-          desktopDevice: S.optional(__S(1376, __c43, 0)),
-          domain: S.optional(__S(1376, __c43, 0)),
-          domainAcceptDelegation: S.optional(__S(1376, __c43, 0)),
-          domainAuthCodes: S.optional(__S(1376, __c43, 0)),
-          domainCertificate: S.optional(__S(1376, __c43, 0)),
-          domainCheckConfig: S.optional(__S(1376, __c43, 0)),
-          domainMove: S.optional(__S(1376, __c43, 0)),
-          domainPurchase: S.optional(__S(1376, __c43, 0)),
-          domainRecord: S.optional(__S(1376, __c43, 0)),
-          domainTransferIn: S.optional(__S(1376, __c43, 0)),
-          drain: S.optional(__S(1376, __c43, 0)),
-          drive: S.optional(__S(1376, __c43, 0)),
-          edgeCacheNamespace: S.optional(__S(1376, __c43, 0)),
-          edgeConfig: S.optional(__S(1376, __c43, 0)),
-          edgeConfigItem: S.optional(__S(1376, __c43, 0)),
-          edgeConfigSchema: S.optional(__S(1376, __c43, 0)),
-          edgeConfigToken: S.optional(__S(1376, __c43, 0)),
-          emaSetup: S.optional(__S(1376, __c43, 0)),
-          endpointVerification: S.optional(__S(1376, __c43, 0)),
-          environments: S.optional(__S(1376, __c43, 0)),
-          event: S.optional(__S(1376, __c43, 0)),
-          fileUpload: S.optional(__S(1376, __c43, 0)),
-          flagsExplorerSubscription: S.optional(__S(1376, __c43, 0)),
-          gitCredentialGrant: S.optional(__S(1376, __c43, 0)),
-          githubUsage: S.optional(__S(1376, __c43, 0)),
-          gitRepository: S.optional(__S(1376, __c43, 0)),
-          imageOptimizationNewPrice: S.optional(__S(1376, __c43, 0)),
-          integration: S.optional(__S(1376, __c43, 0)),
-          integrationAccount: S.optional(__S(1376, __c43, 0)),
-          integrationConfiguration: S.optional(__S(1376, __c43, 0)),
-          integrationConfigurationProjects: S.optional(__S(1376, __c43, 0)),
-          integrationConfigurationRole: S.optional(__S(1376, __c43, 0)),
-          integrationConfigurationTransfer: S.optional(__S(1376, __c43, 0)),
-          integrationDeploymentAction: S.optional(__S(1376, __c43, 0)),
-          integrationEvent: S.optional(__S(1376, __c43, 0)),
-          integrationLog: S.optional(__S(1376, __c43, 0)),
-          integrationPullRequest: S.optional(__S(1376, __c43, 0)),
-          integrationResource: S.optional(__S(1376, __c43, 0)),
-          integrationResourceData: S.optional(__S(1376, __c43, 0)),
-          integrationResourceReplCommand: S.optional(__S(1376, __c43, 0)),
-          integrationResourceSecrets: S.optional(__S(1376, __c43, 0)),
-          integrationSSOSession: S.optional(__S(1376, __c43, 0)),
-          integrationStoreTokenSet: S.optional(__S(1376, __c43, 0)),
-          integrationStrict: S.optional(__S(1376, __c43, 0)),
-          integrationVercelConfigurationOverride: S.optional(__S(1376, __c43, 0)),
-          ipBlocking: S.optional(__S(1376, __c43, 0)),
-          job: S.optional(__S(1376, __c43, 0)),
-          jobGlobal: S.optional(__S(1376, __c43, 0)),
-          kmsIssuer: S.optional(__S(1376, __c43, 0)),
-          kmsProjectGrant: S.optional(__S(1376, __c43, 0)),
-          logDrain: S.optional(__S(1376, __c43, 0)),
-          logs: S.optional(__S(1376, __c43, 0)),
-          logsPreset: S.optional(__S(1376, __c43, 0)),
-          marketplaceBillingData: S.optional(__S(1376, __c43, 0)),
-          marketplaceExperimentationEdgeConfigData: S.optional(__S(1376, __c43, 0)),
-          marketplaceExperimentationItem: S.optional(__S(1376, __c43, 0)),
-          marketplaceFlexCommit: S.optional(__S(1376, __c43, 0)),
-          marketplaceInstallationMember: S.optional(__S(1376, __c43, 0)),
-          marketplaceInvoice: S.optional(__S(1376, __c43, 0)),
-          marketplaceSettings: S.optional(__S(1376, __c43, 0)),
-          messageboard: S.optional(__S(1376, __c43, 0)),
-          messageboardChannel: S.optional(__S(1376, __c43, 0)),
-          messageboardMessage: S.optional(__S(1376, __c43, 0)),
-          messageboardModeration: S.optional(__S(1376, __c43, 0)),
-          messageboardReaction: S.optional(__S(1376, __c43, 0)),
-          messageboardTask: S.optional(__S(1376, __c43, 0)),
-          Monitoring: S.optional(__S(1376, __c43, 0)),
-          monitoringAlert: S.optional(__S(1376, __c43, 0)),
-          monitoringChart: S.optional(__S(1376, __c43, 0)),
-          monitoringQuery: S.optional(__S(1376, __c43, 0)),
-          monitoringSettings: S.optional(__S(1376, __c43, 0)),
-          notificationCustomerBudget: S.optional(__S(1376, __c43, 0)),
-          notificationDeploymentFailed: S.optional(__S(1376, __c43, 0)),
-          notificationDomainConfiguration: S.optional(__S(1376, __c43, 0)),
-          notificationDomainExpire: S.optional(__S(1376, __c43, 0)),
-          notificationDomainMoved: S.optional(__S(1376, __c43, 0)),
-          notificationDomainPurchase: S.optional(__S(1376, __c43, 0)),
-          notificationDomainRenewal: S.optional(__S(1376, __c43, 0)),
-          notificationDomainTransfer: S.optional(__S(1376, __c43, 0)),
-          notificationDomainUnverified: S.optional(__S(1376, __c43, 0)),
-          NotificationMonitoringAlert: S.optional(__S(1376, __c43, 0)),
-          notificationPaymentFailed: S.optional(__S(1376, __c43, 0)),
-          notificationPreferences: S.optional(__S(1376, __c43, 0)),
-          notificationStatementOfReasons: S.optional(__S(1376, __c43, 0)),
-          notificationUsageAlert: S.optional(__S(1376, __c43, 0)),
-          oauth2Application: S.optional(__S(1376, __c43, 0)),
-          oauth2Connection: S.optional(__S(1376, __c43, 0)),
-          observabilityConfiguration: S.optional(__S(1376, __c43, 0)),
-          observabilityData: S.optional(__S(1376, __c43, 0)),
-          observabilityFunnel: S.optional(__S(1376, __c43, 0)),
-          observabilityNotebook: S.optional(__S(1376, __c43, 0)),
-          oidcFederationPolicy: S.optional(__S(1376, __c43, 0)),
-          onDemandBuild: S.optional(__S(1376, __c43, 0)),
-          onDemandConcurrency: S.optional(__S(1376, __c43, 0)),
-          openTelemetryEndpoint: S.optional(__S(1376, __c43, 0)),
-          optionsAllowlist: S.optional(__S(1376, __c43, 0)),
-          organization: S.optional(__S(1376, __c43, 0)),
-          organizationAdmin: S.optional(__S(1376, __c43, 0)),
-          organizationDomain: S.optional(__S(1376, __c43, 0)),
-          organizationMember: S.optional(__S(1376, __c43, 0)),
-          organizationTeam: S.optional(__S(1376, __c43, 0)),
-          ownEvent: S.optional(__S(1376, __c43, 0)),
-          pageIntegrity: S.optional(__S(1376, __c43, 0)),
-          passwordProtection: S.optional(__S(1376, __c43, 0)),
-          passwordProtectionInvoiceItem: S.optional(__S(1376, __c43, 0)),
-          paymentMethod: S.optional(__S(1376, __c43, 0)),
-          perimeter: S.optional(__S(1376, __c43, 0)),
-          perimeterLink: S.optional(__S(1376, __c43, 0)),
-          permissions: S.optional(__S(1376, __c43, 0)),
-          postgres: S.optional(__S(1376, __c43, 0)),
-          postgresStoreTokenSet: S.optional(__S(1376, __c43, 0)),
-          previewDeploymentSuffix: S.optional(__S(1376, __c43, 0)),
-          privateCloudAccount: S.optional(__S(1376, __c43, 0)),
-          privateLinkEndpoint: S.optional(__S(1376, __c43, 0)),
-          privateNpmUsage: S.optional(__S(1376, __c43, 0)),
-          productionAliasProtectionBypass: S.optional(__S(1376, __c43, 0)),
-          productionShareableLink: S.optional(__S(1376, __c43, 0)),
-          project: S.optional(__S(1376, __c43, 0)),
-          projectAccessGroup: S.optional(__S(1376, __c43, 0)),
-          projectAnalyticsSampling: S.optional(__S(1376, __c43, 0)),
-          projectAnalyticsUsage: S.optional(__S(1376, __c43, 0)),
-          projectCheck: S.optional(__S(1376, __c43, 0)),
-          projectCheckRun: S.optional(__S(1376, __c43, 0)),
-          projectDeploymentExpiration: S.optional(__S(1376, __c43, 0)),
-          projectDeploymentHook: S.optional(__S(1376, __c43, 0)),
-          projectDeploymentProtectionStrict: S.optional(__S(1376, __c43, 0)),
-          projectDomain: S.optional(__S(1376, __c43, 0)),
-          projectDomainCheckConfig: S.optional(__S(1376, __c43, 0)),
-          projectDomainMove: S.optional(__S(1376, __c43, 0)),
-          projectDomainVerify: S.optional(__S(1376, __c43, 0)),
-          projectEnvVars: S.optional(__S(1376, __c43, 0)),
-          projectEnvVarsProduction: S.optional(__S(1376, __c43, 0)),
-          projectEnvVarsUnownedByIntegration: S.optional(__S(1376, __c43, 0)),
-          projectEvent: S.optional(__S(1376, __c43, 0)),
-          projectFlags: S.optional(__S(1376, __c43, 0)),
-          projectFlagsOverride: S.optional(__S(1376, __c43, 0)),
-          projectFlagsOverrideProduction: S.optional(__S(1376, __c43, 0)),
-          projectFlagsProduction: S.optional(__S(1376, __c43, 0)),
-          projectFlagsSdkKey: S.optional(__S(1376, __c43, 0)),
-          projectFromV0: S.optional(__S(1376, __c43, 0)),
-          projectId: S.optional(__S(1376, __c43, 0)),
-          projectIntegrationConfiguration: S.optional(__S(1376, __c43, 0)),
-          projectLink: S.optional(__S(1376, __c43, 0)),
-          projectMember: S.optional(__S(1376, __c43, 0)),
-          projectMonitoring: S.optional(__S(1376, __c43, 0)),
-          projectOIDCToken: S.optional(__S(1376, __c43, 0)),
-          projectPermissions: S.optional(__S(1376, __c43, 0)),
-          projectProductionBranch: S.optional(__S(1376, __c43, 0)),
-          projectProtectionBypass: S.optional(__S(1376, __c43, 0)),
-          projectRollingRelease: S.optional(__S(1376, __c43, 0)),
-          projectRoutes: S.optional(__S(1376, __c43, 0)),
-          projectSetting: S.optional(__S(1376, __c43, 0)),
-          projectSupportCase: S.optional(__S(1376, __c43, 0)),
-          projectSupportCaseComment: S.optional(__S(1376, __c43, 0)),
-          projectTier: S.optional(__S(1376, __c43, 0)),
-          projectTransfer: S.optional(__S(1376, __c43, 0)),
-          projectTransferIn: S.optional(__S(1376, __c43, 0)),
-          projectTransferOut: S.optional(__S(1376, __c43, 0)),
-          projectTransferRequest: S.optional(__S(1376, __c43, 0)),
-          projectUsage: S.optional(__S(1376, __c43, 0)),
-          proTrialOnboarding: S.optional(__S(1376, __c43, 0)),
-          rateLimit: S.optional(__S(1376, __c43, 0)),
-          redis: S.optional(__S(1376, __c43, 0)),
-          redisStoreTokenSet: S.optional(__S(1376, __c43, 0)),
-          remoteCaching: S.optional(__S(1376, __c43, 0)),
-          repository: S.optional(__S(1376, __c43, 0)),
-          samlConfig: S.optional(__S(1376, __c43, 0)),
-          schedule: S.optional(__S(1376, __c43, 0)),
-          schedulePayload: S.optional(__S(1376, __c43, 0)),
-          schedulePayloadPreview: S.optional(__S(1376, __c43, 0)),
-          schedulePreview: S.optional(__S(1376, __c43, 0)),
-          seawallConfig: S.optional(__S(1376, __c43, 0)),
-          secret: S.optional(__S(1376, __c43, 0)),
-          securityConfig: S.optional(__S(1376, __c43, 0)),
-          securityPlusConfiguration: S.optional(__S(1376, __c43, 0)),
-          sensitiveEnvironmentVariablePolicy: S.optional(__S(1376, __c43, 0)),
-          setting: S.optional(__S(1376, __c43, 0)),
-          shareableLink: S.optional(__S(1376, __c43, 0)),
-          shareableLinkStrict: S.optional(__S(1376, __c43, 0)),
-          sharedEnvVarConnection: S.optional(__S(1376, __c43, 0)),
-          sharedEnvVars: S.optional(__S(1376, __c43, 0)),
-          sharedEnvVarsProduction: S.optional(__S(1376, __c43, 0)),
-          skewProtection: S.optional(__S(1376, __c43, 0)),
-          space: S.optional(__S(1376, __c43, 0)),
-          spaceRun: S.optional(__S(1376, __c43, 0)),
-          storeIsLocked: S.optional(__S(1376, __c43, 0)),
-          storeTokenSetSensitive: S.optional(__S(1376, __c43, 0)),
-          storeTransfer: S.optional(__S(1376, __c43, 0)),
-          supportCase: S.optional(__S(1376, __c43, 0)),
-          supportCaseComment: S.optional(__S(1376, __c43, 0)),
-          team: S.optional(__S(1376, __c43, 0)),
-          teamAccessRequest: S.optional(__S(1376, __c43, 0)),
-          teamFellowMembership: S.optional(__S(1376, __c43, 0)),
-          teamGitExclusivity: S.optional(__S(1376, __c43, 0)),
-          teamInvite: S.optional(__S(1376, __c43, 0)),
-          teamInviteCode: S.optional(__S(1376, __c43, 0)),
-          teamInviteLink: S.optional(__S(1376, __c43, 0)),
-          teamJoin: S.optional(__S(1376, __c43, 0)),
-          teamMemberMfaStatus: S.optional(__S(1376, __c43, 0)),
-          teamMicrofrontends: S.optional(__S(1376, __c43, 0)),
-          teamOwnMembership: S.optional(__S(1376, __c43, 0)),
-          teamOwnMembershipDisconnectSAML: S.optional(__S(1376, __c43, 0)),
-          teamSudo: S.optional(__S(1376, __c43, 0)),
-          teamTokenInvalidation: S.optional(__S(1376, __c43, 0)),
-          token: S.optional(__S(1376, __c43, 0)),
-          toolbarComment: S.optional(__S(1376, __c43, 0)),
-          trustedIps: S.optional(__S(1376, __c43, 0)),
-          trustedSources: S.optional(__S(1376, __c43, 0)),
-          usage: S.optional(__S(1376, __c43, 0)),
-          usageCycle: S.optional(__S(1376, __c43, 0)),
-          user: S.optional(__S(1376, __c43, 0)),
-          userConnection: S.optional(__S(1376, __c43, 0)),
-          userMfaConfiguration: S.optional(__S(1376, __c43, 0)),
-          userPreference: S.optional(__S(1376, __c43, 0)),
-          userSudo: S.optional(__S(1376, __c43, 0)),
-          v0Chat: S.optional(__S(1376, __c43, 0)),
-          vcrRepository: S.optional(__S(1376, __c43, 0)),
-          vercelAppInstallation: S.optional(__S(1376, __c43, 0)),
-          vercelAppInstallationRequest: S.optional(__S(1376, __c43, 0)),
-          vercelAuth: S.optional(__S(1376, __c43, 0)),
-          vercelRun: S.optional(__S(1376, __c43, 0)),
-          vpcPeeringConnection: S.optional(__S(1376, __c43, 0)),
-          webAnalytics: S.optional(__S(1376, __c43, 0)),
-          webAnalyticsPlan: S.optional(__S(1376, __c43, 0)),
-          webAuthn: S.optional(__S(1376, __c43, 0)),
-          webhook: S.optional(__S(1376, __c43, 0)),
-          webhook_event: S.optional(__S(1376, __c43, 0).pipe(T.Body("webhook-event"))),
-          workflowRunData: S.optional(__S(1376, __c43, 0)),
+          accessGroup: S.optional(__S(1440, __c45, 0)),
+          agent: S.optional(__S(1440, __c45, 0)),
+          aiGatewayApiKey: S.optional(__S(1440, __c45, 0)),
+          aiGatewayApiKeyBypassAll: S.optional(__S(1440, __c45, 0)),
+          aiGatewayApiKeyOwnedBySelf: S.optional(__S(1440, __c45, 0)),
+          aiGatewayApiKeySpendAttribution: S.optional(__S(1440, __c45, 0)),
+          aiGatewayApiKeyZdrExemption: S.optional(__S(1440, __c45, 0)),
+          aiGatewayBudget: S.optional(__S(1440, __c45, 0)),
+          aiGatewayBudgetOwnedBySelf: S.optional(__S(1440, __c45, 0)),
+          aiGatewayByokCredentials: S.optional(__S(1440, __c45, 0)),
+          aiGatewayCredits: S.optional(__S(1440, __c45, 0)),
+          aiGatewayGuardrails: S.optional(__S(1440, __c45, 0)),
+          aiGatewayInferenceHooks: S.optional(__S(1440, __c45, 0)),
+          aiGatewayPrivateModels: S.optional(__S(1440, __c45, 0)),
+          aiGatewayRules: S.optional(__S(1440, __c45, 0)),
+          aiGatewaySettings: S.optional(__S(1440, __c45, 0)),
+          aiGatewayTranscripts: S.optional(__S(1440, __c45, 0)),
+          aiGatewayTranscriptsSettings: S.optional(__S(1440, __c45, 0)),
+          aiGatewayUsage: S.optional(__S(1440, __c45, 0)),
+          aiGatewayVirtualModelConfigs: S.optional(__S(1440, __c45, 0)),
+          aiTranscriptsFromSelf: S.optional(__S(1440, __c45, 0)),
+          aiTranscriptsFromTeam: S.optional(__S(1440, __c45, 0)),
+          alertRules: S.optional(__S(1440, __c45, 0)),
+          alerts: S.optional(__S(1440, __c45, 0)),
+          aliasGlobal: S.optional(__S(1440, __c45, 0)),
+          aliasProject: S.optional(__S(1440, __c45, 0)),
+          aliasProtectionBypass: S.optional(__S(1440, __c45, 0)),
+          analytics: S.optional(__S(1440, __c45, 0)),
+          analyticsSampling: S.optional(__S(1440, __c45, 0)),
+          analyticsUsage: S.optional(__S(1440, __c45, 0)),
+          apiKey: S.optional(__S(1440, __c45, 0)),
+          apiKeyAiGateway: S.optional(__S(1440, __c45, 0)),
+          apiKeyOwnedBySelf: S.optional(__S(1440, __c45, 0)),
+          auditLog: S.optional(__S(1440, __c45, 0)),
+          automation: S.optional(__S(1440, __c45, 0)),
+          billingAddress: S.optional(__S(1440, __c45, 0)),
+          billingInformation: S.optional(__S(1440, __c45, 0)),
+          billingInvoice: S.optional(__S(1440, __c45, 0)),
+          billingInvoiceEmailRecipient: S.optional(__S(1440, __c45, 0)),
+          billingInvoiceLanguage: S.optional(__S(1440, __c45, 0)),
+          billingPlan: S.optional(__S(1440, __c45, 0)),
+          billingPurchaseOrder: S.optional(__S(1440, __c45, 0)),
+          billingRefund: S.optional(__S(1440, __c45, 0)),
+          billingTaxId: S.optional(__S(1440, __c45, 0)),
+          blob: S.optional(__S(1440, __c45, 0)),
+          blobStoreTokenSet: S.optional(__S(1440, __c45, 0)),
+          budget: S.optional(__S(1440, __c45, 0)),
+          buildMachine: S.optional(__S(1440, __c45, 0)),
+          buildMachineDefault: S.optional(__S(1440, __c45, 0)),
+          bulkRedirects: S.optional(__S(1440, __c45, 0)),
+          cacheArtifact: S.optional(__S(1440, __c45, 0)),
+          cacheArtifactUsageEvent: S.optional(__S(1440, __c45, 0)),
+          ciInvocations: S.optional(__S(1440, __c45, 0)),
+          ciLogs: S.optional(__S(1440, __c45, 0)),
+          ciRepository: S.optional(__S(1440, __c45, 0)),
+          codeChecks: S.optional(__S(1440, __c45, 0)),
+          codeOwners: S.optional(__S(1440, __c45, 0)),
+          concurrentBuilds: S.optional(__S(1440, __c45, 0)),
+          connect: S.optional(__S(1440, __c45, 0)),
+          connectConfiguration: S.optional(__S(1440, __c45, 0)),
+          connectConfigurationLink: S.optional(__S(1440, __c45, 0)),
+          connectLogs: S.optional(__S(1440, __c45, 0)),
+          connexClient: S.optional(__S(1440, __c45, 0)),
+          connexClientAccess: S.optional(__S(1440, __c45, 0)),
+          connexClientProject: S.optional(__S(1440, __c45, 0)),
+          connexContact: S.optional(__S(1440, __c45, 0)),
+          connexInstallation: S.optional(__S(1440, __c45, 0)),
+          connexToken: S.optional(__S(1440, __c45, 0)),
+          cursorOriginInstallation: S.optional(__S(1440, __c45, 0)),
+          dataCacheBillingSettings: S.optional(__S(1440, __c45, 0)),
+          dataCacheNamespace: S.optional(__S(1440, __c45, 0)),
+          defaultDeploymentProtection: S.optional(__S(1440, __c45, 0)),
+          deployment: S.optional(__S(1440, __c45, 0)),
+          deploymentBuildLogs: S.optional(__S(1440, __c45, 0)),
+          deploymentCheck: S.optional(__S(1440, __c45, 0)),
+          deploymentCheckPreview: S.optional(__S(1440, __c45, 0)),
+          deploymentCheckReRunFromProductionBranch: S.optional(__S(1440, __c45, 0)),
+          deploymentPolicy: S.optional(__S(1440, __c45, 0)),
+          deploymentPreview: S.optional(__S(1440, __c45, 0)),
+          deploymentPrivate: S.optional(__S(1440, __c45, 0)),
+          deploymentProductionGit: S.optional(__S(1440, __c45, 0)),
+          deploymentPromote: S.optional(__S(1440, __c45, 0)),
+          deploymentProtectionException: S.optional(__S(1440, __c45, 0)),
+          deploymentRollback: S.optional(__S(1440, __c45, 0)),
+          deploymentV0: S.optional(__S(1440, __c45, 0)),
+          desktopDevice: S.optional(__S(1440, __c45, 0)),
+          domain: S.optional(__S(1440, __c45, 0)),
+          domainAcceptDelegation: S.optional(__S(1440, __c45, 0)),
+          domainAuthCodes: S.optional(__S(1440, __c45, 0)),
+          domainCertificate: S.optional(__S(1440, __c45, 0)),
+          domainCheckConfig: S.optional(__S(1440, __c45, 0)),
+          domainMove: S.optional(__S(1440, __c45, 0)),
+          domainPurchase: S.optional(__S(1440, __c45, 0)),
+          domainRecord: S.optional(__S(1440, __c45, 0)),
+          domainTransferIn: S.optional(__S(1440, __c45, 0)),
+          drain: S.optional(__S(1440, __c45, 0)),
+          drive: S.optional(__S(1440, __c45, 0)),
+          edgeCacheNamespace: S.optional(__S(1440, __c45, 0)),
+          edgeConfig: S.optional(__S(1440, __c45, 0)),
+          edgeConfigItem: S.optional(__S(1440, __c45, 0)),
+          edgeConfigSchema: S.optional(__S(1440, __c45, 0)),
+          edgeConfigToken: S.optional(__S(1440, __c45, 0)),
+          emaSetup: S.optional(__S(1440, __c45, 0)),
+          endpointVerification: S.optional(__S(1440, __c45, 0)),
+          environments: S.optional(__S(1440, __c45, 0)),
+          event: S.optional(__S(1440, __c45, 0)),
+          fileUpload: S.optional(__S(1440, __c45, 0)),
+          flagsExplorerSubscription: S.optional(__S(1440, __c45, 0)),
+          gitCredentialGrant: S.optional(__S(1440, __c45, 0)),
+          githubUsage: S.optional(__S(1440, __c45, 0)),
+          gitRepository: S.optional(__S(1440, __c45, 0)),
+          imageOptimizationNewPrice: S.optional(__S(1440, __c45, 0)),
+          integration: S.optional(__S(1440, __c45, 0)),
+          integrationAccount: S.optional(__S(1440, __c45, 0)),
+          integrationConfiguration: S.optional(__S(1440, __c45, 0)),
+          integrationConfigurationProjects: S.optional(__S(1440, __c45, 0)),
+          integrationConfigurationRole: S.optional(__S(1440, __c45, 0)),
+          integrationConfigurationTransfer: S.optional(__S(1440, __c45, 0)),
+          integrationDeploymentAction: S.optional(__S(1440, __c45, 0)),
+          integrationEvent: S.optional(__S(1440, __c45, 0)),
+          integrationLog: S.optional(__S(1440, __c45, 0)),
+          integrationPullRequest: S.optional(__S(1440, __c45, 0)),
+          integrationResource: S.optional(__S(1440, __c45, 0)),
+          integrationResourceData: S.optional(__S(1440, __c45, 0)),
+          integrationResourceReplCommand: S.optional(__S(1440, __c45, 0)),
+          integrationResourceSecrets: S.optional(__S(1440, __c45, 0)),
+          integrationSSOSession: S.optional(__S(1440, __c45, 0)),
+          integrationStoreTokenSet: S.optional(__S(1440, __c45, 0)),
+          integrationStrict: S.optional(__S(1440, __c45, 0)),
+          integrationVercelConfigurationOverride: S.optional(__S(1440, __c45, 0)),
+          ipBlocking: S.optional(__S(1440, __c45, 0)),
+          job: S.optional(__S(1440, __c45, 0)),
+          jobGlobal: S.optional(__S(1440, __c45, 0)),
+          kmsIssuer: S.optional(__S(1440, __c45, 0)),
+          kmsProjectGrant: S.optional(__S(1440, __c45, 0)),
+          kmsSignature: S.optional(__S(1440, __c45, 0)),
+          logDrain: S.optional(__S(1440, __c45, 0)),
+          logs: S.optional(__S(1440, __c45, 0)),
+          logsPreset: S.optional(__S(1440, __c45, 0)),
+          marketplaceBillingData: S.optional(__S(1440, __c45, 0)),
+          marketplaceExperimentationEdgeConfigData: S.optional(__S(1440, __c45, 0)),
+          marketplaceExperimentationItem: S.optional(__S(1440, __c45, 0)),
+          marketplaceFlexCommit: S.optional(__S(1440, __c45, 0)),
+          marketplaceInstallationMember: S.optional(__S(1440, __c45, 0)),
+          marketplaceInvoice: S.optional(__S(1440, __c45, 0)),
+          marketplaceSettings: S.optional(__S(1440, __c45, 0)),
+          messageboard: S.optional(__S(1440, __c45, 0)),
+          messageboardChannel: S.optional(__S(1440, __c45, 0)),
+          messageboardMessage: S.optional(__S(1440, __c45, 0)),
+          messageboardModeration: S.optional(__S(1440, __c45, 0)),
+          messageboardReaction: S.optional(__S(1440, __c45, 0)),
+          messageboardTask: S.optional(__S(1440, __c45, 0)),
+          Monitoring: S.optional(__S(1440, __c45, 0)),
+          monitoringAlert: S.optional(__S(1440, __c45, 0)),
+          monitoringChart: S.optional(__S(1440, __c45, 0)),
+          monitoringQuery: S.optional(__S(1440, __c45, 0)),
+          monitoringSettings: S.optional(__S(1440, __c45, 0)),
+          notificationCustomerBudget: S.optional(__S(1440, __c45, 0)),
+          notificationDeploymentFailed: S.optional(__S(1440, __c45, 0)),
+          notificationDomainConfiguration: S.optional(__S(1440, __c45, 0)),
+          notificationDomainExpire: S.optional(__S(1440, __c45, 0)),
+          notificationDomainMoved: S.optional(__S(1440, __c45, 0)),
+          notificationDomainPurchase: S.optional(__S(1440, __c45, 0)),
+          notificationDomainRenewal: S.optional(__S(1440, __c45, 0)),
+          notificationDomainTransfer: S.optional(__S(1440, __c45, 0)),
+          notificationDomainUnverified: S.optional(__S(1440, __c45, 0)),
+          NotificationMonitoringAlert: S.optional(__S(1440, __c45, 0)),
+          notificationPaymentFailed: S.optional(__S(1440, __c45, 0)),
+          notificationPreferences: S.optional(__S(1440, __c45, 0)),
+          notificationStatementOfReasons: S.optional(__S(1440, __c45, 0)),
+          notificationUsageAlert: S.optional(__S(1440, __c45, 0)),
+          oauth2Application: S.optional(__S(1440, __c45, 0)),
+          oauth2Connection: S.optional(__S(1440, __c45, 0)),
+          observabilityConfiguration: S.optional(__S(1440, __c45, 0)),
+          observabilityData: S.optional(__S(1440, __c45, 0)),
+          observabilityFunnel: S.optional(__S(1440, __c45, 0)),
+          observabilityNotebook: S.optional(__S(1440, __c45, 0)),
+          oidcFederationPolicy: S.optional(__S(1440, __c45, 0)),
+          onDemandBuild: S.optional(__S(1440, __c45, 0)),
+          onDemandConcurrency: S.optional(__S(1440, __c45, 0)),
+          openTelemetryEndpoint: S.optional(__S(1440, __c45, 0)),
+          optionsAllowlist: S.optional(__S(1440, __c45, 0)),
+          organization: S.optional(__S(1440, __c45, 0)),
+          organizationAdmin: S.optional(__S(1440, __c45, 0)),
+          organizationDomain: S.optional(__S(1440, __c45, 0)),
+          organizationMember: S.optional(__S(1440, __c45, 0)),
+          organizationTeam: S.optional(__S(1440, __c45, 0)),
+          ownEvent: S.optional(__S(1440, __c45, 0)),
+          pageIntegrity: S.optional(__S(1440, __c45, 0)),
+          passwordProtection: S.optional(__S(1440, __c45, 0)),
+          passwordProtectionInvoiceItem: S.optional(__S(1440, __c45, 0)),
+          paymentMethod: S.optional(__S(1440, __c45, 0)),
+          perimeter: S.optional(__S(1440, __c45, 0)),
+          perimeterLink: S.optional(__S(1440, __c45, 0)),
+          permissions: S.optional(__S(1440, __c45, 0)),
+          postgres: S.optional(__S(1440, __c45, 0)),
+          postgresDatabase: S.optional(__S(1440, __c45, 0)),
+          postgresDatabasePreview: S.optional(__S(1440, __c45, 0)),
+          postgresStoreTokenSet: S.optional(__S(1440, __c45, 0)),
+          previewDeploymentSuffix: S.optional(__S(1440, __c45, 0)),
+          privateCloudAccount: S.optional(__S(1440, __c45, 0)),
+          privateLinkEndpoint: S.optional(__S(1440, __c45, 0)),
+          privateNpmUsage: S.optional(__S(1440, __c45, 0)),
+          productionAliasProtectionBypass: S.optional(__S(1440, __c45, 0)),
+          productionShareableLink: S.optional(__S(1440, __c45, 0)),
+          project: S.optional(__S(1440, __c45, 0)),
+          projectAccessGroup: S.optional(__S(1440, __c45, 0)),
+          projectAnalyticsSampling: S.optional(__S(1440, __c45, 0)),
+          projectAnalyticsUsage: S.optional(__S(1440, __c45, 0)),
+          projectCheck: S.optional(__S(1440, __c45, 0)),
+          projectCheckRun: S.optional(__S(1440, __c45, 0)),
+          projectDeploymentExpiration: S.optional(__S(1440, __c45, 0)),
+          projectDeploymentHook: S.optional(__S(1440, __c45, 0)),
+          projectDeploymentProtectionStrict: S.optional(__S(1440, __c45, 0)),
+          projectDomain: S.optional(__S(1440, __c45, 0)),
+          projectDomainCheckConfig: S.optional(__S(1440, __c45, 0)),
+          projectDomainMove: S.optional(__S(1440, __c45, 0)),
+          projectDomainVerify: S.optional(__S(1440, __c45, 0)),
+          projectEnvVars: S.optional(__S(1440, __c45, 0)),
+          projectEnvVarsProduction: S.optional(__S(1440, __c45, 0)),
+          projectEnvVarsUnownedByIntegration: S.optional(__S(1440, __c45, 0)),
+          projectEvent: S.optional(__S(1440, __c45, 0)),
+          projectFlags: S.optional(__S(1440, __c45, 0)),
+          projectFlagsOverride: S.optional(__S(1440, __c45, 0)),
+          projectFlagsOverrideProduction: S.optional(__S(1440, __c45, 0)),
+          projectFlagsProduction: S.optional(__S(1440, __c45, 0)),
+          projectFlagsSdkKey: S.optional(__S(1440, __c45, 0)),
+          projectFromV0: S.optional(__S(1440, __c45, 0)),
+          projectId: S.optional(__S(1440, __c45, 0)),
+          projectIntegrationConfiguration: S.optional(__S(1440, __c45, 0)),
+          projectLink: S.optional(__S(1440, __c45, 0)),
+          projectMember: S.optional(__S(1440, __c45, 0)),
+          projectMonitoring: S.optional(__S(1440, __c45, 0)),
+          projectOIDCToken: S.optional(__S(1440, __c45, 0)),
+          projectPermissions: S.optional(__S(1440, __c45, 0)),
+          projectProductionBranch: S.optional(__S(1440, __c45, 0)),
+          projectProtectionBypass: S.optional(__S(1440, __c45, 0)),
+          projectRollingRelease: S.optional(__S(1440, __c45, 0)),
+          projectRoutes: S.optional(__S(1440, __c45, 0)),
+          projectSetting: S.optional(__S(1440, __c45, 0)),
+          projectSupportCase: S.optional(__S(1440, __c45, 0)),
+          projectSupportCaseComment: S.optional(__S(1440, __c45, 0)),
+          projectTier: S.optional(__S(1440, __c45, 0)),
+          projectTransfer: S.optional(__S(1440, __c45, 0)),
+          projectTransferIn: S.optional(__S(1440, __c45, 0)),
+          projectTransferOut: S.optional(__S(1440, __c45, 0)),
+          projectTransferRequest: S.optional(__S(1440, __c45, 0)),
+          projectUsage: S.optional(__S(1440, __c45, 0)),
+          proTrialOnboarding: S.optional(__S(1440, __c45, 0)),
+          rateLimit: S.optional(__S(1440, __c45, 0)),
+          redis: S.optional(__S(1440, __c45, 0)),
+          redisStoreTokenSet: S.optional(__S(1440, __c45, 0)),
+          remoteCaching: S.optional(__S(1440, __c45, 0)),
+          repository: S.optional(__S(1440, __c45, 0)),
+          samlConfig: S.optional(__S(1440, __c45, 0)),
+          schedule: S.optional(__S(1440, __c45, 0)),
+          schedulePayload: S.optional(__S(1440, __c45, 0)),
+          schedulePayloadPreview: S.optional(__S(1440, __c45, 0)),
+          schedulePreview: S.optional(__S(1440, __c45, 0)),
+          seawallConfig: S.optional(__S(1440, __c45, 0)),
+          secret: S.optional(__S(1440, __c45, 0)),
+          securityConfig: S.optional(__S(1440, __c45, 0)),
+          securityPlusConfiguration: S.optional(__S(1440, __c45, 0)),
+          sensitiveEnvironmentVariablePolicy: S.optional(__S(1440, __c45, 0)),
+          setting: S.optional(__S(1440, __c45, 0)),
+          shareableLink: S.optional(__S(1440, __c45, 0)),
+          shareableLinkStrict: S.optional(__S(1440, __c45, 0)),
+          sharedEnvVarConnection: S.optional(__S(1440, __c45, 0)),
+          sharedEnvVars: S.optional(__S(1440, __c45, 0)),
+          sharedEnvVarsProduction: S.optional(__S(1440, __c45, 0)),
+          skewProtection: S.optional(__S(1440, __c45, 0)),
+          space: S.optional(__S(1440, __c45, 0)),
+          spaceRun: S.optional(__S(1440, __c45, 0)),
+          storeIsLocked: S.optional(__S(1440, __c45, 0)),
+          storeTokenSetSensitive: S.optional(__S(1440, __c45, 0)),
+          storeTransfer: S.optional(__S(1440, __c45, 0)),
+          supportCase: S.optional(__S(1440, __c45, 0)),
+          supportCaseComment: S.optional(__S(1440, __c45, 0)),
+          team: S.optional(__S(1440, __c45, 0)),
+          teamAccessRequest: S.optional(__S(1440, __c45, 0)),
+          teamFellowMembership: S.optional(__S(1440, __c45, 0)),
+          teamGitExclusivity: S.optional(__S(1440, __c45, 0)),
+          teamInvite: S.optional(__S(1440, __c45, 0)),
+          teamInviteCode: S.optional(__S(1440, __c45, 0)),
+          teamInviteLink: S.optional(__S(1440, __c45, 0)),
+          teamJoin: S.optional(__S(1440, __c45, 0)),
+          teamMemberMfaStatus: S.optional(__S(1440, __c45, 0)),
+          teamMicrofrontends: S.optional(__S(1440, __c45, 0)),
+          teamOwnMembership: S.optional(__S(1440, __c45, 0)),
+          teamOwnMembershipDisconnectSAML: S.optional(__S(1440, __c45, 0)),
+          teamSudo: S.optional(__S(1440, __c45, 0)),
+          teamTokenInvalidation: S.optional(__S(1440, __c45, 0)),
+          token: S.optional(__S(1440, __c45, 0)),
+          toolbarComment: S.optional(__S(1440, __c45, 0)),
+          trustedIps: S.optional(__S(1440, __c45, 0)),
+          trustedSources: S.optional(__S(1440, __c45, 0)),
+          usage: S.optional(__S(1440, __c45, 0)),
+          usageCycle: S.optional(__S(1440, __c45, 0)),
+          user: S.optional(__S(1440, __c45, 0)),
+          userConnection: S.optional(__S(1440, __c45, 0)),
+          userMfaConfiguration: S.optional(__S(1440, __c45, 0)),
+          userPreference: S.optional(__S(1440, __c45, 0)),
+          userSudo: S.optional(__S(1440, __c45, 0)),
+          v0Chat: S.optional(__S(1440, __c45, 0)),
+          vcrRepository: S.optional(__S(1440, __c45, 0)),
+          vercelAppInstallation: S.optional(__S(1440, __c45, 0)),
+          vercelAppInstallationRequest: S.optional(__S(1440, __c45, 0)),
+          vercelAuth: S.optional(__S(1440, __c45, 0)),
+          vercelRun: S.optional(__S(1440, __c45, 0)),
+          vpcPeeringConnection: S.optional(__S(1440, __c45, 0)),
+          webAnalytics: S.optional(__S(1440, __c45, 0)),
+          webAnalyticsPlan: S.optional(__S(1440, __c45, 0)),
+          webAuthn: S.optional(__S(1440, __c45, 0)),
+          webhook: S.optional(__S(1440, __c45, 0)),
+          webhook_event: S.optional(__S(1440, __c45, 0).pipe(T.Body("webhook-event"))),
+          workflowRunData: S.optional(__S(1440, __c45, 0)),
         }),
       ).annotate({ identifier: "CreateProjectResponsePermissions" });
-    case 5:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           inheritDeploymentProtection: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CreateProjectResponseProtectionConfigSandboxUrls" });
-    case 6:
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          sandboxUrls: S.optional(__S(1477, __c46, 5)),
+          sandboxUrls: S.optional(__S(1734, __c54, 6)),
         }),
       ).annotate({ identifier: "CreateProjectResponseProtectionConfig" });
-    case 7:
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.Number,
+          description: S.String,
+          principal: S.optional(__S(1660, __c51, 28)),
+          userId: S.optional(S.String),
+          username: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateProjectResponseRollbackDescription" });
+    case 9:
       return S.suspend(() =>
         S.Struct({
           duration: S.optional(S.Number),
@@ -38748,67 +38219,103 @@ function __c46(j: number): any {
           targetPercentage: S.Number,
         }),
       ).annotate({ identifier: "CreateProjectResponseRollingReleaseStagesItem" });
-    case 8:
-      return S.Array(__S(1479, __c46, 7));
-    case 9:
+    case 10:
+      return S.Array(__S(1737, __c54, 9));
+    case 11:
       return S.suspend(() =>
         S.Struct({
           canaryResponseHeader: S.optional(S.Boolean),
-          stages: S.optional(S.NullOr(__S(1480, __c46, 8))),
+          stages: S.optional(S.NullOr(__S(1738, __c54, 10))),
           target: S.String,
         }),
       ).annotate({ identifier: "CreateProjectResponseRollingRelease" });
-    case 10:
+    case 12:
       return S.suspend(() =>
         S.Struct({
-          failoverRegions: S.optional(__S(1376, __c43, 0)),
+          failoverRegions: S.optional(__S(1440, __c45, 0)),
           region: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateProjectResponseSandbox" });
-    case 11:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           method: S.String,
           path: S.String,
         }),
       ).annotate({ identifier: "CreateProjectResponseSecurityBotIdRoutesItem" });
-    case 12:
-      return S.Array(__S(1483, __c46, 11));
-    case 13:
+    case 14:
+      return S.Array(__S(1741, __c54, 13));
+    case 15:
+      return S.Union([__S(1248, __c39, 0), S.String]);
+    case 16:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
           active: S.Boolean,
         }),
       ).annotate({ identifier: "CreateProjectResponseSecurityManagedRulesAiBots" });
-    case 14:
+    case 17:
       return S.suspend(() =>
         S.Struct({
-          ai_bots: __S(1485, __c46, 13),
-          bot_filter: __S(1485, __c46, 13),
-          owasp: __S(1485, __c46, 13),
-          traffic_sources: __S(1485, __c46, 13),
-          vercel_ruleset: __S(1485, __c46, 13),
+          ai_bots: __S(1744, __c54, 16),
+          bot_filter: __S(1744, __c54, 16),
+          owasp: __S(1744, __c54, 16),
+          traffic_sources: __S(1744, __c54, 16),
+          vercel_ruleset: __S(1744, __c54, 16),
         }),
       ).annotate({ identifier: "CreateProjectResponseSecurityManagedRules" });
-    case 15:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.NullOr(S.String)),
           algo: S.String,
-          keys: __S(1184, __c37, 0),
+          keys: __S(1248, __c39, 0),
           limit: S.Number,
           window: S.Number,
         }),
       ).annotate({ identifier: "CreateProjectResponseSecurityRulesetsValueRateLimit" });
-    case 16:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           location: S.String,
           permanent: S.Boolean,
         }),
       ).annotate({ identifier: "CreateProjectResponseSecurityRulesetsValueRedirect" });
-    case 17:
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          actionDuration: S.optional(S.NullOr(S.String)),
+          bypassSystem: S.optional(S.NullOr(S.Boolean)),
+          logHeaders: S.optional(__S(1743, __c54, 15)),
+          rateLimit: S.optional(S.NullOr(__S(1746, __c54, 18))),
+          redirect: S.optional(S.NullOr(__S(1747, __c54, 19))),
+        }),
+      ).annotate({ identifier: "CreateProjectResponseSecurityRulesetsValue" });
+    case 21:
+      return S.Record(S.String, __S(1748, __c54, 20));
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          attackModeActiveUntil: S.optional(S.NullOr(S.Number)),
+          attackModeEnabled: S.optional(S.Boolean),
+          attackModeUpdatedAt: S.optional(S.Number),
+          botIdEnabled: S.optional(S.Boolean),
+          botIdRoutes: S.optional(__S(1742, __c54, 14)),
+          firewallBypassIps: S.optional(__S(1248, __c39, 0)),
+          firewallConfigVersion: S.optional(S.Number),
+          firewallEnabled: S.optional(S.Boolean),
+          firewallSeawallEnabled: S.optional(S.Boolean),
+          firewallUpdatedAt: S.optional(S.Number),
+          ja3Enabled: S.optional(S.Boolean),
+          ja4Enabled: S.optional(S.Boolean),
+          log_headers: S.optional(__S(1743, __c54, 15)),
+          managedRules: S.optional(S.NullOr(__S(1745, __c54, 17))),
+          pageIntegrityEnabled: S.optional(S.Boolean),
+          rulesets: S.optional(__S(1749, __c54, 21)),
+        }),
+      ).annotate({ identifier: "CreateProjectResponseSecurity" });
+    case 23:
       return S.suspend(() =>
         S.Struct({
           framework: S.optional(S.String),
@@ -38817,9 +38324,9 @@ function __c46(j: number): any {
           serviceType: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateProjectResponseServicesItem" });
-    case 18:
-      return S.Array(__S(1489, __c46, 17));
-    case 19:
+    case 24:
+      return S.Array(__S(1751, __c54, 23));
+    case 25:
       return S.suspend(() =>
         S.Struct({
           canceledAt: S.optional(S.Number),
@@ -38831,7 +38338,7 @@ function __c46(j: number): any {
           paidAt: S.optional(S.Number),
         }),
       ).annotate({ identifier: "CreateProjectResponseSpeedInsights" });
-    case 20:
+    case 26:
       return S.suspend(() =>
         S.Struct({
           april2026SecurityIncidentMigrationAppliedFrom: S.optional(S.NullOr(S.String)),
@@ -38839,15 +38346,17 @@ function __c46(j: number): any {
           deploymentType: S.String,
         }),
       ).annotate({ identifier: "CreateProjectResponseSsoProtection" });
-    case 21:
+    case 27:
       return S.suspend(() =>
         S.Struct({
           builds: S.Boolean,
           enabled: S.Boolean,
-          regions: __S(1184, __c37, 0),
+          regions: __S(1248, __c39, 0),
         }),
       ).annotate({ identifier: "CreateProjectResponseStaticIps" });
-    case 22:
+    case 28:
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(1643, __c51, 11)));
+    case 29:
       return S.suspend(() =>
         S.Struct({
           destination: S.optional(S.String),
@@ -38856,19 +38365,40 @@ function __c46(j: number): any {
           requestPath: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateProjectResponseTracingSamplingRulesItem" });
-    case 23:
-      return S.Array(__S(1494, __c46, 22));
-    case 24:
+    case 30:
+      return S.Array(__S(1757, __c54, 29));
+    case 31:
       return S.suspend(() =>
         S.Struct({
           domains: S.optional(S.String),
-          ignorePaths: S.optional(__S(1184, __c37, 0)),
-          samplingRules: S.optional(__S(1495, __c46, 23)),
+          ignorePaths: S.optional(__S(1248, __c39, 0)),
+          samplingRules: S.optional(__S(1758, __c54, 30)),
         }),
       ).annotate({ identifier: "CreateProjectResponseTracing" });
-    case 25:
-      return S.Record(S.String, __S(1184, __c37, 0));
-    case 26:
+  }
+}
+function __c55(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          note: S.optional(S.String),
+          value: S.String,
+        }),
+      ).annotate({ identifier: "CreateProjectResponseTrustedIpsCase0AddressesItem" });
+    case 1:
+      return S.Array(__S(1760, __c55, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          addresses: __S(1761, __c55, 1),
+          deploymentType: S.String,
+          protectionMode: S.String,
+        }),
+      ).annotate({ identifier: "CreateProjectResponseTrustedIpsCase0" });
+    case 3:
+      return S.Union([__S(1762, __c55, 2), __S(1632, __c51, 0)]);
+    case 4:
       return S.suspend(() =>
         S.Struct({
           bypassThrottleUntil: S.optional(S.Number),
@@ -38878,13 +38408,13 @@ function __c46(j: number): any {
           throttled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CreateProjectResponseUsageStatus" });
-    case 27:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           enabledAt: S.optional(S.Number),
         }),
       ).annotate({ identifier: "CreateProjectResponseVercelFlags" });
-    case 28:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           canceledAt: S.optional(S.Number),
@@ -38896,13 +38426,123 @@ function __c46(j: number): any {
       ).annotate({ identifier: "CreateProjectResponseWebAnalytics" });
   }
 }
-function __c47(j: number): any {
+function __c56(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String,
+          alias: __S(1645, __c51, 13),
+          analytics: S.optional(__S(1646, __c51, 14)),
+          appliedCve55182Migration: S.optional(S.Boolean),
+          autoAssignCustomDomains: S.optional(S.Boolean),
+          autoAssignCustomDomainsUpdatedBy: S.optional(S.String),
+          autoExposeSystemEnvs: S.optional(S.Boolean),
+          avatar: S.optional(S.NullOr(S.String)),
+          avatarDarkMode: S.optional(S.NullOr(S.String)),
+          blobs: S.optional(__S(1647, __c51, 15)),
+          buildCommand: S.optional(S.NullOr(S.String)),
+          commandForIgnoringBuildStep: S.optional(S.NullOr(S.String)),
+          concurrencyBucketName: S.optional(S.String),
+          connectBuildsEnabled: S.optional(S.Boolean),
+          connectConfigurationId: S.optional(S.NullOr(S.String)),
+          connectConfigurations: S.optional(S.NullOr(__S(1650, __c51, 18))),
+          createdAt: S.optional(S.Number),
+          creator: S.optional(__S(1660, __c51, 28)),
+          crons: S.optional(__S(1663, __c51, 31)),
+          customEnvironments: S.optional(__S(1665, __c52, 1)),
+          customerSupportCodeVisibility: S.optional(S.Boolean),
+          dataCache: S.optional(__S(1666, __c52, 2)),
+          defaultResourceConfig: __S(1670, __c52, 6),
+          deploymentExpiration: __S(1671, __c52, 7),
+          deploymentPolicy: S.optional(S.NullOr(__S(1684, __c52, 20))),
+          devCommand: S.optional(S.NullOr(S.String)),
+          directoryListing: S.Boolean,
+          dismissedToasts: S.optional(__S(1689, __c52, 25)),
+          enableAffectedProjectsDeployments: S.optional(S.Boolean),
+          enableExternalRewriteCaching: S.optional(S.Boolean),
+          enablePreviewFeedback: S.optional(S.NullOr(S.Boolean)),
+          enableProductionFeedback: S.optional(S.NullOr(S.Boolean)),
+          env: S.optional(__S(1691, __c52, 27)),
+          expiration: S.optional(__S(1694, __c52, 30)),
+          features: S.optional(__S(1695, __c52, 31)),
+          framework: S.optional(S.NullOr(S.String)),
+          gitComments: S.optional(__S(1696, __c53, 0)),
+          gitForkProtection: S.optional(S.Boolean),
+          gitLFS: S.optional(S.Boolean),
+          gitProviderOptions: S.optional(__S(1698, __c53, 2)),
+          hasActiveBranches: S.optional(S.Boolean),
+          hasDeployments: S.optional(S.Boolean),
+          id: S.String,
+          installCommand: S.optional(S.NullOr(S.String)),
+          internalRoutes: S.optional(__S(1708, __c53, 12)),
+          ipBuckets: S.optional(__S(1710, __c53, 14)),
+          jobs: S.optional(__S(1712, __c53, 16)),
+          lastAliasRequest: S.optional(S.NullOr(__S(1713, __c53, 17))),
+          lastRollbackTarget: S.optional(S.NullOr(S.Unknown)),
+          latestDeployments: S.optional(__S(1714, __c53, 18)),
+          link: S.optional(__S(1724, __c53, 28)),
+          live: S.optional(S.Boolean),
+          microfrontends: S.optional(__S(1728, __c54, 0)),
+          name: S.String,
+          nodeVersion: S.String,
+          oidcTokenConfig: S.optional(__S(1633, __c51, 1)),
+          optionsAllowlist: S.optional(S.NullOr(__S(1731, __c54, 3))),
+          outputDirectory: S.optional(S.NullOr(S.String)),
+          passiveConnectConfigurationId: S.optional(S.NullOr(S.String)),
+          passport: S.optional(S.NullOr(__S(1732, __c54, 4))),
+          passwordProtection: S.optional(S.NullOr(__S(1632, __c51, 0))),
+          paused: S.optional(S.Boolean),
+          permissions: S.optional(__S(1733, __c54, 5)),
+          previewDeploymentsDisabled: S.optional(S.Boolean),
+          previewDeploymentSuffix: S.optional(S.NullOr(S.String)),
+          productionDeploymentsFastLane: S.optional(S.Boolean),
+          protectedSourcemaps: S.optional(S.Boolean),
+          protectionBypass: S.optional(__S(1604, __c50, 4)),
+          protectionConfig: S.optional(__S(1735, __c54, 7)),
+          resourceConfig: __S(1670, __c52, 6),
+          rollbackDescription: S.optional(__S(1736, __c54, 8)),
+          rollingRelease: S.optional(S.NullOr(__S(1739, __c54, 11))),
+          rootDirectory: S.optional(S.NullOr(S.String)),
+          sandbox: S.optional(__S(1740, __c54, 12)),
+          security: S.optional(__S(1750, __c54, 22)),
+          serverlessFunctionRegion: S.optional(S.String),
+          serverlessFunctionZeroConfigFailover: S.optional(S.Boolean),
+          services: S.optional(__S(1752, __c54, 24)),
+          skewProtectionAllowedDomains: S.optional(__S(1248, __c39, 0)),
+          skewProtectionBoundaryAt: S.optional(S.Number),
+          skewProtectionMaxAge: S.optional(S.Number),
+          skipGitConnectDuringLink: S.optional(S.Boolean),
+          sourceFilesOutsideRootDirectory: S.optional(S.Boolean),
+          speedInsights: S.optional(__S(1753, __c54, 25)),
+          ssoProtection: S.optional(S.NullOr(__S(1754, __c54, 26))),
+          staticIps: S.optional(__S(1755, __c54, 27)),
+          targets: S.optional(__S(1756, __c54, 28)),
+          tier: S.optional(S.String),
+          tracing: S.optional(__S(1759, __c54, 31)),
+          transferCompletedAt: S.optional(S.Number),
+          transferredFromAccountId: S.optional(S.String),
+          transferStartedAt: S.optional(S.Number),
+          transferToAccountId: S.optional(S.String),
+          trustedIps: S.optional(S.NullOr(__S(1763, __c55, 3))),
+          trustedSources: S.optional(S.NullOr(__S(1579, __c49, 11))),
+          updatedAt: S.optional(S.Number),
+          usageStatus: S.optional(__S(1764, __c55, 4)),
+          v0: S.optional(S.Boolean),
+          v0Created: S.optional(S.Boolean),
+          vercelFlags: S.optional(__S(1765, __c55, 5)),
+          webAnalytics: S.optional(__S(1766, __c55, 6)),
+        }),
+      ).annotate({ identifier: "CreateProjectResponse" });
+  }
+}
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           region: S.optional(S.String),
-          failoverRegions: S.optional(__S(1376, __c43, 0)),
+          failoverRegions: S.optional(__S(1440, __c45, 0)),
         }),
       ).annotate({ identifier: "CreateProjectRequestSandbox" });
     case 1:

@@ -1,0 +1,54 @@
+{
+  "description": "The spec declares the response of `GET /shield/rate-limit/{id}` as `CustomWafRule` and of `GET /shield/rate-limits/{shieldZoneId}` as `GetCustomWafRulesResponse`, whose `ruleConfiguration` is a custom WAF rule's (`CreateCustomWafRuleModel`). Both return rate limits, with the rate limit's configuration: `GET /shield/rate-limit/81514` -> 200 `{\"id\":81514,...,\"ruleConfiguration\":{\"actionType\":2,...,\"requestCount\":1000,\"counterKeyType\":0,\"timeframe\":10,\"blockTime\":30,\"chainedRuleConditions\":null},\"errorResponse\":null}` (live, 2026-12-18), the same body `POST /shield/rate-limit` answers and the spec types as `RateLimitRule`. A strict decode fails on `requestCount`, `counterKeyType`, `timeframe` and `blockTime`, and a lenient one hides them from the type. Point the single read at `RateLimitRule`, and give the list its own envelope of `RateLimitRule` items (`page` and `error` are `null` as in response-nullability.json and envelope-nullability.json).",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/net.bunny.shield#GetRateLimit/output/target",
+      "value": "net.bunny.shield#RateLimitRule"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetRateLimitsResponseDataList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "net.bunny.shield#RateLimitRule"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetRateLimitsResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "data": {
+            "target": "net.bunny.shield#GetRateLimitsResponseDataList",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "page": {
+            "target": "net.bunny.shield#PaginationResponse",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "error": {
+            "target": "net.bunny.shield#GenericRequestResponse",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/net.bunny.shield#GetRateLimits/output/target",
+      "value": "net.bunny.shield#GetRateLimitsResponse"
+    }
+  ]
+}

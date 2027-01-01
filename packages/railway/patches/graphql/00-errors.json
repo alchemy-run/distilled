@@ -78,24 +78,19 @@
             "code": "TOO_MANY_REQUESTS"
           },
           {
-            "code": "INTERNAL_SERVER_ERROR",
             "messageIncludes": "creating projects too quickly"
           },
           {
-            "code": "INTERNAL_SERVER_ERROR",
             "messageIncludes": "creating volumes too quickly"
           },
           {
-            "code": "BAD_USER_INPUT",
-            "messageIncludes": "creating volumes too quickly"
-          },
-          {
-            "code": "INTERNAL_SERVER_ERROR",
             "messageIncludes": "creating environments too quickly"
           },
           {
-            "code": "INTERNAL_SERVER_ERROR",
             "messageIncludes": "one environment can be created per user every 30s"
+          },
+          {
+            "messageIncludes": "querying the template marketplace too fast"
           }
         ],
         "retryable": true
@@ -113,6 +108,12 @@
           },
           {
             "code": "SUBSCRIPTION_REQUIRED"
+          },
+          {
+            "messageIncludes": "buckets in a single project. Upgrade your plan to increase it."
+          },
+          {
+            "messageIncludes": "reached the limit for custom domains per service on your plan"
           }
         ]
       }
@@ -163,6 +164,15 @@
             "messageIncludes": "Project not found"
           },
           {
+            "messageIncludes": "Workspace not found"
+          },
+          {
+            "messageIncludes": "not found in this project"
+          },
+          {
+            "messageIncludes": "Project Token not found"
+          },
+          {
             "code": "INTERNAL_SERVER_ERROR",
             "messageIncludes": "ServiceInstance not found"
           },
@@ -193,7 +203,6 @@
         "category": "server",
         "matchers": [
           {
-            "code": "INTERNAL_SERVER_ERROR",
             "messageIncludes": "Failed to create service domain"
           }
         ],

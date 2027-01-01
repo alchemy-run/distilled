@@ -1,0 +1,17 @@
+{
+  "description": "The spec lists the `AccessKey` header as a required parameter of the upload, download and delete operations, next to declaring it as the document's security scheme. It is the storage zone password the protocol sends on every call from `StorageCredentials`, not an input: drop the member, so a caller is not asked for the password again in plain text.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/net.bunny.storage#GetStorageZoneNamePathFileNameRequest/members/accessKey"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/net.bunny.storage#PutStorageZoneNamePathFileNameRequest/members/accessKey"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/net.bunny.storage#DeleteStorageZoneNamePathFileNameRequest/members/accessKey"
+    }
+  ]
+}

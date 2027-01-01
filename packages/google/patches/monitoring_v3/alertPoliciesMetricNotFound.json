@@ -1,0 +1,31 @@
+{
+  "description": "Type the HTTP 404 Cloud Monitoring returns when an alert policy's condition filters on a metric type it cannot find yet ('Cannot find metric(s) that match type = \"logging.googleapis.com/user/...\"'). A log-based metric created moments earlier stays invisible to Monitoring for a few minutes, so callers retry this error. It surfaced as a generic NotFound, indistinguishable from a missing policy.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.monitoring_v3#AlertPolicyMetricNotFound",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "smithy.api#documentation": "A condition's filter names a metric type Cloud Monitoring cannot find (HTTP 404). Retryable while a freshly created log-based metric propagates.",
+          "com.gcp.protocols#errorMatchers": [
+            { "status": 404, "message": { "includes": "Cannot find metric(s)" } }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.monitoring_v3#CreateProjectsAlertPolicies/errors/-",
+      "value": { "target": "com.gcp.monitoring_v3#AlertPolicyMetricNotFound" }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.monitoring_v3#PatchProjectsAlertPolicies/errors/-",
+      "value": { "target": "com.gcp.monitoring_v3#AlertPolicyMetricNotFound" }
+    }
+  ]
+}

@@ -27,7 +27,9 @@
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { baseUrlFromConfig } from "@distilled.cloud/core/protocol-http";
 import { reveal } from "@distilled.cloud/core/redacted";
+import { responseStatusOf } from "@distilled.cloud/core/response-status";
 import { lenient } from "@distilled.cloud/core/response-validation";
 import { loadModule } from "@distilled.cloud/core/sdk-error";
 import { refreshing } from "@distilled.cloud/core/token-cache";
@@ -78,14 +80,8 @@ const MIN_KEEP_S = 30;
  * the start of every request URL). For a `Credentials` layer of your own.
  */
 export const check = (config: Config): Effect.Effect<Checked<Config>, ConfigError> => {
-  if (!/^https?:\/\/[^/?#]+(\/[^?#]*)?$/.test(config.apiBaseUrl)) {
-    return Effect.fail(
-      new ConfigError({
-        message: `The WeChat API base URL must be an http(s) URL with no query, got "${config.apiBaseUrl}"`,
-      }),
-    );
-  }
-  const apiBaseUrl = config.apiBaseUrl.replace(/\/+$/, "");
+  const apiBaseUrl = baseUrlFromConfig("WeChat API base URL", config.apiBaseUrl);
+  if (typeof apiBaseUrl !== "string") return Effect.fail(apiBaseUrl);
   if ("accessToken" in config) {
     if (Redacted.value(config.accessToken).trim() === "") {
       return Effect.fail(new ConfigError({ message: "The WeChat access token is empty" }));
@@ -129,12 +125,6 @@ const stableToken = (
       ...(status !== undefined ? { status } : {}),
       ...(code !== undefined ? { code } : {}),
     });
-  let status: number | undefined;
-  const tapped = HttpClient.tap(client, (response) =>
-    Effect.sync(() => {
-      status = response.status;
-    }),
-  );
   const mint = loadModule(() => import("./token-operation.ts")).pipe(
     Effect.flatMap(({ getStableAccessToken }) =>
       getStableAccessToken({
@@ -147,7 +137,7 @@ const stableToken = (
           apiBaseUrl: config.apiBaseUrl,
           accessToken: Effect.succeed(Redacted.make("")),
         }),
-        Effect.provideService(HttpClient.HttpClient, tapped),
+        Effect.provideService(HttpClient.HttpClient, client),
       ),
     ),
     Effect.mapError((cause) => {
@@ -155,14 +145,14 @@ const stableToken = (
         "body" in cause ? (cause.body as { errcode?: unknown } | null)?.errcode : undefined;
       return failed(
         cause.message || cause._tag,
-        status,
+        responseStatusOf(cause),
         typeof errcode === "number" ? errcode : undefined,
       );
     }),
     Effect.flatMap((issued): Effect.Effect<CachedToken, TokenRequestFailed> => {
       const token = reveal(issued?.access_token);
       if (typeof token !== "string" || token === "" || typeof issued.expires_in !== "number") {
-        return Effect.fail(failed(`HTTP ${status}, no access_token`, status));
+        return Effect.fail(failed("the response has no access_token"));
       }
       const keep = Math.max(issued.expires_in - REFRESH_BEFORE_EXPIRY_S, MIN_KEEP_S);
       return Effect.succeed({ token: Redacted.make(token), refreshAt: Date.now() + keep * 1000 });

@@ -1,0 +1,49 @@
+{
+  "description": "The alert rule, recording rule and rule sequence lists take `continue` and `limit` and answer the next page's token as `metadata.continue`, but the spec marks no pagination. With three alert rules and with two recording rules, `limit: 1` answered one item and a `metadata.continue`, and the token answered the next item (Grafana 13.4.0, 2026-12-18). With three rule sequences, `limit: 1` answered one sequence and a `metadata.continue` on the first two pages and none on the third (2026-12-19). Rechecked 2026-12-19 through the SDK under strict response validation: `listAlertRules.pages({ limit: 1 })` over three rules gave three pages of one item, and `listRecordingRules.pages({ limit: 1 })` over two gave two. `searchRuleSequences` takes `continue` and `limit` in the body, with `apiVersion: search.grafana.app/v0alpha1` and `kind: SearchQuery`, and pages the same way: on Grafana 13.4.0, 2026-12-20, over three rule sequences, `limit: 1` answered one per page and a fourth, empty page, and through the SDK under strict validation `searchRuleSequences.pages({ limit: 1 })` did the same. `searchAlertRules` and `searchRecordingRules` are not paginated: with three alert rules and three recording rules in the list, each search answered no items and `totalHits: 0`, with or without `limit`, after 30 seconds too, so their paging can't be seen.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#ListAlertRule/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "continue",
+        "outputToken": "metadata.continue",
+        "items": "items",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#ListRecordingRule/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "continue",
+        "outputToken": "metadata.continue",
+        "items": "items",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#ListRuleSequence/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "continue",
+        "outputToken": "metadata.continue",
+        "items": "items",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#ListRuleSequenceSearchV1beta1/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "continue",
+        "outputToken": "metadata.continue",
+        "items": "items",
+        "pageSize": "limit"
+      }
+    }
+  ]
+}

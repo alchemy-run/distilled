@@ -72,7 +72,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -101,6 +101,7 @@ export type CreateApplicationRequestSourceType =
   | "gitlab"
   | "bitbucket"
   | "gitea"
+  | "azure-devops"
   | "drop";
 export interface CreateApplicationRequest {
   name: string;
@@ -162,11 +163,6 @@ export interface MoveApplicationRequest {
   targetEnvironmentId: string;
 }
 export type MoveApplicationResponse = unknown;
-export interface ReadApplicationAppMonitoringRequest {
-  appName: string;
-  serviceId?: string | undefined;
-}
-export type ReadApplicationAppMonitoringResponse = unknown;
 export interface ReadApplicationLogsRequest {
   applicationId: string;
   tail?: number | undefined;
@@ -197,6 +193,16 @@ export interface ReloadApplicationRequest {
   applicationId: string;
 }
 export type ReloadApplicationResponse = unknown;
+export interface SaveApplicationAzureDevopsProviderRequest {
+  applicationId: string;
+  azureDevopsBuildPath: string | null;
+  azureDevopsProject: string | null;
+  azureDevopsRepository: string | null;
+  azureDevopsId: string | null;
+  azureDevopsBranch: string;
+  enableSubmodules?: boolean | undefined;
+}
+export type SaveApplicationAzureDevopsProviderResponse = unknown;
 export type SaveApplicationBitbucketProviderRequestWatchPathsList = Array<string>;
 export interface SaveApplicationBitbucketProviderRequest {
   bitbucketBuildPath: string | null;
@@ -259,6 +265,7 @@ export interface SaveApplicationGiteaProviderRequest {
 export type SaveApplicationGiteaProviderResponse = unknown;
 export type SaveApplicationGithubProviderRequestTriggerType = "push" | "tag";
 export type SaveApplicationGithubProviderRequestWatchPathsList = Array<string>;
+export type SaveApplicationGithubProviderRequestTriggerTagsList = Array<string>;
 export interface SaveApplicationGithubProviderRequest {
   applicationId: string;
   repository: string | null;
@@ -269,6 +276,7 @@ export interface SaveApplicationGithubProviderRequest {
   triggerType: SaveApplicationGithubProviderRequestTriggerType | (string & {});
   enableSubmodules?: boolean | undefined;
   watchPaths?: SaveApplicationGithubProviderRequestWatchPathsList | null | undefined;
+  triggerTags?: SaveApplicationGithubProviderRequestTriggerTagsList | null | undefined;
 }
 export type SaveApplicationGithubProviderResponse = unknown;
 export type SaveApplicationGitlabProviderRequestWatchPathsList = Array<string>;
@@ -335,14 +343,17 @@ export type UpdateApplicationRequestSourceType =
   | "gitlab"
   | "bitbucket"
   | "gitea"
+  | "azure-devops"
   | "drop";
 export type UpdateApplicationRequestTriggerType = "push" | "tag";
+export type UpdateApplicationRequestTriggerTagsList = Array<string>;
 export type UpdateApplicationRequestHealthCheckSwarmTestList = Array<string>;
 export interface UpdateApplicationRequestHealthCheckSwarm {
   Test?: UpdateApplicationRequestHealthCheckSwarmTestList | undefined;
   Interval?: number | undefined;
   Timeout?: number | undefined;
   StartPeriod?: number | undefined;
+  StartInterval?: number | undefined;
   Retries?: number | undefined;
 }
 export interface UpdateApplicationRequestRestartPolicySwarm {
@@ -373,7 +384,7 @@ export interface UpdateApplicationRequestPlacementSwarm {
   Platforms?: UpdateApplicationRequestPlacementSwarmPlatformsList | undefined;
 }
 export interface UpdateApplicationRequestUpdateConfigSwarm {
-  Parallelism: number;
+  Parallelism?: number | undefined;
   Delay?: number | undefined;
   FailureAction?: string | undefined;
   Monitor?: number | undefined;
@@ -464,6 +475,7 @@ export interface UpdateApplicationRequest {
   previewLimit?: number | null | undefined;
   isPreviewDeploymentsActive?: boolean | null | undefined;
   previewRequireCollaboratorPermissions?: boolean | null | undefined;
+  previewIsolatedVolumes?: boolean | undefined;
   rollbackActive?: boolean | null | undefined;
   buildArgs?: string | null | undefined;
   buildSecrets?: string | null | undefined;
@@ -472,9 +484,6 @@ export interface UpdateApplicationRequest {
   cpuReservation?: string | null | undefined;
   cpuLimit?: string | null | undefined;
   shmSize?: string | null | undefined;
-  title?: string | null | undefined;
-  enabled?: boolean | null | undefined;
-  subtitle?: string | null | undefined;
   command?: string | null | undefined;
   args?: UpdateApplicationRequestArgsList | null | undefined;
   icon?: string | null | undefined;
@@ -486,6 +495,7 @@ export interface UpdateApplicationRequest {
   branch?: string | null | undefined;
   buildPath?: string | null | undefined;
   triggerType?: UpdateApplicationRequestTriggerType | (string & {}) | null | undefined;
+  triggerTags?: UpdateApplicationRequestTriggerTagsList | null | undefined;
   autoDeploy?: boolean | null | undefined;
   gitlabProjectId?: number | null | undefined;
   gitlabRepository?: string | null | undefined;
@@ -502,6 +512,10 @@ export interface UpdateApplicationRequest {
   bitbucketOwner?: string | null | undefined;
   bitbucketBranch?: string | null | undefined;
   bitbucketBuildPath?: string | null | undefined;
+  azureDevopsProject?: string | null | undefined;
+  azureDevopsRepository?: string | null | undefined;
+  azureDevopsBranch?: string | null | undefined;
+  azureDevopsBuildPath?: string | null | undefined;
   username?: string | null | undefined;
   password?: Redacted.Redacted<string> | null | undefined;
   dockerImage?: string | null | undefined;
@@ -542,6 +556,7 @@ export interface UpdateApplicationRequest {
   gitlabId?: string | null | undefined;
   giteaId?: string | null | undefined;
   bitbucketId?: string | null | undefined;
+  azureDevopsId?: string | null | undefined;
   buildServerId?: string | null | undefined;
   buildRegistryId?: string | null | undefined;
   networkIds?: UpdateApplicationRequestNetworkIdsList | null | undefined;
@@ -854,23 +869,6 @@ export const moveApplication: API.OperationMethod<
   span: "MoveApplication",
 }));
 
-export type ReadApplicationAppMonitoringError = BadRequest | Forbidden | NotFound | DokployOpError;
-export const readApplicationAppMonitoring: API.OperationMethod<
-  ReadApplicationAppMonitoringRequest,
-  ReadApplicationAppMonitoringResponse,
-  ReadApplicationAppMonitoringError,
-  DokployOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<ReadApplicationAppMonitoringRequest>,
-  output: __S(736, __c23, 0) as any as S.Schema<ReadApplicationAppMonitoringResponse>,
-  errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: DokployServiceErrors,
-  protocol: DokployProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ReadApplicationAppMonitoring",
-}));
-
 export type ReadApplicationLogsError = BadRequest | Forbidden | NotFound | DokployOpError;
 export const readApplicationLogs: API.OperationMethod<
   ReadApplicationLogsRequest,
@@ -878,7 +876,7 @@ export const readApplicationLogs: API.OperationMethod<
   ReadApplicationLogsError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<ReadApplicationLogsRequest>,
+  input: __S(288, __c9, 0) as any as S.Schema<ReadApplicationLogsRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<ReadApplicationLogsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -895,7 +893,7 @@ export const readApplicationTraefikConfig: API.OperationMethod<
   ReadApplicationTraefikConfigError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<ReadApplicationTraefikConfigRequest>,
+  input: __S(320, __c10, 0) as any as S.Schema<ReadApplicationTraefikConfigRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<ReadApplicationTraefikConfigResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -912,7 +910,7 @@ export const rebalanceApplicationHighAvailability: API.OperationMethod<
   RebalanceApplicationHighAvailabilityError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<RebalanceApplicationHighAvailabilityRequest>,
+  input: __S(352, __c11, 0) as any as S.Schema<RebalanceApplicationHighAvailabilityRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<RebalanceApplicationHighAvailabilityResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -929,7 +927,7 @@ export const redeployApplication: API.OperationMethod<
   RedeployApplicationError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<RedeployApplicationRequest>,
+  input: __S(384, __c12, 0) as any as S.Schema<RedeployApplicationRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<RedeployApplicationResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -946,7 +944,7 @@ export const refreshApplicationToken: API.OperationMethod<
   RefreshApplicationTokenError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<RefreshApplicationTokenRequest>,
+  input: __S(416, __c13, 0) as any as S.Schema<RefreshApplicationTokenRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<RefreshApplicationTokenResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -963,7 +961,7 @@ export const reloadApplication: API.OperationMethod<
   ReloadApplicationError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<ReloadApplicationRequest>,
+  input: __S(448, __c14, 0) as any as S.Schema<ReloadApplicationRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<ReloadApplicationResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -971,6 +969,23 @@ export const reloadApplication: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReloadApplication",
+}));
+
+export type SaveApplicationAzureDevopsProviderError = BadRequest | Forbidden | DokployOpError;
+export const saveApplicationAzureDevopsProvider: API.OperationMethod<
+  SaveApplicationAzureDevopsProviderRequest,
+  SaveApplicationAzureDevopsProviderResponse,
+  SaveApplicationAzureDevopsProviderError,
+  DokployOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(480, __c15, 0) as any as S.Schema<SaveApplicationAzureDevopsProviderRequest>,
+  output: __S(736, __c23, 0) as any as S.Schema<SaveApplicationAzureDevopsProviderResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: DokployServiceErrors,
+  protocol: DokployProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SaveApplicationAzureDevopsProvider",
 }));
 
 export type SaveApplicationBitbucketProviderError = BadRequest | Forbidden | DokployOpError;
@@ -1328,17 +1343,6 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          appName: S.String.pipe(T.Query()),
-          serviceId: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/application.readAppMonitoring", code: 200 })),
-      ).annotate({ identifier: "ReadApplicationAppMonitoringRequest" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           applicationId: S.String.pipe(T.Query()),
           tail: S.optional(S.Number.pipe(T.Query())),
           since: S.optional(S.String.pipe(T.Query())),
@@ -1347,7 +1351,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "ReadApplicationLogsRequest" });
   }
 }
-function __c11(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1357,7 +1361,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "ReadApplicationTraefikConfigRequest" });
   }
 }
-function __c12(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1369,7 +1373,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "RebalanceApplicationHighAvailabilityRequest" });
   }
 }
-function __c13(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1381,7 +1385,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "RedeployApplicationRequest" });
   }
 }
-function __c14(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1391,7 +1395,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "RefreshApplicationTokenRequest" });
   }
 }
-function __c15(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1400,6 +1404,22 @@ function __c15(j: number): any {
           applicationId: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/application.reload", code: 200 })),
       ).annotate({ identifier: "ReloadApplicationRequest" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          applicationId: S.String,
+          azureDevopsBuildPath: S.NullOr(S.String),
+          azureDevopsProject: S.NullOr(S.String),
+          azureDevopsRepository: S.NullOr(S.String),
+          azureDevopsId: S.NullOr(S.String),
+          azureDevopsBranch: S.String,
+          enableSubmodules: S.optional(S.Boolean),
+        }).pipe(T.Http({ method: "POST", uri: "/application.saveAzureDevopsProvider", code: 200 })),
+      ).annotate({ identifier: "SaveApplicationAzureDevopsProviderRequest" });
   }
 }
 function __c16(j: number): any {
@@ -1521,6 +1541,7 @@ function __c24(j: number): any {
           triggerType: S.String,
           enableSubmodules: S.optional(S.Boolean),
           watchPaths: S.optional(S.NullOr(__S(544, __c17, 0))),
+          triggerTags: S.optional(S.NullOr(__S(544, __c17, 0))),
         }).pipe(T.Http({ method: "POST", uri: "/application.saveGithubProvider", code: 200 })),
       ).annotate({ identifier: "SaveApplicationGithubProviderRequest" });
   }
@@ -1621,6 +1642,7 @@ function __c31(j: number): any {
           Interval: S.optional(S.Number),
           Timeout: S.optional(S.Number),
           StartPeriod: S.optional(S.Number),
+          StartInterval: S.optional(S.Number),
           Retries: S.optional(S.Number),
         }),
       ).annotate({ identifier: "UpdateApplicationRequestHealthCheckSwarm" });
@@ -1668,7 +1690,7 @@ function __c31(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          Parallelism: S.Number,
+          Parallelism: S.optional(S.Number),
           Delay: S.optional(S.Number),
           FailureAction: S.optional(S.String),
           Monitor: S.optional(S.Number),
@@ -1767,6 +1789,7 @@ function __c31(j: number): any {
           previewLimit: S.optional(S.NullOr(S.Number)),
           isPreviewDeploymentsActive: S.optional(S.NullOr(S.Boolean)),
           previewRequireCollaboratorPermissions: S.optional(S.NullOr(S.Boolean)),
+          previewIsolatedVolumes: S.optional(S.Boolean),
           rollbackActive: S.optional(S.NullOr(S.Boolean)),
           buildArgs: S.optional(S.NullOr(S.String)),
           buildSecrets: S.optional(S.NullOr(S.String)),
@@ -1775,9 +1798,6 @@ function __c31(j: number): any {
           cpuReservation: S.optional(S.NullOr(S.String)),
           cpuLimit: S.optional(S.NullOr(S.String)),
           shmSize: S.optional(S.NullOr(S.String)),
-          title: S.optional(S.NullOr(S.String)),
-          enabled: S.optional(S.NullOr(S.Boolean)),
-          subtitle: S.optional(S.NullOr(S.String)),
           command: S.optional(S.NullOr(S.String)),
           args: S.optional(S.NullOr(__S(544, __c17, 0))),
           icon: S.optional(S.NullOr(S.String)),
@@ -1789,6 +1809,7 @@ function __c31(j: number): any {
           branch: S.optional(S.NullOr(S.String)),
           buildPath: S.optional(S.NullOr(S.String)),
           triggerType: S.optional(S.NullOr(S.String)),
+          triggerTags: S.optional(S.NullOr(__S(544, __c17, 0))),
           autoDeploy: S.optional(S.NullOr(S.Boolean)),
           gitlabProjectId: S.optional(S.NullOr(S.Number)),
           gitlabRepository: S.optional(S.NullOr(S.String)),
@@ -1805,6 +1826,10 @@ function __c31(j: number): any {
           bitbucketOwner: S.optional(S.NullOr(S.String)),
           bitbucketBranch: S.optional(S.NullOr(S.String)),
           bitbucketBuildPath: S.optional(S.NullOr(S.String)),
+          azureDevopsProject: S.optional(S.NullOr(S.String)),
+          azureDevopsRepository: S.optional(S.NullOr(S.String)),
+          azureDevopsBranch: S.optional(S.NullOr(S.String)),
+          azureDevopsBuildPath: S.optional(S.NullOr(S.String)),
           username: S.optional(S.NullOr(S.String)),
           password: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           dockerImage: S.optional(S.NullOr(S.String)),
@@ -1845,6 +1870,7 @@ function __c31(j: number): any {
           gitlabId: S.optional(S.NullOr(S.String)),
           giteaId: S.optional(S.NullOr(S.String)),
           bitbucketId: S.optional(S.NullOr(S.String)),
+          azureDevopsId: S.optional(S.NullOr(S.String)),
           buildServerId: S.optional(S.NullOr(S.String)),
           buildRegistryId: S.optional(S.NullOr(S.String)),
           networkIds: S.optional(S.NullOr(__S(544, __c17, 0))),

@@ -32,7 +32,7 @@ export interface GetSdkHealthReportRequest {
 }
 /** * `healthy` - healthy * `needs_attention` - needs_attention */
 export type OverallHealthEnum = "healthy" | "needs_attention";
-/** * `success` - success * `warning` - warning * `danger` - danger */
+/** * `success` - Success * `warning` - Warning * `danger` - Danger */
 export type SdkHealthReportHealthEnum = "success" | "warning" | "danger";
 /** * `web` - web * `posthog-ios` - posthog-ios * `posthog-android` - posthog-android * `posthog-java` - posthog-java * `posthog-server` - posthog-server * `posthog-node` - posthog-node * `posthog-python` - posthog-python * `posthog-php` - posthog-php * `posthog-laravel` - posthog-laravel * `posthog-ruby` - posthog-ruby * `posthog-go` - posthog-go * `posthog-flutter` - posthog-flutter * `posthog-react-native` - posthog-react-native * `posthog-kmp` - posthog-kmp * `posthog-dotnet` - posthog-dotnet * `posthog-elixir` - posthog-elixir * `posthog-unity` - posthog-unity * `posthog-node-mcp` - posthog-node-mcp * `posthog-python-mcp` - posthog-python-mcp * `posthog-edge` - posthog-edge * `posthog-convex` - posthog-convex * `posthog-rails` - posthog-rails * `posthog-aspnetcore` - posthog-aspnetcore * `posthog-rs` - posthog-rs * `posthog-rs-mcp` - posthog-rs-mcp * `posthog-rs-ffi` - posthog-rs-ffi * `posthog-electron` - posthog-electron * `posthog-godot` - posthog-godot * `posthog-unreal` - posthog-unreal * `posthog-go-mcp` - posthog-go-mcp * `posthog-ruby-mcp` - posthog-ruby-mcp * `posthog-roblox` - posthog-roblox * `js` - js */
 export type LibEnum =
@@ -69,10 +69,18 @@ export type LibEnum =
   | "posthog-ruby-mcp"
   | "posthog-roblox"
   | "js";
-/** * `none` - none * `warning` - warning * `danger` - danger */
+/** * `none` - None * `warning` - Warning * `danger` - Danger */
 export type SdkAssessmentSeverityEnum = "none" | "warning" | "danger";
-/** Top-level alert sentences matching the SDK Health UI's 'Time for an update!' banner -- one per outdated version with significant traffic. Quote verbatim when surfacing the headline to users. */
+/** Top-level alert sentences matching the SDK Health UI's 'Time for an update!' banner -- one per version in use that needs a critical update, then one per outdated version with significant traffic. Quote verbatim when surfacing the headline to users. */
 export type SdkAssessmentBannersList = Array<string>;
+export interface CriticalUpdate {
+  /** Stable identifier of the critical update, e.g. 'psa-2025-00002-posthog-node'. */
+  id: string;
+  /** What is wrong with the affected versions and what to do. Quote verbatim when reporting to users. */
+  reason: string;
+  /** Link to the advisory, changelog entry, or issue with the details. Null when there is none. */
+  url: string | null;
+}
 export interface SdkReleaseAssessment {
   /** In-use SDK version string, e.g. '1.298.0'. */
   version?: string | undefined;
@@ -100,6 +108,8 @@ export interface SdkReleaseAssessment {
   sql_query?: string | undefined;
   /** Relative URL path (starting with /project/{id}/) for the Activity > Explore page pre-filtered to events captured with this lib and lib_version over the last 7 days. Combine with the user's PostHog host (e.g. us.posthog.com) for a clickable link. */
   activity_page_url?: string | undefined;
+  /** Set when PostHog lists this version as needing a critical update, for a security issue or a severe bug. Once it sends enough of the SDK's events to appear in `critical_updates`, it counts as outdated whatever its age. Null otherwise. */
+  critical_update: CriticalUpdate | null;
 }
 /** Per-version assessment for all versions seen in the last 7 days. */
 export type SdkAssessmentReleasesList = Array<SdkReleaseAssessment>;
@@ -111,6 +121,8 @@ export interface OutdatedTrafficAlert {
 }
 /** Outdated versions that handle a significant share of traffic (above the threshold). Not populated for mobile SDKs. */
 export type SdkAssessmentOutdatedTrafficAlertsList = Array<OutdatedTrafficAlert>;
+/** Critical updates that match a version in use, for a security issue or a severe bug. An affected version counts once it sends at least 2% of the SDK's events on mobile SDKs, or 0.1% on other SDKs. A version below that still carries `releases[].critical_update` but is not listed here. Empty when none apply. */
+export type SdkAssessmentCriticalUpdatesList = Array<CriticalUpdate>;
 export interface SdkAssessment {
   /** SDK identifier, e.g. 'web', 'posthog-python', 'posthog-node', 'posthog-ios'. * `web` - web * `posthog-ios` - posthog-ios * `posthog-android` - posthog-android * `posthog-java` - posthog-java * `posthog-server` - posthog-server * `posthog-node` - posthog-node * `posthog-python` - posthog-python * `posthog-php` - posthog-php * `posthog-laravel` - posthog-laravel * `posthog-ruby` - posthog-ruby * `posthog-go` - posthog-go * `posthog-flutter` - posthog-flutter * `posthog-react-native` - posthog-react-native * `posthog-kmp` - posthog-kmp * `posthog-dotnet` - posthog-dotnet * `posthog-elixir` - posthog-elixir * `posthog-unity` - posthog-unity * `posthog-node-mcp` - posthog-node-mcp * `posthog-python-mcp` - posthog-python-mcp * `posthog-edge` - posthog-edge * `posthog-convex` - posthog-convex * `posthog-rails` - posthog-rails * `posthog-aspnetcore` - posthog-aspnetcore * `posthog-rs` - posthog-rs * `posthog-rs-mcp` - posthog-rs-mcp * `posthog-rs-ffi` - posthog-rs-ffi * `posthog-electron` - posthog-electron * `posthog-godot` - posthog-godot * `posthog-unreal` - posthog-unreal * `posthog-go-mcp` - posthog-go-mcp * `posthog-ruby-mcp` - posthog-ruby-mcp * `posthog-roblox` - posthog-roblox * `js` - js */
   lib?: LibEnum | undefined;
@@ -128,23 +140,25 @@ export interface SdkAssessment {
   migration_required?: boolean | undefined;
   /** URL of the migration guide for the latest major. Null unless the in-use major is behind latest and a guide exists. */
   migration_guide_url: string | null;
-  /** UI severity badge -- 'none' when healthy, 'warning' when outdated, 'danger' when the majority of team SDKs are outdated. * `none` - none * `warning` - warning * `danger` - danger */
+  /** UI severity badge -- 'none' when healthy, 'warning' when outdated, 'danger' when a version in use needs a critical update or when the majority of team SDKs are outdated. * `none` - None * `warning` - Warning * `danger` - Danger */
   severity?: SdkAssessmentSeverityEnum | undefined;
   /** Per-SDK programmatic summary (used for ranking/filtering). For user-facing copy, prefer releases[].status_reason (badge tooltip) and banners (top-level alert text) -- those match the UI exactly. */
   reason?: string | undefined;
-  /** Top-level alert sentences matching the SDK Health UI's 'Time for an update!' banner -- one per outdated version with significant traffic. Quote verbatim when surfacing the headline to users. */
+  /** Top-level alert sentences matching the SDK Health UI's 'Time for an update!' banner -- one per version in use that needs a critical update, then one per outdated version with significant traffic. Quote verbatim when surfacing the headline to users. */
   banners?: SdkAssessmentBannersList | undefined;
   /** Per-version assessment for all versions seen in the last 7 days. */
   releases?: SdkAssessmentReleasesList | undefined;
   /** Outdated versions that handle a significant share of traffic (above the threshold). Not populated for mobile SDKs. */
   outdated_traffic_alerts?: SdkAssessmentOutdatedTrafficAlertsList | undefined;
+  /** Critical updates that match a version in use, for a security issue or a severe bug. An affected version counts once it sends at least 2% of the SDK's events on mobile SDKs, or 0.1% on other SDKs. A version below that still carries `releases[].critical_update` but is not listed here. Empty when none apply. */
+  critical_updates: SdkAssessmentCriticalUpdatesList;
 }
 /** Per-SDK health assessments. */
 export type SdkHealthReportSdksList = Array<SdkAssessment>;
 export interface SdkHealthReport {
   /** 'healthy' when no SDKs need updating, 'needs_attention' otherwise. * `healthy` - healthy * `needs_attention` - needs_attention */
   overall_health?: OverallHealthEnum | undefined;
-  /** UI-level status -- 'success' when healthy, 'warning' when some SDKs are outdated, 'danger' when the majority are outdated. * `success` - success * `warning` - warning * `danger` - danger */
+  /** UI-level status -- 'success' when healthy, 'warning' when some SDKs are outdated, 'danger' when an SDK needs a critical update or the majority are outdated. * `success` - Success * `warning` - Warning * `danger` - Danger */
   health?: SdkHealthReportHealthEnum | undefined;
   /** Number of SDKs that need updating. */
   needs_updating_count?: number | undefined;
@@ -162,7 +176,7 @@ export const getSdkHealthReport: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<GetSdkHealthReportRequest>,
-  output: __S(8, __c0, 8) as any as S.Schema<SdkHealthReport>,
+  output: __S(10, __c0, 10) as any as S.Schema<SdkHealthReport>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -192,6 +206,14 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
+          reason: S.String,
+          url: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "CriticalUpdate" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           version: S.optional(S.String),
           count: S.optional(S.Number),
           max_timestamp: S.optional(S.String),
@@ -205,20 +227,23 @@ function __c0(j: number): any {
           status_reason: S.optional(S.String),
           sql_query: S.optional(S.String),
           activity_page_url: S.optional(S.String),
+          critical_update: S.NullOr(__S(2, __c0, 2)),
         }),
       ).annotate({ identifier: "SdkReleaseAssessment" });
-    case 3:
-      return S.Array(__S(2, __c0, 2));
     case 4:
+      return S.Array(__S(3, __c0, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           version: S.optional(S.String),
           threshold_percent: S.optional(S.Number),
         }),
       ).annotate({ identifier: "OutdatedTrafficAlert" });
-    case 5:
-      return S.Array(__S(4, __c0, 4));
     case 6:
+      return S.Array(__S(5, __c0, 5));
+    case 7:
+      return S.Array(__S(2, __c0, 2));
+    case 8:
       return S.suspend(() =>
         S.Struct({
           lib: S.optional(S.String),
@@ -232,20 +257,21 @@ function __c0(j: number): any {
           severity: S.optional(S.String),
           reason: S.optional(S.String),
           banners: S.optional(__S(1, __c0, 1)),
-          releases: S.optional(__S(3, __c0, 3)),
-          outdated_traffic_alerts: S.optional(__S(5, __c0, 5)),
+          releases: S.optional(__S(4, __c0, 4)),
+          outdated_traffic_alerts: S.optional(__S(6, __c0, 6)),
+          critical_updates: __S(7, __c0, 7),
         }),
       ).annotate({ identifier: "SdkAssessment" });
-    case 7:
-      return S.Array(__S(6, __c0, 6));
-    case 8:
+    case 9:
+      return S.Array(__S(8, __c0, 8));
+    case 10:
       return S.suspend(() =>
         S.Struct({
           overall_health: S.optional(S.String),
           health: S.optional(S.String),
           needs_updating_count: S.optional(S.Number),
           team_sdk_count: S.optional(S.Number),
-          sdks: S.optional(__S(7, __c0, 7)),
+          sdks: S.optional(__S(9, __c0, 9)),
         }),
       ).annotate({ identifier: "SdkHealthReport" });
   }

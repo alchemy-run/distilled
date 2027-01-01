@@ -1,0 +1,27 @@
+{
+  "description": "`listPlaylists` takes `continue` and `limit` and answers the next page's token as `metadata.continue`, but the spec marks no pagination. With two playlists and `limit: 1`, it answered one and a `metadata.continue` (Grafana 13.4.0, 2026-12-16). `searchPlaylists` takes `continue` and `limit` in the body, with `apiVersion: search.grafana.app/v0alpha1` and `kind: SearchQuery`, and pages the same way. On Grafana 13.4.0, 2026-12-20, over three playlists, `limit: 1` answered one playlist per page and a fourth, empty page: the server sends `metadata.continue` with the last item too. Through the SDK under strict response validation, `searchPlaylists.pages({ limit: 1 })` gave three pages of one playlist and an empty one.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.playlist.v1#ListPlaylist/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "continue",
+        "outputToken": "metadata.continue",
+        "items": "items",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.playlist.v1#ListPlaylistSearchV1/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "continue",
+        "outputToken": "metadata.continue",
+        "items": "items",
+        "pageSize": "limit"
+      }
+    }
+  ]
+}

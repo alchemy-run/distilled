@@ -3,6 +3,7 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import * as TxXray from "@distilled.cloud/core/telemetry-xray";
 import type * as HttpClient from "effect/http/HttpClient";
+import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
@@ -10,6 +11,7 @@ import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
+import { SensitiveString } from "../sensitive.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
@@ -113,7 +115,7 @@ export class NotFoundException
       ResourceType: /*@__PURE__*/ S.optional(S.String),
     },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class TooManyRequestsException
   extends /*@__PURE__*/ S.TaggedError<TooManyRequestsException>()(
     "TooManyRequestsException",
@@ -212,11 +214,11 @@ export interface CreateBackendAuthIdentityPoolConfig {
 export type Service = "COGNITO" | (string & {});
 export type DeliveryMethod = "EMAIL" | "SMS" | (string & {});
 export interface EmailSettings {
-  EmailMessage?: string | undefined;
-  EmailSubject?: string | undefined;
+  EmailMessage?: redacted.Redacted<string> | undefined;
+  EmailSubject?: redacted.Redacted<string> | undefined;
 }
 export interface SmsSettings {
-  SmsMessage?: string | undefined;
+  SmsMessage?: redacted.Redacted<string> | undefined;
 }
 export interface CreateBackendAuthForgotPasswordConfig {
   DeliveryMethod?: DeliveryMethod | undefined;
@@ -245,14 +247,14 @@ export type OAuthScopesElement =
 export type ListOfOAuthScopesElement = OAuthScopesElement[];
 export type ListOf__string = string[];
 export interface BackendAuthSocialProviderConfig {
-  ClientId?: string | undefined;
-  ClientSecret?: string | undefined;
+  ClientId?: redacted.Redacted<string> | undefined;
+  ClientSecret?: redacted.Redacted<string> | undefined;
 }
 export interface BackendAuthAppleProviderConfig {
-  ClientId?: string | undefined;
-  KeyId?: string | undefined;
-  PrivateKey?: string | undefined;
-  TeamId?: string | undefined;
+  ClientId?: redacted.Redacted<string> | undefined;
+  KeyId?: redacted.Redacted<string> | undefined;
+  PrivateKey?: redacted.Redacted<string> | undefined;
+  TeamId?: redacted.Redacted<string> | undefined;
 }
 export interface SocialProviderSettings {
   Facebook?: BackendAuthSocialProviderConfig | undefined;
@@ -2892,13 +2894,14 @@ function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ EmailMessage: S.optional(S.String), EmailSubject: S.optional(S.String) }).pipe(
-          S.encodeKeys({ EmailMessage: "emailMessage", EmailSubject: "emailSubject" }),
-        ),
+        S.Struct({
+          EmailMessage: S.optional(SensitiveString),
+          EmailSubject: S.optional(SensitiveString),
+        }).pipe(S.encodeKeys({ EmailMessage: "emailMessage", EmailSubject: "emailSubject" })),
       ).annotate({ identifier: "EmailSettings" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ SmsMessage: S.optional(S.String) }).pipe(
+        S.Struct({ SmsMessage: S.optional(SensitiveString) }).pipe(
           S.encodeKeys({ SmsMessage: "smsMessage" }),
         ),
       ).annotate({ identifier: "SmsSettings" });
@@ -2931,17 +2934,18 @@ function __c35(j: number): any {
       ).annotate({ identifier: "CreateBackendAuthMFAConfig" });
     case 5:
       return S.suspend(() =>
-        S.Struct({ ClientId: S.optional(S.String), ClientSecret: S.optional(S.String) }).pipe(
-          S.encodeKeys({ ClientId: "client_id", ClientSecret: "client_secret" }),
-        ),
+        S.Struct({
+          ClientId: S.optional(SensitiveString),
+          ClientSecret: S.optional(SensitiveString),
+        }).pipe(S.encodeKeys({ ClientId: "client_id", ClientSecret: "client_secret" })),
       ).annotate({ identifier: "BackendAuthSocialProviderConfig" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          ClientId: S.optional(S.String),
-          KeyId: S.optional(S.String),
-          PrivateKey: S.optional(S.String),
-          TeamId: S.optional(S.String),
+          ClientId: S.optional(SensitiveString),
+          KeyId: S.optional(SensitiveString),
+          PrivateKey: S.optional(SensitiveString),
+          TeamId: S.optional(SensitiveString),
         }).pipe(
           S.encodeKeys({
             ClientId: "client_id",

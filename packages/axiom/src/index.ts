@@ -24,7 +24,14 @@
 export * from "./credentials.ts";
 export * from "./errors.ts";
 export * as T from "./traits.ts";
-export { AxiomProtocol, stripNulls, type AxiomOpError, type AxiomOpContext } from "./protocol.ts";
+export {
+  AxiomProtocol,
+  AxiomPublicProtocol,
+  stripNulls,
+  type AxiomOpError,
+  type AxiomOpContext,
+  type AxiomPublicOpContext,
+} from "./protocol.ts";
 export * as Retry from "./retry.ts";
 // v0-parity surface: the v2 control-plane operations live on the package
 // root (edge-ingest / edge-query stay behind their subpath exports).

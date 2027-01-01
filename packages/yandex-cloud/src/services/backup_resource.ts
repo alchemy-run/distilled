@@ -4,9 +4,9 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { YandexCloudServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
+import { YandexCloudGrpcProtocol } from "../protocol-grpc.ts";
 import {
   YandexCloudProtocol,
-  YandexCloudGrpcProtocol,
   type YandexCloudOpError,
   type YandexCloudOpContext,
 } from "../protocol.ts";
@@ -160,7 +160,7 @@ export interface Resource {
   /** If status value is one of `OTHER` or `FAILED`, detailed info might be stored here. */
   statusDetails: string;
   /** In case status is one of `BACKUPING` or `RECOVERING`, progress value might be found here. */
-  statusProgress: string;
+  statusProgress: bigint;
   lastBackupTime?: string | undefined;
   nextBackupTime?: string | undefined;
   /** Resource ID is used to identify Compute Cloud instance in backup service. */
@@ -203,7 +203,7 @@ export interface ListDirectoryResponseFilesystemItem {
   type: ListDirectoryResponseFilesystemItemType;
   /** Might be Directory or File. */
   fileType: ListDirectoryResponseFilesystemItemType;
-  size: string;
+  size: bigint;
 }
 export type ListDirectoryResponseFilesystemItemList = Array<ListDirectoryResponseFilesystemItem>;
 export interface ListDirectoryResponse {
@@ -213,7 +213,7 @@ export interface ListOperationsRequest {
   /** Compute Cloud instance ID. */
   computeInstanceId?: string | undefined;
   /** Number of results per page. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Token for the results page. */
   pageToken?: string | undefined;
 }
@@ -249,7 +249,7 @@ export interface ListResourcesRequest {
   /** Folder ID. */
   folderId?: string | undefined;
   /** Number of results per page. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Token for the results page. */
   pageToken?: string | undefined;
   /** Type of resource. Could be compute VM or baremetal server. */
@@ -266,7 +266,7 @@ export interface ListTasksRequest {
   /** Compute Cloud instance ID. */
   computeInstanceId: string;
   /** Number of results per page. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Token for the results page. */
   pageToken?: string | undefined;
 }
@@ -279,8 +279,8 @@ export type TaskType =
   | "REVOKE_POLICY"
   | (string & {});
 export interface Progress {
-  current: string;
-  total: string;
+  current: bigint;
+  total: bigint;
 }
 /** Status of task. */
 export type TaskStatus =
@@ -303,7 +303,7 @@ export type TaskCode =
   | (string & {});
 export interface Task {
   /** Task ID. */
-  id: string;
+  id: bigint;
   /** Shows whether the task is cancellable. Note: task cancellation is not supported yet. */
   cancellable: boolean;
   /** Policy ID. */
@@ -533,20 +533,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(8, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(8, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(9, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -591,7 +591,7 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          instanceRegistrationId: S.String,
+          instanceRegistrationId: S.String.pipe(S.withDecodingDefaultKey("")),
           expiredAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetInstanceRegistrationTokenResponse" });
@@ -626,37 +626,37 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          folderId: S.String,
-          personalTenantId: S.String,
-          userId: S.String,
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
+          personalTenantId: S.String.pipe(S.withDecodingDefaultKey("")),
+          userId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "TenantInfo" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          currentVersion: S.String,
-          latestVersion: S.String,
-          canUpdate: S.Boolean,
+          currentVersion: S.String.pipe(S.withDecodingDefaultKey("")),
+          latestVersion: S.String.pipe(S.withDecodingDefaultKey("")),
+          canUpdate: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "AgentInfo" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          computeInstanceId: S.String,
+          computeInstanceId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
-          online: S.Boolean,
-          enabled: S.Boolean,
-          status: S.String,
-          statusDetails: S.String,
-          statusProgress: S.String,
+          online: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          enabled: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
+          statusDetails: S.String.pipe(S.withDecodingDefaultKey("")),
+          statusProgress: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           lastBackupTime: S.optional(S.String),
           nextBackupTime: S.optional(S.String),
-          resourceId: S.String,
-          isActive: S.Boolean,
-          initStatus: S.String,
-          metadata: S.String,
-          type: S.String,
+          resourceId: S.String.pipe(S.withDecodingDefaultKey("")),
+          isActive: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          initStatus: S.String.pipe(S.withDecodingDefaultKey("INIT_STATUS_UNSPECIFIED")),
+          metadata: S.String.pipe(S.withDecodingDefaultKey("")),
+          type: S.String.pipe(S.withDecodingDefaultKey("RESOURCE_TYPE_UNSPECIFIED")),
           tenantInfo: S.optional(__S(40, __c5, 0)),
           agentInfo: S.optional(__S(41, __c5, 1)),
         }),
@@ -683,10 +683,10 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          type: S.String,
-          fileType: S.String,
-          size: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          type: S.String.pipe(S.withDecodingDefaultKey("TYPE_UNSPECIFIED")),
+          fileType: S.String.pipe(S.withDecodingDefaultKey("TYPE_UNSPECIFIED")),
+          size: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ListDirectoryResponseFilesystemItem" });
     case 2:
@@ -694,7 +694,7 @@ function __c6(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(50, __c6, 2),
+          items: __S(50, __c6, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListDirectoryResponse" });
   }
@@ -705,7 +705,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           computeInstanceId: S.optional(S.String),
-          pageSize: S.optional(S.String),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           pageToken: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -721,8 +721,8 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(57, __c7, 1),
-          nextPageToken: S.String,
+          operations: __S(57, __c7, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -733,7 +733,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           type: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -750,8 +750,8 @@ function __c8(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          resources: __S(65, __c8, 1),
-          nextPageToken: S.String,
+          resources: __S(65, __c8, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListResourcesResponse" });
   }
@@ -762,7 +762,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           computeInstanceId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -776,26 +776,26 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          current: S.String,
-          total: S.String,
+          current: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          total: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "Progress" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          cancellable: S.Boolean,
-          policyId: S.String,
-          type: S.String,
+          id: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          cancellable: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          policyId: S.String.pipe(S.withDecodingDefaultKey("")),
+          type: S.String.pipe(S.withDecodingDefaultKey("TYPE_UNSPECIFIED")),
           progress: S.optional(__S(73, __c9, 1)),
-          status: S.String,
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
           enqueuedAt: S.optional(S.String),
           startedAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
           completedAt: S.optional(S.String),
-          computeInstanceId: S.String,
-          resultCode: S.String,
-          error: S.String,
+          computeInstanceId: S.String.pipe(S.withDecodingDefaultKey("")),
+          resultCode: S.String.pipe(S.withDecodingDefaultKey("CODE_UNSPECIFIED")),
+          error: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Task" });
     case 3:
@@ -803,8 +803,8 @@ function __c9(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          tasks: __S(75, __c9, 3),
-          nextPageToken: S.String,
+          tasks: __S(75, __c9, 3).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListTasksResponse" });
   }

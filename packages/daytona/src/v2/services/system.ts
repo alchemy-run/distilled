@@ -5,7 +5,12 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Duration from "effect/Duration";
 import { DaytonaServiceErrors } from "../errors.ts";
-import { DaytonaProtocol, type DaytonaOpError, type DaytonaOpContext } from "../protocol.ts";
+import {
+  DaytonaPublicProtocol,
+  type DaytonaPublicOpContext,
+  type DaytonaOpError,
+  type DaytonaOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -250,6 +255,7 @@ export type ApiErrorCode =
   | "PLAN_CHANGE_PENDING"
   | "PLAN_MANAGED_BY_OPERATOR"
   | "PAYMENT_METHOD_REQUIRED"
+  | "UNPAID_INVOICES"
   | "BILLING_ACCOUNT_CONFLICT"
   | "UNKNOWN_PLAN"
   | "PLAN_REQUIRES_SALES"
@@ -284,6 +290,7 @@ export type ApiErrorCode =
   | "NO_ACTIVE_RESERVATION"
   | "NO_FREE_SLOT"
   | "RESERVATION_NOT_FOUND"
+  | "RESERVATION_UNAVAILABLE"
   | "NO_MAC_AVAILABLE"
   | "MAC_DISK_FULL"
   | "DISK_NOT_READY"
@@ -384,13 +391,13 @@ export const getConfig: API.OperationMethod<
   GetConfigRequest,
   Config,
   GetConfigError,
-  DaytonaOpContext
+  DaytonaPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c1, 0) as any as S.Schema<GetConfigRequest>,
   output: __S(12, __c1, 4) as any as S.Schema<Config>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
-  protocol: DaytonaProtocol,
+  protocol: DaytonaPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetConfig",
@@ -402,13 +409,13 @@ export const getHealth: API.OperationMethod<
   GetHealthRequest,
   Health,
   GetHealthError,
-  DaytonaOpContext
+  DaytonaPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c2, 0) as any as S.Schema<GetHealthRequest>,
   output: __S(17, __c2, 1) as any as S.Schema<Health>,
   errors: [],
   serviceErrors: DaytonaServiceErrors,
-  protocol: DaytonaProtocol,
+  protocol: DaytonaPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetHealth",

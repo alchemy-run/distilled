@@ -192,15 +192,15 @@ export class InsufficientBalance
   ) {}
 
 /**
- * A create, start or resize would take the workspace past its memory limit
- * (409 `instance_limit_reached`).
+ * A create, start, resize or wake would take the workspace past its memory
+ * limit (409 `instance_limit_reached`).
  */
 export class InstanceLimitReached
   extends /*@__PURE__*/ applyErrorMatchers(
     /*@__PURE__*/ Schema.TaggedError<InstanceLimitReached>()("InstanceLimitReached", {
       message: Schema.String,
     }).pipe(Category.withQuotaError),
-    code("instance_limit_reached", 409),
+    [...code("instance_limit_reached", 409), flat("instance_limit_reached", 409)],
   ) {}
 
 /** A custom domain before top-ups total $50 (403 `tier_limit`). */
@@ -362,6 +362,15 @@ export class InstanceSuspended
       message: Schema.String,
     }).pipe(Category.withQuotaError),
     [flat("instance_suspended", 402)],
+  ) {}
+
+/** The instance is asleep and its `auto_wake` is `false` (409 `auto_wake_disabled`). Start it, then retry. */
+export class AutoWakeDisabled
+  extends /*@__PURE__*/ applyErrorMatchers(
+    /*@__PURE__*/ Schema.TaggedError<AutoWakeDisabled>()("AutoWakeDisabled", {
+      message: Schema.String,
+    }).pipe(Category.withConflictError),
+    [flat("auto_wake_disabled", 409)],
   ) {}
 
 /** The instance is not running (502 `container_unavailable`). Start it, then retry. */
@@ -610,6 +619,8 @@ export const Agent37AgentServiceErrors = [
   IpNotAllowed,
   InstanceSuspended,
   ResourceNotFound,
+  AutoWakeDisabled,
+  InstanceLimitReached,
   ContainerUnavailable,
   ContainerUnreachable,
   UpstreamUnreachable,

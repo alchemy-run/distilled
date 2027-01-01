@@ -1,0 +1,17 @@
+{
+  "description": "Type the errors CreateNamespaceToken returns",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.artifacts#CreateNamespaceToken/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.artifacts#InvalidTokenTtl"
+        },
+        {
+          "target": "com.cloudflare.artifacts#RepoNotFound"
+        }
+      ]
+    }
+  ]
+}

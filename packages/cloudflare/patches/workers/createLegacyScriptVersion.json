@@ -10,6 +10,12 @@
         },
         {
           "target": "com.cloudflare.workers#UnknownWorkerEntrypoint"
+        },
+        {
+          "target": "com.cloudflare.workers#ScriptStartupError"
+        },
+        {
+          "target": "com.cloudflare.workers#ScriptStartupCpuLimitExceeded"
         }
       ]
     }

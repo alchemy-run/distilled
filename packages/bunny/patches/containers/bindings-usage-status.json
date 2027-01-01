@@ -1,0 +1,15 @@
+{
+  "description": "`GET /apps/<id>/summary` writes `status` in PascalCase, and the spec's `ApplicationStatus` has `active` only (`Inactive` and `Progressing` were added in enum-casing.json). Observed live (api.bunny.net/mc, 2026-12-19): `GET /apps/B8duGLTH6qaiFMp/summary` -> 200 `{\"averageLatency\":0,\"currentLatency\":0,\"totalVolumeSizeInGb\":0,\"monthlyCost\":0.0000000000000000000000,\"latencyChart\":{...},\"status\":\"Active\"}` for a running application that `GET /apps/B8duGLTH6qaiFMp` reads as `\"status\":\"active\"`; during a rollout the same route answers `\"status\":\"Progressing\"`. A caller comparing with the declared `active` never matched.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#ApplicationStatus/members/Active",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "Active"
+        }
+      }
+    }
+  ]
+}

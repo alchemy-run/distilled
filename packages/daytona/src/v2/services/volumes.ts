@@ -4,7 +4,6 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Duration from "effect/Duration";
-import type * as Redacted from "effect/Redacted";
 import { DaytonaServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
 import { DaytonaProtocol, type DaytonaOpError, type DaytonaOpContext } from "../protocol.ts";
@@ -281,11 +280,11 @@ export class SearchUnavailable
 /** How the platform accesses an external bucket: either both secret names, or `role_arn` alone. */
 export interface BucketCredentials {
   /** The project secret containing the access key. */
-  access_key_secret?: Redacted.Redacted<string> | null | undefined;
+  access_key_secret?: string | null | undefined;
   /** An IAM role in your AWS account that the platform assumes, with your organization ID as its `ExternalId`. Replaces the secret names; AWS buckets only. */
   role_arn?: string | null | undefined;
   /** The project secret containing the secret key. */
-  secret_key_secret?: Redacted.Redacted<string> | null | undefined;
+  secret_key_secret?: string | null | undefined;
 }
 export type ExternalBucketOrigin = "external";
 /** The customer's own bucket, for a bucket volume with origin `external`. */
@@ -509,6 +508,7 @@ export type ApiErrorCode =
   | "PLAN_CHANGE_PENDING"
   | "PLAN_MANAGED_BY_OPERATOR"
   | "PAYMENT_METHOD_REQUIRED"
+  | "UNPAID_INVOICES"
   | "BILLING_ACCOUNT_CONFLICT"
   | "UNKNOWN_PLAN"
   | "PLAN_REQUIRES_SALES"
@@ -543,6 +543,7 @@ export type ApiErrorCode =
   | "NO_ACTIVE_RESERVATION"
   | "NO_FREE_SLOT"
   | "RESERVATION_NOT_FOUND"
+  | "RESERVATION_UNAVAILABLE"
   | "NO_MAC_AVAILABLE"
   | "MAC_DISK_FULL"
   | "DISK_NOT_READY"
@@ -790,9 +791,9 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          access_key_secret: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          access_key_secret: S.optional(S.NullOr(S.String)),
           role_arn: S.optional(S.NullOr(S.String)),
-          secret_key_secret: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          secret_key_secret: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BucketCredentials" });
     case 1:

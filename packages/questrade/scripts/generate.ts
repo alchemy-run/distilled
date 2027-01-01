@@ -64,6 +64,7 @@ const spec: SdkSpec = {
     serviceErrors: "QuestradeServiceErrors",
     protocol: "QuestradeProtocol",
     retry: "Retry.Retry",
+    noAuth: { protocol: "QuestradePublicProtocol", contextType: "QuestradePublicOpContext" },
   },
 };
 

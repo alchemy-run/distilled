@@ -1,0 +1,23 @@
+{
+  "description": "Response members the spec leaves optional and nullable that every response carries. Observed live (2026-12-19): every response object of every operation that returns the shape, counted per member while Alchemy's bunny.net live suites ran and throwaway resources were created, read, listed, updated and deleted; each member below was present, non-null and non-empty in every object (operation and objects seen in parentheses). `CollectionModel` `guid`, `name` (CreateCollection 2, ListCollections 2, GetCollection 2). Optional, a caller had to check each member before using it (`if (zone.Id === undefined)`), though the API always returns it. Mark them required and drop `nullable` where the spec set it.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#CollectionModel/members/guid/traits/smithy.api#required",
+      "value": {}
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/net.bunny.stream#CollectionModel/members/guid/traits/com.distilled.openapi#nullable"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#CollectionModel/members/name/traits/smithy.api#required",
+      "value": {}
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/net.bunny.stream#CollectionModel/members/name/traits/com.distilled.openapi#nullable"
+    }
+  ]
+}

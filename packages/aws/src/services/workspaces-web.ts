@@ -131,7 +131,7 @@ export class ResourceNotFoundException
       resourceType: /*@__PURE__*/ S.optional(S.String),
     },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ServiceQuotaExceededException
   extends /*@__PURE__*/ S.TaggedError<ServiceQuotaExceededException>()(
     "ServiceQuotaExceededException",
@@ -173,7 +173,7 @@ export class ValidationException
       message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()),
       reason: /*@__PURE__*/ S.optional(S.String),
       fieldList: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.suspend(() => __S(681, __c85, 1)).annotate({
+        /*@__PURE__*/ S.suspend(() => __S(689, __c86, 1)).annotate({
           identifier: "ValidationExceptionFieldList",
         }),
       ),
@@ -355,12 +355,12 @@ export interface CreateDataProtectionSettingsResponse {
 }
 export type IdentityProviderName = redacted.Redacted<string>;
 export type IdentityProviderType = string;
-export type IdentityProviderDetails = { [key: string]: string | undefined };
+export type IdentityProviderDetails = { [key: string]: redacted.Redacted<string> | undefined };
 export interface CreateIdentityProviderRequest {
   portalArn: string;
   identityProviderName: redacted.Redacted<string>;
   identityProviderType: string;
-  identityProviderDetails: { [key: string]: string | undefined };
+  identityProviderDetails: { [key: string]: redacted.Redacted<string> | undefined };
   clientToken?: string | undefined;
   tags?: Tag[] | undefined;
 }
@@ -702,7 +702,7 @@ export interface IdentityProvider {
   identityProviderArn: string;
   identityProviderName?: redacted.Redacted<string> | undefined;
   identityProviderType?: string | undefined;
-  identityProviderDetails?: { [key: string]: string | undefined } | undefined;
+  identityProviderDetails?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface GetIdentityProviderResponse {
   identityProvider?: IdentityProvider | undefined;
@@ -1139,7 +1139,7 @@ export interface UpdateIdentityProviderRequest {
   identityProviderArn: string;
   identityProviderName?: redacted.Redacted<string> | undefined;
   identityProviderType?: string | undefined;
-  identityProviderDetails?: { [key: string]: string | undefined } | undefined;
+  identityProviderDetails?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   clientToken?: string | undefined;
 }
 export interface UpdateIdentityProviderResponse {
@@ -1261,8 +1261,8 @@ export const associateBrowserSettings: API.OperationMethod<
   AssociateBrowserSettingsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c96, 0) as any as S.Schema<AssociateBrowserSettingsRequest>,
-  output: __S(769, __c96, 1) as any as S.Schema<AssociateBrowserSettingsResponse>,
+  input: __S(776, __c97, 0) as any as S.Schema<AssociateBrowserSettingsRequest>,
+  output: __S(777, __c97, 1) as any as S.Schema<AssociateBrowserSettingsResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1296,8 +1296,8 @@ export const associateDataProtectionSettings: API.OperationMethod<
   AssociateDataProtectionSettingsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c100, 0) as any as S.Schema<AssociateDataProtectionSettingsRequest>,
-  output: __S(801, __c100, 1) as any as S.Schema<AssociateDataProtectionSettingsResponse>,
+  input: __S(808, __c101, 0) as any as S.Schema<AssociateDataProtectionSettingsRequest>,
+  output: __S(809, __c101, 1) as any as S.Schema<AssociateDataProtectionSettingsResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1652,8 +1652,8 @@ export const createIpAccessSettings: API.OperationMethod<
   CreateIpAccessSettingsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<CreateIpAccessSettingsRequest>,
-  output: __S(129, __c16, 1) as any as S.Schema<CreateIpAccessSettingsResponse>,
+  input: __S(136, __c17, 0) as any as S.Schema<CreateIpAccessSettingsRequest>,
+  output: __S(137, __c17, 1) as any as S.Schema<CreateIpAccessSettingsResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1687,8 +1687,8 @@ export const createNetworkSettings: API.OperationMethod<
   CreateNetworkSettingsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<CreateNetworkSettingsRequest>,
-  output: __S(145, __c18, 1) as any as S.Schema<CreateNetworkSettingsResponse>,
+  input: __S(152, __c19, 0) as any as S.Schema<CreateNetworkSettingsRequest>,
+  output: __S(153, __c19, 1) as any as S.Schema<CreateNetworkSettingsResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1723,8 +1723,8 @@ export const createPortal: API.OperationMethod<
   CreatePortalError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<CreatePortalRequest>,
-  output: __S(161, __c20, 1) as any as S.Schema<CreatePortalResponse>,
+  input: __S(168, __c21, 0) as any as S.Schema<CreatePortalRequest>,
+  output: __S(169, __c21, 1) as any as S.Schema<CreatePortalResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1759,8 +1759,8 @@ export const createSessionLogger: API.OperationMethod<
   CreateSessionLoggerError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c21, 0) as any as S.Schema<CreateSessionLoggerRequest>,
-  output: __S(169, __c21, 1) as any as S.Schema<CreateSessionLoggerResponse>,
+  input: __S(176, __c22, 0) as any as S.Schema<CreateSessionLoggerRequest>,
+  output: __S(177, __c22, 1) as any as S.Schema<CreateSessionLoggerResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1794,8 +1794,8 @@ export const createTrustStore: API.OperationMethod<
   CreateTrustStoreError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<CreateTrustStoreRequest>,
-  output: __S(201, __c25, 1) as any as S.Schema<CreateTrustStoreResponse>,
+  input: __S(200, __c25, 0) as any as S.Schema<CreateTrustStoreRequest>,
+  output: __S(209, __c26, 1) as any as S.Schema<CreateTrustStoreResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1829,8 +1829,8 @@ export const createUserAccessLoggingSettings: API.OperationMethod<
   CreateUserAccessLoggingSettingsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<CreateUserAccessLoggingSettingsRequest>,
-  output: __S(209, __c26, 1) as any as S.Schema<CreateUserAccessLoggingSettingsResponse>,
+  input: __S(216, __c27, 0) as any as S.Schema<CreateUserAccessLoggingSettingsRequest>,
+  output: __S(217, __c27, 1) as any as S.Schema<CreateUserAccessLoggingSettingsResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1865,8 +1865,8 @@ export const createUserSettings: API.OperationMethod<
   CreateUserSettingsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(217, __c27, 1) as any as S.Schema<CreateUserSettingsRequest>,
-  output: __S(218, __c27, 2) as any as S.Schema<CreateUserSettingsResponse>,
+  input: __S(225, __c28, 1) as any as S.Schema<CreateUserSettingsRequest>,
+  output: __S(226, __c28, 2) as any as S.Schema<CreateUserSettingsResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1900,8 +1900,8 @@ export const deleteBrowserSettings: API.OperationMethod<
   DeleteBrowserSettingsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c30, 0) as any as S.Schema<DeleteBrowserSettingsRequest>,
-  output: __S(248, __c31, 0) as any as S.Schema<DeleteBrowserSettingsResponse>,
+  input: __S(248, __c31, 0) as any as S.Schema<DeleteBrowserSettingsRequest>,
+  output: __S(256, __c32, 0) as any as S.Schema<DeleteBrowserSettingsResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1933,8 +1933,8 @@ export const deleteDataProtectionSettings: API.OperationMethod<
   DeleteDataProtectionSettingsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c32, 0) as any as S.Schema<DeleteDataProtectionSettingsRequest>,
-  output: __S(248, __c31, 0) as any as S.Schema<DeleteDataProtectionSettingsResponse>,
+  input: __S(264, __c33, 0) as any as S.Schema<DeleteDataProtectionSettingsRequest>,
+  output: __S(256, __c32, 0) as any as S.Schema<DeleteDataProtectionSettingsResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1966,8 +1966,8 @@ export const deleteIdentityProvider: API.OperationMethod<
   DeleteIdentityProviderError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(264, __c33, 0) as any as S.Schema<DeleteIdentityProviderRequest>,
-  output: __S(248, __c31, 0) as any as S.Schema<DeleteIdentityProviderResponse>,
+  input: __S(272, __c34, 0) as any as S.Schema<DeleteIdentityProviderRequest>,
+  output: __S(256, __c32, 0) as any as S.Schema<DeleteIdentityProviderResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -1999,8 +1999,8 @@ export const deleteIpAccessSettings: API.OperationMethod<
   DeleteIpAccessSettingsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c34, 0) as any as S.Schema<DeleteIpAccessSettingsRequest>,
-  output: __S(248, __c31, 0) as any as S.Schema<DeleteIpAccessSettingsResponse>,
+  input: __S(280, __c35, 0) as any as S.Schema<DeleteIpAccessSettingsRequest>,
+  output: __S(256, __c32, 0) as any as S.Schema<DeleteIpAccessSettingsResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -2032,8 +2032,8 @@ export const deleteNetworkSettings: API.OperationMethod<
   DeleteNetworkSettingsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(280, __c35, 0) as any as S.Schema<DeleteNetworkSettingsRequest>,
-  output: __S(248, __c31, 0) as any as S.Schema<DeleteNetworkSettingsResponse>,
+  input: __S(288, __c36, 0) as any as S.Schema<DeleteNetworkSettingsRequest>,
+  output: __S(256, __c32, 0) as any as S.Schema<DeleteNetworkSettingsResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -2065,8 +2065,8 @@ export const deletePortal: API.OperationMethod<
   DeletePortalError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c36, 0) as any as S.Schema<DeletePortalRequest>,
-  output: __S(248, __c31, 0) as any as S.Schema<DeletePortalResponse>,
+  input: __S(296, __c37, 0) as any as S.Schema<DeletePortalRequest>,
+  output: __S(256, __c32, 0) as any as S.Schema<DeletePortalResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -2098,8 +2098,8 @@ export const deleteSessionLogger: API.OperationMethod<
   DeleteSessionLoggerError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(296, __c37, 0) as any as S.Schema<DeleteSessionLoggerRequest>,
-  output: __S(248, __c31, 0) as any as S.Schema<DeleteSessionLoggerResponse>,
+  input: __S(304, __c38, 0) as any as S.Schema<DeleteSessionLoggerRequest>,
+  output: __S(256, __c32, 0) as any as S.Schema<DeleteSessionLoggerResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -2131,8 +2131,8 @@ export const deleteTrustStore: API.OperationMethod<
   DeleteTrustStoreError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c38, 0) as any as S.Schema<DeleteTrustStoreRequest>,
-  output: __S(248, __c31, 0) as any as S.Schema<DeleteTrustStoreResponse>,
+  input: __S(312, __c39, 0) as any as S.Schema<DeleteTrustStoreRequest>,
+  output: __S(256, __c32, 0) as any as S.Schema<DeleteTrustStoreResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -2164,8 +2164,8 @@ export const deleteUserAccessLoggingSettings: API.OperationMethod<
   DeleteUserAccessLoggingSettingsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(312, __c39, 0) as any as S.Schema<DeleteUserAccessLoggingSettingsRequest>,
-  output: __S(248, __c31, 0) as any as S.Schema<DeleteUserAccessLoggingSettingsResponse>,
+  input: __S(320, __c40, 0) as any as S.Schema<DeleteUserAccessLoggingSettingsRequest>,
+  output: __S(256, __c32, 0) as any as S.Schema<DeleteUserAccessLoggingSettingsResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -2197,8 +2197,8 @@ export const deleteUserSettings: API.OperationMethod<
   DeleteUserSettingsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c40, 0) as any as S.Schema<DeleteUserSettingsRequest>,
-  output: __S(248, __c31, 0) as any as S.Schema<DeleteUserSettingsResponse>,
+  input: __S(328, __c41, 0) as any as S.Schema<DeleteUserSettingsRequest>,
+  output: __S(256, __c32, 0) as any as S.Schema<DeleteUserSettingsResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -2231,8 +2231,8 @@ export const disassociateBrowserSettings: API.OperationMethod<
   DisassociateBrowserSettingsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(328, __c41, 0) as any as S.Schema<DisassociateBrowserSettingsRequest>,
-  output: __S(248, __c31, 0) as any as S.Schema<DisassociateBrowserSettingsResponse>,
+  input: __S(336, __c42, 0) as any as S.Schema<DisassociateBrowserSettingsRequest>,
+  output: __S(256, __c32, 0) as any as S.Schema<DisassociateBrowserSettingsResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -2266,8 +2266,8 @@ export const disassociateDataProtectionSettings: API.OperationMethod<
   DisassociateDataProtectionSettingsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c42, 0) as any as S.Schema<DisassociateDataProtectionSettingsRequest>,
-  output: __S(248, __c31, 0) as any as S.Schema<DisassociateDataProtectionSettingsResponse>,
+  input: __S(344, __c43, 0) as any as S.Schema<DisassociateDataProtectionSettingsRequest>,
+  output: __S(256, __c32, 0) as any as S.Schema<DisassociateDataProtectionSettingsResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -2301,8 +2301,8 @@ export const disassociateIpAccessSettings: API.OperationMethod<
   DisassociateIpAccessSettingsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(344, __c43, 0) as any as S.Schema<DisassociateIpAccessSettingsRequest>,
-  output: __S(248, __c31, 0) as any as S.Schema<DisassociateIpAccessSettingsResponse>,
+  input: __S(352, __c44, 0) as any as S.Schema<DisassociateIpAccessSettingsRequest>,
+  output: __S(256, __c32, 0) as any as S.Schema<DisassociateIpAccessSettingsResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -2336,8 +2336,8 @@ export const disassociateNetworkSettings: API.OperationMethod<
   DisassociateNetworkSettingsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c44, 0) as any as S.Schema<DisassociateNetworkSettingsRequest>,
-  output: __S(248, __c31, 0) as any as S.Schema<DisassociateNetworkSettingsResponse>,
+  input: __S(360, __c45, 0) as any as S.Schema<DisassociateNetworkSettingsRequest>,
+  output: __S(256, __c32, 0) as any as S.Schema<DisassociateNetworkSettingsResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -2370,8 +2370,8 @@ export const disassociateSessionLogger: API.OperationMethod<
   DisassociateSessionLoggerError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(360, __c45, 0) as any as S.Schema<DisassociateSessionLoggerRequest>,
-  output: __S(248, __c31, 0) as any as S.Schema<DisassociateSessionLoggerResponse>,
+  input: __S(368, __c46, 0) as any as S.Schema<DisassociateSessionLoggerRequest>,
+  output: __S(256, __c32, 0) as any as S.Schema<DisassociateSessionLoggerResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2404,8 +2404,8 @@ export const disassociateTrustStore: API.OperationMethod<
   DisassociateTrustStoreError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c46, 0) as any as S.Schema<DisassociateTrustStoreRequest>,
-  output: __S(248, __c31, 0) as any as S.Schema<DisassociateTrustStoreResponse>,
+  input: __S(376, __c47, 0) as any as S.Schema<DisassociateTrustStoreRequest>,
+  output: __S(256, __c32, 0) as any as S.Schema<DisassociateTrustStoreResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -2439,8 +2439,8 @@ export const disassociateUserAccessLoggingSettings: API.OperationMethod<
   DisassociateUserAccessLoggingSettingsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(376, __c47, 0) as any as S.Schema<DisassociateUserAccessLoggingSettingsRequest>,
-  output: __S(248, __c31, 0) as any as S.Schema<DisassociateUserAccessLoggingSettingsResponse>,
+  input: __S(384, __c48, 0) as any as S.Schema<DisassociateUserAccessLoggingSettingsRequest>,
+  output: __S(256, __c32, 0) as any as S.Schema<DisassociateUserAccessLoggingSettingsResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -2474,8 +2474,8 @@ export const disassociateUserSettings: API.OperationMethod<
   DisassociateUserSettingsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c48, 0) as any as S.Schema<DisassociateUserSettingsRequest>,
-  output: __S(248, __c31, 0) as any as S.Schema<DisassociateUserSettingsResponse>,
+  input: __S(392, __c49, 0) as any as S.Schema<DisassociateUserSettingsRequest>,
+  output: __S(256, __c32, 0) as any as S.Schema<DisassociateUserSettingsResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -2508,8 +2508,8 @@ export const expireSession: API.OperationMethod<
   ExpireSessionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(392, __c49, 0) as any as S.Schema<ExpireSessionRequest>,
-  output: __S(248, __c31, 0) as any as S.Schema<ExpireSessionResponse>,
+  input: __S(400, __c50, 0) as any as S.Schema<ExpireSessionRequest>,
+  output: __S(256, __c32, 0) as any as S.Schema<ExpireSessionResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2541,8 +2541,8 @@ export const getBrowserSettings: API.OperationMethod<
   GetBrowserSettingsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c50, 0) as any as S.Schema<GetBrowserSettingsRequest>,
-  output: __S(401, __c50, 1) as any as S.Schema<GetBrowserSettingsResponse>,
+  input: __S(408, __c51, 0) as any as S.Schema<GetBrowserSettingsRequest>,
+  output: __S(409, __c51, 1) as any as S.Schema<GetBrowserSettingsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2574,8 +2574,8 @@ export const getDataProtectionSettings: API.OperationMethod<
   GetDataProtectionSettingsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c52, 0) as any as S.Schema<GetDataProtectionSettingsRequest>,
-  output: __S(417, __c52, 1) as any as S.Schema<GetDataProtectionSettingsResponse>,
+  input: __S(424, __c53, 0) as any as S.Schema<GetDataProtectionSettingsRequest>,
+  output: __S(425, __c53, 1) as any as S.Schema<GetDataProtectionSettingsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2607,8 +2607,8 @@ export const getIdentityProvider: API.OperationMethod<
   GetIdentityProviderError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c54, 0) as any as S.Schema<GetIdentityProviderRequest>,
-  output: __S(433, __c54, 1) as any as S.Schema<GetIdentityProviderResponse>,
+  input: __S(440, __c55, 0) as any as S.Schema<GetIdentityProviderRequest>,
+  output: __S(441, __c55, 1) as any as S.Schema<GetIdentityProviderResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2640,8 +2640,8 @@ export const getIpAccessSettings: API.OperationMethod<
   GetIpAccessSettingsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c56, 0) as any as S.Schema<GetIpAccessSettingsRequest>,
-  output: __S(449, __c56, 1) as any as S.Schema<GetIpAccessSettingsResponse>,
+  input: __S(456, __c57, 0) as any as S.Schema<GetIpAccessSettingsRequest>,
+  output: __S(457, __c57, 1) as any as S.Schema<GetIpAccessSettingsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2673,8 +2673,8 @@ export const getNetworkSettings: API.OperationMethod<
   GetNetworkSettingsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c58, 0) as any as S.Schema<GetNetworkSettingsRequest>,
-  output: __S(465, __c58, 1) as any as S.Schema<GetNetworkSettingsResponse>,
+  input: __S(472, __c59, 0) as any as S.Schema<GetNetworkSettingsRequest>,
+  output: __S(473, __c59, 1) as any as S.Schema<GetNetworkSettingsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2706,8 +2706,8 @@ export const getPortal: API.OperationMethod<
   GetPortalError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c60, 0) as any as S.Schema<GetPortalRequest>,
-  output: __S(489, __c61, 1) as any as S.Schema<GetPortalResponse>,
+  input: __S(488, __c61, 0) as any as S.Schema<GetPortalRequest>,
+  output: __S(497, __c62, 1) as any as S.Schema<GetPortalResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2739,8 +2739,8 @@ export const getPortalServiceProviderMetadata: API.OperationMethod<
   GetPortalServiceProviderMetadataError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c62, 0) as any as S.Schema<GetPortalServiceProviderMetadataRequest>,
-  output: __S(497, __c62, 1) as any as S.Schema<GetPortalServiceProviderMetadataResponse>,
+  input: __S(504, __c63, 0) as any as S.Schema<GetPortalServiceProviderMetadataRequest>,
+  output: __S(505, __c63, 1) as any as S.Schema<GetPortalServiceProviderMetadataResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2772,8 +2772,8 @@ export const getSession: API.OperationMethod<
   GetSessionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(504, __c63, 0) as any as S.Schema<GetSessionRequest>,
-  output: __S(506, __c63, 2) as any as S.Schema<GetSessionResponse>,
+  input: __S(512, __c64, 0) as any as S.Schema<GetSessionRequest>,
+  output: __S(514, __c64, 2) as any as S.Schema<GetSessionResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2805,8 +2805,8 @@ export const getSessionLogger: API.OperationMethod<
   GetSessionLoggerError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c64, 0) as any as S.Schema<GetSessionLoggerRequest>,
-  output: __S(513, __c64, 1) as any as S.Schema<GetSessionLoggerResponse>,
+  input: __S(520, __c65, 0) as any as S.Schema<GetSessionLoggerRequest>,
+  output: __S(521, __c65, 1) as any as S.Schema<GetSessionLoggerResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2838,8 +2838,8 @@ export const getTrustStore: API.OperationMethod<
   GetTrustStoreError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c66, 0) as any as S.Schema<GetTrustStoreRequest>,
-  output: __S(530, __c66, 2) as any as S.Schema<GetTrustStoreResponse>,
+  input: __S(536, __c67, 0) as any as S.Schema<GetTrustStoreRequest>,
+  output: __S(538, __c67, 2) as any as S.Schema<GetTrustStoreResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2871,8 +2871,8 @@ export const getTrustStoreCertificate: API.OperationMethod<
   GetTrustStoreCertificateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(536, __c67, 0) as any as S.Schema<GetTrustStoreCertificateRequest>,
-  output: __S(538, __c67, 2) as any as S.Schema<GetTrustStoreCertificateResponse>,
+  input: __S(544, __c68, 0) as any as S.Schema<GetTrustStoreCertificateRequest>,
+  output: __S(546, __c68, 2) as any as S.Schema<GetTrustStoreCertificateResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2904,8 +2904,8 @@ export const getUserAccessLoggingSettings: API.OperationMethod<
   GetUserAccessLoggingSettingsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c68, 0) as any as S.Schema<GetUserAccessLoggingSettingsRequest>,
-  output: __S(545, __c68, 1) as any as S.Schema<GetUserAccessLoggingSettingsResponse>,
+  input: __S(552, __c69, 0) as any as S.Schema<GetUserAccessLoggingSettingsRequest>,
+  output: __S(553, __c69, 1) as any as S.Schema<GetUserAccessLoggingSettingsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2937,8 +2937,8 @@ export const getUserSettings: API.OperationMethod<
   GetUserSettingsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c70, 0) as any as S.Schema<GetUserSettingsRequest>,
-  output: __S(561, __c70, 1) as any as S.Schema<GetUserSettingsResponse>,
+  input: __S(568, __c71, 0) as any as S.Schema<GetUserSettingsRequest>,
+  output: __S(569, __c71, 1) as any as S.Schema<GetUserSettingsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2970,8 +2970,8 @@ export const listBrowserSettings: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(584, __c73, 0) as any as S.Schema<ListBrowserSettingsRequest>,
-  output: __S(586, __c73, 2) as any as S.Schema<ListBrowserSettingsResponse>,
+  input: __S(592, __c74, 0) as any as S.Schema<ListBrowserSettingsRequest>,
+  output: __S(594, __c74, 2) as any as S.Schema<ListBrowserSettingsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3007,8 +3007,8 @@ export const listDataProtectionSettings: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   DataProtectionSettingsSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(592, __c74, 0) as any as S.Schema<ListDataProtectionSettingsRequest>,
-  output: __S(595, __c74, 3) as any as S.Schema<ListDataProtectionSettingsResponse>,
+  input: __S(600, __c75, 0) as any as S.Schema<ListDataProtectionSettingsRequest>,
+  output: __S(603, __c75, 3) as any as S.Schema<ListDataProtectionSettingsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3045,8 +3045,8 @@ export const listIdentityProviders: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(600, __c75, 0) as any as S.Schema<ListIdentityProvidersRequest>,
-  output: __S(603, __c75, 3) as any as S.Schema<ListIdentityProvidersResponse>,
+  input: __S(608, __c76, 0) as any as S.Schema<ListIdentityProvidersRequest>,
+  output: __S(611, __c76, 3) as any as S.Schema<ListIdentityProvidersResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3082,8 +3082,8 @@ export const listIpAccessSettings: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(608, __c76, 0) as any as S.Schema<ListIpAccessSettingsRequest>,
-  output: __S(611, __c76, 3) as any as S.Schema<ListIpAccessSettingsResponse>,
+  input: __S(616, __c77, 0) as any as S.Schema<ListIpAccessSettingsRequest>,
+  output: __S(619, __c77, 3) as any as S.Schema<ListIpAccessSettingsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3119,8 +3119,8 @@ export const listNetworkSettings: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(616, __c77, 0) as any as S.Schema<ListNetworkSettingsRequest>,
-  output: __S(619, __c77, 3) as any as S.Schema<ListNetworkSettingsResponse>,
+  input: __S(624, __c78, 0) as any as S.Schema<ListNetworkSettingsRequest>,
+  output: __S(627, __c78, 3) as any as S.Schema<ListNetworkSettingsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3156,8 +3156,8 @@ export const listPortals: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(624, __c78, 0) as any as S.Schema<ListPortalsRequest>,
-  output: __S(627, __c78, 3) as any as S.Schema<ListPortalsResponse>,
+  input: __S(632, __c79, 0) as any as S.Schema<ListPortalsRequest>,
+  output: __S(635, __c79, 3) as any as S.Schema<ListPortalsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3193,8 +3193,8 @@ export const listSessionLoggers: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   SessionLoggerSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(632, __c79, 0) as any as S.Schema<ListSessionLoggersRequest>,
-  output: __S(635, __c79, 3) as any as S.Schema<ListSessionLoggersResponse>,
+  input: __S(640, __c80, 0) as any as S.Schema<ListSessionLoggersRequest>,
+  output: __S(643, __c80, 3) as any as S.Schema<ListSessionLoggersResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3232,8 +3232,8 @@ export const listSessions: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   SessionSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(640, __c80, 0) as any as S.Schema<ListSessionsRequest>,
-  output: __S(643, __c80, 3) as any as S.Schema<ListSessionsResponse>,
+  input: __S(648, __c81, 0) as any as S.Schema<ListSessionsRequest>,
+  output: __S(651, __c81, 3) as any as S.Schema<ListSessionsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3271,8 +3271,8 @@ export const listTagsForResource: API.OperationMethod<
   ListTagsForResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(648, __c81, 0) as any as S.Schema<ListTagsForResourceRequest>,
-  output: __S(649, __c81, 1) as any as S.Schema<ListTagsForResourceResponse>,
+  input: __S(656, __c82, 0) as any as S.Schema<ListTagsForResourceRequest>,
+  output: __S(657, __c82, 1) as any as S.Schema<ListTagsForResourceResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3305,8 +3305,8 @@ export const listTrustStoreCertificates: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(656, __c82, 0) as any as S.Schema<ListTrustStoreCertificatesRequest>,
-  output: __S(659, __c82, 3) as any as S.Schema<ListTrustStoreCertificatesResponse>,
+  input: __S(664, __c83, 0) as any as S.Schema<ListTrustStoreCertificatesRequest>,
+  output: __S(667, __c83, 3) as any as S.Schema<ListTrustStoreCertificatesResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3343,8 +3343,8 @@ export const listTrustStores: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(664, __c83, 0) as any as S.Schema<ListTrustStoresRequest>,
-  output: __S(667, __c83, 3) as any as S.Schema<ListTrustStoresResponse>,
+  input: __S(672, __c84, 0) as any as S.Schema<ListTrustStoresRequest>,
+  output: __S(675, __c84, 3) as any as S.Schema<ListTrustStoresResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3380,8 +3380,8 @@ export const listUserAccessLoggingSettings: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(672, __c84, 0) as any as S.Schema<ListUserAccessLoggingSettingsRequest>,
-  output: __S(675, __c84, 3) as any as S.Schema<ListUserAccessLoggingSettingsResponse>,
+  input: __S(680, __c85, 0) as any as S.Schema<ListUserAccessLoggingSettingsRequest>,
+  output: __S(683, __c85, 3) as any as S.Schema<ListUserAccessLoggingSettingsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3417,8 +3417,8 @@ export const listUserSettings: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   unknown
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(688, __c86, 0) as any as S.Schema<ListUserSettingsRequest>,
-  output: __S(691, __c86, 3) as any as S.Schema<ListUserSettingsResponse>,
+  input: __S(696, __c87, 0) as any as S.Schema<ListUserSettingsRequest>,
+  output: __S(699, __c87, 3) as any as S.Schema<ListUserSettingsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3455,8 +3455,8 @@ export const tagResource: API.OperationMethod<
   TagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(696, __c87, 0) as any as S.Schema<TagResourceRequest>,
-  output: __S(248, __c31, 0) as any as S.Schema<TagResourceResponse>,
+  input: __S(704, __c88, 0) as any as S.Schema<TagResourceRequest>,
+  output: __S(256, __c32, 0) as any as S.Schema<TagResourceResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3489,8 +3489,8 @@ export const untagResource: API.OperationMethod<
   UntagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c88, 0) as any as S.Schema<UntagResourceRequest>,
-  output: __S(248, __c31, 0) as any as S.Schema<UntagResourceResponse>,
+  input: __S(712, __c89, 0) as any as S.Schema<UntagResourceRequest>,
+  output: __S(256, __c32, 0) as any as S.Schema<UntagResourceResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3522,8 +3522,8 @@ export const updateBrowserSettings: API.OperationMethod<
   UpdateBrowserSettingsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(712, __c89, 0) as any as S.Schema<UpdateBrowserSettingsRequest>,
-  output: __S(713, __c89, 1) as any as S.Schema<UpdateBrowserSettingsResponse>,
+  input: __S(720, __c90, 0) as any as S.Schema<UpdateBrowserSettingsRequest>,
+  output: __S(721, __c90, 1) as any as S.Schema<UpdateBrowserSettingsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3555,8 +3555,8 @@ export const updateDataProtectionSettings: API.OperationMethod<
   UpdateDataProtectionSettingsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c90, 0) as any as S.Schema<UpdateDataProtectionSettingsRequest>,
-  output: __S(721, __c90, 1) as any as S.Schema<UpdateDataProtectionSettingsResponse>,
+  input: __S(728, __c91, 0) as any as S.Schema<UpdateDataProtectionSettingsRequest>,
+  output: __S(729, __c91, 1) as any as S.Schema<UpdateDataProtectionSettingsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3588,8 +3588,8 @@ export const updateIdentityProvider: API.OperationMethod<
   UpdateIdentityProviderError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(728, __c91, 0) as any as S.Schema<UpdateIdentityProviderRequest>,
-  output: __S(729, __c91, 1) as any as S.Schema<UpdateIdentityProviderResponse>,
+  input: __S(736, __c92, 0) as any as S.Schema<UpdateIdentityProviderRequest>,
+  output: __S(737, __c92, 1) as any as S.Schema<UpdateIdentityProviderResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3621,8 +3621,8 @@ export const updateIpAccessSettings: API.OperationMethod<
   UpdateIpAccessSettingsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c92, 0) as any as S.Schema<UpdateIpAccessSettingsRequest>,
-  output: __S(737, __c92, 1) as any as S.Schema<UpdateIpAccessSettingsResponse>,
+  input: __S(744, __c93, 0) as any as S.Schema<UpdateIpAccessSettingsRequest>,
+  output: __S(745, __c93, 1) as any as S.Schema<UpdateIpAccessSettingsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3654,8 +3654,8 @@ export const updateNetworkSettings: API.OperationMethod<
   UpdateNetworkSettingsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(744, __c93, 0) as any as S.Schema<UpdateNetworkSettingsRequest>,
-  output: __S(745, __c93, 1) as any as S.Schema<UpdateNetworkSettingsResponse>,
+  input: __S(752, __c94, 0) as any as S.Schema<UpdateNetworkSettingsRequest>,
+  output: __S(753, __c94, 1) as any as S.Schema<UpdateNetworkSettingsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3689,8 +3689,8 @@ export const updatePortal: API.OperationMethod<
   UpdatePortalError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c94, 0) as any as S.Schema<UpdatePortalRequest>,
-  output: __S(489, __c61, 1) as any as S.Schema<UpdatePortalResponse>,
+  input: __S(760, __c95, 0) as any as S.Schema<UpdatePortalRequest>,
+  output: __S(497, __c62, 1) as any as S.Schema<UpdatePortalResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -3724,8 +3724,8 @@ export const updateSessionLogger: API.OperationMethod<
   UpdateSessionLoggerError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(760, __c95, 0) as any as S.Schema<UpdateSessionLoggerRequest>,
-  output: __S(761, __c95, 1) as any as S.Schema<UpdateSessionLoggerResponse>,
+  input: __S(768, __c96, 0) as any as S.Schema<UpdateSessionLoggerRequest>,
+  output: __S(769, __c96, 1) as any as S.Schema<UpdateSessionLoggerResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3758,8 +3758,8 @@ export const updateTrustStore: API.OperationMethod<
   UpdateTrustStoreError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(776, __c97, 0) as any as S.Schema<UpdateTrustStoreRequest>,
-  output: __S(201, __c25, 1) as any as S.Schema<UpdateTrustStoreResponse>,
+  input: __S(784, __c98, 0) as any as S.Schema<UpdateTrustStoreRequest>,
+  output: __S(209, __c26, 1) as any as S.Schema<UpdateTrustStoreResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3792,8 +3792,8 @@ export const updateUserAccessLoggingSettings: API.OperationMethod<
   UpdateUserAccessLoggingSettingsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c98, 0) as any as S.Schema<UpdateUserAccessLoggingSettingsRequest>,
-  output: __S(785, __c98, 1) as any as S.Schema<UpdateUserAccessLoggingSettingsResponse>,
+  input: __S(792, __c99, 0) as any as S.Schema<UpdateUserAccessLoggingSettingsRequest>,
+  output: __S(793, __c99, 1) as any as S.Schema<UpdateUserAccessLoggingSettingsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -3825,8 +3825,8 @@ export const updateUserSettings: API.OperationMethod<
   UpdateUserSettingsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(793, __c99, 1) as any as S.Schema<UpdateUserSettingsRequest>,
-  output: __S(794, __c99, 2) as any as S.Schema<UpdateUserSettingsResponse>,
+  input: __S(801, __c100, 1) as any as S.Schema<UpdateUserSettingsRequest>,
+  output: __S(802, __c100, 2) as any as S.Schema<UpdateUserSettingsResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -4131,7 +4131,7 @@ function __c15(j: number): any {
           portalArn: S.String,
           identityProviderName: SensitiveString,
           identityProviderType: S.String,
-          identityProviderDetails: __S(64, __c8, 0),
+          identityProviderDetails: __S(128, __c16, 0),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
           tags: S.optional(__S(57, __c7, 1)),
         }).pipe(
@@ -4154,6 +4154,12 @@ function __c15(j: number): any {
 function __c16(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, /*@__PURE__*/ SensitiveString.pipe(S.optional));
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           displayName: S.optional(SensitiveString),
@@ -4161,7 +4167,7 @@ function __c16(j: number): any {
           tags: S.optional(__S(57, __c7, 1)),
           customerManagedKey: S.optional(S.String),
           additionalEncryptionContext: S.optional(__S(64, __c8, 0)),
-          ipRules: __S(137, __c17, 1),
+          ipRules: __S(145, __c18, 1),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/ipAccessSettings" }), svc, auth, proto, ver, rules),
@@ -4173,24 +4179,24 @@ function __c16(j: number): any {
       });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ ipRange: SensitiveString, description: S.optional(SensitiveString) }),
       ).annotate({ identifier: "IpRule" });
     case 1:
-      return S.Array(__S(136, __c17, 0));
+      return S.Array(__S(144, __c18, 0));
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           vpcId: S.String,
-          subnetIds: __S(152, __c19, 0),
-          securityGroupIds: __S(152, __c19, 0),
+          subnetIds: __S(160, __c20, 0),
+          securityGroupIds: __S(160, __c20, 0),
           tags: S.optional(__S(57, __c7, 1)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
@@ -4203,13 +4209,13 @@ function __c18(j: number): any {
       });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4231,13 +4237,13 @@ function __c20(j: number): any {
       });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          eventFilter: __S(184, __c23, 0),
-          logConfiguration: __S(177, __c22, 1),
+          eventFilter: __S(192, __c24, 0),
+          logConfiguration: __S(185, __c23, 1),
           displayName: S.optional(SensitiveString),
           customerManagedKey: S.optional(S.String),
           additionalEncryptionContext: S.optional(__S(64, __c8, 0)),
@@ -4253,7 +4259,7 @@ function __c21(j: number): any {
       });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4266,12 +4272,12 @@ function __c22(j: number): any {
         }),
       ).annotate({ identifier: "S3LogConfiguration" });
     case 1:
-      return S.suspend(() => S.Struct({ s3: S.optional(__S(176, __c22, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ s3: S.optional(__S(184, __c23, 0)) })).annotate({
         identifier: "LogConfiguration",
       });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.Union([
@@ -4280,12 +4286,12 @@ function __c23(j: number): any {
       ]);
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          certificateList: __S(200, __c25, 0),
+          certificateList: __S(208, __c26, 0),
           tags: S.optional(__S(57, __c7, 1)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
@@ -4294,7 +4300,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "CreateTrustStoreRequest" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.Array(T.Blob);
@@ -4304,7 +4310,7 @@ function __c25(j: number): any {
       });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4329,15 +4335,15 @@ function __c26(j: number): any {
       });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          logo: __S(232, __c29, 0),
-          wallpaper: S.optional(__S(232, __c29, 0)),
-          favicon: __S(232, __c29, 0),
-          localizedStrings: __S(229, __c28, 5),
+          logo: __S(240, __c30, 0),
+          wallpaper: S.optional(__S(240, __c30, 0)),
+          favicon: __S(240, __c30, 0),
+          localizedStrings: __S(237, __c29, 5),
           colorTheme: S.String,
           termsOfService: S.optional(SensitiveString),
         }),
@@ -4354,12 +4360,12 @@ function __c27(j: number): any {
           disconnectTimeoutInMinutes: S.optional(S.Number),
           idleDisconnectTimeoutInMinutes: S.optional(S.Number),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-          cookieSynchronizationConfiguration: S.optional(__S(226, __c28, 2)),
+          cookieSynchronizationConfiguration: S.optional(__S(234, __c29, 2)),
           customerManagedKey: S.optional(S.String),
           additionalEncryptionContext: S.optional(__S(64, __c8, 0)),
           deepLinkAllowed: S.optional(S.String),
-          toolbarConfiguration: S.optional(__S(227, __c28, 3)),
-          brandingConfigurationInput: S.optional(__S(216, __c27, 0)),
+          toolbarConfiguration: S.optional(__S(235, __c29, 3)),
+          brandingConfigurationInput: S.optional(__S(224, __c28, 0)),
           webAuthnAllowed: S.optional(S.String),
         }).pipe(
           T.all(T.Http({ method: "POST", uri: "/userSettings" }), svc, auth, proto, ver, rules),
@@ -4371,7 +4377,7 @@ function __c27(j: number): any {
       });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4382,17 +4388,17 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "CookieSpecification" });
     case 1:
-      return S.Array(__S(224, __c28, 0));
+      return S.Array(__S(232, __c29, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({ allowlist: __S(225, __c28, 1), blocklist: S.optional(__S(225, __c28, 1)) }),
+        S.Struct({ allowlist: __S(233, __c29, 1), blocklist: S.optional(__S(233, __c29, 1)) }),
       ).annotate({ identifier: "CookieSynchronizationConfiguration" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           toolbarType: S.optional(S.String),
           visualMode: S.optional(S.String),
-          hiddenToolbarItems: S.optional(__S(152, __c19, 0)),
+          hiddenToolbarItems: S.optional(__S(160, __c20, 0)),
           maxDisplayResolution: S.optional(S.String),
         }),
       ).annotate({ identifier: "ToolbarConfiguration" });
@@ -4410,10 +4416,10 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "LocalizedBrandingStrings" });
     case 5:
-      return S.Record(S.String, /*@__PURE__*/ __S(228, __c28, 4).pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ __S(236, __c29, 4).pipe(S.optional));
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.Union([
@@ -4422,7 +4428,7 @@ function __c29(j: number): any {
       ]);
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4439,7 +4445,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "DeleteBrowserSettingsRequest" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -4447,7 +4453,7 @@ function __c31(j: number): any {
       });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4469,7 +4475,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "DeleteDataProtectionSettingsRequest" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4486,7 +4492,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "DeleteIdentityProviderRequest" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4503,7 +4509,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "DeleteIpAccessSettingsRequest" });
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4520,7 +4526,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "DeleteNetworkSettingsRequest" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4537,7 +4543,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "DeletePortalRequest" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4554,7 +4560,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "DeleteSessionLoggerRequest" });
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4571,7 +4577,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "DeleteTrustStoreRequest" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4593,7 +4599,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "DeleteUserAccessLoggingSettingsRequest" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4610,7 +4616,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "DeleteUserSettingsRequest" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4627,7 +4633,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "DisassociateBrowserSettingsRequest" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4644,7 +4650,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "DisassociateDataProtectionSettingsRequest" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4661,7 +4667,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "DisassociateIpAccessSettingsRequest" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4678,7 +4684,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "DisassociateNetworkSettingsRequest" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4695,7 +4701,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "DisassociateSessionLoggerRequest" });
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4712,7 +4718,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "DisassociateTrustStoreRequest" });
   }
 }
-function __c47(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4729,7 +4735,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "DisassociateUserAccessLoggingSettingsRequest" });
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4746,7 +4752,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "DisassociateUserSettingsRequest" });
   }
 }
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4766,7 +4772,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "ExpireSessionRequest" });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4783,17 +4789,17 @@ function __c50(j: number): any {
       ).annotate({ identifier: "GetBrowserSettingsRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ browserSettings: S.optional(__S(408, __c51, 0)) }),
+        S.Struct({ browserSettings: S.optional(__S(416, __c52, 0)) }),
       ).annotate({ identifier: "GetBrowserSettingsResponse" });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           browserSettingsArn: S.String,
-          associatedPortalArns: S.optional(__S(152, __c19, 0)),
+          associatedPortalArns: S.optional(__S(160, __c20, 0)),
           browserPolicy: S.optional(SensitiveString),
           customerManagedKey: S.optional(S.String),
           additionalEncryptionContext: S.optional(__S(64, __c8, 0)),
@@ -4802,7 +4808,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "BrowserSettings" });
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4821,18 +4827,18 @@ function __c52(j: number): any {
       ).annotate({ identifier: "GetDataProtectionSettingsRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ dataProtectionSettings: S.optional(__S(424, __c53, 0)) }),
+        S.Struct({ dataProtectionSettings: S.optional(__S(432, __c54, 0)) }),
       ).annotate({ identifier: "GetDataProtectionSettingsResponse" });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           dataProtectionSettingsArn: S.String,
           inlineRedactionConfiguration: S.optional(__S(116, __c14, 4)),
-          associatedPortalArns: S.optional(__S(152, __c19, 0)),
+          associatedPortalArns: S.optional(__S(160, __c20, 0)),
           displayName: S.optional(SensitiveString),
           description: S.optional(SensitiveString),
           creationDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -4842,7 +4848,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "DataProtectionSettings" });
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4859,11 +4865,11 @@ function __c54(j: number): any {
       ).annotate({ identifier: "GetIdentityProviderRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ identityProvider: S.optional(__S(440, __c55, 0)) }),
+        S.Struct({ identityProvider: S.optional(__S(448, __c56, 0)) }),
       ).annotate({ identifier: "GetIdentityProviderResponse" });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4871,12 +4877,12 @@ function __c55(j: number): any {
           identityProviderArn: S.String,
           identityProviderName: S.optional(SensitiveString),
           identityProviderType: S.optional(S.String),
-          identityProviderDetails: S.optional(__S(64, __c8, 0)),
+          identityProviderDetails: S.optional(__S(128, __c16, 0)),
         }),
       ).annotate({ identifier: "IdentityProvider" });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4893,18 +4899,18 @@ function __c56(j: number): any {
       ).annotate({ identifier: "GetIpAccessSettingsRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ ipAccessSettings: S.optional(__S(456, __c57, 0)) }),
+        S.Struct({ ipAccessSettings: S.optional(__S(464, __c58, 0)) }),
       ).annotate({ identifier: "GetIpAccessSettingsResponse" });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ipAccessSettingsArn: S.String,
-          associatedPortalArns: S.optional(__S(152, __c19, 0)),
-          ipRules: S.optional(__S(137, __c17, 1)),
+          associatedPortalArns: S.optional(__S(160, __c20, 0)),
+          ipRules: S.optional(__S(145, __c18, 1)),
           displayName: S.optional(SensitiveString),
           description: S.optional(SensitiveString),
           creationDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -4914,7 +4920,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "IpAccessSettings" });
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4931,25 +4937,25 @@ function __c58(j: number): any {
       ).annotate({ identifier: "GetNetworkSettingsRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ networkSettings: S.optional(__S(472, __c59, 0)) }),
+        S.Struct({ networkSettings: S.optional(__S(480, __c60, 0)) }),
       ).annotate({ identifier: "GetNetworkSettingsResponse" });
   }
 }
-function __c59(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           networkSettingsArn: S.String,
-          associatedPortalArns: S.optional(__S(152, __c19, 0)),
+          associatedPortalArns: S.optional(__S(160, __c20, 0)),
           vpcId: S.optional(S.String),
-          subnetIds: S.optional(__S(152, __c19, 0)),
-          securityGroupIds: S.optional(__S(152, __c19, 0)),
+          subnetIds: S.optional(__S(160, __c20, 0)),
+          securityGroupIds: S.optional(__S(160, __c20, 0)),
         }),
       ).annotate({ identifier: "NetworkSettings" });
   }
 }
-function __c60(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4966,7 +4972,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "GetPortalRequest" });
   }
 }
-function __c61(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4996,12 +5002,12 @@ function __c61(j: number): any {
         }),
       ).annotate({ identifier: "Portal" });
     case 1:
-      return S.suspend(() => S.Struct({ portal: S.optional(__S(488, __c61, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ portal: S.optional(__S(496, __c62, 0)) })).annotate({
         identifier: "GetPortalResponse",
       });
   }
 }
-function __c62(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5022,7 +5028,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "GetPortalServiceProviderMetadataResponse" });
   }
 }
-function __c63(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5053,12 +5059,12 @@ function __c63(j: number): any {
         }),
       ).annotate({ identifier: "Session" });
     case 2:
-      return S.suspend(() => S.Struct({ session: S.optional(__S(505, __c63, 1)) })).annotate({
+      return S.suspend(() => S.Struct({ session: S.optional(__S(513, __c64, 1)) })).annotate({
         identifier: "GetSessionResponse",
       });
   }
 }
-function __c64(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5074,29 +5080,29 @@ function __c64(j: number): any {
         ),
       ).annotate({ identifier: "GetSessionLoggerRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ sessionLogger: S.optional(__S(520, __c65, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ sessionLogger: S.optional(__S(528, __c66, 0)) })).annotate({
         identifier: "GetSessionLoggerResponse",
       });
   }
 }
-function __c65(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           sessionLoggerArn: S.String,
-          eventFilter: S.optional(__S(184, __c23, 0)),
-          logConfiguration: S.optional(__S(177, __c22, 1)),
+          eventFilter: S.optional(__S(192, __c24, 0)),
+          logConfiguration: S.optional(__S(185, __c23, 1)),
           customerManagedKey: S.optional(S.String),
           additionalEncryptionContext: S.optional(__S(64, __c8, 0)),
-          associatedPortalArns: S.optional(__S(152, __c19, 0)),
+          associatedPortalArns: S.optional(__S(160, __c20, 0)),
           displayName: S.optional(SensitiveString),
           creationDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }),
       ).annotate({ identifier: "SessionLogger" });
   }
 }
-function __c66(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5113,15 +5119,15 @@ function __c66(j: number): any {
       ).annotate({ identifier: "GetTrustStoreRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ associatedPortalArns: S.optional(__S(152, __c19, 0)), trustStoreArn: S.String }),
+        S.Struct({ associatedPortalArns: S.optional(__S(160, __c20, 0)), trustStoreArn: S.String }),
       ).annotate({ identifier: "TrustStore" });
     case 2:
-      return S.suspend(() => S.Struct({ trustStore: S.optional(__S(529, __c66, 1)) })).annotate({
+      return S.suspend(() => S.Struct({ trustStore: S.optional(__S(537, __c67, 1)) })).annotate({
         identifier: "GetTrustStoreResponse",
       });
   }
 }
-function __c67(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5152,11 +5158,11 @@ function __c67(j: number): any {
       ).annotate({ identifier: "Certificate" });
     case 2:
       return S.suspend(() =>
-        S.Struct({ trustStoreArn: S.String, certificate: S.optional(__S(537, __c67, 1)) }),
+        S.Struct({ trustStoreArn: S.String, certificate: S.optional(__S(545, __c68, 1)) }),
       ).annotate({ identifier: "GetTrustStoreCertificateResponse" });
   }
 }
-function __c68(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5178,23 +5184,23 @@ function __c68(j: number): any {
       ).annotate({ identifier: "GetUserAccessLoggingSettingsRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ userAccessLoggingSettings: S.optional(__S(552, __c69, 0)) }),
+        S.Struct({ userAccessLoggingSettings: S.optional(__S(560, __c70, 0)) }),
       ).annotate({ identifier: "GetUserAccessLoggingSettingsResponse" });
   }
 }
-function __c69(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           userAccessLoggingSettingsArn: S.String,
-          associatedPortalArns: S.optional(__S(152, __c19, 0)),
+          associatedPortalArns: S.optional(__S(160, __c20, 0)),
           kinesisStreamArn: S.optional(S.String),
         }),
       ).annotate({ identifier: "UserAccessLoggingSettings" });
   }
 }
-function __c70(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5210,12 +5216,12 @@ function __c70(j: number): any {
         ),
       ).annotate({ identifier: "GetUserSettingsRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ userSettings: S.optional(__S(576, __c72, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ userSettings: S.optional(__S(584, __c73, 0)) })).annotate({
         identifier: "GetUserSettingsResponse",
       });
   }
 }
-function __c71(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5228,23 +5234,23 @@ function __c71(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          logo: __S(568, __c71, 0),
-          wallpaper: S.optional(__S(568, __c71, 0)),
-          favicon: __S(568, __c71, 0),
-          localizedStrings: __S(229, __c28, 5),
+          logo: __S(576, __c72, 0),
+          wallpaper: S.optional(__S(576, __c72, 0)),
+          favicon: __S(576, __c72, 0),
+          localizedStrings: __S(237, __c29, 5),
           colorTheme: S.String,
           termsOfService: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "BrandingConfiguration" });
   }
 }
-function __c72(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           userSettingsArn: S.String,
-          associatedPortalArns: S.optional(__S(152, __c19, 0)),
+          associatedPortalArns: S.optional(__S(160, __c20, 0)),
           copyAllowed: S.optional(S.String),
           pasteAllowed: S.optional(S.String),
           downloadAllowed: S.optional(S.String),
@@ -5252,18 +5258,18 @@ function __c72(j: number): any {
           printAllowed: S.optional(S.String),
           disconnectTimeoutInMinutes: S.optional(S.Number),
           idleDisconnectTimeoutInMinutes: S.optional(S.Number),
-          cookieSynchronizationConfiguration: S.optional(__S(226, __c28, 2)),
+          cookieSynchronizationConfiguration: S.optional(__S(234, __c29, 2)),
           customerManagedKey: S.optional(S.String),
           additionalEncryptionContext: S.optional(__S(64, __c8, 0)),
           deepLinkAllowed: S.optional(S.String),
-          toolbarConfiguration: S.optional(__S(227, __c28, 3)),
-          brandingConfiguration: S.optional(__S(569, __c71, 1)),
+          toolbarConfiguration: S.optional(__S(235, __c29, 3)),
+          brandingConfiguration: S.optional(__S(577, __c72, 1)),
           webAuthnAllowed: S.optional(S.String),
         }),
       ).annotate({ identifier: "UserSettings" });
   }
 }
-function __c73(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5279,13 +5285,13 @@ function __c73(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          browserSettings: S.optional(__S(585, __c73, 1)),
+          browserSettings: S.optional(__S(593, __c74, 1)),
           nextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListBrowserSettingsResponse" });
   }
 }
-function __c74(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5313,17 +5319,17 @@ function __c74(j: number): any {
         }),
       ).annotate({ identifier: "DataProtectionSettingsSummary" });
     case 2:
-      return S.Array(__S(593, __c74, 1));
+      return S.Array(__S(601, __c75, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          dataProtectionSettings: S.optional(__S(594, __c74, 2)),
+          dataProtectionSettings: S.optional(__S(602, __c75, 2)),
           nextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListDataProtectionSettingsResponse" });
   }
 }
-function __c75(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5351,17 +5357,17 @@ function __c75(j: number): any {
         }),
       ).annotate({ identifier: "IdentityProviderSummary" });
     case 2:
-      return S.Array(__S(601, __c75, 1));
+      return S.Array(__S(609, __c76, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           nextToken: S.optional(S.String),
-          identityProviders: S.optional(__S(602, __c75, 2)),
+          identityProviders: S.optional(__S(610, __c76, 2)),
         }),
       ).annotate({ identifier: "ListIdentityProvidersResponse" });
   }
 }
-function __c76(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5382,17 +5388,17 @@ function __c76(j: number): any {
         }),
       ).annotate({ identifier: "IpAccessSettingsSummary" });
     case 2:
-      return S.Array(__S(609, __c76, 1));
+      return S.Array(__S(617, __c77, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ipAccessSettings: S.optional(__S(610, __c76, 2)),
+          ipAccessSettings: S.optional(__S(618, __c77, 2)),
           nextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListIpAccessSettingsResponse" });
   }
 }
-function __c77(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5408,17 +5414,17 @@ function __c77(j: number): any {
         S.Struct({ networkSettingsArn: S.String, vpcId: S.optional(S.String) }),
       ).annotate({ identifier: "NetworkSettingsSummary" });
     case 2:
-      return S.Array(__S(617, __c77, 1));
+      return S.Array(__S(625, __c78, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          networkSettings: S.optional(__S(618, __c77, 2)),
+          networkSettings: S.optional(__S(626, __c78, 2)),
           nextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListNetworkSettingsResponse" });
   }
 }
-function __c78(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5452,14 +5458,14 @@ function __c78(j: number): any {
         }),
       ).annotate({ identifier: "PortalSummary" });
     case 2:
-      return S.Array(__S(625, __c78, 1));
+      return S.Array(__S(633, __c79, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ portals: S.optional(__S(626, __c78, 2)), nextToken: S.optional(S.String) }),
+        S.Struct({ portals: S.optional(__S(634, __c79, 2)), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListPortalsResponse" });
   }
 }
-function __c79(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5474,23 +5480,23 @@ function __c79(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sessionLoggerArn: S.String,
-          logConfiguration: S.optional(__S(177, __c22, 1)),
+          logConfiguration: S.optional(__S(185, __c23, 1)),
           displayName: S.optional(SensitiveString),
           creationDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }),
       ).annotate({ identifier: "SessionLoggerSummary" });
     case 2:
-      return S.Array(__S(633, __c79, 1));
+      return S.Array(__S(641, __c80, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          sessionLoggers: S.optional(__S(634, __c79, 2)),
+          sessionLoggers: S.optional(__S(642, __c80, 2)),
           nextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListSessionLoggersResponse" });
   }
 }
-function __c80(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5525,14 +5531,14 @@ function __c80(j: number): any {
         }),
       ).annotate({ identifier: "SessionSummary" });
     case 2:
-      return S.Array(__S(641, __c80, 1));
+      return S.Array(__S(649, __c81, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ sessions: __S(642, __c80, 2), nextToken: S.optional(S.String) }),
+        S.Struct({ sessions: __S(650, __c81, 2), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListSessionsResponse" });
   }
 }
-function __c81(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5553,7 +5559,7 @@ function __c81(j: number): any {
       });
   }
 }
-function __c82(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5583,18 +5589,18 @@ function __c82(j: number): any {
         }),
       ).annotate({ identifier: "CertificateSummary" });
     case 2:
-      return S.Array(__S(657, __c82, 1));
+      return S.Array(__S(665, __c83, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          certificateList: S.optional(__S(658, __c82, 2)),
+          certificateList: S.optional(__S(666, __c83, 2)),
           trustStoreArn: S.String,
           nextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListTrustStoreCertificatesResponse" });
   }
 }
-function __c83(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5610,14 +5616,14 @@ function __c83(j: number): any {
         identifier: "TrustStoreSummary",
       });
     case 2:
-      return S.Array(__S(665, __c83, 1));
+      return S.Array(__S(673, __c84, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ trustStores: S.optional(__S(666, __c83, 2)), nextToken: S.optional(S.String) }),
+        S.Struct({ trustStores: S.optional(__S(674, __c84, 2)), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListTrustStoresResponse" });
   }
 }
-function __c84(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5643,27 +5649,27 @@ function __c84(j: number): any {
         }),
       ).annotate({ identifier: "UserAccessLoggingSettingsSummary" });
     case 2:
-      return S.Array(__S(673, __c84, 1));
+      return S.Array(__S(681, __c85, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          userAccessLoggingSettings: S.optional(__S(674, __c84, 2)),
+          userAccessLoggingSettings: S.optional(__S(682, __c85, 2)),
           nextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListUserAccessLoggingSettingsResponse" });
   }
 }
-function __c85(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ name: S.String, message: S.String })).annotate({
         identifier: "ValidationExceptionField",
       });
     case 1:
-      return S.Array(__S(680, __c85, 0));
+      return S.Array(__S(688, __c86, 0));
   }
 }
-function __c86(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5685,22 +5691,22 @@ function __c86(j: number): any {
           printAllowed: S.optional(S.String),
           disconnectTimeoutInMinutes: S.optional(S.Number),
           idleDisconnectTimeoutInMinutes: S.optional(S.Number),
-          cookieSynchronizationConfiguration: S.optional(__S(226, __c28, 2)),
+          cookieSynchronizationConfiguration: S.optional(__S(234, __c29, 2)),
           deepLinkAllowed: S.optional(S.String),
-          toolbarConfiguration: S.optional(__S(227, __c28, 3)),
-          brandingConfiguration: S.optional(__S(569, __c71, 1)),
+          toolbarConfiguration: S.optional(__S(235, __c29, 3)),
+          brandingConfiguration: S.optional(__S(577, __c72, 1)),
           webAuthnAllowed: S.optional(S.String),
         }),
       ).annotate({ identifier: "UserSettingsSummary" });
     case 2:
-      return S.Array(__S(689, __c86, 1));
+      return S.Array(__S(697, __c87, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ userSettings: S.optional(__S(690, __c86, 2)), nextToken: S.optional(S.String) }),
+        S.Struct({ userSettings: S.optional(__S(698, __c87, 2)), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListUserSettingsResponse" });
   }
 }
-function __c87(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5721,7 +5727,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "TagResourceRequest" });
   }
 }
-function __c88(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5741,7 +5747,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "UntagResourceRequest" });
   }
 }
-function __c89(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5762,12 +5768,12 @@ function __c89(j: number): any {
         ),
       ).annotate({ identifier: "UpdateBrowserSettingsRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ browserSettings: __S(408, __c51, 0) })).annotate({
+      return S.suspend(() => S.Struct({ browserSettings: __S(416, __c52, 0) })).annotate({
         identifier: "UpdateBrowserSettingsResponse",
       });
   }
 }
-function __c90(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5792,12 +5798,12 @@ function __c90(j: number): any {
         ),
       ).annotate({ identifier: "UpdateDataProtectionSettingsRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ dataProtectionSettings: __S(424, __c53, 0) })).annotate({
+      return S.suspend(() => S.Struct({ dataProtectionSettings: __S(432, __c54, 0) })).annotate({
         identifier: "UpdateDataProtectionSettingsResponse",
       });
   }
 }
-function __c91(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5805,7 +5811,7 @@ function __c91(j: number): any {
           identityProviderArn: S.String.pipe(T.HttpLabel("identityProviderArn")),
           identityProviderName: S.optional(SensitiveString),
           identityProviderType: S.optional(S.String),
-          identityProviderDetails: S.optional(__S(64, __c8, 0)),
+          identityProviderDetails: S.optional(__S(128, __c16, 0)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(
@@ -5819,12 +5825,12 @@ function __c91(j: number): any {
         ),
       ).annotate({ identifier: "UpdateIdentityProviderRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ identityProvider: __S(440, __c55, 0) })).annotate({
+      return S.suspend(() => S.Struct({ identityProvider: __S(448, __c56, 0) })).annotate({
         identifier: "UpdateIdentityProviderResponse",
       });
   }
 }
-function __c92(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5832,7 +5838,7 @@ function __c92(j: number): any {
           ipAccessSettingsArn: S.String.pipe(T.HttpLabel("ipAccessSettingsArn")),
           displayName: S.optional(SensitiveString),
           description: S.optional(SensitiveString),
-          ipRules: S.optional(__S(137, __c17, 1)),
+          ipRules: S.optional(__S(145, __c18, 1)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(
@@ -5846,20 +5852,20 @@ function __c92(j: number): any {
         ),
       ).annotate({ identifier: "UpdateIpAccessSettingsRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ ipAccessSettings: __S(456, __c57, 0) })).annotate({
+      return S.suspend(() => S.Struct({ ipAccessSettings: __S(464, __c58, 0) })).annotate({
         identifier: "UpdateIpAccessSettingsResponse",
       });
   }
 }
-function __c93(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           networkSettingsArn: S.String.pipe(T.HttpLabel("networkSettingsArn")),
           vpcId: S.optional(S.String),
-          subnetIds: S.optional(__S(152, __c19, 0)),
-          securityGroupIds: S.optional(__S(152, __c19, 0)),
+          subnetIds: S.optional(__S(160, __c20, 0)),
+          securityGroupIds: S.optional(__S(160, __c20, 0)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(
@@ -5873,12 +5879,12 @@ function __c93(j: number): any {
         ),
       ).annotate({ identifier: "UpdateNetworkSettingsRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ networkSettings: __S(472, __c59, 0) })).annotate({
+      return S.suspend(() => S.Struct({ networkSettings: __S(480, __c60, 0) })).annotate({
         identifier: "UpdateNetworkSettingsResponse",
       });
   }
 }
-function __c94(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5902,14 +5908,14 @@ function __c94(j: number): any {
       ).annotate({ identifier: "UpdatePortalRequest" });
   }
 }
-function __c95(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           sessionLoggerArn: S.String.pipe(T.HttpLabel("sessionLoggerArn")),
-          eventFilter: S.optional(__S(184, __c23, 0)),
-          logConfiguration: S.optional(__S(177, __c22, 1)),
+          eventFilter: S.optional(__S(192, __c24, 0)),
+          logConfiguration: S.optional(__S(185, __c23, 1)),
           displayName: S.optional(SensitiveString),
         }).pipe(
           T.all(
@@ -5923,12 +5929,12 @@ function __c95(j: number): any {
         ),
       ).annotate({ identifier: "UpdateSessionLoggerRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ sessionLogger: __S(520, __c65, 0) })).annotate({
+      return S.suspend(() => S.Struct({ sessionLogger: __S(528, __c66, 0) })).annotate({
         identifier: "UpdateSessionLoggerResponse",
       });
   }
 }
-function __c96(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5952,14 +5958,14 @@ function __c96(j: number): any {
       ).annotate({ identifier: "AssociateBrowserSettingsResponse" });
   }
 }
-function __c97(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           trustStoreArn: S.String.pipe(T.HttpLabel("trustStoreArn")),
-          certificatesToAdd: S.optional(__S(200, __c25, 0)),
-          certificatesToDelete: S.optional(__S(152, __c19, 0)),
+          certificatesToAdd: S.optional(__S(208, __c26, 0)),
+          certificatesToDelete: S.optional(__S(160, __c20, 0)),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
         }).pipe(
           T.all(
@@ -5974,7 +5980,7 @@ function __c97(j: number): any {
       ).annotate({ identifier: "UpdateTrustStoreRequest" });
   }
 }
-function __c98(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5997,20 +6003,20 @@ function __c98(j: number): any {
         ),
       ).annotate({ identifier: "UpdateUserAccessLoggingSettingsRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ userAccessLoggingSettings: __S(552, __c69, 0) })).annotate({
+      return S.suspend(() => S.Struct({ userAccessLoggingSettings: __S(560, __c70, 0) })).annotate({
         identifier: "UpdateUserAccessLoggingSettingsResponse",
       });
   }
 }
-function __c99(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          logo: S.optional(__S(232, __c29, 0)),
-          wallpaper: S.optional(__S(232, __c29, 0)),
-          favicon: S.optional(__S(232, __c29, 0)),
-          localizedStrings: S.optional(__S(229, __c28, 5)),
+          logo: S.optional(__S(240, __c30, 0)),
+          wallpaper: S.optional(__S(240, __c30, 0)),
+          favicon: S.optional(__S(240, __c30, 0)),
+          localizedStrings: S.optional(__S(237, __c29, 5)),
           colorTheme: S.optional(S.String),
           termsOfService: S.optional(SensitiveString),
         }),
@@ -6027,10 +6033,10 @@ function __c99(j: number): any {
           disconnectTimeoutInMinutes: S.optional(S.Number),
           idleDisconnectTimeoutInMinutes: S.optional(S.Number),
           clientToken: S.optional(S.String).pipe(T.IdempotencyToken()),
-          cookieSynchronizationConfiguration: S.optional(__S(226, __c28, 2)),
+          cookieSynchronizationConfiguration: S.optional(__S(234, __c29, 2)),
           deepLinkAllowed: S.optional(S.String),
-          toolbarConfiguration: S.optional(__S(227, __c28, 3)),
-          brandingConfigurationInput: S.optional(__S(792, __c99, 0)),
+          toolbarConfiguration: S.optional(__S(235, __c29, 3)),
+          brandingConfigurationInput: S.optional(__S(800, __c100, 0)),
           webAuthnAllowed: S.optional(S.String),
         }).pipe(
           T.all(
@@ -6044,12 +6050,12 @@ function __c99(j: number): any {
         ),
       ).annotate({ identifier: "UpdateUserSettingsRequest" });
     case 2:
-      return S.suspend(() => S.Struct({ userSettings: __S(576, __c72, 0) })).annotate({
+      return S.suspend(() => S.Struct({ userSettings: __S(584, __c73, 0) })).annotate({
         identifier: "UpdateUserSettingsResponse",
       });
   }
 }
-function __c100(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

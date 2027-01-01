@@ -461,9 +461,12 @@ export interface FilterLeaf {
 export type FilterNode = FilterNodeGroup | FilterLeaf;
 /** Configure the Filters to apply to the query. Supports nested groups via kind: 'group'. */
 export type CreateQueryRequestParametersFilters = Array<FilterNode>;
+/** Data type of the group-by field. */
 export type CreateQueryRequestParametersGroupBysItemType = "string" | "number" | "boolean";
 export interface CreateQueryRequestParametersGroupBysItem {
+  /** Data type of the group-by field. */
   type: CreateQueryRequestParametersGroupBysItemType | (string & {});
+  /** Field name to group results by (e.g. $metadata.service, $metadata.statusCode). Group-bys name the field with `value`, not `key` as filters, calculations and havings do. */
   value: string;
 }
 /** Define how to group the results of the query. */
@@ -589,9 +592,12 @@ export type CreateQueryResponseParametersDatasets = Array<string>;
 export type CreateQueryResponseParametersFilterCombination = "and" | "or" | "AND" | "OR";
 /** Configure the Filters to apply to the query. Supports nested groups via kind: 'group'. */
 export type CreateQueryResponseParametersFilters = Array<FilterNode>;
+/** Data type of the group-by field. */
 export type CreateQueryResponseParametersGroupBysItemType = "string" | "number" | "boolean";
 export interface CreateQueryResponseParametersGroupBysItem {
+  /** Data type of the group-by field. */
   type: CreateQueryResponseParametersGroupBysItemType;
+  /** Field name to group results by (e.g. $metadata.service, $metadata.statusCode). Group-bys name the field with `value`, not `key` as filters, calculations and havings do. */
   value: string;
 }
 /** Define how to group the results of the query. */
@@ -803,7 +809,7 @@ export type CreateSharedQueryRequestParametersGroupBysItemType = "string" | "num
 export interface CreateSharedQueryRequestParametersGroupBysItem {
   /** Data type of the group-by field. */
   type: CreateSharedQueryRequestParametersGroupBysItemType | (string & {});
-  /** Field name to group results by (e.g. $metadata.service, $metadata.statusCode). */
+  /** Field name to group results by (e.g. $metadata.service, $metadata.statusCode). Group-bys name the field with `value`, not `key` as filters, calculations and havings do. */
   value: string;
 }
 /** Fields to group calculation results by. Only applicable when the query view is 'calculations'. Produces per-group aggregate values. */
@@ -913,7 +919,7 @@ export interface CreateSharedQueryRequest {
   offsetDirection?: string | undefined;
   /** Query parameters defining what data to retrieve -- filters, calculations, group-bys, and ordering. In practice this should always be provided for ad-hoc queries. Only omit when executing a previously saved query by queryId. Use the keys and values endpoints to discover available fields before building filters. */
   parameters?: CreateSharedQueryRequestParameters | undefined;
-  /** Identifier for the query. When parameters are omitted, this ID is used to load a previously saved query's parameters. When providing parameters inline, pass any identifier (e.g. an ad-hoc ID). */
+  /** Identifier for the query. Always required, including for ad-hoc queries that provide parameters inline. When parameters are omitted, this ID is used to load a previously saved query's parameters. When providing parameters inline, pass any identifier (e.g. an ad-hoc ID); it is not used to look up a saved query. */
   queryId: string;
   /** Timeframe for the query using Unix timestamps in milliseconds. 'from' must be earlier than 'to'. Narrower timeframes produce faster responses and more specific results. */
   timeframe: CreateSharedQueryRequestTimeframe;
@@ -1279,9 +1285,12 @@ export type DeleteQueryResponseParametersDatasets = Array<string>;
 export type DeleteQueryResponseParametersFilterCombination = "and" | "or" | "AND" | "OR";
 /** Configure the Filters to apply to the query. Supports nested groups via kind: 'group'. */
 export type DeleteQueryResponseParametersFilters = Array<FilterNode>;
+/** Data type of the group-by field. */
 export type DeleteQueryResponseParametersGroupBysItemType = "string" | "number" | "boolean";
 export interface DeleteQueryResponseParametersGroupBysItem {
+  /** Data type of the group-by field. */
   type: DeleteQueryResponseParametersGroupBysItemType;
+  /** Field name to group results by (e.g. $metadata.service, $metadata.statusCode). Group-bys name the field with `value`, not `key` as filters, calculations and havings do. */
   value: string;
 }
 /** Define how to group the results of the query. */
@@ -1408,9 +1417,12 @@ export type EditQueryRequestParametersDatasets = Array<string>;
 export type EditQueryRequestParametersFilterCombination = "and" | "or" | "AND" | "OR";
 /** Configure the Filters to apply to the query. Supports nested groups via kind: 'group'. */
 export type EditQueryRequestParametersFilters = Array<FilterNode>;
+/** Data type of the group-by field. */
 export type EditQueryRequestParametersGroupBysItemType = "string" | "number" | "boolean";
 export interface EditQueryRequestParametersGroupBysItem {
+  /** Data type of the group-by field. */
   type: EditQueryRequestParametersGroupBysItemType | (string & {});
+  /** Field name to group results by (e.g. $metadata.service, $metadata.statusCode). Group-bys name the field with `value`, not `key` as filters, calculations and havings do. */
   value: string;
 }
 /** Define how to group the results of the query. */
@@ -1526,9 +1538,12 @@ export type EditQueryResponseParametersDatasets = Array<string>;
 export type EditQueryResponseParametersFilterCombination = "and" | "or" | "AND" | "OR";
 /** Configure the Filters to apply to the query. Supports nested groups via kind: 'group'. */
 export type EditQueryResponseParametersFilters = Array<FilterNode>;
+/** Data type of the group-by field. */
 export type EditQueryResponseParametersGroupBysItemType = "string" | "number" | "boolean";
 export interface EditQueryResponseParametersGroupBysItem {
+  /** Data type of the group-by field. */
   type: EditQueryResponseParametersGroupBysItemType;
+  /** Field name to group results by (e.g. $metadata.service, $metadata.statusCode). Group-bys name the field with `value`, not `key` as filters, calculations and havings do. */
   value: string;
 }
 /** Define how to group the results of the query. */
@@ -1625,7 +1640,10 @@ export interface GetObservabilityUsageRequest {
   to: string;
   /** IANA timezone used to align daily bins to local midnight (e.g. 'America/Chicago'). Defaults to UTC. */
   tz?: string | undefined;
+  /** Group Cloudflare Traces by zone and return available zone names. */
+  includeZoneNames?: boolean | undefined;
 }
+export type GetObservabilityUsageResponseBreakdownItemResourceType = "zone";
 export interface GetObservabilityUsageResponseBreakdownItem {
   /** UTC timestamp for the start of the bucket. Bucket boundaries follow the requested tz. */
   bin: string;
@@ -1635,7 +1653,8 @@ export interface GetObservabilityUsageResponseBreakdownItem {
   dataset: string;
   /** ABR-adjusted total event size in bytes for this bucket. */
   eventSize: number;
-  /** Worker or service name that produced the events. */
+  resourceType?: GetObservabilityUsageResponseBreakdownItemResourceType | null | undefined;
+  /** Worker, service or zone name. Empty when the name is unavailable. */
   service: string;
 }
 /** Event counts and sizes grouped by dataset and service, bucketed by day. */
@@ -1715,9 +1734,12 @@ export type GetQueryResponseParametersDatasets = Array<string>;
 export type GetQueryResponseParametersFilterCombination = "and" | "or" | "AND" | "OR";
 /** Configure the Filters to apply to the query. Supports nested groups via kind: 'group'. */
 export type GetQueryResponseParametersFilters = Array<FilterNode>;
+/** Data type of the group-by field. */
 export type GetQueryResponseParametersGroupBysItemType = "string" | "number" | "boolean";
 export interface GetQueryResponseParametersGroupBysItem {
+  /** Data type of the group-by field. */
   type: GetQueryResponseParametersGroupBysItemType;
+  /** Field name to group results by (e.g. $metadata.service, $metadata.statusCode). Group-bys name the field with `value`, not `key` as filters, calculations and havings do. */
   value: string;
 }
 /** Define how to group the results of the query. */
@@ -2149,6 +2171,14 @@ export interface TelemetryEventWorkersCpuTimeMs {
 }
 /** Cloudflare Workers event information that enriches your logs for identifying and debugging issues. */
 export type TelemetryEventWorkers = TelemetryEventWorkersObject | TelemetryEventWorkersCpuTimeMs;
+export interface SpanLink {
+  /** Span ID of the linked span. */
+  spanId: string;
+  /** Trace ID of the linked span. */
+  traceId: string;
+}
+/** Span links recorded on this span: the spans it points at, usually in another trace. Empty when it has none; absent where links aren't read, such as live tail. */
+export type TelemetryEventLinks = Array<SpanLink>;
 export type TelemetryEventSourceMap = { [key: string]: unknown | undefined };
 /** Raw log payload. May be a string or a structured object depending on how the log was emitted. */
 export type TelemetryEventSource = string | TelemetryEventSourceMap;
@@ -2162,6 +2192,8 @@ export interface TelemetryEvent {
   workers?: TelemetryEventWorkers | null | undefined;
   /** The dataset this event belongs to (e.g. cloudflare-workers). */
   dataset: string;
+  /** Span links recorded on this span: the spans it points at, usually in another trace. Empty when it has none; absent where links aren't read, such as live tail. */
+  links?: TelemetryEventLinks | null | undefined;
   /** Raw log payload. May be a string or a structured object depending on how the log was emitted. */
   source: TelemetryEventSource;
   /** Event timestamp as a Unix epoch in milliseconds. */
@@ -2288,9 +2320,12 @@ export type QueryRunQueryParametersDatasets = Array<string>;
 export type QueryRunQueryParametersFilterCombination = "and" | "or" | "AND" | "OR";
 /** Configure the Filters to apply to the query. Supports nested groups via kind: 'group'. */
 export type QueryRunQueryParametersFilters = Array<FilterNode>;
+/** Data type of the group-by field. */
 export type QueryRunQueryParametersGroupBysItemType = "string" | "number" | "boolean";
 export interface QueryRunQueryParametersGroupBysItem {
+  /** Data type of the group-by field. */
   type: QueryRunQueryParametersGroupBysItemType;
+  /** Field name to group results by (e.g. $metadata.service, $metadata.statusCode). Group-bys name the field with `value`, not `key` as filters, calculations and havings do. */
   value: string;
 }
 /** Define how to group the results of the query. */
@@ -2575,9 +2610,12 @@ export type WorkersObservabilityQueryParametersDatasets = Array<string>;
 export type WorkersObservabilityQueryParametersFilterCombination = "and" | "or" | "AND" | "OR";
 /** Configure the Filters to apply to the query. Supports nested groups via kind: 'group'. */
 export type WorkersObservabilityQueryParametersFilters = Array<FilterNode>;
+/** Data type of the group-by field. */
 export type WorkersObservabilityQueryParametersGroupBysItemType = "string" | "number" | "boolean";
 export interface WorkersObservabilityQueryParametersGroupBysItem {
+  /** Data type of the group-by field. */
   type: WorkersObservabilityQueryParametersGroupBysItemType;
+  /** Field name to group results by (e.g. $metadata.service, $metadata.statusCode). Group-bys name the field with `value`, not `key` as filters, calculations and havings do. */
   value: string;
 }
 /** Define how to group the results of the query. */
@@ -2792,7 +2830,7 @@ export type QueryTelemetryRequestParametersGroupBysItemType = "string" | "number
 export interface QueryTelemetryRequestParametersGroupBysItem {
   /** Data type of the group-by field. */
   type: QueryTelemetryRequestParametersGroupBysItemType | (string & {});
-  /** Field name to group results by (e.g. $metadata.service, $metadata.statusCode). */
+  /** Field name to group results by (e.g. $metadata.service, $metadata.statusCode). Group-bys name the field with `value`, not `key` as filters, calculations and havings do. */
   value: string;
 }
 /** Fields to group calculation results by. Only applicable when the query view is 'calculations'. Produces per-group aggregate values. */
@@ -2886,7 +2924,7 @@ export interface QueryTelemetryRequest {
   offsetDirection?: string | undefined;
   /** Query parameters defining what data to retrieve -- filters, calculations, group-bys, and ordering. In practice this should always be provided for ad-hoc queries. Only omit when executing a previously saved query by queryId. Use the keys and values endpoints to discover available fields before building filters. */
   parameters?: QueryTelemetryRequestParameters | undefined;
-  /** Identifier for the query. When parameters are omitted, this ID is used to load a previously saved query's parameters. When providing parameters inline, pass any identifier (e.g. an ad-hoc ID). */
+  /** Identifier for the query. Always required, including for ad-hoc queries that provide parameters inline. When parameters are omitted, this ID is used to load a previously saved query's parameters. When providing parameters inline, pass any identifier (e.g. an ad-hoc ID); it is not used to look up a saved query. */
   queryId: string;
   /** Timeframe for the query using Unix timestamps in milliseconds. 'from' must be earlier than 'to'. Narrower timeframes produce faster responses and more specific results. */
   timeframe: CreateSharedQueryRequestTimeframe;
@@ -3523,7 +3561,7 @@ export const getSharedQuery: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c9, 0) as any as S.Schema<GetSharedQueryRequest>,
-  output: __S(394, __c12, 10) as any as S.Schema<GetSharedQueryResponse>,
+  output: __S(396, __c12, 12) as any as S.Schema<GetSharedQueryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3605,7 +3643,7 @@ export const queryTelemetry: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(544, __c17, 0) as any as S.Schema<QueryTelemetryRequest>,
-  output: __S(394, __c12, 10) as any as S.Schema<QueryTelemetryResponse>,
+  output: __S(396, __c12, 12) as any as S.Schema<QueryTelemetryResponse>,
   errors: [InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3862,6 +3900,7 @@ function __c7(j: number): any {
           from: S.String.pipe(T.Query()),
           to: S.String.pipe(T.Query()),
           tz: S.optional(S.String.pipe(T.Query())),
+          includeZoneNames: S.optional(S.Boolean.pipe(T.Query(), T.StringEncoded())),
         })
           .pipe(
             T.Http({
@@ -3879,6 +3918,7 @@ function __c7(j: number): any {
           count: S.Number,
           dataset: S.String,
           eventSize: S.Number,
+          resourceType: S.optional(S.NullOr(S.String)),
           service: S.String,
         }),
       ).annotate({ identifier: "GetObservabilityUsageResponseBreakdownItem" });
@@ -4169,30 +4209,44 @@ function __c11(j: number): any {
     case 24:
       return S.Union([__S(372, __c11, 20), __S(375, __c11, 23)]);
     case 25:
-      return S.Union([S.String, __S(367, __c11, 15)]);
+      return S.suspend(() =>
+        S.Struct({
+          spanId: S.String,
+          traceId: S.String,
+        }),
+      ).annotate({ identifier: "SpanLink" });
     case 26:
+      return S.Array(__S(377, __c11, 25));
+    case 27:
+      return S.Union([S.String, __S(367, __c11, 15)]);
+    case 28:
       return S.suspend(() =>
         S.Struct({
           containers: S.optional(S.NullOr(__S(367, __c11, 15)).pipe(T.Body("$containers"))),
           metadata: __S(368, __c11, 16).pipe(T.Body("$metadata")),
           workers: S.optional(S.NullOr(__S(376, __c11, 24)).pipe(T.Body("$workers"))),
           dataset: S.String,
-          source: __S(377, __c11, 25),
+          links: S.optional(S.NullOr(__S(378, __c11, 26))),
+          source: __S(379, __c11, 27),
           timestamp: S.Number,
         }),
       ).annotate({ identifier: "TelemetryEvent" });
-    case 27:
-      return S.Array(__S(378, __c11, 26));
-    case 28:
+    case 29:
+      return S.Array(__S(380, __c11, 28));
+    case 30:
       return S.suspend(() =>
         S.Struct({
           key: S.String,
           type: S.String,
         }),
       ).annotate({ identifier: "GetSharedQueryResponseEventsField" });
-    case 29:
-      return S.Array(__S(380, __c11, 28));
-    case 30:
+    case 31:
+      return S.Array(__S(382, __c11, 30));
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           count: S.Number.pipe(T.Body("_count")),
@@ -4202,46 +4256,42 @@ function __c11(j: number): any {
           bin: S.optional(S.NullOr(S.Unknown)),
         }),
       ).annotate({ identifier: "GetSharedQueryResponseEventsSeriesItemDataItemAggregates" });
-    case 31:
+    case 1:
       return S.Record(S.String, __S(994, __c31, 2));
-  }
-}
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          aggregates: __S(382, __c11, 30),
+          aggregates: __S(384, __c12, 0),
           count: S.Number,
           errors: S.optional(S.NullOr(S.Number)),
-          groups: S.optional(S.NullOr(__S(383, __c11, 31))),
+          groups: S.optional(S.NullOr(__S(385, __c12, 1))),
           interval: S.Number,
           sampleInterval: S.Number,
         }),
       ).annotate({ identifier: "GetSharedQueryResponseEventsSeriesItemDataItem" });
-    case 1:
-      return S.Array(__S(384, __c12, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(385, __c12, 1),
-          time: S.String,
-        }),
-      ).annotate({ identifier: "GetSharedQueryResponseEventsSeriesItem" });
     case 3:
       return S.Array(__S(386, __c12, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
+          data: __S(387, __c12, 3),
+          time: S.String,
+        }),
+      ).annotate({ identifier: "GetSharedQueryResponseEventsSeriesItem" });
+    case 5:
+      return S.Array(__S(388, __c12, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
           count: S.optional(S.NullOr(S.Number)),
-          events: S.optional(S.NullOr(__S(379, __c11, 27))),
-          fields: S.optional(S.NullOr(__S(381, __c11, 29))),
-          series: S.optional(S.NullOr(__S(387, __c12, 3))),
+          events: S.optional(S.NullOr(__S(381, __c11, 29))),
+          fields: S.optional(S.NullOr(__S(383, __c11, 31))),
+          series: S.optional(S.NullOr(__S(389, __c12, 5))),
         }),
       ).annotate({ identifier: "GetSharedQueryEvents" });
-    case 5:
-      return S.Record(S.String, __S(379, __c11, 27));
-    case 6:
+    case 7:
+      return S.Record(S.String, __S(381, __c11, 29));
+    case 8:
       return S.suspend(() =>
         S.Struct({
           abrLevel: S.optional(S.NullOr(S.Number).pipe(T.Body("abr_level"))),
@@ -4250,7 +4300,7 @@ function __c12(j: number): any {
           rowsRead: S.Number.pipe(T.Body("rows_read")),
         }),
       ).annotate({ identifier: "QueryRunStatistics" });
-    case 7:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String,
@@ -4259,14 +4309,14 @@ function __c12(j: number): any {
           granularity: S.Number,
           id: S.String,
           query: __S(320, __c10, 0),
-          statistics: S.optional(S.NullOr(__S(390, __c12, 6))),
+          statistics: S.optional(S.NullOr(__S(392, __c12, 8))),
           status: S.String,
           timeframe: __S(1088, __c34, 0),
           updated: S.optional(S.NullOr(S.String)),
           userId: S.String,
         }),
       ).annotate({ identifier: "QueryRun" });
-    case 8:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           errors: S.optional(S.NullOr(__S(768, __c24, 0))),
@@ -4280,20 +4330,20 @@ function __c12(j: number): any {
           traceStartMs: S.Number,
         }),
       ).annotate({ identifier: "GetSharedQueryResponseTrace" });
-    case 9:
-      return S.Array(__S(392, __c12, 8));
-    case 10:
+    case 11:
+      return S.Array(__S(394, __c12, 10));
+    case 12:
       return S.suspend(() =>
         S.Struct({
           agents: S.optional(S.NullOr(__S(353, __c11, 1))),
           calculations: S.optional(S.NullOr(__S(363, __c11, 11))),
           compare: S.optional(S.NullOr(__S(363, __c11, 11))),
           distribution: S.optional(S.NullOr(__S(366, __c11, 14))),
-          events: S.optional(S.NullOr(__S(388, __c12, 4))),
-          invocations: S.optional(S.NullOr(__S(389, __c12, 5))),
-          run: __S(391, __c12, 7),
-          statistics: __S(390, __c12, 6),
-          traces: S.optional(S.NullOr(__S(393, __c12, 9))),
+          events: S.optional(S.NullOr(__S(390, __c12, 6))),
+          invocations: S.optional(S.NullOr(__S(391, __c12, 7))),
+          run: __S(393, __c12, 9),
+          statistics: __S(392, __c12, 8),
+          traces: S.optional(S.NullOr(__S(395, __c12, 11))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetSharedQueryResponse" });
   }

@@ -76,7 +76,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(8, __c1, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -159,7 +159,7 @@ export interface CreateTokenResponseScopesItem {
 export type CreateTokenResponseScopesList = Array<CreateTokenResponseScopesItem>;
 export interface CreateTokenResponse {
   /** The token ID (UUID format). */
-  key?: string | undefined;
+  key?: Redacted.Redacted<string> | undefined;
   /** Human-readable name for the token. */
   name?: string | undefined;
   /** Detailed description of token purpose. */
@@ -373,7 +373,7 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          key: S.optional(S.String),
+          key: S.optional(S.String.pipe(T.SensitiveValue({}))),
           name: S.optional(S.String),
           description: S.optional(S.NullOr(S.String)),
           token: S.optional(S.String.pipe(T.SensitiveValue({}))),

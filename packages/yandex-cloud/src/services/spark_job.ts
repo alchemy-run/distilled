@@ -4,11 +4,8 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { YandexCloudServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
-import {
-  YandexCloudGrpcProtocol,
-  type YandexCloudOpError,
-  type YandexCloudOpContext,
-} from "../protocol.ts";
+import { YandexCloudGrpcProtocol } from "../protocol-grpc.ts";
+import { type YandexCloudOpError, type YandexCloudOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -214,13 +211,13 @@ export interface GetJobResponse {
   /** Job Environment ID. */
   environmentId: string;
   /** Environment build revision. */
-  environmentBuildRevision: string;
+  environmentBuildRevision: bigint;
 }
 export interface ListJobsRequest {
   /** ID of the cluster to list Spark jobs of. */
   clusterId?: string | undefined;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than `page_size`, the service returns a `next_page_token` that can be used to get the next page of results in subsequent ListJobs requests. Acceptable values are 0 to 1000, inclusive. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set `page_token` to the `next_page_token` returned by a previous ListJobs request to get the next page of results. */
   pageToken?: string | undefined;
   /** String that describes a display filter. */
@@ -259,7 +256,7 @@ export interface Job {
   /** Job Environment ID. */
   environmentId: string;
   /** Environment build revision. */
-  environmentBuildRevision: string;
+  environmentBuildRevision: bigint;
 }
 export type JobList = Array<Job>;
 export interface ListJobsResponse {
@@ -274,7 +271,7 @@ export interface ListLogRequest {
   /** ID of the Spark job to return. */
   jobId?: string | undefined;
   /** The maximum length of job output per papge that should be returned. If the number of available output is larger tha `page_size`, the service returns a `next_page_token` that can be used to get the next page of job output in subsequent ListLog requests. Acceptable values are 0 to 1048576. Default value: 1048576. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set `page_token` to the `next_page_token` returned by a previous ListLog request to get the next page of results. */
   pageToken?: string | undefined;
 }
@@ -410,20 +407,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(8, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(8, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(9, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -463,43 +460,43 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          args: S.optional(__S(24, __c3, 0)),
-          jarFileUris: S.optional(__S(24, __c3, 0)),
-          fileUris: S.optional(__S(24, __c3, 0)),
-          archiveUris: S.optional(__S(24, __c3, 0)),
-          properties: S.optional(__S(25, __c3, 1)),
-          mainJarFileUri: S.optional(S.String),
-          mainClass: S.optional(S.String),
-          packages: S.optional(__S(24, __c3, 0)),
-          repositories: S.optional(__S(24, __c3, 0)),
-          excludePackages: S.optional(__S(24, __c3, 0)),
+          args: S.optional(__S(24, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
+          jarFileUris: S.optional(__S(24, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
+          fileUris: S.optional(__S(24, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
+          archiveUris: S.optional(__S(24, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
+          properties: S.optional(__S(25, __c3, 1)).pipe(S.withDecodingDefaultKey({})),
+          mainJarFileUri: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          mainClass: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          packages: S.optional(__S(24, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
+          repositories: S.optional(__S(24, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
+          excludePackages: S.optional(__S(24, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "SparkJob" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          args: S.optional(__S(24, __c3, 0)),
-          jarFileUris: S.optional(__S(24, __c3, 0)),
-          fileUris: S.optional(__S(24, __c3, 0)),
-          archiveUris: S.optional(__S(24, __c3, 0)),
-          properties: S.optional(__S(25, __c3, 1)),
-          mainPythonFileUri: S.optional(S.String),
-          pythonFileUris: S.optional(__S(24, __c3, 0)),
-          packages: S.optional(__S(24, __c3, 0)),
-          repositories: S.optional(__S(24, __c3, 0)),
-          excludePackages: S.optional(__S(24, __c3, 0)),
+          args: S.optional(__S(24, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
+          jarFileUris: S.optional(__S(24, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
+          fileUris: S.optional(__S(24, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
+          archiveUris: S.optional(__S(24, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
+          properties: S.optional(__S(25, __c3, 1)).pipe(S.withDecodingDefaultKey({})),
+          mainPythonFileUri: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          pythonFileUris: S.optional(__S(24, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
+          packages: S.optional(__S(24, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
+          repositories: S.optional(__S(24, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
+          excludePackages: S.optional(__S(24, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "PysparkJob" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          jarFileUris: S.optional(__S(24, __c3, 0)),
-          fileUris: S.optional(__S(24, __c3, 0)),
-          archiveUris: S.optional(__S(24, __c3, 0)),
-          properties: S.optional(__S(25, __c3, 1)),
-          packages: S.optional(__S(24, __c3, 0)),
-          repositories: S.optional(__S(24, __c3, 0)),
-          excludePackages: S.optional(__S(24, __c3, 0)),
+          jarFileUris: S.optional(__S(24, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
+          fileUris: S.optional(__S(24, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
+          archiveUris: S.optional(__S(24, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
+          properties: S.optional(__S(25, __c3, 1)).pipe(S.withDecodingDefaultKey({})),
+          packages: S.optional(__S(24, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
+          repositories: S.optional(__S(24, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
+          excludePackages: S.optional(__S(24, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "SparkConnectJob" });
   }
@@ -527,22 +524,24 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          clusterId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          clusterId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
           startedAt: S.optional(S.String),
           finishedAt: S.optional(S.String),
-          name: S.String,
-          createdBy: S.String,
-          status: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
           sparkJob: S.optional(__S(26, __c3, 2)),
           pysparkJob: S.optional(__S(27, __c3, 3)),
           sparkConnectJob: S.optional(__S(28, __c3, 4)),
-          uiUrl: S.String,
-          serviceAccountId: S.String,
-          connectUrl: S.String,
-          environmentId: S.String,
-          environmentBuildRevision: S.String,
+          uiUrl: S.String.pipe(S.withDecodingDefaultKey("")),
+          serviceAccountId: S.String.pipe(S.withDecodingDefaultKey("")),
+          connectUrl: S.String.pipe(S.withDecodingDefaultKey("")),
+          environmentId: S.String.pipe(S.withDecodingDefaultKey("")),
+          environmentBuildRevision: S.BigInt.pipe(T.BigIntString()).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
         }),
       ).annotate({ identifier: "GetJobResponse" });
   }
@@ -553,7 +552,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           clusterId: S.optional(S.String),
-          pageSize: S.optional(S.String),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           pageToken: S.optional(S.String),
           filter: S.optional(S.String),
         }).pipe(
@@ -570,8 +569,8 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          jobs: __S(49, __c6, 1),
-          nextPageToken: S.String,
+          jobs: __S(49, __c6, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListJobsResponse" });
   }
@@ -583,7 +582,7 @@ function __c7(j: number): any {
         S.Struct({
           clusterId: S.optional(S.String),
           jobId: S.optional(S.String),
-          pageSize: S.optional(S.String),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           pageToken: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -597,8 +596,8 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          content: S.String,
-          nextPageToken: S.String,
+          content: S.String.pipe(S.withDecodingDefaultKey("")),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListLogResponse" });
   }

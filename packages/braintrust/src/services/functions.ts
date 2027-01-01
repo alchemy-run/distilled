@@ -105,8 +105,11 @@ export type ChatCompletionContentPartImageWithTitleImageUrlDetailCase1 = "low";
 export type ChatCompletionContentPartImageWithTitleImageUrlDetailCase2 = "high";
 export type ChatCompletionContentPartImageWithTitleImageUrlDetail =
   | ChatCompletionContentPartImageWithTitleImageUrlDetailCase0
+  | (string & {})
   | ChatCompletionContentPartImageWithTitleImageUrlDetailCase1
-  | ChatCompletionContentPartImageWithTitleImageUrlDetailCase2;
+  | (string & {})
+  | ChatCompletionContentPartImageWithTitleImageUrlDetailCase2
+  | (string & {});
 export interface ChatCompletionContentPartImageWithTitleImageUrl {
   url: string;
   detail?: ChatCompletionContentPartImageWithTitleImageUrlDetail | undefined;
@@ -254,56 +257,68 @@ export interface PromptBlockDataNullishCase1 {
   type: PromptBlockDataNullishCase1Type;
   content: string;
 }
-export type PromptBlockDataNullishCase2Type = "decisions";
-export type PromptBlockDataNullishCase2InputCase1ItemRole =
+export type PromptBlockDataNullishCase2Type = "model_request";
+/** Provider-native request body for the specified model */
+export type PromptBlockDataNullishCase2RequestMap = { [key: string]: unknown | undefined };
+/** Provider-native request for a model from the model catalog */
+export interface PromptBlockDataNullishCase2 {
+  type: PromptBlockDataNullishCase2Type;
+  /** Model ID from the model catalog in `{provider}/{model}` format, for example `braintrust/jev-latest` */
+  model: string;
+  /** Provider-native request body for the specified model */
+  request: PromptBlockDataNullishCase2RequestMap;
+}
+export type PromptBlockDataNullishCase3Type = "decisions";
+export type PromptBlockDataNullishCase3InputCase1ItemRole =
   | "system"
   | "developer"
   | "user"
   | "assistant";
-export type PromptBlockDataNullishCase2InputCase1ItemContentCase1List =
+export type PromptBlockDataNullishCase3InputCase1ItemContentCase1List =
   Array<ChatCompletionContentPartText>;
-export type PromptBlockDataNullishCase2InputCase1ItemContent =
+export type PromptBlockDataNullishCase3InputCase1ItemContent =
   | string
-  | PromptBlockDataNullishCase2InputCase1ItemContentCase1List;
-export interface PromptBlockDataNullishCase2InputCase1Item {
-  role: PromptBlockDataNullishCase2InputCase1ItemRole | (string & {});
-  content: PromptBlockDataNullishCase2InputCase1ItemContent;
+  | PromptBlockDataNullishCase3InputCase1ItemContentCase1List;
+export interface PromptBlockDataNullishCase3InputCase1Item {
+  role: PromptBlockDataNullishCase3InputCase1ItemRole | (string & {});
+  content: PromptBlockDataNullishCase3InputCase1ItemContent;
 }
-export type PromptBlockDataNullishCase2InputCase1List =
-  Array<PromptBlockDataNullishCase2InputCase1Item>;
-export type PromptBlockDataNullishCase2Input = string | PromptBlockDataNullishCase2InputCase1List;
-export type PromptBlockDataNullishCase2QuestionsItemType = "predicate";
-export type PromptBlockDataNullishCase2QuestionsItemChoicesItemValue = string | boolean;
-export interface PromptBlockDataNullishCase2QuestionsItemChoicesItem {
-  value: PromptBlockDataNullishCase2QuestionsItemChoicesItemValue;
+export type PromptBlockDataNullishCase3InputCase1List =
+  Array<PromptBlockDataNullishCase3InputCase1Item>;
+export type PromptBlockDataNullishCase3Input = string | PromptBlockDataNullishCase3InputCase1List;
+export type PromptBlockDataNullishCase3QuestionsItemType = "predicate";
+export type PromptBlockDataNullishCase3QuestionsItemChoicesItemValue = string | boolean;
+export interface PromptBlockDataNullishCase3QuestionsItemChoicesItem {
+  value: PromptBlockDataNullishCase3QuestionsItemChoicesItemValue;
   description?: string | undefined;
 }
-export type PromptBlockDataNullishCase2QuestionsItemChoicesList =
-  Array<PromptBlockDataNullishCase2QuestionsItemChoicesItem>;
-export interface PromptBlockDataNullishCase2QuestionsItemLevelsItem {
+export type PromptBlockDataNullishCase3QuestionsItemChoicesList =
+  Array<PromptBlockDataNullishCase3QuestionsItemChoicesItem>;
+export interface PromptBlockDataNullishCase3QuestionsItemLevelsItem {
   label: string;
   description?: string | undefined;
 }
-export type PromptBlockDataNullishCase2QuestionsItemLevelsList =
-  Array<PromptBlockDataNullishCase2QuestionsItemLevelsItem>;
-export interface PromptBlockDataNullishCase2QuestionsItem {
+export type PromptBlockDataNullishCase3QuestionsItemLevelsList =
+  Array<PromptBlockDataNullishCase3QuestionsItemLevelsItem>;
+export interface PromptBlockDataNullishCase3QuestionsItem {
   name?: string | undefined;
   instructions: string;
-  type?: PromptBlockDataNullishCase2QuestionsItemType | (string & {}) | undefined;
-  choices?: PromptBlockDataNullishCase2QuestionsItemChoicesList | undefined;
-  levels?: PromptBlockDataNullishCase2QuestionsItemLevelsList | undefined;
+  type?: PromptBlockDataNullishCase3QuestionsItemType | (string & {}) | undefined;
+  choices?: PromptBlockDataNullishCase3QuestionsItemChoicesList | undefined;
+  levels?: PromptBlockDataNullishCase3QuestionsItemLevelsList | undefined;
 }
-export type PromptBlockDataNullishCase2QuestionsList =
-  Array<PromptBlockDataNullishCase2QuestionsItem>;
-export interface PromptBlockDataNullishCase2 {
-  type: PromptBlockDataNullishCase2Type;
-  input: PromptBlockDataNullishCase2Input;
-  questions: PromptBlockDataNullishCase2QuestionsList;
+export type PromptBlockDataNullishCase3QuestionsList =
+  Array<PromptBlockDataNullishCase3QuestionsItem>;
+export interface PromptBlockDataNullishCase3 {
+  type: PromptBlockDataNullishCase3Type;
+  input: PromptBlockDataNullishCase3Input;
+  questions: PromptBlockDataNullishCase3QuestionsList;
 }
 export type PromptBlockDataNullish =
   | PromptBlockDataNullishCase0
   | PromptBlockDataNullishCase1
-  | PromptBlockDataNullishCase2;
+  | PromptBlockDataNullishCase2
+  | PromptBlockDataNullishCase3;
 export type ModelParamsCase0ReasoningMode = "between_tools";
 export type ResponseFormatNullishCase0Type = "json_object";
 export interface ResponseFormatNullishCase0 {
@@ -343,15 +358,20 @@ export interface ModelParamsCase0ToolChoiceCase3 {
 }
 export type ModelParamsCase0ToolChoice =
   | ModelParamsCase0ToolChoiceCase0
+  | (string & {})
   | ModelParamsCase0ToolChoiceCase1
+  | (string & {})
   | ModelParamsCase0ToolChoiceCase2
+  | (string & {})
   | ModelParamsCase0ToolChoiceCase3;
 export type ModelParamsCase0FunctionCallCase0 = "auto";
 export type ModelParamsCase0FunctionCallCase1 = "none";
 export type ModelParamsCase0FunctionCallCase2 = ModelParamsCase0ToolChoiceCase3Function;
 export type ModelParamsCase0FunctionCall =
   | ModelParamsCase0FunctionCallCase0
+  | (string & {})
   | ModelParamsCase0FunctionCallCase1
+  | (string & {})
   | ModelParamsCase0ToolChoiceCase3Function;
 export type ModelParamsCase0StopList = Array<string>;
 export type ModelParamsCase0ReasoningEffort = "none" | "minimal" | "low" | "medium" | "high";
@@ -449,6 +469,8 @@ export type PromptParserNullishChoiceList = Array<string>;
 export interface PromptParserNullish {
   type: PromptParserNullishType | (string & {});
   use_cot: boolean;
+  /** Minimum probability for a yes/no answer to count as yes. Only valid when the prompt type is `model_request`. */
+  threshold?: number | undefined;
   /** Map of choices to scores (0-1). Used by scorers. */
   choice_scores?: PromptParserNullishChoiceScoresMap | undefined;
   /** List of valid choices without score mapping. Used by classifiers that deposit output to tags. */
@@ -657,7 +679,9 @@ export type FunctionDataCase1DataCase1RuntimeContextSdkMajorVersionCase0 = 3;
 export type FunctionDataCase1DataCase1RuntimeContextSdkMajorVersionCase1 = 4;
 export type FunctionDataCase1DataCase1RuntimeContextSdkMajorVersion =
   | FunctionDataCase1DataCase1RuntimeContextSdkMajorVersionCase0
-  | FunctionDataCase1DataCase1RuntimeContextSdkMajorVersionCase1;
+  | (number & {})
+  | FunctionDataCase1DataCase1RuntimeContextSdkMajorVersionCase1
+  | (number & {});
 export interface FunctionDataCase1DataCase1RuntimeContext {
   runtime: FunctionDataCase1DataCase1RuntimeContextRuntime | (string & {});
   version: string;
@@ -779,45 +803,60 @@ export interface PromptBlockDataCase1 {
   type: PromptBlockDataCase1Type;
   content: string;
 }
-export type PromptBlockDataCase2Type = "decisions";
-export type PromptBlockDataCase2InputCase1ItemRole = "system" | "developer" | "user" | "assistant";
-export type PromptBlockDataCase2InputCase1ItemContentCase1List =
-  Array<ChatCompletionContentPartText>;
-export type PromptBlockDataCase2InputCase1ItemContent =
-  | string
-  | PromptBlockDataCase2InputCase1ItemContentCase1List;
-export interface PromptBlockDataCase2InputCase1Item {
-  role: PromptBlockDataCase2InputCase1ItemRole | (string & {});
-  content: PromptBlockDataCase2InputCase1ItemContent;
-}
-export type PromptBlockDataCase2InputCase1List = Array<PromptBlockDataCase2InputCase1Item>;
-export type PromptBlockDataCase2Input = string | PromptBlockDataCase2InputCase1List;
-export type PromptBlockDataCase2QuestionsItemType = "predicate";
-export type PromptBlockDataCase2QuestionsItemChoicesItemValue = string | boolean;
-export interface PromptBlockDataCase2QuestionsItemChoicesItem {
-  value: PromptBlockDataCase2QuestionsItemChoicesItemValue;
-  description?: string | undefined;
-}
-export type PromptBlockDataCase2QuestionsItemChoicesList =
-  Array<PromptBlockDataCase2QuestionsItemChoicesItem>;
-export type PromptBlockDataCase2QuestionsItemLevelsItem =
-  PromptBlockDataNullishCase2QuestionsItemLevelsItem;
-export type PromptBlockDataCase2QuestionsItemLevelsList =
-  Array<PromptBlockDataNullishCase2QuestionsItemLevelsItem>;
-export interface PromptBlockDataCase2QuestionsItem {
-  name?: string | undefined;
-  instructions: string;
-  type?: PromptBlockDataCase2QuestionsItemType | (string & {}) | undefined;
-  choices?: PromptBlockDataCase2QuestionsItemChoicesList | undefined;
-  levels?: PromptBlockDataCase2QuestionsItemLevelsList | undefined;
-}
-export type PromptBlockDataCase2QuestionsList = Array<PromptBlockDataCase2QuestionsItem>;
+export type PromptBlockDataCase2Type = "model_request";
+/** Provider-native request body for the specified model */
+export type PromptBlockDataCase2RequestMap = { [key: string]: unknown | undefined };
+/** Provider-native request for a model from the model catalog */
 export interface PromptBlockDataCase2 {
   type: PromptBlockDataCase2Type;
-  input: PromptBlockDataCase2Input;
-  questions: PromptBlockDataCase2QuestionsList;
+  /** Model ID from the model catalog in `{provider}/{model}` format, for example `braintrust/jev-latest` */
+  model: string;
+  /** Provider-native request body for the specified model */
+  request: PromptBlockDataCase2RequestMap;
 }
-export type PromptBlockData = PromptBlockDataCase0 | PromptBlockDataCase1 | PromptBlockDataCase2;
+export type PromptBlockDataCase3Type = "decisions";
+export type PromptBlockDataCase3InputCase1ItemRole = "system" | "developer" | "user" | "assistant";
+export type PromptBlockDataCase3InputCase1ItemContentCase1List =
+  Array<ChatCompletionContentPartText>;
+export type PromptBlockDataCase3InputCase1ItemContent =
+  | string
+  | PromptBlockDataCase3InputCase1ItemContentCase1List;
+export interface PromptBlockDataCase3InputCase1Item {
+  role: PromptBlockDataCase3InputCase1ItemRole | (string & {});
+  content: PromptBlockDataCase3InputCase1ItemContent;
+}
+export type PromptBlockDataCase3InputCase1List = Array<PromptBlockDataCase3InputCase1Item>;
+export type PromptBlockDataCase3Input = string | PromptBlockDataCase3InputCase1List;
+export type PromptBlockDataCase3QuestionsItemType = "predicate";
+export type PromptBlockDataCase3QuestionsItemChoicesItemValue = string | boolean;
+export interface PromptBlockDataCase3QuestionsItemChoicesItem {
+  value: PromptBlockDataCase3QuestionsItemChoicesItemValue;
+  description?: string | undefined;
+}
+export type PromptBlockDataCase3QuestionsItemChoicesList =
+  Array<PromptBlockDataCase3QuestionsItemChoicesItem>;
+export type PromptBlockDataCase3QuestionsItemLevelsItem =
+  PromptBlockDataNullishCase3QuestionsItemLevelsItem;
+export type PromptBlockDataCase3QuestionsItemLevelsList =
+  Array<PromptBlockDataNullishCase3QuestionsItemLevelsItem>;
+export interface PromptBlockDataCase3QuestionsItem {
+  name?: string | undefined;
+  instructions: string;
+  type?: PromptBlockDataCase3QuestionsItemType | (string & {}) | undefined;
+  choices?: PromptBlockDataCase3QuestionsItemChoicesList | undefined;
+  levels?: PromptBlockDataCase3QuestionsItemLevelsList | undefined;
+}
+export type PromptBlockDataCase3QuestionsList = Array<PromptBlockDataCase3QuestionsItem>;
+export interface PromptBlockDataCase3 {
+  type: PromptBlockDataCase3Type;
+  input: PromptBlockDataCase3Input;
+  questions: PromptBlockDataCase3QuestionsList;
+}
+export type PromptBlockData =
+  | PromptBlockDataCase0
+  | PromptBlockDataCase1
+  | PromptBlockDataCase2
+  | PromptBlockDataCase3;
 export interface GraphNodeCase7 {
   /** The description of the node */
   description?: string | null | undefined;
@@ -1254,12 +1293,43 @@ export interface Function {
   /** JSON schema for the function's parameters and return type */
   function_schema?: CreateFunctionRequestFunctionSchema | null | undefined;
 }
+export interface DeleteFunctionRequest {
+  /** Function id */
+  function_id: string;
+}
+/** The deletion record `DELETE /v1/function/{id}` returns. It carries no `name`, `prompt_data` or `function_data`. */
+export interface DeleteFunctionResponse {
+  /** Unique identifier for the deleted function */
+  id: string;
+  /** The transaction id of the delete */
+  _xact_id: string;
+  /** Unique identifier for the project that the function belonged under */
+  project_id: string;
+  /** A literal 'p' which identifies the object as a project prompt or function */
+  log_id: FunctionLogId;
+  /** Unique identifier for the organization */
+  org_id: string;
+  /** Slug of the deleted function */
+  slug: string;
+  /** When the delete was recorded */
+  created: string;
+  /** Always true: the record marks the object deleted */
+  _object_delete: boolean;
+}
+export interface GetFunctionRequest {
+  /** Function id */
+  function_id: string;
+  /** Retrieve prompt at a specific version. The version id can either be a transaction id (e.g. '1000192656880881099') or a version identifier (e.g. '81cd05ee665fdfb3'). */
+  version?: string | undefined;
+  /** Filter by environment slug. Cannot be used together with `version`. For `GET /v1/prompt`, return prompts associated with the environment at their assigned versions. Pagination applies to the matching prompts. */
+  environment?: string | undefined;
+}
 /** Any relevant metadata to log on the span. For prompts, this is available as the `metadata` template variable. For code functions, this is passed through hooks and is not added to `input`. */
-export type CreateFunctionInvokeRequestMetadataMap = { [key: string]: unknown | undefined };
+export type InvokeFunctionRequestMetadataMap = { [key: string]: unknown | undefined };
 /** Any relevant tags to log on the span. */
-export type CreateFunctionInvokeRequestTagsList = Array<string>;
+export type InvokeFunctionRequestTagsList = Array<string>;
 /** If the function is an LLM, additional messages to pass along to it */
-export type CreateFunctionInvokeRequestMessagesList = Array<ChatCompletionMessageParam>;
+export type InvokeFunctionRequestMessagesList = Array<ChatCompletionMessageParam>;
 export type InvokeParentCase0ObjectType = "project_logs" | "experiment" | "playground_logs";
 /** Identifiers for the row to log a subspan under */
 export interface InvokeParentCase0RowIds {
@@ -1286,17 +1356,17 @@ export interface InvokeParentCase0 {
 export type InvokeParent = InvokeParentCase0 | string;
 /** The mode format of the returned value (defaults to 'auto') */
 export type StreamingMode = "auto" | "parallel" | "json" | "text";
-export interface CreateFunctionInvokeRequestMcpAuthValue {
+export interface InvokeFunctionRequestMcpAuthValue {
   /** The OAuth token to use */
   oauth_token?: Redacted.Redacted<string> | undefined;
 }
 /** Map of MCP server URL to auth credentials */
-export type CreateFunctionInvokeRequestMcpAuthMap = {
-  [key: string]: CreateFunctionInvokeRequestMcpAuthValue | undefined;
+export type InvokeFunctionRequestMcpAuthMap = {
+  [key: string]: InvokeFunctionRequestMcpAuthValue | undefined;
 };
 /** Partial function definition to merge with the function being invoked. Fields are validated against the function type's schema at runtime. For facets: { preprocessor?, prompt?, model? }. For prompts: { model?, ... }. */
-export type CreateFunctionInvokeRequestOverridesMap = { [key: string]: unknown | undefined };
-export interface CreateFunctionInvokeRequest {
+export type InvokeFunctionRequestOverridesMap = { [key: string]: unknown | undefined };
+export interface InvokeFunctionRequest {
   /** Function id */
   function_id: string;
   /** A label identifying the caller, used to attribute usage */
@@ -1308,35 +1378,45 @@ export interface CreateFunctionInvokeRequest {
   /** The expected output of the function */
   expected?: unknown | undefined;
   /** Any relevant metadata to log on the span. For prompts, this is available as the `metadata` template variable. For code functions, this is passed through hooks and is not added to `input`. */
-  metadata?: CreateFunctionInvokeRequestMetadataMap | null | undefined;
+  metadata?: InvokeFunctionRequestMetadataMap | null | undefined;
   /** Any relevant tags to log on the span. */
-  tags?: CreateFunctionInvokeRequestTagsList | null | undefined;
+  tags?: InvokeFunctionRequestTagsList | null | undefined;
   /** If the function is an LLM, additional messages to pass along to it */
-  messages?: CreateFunctionInvokeRequestMessagesList | undefined;
+  messages?: InvokeFunctionRequestMessagesList | undefined;
   parent?: InvokeParent | undefined;
-  /** Whether to stream the response. If true, results will be returned in the Braintrust SSE format. */
+  /** Stream the result as Server-Sent Events instead of one JSON body. Only `invokeFunction.stream(input)` sends it, and emits each `InvokeFunctionStreamEvent` as it arrives; the plain call's input leaves it out. */
   stream?: boolean | null | undefined;
   mode?: StreamingMode | (string & {}) | null | undefined;
   /** If true, throw an error if one of the variables in the prompt is not present in the input */
   strict?: boolean | null | undefined;
   /** Map of MCP server URL to auth credentials */
-  mcp_auth?: CreateFunctionInvokeRequestMcpAuthMap | undefined;
+  mcp_auth?: InvokeFunctionRequestMcpAuthMap | undefined;
   /** Partial function definition to merge with the function being invoked. Fields are validated against the function type's schema at runtime. For facets: { preprocessor?, prompt?, model? }. For prompts: { model?, ... }. */
-  overrides?: CreateFunctionInvokeRequestOverridesMap | null | undefined;
+  overrides?: InvokeFunctionRequestOverridesMap | null | undefined;
   /** Name of the AI provider secret to pin this invocation to. */
   endpoint_name?: string | null | undefined;
   /** The version of the function */
   version?: string | undefined;
 }
-export type CreateFunctionInvokeResponse = unknown;
-export interface DeleteFunctionRequest {
-  /** Function id */
-  function_id: string;
+export type InvokeFunctionResponse = unknown;
+/** The event names an invoke stream carries (`start`, `done` and `error` are handled by the framing) */
+export type InvokeFunctionStreamEventName =
+  | "text_delta"
+  | "reasoning_delta"
+  | "json_delta"
+  | "console"
+  | "progress";
+/** One Server-Sent Event of a streamed invoke */
+export interface InvokeFunctionStreamEvent {
+  /** The event's name */
+  event: InvokeFunctionStreamEventName;
+  /** The event's data: a string for `text_delta` and `reasoning_delta` (a chunk of text), a string for `json_delta` (the raw text of a fragment of the function's JSON result; concatenate them and parse the whole), `{ stream, message }` for `console`, a progress record for `progress` */
+  data: unknown;
 }
 export type IdsCase1List = Array<string>;
 /** Filter search results to a particular set of object IDs. To specify a list of IDs, include the query param multiple times */
 export type Ids = string | IdsCase1List;
-export interface GetFunctionRequest {
+export interface ListFunctionsRequest {
   /** Limit the number of objects to return */
   limit?: number | undefined;
   /** Pagination cursor id. For example, if the final item in the last page you fetched had an id of `foo`, pass `starting_after=foo` to fetch the next page. Note: you may only pass one of `starting_after` and `ending_before` */
@@ -1361,25 +1441,17 @@ export interface GetFunctionRequest {
   org_name?: string | undefined;
 }
 /** A list of function objects */
-export type GetFunctionResponseObjectsList = Array<Function>;
-export interface GetFunctionResponse {
+export type ListFunctionsResponseObjectsList = Array<Function>;
+export interface ListFunctionsResponse {
   /** A list of function objects */
-  objects: GetFunctionResponseObjectsList;
-}
-export interface GetFunctionByFunctionIdRequest {
-  /** Function id */
-  function_id: string;
-  /** Retrieve prompt at a specific version. The version id can either be a transaction id (e.g. '1000192656880881099') or a version identifier (e.g. '81cd05ee665fdfb3'). */
-  version?: string | undefined;
-  /** Filter by environment slug. Cannot be used together with `version`. For `GET /v1/prompt`, return prompts associated with the environment at their assigned versions. Pagination applies to the matching prompts. */
-  environment?: string | undefined;
+  objects: ListFunctionsResponseObjectsList;
 }
 /** A list of tags for the prompt */
-export type PutFunctionRequestTagsList = Array<string>;
-export type PutFunctionRequestOrigin = CreateFunctionRequestOrigin;
+export type ReplaceFunctionRequestTagsList = Array<string>;
+export type ReplaceFunctionRequestOrigin = CreateFunctionRequestOrigin;
 /** JSON schema for the function's parameters and return type */
-export type PutFunctionRequestFunctionSchema = CreateFunctionRequestFunctionSchema;
-export interface PutFunctionRequest {
+export type ReplaceFunctionRequestFunctionSchema = CreateFunctionRequestFunctionSchema;
+export interface ReplaceFunctionRequest {
   /** Unique identifier for the project that the prompt belongs under */
   project_id: string;
   /** Name of the prompt */
@@ -1390,7 +1462,7 @@ export interface PutFunctionRequest {
   description?: string | null | undefined;
   prompt_data?: PromptDataNullish | null | undefined;
   /** A list of tags for the prompt */
-  tags?: PutFunctionRequestTagsList | null | undefined;
+  tags?: ReplaceFunctionRequestTagsList | null | undefined;
   function_type?: FunctionTypeEnumNullish | (string & {}) | null | undefined;
   function_data: FunctionData;
   origin?: CreateFunctionRequestOrigin | null | undefined;
@@ -1494,7 +1566,9 @@ export type FunctionDataNullishCase1DataCase1RuntimeContextSdkMajorVersionCase0 
 export type FunctionDataNullishCase1DataCase1RuntimeContextSdkMajorVersionCase1 = 4;
 export type FunctionDataNullishCase1DataCase1RuntimeContextSdkMajorVersion =
   | FunctionDataNullishCase1DataCase1RuntimeContextSdkMajorVersionCase0
-  | FunctionDataNullishCase1DataCase1RuntimeContextSdkMajorVersionCase1;
+  | (number & {})
+  | FunctionDataNullishCase1DataCase1RuntimeContextSdkMajorVersionCase1
+  | (number & {});
 export interface FunctionDataNullishCase1DataCase1RuntimeContext {
   runtime: FunctionDataNullishCase1DataCase1RuntimeContextRuntime | (string & {});
   version: string;
@@ -1712,6 +1786,8 @@ export interface UpdateFunctionRequest {
   function_id: string;
   /** Name of the prompt */
   name?: string | null | undefined;
+  /** Unique identifier for the function within its project */
+  slug?: string | undefined;
   /** Textual description of the prompt */
   description?: string | null | undefined;
   prompt_data?: PromptDataNullish | null | undefined;
@@ -1728,7 +1804,7 @@ export const createFunction: API.OperationMethod<
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateFunctionRequest>,
-  output: __S(42, __c2, 10) as any as S.Schema<Function>,
+  output: __S(167, __c5, 7) as any as S.Schema<Function>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -1737,34 +1813,16 @@ export const createFunction: API.OperationMethod<
   span: "CreateFunction",
 }));
 
-export type CreateFunctionInvokeError = BraintrustOpError;
-/** Invoke function Run the specified function with the provided input and return its result. Use `version` to select a specific function version, `parent` to attach the call to a trace, and `stream` to receive results in the Braintrust SSE format. */
-export const createFunctionInvoke: API.OperationMethod<
-  CreateFunctionInvokeRequest,
-  CreateFunctionInvokeResponse,
-  CreateFunctionInvokeError,
-  BraintrustOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(51, __c3, 3) as any as S.Schema<CreateFunctionInvokeRequest>,
-  output: __S(52, __c3, 4) as any as S.Schema<CreateFunctionInvokeResponse>,
-  errors: [],
-  serviceErrors: BraintrustServiceErrors,
-  protocol: BraintrustProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "CreateFunctionInvoke",
-}));
-
 export type DeleteFunctionError = BadRequest | Forbidden | BraintrustOpError;
 /** Delete function Delete a function object by its id */
 export const deleteFunction: API.OperationMethod<
   DeleteFunctionRequest,
-  Function,
+  DeleteFunctionResponse,
   DeleteFunctionError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<DeleteFunctionRequest>,
-  output: __S(42, __c2, 10) as any as S.Schema<Function>,
+  input: __S(192, __c6, 0) as any as S.Schema<DeleteFunctionRequest>,
+  output: __S(193, __c6, 1) as any as S.Schema<DeleteFunctionResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -1774,23 +1832,63 @@ export const deleteFunction: API.OperationMethod<
 }));
 
 export type GetFunctionError = BadRequest | Forbidden | BraintrustOpError;
-/** List functions List out all functions. The functions are sorted by creation date, with the most recently-created functions coming first */
-export const getFunction: API.PaginatedOperationMethod<
+/** Get function Get a function object by its id */
+export const getFunction: API.OperationMethod<
   GetFunctionRequest,
-  GetFunctionResponse,
+  Function,
   GetFunctionError,
+  BraintrustOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(224, __c7, 0) as any as S.Schema<GetFunctionRequest>,
+  output: __S(167, __c5, 7) as any as S.Schema<Function>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: BraintrustServiceErrors,
+  protocol: BraintrustProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetFunction",
+}));
+
+export type InvokeFunctionError = BraintrustOpError;
+/** Invoke function Run the specified function with the provided input and return its result. Use `version` to select a specific function version, `parent` to attach the call to a trace, and `stream` to receive results in the Braintrust SSE format. */
+export const invokeFunction: API.StreamableOperationMethod<
+  Omit<InvokeFunctionRequest, "stream">,
+  InvokeFunctionResponse,
+  InvokeFunctionError,
+  BraintrustOpContext,
+  InvokeFunctionStreamEvent
+> = /*@__PURE__*/ API.makeStreamable(() => ({
+  input: __S(261, __c8, 5) as any as S.Schema<InvokeFunctionRequest>,
+  output: __S(262, __c8, 6) as any as S.Schema<InvokeFunctionResponse>,
+  errors: [],
+  serviceErrors: BraintrustServiceErrors,
+  protocol: BraintrustProtocol,
+  retry: Retry.Retry,
+  framing: T.sse,
+  items: __S(263, __c8, 7),
+  streamInput: { stream: true },
+  telemetry: TELEMETRY,
+  span: "InvokeFunction",
+})) as any;
+
+export type ListFunctionsError = BadRequest | Forbidden | BraintrustOpError;
+/** List functions List out all functions. The functions are sorted by creation date, with the most recently-created functions coming first */
+export const listFunctions: API.PaginatedOperationMethod<
+  ListFunctionsRequest,
+  ListFunctionsResponse,
+  ListFunctionsError,
   BraintrustOpContext,
   Function
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(80, __c5, 0) as any as S.Schema<GetFunctionRequest>,
-    output: __S(82, __c5, 2) as any as S.Schema<GetFunctionResponse>,
+    input: __S(289, __c9, 1) as any as S.Schema<ListFunctionsRequest>,
+    output: __S(291, __c9, 3) as any as S.Schema<ListFunctionsResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: BraintrustServiceErrors,
     protocol: BraintrustProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "GetFunction",
+    span: "ListFunctions",
     pagination: {
       mode: "keyset",
       inputToken: "starting_after",
@@ -1802,40 +1900,22 @@ export const getFunction: API.PaginatedOperationMethod<
   paginateKeyset,
 ) as any;
 
-export type GetFunctionByFunctionIdError = BadRequest | Forbidden | BraintrustOpError;
-/** Get function Get a function object by its id */
-export const getFunctionByFunctionId: API.OperationMethod<
-  GetFunctionByFunctionIdRequest,
-  Function,
-  GetFunctionByFunctionIdError,
-  BraintrustOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<GetFunctionByFunctionIdRequest>,
-  output: __S(42, __c2, 10) as any as S.Schema<Function>,
-  errors: [BadRequest, Forbidden],
-  serviceErrors: BraintrustServiceErrors,
-  protocol: BraintrustProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetFunctionByFunctionId",
-}));
-
-export type PutFunctionError = BadRequest | Forbidden | BraintrustOpError;
+export type ReplaceFunctionError = BadRequest | Forbidden | BraintrustOpError;
 /** Create or replace function Create or replace function. If there is an existing function in the project with the same slug as the one specified in the request, a new version of the function will be appended and returned */
-export const putFunction: API.OperationMethod<
-  PutFunctionRequest,
+export const replaceFunction: API.OperationMethod<
+  ReplaceFunctionRequest,
   Function,
-  PutFunctionError,
+  ReplaceFunctionError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<PutFunctionRequest>,
-  output: __S(42, __c2, 10) as any as S.Schema<Function>,
+  input: __S(320, __c10, 0) as any as S.Schema<ReplaceFunctionRequest>,
+  output: __S(167, __c5, 7) as any as S.Schema<Function>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PutFunction",
+  span: "ReplaceFunction",
 }));
 
 export type UpdateFunctionError = BadRequest | Forbidden | BraintrustOpError;
@@ -1846,8 +1926,8 @@ export const updateFunction: API.OperationMethod<
   UpdateFunctionError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<UpdateFunctionRequest>,
-  output: __S(42, __c2, 10) as any as S.Schema<Function>,
+  input: __S(352, __c11, 0) as any as S.Schema<UpdateFunctionRequest>,
+  output: __S(167, __c5, 7) as any as S.Schema<Function>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -1866,12 +1946,12 @@ function __c0(j: number): any {
           name: S.String,
           slug: S.String,
           description: S.optional(S.NullOr(S.String)),
-          prompt_data: S.optional(S.NullOr(__S(39, __c2, 7))),
-          tags: S.optional(S.NullOr(__S(17, __c1, 1))),
+          prompt_data: S.optional(S.NullOr(__S(109, __c3, 13))),
+          tags: S.optional(S.NullOr(__S(60, __c1, 28))),
           function_type: S.optional(S.NullOr(S.String)),
-          function_data: S.Unknown,
-          origin: S.optional(S.NullOr(__S(40, __c2, 8))),
-          function_schema: S.optional(S.NullOr(__S(41, __c2, 9))),
+          function_data: __S(164, __c5, 4),
+          origin: S.optional(S.NullOr(__S(165, __c5, 5))),
+          function_schema: S.optional(S.NullOr(__S(166, __c5, 6))),
         }).pipe(T.Http({ method: "POST", uri: "/v1/function", code: 200 })),
       ).annotate({ identifier: "CreateFunctionRequest" });
   }
@@ -1879,8 +1959,170 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          ttl: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ChatCompletionContentPartTextCacheControl" });
     case 1:
+      return S.suspend(() =>
+        S.Struct({
+          text: S.optional(S.String),
+          type: S.String,
+          cache_control: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "ChatCompletionContentPartText" });
+    case 2:
+      return S.Array(__S(33, __c1, 1));
+    case 3:
+      return S.Union([S.String, __S(34, __c1, 2)]);
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          content: S.optional(__S(35, __c1, 3)),
+          role: S.String,
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ChatCompletionMessageParamCase0" });
+    case 5:
+      return S.Union([S.String, S.String, S.String]);
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          url: S.String,
+          detail: S.optional(__S(37, __c1, 5)),
+        }),
+      ).annotate({ identifier: "ChatCompletionContentPartImageWithTitleImageUrl" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          image_url: __S(38, __c1, 6),
+          type: S.String,
+          cache_control: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "ChatCompletionContentPartImageWithTitle" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.String,
+          format: S.String,
+        }),
+      ).annotate({ identifier: "ChatCompletionContentPartInputAudioWithTitleInputAudio" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          input_audio: __S(40, __c1, 8),
+          type: S.String,
+          cache_control: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "ChatCompletionContentPartInputAudioWithTitle" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          file_data: S.optional(S.String),
+          filename: S.optional(S.String),
+          file_id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ChatCompletionContentPartFileFile" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          file: __S(42, __c1, 10),
+          type: S.String,
+          cache_control: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "ChatCompletionContentPartFileWithTitle" });
+    case 12:
+      return S.Union([__S(33, __c1, 1), __S(39, __c1, 7), __S(41, __c1, 9), __S(43, __c1, 11)]);
+    case 13:
+      return S.Array(__S(44, __c1, 12));
+    case 14:
+      return S.Union([S.String, __S(45, __c1, 13)]);
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          content: S.optional(__S(46, __c1, 14)),
+          role: S.String,
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ChatCompletionMessageParamCase1" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          arguments: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "ChatCompletionMessageParamCase2FunctionCall" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          function: __S(48, __c1, 16),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ChatCompletionMessageToolCall" });
+    case 18:
+      return S.Array(__S(49, __c1, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.String)),
+          content: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ChatCompletionMessageReasoning" });
+    case 20:
+      return S.Array(__S(51, __c1, 19));
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          role: S.String,
+          content: S.optional(S.NullOr(__S(35, __c1, 3))),
+          function_call: S.optional(S.NullOr(__S(48, __c1, 16))),
+          name: S.optional(S.NullOr(S.String)),
+          tool_calls: S.optional(S.NullOr(__S(50, __c1, 18))),
+          reasoning: S.optional(S.NullOr(__S(52, __c1, 20))),
+          reasoning_signature: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ChatCompletionMessageParamCase2" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          content: S.optional(__S(35, __c1, 3)),
+          role: S.String,
+          tool_call_id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ChatCompletionMessageParamCase3" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          content: S.NullOr(S.String),
+          name: S.String,
+          role: S.String,
+        }),
+      ).annotate({ identifier: "ChatCompletionMessageParamCase4" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          role: S.String,
+          content: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ChatCompletionMessageParamCase6" });
+    case 25:
+      return S.Union([
+        __S(36, __c1, 4),
+        __S(47, __c1, 15),
+        __S(53, __c1, 21),
+        __S(54, __c1, 22),
+        __S(55, __c1, 23),
+        __S(36, __c1, 4),
+        __S(56, __c1, 24),
+      ]);
+    case 26:
+      return S.Array(__S(57, __c1, 25));
+    case 27:
+      return S.Record(S.String, S.Unknown);
+    case 28:
       return S.Array(S.String);
   }
 }
@@ -1889,26 +2131,279 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          model: S.optional(S.String),
-          params: S.optional(S.Unknown),
-          position: S.optional(S.String),
-          endpoint_name: S.optional(S.NullOr(S.String)),
+          type: S.String,
+          messages: __S(58, __c1, 26),
+          tools: S.optional(S.String),
         }),
-      ).annotate({ identifier: "PromptOptionsNullish" });
+      ).annotate({ identifier: "PromptBlockDataNullishCase0" });
     case 1:
-      return S.Record(S.String, S.Number);
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          content: S.String,
+        }),
+      ).annotate({ identifier: "PromptBlockDataNullishCase1" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
+          model: S.String,
+          request: __S(59, __c1, 27),
+        }),
+      ).annotate({ identifier: "PromptBlockDataNullishCase2" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          role: S.String,
+          content: __S(35, __c1, 3),
+        }),
+      ).annotate({ identifier: "PromptBlockDataNullishCase3InputCase1Item" });
+    case 4:
+      return S.Array(__S(67, __c2, 3));
+    case 5:
+      return S.Union([S.String, __S(68, __c2, 4)]);
+    case 6:
+      return S.Union([S.String, S.Boolean]);
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          value: __S(70, __c2, 6),
+          description: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PromptBlockDataNullishCase3QuestionsItemChoicesItem" });
+    case 8:
+      return S.Array(__S(71, __c2, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          label: S.String,
+          description: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PromptBlockDataNullishCase3QuestionsItemLevelsItem" });
+    case 10:
+      return S.Array(__S(73, __c2, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          instructions: S.String,
+          type: S.optional(S.String),
+          choices: S.optional(__S(72, __c2, 8)),
+          levels: S.optional(__S(74, __c2, 10)),
+        }),
+      ).annotate({ identifier: "PromptBlockDataNullishCase3QuestionsItem" });
+    case 12:
+      return S.Array(__S(75, __c2, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          input: __S(69, __c2, 5),
+          questions: __S(76, __c2, 12),
+        }),
+      ).annotate({ identifier: "PromptBlockDataNullishCase3" });
+    case 14:
+      return S.Union([__S(64, __c2, 0), __S(65, __c2, 1), __S(66, __c2, 2), __S(77, __c2, 13)]);
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ResponseFormatNullishCase0" });
+    case 16:
+      return S.Union([__S(59, __c1, 27), S.String]);
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          description: S.optional(S.String),
+          schema: S.optional(__S(80, __c2, 16)),
+          strict: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "ResponseFormatJsonSchema" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          json_schema: __S(81, __c2, 17),
+        }),
+      ).annotate({ identifier: "ResponseFormatNullishCase1" });
+    case 19:
+      return S.Union([__S(79, __c2, 15), __S(82, __c2, 18), __S(79, __c2, 15)]);
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+        }),
+      ).annotate({ identifier: "ModelParamsCase0ToolChoiceCase3Function" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          function: __S(84, __c2, 20),
+        }),
+      ).annotate({ identifier: "ModelParamsCase0ToolChoiceCase3" });
+    case 22:
+      return S.Union([S.String, S.String, S.String, __S(85, __c2, 21)]);
+    case 23:
+      return S.Union([S.String, S.String, __S(84, __c2, 20)]);
+    case 24:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            enable_thinking: S.optional(S.Boolean),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ModelParamsCase0ChatTemplateKwargs" });
+    case 25:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            use_cache: S.optional(S.Boolean),
+            reasoning_mode: S.optional(S.String),
+            reasoning_enabled: S.optional(S.Boolean),
+            reasoning_budget: S.optional(S.Number),
+            temperature: S.optional(S.Number),
+            top_p: S.optional(S.Number),
+            max_tokens: S.optional(S.Number),
+            max_completion_tokens: S.optional(S.Number),
+            frequency_penalty: S.optional(S.Number),
+            presence_penalty: S.optional(S.Number),
+            response_format: S.optional(S.NullOr(__S(83, __c2, 19))),
+            tool_choice: S.optional(__S(86, __c2, 22)),
+            function_call: S.optional(__S(87, __c2, 23)),
+            n: S.optional(S.Number),
+            stop: S.optional(__S(60, __c1, 28)),
+            reasoning_effort: S.optional(S.String),
+            chat_template_kwargs: S.optional(__S(88, __c2, 24)),
+            verbosity: S.optional(S.String),
+            service_tier: S.optional(S.String),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ModelParamsCase0" });
+    case 26:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            use_cache: S.optional(S.Boolean),
+            reasoning_mode: S.optional(S.String),
+            reasoning_enabled: S.optional(S.Boolean),
+            reasoning_budget: S.optional(S.Number),
+            max_tokens: S.Number,
+            temperature: S.Number,
+            top_p: S.optional(S.Number),
+            top_k: S.optional(S.Number),
+            stop_sequences: S.optional(__S(60, __c1, 28)),
+            max_tokens_to_sample: S.optional(S.Number),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ModelParamsCase1" });
+    case 27:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            use_cache: S.optional(S.Boolean),
+            reasoning_mode: S.optional(S.String),
+            reasoning_enabled: S.optional(S.Boolean),
+            reasoning_budget: S.optional(S.Number),
+            temperature: S.optional(S.Number),
+            maxOutputTokens: S.optional(S.Number),
+            topP: S.optional(S.Number),
+            topK: S.optional(S.Number),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ModelParamsCase2" });
+    case 28:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            use_cache: S.optional(S.Boolean),
+            reasoning_mode: S.optional(S.String),
+            reasoning_enabled: S.optional(S.Boolean),
+            reasoning_budget: S.optional(S.Number),
+            temperature: S.optional(S.Number),
+            topK: S.optional(S.Number),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ModelParamsCase3" });
+    case 29:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            use_cache: S.optional(S.Boolean),
+            reasoning_mode: S.optional(S.String),
+            reasoning_enabled: S.optional(S.Boolean),
+            reasoning_budget: S.optional(S.Number),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ModelParamsCase4" });
+    case 30:
+      return S.Union([
+        __S(89, __c2, 25),
+        __S(90, __c2, 26),
+        __S(91, __c2, 27),
+        __S(92, __c2, 28),
+        __S(93, __c2, 29),
+      ]);
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          model: S.optional(S.String),
+          params: S.optional(__S(94, __c2, 30)),
+          position: S.optional(S.String),
+          endpoint_name: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PromptOptionsNullish" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Number);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
           use_cot: S.Boolean,
-          choice_scores: S.optional(__S(33, __c2, 1)),
-          choice: S.optional(__S(17, __c1, 1)),
+          threshold: S.optional(S.Number),
+          choice_scores: S.optional(__S(96, __c3, 0)),
+          choice: S.optional(__S(60, __c1, 28)),
           allow_no_match: S.optional(S.Boolean),
           allow_skip: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "PromptParserNullish" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          version: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PreprocessorIdCase0" });
     case 3:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          name: S.String,
+          function_type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PreprocessorIdCase1" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          code: S.String,
+        }),
+      ).annotate({ identifier: "PreprocessorIdCase2" });
+    case 5:
+      return S.Union([__S(98, __c3, 2), __S(99, __c3, 3), __S(100, __c3, 4)]);
+    case 6:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
@@ -1918,11 +2413,31 @@ function __c2(j: number): any {
           function_type: S.optional(S.String),
         }),
       ).annotate({ identifier: "PromptDataNullishToolFunctionsItem" });
-    case 4:
-      return S.Array(__S(35, __c2, 3));
-    case 5:
-      return S.Record(S.String, S.Unknown);
-    case 6:
+    case 7:
+      return S.Array(__S(102, __c3, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          is_disabled: S.optional(S.Boolean),
+          enabled_tools: S.optional(S.NullOr(__S(60, __c1, 28))),
+        }),
+      ).annotate({ identifier: "PromptDataNullishMcpValueCase0" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          url: S.String,
+          is_disabled: S.optional(S.Boolean),
+          enabled_tools: S.optional(S.NullOr(__S(60, __c1, 28))),
+        }),
+      ).annotate({ identifier: "PromptDataNullishMcpValueCase1" });
+    case 10:
+      return S.Union([__S(104, __c3, 8), __S(105, __c3, 9)]);
+    case 11:
+      return S.Record(S.String, __S(106, __c3, 10));
+    case 12:
       return S.suspend(() =>
         S.Struct({
           prompt_id: S.optional(S.String),
@@ -1930,20 +2445,421 @@ function __c2(j: number): any {
           prompt_version: S.optional(S.String),
         }),
       ).annotate({ identifier: "PromptDataNullishOrigin" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          prompt: S.optional(S.NullOr(__S(78, __c2, 14))),
+          options: S.optional(S.NullOr(__S(95, __c2, 31))),
+          parser: S.optional(S.NullOr(__S(97, __c3, 1))),
+          preprocessor: S.optional(S.NullOr(__S(101, __c3, 5))),
+          tool_functions: S.optional(S.NullOr(__S(103, __c3, 7))),
+          template_format: S.optional(S.NullOr(S.String)),
+          mcp: S.optional(S.NullOr(__S(107, __c3, 11))),
+          origin: S.optional(S.NullOr(__S(108, __c3, 12))),
+        }),
+      ).annotate({ identifier: "PromptDataNullish" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          runtime: S.String,
+          version: S.String,
+        }),
+      ).annotate({ identifier: "FunctionDataCase1DataCase0RuntimeContext" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          index: S.Number,
+        }),
+      ).annotate({ identifier: "FunctionDataCase1DataCase0LocationCase0PositionCase1" });
+    case 16:
+      return S.Union([__S(79, __c2, 15), __S(111, __c3, 15), __S(111, __c3, 15)]);
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          eval_name: S.String,
+          position: __S(112, __c3, 16),
+        }),
+      ).annotate({ identifier: "FunctionDataCase1DataCase0LocationCase0" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          provider: S.String,
+          snapshot_ref: S.String,
+        }),
+      ).annotate({ identifier: "FunctionDataCase1DataCase0LocationCase2SandboxSpecCase0" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          provider: S.String,
+        }),
+      ).annotate({ identifier: "FunctionDataCase1DataCase0LocationCase2SandboxSpecCase1" });
+    case 20:
+      return S.Union([__S(114, __c3, 18), __S(115, __c3, 19)]);
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          sandbox_spec: __S(116, __c3, 20),
+          entrypoints: S.optional(__S(60, __c1, 28)),
+          eval_name: S.String,
+          parameters: S.optional(__S(59, __c1, 27)),
+          evaluator_definition: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "FunctionDataCase1DataCase0LocationCase2" });
+    case 22:
+      return S.Union([__S(113, __c3, 17), __S(111, __c3, 15), __S(117, __c3, 21)]);
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          runtime_context: __S(110, __c3, 14),
+          location: __S(118, __c3, 22),
+          bundle_id: S.optional(S.NullOr(S.String)),
+          preview: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "FunctionDataCase1DataCase0" });
+    case 24:
+      return S.Union([S.Number, S.Number]);
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          runtime: S.String,
+          version: S.String,
+          sdk_major_version: S.optional(__S(120, __c3, 24)),
+        }),
+      ).annotate({ identifier: "FunctionDataCase1DataCase1RuntimeContext" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          runtime_context: __S(121, __c3, 25),
+          code: S.String,
+          code_hash: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FunctionDataCase1DataCase1" });
+    case 27:
+      return S.Union([__S(119, __c3, 23), __S(122, __c3, 26)]);
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          data: __S(123, __c3, 27),
+        }),
+      ).annotate({ identifier: "FunctionDataCase1" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          x: S.Number,
+          y: S.Number,
+        }),
+      ).annotate({ identifier: "GraphNodeCase0Position" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.NullOr(S.String)),
+          position: S.optional(S.NullOr(__S(125, __c3, 29))),
+          type: S.String,
+          function: __S(59, __c1, 27),
+        }),
+      ).annotate({ identifier: "GraphNodeCase0" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.NullOr(S.String)),
+          position: S.optional(S.NullOr(__S(125, __c3, 29))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "GraphNodeCase1" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.NullOr(S.String)),
+          position: S.optional(S.NullOr(__S(125, __c3, 29))),
+          type: S.String,
+          value: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "GraphNodeCase3" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.NullOr(S.String)),
+          position: S.optional(S.NullOr(__S(125, __c3, 29))),
+          type: S.String,
+          expr: S.String,
+        }),
+      ).annotate({ identifier: "GraphNodeCase4" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.NullOr(S.String)),
+          position: S.optional(S.NullOr(__S(125, __c3, 29))),
+          type: S.String,
+          condition: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "GraphNodeCase5" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.NullOr(S.String)),
+          position: S.optional(S.NullOr(__S(125, __c3, 29))),
+          type: S.String,
+          prompt: __S(78, __c2, 14),
+        }),
+      ).annotate({ identifier: "GraphNodeCase7" });
+    case 4:
+      return S.Union([
+        __S(126, __c3, 30),
+        __S(127, __c3, 31),
+        __S(127, __c3, 31),
+        __S(128, __c4, 0),
+        __S(129, __c4, 1),
+        __S(130, __c4, 2),
+        __S(127, __c3, 31),
+        __S(131, __c4, 3),
+      ]);
+    case 5:
+      return S.Record(S.String, __S(132, __c4, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          node: S.String,
+          variable: S.String,
+        }),
+      ).annotate({ identifier: "GraphEdgeSource" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          prompt: S.optional(S.NullOr(S.Unknown)),
-          options: S.optional(S.NullOr(__S(32, __c2, 0))),
-          parser: S.optional(S.NullOr(__S(34, __c2, 2))),
-          preprocessor: S.optional(S.NullOr(S.Unknown)),
-          tool_functions: S.optional(S.NullOr(__S(36, __c2, 4))),
-          template_format: S.optional(S.NullOr(S.String)),
-          mcp: S.optional(S.NullOr(__S(37, __c2, 5))),
-          origin: S.optional(S.NullOr(__S(38, __c2, 6))),
+          source: __S(134, __c4, 6),
+          target: __S(134, __c4, 6),
+          purpose: S.String,
         }),
-      ).annotate({ identifier: "PromptDataNullish" });
+      ).annotate({ identifier: "GraphEdge" });
     case 8:
+      return S.Record(S.String, __S(135, __c4, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          nodes: __S(133, __c4, 5),
+          edges: __S(136, __c4, 8),
+        }),
+      ).annotate({ identifier: "GraphData" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          endpoint: S.String,
+          eval_name: S.String,
+          parameters: __S(59, __c1, 27),
+          parameters_version: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "FunctionDataCase3" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          name: S.String,
+          function_type: S.optional(S.String),
+          config: S.optional(S.NullOr(__S(59, __c1, 27))),
+        }),
+      ).annotate({ identifier: "FunctionDataCase4" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          preprocessor: S.optional(S.NullOr(__S(101, __c3, 5))),
+          prompt: S.String,
+          model: S.optional(S.String),
+          embedding_model: S.optional(S.String),
+          no_match_pattern: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FacetData" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          prompt: S.String,
+          model: S.optional(S.String),
+          embedding_model: S.optional(S.String),
+          no_match_pattern: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BatchedFacetDataFacetsItem" });
+    case 14:
+      return S.Array(__S(141, __c4, 13));
+    case 15:
+      return S.Record(S.String, S.String);
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          algorithm: S.String,
+          dimension_reduction: S.String,
+          sample_size: S.optional(S.Number),
+          n_clusters: S.optional(S.Number),
+          min_cluster_size: S.optional(S.Number),
+          min_samples: S.optional(S.Number),
+          hierarchy_threshold: S.optional(S.Number),
+          naming_model: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TopicMapGenerationSettings" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          source_facet: S.String,
+          source_facet_function: S.optional(__S(102, __c3, 6)),
+          embedding_model: S.String,
+          bundle_key: S.optional(S.String),
+          report_key: S.optional(S.String),
+          topic_names: S.optional(__S(143, __c4, 15)),
+          generation_settings: S.optional(__S(144, __c4, 16)),
+          disable_reconciliation: S.optional(S.Boolean),
+          reconcile_mode: S.optional(S.String),
+          distance_threshold: S.optional(S.Number),
+          btql_filter: S.optional(S.String),
+          automation_btql_filter: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TopicMapData" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          function_name: S.String,
+          topic_map_id: S.optional(S.String),
+          topic_map_data: __S(145, __c4, 17),
+        }),
+      ).annotate({ identifier: "BatchedFacetDataTopicMapsValueItem" });
+    case 19:
+      return S.Array(__S(146, __c4, 18));
+    case 20:
+      return S.Record(S.String, __S(147, __c4, 19));
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          preprocessor: S.optional(S.NullOr(__S(101, __c3, 5))),
+          facets: __S(142, __c4, 14),
+          topic_maps: S.optional(__S(148, __c4, 20)),
+        }),
+      ).annotate({ identifier: "BatchedFacetData" });
+    case 22:
+      return S.Record(S.String, __S(59, __c1, 27));
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          properties: __S(150, __c4, 22),
+          required: S.optional(__S(60, __c1, 28)),
+          additionalProperties: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "FunctionDataCase7Schema" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          data: __S(59, __c1, 27),
+          __schema: __S(151, __c4, 23),
+        }),
+      ).annotate({ identifier: "FunctionDataCase7" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          server_url: S.String,
+          agent_name: S.String,
+        }),
+      ).annotate({ identifier: "FunctionDataCase9ConfigCase0AgentCase0" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          authentication: S.optional(S.String),
+          credentials_secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          server_url: S.String,
+        }),
+      ).annotate({ identifier: "FunctionDataCase9ConfigCase0AgentCase1" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          phone_number: S.String,
+        }),
+      ).annotate({ identifier: "FunctionDataCase9ConfigCase0AgentCase2" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          uri: S.String,
+        }),
+      ).annotate({ identifier: "FunctionDataCase9ConfigCase0AgentCase3" });
+    case 29:
+      return S.Union([
+        __S(153, __c4, 25),
+        __S(154, __c4, 26),
+        __S(155, __c4, 27),
+        __S(156, __c4, 28),
+      ]);
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          initiator: S.optional(S.String),
+          timeout_seconds: S.optional(S.Number),
+          modality: S.optional(S.String),
+          agent: __S(157, __c4, 29),
+        }),
+      ).annotate({ identifier: "FunctionDataCase9ConfigCase0" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          command: S.String,
+          args: S.optional(__S(60, __c1, 28)),
+          cwd: S.String,
+          permissions: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FunctionDataCase9ConfigCase1AgentCase1" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([__S(153, __c4, 25), __S(159, __c4, 31)]);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          initiator: S.optional(S.String),
+          timeout_seconds: S.optional(S.Number),
+          modality: S.String,
+          agent: __S(160, __c5, 0),
+        }),
+      ).annotate({ identifier: "FunctionDataCase9ConfigCase1" });
+    case 2:
+      return S.Union([__S(158, __c4, 30), __S(161, __c5, 1)]);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          config: __S(162, __c5, 2),
+        }),
+      ).annotate({ identifier: "FunctionDataCase9" });
+    case 4:
+      return S.Union([
+        __S(79, __c2, 15),
+        __S(124, __c3, 28),
+        __S(137, __c4, 9),
+        __S(138, __c4, 10),
+        __S(139, __c4, 11),
+        __S(140, __c4, 12),
+        __S(149, __c4, 21),
+        __S(152, __c4, 24),
+        __S(145, __c4, 17),
+        __S(163, __c5, 3),
+      ]);
+    case 5:
       return S.suspend(() =>
         S.Struct({
           object_type: S.String,
@@ -1951,14 +2867,14 @@ function __c2(j: number): any {
           internal: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "CreateFunctionRequestOrigin" });
-    case 9:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           parameters: S.optional(S.Unknown),
           returns: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "CreateFunctionRequestFunctionSchema" });
-    case 10:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -1970,92 +2886,15 @@ function __c2(j: number): any {
           slug: S.String,
           description: S.optional(S.NullOr(S.String)),
           created: S.optional(S.NullOr(S.String)),
-          prompt_data: S.optional(S.NullOr(__S(39, __c2, 7))),
-          tags: S.optional(S.NullOr(__S(17, __c1, 1))),
-          metadata: S.optional(S.NullOr(__S(16, __c1, 0))),
+          prompt_data: S.optional(S.NullOr(__S(109, __c3, 13))),
+          tags: S.optional(S.NullOr(__S(60, __c1, 28))),
+          metadata: S.optional(S.NullOr(__S(59, __c1, 27))),
           function_type: S.optional(S.NullOr(S.String)),
-          function_data: S.Unknown,
-          origin: S.optional(S.NullOr(__S(40, __c2, 8))),
-          function_schema: S.optional(S.NullOr(__S(41, __c2, 9))),
+          function_data: __S(164, __c5, 4),
+          origin: S.optional(S.NullOr(__S(165, __c5, 5))),
+          function_schema: S.optional(S.NullOr(__S(166, __c5, 6))),
         }),
       ).annotate({ identifier: "Function" });
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Unknown);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          oauth_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "CreateFunctionInvokeRequestMcpAuthValue" });
-    case 2:
-      return S.Record(S.String, __S(49, __c3, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          function_id: S.String.pipe(T.Label()),
-          request_source: S.optional(S.String),
-          input: S.optional(S.Unknown),
-          input_is_row: S.optional(S.Boolean),
-          expected: S.optional(S.Unknown),
-          metadata: S.optional(S.NullOr(__S(16, __c1, 0))),
-          tags: S.optional(S.NullOr(__S(17, __c1, 1))),
-          messages: S.optional(__S(48, __c3, 0)),
-          parent: S.optional(S.Unknown),
-          stream: S.optional(S.NullOr(S.Boolean)),
-          mode: S.optional(S.NullOr(S.String)),
-          strict: S.optional(S.NullOr(S.Boolean)),
-          mcp_auth: S.optional(__S(50, __c3, 2)),
-          overrides: S.optional(S.NullOr(__S(16, __c1, 0))),
-          endpoint_name: S.optional(S.NullOr(S.String)),
-          version: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/function/{function_id}/invoke", code: 200 })),
-      ).annotate({ identifier: "CreateFunctionInvokeRequest" });
-    case 4:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
-        identifier: "CreateFunctionInvokeResponse",
-      });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          function_id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "DELETE", uri: "/v1/function/{function_id}", code: 200 })),
-      ).annotate({ identifier: "DeleteFunctionRequest" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          limit: S.optional(S.Number.pipe(T.Query())),
-          starting_after: S.optional(S.String.pipe(T.Query())),
-          ending_before: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(S.Unknown.pipe(T.Query())),
-          function_name: S.optional(S.String.pipe(T.Query())),
-          project_name: S.optional(S.String.pipe(T.Query())),
-          project_id: S.optional(S.String.pipe(T.Query())),
-          slug: S.optional(S.String.pipe(T.Query())),
-          version: S.optional(S.String.pipe(T.Query())),
-          environment: S.optional(S.String.pipe(T.Query())),
-          org_name: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/function", code: 200 })),
-      ).annotate({ identifier: "GetFunctionRequest" });
-    case 1:
-      return S.Array(__S(42, __c2, 10));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          objects: __S(81, __c5, 1),
-        }),
-      ).annotate({ identifier: "GetFunctionResponse" });
   }
 }
 function __c6(j: number): any {
@@ -2064,13 +2903,129 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           function_id: S.String.pipe(T.Label()),
-          version: S.optional(S.String.pipe(T.Query())),
-          environment: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/function/{function_id}", code: 200 })),
-      ).annotate({ identifier: "GetFunctionByFunctionIdRequest" });
+        }).pipe(T.Http({ method: "DELETE", uri: "/v1/function/{function_id}", code: 200 })),
+      ).annotate({ identifier: "DeleteFunctionRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          _xact_id: S.String,
+          project_id: S.String,
+          log_id: S.String,
+          org_id: S.String,
+          slug: S.String,
+          created: S.String,
+          _object_delete: S.Boolean,
+        }),
+      ).annotate({ identifier: "DeleteFunctionResponse" });
   }
 }
 function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          function_id: S.String.pipe(T.Label()),
+          version: S.optional(S.String.pipe(T.Query())),
+          environment: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/function/{function_id}", code: 200 })),
+      ).annotate({ identifier: "GetFunctionRequest" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          span_id: S.String,
+          root_span_id: S.String,
+        }),
+      ).annotate({ identifier: "InvokeParentCase0RowIds" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          object_type: S.String,
+          object_id: S.String,
+          row_ids: S.optional(S.NullOr(__S(256, __c8, 0))),
+          propagated_event: S.optional(S.NullOr(__S(59, __c1, 27))),
+        }),
+      ).annotate({ identifier: "InvokeParentCase0" });
+    case 2:
+      return S.Union([__S(257, __c8, 1), S.String]);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          oauth_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "InvokeFunctionRequestMcpAuthValue" });
+    case 4:
+      return S.Record(S.String, __S(259, __c8, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          function_id: S.String.pipe(T.Label()),
+          request_source: S.optional(S.String),
+          input: S.optional(S.Unknown),
+          input_is_row: S.optional(S.Boolean),
+          expected: S.optional(S.Unknown),
+          metadata: S.optional(S.NullOr(__S(59, __c1, 27))),
+          tags: S.optional(S.NullOr(__S(60, __c1, 28))),
+          messages: S.optional(__S(58, __c1, 26)),
+          parent: S.optional(__S(258, __c8, 2)),
+          stream: S.optional(S.NullOr(S.Boolean)),
+          mode: S.optional(S.NullOr(S.String)),
+          strict: S.optional(S.NullOr(S.Boolean)),
+          mcp_auth: S.optional(__S(260, __c8, 4)),
+          overrides: S.optional(S.NullOr(__S(59, __c1, 27))),
+          endpoint_name: S.optional(S.NullOr(S.String)),
+          version: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/function/{function_id}/invoke", code: 200 })),
+      ).annotate({ identifier: "InvokeFunctionRequest" });
+    case 6:
+      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+        identifier: "InvokeFunctionResponse",
+      });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          event: S.String,
+          data: S.Unknown,
+        }),
+      ).annotate({ identifier: "InvokeFunctionStreamEvent" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([S.String, __S(60, __c1, 28)]);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          limit: S.optional(S.Number.pipe(T.Query())),
+          starting_after: S.optional(S.String.pipe(T.Query())),
+          ending_before: S.optional(S.String.pipe(T.Query())),
+          ids: S.optional(__S(288, __c9, 0).pipe(T.Query())),
+          function_name: S.optional(S.String.pipe(T.Query())),
+          project_name: S.optional(S.String.pipe(T.Query())),
+          project_id: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+          version: S.optional(S.String.pipe(T.Query())),
+          environment: S.optional(S.String.pipe(T.Query())),
+          org_name: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/function", code: 200 })),
+      ).annotate({ identifier: "ListFunctionsRequest" });
+    case 2:
+      return S.Array(__S(167, __c5, 7));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          objects: __S(290, __c9, 2),
+        }),
+      ).annotate({ identifier: "ListFunctionsResponse" });
+  }
+}
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2079,27 +3034,28 @@ function __c7(j: number): any {
           name: S.String,
           slug: S.String,
           description: S.optional(S.NullOr(S.String)),
-          prompt_data: S.optional(S.NullOr(__S(39, __c2, 7))),
-          tags: S.optional(S.NullOr(__S(17, __c1, 1))),
+          prompt_data: S.optional(S.NullOr(__S(109, __c3, 13))),
+          tags: S.optional(S.NullOr(__S(60, __c1, 28))),
           function_type: S.optional(S.NullOr(S.String)),
-          function_data: S.Unknown,
-          origin: S.optional(S.NullOr(__S(40, __c2, 8))),
-          function_schema: S.optional(S.NullOr(__S(41, __c2, 9))),
+          function_data: __S(164, __c5, 4),
+          origin: S.optional(S.NullOr(__S(165, __c5, 5))),
+          function_schema: S.optional(S.NullOr(__S(166, __c5, 6))),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/function", code: 200 })),
-      ).annotate({ identifier: "PutFunctionRequest" });
+      ).annotate({ identifier: "ReplaceFunctionRequest" });
   }
 }
-function __c8(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           function_id: S.String.pipe(T.Label()),
           name: S.optional(S.NullOr(S.String)),
+          slug: S.optional(S.String),
           description: S.optional(S.NullOr(S.String)),
-          prompt_data: S.optional(S.NullOr(__S(39, __c2, 7))),
-          function_data: S.optional(S.NullOr(S.Unknown)),
-          tags: S.optional(S.NullOr(__S(17, __c1, 1))),
+          prompt_data: S.optional(S.NullOr(__S(109, __c3, 13))),
+          function_data: S.optional(S.NullOr(__S(164, __c5, 4))),
+          tags: S.optional(S.NullOr(__S(60, __c1, 28))),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/function/{function_id}", code: 200 })),
       ).annotate({ identifier: "UpdateFunctionRequest" });
   }

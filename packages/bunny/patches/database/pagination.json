@@ -1,0 +1,16 @@
+{
+  "description": "The spec does not mark the database list as paginated, so callers read one page. `GET /v3/databases` pages by number: `page` is 1-based and required (`page=0` -> 400 \"Failed to deserialize query string: page: invalid value: integer `0`, expected a nonzero u32\"), `perPage` is the page size (50 when absent, clamped to 1..1000: `perPage=0` and `perPage=1001` both answer 200), and the body is `{ Items, CurrentPage, TotalItems, HasMoreItems }` where `CurrentPage` echoes the page asked for. Observed live 2026-12-19 with two databases and `perPage=1`: page 1 -> one item, `CurrentPage: 1, TotalItems: 2, HasMoreItems: true`; page 2 -> the other item, `HasMoreItems: false`; page 3 -> 200 with `Items: []`, `CurrentPage: 3`. `outputToken` is `CurrentPage`, which never runs ahead of the request, so core `paginatePageNumber` adds one per page and stops at the empty page.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.database#ListDatabasesV3/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "outputToken": "CurrentPage",
+        "items": "Items",
+        "pageSize": "perPage"
+      }
+    }
+  ]
+}

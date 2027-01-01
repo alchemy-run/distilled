@@ -75,7 +75,7 @@ export interface Blob {
   /** Content-addressable identifier of the blob. */
   digest: string;
   /** Size of the blob, specified in bytes. */
-  size: string;
+  size: bigint;
   /** List of blob urls. */
   urls: StringList;
 }
@@ -88,7 +88,7 @@ export interface GetImageResponse {
   /** Content-addressable identifier of the Docker image. */
   digest: string;
   /** Compressed size of the Docker image, specified in bytes. */
-  compressedSize: string;
+  compressedSize: bigint;
   /** Configuration of the Docker image. */
   config?: Blob | undefined;
   /** Layers of the Docker image. */
@@ -106,7 +106,7 @@ export interface ListImagesRequest {
   /** ID of the folder to list Docker images in. [folder_id] is ignored if a [ListImagesRequest.repository_name] or a [ListImagesRequest.registry_id] are specified in the request. To get the folder ID use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListImagesResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListImagesResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** A filter expression that filters resources listed in the response. The expression must specify: 1. The field name. Currently you can use filtering only on [Image.name] field. 2. An `=` operator. 3. The value in double quotes (`"`). Must be a maximum of 256 characters long and match the regular expression `[a-z0-9]+(?:[._-][a-z0-9]+)*(/([a-z0-9]+(?:[._-][a-z0-9]+)*))`. */
@@ -123,7 +123,7 @@ export interface Image {
   /** Content-addressable identifier of the Docker image. */
   digest: string;
   /** Compressed size of the Docker image, specified in bytes. */
-  compressedSize: string;
+  compressedSize: bigint;
   /** Configuration of the Docker image. */
   config?: Blob | undefined;
   /** Layers of the Docker image. */
@@ -225,20 +225,20 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(1, __c0, 1),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(1, __c0, 1).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(2, __c0, 2)),
           response: S.optional(S.Unknown),
@@ -270,10 +270,10 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          digest: S.String,
-          size: S.String,
-          urls: __S(8, __c2, 0),
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          digest: S.String.pipe(S.withDecodingDefaultKey("")),
+          size: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          urls: __S(8, __c2, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Blob" });
     case 2:
@@ -281,13 +281,13 @@ function __c2(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          name: S.String,
-          digest: S.String,
-          compressedSize: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          digest: S.String.pipe(S.withDecodingDefaultKey("")),
+          compressedSize: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           config: S.optional(__S(9, __c2, 1)),
-          layers: __S(10, __c2, 2),
-          tags: __S(8, __c2, 0),
+          layers: __S(10, __c2, 2).pipe(S.withDecodingDefaultKey([])),
+          tags: __S(8, __c2, 0).pipe(S.withDecodingDefaultKey([])),
           createdAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetImageResponse" });
@@ -301,7 +301,7 @@ function __c3(j: number): any {
           registryId: S.optional(S.String.pipe(T.Query())),
           repositoryName: S.optional(S.String.pipe(T.Query())),
           folderId: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -319,8 +319,8 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          images: __S(13, __c3, 1),
-          nextPageToken: S.String,
+          images: __S(13, __c3, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListImagesResponse" });
   }

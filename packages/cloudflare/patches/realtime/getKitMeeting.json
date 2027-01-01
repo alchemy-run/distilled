@@ -1,0 +1,17 @@
+{
+  "description": "Type the missing meeting on getKitMeeting. Probed live 2026-12-19: GET and PATCH \u2026/realtime/kit/{app_id}/meetings/00000000-0000-4000-8000-000000000000 answer 404 \"Meeting {id} not found for organization {app_id}\". Forbidden (403) is what an account without RealtimeKit gets on every realtime/kit route.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#GetKitMeeting/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.realtime#RealtimeKitMeetingNotFound"
+        },
+        {
+          "target": "com.cloudflare.realtime#Forbidden"
+        }
+      ]
+    }
+  ]
+}

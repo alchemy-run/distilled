@@ -1,0 +1,360 @@
+{
+  "description": "In dashboard-management-openapi.json these path parameters omit schema. The converter assumes strings, but TeamId, ProjectId, DeploymentId and CloudBackupId are integers. Use the same types as TeamResponse.id, ProjectDetails.id, CloudBackupResponse.sourceDeploymentId and CloudBackupResponse.id. The Vercel join path takes the teamId returned by PotentialVercelTeam. Slugs, deployment names and plan IDs remain strings.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#RemoveMemberFromTeamRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#GetTeamEntitlementsRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#UpdateTeamRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#DeleteTeamRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#ApplyReferralCodeRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#GetReferralStateForTeamRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#GetProjectsForTeamRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#GetTeamUsageStateRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#UnpauseDeploymentsRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#GetAuditLogEventsRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#GetProjectRequest/members/project_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#UpdateProjectRequest/members/project_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#TransferProjectRequest/members/project_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#GetProjectRolesForTeamRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#UpdateProjectRolesRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#ListMyCustomRolesRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#RequestCloudBackupRequest/members/deployment_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#RestoreFromCloudBackupRequest/members/deployment_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#ListCloudBackupsByDeploymentRequest/members/deployment_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#DeleteCloudBackupRequest/members/cloud_backup_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#GetCloudBackupRequest/members/cloud_backup_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#CancelCloudBackupRequest/members/cloud_backup_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#GetPeriodicBackupConfigRequest/members/deployment_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#ConfigurePeriodicBackupRequest/members/deployment_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#DisablePeriodicBackupRequest/members/deployment_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#GetTeamAppAccessTokensRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#GetProjectAppAccessTokensRequest/members/project_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#LinkAgentClaimRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#ListAgentsRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#RevokeAgentRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#CancelOrbSubscriptionRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#ChangeSubscriptionPlanRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#CreateSubscriptionRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#GetDiscountedPlanRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#GetOrbSubscriptionRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#GetPricesRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#ListActivePlansRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#ListInvoicesRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#HasFailedPaymentRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#UnscheduleCancelOrbSubscriptionRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#UpdateBillingAddressRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#UpdateBillingContactRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#UpdateTaxIdRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#UpdatePaymentMethodRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#CreateSetupIntentRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#SetSpendingLimitRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#GetCurrentSpendRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#GetSpendingLimitsRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#ListCreditsRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#QueryUsageDatabricksRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#GetTeamCurrentBillingPeriodRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#ListOauthAppsForTeamRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#CheckOauthAppRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#RegisterOauthAppRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#GetTeamWorkosIntegrationRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#GetWorkosInvitationEligibleEmailsRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#GetWorkosTeamHealthRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#EnableSsoRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#GetSsoRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#DisableSsoRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#UpdateSsoRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#GenerateSsoConfigurationLinkRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#ListTeamDomainsRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#GenerateDomainPortalLinkRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#GetDirectorySyncRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#GenerateDirectorySyncConfigurationLinkRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#EnableDirectorySyncRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#DisableDirectorySyncRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#ListDirectorySyncGroupsRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#ListStagedDirectoryMembersRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#JoinVercelTeamDashboardRequest/members/proposed_team_id/target",
+      "value": "smithy.api#Integer"
+    }
+  ]
+}

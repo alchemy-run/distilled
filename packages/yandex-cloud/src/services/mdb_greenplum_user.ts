@@ -4,9 +4,9 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { YandexCloudServiceErrors } from "../errors.ts";
+import { YandexCloudGrpcProtocol } from "../protocol-grpc.ts";
 import {
   YandexCloudProtocol,
-  YandexCloudGrpcProtocol,
   type YandexCloudOpError,
   type YandexCloudOpContext,
 } from "../protocol.ts";
@@ -39,11 +39,11 @@ export interface UserSettingsConfig {
   /** Odyssey® route [server pool mode](https://github.com/yandex/odyssey/blob/master/docs/configuration/rules.md#pool). When POOL_MODE_UNSPECIFIED, uses the cluster-level pool.mode setting. */
   poolMode?: UserSettingsConfigPoolMode | undefined;
   /** Odyssey® server [pool size](https://github.com/yandex/odyssey/blob/master/docs/configuration/rules.md#pool_size). The number of servers in the server pool. Clients are placed in a wait queue when all servers are busy. Set to zero to disable the limit. If not set, uses the cluster-level pool.size setting. */
-  poolSize?: string | undefined;
+  poolSize?: bigint | undefined;
   /** Odyssey® [client pool idle timeout](https://github.com/yandex/odyssey/blob/master/docs/configuration/rules.md#pool_client_idle_timeout), in seconds. Drop stale client connection after this much seconds of idleness, which is not in transaction. Set to zero to disable. If not set, uses the cluster-level pool.client_idle_timeout setting. */
-  poolClientIdleTimeout?: string | undefined;
+  poolClientIdleTimeout?: bigint | undefined;
   /** Odyssey® [client pool idle in transaction timeout](https://github.com/yandex/odyssey/blob/master/docs/configuration/rules.md#pool_idle_in_transaction_timeout), in seconds. Drop client connection in transaction after this much seconds of idleness. Set to zero to disable. If not set, uses the cluster-level pool.idle_in_transaction_timeout setting. */
-  poolIdleInTransactionTimeout?: string | undefined;
+  poolIdleInTransactionTimeout?: bigint | undefined;
   /** Enables cleanup of server connections when they are returned to the connection pool. If not set, uses the cluster-level pool.pool_discard setting. */
   poolDiscard?: boolean | undefined;
 }
@@ -256,20 +256,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(4, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(5, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -282,20 +282,22 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          poolMode: S.optional(S.String),
-          poolSize: S.optional(S.String),
-          poolClientIdleTimeout: S.optional(S.String),
-          poolIdleInTransactionTimeout: S.optional(S.String),
+          poolMode: S.optional(S.String).pipe(S.withDecodingDefaultKey("POOL_MODE_UNSPECIFIED")),
+          poolSize: S.optional(S.BigInt.pipe(T.BigIntString())),
+          poolClientIdleTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
+          poolIdleInTransactionTimeout: S.optional(S.BigInt.pipe(T.BigIntString())),
           poolDiscard: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "UserSettingsConfig" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
+            S.withDecodingDefaultKey(""),
+          ),
           login: S.optional(S.Boolean),
-          resourceGroup: S.optional(S.String),
+          resourceGroup: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           settings: S.optional(__S(8, __c2, 0)),
         }),
       ).annotate({ identifier: "User" });
@@ -339,7 +341,7 @@ function __c4(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          users: __S(17, __c4, 1),
+          users: __S(17, __c4, 1).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListUsersResponse" });
   }

@@ -92,7 +92,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1, __c0, 1)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -102,11 +102,13 @@ export class NotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export interface ChargeInvoiceRequest {
+/** How to cancel the invoice: `void`, `uncollectible`, or `close`. */
+export type CancelInvoiceRequestCancellationMode = "void" | "uncollectible" | "close";
+export interface CancelInvoiceRequest {
   /** The invoice's pay_ ID. */
   id: string;
-  /** The saved payment method to charge, prefixed `payt_`. It must belong to the invoice's customer and be chargeable without the customer present. Omit it to charge the invoice's own `payment_method_id`. */
-  payment_method_id?: string | null | undefined;
+  /** How to cancel the invoice: `void`, `uncollectible`, or `close`. */
+  cancellation_mode: CancelInvoiceRequestCancellationMode | (string & {});
   /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
   idempotency_key?: string | undefined;
 }
@@ -145,12 +147,14 @@ export interface PaymentAddress {
 export interface InvoiceLineItem {
   /** Text shown under the item on the invoice, its email, and its PDF, read from the variant's `description`. A custom charge sets it with the item's `description`. A product variant keeps its own. Null when the variant has none or has since been deleted. */
   description: string | null;
-  /** The promo discount applied to this item, in the payment's `currency`. Null when no discount was recorded. */
+  /** Everything taken off this item, in the payment's `currency`: its `item_discount_amount` plus its share of the invoice's own discount. Null when no discount was recorded. */
   discount_amount: Money | null;
   /** Line item ID, prefixed `li_`. Null when the payment predates item snapshots and the item is read from the payment's variant. */
   id: string | null;
   /** The part of `unit_amount` that is a recurring variant's one-time upfront fee, the variant's `initial_price`, charged on this invoice only. The rest of `unit_amount` is the first billing period. A trial has no first-period charge. Null for one-time items, renewal invoices, items with no upfront fee, and items whose variant prices changed after the invoice was priced. */
   initial_price: Money | null;
+  /** The amount taken off this item by itself, set with the item's `discount_amount` when the invoice was written, in the payment's `currency`. `0` when the item has none. */
+  item_discount_amount: Money;
   /** The item's name as shown at checkout (the product title, else the variant title). */
   label: string | null;
   /** The product the variant belongs to, prefixed `prod_`. Null for a variant with no product. */
@@ -228,6 +232,8 @@ export interface Invoice {
   account: AccountSummary;
   account_id: string;
   amount_due: Money;
+  /** Name that overrides the member's name on this invoice. It shows under Bill to on the invoice and its PDF. It does not change the member or their other invoices. Renewal invoices for the same subscription keep it. `null` when no override is set, and without the `member:basic:read` permission. */
+  bill_to_name: string | null;
   billing_address: PaymentAddress | null;
   buyer_fee_amount: Money;
   buyer_fee_percentage: number;
@@ -235,10 +241,16 @@ export interface Invoice {
   charge_at_subscription_start: boolean;
   /** A signed link that opens this invoice in a checkout session so the buyer can pay it. Pass it as `link` to `POST /checkout_sessions`. Present while the invoice is open. `null` in any other status, for an invoice billed to a business buyer, and for an invoice whose membership was canceled. Also `null` unless you have `payment:charge`, or `invoice:create` or `invoice:update` on an invoice with no `payment_method_id`. */
   checkout_link: string | null;
+  /** True when `POST /invoices/{id}/cancel` with `cancellation_mode` set to `close` can close this invoice. An open invoice qualifies when all its items are one-time, no payment on it is in progress, and it is not closed yet. */
+  closable: boolean;
+  /** When the invoice was closed, as an ISO 8601 timestamp. A closed invoice gets no past due reminders and no automatic charges. Closing does not change its `status`. The customer can still pay it with its payment link. `null` for an invoice that was never closed. */
+  closed_at: string | null;
   created_at: string;
   customer_name: string | null;
   /** True when `DELETE /invoices/{id}` can delete this invoice. A draft qualifies unless it is scheduled or bills a subscription. A void invoice qualifies unless it collected money or still awaits a bank wire. */
   deletable: boolean;
+  /** The invoice's own discount, as written with `discount_amount`, before it is shared across the line items. Each line item's `item_discount_amount` is taken off on top of it. On a renewal invoice, what the subscription's promo code takes off. `0` when there is none. */
+  discount_amount: Money;
   due_at: string | null;
   email_address: string | null;
   id: string;
@@ -266,7 +278,7 @@ export interface Invoice {
   /** The quote this draft was emailed as: when it was sent and signed, its deposit, and the invoices that bill it. `null` until the draft is first sent with `send_as` set to `quote`. That send also sets the deposit, so an invoice without a quote has no deposit. */
   quote: InvoiceQuote | null;
   recipient_emails: InvoiceRecipientEmailsList;
-  /** Whether past due reminders are on for this invoice. Whop sends them to the customer from the day after the due date up to 60 days after it. `true` by default. `false` stops them, including ones already scheduled. Reminders go out only while this and the account's `invoice_reminder_emails` preference are both `true`. The invoice itself is still sent. */
+  /** Whether past due reminders are on for this invoice. Whop sends them to the customer from the day after the due date up to 60 days after it. `true` by default. `false` stops them, including ones already scheduled. Reminders go out only while this and the account's `invoice_reminder_emails` preference are both `true`. A closed invoice gets no reminders. The invoice itself is still sent. */
   reminders_enabled: boolean;
   /** When the invoice's saved payment method will be charged, as an ISO 8601 timestamp. It is the `charge_at` the invoice was sent or issued with. Without one, it is `due_at` when an invoice with a `payment_method_id` is sent or issued before it is due. On a draft, it is the `charge_at` of its scheduled send. `null` otherwise, once the charge starts, and once the invoice is paid, void, or uncollectible. */
   scheduled_charge_at: string | null;
@@ -290,6 +302,14 @@ export interface Invoice {
   totals_status: InvoiceTotalsStatus;
   updated_at: string;
 }
+export interface ChargeInvoiceRequest {
+  /** The invoice's pay_ ID. */
+  id: string;
+  /** The saved payment method to charge, prefixed `payt_`. It must belong to the invoice's customer and be chargeable without the customer present. Omit it to charge the invoice's own `payment_method_id`. */
+  payment_method_id?: string | null | undefined;
+  /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
+  idempotency_key?: string | undefined;
+}
 /** Create a billing address linked to this member. */
 export interface CreateInvoiceRequestBillingAddress {
   city: string;
@@ -302,9 +322,212 @@ export interface CreateInvoiceRequestBillingAddress {
   postal_code: string;
   state?: string | null | undefined;
 }
+/** Billing model for the variant. */
+export type CreateInvoiceRequestItemsItemVariantBillingType = "renewal" | "one_time";
+/** Currency code for the variant prices. */
+export type CreateInvoiceRequestItemsItemVariantCurrency =
+  | "usd"
+  | "sgd"
+  | "inr"
+  | "aud"
+  | "brl"
+  | "cad"
+  | "dkk"
+  | "eur"
+  | "nok"
+  | "gbp"
+  | "sek"
+  | "chf"
+  | "hkd"
+  | "huf"
+  | "jpy"
+  | "mxn"
+  | "myr"
+  | "pln"
+  | "czk"
+  | "nzd"
+  | "aed"
+  | "eth"
+  | "ape"
+  | "cop"
+  | "ron"
+  | "thb"
+  | "bgn"
+  | "idr"
+  | "dop"
+  | "php"
+  | "try"
+  | "krw"
+  | "twd"
+  | "vnd"
+  | "pkr"
+  | "clp"
+  | "uyu"
+  | "ars"
+  | "zar"
+  | "dzd"
+  | "tnd"
+  | "mad"
+  | "kes"
+  | "kwd"
+  | "jod"
+  | "all"
+  | "xcd"
+  | "amd"
+  | "bsd"
+  | "bhd"
+  | "bob"
+  | "bam"
+  | "khr"
+  | "crc"
+  | "xof"
+  | "egp"
+  | "etb"
+  | "gmd"
+  | "ghs"
+  | "gtq"
+  | "gyd"
+  | "ils"
+  | "jmd"
+  | "mop"
+  | "mga"
+  | "mur"
+  | "mdl"
+  | "mnt"
+  | "nad"
+  | "ngn"
+  | "mkd"
+  | "omr"
+  | "pyg"
+  | "pen"
+  | "qar"
+  | "rwf"
+  | "sar"
+  | "rsd"
+  | "lkr"
+  | "tzs"
+  | "ttd"
+  | "uzs"
+  | "rub"
+  | "btc"
+  | "cny"
+  | "usdt"
+  | "kzt"
+  | "awg"
+  | "whop_usd"
+  | "xau"
+  | "hnl";
+/** Whether the variant's price includes tax: `inclusive` (tax is included in the price), `exclusive` (tax is added on top), or `unspecified`. Omit it or pass `null` to use the account's tax setting. On an account enrolled in the Whop tax service, `inclusive` or `exclusive` replaces the account's setting and `unspecified` keeps it. Otherwise it applies only where the account is the merchant of record: `inclusive` or `exclusive` replaces the account's setting when the account collects tax, and `unspecified` means the variant collects no tax. Where Whop is the merchant of record, the account's setting applies. Variants that differ only in this value are different variants. */
+export type CreateInvoiceRequestItemsItemVariantOverrideTaxType =
+  | "exclusive"
+  | "inclusive"
+  | "unspecified";
+/** Global affiliate program status. */
+export type CreateInvoiceRequestItemsItemVariantProductGlobalAffiliateStatus =
+  | "enabled"
+  | "disabled";
+/** Product visibility. Defaults to hidden. */
+export type CreateInvoiceRequestItemsItemVariantProductVisibility =
+  | "visible"
+  | "hidden"
+  | "archived"
+  | "quick_link";
+/** Find or create a product by external identifier. Mutually exclusive with product_id. */
+export interface CreateInvoiceRequestItemsItemVariantProduct {
+  /** Whether to collect a shipping address at checkout. */
+  collect_shipping_address?: boolean | null | undefined;
+  /** Custom card statement descriptor for the product, starting with WHOP*. */
+  custom_statement_descriptor?: string | null | undefined;
+  /** Product description. */
+  description?: string | null | undefined;
+  /** Your unique identifier for the product. */
+  external_identifier: string;
+  /** Percentage of revenue paid to global affiliates. */
+  global_affiliate_percentage?: number | null | undefined;
+  /** Global affiliate program status. */
+  global_affiliate_status?:
+    | CreateInvoiceRequestItemsItemVariantProductGlobalAffiliateStatus
+    | (string & {})
+    | null
+    | undefined;
+  /** Product headline. */
+  headline?: string | null | undefined;
+  /** Product tax code identifier. */
+  product_tax_code_id?: string | null | undefined;
+  /** Where to redirect the buyer after purchase. */
+  redirect_purchase_url?: string | null | undefined;
+  /** Product route. */
+  route?: string | null | undefined;
+  /** Product title. */
+  title: string;
+  /** Product visibility. Defaults to hidden. */
+  visibility?: CreateInvoiceRequestItemsItemVariantProductVisibility | (string & {}) | undefined;
+}
+/** Whether the variant is visible to customers. */
+export type CreateInvoiceRequestItemsItemVariantVisibility =
+  | "visible"
+  | "hidden"
+  | "archived"
+  | "quick_link";
+/** Find or create a variant inline by its attributes, using the payment API properties. Requires plan:create. */
+export interface CreateInvoiceRequestItemsItemVariant {
+  /** Whether more than one unit can be purchased in an order. Renewal variants cannot enable it. When `false`, checkouts, carts, and invoices reject a quantity above 1. */
+  allow_multiple_quantity?: boolean | null | undefined;
+  /** Application fee the platform collects per unit, in the variant currency (5.00 means $5.00 for USD). Must be positive and below the initial price for one-time variants or renewal price for recurring variants. Paid to the parent account alongside other processing fees; collection is capped to remaining proceeds. Applies to subsequent payments on recurring variants. Only valid for subaccounts with a parent account. */
+  application_fee_amount?: number | null | undefined;
+  /** A recurring variant's billing period in days, from 2 to 365, such as `45`. */
+  billing_period?: number | null | undefined;
+  /** Billing model for the variant. */
+  billing_type?: CreateInvoiceRequestItemsItemVariantBillingType | (string & {}) | null | undefined;
+  /** Currency code for the variant prices. */
+  currency: CreateInvoiceRequestItemsItemVariantCurrency | (string & {});
+  /** Variant description. Maximum 1000 characters. */
+  description?: string | null | undefined;
+  /** Days until access expires. */
+  expiration_days?: number | null | undefined;
+  /** Create a new variant instead of reusing a matching variant. */
+  force_create_new_plan?: boolean | null | undefined;
+  /** Additional amount charged on the first purchase, in the variant currency. For recurring variants without a trial, the first charge includes this amount plus renewal_price. */
+  initial_price?: number | null | undefined;
+  /** Internal notes for the account. */
+  internal_notes?: string | null | undefined;
+  /** Whether the variant's price includes tax: `inclusive` (tax is included in the price), `exclusive` (tax is added on top), or `unspecified`. Omit it or pass `null` to use the account's tax setting. On an account enrolled in the Whop tax service, `inclusive` or `exclusive` replaces the account's setting and `unspecified` keeps it. Otherwise it applies only where the account is the merchant of record: `inclusive` or `exclusive` replaces the account's setting when the account collects tax, and `unspecified` means the variant collects no tax. Where Whop is the merchant of record, the account's setting applies. Variants that differ only in this value are different variants. */
+  override_tax_type?:
+    | CreateInvoiceRequestItemsItemVariantOverrideTaxType
+    | (string & {})
+    | null
+    | undefined;
+  /** Find or create a product by external identifier. Mutually exclusive with product_id. */
+  product?: CreateInvoiceRequestItemsItemVariantProduct | null | undefined;
+  /** Existing product ID belonging to the account, prefixed `prod_`. Mutually exclusive with `product`. */
+  product_id?: string | null | undefined;
+  /** Where the customer is sent after paying for this variant. Must be a valid URL that is not another Whop checkout link. */
+  redirect_url?: string | null | undefined;
+  /** Recurring price in the variant currency. */
+  renewal_price?: number | null | undefined;
+  /** How many payments a recurring variant collects before it stops billing, from 2 to 115. Only valid for `renewal` variants. `null` bills until the subscription is canceled. */
+  split_pay_required_payments?: number | null | undefined;
+  /** Variant title. Maximum 80 characters. */
+  title?: string | null | undefined;
+  /** Free trial days before renewal. */
+  trial_period_days?: number | null | undefined;
+  /** Whether the variant is visible to customers. */
+  visibility?: CreateInvoiceRequestItemsItemVariantVisibility | (string & {}) | null | undefined;
+}
+export interface CreateInvoiceRequestItemsItem {
+  /** Text shown under a custom charge on the invoice, its email, and its PDF, up to 1,000 characters. Line breaks are kept. Only for an item with `variant`, where it is saved as that variant's `description` and overrides `variant.description`. An item with `variant_id` shows its variant's own description and rejects this field. */
+  description?: string | null | undefined;
+  /** An amount taken off this item, in its currency. It can't be more than the item comes to. The invoice's own `discount_amount` is then shared over what the items have left. It applies to this invoice only, never to renewals. Omitted, `null` or `0` means none. Sending `items` again replaces every item's discount. Setting or raising one requires plan:create. So does keeping one while items are added or removed, on an item that now comes to less, or while the first charge moves. */
+  discount_amount?: number | null | undefined;
+  quantity?: number | undefined;
+  /** Find or create a variant inline by its attributes, using the payment API properties. Requires plan:create. */
+  variant?: CreateInvoiceRequestItemsItemVariant | undefined;
+  /** An existing variant belonging to the account, identified by its plan_ ID. */
+  variant_id?: string | undefined;
+}
 /** The variants being invoiced, all in the same currency. Each variant may appear once. Use quantity for multiple units. A recurring variant must belong to a product. Its first invoice charges `initial_price` plus `renewal_price`. Later invoices charge only `renewal_price`. When the variant has `trial_period_days`, the first invoice charges only `initial_price`. Paying it starts the trial, and the first renewal is billed when the trial ends. A customer who already had a subscription to the variant gets no trial, so paying starts a paid billing period immediately. Renewal invoices never start a trial. When the trial leaves nothing due, issuing or sending needs a `payment_method_id` or the `send_invoice` collection method. The subscription uses the `collection_method` the invoice was sent or issued with. A finite payment count includes the first paid invoice. With several items, every item that has a product must be a regular product, and all items need compatible payment, tax, access, and trial settings. */
-export type CreateInvoiceRequestItemsList = Array<unknown>;
-/** Up to 50 caller-owned string key/value pairs. The `invoice_memo` key is reserved and ignored; set `memo` instead. */
+export type CreateInvoiceRequestItemsList = Array<CreateInvoiceRequestItemsItem>;
+/** Up to 50 caller-owned string key/value pairs. The `invoice_memo` key is reserved and ignored. Set `memo` instead. Can be updated on draft, open, or uncollectible invoices. Keys that Whop manages can't be added or changed. */
 export type CreateInvoiceRequestMetadataMap = { [key: string]: string | undefined };
 /** The different types of payment methods that can be used. */
 export type PaymentMethodTypes =
@@ -474,6 +697,8 @@ export type CreateInvoiceRequestRecipientEmailsList = Array<string>;
 export interface CreateInvoiceRequest {
   /** The issuing account. */
   account_id: string;
+  /** Name that overrides the member's name on this invoice. It shows under Bill to on the invoice and its PDF. It does not change the member or their other invoices. Renewal invoices for the same subscription keep it. Whop removes spaces at the start and end. `null` or a blank string removes the override. You can change it on `draft`, `open`, and `uncollectible` invoices. */
+  bill_to_name?: string | null | undefined;
   /** Create a billing address linked to this member. */
   billing_address?: CreateInvoiceRequestBillingAddress | null | undefined;
   /** The buyer's adjustable fee in percentage points, with at most two decimal places: `0` for none, or between 5 and 100. The account keeps it, and Whop waives its take rate on the invoice. */
@@ -482,6 +707,8 @@ export interface CreateInvoiceRequest {
   charge_at_subscription_start?: boolean | undefined;
   /** The contact name when creating an email-only member. */
   customer_name?: string | null | undefined;
+  /** An amount taken off the invoice's items, in their currency. The items share it by what each has left after its own `discount_amount`, and the buyer fee is charged on what is left. It can't be more than the items come to after their own discounts. What is left must be 0, or at least $1.00 in the invoice's currency. It applies to this invoice only, never to renewals. `null` or `0` removes it. Can be updated on drafts. Above 0, requires plan:create. So does keeping it while items are added, removed or come to less, or while the first charge moves, unless the request removes it. */
+  discount_amount?: number | null | undefined;
   /** When payment is due, as an ISO 8601 timestamp. */
   due_at?: string | null | undefined;
   /** Resolve or create the member for this email, creating a Whop user when none exists. Mutually exclusive with member_id. */
@@ -494,7 +721,7 @@ export interface CreateInvoiceRequest {
   member_id?: string | null | undefined;
   /** A note to the customer, shown on the invoice email, PDF, and checkout page with its line breaks kept. Trimmed; `null` or blank clears it. Can be updated on draft, open, or uncollectible invoices. */
   memo?: string | null | undefined;
-  /** Up to 50 caller-owned string key/value pairs. The `invoice_memo` key is reserved and ignored; set `memo` instead. */
+  /** Up to 50 caller-owned string key/value pairs. The `invoice_memo` key is reserved and ignored. Set `memo` instead. Can be updated on draft, open, or uncollectible invoices. Keys that Whop manages can't be added or changed. */
   metadata?: CreateInvoiceRequestMetadataMap | undefined;
   /** The payment methods the customer can choose from when paying through the invoice's checkout link, in the shape a variant or checkout configuration takes. It takes precedence over the invoice's variants and the account, and changes neither. Send both lists. `null` uses its variants' payment methods. Can be updated on drafts. */
   payment_method_configuration?: CreateInvoiceRequestPaymentMethodConfiguration | null | undefined;
@@ -683,12 +910,6 @@ export interface ListInvoiceSendsResponse {
   data: ListInvoiceSendsResponseDataList;
   page_info: ListInvoiceSendsResponsePageInfo;
 }
-export interface MarkInvoiceUncollectibleRequest {
-  /** The invoice's pay_ ID. */
-  id: string;
-  /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
-  idempotency_key?: string | undefined;
-}
 /** How the subscription this invoice starts collects each renewal. `charge_automatically` charges the payment method that paid the invoice each period: the draft's `payment_method_id`, or the one the customer pays the invoice link with. `send_invoice` issues a numbered invoice each period, due on the renewal date and emailed with its payment link to the latest invoice's `recipient_emails`, so it needs at least one recipient and isn't available for invoices billed to a business. Defaults to `charge_automatically`. Only for a draft with a recurring item. A scheduled send applies it when it fires (see `scheduled_collection_method`). */
 export type SendInvoiceRequestCollectionMethod = "charge_automatically" | "send_invoice";
 /** The quote's deposit. Only with `send_as` set to `quote`. Left out or `null`, a quote sent again keeps its deposit. */
@@ -726,10 +947,213 @@ export interface UnscheduleInvoiceRequest {
 }
 /** Create a billing address linked to this member. */
 export type UpdateInvoiceRequestBillingAddress = CreateInvoiceRequestBillingAddress;
+/** Billing model for the variant. */
+export type UpdateInvoiceRequestItemsItemVariantBillingType = "renewal" | "one_time";
+/** Currency code for the variant prices. */
+export type UpdateInvoiceRequestItemsItemVariantCurrency =
+  | "usd"
+  | "sgd"
+  | "inr"
+  | "aud"
+  | "brl"
+  | "cad"
+  | "dkk"
+  | "eur"
+  | "nok"
+  | "gbp"
+  | "sek"
+  | "chf"
+  | "hkd"
+  | "huf"
+  | "jpy"
+  | "mxn"
+  | "myr"
+  | "pln"
+  | "czk"
+  | "nzd"
+  | "aed"
+  | "eth"
+  | "ape"
+  | "cop"
+  | "ron"
+  | "thb"
+  | "bgn"
+  | "idr"
+  | "dop"
+  | "php"
+  | "try"
+  | "krw"
+  | "twd"
+  | "vnd"
+  | "pkr"
+  | "clp"
+  | "uyu"
+  | "ars"
+  | "zar"
+  | "dzd"
+  | "tnd"
+  | "mad"
+  | "kes"
+  | "kwd"
+  | "jod"
+  | "all"
+  | "xcd"
+  | "amd"
+  | "bsd"
+  | "bhd"
+  | "bob"
+  | "bam"
+  | "khr"
+  | "crc"
+  | "xof"
+  | "egp"
+  | "etb"
+  | "gmd"
+  | "ghs"
+  | "gtq"
+  | "gyd"
+  | "ils"
+  | "jmd"
+  | "mop"
+  | "mga"
+  | "mur"
+  | "mdl"
+  | "mnt"
+  | "nad"
+  | "ngn"
+  | "mkd"
+  | "omr"
+  | "pyg"
+  | "pen"
+  | "qar"
+  | "rwf"
+  | "sar"
+  | "rsd"
+  | "lkr"
+  | "tzs"
+  | "ttd"
+  | "uzs"
+  | "rub"
+  | "btc"
+  | "cny"
+  | "usdt"
+  | "kzt"
+  | "awg"
+  | "whop_usd"
+  | "xau"
+  | "hnl";
+/** Whether the variant's price includes tax: `inclusive` (tax is included in the price), `exclusive` (tax is added on top), or `unspecified`. Omit it or pass `null` to use the account's tax setting. On an account enrolled in the Whop tax service, `inclusive` or `exclusive` replaces the account's setting and `unspecified` keeps it. Otherwise it applies only where the account is the merchant of record: `inclusive` or `exclusive` replaces the account's setting when the account collects tax, and `unspecified` means the variant collects no tax. Where Whop is the merchant of record, the account's setting applies. Variants that differ only in this value are different variants. */
+export type UpdateInvoiceRequestItemsItemVariantOverrideTaxType =
+  | "exclusive"
+  | "inclusive"
+  | "unspecified";
+/** Global affiliate program status. */
+export type UpdateInvoiceRequestItemsItemVariantProductGlobalAffiliateStatus =
+  | "enabled"
+  | "disabled";
+/** Product visibility. Defaults to hidden. */
+export type UpdateInvoiceRequestItemsItemVariantProductVisibility =
+  | "visible"
+  | "hidden"
+  | "archived"
+  | "quick_link";
+/** Find or create a product by external identifier. Mutually exclusive with product_id. */
+export interface UpdateInvoiceRequestItemsItemVariantProduct {
+  /** Whether to collect a shipping address at checkout. */
+  collect_shipping_address?: boolean | null | undefined;
+  /** Custom card statement descriptor for the product, starting with WHOP*. */
+  custom_statement_descriptor?: string | null | undefined;
+  /** Product description. */
+  description?: string | null | undefined;
+  /** Your unique identifier for the product. */
+  external_identifier: string;
+  /** Percentage of revenue paid to global affiliates. */
+  global_affiliate_percentage?: number | null | undefined;
+  /** Global affiliate program status. */
+  global_affiliate_status?:
+    | UpdateInvoiceRequestItemsItemVariantProductGlobalAffiliateStatus
+    | (string & {})
+    | null
+    | undefined;
+  /** Product headline. */
+  headline?: string | null | undefined;
+  /** Product tax code identifier. */
+  product_tax_code_id?: string | null | undefined;
+  /** Where to redirect the buyer after purchase. */
+  redirect_purchase_url?: string | null | undefined;
+  /** Product route. */
+  route?: string | null | undefined;
+  /** Product title. */
+  title: string;
+  /** Product visibility. Defaults to hidden. */
+  visibility?: UpdateInvoiceRequestItemsItemVariantProductVisibility | (string & {}) | undefined;
+}
+/** Whether the variant is visible to customers. */
+export type UpdateInvoiceRequestItemsItemVariantVisibility =
+  | "visible"
+  | "hidden"
+  | "archived"
+  | "quick_link";
+/** Find or create a variant inline by its attributes, using the payment API properties. Requires plan:create. */
+export interface UpdateInvoiceRequestItemsItemVariant {
+  /** Whether more than one unit can be purchased in an order. Renewal variants cannot enable it. When `false`, checkouts, carts, and invoices reject a quantity above 1. */
+  allow_multiple_quantity?: boolean | null | undefined;
+  /** Application fee the platform collects per unit, in the variant currency (5.00 means $5.00 for USD). Must be positive and below the initial price for one-time variants or renewal price for recurring variants. Paid to the parent account alongside other processing fees; collection is capped to remaining proceeds. Applies to subsequent payments on recurring variants. Only valid for subaccounts with a parent account. */
+  application_fee_amount?: number | null | undefined;
+  /** A recurring variant's billing period in days, from 2 to 365, such as `45`. */
+  billing_period?: number | null | undefined;
+  /** Billing model for the variant. */
+  billing_type?: UpdateInvoiceRequestItemsItemVariantBillingType | (string & {}) | null | undefined;
+  /** Currency code for the variant prices. */
+  currency: UpdateInvoiceRequestItemsItemVariantCurrency | (string & {});
+  /** Variant description. Maximum 1000 characters. */
+  description?: string | null | undefined;
+  /** Days until access expires. */
+  expiration_days?: number | null | undefined;
+  /** Create a new variant instead of reusing a matching variant. */
+  force_create_new_plan?: boolean | null | undefined;
+  /** Additional amount charged on the first purchase, in the variant currency. For recurring variants without a trial, the first charge includes this amount plus renewal_price. */
+  initial_price?: number | null | undefined;
+  /** Internal notes for the account. */
+  internal_notes?: string | null | undefined;
+  /** Whether the variant's price includes tax: `inclusive` (tax is included in the price), `exclusive` (tax is added on top), or `unspecified`. Omit it or pass `null` to use the account's tax setting. On an account enrolled in the Whop tax service, `inclusive` or `exclusive` replaces the account's setting and `unspecified` keeps it. Otherwise it applies only where the account is the merchant of record: `inclusive` or `exclusive` replaces the account's setting when the account collects tax, and `unspecified` means the variant collects no tax. Where Whop is the merchant of record, the account's setting applies. Variants that differ only in this value are different variants. */
+  override_tax_type?:
+    | UpdateInvoiceRequestItemsItemVariantOverrideTaxType
+    | (string & {})
+    | null
+    | undefined;
+  /** Find or create a product by external identifier. Mutually exclusive with product_id. */
+  product?: UpdateInvoiceRequestItemsItemVariantProduct | null | undefined;
+  /** Existing product ID belonging to the account, prefixed `prod_`. Mutually exclusive with `product`. */
+  product_id?: string | null | undefined;
+  /** Where the customer is sent after paying for this variant. Must be a valid URL that is not another Whop checkout link. */
+  redirect_url?: string | null | undefined;
+  /** Recurring price in the variant currency. */
+  renewal_price?: number | null | undefined;
+  /** How many payments a recurring variant collects before it stops billing, from 2 to 115. Only valid for `renewal` variants. `null` bills until the subscription is canceled. */
+  split_pay_required_payments?: number | null | undefined;
+  /** Variant title. Maximum 80 characters. */
+  title?: string | null | undefined;
+  /** Free trial days before renewal. */
+  trial_period_days?: number | null | undefined;
+  /** Whether the variant is visible to customers. */
+  visibility?: UpdateInvoiceRequestItemsItemVariantVisibility | (string & {}) | null | undefined;
+}
+export interface UpdateInvoiceRequestItemsItem {
+  /** Text shown under a custom charge on the invoice, its email, and its PDF, up to 1,000 characters. Line breaks are kept. Only for an item with `variant`, where it is saved as that variant's `description` and overrides `variant.description`. An item with `variant_id` shows its variant's own description and rejects this field. */
+  description?: string | null | undefined;
+  /** An amount taken off this item, in its currency. It can't be more than the item comes to. The invoice's own `discount_amount` is then shared over what the items have left. It applies to this invoice only, never to renewals. Omitted, `null` or `0` means none. Sending `items` again replaces every item's discount. Setting or raising one requires plan:create. So does keeping one while items are added or removed, on an item that now comes to less, or while the first charge moves. */
+  discount_amount?: number | null | undefined;
+  quantity?: number | undefined;
+  /** Find or create a variant inline by its attributes, using the payment API properties. Requires plan:create. */
+  variant?: UpdateInvoiceRequestItemsItemVariant | undefined;
+  /** An existing variant belonging to the account, identified by its plan_ ID. */
+  variant_id?: string | undefined;
+}
 /** The variants being invoiced, all in the same currency. Each variant may appear once. Use quantity for multiple units. A recurring variant must belong to a product. Its first invoice charges `initial_price` plus `renewal_price`. Later invoices charge only `renewal_price`. When the variant has `trial_period_days`, the first invoice charges only `initial_price`. Paying it starts the trial, and the first renewal is billed when the trial ends. A customer who already had a subscription to the variant gets no trial, so paying starts a paid billing period immediately. Renewal invoices never start a trial. When the trial leaves nothing due, issuing or sending needs a `payment_method_id` or the `send_invoice` collection method. The subscription uses the `collection_method` the invoice was sent or issued with. A finite payment count includes the first paid invoice. With several items, every item that has a product must be a regular product, and all items need compatible payment, tax, access, and trial settings. */
-export type UpdateInvoiceRequestItemsList = Array<unknown>;
-/** Up to 50 caller-owned string key/value pairs. The `invoice_memo` key is reserved and ignored; set `memo` instead. */
-export type UpdateInvoiceRequestMetadataMap = { [key: string]: string | undefined };
+export type UpdateInvoiceRequestItemsList = Array<UpdateInvoiceRequestItemsItem>;
+/** An update sets the keys you send and keeps the rest. Send a key as `null` to remove it. Up to 50 caller-owned string key/value pairs. The `invoice_memo` key is reserved and ignored. Set `memo` instead. Can be updated on draft, open, or uncollectible invoices. Keys that Whop manages can't be added or changed. */
+export type UpdateInvoiceRequestMetadataMap = { [key: string]: string | null | undefined };
 /** Payment method types explicitly disabled for this invoice. Use the `type` values from the payment method types catalogue. Types Whop no longer offers, and the read-only `unknown` placeholder, are dropped. */
 export type UpdateInvoiceRequestPaymentMethodConfigurationDisabledList = Array<
   PaymentMethodTypes | (string & {})
@@ -752,12 +1176,16 @@ export type UpdateInvoiceRequestRecipientEmailsList = Array<string>;
 export interface UpdateInvoiceRequest {
   /** The invoice's pay_ ID. */
   id: string;
+  /** Name that overrides the member's name on this invoice. It shows under Bill to on the invoice and its PDF. It does not change the member or their other invoices. Renewal invoices for the same subscription keep it. Whop removes spaces at the start and end. `null` or a blank string removes the override. You can change it on `draft`, `open`, and `uncollectible` invoices. */
+  bill_to_name?: string | null | undefined;
   /** Create a billing address linked to this member. */
   billing_address?: CreateInvoiceRequestBillingAddress | null | undefined;
   /** The buyer's adjustable fee in percentage points, with at most two decimal places: `0` for none, or between 5 and 100. The account keeps it, and Whop waives its take rate on the invoice. */
   buyer_fee_percentage?: number | undefined;
   /** When true, the customer pays only each item's initial fee now, and their payment method is first charged the renewal price at `subscription_starts_at`. The membership is `scheduled` and has no access until then. Needs `subscription_starts_at`, items that all renew, no split pay, and renewals that charge the payment method. With nothing due now, it also needs `payment_method_id`. Defaults to `false`. Can be updated on drafts. */
   charge_at_subscription_start?: boolean | undefined;
+  /** An amount taken off the invoice's items, in their currency. The items share it by what each has left after its own `discount_amount`, and the buyer fee is charged on what is left. It can't be more than the items come to after their own discounts. What is left must be 0, or at least $1.00 in the invoice's currency. It applies to this invoice only, never to renewals. `null` or `0` removes it. Can be updated on drafts. Above 0, requires plan:create. So does keeping it while items are added, removed or come to less, or while the first charge moves, unless the request removes it. */
+  discount_amount?: number | null | undefined;
   /** When payment is due, as an ISO 8601 timestamp. */
   due_at?: string | null | undefined;
   /** The variants being invoiced, all in the same currency. Each variant may appear once. Use quantity for multiple units. A recurring variant must belong to a product. Its first invoice charges `initial_price` plus `renewal_price`. Later invoices charge only `renewal_price`. When the variant has `trial_period_days`, the first invoice charges only `initial_price`. Paying it starts the trial, and the first renewal is billed when the trial ends. A customer who already had a subscription to the variant gets no trial, so paying starts a paid billing period immediately. Renewal invoices never start a trial. When the trial leaves nothing due, issuing or sending needs a `payment_method_id` or the `send_invoice` collection method. The subscription uses the `collection_method` the invoice was sent or issued with. A finite payment count includes the first paid invoice. With several items, every item that has a product must be a regular product, and all items need compatible payment, tax, access, and trial settings. */
@@ -768,7 +1196,7 @@ export interface UpdateInvoiceRequest {
   member_id?: string | null | undefined;
   /** A note to the customer, shown on the invoice email, PDF, and checkout page with its line breaks kept. Trimmed; `null` or blank clears it. Can be updated on draft, open, or uncollectible invoices. */
   memo?: string | null | undefined;
-  /** Up to 50 caller-owned string key/value pairs. The `invoice_memo` key is reserved and ignored; set `memo` instead. */
+  /** An update sets the keys you send and keeps the rest. Send a key as `null` to remove it. Up to 50 caller-owned string key/value pairs. The `invoice_memo` key is reserved and ignored. Set `memo` instead. Can be updated on draft, open, or uncollectible invoices. Keys that Whop manages can't be added or changed. */
   metadata?: UpdateInvoiceRequestMetadataMap | undefined;
   /** The payment methods the customer can choose from when paying through the invoice's checkout link, in the shape a variant or checkout configuration takes. It takes precedence over the invoice's variants and the account, and changes neither. Send both lists. `null` uses its variants' payment methods. Can be updated on drafts. */
   payment_method_configuration?: UpdateInvoiceRequestPaymentMethodConfiguration | null | undefined;
@@ -783,12 +1211,6 @@ export interface UpdateInvoiceRequest {
   /** The IANA time zone for the dates on the invoice's email and PDF. Set it so the due date reads as the day you picked. When omitted, a new invoice uses the time zone Whop has for the user creating it, else UTC. Can be updated on drafts. */
   time_zone?: string | null | undefined;
 }
-export interface VoidInvoiceRequest {
-  /** The invoice's pay_ ID. */
-  id: string;
-  /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
-  idempotency_key?: string | undefined;
-}
 export interface V1ErrorResponseError {
   /** Machine-readable reason for this specific refusal, such as `bank_warning_not_acknowledged`. Only present when the error carries one. */
   code?: string | undefined;
@@ -800,16 +1222,34 @@ export interface V1ErrorResponseError {
 export interface V1ErrorResponse {
   error: V1ErrorResponseError;
 }
+export type CancelInvoiceError = BadRequest | Forbidden | Conflict | WhopOpError;
+/** Cancel Invoice Cancels an invoice in the way `cancellation_mode` names. `void` voids a draft, open, or uncollectible invoice, and its `status` becomes `void`. `uncollectible` marks an open invoice as one you don't expect to collect. Its `status` becomes `uncollectible`, and its payment link stops working. `close` stops the past due reminders and automatic charges of an open invoice whose items are all one-time. Its `status` stays `open`, and the customer can still pay it with its payment link. A closed invoice can't be opened again. An invoice already canceled in the requested way is returned unchanged. */
+export const cancelInvoice: API.OperationMethod<
+  CancelInvoiceRequest,
+  Invoice,
+  CancelInvoiceError,
+  WhopOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(112, __c7, 0) as any as S.Schema<CancelInvoiceRequest>,
+  output: __S(153, __c9, 9) as any as S.Schema<Invoice>,
+  errors: [BadRequest, Forbidden, Conflict],
+  serviceErrors: WhopServiceErrors,
+  protocol: WhopProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CancelInvoice",
+}));
+
 export type ChargeInvoiceError = BadRequest | Forbidden | NotFound | Conflict | WhopOpError;
-/** Charge Invoice Charges an open invoice now to one of its customer's saved payment methods, canceling any charge scheduled for later. The charge completes asynchronously: the invoice becomes `paid`, or, if declined, stays `open` and its recipients are emailed the `checkout_link`. Refused for drafts and while another payment is in progress. */
+/** Charge Invoice Charges an open invoice now to one of its customer's saved payment methods, canceling any charge scheduled for later. The charge completes asynchronously: the invoice becomes `paid`, or, if declined, stays `open` and its recipients are emailed the `checkout_link`. Refused for drafts, for closed invoices, and while another payment is in progress. */
 export const chargeInvoice: API.OperationMethod<
   ChargeInvoiceRequest,
   Invoice,
   ChargeInvoiceError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<ChargeInvoiceRequest>,
-  output: __S(169, __c10, 9) as any as S.Schema<Invoice>,
+  input: __S(160, __c10, 0) as any as S.Schema<ChargeInvoiceRequest>,
+  output: __S(153, __c9, 9) as any as S.Schema<Invoice>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -827,7 +1267,7 @@ export const createInvoice: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(176, __c11, 0) as any as S.Schema<CreateInvoiceRequest>,
-  output: __S(169, __c10, 9) as any as S.Schema<Invoice>,
+  output: __S(153, __c9, 9) as any as S.Schema<Invoice>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -881,7 +1321,7 @@ export const getInvoice: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c16, 0) as any as S.Schema<GetInvoiceRequest>,
-  output: __S(169, __c10, 9) as any as S.Schema<Invoice>,
+  output: __S(153, __c9, 9) as any as S.Schema<Invoice>,
   errors: [Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -898,8 +1338,8 @@ export const issueInvoice: API.OperationMethod<
   IssueInvoiceError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<IssueInvoiceRequest>,
-  output: __S(169, __c10, 9) as any as S.Schema<Invoice>,
+  input: __S(16, __c1, 0) as any as S.Schema<IssueInvoiceRequest>,
+  output: __S(153, __c9, 9) as any as S.Schema<Invoice>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -918,8 +1358,8 @@ export const listInvoices: API.PaginatedOperationMethod<
   Invoice
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(16, __c1, 0) as any as S.Schema<ListInvoicesRequest>,
-    output: __S(19, __c1, 3) as any as S.Schema<ListInvoicesResponse>,
+    input: __S(32, __c2, 0) as any as S.Schema<ListInvoicesRequest>,
+    output: __S(35, __c2, 3) as any as S.Schema<ListInvoicesResponse>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
@@ -948,8 +1388,8 @@ export const listInvoiceSends: API.PaginatedOperationMethod<
   InvoiceSend
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(32, __c2, 0) as any as S.Schema<ListInvoiceSendsRequest>,
-    output: __S(40, __c2, 8) as any as S.Schema<ListInvoiceSendsResponse>,
+    input: __S(48, __c3, 0) as any as S.Schema<ListInvoiceSendsRequest>,
+    output: __S(56, __c3, 8) as any as S.Schema<ListInvoiceSendsResponse>,
     errors: [Forbidden, NotFound],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
@@ -968,24 +1408,6 @@ export const listInvoiceSends: API.PaginatedOperationMethod<
   paginateRelay,
 ) as any;
 
-export type MarkInvoiceUncollectibleError = BadRequest | Forbidden | Conflict | WhopOpError;
-/** Mark Invoice Uncollectible Marks an open invoice as uncollectible. Its checkout link stops working. */
-export const markInvoiceUncollectible: API.OperationMethod<
-  MarkInvoiceUncollectibleRequest,
-  Invoice,
-  MarkInvoiceUncollectibleError,
-  WhopOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<MarkInvoiceUncollectibleRequest>,
-  output: __S(169, __c10, 9) as any as S.Schema<Invoice>,
-  errors: [BadRequest, Forbidden, Conflict],
-  serviceErrors: WhopServiceErrors,
-  protocol: WhopProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "MarkInvoiceUncollectible",
-}));
-
 export type SendInvoiceError = BadRequest | Forbidden | Conflict | WhopOpError;
 /** Send Invoice Issues a draft and emails it to its recipients, with reminders after the due date. A draft with no `payment_method_id` needs `invoice:update`, `invoice:create`, or `payment:charge`, and is never charged. A draft with a `payment_method_id` needs `payment:charge`: with a `charge_at`, or when its `due_at` is still ahead, it is emailed now and charged to that method at that time (see `scheduled_charge_at`); otherwise it is charged right away instead of emailed. Voiding the invoice, marking it uncollectible, or paying it first cancels the scheduled charge, and its recipients get the payment link if a charge fails. Sending an open invoice needs `payment:charge` and emails it again, up to three emails a day including the first send. With `send_at`, the draft is sent at that time instead, and cannot be edited, except its recipients, until it is sent or unscheduled. Each email, reminders included, is sent separately to the customer email shown on the invoice and to each address in `recipient_emails`, so recipients never see each other's addresses. With `send_as` set to `quote`, the draft is emailed as a quote with a link to view it, and it stays a draft. It can still be edited, it cannot be paid, and nothing is charged. A draft sent as a quote is not issued automatically on its `due_at`. The link stops working when the invoice is paid, void, or deleted. Send the quote again after an edit. A draft can be sent as a quote up to five times a day. A quote cannot use `send_at`, `charge_at`, or `collection_method`. */
 export const sendInvoice: API.OperationMethod<
@@ -995,7 +1417,7 @@ export const sendInvoice: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(65, __c4, 1) as any as S.Schema<SendInvoiceRequest>,
-  output: __S(169, __c10, 9) as any as S.Schema<Invoice>,
+  output: __S(153, __c9, 9) as any as S.Schema<Invoice>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -1013,7 +1435,7 @@ export const unscheduleInvoice: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(80, __c5, 0) as any as S.Schema<UnscheduleInvoiceRequest>,
-  output: __S(169, __c10, 9) as any as S.Schema<Invoice>,
+  output: __S(153, __c9, 9) as any as S.Schema<Invoice>,
   errors: [Forbidden, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -1023,39 +1445,21 @@ export const unscheduleInvoice: API.OperationMethod<
 }));
 
 export type UpdateInvoiceError = BadRequest | Forbidden | WhopOpError;
-/** Update Invoice Updates draft invoice items and billing fields. Updates of only `recipient_emails`, `memo`, and `reminders_enabled` are also allowed on unpaid invoices. The customer is set when the draft is created and can't change. To bill someone else, first void the draft. Then create a new invoice. Edit customer contact details through the member API. A draft with no saved payment method and no scheduled send needs `invoice:update`, `invoice:create`, or `payment:charge`. Every other update, and setting `payment_method_id`, needs `payment:charge`. */
+/** Update Invoice Updates draft invoice items and billing fields. Updates of only `recipient_emails`, `memo`, `bill_to_name`, `reminders_enabled`, and `metadata` are also allowed on unpaid invoices. The customer is set when the draft is created and can't change. To bill someone else, first void the draft. Then create a new invoice. Edit customer contact details through the member API. A draft with no saved payment method and no scheduled send needs `invoice:update`, `invoice:create`, or `payment:charge`. Every other update, and setting `payment_method_id`, needs `payment:charge`. */
 export const updateInvoice: API.OperationMethod<
   UpdateInvoiceRequest,
   Invoice,
   UpdateInvoiceError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<UpdateInvoiceRequest>,
-  output: __S(169, __c10, 9) as any as S.Schema<Invoice>,
+  input: __S(97, __c6, 1) as any as S.Schema<UpdateInvoiceRequest>,
+  output: __S(153, __c9, 9) as any as S.Schema<Invoice>,
   errors: [BadRequest, Forbidden],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateInvoice",
-}));
-
-export type VoidInvoiceError = BadRequest | Forbidden | Conflict | WhopOpError;
-/** Void Invoice Voids a draft or unpaid invoice. */
-export const voidInvoice: API.OperationMethod<
-  VoidInvoiceRequest,
-  Invoice,
-  VoidInvoiceError,
-  WhopOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<VoidInvoiceRequest>,
-  output: __S(169, __c10, 9) as any as S.Schema<Invoice>,
-  errors: [BadRequest, Forbidden, Conflict],
-  serviceErrors: WhopServiceErrors,
-  protocol: WhopProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "VoidInvoice",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -1082,6 +1486,21 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.String.pipe(T.Label()),
+          charge_at: S.optional(S.NullOr(S.String)),
+          collection_method: S.optional(S.NullOr(S.String)),
+          idempotency_key: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+        }).pipe(T.Http({ method: "POST", uri: "/invoices/{id}/issue", code: 200 })),
+      ).annotate({ identifier: "IssueInvoiceRequest" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           account_id: S.optional(S.String.pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
           statuses: S.optional(__S(192, __c12, 0).pipe(T.Query())),
@@ -1103,7 +1522,7 @@ function __c1(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/invoices", code: 200 })),
       ).annotate({ identifier: "ListInvoicesRequest" });
     case 1:
-      return S.Array(__S(169, __c10, 9));
+      return S.Array(__S(153, __c9, 9));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1118,13 +1537,13 @@ function __c1(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(17, __c1, 1),
-          page_info: __S(18, __c1, 2),
+          data: __S(33, __c2, 1),
+          page_info: __S(34, __c2, 2),
         }),
       ).annotate({ identifier: "ListInvoicesResponse" });
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1143,7 +1562,7 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "UserBadge" });
     case 2:
-      return S.Array(__S(33, __c2, 1));
+      return S.Array(__S(49, __c3, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -1153,25 +1572,25 @@ function __c2(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          badges: __S(34, __c2, 2),
+          badges: __S(50, __c3, 2),
           id: S.String,
           name: S.NullOr(S.String),
-          profile_picture: __S(35, __c2, 3),
+          profile_picture: __S(51, __c3, 3),
           username: S.String,
         }),
       ).annotate({ identifier: "UserSummary" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          actor: S.NullOr(__S(36, __c2, 4)),
+          actor: S.NullOr(__S(52, __c3, 4)),
           kind: S.String,
           recipient_count: S.Number,
-          recipients: __S(144, __c9, 0),
+          recipients: __S(128, __c8, 0),
           sent_at: S.String,
         }),
       ).annotate({ identifier: "InvoiceSend" });
     case 6:
-      return S.Array(__S(37, __c2, 5));
+      return S.Array(__S(53, __c3, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -1184,23 +1603,10 @@ function __c2(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          data: __S(38, __c2, 6),
-          page_info: __S(39, __c2, 7),
+          data: __S(54, __c3, 6),
+          page_info: __S(55, __c3, 7),
         }),
       ).annotate({ identifier: "ListInvoiceSendsResponse" });
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          idempotency_key: S.optional(
-            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
-          ),
-        }).pipe(T.Http({ method: "POST", uri: "/invoices/{id}/mark_uncollectible", code: 200 })),
-      ).annotate({ identifier: "MarkInvoiceUncollectibleRequest" });
   }
 }
 function __c4(j: number): any {
@@ -1245,21 +1651,25 @@ function __c5(j: number): any {
 function __c6(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.String));
+    case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
+          bill_to_name: S.optional(S.NullOr(S.String)),
           billing_address: S.optional(S.NullOr(__S(208, __c13, 0))),
           buyer_fee_percentage: S.optional(S.Number),
           charge_at_subscription_start: S.optional(S.Boolean),
+          discount_amount: S.optional(S.NullOr(S.Number)),
           due_at: S.optional(S.NullOr(S.String)),
-          items: S.optional(__S(209, __c13, 1)),
+          items: S.optional(__S(212, __c13, 4)),
           mailing_address_id: S.optional(S.NullOr(S.String)),
           member_id: S.optional(S.NullOr(S.String)),
           memo: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(__S(165, __c10, 5)),
-          payment_method_configuration: S.optional(S.NullOr(__S(210, __c13, 2))),
+          metadata: S.optional(__S(96, __c6, 0)),
+          payment_method_configuration: S.optional(S.NullOr(__S(213, __c13, 5))),
           payment_method_id: S.optional(S.NullOr(S.String)),
-          recipient_emails: S.optional(__S(144, __c9, 0)),
+          recipient_emails: S.optional(__S(128, __c8, 0)),
           reminders_enabled: S.optional(S.Boolean),
           subscription_starts_at: S.optional(S.NullOr(S.String)),
           time_zone: S.optional(S.NullOr(S.String)),
@@ -1273,34 +1683,21 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
+          cancellation_mode: S.String,
           idempotency_key: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
-        }).pipe(T.Http({ method: "POST", uri: "/invoices/{id}/void", code: 200 })),
-      ).annotate({ identifier: "VoidInvoiceRequest" });
+        }).pipe(T.Http({ method: "POST", uri: "/invoices/{id}/cancel", code: 200 })),
+      ).annotate({ identifier: "CancelInvoiceRequest" });
   }
 }
 function __c8(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          payment_method_id: S.optional(S.NullOr(S.String)),
-          idempotency_key: S.optional(
-            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
-          ),
-        }).pipe(T.Http({ method: "POST", uri: "/invoices/{id}/charge", code: 200 })),
-      ).annotate({ identifier: "ChargeInvoiceRequest" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
       return S.Array(S.String);
   }
 }
-function __c10(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1334,28 +1731,29 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           description: S.NullOr(S.String),
-          discount_amount: S.NullOr(__S(161, __c10, 1)),
+          discount_amount: S.NullOr(__S(145, __c9, 1)),
           id: S.NullOr(S.String),
-          initial_price: S.NullOr(__S(161, __c10, 1)),
+          initial_price: S.NullOr(__S(145, __c9, 1)),
+          item_discount_amount: __S(145, __c9, 1),
           label: S.NullOr(S.String),
           product_id: S.NullOr(S.String),
           quantity: S.Number,
-          subtotal: S.NullOr(__S(161, __c10, 1)),
-          tax_amount: S.NullOr(__S(161, __c10, 1)),
+          subtotal: S.NullOr(__S(145, __c9, 1)),
+          tax_amount: S.NullOr(__S(145, __c9, 1)),
           trial_period_days: S.NullOr(S.Number),
-          unit_amount: S.NullOr(__S(161, __c10, 1)),
+          unit_amount: S.NullOr(__S(145, __c9, 1)),
           variant_id: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "InvoiceLineItem" });
     case 4:
-      return S.Array(__S(163, __c10, 3));
+      return S.Array(__S(147, __c9, 3));
     case 5:
       return S.Record(S.String, S.String);
     case 6:
       return S.suspend(() =>
         S.Struct({
-          disabled: __S(144, __c9, 0),
-          enabled: __S(144, __c9, 0),
+          disabled: __S(128, __c8, 0),
+          enabled: __S(128, __c8, 0),
           include_platform_defaults: S.Boolean,
         }),
       ).annotate({ identifier: "CheckoutSessionPaymentMethodConfiguration" });
@@ -1363,11 +1761,11 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accepted_at: S.NullOr(S.String),
-          amount_paid: __S(161, __c10, 1),
-          amount_remaining: __S(161, __c10, 1),
-          deposit_amount: S.NullOr(__S(161, __c10, 1)),
+          amount_paid: __S(145, __c9, 1),
+          amount_remaining: __S(145, __c9, 1),
+          deposit_amount: S.NullOr(__S(145, __c9, 1)),
           deposit_percentage: S.NullOr(S.Number),
-          invoice_ids: __S(144, __c9, 0),
+          invoice_ids: __S(128, __c8, 0),
           payment_url: S.NullOr(S.String),
           sent_at: S.String,
           signature_url: S.NullOr(S.String),
@@ -1385,53 +1783,71 @@ function __c10(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          account: __S(160, __c10, 0),
+          account: __S(144, __c9, 0),
           account_id: S.String,
-          amount_due: __S(161, __c10, 1),
-          billing_address: S.NullOr(__S(162, __c10, 2)),
-          buyer_fee_amount: __S(161, __c10, 1),
+          amount_due: __S(145, __c9, 1),
+          bill_to_name: S.NullOr(S.String),
+          billing_address: S.NullOr(__S(146, __c9, 2)),
+          buyer_fee_amount: __S(145, __c9, 1),
           buyer_fee_percentage: S.Number,
           charge_at_subscription_start: S.Boolean,
           checkout_link: S.NullOr(S.String),
+          closable: S.Boolean,
+          closed_at: S.NullOr(S.String),
           created_at: S.String,
           customer_name: S.NullOr(S.String),
           deletable: S.Boolean,
+          discount_amount: __S(145, __c9, 1),
           due_at: S.NullOr(S.String),
           email_address: S.NullOr(S.String),
           id: S.String,
           invoice_prefix: S.NullOr(S.String),
           issued_at: S.NullOr(S.String),
-          line_items: __S(164, __c10, 4),
+          line_items: __S(148, __c9, 4),
           mailing_address_id: S.NullOr(S.String),
           member_id: S.NullOr(S.String),
           membership_id: S.NullOr(S.String),
           memo: S.NullOr(S.String),
-          metadata: __S(165, __c10, 5),
+          metadata: __S(149, __c9, 5),
           number: S.String,
           object: S.String,
           overdue: S.Boolean,
           paid_at: S.NullOr(S.String),
-          payment_method_configuration: S.NullOr(__S(166, __c10, 6)),
+          payment_method_configuration: S.NullOr(__S(150, __c9, 6)),
           payment_method_id: S.NullOr(S.String),
           pdf_download_url: S.NullOr(S.String),
-          quote: S.NullOr(__S(167, __c10, 7)),
-          recipient_emails: __S(144, __c9, 0),
+          quote: S.NullOr(__S(151, __c9, 7)),
+          recipient_emails: __S(128, __c8, 0),
           reminders_enabled: S.Boolean,
           scheduled_charge_at: S.NullOr(S.String),
           scheduled_collection_method: S.NullOr(S.String),
           scheduled_send_at: S.NullOr(S.String),
-          scheduled_send_error: S.NullOr(__S(168, __c10, 8)),
+          scheduled_send_error: S.NullOr(__S(152, __c9, 8)),
           sends_on_due_date: S.Boolean,
           status: S.String,
           subscription_starts_at: S.NullOr(S.String),
-          subtotal: __S(161, __c10, 1),
-          tax_amount: S.NullOr(__S(161, __c10, 1)),
+          subtotal: __S(145, __c9, 1),
+          tax_amount: S.NullOr(__S(145, __c9, 1)),
           time_zone: S.String,
-          total: __S(161, __c10, 1),
+          total: __S(145, __c9, 1),
           totals_status: S.String,
           updated_at: S.String,
         }),
       ).annotate({ identifier: "Invoice" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          payment_method_id: S.optional(S.NullOr(S.String)),
+          idempotency_key: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+        }).pipe(T.Http({ method: "POST", uri: "/invoices/{id}/charge", code: 200 })),
+      ).annotate({ identifier: "ChargeInvoiceRequest" });
   }
 }
 function __c11(j: number): any {
@@ -1440,20 +1856,22 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           account_id: S.String,
+          bill_to_name: S.optional(S.NullOr(S.String)),
           billing_address: S.optional(S.NullOr(__S(208, __c13, 0))),
           buyer_fee_percentage: S.optional(S.Number),
           charge_at_subscription_start: S.optional(S.Boolean),
           customer_name: S.optional(S.NullOr(S.String)),
+          discount_amount: S.optional(S.NullOr(S.Number)),
           due_at: S.optional(S.NullOr(S.String)),
           email_address: S.optional(S.NullOr(S.String)),
-          items: __S(209, __c13, 1),
+          items: __S(212, __c13, 4),
           mailing_address_id: S.optional(S.NullOr(S.String)),
           member_id: S.optional(S.NullOr(S.String)),
           memo: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(__S(165, __c10, 5)),
-          payment_method_configuration: S.optional(S.NullOr(__S(210, __c13, 2))),
+          metadata: S.optional(__S(149, __c9, 5)),
+          payment_method_configuration: S.optional(S.NullOr(__S(213, __c13, 5))),
           payment_method_id: S.optional(S.NullOr(S.String)),
-          recipient_emails: S.optional(__S(144, __c9, 0)),
+          recipient_emails: S.optional(__S(128, __c8, 0)),
           reminders_enabled: S.optional(S.Boolean),
           subscription_starts_at: S.optional(S.NullOr(S.String)),
           time_zone: S.optional(S.NullOr(S.String)),
@@ -1486,8 +1904,59 @@ function __c13(j: number): any {
         }),
       ).annotate({ identifier: "CreateInvoiceRequestBillingAddress" });
     case 1:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          collect_shipping_address: S.optional(S.NullOr(S.Boolean)),
+          custom_statement_descriptor: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.NullOr(S.String)),
+          external_identifier: S.String,
+          global_affiliate_percentage: S.optional(S.NullOr(S.Number)),
+          global_affiliate_status: S.optional(S.NullOr(S.String)),
+          headline: S.optional(S.NullOr(S.String)),
+          product_tax_code_id: S.optional(S.NullOr(S.String)),
+          redirect_purchase_url: S.optional(S.NullOr(S.String)),
+          route: S.optional(S.NullOr(S.String)),
+          title: S.String,
+          visibility: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateInvoiceRequestItemsItemVariantProduct" });
     case 2:
+      return S.suspend(() =>
+        S.Struct({
+          allow_multiple_quantity: S.optional(S.NullOr(S.Boolean)),
+          application_fee_amount: S.optional(S.NullOr(S.Number)),
+          billing_period: S.optional(S.NullOr(S.Number)),
+          billing_type: S.optional(S.NullOr(S.String)),
+          currency: S.String,
+          description: S.optional(S.NullOr(S.String)),
+          expiration_days: S.optional(S.NullOr(S.Number)),
+          force_create_new_plan: S.optional(S.NullOr(S.Boolean)),
+          initial_price: S.optional(S.NullOr(S.Number)),
+          internal_notes: S.optional(S.NullOr(S.String)),
+          override_tax_type: S.optional(S.NullOr(S.String)),
+          product: S.optional(S.NullOr(__S(209, __c13, 1))),
+          product_id: S.optional(S.NullOr(S.String)),
+          redirect_url: S.optional(S.NullOr(S.String)),
+          renewal_price: S.optional(S.NullOr(S.Number)),
+          split_pay_required_payments: S.optional(S.NullOr(S.Number)),
+          title: S.optional(S.NullOr(S.String)),
+          trial_period_days: S.optional(S.NullOr(S.Number)),
+          visibility: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CreateInvoiceRequestItemsItemVariant" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.NullOr(S.String)),
+          discount_amount: S.optional(S.NullOr(S.Number)),
+          quantity: S.optional(S.Number),
+          variant: S.optional(__S(210, __c13, 2)),
+          variant_id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateInvoiceRequestItemsItem" });
+    case 4:
+      return S.Array(__S(211, __c13, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           disabled: __S(192, __c12, 0),
@@ -1543,21 +2012,6 @@ function __c16(j: number): any {
           id: S.String.pipe(T.Label()),
         }).pipe(T.Http({ method: "GET", uri: "/invoices/{id}", code: 200 })),
       ).annotate({ identifier: "GetInvoiceRequest" });
-  }
-}
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          charge_at: S.optional(S.NullOr(S.String)),
-          collection_method: S.optional(S.NullOr(S.String)),
-          idempotency_key: S.optional(
-            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
-          ),
-        }).pipe(T.Http({ method: "POST", uri: "/invoices/{id}/issue", code: 200 })),
-      ).annotate({ identifier: "IssueInvoiceRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

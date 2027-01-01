@@ -13,6 +13,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -40,11 +41,30 @@ const envConfig = /*@__PURE__*/ EffectConfig.all({
 });
 
 /**
+ * The base URL of the operations that send no credentials
+ * (`revokeLeakedTokens`). Default {@link DEFAULT_API_BASE_URL};
+ * `credentials` and `CredentialsFromEnv` set it to their `apiBaseUrl`.
+ */
+export const ApiBaseUrl = /*@__PURE__*/ Context.Reference<Effect.Effect<string>>(
+  "HuggingFaceApiBaseUrl",
+  { defaultValue: () => Effect.succeed(DEFAULT_API_BASE_URL) },
+);
+
+const withApiBaseUrl = (config: Config): Layer.Layer<Credentials, ConfigError> =>
+  Layer.unwrap(
+    Effect.map(checkBaseUrl("HuggingFace apiBaseUrl", config.apiBaseUrl), (apiBaseUrl) =>
+      Layer.mergeAll(
+        Layer.succeed(Credentials, Effect.succeed({ ...config, apiBaseUrl })),
+        Layer.succeed(ApiBaseUrl, Effect.succeed(apiBaseUrl)),
+      ),
+    ),
+  );
+
+/**
  * Its configuration is read and checked once, when the layer is built: a
  * problem there fails the layer with `ConfigError`.
  */
-export const CredentialsFromEnv = /*@__PURE__*/ Layer.effect(
-  Credentials,
+export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.unwrap(
   /*@__PURE__*/ Effect.map(
     /*@__PURE__*/ envConfig.pipe(
       /*@__PURE__*/ Effect.mapError(
@@ -58,7 +78,7 @@ export const CredentialsFromEnv = /*@__PURE__*/ Layer.effect(
         apiBaseUrl,
       })),
     ),
-    (config) => Effect.succeed(config),
+    withApiBaseUrl,
   ),
 );
 
@@ -66,11 +86,8 @@ export const CredentialsFromEnv = /*@__PURE__*/ Layer.effect(
 export const credentials = (config: {
   readonly token: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
-}): Layer.Layer<Credentials> =>
-  Layer.succeed(
-    Credentials,
-    Effect.succeed({
-      token: config.token,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
-    }),
-  );
+}): Layer.Layer<Credentials, ConfigError> =>
+  withApiBaseUrl({
+    token: config.token,
+    apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
+  });

@@ -1,0 +1,61 @@
+{
+  "description": "The spec addresses a file as `/{storageZoneName}/{path}/{fileName}` with `path` one path segment, but a directory path has several: sent as one segment its `/` is escaped, and the API takes `%2F` literally (live, 2026-12-18: `PUT /<zone>/c%2Fd/x.txt` created a directory named `c%2Fd`, while `PUT /<zone>/a/b/x.txt` created `a/b/`). The spec also requires `path` though a file at the zone root has none (`PUT /<zone>/x.txt`). Address a file by one greedy `path` relative to the zone root (`images/logo.png`) and drop the `fileName` label; make the listed directory's `path` greedy and optional, where leaving it out lists the zone root (`GET /<zone>//` answers like `GET /<zone>/`, 200 `[]`, live 2026-12-18).",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/net.bunny.storage#GetStorageZoneNamePathFileName/traits/smithy.api#http/uri",
+      "value": "/{storageZoneName}/{path+}"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/net.bunny.storage#GetStorageZoneNamePathFileNameRequest/members/fileName"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/net.bunny.storage#GetStorageZoneNamePathFileNameRequest/members/path/traits/smithy.api#documentation",
+      "value": "Path of the file relative to the storage zone root, e.g. `images/logo.png`; `/` separates directories."
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/net.bunny.storage#PutStorageZoneNamePathFileName/traits/smithy.api#http/uri",
+      "value": "/{storageZoneName}/{path+}"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/net.bunny.storage#PutStorageZoneNamePathFileNameRequest/members/fileName"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/net.bunny.storage#PutStorageZoneNamePathFileNameRequest/members/path/traits/smithy.api#documentation",
+      "value": "Path the file is stored at, relative to the storage zone root, e.g. `images/logo.png`; `/` separates directories, which are created as needed."
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/net.bunny.storage#DeleteStorageZoneNamePathFileName/traits/smithy.api#http/uri",
+      "value": "/{storageZoneName}/{path+}"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/net.bunny.storage#DeleteStorageZoneNamePathFileNameRequest/members/fileName"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/net.bunny.storage#DeleteStorageZoneNamePathFileNameRequest/members/path/traits/smithy.api#documentation",
+      "value": "Path of the file or directory relative to the storage zone root, e.g. `images/logo.png`. A path ending in `/` is a directory, deleted with everything in it."
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/net.bunny.storage#GetStorageZoneNamePath/traits/smithy.api#http/uri",
+      "value": "/{storageZoneName}/{path+}/"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/net.bunny.storage#GetStorageZoneNamePathRequest/members/path/traits/smithy.api#required"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/net.bunny.storage#GetStorageZoneNamePathRequest/members/path/traits/smithy.api#documentation",
+      "value": "Path of the directory to list, relative to the storage zone root, e.g. `images/2026`. Leave it out to list the root."
+    }
+  ]
+}

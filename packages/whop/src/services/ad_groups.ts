@@ -73,7 +73,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1, __c0, 1)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -530,6 +530,8 @@ export interface AdGroup {
   click_through_rate: number;
   /** The number of clicks. */
   clicks: number;
+  /** Comments on the ad in this period, as reported. Zero when none were reported. */
+  comments: number;
   /** USD value attributed to complete-registration events. Sums the value sent with each event, normalized to USD; events without a value contribute 0. */
   completed_registration_value: number;
   /** Whop pixel-attributed complete-registration events, last-click. */
@@ -598,6 +600,8 @@ export interface AdGroup {
   leads: number;
   /** Progress toward the conversions this ad group's learning phase needs. Null unless it is learning or learning limited and valid counts are available. Reaching the threshold does not determine delivery status. */
   learning_progress: AdGroupLearningProgress | null;
+  /** Likes on the ad in this period, as reported. Zero when none were reported. */
+  likes: number;
   /** Page views on your destination from people who clicked the ad, recorded by the Whop pixel. Counted the same way on every ad platform. */
   link_clicks: number;
   /** The object that shows the ad group's ads. `null` outside a `physical` campaign. */
@@ -624,6 +628,8 @@ export interface AdGroup {
   schedule_value: number;
   /** Whop pixel-attributed schedule events, last-click. */
   schedules: number;
+  /** Shares of the ad in this period, as reported. Zero when none were reported. */
+  shares: number;
   /** The amount charged, in spend_currency. */
   spend: number;
   /** The ISO 4217 currency code of all monetary metrics. */
@@ -1349,6 +1355,7 @@ function __c4(j: number): any {
           budget_type: S.NullOr(S.String),
           click_through_rate: S.Number,
           clicks: S.Number,
+          comments: S.Number,
           completed_registration_value: S.Number,
           completed_registrations: S.Number,
           contact_value: S.Number,
@@ -1385,6 +1392,7 @@ function __c4(j: number): any {
           lead_value: S.Number,
           leads: S.Number,
           learning_progress: S.NullOr(__S(145, __c4, 17)),
+          likes: S.Number,
           link_clicks: S.Number,
           medium: S.NullOr(S.String),
           next_schedule_change_at: S.NullOr(S.String),
@@ -1398,6 +1406,7 @@ function __c4(j: number): any {
           return_on_ad_spend: S.Number,
           schedule_value: S.Number,
           schedules: S.Number,
+          shares: S.Number,
           spend: S.Number,
           spend_currency: S.NullOr(S.String),
           starts_at: S.NullOr(S.String),

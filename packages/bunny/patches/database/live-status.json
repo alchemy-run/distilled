@@ -1,0 +1,68 @@
+{
+  "description": "`LiveStatusV3` is a `oneOf` of three objects the spec tells apart by a constant `State`: `{\"type\":\"string\",\"const\":\"Live\"}`, `\"ReplicaOnly\"` and `\"Offline\"` (https://api.bunny.net/database/docs/private/api.json, `components.schemas.LiveStatusV3`). The converted model keeps `State` as a plain string in all three, so the cases can't be told apart and two of them are the same type. Give each case its constant. Live (2026-12-19): `POST /v3/live/live_db` answered `{\"State\":\"Offline\"}` for a database nothing was connected to; the other two states need a connected client and were not seen.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.database#LiveStatusV3StateLive",
+      "value": {
+        "type": "enum",
+        "members": {
+          "Live": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "Live"
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.database#LiveStatusV3StateReplicaOnly",
+      "value": {
+        "type": "enum",
+        "members": {
+          "ReplicaOnly": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "ReplicaOnly"
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.database#LiveStatusV3StateOffline",
+      "value": {
+        "type": "enum",
+        "members": {
+          "Offline": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "Offline"
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/net.bunny.database#LiveStatusV3Case0/members/State/target",
+      "value": "net.bunny.database#LiveStatusV3StateLive"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/net.bunny.database#LiveStatusV3Case1/members/State/target",
+      "value": "net.bunny.database#LiveStatusV3StateReplicaOnly"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/net.bunny.database#LiveStatusV3Case2/members/State/target",
+      "value": "net.bunny.database#LiveStatusV3StateOffline"
+    }
+  ]
+}

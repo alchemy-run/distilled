@@ -6,15 +6,21 @@
     "noEmit": false,
     "outDir": "./lib",
     "rootDir": "./src",
-    // Ported from distilled PR #360: generated services carry explicit
-    // interfaces + `as any as S.Schema<T>` casts, so checking them buys
-    // nothing and costs minutes/GBs. Hand-written src files are still checked
-    // via tsconfig.strict.json (`pnpm run typecheck:strict`).
-    "noCheck": true,
     "paths": {
       "@distilled.cloud/core/*": ["../core/src/*"],
-      "@distilled.cloud/upload": ["../upload/src/index.ts"]
+      "@distilled.cloud/upload": ["../upload/src/index.ts"],
+      "@distilled.cloud/google": ["../google/src/index.ts"],
+      "@distilled.cloud/google/Credentials": ["../google/src/credentials.ts"],
+      "@distilled.cloud/google/Endpoint": ["../google/src/endpoint.ts"],
+      "@distilled.cloud/google/Errors": ["../google/src/errors.ts"],
+      "@distilled.cloud/google/Protocol": ["../google/src/protocol.ts"],
+      "@distilled.cloud/google/Region": ["../google/src/region.ts"],
+      "@distilled.cloud/google/ResumableUpload": ["../google/src/resumable-upload.ts"],
+      "@distilled.cloud/google/Retry": ["../google/src/retry.ts"],
+      "@distilled.cloud/google/Traits": ["../google/src/traits.ts"],
+      "@distilled.cloud/google/unstable/*": ["../google/src/unstable-services/*.ts"],
+      "@distilled.cloud/google/*": ["../google/src/services/*.ts"]
     }
   },
-  "references": [{ "path": "../core" }, { "path": "../upload" }]
+  "references": [{ "path": "../core" }, { "path": "../upload" }, { "path": "../google" }]
 }

@@ -4,11 +4,8 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { YandexCloudServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
-import {
-  YandexCloudGrpcProtocol,
-  type YandexCloudOpError,
-  type YandexCloudOpContext,
-} from "../protocol.ts";
+import { YandexCloudGrpcProtocol } from "../protocol-grpc.ts";
+import { type YandexCloudOpError, type YandexCloudOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -36,15 +33,15 @@ export interface GetResourcePresetResponse {
   /** Human-readable ID of the preset. */
   id: string;
   /** Number of CPU cores for an instance created with the preset. */
-  cores: string;
+  cores: bigint;
   /** Baseline level of CPU performance with the possibility to burst performance above that baseline level. This field sets baseline performance for each core. */
-  coreFraction: string;
+  coreFraction: bigint;
   /** RAM volume for an instance created with the preset, in bytes. */
-  memory: string;
+  memory: bigint;
 }
 export interface ListResourcePresetsRequest {
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListResourcePresetsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListResourcePresetsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -53,11 +50,11 @@ export interface ResourcePreset {
   /** Human-readable ID of the preset. */
   id: string;
   /** Number of CPU cores for an instance created with the preset. */
-  cores: string;
+  cores: bigint;
   /** Baseline level of CPU performance with the possibility to burst performance above that baseline level. This field sets baseline performance for each core. */
-  coreFraction: string;
+  coreFraction: bigint;
   /** RAM volume for an instance created with the preset, in bytes. */
-  memory: string;
+  memory: bigint;
 }
 export type ResourcePresetList = Array<ResourcePreset>;
 export interface ListResourcePresetsResponse {
@@ -135,10 +132,10 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          cores: S.String,
-          coreFraction: S.String,
-          memory: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          cores: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          coreFraction: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          memory: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "GetResourcePresetResponse" });
   }
@@ -148,7 +145,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pageSize: S.optional(S.String),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           pageToken: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -164,8 +161,8 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          resourcePresets: __S(9, __c2, 1),
-          nextPageToken: S.String,
+          resourcePresets: __S(9, __c2, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListResourcePresetsResponse" });
   }

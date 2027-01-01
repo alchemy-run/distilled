@@ -24,6 +24,7 @@ import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import { originFromConfig } from "@distilled.cloud/core/protocol-http";
 import { reveal } from "@distilled.cloud/core/redacted";
+import { responseStatusOf } from "@distilled.cloud/core/response-status";
 import { lenient } from "@distilled.cloud/core/response-validation";
 import { loadModule } from "@distilled.cloud/core/sdk-error";
 import { refreshing } from "@distilled.cloud/core/token-cache";
@@ -164,16 +165,9 @@ export const makeAppPasswordSession = (
   config: Checked<AppPasswordConfig>,
 ): Effect.Effect<Effect.Effect<Session, TokenRequestFailed>, never, HttpClient.HttpClient> =>
   Effect.gen(function* () {
-    let status: number | undefined;
-    const client = HttpClient.tap(
-      HttpClient.mapRequest(
-        yield* HttpClient.HttpClient,
-        HttpClientRequest.removeHeader("atproto-proxy"),
-      ),
-      (response) =>
-        Effect.sync(() => {
-          status = response.status;
-        }),
+    const client = HttpClient.mapRequest(
+      yield* HttpClient.HttpClient,
+      HttpClientRequest.removeHeader("atproto-proxy"),
     );
     const service = config.service!;
     let last: Issued | undefined;
@@ -190,7 +184,7 @@ export const makeAppPasswordSession = (
         Effect.provide(lenient),
         Effect.provideService(Credentials, Effect.succeed(session)),
         Effect.provideService(HttpClient.HttpClient, client),
-        Effect.mapError((cause) => failed(step, status, cause)),
+        Effect.mapError((cause) => failed(step, responseStatusOf(cause), cause)),
         Effect.flatMap((body) => {
           const b = (body ?? {}) as Record<string, unknown>;
           const accessJwt = str(reveal(b.accessJwt));

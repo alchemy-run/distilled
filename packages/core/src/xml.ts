@@ -151,16 +151,14 @@ export function parseXmlOrThrow(xml: string, options: XmlParseOptions = {}): Xml
             entity[1] === "x"
               ? Number.parseInt(entity.slice(2), 16)
               : Number.parseInt(entity.slice(1), 10);
-          if (
-            !(
-              code === 9 ||
-              code === 10 ||
-              code === 13 ||
-              (code >= 0x20 && code <= 0xd7ff) ||
-              (code >= 0xe000 && code <= 0xfffd) ||
-              (code >= 0x10000 && code <= 0x10ffff)
-            )
-          ) {
+          if (!(
+            code === 9 ||
+            code === 10 ||
+            code === 13 ||
+            (code >= 0x20 && code <= 0xd7ff) ||
+            (code >= 0xe000 && code <= 0xfffd) ||
+            (code >= 0x10000 && code <= 0x10ffff)
+          )) {
             fail("Invalid character reference", offset + amp);
           }
           parts.push(String.fromCodePoint(code));
@@ -329,12 +327,15 @@ const xmlEscapes: Record<string, string> = {
   ">": "&gt;",
   '"': "&quot;",
   "'": "&apos;",
+  "\t": "&#x9;",
+  "\n": "&#xA;",
+  "\r": "&#xD;",
 };
 
 /**
- * Escape special XML characters in a string.
+ * Escape special XML characters in a string for element text and quoted attributes.
  */
-export const escapeXml = (s: string): string => s.replace(/[&<>"']/g, (c) => xmlEscapes[c]);
+export const escapeXml = (s: string): string => s.replace(/[&<>"'\t\n\r]/g, (c) => xmlEscapes[c]);
 
 // =============================================================================
 // XML Tag Helpers

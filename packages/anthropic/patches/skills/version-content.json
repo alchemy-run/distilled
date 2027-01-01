@@ -1,0 +1,70 @@
+{
+  "description": "`GET /v1/skills/{skill_id}/versions/{version}/content` is served without a beta header, but the spec lists it only on the beta Skills API, so the GA `skills` service has no way to download a version. Probed 2026-12-17 against a custom skill: with no `anthropic-beta` header the route answers 200 `application/zip` for the version's id (`skver_…`, the id `GET /v1/skills/{skill_id}/versions` returns without the header); with `skills-2025-10-02` the same id answers 400 \"Invalid version format … Version must be a numeric timestamp\", so the beta operation cannot be called with a GA version id. Add the operation to the GA service, with the same request as `getSkillVersion` and the raw bytes as its response.",
+  "patches": [
+    {
+      "op": "copy",
+      "from": "/shapes/com.anthropic.skills#GetSkillVersionV1SkillsSkillIdVersionsVersionGetRequest",
+      "path": "/shapes/com.anthropic.skills#DownloadSkillVersionContentRequest"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.skills#DownloadSkillVersionContentResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "smithy.api#Blob",
+            "traits": {
+              "com.distilled.openapi#rawResponse": {},
+              "smithy.api#required": {}
+            }
+          },
+          "contentType": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpHeader": "Content-Type",
+              "smithy.api#documentation": "Media type of the body, from the response's `Content-Type` header (`application/zip`)."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "copy",
+      "from": "/shapes/com.anthropic.skills#GetSkillVersionV1SkillsSkillIdVersionsVersionGet",
+      "path": "/shapes/com.anthropic.skills#DownloadSkillVersionContent"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.anthropic.skills#DownloadSkillVersionContent/input/target",
+      "value": "com.anthropic.skills#DownloadSkillVersionContentRequest"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.anthropic.skills#DownloadSkillVersionContent/output/target",
+      "value": "com.anthropic.skills#DownloadSkillVersionContentResponse"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.anthropic.skills#DownloadSkillVersionContent/traits/smithy.api#http",
+      "value": {
+        "method": "GET",
+        "uri": "/v1/skills/{skill_id}/versions/{version}/content",
+        "code": 200
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.anthropic.skills#DownloadSkillVersionContent/traits/smithy.api#documentation",
+      "value": "Download Skill Version Content\n\nDownload a skill version's files as a zip archive."
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.skills#Skills/operations/-",
+      "value": { "target": "com.anthropic.skills#DownloadSkillVersionContent" }
+    }
+  ]
+}

@@ -42,7 +42,7 @@ export class ContainerRegistryBlobNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError, C.withNotFoundError),
+    }).pipe(C.withNotFoundError),
     [{ body: { "/errors/0/code": "BLOB_UNKNOWN" } }],
   )
 {
@@ -129,7 +129,7 @@ export class ContainerRegistryManifestNotFound
         body: /*@__PURE__*/ S.optional(S.Unknown),
         headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
       },
-    ).pipe(C.withBadRequestError, C.withNotFoundError),
+    ).pipe(C.withNotFoundError),
     [
       { body: { "/errors/0/code": "MANIFEST_UNKNOWN" } },
       { body: { "/errors/0/code": "TAG_UNKNOWN" } },
@@ -153,7 +153,7 @@ export class ContainerRegistryRepositoryNotFound
         body: /*@__PURE__*/ S.optional(S.Unknown),
         headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
       },
-    ).pipe(C.withBadRequestError, C.withNotFoundError),
+    ).pipe(C.withNotFoundError),
     [{ body: { "/errors/0/code": "NAME_UNKNOWN" } }],
   )
 {
@@ -192,7 +192,7 @@ export class ContainerRegistryUploadNotFound
         body: /*@__PURE__*/ S.optional(S.Unknown),
         headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
       },
-    ).pipe(C.withBadRequestError, C.withNotFoundError),
+    ).pipe(C.withNotFoundError),
     [{ body: { "/errors/0/code": "BLOB_UPLOAD_UNKNOWN" } }],
   )
 {
@@ -619,7 +619,7 @@ export interface AcrManifests {
   /** Image name */
   imageName?: string | undefined;
   /** List of manifests */
-  manifests?: AcrManifestsManifestsList | undefined;
+  manifests: AcrManifestsManifestsList;
   /** Link to the next page of results */
   link?: string | undefined;
 }
@@ -1495,12 +1495,13 @@ export type GetContainerRegistryManifestsError =
   | ContainerRegistryDigestInvalid
   | AzureOpError;
 /** List manifests of a repository */
-export const GetContainerRegistryManifests: API.OperationMethod<
+export const GetContainerRegistryManifests: API.PaginatedOperationMethod<
   GetContainerRegistryManifestsRequest,
   AcrManifests,
   GetContainerRegistryManifestsError,
-  AzureOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  AzureOpContext,
+  ManifestAttributesBase
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(384, __c24, 0) as any as S.Schema<GetContainerRegistryManifestsRequest>,
   output: __S(386, __c24, 2) as any as S.Schema<AcrManifests>,
   errors: [
@@ -1518,7 +1519,8 @@ export const GetContainerRegistryManifests: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetContainerRegistryManifests",
-}));
+  pagination: { mode: "link", inputToken: "last", items: "manifests", pageSize: "n" } as const,
+})) as any;
 
 export type GetContainerRegistryPropertiesError =
   | ContainerRegistryUnauthorized
@@ -1591,12 +1593,7 @@ export const GetContainerRegistryRepositories: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetContainerRegistryRepositories",
-  pagination: {
-    mode: "cursor",
-    inputToken: "nextLink",
-    outputToken: "link",
-    items: "repositories",
-  } as const,
+  pagination: { mode: "link", inputToken: "last", items: "repositories", pageSize: "n" } as const,
 })) as any;
 
 export type GetContainerRegistryTagPropertiesError =
@@ -1646,12 +1643,13 @@ export type GetContainerRegistryTagsError =
   | ContainerRegistryDigestInvalid
   | AzureOpError;
 /** List tags of a repository */
-export const GetContainerRegistryTags: API.OperationMethod<
+export const GetContainerRegistryTags: API.PaginatedOperationMethod<
   GetContainerRegistryTagsRequest,
   TagList,
   GetContainerRegistryTagsError,
-  AzureOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  AzureOpContext,
+  TagAttributesBase
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(496, __c31, 0) as any as S.Schema<GetContainerRegistryTagsRequest>,
   output: __S(498, __c31, 2) as any as S.Schema<TagList>,
   errors: [
@@ -1669,7 +1667,8 @@ export const GetContainerRegistryTags: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetContainerRegistryTags",
-}));
+  pagination: { mode: "link", inputToken: "last", items: "tags", pageSize: "n" } as const,
+})) as any;
 
 export type UpdateContainerRegistryManifestPropertiesError =
   | ContainerRegistryUnauthorized
@@ -2510,7 +2509,7 @@ function __c24(j: number): any {
         S.Struct({
           registry: S.optional(S.String),
           imageName: S.optional(S.String),
-          manifests: S.optional(__S(385, __c24, 1)),
+          manifests: __S(385, __c24, 1),
           link: S.optional(S.String),
         }),
       ).annotate({ identifier: "AcrManifests" });

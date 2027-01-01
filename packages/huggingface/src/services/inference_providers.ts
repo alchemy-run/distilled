@@ -36,6 +36,7 @@ export type CreateProviderMappingRequestProvider =
   | "fal-ai"
   | "replicate"
   | "wavespeed";
+export type CreateProviderMappingRequestBodyCase0Type = "single-model";
 export type CreateProviderMappingRequestBodyCase0Status = "live" | "staging" | "error";
 export type CreateProviderMappingRequestBodyCase0Task =
   | "conversational"
@@ -96,12 +97,13 @@ export type CreateProviderMappingRequestBodyCase0Task =
   | "any-to-any"
   | "video-to-video";
 export interface CreateProviderMappingRequestBodyCase0 {
-  type?: string | undefined;
+  type?: CreateProviderMappingRequestBodyCase0Type | (string & {}) | undefined;
   hfModel: string;
   providerModel: string;
   status?: CreateProviderMappingRequestBodyCase0Status | (string & {}) | undefined;
   task: CreateProviderMappingRequestBodyCase0Task | (string & {});
 }
+export type CreateProviderMappingRequestBodyCase1Type = "tag-filter";
 export type CreateProviderMappingRequestBodyCase1Status = "live" | "staging" | "error";
 export type CreateProviderMappingRequestBodyCase1Task =
   | "conversational"
@@ -162,13 +164,14 @@ export type CreateProviderMappingRequestBodyCase1Task =
   | "any-to-any"
   | "video-to-video";
 export type CreateProviderMappingRequestBodyCase1TagsList = Array<string>;
+export type CreateProviderMappingRequestBodyCase1AdapterType = "lora";
 export interface CreateProviderMappingRequestBodyCase1 {
-  type: string;
+  type: CreateProviderMappingRequestBodyCase1Type;
   providerModel: string;
   status?: CreateProviderMappingRequestBodyCase1Status | (string & {}) | undefined;
   task: CreateProviderMappingRequestBodyCase1Task | (string & {});
   tags: CreateProviderMappingRequestBodyCase1TagsList;
-  adapterType: string;
+  adapterType: CreateProviderMappingRequestBodyCase1AdapterType;
 }
 export type CreateProviderMappingRequestBody =
   | CreateProviderMappingRequestBodyCase0

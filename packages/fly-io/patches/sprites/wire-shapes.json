@@ -1,32 +1,6 @@
 {
-  "description": "Restore the Sprites response shapes the published spec still loses (regressed when #849 moved off the hand-written spec; observed by alchemy's live Sprite tests, which pass against these shapes). POST /sprites/{name}/exec answers with stdout/stderr/exit frames that SpritesProtocol decodes to { exit_code, stdout, stderr }, but the spec types the body as an octet-stream ExecOutput, which converts to Unit. POST /sprites/{name}/checkpoint and .../restore stream NDJSON progress events, which convert to Unit.",
+  "description": "Restore the Sprites response shapes the published spec still loses (regressed when #849 moved off the hand-written spec; observed by alchemy's live Sprite tests, which pass against these shapes). POST /sprites/{name}/checkpoint and .../restore stream NDJSON progress events, which convert to Unit.",
   "patches": [
-    {
-      "op": "add",
-      "path": "/shapes/com.flyio.sprites#ExecResult",
-      "value": {
-        "type": "structure",
-        "members": {
-          "exit_code": {
-            "target": "smithy.api#Integer"
-          },
-          "stdout": {
-            "target": "smithy.api#String"
-          },
-          "stderr": {
-            "target": "smithy.api#String"
-          }
-        },
-        "traits": {}
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.flyio.sprites#ExecCommand/output",
-      "value": {
-        "target": "com.flyio.sprites#ExecResult"
-      }
-    },
     {
       "op": "add",
       "path": "/shapes/com.flyio.sprites#StreamEvent",

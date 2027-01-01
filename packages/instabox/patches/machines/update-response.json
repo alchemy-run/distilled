@@ -1,0 +1,28 @@
+{
+  "description": "PATCH updateMachine replies with a Machine on HTTP 200 or a pending Operation on HTTP 202 when apply=restart triggers asynchronous resize.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.machines#UpdateMachineResponse",
+      "value": {
+        "type": "union",
+        "members": {
+          "Machine": {
+            "target": "com.instabox.machines#Machine"
+          },
+          "Operation": {
+            "target": "com.instabox.machines#Operation"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The updated machine (200) or an accepted resize operation (202)."
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.instabox.machines#UpdateMachine/output/target",
+      "value": "com.instabox.machines#UpdateMachineResponse"
+    }
+  ]
+}

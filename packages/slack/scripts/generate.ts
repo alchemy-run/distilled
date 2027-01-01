@@ -88,6 +88,7 @@ const spec: SdkSpec = {
     serviceErrors: "SlackServiceErrors",
     protocol: "SlackProtocol",
     retry: "Retry.Retry",
+    noAuth: { protocol: "SlackPublicProtocol", contextType: "SlackPublicOpContext" },
   },
 
   sourceNote: ".generated-specs (docs.slack.dev JSON twins)",

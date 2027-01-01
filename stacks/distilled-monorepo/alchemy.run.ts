@@ -10,7 +10,6 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
-import { mirrorId, repositoryName, SPEC_REPOS } from "../distilled-submodules/SpecRepos.ts";
 
 /**
  * The monorepo itself: `alchemy-run/distilled` and the credentials its CI
@@ -36,13 +35,11 @@ import { mirrorId, repositoryName, SPEC_REPOS } from "../distilled-submodules/Sp
  * `stacks/distilled-submodules` on every commit to `main`, and
  * `.github/workflows/website.yml` can deploy the site on the same account.
  *
- * Two credentials go to the mirrors rather than to this repository:
+ * Two credentials go to a mirror rather than to this repository:
  * `spec-mirror-aws` reads the EventBridge schema registry, an AWS API, so the
  * stack mints an AWS access key that can only read schemas and writes it into
  * that mirror's Actions secrets. The deploying profile therefore needs AWS
- * credentials too. And every mirror files its own issues in this repository
- * (a failed fetch, a spec update) as the spec-mirror GitHub App, whose client
- * id and private key the stack writes into each mirror's Actions secrets.
+ * credentials too. `spec-mirror-motherduck` gets a MotherDuck access token.
  *
  * NEVER deployed from CI. It mints credentials, so it needs privileges no CI
  * run should hold — see the admin-profile warning in the docs above. Deploy
@@ -92,8 +89,8 @@ const AWS_MIRROR = "spec-mirror-aws";
 
 /**
  * Fine-grained PAT owned by the mirror org: All repositories, with
- * Administration / Contents / Workflows read-write. Optional: without it the
- * repository keeps the `ALCHEMY_GITHUB_TOKEN` it already has.
+ * Administration / Contents / Workflows / Actions / Secrets read-write.
+ * Optional: without it the repository keeps the `ALCHEMY_GITHUB_TOKEN` it already has.
  */
 const ReposPat = Config.Redacted("DISTILLED_REPOS_PAT").pipe(Config.option);
 
@@ -118,17 +115,6 @@ const MotherDuckMirrorToken = Config.Redacted("MOTHERDUCK_SPEC_MIRROR_TOKEN").pi
  * `actions/create-github-app-token` reads it next to the private key.
  */
 const BotAppId = Config.String("ALCHEMY_VERSION_BOT_ID").pipe(Config.withDefault("3107227"));
-
-/**
- * The spec-mirror GitHub App: owned by alchemy-run, installed on
- * alchemy-run/distilled only, with Issues: Read and write and nothing else.
- * Every mirror's `update-specs.yml` mints a token from it with
- * `actions/create-github-app-token` to open, comment on and close its issues
- * here. The client id is public; the private key is not. Both optional: a
- * deploy without them leaves the mirrors' secrets as they are.
- */
-const SpecMirrorAppClientId = Config.Redacted("SPEC_MIRROR_APP_CLIENT_ID").pipe(Config.option);
-const SpecMirrorAppPrivateKey = Config.Redacted("SPEC_MIRROR_APP_PRIVATE_KEY").pipe(Config.option);
 
 /** The GitHub Actions app, the only app allowed to report a required check. */
 const GITHUB_ACTIONS_APP_ID = 15368;
@@ -177,8 +163,18 @@ const REQUIRED_CHECKS = [
  *     generating a new key does not invalidate the old one until you delete it.
  *   - `DISCORD_WEBHOOK_URL` — webhook `scripts/release/discord-notify.ts` posts
  *     release announcements to.
+ *   - `SPEC_MIRROR_APP_CLIENT_ID`, `SPEC_MIRROR_APP_PRIVATE_KEY`: the
+ *     spec-mirror GitHub App, owned by alchemy-run and installed on
+ *     alchemy-run/distilled only, with Issues: Read and write. On every push
+ *     to main, stacks/distilled-submodules copies both into each mirror,
+ *     which files its issues here as the App.
  */
-const EXTERNAL_SECRETS = ["ALCHEMY_VERSION_BOT_PRIVATE_KEY", "DISCORD_WEBHOOK_URL"] as const;
+const EXTERNAL_SECRETS = [
+  "ALCHEMY_VERSION_BOT_PRIVATE_KEY",
+  "DISCORD_WEBHOOK_URL",
+  "SPEC_MIRROR_APP_CLIENT_ID",
+  "SPEC_MIRROR_APP_PRIVATE_KEY",
+] as const;
 
 type ExternalSecretName = (typeof EXTERNAL_SECRETS)[number];
 
@@ -461,41 +457,6 @@ export default Alchemy.Stack(
       unchanged.push("MOTHERDUCK_TOKEN");
     }
 
-    // Every mirror files its own issues here as the spec-mirror App, so each
-    // gets the App's client id and key. Retained like the external secrets
-    // above: a deploy without them drops only the state rows.
-    const appClientId = yield* SpecMirrorAppClientId;
-    const appPrivateKey = yield* SpecMirrorAppPrivateKey;
-    if (Option.isSome(appClientId) !== Option.isSome(appPrivateKey)) {
-      return yield* Effect.die(
-        new Error(
-          "Set SPEC_MIRROR_APP_CLIENT_ID and SPEC_MIRROR_APP_PRIVATE_KEY together: a mirror needs both to mint a token",
-        ),
-      );
-    }
-    if (Option.isSome(appClientId) && Option.isSome(appPrivateKey)) {
-      for (const specRepo of SPEC_REPOS) {
-        // A blocked mirror has no workflow to read them.
-        if (specRepo.blocked !== undefined) continue;
-        const id = mirrorId(specRepo);
-        const repository = repositoryName(specRepo);
-        yield* GitHub.Secret(`spec-mirror-app-client-id-${id}`, {
-          owner: reposOwner,
-          repository,
-          name: "SPEC_MIRROR_APP_CLIENT_ID",
-          value: appClientId.value,
-        }).pipe(RemovalPolicy.retain());
-        yield* GitHub.Secret(`spec-mirror-app-private-key-${id}`, {
-          owner: reposOwner,
-          repository,
-          name: "SPEC_MIRROR_APP_PRIVATE_KEY",
-          value: appPrivateKey.value,
-        }).pipe(RemovalPolicy.retain());
-      }
-    } else {
-      unchanged.push("SPEC_MIRROR_APP_CLIENT_ID", "SPEC_MIRROR_APP_PRIVATE_KEY");
-    }
-
     // `actions/create-github-app-token` in release.yml and website.yml reads
     // both halves of the app's identity from Actions secrets, so the public
     // app id is stored as one too.
@@ -508,6 +469,8 @@ export default Alchemy.Stack(
 
     yield* externalSecret("bot-private-key", "ALCHEMY_VERSION_BOT_PRIVATE_KEY");
     yield* externalSecret("discord-webhook", "DISCORD_WEBHOOK_URL");
+    yield* externalSecret("spec-mirror-app-client-id", "SPEC_MIRROR_APP_CLIENT_ID");
+    yield* externalSecret("spec-mirror-app-private-key", "SPEC_MIRROR_APP_PRIVATE_KEY");
 
     if (unchanged.length > 0) {
       yield* Effect.logWarning(

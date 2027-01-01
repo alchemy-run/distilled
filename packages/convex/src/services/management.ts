@@ -48,7 +48,7 @@ export class DeployKeyNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ body: { "/code": "DeployKeyNotFound" } }],
   )
 {
@@ -78,7 +78,7 @@ export class DeploymentNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ body: { "/code": "DeploymentNotFound" } }],
   )
 {
@@ -171,7 +171,7 @@ export class PreviewDeployKeyNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ body: { "/code": "PreviewDeployKeyNotFound" } }],
   )
 {
@@ -186,7 +186,7 @@ export class ProjectNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ body: { "/code": "ProjectNotFound" } }],
   )
 {
@@ -320,8 +320,8 @@ export type RoleStatementAction =
   | "deployment:insights:view"
   | "deployment:backups:create"
   | "deployment:backups:import"
-  | "deployment:backups:configurePeriodic"
-  | "deployment:backups:disablePeriodic"
+  | "deployment:backups:configureSchedule"
+  | "deployment:backups:disableSchedule"
   | "deployment:backups:delete"
   | "deployment:backups:view"
   | "sso:enable"
@@ -413,8 +413,8 @@ export type CreateDeployKeyRequestAllowedActionsItem =
   | "deployment:usageLimits:write"
   | "deployment:usage:view"
   | "deployment:aiGateway:use"
-  | "deployment:backups:configurePeriodic"
-  | "deployment:backups:disablePeriodic"
+  | "deployment:backups:configureSchedule"
+  | "deployment:backups:disableSchedule"
   | "deployment:integrations:createIdentityToken";
 /** Optional list of allowed operations for this deploy key. If omitted, the key is allowed every action the caller is currently allowed to perform on this deployment. Must contain at least one action if provided. */
 export type CreateDeployKeyRequestAllowedActionsList = Array<
@@ -512,6 +512,7 @@ export interface CreatePersonalAccessTokenRequest {
   name: string;
   /** Timestamp in milliseconds when this personal access token will expire. Must be at least 30 minutes in the future. */
   expiresAt?: number | null | undefined;
+  anonymousId?: Redacted.Redacted<string> | undefined;
 }
 export interface CreatePersonalAccessTokenResponse {
   /** The generated personal access token. */
@@ -795,8 +796,8 @@ export type ListAuditLogEventsRequestAction =
   | "team:wildcardDomain:delete"
   | "deployment:backups:create"
   | "deployment:backups:import"
-  | "deployment:backups:configurePeriodic"
-  | "deployment:backups:disablePeriodic"
+  | "deployment:backups:configureSchedule"
+  | "deployment:backups:disableSchedule"
   | "deployment:backups:delete"
   | "team:disableExceedingSpendingLimits"
   | "billing:spendingLimit:update"
@@ -830,7 +831,9 @@ export type ListAuditLogEventsRequestAction =
   | "customRole:update"
   | "customRole:delete"
   | "agent:authorize"
-  | "agent:delete";
+  | "agent:delete"
+  | "deployment:backups:configurePeriodic"
+  | "deployment:backups:disablePeriodic";
 export interface ListAuditLogEventsRequest {
   /** Team ID */
   teamId: number;
@@ -932,8 +935,8 @@ export type AuditLogEventResponseAction =
   | "team:wildcardDomain:delete"
   | "deployment:backups:create"
   | "deployment:backups:import"
-  | "deployment:backups:configurePeriodic"
-  | "deployment:backups:disablePeriodic"
+  | "deployment:backups:configureSchedule"
+  | "deployment:backups:disableSchedule"
   | "deployment:backups:delete"
   | "team:disableExceedingSpendingLimits"
   | "billing:spendingLimit:update"
@@ -1132,8 +1135,8 @@ export type PlatformDeployKeyResponseAllowedActionsItem =
   | "deployment:usageLimits:write"
   | "deployment:usage:view"
   | "deployment:aiGateway:use"
-  | "deployment:backups:configurePeriodic"
-  | "deployment:backups:disablePeriodic"
+  | "deployment:backups:configureSchedule"
+  | "deployment:backups:disableSchedule"
   | "deployment:integrations:createIdentityToken";
 /** The same operations as `allowedOperations`, in the colon-based action format (e.g. `"deployment:data:view"`). Unlike `allowedOperations`, this is always present: an unrestricted key (where `allowedOperations` is omitted) lists every deployment action here. */
 export type PlatformDeployKeyResponseAllowedActionsList =
@@ -3018,6 +3021,7 @@ function __c9(j: number): any {
         S.Struct({
           name: S.String,
           expiresAt: S.optional(S.NullOr(S.Number)),
+          anonymousId: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }).pipe(T.Http({ method: "POST", uri: "/create_personal_access_token", code: 200 })),
       ).annotate({ identifier: "CreatePersonalAccessTokenRequest" });
     case 1:
@@ -3498,7 +3502,7 @@ function __c36(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(146, __c36, 2),
+          items: __S(146, __c36, 2).pipe(T.SensitiveValue({})),
           pagination: __S(132, __c33, 0),
         }),
       ).annotate({ identifier: "PaginatedDefaultEnvironmentVariablesResponse" });
@@ -4056,7 +4060,7 @@ function __c60(j: number): any {
       return S.suspend(() =>
         S.Struct({
           projectId: S.Number.pipe(T.Label("project_id")),
-          changes: __S(241, __c60, 1),
+          changes: __S(241, __c60, 1).pipe(T.SensitiveValue({})),
         }).pipe(
           T.Http({
             method: "POST",

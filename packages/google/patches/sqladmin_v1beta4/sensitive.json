@@ -1,0 +1,20 @@
+{
+  "description": "`clientKey` on `OnPremisesConfiguration`, `MySqlReplicaConfiguration` and `DemoteMasterMySqlReplicaConfiguration` is the PEM-encoded private key of the replica's client certificate: the Discovery document describes it as \"PEM representation of the replica's private key. The corresponding public key is encoded in the client's certificate.\" The shared secret-name rule does not match `clientKey`, so it stays a plain string; mark it sensitive. Docs: https://cloud.google.com/sql/docs/mysql/replication/configure-replication-from-external. Reported in #2980.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.sqladmin_v1beta4#OnPremisesConfiguration/members/clientKey/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.sqladmin_v1beta4#MySqlReplicaConfiguration/members/clientKey/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.sqladmin_v1beta4#DemoteMasterMySqlReplicaConfiguration/members/clientKey/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

@@ -172,9 +172,11 @@ export type ProjectSettingsPatternAlertDestinationsItem =
   | ProjectSettingsPatternAlertDestinationsItemCase0
   | ProjectSettingsPatternAlertDestinationsItemCase1
   | ProjectSettingsPatternAlertDestinationsItemCase2;
-/** Project-wide Slack, webhook, and PagerDuty destinations for new and reactivated Pattern alerts. An empty array disables alerts. */
+/** Project-wide Slack, webhook, and PagerDuty destinations for every Pattern alert. A Pattern alert with routing rules also goes to the destinations of each one the project uses, and their Slack channels link to the alert in this Slack destination. An empty array disables alerts that match none of the routing rules. */
 export type ProjectSettingsPatternAlertDestinationsList =
   Array<ProjectSettingsPatternAlertDestinationsItem>;
+/** IDs of the routing rules this project uses. They can belong to any project in the organization. Agents see only these rules, and routed alerts go only to their destinations. Unset or empty uses none. */
+export type ProjectSettingsAlertRoutingRuleIdsList = Array<string>;
 /** Lowest severity that sends Pattern alerts: `low`, `medium`, or `high`. New and reactivated Patterns below it don't send alerts, and raising an active Pattern's severity to it or above sends one. Patterns without a severity count as low. Informational Patterns follow `pattern_alert_informational` instead. Unset or null uses medium. */
 export type ProjectSettingsPatternAlertMinSeverity = "high" | "medium" | "low";
 /** Lowest severity that starts an investigation when a Pattern opens or reopens. Unset or null disables automatic investigations. */
@@ -190,6 +192,15 @@ export interface ProjectSettingsPatternSourcesItem {
 }
 /** Sources outside Braintrust that Patterns reads alongside this project's logs, each through a project MCP server. Up to 10 sources can be enabled. */
 export type ProjectSettingsPatternSourcesList = Array<ProjectSettingsPatternSourcesItem>;
+export interface ProjectSettingsPatternCustomContextItem {
+  name: string;
+  /** SQL WHERE condition on project logs that selects the traces this instruction applies to */
+  filter?: string | undefined;
+  instruction: string;
+}
+/** Custom context for Patterns, applied alongside normal discovery */
+export type ProjectSettingsPatternCustomContextList =
+  Array<ProjectSettingsPatternCustomContextItem>;
 /** Patterns rubric categories that are turned off for this project. Patterns doesn't look for or assign them. */
 export type ProjectSettingsPatternExcludedCategoriesList = Array<string>;
 /** Path to the application's session or conversation identifier in metadata or span_attributes, for example ["metadata", "conversation_id"]. This links turns of one conversation across traces, rather than identifying a user, request, trace, organization, or service account. */
@@ -245,8 +256,10 @@ export interface ProjectSettings {
   user_id_fields?: ProjectSettingsUserIdFieldsList | null | undefined;
   /** Project-wide Slack user or agent and prompt for Pattern alert threads. Applies only to destinations in the selected workspace. Unset or null disables mentions. */
   pattern_alert_mention?: ProjectSettingsPatternAlertMention | null | undefined;
-  /** Project-wide Slack, webhook, and PagerDuty destinations for new and reactivated Pattern alerts. An empty array disables alerts. */
+  /** Project-wide Slack, webhook, and PagerDuty destinations for every Pattern alert. A Pattern alert with routing rules also goes to the destinations of each one the project uses, and their Slack channels link to the alert in this Slack destination. An empty array disables alerts that match none of the routing rules. */
   pattern_alert_destinations?: ProjectSettingsPatternAlertDestinationsList | null | undefined;
+  /** IDs of the routing rules this project uses. They can belong to any project in the organization. Agents see only these rules, and routed alerts go only to their destinations. Unset or empty uses none. */
+  alert_routing_rule_ids?: ProjectSettingsAlertRoutingRuleIdsList | null | undefined;
   /** Lowest severity that sends Pattern alerts: `low`, `medium`, or `high`. New and reactivated Patterns below it don't send alerts, and raising an active Pattern's severity to it or above sends one. Patterns without a severity count as low. Informational Patterns follow `pattern_alert_informational` instead. Unset or null uses medium. */
   pattern_alert_min_severity?: ProjectSettingsPatternAlertMinSeverity | null | undefined;
   /** Whether new and reactivated informational Patterns send alerts, independent of `pattern_alert_min_severity`. Unset or null sends alerts for informational Patterns. */
@@ -258,6 +271,8 @@ export interface ProjectSettings {
     | undefined;
   /** Sources outside Braintrust that Patterns reads alongside this project's logs, each through a project MCP server. Up to 10 sources can be enabled. */
   pattern_sources?: ProjectSettingsPatternSourcesList | null | undefined;
+  /** Custom context for Patterns, applied alongside normal discovery */
+  pattern_custom_context?: ProjectSettingsPatternCustomContextList | undefined;
   /** Patterns rubric categories that are turned off for this project. Patterns doesn't look for or assign them. */
   pattern_excluded_categories?: ProjectSettingsPatternExcludedCategoriesList | null | undefined;
   session_id_fields?: ProjectSettingsSessionIdFieldsList | null | undefined;
@@ -284,10 +299,14 @@ export interface DeleteProjectRequest {
   /** Project id */
   project_id: string;
 }
+export interface GetProjectRequest {
+  /** Project id */
+  project_id: string;
+}
 export type IdsCase1List = Array<string>;
 /** Filter search results to a particular set of object IDs. To specify a list of IDs, include the query param multiple times */
 export type Ids = string | IdsCase1List;
-export interface GetProjectRequest {
+export interface ListProjectsRequest {
   /** Limit the number of objects to return */
   limit?: number | undefined;
   /** Pagination cursor id. For example, if the final item in the last page you fetched had an id of `foo`, pass `starting_after=foo` to fetch the next page. Note: you may only pass one of `starting_after` and `ending_before` */
@@ -302,20 +321,18 @@ export interface GetProjectRequest {
   org_name?: string | undefined;
 }
 /** A list of project objects */
-export type GetProjectResponseObjectsList = Array<Project>;
-export interface GetProjectResponse {
+export type ListProjectsResponseObjectsList = Array<Project>;
+export interface ListProjectsResponse {
   /** A list of project objects */
-  objects: GetProjectResponseObjectsList;
-}
-export interface GetProjectByProjectIdRequest {
-  /** Project id */
-  project_id: string;
+  objects: ListProjectsResponseObjectsList;
 }
 export type UpdateProjectRequestSettingsSpanFieldOrderItemLayoutCase0 = "full";
 export type UpdateProjectRequestSettingsSpanFieldOrderItemLayoutCase1 = "two_column";
 export type UpdateProjectRequestSettingsSpanFieldOrderItemLayout =
   | UpdateProjectRequestSettingsSpanFieldOrderItemLayoutCase0
-  | UpdateProjectRequestSettingsSpanFieldOrderItemLayoutCase1;
+  | (string & {})
+  | UpdateProjectRequestSettingsSpanFieldOrderItemLayoutCase1
+  | (string & {});
 export interface UpdateProjectRequestSettingsSpanFieldOrderItem {
   object_type: string;
   column_id: string;
@@ -396,9 +413,11 @@ export type UpdateProjectRequestSettingsPatternAlertDestinationsItem =
   | UpdateProjectRequestSettingsPatternAlertDestinationsItemCase0
   | UpdateProjectRequestSettingsPatternAlertDestinationsItemCase1
   | UpdateProjectRequestSettingsPatternAlertDestinationsItemCase2;
-/** Project-wide Slack, webhook, and PagerDuty destinations for new and reactivated Pattern alerts. An empty array disables alerts. */
+/** Project-wide Slack, webhook, and PagerDuty destinations for every Pattern alert. A Pattern alert with routing rules also goes to the destinations of each one the project uses, and their Slack channels link to the alert in this Slack destination. An empty array disables alerts that match none of the routing rules. */
 export type UpdateProjectRequestSettingsPatternAlertDestinationsList =
   Array<UpdateProjectRequestSettingsPatternAlertDestinationsItem>;
+/** IDs of the routing rules this project uses. They can belong to any project in the organization. Agents see only these rules, and routed alerts go only to their destinations. Unset or empty uses none. */
+export type UpdateProjectRequestSettingsAlertRoutingRuleIdsList = Array<string>;
 /** Lowest severity that sends Pattern alerts: `low`, `medium`, or `high`. New and reactivated Patterns below it don't send alerts, and raising an active Pattern's severity to it or above sends one. Patterns without a severity count as low. Informational Patterns follow `pattern_alert_informational` instead. Unset or null uses medium. */
 export type UpdateProjectRequestSettingsPatternAlertMinSeverity = "high" | "medium" | "low";
 export type UpdateProjectRequestSettingsPatternSourcesItem = ProjectSettingsPatternSourcesItem;
@@ -437,11 +456,13 @@ export interface UpdateProjectRequestSettings {
   user_id_fields?: UpdateProjectRequestSettingsUserIdFieldsList | null | undefined;
   /** Project-wide Slack user or agent and prompt for Pattern alert threads. Applies only to destinations in the selected workspace. Unset or null disables mentions. */
   pattern_alert_mention?: ProjectSettingsPatternAlertMention | null | undefined;
-  /** Project-wide Slack, webhook, and PagerDuty destinations for new and reactivated Pattern alerts. An empty array disables alerts. */
+  /** Project-wide Slack, webhook, and PagerDuty destinations for every Pattern alert. A Pattern alert with routing rules also goes to the destinations of each one the project uses, and their Slack channels link to the alert in this Slack destination. An empty array disables alerts that match none of the routing rules. */
   pattern_alert_destinations?:
     | UpdateProjectRequestSettingsPatternAlertDestinationsList
     | null
     | undefined;
+  /** IDs of the routing rules this project uses. They can belong to any project in the organization. Agents see only these rules, and routed alerts go only to their destinations. Unset or empty uses none. */
+  alert_routing_rule_ids?: UpdateProjectRequestSettingsAlertRoutingRuleIdsList | null | undefined;
   /** Lowest severity that sends Pattern alerts: `low`, `medium`, or `high`. New and reactivated Patterns below it don't send alerts, and raising an active Pattern's severity to it or above sends one. Patterns without a severity count as low. Informational Patterns follow `pattern_alert_informational` instead. Unset or null uses medium. */
   pattern_alert_min_severity?:
     | UpdateProjectRequestSettingsPatternAlertMinSeverity
@@ -489,7 +510,7 @@ export const createProject: API.OperationMethod<
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateProjectRequest>,
-  output: __S(27, __c1, 11) as any as S.Schema<Project>,
+  output: __S(57, __c1, 25) as any as S.Schema<Project>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -506,8 +527,8 @@ export const deleteProject: API.OperationMethod<
   DeleteProjectError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<DeleteProjectRequest>,
-  output: __S(27, __c1, 11) as any as S.Schema<Project>,
+  input: __S(64, __c2, 0) as any as S.Schema<DeleteProjectRequest>,
+  output: __S(57, __c1, 25) as any as S.Schema<Project>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -517,23 +538,41 @@ export const deleteProject: API.OperationMethod<
 }));
 
 export type GetProjectError = BadRequest | Forbidden | BraintrustOpError;
-/** List projects List out all projects. The projects are sorted by creation date, with the most recently-created projects coming first */
-export const getProject: API.PaginatedOperationMethod<
+/** Get project Get a project object by its id */
+export const getProject: API.OperationMethod<
   GetProjectRequest,
-  GetProjectResponse,
+  Project,
   GetProjectError,
+  BraintrustOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(96, __c3, 0) as any as S.Schema<GetProjectRequest>,
+  output: __S(57, __c1, 25) as any as S.Schema<Project>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: BraintrustServiceErrors,
+  protocol: BraintrustProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetProject",
+}));
+
+export type ListProjectsError = BadRequest | Forbidden | BraintrustOpError;
+/** List projects List out all projects. The projects are sorted by creation date, with the most recently-created projects coming first */
+export const listProjects: API.PaginatedOperationMethod<
+  ListProjectsRequest,
+  ListProjectsResponse,
+  ListProjectsError,
   BraintrustOpContext,
   Project
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(48, __c3, 0) as any as S.Schema<GetProjectRequest>,
-    output: __S(50, __c3, 2) as any as S.Schema<GetProjectResponse>,
+    input: __S(128, __c4, 0) as any as S.Schema<ListProjectsRequest>,
+    output: __S(130, __c4, 2) as any as S.Schema<ListProjectsResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: BraintrustServiceErrors,
     protocol: BraintrustProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "GetProject",
+    span: "ListProjects",
     pagination: {
       mode: "keyset",
       inputToken: "starting_after",
@@ -545,24 +584,6 @@ export const getProject: API.PaginatedOperationMethod<
   paginateKeyset,
 ) as any;
 
-export type GetProjectByProjectIdError = BadRequest | Forbidden | BraintrustOpError;
-/** Get project Get a project object by its id */
-export const getProjectByProjectId: API.OperationMethod<
-  GetProjectByProjectIdRequest,
-  Project,
-  GetProjectByProjectIdError,
-  BraintrustOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<GetProjectByProjectIdRequest>,
-  output: __S(27, __c1, 11) as any as S.Schema<Project>,
-  errors: [BadRequest, Forbidden],
-  serviceErrors: BraintrustServiceErrors,
-  protocol: BraintrustProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetProjectByProjectId",
-}));
-
 export type UpdateProjectError = BadRequest | Forbidden | BraintrustOpError;
 /** Partially update project Partially update a project object. Specify the fields to update in the payload. Any object-type fields will be deep-merged with existing content. Currently we do not support removing fields or setting them to null. */
 export const updateProject: API.OperationMethod<
@@ -571,8 +592,8 @@ export const updateProject: API.OperationMethod<
   UpdateProjectError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(86, __c5, 6) as any as S.Schema<UpdateProjectRequest>,
-  output: __S(27, __c1, 11) as any as S.Schema<Project>,
+  input: __S(194, __c6, 2) as any as S.Schema<UpdateProjectRequest>,
+  output: __S(57, __c1, 25) as any as S.Schema<Project>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -598,17 +619,19 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
+      return S.Union([S.String, S.String]);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           object_type: S.String,
           column_id: S.String,
           position: S.String,
-          layout: S.optional(S.NullOr(S.Unknown)),
+          layout: S.optional(S.NullOr(__S(32, __c1, 0))),
         }),
       ).annotate({ identifier: "ProjectSettingsSpanFieldOrderItem" });
-    case 1:
-      return S.Array(__S(16, __c1, 0));
     case 2:
+      return S.Array(__S(33, __c1, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           url: S.String,
@@ -616,13 +639,13 @@ function __c1(j: number): any {
           description: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ProjectSettingsRemoteEvalSourcesItem" });
-    case 3:
-      return S.Array(__S(18, __c1, 2));
     case 4:
-      return S.Array(S.String);
+      return S.Array(__S(35, __c1, 3));
     case 5:
-      return S.Array(__S(20, __c1, 4));
+      return S.Array(S.String);
     case 6:
+      return S.Array(__S(37, __c1, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           workspace_id: S.String,
@@ -631,9 +654,61 @@ function __c1(j: number): any {
           mention_prompt: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProjectSettingsPatternAlertMention" });
-    case 7:
-      return S.Array(S.Unknown);
     case 8:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          value: S.String,
+        }),
+      ).annotate({
+        identifier: "ProjectSettingsPatternAlertDestinationsItemCase0HeadersItemCase0",
+      });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          secret_name: S.String,
+        }),
+      ).annotate({
+        identifier: "ProjectSettingsPatternAlertDestinationsItemCase0HeadersItemCase1",
+      });
+    case 10:
+      return S.Union([__S(40, __c1, 8), __S(41, __c1, 9)]);
+    case 11:
+      return S.Array(__S(42, __c1, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          url: S.String,
+          headers: S.optional(__S(43, __c1, 11)),
+          formatting_prompt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ProjectSettingsPatternAlertDestinationsItemCase0" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          workspace_id: S.String,
+          channel: S.String,
+          message_template: S.optional(S.String),
+          formatting_prompt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ProjectSettingsPatternAlertDestinationsItemCase1" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          routing_key_secret_name: S.String,
+          severity: S.String,
+          formatting_prompt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ProjectSettingsPatternAlertDestinationsItemCase2" });
+    case 15:
+      return S.Union([__S(44, __c1, 12), __S(45, __c1, 13), __S(46, __c1, 14)]);
+    case 16:
+      return S.Array(__S(47, __c1, 15));
+    case 17:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
@@ -642,33 +717,63 @@ function __c1(j: number): any {
           instructions: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ProjectSettingsPatternSourcesItem" });
-    case 9:
-      return S.Array(__S(24, __c1, 8));
-    case 10:
+    case 18:
+      return S.Array(__S(49, __c1, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          filter: S.optional(S.String),
+          instruction: S.String,
+        }),
+      ).annotate({ identifier: "ProjectSettingsPatternCustomContextItem" });
+    case 20:
+      return S.Array(__S(51, __c1, 19));
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          version: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "NullableSavedFunctionIdCase0" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          name: S.String,
+          function_type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "NullableSavedFunctionIdCase1" });
+    case 23:
+      return S.Union([__S(53, __c1, 21), __S(54, __c1, 22)]);
+    case 24:
       return S.suspend(() =>
         S.Struct({
           comparison_key: S.optional(S.NullOr(S.String)),
           baseline_experiment_id: S.optional(S.NullOr(S.String)),
-          spanFieldOrder: S.optional(S.NullOr(__S(17, __c1, 1))),
-          remote_eval_sources: S.optional(S.NullOr(__S(19, __c1, 3))),
+          spanFieldOrder: S.optional(S.NullOr(__S(34, __c1, 2))),
+          remote_eval_sources: S.optional(S.NullOr(__S(36, __c1, 4))),
           disable_realtime_queries: S.optional(S.NullOr(S.Boolean)),
           monitor_charts_use_metrics_start: S.optional(S.NullOr(S.Boolean)),
           coding_agent_insights_dashboard: S.optional(S.NullOr(S.Boolean)),
           blind_reviews: S.optional(S.NullOr(S.Boolean)),
           require_all_human_review_scores: S.optional(S.NullOr(S.Boolean)),
-          user_id_fields: S.optional(S.NullOr(__S(21, __c1, 5))),
-          pattern_alert_mention: S.optional(S.NullOr(__S(22, __c1, 6))),
-          pattern_alert_destinations: S.optional(S.NullOr(__S(23, __c1, 7))),
+          user_id_fields: S.optional(S.NullOr(__S(38, __c1, 6))),
+          pattern_alert_mention: S.optional(S.NullOr(__S(39, __c1, 7))),
+          pattern_alert_destinations: S.optional(S.NullOr(__S(48, __c1, 16))),
+          alert_routing_rule_ids: S.optional(S.NullOr(__S(37, __c1, 5))),
           pattern_alert_min_severity: S.optional(S.NullOr(S.String)),
           pattern_alert_informational: S.optional(S.NullOr(S.Boolean)),
           pattern_auto_investigate_min_severity: S.optional(S.NullOr(S.String)),
-          pattern_sources: S.optional(S.NullOr(__S(25, __c1, 9))),
-          pattern_excluded_categories: S.optional(S.NullOr(__S(20, __c1, 4))),
-          session_id_fields: S.optional(S.NullOr(__S(21, __c1, 5))),
-          default_preprocessor: S.optional(S.NullOr(S.Unknown)),
+          pattern_sources: S.optional(S.NullOr(__S(50, __c1, 18))),
+          pattern_custom_context: S.optional(__S(52, __c1, 20)),
+          pattern_excluded_categories: S.optional(S.NullOr(__S(37, __c1, 5))),
+          session_id_fields: S.optional(S.NullOr(__S(38, __c1, 6))),
+          default_preprocessor: S.optional(S.NullOr(__S(55, __c1, 23))),
         }),
       ).annotate({ identifier: "ProjectSettings" });
-    case 11:
+    case 25:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -678,7 +783,7 @@ function __c1(j: number): any {
           created: S.optional(S.NullOr(S.String)),
           deleted_at: S.optional(S.NullOr(S.String)),
           user_id: S.optional(S.NullOr(S.String)),
-          settings: S.optional(S.NullOr(__S(26, __c1, 10))),
+          settings: S.optional(S.NullOr(__S(56, __c1, 24))),
         }),
       ).annotate({ identifier: "Project" });
   }
@@ -698,22 +803,9 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          limit: S.optional(S.Number.pipe(T.Query())),
-          starting_after: S.optional(S.String.pipe(T.Query())),
-          ending_before: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(S.Unknown.pipe(T.Query())),
-          project_name: S.optional(S.String.pipe(T.Query())),
-          org_name: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/project", code: 200 })),
+          project_id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/project/{project_id}", code: 200 })),
       ).annotate({ identifier: "GetProjectRequest" });
-    case 1:
-      return S.Array(__S(27, __c1, 11));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          objects: __S(49, __c3, 1),
-        }),
-      ).annotate({ identifier: "GetProjectResponse" });
   }
 }
 function __c4(j: number): any {
@@ -721,61 +813,66 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          project_id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/project/{project_id}", code: 200 })),
-      ).annotate({ identifier: "GetProjectByProjectIdRequest" });
+          limit: S.optional(S.Number.pipe(T.Query())),
+          starting_after: S.optional(S.String.pipe(T.Query())),
+          ending_before: S.optional(S.String.pipe(T.Query())),
+          ids: S.optional(__S(160, __c5, 0).pipe(T.Query())),
+          project_name: S.optional(S.String.pipe(T.Query())),
+          org_name: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/project", code: 200 })),
+      ).annotate({ identifier: "ListProjectsRequest" });
+    case 1:
+      return S.Array(__S(57, __c1, 25));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          objects: __S(129, __c4, 1),
+        }),
+      ).annotate({ identifier: "ListProjectsResponse" });
   }
 }
 function __c5(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          object_type: S.String,
-          column_id: S.String,
-          position: S.String,
-          layout: S.optional(S.NullOr(S.Unknown)),
-        }),
-      ).annotate({ identifier: "UpdateProjectRequestSettingsSpanFieldOrderItem" });
+      return S.Union([S.String, __S(37, __c1, 5)]);
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(160, __c5, 0));
     case 1:
-      return S.Array(__S(80, __c5, 0));
-    case 2:
-      return S.Array(S.Unknown);
-    case 3:
-      return S.Array(S.Unknown);
-    case 4:
-      return S.Array(S.Unknown);
-    case 5:
       return S.suspend(() =>
         S.Struct({
           comparison_key: S.optional(S.NullOr(S.String)),
           baseline_experiment_id: S.optional(S.NullOr(S.String)),
-          spanFieldOrder: S.optional(S.NullOr(__S(81, __c5, 1))),
-          remote_eval_sources: S.optional(S.NullOr(__S(19, __c1, 3))),
+          spanFieldOrder: S.optional(S.NullOr(__S(34, __c1, 2))),
+          remote_eval_sources: S.optional(S.NullOr(__S(36, __c1, 4))),
           disable_realtime_queries: S.optional(S.NullOr(S.Boolean)),
           monitor_charts_use_metrics_start: S.optional(S.NullOr(S.Boolean)),
           coding_agent_insights_dashboard: S.optional(S.NullOr(S.Boolean)),
           blind_reviews: S.optional(S.NullOr(S.Boolean)),
           require_all_human_review_scores: S.optional(S.NullOr(S.Boolean)),
-          user_id_fields: S.optional(S.NullOr(__S(82, __c5, 2))),
-          pattern_alert_mention: S.optional(S.NullOr(__S(22, __c1, 6))),
-          pattern_alert_destinations: S.optional(S.NullOr(__S(83, __c5, 3))),
+          user_id_fields: S.optional(S.NullOr(__S(192, __c6, 0))),
+          pattern_alert_mention: S.optional(S.NullOr(__S(39, __c1, 7))),
+          pattern_alert_destinations: S.optional(S.NullOr(__S(48, __c1, 16))),
+          alert_routing_rule_ids: S.optional(S.NullOr(__S(37, __c1, 5))),
           pattern_alert_min_severity: S.optional(S.NullOr(S.String)),
           pattern_alert_informational: S.optional(S.NullOr(S.Boolean)),
-          pattern_sources: S.optional(S.NullOr(__S(25, __c1, 9))),
-          pattern_excluded_categories: S.optional(S.NullOr(__S(20, __c1, 4))),
-          session_id_fields: S.optional(S.NullOr(__S(84, __c5, 4))),
-          default_preprocessor: S.optional(S.NullOr(S.Unknown)),
+          pattern_sources: S.optional(S.NullOr(__S(50, __c1, 18))),
+          pattern_excluded_categories: S.optional(S.NullOr(__S(37, __c1, 5))),
+          session_id_fields: S.optional(S.NullOr(__S(192, __c6, 0))),
+          default_preprocessor: S.optional(S.NullOr(__S(55, __c1, 23))),
         }),
       ).annotate({ identifier: "UpdateProjectRequestSettings" });
-    case 6:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           name: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
           user_id: S.optional(S.NullOr(S.String)),
-          settings: S.optional(S.NullOr(__S(85, __c5, 5))),
+          settings: S.optional(S.NullOr(__S(193, __c6, 1))),
           pattern_auto_investigate_min_severity: S.optional(S.NullOr(S.String)),
           only_if_unset: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/project/{project_id}", code: 200 })),

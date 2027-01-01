@@ -122,7 +122,6 @@ const rest = /*@__PURE__*/ restProtocolMethods({
   baseUrl: (creds: Checked<Config>) => creds.apiBaseUrl,
   headers: (creds: Checked<Config>) => ({
     "Access-Token": Redacted.value(creds.accessToken),
-    Accept: "application/json",
   }),
   unknownError: (info) => new UnknownTiktokBusinessError(unknownErrorProps(info)),
   parseError: ({ body, cause }) => new TiktokBusinessParseError({ body, cause }),

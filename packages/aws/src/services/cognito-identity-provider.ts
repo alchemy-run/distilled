@@ -129,7 +129,7 @@ export class CachedCIMDURLDoesNotExistException
     "CachedCIMDURLDoesNotExistException",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class CodeDeliveryFailureException
   extends /*@__PURE__*/ S.TaggedError<CodeDeliveryFailureException>()(
     "CodeDeliveryFailureException",
@@ -308,7 +308,7 @@ export class ResourceNotFoundException
     "ResourceNotFoundException",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ScopeDoesNotExistException
   extends /*@__PURE__*/ S.TaggedError<ScopeDoesNotExistException>()(
     "ScopeDoesNotExistException",
@@ -416,7 +416,7 @@ export class UserNotFoundException
     "UserNotFoundException",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class UserPoolAddOnNotEnabledException
   extends /*@__PURE__*/ S.TaggedError<UserPoolAddOnNotEnabledException>()(
     "UserPoolAddOnNotEnabledException",
@@ -683,7 +683,7 @@ export type AuthFlowType =
   | "ADMIN_USER_PASSWORD_AUTH"
   | "USER_AUTH"
   | (string & {});
-export type AuthParametersType = { [key: string]: string | undefined };
+export type AuthParametersType = { [key: string]: redacted.Redacted<string> | undefined };
 export interface AnalyticsMetadataType {
   AnalyticsEndpointId?: string | undefined;
 }
@@ -704,7 +704,7 @@ export interface AdminInitiateAuthRequest {
   UserPoolId: string;
   ClientId: redacted.Redacted<string>;
   AuthFlow: AuthFlowType;
-  AuthParameters?: { [key: string]: string | undefined } | undefined;
+  AuthParameters?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   ClientMetadata?: { [key: string]: string | undefined } | undefined;
   AnalyticsMetadata?: AnalyticsMetadataType | undefined;
   ContextData?: ContextDataType | undefined;
@@ -889,18 +889,20 @@ export interface AdminRemoveUserFromGroupRequest {
   GroupName: string;
 }
 export interface AdminRemoveUserFromGroupResponse {}
+export type AdminResetUserPasswordMessageActionType = "SEND" | "SUPPRESS" | (string & {});
 export interface AdminResetUserPasswordRequest {
   UserPoolId: string;
   Username: redacted.Redacted<string>;
   ClientMetadata?: { [key: string]: string | undefined } | undefined;
+  MessageAction?: AdminResetUserPasswordMessageActionType | undefined;
 }
 export interface AdminResetUserPasswordResponse {}
-export type ChallengeResponsesType = { [key: string]: string | undefined };
+export type ChallengeResponsesType = { [key: string]: redacted.Redacted<string> | undefined };
 export interface AdminRespondToAuthChallengeRequest {
   UserPoolId: string;
   ClientId: redacted.Redacted<string>;
   ChallengeName: ChallengeNameType;
-  ChallengeResponses?: { [key: string]: string | undefined } | undefined;
+  ChallengeResponses?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   Session?: redacted.Redacted<string> | undefined;
   AnalyticsMetadata?: AnalyticsMetadataType | undefined;
   ContextData?: ContextDataType | undefined;
@@ -986,6 +988,21 @@ export interface AdminUserGlobalSignOutRequest {
   Username: redacted.Redacted<string>;
 }
 export interface AdminUserGlobalSignOutResponse {}
+export type ManagedLoginBrandingIdType = string;
+export interface AssociateManagedLoginBrandingRequest {
+  UserPoolId: string;
+  ManagedLoginBrandingId: string;
+  ClientId: redacted.Redacted<string>;
+}
+export interface ManagedLoginBrandingAssociationType {
+  UserPoolId: string;
+  ManagedLoginBrandingId: string;
+  ClientId: redacted.Redacted<string>;
+  CreationDate: Date;
+}
+export interface AssociateManagedLoginBrandingResponse {
+  ManagedLoginBrandingAssociation: ManagedLoginBrandingAssociationType;
+}
 export interface AssociateSoftwareTokenRequest {
   AccessToken?: redacted.Redacted<string> | undefined;
   Session?: redacted.Redacted<string> | undefined;
@@ -994,6 +1011,21 @@ export type SecretCodeType = redacted.Redacted<string>;
 export interface AssociateSoftwareTokenResponse {
   SecretCode?: redacted.Redacted<string> | undefined;
   Session?: redacted.Redacted<string> | undefined;
+}
+export type TermsIdType = string;
+export interface AssociateTermsRequest {
+  UserPoolId: string;
+  TermsId: string;
+  ClientId: redacted.Redacted<string>;
+}
+export interface TermsAssociationType {
+  UserPoolId: string;
+  TermsId: string;
+  ClientId: redacted.Redacted<string>;
+  CreationDate: Date;
+}
+export interface AssociateTermsResponse {
+  TermsAssociation: TermsAssociationType;
 }
 export type RestoreIdType = string;
 export interface CancelPointInTimeRecoveryRequest {
@@ -1042,7 +1074,7 @@ export interface CompleteWebAuthnRegistrationRequest {
 }
 export interface CompleteWebAuthnRegistrationResponse {}
 export interface DeviceSecretVerifierConfigType {
-  PasswordVerifier?: string | undefined;
+  PasswordVerifier?: redacted.Redacted<string> | undefined;
   Salt?: string | undefined;
 }
 export type DeviceNameType = string;
@@ -1058,14 +1090,14 @@ export interface ConfirmDeviceResponse {
 export type SecretHashType = redacted.Redacted<string>;
 export type ConfirmationCodeType = string;
 export interface UserContextDataType {
-  IpAddress?: string | undefined;
-  EncodedData?: string | undefined;
+  IpAddress?: redacted.Redacted<string> | undefined;
+  EncodedData?: redacted.Redacted<string> | undefined;
 }
 export interface ConfirmForgotPasswordRequest {
   ClientId: redacted.Redacted<string>;
   SecretHash?: redacted.Redacted<string> | undefined;
   Username: redacted.Redacted<string>;
-  ConfirmationCode: string;
+  ConfirmationCode: redacted.Redacted<string>;
   Password: redacted.Redacted<string>;
   AnalyticsMetadata?: AnalyticsMetadataType | undefined;
   UserContextData?: UserContextDataType | undefined;
@@ -1076,7 +1108,7 @@ export interface ConfirmSignUpRequest {
   ClientId: redacted.Redacted<string>;
   SecretHash?: redacted.Redacted<string> | undefined;
   Username: redacted.Redacted<string>;
-  ConfirmationCode: string;
+  ConfirmationCode: redacted.Redacted<string>;
   ForceAliasCreation?: boolean | undefined;
   AnalyticsMetadata?: AnalyticsMetadataType | undefined;
   UserContextData?: UserContextDataType | undefined;
@@ -1161,6 +1193,8 @@ export interface IdentityProviderType {
 export interface CreateIdentityProviderResponse {
   IdentityProvider: IdentityProviderType;
 }
+export type OptionalClientIdType = string;
+export type ManagedLoginBrandingNameType = string;
 export type AssetCategoryType =
   | "FAVICON_ICO"
   | "FAVICON_SVG"
@@ -1192,14 +1226,15 @@ export interface AssetType {
 export type AssetListType = AssetType[];
 export interface CreateManagedLoginBrandingRequest {
   UserPoolId: string;
-  ClientId: redacted.Redacted<string>;
+  ClientId?: string | undefined;
+  ManagedLoginBrandingName?: string | undefined;
   UseCognitoProvidedValues?: boolean | undefined;
   Settings?: any | undefined;
   Assets?: AssetType[] | undefined;
 }
-export type ManagedLoginBrandingIdType = string;
 export interface ManagedLoginBrandingType {
   ManagedLoginBrandingId?: string | undefined;
+  ManagedLoginBrandingName?: string | undefined;
   UserPoolId?: string | undefined;
   UseCognitoProvidedValues?: boolean | undefined;
   Settings?: any | undefined;
@@ -1244,17 +1279,16 @@ export type LinkUrlType = string;
 export type LinksType = { [key: string]: string | undefined };
 export interface CreateTermsRequest {
   UserPoolId: string;
-  ClientId: redacted.Redacted<string>;
+  ClientId?: string | undefined;
   TermsName: string;
   TermsSource: TermsSourceType;
   Enforcement: TermsEnforcementType;
   Links?: { [key: string]: string | undefined } | undefined;
 }
-export type TermsIdType = string;
 export interface TermsType {
   TermsId: string;
   UserPoolId: string;
-  ClientId: redacted.Redacted<string>;
+  ClientId?: string | undefined;
   TermsName: string;
   TermsSource: TermsSourceType;
   Enforcement: TermsEnforcementType;
@@ -1966,6 +2000,18 @@ export interface DomainDescriptionType {
 export interface DescribeUserPoolDomainResponse {
   DomainDescription?: DomainDescriptionType | undefined;
 }
+export interface DisassociateManagedLoginBrandingRequest {
+  UserPoolId: string;
+  ManagedLoginBrandingId: string;
+  ClientId: redacted.Redacted<string>;
+}
+export interface DisassociateManagedLoginBrandingResponse {}
+export interface DisassociateTermsRequest {
+  UserPoolId: string;
+  TermsId: string;
+  ClientId: redacted.Redacted<string>;
+}
+export interface DisassociateTermsResponse {}
 export interface ForgetDeviceRequest {
   AccessToken?: redacted.Redacted<string> | undefined;
   DeviceKey: string;
@@ -2233,7 +2279,7 @@ export interface GlobalSignOutRequest {
 export interface GlobalSignOutResponse {}
 export interface InitiateAuthRequest {
   AuthFlow: AuthFlowType;
-  AuthParameters?: { [key: string]: string | undefined } | undefined;
+  AuthParameters?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   ClientMetadata?: { [key: string]: string | undefined } | undefined;
   ClientId: redacted.Redacted<string>;
   AnalyticsMetadata?: AnalyticsMetadataType | undefined;
@@ -2326,6 +2372,36 @@ export interface ListIdentityProvidersResponse {
   Providers: ProviderDescription[];
   NextToken?: string | undefined;
 }
+export type ListMaxResultsType = number;
+export interface ListManagedLoginBrandingAssociationsRequest {
+  UserPoolId: string;
+  ManagedLoginBrandingId: string;
+  MaxResults?: number | undefined;
+  NextToken?: string | undefined;
+}
+export type ManagedLoginBrandingAssociationListType = ManagedLoginBrandingAssociationType[];
+export interface ListManagedLoginBrandingAssociationsResponse {
+  ManagedLoginBrandingAssociations: ManagedLoginBrandingAssociationType[];
+  NextToken?: string | undefined;
+}
+export interface ListManagedLoginBrandingsRequest {
+  UserPoolId: string;
+  MaxResults?: number | undefined;
+  NextToken?: string | undefined;
+}
+export interface ManagedLoginBrandingsDescriptionType {
+  ManagedLoginBrandingId?: string | undefined;
+  ManagedLoginBrandingName?: string | undefined;
+  UserPoolId?: string | undefined;
+  UseCognitoProvidedValues?: boolean | undefined;
+  CreationDate?: Date | undefined;
+  LastModifiedDate?: Date | undefined;
+}
+export type ManagedLoginBrandingsDescriptionListType = ManagedLoginBrandingsDescriptionType[];
+export interface ListManagedLoginBrandingsResponse {
+  ManagedLoginBrandings: ManagedLoginBrandingsDescriptionType[];
+  NextToken?: string | undefined;
+}
 export interface ListPointInTimeRecoveriesRequest {
   UserPoolId: string;
   NextToken?: string | undefined;
@@ -2374,6 +2450,17 @@ export interface TermsDescriptionType {
 export type TermsDescriptionListType = TermsDescriptionType[];
 export interface ListTermsResponse {
   Terms: TermsDescriptionType[];
+  NextToken?: string | undefined;
+}
+export interface ListTermsAssociationsRequest {
+  UserPoolId: string;
+  TermsId: string;
+  MaxResults?: number | undefined;
+  NextToken?: string | undefined;
+}
+export type TermsAssociationListType = TermsAssociationType[];
+export interface ListTermsAssociationsResponse {
+  TermsAssociations: TermsAssociationType[];
   NextToken?: string | undefined;
 }
 export interface ListUserImportJobsRequest {
@@ -2510,7 +2597,7 @@ export interface RespondToAuthChallengeRequest {
   ClientId: redacted.Redacted<string>;
   ChallengeName: ChallengeNameType;
   Session?: redacted.Redacted<string> | undefined;
-  ChallengeResponses?: { [key: string]: string | undefined } | undefined;
+  ChallengeResponses?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   AnalyticsMetadata?: AnalyticsMetadataType | undefined;
   UserContextData?: UserContextDataType | undefined;
   ClientMetadata?: { [key: string]: string | undefined } | undefined;
@@ -2722,6 +2809,7 @@ export interface UpdateIdentityProviderResponse {
 export interface UpdateManagedLoginBrandingRequest {
   UserPoolId?: string | undefined;
   ManagedLoginBrandingId?: string | undefined;
+  ManagedLoginBrandingName?: string | undefined;
   UseCognitoProvidedValues?: boolean | undefined;
   Settings?: any | undefined;
   Assets?: AssetType[] | undefined;
@@ -2893,8 +2981,8 @@ export const addCustomAttributes: API.OperationMethod<
   AddCustomAttributesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4480, __c140, 0) as any as S.Schema<AddCustomAttributesRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<AddCustomAttributesResponse>,
+  input: __S(4736, __c148, 0) as any as S.Schema<AddCustomAttributesRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<AddCustomAttributesResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -2922,6 +3010,9 @@ export type AddUserPoolClientSecretError =
   | CommonErrors;
 /**
  * Creates a new client secret for an existing confidential user pool app client. Supports up to 2 active secrets per app client for zero-downtime credential rotation workflows.
+ *
+ * `DescribeUserPoolClient` and `UpdateUserPoolClient` don't
+ * return secrets that you add with this operation.
  */
 export const addUserPoolClientSecret: API.OperationMethod<
   AddUserPoolClientSecretRequest & RegionInput,
@@ -2929,8 +3020,8 @@ export const addUserPoolClientSecret: API.OperationMethod<
   AddUserPoolClientSecretError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4576, __c143, 0) as any as S.Schema<AddUserPoolClientSecretRequest>,
-  output: __S(4577, __c143, 1) as any as S.Schema<AddUserPoolClientSecretResponse>,
+  input: __S(4832, __c151, 0) as any as S.Schema<AddUserPoolClientSecretRequest>,
+  output: __S(4833, __c151, 1) as any as S.Schema<AddUserPoolClientSecretResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -2977,8 +3068,8 @@ export const adminAddUserToGroup: API.OperationMethod<
   AdminAddUserToGroupError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4640, __c145, 0) as any as S.Schema<AdminAddUserToGroupRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<AdminAddUserToGroupResponse>,
+  input: __S(4896, __c153, 0) as any as S.Schema<AdminAddUserToGroupRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<AdminAddUserToGroupResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -3037,8 +3128,8 @@ export const adminConfirmSignUp: API.OperationMethod<
   AdminConfirmSignUpError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4672, __c146, 0) as any as S.Schema<AdminConfirmSignUpRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<AdminConfirmSignUpResponse>,
+  input: __S(4928, __c154, 0) as any as S.Schema<AdminConfirmSignUpRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<AdminConfirmSignUpResponse>,
   errors: [
     InternalErrorException,
     InvalidLambdaResponseException,
@@ -3134,8 +3225,8 @@ export const adminCreateUser: API.OperationMethod<
   AdminCreateUserError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4736, __c148, 0) as any as S.Schema<AdminCreateUserRequest>,
-  output: __S(4737, __c148, 1) as any as S.Schema<AdminCreateUserResponse>,
+  input: __S(4992, __c156, 0) as any as S.Schema<AdminCreateUserRequest>,
+  output: __S(4993, __c156, 1) as any as S.Schema<AdminCreateUserResponse>,
   errors: [
     CodeDeliveryFailureException,
     InternalErrorException,
@@ -3197,8 +3288,8 @@ export const adminDeleteSoftwareToken: API.OperationMethod<
   AdminDeleteSoftwareTokenError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4896, __c153, 0) as any as S.Schema<AdminDeleteSoftwareTokenRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<AdminDeleteSoftwareTokenResponse>,
+  input: __S(5152, __c161, 0) as any as S.Schema<AdminDeleteSoftwareTokenRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<AdminDeleteSoftwareTokenResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -3245,8 +3336,8 @@ export const adminDeleteUser: API.OperationMethod<
   AdminDeleteUserError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4928, __c154, 0) as any as S.Schema<AdminDeleteUserRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<AdminDeleteUserResponse>,
+  input: __S(5184, __c162, 0) as any as S.Schema<AdminDeleteUserRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<AdminDeleteUserResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -3294,8 +3385,8 @@ export const adminDeleteUserAttributes: API.OperationMethod<
   AdminDeleteUserAttributesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4960, __c155, 0) as any as S.Schema<AdminDeleteUserAttributesRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<AdminDeleteUserAttributesResponse>,
+  input: __S(5216, __c163, 0) as any as S.Schema<AdminDeleteUserAttributesRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<AdminDeleteUserAttributesResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -3368,8 +3459,8 @@ export const adminDisableProviderForUser: API.OperationMethod<
   AdminDisableProviderForUserError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5024, __c157, 0) as any as S.Schema<AdminDisableProviderForUserRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<AdminDisableProviderForUserResponse>,
+  input: __S(5280, __c165, 0) as any as S.Schema<AdminDisableProviderForUserRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<AdminDisableProviderForUserResponse>,
   errors: [
     AliasExistsException,
     InternalErrorException,
@@ -3418,8 +3509,8 @@ export const adminDisableUser: API.OperationMethod<
   AdminDisableUserError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5088, __c159, 0) as any as S.Schema<AdminDisableUserRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<AdminDisableUserResponse>,
+  input: __S(5344, __c167, 0) as any as S.Schema<AdminDisableUserRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<AdminDisableUserResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -3466,8 +3557,8 @@ export const adminEnableUser: API.OperationMethod<
   AdminEnableUserError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5120, __c160, 0) as any as S.Schema<AdminEnableUserRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<AdminEnableUserResponse>,
+  input: __S(5376, __c168, 0) as any as S.Schema<AdminEnableUserRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<AdminEnableUserResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -3516,8 +3607,8 @@ export const adminForgetDevice: API.OperationMethod<
   AdminForgetDeviceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5152, __c161, 0) as any as S.Schema<AdminForgetDeviceRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<AdminForgetDeviceResponse>,
+  input: __S(5408, __c169, 0) as any as S.Schema<AdminForgetDeviceRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<AdminForgetDeviceResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -3565,8 +3656,8 @@ export const adminGetDevice: API.OperationMethod<
   AdminGetDeviceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5184, __c162, 0) as any as S.Schema<AdminGetDeviceRequest>,
-  output: __S(5216, __c163, 0) as any as S.Schema<AdminGetDeviceResponse>,
+  input: __S(5440, __c170, 0) as any as S.Schema<AdminGetDeviceRequest>,
+  output: __S(5472, __c171, 0) as any as S.Schema<AdminGetDeviceResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -3616,8 +3707,8 @@ export const adminGetUser: API.OperationMethod<
   AdminGetUserError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5280, __c165, 0) as any as S.Schema<AdminGetUserRequest>,
-  output: __S(5281, __c165, 1) as any as S.Schema<AdminGetUserResponse>,
+  input: __S(5536, __c173, 0) as any as S.Schema<AdminGetUserRequest>,
+  output: __S(5537, __c173, 1) as any as S.Schema<AdminGetUserResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -3669,8 +3760,8 @@ export const adminGetUserAuthFactors: API.OperationMethod<
   AdminGetUserAuthFactorsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5312, __c166, 0) as any as S.Schema<AdminGetUserAuthFactorsRequest>,
-  output: __S(5344, __c167, 0) as any as S.Schema<AdminGetUserAuthFactorsResponse>,
+  input: __S(5568, __c174, 0) as any as S.Schema<AdminGetUserAuthFactorsRequest>,
+  output: __S(5600, __c175, 0) as any as S.Schema<AdminGetUserAuthFactorsResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -3749,8 +3840,8 @@ export const adminInitiateAuth: API.OperationMethod<
   AdminInitiateAuthError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5376, __c168, 0) as any as S.Schema<AdminInitiateAuthRequest>,
-  output: __S(5472, __c171, 0) as any as S.Schema<AdminInitiateAuthResponse>,
+  input: __S(5632, __c176, 0) as any as S.Schema<AdminInitiateAuthRequest>,
+  output: __S(5729, __c179, 1) as any as S.Schema<AdminInitiateAuthResponse>,
   errors: [
     FeatureUnavailableInTierException,
     InternalErrorException,
@@ -3824,8 +3915,8 @@ export const adminLinkProviderForUser: API.OperationMethod<
   AdminLinkProviderForUserError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5536, __c173, 0) as any as S.Schema<AdminLinkProviderForUserRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<AdminLinkProviderForUserResponse>,
+  input: __S(5792, __c181, 0) as any as S.Schema<AdminLinkProviderForUserRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<AdminLinkProviderForUserResponse>,
   errors: [
     AliasExistsException,
     InternalErrorException,
@@ -3876,8 +3967,8 @@ export const adminListDevices: API.OperationMethod<
   AdminListDevicesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5568, __c174, 0) as any as S.Schema<AdminListDevicesRequest>,
-  output: __S(5601, __c175, 1) as any as S.Schema<AdminListDevicesResponse>,
+  input: __S(5824, __c182, 0) as any as S.Schema<AdminListDevicesRequest>,
+  output: __S(5857, __c183, 1) as any as S.Schema<AdminListDevicesResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -3926,8 +4017,8 @@ export const adminListGroupsForUser: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   GroupType
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5632, __c176, 0) as any as S.Schema<AdminListGroupsForUserRequest>,
-  output: __S(5697, __c178, 1) as any as S.Schema<AdminListGroupsForUserResponse>,
+  input: __S(5888, __c184, 0) as any as S.Schema<AdminListGroupsForUserRequest>,
+  output: __S(5953, __c186, 1) as any as S.Schema<AdminListGroupsForUserResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -3982,8 +4073,8 @@ export const adminListUserAuthEvents: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   AuthEventType
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(5728, __c179, 0) as any as S.Schema<AdminListUserAuthEventsRequest>,
-  output: __S(5736, __c179, 8) as any as S.Schema<AdminListUserAuthEventsResponse>,
+  input: __S(5984, __c187, 0) as any as S.Schema<AdminListUserAuthEventsRequest>,
+  output: __S(5992, __c187, 8) as any as S.Schema<AdminListUserAuthEventsResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -4030,8 +4121,8 @@ export const adminListUserSessions: API.OperationMethod<
   AdminListUserSessionsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5760, __c180, 0) as any as S.Schema<AdminListUserSessionsRequest>,
-  output: __S(5795, __c181, 3) as any as S.Schema<AdminListUserSessionsResponse>,
+  input: __S(6016, __c188, 0) as any as S.Schema<AdminListUserSessionsRequest>,
+  output: __S(6051, __c189, 3) as any as S.Schema<AdminListUserSessionsResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -4079,8 +4170,8 @@ export const adminRemoveUserFromGroup: API.OperationMethod<
   AdminRemoveUserFromGroupError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5824, __c182, 0) as any as S.Schema<AdminRemoveUserFromGroupRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<AdminRemoveUserFromGroupResponse>,
+  input: __S(6080, __c190, 0) as any as S.Schema<AdminRemoveUserFromGroupRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<AdminRemoveUserFromGroupResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -4158,8 +4249,8 @@ export const adminResetUserPassword: API.OperationMethod<
   AdminResetUserPasswordError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5856, __c183, 0) as any as S.Schema<AdminResetUserPasswordRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<AdminResetUserPasswordResponse>,
+  input: __S(6112, __c191, 0) as any as S.Schema<AdminResetUserPasswordRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<AdminResetUserPasswordResponse>,
   errors: [
     InternalErrorException,
     InvalidEmailRoleAccessPolicyException,
@@ -4252,8 +4343,8 @@ export const adminRespondToAuthChallenge: API.OperationMethod<
   AdminRespondToAuthChallengeError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5888, __c184, 0) as any as S.Schema<AdminRespondToAuthChallengeRequest>,
-  output: __S(5472, __c171, 0) as any as S.Schema<AdminRespondToAuthChallengeResponse>,
+  input: __S(6144, __c192, 0) as any as S.Schema<AdminRespondToAuthChallengeRequest>,
+  output: __S(5729, __c179, 1) as any as S.Schema<AdminRespondToAuthChallengeResponse>,
   errors: [
     AliasExistsException,
     CodeMismatchException,
@@ -4308,8 +4399,8 @@ export const adminRevokeUserSession: API.OperationMethod<
   AdminRevokeUserSessionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5920, __c185, 0) as any as S.Schema<AdminRevokeUserSessionRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<AdminRevokeUserSessionResponse>,
+  input: __S(6176, __c193, 0) as any as S.Schema<AdminRevokeUserSessionRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<AdminRevokeUserSessionResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -4360,8 +4451,8 @@ export const adminSetUserMFAPreference: API.OperationMethod<
   AdminSetUserMFAPreferenceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5952, __c186, 0) as any as S.Schema<AdminSetUserMFAPreferenceRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<AdminSetUserMFAPreferenceResponse>,
+  input: __S(6208, __c194, 0) as any as S.Schema<AdminSetUserMFAPreferenceRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<AdminSetUserMFAPreferenceResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -4438,8 +4529,8 @@ export const adminSetUserPassword: API.OperationMethod<
   AdminSetUserPasswordError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6048, __c189, 0) as any as S.Schema<AdminSetUserPasswordRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<AdminSetUserPasswordResponse>,
+  input: __S(6304, __c197, 0) as any as S.Schema<AdminSetUserPasswordRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<AdminSetUserPasswordResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -4488,8 +4579,8 @@ export const adminSetUserSettings: API.OperationMethod<
   AdminSetUserSettingsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6080, __c190, 0) as any as S.Schema<AdminSetUserSettingsRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<AdminSetUserSettingsResponse>,
+  input: __S(6336, __c198, 0) as any as S.Schema<AdminSetUserSettingsRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<AdminSetUserSettingsResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -4545,8 +4636,8 @@ export const adminUpdateAuthEventFeedback: API.OperationMethod<
   AdminUpdateAuthEventFeedbackError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6112, __c191, 0) as any as S.Schema<AdminUpdateAuthEventFeedbackRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<AdminUpdateAuthEventFeedbackResponse>,
+  input: __S(6368, __c199, 0) as any as S.Schema<AdminUpdateAuthEventFeedbackRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<AdminUpdateAuthEventFeedbackResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -4599,8 +4690,8 @@ export const adminUpdateDeviceStatus: API.OperationMethod<
   AdminUpdateDeviceStatusError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6144, __c192, 0) as any as S.Schema<AdminUpdateDeviceStatusRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<AdminUpdateDeviceStatusResponse>,
+  input: __S(6400, __c200, 0) as any as S.Schema<AdminUpdateDeviceStatusRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<AdminUpdateDeviceStatusResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -4680,8 +4771,8 @@ export const adminUpdateUserAttributes: API.OperationMethod<
   AdminUpdateUserAttributesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6176, __c193, 0) as any as S.Schema<AdminUpdateUserAttributesRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<AdminUpdateUserAttributesResponse>,
+  input: __S(6432, __c201, 0) as any as S.Schema<AdminUpdateUserAttributesRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<AdminUpdateUserAttributesResponse>,
   errors: [
     AliasExistsException,
     InternalErrorException,
@@ -4757,8 +4848,8 @@ export const adminUserGlobalSignOut: API.OperationMethod<
   AdminUserGlobalSignOutError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6208, __c194, 0) as any as S.Schema<AdminUserGlobalSignOutRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<AdminUserGlobalSignOutResponse>,
+  input: __S(6464, __c202, 0) as any as S.Schema<AdminUserGlobalSignOutRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<AdminUserGlobalSignOutResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -4774,6 +4865,66 @@ export const adminUserGlobalSignOut: API.OperationMethod<
   operationName: "AdminUserGlobalSignOut",
   telemetry: TELEMETRY,
   span: "AdminUserGlobalSignOut",
+}));
+
+export type AssociateManagedLoginBrandingError =
+  | ConcurrentModificationException
+  | InternalErrorException
+  | InvalidParameterException
+  | NotAuthorizedException
+  | OperationNotEnabledException
+  | ResourceNotFoundException
+  | TooManyRequestsException
+  | CommonErrors;
+/**
+ * Assigns an Amazon Cognito managed login branding style to an app client. The app client then
+ * displays that style in managed login. You can assign one style to multiple app clients
+ * and reuse a single style across your user pool.
+ *
+ * When the app client currently displays another style, this operation moves it to the
+ * requested style in one step, so that managed login is never without a style. The style
+ * that the app client left remains in your user pool, even when it has no other app
+ * clients. You can assign it to app clients again, or delete it.
+ *
+ * When the app client already displays the requested style, this operation changes
+ * nothing and returns the existing assignment.
+ *
+ * You can assign a style to a maximum of 100 app clients. For more information about
+ * quotas, see Quotas in Amazon Cognito.
+ *
+ * Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For
+ * this operation, you must use IAM credentials to authorize requests, and you must
+ * grant yourself the corresponding IAM permission in a policy.
+ *
+ * **Learn more**
+ *
+ * - Signing Amazon Web Services API Requests
+ *
+ * - Using the Amazon Cognito user pools API and user pool endpoints
+ */
+export const associateManagedLoginBranding: API.OperationMethod<
+  AssociateManagedLoginBrandingRequest & RegionInput,
+  AssociateManagedLoginBrandingResponse,
+  AssociateManagedLoginBrandingError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(6496, __c203, 0) as any as S.Schema<AssociateManagedLoginBrandingRequest>,
+  output: __S(6497, __c203, 1) as any as S.Schema<AssociateManagedLoginBrandingResponse>,
+  errors: [
+    ConcurrentModificationException,
+    InternalErrorException,
+    InvalidParameterException,
+    NotAuthorizedException,
+    OperationNotEnabledException,
+    ResourceNotFoundException,
+    TooManyRequestsException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "AssociateManagedLoginBranding",
+  telemetry: TELEMETRY,
+  span: "AssociateManagedLoginBranding",
 }));
 
 export type AssociateSoftwareTokenError =
@@ -4804,10 +4955,10 @@ export const associateSoftwareToken: API.OperationMethod<
   AssociateSoftwareTokenRequest & RegionInput,
   AssociateSoftwareTokenResponse,
   AssociateSoftwareTokenError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6240, __c195, 0) as any as S.Schema<AssociateSoftwareTokenRequest>,
-  output: __S(6241, __c195, 1) as any as S.Schema<AssociateSoftwareTokenResponse>,
+  input: __S(6560, __c205, 0) as any as S.Schema<AssociateSoftwareTokenRequest>,
+  output: __S(6561, __c205, 1) as any as S.Schema<AssociateSoftwareTokenResponse>,
   errors: [
     ConcurrentModificationException,
     ForbiddenException,
@@ -4824,6 +4975,74 @@ export const associateSoftwareToken: API.OperationMethod<
   operationName: "AssociateSoftwareToken",
   telemetry: TELEMETRY,
   span: "AssociateSoftwareToken",
+}));
+
+export type AssociateTermsError =
+  | ConcurrentModificationException
+  | InternalErrorException
+  | InvalidParameterException
+  | NotAuthorizedException
+  | OperationNotEnabledException
+  | ResourceNotFoundException
+  | TooManyRequestsException
+  | CommonErrors;
+/**
+ * Assigns a set of Amazon Cognito terms documents to an app client. The app client then displays
+ * links to those documents in the sign-up page of managed login. You can assign one set of
+ * terms documents to multiple app clients and reuse a single set across your user
+ * pool.
+ *
+ * An app client displays one set of terms documents for each `TermsName`, for
+ * example one `terms-of-use` document and one `privacy-policy`
+ * document. When the app client is already assigned another set with the same
+ * `TermsName`, this operation moves it to the requested set in one step.
+ * The set that the app client left remains in your user pool, even when it has no other
+ * app clients. You can assign it to app clients again, or delete it.
+ *
+ * When the `TermsName` differs, the app client keeps its existing assignment
+ * and gains an additional one.
+ *
+ * When the app client is already assigned the requested terms documents, this operation
+ * changes nothing and returns the existing assignment.
+ *
+ * You can assign a set of terms documents to a maximum of 100 app clients. For more
+ * information about quotas, see Quotas in Amazon Cognito.
+ *
+ * For more information, see Terms documents.
+ *
+ * Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For
+ * this operation, you must use IAM credentials to authorize requests, and you must
+ * grant yourself the corresponding IAM permission in a policy.
+ *
+ * **Learn more**
+ *
+ * - Signing Amazon Web Services API Requests
+ *
+ * - Using the Amazon Cognito user pools API and user pool endpoints
+ */
+export const associateTerms: API.OperationMethod<
+  AssociateTermsRequest & RegionInput,
+  AssociateTermsResponse,
+  AssociateTermsError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(6592, __c206, 0) as any as S.Schema<AssociateTermsRequest>,
+  output: __S(6593, __c206, 1) as any as S.Schema<AssociateTermsResponse>,
+  errors: [
+    ConcurrentModificationException,
+    InternalErrorException,
+    InvalidParameterException,
+    NotAuthorizedException,
+    OperationNotEnabledException,
+    ResourceNotFoundException,
+    TooManyRequestsException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "AssociateTerms",
+  telemetry: TELEMETRY,
+  span: "AssociateTerms",
 }));
 
 export type CancelPointInTimeRecoveryError =
@@ -4862,8 +5081,8 @@ export const cancelPointInTimeRecovery: API.OperationMethod<
   CancelPointInTimeRecoveryError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6272, __c196, 0) as any as S.Schema<CancelPointInTimeRecoveryRequest>,
-  output: __S(6307, __c197, 3) as any as S.Schema<CancelPointInTimeRecoveryResponse>,
+  input: __S(6656, __c208, 0) as any as S.Schema<CancelPointInTimeRecoveryRequest>,
+  output: __S(6691, __c209, 3) as any as S.Schema<CancelPointInTimeRecoveryResponse>,
   errors: [
     ConcurrentModificationException,
     FeatureUnavailableInTierException,
@@ -4911,10 +5130,10 @@ export const changePassword: API.OperationMethod<
   ChangePasswordRequest & RegionInput,
   ChangePasswordResponse,
   ChangePasswordError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6336, __c198, 0) as any as S.Schema<ChangePasswordRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<ChangePasswordResponse>,
+  input: __S(6720, __c210, 0) as any as S.Schema<ChangePasswordRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<ChangePasswordResponse>,
   errors: [
     ForbiddenException,
     InternalErrorException,
@@ -4964,10 +5183,10 @@ export const completeWebAuthnRegistration: API.OperationMethod<
   CompleteWebAuthnRegistrationRequest & RegionInput,
   CompleteWebAuthnRegistrationResponse,
   CompleteWebAuthnRegistrationError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6368, __c199, 0) as any as S.Schema<CompleteWebAuthnRegistrationRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<CompleteWebAuthnRegistrationResponse>,
+  input: __S(6752, __c211, 0) as any as S.Schema<CompleteWebAuthnRegistrationRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<CompleteWebAuthnRegistrationResponse>,
   errors: [
     ForbiddenException,
     InternalErrorException,
@@ -5026,10 +5245,10 @@ export const confirmDevice: API.OperationMethod<
   ConfirmDeviceRequest & RegionInput,
   ConfirmDeviceResponse,
   ConfirmDeviceError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6401, __c200, 1) as any as S.Schema<ConfirmDeviceRequest>,
-  output: __S(6402, __c200, 2) as any as S.Schema<ConfirmDeviceResponse>,
+  input: __S(6785, __c212, 1) as any as S.Schema<ConfirmDeviceRequest>,
+  output: __S(6786, __c212, 2) as any as S.Schema<ConfirmDeviceResponse>,
   errors: [
     DeviceKeyExistsException,
     ForbiddenException,
@@ -5088,10 +5307,10 @@ export const confirmForgotPassword: API.OperationMethod<
   ConfirmForgotPasswordRequest & RegionInput,
   ConfirmForgotPasswordResponse,
   ConfirmForgotPasswordError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6432, __c201, 0) as any as S.Schema<ConfirmForgotPasswordRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<ConfirmForgotPasswordResponse>,
+  input: __S(6816, __c213, 0) as any as S.Schema<ConfirmForgotPasswordRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<ConfirmForgotPasswordResponse>,
   errors: [
     CodeMismatchException,
     ExpiredCodeException,
@@ -5159,10 +5378,10 @@ export const confirmSignUp: API.OperationMethod<
   ConfirmSignUpRequest & RegionInput,
   ConfirmSignUpResponse,
   ConfirmSignUpError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6496, __c203, 0) as any as S.Schema<ConfirmSignUpRequest>,
-  output: __S(6497, __c203, 1) as any as S.Schema<ConfirmSignUpResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<ConfirmSignUpRequest>,
+  output: __S(1, __c0, 1) as any as S.Schema<ConfirmSignUpResponse>,
   errors: [
     AliasExistsException,
     CodeMismatchException,
@@ -5201,9 +5420,9 @@ export type CreateCIMDPolicyError =
   | TooManyRequestsException
   | CommonErrors;
 /**
- * Creates a Client ID Metadata Document (CIMD) policy for an app client. A CIMD policy
- * lets OAuth clients identify themselves to your user pool with an HTTPS URL as their
- * client ID. Amazon Cognito retrieves the client metadata document from that URL and
+ * Creates a Client ID Metadata Document (CIMD) policy for an app client. With a CIMD
+ * policy, OAuth clients can identify themselves to your user pool with an HTTPS URL as
+ * their client ID. Amazon Cognito retrieves the client metadata document from that URL and
  * accepts the client only when the URL matches one of the URL patterns in the
  * policy.
  *
@@ -5223,8 +5442,8 @@ export const createCIMDPolicy: API.OperationMethod<
   CreateCIMDPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6528, __c204, 0) as any as S.Schema<CreateCIMDPolicyRequest>,
-  output: __S(6561, __c205, 1) as any as S.Schema<CreateCIMDPolicyResponse>,
+  input: __S(32, __c1, 0) as any as S.Schema<CreateCIMDPolicyRequest>,
+  output: __S(65, __c2, 1) as any as S.Schema<CreateCIMDPolicyResponse>,
   errors: [
     ConcurrentModificationException,
     FeatureUnavailableInTierException,
@@ -5274,8 +5493,8 @@ export const createGroup: API.OperationMethod<
   CreateGroupError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<CreateGroupRequest>,
-  output: __S(32, __c1, 0) as any as S.Schema<CreateGroupResponse>,
+  input: __S(96, __c3, 0) as any as S.Schema<CreateGroupRequest>,
+  output: __S(128, __c4, 0) as any as S.Schema<CreateGroupResponse>,
   errors: [
     GroupExistsException,
     InternalErrorException,
@@ -5324,8 +5543,8 @@ export const createIdentityProvider: API.OperationMethod<
   CreateIdentityProviderError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c2, 0) as any as S.Schema<CreateIdentityProviderRequest>,
-  output: __S(97, __c3, 1) as any as S.Schema<CreateIdentityProviderResponse>,
+  input: __S(160, __c5, 0) as any as S.Schema<CreateIdentityProviderRequest>,
+  output: __S(193, __c6, 1) as any as S.Schema<CreateIdentityProviderResponse>,
   errors: [
     DuplicateProviderException,
     InternalErrorException,
@@ -5355,9 +5574,12 @@ export type CreateManagedLoginBrandingError =
   | TooManyRequestsException
   | CommonErrors;
 /**
- * Creates a new set of branding settings for a user pool style and associates it with an
- * app client. This operation is the programmatic option for the creation of a new style in
- * the branding editor.
+ * Creates a new set of branding settings for a user pool style in Amazon Cognito. This operation
+ * programmatically creates a new style in the branding editor.
+ *
+ * To assign the new style to an app client immediately, provide a
+ * `ClientId`. To create a style that you want to assign to app clients
+ * later, omit `ClientId` and then assign the style with .
  *
  * Provides values for UI customization in a `Settings` JSON object and image
  * files in an `Assets` array. To send the JSON object `Document`
@@ -5388,8 +5610,8 @@ export const createManagedLoginBranding: API.OperationMethod<
   CreateManagedLoginBrandingError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<CreateManagedLoginBrandingRequest>,
-  output: __S(163, __c5, 3) as any as S.Schema<CreateManagedLoginBrandingResponse>,
+  input: __S(224, __c7, 0) as any as S.Schema<CreateManagedLoginBrandingRequest>,
+  output: __S(259, __c8, 3) as any as S.Schema<CreateManagedLoginBrandingResponse>,
   errors: [
     ConcurrentModificationException,
     InternalErrorException,
@@ -5439,8 +5661,8 @@ export const createResourceServer: API.OperationMethod<
   CreateResourceServerError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<CreateResourceServerRequest>,
-  output: __S(256, __c8, 0) as any as S.Schema<CreateResourceServerResponse>,
+  input: __S(288, __c9, 0) as any as S.Schema<CreateResourceServerRequest>,
+  output: __S(352, __c11, 0) as any as S.Schema<CreateResourceServerResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -5470,9 +5692,13 @@ export type CreateTermsError =
   | TooManyRequestsException
   | CommonErrors;
 /**
- * Creates terms documents for the requested app client. When Terms and conditions and
- * Privacy policy documents are configured, the app client displays links to them in the
- * sign-up page of managed login for the app client.
+ * Creates terms documents in an Amazon Cognito user pool. When Terms and conditions and Privacy
+ * policy documents are configured, an app client that is assigned them displays links to
+ * them in the sign-up page of managed login for the app client.
+ *
+ * To assign the new terms documents to an app client immediately, provide a
+ * `ClientId`. To create terms documents that you want to assign to app
+ * clients later, omit `ClientId` and then assign them with .
  *
  * You can provide URLs for terms documents in the languages that are supported by managed login localization. Amazon Cognito directs users to the terms documents for
  * their current language, with fallback to `default` if no document exists for
@@ -5501,8 +5727,8 @@ export const createTerms: API.OperationMethod<
   CreateTermsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<CreateTermsRequest>,
-  output: __S(321, __c10, 1) as any as S.Schema<CreateTermsResponse>,
+  input: __S(384, __c12, 0) as any as S.Schema<CreateTermsRequest>,
+  output: __S(417, __c13, 1) as any as S.Schema<CreateTermsResponse>,
   errors: [
     ConcurrentModificationException,
     InternalErrorException,
@@ -5552,8 +5778,8 @@ export const createUserImportJob: API.OperationMethod<
   CreateUserImportJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<CreateUserImportJobRequest>,
-  output: __S(416, __c13, 0) as any as S.Schema<CreateUserImportJobResponse>,
+  input: __S(448, __c14, 0) as any as S.Schema<CreateUserImportJobRequest>,
+  output: __S(512, __c16, 0) as any as S.Schema<CreateUserImportJobResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -5624,8 +5850,8 @@ export const createUserPool: API.OperationMethod<
   CreateUserPoolError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<CreateUserPoolRequest>,
-  output: __S(482, __c15, 2) as any as S.Schema<CreateUserPoolResponse>,
+  input: __S(544, __c17, 0) as any as S.Schema<CreateUserPoolRequest>,
+  output: __S(578, __c18, 2) as any as S.Schema<CreateUserPoolResponse>,
   errors: [
     FeatureUnavailableInTierException,
     InternalErrorException,
@@ -5685,8 +5911,8 @@ export const createUserPoolClient: API.OperationMethod<
   CreateUserPoolClientError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<CreateUserPoolClientRequest>,
-  output: __S(644, __c20, 4) as any as S.Schema<CreateUserPoolClientResponse>,
+  input: __S(704, __c22, 0) as any as S.Schema<CreateUserPoolClientRequest>,
+  output: __S(740, __c23, 4) as any as S.Schema<CreateUserPoolClientResponse>,
   errors: [
     FeatureUnavailableInTierException,
     InternalErrorException,
@@ -5747,8 +5973,8 @@ export const createUserPoolDomain: API.OperationMethod<
   CreateUserPoolDomainError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<CreateUserPoolDomainRequest>,
-  output: __S(736, __c23, 0) as any as S.Schema<CreateUserPoolDomainResponse>,
+  input: __S(768, __c24, 0) as any as S.Schema<CreateUserPoolDomainRequest>,
+  output: __S(832, __c26, 0) as any as S.Schema<CreateUserPoolDomainResponse>,
   errors: [
     ConcurrentModificationException,
     FeatureUnavailableInTierException,
@@ -5799,8 +6025,8 @@ export const createUserPoolReplica: API.OperationMethod<
   CreateUserPoolReplicaError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<CreateUserPoolReplicaRequest>,
-  output: __S(832, __c26, 0) as any as S.Schema<CreateUserPoolReplicaResponse>,
+  input: __S(864, __c27, 0) as any as S.Schema<CreateUserPoolReplicaRequest>,
+  output: __S(928, __c29, 0) as any as S.Schema<CreateUserPoolReplicaResponse>,
   errors: [
     FeatureUnavailableInTierException,
     InternalErrorException,
@@ -5848,8 +6074,8 @@ export const deleteCIMDPolicy: API.OperationMethod<
   DeleteCIMDPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<DeleteCIMDPolicyRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<DeleteCIMDPolicyResponse>,
+  input: __S(960, __c30, 0) as any as S.Schema<DeleteCIMDPolicyRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<DeleteCIMDPolicyResponse>,
   errors: [
     ConcurrentModificationException,
     InternalErrorException,
@@ -5898,8 +6124,8 @@ export const deleteGroup: API.OperationMethod<
   DeleteGroupError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<DeleteGroupRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<DeleteGroupResponse>,
+  input: __S(992, __c31, 0) as any as S.Schema<DeleteGroupRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<DeleteGroupResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -5946,8 +6172,8 @@ export const deleteIdentityProvider: API.OperationMethod<
   DeleteIdentityProviderError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<DeleteIdentityProviderRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<DeleteIdentityProviderResponse>,
+  input: __S(1024, __c32, 0) as any as S.Schema<DeleteIdentityProviderRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<DeleteIdentityProviderResponse>,
   errors: [
     ConcurrentModificationException,
     InternalErrorException,
@@ -5980,6 +6206,10 @@ export type DeleteManagedLoginBrandingError =
  * assigned, your managed login pages for that app client are nonfunctional until you
  * create a new style or switch the domain branding version.
  *
+ * You can't delete a style that more than one app client displays. Remove the
+ * additional assignments with
+ * before you delete the style.
+ *
  * Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For
  * this operation, you must use IAM credentials to authorize requests, and you must
  * grant yourself the corresponding IAM permission in a policy.
@@ -5996,8 +6226,8 @@ export const deleteManagedLoginBranding: API.OperationMethod<
   DeleteManagedLoginBrandingError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c30, 0) as any as S.Schema<DeleteManagedLoginBrandingRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<DeleteManagedLoginBrandingResponse>,
+  input: __S(1056, __c33, 0) as any as S.Schema<DeleteManagedLoginBrandingRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<DeleteManagedLoginBrandingResponse>,
   errors: [
     ConcurrentModificationException,
     InternalErrorException,
@@ -6046,8 +6276,8 @@ export const deleteResourceServer: API.OperationMethod<
   DeleteResourceServerError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<DeleteResourceServerRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<DeleteResourceServerResponse>,
+  input: __S(1088, __c34, 0) as any as S.Schema<DeleteResourceServerRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<DeleteResourceServerResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -6076,6 +6306,10 @@ export type DeleteTermsError =
 /**
  * Deletes the terms documents with the requested ID from your app client.
  *
+ * You can't delete terms documents that more than one app client displays.
+ * Remove the additional assignments with before
+ * you delete the documents.
+ *
  * Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For
  * this operation, you must use IAM credentials to authorize requests, and you must
  * grant yourself the corresponding IAM permission in a policy.
@@ -6092,8 +6326,8 @@ export const deleteTerms: API.OperationMethod<
   DeleteTermsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<DeleteTermsRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<DeleteTermsResponse>,
+  input: __S(1120, __c35, 0) as any as S.Schema<DeleteTermsRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<DeleteTermsResponse>,
   errors: [
     ConcurrentModificationException,
     InternalErrorException,
@@ -6138,10 +6372,10 @@ export const deleteUser: API.OperationMethod<
   DeleteUserRequest & RegionInput,
   DeleteUserResponse,
   DeleteUserError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<DeleteUserRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<DeleteUserResponse>,
+  input: __S(1152, __c36, 0) as any as S.Schema<DeleteUserRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<DeleteUserResponse>,
   errors: [
     ForbiddenException,
     InternalErrorException,
@@ -6190,10 +6424,10 @@ export const deleteUserAttributes: API.OperationMethod<
   DeleteUserAttributesRequest & RegionInput,
   DeleteUserAttributesResponse,
   DeleteUserAttributesError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<DeleteUserAttributesRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<DeleteUserAttributesResponse>,
+  input: __S(1184, __c37, 0) as any as S.Schema<DeleteUserAttributesRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<DeleteUserAttributesResponse>,
   errors: [
     ForbiddenException,
     InternalErrorException,
@@ -6242,8 +6476,8 @@ export const deleteUserPool: API.OperationMethod<
   DeleteUserPoolError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c35, 0) as any as S.Schema<DeleteUserPoolRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<DeleteUserPoolResponse>,
+  input: __S(1216, __c38, 0) as any as S.Schema<DeleteUserPoolRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<DeleteUserPoolResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -6273,6 +6507,10 @@ export type DeleteUserPoolClientError =
 /**
  * Deletes a user pool app client. After you delete an app client, users can no longer
  * sign in to the associated application.
+ *
+ * Deleting an app client doesn't delete the managed login branding style or the
+ * terms documents that the app client displayed. Those resources remain in your user
+ * pool, and you can assign them to other app clients or delete them.
  */
 export const deleteUserPoolClient: API.OperationMethod<
   DeleteUserPoolClientRequest & RegionInput,
@@ -6280,8 +6518,8 @@ export const deleteUserPoolClient: API.OperationMethod<
   DeleteUserPoolClientError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c36, 0) as any as S.Schema<DeleteUserPoolClientRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<DeleteUserPoolClientResponse>,
+  input: __S(1248, __c39, 0) as any as S.Schema<DeleteUserPoolClientRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<DeleteUserPoolClientResponse>,
   errors: [
     ConcurrentModificationException,
     InternalErrorException,
@@ -6308,6 +6546,10 @@ export type DeleteUserPoolClientSecretError =
   | CommonErrors;
 /**
  * Deletes a specific client secret from a user pool app client. You cannot delete the last remaining secret for an app client.
+ *
+ * When you delete the secret that the app client had when you created it,
+ * `DescribeUserPoolClient` and `UpdateUserPoolClient` no longer
+ * return `ClientSecret` for the app client.
  */
 export const deleteUserPoolClientSecret: API.OperationMethod<
   DeleteUserPoolClientSecretRequest & RegionInput,
@@ -6315,8 +6557,8 @@ export const deleteUserPoolClientSecret: API.OperationMethod<
   DeleteUserPoolClientSecretError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<DeleteUserPoolClientSecretRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<DeleteUserPoolClientSecretResponse>,
+  input: __S(1280, __c40, 0) as any as S.Schema<DeleteUserPoolClientSecretRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<DeleteUserPoolClientSecretResponse>,
   errors: [
     InternalServerException,
     InvalidParameterException,
@@ -6351,8 +6593,8 @@ export const deleteUserPoolDomain: API.OperationMethod<
   DeleteUserPoolDomainError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c38, 0) as any as S.Schema<DeleteUserPoolDomainRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<DeleteUserPoolDomainResponse>,
+  input: __S(1312, __c41, 0) as any as S.Schema<DeleteUserPoolDomainRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<DeleteUserPoolDomainResponse>,
   errors: [
     ConcurrentModificationException,
     InternalErrorException,
@@ -6397,8 +6639,8 @@ export const deleteUserPoolReplica: API.OperationMethod<
   DeleteUserPoolReplicaError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<DeleteUserPoolReplicaRequest>,
-  output: __S(832, __c26, 0) as any as S.Schema<DeleteUserPoolReplicaResponse>,
+  input: __S(1344, __c42, 0) as any as S.Schema<DeleteUserPoolReplicaRequest>,
+  output: __S(928, __c29, 0) as any as S.Schema<DeleteUserPoolReplicaResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -6441,10 +6683,10 @@ export const deleteWebAuthnCredential: API.OperationMethod<
   DeleteWebAuthnCredentialRequest & RegionInput,
   DeleteWebAuthnCredentialResponse,
   DeleteWebAuthnCredentialError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<DeleteWebAuthnCredentialRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<DeleteWebAuthnCredentialResponse>,
+  input: __S(1376, __c43, 0) as any as S.Schema<DeleteWebAuthnCredentialRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<DeleteWebAuthnCredentialResponse>,
   errors: [
     ForbiddenException,
     InternalErrorException,
@@ -6490,8 +6732,8 @@ export const describeCIMDPolicy: API.OperationMethod<
   DescribeCIMDPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c41, 0) as any as S.Schema<DescribeCIMDPolicyRequest>,
-  output: __S(6561, __c205, 1) as any as S.Schema<DescribeCIMDPolicyResponse>,
+  input: __S(1408, __c44, 0) as any as S.Schema<DescribeCIMDPolicyRequest>,
+  output: __S(65, __c2, 1) as any as S.Schema<DescribeCIMDPolicyResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -6524,8 +6766,8 @@ export const describeIdentityProvider: API.OperationMethod<
   DescribeIdentityProviderError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c42, 0) as any as S.Schema<DescribeIdentityProviderRequest>,
-  output: __S(97, __c3, 1) as any as S.Schema<DescribeIdentityProviderResponse>,
+  input: __S(1440, __c45, 0) as any as S.Schema<DescribeIdentityProviderRequest>,
+  output: __S(193, __c6, 1) as any as S.Schema<DescribeIdentityProviderResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -6559,8 +6801,8 @@ export const describeManagedLoginBranding: API.OperationMethod<
   DescribeManagedLoginBrandingError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c43, 0) as any as S.Schema<DescribeManagedLoginBrandingRequest>,
-  output: __S(163, __c5, 3) as any as S.Schema<DescribeManagedLoginBrandingResponse>,
+  input: __S(1472, __c46, 0) as any as S.Schema<DescribeManagedLoginBrandingRequest>,
+  output: __S(259, __c8, 3) as any as S.Schema<DescribeManagedLoginBrandingResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -6595,8 +6837,8 @@ export const describeManagedLoginBrandingByClient: API.OperationMethod<
   DescribeManagedLoginBrandingByClientError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c44, 0) as any as S.Schema<DescribeManagedLoginBrandingByClientRequest>,
-  output: __S(163, __c5, 3) as any as S.Schema<DescribeManagedLoginBrandingByClientResponse>,
+  input: __S(1504, __c47, 0) as any as S.Schema<DescribeManagedLoginBrandingByClientRequest>,
+  output: __S(259, __c8, 3) as any as S.Schema<DescribeManagedLoginBrandingByClientResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -6645,8 +6887,8 @@ export const describePointInTimeRecovery: API.OperationMethod<
   DescribePointInTimeRecoveryError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c45, 0) as any as S.Schema<DescribePointInTimeRecoveryRequest>,
-  output: __S(6307, __c197, 3) as any as S.Schema<DescribePointInTimeRecoveryResponse>,
+  input: __S(1536, __c48, 0) as any as S.Schema<DescribePointInTimeRecoveryRequest>,
+  output: __S(6691, __c209, 3) as any as S.Schema<DescribePointInTimeRecoveryResponse>,
   errors: [
     FeatureUnavailableInTierException,
     InternalErrorException,
@@ -6681,8 +6923,8 @@ export const describeResourceServer: API.OperationMethod<
   DescribeResourceServerError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c46, 0) as any as S.Schema<DescribeResourceServerRequest>,
-  output: __S(256, __c8, 0) as any as S.Schema<DescribeResourceServerResponse>,
+  input: __S(1568, __c49, 0) as any as S.Schema<DescribeResourceServerRequest>,
+  output: __S(352, __c11, 0) as any as S.Schema<DescribeResourceServerResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -6720,8 +6962,8 @@ export const describeRiskConfiguration: API.OperationMethod<
   DescribeRiskConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c47, 0) as any as S.Schema<DescribeRiskConfigurationRequest>,
-  output: __S(1545, __c48, 9) as any as S.Schema<DescribeRiskConfigurationResponse>,
+  input: __S(1600, __c50, 0) as any as S.Schema<DescribeRiskConfigurationRequest>,
+  output: __S(1641, __c51, 9) as any as S.Schema<DescribeRiskConfigurationResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -6766,8 +7008,8 @@ export const describeTerms: API.OperationMethod<
   DescribeTermsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c49, 0) as any as S.Schema<DescribeTermsRequest>,
-  output: __S(321, __c10, 1) as any as S.Schema<DescribeTermsResponse>,
+  input: __S(1664, __c52, 0) as any as S.Schema<DescribeTermsRequest>,
+  output: __S(417, __c13, 1) as any as S.Schema<DescribeTermsResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -6818,8 +7060,8 @@ export const describeTermsByClient: API.OperationMethod<
   DescribeTermsByClientError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c50, 0) as any as S.Schema<DescribeTermsByClientRequest>,
-  output: __S(321, __c10, 1) as any as S.Schema<DescribeTermsByClientResponse>,
+  input: __S(1696, __c53, 0) as any as S.Schema<DescribeTermsByClientRequest>,
+  output: __S(417, __c13, 1) as any as S.Schema<DescribeTermsByClientResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -6853,8 +7095,8 @@ export const describeUserImportJob: API.OperationMethod<
   DescribeUserImportJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c51, 0) as any as S.Schema<DescribeUserImportJobRequest>,
-  output: __S(416, __c13, 0) as any as S.Schema<DescribeUserImportJobResponse>,
+  input: __S(1728, __c54, 0) as any as S.Schema<DescribeUserImportJobRequest>,
+  output: __S(512, __c16, 0) as any as S.Schema<DescribeUserImportJobResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -6901,8 +7143,8 @@ export const describeUserPool: API.OperationMethod<
   DescribeUserPoolError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c52, 0) as any as S.Schema<DescribeUserPoolRequest>,
-  output: __S(482, __c15, 2) as any as S.Schema<DescribeUserPoolResponse>,
+  input: __S(1760, __c55, 0) as any as S.Schema<DescribeUserPoolRequest>,
+  output: __S(578, __c18, 2) as any as S.Schema<DescribeUserPoolResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -6933,6 +7175,15 @@ export type DescribeUserPoolClientError =
  * when you want to inspect an existing app client and programmatically replicate the
  * configuration to another app client. For more information about app clients, see App clients.
  *
+ * The response includes `ClientSecret` only when Amazon Cognito generated the app
+ * client's original secret and you haven't deleted it. The response doesn't
+ * include custom secrets that you provided, or secrets that you added with
+ * `AddUserPoolClientSecret`. After you delete the original secret with
+ * `DeleteUserPoolClientSecret`, the response doesn't include
+ * `ClientSecret`. To get the IDs and creation dates of all of an app
+ * client's secrets without their values, use
+ * `ListUserPoolClientSecrets`.
+ *
  * Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For
  * this operation, you must use IAM credentials to authorize requests, and you must
  * grant yourself the corresponding IAM permission in a policy.
@@ -6949,8 +7200,8 @@ export const describeUserPoolClient: API.OperationMethod<
   DescribeUserPoolClientError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c53, 0) as any as S.Schema<DescribeUserPoolClientRequest>,
-  output: __S(644, __c20, 4) as any as S.Schema<DescribeUserPoolClientResponse>,
+  input: __S(1792, __c56, 0) as any as S.Schema<DescribeUserPoolClientRequest>,
+  output: __S(740, __c23, 4) as any as S.Schema<DescribeUserPoolClientResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -6999,8 +7250,8 @@ export const describeUserPoolDomain: API.OperationMethod<
   DescribeUserPoolDomainError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c54, 0) as any as S.Schema<DescribeUserPoolDomainRequest>,
-  output: __S(1730, __c54, 2) as any as S.Schema<DescribeUserPoolDomainResponse>,
+  input: __S(1824, __c57, 0) as any as S.Schema<DescribeUserPoolDomainRequest>,
+  output: __S(1826, __c57, 2) as any as S.Schema<DescribeUserPoolDomainResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -7014,6 +7265,119 @@ export const describeUserPoolDomain: API.OperationMethod<
   operationName: "DescribeUserPoolDomain",
   telemetry: TELEMETRY,
   span: "DescribeUserPoolDomain",
+}));
+
+export type DisassociateManagedLoginBrandingError =
+  | ConcurrentModificationException
+  | InternalErrorException
+  | InvalidParameterException
+  | NotAuthorizedException
+  | OperationNotEnabledException
+  | ResourceNotFoundException
+  | TooManyRequestsException
+  | CommonErrors;
+/**
+ * Removes the assignment of a managed login branding style from an app client. The app
+ * client then displays the default Amazon Cognito style in managed login.
+ *
+ * The branding style remains in your user pool, even when the requested app client was
+ * its last one. You can assign it to app clients again, or delete it with .
+ *
+ * When the requested app client doesn't display the requested style, this operation
+ * changes nothing and succeeds. When the requested style doesn't exist, this operation
+ * returns a `ResourceNotFoundException` error.
+ *
+ * Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For
+ * this operation, you must use IAM credentials to authorize requests, and you must
+ * grant yourself the corresponding IAM permission in a policy.
+ *
+ * **Learn more**
+ *
+ * - Signing Amazon Web Services API Requests
+ *
+ * - Using the Amazon Cognito user pools API and user pool endpoints
+ */
+export const disassociateManagedLoginBranding: API.OperationMethod<
+  DisassociateManagedLoginBrandingRequest & RegionInput,
+  DisassociateManagedLoginBrandingResponse,
+  DisassociateManagedLoginBrandingError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1856, __c58, 0) as any as S.Schema<DisassociateManagedLoginBrandingRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<DisassociateManagedLoginBrandingResponse>,
+  errors: [
+    ConcurrentModificationException,
+    InternalErrorException,
+    InvalidParameterException,
+    NotAuthorizedException,
+    OperationNotEnabledException,
+    ResourceNotFoundException,
+    TooManyRequestsException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "DisassociateManagedLoginBranding",
+  telemetry: TELEMETRY,
+  span: "DisassociateManagedLoginBranding",
+}));
+
+export type DisassociateTermsError =
+  | ConcurrentModificationException
+  | InternalErrorException
+  | InvalidParameterException
+  | NotAuthorizedException
+  | OperationNotEnabledException
+  | ResourceNotFoundException
+  | TooManyRequestsException
+  | CommonErrors;
+/**
+ * Removes the assignment of a set of terms documents from an app client. The sign-up
+ * page of managed login for the app client stops displaying links to those
+ * documents.
+ *
+ * The terms documents remain in your user pool, even when the requested app client was
+ * their last one. You can assign them to app clients again, or delete them with .
+ *
+ * When the requested app client isn't assigned the requested terms documents, this
+ * operation changes nothing and succeeds. When the requested terms documents don't exist,
+ * this operation returns a `ResourceNotFoundException` error.
+ *
+ * For more information, see Terms documents.
+ *
+ * Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For
+ * this operation, you must use IAM credentials to authorize requests, and you must
+ * grant yourself the corresponding IAM permission in a policy.
+ *
+ * **Learn more**
+ *
+ * - Signing Amazon Web Services API Requests
+ *
+ * - Using the Amazon Cognito user pools API and user pool endpoints
+ */
+export const disassociateTerms: API.OperationMethod<
+  DisassociateTermsRequest & RegionInput,
+  DisassociateTermsResponse,
+  DisassociateTermsError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1888, __c59, 0) as any as S.Schema<DisassociateTermsRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<DisassociateTermsResponse>,
+  errors: [
+    ConcurrentModificationException,
+    InternalErrorException,
+    InvalidParameterException,
+    NotAuthorizedException,
+    OperationNotEnabledException,
+    ResourceNotFoundException,
+    TooManyRequestsException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "DisassociateTerms",
+  telemetry: TELEMETRY,
+  span: "DisassociateTerms",
 }));
 
 export type ForgetDeviceError =
@@ -7044,10 +7408,10 @@ export const forgetDevice: API.OperationMethod<
   ForgetDeviceRequest & RegionInput,
   ForgetDeviceResponse,
   ForgetDeviceError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<ForgetDeviceRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<ForgetDeviceResponse>,
+  input: __S(1920, __c60, 0) as any as S.Schema<ForgetDeviceRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<ForgetDeviceResponse>,
   errors: [
     ForbiddenException,
     InternalErrorException,
@@ -7127,10 +7491,10 @@ export const forgotPassword: API.OperationMethod<
   ForgotPasswordRequest & RegionInput,
   ForgotPasswordResponse,
   ForgotPasswordError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<ForgotPasswordRequest>,
-  output: __S(1824, __c57, 0) as any as S.Schema<ForgotPasswordResponse>,
+  input: __S(1952, __c61, 0) as any as S.Schema<ForgotPasswordRequest>,
+  output: __S(1984, __c62, 0) as any as S.Schema<ForgotPasswordResponse>,
   errors: [
     CodeDeliveryFailureException,
     ForbiddenException,
@@ -7188,8 +7552,8 @@ export const getClientToken: API.OperationMethod<
   GetClientTokenError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c59, 0) as any as S.Schema<GetClientTokenRequest>,
-  output: __S(1890, __c59, 2) as any as S.Schema<GetClientTokenResponse>,
+  input: __S(2048, __c64, 0) as any as S.Schema<GetClientTokenRequest>,
+  output: __S(2050, __c64, 2) as any as S.Schema<GetClientTokenResponse>,
   errors: [
     ForbiddenException,
     InternalErrorException,
@@ -7239,8 +7603,8 @@ export const getCSVHeader: API.OperationMethod<
   GetCSVHeaderError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c60, 0) as any as S.Schema<GetCSVHeaderRequest>,
-  output: __S(1921, __c60, 1) as any as S.Schema<GetCSVHeaderResponse>,
+  input: __S(2080, __c65, 0) as any as S.Schema<GetCSVHeaderRequest>,
+  output: __S(2081, __c65, 1) as any as S.Schema<GetCSVHeaderResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -7301,8 +7665,8 @@ export const getDerivedToken: API.OperationMethod<
   GetDerivedTokenError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c61, 0) as any as S.Schema<GetDerivedTokenRequest>,
-  output: __S(1953, __c61, 1) as any as S.Schema<GetDerivedTokenResponse>,
+  input: __S(2112, __c66, 0) as any as S.Schema<GetDerivedTokenRequest>,
+  output: __S(2113, __c66, 1) as any as S.Schema<GetDerivedTokenResponse>,
   errors: [
     ForbiddenException,
     InternalErrorException,
@@ -7352,10 +7716,10 @@ export const getDevice: API.OperationMethod<
   GetDeviceRequest & RegionInput,
   GetDeviceResponse,
   GetDeviceError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<GetDeviceRequest>,
-  output: __S(5216, __c163, 0) as any as S.Schema<GetDeviceResponse>,
+  input: __S(2144, __c67, 0) as any as S.Schema<GetDeviceRequest>,
+  output: __S(5472, __c171, 0) as any as S.Schema<GetDeviceResponse>,
   errors: [
     ForbiddenException,
     InternalErrorException,
@@ -7407,8 +7771,8 @@ export const getGroup: API.OperationMethod<
   GetGroupError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c63, 0) as any as S.Schema<GetGroupRequest>,
-  output: __S(32, __c1, 0) as any as S.Schema<GetGroupResponse>,
+  input: __S(2176, __c68, 0) as any as S.Schema<GetGroupRequest>,
+  output: __S(128, __c4, 0) as any as S.Schema<GetGroupResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -7443,8 +7807,8 @@ export const getIdentityProviderByIdentifier: API.OperationMethod<
   GetIdentityProviderByIdentifierError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c64, 0) as any as S.Schema<GetIdentityProviderByIdentifierRequest>,
-  output: __S(97, __c3, 1) as any as S.Schema<GetIdentityProviderByIdentifierResponse>,
+  input: __S(2208, __c69, 0) as any as S.Schema<GetIdentityProviderByIdentifierRequest>,
+  output: __S(193, __c6, 1) as any as S.Schema<GetIdentityProviderByIdentifierResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -7487,8 +7851,8 @@ export const getLogDeliveryConfiguration: API.OperationMethod<
   GetLogDeliveryConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c65, 0) as any as S.Schema<GetLogDeliveryConfigurationRequest>,
-  output: __S(2118, __c66, 6) as any as S.Schema<GetLogDeliveryConfigurationResponse>,
+  input: __S(2240, __c70, 0) as any as S.Schema<GetLogDeliveryConfigurationRequest>,
+  output: __S(2278, __c71, 6) as any as S.Schema<GetLogDeliveryConfigurationResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -7530,8 +7894,8 @@ export const getProvisionedLimit: API.OperationMethod<
   GetProvisionedLimitError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c67, 0) as any as S.Schema<GetProvisionedLimitRequest>,
-  output: __S(2178, __c68, 2) as any as S.Schema<GetProvisionedLimitResponse>,
+  input: __S(2304, __c72, 0) as any as S.Schema<GetProvisionedLimitRequest>,
+  output: __S(2338, __c73, 2) as any as S.Schema<GetProvisionedLimitResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -7579,8 +7943,8 @@ export const getSigningCertificate: API.OperationMethod<
   GetSigningCertificateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c69, 0) as any as S.Schema<GetSigningCertificateRequest>,
-  output: __S(2209, __c69, 1) as any as S.Schema<GetSigningCertificateResponse>,
+  input: __S(2368, __c74, 0) as any as S.Schema<GetSigningCertificateRequest>,
+  output: __S(2369, __c74, 1) as any as S.Schema<GetSigningCertificateResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -7620,10 +7984,10 @@ export const getTokensFromRefreshToken: API.OperationMethod<
   GetTokensFromRefreshTokenRequest & RegionInput,
   GetTokensFromRefreshTokenResponse,
   GetTokensFromRefreshTokenError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c70, 0) as any as S.Schema<GetTokensFromRefreshTokenRequest>,
-  output: __S(2241, __c70, 1) as any as S.Schema<GetTokensFromRefreshTokenResponse>,
+  input: __S(2400, __c75, 0) as any as S.Schema<GetTokensFromRefreshTokenRequest>,
+  output: __S(2401, __c75, 1) as any as S.Schema<GetTokensFromRefreshTokenResponse>,
   errors: [
     ForbiddenException,
     InternalErrorException,
@@ -7667,8 +8031,8 @@ export const getUICustomization: API.OperationMethod<
   GetUICustomizationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c71, 0) as any as S.Schema<GetUICustomizationRequest>,
-  output: __S(2305, __c72, 1) as any as S.Schema<GetUICustomizationResponse>,
+  input: __S(2432, __c76, 0) as any as S.Schema<GetUICustomizationRequest>,
+  output: __S(2465, __c77, 1) as any as S.Schema<GetUICustomizationResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -7711,10 +8075,10 @@ export const getUser: API.OperationMethod<
   GetUserRequest & RegionInput,
   GetUserResponse,
   GetUserError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c73, 0) as any as S.Schema<GetUserRequest>,
-  output: __S(2337, __c73, 1) as any as S.Schema<GetUserResponse>,
+  input: __S(2496, __c78, 0) as any as S.Schema<GetUserRequest>,
+  output: __S(2497, __c78, 1) as any as S.Schema<GetUserResponse>,
   errors: [
     ForbiddenException,
     InternalErrorException,
@@ -7787,10 +8151,10 @@ export const getUserAttributeVerificationCode: API.OperationMethod<
   GetUserAttributeVerificationCodeRequest & RegionInput,
   GetUserAttributeVerificationCodeResponse,
   GetUserAttributeVerificationCodeError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c74, 0) as any as S.Schema<GetUserAttributeVerificationCodeRequest>,
-  output: __S(1824, __c57, 0) as any as S.Schema<GetUserAttributeVerificationCodeResponse>,
+  input: __S(2528, __c79, 0) as any as S.Schema<GetUserAttributeVerificationCodeRequest>,
+  output: __S(1984, __c62, 0) as any as S.Schema<GetUserAttributeVerificationCodeResponse>,
   errors: [
     CodeDeliveryFailureException,
     ForbiddenException,
@@ -7851,10 +8215,10 @@ export const getUserAuthFactors: API.OperationMethod<
   GetUserAuthFactorsRequest & RegionInput,
   GetUserAuthFactorsResponse,
   GetUserAuthFactorsError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c75, 0) as any as S.Schema<GetUserAuthFactorsRequest>,
-  output: __S(5344, __c167, 0) as any as S.Schema<GetUserAuthFactorsResponse>,
+  input: __S(2560, __c80, 0) as any as S.Schema<GetUserAuthFactorsRequest>,
+  output: __S(5600, __c175, 0) as any as S.Schema<GetUserAuthFactorsResponse>,
   errors: [
     ForbiddenException,
     InternalErrorException,
@@ -7895,8 +8259,8 @@ export const getUserPoolClientSessionConfiguration: API.OperationMethod<
   GetUserPoolClientSessionConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c76, 0) as any as S.Schema<GetUserPoolClientSessionConfigurationRequest>,
-  output: __S(2465, __c77, 1) as any as S.Schema<GetUserPoolClientSessionConfigurationResponse>,
+  input: __S(2592, __c81, 0) as any as S.Schema<GetUserPoolClientSessionConfigurationRequest>,
+  output: __S(2625, __c82, 1) as any as S.Schema<GetUserPoolClientSessionConfigurationResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -7951,8 +8315,8 @@ export const getUserPoolMfaConfig: API.OperationMethod<
   GetUserPoolMfaConfigError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c78, 0) as any as S.Schema<GetUserPoolMfaConfigRequest>,
-  output: __S(2531, __c79, 3) as any as S.Schema<GetUserPoolMfaConfigResponse>,
+  input: __S(2656, __c83, 0) as any as S.Schema<GetUserPoolMfaConfigRequest>,
+  output: __S(2691, __c84, 3) as any as S.Schema<GetUserPoolMfaConfigResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -7989,8 +8353,8 @@ export const getUserPoolSessionConfiguration: API.OperationMethod<
   GetUserPoolSessionConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2560, __c80, 0) as any as S.Schema<GetUserPoolSessionConfigurationRequest>,
-  output: __S(2593, __c81, 1) as any as S.Schema<GetUserPoolSessionConfigurationResponse>,
+  input: __S(2720, __c85, 0) as any as S.Schema<GetUserPoolSessionConfigurationRequest>,
+  output: __S(2753, __c86, 1) as any as S.Schema<GetUserPoolSessionConfigurationResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -8055,10 +8419,10 @@ export const globalSignOut: API.OperationMethod<
   GlobalSignOutRequest & RegionInput,
   GlobalSignOutResponse,
   GlobalSignOutError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2624, __c82, 0) as any as S.Schema<GlobalSignOutRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<GlobalSignOutResponse>,
+  input: __S(2784, __c87, 0) as any as S.Schema<GlobalSignOutRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<GlobalSignOutResponse>,
   errors: [
     ForbiddenException,
     InternalErrorException,
@@ -8132,10 +8496,10 @@ export const initiateAuth: API.OperationMethod<
   InitiateAuthRequest & RegionInput,
   InitiateAuthResponse,
   InitiateAuthError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c83, 0) as any as S.Schema<InitiateAuthRequest>,
-  output: __S(5472, __c171, 0) as any as S.Schema<InitiateAuthResponse>,
+  input: __S(2816, __c88, 0) as any as S.Schema<InitiateAuthRequest>,
+  output: __S(5729, __c179, 1) as any as S.Schema<InitiateAuthResponse>,
   errors: [
     FeatureUnavailableInTierException,
     ForbiddenException,
@@ -8278,8 +8642,8 @@ export const initiatePointInTimeRecovery: API.OperationMethod<
   InitiatePointInTimeRecoveryError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2688, __c84, 0) as any as S.Schema<InitiatePointInTimeRecoveryRequest>,
-  output: __S(6307, __c197, 3) as any as S.Schema<InitiatePointInTimeRecoveryResponse>,
+  input: __S(2848, __c89, 0) as any as S.Schema<InitiatePointInTimeRecoveryRequest>,
+  output: __S(6691, __c209, 3) as any as S.Schema<InitiatePointInTimeRecoveryResponse>,
   errors: [
     ConcurrentModificationException,
     FeatureUnavailableInTierException,
@@ -8326,8 +8690,8 @@ export const listCIMDPolicies: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   CIMDPolicySummaryType
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2720, __c85, 0) as any as S.Schema<ListCIMDPoliciesRequest>,
-  output: __S(2723, __c85, 3) as any as S.Schema<ListCIMDPoliciesResponse>,
+  input: __S(2880, __c90, 0) as any as S.Schema<ListCIMDPoliciesRequest>,
+  output: __S(2883, __c90, 3) as any as S.Schema<ListCIMDPoliciesResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -8377,8 +8741,8 @@ export const listClientMetadataURLs: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ClientMetadataURLType
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2752, __c86, 0) as any as S.Schema<ListClientMetadataURLsRequest>,
-  output: __S(2755, __c86, 3) as any as S.Schema<ListClientMetadataURLsResponse>,
+  input: __S(2912, __c91, 0) as any as S.Schema<ListClientMetadataURLsRequest>,
+  output: __S(2915, __c91, 3) as any as S.Schema<ListClientMetadataURLsResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -8428,10 +8792,10 @@ export const listDevices: API.OperationMethod<
   ListDevicesRequest & RegionInput,
   ListDevicesResponse,
   ListDevicesError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c87, 0) as any as S.Schema<ListDevicesRequest>,
-  output: __S(5601, __c175, 1) as any as S.Schema<ListDevicesResponse>,
+  input: __S(2944, __c92, 0) as any as S.Schema<ListDevicesRequest>,
+  output: __S(5857, __c183, 1) as any as S.Schema<ListDevicesResponse>,
   errors: [
     ForbiddenException,
     InternalErrorException,
@@ -8481,8 +8845,8 @@ export const listGroups: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   GroupType
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2816, __c88, 0) as any as S.Schema<ListGroupsRequest>,
-  output: __S(5697, __c178, 1) as any as S.Schema<ListGroupsResponse>,
+  input: __S(2976, __c93, 0) as any as S.Schema<ListGroupsRequest>,
+  output: __S(5953, __c186, 1) as any as S.Schema<ListGroupsResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -8533,8 +8897,8 @@ export const listIdentityProviders: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ProviderDescription
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2848, __c89, 0) as any as S.Schema<ListIdentityProvidersRequest>,
-  output: __S(2851, __c89, 3) as any as S.Schema<ListIdentityProvidersResponse>,
+  input: __S(3008, __c94, 0) as any as S.Schema<ListIdentityProvidersRequest>,
+  output: __S(3011, __c94, 3) as any as S.Schema<ListIdentityProvidersResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -8555,6 +8919,107 @@ export const listIdentityProviders: API.PaginatedOperationMethod<
   telemetry: TELEMETRY,
   span: "ListIdentityProviders",
 })) as any;
+
+export type ListManagedLoginBrandingAssociationsError =
+  | InternalErrorException
+  | InvalidParameterException
+  | NotAuthorizedException
+  | OperationNotEnabledException
+  | ResourceNotFoundException
+  | TooManyRequestsException
+  | CommonErrors;
+/**
+ * Returns the app clients that display a managed login branding style. Results are
+ * paginated. To retrieve additional results, present the pagination token from the
+ * response in a new request with the same parameters.
+ *
+ * A pagination token is bound to the user pool and the branding style that you requested
+ * it with. To list the app clients of another style, start a new request without a
+ * pagination token.
+ *
+ * When the requested style doesn't exist in the requested user pool, this operation
+ * returns a `ResourceNotFoundException` error.
+ *
+ * Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For
+ * this operation, you must use IAM credentials to authorize requests, and you must
+ * grant yourself the corresponding IAM permission in a policy.
+ *
+ * **Learn more**
+ *
+ * - Signing Amazon Web Services API Requests
+ *
+ * - Using the Amazon Cognito user pools API and user pool endpoints
+ */
+export const listManagedLoginBrandingAssociations: API.OperationMethod<
+  ListManagedLoginBrandingAssociationsRequest & RegionInput,
+  ListManagedLoginBrandingAssociationsResponse,
+  ListManagedLoginBrandingAssociationsError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3040, __c95, 0) as any as S.Schema<ListManagedLoginBrandingAssociationsRequest>,
+  output: __S(3042, __c95, 2) as any as S.Schema<ListManagedLoginBrandingAssociationsResponse>,
+  errors: [
+    InternalErrorException,
+    InvalidParameterException,
+    NotAuthorizedException,
+    OperationNotEnabledException,
+    ResourceNotFoundException,
+    TooManyRequestsException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "ListManagedLoginBrandingAssociations",
+  telemetry: TELEMETRY,
+  span: "ListManagedLoginBrandingAssociations",
+}));
+
+export type ListManagedLoginBrandingsError =
+  | InternalErrorException
+  | InvalidParameterException
+  | NotAuthorizedException
+  | OperationNotEnabledException
+  | ResourceNotFoundException
+  | TooManyRequestsException
+  | CommonErrors;
+/**
+ * Returns the managed login branding styles in a user pool, with a summary of each.
+ * Results are paginated. To retrieve additional results, present the pagination token from
+ * the response in a new request with the same parameters.
+ *
+ * Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For
+ * this operation, you must use IAM credentials to authorize requests, and you must
+ * grant yourself the corresponding IAM permission in a policy.
+ *
+ * **Learn more**
+ *
+ * - Signing Amazon Web Services API Requests
+ *
+ * - Using the Amazon Cognito user pools API and user pool endpoints
+ */
+export const listManagedLoginBrandings: API.OperationMethod<
+  ListManagedLoginBrandingsRequest & RegionInput,
+  ListManagedLoginBrandingsResponse,
+  ListManagedLoginBrandingsError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3072, __c96, 0) as any as S.Schema<ListManagedLoginBrandingsRequest>,
+  output: __S(3075, __c96, 3) as any as S.Schema<ListManagedLoginBrandingsResponse>,
+  errors: [
+    InternalErrorException,
+    InvalidParameterException,
+    NotAuthorizedException,
+    OperationNotEnabledException,
+    ResourceNotFoundException,
+    TooManyRequestsException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "ListManagedLoginBrandings",
+  telemetry: TELEMETRY,
+  span: "ListManagedLoginBrandings",
+}));
 
 export type ListPointInTimeRecoveriesError =
   | FeatureUnavailableInTierException
@@ -8586,8 +9051,8 @@ export const listPointInTimeRecoveries: API.OperationMethod<
   ListPointInTimeRecoveriesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2880, __c90, 0) as any as S.Schema<ListPointInTimeRecoveriesRequest>,
-  output: __S(2883, __c90, 3) as any as S.Schema<ListPointInTimeRecoveriesResponse>,
+  input: __S(3104, __c97, 0) as any as S.Schema<ListPointInTimeRecoveriesRequest>,
+  output: __S(3107, __c97, 3) as any as S.Schema<ListPointInTimeRecoveriesResponse>,
   errors: [
     FeatureUnavailableInTierException,
     InternalErrorException,
@@ -8634,8 +9099,8 @@ export const listResourceServers: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   ResourceServerType
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2912, __c91, 0) as any as S.Schema<ListResourceServersRequest>,
-  output: __S(2914, __c91, 2) as any as S.Schema<ListResourceServersResponse>,
+  input: __S(3136, __c98, 0) as any as S.Schema<ListResourceServersRequest>,
+  output: __S(3138, __c98, 2) as any as S.Schema<ListResourceServersResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -8677,8 +9142,8 @@ export const listTagsForResource: API.OperationMethod<
   ListTagsForResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2944, __c92, 0) as any as S.Schema<ListTagsForResourceRequest>,
-  output: __S(2945, __c92, 1) as any as S.Schema<ListTagsForResourceResponse>,
+  input: __S(3168, __c99, 0) as any as S.Schema<ListTagsForResourceRequest>,
+  output: __S(3169, __c99, 1) as any as S.Schema<ListTagsForResourceResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -8722,8 +9187,8 @@ export const listTerms: API.OperationMethod<
   ListTermsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c93, 0) as any as S.Schema<ListTermsRequest>,
-  output: __S(2979, __c93, 3) as any as S.Schema<ListTermsResponse>,
+  input: __S(3200, __c100, 0) as any as S.Schema<ListTermsRequest>,
+  output: __S(3203, __c100, 3) as any as S.Schema<ListTermsResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -8738,6 +9203,62 @@ export const listTerms: API.OperationMethod<
   operationName: "ListTerms",
   telemetry: TELEMETRY,
   span: "ListTerms",
+}));
+
+export type ListTermsAssociationsError =
+  | InternalErrorException
+  | InvalidParameterException
+  | NotAuthorizedException
+  | OperationNotEnabledException
+  | ResourceNotFoundException
+  | TooManyRequestsException
+  | CommonErrors;
+/**
+ * Returns the app clients that display a set of terms documents. Results are paginated.
+ * To retrieve additional results, present the pagination token from the response in a new
+ * request with the same parameters.
+ *
+ * A pagination token is bound to the user pool and the terms documents that you requested
+ * it with. To list the app clients of another set of terms documents, start a new request
+ * without a pagination token.
+ *
+ * When the requested terms documents don't exist in the requested user pool, this
+ * operation returns a `ResourceNotFoundException` error.
+ *
+ * For more information, see Terms documents.
+ *
+ * Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For
+ * this operation, you must use IAM credentials to authorize requests, and you must
+ * grant yourself the corresponding IAM permission in a policy.
+ *
+ * **Learn more**
+ *
+ * - Signing Amazon Web Services API Requests
+ *
+ * - Using the Amazon Cognito user pools API and user pool endpoints
+ */
+export const listTermsAssociations: API.OperationMethod<
+  ListTermsAssociationsRequest & RegionInput,
+  ListTermsAssociationsResponse,
+  ListTermsAssociationsError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3232, __c101, 0) as any as S.Schema<ListTermsAssociationsRequest>,
+  output: __S(3234, __c101, 2) as any as S.Schema<ListTermsAssociationsResponse>,
+  errors: [
+    InternalErrorException,
+    InvalidParameterException,
+    NotAuthorizedException,
+    OperationNotEnabledException,
+    ResourceNotFoundException,
+    TooManyRequestsException,
+  ],
+  serviceErrors: AwsServiceErrors,
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "ListTermsAssociations",
+  telemetry: TELEMETRY,
+  span: "ListTermsAssociations",
 }));
 
 export type ListUserImportJobsError =
@@ -8769,8 +9290,8 @@ export const listUserImportJobs: API.OperationMethod<
   ListUserImportJobsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3008, __c94, 0) as any as S.Schema<ListUserImportJobsRequest>,
-  output: __S(3010, __c94, 2) as any as S.Schema<ListUserImportJobsResponse>,
+  input: __S(3264, __c102, 0) as any as S.Schema<ListUserImportJobsRequest>,
+  output: __S(3266, __c102, 2) as any as S.Schema<ListUserImportJobsResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -8816,8 +9337,8 @@ export const listUserPoolClients: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   UserPoolClientDescription
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(3040, __c95, 0) as any as S.Schema<ListUserPoolClientsRequest>,
-  output: __S(3043, __c95, 3) as any as S.Schema<ListUserPoolClientsResponse>,
+  input: __S(3296, __c103, 0) as any as S.Schema<ListUserPoolClientsRequest>,
+  output: __S(3299, __c103, 3) as any as S.Schema<ListUserPoolClientsResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -8856,8 +9377,8 @@ export const listUserPoolClientSecrets: API.OperationMethod<
   ListUserPoolClientSecretsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3072, __c96, 0) as any as S.Schema<ListUserPoolClientSecretsRequest>,
-  output: __S(3074, __c96, 2) as any as S.Schema<ListUserPoolClientSecretsResponse>,
+  input: __S(3328, __c104, 0) as any as S.Schema<ListUserPoolClientSecretsRequest>,
+  output: __S(3330, __c104, 2) as any as S.Schema<ListUserPoolClientSecretsResponse>,
   errors: [
     InternalServerException,
     InvalidParameterException,
@@ -8902,8 +9423,8 @@ export const listUserPoolReplicas: API.OperationMethod<
   ListUserPoolReplicasError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3104, __c97, 0) as any as S.Schema<ListUserPoolReplicasRequest>,
-  output: __S(3106, __c97, 2) as any as S.Schema<ListUserPoolReplicasResponse>,
+  input: __S(3360, __c105, 0) as any as S.Schema<ListUserPoolReplicasRequest>,
+  output: __S(3362, __c105, 2) as any as S.Schema<ListUserPoolReplicasResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -8946,8 +9467,8 @@ export const listUserPools: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   UserPoolDescriptionType
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(3136, __c98, 0) as any as S.Schema<ListUserPoolsRequest>,
-  output: __S(3139, __c98, 3) as any as S.Schema<ListUserPoolsResponse>,
+  input: __S(3392, __c106, 0) as any as S.Schema<ListUserPoolsRequest>,
+  output: __S(3395, __c106, 3) as any as S.Schema<ListUserPoolsResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -9001,8 +9522,8 @@ export const listUsers: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   UserType
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(3168, __c99, 0) as any as S.Schema<ListUsersRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<ListUsersResponse>,
+  input: __S(3424, __c107, 0) as any as S.Schema<ListUsersRequest>,
+  output: __S(3425, __c107, 1) as any as S.Schema<ListUsersResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -9049,10 +9570,10 @@ export const listUserSessions: API.OperationMethod<
   ListUserSessionsRequest & RegionInput,
   ListUserSessionsResponse,
   ListUserSessionsError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3232, __c101, 0) as any as S.Schema<ListUserSessionsRequest>,
-  output: __S(5795, __c181, 3) as any as S.Schema<ListUserSessionsResponse>,
+  input: __S(3488, __c109, 0) as any as S.Schema<ListUserSessionsRequest>,
+  output: __S(6051, __c189, 3) as any as S.Schema<ListUserSessionsResponse>,
   errors: [
     ForbiddenException,
     InternalErrorException,
@@ -9102,8 +9623,8 @@ export const listUsersInGroup: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   UserType
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(3264, __c102, 0) as any as S.Schema<ListUsersInGroupRequest>,
-  output: __S(3265, __c102, 1) as any as S.Schema<ListUsersInGroupResponse>,
+  input: __S(3520, __c110, 0) as any as S.Schema<ListUsersInGroupRequest>,
+  output: __S(3521, __c110, 1) as any as S.Schema<ListUsersInGroupResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -9151,10 +9672,10 @@ export const listWebAuthnCredentials: API.OperationMethod<
   ListWebAuthnCredentialsRequest & RegionInput,
   ListWebAuthnCredentialsResponse,
   ListWebAuthnCredentialsError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3296, __c103, 0) as any as S.Schema<ListWebAuthnCredentialsRequest>,
-  output: __S(3299, __c103, 3) as any as S.Schema<ListWebAuthnCredentialsResponse>,
+  input: __S(3552, __c111, 0) as any as S.Schema<ListWebAuthnCredentialsRequest>,
+  output: __S(3555, __c111, 3) as any as S.Schema<ListWebAuthnCredentialsResponse>,
   errors: [
     ForbiddenException,
     InternalErrorException,
@@ -9224,10 +9745,10 @@ export const resendConfirmationCode: API.OperationMethod<
   ResendConfirmationCodeRequest & RegionInput,
   ResendConfirmationCodeResponse,
   ResendConfirmationCodeError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3328, __c104, 0) as any as S.Schema<ResendConfirmationCodeRequest>,
-  output: __S(1824, __c57, 0) as any as S.Schema<ResendConfirmationCodeResponse>,
+  input: __S(3584, __c112, 0) as any as S.Schema<ResendConfirmationCodeRequest>,
+  output: __S(1984, __c62, 0) as any as S.Schema<ResendConfirmationCodeResponse>,
   errors: [
     CodeDeliveryFailureException,
     ForbiddenException,
@@ -9316,10 +9837,10 @@ export const respondToAuthChallenge: API.OperationMethod<
   RespondToAuthChallengeRequest & RegionInput,
   RespondToAuthChallengeResponse,
   RespondToAuthChallengeError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3360, __c105, 0) as any as S.Schema<RespondToAuthChallengeRequest>,
-  output: __S(5472, __c171, 0) as any as S.Schema<RespondToAuthChallengeResponse>,
+  input: __S(3616, __c113, 0) as any as S.Schema<RespondToAuthChallengeRequest>,
+  output: __S(5729, __c179, 1) as any as S.Schema<RespondToAuthChallengeResponse>,
   errors: [
     AliasExistsException,
     CodeMismatchException,
@@ -9378,10 +9899,10 @@ export const revokeToken: API.OperationMethod<
   RevokeTokenRequest & RegionInput,
   RevokeTokenResponse,
   RevokeTokenError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3392, __c106, 0) as any as S.Schema<RevokeTokenRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<RevokeTokenResponse>,
+  input: __S(3648, __c114, 0) as any as S.Schema<RevokeTokenRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<RevokeTokenResponse>,
   errors: [
     ForbiddenException,
     InternalErrorException,
@@ -9422,10 +9943,10 @@ export const revokeUserSession: API.OperationMethod<
   RevokeUserSessionRequest & RegionInput,
   RevokeUserSessionResponse,
   RevokeUserSessionError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3424, __c107, 0) as any as S.Schema<RevokeUserSessionRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<RevokeUserSessionResponse>,
+  input: __S(3680, __c115, 0) as any as S.Schema<RevokeUserSessionRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<RevokeUserSessionResponse>,
   errors: [
     ForbiddenException,
     InternalErrorException,
@@ -9466,8 +9987,8 @@ export const setLogDeliveryConfiguration: API.OperationMethod<
   SetLogDeliveryConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3456, __c108, 0) as any as S.Schema<SetLogDeliveryConfigurationRequest>,
-  output: __S(2118, __c66, 6) as any as S.Schema<SetLogDeliveryConfigurationResponse>,
+  input: __S(3712, __c116, 0) as any as S.Schema<SetLogDeliveryConfigurationRequest>,
+  output: __S(2278, __c71, 6) as any as S.Schema<SetLogDeliveryConfigurationResponse>,
   errors: [
     FeatureUnavailableInTierException,
     InternalErrorException,
@@ -9528,8 +10049,8 @@ export const setRiskConfiguration: API.OperationMethod<
   SetRiskConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c109, 0) as any as S.Schema<SetRiskConfigurationRequest>,
-  output: __S(1545, __c48, 9) as any as S.Schema<SetRiskConfigurationResponse>,
+  input: __S(3744, __c117, 0) as any as S.Schema<SetRiskConfigurationRequest>,
+  output: __S(1641, __c51, 9) as any as S.Schema<SetRiskConfigurationResponse>,
   errors: [
     CodeDeliveryFailureException,
     InternalErrorException,
@@ -9582,8 +10103,8 @@ export const setUICustomization: API.OperationMethod<
   SetUICustomizationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3520, __c110, 0) as any as S.Schema<SetUICustomizationRequest>,
-  output: __S(2305, __c72, 1) as any as S.Schema<SetUICustomizationResponse>,
+  input: __S(3776, __c118, 0) as any as S.Schema<SetUICustomizationRequest>,
+  output: __S(2465, __c77, 1) as any as S.Schema<SetUICustomizationResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -9633,10 +10154,10 @@ export const setUserMFAPreference: API.OperationMethod<
   SetUserMFAPreferenceRequest & RegionInput,
   SetUserMFAPreferenceResponse,
   SetUserMFAPreferenceError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3552, __c111, 0) as any as S.Schema<SetUserMFAPreferenceRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<SetUserMFAPreferenceResponse>,
+  input: __S(3808, __c119, 0) as any as S.Schema<SetUserMFAPreferenceRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<SetUserMFAPreferenceResponse>,
   errors: [
     ForbiddenException,
     InternalErrorException,
@@ -9680,8 +10201,8 @@ export const setUserPoolClientSessionConfiguration: API.OperationMethod<
   SetUserPoolClientSessionConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3584, __c112, 0) as any as S.Schema<SetUserPoolClientSessionConfigurationRequest>,
-  output: __S(2465, __c77, 1) as any as S.Schema<SetUserPoolClientSessionConfigurationResponse>,
+  input: __S(3840, __c120, 0) as any as S.Schema<SetUserPoolClientSessionConfigurationRequest>,
+  output: __S(2625, __c82, 1) as any as S.Schema<SetUserPoolClientSessionConfigurationResponse>,
   errors: [
     ConcurrentModificationException,
     FeatureUnavailableInTierException,
@@ -9739,8 +10260,8 @@ export const setUserPoolMfaConfig: API.OperationMethod<
   SetUserPoolMfaConfigError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3616, __c113, 0) as any as S.Schema<SetUserPoolMfaConfigRequest>,
-  output: __S(2531, __c79, 3) as any as S.Schema<SetUserPoolMfaConfigResponse>,
+  input: __S(3872, __c121, 0) as any as S.Schema<SetUserPoolMfaConfigRequest>,
+  output: __S(2691, __c84, 3) as any as S.Schema<SetUserPoolMfaConfigResponse>,
   errors: [
     ConcurrentModificationException,
     FeatureUnavailableInTierException,
@@ -9784,8 +10305,8 @@ export const setUserPoolSessionConfiguration: API.OperationMethod<
   SetUserPoolSessionConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3648, __c114, 0) as any as S.Schema<SetUserPoolSessionConfigurationRequest>,
-  output: __S(2593, __c81, 1) as any as S.Schema<SetUserPoolSessionConfigurationResponse>,
+  input: __S(3904, __c122, 0) as any as S.Schema<SetUserPoolSessionConfigurationRequest>,
+  output: __S(2753, __c86, 1) as any as S.Schema<SetUserPoolSessionConfigurationResponse>,
   errors: [
     ConcurrentModificationException,
     FeatureUnavailableInTierException,
@@ -9831,10 +10352,10 @@ export const setUserSettings: API.OperationMethod<
   SetUserSettingsRequest & RegionInput,
   SetUserSettingsResponse,
   SetUserSettingsError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3680, __c115, 0) as any as S.Schema<SetUserSettingsRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<SetUserSettingsResponse>,
+  input: __S(3936, __c123, 0) as any as S.Schema<SetUserSettingsRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<SetUserSettingsResponse>,
   errors: [
     ForbiddenException,
     InternalErrorException,
@@ -9909,10 +10430,10 @@ export const signUp: API.OperationMethod<
   SignUpRequest & RegionInput,
   SignUpResponse,
   SignUpError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3712, __c116, 0) as any as S.Schema<SignUpRequest>,
-  output: __S(3713, __c116, 1) as any as S.Schema<SignUpResponse>,
+  input: __S(3968, __c124, 0) as any as S.Schema<SignUpRequest>,
+  output: __S(3969, __c124, 1) as any as S.Schema<SignUpResponse>,
   errors: [
     CodeDeliveryFailureException,
     ForbiddenException,
@@ -9979,8 +10500,8 @@ export const startPointInTimeRecovery: API.OperationMethod<
   StartPointInTimeRecoveryError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3744, __c117, 0) as any as S.Schema<StartPointInTimeRecoveryRequest>,
-  output: __S(6307, __c197, 3) as any as S.Schema<StartPointInTimeRecoveryResponse>,
+  input: __S(4000, __c125, 0) as any as S.Schema<StartPointInTimeRecoveryRequest>,
+  output: __S(6691, __c209, 3) as any as S.Schema<StartPointInTimeRecoveryResponse>,
   errors: [
     ConcurrentModificationException,
     FeatureUnavailableInTierException,
@@ -10019,8 +10540,8 @@ export const startUserImportJob: API.OperationMethod<
   StartUserImportJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3776, __c118, 0) as any as S.Schema<StartUserImportJobRequest>,
-  output: __S(416, __c13, 0) as any as S.Schema<StartUserImportJobResponse>,
+  input: __S(4032, __c126, 0) as any as S.Schema<StartUserImportJobRequest>,
+  output: __S(512, __c16, 0) as any as S.Schema<StartUserImportJobResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -10062,10 +10583,10 @@ export const startWebAuthnRegistration: API.OperationMethod<
   StartWebAuthnRegistrationRequest & RegionInput,
   StartWebAuthnRegistrationResponse,
   StartWebAuthnRegistrationError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3808, __c119, 0) as any as S.Schema<StartWebAuthnRegistrationRequest>,
-  output: __S(3809, __c119, 1) as any as S.Schema<StartWebAuthnRegistrationResponse>,
+  input: __S(4064, __c127, 0) as any as S.Schema<StartWebAuthnRegistrationRequest>,
+  output: __S(4065, __c127, 1) as any as S.Schema<StartWebAuthnRegistrationResponse>,
   errors: [
     ForbiddenException,
     InternalErrorException,
@@ -10106,8 +10627,8 @@ export const stopUserImportJob: API.OperationMethod<
   StopUserImportJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3840, __c120, 0) as any as S.Schema<StopUserImportJobRequest>,
-  output: __S(416, __c13, 0) as any as S.Schema<StopUserImportJobResponse>,
+  input: __S(4096, __c128, 0) as any as S.Schema<StopUserImportJobRequest>,
+  output: __S(512, __c16, 0) as any as S.Schema<StopUserImportJobResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -10158,8 +10679,8 @@ export const tagResource: API.OperationMethod<
   TagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3872, __c121, 0) as any as S.Schema<TagResourceRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<TagResourceResponse>,
+  input: __S(4128, __c129, 0) as any as S.Schema<TagResourceRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<TagResourceResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -10193,8 +10714,8 @@ export const untagResource: API.OperationMethod<
   UntagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3904, __c122, 0) as any as S.Schema<UntagResourceRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<UntagResourceResponse>,
+  input: __S(4160, __c130, 0) as any as S.Schema<UntagResourceRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<UntagResourceResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -10246,10 +10767,10 @@ export const updateAuthEventFeedback: API.OperationMethod<
   UpdateAuthEventFeedbackRequest & RegionInput,
   UpdateAuthEventFeedbackResponse,
   UpdateAuthEventFeedbackError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3936, __c123, 0) as any as S.Schema<UpdateAuthEventFeedbackRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<UpdateAuthEventFeedbackResponse>,
+  input: __S(4192, __c131, 0) as any as S.Schema<UpdateAuthEventFeedbackRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<UpdateAuthEventFeedbackResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -10298,8 +10819,8 @@ export const updateCIMDPolicy: API.OperationMethod<
   UpdateCIMDPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3968, __c124, 0) as any as S.Schema<UpdateCIMDPolicyRequest>,
-  output: __S(6561, __c205, 1) as any as S.Schema<UpdateCIMDPolicyResponse>,
+  input: __S(4224, __c132, 0) as any as S.Schema<UpdateCIMDPolicyRequest>,
+  output: __S(65, __c2, 1) as any as S.Schema<UpdateCIMDPolicyResponse>,
   errors: [
     ConcurrentModificationException,
     FeatureUnavailableInTierException,
@@ -10330,8 +10851,8 @@ export type UpdateClientMetadataURLStateError =
   | TooManyRequestsException
   | CommonErrors;
 /**
- * Changes the cache state of a client metadata document URL for a client ID metadata
- * document (CIMD) policy. Refresh a URL to make Amazon Cognito retrieve the client
+ * Changes the cache state of a client metadata document URL for a Client ID Metadata
+ * Document (CIMD) policy. Refresh a URL to make Amazon Cognito retrieve the client
  * metadata document again, or invalidate it to remove the cached document.
  *
  * Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For
@@ -10350,8 +10871,8 @@ export const updateClientMetadataURLState: API.OperationMethod<
   UpdateClientMetadataURLStateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4000, __c125, 0) as any as S.Schema<UpdateClientMetadataURLStateRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<UpdateClientMetadataURLStateResponse>,
+  input: __S(4256, __c133, 0) as any as S.Schema<UpdateClientMetadataURLStateRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<UpdateClientMetadataURLStateResponse>,
   errors: [
     CachedCIMDURLDoesNotExistException,
     FeatureUnavailableInTierException,
@@ -10402,10 +10923,10 @@ export const updateDeviceStatus: API.OperationMethod<
   UpdateDeviceStatusRequest & RegionInput,
   UpdateDeviceStatusResponse,
   UpdateDeviceStatusError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4032, __c126, 0) as any as S.Schema<UpdateDeviceStatusRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<UpdateDeviceStatusResponse>,
+  input: __S(4288, __c134, 0) as any as S.Schema<UpdateDeviceStatusRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<UpdateDeviceStatusResponse>,
   errors: [
     ForbiddenException,
     InternalErrorException,
@@ -10455,8 +10976,8 @@ export const updateGroup: API.OperationMethod<
   UpdateGroupError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4064, __c127, 0) as any as S.Schema<UpdateGroupRequest>,
-  output: __S(32, __c1, 0) as any as S.Schema<UpdateGroupResponse>,
+  input: __S(4320, __c135, 0) as any as S.Schema<UpdateGroupRequest>,
+  output: __S(128, __c4, 0) as any as S.Schema<UpdateGroupResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -10504,8 +11025,8 @@ export const updateIdentityProvider: API.OperationMethod<
   UpdateIdentityProviderError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4096, __c128, 0) as any as S.Schema<UpdateIdentityProviderRequest>,
-  output: __S(97, __c3, 1) as any as S.Schema<UpdateIdentityProviderResponse>,
+  input: __S(4352, __c136, 0) as any as S.Schema<UpdateIdentityProviderRequest>,
+  output: __S(193, __c6, 1) as any as S.Schema<UpdateIdentityProviderResponse>,
   errors: [
     ConcurrentModificationException,
     InternalErrorException,
@@ -10561,8 +11082,8 @@ export const updateManagedLoginBranding: API.OperationMethod<
   UpdateManagedLoginBrandingError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4128, __c129, 0) as any as S.Schema<UpdateManagedLoginBrandingRequest>,
-  output: __S(163, __c5, 3) as any as S.Schema<UpdateManagedLoginBrandingResponse>,
+  input: __S(4384, __c137, 0) as any as S.Schema<UpdateManagedLoginBrandingRequest>,
+  output: __S(259, __c8, 3) as any as S.Schema<UpdateManagedLoginBrandingResponse>,
   errors: [
     ConcurrentModificationException,
     InternalErrorException,
@@ -10592,9 +11113,10 @@ export type UpdateProvisionedLimitError =
  * Sets the provisioned limit for a specific API category. The value must be between the
  * default limit and your account-level maximum limit in Service Quotas.
  *
- * Managed login user pools don't support adjustments to the
- * `UserAuthentication` or `UserFederation` categories. To
- * increase these limits, submit a Service Quotas increase request.
+ * If you use managed login user pools, submit an Amazon Web Services Support case and receive Amazon Cognito
+ * approval before you adjust the `UserAuthentication` or
+ * `UserFederation` categories. Without approval, adjustments succeed but
+ * don't apply to managed login.
  *
  * Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For
  * this operation, you must use IAM credentials to authorize requests, and you must
@@ -10612,8 +11134,8 @@ export const updateProvisionedLimit: API.OperationMethod<
   UpdateProvisionedLimitError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4160, __c130, 0) as any as S.Schema<UpdateProvisionedLimitRequest>,
-  output: __S(2178, __c68, 2) as any as S.Schema<UpdateProvisionedLimitResponse>,
+  input: __S(4416, __c138, 0) as any as S.Schema<UpdateProvisionedLimitRequest>,
+  output: __S(2338, __c73, 2) as any as S.Schema<UpdateProvisionedLimitResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -10661,8 +11183,8 @@ export const updateResourceServer: API.OperationMethod<
   UpdateResourceServerError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4192, __c131, 0) as any as S.Schema<UpdateResourceServerRequest>,
-  output: __S(256, __c8, 0) as any as S.Schema<UpdateResourceServerResponse>,
+  input: __S(4448, __c139, 0) as any as S.Schema<UpdateResourceServerRequest>,
+  output: __S(352, __c11, 0) as any as S.Schema<UpdateResourceServerResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -10705,6 +11227,11 @@ export type UpdateTermsError =
  *
  * For more information, see Terms documents.
  *
+ * You can't rename terms documents that more than one app client displays. To
+ * give an app client terms documents with a different name, assign it another set of
+ * documents with . To change where the current
+ * documents point, update `Links`.
+ *
  * Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For
  * this operation, you must use IAM credentials to authorize requests, and you must
  * grant yourself the corresponding IAM permission in a policy.
@@ -10721,8 +11248,8 @@ export const updateTerms: API.OperationMethod<
   UpdateTermsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4224, __c132, 0) as any as S.Schema<UpdateTermsRequest>,
-  output: __S(321, __c10, 1) as any as S.Schema<UpdateTermsResponse>,
+  input: __S(4480, __c140, 0) as any as S.Schema<UpdateTermsRequest>,
+  output: __S(417, __c13, 1) as any as S.Schema<UpdateTermsResponse>,
   errors: [
     ConcurrentModificationException,
     InternalErrorException,
@@ -10798,10 +11325,10 @@ export const updateUserAttributes: API.OperationMethod<
   UpdateUserAttributesRequest & RegionInput,
   UpdateUserAttributesResponse,
   UpdateUserAttributesError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4256, __c133, 0) as any as S.Schema<UpdateUserAttributesRequest>,
-  output: __S(4258, __c133, 2) as any as S.Schema<UpdateUserAttributesResponse>,
+  input: __S(4512, __c141, 0) as any as S.Schema<UpdateUserAttributesRequest>,
+  output: __S(4514, __c141, 2) as any as S.Schema<UpdateUserAttributesResponse>,
   errors: [
     AliasExistsException,
     CodeDeliveryFailureException,
@@ -10893,8 +11420,8 @@ export const updateUserPool: API.OperationMethod<
   UpdateUserPoolError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4288, __c134, 0) as any as S.Schema<UpdateUserPoolRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<UpdateUserPoolResponse>,
+  input: __S(4544, __c142, 0) as any as S.Schema<UpdateUserPoolRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<UpdateUserPoolResponse>,
   errors: [
     ConcurrentModificationException,
     FeatureUnavailableInTierException,
@@ -10959,8 +11486,8 @@ export const updateUserPoolClient: API.OperationMethod<
   UpdateUserPoolClientError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4320, __c135, 0) as any as S.Schema<UpdateUserPoolClientRequest>,
-  output: __S(644, __c20, 4) as any as S.Schema<UpdateUserPoolClientResponse>,
+  input: __S(4576, __c143, 0) as any as S.Schema<UpdateUserPoolClientRequest>,
+  output: __S(740, __c23, 4) as any as S.Schema<UpdateUserPoolClientResponse>,
   errors: [
     ConcurrentModificationException,
     FeatureUnavailableInTierException,
@@ -11031,8 +11558,8 @@ export const updateUserPoolDomain: API.OperationMethod<
   UpdateUserPoolDomainError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4352, __c136, 0) as any as S.Schema<UpdateUserPoolDomainRequest>,
-  output: __S(736, __c23, 0) as any as S.Schema<UpdateUserPoolDomainResponse>,
+  input: __S(4608, __c144, 0) as any as S.Schema<UpdateUserPoolDomainRequest>,
+  output: __S(832, __c26, 0) as any as S.Schema<UpdateUserPoolDomainResponse>,
   errors: [
     ConcurrentModificationException,
     FeatureUnavailableInTierException,
@@ -11080,8 +11607,8 @@ export const updateUserPoolReplica: API.OperationMethod<
   UpdateUserPoolReplicaError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4384, __c137, 0) as any as S.Schema<UpdateUserPoolReplicaRequest>,
-  output: __S(832, __c26, 0) as any as S.Schema<UpdateUserPoolReplicaResponse>,
+  input: __S(4640, __c145, 0) as any as S.Schema<UpdateUserPoolReplicaRequest>,
+  output: __S(928, __c29, 0) as any as S.Schema<UpdateUserPoolReplicaResponse>,
   errors: [
     InternalErrorException,
     InvalidParameterException,
@@ -11129,10 +11656,10 @@ export const verifySoftwareToken: API.OperationMethod<
   VerifySoftwareTokenRequest & RegionInput,
   VerifySoftwareTokenResponse,
   VerifySoftwareTokenError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4416, __c138, 0) as any as S.Schema<VerifySoftwareTokenRequest>,
-  output: __S(4417, __c138, 1) as any as S.Schema<VerifySoftwareTokenResponse>,
+  input: __S(4672, __c146, 0) as any as S.Schema<VerifySoftwareTokenRequest>,
+  output: __S(4673, __c146, 1) as any as S.Schema<VerifySoftwareTokenResponse>,
   errors: [
     CodeMismatchException,
     EnableSoftwareTokenMFAException,
@@ -11193,10 +11720,10 @@ export const verifyUserAttribute: API.OperationMethod<
   VerifyUserAttributeRequest & RegionInput,
   VerifyUserAttributeResponse,
   VerifyUserAttributeError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4448, __c139, 0) as any as S.Schema<VerifyUserAttributeRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<VerifyUserAttributeResponse>,
+  input: __S(4704, __c147, 0) as any as S.Schema<VerifyUserAttributeRequest>,
+  output: __S(4800, __c150, 0) as any as S.Schema<VerifyUserAttributeResponse>,
   errors: [
     AliasExistsException,
     CodeMismatchException,
@@ -11227,6 +11754,65 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          ClientId: SensitiveString,
+          SecretHash: S.optional(SensitiveString),
+          Username: SensitiveString,
+          ConfirmationCode: SensitiveString,
+          ForceAliasCreation: S.optional(S.Boolean),
+          AnalyticsMetadata: S.optional(__S(5760, __c180, 0)),
+          UserContextData: S.optional(__S(6848, __c214, 0)),
+          ClientMetadata: S.optional(__S(4960, __c155, 0)),
+          Session: S.optional(SensitiveString),
+        }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
+        ),
+      ).annotate({ identifier: "ConfirmSignUpRequest" });
+    case 1:
+      return S.suspend(() => S.Struct({ Session: S.optional(SensitiveString) }).pipe(ns)).annotate({
+        identifier: "ConfirmSignUpResponse",
+      });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          UserPoolId: S.String,
+          ClientId: SensitiveString,
+          PolicyName: S.String,
+          CacheDuration: S.optional(S.Number),
+          URLPatterns: __S(5248, __c164, 0),
+        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "CreateCIMDPolicyRequest" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          UserPoolId: S.String,
+          CIMDPolicyId: S.String,
+          ClientId: S.optional(SensitiveString),
+          PolicyName: S.String,
+          CacheDuration: S.optional(S.Number),
+          URLPatterns: S.optional(__S(5248, __c164, 0)),
+          CreationDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+          LastModifiedDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+        }),
+      ).annotate({ identifier: "CIMDPolicyType" });
+    case 1:
+      return S.suspend(() => S.Struct({ CIMDPolicy: __S(64, __c2, 0) }).pipe(ns)).annotate({
+        identifier: "CreateCIMDPolicyResponse",
+      });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           GroupName: S.String,
           UserPoolId: S.String,
           Description: S.optional(S.String),
@@ -11236,15 +11822,15 @@ function __c0(j: number): any {
       ).annotate({ identifier: "CreateGroupRequest" });
   }
 }
-function __c1(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ Group: S.optional(__S(5664, __c177, 0)) }).pipe(ns),
+        S.Struct({ Group: S.optional(__S(5920, __c185, 0)) }).pipe(ns),
       ).annotate({ identifier: "CreateGroupResponse" });
   }
 }
-function __c2(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11252,15 +11838,15 @@ function __c2(j: number): any {
           UserPoolId: S.String,
           ProviderName: S.String,
           ProviderType: S.String,
-          ProviderDetails: __S(4704, __c147, 0),
-          AttributeMapping: S.optional(__S(4704, __c147, 0)),
-          IdpIdentifiers: S.optional(__S(4992, __c156, 0)),
-          AcrMapping: S.optional(__S(4704, __c147, 0)),
+          ProviderDetails: __S(4960, __c155, 0),
+          AttributeMapping: S.optional(__S(4960, __c155, 0)),
+          IdpIdentifiers: S.optional(__S(5248, __c164, 0)),
+          AcrMapping: S.optional(__S(4960, __c155, 0)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateIdentityProviderRequest" });
   }
 }
-function __c3(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11268,35 +11854,36 @@ function __c3(j: number): any {
           UserPoolId: S.optional(S.String),
           ProviderName: S.optional(S.String),
           ProviderType: S.optional(S.String),
-          ProviderDetails: S.optional(__S(4704, __c147, 0)),
-          AttributeMapping: S.optional(__S(4704, __c147, 0)),
-          IdpIdentifiers: S.optional(__S(4992, __c156, 0)),
-          AcrMapping: S.optional(__S(4704, __c147, 0)),
+          ProviderDetails: S.optional(__S(4960, __c155, 0)),
+          AttributeMapping: S.optional(__S(4960, __c155, 0)),
+          IdpIdentifiers: S.optional(__S(5248, __c164, 0)),
+          AcrMapping: S.optional(__S(4960, __c155, 0)),
           LastModifiedDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           CreationDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }),
       ).annotate({ identifier: "IdentityProviderType" });
     case 1:
-      return S.suspend(() => S.Struct({ IdentityProvider: __S(96, __c3, 0) }).pipe(ns)).annotate({
+      return S.suspend(() => S.Struct({ IdentityProvider: __S(192, __c6, 0) }).pipe(ns)).annotate({
         identifier: "CreateIdentityProviderResponse",
       });
   }
 }
-function __c4(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           UserPoolId: S.String,
-          ClientId: SensitiveString,
+          ClientId: S.optional(S.String),
+          ManagedLoginBrandingName: S.optional(S.String),
           UseCognitoProvidedValues: S.optional(S.Boolean),
           Settings: S.optional(S.Any),
-          Assets: S.optional(__S(161, __c5, 1)),
+          Assets: S.optional(__S(257, __c8, 1)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateManagedLoginBrandingRequest" });
   }
 }
-function __c5(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11309,64 +11896,24 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "AssetType" });
     case 1:
-      return S.Array(__S(160, __c5, 0));
+      return S.Array(__S(256, __c8, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           ManagedLoginBrandingId: S.optional(S.String),
+          ManagedLoginBrandingName: S.optional(S.String),
           UserPoolId: S.optional(S.String),
           UseCognitoProvidedValues: S.optional(S.Boolean),
           Settings: S.optional(S.Any),
-          Assets: S.optional(__S(161, __c5, 1)),
+          Assets: S.optional(__S(257, __c8, 1)),
           CreationDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           LastModifiedDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }),
       ).annotate({ identifier: "ManagedLoginBrandingType" });
     case 3:
       return S.suspend(() =>
-        S.Struct({ ManagedLoginBranding: S.optional(__S(162, __c5, 2)) }).pipe(ns),
+        S.Struct({ ManagedLoginBranding: S.optional(__S(258, __c8, 2)) }).pipe(ns),
       ).annotate({ identifier: "CreateManagedLoginBrandingResponse" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          UserPoolId: S.String,
-          Identifier: S.String,
-          Name: S.String,
-          Scopes: S.optional(__S(225, __c7, 1)),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
-      ).annotate({ identifier: "CreateResourceServerRequest" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({ ScopeName: S.String, ScopeDescription: S.String }),
-      ).annotate({ identifier: "ResourceServerScopeType" });
-    case 1:
-      return S.Array(__S(224, __c7, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          UserPoolId: S.optional(S.String),
-          Identifier: S.optional(S.String),
-          Name: S.optional(S.String),
-          Scopes: S.optional(__S(225, __c7, 1)),
-          ManagedBy: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ResourceServerType" });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({ ResourceServer: __S(226, __c7, 2) }).pipe(ns)).annotate({
-        identifier: "CreateResourceServerResponse",
-      });
   }
 }
 function __c9(j: number): any {
@@ -11375,38 +11922,79 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           UserPoolId: S.String,
-          ClientId: SensitiveString,
-          TermsName: S.String,
-          TermsSource: S.String,
-          Enforcement: S.String,
-          Links: S.optional(__S(4704, __c147, 0)),
+          Identifier: S.String,
+          Name: S.String,
+          Scopes: S.optional(__S(321, __c10, 1)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
-      ).annotate({ identifier: "CreateTermsRequest" });
+      ).annotate({ identifier: "CreateResourceServerRequest" });
   }
 }
 function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({ ScopeName: S.String, ScopeDescription: S.String }),
+      ).annotate({ identifier: "ResourceServerScopeType" });
+    case 1:
+      return S.Array(__S(320, __c10, 0));
+    case 2:
+      return S.suspend(() =>
         S.Struct({
-          TermsId: S.String,
+          UserPoolId: S.optional(S.String),
+          Identifier: S.optional(S.String),
+          Name: S.optional(S.String),
+          Scopes: S.optional(__S(321, __c10, 1)),
+          ManagedBy: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ResourceServerType" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({ ResourceServer: __S(322, __c10, 2) }).pipe(ns)).annotate({
+        identifier: "CreateResourceServerResponse",
+      });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           UserPoolId: S.String,
-          ClientId: SensitiveString,
+          ClientId: S.optional(S.String),
           TermsName: S.String,
           TermsSource: S.String,
           Enforcement: S.String,
-          Links: __S(4704, __c147, 0),
+          Links: S.optional(__S(4960, __c155, 0)),
+        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "CreateTermsRequest" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          TermsId: S.String,
+          UserPoolId: S.String,
+          ClientId: S.optional(S.String),
+          TermsName: S.String,
+          TermsSource: S.String,
+          Enforcement: S.String,
+          Links: __S(4960, __c155, 0),
           CreationDate: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           LastModifiedDate: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
         }),
       ).annotate({ identifier: "TermsType" });
     case 1:
-      return S.suspend(() => S.Struct({ Terms: S.optional(__S(320, __c10, 0)) }).pipe(ns)).annotate(
+      return S.suspend(() => S.Struct({ Terms: S.optional(__S(416, __c13, 0)) }).pipe(ns)).annotate(
         { identifier: "CreateTermsResponse" },
       );
   }
 }
-function __c11(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11419,7 +12007,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "CreateUserImportJobRequest" });
   }
 }
-function __c12(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11442,52 +12030,52 @@ function __c12(j: number): any {
       ).annotate({ identifier: "UserImportJobType" });
   }
 }
-function __c13(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ UserImportJob: S.optional(__S(384, __c12, 0)) }).pipe(ns),
+        S.Struct({ UserImportJob: S.optional(__S(480, __c15, 0)) }).pipe(ns),
       ).annotate({ identifier: "CreateUserImportJobResponse" });
   }
 }
-function __c14(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           PoolName: S.String,
-          Policies: S.optional(__S(578, __c18, 2)),
+          Policies: S.optional(__S(674, __c21, 2)),
           DeletionProtection: S.optional(S.String),
-          LambdaConfig: S.optional(__S(545, __c17, 1)),
-          AutoVerifiedAttributes: S.optional(__S(4864, __c152, 0)),
-          AliasAttributes: S.optional(__S(4864, __c152, 0)),
-          UsernameAttributes: S.optional(__S(4864, __c152, 0)),
+          LambdaConfig: S.optional(__S(641, __c20, 1)),
+          AutoVerifiedAttributes: S.optional(__S(5120, __c160, 0)),
+          AliasAttributes: S.optional(__S(5120, __c160, 0)),
+          UsernameAttributes: S.optional(__S(5120, __c160, 0)),
           SmsVerificationMessage: S.optional(S.String),
           EmailVerificationMessage: S.optional(S.String),
           EmailVerificationSubject: S.optional(S.String),
-          VerificationMessageTemplate: S.optional(__S(579, __c18, 3)),
+          VerificationMessageTemplate: S.optional(__S(675, __c21, 3)),
           SmsAuthenticationMessage: S.optional(S.String),
           MfaConfiguration: S.optional(S.String),
-          UserAttributeUpdateSettings: S.optional(__S(580, __c18, 4)),
-          DeviceConfiguration: S.optional(__S(581, __c18, 5)),
-          EmailConfiguration: S.optional(__S(582, __c18, 6)),
-          SmsConfiguration: S.optional(__S(513, __c16, 1)),
-          UserPoolTags: S.optional(__S(4704, __c147, 0)),
-          AdminCreateUserConfig: S.optional(__S(584, __c18, 8)),
-          Schema: S.optional(__S(4515, __c141, 3)),
-          UserPoolAddOns: S.optional(__S(586, __c18, 10)),
-          DcrConfiguration: S.optional(__S(587, __c18, 11)),
-          UsernameConfiguration: S.optional(__S(480, __c15, 0)),
-          AccountRecoverySetting: S.optional(__S(590, __c18, 14)),
+          UserAttributeUpdateSettings: S.optional(__S(676, __c21, 4)),
+          DeviceConfiguration: S.optional(__S(677, __c21, 5)),
+          EmailConfiguration: S.optional(__S(678, __c21, 6)),
+          SmsConfiguration: S.optional(__S(609, __c19, 1)),
+          UserPoolTags: S.optional(__S(4960, __c155, 0)),
+          AdminCreateUserConfig: S.optional(__S(680, __c21, 8)),
+          Schema: S.optional(__S(4771, __c149, 3)),
+          UserPoolAddOns: S.optional(__S(682, __c21, 10)),
+          DcrConfiguration: S.optional(__S(683, __c21, 11)),
+          UsernameConfiguration: S.optional(__S(576, __c18, 0)),
+          AccountRecoverySetting: S.optional(__S(686, __c21, 14)),
           UserPoolTier: S.optional(S.String),
-          KeyConfiguration: S.optional(__S(591, __c18, 15)),
-          IssuerConfiguration: S.optional(__S(592, __c18, 16)),
-          AcrConfiguration: S.optional(__S(594, __c18, 18)),
+          KeyConfiguration: S.optional(__S(687, __c21, 15)),
+          IssuerConfiguration: S.optional(__S(688, __c21, 16)),
+          AcrConfiguration: S.optional(__S(690, __c21, 18)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateUserPoolRequest" });
   }
 }
-function __c15(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ CaseSensitive: S.Boolean })).annotate({
@@ -11498,51 +12086,51 @@ function __c15(j: number): any {
         S.Struct({
           Id: S.optional(S.String),
           Name: S.optional(S.String),
-          Policies: S.optional(__S(578, __c18, 2)),
+          Policies: S.optional(__S(674, __c21, 2)),
           DeletionProtection: S.optional(S.String),
-          LambdaConfig: S.optional(__S(545, __c17, 1)),
+          LambdaConfig: S.optional(__S(641, __c20, 1)),
           Status: S.optional(S.String),
           LastModifiedDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           CreationDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          SchemaAttributes: S.optional(__S(4515, __c141, 3)),
-          AutoVerifiedAttributes: S.optional(__S(4864, __c152, 0)),
-          AliasAttributes: S.optional(__S(4864, __c152, 0)),
-          UsernameAttributes: S.optional(__S(4864, __c152, 0)),
+          SchemaAttributes: S.optional(__S(4771, __c149, 3)),
+          AutoVerifiedAttributes: S.optional(__S(5120, __c160, 0)),
+          AliasAttributes: S.optional(__S(5120, __c160, 0)),
+          UsernameAttributes: S.optional(__S(5120, __c160, 0)),
           SmsVerificationMessage: S.optional(S.String),
           EmailVerificationMessage: S.optional(S.String),
           EmailVerificationSubject: S.optional(S.String),
-          VerificationMessageTemplate: S.optional(__S(579, __c18, 3)),
+          VerificationMessageTemplate: S.optional(__S(675, __c21, 3)),
           SmsAuthenticationMessage: S.optional(S.String),
-          UserAttributeUpdateSettings: S.optional(__S(580, __c18, 4)),
+          UserAttributeUpdateSettings: S.optional(__S(676, __c21, 4)),
           MfaConfiguration: S.optional(S.String),
-          DeviceConfiguration: S.optional(__S(581, __c18, 5)),
+          DeviceConfiguration: S.optional(__S(677, __c21, 5)),
           EstimatedNumberOfUsers: S.optional(S.Number),
-          EmailConfiguration: S.optional(__S(582, __c18, 6)),
-          SmsConfiguration: S.optional(__S(513, __c16, 1)),
-          UserPoolTags: S.optional(__S(4704, __c147, 0)),
+          EmailConfiguration: S.optional(__S(678, __c21, 6)),
+          SmsConfiguration: S.optional(__S(609, __c19, 1)),
+          UserPoolTags: S.optional(__S(4960, __c155, 0)),
           SmsConfigurationFailure: S.optional(S.String),
           EmailConfigurationFailure: S.optional(S.String),
           Domain: S.optional(S.String),
           CustomDomain: S.optional(S.String),
-          AdminCreateUserConfig: S.optional(__S(584, __c18, 8)),
-          UserPoolAddOns: S.optional(__S(586, __c18, 10)),
-          DcrConfiguration: S.optional(__S(587, __c18, 11)),
-          UsernameConfiguration: S.optional(__S(480, __c15, 0)),
+          AdminCreateUserConfig: S.optional(__S(680, __c21, 8)),
+          UserPoolAddOns: S.optional(__S(682, __c21, 10)),
+          DcrConfiguration: S.optional(__S(683, __c21, 11)),
+          UsernameConfiguration: S.optional(__S(576, __c18, 0)),
           Arn: S.optional(S.String),
-          AccountRecoverySetting: S.optional(__S(590, __c18, 14)),
+          AccountRecoverySetting: S.optional(__S(686, __c21, 14)),
           UserPoolTier: S.optional(S.String),
-          KeyConfiguration: S.optional(__S(591, __c18, 15)),
-          IssuerConfiguration: S.optional(__S(592, __c18, 16)),
-          AcrConfiguration: S.optional(__S(594, __c18, 18)),
+          KeyConfiguration: S.optional(__S(687, __c21, 15)),
+          IssuerConfiguration: S.optional(__S(688, __c21, 16)),
+          AcrConfiguration: S.optional(__S(690, __c21, 18)),
         }),
       ).annotate({ identifier: "UserPoolType" });
     case 2:
       return S.suspend(() =>
-        S.Struct({ UserPool: S.optional(__S(481, __c15, 1)) }).pipe(ns),
+        S.Struct({ UserPool: S.optional(__S(577, __c18, 1)) }).pipe(ns),
       ).annotate({ identifier: "CreateUserPoolResponse" });
   }
 }
-function __c16(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11562,12 +12150,12 @@ function __c16(j: number): any {
           SnsCallerArn: S.optional(S.String),
           ExternalId: S.optional(S.String),
           SnsRegion: S.optional(S.String),
-          EumsSms: S.optional(__S(512, __c16, 0)),
+          EumsSms: S.optional(__S(608, __c19, 0)),
         }),
       ).annotate({ identifier: "SmsConfigurationType" });
   }
 }
-function __c17(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ LambdaVersion: S.String, LambdaArn: S.String })).annotate({
@@ -11586,16 +12174,16 @@ function __c17(j: number): any {
           VerifyAuthChallengeResponse: S.optional(S.String),
           PreTokenGeneration: S.optional(S.String),
           UserMigration: S.optional(S.String),
-          PreTokenGenerationConfig: S.optional(__S(544, __c17, 0)),
-          CustomSMSSender: S.optional(__S(544, __c17, 0)),
-          CustomEmailSender: S.optional(__S(544, __c17, 0)),
+          PreTokenGenerationConfig: S.optional(__S(640, __c20, 0)),
+          CustomSMSSender: S.optional(__S(640, __c20, 0)),
+          CustomEmailSender: S.optional(__S(640, __c20, 0)),
           KMSKeyID: S.optional(S.String),
-          InboundFederation: S.optional(__S(544, __c17, 0)),
+          InboundFederation: S.optional(__S(640, __c20, 0)),
         }),
       ).annotate({ identifier: "LambdaConfigType" });
   }
 }
-function __c18(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11611,13 +12199,13 @@ function __c18(j: number): any {
       ).annotate({ identifier: "PasswordPolicyType" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ AllowedFirstAuthFactors: S.optional(__S(4864, __c152, 0)) }),
+        S.Struct({ AllowedFirstAuthFactors: S.optional(__S(5120, __c160, 0)) }),
       ).annotate({ identifier: "SignInPolicyType" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          PasswordPolicy: S.optional(__S(576, __c18, 0)),
-          SignInPolicy: S.optional(__S(577, __c18, 1)),
+          PasswordPolicy: S.optional(__S(672, __c21, 0)),
+          SignInPolicy: S.optional(__S(673, __c21, 1)),
         }),
       ).annotate({ identifier: "UserPoolPolicyType" });
     case 3:
@@ -11633,7 +12221,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "VerificationMessageTemplateType" });
     case 4:
       return S.suspend(() =>
-        S.Struct({ AttributesRequireVerificationBeforeUpdate: S.optional(__S(4864, __c152, 0)) }),
+        S.Struct({ AttributesRequireVerificationBeforeUpdate: S.optional(__S(5120, __c160, 0)) }),
       ).annotate({ identifier: "UserAttributeUpdateSettingsType" });
     case 5:
       return S.suspend(() =>
@@ -11665,7 +12253,7 @@ function __c18(j: number): any {
         S.Struct({
           AllowAdminCreateUserOnly: S.optional(S.Boolean),
           UnusedAccountValidityDays: S.optional(S.Number),
-          InviteMessageTemplate: S.optional(__S(583, __c18, 7)),
+          InviteMessageTemplate: S.optional(__S(679, __c21, 7)),
         }),
       ).annotate({ identifier: "AdminCreateUserConfigType" });
     case 9:
@@ -11676,7 +12264,7 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           AdvancedSecurityMode: S.String,
-          AdvancedSecurityAdditionalFlows: S.optional(__S(585, __c18, 9)),
+          AdvancedSecurityAdditionalFlows: S.optional(__S(681, __c21, 9)),
         }),
       ).annotate({ identifier: "UserPoolAddOnsType" });
     case 11:
@@ -11684,9 +12272,9 @@ function __c18(j: number): any {
         S.Struct({
           EnableStatus: S.optional(S.String),
           OpenDcrEnabled: S.optional(S.Boolean),
-          AuthenticatedGrantTypes: S.optional(__S(4864, __c152, 0)),
-          OpenDcrGrantTypes: S.optional(__S(4864, __c152, 0)),
-          AllowedScopes: S.optional(__S(4992, __c156, 0)),
+          AuthenticatedGrantTypes: S.optional(__S(5120, __c160, 0)),
+          OpenDcrGrantTypes: S.optional(__S(5120, __c160, 0)),
+          AllowedScopes: S.optional(__S(5248, __c164, 0)),
         }),
       ).annotate({ identifier: "DcrConfigurationType" });
     case 12:
@@ -11694,10 +12282,10 @@ function __c18(j: number): any {
         identifier: "RecoveryOptionType",
       });
     case 13:
-      return S.Array(__S(588, __c18, 12));
+      return S.Array(__S(684, __c21, 12));
     case 14:
       return S.suspend(() =>
-        S.Struct({ RecoveryMechanisms: S.optional(__S(589, __c18, 13)) }),
+        S.Struct({ RecoveryMechanisms: S.optional(__S(685, __c21, 13)) }),
       ).annotate({ identifier: "AccountRecoverySettingType" });
     case 15:
       return S.suspend(() =>
@@ -11712,10 +12300,10 @@ function __c18(j: number): any {
         identifier: "AcrLevelConfigType",
       });
     case 18:
-      return S.Record(S.String, /*@__PURE__*/ __S(593, __c18, 17).pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ __S(689, __c21, 17).pipe(S.optional));
   }
 }
-function __c19(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11727,29 +12315,29 @@ function __c19(j: number): any {
           RefreshTokenValidity: S.optional(S.Number),
           AccessTokenValidity: S.optional(S.Number),
           IdTokenValidity: S.optional(S.Number),
-          TokenValidityUnits: S.optional(__S(640, __c20, 0)),
-          ReadAttributes: S.optional(__S(4992, __c156, 0)),
-          WriteAttributes: S.optional(__S(4992, __c156, 0)),
-          ExplicitAuthFlows: S.optional(__S(4864, __c152, 0)),
-          SupportedIdentityProviders: S.optional(__S(4992, __c156, 0)),
-          CallbackURLs: S.optional(__S(4992, __c156, 0)),
-          LogoutURLs: S.optional(__S(4992, __c156, 0)),
+          TokenValidityUnits: S.optional(__S(736, __c23, 0)),
+          ReadAttributes: S.optional(__S(5248, __c164, 0)),
+          WriteAttributes: S.optional(__S(5248, __c164, 0)),
+          ExplicitAuthFlows: S.optional(__S(5120, __c160, 0)),
+          SupportedIdentityProviders: S.optional(__S(5248, __c164, 0)),
+          CallbackURLs: S.optional(__S(5248, __c164, 0)),
+          LogoutURLs: S.optional(__S(5248, __c164, 0)),
           DefaultRedirectURI: S.optional(S.String),
-          AllowedOAuthFlows: S.optional(__S(4864, __c152, 0)),
-          AllowedOAuthScopes: S.optional(__S(4992, __c156, 0)),
+          AllowedOAuthFlows: S.optional(__S(5120, __c160, 0)),
+          AllowedOAuthScopes: S.optional(__S(5248, __c164, 0)),
           AllowedOAuthFlowsUserPoolClient: S.optional(S.Boolean),
-          AnalyticsConfiguration: S.optional(__S(641, __c20, 1)),
+          AnalyticsConfiguration: S.optional(__S(737, __c23, 1)),
           PreventUserExistenceErrors: S.optional(S.String),
           EnableTokenRevocation: S.optional(S.Boolean),
           EnablePropagateAdditionalUserContextData: S.optional(S.Boolean),
           AuthSessionValidity: S.optional(S.Number),
-          RefreshTokenRotation: S.optional(__S(642, __c20, 2)),
+          RefreshTokenRotation: S.optional(__S(738, __c23, 2)),
           PublishSecretsInAWSSecretsManager: S.optional(S.Boolean),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateUserPoolClientRequest" });
   }
 }
-function __c20(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11786,33 +12374,33 @@ function __c20(j: number): any {
           RefreshTokenValidity: S.optional(S.Number),
           AccessTokenValidity: S.optional(S.Number),
           IdTokenValidity: S.optional(S.Number),
-          TokenValidityUnits: S.optional(__S(640, __c20, 0)),
-          ReadAttributes: S.optional(__S(4992, __c156, 0)),
-          WriteAttributes: S.optional(__S(4992, __c156, 0)),
-          ExplicitAuthFlows: S.optional(__S(4864, __c152, 0)),
-          SupportedIdentityProviders: S.optional(__S(4992, __c156, 0)),
-          CallbackURLs: S.optional(__S(4992, __c156, 0)),
-          LogoutURLs: S.optional(__S(4992, __c156, 0)),
+          TokenValidityUnits: S.optional(__S(736, __c23, 0)),
+          ReadAttributes: S.optional(__S(5248, __c164, 0)),
+          WriteAttributes: S.optional(__S(5248, __c164, 0)),
+          ExplicitAuthFlows: S.optional(__S(5120, __c160, 0)),
+          SupportedIdentityProviders: S.optional(__S(5248, __c164, 0)),
+          CallbackURLs: S.optional(__S(5248, __c164, 0)),
+          LogoutURLs: S.optional(__S(5248, __c164, 0)),
           DefaultRedirectURI: S.optional(S.String),
-          AllowedOAuthFlows: S.optional(__S(4864, __c152, 0)),
-          AllowedOAuthScopes: S.optional(__S(4992, __c156, 0)),
+          AllowedOAuthFlows: S.optional(__S(5120, __c160, 0)),
+          AllowedOAuthScopes: S.optional(__S(5248, __c164, 0)),
           AllowedOAuthFlowsUserPoolClient: S.optional(S.Boolean),
-          AnalyticsConfiguration: S.optional(__S(641, __c20, 1)),
+          AnalyticsConfiguration: S.optional(__S(737, __c23, 1)),
           PreventUserExistenceErrors: S.optional(S.String),
           EnableTokenRevocation: S.optional(S.Boolean),
           EnablePropagateAdditionalUserContextData: S.optional(S.Boolean),
           AuthSessionValidity: S.optional(S.Number),
-          RefreshTokenRotation: S.optional(__S(642, __c20, 2)),
+          RefreshTokenRotation: S.optional(__S(738, __c23, 2)),
           ClientType: S.optional(S.String),
         }),
       ).annotate({ identifier: "UserPoolClientType" });
     case 4:
       return S.suspend(() =>
-        S.Struct({ UserPoolClient: S.optional(__S(643, __c20, 3)) }).pipe(ns),
+        S.Struct({ UserPoolClient: S.optional(__S(739, __c23, 3)) }).pipe(ns),
       ).annotate({ identifier: "CreateUserPoolClientResponse" });
   }
 }
-function __c21(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11820,13 +12408,13 @@ function __c21(j: number): any {
           Domain: S.String,
           UserPoolId: S.String,
           ManagedLoginVersion: S.optional(S.Number),
-          CustomDomainConfig: S.optional(__S(704, __c22, 0)),
-          Routing: S.optional(__S(706, __c22, 2)),
+          CustomDomainConfig: S.optional(__S(800, __c25, 0)),
+          Routing: S.optional(__S(802, __c25, 2)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateUserPoolDomainRequest" });
   }
 }
-function __c22(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11837,36 +12425,36 @@ function __c22(j: number): any {
         S.Struct({ SecondaryRegion: S.String, PrimaryRoute53HealthCheckId: S.String }),
       ).annotate({ identifier: "FailoverType" });
     case 2:
-      return S.suspend(() => S.Struct({ Failover: S.optional(__S(705, __c22, 1)) })).annotate({
+      return S.suspend(() => S.Struct({ Failover: S.optional(__S(801, __c25, 1)) })).annotate({
         identifier: "RoutingType",
       });
   }
 }
-function __c23(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ManagedLoginVersion: S.optional(S.Number),
           CloudFrontDomain: S.optional(S.String),
-          Routing: S.optional(__S(706, __c22, 2)),
+          Routing: S.optional(__S(802, __c25, 2)),
         }).pipe(ns),
       ).annotate({ identifier: "CreateUserPoolDomainResponse" });
   }
 }
-function __c24(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           UserPoolId: S.String,
           RegionName: S.String,
-          UserPoolTags: S.optional(__S(4704, __c147, 0)),
+          UserPoolTags: S.optional(__S(4960, __c155, 0)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreateUserPoolReplicaRequest" });
   }
 }
-function __c25(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11879,15 +12467,15 @@ function __c25(j: number): any {
       ).annotate({ identifier: "UserPoolReplicaType" });
   }
 }
-function __c26(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ UserPoolReplica: S.optional(__S(800, __c25, 0)) }).pipe(ns),
+        S.Struct({ UserPoolReplica: S.optional(__S(896, __c28, 0)) }).pipe(ns),
       ).annotate({ identifier: "CreateUserPoolReplicaResponse" });
   }
 }
-function __c27(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11897,7 +12485,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "DeleteCIMDPolicyRequest" });
   }
 }
-function __c28(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11907,7 +12495,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "DeleteGroupRequest" });
   }
 }
-function __c29(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11917,7 +12505,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "DeleteIdentityProviderRequest" });
   }
 }
-function __c30(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11927,7 +12515,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "DeleteManagedLoginBrandingRequest" });
   }
 }
-function __c31(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11937,7 +12525,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "DeleteResourceServerRequest" });
   }
 }
-function __c32(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11947,7 +12535,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "DeleteTermsRequest" });
   }
 }
-function __c33(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11957,17 +12545,17 @@ function __c33(j: number): any {
       ).annotate({ identifier: "DeleteUserRequest" });
   }
 }
-function __c34(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ UserAttributeNames: __S(4992, __c156, 0), AccessToken: SensitiveString }).pipe(
+        S.Struct({ UserAttributeNames: __S(5248, __c164, 0), AccessToken: SensitiveString }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
         ),
       ).annotate({ identifier: "DeleteUserAttributesRequest" });
   }
 }
-function __c35(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11977,7 +12565,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "DeleteUserPoolRequest" });
   }
 }
-function __c36(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11987,7 +12575,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "DeleteUserPoolClientRequest" });
   }
 }
-function __c37(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11999,7 +12587,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "DeleteUserPoolClientSecretRequest" });
   }
 }
-function __c38(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12009,7 +12597,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "DeleteUserPoolDomainRequest" });
   }
 }
-function __c39(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12019,7 +12607,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "DeleteUserPoolReplicaRequest" });
   }
 }
-function __c40(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12029,7 +12617,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "DeleteWebAuthnCredentialRequest" });
   }
 }
-function __c41(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12039,7 +12627,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "DescribeCIMDPolicyRequest" });
   }
 }
-function __c42(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12049,7 +12637,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "DescribeIdentityProviderRequest" });
   }
 }
-function __c43(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12061,7 +12649,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "DescribeManagedLoginBrandingRequest" });
   }
 }
-function __c44(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12073,7 +12661,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "DescribeManagedLoginBrandingByClientRequest" });
   }
 }
-function __c45(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12083,7 +12671,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "DescribePointInTimeRecoveryRequest" });
   }
 }
-function __c46(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12093,7 +12681,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "DescribeResourceServerRequest" });
   }
 }
-function __c47(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12103,7 +12691,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "DescribeRiskConfigurationRequest" });
   }
 }
-function __c48(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ EventAction: S.String })).annotate({
@@ -12111,7 +12699,7 @@ function __c48(j: number): any {
       });
     case 1:
       return S.suspend(() =>
-        S.Struct({ EventFilter: S.optional(__S(4864, __c152, 0)), Actions: __S(1536, __c48, 0) }),
+        S.Struct({ EventFilter: S.optional(__S(5120, __c160, 0)), Actions: __S(1632, __c51, 0) }),
       ).annotate({ identifier: "CompromisedCredentialsRiskConfigurationType" });
     case 2:
       return S.suspend(() =>
@@ -12127,9 +12715,9 @@ function __c48(j: number): any {
           From: S.optional(S.String),
           ReplyTo: S.optional(S.String),
           SourceArn: S.String,
-          BlockEmail: S.optional(__S(1538, __c48, 2)),
-          NoActionEmail: S.optional(__S(1538, __c48, 2)),
-          MfaEmail: S.optional(__S(1538, __c48, 2)),
+          BlockEmail: S.optional(__S(1634, __c51, 2)),
+          NoActionEmail: S.optional(__S(1634, __c51, 2)),
+          MfaEmail: S.optional(__S(1634, __c51, 2)),
         }),
       ).annotate({ identifier: "NotifyConfigurationType" });
     case 4:
@@ -12139,23 +12727,23 @@ function __c48(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          LowAction: S.optional(__S(1540, __c48, 4)),
-          MediumAction: S.optional(__S(1540, __c48, 4)),
-          HighAction: S.optional(__S(1540, __c48, 4)),
+          LowAction: S.optional(__S(1636, __c51, 4)),
+          MediumAction: S.optional(__S(1636, __c51, 4)),
+          HighAction: S.optional(__S(1636, __c51, 4)),
         }),
       ).annotate({ identifier: "AccountTakeoverActionsType" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          NotifyConfiguration: S.optional(__S(1539, __c48, 3)),
-          Actions: __S(1541, __c48, 5),
+          NotifyConfiguration: S.optional(__S(1635, __c51, 3)),
+          Actions: __S(1637, __c51, 5),
         }),
       ).annotate({ identifier: "AccountTakeoverRiskConfigurationType" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          BlockedIPRangeList: S.optional(__S(4992, __c156, 0)),
-          SkippedIPRangeList: S.optional(__S(4992, __c156, 0)),
+          BlockedIPRangeList: S.optional(__S(5248, __c164, 0)),
+          SkippedIPRangeList: S.optional(__S(5248, __c164, 0)),
         }),
       ).annotate({ identifier: "RiskExceptionConfigurationType" });
     case 8:
@@ -12163,19 +12751,19 @@ function __c48(j: number): any {
         S.Struct({
           UserPoolId: S.optional(S.String),
           ClientId: S.optional(SensitiveString),
-          CompromisedCredentialsRiskConfiguration: S.optional(__S(1537, __c48, 1)),
-          AccountTakeoverRiskConfiguration: S.optional(__S(1542, __c48, 6)),
-          RiskExceptionConfiguration: S.optional(__S(1543, __c48, 7)),
+          CompromisedCredentialsRiskConfiguration: S.optional(__S(1633, __c51, 1)),
+          AccountTakeoverRiskConfiguration: S.optional(__S(1638, __c51, 6)),
+          RiskExceptionConfiguration: S.optional(__S(1639, __c51, 7)),
           LastModifiedDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
         }),
       ).annotate({ identifier: "RiskConfigurationType" });
     case 9:
       return S.suspend(() =>
-        S.Struct({ RiskConfiguration: __S(1544, __c48, 8) }).pipe(ns),
+        S.Struct({ RiskConfiguration: __S(1640, __c51, 8) }).pipe(ns),
       ).annotate({ identifier: "DescribeRiskConfigurationResponse" });
   }
 }
-function __c49(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12185,7 +12773,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "DescribeTermsRequest" });
   }
 }
-function __c50(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12195,7 +12783,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "DescribeTermsByClientRequest" });
   }
 }
-function __c51(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12205,7 +12793,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "DescribeUserImportJobRequest" });
   }
 }
-function __c52(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12215,7 +12803,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "DescribeUserPoolRequest" });
   }
 }
-function __c53(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12225,7 +12813,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "DescribeUserPoolClientRequest" });
   }
 }
-function __c54(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12243,18 +12831,40 @@ function __c54(j: number): any {
           CloudFrontDistribution: S.optional(S.String),
           Version: S.optional(S.String),
           Status: S.optional(S.String),
-          CustomDomainConfig: S.optional(__S(704, __c22, 0)),
+          CustomDomainConfig: S.optional(__S(800, __c25, 0)),
           ManagedLoginVersion: S.optional(S.Number),
-          Routing: S.optional(__S(706, __c22, 2)),
+          Routing: S.optional(__S(802, __c25, 2)),
         }),
       ).annotate({ identifier: "DomainDescriptionType" });
     case 2:
       return S.suspend(() =>
-        S.Struct({ DomainDescription: S.optional(__S(1729, __c54, 1)) }).pipe(ns),
+        S.Struct({ DomainDescription: S.optional(__S(1825, __c57, 1)) }).pipe(ns),
       ).annotate({ identifier: "DescribeUserPoolDomainResponse" });
   }
 }
-function __c55(j: number): any {
+function __c58(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          UserPoolId: S.String,
+          ManagedLoginBrandingId: S.String,
+          ClientId: SensitiveString,
+        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "DisassociateManagedLoginBrandingRequest" });
+  }
+}
+function __c59(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ UserPoolId: S.String, TermsId: S.String, ClientId: SensitiveString }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "DisassociateTermsRequest" });
+  }
+}
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12264,32 +12874,32 @@ function __c55(j: number): any {
       ).annotate({ identifier: "ForgetDeviceRequest" });
   }
 }
-function __c56(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ClientId: SensitiveString,
           SecretHash: S.optional(SensitiveString),
-          UserContextData: S.optional(__S(6464, __c202, 0)),
+          UserContextData: S.optional(__S(6848, __c214, 0)),
           Username: SensitiveString,
-          AnalyticsMetadata: S.optional(__S(5504, __c172, 0)),
-          ClientMetadata: S.optional(__S(4704, __c147, 0)),
+          AnalyticsMetadata: S.optional(__S(5760, __c180, 0)),
+          ClientMetadata: S.optional(__S(4960, __c155, 0)),
         }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
         ),
       ).annotate({ identifier: "ForgotPasswordRequest" });
   }
 }
-function __c57(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ CodeDeliveryDetails: S.optional(__S(1856, __c58, 0)) }).pipe(ns),
+        S.Struct({ CodeDeliveryDetails: S.optional(__S(2016, __c63, 0)) }).pipe(ns),
       ).annotate({ identifier: "ForgotPasswordResponse" });
   }
 }
-function __c58(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12301,15 +12911,15 @@ function __c58(j: number): any {
       ).annotate({ identifier: "CodeDeliveryDetailsType" });
   }
 }
-function __c59(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ClientId: SensitiveString,
           Secret: SensitiveString,
-          Scopes: S.optional(__S(4992, __c156, 0)),
-          ClientMetadata: S.optional(__S(4704, __c147, 0)),
+          Scopes: S.optional(__S(5248, __c164, 0)),
+          ClientMetadata: S.optional(__S(4960, __c155, 0)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "GetClientTokenRequest" });
     case 1:
@@ -12322,11 +12932,11 @@ function __c59(j: number): any {
       ).annotate({ identifier: "ClientAuthenticationResultType" });
     case 2:
       return S.suspend(() =>
-        S.Struct({ ClientAuthenticationResult: S.optional(__S(1889, __c59, 1)) }).pipe(ns),
+        S.Struct({ ClientAuthenticationResult: S.optional(__S(2049, __c64, 1)) }).pipe(ns),
       ).annotate({ identifier: "GetClientTokenResponse" });
   }
 }
-function __c60(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12338,12 +12948,12 @@ function __c60(j: number): any {
       return S.suspend(() =>
         S.Struct({
           UserPoolId: S.optional(S.String),
-          CSVHeader: S.optional(__S(4992, __c156, 0)),
+          CSVHeader: S.optional(__S(5248, __c164, 0)),
         }).pipe(ns),
       ).annotate({ identifier: "GetCSVHeaderResponse" });
   }
 }
-function __c61(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12356,9 +12966,9 @@ function __c61(j: number): any {
           ActorToken: S.optional(SensitiveString),
           ActorTokenType: S.optional(S.String),
           ActorTokenProviderName: S.optional(S.String),
-          Scopes: S.optional(__S(4992, __c156, 0)),
-          Audiences: S.optional(__S(4992, __c156, 0)),
-          Resources: S.optional(__S(4992, __c156, 0)),
+          Scopes: S.optional(__S(5248, __c164, 0)),
+          Audiences: S.optional(__S(5248, __c164, 0)),
+          Resources: S.optional(__S(5248, __c164, 0)),
           RequestedTokenType: S.optional(S.String),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "GetDerivedTokenRequest" });
@@ -12369,12 +12979,12 @@ function __c61(j: number): any {
           IssuedTokenType: S.String,
           TokenType: S.String,
           ExpiresIn: S.optional(S.Number),
-          Scopes: S.optional(__S(4992, __c156, 0)),
+          Scopes: S.optional(__S(5248, __c164, 0)),
         }).pipe(ns),
       ).annotate({ identifier: "GetDerivedTokenResponse" });
   }
 }
-function __c62(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12384,7 +12994,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "GetDeviceRequest" });
   }
 }
-function __c63(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12394,7 +13004,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "GetGroupRequest" });
   }
 }
-function __c64(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12404,7 +13014,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "GetIdentityProviderByIdentifierRequest" });
   }
 }
-function __c65(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12414,7 +13024,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "GetLogDeliveryConfigurationRequest" });
   }
 }
-function __c66(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ LogGroupArn: S.optional(S.String) })).annotate({
@@ -12433,54 +13043,54 @@ function __c66(j: number): any {
         S.Struct({
           LogLevel: S.String,
           EventSource: S.String,
-          CloudWatchLogsConfiguration: S.optional(__S(2112, __c66, 0)),
-          S3Configuration: S.optional(__S(2113, __c66, 1)),
-          FirehoseConfiguration: S.optional(__S(2114, __c66, 2)),
+          CloudWatchLogsConfiguration: S.optional(__S(2272, __c71, 0)),
+          S3Configuration: S.optional(__S(2273, __c71, 1)),
+          FirehoseConfiguration: S.optional(__S(2274, __c71, 2)),
         }),
       ).annotate({ identifier: "LogConfigurationType" });
     case 4:
-      return S.Array(__S(2115, __c66, 3));
+      return S.Array(__S(2275, __c71, 3));
     case 5:
       return S.suspend(() =>
-        S.Struct({ UserPoolId: S.String, LogConfigurations: __S(2116, __c66, 4) }),
+        S.Struct({ UserPoolId: S.String, LogConfigurations: __S(2276, __c71, 4) }),
       ).annotate({ identifier: "LogDeliveryConfigurationType" });
     case 6:
       return S.suspend(() =>
-        S.Struct({ LogDeliveryConfiguration: S.optional(__S(2117, __c66, 5)) }).pipe(ns),
+        S.Struct({ LogDeliveryConfiguration: S.optional(__S(2277, __c71, 5)) }).pipe(ns),
       ).annotate({ identifier: "GetLogDeliveryConfigurationResponse" });
   }
 }
-function __c67(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ LimitDefinition: __S(2176, __c68, 0) }).pipe(
+        S.Struct({ LimitDefinition: __S(2336, __c73, 0) }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "GetProvisionedLimitRequest" });
   }
 }
-function __c68(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ LimitClass: S.String, Attributes: __S(4704, __c147, 0) }),
+        S.Struct({ LimitClass: S.String, Attributes: __S(4960, __c155, 0) }),
       ).annotate({ identifier: "LimitDefinitionType" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          LimitDefinition: __S(2176, __c68, 0),
+          LimitDefinition: __S(2336, __c73, 0),
           ProvisionedLimitValue: S.Number,
           FreeLimitValue: S.Number,
         }),
       ).annotate({ identifier: "LimitType" });
     case 2:
-      return S.suspend(() => S.Struct({ Limit: __S(2177, __c68, 1) }).pipe(ns)).annotate({
+      return S.suspend(() => S.Struct({ Limit: __S(2337, __c73, 1) }).pipe(ns)).annotate({
         identifier: "GetProvisionedLimitResponse",
       });
   }
 }
-function __c69(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12494,7 +13104,7 @@ function __c69(j: number): any {
       });
   }
 }
-function __c70(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12503,18 +13113,18 @@ function __c70(j: number): any {
           ClientId: SensitiveString,
           ClientSecret: S.optional(SensitiveString),
           DeviceKey: S.optional(S.String),
-          ClientMetadata: S.optional(__S(4704, __c147, 0)),
+          ClientMetadata: S.optional(__S(4960, __c155, 0)),
         }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
         ),
       ).annotate({ identifier: "GetTokensFromRefreshTokenRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ AuthenticationResult: S.optional(__S(5441, __c170, 1)) }).pipe(ns),
+        S.Struct({ AuthenticationResult: S.optional(__S(5697, __c178, 1)) }).pipe(ns),
       ).annotate({ identifier: "GetTokensFromRefreshTokenResponse" });
   }
 }
-function __c71(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12524,7 +13134,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "GetUICustomizationRequest" });
   }
 }
-function __c72(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12539,12 +13149,12 @@ function __c72(j: number): any {
         }),
       ).annotate({ identifier: "UICustomizationType" });
     case 1:
-      return S.suspend(() => S.Struct({ UICustomization: __S(2304, __c72, 0) }).pipe(ns)).annotate({
+      return S.suspend(() => S.Struct({ UICustomization: __S(2464, __c77, 0) }).pipe(ns)).annotate({
         identifier: "GetUICustomizationResponse",
       });
   }
 }
-function __c73(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12556,29 +13166,29 @@ function __c73(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Username: SensitiveString,
-          UserAttributes: __S(4801, __c150, 1),
-          MFAOptions: S.optional(__S(4833, __c151, 1)),
+          UserAttributes: __S(5057, __c158, 1),
+          MFAOptions: S.optional(__S(5089, __c159, 1)),
           PreferredMfaSetting: S.optional(S.String),
-          UserMFASettingList: S.optional(__S(4992, __c156, 0)),
+          UserMFASettingList: S.optional(__S(5248, __c164, 0)),
         }).pipe(ns),
       ).annotate({ identifier: "GetUserResponse" });
   }
 }
-function __c74(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           AccessToken: SensitiveString,
           AttributeName: S.String,
-          ClientMetadata: S.optional(__S(4704, __c147, 0)),
+          ClientMetadata: S.optional(__S(4960, __c155, 0)),
         }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
         ),
       ).annotate({ identifier: "GetUserAttributeVerificationCodeRequest" });
   }
 }
-function __c75(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12588,7 +13198,7 @@ function __c75(j: number): any {
       ).annotate({ identifier: "GetUserAuthFactorsRequest" });
   }
 }
-function __c76(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12598,7 +13208,7 @@ function __c76(j: number): any {
       ).annotate({ identifier: "GetUserPoolClientSessionConfigurationRequest" });
   }
 }
-function __c77(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ MaxValidityMinutes: S.Number })).annotate({
@@ -12609,12 +13219,12 @@ function __c77(j: number): any {
         S.Struct({
           UserPoolId: S.optional(S.String),
           ClientId: S.optional(SensitiveString),
-          SSOSession: S.optional(__S(2464, __c77, 0)),
+          SSOSession: S.optional(__S(2624, __c82, 0)),
         }).pipe(ns),
       ).annotate({ identifier: "GetUserPoolClientSessionConfigurationResponse" });
   }
 }
-function __c78(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12624,13 +13234,13 @@ function __c78(j: number): any {
       ).annotate({ identifier: "GetUserPoolMfaConfigRequest" });
   }
 }
-function __c79(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           SmsAuthenticationMessage: S.optional(S.String),
-          SmsConfiguration: S.optional(__S(513, __c16, 1)),
+          SmsConfiguration: S.optional(__S(609, __c19, 1)),
         }),
       ).annotate({ identifier: "SmsMfaConfigType" });
     case 1:
@@ -12648,16 +13258,16 @@ function __c79(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          SmsMfaConfiguration: S.optional(__S(2528, __c79, 0)),
-          SoftwareTokenMfaConfiguration: S.optional(__S(5984, __c187, 0)),
-          EmailMfaConfiguration: S.optional(__S(2529, __c79, 1)),
+          SmsMfaConfiguration: S.optional(__S(2688, __c84, 0)),
+          SoftwareTokenMfaConfiguration: S.optional(__S(6240, __c195, 0)),
+          EmailMfaConfiguration: S.optional(__S(2689, __c84, 1)),
           MfaConfiguration: S.optional(S.String),
-          WebAuthnConfiguration: S.optional(__S(2530, __c79, 2)),
+          WebAuthnConfiguration: S.optional(__S(2690, __c84, 2)),
         }).pipe(ns),
       ).annotate({ identifier: "GetUserPoolMfaConfigResponse" });
   }
 }
-function __c80(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12667,7 +13277,7 @@ function __c80(j: number): any {
       ).annotate({ identifier: "GetUserPoolSessionConfigurationRequest" });
   }
 }
-function __c81(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ MaxPerUser: S.Number })).annotate({
@@ -12678,12 +13288,12 @@ function __c81(j: number): any {
         S.Struct({
           UserPoolId: S.optional(S.String),
           UserSessionTracking: S.optional(S.String),
-          TokenSession: S.optional(__S(2592, __c81, 0)),
+          TokenSession: S.optional(__S(2752, __c86, 0)),
         }).pipe(ns),
       ).annotate({ identifier: "GetUserPoolSessionConfigurationResponse" });
   }
 }
-function __c82(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12693,17 +13303,17 @@ function __c82(j: number): any {
       ).annotate({ identifier: "GlobalSignOutRequest" });
   }
 }
-function __c83(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           AuthFlow: S.String,
-          AuthParameters: S.optional(__S(4704, __c147, 0)),
-          ClientMetadata: S.optional(__S(4704, __c147, 0)),
+          AuthParameters: S.optional(__S(5728, __c179, 0)),
+          ClientMetadata: S.optional(__S(4960, __c155, 0)),
           ClientId: SensitiveString,
-          AnalyticsMetadata: S.optional(__S(5504, __c172, 0)),
-          UserContextData: S.optional(__S(6464, __c202, 0)),
+          AnalyticsMetadata: S.optional(__S(5760, __c180, 0)),
+          UserContextData: S.optional(__S(6848, __c214, 0)),
           Session: S.optional(SensitiveString),
         }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
@@ -12711,7 +13321,7 @@ function __c83(j: number): any {
       ).annotate({ identifier: "InitiateAuthRequest" });
   }
 }
-function __c84(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12722,7 +13332,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "InitiatePointInTimeRecoveryRequest" });
   }
 }
-function __c85(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12744,14 +13354,14 @@ function __c85(j: number): any {
         }),
       ).annotate({ identifier: "CIMDPolicySummaryType" });
     case 2:
-      return S.Array(__S(2721, __c85, 1));
+      return S.Array(__S(2881, __c90, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ NextToken: S.optional(S.String), CIMDPolicies: __S(2722, __c85, 2) }).pipe(ns),
+        S.Struct({ NextToken: S.optional(S.String), CIMDPolicies: __S(2882, __c90, 2) }).pipe(ns),
       ).annotate({ identifier: "ListCIMDPoliciesResponse" });
   }
 }
-function __c86(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12771,16 +13381,16 @@ function __c86(j: number): any {
         }),
       ).annotate({ identifier: "ClientMetadataURLType" });
     case 2:
-      return S.Array(__S(2753, __c86, 1));
+      return S.Array(__S(2913, __c91, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ NextToken: S.optional(S.String), ClientMetadataURLs: __S(2754, __c86, 2) }).pipe(
+        S.Struct({ NextToken: S.optional(S.String), ClientMetadataURLs: __S(2914, __c91, 2) }).pipe(
           ns,
         ),
       ).annotate({ identifier: "ListClientMetadataURLsResponse" });
   }
 }
-function __c87(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12794,7 +13404,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "ListDevicesRequest" });
   }
 }
-function __c88(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12806,7 +13416,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "ListGroupsRequest" });
   }
 }
-function __c89(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12826,14 +13436,68 @@ function __c89(j: number): any {
         }),
       ).annotate({ identifier: "ProviderDescription" });
     case 2:
-      return S.Array(__S(2849, __c89, 1));
+      return S.Array(__S(3009, __c94, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ Providers: __S(2850, __c89, 2), NextToken: S.optional(S.String) }).pipe(ns),
+        S.Struct({ Providers: __S(3010, __c94, 2), NextToken: S.optional(S.String) }).pipe(ns),
       ).annotate({ identifier: "ListIdentityProvidersResponse" });
   }
 }
-function __c90(j: number): any {
+function __c95(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          UserPoolId: S.String,
+          ManagedLoginBrandingId: S.String,
+          MaxResults: S.optional(S.Number),
+          NextToken: S.optional(S.String),
+        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "ListManagedLoginBrandingAssociationsRequest" });
+    case 1:
+      return S.Array(__S(6528, __c204, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          ManagedLoginBrandingAssociations: __S(3041, __c95, 1),
+          NextToken: S.optional(S.String),
+        }).pipe(ns),
+      ).annotate({ identifier: "ListManagedLoginBrandingAssociationsResponse" });
+  }
+}
+function __c96(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          UserPoolId: S.String,
+          MaxResults: S.optional(S.Number),
+          NextToken: S.optional(S.String),
+        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "ListManagedLoginBrandingsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ManagedLoginBrandingId: S.optional(S.String),
+          ManagedLoginBrandingName: S.optional(S.String),
+          UserPoolId: S.optional(S.String),
+          UseCognitoProvidedValues: S.optional(S.Boolean),
+          CreationDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+          LastModifiedDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+        }),
+      ).annotate({ identifier: "ManagedLoginBrandingsDescriptionType" });
+    case 2:
+      return S.Array(__S(3073, __c96, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          ManagedLoginBrandings: __S(3074, __c96, 2),
+          NextToken: S.optional(S.String),
+        }).pipe(ns),
+      ).annotate({ identifier: "ListManagedLoginBrandingsResponse" });
+  }
+}
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12852,17 +13516,17 @@ function __c90(j: number): any {
         }),
       ).annotate({ identifier: "RestorationDescriptionType" });
     case 2:
-      return S.Array(__S(2881, __c90, 1));
+      return S.Array(__S(3105, __c97, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Restorations: S.optional(__S(2882, __c90, 2)),
+          Restorations: S.optional(__S(3106, __c97, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListPointInTimeRecoveriesResponse" });
   }
 }
-function __c91(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12873,16 +13537,16 @@ function __c91(j: number): any {
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "ListResourceServersRequest" });
     case 1:
-      return S.Array(__S(226, __c7, 2));
+      return S.Array(__S(322, __c10, 2));
     case 2:
       return S.suspend(() =>
-        S.Struct({ ResourceServers: __S(2913, __c91, 1), NextToken: S.optional(S.String) }).pipe(
+        S.Struct({ ResourceServers: __S(3137, __c98, 1), NextToken: S.optional(S.String) }).pipe(
           ns,
         ),
       ).annotate({ identifier: "ListResourceServersResponse" });
   }
 }
-function __c92(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12892,11 +13556,11 @@ function __c92(j: number): any {
       ).annotate({ identifier: "ListTagsForResourceRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ Tags: S.optional(__S(4704, __c147, 0)) }).pipe(ns),
+        S.Struct({ Tags: S.optional(__S(4960, __c155, 0)) }).pipe(ns),
       ).annotate({ identifier: "ListTagsForResourceResponse" });
   }
 }
-function __c93(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12917,14 +13581,35 @@ function __c93(j: number): any {
         }),
       ).annotate({ identifier: "TermsDescriptionType" });
     case 2:
-      return S.Array(__S(2977, __c93, 1));
+      return S.Array(__S(3201, __c100, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ Terms: __S(2978, __c93, 2), NextToken: S.optional(S.String) }).pipe(ns),
+        S.Struct({ Terms: __S(3202, __c100, 2), NextToken: S.optional(S.String) }).pipe(ns),
       ).annotate({ identifier: "ListTermsResponse" });
   }
 }
-function __c94(j: number): any {
+function __c101(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          UserPoolId: S.String,
+          TermsId: S.String,
+          MaxResults: S.optional(S.Number),
+          NextToken: S.optional(S.String),
+        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "ListTermsAssociationsRequest" });
+    case 1:
+      return S.Array(__S(6624, __c207, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({ TermsAssociations: __S(3233, __c101, 1), NextToken: S.optional(S.String) }).pipe(
+          ns,
+        ),
+      ).annotate({ identifier: "ListTermsAssociationsResponse" });
+  }
+}
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12935,17 +13620,17 @@ function __c94(j: number): any {
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "ListUserImportJobsRequest" });
     case 1:
-      return S.Array(__S(384, __c12, 0));
+      return S.Array(__S(480, __c15, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          UserImportJobs: S.optional(__S(3009, __c94, 1)),
+          UserImportJobs: S.optional(__S(3265, __c102, 1)),
           PaginationToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListUserImportJobsResponse" });
   }
 }
-function __c95(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12965,17 +13650,17 @@ function __c95(j: number): any {
         }),
       ).annotate({ identifier: "UserPoolClientDescription" });
     case 2:
-      return S.Array(__S(3041, __c95, 1));
+      return S.Array(__S(3297, __c103, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          UserPoolClients: S.optional(__S(3042, __c95, 2)),
+          UserPoolClients: S.optional(__S(3298, __c103, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListUserPoolClientsResponse" });
   }
 }
-function __c96(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12986,17 +13671,17 @@ function __c96(j: number): any {
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "ListUserPoolClientSecretsRequest" });
     case 1:
-      return S.Array(__S(4608, __c144, 0));
+      return S.Array(__S(4864, __c152, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          ClientSecrets: S.optional(__S(3073, __c96, 1)),
+          ClientSecrets: S.optional(__S(3329, __c104, 1)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListUserPoolClientSecretsResponse" });
   }
 }
-function __c97(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13005,17 +13690,17 @@ function __c97(j: number): any {
         ),
       ).annotate({ identifier: "ListUserPoolReplicasRequest" });
     case 1:
-      return S.Array(__S(800, __c25, 0));
+      return S.Array(__S(896, __c28, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          UserPoolReplicas: S.optional(__S(3105, __c97, 1)),
+          UserPoolReplicas: S.optional(__S(3361, __c105, 1)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListUserPoolReplicasResponse" });
   }
 }
-function __c98(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13028,31 +13713,31 @@ function __c98(j: number): any {
         S.Struct({
           Id: S.optional(S.String),
           Name: S.optional(S.String),
-          LambdaConfig: S.optional(__S(545, __c17, 1)),
+          LambdaConfig: S.optional(__S(641, __c20, 1)),
           Status: S.optional(S.String),
           LastModifiedDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           CreationDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          ReplicaRegions: S.optional(__S(4992, __c156, 0)),
+          ReplicaRegions: S.optional(__S(5248, __c164, 0)),
         }),
       ).annotate({ identifier: "UserPoolDescriptionType" });
     case 2:
-      return S.Array(__S(3137, __c98, 1));
+      return S.Array(__S(3393, __c106, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          UserPools: S.optional(__S(3138, __c98, 2)),
+          UserPools: S.optional(__S(3394, __c106, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListUserPoolsResponse" });
   }
 }
-function __c99(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           UserPoolId: S.String,
-          AttributesToGet: S.optional(__S(4992, __c156, 0)),
+          AttributesToGet: S.optional(__S(5248, __c164, 0)),
           Limit: S.optional(S.Number),
           PaginationToken: S.optional(S.String),
           Filter: S.optional(S.String),
@@ -13061,19 +13746,19 @@ function __c99(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Users: S.optional(__S(3200, __c100, 0)),
+          Users: S.optional(__S(3456, __c108, 0)),
           PaginationToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "ListUsersResponse" });
   }
 }
-function __c100(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(4768, __c149, 0));
+      return S.Array(__S(5024, __c157, 0));
   }
 }
-function __c101(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13083,7 +13768,7 @@ function __c101(j: number): any {
       ).annotate({ identifier: "ListUserSessionsRequest" });
   }
 }
-function __c102(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13096,13 +13781,13 @@ function __c102(j: number): any {
       ).annotate({ identifier: "ListUsersInGroupRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ Users: S.optional(__S(3200, __c100, 0)), NextToken: S.optional(S.String) }).pipe(
+        S.Struct({ Users: S.optional(__S(3456, __c108, 0)), NextToken: S.optional(S.String) }).pipe(
           ns,
         ),
       ).annotate({ identifier: "ListUsersInGroupResponse" });
   }
 }
-function __c103(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13121,36 +13806,36 @@ function __c103(j: number): any {
           FriendlyCredentialName: S.String,
           RelyingPartyId: S.String,
           AuthenticatorAttachment: S.optional(S.String),
-          AuthenticatorTransports: __S(4992, __c156, 0),
+          AuthenticatorTransports: __S(5248, __c164, 0),
           CreatedAt: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
         }),
       ).annotate({ identifier: "WebAuthnCredentialDescription" });
     case 2:
-      return S.Array(__S(3297, __c103, 1));
+      return S.Array(__S(3553, __c111, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ Credentials: __S(3298, __c103, 2), NextToken: S.optional(S.String) }).pipe(ns),
+        S.Struct({ Credentials: __S(3554, __c111, 2), NextToken: S.optional(S.String) }).pipe(ns),
       ).annotate({ identifier: "ListWebAuthnCredentialsResponse" });
   }
 }
-function __c104(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ClientId: SensitiveString,
           SecretHash: S.optional(SensitiveString),
-          UserContextData: S.optional(__S(6464, __c202, 0)),
+          UserContextData: S.optional(__S(6848, __c214, 0)),
           Username: SensitiveString,
-          AnalyticsMetadata: S.optional(__S(5504, __c172, 0)),
-          ClientMetadata: S.optional(__S(4704, __c147, 0)),
+          AnalyticsMetadata: S.optional(__S(5760, __c180, 0)),
+          ClientMetadata: S.optional(__S(4960, __c155, 0)),
         }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
         ),
       ).annotate({ identifier: "ResendConfirmationCodeRequest" });
   }
 }
-function __c105(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13158,17 +13843,17 @@ function __c105(j: number): any {
           ClientId: SensitiveString,
           ChallengeName: S.String,
           Session: S.optional(SensitiveString),
-          ChallengeResponses: S.optional(__S(4704, __c147, 0)),
-          AnalyticsMetadata: S.optional(__S(5504, __c172, 0)),
-          UserContextData: S.optional(__S(6464, __c202, 0)),
-          ClientMetadata: S.optional(__S(4704, __c147, 0)),
+          ChallengeResponses: S.optional(__S(5728, __c179, 0)),
+          AnalyticsMetadata: S.optional(__S(5760, __c180, 0)),
+          UserContextData: S.optional(__S(6848, __c214, 0)),
+          ClientMetadata: S.optional(__S(4960, __c155, 0)),
         }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
         ),
       ).annotate({ identifier: "RespondToAuthChallengeRequest" });
   }
 }
-function __c106(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13183,7 +13868,7 @@ function __c106(j: number): any {
       ).annotate({ identifier: "RevokeTokenRequest" });
   }
 }
-function __c107(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13197,31 +13882,31 @@ function __c107(j: number): any {
       ).annotate({ identifier: "RevokeUserSessionRequest" });
   }
 }
-function __c108(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ UserPoolId: S.String, LogConfigurations: __S(2116, __c66, 4) }).pipe(
+        S.Struct({ UserPoolId: S.String, LogConfigurations: __S(2276, __c71, 4) }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "SetLogDeliveryConfigurationRequest" });
   }
 }
-function __c109(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           UserPoolId: S.String,
           ClientId: S.optional(SensitiveString),
-          CompromisedCredentialsRiskConfiguration: S.optional(__S(1537, __c48, 1)),
-          AccountTakeoverRiskConfiguration: S.optional(__S(1542, __c48, 6)),
-          RiskExceptionConfiguration: S.optional(__S(1543, __c48, 7)),
+          CompromisedCredentialsRiskConfiguration: S.optional(__S(1633, __c51, 1)),
+          AccountTakeoverRiskConfiguration: S.optional(__S(1638, __c51, 6)),
+          RiskExceptionConfiguration: S.optional(__S(1639, __c51, 7)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "SetRiskConfigurationRequest" });
   }
 }
-function __c110(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13234,15 +13919,15 @@ function __c110(j: number): any {
       ).annotate({ identifier: "SetUICustomizationRequest" });
   }
 }
-function __c111(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          SMSMfaSettings: S.optional(__S(6016, __c188, 0)),
-          SoftwareTokenMfaSettings: S.optional(__S(6016, __c188, 0)),
-          EmailMfaSettings: S.optional(__S(6016, __c188, 0)),
-          WebAuthnMfaSettings: S.optional(__S(5984, __c187, 0)),
+          SMSMfaSettings: S.optional(__S(6272, __c196, 0)),
+          SoftwareTokenMfaSettings: S.optional(__S(6272, __c196, 0)),
+          EmailMfaSettings: S.optional(__S(6272, __c196, 0)),
+          WebAuthnMfaSettings: S.optional(__S(6240, __c195, 0)),
           AccessToken: SensitiveString,
         }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
@@ -13250,56 +13935,56 @@ function __c111(j: number): any {
       ).annotate({ identifier: "SetUserMFAPreferenceRequest" });
   }
 }
-function __c112(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           UserPoolId: S.String,
           ClientId: SensitiveString,
-          SSOSession: __S(2464, __c77, 0),
+          SSOSession: __S(2624, __c82, 0),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "SetUserPoolClientSessionConfigurationRequest" });
   }
 }
-function __c113(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           UserPoolId: S.String,
-          SmsMfaConfiguration: S.optional(__S(2528, __c79, 0)),
-          SoftwareTokenMfaConfiguration: S.optional(__S(5984, __c187, 0)),
-          EmailMfaConfiguration: S.optional(__S(2529, __c79, 1)),
+          SmsMfaConfiguration: S.optional(__S(2688, __c84, 0)),
+          SoftwareTokenMfaConfiguration: S.optional(__S(6240, __c195, 0)),
+          EmailMfaConfiguration: S.optional(__S(2689, __c84, 1)),
           MfaConfiguration: S.optional(S.String),
-          WebAuthnConfiguration: S.optional(__S(2530, __c79, 2)),
+          WebAuthnConfiguration: S.optional(__S(2690, __c84, 2)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "SetUserPoolMfaConfigRequest" });
   }
 }
-function __c114(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           UserPoolId: S.String,
           UserSessionTracking: S.String,
-          TokenSession: __S(2592, __c81, 0),
+          TokenSession: __S(2752, __c86, 0),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "SetUserPoolSessionConfigurationRequest" });
   }
 }
-function __c115(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ AccessToken: SensitiveString, MFAOptions: __S(4833, __c151, 1) }).pipe(
+        S.Struct({ AccessToken: SensitiveString, MFAOptions: __S(5089, __c159, 1) }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
         ),
       ).annotate({ identifier: "SetUserSettingsRequest" });
   }
 }
-function __c116(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13308,11 +13993,11 @@ function __c116(j: number): any {
           SecretHash: S.optional(SensitiveString),
           Username: SensitiveString,
           Password: S.optional(SensitiveString),
-          UserAttributes: S.optional(__S(4801, __c150, 1)),
-          ValidationData: S.optional(__S(4801, __c150, 1)),
-          AnalyticsMetadata: S.optional(__S(5504, __c172, 0)),
-          UserContextData: S.optional(__S(6464, __c202, 0)),
-          ClientMetadata: S.optional(__S(4704, __c147, 0)),
+          UserAttributes: S.optional(__S(5057, __c158, 1)),
+          ValidationData: S.optional(__S(5057, __c158, 1)),
+          AnalyticsMetadata: S.optional(__S(5760, __c180, 0)),
+          UserContextData: S.optional(__S(6848, __c214, 0)),
+          ClientMetadata: S.optional(__S(4960, __c155, 0)),
         }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
         ),
@@ -13321,14 +14006,14 @@ function __c116(j: number): any {
       return S.suspend(() =>
         S.Struct({
           UserConfirmed: S.Boolean,
-          CodeDeliveryDetails: S.optional(__S(1856, __c58, 0)),
+          CodeDeliveryDetails: S.optional(__S(2016, __c63, 0)),
           UserSub: S.String,
           Session: S.optional(SensitiveString),
         }).pipe(ns),
       ).annotate({ identifier: "SignUpResponse" });
   }
 }
-function __c117(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13338,7 +14023,7 @@ function __c117(j: number): any {
       ).annotate({ identifier: "StartPointInTimeRecoveryRequest" });
   }
 }
-function __c118(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13348,7 +14033,7 @@ function __c118(j: number): any {
       ).annotate({ identifier: "StartUserImportJobRequest" });
   }
 }
-function __c119(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13362,7 +14047,7 @@ function __c119(j: number): any {
       });
   }
 }
-function __c120(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13372,27 +14057,27 @@ function __c120(j: number): any {
       ).annotate({ identifier: "StopUserImportJobRequest" });
   }
 }
-function __c121(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ ResourceArn: S.String, Tags: __S(4704, __c147, 0) }).pipe(
+        S.Struct({ ResourceArn: S.String, Tags: __S(4960, __c155, 0) }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "TagResourceRequest" });
   }
 }
-function __c122(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ ResourceArn: S.String, TagKeys: __S(4992, __c156, 0) }).pipe(
+        S.Struct({ ResourceArn: S.String, TagKeys: __S(5248, __c164, 0) }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "UntagResourceRequest" });
   }
 }
-function __c123(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13408,7 +14093,7 @@ function __c123(j: number): any {
       ).annotate({ identifier: "UpdateAuthEventFeedbackRequest" });
   }
 }
-function __c124(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13418,12 +14103,12 @@ function __c124(j: number): any {
           ClientId: SensitiveString,
           PolicyName: S.optional(S.String),
           CacheDuration: S.optional(S.Number),
-          URLPatterns: __S(4992, __c156, 0),
+          URLPatterns: __S(5248, __c164, 0),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateCIMDPolicyRequest" });
   }
 }
-function __c125(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13436,7 +14121,7 @@ function __c125(j: number): any {
       ).annotate({ identifier: "UpdateClientMetadataURLStateRequest" });
   }
 }
-function __c126(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13450,7 +14135,7 @@ function __c126(j: number): any {
       ).annotate({ identifier: "UpdateDeviceStatusRequest" });
   }
 }
-function __c127(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13464,46 +14149,47 @@ function __c127(j: number): any {
       ).annotate({ identifier: "UpdateGroupRequest" });
   }
 }
-function __c128(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           UserPoolId: S.String,
           ProviderName: S.String,
-          ProviderDetails: S.optional(__S(4704, __c147, 0)),
-          AttributeMapping: S.optional(__S(4704, __c147, 0)),
-          IdpIdentifiers: S.optional(__S(4992, __c156, 0)),
-          AcrMapping: S.optional(__S(4704, __c147, 0)),
+          ProviderDetails: S.optional(__S(4960, __c155, 0)),
+          AttributeMapping: S.optional(__S(4960, __c155, 0)),
+          IdpIdentifiers: S.optional(__S(5248, __c164, 0)),
+          AcrMapping: S.optional(__S(4960, __c155, 0)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateIdentityProviderRequest" });
   }
 }
-function __c129(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           UserPoolId: S.optional(S.String),
           ManagedLoginBrandingId: S.optional(S.String),
+          ManagedLoginBrandingName: S.optional(S.String),
           UseCognitoProvidedValues: S.optional(S.Boolean),
           Settings: S.optional(S.Any),
-          Assets: S.optional(__S(161, __c5, 1)),
+          Assets: S.optional(__S(257, __c8, 1)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateManagedLoginBrandingRequest" });
   }
 }
-function __c130(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ LimitDefinition: __S(2176, __c68, 0), RequestedLimitValue: S.Number }).pipe(
+        S.Struct({ LimitDefinition: __S(2336, __c73, 0), RequestedLimitValue: S.Number }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "UpdateProvisionedLimitRequest" });
   }
 }
-function __c131(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13511,12 +14197,12 @@ function __c131(j: number): any {
           UserPoolId: S.String,
           Identifier: S.String,
           Name: S.String,
-          Scopes: S.optional(__S(225, __c7, 1)),
+          Scopes: S.optional(__S(321, __c10, 1)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateResourceServerRequest" });
   }
 }
-function __c132(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13526,66 +14212,66 @@ function __c132(j: number): any {
           TermsName: S.optional(S.String),
           TermsSource: S.optional(S.String),
           Enforcement: S.optional(S.String),
-          Links: S.optional(__S(4704, __c147, 0)),
+          Links: S.optional(__S(4960, __c155, 0)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateTermsRequest" });
   }
 }
-function __c133(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          UserAttributes: __S(4801, __c150, 1),
+          UserAttributes: __S(5057, __c158, 1),
           AccessToken: SensitiveString,
-          ClientMetadata: S.optional(__S(4704, __c147, 0)),
+          ClientMetadata: S.optional(__S(4960, __c155, 0)),
         }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
         ),
       ).annotate({ identifier: "UpdateUserAttributesRequest" });
     case 1:
-      return S.Array(__S(1856, __c58, 0));
+      return S.Array(__S(2016, __c63, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({ CodeDeliveryDetailsList: S.optional(__S(4257, __c133, 1)) }).pipe(ns),
+        S.Struct({ CodeDeliveryDetailsList: S.optional(__S(4513, __c141, 1)) }).pipe(ns),
       ).annotate({ identifier: "UpdateUserAttributesResponse" });
   }
 }
-function __c134(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           UserPoolId: S.String,
-          Policies: S.optional(__S(578, __c18, 2)),
+          Policies: S.optional(__S(674, __c21, 2)),
           DeletionProtection: S.optional(S.String),
-          LambdaConfig: S.optional(__S(545, __c17, 1)),
-          AutoVerifiedAttributes: S.optional(__S(4864, __c152, 0)),
+          LambdaConfig: S.optional(__S(641, __c20, 1)),
+          AutoVerifiedAttributes: S.optional(__S(5120, __c160, 0)),
           SmsVerificationMessage: S.optional(S.String),
           EmailVerificationMessage: S.optional(S.String),
           EmailVerificationSubject: S.optional(S.String),
-          VerificationMessageTemplate: S.optional(__S(579, __c18, 3)),
+          VerificationMessageTemplate: S.optional(__S(675, __c21, 3)),
           SmsAuthenticationMessage: S.optional(S.String),
-          UserAttributeUpdateSettings: S.optional(__S(580, __c18, 4)),
+          UserAttributeUpdateSettings: S.optional(__S(676, __c21, 4)),
           MfaConfiguration: S.optional(S.String),
-          DeviceConfiguration: S.optional(__S(581, __c18, 5)),
-          EmailConfiguration: S.optional(__S(582, __c18, 6)),
-          SmsConfiguration: S.optional(__S(513, __c16, 1)),
-          UserPoolTags: S.optional(__S(4704, __c147, 0)),
-          AdminCreateUserConfig: S.optional(__S(584, __c18, 8)),
-          UserPoolAddOns: S.optional(__S(586, __c18, 10)),
-          DcrConfiguration: S.optional(__S(587, __c18, 11)),
-          AccountRecoverySetting: S.optional(__S(590, __c18, 14)),
+          DeviceConfiguration: S.optional(__S(677, __c21, 5)),
+          EmailConfiguration: S.optional(__S(678, __c21, 6)),
+          SmsConfiguration: S.optional(__S(609, __c19, 1)),
+          UserPoolTags: S.optional(__S(4960, __c155, 0)),
+          AdminCreateUserConfig: S.optional(__S(680, __c21, 8)),
+          UserPoolAddOns: S.optional(__S(682, __c21, 10)),
+          DcrConfiguration: S.optional(__S(683, __c21, 11)),
+          AccountRecoverySetting: S.optional(__S(686, __c21, 14)),
           PoolName: S.optional(S.String),
           UserPoolTier: S.optional(S.String),
-          KeyConfiguration: S.optional(__S(591, __c18, 15)),
-          IssuerConfiguration: S.optional(__S(592, __c18, 16)),
-          AcrConfiguration: S.optional(__S(594, __c18, 18)),
+          KeyConfiguration: S.optional(__S(687, __c21, 15)),
+          IssuerConfiguration: S.optional(__S(688, __c21, 16)),
+          AcrConfiguration: S.optional(__S(690, __c21, 18)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateUserPoolRequest" });
   }
 }
-function __c135(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13596,29 +14282,29 @@ function __c135(j: number): any {
           RefreshTokenValidity: S.optional(S.Number),
           AccessTokenValidity: S.optional(S.Number),
           IdTokenValidity: S.optional(S.Number),
-          TokenValidityUnits: S.optional(__S(640, __c20, 0)),
-          ReadAttributes: S.optional(__S(4992, __c156, 0)),
-          WriteAttributes: S.optional(__S(4992, __c156, 0)),
-          ExplicitAuthFlows: S.optional(__S(4864, __c152, 0)),
-          SupportedIdentityProviders: S.optional(__S(4992, __c156, 0)),
-          CallbackURLs: S.optional(__S(4992, __c156, 0)),
-          LogoutURLs: S.optional(__S(4992, __c156, 0)),
+          TokenValidityUnits: S.optional(__S(736, __c23, 0)),
+          ReadAttributes: S.optional(__S(5248, __c164, 0)),
+          WriteAttributes: S.optional(__S(5248, __c164, 0)),
+          ExplicitAuthFlows: S.optional(__S(5120, __c160, 0)),
+          SupportedIdentityProviders: S.optional(__S(5248, __c164, 0)),
+          CallbackURLs: S.optional(__S(5248, __c164, 0)),
+          LogoutURLs: S.optional(__S(5248, __c164, 0)),
           DefaultRedirectURI: S.optional(S.String),
-          AllowedOAuthFlows: S.optional(__S(4864, __c152, 0)),
-          AllowedOAuthScopes: S.optional(__S(4992, __c156, 0)),
+          AllowedOAuthFlows: S.optional(__S(5120, __c160, 0)),
+          AllowedOAuthScopes: S.optional(__S(5248, __c164, 0)),
           AllowedOAuthFlowsUserPoolClient: S.optional(S.Boolean),
-          AnalyticsConfiguration: S.optional(__S(641, __c20, 1)),
+          AnalyticsConfiguration: S.optional(__S(737, __c23, 1)),
           PreventUserExistenceErrors: S.optional(S.String),
           EnableTokenRevocation: S.optional(S.Boolean),
           EnablePropagateAdditionalUserContextData: S.optional(S.Boolean),
           AuthSessionValidity: S.optional(S.Number),
-          RefreshTokenRotation: S.optional(__S(642, __c20, 2)),
+          RefreshTokenRotation: S.optional(__S(738, __c23, 2)),
           PublishSecretsInAWSSecretsManager: S.optional(S.Boolean),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateUserPoolClientRequest" });
   }
 }
-function __c136(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13626,13 +14312,13 @@ function __c136(j: number): any {
           Domain: S.String,
           UserPoolId: S.String,
           ManagedLoginVersion: S.optional(S.Number),
-          CustomDomainConfig: S.optional(__S(704, __c22, 0)),
-          Routing: S.optional(__S(706, __c22, 2)),
+          CustomDomainConfig: S.optional(__S(800, __c25, 0)),
+          Routing: S.optional(__S(802, __c25, 2)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateUserPoolDomainRequest" });
   }
 }
-function __c137(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13642,7 +14328,7 @@ function __c137(j: number): any {
       ).annotate({ identifier: "UpdateUserPoolReplicaRequest" });
   }
 }
-function __c138(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13661,7 +14347,7 @@ function __c138(j: number): any {
       ).annotate({ identifier: "VerifySoftwareTokenResponse" });
   }
 }
-function __c139(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13671,17 +14357,17 @@ function __c139(j: number): any {
       ).annotate({ identifier: "VerifyUserAttributeRequest" });
   }
 }
-function __c140(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ UserPoolId: S.String, CustomAttributes: __S(4515, __c141, 3) }).pipe(
+        S.Struct({ UserPoolId: S.String, CustomAttributes: __S(4771, __c149, 3) }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "AddCustomAttributesRequest" });
   }
 }
-function __c141(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13699,15 +14385,15 @@ function __c141(j: number): any {
           DeveloperOnlyAttribute: S.optional(S.Boolean),
           Mutable: S.optional(S.Boolean),
           Required: S.optional(S.Boolean),
-          NumberAttributeConstraints: S.optional(__S(4512, __c141, 0)),
-          StringAttributeConstraints: S.optional(__S(4513, __c141, 1)),
+          NumberAttributeConstraints: S.optional(__S(4768, __c149, 0)),
+          StringAttributeConstraints: S.optional(__S(4769, __c149, 1)),
         }),
       ).annotate({ identifier: "SchemaAttributeType" });
     case 3:
-      return S.Array(__S(4514, __c141, 2));
+      return S.Array(__S(4770, __c149, 2));
   }
 }
-function __c142(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({}).pipe(ns)).annotate({
@@ -13715,7 +14401,7 @@ function __c142(j: number): any {
       });
   }
 }
-function __c143(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13727,11 +14413,11 @@ function __c143(j: number): any {
       ).annotate({ identifier: "AddUserPoolClientSecretRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ ClientSecretDescriptor: S.optional(__S(4608, __c144, 0)) }).pipe(ns),
+        S.Struct({ ClientSecretDescriptor: S.optional(__S(4864, __c152, 0)) }).pipe(ns),
       ).annotate({ identifier: "AddUserPoolClientSecretResponse" });
   }
 }
-function __c144(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13743,7 +14429,7 @@ function __c144(j: number): any {
       ).annotate({ identifier: "ClientSecretDescriptorType" });
   }
 }
-function __c145(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13753,89 +14439,89 @@ function __c145(j: number): any {
       ).annotate({ identifier: "AdminAddUserToGroupRequest" });
   }
 }
-function __c146(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           UserPoolId: S.String,
           Username: SensitiveString,
-          ClientMetadata: S.optional(__S(4704, __c147, 0)),
+          ClientMetadata: S.optional(__S(4960, __c155, 0)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "AdminConfirmSignUpRequest" });
   }
 }
-function __c147(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
   }
 }
-function __c148(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           UserPoolId: S.String,
           Username: SensitiveString,
-          UserAttributes: S.optional(__S(4801, __c150, 1)),
-          ValidationData: S.optional(__S(4801, __c150, 1)),
+          UserAttributes: S.optional(__S(5057, __c158, 1)),
+          ValidationData: S.optional(__S(5057, __c158, 1)),
           TemporaryPassword: S.optional(SensitiveString),
           ForceAliasCreation: S.optional(S.Boolean),
           MessageAction: S.optional(S.String),
-          DesiredDeliveryMediums: S.optional(__S(4864, __c152, 0)),
-          ClientMetadata: S.optional(__S(4704, __c147, 0)),
+          DesiredDeliveryMediums: S.optional(__S(5120, __c160, 0)),
+          ClientMetadata: S.optional(__S(4960, __c155, 0)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "AdminCreateUserRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ User: S.optional(__S(4768, __c149, 0)) }).pipe(ns),
+        S.Struct({ User: S.optional(__S(5024, __c157, 0)) }).pipe(ns),
       ).annotate({ identifier: "AdminCreateUserResponse" });
   }
 }
-function __c149(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Username: S.optional(SensitiveString),
-          Attributes: S.optional(__S(4801, __c150, 1)),
+          Attributes: S.optional(__S(5057, __c158, 1)),
           UserCreateDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           UserLastModifiedDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           Enabled: S.optional(S.Boolean),
           UserStatus: S.optional(S.String),
-          MFAOptions: S.optional(__S(4833, __c151, 1)),
+          MFAOptions: S.optional(__S(5089, __c159, 1)),
         }),
       ).annotate({ identifier: "UserType" });
   }
 }
-function __c150(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ Name: S.String, Value: S.optional(SensitiveString) }),
       ).annotate({ identifier: "AttributeType" });
     case 1:
-      return S.Array(__S(4800, __c150, 0));
+      return S.Array(__S(5056, __c158, 0));
   }
 }
-function __c151(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ DeliveryMedium: S.optional(S.String), AttributeName: S.optional(S.String) }),
       ).annotate({ identifier: "MFAOptionType" });
     case 1:
-      return S.Array(__S(4832, __c151, 0));
+      return S.Array(__S(5088, __c159, 0));
   }
 }
-function __c152(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c153(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13845,7 +14531,7 @@ function __c153(j: number): any {
       ).annotate({ identifier: "AdminDeleteSoftwareTokenRequest" });
   }
 }
-function __c154(j: number): any {
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13855,35 +14541,35 @@ function __c154(j: number): any {
       ).annotate({ identifier: "AdminDeleteUserRequest" });
   }
 }
-function __c155(j: number): any {
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           UserPoolId: S.String,
           Username: SensitiveString,
-          UserAttributeNames: __S(4992, __c156, 0),
+          UserAttributeNames: __S(5248, __c164, 0),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "AdminDeleteUserAttributesRequest" });
   }
 }
-function __c156(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c157(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ UserPoolId: S.String, User: __S(5056, __c158, 0) }).pipe(
+        S.Struct({ UserPoolId: S.String, User: __S(5312, __c166, 0) }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "AdminDisableProviderForUserRequest" });
   }
 }
-function __c158(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13895,7 +14581,7 @@ function __c158(j: number): any {
       ).annotate({ identifier: "ProviderUserIdentifierType" });
   }
 }
-function __c159(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13905,7 +14591,7 @@ function __c159(j: number): any {
       ).annotate({ identifier: "AdminDisableUserRequest" });
   }
 }
-function __c160(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13915,7 +14601,7 @@ function __c160(j: number): any {
       ).annotate({ identifier: "AdminEnableUserRequest" });
   }
 }
-function __c161(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13925,7 +14611,7 @@ function __c161(j: number): any {
       ).annotate({ identifier: "AdminForgetDeviceRequest" });
   }
 }
-function __c162(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13935,21 +14621,21 @@ function __c162(j: number): any {
       ).annotate({ identifier: "AdminGetDeviceRequest" });
   }
 }
-function __c163(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ Device: __S(5248, __c164, 0) }).pipe(ns)).annotate({
+      return S.suspend(() => S.Struct({ Device: __S(5504, __c172, 0) }).pipe(ns)).annotate({
         identifier: "AdminGetDeviceResponse",
       });
   }
 }
-function __c164(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           DeviceKey: S.optional(S.String),
-          DeviceAttributes: S.optional(__S(4801, __c150, 1)),
+          DeviceAttributes: S.optional(__S(5057, __c158, 1)),
           DeviceCreateDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           DeviceLastModifiedDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           DeviceLastAuthenticatedDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
@@ -13957,7 +14643,7 @@ function __c164(j: number): any {
       ).annotate({ identifier: "DeviceType" });
   }
 }
-function __c165(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13969,19 +14655,19 @@ function __c165(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Username: SensitiveString,
-          UserAttributes: S.optional(__S(4801, __c150, 1)),
+          UserAttributes: S.optional(__S(5057, __c158, 1)),
           UserCreateDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           UserLastModifiedDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           Enabled: S.optional(S.Boolean),
           UserStatus: S.optional(S.String),
-          MFAOptions: S.optional(__S(4833, __c151, 1)),
+          MFAOptions: S.optional(__S(5089, __c159, 1)),
           PreferredMfaSetting: S.optional(S.String),
-          UserMFASettingList: S.optional(__S(4992, __c156, 0)),
+          UserMFASettingList: S.optional(__S(5248, __c164, 0)),
         }).pipe(ns),
       ).annotate({ identifier: "AdminGetUserResponse" });
   }
 }
-function __c166(j: number): any {
+function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13991,20 +14677,20 @@ function __c166(j: number): any {
       ).annotate({ identifier: "AdminGetUserAuthFactorsRequest" });
   }
 }
-function __c167(j: number): any {
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Username: SensitiveString,
           PreferredMfaSetting: S.optional(S.String),
-          UserMFASettingList: S.optional(__S(4992, __c156, 0)),
-          ConfiguredUserAuthFactors: S.optional(__S(4864, __c152, 0)),
+          UserMFASettingList: S.optional(__S(5248, __c164, 0)),
+          ConfiguredUserAuthFactors: S.optional(__S(5120, __c160, 0)),
         }).pipe(ns),
       ).annotate({ identifier: "AdminGetUserAuthFactorsResponse" });
   }
 }
-function __c168(j: number): any {
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14012,36 +14698,36 @@ function __c168(j: number): any {
           UserPoolId: S.String,
           ClientId: SensitiveString,
           AuthFlow: S.String,
-          AuthParameters: S.optional(__S(4704, __c147, 0)),
-          ClientMetadata: S.optional(__S(4704, __c147, 0)),
-          AnalyticsMetadata: S.optional(__S(5504, __c172, 0)),
-          ContextData: S.optional(__S(5410, __c169, 2)),
+          AuthParameters: S.optional(__S(5728, __c179, 0)),
+          ClientMetadata: S.optional(__S(4960, __c155, 0)),
+          AnalyticsMetadata: S.optional(__S(5760, __c180, 0)),
+          ContextData: S.optional(__S(5666, __c177, 2)),
           Session: S.optional(SensitiveString),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "AdminInitiateAuthRequest" });
   }
 }
-function __c169(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ headerName: S.optional(S.String), headerValue: S.optional(S.String) }),
       ).annotate({ identifier: "HttpHeader" });
     case 1:
-      return S.Array(__S(5408, __c169, 0));
+      return S.Array(__S(5664, __c177, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           IpAddress: S.String,
           ServerName: S.String,
           ServerPath: S.String,
-          HttpHeaders: __S(5409, __c169, 1),
+          HttpHeaders: __S(5665, __c177, 1),
           EncodedData: S.optional(S.String),
         }),
       ).annotate({ identifier: "ContextDataType" });
   }
 }
-function __c170(j: number): any {
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14055,26 +14741,28 @@ function __c170(j: number): any {
           TokenType: S.optional(S.String),
           RefreshToken: S.optional(SensitiveString),
           IdToken: S.optional(SensitiveString),
-          NewDeviceMetadata: S.optional(__S(5440, __c170, 0)),
+          NewDeviceMetadata: S.optional(__S(5696, __c178, 0)),
         }),
       ).annotate({ identifier: "AuthenticationResultType" });
   }
 }
-function __c171(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, /*@__PURE__*/ SensitiveString.pipe(S.optional));
+    case 1:
       return S.suspend(() =>
         S.Struct({
           ChallengeName: S.optional(S.String),
           Session: S.optional(SensitiveString),
-          ChallengeParameters: S.optional(__S(4704, __c147, 0)),
-          AuthenticationResult: S.optional(__S(5441, __c170, 1)),
-          AvailableChallenges: S.optional(__S(4864, __c152, 0)),
+          ChallengeParameters: S.optional(__S(4960, __c155, 0)),
+          AuthenticationResult: S.optional(__S(5697, __c178, 1)),
+          AvailableChallenges: S.optional(__S(5120, __c160, 0)),
         }).pipe(ns),
       ).annotate({ identifier: "AdminInitiateAuthResponse" });
   }
 }
-function __c172(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ AnalyticsEndpointId: S.optional(S.String) })).annotate({
@@ -14082,19 +14770,19 @@ function __c172(j: number): any {
       });
   }
 }
-function __c173(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           UserPoolId: S.String,
-          DestinationUser: __S(5056, __c158, 0),
-          SourceUser: __S(5056, __c158, 0),
+          DestinationUser: __S(5312, __c166, 0),
+          SourceUser: __S(5312, __c166, 0),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "AdminLinkProviderForUserRequest" });
   }
 }
-function __c174(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14107,20 +14795,20 @@ function __c174(j: number): any {
       ).annotate({ identifier: "AdminListDevicesRequest" });
   }
 }
-function __c175(j: number): any {
+function __c183(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(5248, __c164, 0));
+      return S.Array(__S(5504, __c172, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Devices: S.optional(__S(5600, __c175, 0)),
+          Devices: S.optional(__S(5856, __c183, 0)),
           PaginationToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "AdminListDevicesResponse" });
   }
 }
-function __c176(j: number): any {
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14133,7 +14821,7 @@ function __c176(j: number): any {
       ).annotate({ identifier: "AdminListGroupsForUserRequest" });
   }
 }
-function __c177(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14149,20 +14837,20 @@ function __c177(j: number): any {
       ).annotate({ identifier: "GroupType" });
   }
 }
-function __c178(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(5664, __c177, 0));
+      return S.Array(__S(5920, __c185, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Groups: S.optional(__S(5696, __c178, 0)),
+          Groups: S.optional(__S(5952, __c186, 0)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "AdminListGroupsForUserResponse" });
   }
 }
-function __c179(j: number): any {
+function __c187(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14186,7 +14874,7 @@ function __c179(j: number): any {
         S.Struct({ ChallengeName: S.optional(S.String), ChallengeResponse: S.optional(S.String) }),
       ).annotate({ identifier: "ChallengeResponseType" });
     case 3:
-      return S.Array(__S(5730, __c179, 2));
+      return S.Array(__S(5986, __c187, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -14212,24 +14900,24 @@ function __c179(j: number): any {
           EventType: S.optional(S.String),
           CreationDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           EventResponse: S.optional(S.String),
-          EventRisk: S.optional(__S(5729, __c179, 1)),
-          ChallengeResponses: S.optional(__S(5731, __c179, 3)),
-          EventContextData: S.optional(__S(5732, __c179, 4)),
-          EventFeedback: S.optional(__S(5733, __c179, 5)),
+          EventRisk: S.optional(__S(5985, __c187, 1)),
+          ChallengeResponses: S.optional(__S(5987, __c187, 3)),
+          EventContextData: S.optional(__S(5988, __c187, 4)),
+          EventFeedback: S.optional(__S(5989, __c187, 5)),
         }),
       ).annotate({ identifier: "AuthEventType" });
     case 7:
-      return S.Array(__S(5734, __c179, 6));
+      return S.Array(__S(5990, __c187, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          AuthEvents: S.optional(__S(5735, __c179, 7)),
+          AuthEvents: S.optional(__S(5991, __c187, 7)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "AdminListUserAuthEventsResponse" });
   }
 }
-function __c180(j: number): any {
+function __c188(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14241,7 +14929,7 @@ function __c180(j: number): any {
       ).annotate({ identifier: "AdminListUserSessionsRequest" });
   }
 }
-function __c181(j: number): any {
+function __c189(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14257,23 +14945,23 @@ function __c181(j: number): any {
           LastActiveDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           DeviceType: S.optional(S.String),
           LastIPAddress: S.optional(SensitiveString),
-          LastLocation: S.optional(__S(5792, __c181, 0)),
+          LastLocation: S.optional(__S(6048, __c189, 0)),
           OriginSessionId: S.optional(S.String),
           IsCurrentSession: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "SessionDescriptionType" });
     case 2:
-      return S.Array(__S(5793, __c181, 1));
+      return S.Array(__S(6049, __c189, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Sessions: S.optional(__S(5794, __c181, 2)),
+          Sessions: S.optional(__S(6050, __c189, 2)),
           NextToken: S.optional(S.String),
         }).pipe(ns),
       ).annotate({ identifier: "AdminListUserSessionsResponse" });
   }
 }
-function __c182(j: number): any {
+function __c190(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14283,19 +14971,20 @@ function __c182(j: number): any {
       ).annotate({ identifier: "AdminRemoveUserFromGroupRequest" });
   }
 }
-function __c183(j: number): any {
+function __c191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           UserPoolId: S.String,
           Username: SensitiveString,
-          ClientMetadata: S.optional(__S(4704, __c147, 0)),
+          ClientMetadata: S.optional(__S(4960, __c155, 0)),
+          MessageAction: S.optional(S.String),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "AdminResetUserPasswordRequest" });
   }
 }
-function __c184(j: number): any {
+function __c192(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14303,16 +14992,16 @@ function __c184(j: number): any {
           UserPoolId: S.String,
           ClientId: SensitiveString,
           ChallengeName: S.String,
-          ChallengeResponses: S.optional(__S(4704, __c147, 0)),
+          ChallengeResponses: S.optional(__S(5728, __c179, 0)),
           Session: S.optional(SensitiveString),
-          AnalyticsMetadata: S.optional(__S(5504, __c172, 0)),
-          ContextData: S.optional(__S(5410, __c169, 2)),
-          ClientMetadata: S.optional(__S(4704, __c147, 0)),
+          AnalyticsMetadata: S.optional(__S(5760, __c180, 0)),
+          ContextData: S.optional(__S(5666, __c177, 2)),
+          ClientMetadata: S.optional(__S(4960, __c155, 0)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "AdminRespondToAuthChallengeRequest" });
   }
 }
-function __c185(j: number): any {
+function __c193(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14325,22 +15014,22 @@ function __c185(j: number): any {
       ).annotate({ identifier: "AdminRevokeUserSessionRequest" });
   }
 }
-function __c186(j: number): any {
+function __c194(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          SMSMfaSettings: S.optional(__S(6016, __c188, 0)),
-          SoftwareTokenMfaSettings: S.optional(__S(6016, __c188, 0)),
-          EmailMfaSettings: S.optional(__S(6016, __c188, 0)),
-          WebAuthnMfaSettings: S.optional(__S(5984, __c187, 0)),
+          SMSMfaSettings: S.optional(__S(6272, __c196, 0)),
+          SoftwareTokenMfaSettings: S.optional(__S(6272, __c196, 0)),
+          EmailMfaSettings: S.optional(__S(6272, __c196, 0)),
+          WebAuthnMfaSettings: S.optional(__S(6240, __c195, 0)),
           Username: SensitiveString,
           UserPoolId: S.String,
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "AdminSetUserMFAPreferenceRequest" });
   }
 }
-function __c187(j: number): any {
+function __c195(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ Enabled: S.optional(S.Boolean) })).annotate({
@@ -14348,7 +15037,7 @@ function __c187(j: number): any {
       });
   }
 }
-function __c188(j: number): any {
+function __c196(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14356,7 +15045,7 @@ function __c188(j: number): any {
       ).annotate({ identifier: "SMSMfaSettingsType" });
   }
 }
-function __c189(j: number): any {
+function __c197(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14369,19 +15058,19 @@ function __c189(j: number): any {
       ).annotate({ identifier: "AdminSetUserPasswordRequest" });
   }
 }
-function __c190(j: number): any {
+function __c198(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           UserPoolId: S.String,
           Username: SensitiveString,
-          MFAOptions: __S(4833, __c151, 1),
+          MFAOptions: __S(5089, __c159, 1),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "AdminSetUserSettingsRequest" });
   }
 }
-function __c191(j: number): any {
+function __c199(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14394,7 +15083,7 @@ function __c191(j: number): any {
       ).annotate({ identifier: "AdminUpdateAuthEventFeedbackRequest" });
   }
 }
-function __c192(j: number): any {
+function __c200(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14407,20 +15096,20 @@ function __c192(j: number): any {
       ).annotate({ identifier: "AdminUpdateDeviceStatusRequest" });
   }
 }
-function __c193(j: number): any {
+function __c201(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           UserPoolId: S.String,
           Username: SensitiveString,
-          UserAttributes: __S(4801, __c150, 1),
-          ClientMetadata: S.optional(__S(4704, __c147, 0)),
+          UserAttributes: __S(5057, __c158, 1),
+          ClientMetadata: S.optional(__S(4960, __c155, 0)),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "AdminUpdateUserAttributesRequest" });
   }
 }
-function __c194(j: number): any {
+function __c202(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14430,7 +15119,36 @@ function __c194(j: number): any {
       ).annotate({ identifier: "AdminUserGlobalSignOutRequest" });
   }
 }
-function __c195(j: number): any {
+function __c203(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          UserPoolId: S.String,
+          ManagedLoginBrandingId: S.String,
+          ClientId: SensitiveString,
+        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
+      ).annotate({ identifier: "AssociateManagedLoginBrandingRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({ ManagedLoginBrandingAssociation: __S(6528, __c204, 0) }).pipe(ns),
+      ).annotate({ identifier: "AssociateManagedLoginBrandingResponse" });
+  }
+}
+function __c204(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          UserPoolId: S.String,
+          ManagedLoginBrandingId: S.String,
+          ClientId: SensitiveString,
+          CreationDate: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
+        }),
+      ).annotate({ identifier: "ManagedLoginBrandingAssociationType" });
+  }
+}
+function __c205(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14450,7 +15168,34 @@ function __c195(j: number): any {
       ).annotate({ identifier: "AssociateSoftwareTokenResponse" });
   }
 }
-function __c196(j: number): any {
+function __c206(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({ UserPoolId: S.String, TermsId: S.String, ClientId: SensitiveString }).pipe(
+          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
+        ),
+      ).annotate({ identifier: "AssociateTermsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({ TermsAssociation: __S(6624, __c207, 0) }).pipe(ns),
+      ).annotate({ identifier: "AssociateTermsResponse" });
+  }
+}
+function __c207(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          UserPoolId: S.String,
+          TermsId: S.String,
+          ClientId: SensitiveString,
+          CreationDate: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
+        }),
+      ).annotate({ identifier: "TermsAssociationType" });
+  }
+}
+function __c208(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14460,7 +15205,7 @@ function __c196(j: number): any {
       ).annotate({ identifier: "CancelPointInTimeRecoveryRequest" });
   }
 }
-function __c197(j: number): any {
+function __c209(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14472,7 +15217,7 @@ function __c197(j: number): any {
         }),
       ).annotate({ identifier: "RestorePreviewType" });
     case 1:
-      return S.Array(__S(6304, __c197, 0));
+      return S.Array(__S(6688, __c209, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -14480,16 +15225,16 @@ function __c197(j: number): any {
           RestoreStatus: S.optional(S.String),
           RestoreTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
           TriggerTimestamp: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          RestorePreview: S.optional(__S(6305, __c197, 1)),
+          RestorePreview: S.optional(__S(6689, __c209, 1)),
         }),
       ).annotate({ identifier: "RestorationType" });
     case 3:
       return S.suspend(() =>
-        S.Struct({ Restoration: S.optional(__S(6306, __c197, 2)) }).pipe(ns),
+        S.Struct({ Restoration: S.optional(__S(6690, __c209, 2)) }).pipe(ns),
       ).annotate({ identifier: "CancelPointInTimeRecoveryResponse" });
   }
 }
-function __c198(j: number): any {
+function __c210(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14503,7 +15248,7 @@ function __c198(j: number): any {
       ).annotate({ identifier: "ChangePasswordRequest" });
   }
 }
-function __c199(j: number): any {
+function __c211(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14513,18 +15258,18 @@ function __c199(j: number): any {
       ).annotate({ identifier: "CompleteWebAuthnRegistrationRequest" });
   }
 }
-function __c200(j: number): any {
+function __c212(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ PasswordVerifier: S.optional(S.String), Salt: S.optional(S.String) }),
+        S.Struct({ PasswordVerifier: S.optional(SensitiveString), Salt: S.optional(S.String) }),
       ).annotate({ identifier: "DeviceSecretVerifierConfigType" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           AccessToken: SensitiveString,
           DeviceKey: S.String,
-          DeviceSecretVerifierConfig: S.optional(__S(6400, __c200, 0)),
+          DeviceSecretVerifierConfig: S.optional(__S(6784, __c212, 0)),
           DeviceName: S.optional(S.String),
         }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
@@ -14536,7 +15281,7 @@ function __c200(j: number): any {
       ).annotate({ identifier: "ConfirmDeviceResponse" });
   }
 }
-function __c201(j: number): any {
+function __c213(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14544,82 +15289,26 @@ function __c201(j: number): any {
           ClientId: SensitiveString,
           SecretHash: S.optional(SensitiveString),
           Username: SensitiveString,
-          ConfirmationCode: S.String,
+          ConfirmationCode: SensitiveString,
           Password: SensitiveString,
-          AnalyticsMetadata: S.optional(__S(5504, __c172, 0)),
-          UserContextData: S.optional(__S(6464, __c202, 0)),
-          ClientMetadata: S.optional(__S(4704, __c147, 0)),
+          AnalyticsMetadata: S.optional(__S(5760, __c180, 0)),
+          UserContextData: S.optional(__S(6848, __c214, 0)),
+          ClientMetadata: S.optional(__S(4960, __c155, 0)),
         }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
         ),
       ).annotate({ identifier: "ConfirmForgotPasswordRequest" });
   }
 }
-function __c202(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({ IpAddress: S.optional(S.String), EncodedData: S.optional(S.String) }),
-      ).annotate({ identifier: "UserContextDataType" });
-  }
-}
-function __c203(j: number): any {
+function __c214(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ClientId: SensitiveString,
-          SecretHash: S.optional(SensitiveString),
-          Username: SensitiveString,
-          ConfirmationCode: S.String,
-          ForceAliasCreation: S.optional(S.Boolean),
-          AnalyticsMetadata: S.optional(__S(5504, __c172, 0)),
-          UserContextData: S.optional(__S(6464, __c202, 0)),
-          ClientMetadata: S.optional(__S(4704, __c147, 0)),
-          Session: S.optional(SensitiveString),
-        }).pipe(
-          T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules, T.NoAuth()),
-        ),
-      ).annotate({ identifier: "ConfirmSignUpRequest" });
-    case 1:
-      return S.suspend(() => S.Struct({ Session: S.optional(SensitiveString) }).pipe(ns)).annotate({
-        identifier: "ConfirmSignUpResponse",
-      });
-  }
-}
-function __c204(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          UserPoolId: S.String,
-          ClientId: SensitiveString,
-          PolicyName: S.String,
-          CacheDuration: S.optional(S.Number),
-          URLPatterns: __S(4992, __c156, 0),
-        }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
-      ).annotate({ identifier: "CreateCIMDPolicyRequest" });
-  }
-}
-function __c205(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          UserPoolId: S.String,
-          CIMDPolicyId: S.String,
-          ClientId: S.optional(SensitiveString),
-          PolicyName: S.String,
-          CacheDuration: S.optional(S.Number),
-          URLPatterns: S.optional(__S(4992, __c156, 0)),
-          CreationDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
-          LastModifiedDate: S.optional(S.Date.pipe(T.TimestampFormat("epoch-seconds"))),
+          IpAddress: S.optional(SensitiveString),
+          EncodedData: S.optional(SensitiveString),
         }),
-      ).annotate({ identifier: "CIMDPolicyType" });
-    case 1:
-      return S.suspend(() => S.Struct({ CIMDPolicy: __S(6560, __c205, 0) }).pipe(ns)).annotate({
-        identifier: "CreateCIMDPolicyResponse",
-      });
+      ).annotate({ identifier: "UserContextDataType" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

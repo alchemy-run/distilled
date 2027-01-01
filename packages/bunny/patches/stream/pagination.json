@@ -1,0 +1,27 @@
+{
+  "description": "The spec does not mark the video and collection lists as paginated, so callers read one page. `GET /library/{libraryId}/videos` and `GET /library/{libraryId}/collections` page by number: `page` is 1-based (`page=0` answers page 1), `itemsPerPage` is the page size (100 when absent, clamped to 10..1000: `itemsPerPage=1` returned 10 items and `\"itemsPerPage\":10`), and the body is `{ totalItems, currentPage, itemsPerPage, items }` where `currentPage` echoes the page asked for. Observed live 2026-12-18/19 with 11 collections and 11 videos and `itemsPerPage=10`: page 1 -> 10 items, `currentPage: 1, totalItems: 11`; page 2 -> 1 item; page 3 -> 200 with `items: []`, `currentPage: 3`. `outputToken` is `currentPage`, which never runs ahead of the request, so core `paginatePageNumber` adds one per page and stops at the empty page.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#VideoList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "outputToken": "currentPage",
+        "items": "items",
+        "pageSize": "itemsPerPage"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.stream#CollectionList/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "outputToken": "currentPage",
+        "items": "items",
+        "pageSize": "itemsPerPage"
+      }
+    }
+  ]
+}

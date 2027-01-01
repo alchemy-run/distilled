@@ -1,0 +1,86 @@
+{
+  "description": "DopplerHQ/terraform-provider-doppler at f42855182d0d695ffdd3011da7a8134d498239b1 (https://github.com/DopplerHQ/terraform-provider-doppler/blob/f42855182d0d695ffdd3011da7a8134d498239b1/doppler/api.go and models.go). CreateWebhook sends enabled; UpdateWebhook sends null for an unset name. Create, update, enable and disable decode the same WebhookResponse as retrieve. Expose those responses using the existing retrieve shape.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#WebhooksAddRequest/members/enabled",
+      "value": {
+        "target": "smithy.api#Boolean",
+        "traits": {
+          "smithy.api#documentation": "Whether the webhook is initially enabled."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#WebhooksUpdateRequest/members/name/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#WebhooksGetResponseWebhook/members/name/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#WebhooksListResponseWebhooksItem/members/name/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.doppler.api#WebhooksAddResponse/members/body"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#WebhooksAddResponse/members/webhook",
+      "value": {
+        "target": "com.doppler.api#WebhooksGetResponseWebhook",
+        "traits": {
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.doppler.api#WebhooksUpdateResponse/members/body"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#WebhooksUpdateResponse/members/webhook",
+      "value": {
+        "target": "com.doppler.api#WebhooksGetResponseWebhook",
+        "traits": {
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.doppler.api#WebhooksEnableResponse/members/body"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#WebhooksEnableResponse/members/webhook",
+      "value": {
+        "target": "com.doppler.api#WebhooksGetResponseWebhook",
+        "traits": {
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.doppler.api#WebhooksDisableResponse/members/body"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.doppler.api#WebhooksDisableResponse/members/webhook",
+      "value": {
+        "target": "com.doppler.api#WebhooksGetResponseWebhook",
+        "traits": {
+          "smithy.api#required": {}
+        }
+      }
+    }
+  ]
+}

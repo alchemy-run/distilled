@@ -16,11 +16,6 @@
  *             `parameters.retry_after` (seconds), which becomes the error's
  *             `retryAfter`, so the retry policy waits as long as Telegram
  *             asks.
- *
- * Because the token is in the URL, an `HttpClientError` (a transport failure,
- * or a body read that breaks off) would name it in its message and its
- * request. The protocol replaces the token in that error's request URL with
- * `<token>` before the error leaves the SDK.
  */
 
 import { TooManyRequests } from "@distilled.cloud/core/errors";
@@ -32,11 +27,7 @@ import {
   type RestErrorInfo,
 } from "@distilled.cloud/core/protocol-rest";
 import * as Duration from "effect/Duration";
-import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
-import * as HttpClientError from "effect/http/HttpClientError";
-import * as HttpClientRequest from "effect/http/HttpClientRequest";
-import type * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Redacted from "effect/Redacted";
 import { Credentials } from "./credentials.ts";
 import { TelegramParseError, UnknownTelegramError, type TelegramServiceError } from "./errors.ts";
@@ -100,40 +91,6 @@ const RestProtocol = /*@__PURE__*/ restProtocol({
   unknownError: (info) => new UnknownTelegramError(unknownErrorProps(info)),
   parseError: ({ body, cause }) => new TelegramParseError({ body, cause }),
 });
-
-/** What every `HttpClientError` reason class takes. */
-interface ReasonProps {
-  readonly request: HttpClientRequest.HttpClientRequest;
-  readonly response?: HttpClientResponse.HttpClientResponse;
-  readonly cause?: unknown;
-  readonly description?: string;
-}
-
-/** `/bot<token>` in a request URL. */
-const TOKEN_SEGMENT = /\/bot[^/?#]+/;
-
-/** `error` with `<token>` in place of the bot token in its request URL. */
-const withoutToken = (error: HttpClientError.HttpClientError): HttpClientError.HttpClientError => {
-  const reason = error.reason;
-  const url = reason.request.url;
-  if (!TOKEN_SEGMENT.test(url)) return error;
-  const request = HttpClientRequest.setUrl(
-    reason.request,
-    url.replace(TOKEN_SEGMENT, "/bot<token>"),
-  );
-  const props: ReasonProps = {
-    request,
-    ...("response" in reason ? { response: reason.response } : {}),
-    ...(reason.cause !== undefined ? { cause: reason.cause } : {}),
-    ...(reason.description !== undefined ? { description: reason.description } : {}),
-  };
-  // Every reason class takes these props; the response errors also need
-  // `response`, which `props` carries for them.
-  const Reason = reason.constructor as new (
-    props: ReasonProps,
-  ) => HttpClientError.HttpClientErrorReason;
-  return new HttpClientError.HttpClientError({ reason: new Reason(props) });
-};
 
 type FileValue = Blob | Uint8Array | ArrayBuffer;
 
@@ -199,15 +156,7 @@ const attachNestedFiles = (input: unknown): unknown => {
   return next === 0 ? input : { ...out, ...parts };
 };
 
-// Outside the object literal: there, `satisfies` would infer the effect's
-// error and requirements from `Protocol<unknown, unknown>` as `unknown`.
-const call = (op: Operation, input: unknown) =>
-  Effect.catchIf(
-    // The REST protocol always has `call`.
-    RestProtocol.call!(op, attachNestedFiles(input)),
-    HttpClientError.isHttpClientError,
-    (error) => Effect.fail(withoutToken(error)),
-  );
+const call = (op: Operation, input: unknown) => RestProtocol.call!(op, attachNestedFiles(input));
 
 const encode: typeof RestProtocol.encode = (args) =>
   RestProtocol.encode({ ...args, input: attachNestedFiles(args.input) });

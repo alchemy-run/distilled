@@ -74,26 +74,18 @@ export type AnthropicBeta =
   | "message-threads-2026-08-12"
   | "analytics-usage-cost-2026-08-24"
   | "experimental-claude-tag-2026-10-21"
-  | "message-batches-2024-09-24"
-  | "prompt-caching-2024-07-31"
-  | "pdfs-2024-09-25"
-  | "token-counting-2024-11-01"
-  | "token-efficient-tools-2025-02-19"
-  | "files-api-2025-04-14"
-  | "extended-cache-ttl-2025-04-11"
-  | "skills-2025-10-02"
-  | "cache-diagnosis-2026-04-07"
-  | "ce-user-management-2026-07-13"
   | "admin-ip-allowlist-2026-10-22"
   | "ce-claude-code-managed-settings-2026-10-06"
   | "ce-connectors-2026-09-16"
   | "ce-project-tags-2026-10-09"
   | "efs-2026-10-01"
   | "google-managed-data-controls-2026-09-01"
+  | "mcp-client-2026-11-21"
   | "platform-efs-attestation-2026-11-05"
+  | "resumption-2026-10-08"
+  | "thinking-display-titles-2026-12-01"
   | "user-profiles-billing-2026-10-01"
   | (string & {});
-/** This endpoint is in beta: requests must send `mcp-tunnels-2026-06-22` in this header. */
 export type ArchiveTunnelRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ArchiveTunnelRequest {
   /** ID of the tunnel (`tnl_...`). */
@@ -105,9 +97,10 @@ export interface ArchiveTunnelRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+export type BetaTunnelType = "tunnel";
 /** An MCP tunnel. */
 export interface BetaTunnel {
-  type: string;
+  type: BetaTunnelType;
   /** Unique identifier for the tunnel, prefixed with `tnl_`. */
   id: string;
   /** Anthropic-assigned hostname for the tunnel. MCP server URLs whose host is a subdomain of this value are routed through the tunnel. Globally unique and never reused, even after the tunnel is archived. */
@@ -119,7 +112,6 @@ export interface BetaTunnel {
   /** RFC 3339 datetime string indicating when the tunnel was archived. Null if it is not archived. */
   archived_at: string | null;
 }
-/** This endpoint is in beta: requests must send `mcp-tunnels-2026-06-22` in this header. */
 export type ArchiveTunnelCertificateRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ArchiveTunnelCertificateRequest {
   /** ID of the tunnel (`tnl_...`). */
@@ -133,9 +125,10 @@ export interface ArchiveTunnelCertificateRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+export type BetaTunnelCertificateType = "tunnel_certificate";
 /** A CA certificate attached to a tunnel. */
 export interface BetaTunnelCertificate {
-  type: string;
+  type: BetaTunnelCertificateType;
   /** Unique identifier for the certificate, prefixed with `tcrt_`. */
   id: string;
   /** ID of the tunnel the certificate is registered against. */
@@ -149,7 +142,6 @@ export interface BetaTunnelCertificate {
   /** RFC 3339 datetime string indicating when the certificate was archived. Null if it is still in the trusted set. */
   archived_at: string | null;
 }
-/** This endpoint is in beta: requests must send `mcp-tunnels-2026-06-22` in this header. */
 export type CreateTunnelRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface CreateTunnelRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
@@ -161,7 +153,6 @@ export interface CreateTunnelRequest {
   /** Optional human-readable name for the tunnel (1-255 characters). */
   display_name?: string | null | undefined;
 }
-/** This endpoint is in beta: requests must send `mcp-tunnels-2026-06-22` in this header. */
 export type CreateTunnelCertificateRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface CreateTunnelCertificateRequest {
   /** ID of the tunnel (`tnl_...`). */
@@ -175,7 +166,6 @@ export interface CreateTunnelCertificateRequest {
   /** PEM-encoded X.509 CA certificate. Must contain exactly one certificate and no private-key material. Maximum 8KB. */
   ca_certificate_pem: string;
 }
-/** This endpoint is in beta: requests must send `mcp-tunnels-2026-06-22` in this header. */
 export type GetTunnelRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface GetTunnelRequest {
   /** ID of the tunnel (`tnl_...`). */
@@ -187,7 +177,6 @@ export interface GetTunnelRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
-/** This endpoint is in beta: requests must send `mcp-tunnels-2026-06-22` in this header. */
 export type GetTunnelCertificateRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface GetTunnelCertificateRequest {
   /** ID of the tunnel (`tnl_...`). */
@@ -201,7 +190,6 @@ export interface GetTunnelCertificateRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
-/** This endpoint is in beta: requests must send `mcp-tunnels-2026-06-22` in this header. */
 export type ListTunnelCertificatesRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ListTunnelCertificatesRequest {
   /** ID of the tunnel (`tnl_...`). */
@@ -228,7 +216,6 @@ export interface BetaListTunnelCertificatesResponse {
   /** Pagination cursor for the next page, or null if no more results. */
   next_page: string | null;
 }
-/** This endpoint is in beta: requests must send `mcp-tunnels-2026-06-22` in this header. */
 export type ListTunnelsRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ListTunnelsRequest {
   /** Maximum number of tunnels to return per page. Defaults to 20, maximum 1000. */
@@ -253,7 +240,6 @@ export interface BetaListTunnelsResponse {
   /** Pagination cursor for the next page, or null if no more results. */
   next_page: string | null;
 }
-/** This endpoint is in beta: requests must send `mcp-tunnels-2026-06-22` in this header. */
 export type RevealTunnelTokenRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface RevealTunnelTokenRequest {
   /** ID of the tunnel (`tnl_...`). */
@@ -265,15 +251,15 @@ export interface RevealTunnelTokenRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+export type BetaTunnelTokenType = "tunnel_token";
 /** A tunnel's connector token. */
 export interface BetaTunnelToken {
-  type: string;
+  type: BetaTunnelTokenType;
   /** Stable identifier for the current token value. Changes when the token is rotated. */
   id: string;
   /** The connector token used to run the tunnel. Treat as a credential. */
   tunnel_token: Redacted.Redacted<string>;
 }
-/** This endpoint is in beta: requests must send `mcp-tunnels-2026-06-22` in this header. */
 export type RotateTunnelTokenRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface RotateTunnelTokenRequest {
   /** ID of the tunnel (`tnl_...`). */

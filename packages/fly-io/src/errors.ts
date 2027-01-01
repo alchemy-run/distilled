@@ -27,7 +27,7 @@ export {
 } from "@distilled.cloud/core/errors";
 import * as Category from "@distilled.cloud/core/category";
 import type { DefaultErrors as CoreDefaultErrors } from "@distilled.cloud/core/errors";
-import { API_ERRORS, UnknownErrorFields } from "@distilled.cloud/core/errors";
+import { API_ERRORS, ResponseErrorFields, UnknownErrorFields } from "@distilled.cloud/core/errors";
 import * as Schema from "@distilled.cloud/core/schema-lite-typed";
 import { applyErrorMatchers } from "@distilled.cloud/core/trait";
 
@@ -56,6 +56,7 @@ export class SpritesNotEnabled
   extends /*@__PURE__*/ Schema.TaggedError<SpritesNotEnabled>()("SpritesNotEnabled", {
     code: /*@__PURE__*/ Schema.optional(Schema.Int),
     message: /*@__PURE__*/ Schema.optional(Schema.String),
+    ...ResponseErrorFields,
   }).pipe(Category.withAuthError) {}
 applyErrorMatchers(SpritesNotEnabled, [
   { status: 401, message: { matches: "[Ss]prites not enabled" } },
@@ -74,7 +75,7 @@ export type ClientErrors = UnknownFlyIoError | FlyIoParseError;
 export type DefaultErrors = CoreDefaultErrors | ClientErrors;
 
 /**
- * The errors declared on the Fly.io services (Machines, MPG and Sprites):
+ * The errors declared on the Fly.io services (Machines and Sprites):
  * any operation can return them, and every generated operation lists them
  * as its `serviceErrors`. Each of core's status classes: the protocols build
  * the one for a failed response's status when the operation's own classes

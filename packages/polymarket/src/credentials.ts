@@ -26,6 +26,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -107,6 +108,22 @@ export class Credentials
     "PolymarketCredentials",
   ) {}
 
+/**
+ * The hosts of the operations that send no credentials. Default
+ * {@link DEFAULT_BASE_URLS}; `credentials`, `CredentialsFromEnv` and
+ * `PublicCredentials` set it to their `baseUrls`.
+ */
+export const ApiBaseUrls = /*@__PURE__*/ Context.Reference<Effect.Effect<BaseUrls>>(
+  "PolymarketApiBaseUrls",
+  { defaultValue: () => Effect.succeed(DEFAULT_BASE_URLS) },
+);
+
+const withBaseUrls = (checked: CheckedConfig): Layer.Layer<Credentials> =>
+  Layer.mergeAll(
+    Layer.succeed(Credentials, Effect.succeed(checked)),
+    Layer.succeed(ApiBaseUrls, Effect.succeed(checked.baseUrls)),
+  );
+
 const withoutClob = (config: Config): CheckedConfig => ({
   relayer: config.relayer,
   perps: config.perps,
@@ -120,17 +137,24 @@ const withoutClob = (config: Config): CheckedConfig => ({
  */
 export const check = (config: Config): Effect.Effect<CheckedConfig, ConfigError> => {
   const clob = config.clob;
-  return clob === undefined
-    ? Effect.succeed(withoutClob(config))
-    : Effect.map(decodeSecret(Redacted.value(clob.secret)), (key) => ({
-        ...withoutClob(config),
-        clob: {
-          address: clob.address,
-          apiKey: clob.apiKey,
-          key: Redacted.make(key),
-          passphrase: clob.passphrase,
-        },
-      }));
+  return Effect.gen(function* () {
+    const baseUrls: { -readonly [K in keyof BaseUrls]: string } = { ...config.baseUrls };
+    for (const api of Object.keys(DEFAULT_BASE_URLS) as Array<keyof BaseUrls>) {
+      baseUrls[api] = yield* checkBaseUrl(`Polymarket ${api} base URL`, baseUrls[api]);
+    }
+    const checked = { ...withoutClob(config), baseUrls };
+    if (clob === undefined) return checked;
+    const key = yield* decodeSecret(Redacted.value(clob.secret));
+    return {
+      ...checked,
+      clob: {
+        address: clob.address,
+        apiKey: clob.apiKey,
+        key: Redacted.make(key),
+        passphrase: clob.passphrase,
+      },
+    };
+  });
 };
 
 const optionalString = (name: string) =>
@@ -230,11 +254,8 @@ const fromEnvironment: Effect.Effect<Config, ConfigError> = /*@__PURE__*/ envCon
  * once: when the layer is built. It fails with `ConfigError` for a group
  * that is partly set or a CLOB secret that is not base64.
  */
-export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.effect(
-  Credentials,
-  /*@__PURE__*/ Effect.map(/*@__PURE__*/ Effect.flatMap(fromEnvironment, check), (checked) =>
-    Effect.succeed(checked),
-  ),
+export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.unwrap(
+  /*@__PURE__*/ Effect.map(/*@__PURE__*/ Effect.flatMap(fromEnvironment, check), withBaseUrls),
 );
 
 /**
@@ -248,8 +269,7 @@ export const credentials = (config: {
   readonly perps?: PerpsCredentials;
   readonly baseUrls?: Partial<BaseUrls>;
 }): Layer.Layer<Credentials, ConfigError> =>
-  Layer.effect(
-    Credentials,
+  Layer.unwrap(
     Effect.map(
       check({
         clob: config.clob,
@@ -257,12 +277,11 @@ export const credentials = (config: {
         perps: config.perps,
         baseUrls: { ...DEFAULT_BASE_URLS, ...config.baseUrls },
       }),
-      (checked) => Effect.succeed(checked),
+      withBaseUrls,
     ),
   );
 
 /** Public endpoints only: no credentials, production hosts. */
-export const PublicCredentials: Layer.Layer<Credentials> = /*@__PURE__*/ Layer.succeed(
-  Credentials,
-  /*@__PURE__*/ Effect.succeed({ baseUrls: DEFAULT_BASE_URLS }),
-);
+export const PublicCredentials: Layer.Layer<Credentials> = /*@__PURE__*/ withBaseUrls({
+  baseUrls: DEFAULT_BASE_URLS,
+});

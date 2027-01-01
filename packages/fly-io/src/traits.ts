@@ -9,6 +9,7 @@
 export {
   Body,
   Header,
+  IdempotencyToken,
   Query,
   Label,
   Http,
@@ -35,6 +36,7 @@ export {
 } from "@distilled.cloud/core/trait";
 
 export {
+  BinaryResponse,
   RawResponse,
   RawResponseRoot,
   SensitiveValue,
@@ -42,3 +44,5 @@ export {
   rawResponseRootSymbol,
   sensitiveValueSymbol,
 } from "@distilled.cloud/core/protocol-rest";
+
+export { execFrames } from "./exec-frames.ts";

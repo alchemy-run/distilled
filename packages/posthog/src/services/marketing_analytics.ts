@@ -66,7 +66,7 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -76,15 +76,13 @@ export class NotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export interface CreateMarketingAnalyticsTestMappingRequest {
+/** The conversion_goal_id of every configured goal, in the new display order. Must hold each configured goal exactly once. */
+export type CreateMarketingAnalyticsConversionGoalsReorderRequestOrderedIdsList = Array<string>;
+export interface CreateMarketingAnalyticsConversionGoalsReorderRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
-}
-export interface CreateMarketingAnalyticsTestMappingResponse {}
-export interface DeleteMarketingAnalyticsConversionGoalDestroyRequest {
-  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
-  project_id: string;
-  conversion_goal_id: string;
+  /** The conversion_goal_id of every configured goal, in the new display order. Must hold each configured goal exactly once. */
+  ordered_ids: CreateMarketingAnalyticsConversionGoalsReorderRequestOrderedIdsList;
 }
 export type PropertyOperator =
   | "exact"
@@ -126,6 +124,8 @@ export type PropertyOperator =
   | "semver_wildcard"
   | "icontains_multi"
   | "not_icontains_multi";
+/** Event properties */
+export type EventPropertyFilterType = "event";
 export type EventPropertyFilterValueCase0Item = string | number | boolean;
 export type EventPropertyFilterValueCase0List = Array<EventPropertyFilterValueCase0Item>;
 export type EventPropertyFilterValue =
@@ -138,9 +138,11 @@ export interface EventPropertyFilter {
   label?: string | null | undefined;
   operator?: PropertyOperator | (string & {}) | null | undefined;
   /** Event properties */
-  type?: string | undefined;
+  type?: EventPropertyFilterType | (string & {}) | undefined;
   value?: EventPropertyFilterValue | null | undefined;
 }
+/** Person properties */
+export type PersonPropertyFilterType = "person";
 export type PersonPropertyFilterValueCase0Item = string | number | boolean;
 export type PersonPropertyFilterValueCase0List = Array<PersonPropertyFilterValueCase0Item>;
 export type PersonPropertyFilterValue =
@@ -153,9 +155,11 @@ export interface PersonPropertyFilter {
   label?: string | null | undefined;
   operator?: PropertyOperator | (string & {}) | undefined;
   /** Person properties */
-  type?: string | undefined;
+  type?: PersonPropertyFilterType | (string & {}) | undefined;
   value?: PersonPropertyFilterValue | null | undefined;
 }
+/** Top-level columns on the persons table (e.g. created_at), not properties JSON */
+export type PersonMetadataPropertyFilterType = "person_metadata";
 export type PersonMetadataPropertyFilterValueCase0Item = string | number | boolean;
 export type PersonMetadataPropertyFilterValueCase0List =
   Array<PersonMetadataPropertyFilterValueCase0Item>;
@@ -169,10 +173,11 @@ export interface PersonMetadataPropertyFilter {
   label?: string | null | undefined;
   operator: PropertyOperator | (string & {});
   /** Top-level columns on the persons table (e.g. created_at), not properties JSON */
-  type?: string | undefined;
+  type?: PersonMetadataPropertyFilterType | (string & {}) | undefined;
   value?: PersonMetadataPropertyFilterValue | null | undefined;
 }
 export type Key10 = "tag_name" | "text" | "href" | "selector";
+export type ElementPropertyFilterType = "element";
 export type ElementPropertyFilterValueCase0Item = string | number | boolean;
 export type ElementPropertyFilterValueCase0List = Array<ElementPropertyFilterValueCase0Item>;
 export type ElementPropertyFilterValue =
@@ -184,9 +189,10 @@ export interface ElementPropertyFilter {
   key?: Key10 | (string & {}) | undefined;
   label?: string | null | undefined;
   operator?: PropertyOperator | (string & {}) | undefined;
-  type?: string | undefined;
+  type?: ElementPropertyFilterType | (string & {}) | undefined;
   value?: ElementPropertyFilterValue | null | undefined;
 }
+export type EventMetadataPropertyFilterType = "event_metadata";
 export type EventMetadataPropertyFilterValueCase0Item = string | number | boolean;
 export type EventMetadataPropertyFilterValueCase0List =
   Array<EventMetadataPropertyFilterValueCase0Item>;
@@ -199,9 +205,10 @@ export interface EventMetadataPropertyFilter {
   key?: string | undefined;
   label?: string | null | undefined;
   operator?: PropertyOperator | (string & {}) | undefined;
-  type?: string | undefined;
+  type?: EventMetadataPropertyFilterType | (string & {}) | undefined;
   value?: EventMetadataPropertyFilterValue | null | undefined;
 }
+export type SessionPropertyFilterType = "session";
 export type SessionPropertyFilterValueCase0Item = string | number | boolean;
 export type SessionPropertyFilterValueCase0List = Array<SessionPropertyFilterValueCase0Item>;
 export type SessionPropertyFilterValue =
@@ -213,19 +220,21 @@ export interface SessionPropertyFilter {
   key?: string | undefined;
   label?: string | null | undefined;
   operator?: PropertyOperator | (string & {}) | undefined;
-  type?: string | undefined;
+  type?: SessionPropertyFilterType | (string & {}) | undefined;
   value?: SessionPropertyFilterValue | null | undefined;
 }
+export type CohortPropertyFilterKey = "id";
+export type CohortPropertyFilterType = "cohort";
 export interface CohortPropertyFilter {
   /** Set by the feature flag API when the cohort is deleted or does not exist. */
   cohort_deleted?: boolean | null | undefined;
   /** Set by the feature flag API when the cohort does not exist, so it cannot be restored. */
   cohort_missing?: boolean | null | undefined;
   cohort_name?: string | null | undefined;
-  key?: string | undefined;
+  key?: CohortPropertyFilterKey | (string & {}) | undefined;
   label?: string | null | undefined;
   operator?: PropertyOperator | (string & {}) | null | undefined;
-  type?: string | undefined;
+  type?: CohortPropertyFilterType | (string & {}) | undefined;
   value?: number | undefined;
 }
 export type RecordingPropertyFilterKey =
@@ -233,6 +242,7 @@ export type RecordingPropertyFilterKey =
   | "active_seconds"
   | "inactive_seconds"
   | (string & {});
+export type RecordingPropertyFilterType = "recording";
 export type RecordingPropertyFilterValueCase0Item = string | number | boolean;
 export type RecordingPropertyFilterValueCase0List = Array<RecordingPropertyFilterValueCase0Item>;
 export type RecordingPropertyFilterValue =
@@ -244,9 +254,10 @@ export interface RecordingPropertyFilter {
   key?: RecordingPropertyFilterKey | undefined;
   label?: string | null | undefined;
   operator?: PropertyOperator | (string & {}) | undefined;
-  type?: string | undefined;
+  type?: RecordingPropertyFilterType | (string & {}) | undefined;
   value?: RecordingPropertyFilterValue | null | undefined;
 }
+export type LogEntryPropertyFilterType = "log_entry";
 export type LogEntryPropertyFilterValueCase0Item = string | number | boolean;
 export type LogEntryPropertyFilterValueCase0List = Array<LogEntryPropertyFilterValueCase0Item>;
 export type LogEntryPropertyFilterValue =
@@ -258,10 +269,11 @@ export interface LogEntryPropertyFilter {
   key?: string | undefined;
   label?: string | null | undefined;
   operator?: PropertyOperator | (string & {}) | undefined;
-  type?: string | undefined;
+  type?: LogEntryPropertyFilterType | (string & {}) | undefined;
   value?: LogEntryPropertyFilterValue | null | undefined;
 }
 export type GroupPropertyFilterGroupKeyNamesMap = { [key: string]: string | undefined };
+export type GroupPropertyFilterType = "group";
 export type GroupPropertyFilterValueCase0Item = string | number | boolean;
 export type GroupPropertyFilterValueCase0List = Array<GroupPropertyFilterValueCase0Item>;
 export type GroupPropertyFilterValue =
@@ -275,9 +287,11 @@ export interface GroupPropertyFilter {
   key?: string | undefined;
   label?: string | null | undefined;
   operator?: PropertyOperator | (string & {}) | undefined;
-  type?: string | undefined;
+  type?: GroupPropertyFilterType | (string & {}) | undefined;
   value?: GroupPropertyFilterValue | null | undefined;
 }
+/** Event property with "$feature/" prepended */
+export type FeaturePropertyFilterType = "feature";
 export type FeaturePropertyFilterValueCase0Item = string | number | boolean;
 export type FeaturePropertyFilterValueCase0List = Array<FeaturePropertyFilterValueCase0Item>;
 export type FeaturePropertyFilterValue =
@@ -290,9 +304,13 @@ export interface FeaturePropertyFilter {
   label?: string | null | undefined;
   operator?: PropertyOperator | (string & {}) | undefined;
   /** Event property with "$feature/" prepended */
-  type?: string | undefined;
+  type?: FeaturePropertyFilterType | (string & {}) | undefined;
   value?: FeaturePropertyFilterValue | null | undefined;
 }
+/** Only flag_evaluates_to operator is allowed for flag dependencies */
+export type FlagPropertyFilterOperator = "flag_evaluates_to";
+/** Feature flag dependency */
+export type FlagPropertyFilterType = "flag";
 /** The value can be true, false, or a variant name */
 export type FlagPropertyFilterValue = boolean | string;
 export interface FlagPropertyFilter {
@@ -300,12 +318,13 @@ export interface FlagPropertyFilter {
   key?: string | undefined;
   label?: string | null | undefined;
   /** Only flag_evaluates_to operator is allowed for flag dependencies */
-  operator?: string | undefined;
+  operator?: FlagPropertyFilterOperator | (string & {}) | undefined;
   /** Feature flag dependency */
-  type?: string | undefined;
+  type?: FlagPropertyFilterType | (string & {}) | undefined;
   /** The value can be true, false, or a variant name */
   value?: FlagPropertyFilterValue | undefined;
 }
+export type HogQLPropertyFilterType = "hogql";
 export type HogQLPropertyFilterValueCase0Item = string | number | boolean;
 export type HogQLPropertyFilterValueCase0List = Array<HogQLPropertyFilterValueCase0Item>;
 export type HogQLPropertyFilterValue =
@@ -316,12 +335,14 @@ export type HogQLPropertyFilterValue =
 export interface HogQLPropertyFilter {
   key?: string | undefined;
   label?: string | null | undefined;
-  type?: string | undefined;
+  type?: HogQLPropertyFilterType | (string & {}) | undefined;
   value?: HogQLPropertyFilterValue | null | undefined;
 }
+export type EmptyPropertyFilterType = "empty";
 export interface EmptyPropertyFilter {
-  type?: string | undefined;
+  type?: EmptyPropertyFilterType | (string & {}) | undefined;
 }
+export type DataWarehousePropertyFilterType = "data_warehouse";
 export type DataWarehousePropertyFilterValueCase0Item = string | number | boolean;
 export type DataWarehousePropertyFilterValueCase0List =
   Array<DataWarehousePropertyFilterValueCase0Item>;
@@ -334,9 +355,10 @@ export interface DataWarehousePropertyFilter {
   key?: string | undefined;
   label?: string | null | undefined;
   operator?: PropertyOperator | (string & {}) | undefined;
-  type?: string | undefined;
+  type?: DataWarehousePropertyFilterType | (string & {}) | undefined;
   value?: DataWarehousePropertyFilterValue | null | undefined;
 }
+export type DataWarehousePersonPropertyFilterType = "data_warehouse_person_property";
 export type DataWarehousePersonPropertyFilterValueCase0Item = string | number | boolean;
 export type DataWarehousePersonPropertyFilterValueCase0List =
   Array<DataWarehousePersonPropertyFilterValueCase0Item>;
@@ -349,9 +371,10 @@ export interface DataWarehousePersonPropertyFilter {
   key?: string | undefined;
   label?: string | null | undefined;
   operator?: PropertyOperator | (string & {}) | undefined;
-  type?: string | undefined;
+  type?: DataWarehousePersonPropertyFilterType | (string & {}) | undefined;
   value?: DataWarehousePersonPropertyFilterValue | null | undefined;
 }
+export type ErrorTrackingIssueFilterType = "error_tracking_issue";
 export type ErrorTrackingIssueFilterValueCase0Item = string | number | boolean;
 export type ErrorTrackingIssueFilterValueCase0List = Array<ErrorTrackingIssueFilterValueCase0Item>;
 export type ErrorTrackingIssueFilterValue =
@@ -363,7 +386,7 @@ export interface ErrorTrackingIssueFilter {
   key?: string | undefined;
   label?: string | null | undefined;
   operator?: PropertyOperator | (string & {}) | undefined;
-  type?: string | undefined;
+  type?: ErrorTrackingIssueFilterType | (string & {}) | undefined;
   value?: ErrorTrackingIssueFilterValue | null | undefined;
 }
 export type LogPropertyFilterType = "log" | "log_attribute" | "log_resource_attribute";
@@ -377,6 +400,7 @@ export interface LogPropertyFilter {
   type?: LogPropertyFilterType | (string & {}) | undefined;
   value?: LogPropertyFilterValue | null | undefined;
 }
+export type MetricPropertyFilterType = "metric_attribute";
 export type MetricPropertyFilterValueCase0Item = string | number | boolean;
 export type MetricPropertyFilterValueCase0List = Array<MetricPropertyFilterValueCase0Item>;
 export type MetricPropertyFilterValue =
@@ -388,7 +412,7 @@ export interface MetricPropertyFilter {
   key: string;
   label?: string | null | undefined;
   operator: PropertyOperator | (string & {});
-  type?: string | undefined;
+  type?: MetricPropertyFilterType | (string & {}) | undefined;
   value?: MetricPropertyFilterValue | null | undefined;
 }
 export type SpanPropertyFilterType = "span" | "span_attribute" | "span_resource_attribute";
@@ -402,6 +426,7 @@ export interface SpanPropertyFilter {
   type?: SpanPropertyFilterType | (string & {}) | undefined;
   value?: SpanPropertyFilterValue | null | undefined;
 }
+export type RevenueAnalyticsPropertyFilterType = "revenue_analytics";
 export type RevenueAnalyticsPropertyFilterValueCase0Item = string | number | boolean;
 export type RevenueAnalyticsPropertyFilterValueCase0List =
   Array<RevenueAnalyticsPropertyFilterValueCase0Item>;
@@ -414,9 +439,11 @@ export interface RevenueAnalyticsPropertyFilter {
   key?: string | undefined;
   label?: string | null | undefined;
   operator?: PropertyOperator | (string & {}) | undefined;
-  type?: string | undefined;
+  type?: RevenueAnalyticsPropertyFilterType | (string & {}) | undefined;
   value?: RevenueAnalyticsPropertyFilterValue | null | undefined;
 }
+/** Customer analytics account custom property -- the key is the property definition id */
+export type AccountCustomPropertyFilterType = "account_custom_property";
 export type AccountCustomPropertyFilterValueCase0Item = string | number | boolean;
 export type AccountCustomPropertyFilterValueCase0List =
   Array<AccountCustomPropertyFilterValueCase0Item>;
@@ -430,9 +457,10 @@ export interface AccountCustomPropertyFilter {
   label?: string | null | undefined;
   operator: PropertyOperator | (string & {});
   /** Customer analytics account custom property -- the key is the property definition id */
-  type?: string | undefined;
+  type?: AccountCustomPropertyFilterType | (string & {}) | undefined;
   value?: AccountCustomPropertyFilterValue | null | undefined;
 }
+export type WorkflowVariablePropertyFilterType = "workflow_variable";
 export type WorkflowVariablePropertyFilterValueCase0Item = string | number | boolean;
 export type WorkflowVariablePropertyFilterValueCase0List =
   Array<WorkflowVariablePropertyFilterValueCase0Item>;
@@ -445,7 +473,7 @@ export interface WorkflowVariablePropertyFilter {
   key?: string | undefined;
   label?: string | null | undefined;
   operator?: PropertyOperator | (string & {}) | undefined;
-  type?: string | undefined;
+  type?: WorkflowVariablePropertyFilterType | (string & {}) | undefined;
   value?: WorkflowVariablePropertyFilterValue | null | undefined;
 }
 export type BehavioralPropertyFilterEventFiltersItem =
@@ -458,6 +486,8 @@ export type BehavioralPropertyFilterEventFiltersList =
   Array<BehavioralPropertyFilterEventFiltersItem>;
 export type BehavioralEventSource = "events" | "actions";
 export type TimeUnitType = "day" | "week" | "month" | "year";
+/** Person performed (or didn't perform) an event in a time window. ClickHouse-only -- not evaluable by flags or CDP */
+export type BehavioralPropertyFilterType = "behavioral";
 export type InlineBehavioralType = "performed_event" | "performed_event_multiple";
 export interface BehavioralPropertyFilter {
   /** Extra property filters the matching events must satisfy. Deliberately excludes nested behavioral/cohort filters and groups */
@@ -479,7 +509,7 @@ export interface BehavioralPropertyFilter {
   /** Relative time window size, paired with time_interval */
   time_value?: number | null | undefined;
   /** Person performed (or didn't perform) an event in a time window. ClickHouse-only -- not evaluable by flags or CDP */
-  type?: string | undefined;
+  type?: BehavioralPropertyFilterType | (string & {}) | undefined;
   value: InlineBehavioralType | (string & {});
 }
 export type ConversionGoalFilter1FixedPropertiesItem =
@@ -509,6 +539,7 @@ export type ConversionGoalFilter1FixedPropertiesItem =
   | BehavioralPropertyFilter;
 export type ConversionGoalFilter1FixedPropertiesList =
   Array<ConversionGoalFilter1FixedPropertiesItem>;
+export type ConversionGoalFilter1Kind = "EventsNode";
 export type BaseMathType =
   | "total"
   | "dau"
@@ -552,6 +583,7 @@ export type ExperimentMetricMathType =
   | "unique_group"
   | "hogql";
 export type CalendarHeatmapMathType = "total" | "dau";
+export type ConversionGoalFilter1MathCase7 = "hogql";
 export type ConversionGoalFilter1Math =
   | BaseMathType
   | FunnelMathType
@@ -560,7 +592,7 @@ export type ConversionGoalFilter1Math =
   | GroupMathType
   | ExperimentMetricMathType
   | CalendarHeatmapMathType
-  | string;
+  | ConversionGoalFilter1MathCase7;
 export type MathGroupTypeIndex = 0 | 1 | 2 | 3 | 4;
 export type CurrencyCode =
   | "AED"
@@ -763,7 +795,7 @@ export interface ConversionGoalFilter1 {
   event?: string | null | undefined;
   /** Fixed properties in the query, can't be edited in the interface (e.g. scoping down by person) */
   fixedProperties?: ConversionGoalFilter1FixedPropertiesList | null | undefined;
-  kind?: string | undefined;
+  kind?: ConversionGoalFilter1Kind | (string & {}) | undefined;
   limit?: number | null | undefined;
   math?: ConversionGoalFilter1Math | null | undefined;
   math_group_type_index?: MathGroupTypeIndex | (number & {}) | null | undefined;
@@ -812,6 +844,8 @@ export type ConversionGoalFilter2FixedPropertiesItem =
   | BehavioralPropertyFilter;
 export type ConversionGoalFilter2FixedPropertiesList =
   Array<ConversionGoalFilter2FixedPropertiesItem>;
+export type ConversionGoalFilter2Kind = "ActionsNode";
+export type ConversionGoalFilter2MathCase7 = "hogql";
 export type ConversionGoalFilter2Math =
   | BaseMathType
   | FunnelMathType
@@ -820,7 +854,7 @@ export type ConversionGoalFilter2Math =
   | GroupMathType
   | ExperimentMetricMathType
   | CalendarHeatmapMathType
-  | string;
+  | ConversionGoalFilter2MathCase7;
 export type ConversionGoalFilter2PropertiesItem =
   | EventPropertyFilter
   | PersonPropertyFilter
@@ -863,7 +897,7 @@ export interface ConversionGoalFilter2 {
   /** Fixed properties in the query, can't be edited in the interface (e.g. scoping down by person) */
   fixedProperties?: ConversionGoalFilter2FixedPropertiesList | null | undefined;
   id?: number | undefined;
-  kind?: string | undefined;
+  kind?: ConversionGoalFilter2Kind | (string & {}) | undefined;
   math?: ConversionGoalFilter2Math | null | undefined;
   math_group_type_index?: MathGroupTypeIndex | (number & {}) | null | undefined;
   math_hogql?: string | null | undefined;
@@ -909,6 +943,8 @@ export type ConversionGoalFilter3FixedPropertiesItem =
   | BehavioralPropertyFilter;
 export type ConversionGoalFilter3FixedPropertiesList =
   Array<ConversionGoalFilter3FixedPropertiesItem>;
+export type ConversionGoalFilter3Kind = "DataWarehouseNode";
+export type ConversionGoalFilter3MathCase7 = "hogql";
 export type ConversionGoalFilter3Math =
   | BaseMathType
   | FunnelMathType
@@ -917,7 +953,7 @@ export type ConversionGoalFilter3Math =
   | GroupMathType
   | ExperimentMetricMathType
   | CalendarHeatmapMathType
-  | string;
+  | ConversionGoalFilter3MathCase7;
 export type ConversionGoalFilter3PropertiesItem =
   | EventPropertyFilter
   | PersonPropertyFilter
@@ -963,7 +999,7 @@ export interface ConversionGoalFilter3 {
   fixedProperties?: ConversionGoalFilter3FixedPropertiesList | null | undefined;
   id?: string | undefined;
   id_field?: string | undefined;
-  kind?: string | undefined;
+  kind?: ConversionGoalFilter3Kind | (string & {}) | undefined;
   math?: ConversionGoalFilter3Math | null | undefined;
   math_group_type_index?: MathGroupTypeIndex | (number & {}) | null | undefined;
   math_hogql?: string | null | undefined;
@@ -984,19 +1020,53 @@ export interface ConversionGoalFilter3 {
   /** version of the node, used for schema migrations */
   version?: number | null | undefined;
 }
-/** Wrapper for OpenAPI schema generation - one goal, in any of the three node shapes. */
-export type ConversionGoal = ConversionGoalFilter1 | ConversionGoalFilter2 | ConversionGoalFilter3;
 export type ConversionGoalWrittenListItem =
   | ConversionGoalFilter1
   | ConversionGoalFilter2
   | ConversionGoalFilter3;
 /** List wrapper for OpenAPI schema generation - the response carries every configured goal. */
 export type ConversionGoalWrittenList = Array<ConversionGoalWrittenListItem>;
+export interface ConversionGoalReorderResponse {
+  /** Every configured goal after the reorder, in display order */
+  conversion_goals: ConversionGoalWrittenList;
+}
+export interface CreateMarketingAnalyticsTestMappingRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+}
+export interface CreateMarketingAnalyticsTestMappingResponse {}
+export interface DeleteMarketingAnalyticsConversionGoalDestroyRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  conversion_goal_id: string;
+}
+/** Wrapper for OpenAPI schema generation - one goal, in any of the three node shapes. */
+export type ConversionGoal = ConversionGoalFilter1 | ConversionGoalFilter2 | ConversionGoalFilter3;
 export interface ConversionGoalWriteResponse {
   /** The goal as stored after the write */
   goal: ConversionGoal;
   /** Every configured goal after the write, in display order */
   conversion_goals: ConversionGoalWrittenList;
+}
+export interface GetMarketingAnalyticsBrandNameSuggestionRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+}
+/** * `search_console` - Search Console * `brand_campaign` - Brand campaign * `project_name` - Project name */
+export type BrandSuggestionOriginEnum = "search_console" | "brand_campaign" | "project_name";
+export interface BrandNameSuggestion {
+  /** Brand name to suggest, as it would be saved. */
+  name: string;
+  /** Where the name comes from: the Search Console domain, the top searches of a campaign named brand or marca, or the project name. * `search_console` - Search Console * `brand_campaign` - Brand campaign * `project_name` - Project name */
+  origin: BrandSuggestionOriginEnum;
+  /** Share of Google Ads search term spend in the last 30 days whose search contains the name, from 0 to 1. Null when it cannot be measured: no search term spend, ad accounts in different currencies, or more search terms than one read returns. */
+  search_spend_share: number | null;
+}
+/** Up to 5 brand names not saved yet, most search spend first. */
+export type BrandNameSuggestionsResponseSuggestionsList = Array<BrandNameSuggestion>;
+export interface BrandNameSuggestionsResponse {
+  /** Up to 5 brand names not saved yet, most search spend first. */
+  suggestions: BrandNameSuggestionsResponseSuggestionsList;
 }
 export interface GetMarketingAnalyticsConversionGoalRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -1558,6 +1628,21 @@ export interface CurrentMapping {
 }
 /** Mappings already in effect (canonical + team_custom) */
 export type UtmMappingSuggestionsResponseCurrentMappingsList = Array<CurrentMapping>;
+/** Raw utm_campaign values mapped to clean_name */
+export type CurrentCampaignMappingRawCampaignValuesList = Array<string>;
+export interface CurrentCampaignMapping {
+  /** Integration key the mapping belongs to */
+  integration: string;
+  /** Human-readable integration name */
+  integration_display_name: string;
+  /** Platform campaign the raw values are mapped to */
+  clean_name: string;
+  /** Raw utm_campaign values mapped to clean_name */
+  raw_campaign_values: CurrentCampaignMappingRawCampaignValuesList;
+}
+/** campaign_name_mappings entries the project has saved */
+export type UtmMappingSuggestionsResponseCurrentCampaignMappingsList =
+  Array<CurrentCampaignMapping>;
 /** Caveats and guidance about the suggestions */
 export type UtmMappingSuggestionsResponseNotesList = Array<string>;
 export interface UtmMappingSuggestionsResponse {
@@ -1571,6 +1656,8 @@ export interface UtmMappingSuggestionsResponse {
   full_utm_source_catalogue: UtmMappingSuggestionsResponseFullUtmSourceCatalogueList;
   /** Mappings already in effect (canonical + team_custom) */
   current_mappings: UtmMappingSuggestionsResponseCurrentMappingsList;
+  /** campaign_name_mappings entries the project has saved */
+  current_campaign_mappings: UtmMappingSuggestionsResponseCurrentCampaignMappingsList;
   /** Total events with an unmatched utm_source */
   total_unmatched_events_in_window: number;
   /** Total events with any utm_source */
@@ -1766,6 +1853,7 @@ export type IntervalType =
   | "month"
   | "quarter"
   | "year";
+export type MarketingAnalyticsTableQueryKind = "MarketingAnalyticsTableQuery";
 export type BounceRatePageViewMode =
   | "count_pageviews"
   | "uniq_urls"
@@ -1940,7 +2028,7 @@ export interface HogQLQueryModifiers {
   /** Remove provably redundant casts and nullability wrappers (e.g. `toString(String)`, `assumeNotNull(non_nullable)`, dead `ifNull` fallbacks) using inferred expression types */
   typeAwareCastSimplification?: boolean | null | undefined;
   useMaterializedViews?: boolean | null | undefined;
-  /** Read events from the native JSON events table (`true`) or the legacy events table (`false`). When unset, a staff person's tab switch or `ph_new_events_schema` cookie applies, then the project. A project reads the native table once PostHog has moved it there. Before that, it can opt in early by storing `true` here in its project settings. A stored `false` is ignored. */
+  /** Has no effect. Every query reads the events table of its project. The field stays so that requests and saved queries that still send it remain valid. */
   useNewEventsSchema?: boolean | null | undefined;
   usePreaggregatedIntermediateResults?: boolean | null | undefined;
   /** Try to automatically convert HogQL queries to use preaggregated tables at the AST level * */
@@ -2117,6 +2205,8 @@ export interface WarehouseSuggestionNote {
 }
 export type MarketingAnalyticsTableQueryResponseWarehouseSuggestionsList =
   Array<WarehouseSuggestionNote>;
+/** Tells warning kinds apart in the shared `warnings` list */
+export type DataWarehouseSyncWarningType = "warehouse_sync";
 export interface DataWarehouseSyncWarning {
   /** True when the last sync is still within the table's sync interval, so the data is current and the warning only says it will stop updating (a sync paused recently). False or absent when the data is out of date. */
   data_is_current?: boolean | null | undefined;
@@ -2135,23 +2225,27 @@ export interface DataWarehouseSyncWarning {
   /** Name of the warehouse table the warning refers to */
   table_name: string;
   /** Tells warning kinds apart in the shared `warnings` list */
-  type?: string | undefined;
+  type?: DataWarehouseSyncWarningType | (string & {}) | undefined;
 }
 /** Resource types the user has access restrictions on, referenced by the query, e.g. ["insight", "dashboard"] */
 export type AccessControlFilterWarningResourcesList = Array<string>;
+/** Tells warning kinds apart in the shared `warnings` list */
+export type AccessControlFilterWarningType = "access_control";
 export interface AccessControlFilterWarning {
   /** Human-readable warning shown to the user */
   message: string;
   /** Resource types the user has access restrictions on, referenced by the query, e.g. ["insight", "dashboard"] */
   resources: AccessControlFilterWarningResourcesList;
   /** Tells warning kinds apart in the shared `warnings` list */
-  type?: string | undefined;
+  type?: AccessControlFilterWarningType | (string & {}) | undefined;
 }
+/** Tells warning kinds apart in the shared `warnings` list */
+export type BreakdownNotAppliedWarningType = "breakdown_not_applied";
 export interface BreakdownNotAppliedWarning {
   /** Human-readable warning shown to the user */
   message: string;
   /** Tells warning kinds apart in the shared `warnings` list */
-  type?: string | undefined;
+  type?: BreakdownNotAppliedWarningType | (string & {}) | undefined;
 }
 export type MarketingAnalyticsTableQueryResponseWarningsItem =
   | DataWarehouseSyncWarning
@@ -2206,6 +2300,8 @@ export interface WebAnalyticsSampling {
 }
 export type MarketingAnalyticsTableQuerySelectList = Array<string>;
 export interface QueryLogTags {
+  /** `<canvas id>:<source version id>` of the canvas that runs this query, if any. */
+  canvasRef?: string | null | undefined;
   /** Name of the query, preferably unique. For example web_analytics_vitals */
   name?: string | null | undefined;
   /** Short id of the saved Web analytics filter preset this query was run under, if any. */
@@ -2242,7 +2338,7 @@ export interface MarketingAnalyticsTableQuery {
   integrationFilter?: IntegrationFilter | null | undefined;
   /** Interval for date range calculation (affects date_to rounding for hour vs day ranges) */
   interval?: IntervalType | (string & {}) | null | undefined;
-  kind?: string | undefined;
+  kind?: MarketingAnalyticsTableQueryKind | (string & {}) | undefined;
   /** Number of rows to return */
   limit?: number | null | undefined;
   /** Modifiers used when performing the query */
@@ -2295,6 +2391,158 @@ export interface ConversionRecordingsResponse {
   /** Whether the conversion data is still being prepared. */
   preparing: boolean;
 }
+/** * `campaign` - Campaign * `ad_group` - Ad Group * `ad` - Ad */
+export type EntityAgeLevelEnum = "campaign" | "ad_group" | "ad";
+/** Ad platform IDs of the campaigns, ad groups or ads to return. Omit `ids` and `names` to return all. */
+export type ListMarketingAnalyticsEntityAgesRequestIdsList = Array<string>;
+/** Campaign names to return, for a table that keys its rows by campaign name. */
+export type ListMarketingAnalyticsEntityAgesRequestNamesList = Array<string>;
+/** IDs of the ad sources to read. Omit or send an empty list to read every source. */
+export type ListMarketingAnalyticsEntityAgesRequestIntegrationSourceIdsList = Array<string>;
+export interface ListMarketingAnalyticsEntityAgesRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** Whether to look up campaigns, ad groups or ads. * `campaign` - Campaign * `ad_group` - Ad Group * `ad` - Ad */
+  level: EntityAgeLevelEnum | (string & {});
+  /** Ad platform IDs of the campaigns, ad groups or ads to return. Omit `ids` and `names` to return all. */
+  ids?: ListMarketingAnalyticsEntityAgesRequestIdsList | undefined;
+  /** Campaign names to return, for a table that keys its rows by campaign name. */
+  names?: ListMarketingAnalyticsEntityAgesRequestNamesList | undefined;
+  /** Start of the date range, relative such as `-30d` or absolute such as `2026-12-01`. `all` means all time. */
+  date_from?: string | null | undefined;
+  /** End of the date range, in the same formats. Omit for today. */
+  date_to?: string | null | undefined;
+  /** Whether the date range is compared to a previous period. */
+  compare?: boolean | undefined;
+  /** How far back the previous period is, such as `-30d`. Omit for the period right before the range. */
+  compare_to?: string | null | undefined;
+  /** IDs of the ad sources to read. Omit or send an empty list to read every source. */
+  integration_source_ids?:
+    | ListMarketingAnalyticsEntityAgesRequestIntegrationSourceIdsList
+    | undefined;
+}
+/** * `partial` - Partial * `none` - None */
+export type EntityPreviousPeriodActivityEnum = "partial" | "none";
+export interface EntityAge {
+  /** Source name, as the table's Source column shows it. */
+  source: string;
+  /** Ad platform ID of the campaign, ad group or ad. */
+  id: string;
+  /** Campaign name. Null at the ad group and ad levels. */
+  name: string | null;
+  /** First day with impressions, clicks or cost, as YYYY-MM-DD. Null when there is none. */
+  first_activity_date: string | null;
+  /** True when synced history starts around `first_activity_date`, so earlier activity may exist. */
+  first_activity_is_lower_bound: boolean;
+  /** Last day with impressions, clicks or cost, as YYYY-MM-DD. Null when there is none. */
+  last_activity_date: string | null;
+  /** True when `last_activity_date` is the latest day with synced data in this source, so later activity may not have synced yet. */
+  last_activity_is_latest_synced_day: boolean;
+  /** Start date the ad platform reports, as YYYY-MM-DD. Null when it reports none. */
+  start_date: string | null;
+  /** Creation date the ad platform reports, as YYYY-MM-DD. Null when it reports none. */
+  created_date: string | null;
+  /** Days from `first_activity_date` to the end of the date range or today, whichever is earlier, counting both. Counts to today for all time. A minimum when `first_activity_is_lower_bound` is true. Null when there is no activity by then. */
+  age_days: number | null;
+  /** Days from `first_activity_date` to the end of the date range or today, whichever is earlier, counting both. Null when the first activity is not after the first day of the range, or is after its last elapsed day, when earlier activity may exist, and for all time. */
+  new_for_days: number | null;
+  /** `partial` when `first_activity_date` is inside the previous period, `none` when it is after that period ended. Null without a comparison, when the entity was active by the first day of the previous period, when earlier activity may exist, and for all time. * `partial` - Partial * `none` - None */
+  previous_period_activity: EntityPreviousPeriodActivityEnum | null;
+}
+/** One item per campaign, ad group or ad found. */
+export type EntityAgesResponseResultsList = Array<EntityAge>;
+export interface EntityAgesResponse {
+  /** One item per campaign, ad group or ad found. */
+  results: EntityAgesResponseResultsList;
+  /** Days of the date range that have elapsed, today included. Null without a date range, for all time, and before the range starts. */
+  range_days: number | null;
+  /** First day of the date range, as YYYY-MM-DD in the project's time zone. Null without a date range and for all time. */
+  range_start_date: string | null;
+  /** Last day of the date range, as YYYY-MM-DD in the project's time zone. Null without a date range and for all time. */
+  range_end_date: string | null;
+  /** First day of the period the date range is compared with, as YYYY-MM-DD in the project's time zone. Null without a comparison, without a date range and for all time. */
+  previous_period_start_date: string | null;
+  /** Last day of the period the date range is compared with, as YYYY-MM-DD in the project's time zone. Null without a comparison, without a date range and for all time. */
+  previous_period_end_date: string | null;
+}
+/** Ad platform IDs of the campaigns to return. Omit to return every campaign with a recorded change. */
+export type ListMarketingAnalyticsEntityChangesRequestIdsList = Array<string>;
+/** IDs of the ad sources to read. Omit or send an empty list to read every source. */
+export type ListMarketingAnalyticsEntityChangesRequestIntegrationSourceIdsList = Array<string>;
+export interface ListMarketingAnalyticsEntityChangesRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** Whether to look up campaigns, ad groups or ads. Only campaigns have recorded changes. * `campaign` - Campaign * `ad_group` - Ad Group * `ad` - Ad */
+  level: EntityAgeLevelEnum | (string & {});
+  /** Ad platform IDs of the campaigns to return. Omit to return every campaign with a recorded change. */
+  ids?: ListMarketingAnalyticsEntityChangesRequestIdsList | undefined;
+  /** IDs of the ad sources to read. Omit or send an empty list to read every source. */
+  integration_source_ids?:
+    | ListMarketingAnalyticsEntityChangesRequestIntegrationSourceIdsList
+    | undefined;
+}
+/** Days in the last `window_days` days with a synced change a person made to the campaign's settings or budget, as YYYY-MM-DD in the ad account's own time zone, oldest first. Days before the `history_start_date` of its source may be missing, and any day may be when that date is null. */
+export type EntityLastEditEditDatesList = Array<string>;
+/** Value before the change: a `budget` as a number in the ad account currency, a `status` as text. Null for other fields and when the ad platform did not record it. */
+export type EntityFieldChangeOldValue = number | string;
+/** Value after the change, in the same form as `old_value`. */
+export type EntityFieldChangeNewValue = number | string;
+export interface EntityFieldChange {
+  /** `budget` or `status`, or the ad platform's own name of any other field that changed. */
+  field: string;
+  /** Value before the change: a `budget` as a number in the ad account currency, a `status` as text. Null for other fields and when the ad platform did not record it. */
+  old_value: EntityFieldChangeOldValue | null;
+  /** Value after the change, in the same form as `old_value`. */
+  new_value: EntityFieldChangeNewValue | null;
+}
+/** Fields that the last change touched. */
+export type EntityLastEditChangesList = Array<EntityFieldChange>;
+export interface EntityLastEdit {
+  /** Source name, as the table's Source column shows it. */
+  source: string;
+  /** Ad platform ID of the campaign. */
+  id: string;
+  /** Day of the last change a person made to the campaign's settings or budget, as YYYY-MM-DD in the ad account's own time zone. */
+  last_edit_date: string;
+  /** Days in the last `window_days` days with a synced change a person made to the campaign's settings or budget, as YYYY-MM-DD in the ad account's own time zone, oldest first. Days before the `history_start_date` of its source may be missing, and any day may be when that date is null. */
+  edit_dates: EntityLastEditEditDatesList;
+  /** Fields that the last change touched. */
+  changes: EntityLastEditChangesList;
+  /** Earlier edits a person made to the campaign's settings or budget since the `history_start_date` of its source. 0 when that date is null. */
+  more_changes_count: number;
+}
+/** One item per campaign whose settings or budget a person changed in the last `window_days` days. */
+export type EntityChangesResponseResultsList = Array<EntityLastEdit>;
+/** * `synced` - Synced * `not_synced` - Not Synced * `unavailable` - Unavailable */
+export type EntityChangeSourceStateEnum = "synced" | "not_synced" | "unavailable";
+export interface EntityChangeSource {
+  /** ID of the ad source. */
+  source_id: string;
+  /** Source name, as the table's Source column shows it. */
+  source: string;
+  /** `synced` when the change history of the source can be read. `not_synced` when the source is not syncing it. `unavailable` when the source syncs it but it cannot be read here: it is not visible to you, or the synced table is missing a column. Campaigns of a source that is not `synced` have no changes to show. * `synced` - Synced * `not_synced` - Not Synced * `unavailable` - Unavailable */
+  state: EntityChangeSourceStateEnum;
+  /** Name of the table of the source that holds its change history, which is the one to sync when the state is `not_synced`. */
+  history_table: string | null;
+  /** Day from which the synced change history is known to be complete, as YYYY-MM-DD and no earlier than `window_days` days ago. A campaign without a result had no change a person made to its settings or budget from this day to `history_end_date`, as long as `truncated` is false. Null when the source is not `synced`, and when its budget changes cannot be matched to campaigns. */
+  history_start_date: string | null;
+  /** Day of the last sync of the change history, as YYYY-MM-DD in UTC. A change made after it is not known yet. Null when the source is not `synced`. */
+  history_end_date: string | null;
+  /** ISO 4217 code of the ad account currency, which `budget` values are in. Null when the source is not synced, does not report it, or has ad accounts in several currencies. */
+  currency: string | null;
+}
+/** One item per ad source that can report changes, whether or not it syncs them. */
+export type EntityChangesResponseSourcesList = Array<EntityChangeSource>;
+export interface EntityChangesResponse {
+  /** One item per campaign whose settings or budget a person changed in the last `window_days` days. */
+  results: EntityChangesResponseResultsList;
+  /** One item per ad source that can report changes, whether or not it syncs them. */
+  sources: EntityChangesResponseSourcesList;
+  /** How many days back a change counts. */
+  window_days: number;
+  /** Whether more campaigns had a change than one response holds. When true, a campaign without a result may still have a change. */
+  truncated: boolean;
+}
 /** Operations to apply, in order. Send `apply` payloads returned verbatim by setup_plan -- never hand-craft one. Navigate-only ops (open_oauth, open_source_wizard, open_settings, fix_platform_urls) are rejected: they describe something a browser or a human does. */
 export type MarketingAnalyticsApplySetupOpsCreateRequestOpsList = Array<unknown>;
 /** * `setup_tab` - setup_tab * `apply_all_safe` - apply_all_safe * `mcp` - mcp */
@@ -2304,17 +2552,17 @@ export interface MarketingAnalyticsApplySetupOpsCreateRequest {
   project_id: string;
   /** Operations to apply, in order. Send `apply` payloads returned verbatim by setup_plan -- never hand-craft one. Navigate-only ops (open_oauth, open_source_wizard, open_settings, fix_platform_urls) are rejected: they describe something a browser or a human does. */
   ops: MarketingAnalyticsApplySetupOpsCreateRequestOpsList;
-  /** Where the request came from, recorded in the activity log * `setup_tab` - setup_tab * `apply_all_safe` - apply_all_safe * `mcp` - mcp */
+  /** Where the request came from, recorded in the server logs * `setup_tab` - setup_tab * `apply_all_safe` - apply_all_safe * `mcp` - mcp */
   source?: ApplySetupOpsSourceEnum | (string & {}) | undefined;
 }
 /** The operations that were applied */
 export type ApplySetupOpsResponseAppliedList = Array<unknown>;
-/** Operations that reverse this batch, in the order they should be sent. Computed server-side from the pre-change state -- POST them back to undo. */
+/** Operations that reverse this batch, in the order they should be sent. The server computes them from the state before the change, so POST them back to undo. An undo that puts back a mapping that a new add would reject works only for 24 hours. */
 export type ApplySetupOpsResponseUndoOpsList = Array<unknown>;
 export interface ApplySetupOpsResponse {
   /** The operations that were applied */
   applied: ApplySetupOpsResponseAppliedList;
-  /** Operations that reverse this batch, in the order they should be sent. Computed server-side from the pre-change state -- POST them back to undo. */
+  /** Operations that reverse this batch, in the order they should be sent. The server computes them from the state before the change, so POST them back to undo. An undo that puts back a mapping that a new add would reject works only for 24 hours. */
   undo_ops: ApplySetupOpsResponseUndoOpsList;
   /** The config as it now stands */
   marketing_analytics_config: unknown;
@@ -2352,6 +2600,8 @@ export type PartialConversionGoalFilter1FixedPropertiesItem =
   | BehavioralPropertyFilter;
 export type PartialConversionGoalFilter1FixedPropertiesList =
   Array<PartialConversionGoalFilter1FixedPropertiesItem>;
+export type PartialConversionGoalFilter1Kind = "EventsNode";
+export type PartialConversionGoalFilter1MathCase7 = "hogql";
 export type PartialConversionGoalFilter1Math =
   | BaseMathType
   | FunnelMathType
@@ -2360,7 +2610,7 @@ export type PartialConversionGoalFilter1Math =
   | GroupMathType
   | ExperimentMetricMathType
   | CalendarHeatmapMathType
-  | string;
+  | PartialConversionGoalFilter1MathCase7;
 export type PartialConversionGoalFilter1OrderByList = Array<string>;
 export type PartialConversionGoalFilter1PropertiesItem =
   | EventPropertyFilter
@@ -2403,7 +2653,7 @@ export interface PartialConversionGoalFilter1 {
   custom_name?: string | null | undefined;
   event?: string | null | undefined;
   fixedProperties?: PartialConversionGoalFilter1FixedPropertiesList | null | undefined;
-  kind?: string | null | undefined;
+  kind?: PartialConversionGoalFilter1Kind | (string & {}) | null | undefined;
   limit?: number | null | undefined;
   math?: PartialConversionGoalFilter1Math | null | undefined;
   math_group_type_index?: MathGroupTypeIndex | (number & {}) | null | undefined;
@@ -2448,6 +2698,8 @@ export type PartialConversionGoalFilter2FixedPropertiesItem =
   | BehavioralPropertyFilter;
 export type PartialConversionGoalFilter2FixedPropertiesList =
   Array<PartialConversionGoalFilter2FixedPropertiesItem>;
+export type PartialConversionGoalFilter2Kind = "ActionsNode";
+export type PartialConversionGoalFilter2MathCase7 = "hogql";
 export type PartialConversionGoalFilter2Math =
   | BaseMathType
   | FunnelMathType
@@ -2456,7 +2708,7 @@ export type PartialConversionGoalFilter2Math =
   | GroupMathType
   | ExperimentMetricMathType
   | CalendarHeatmapMathType
-  | string;
+  | PartialConversionGoalFilter2MathCase7;
 export type PartialConversionGoalFilter2PropertiesItem =
   | EventPropertyFilter
   | PersonPropertyFilter
@@ -2498,7 +2750,7 @@ export interface PartialConversionGoalFilter2 {
   custom_name?: string | null | undefined;
   fixedProperties?: PartialConversionGoalFilter2FixedPropertiesList | null | undefined;
   id?: number | null | undefined;
-  kind?: string | null | undefined;
+  kind?: PartialConversionGoalFilter2Kind | (string & {}) | null | undefined;
   math?: PartialConversionGoalFilter2Math | null | undefined;
   math_group_type_index?: MathGroupTypeIndex | (number & {}) | null | undefined;
   math_hogql?: string | null | undefined;
@@ -2541,6 +2793,8 @@ export type PartialConversionGoalFilter3FixedPropertiesItem =
   | BehavioralPropertyFilter;
 export type PartialConversionGoalFilter3FixedPropertiesList =
   Array<PartialConversionGoalFilter3FixedPropertiesItem>;
+export type PartialConversionGoalFilter3Kind = "DataWarehouseNode";
+export type PartialConversionGoalFilter3MathCase7 = "hogql";
 export type PartialConversionGoalFilter3Math =
   | BaseMathType
   | FunnelMathType
@@ -2549,7 +2803,7 @@ export type PartialConversionGoalFilter3Math =
   | GroupMathType
   | ExperimentMetricMathType
   | CalendarHeatmapMathType
-  | string;
+  | PartialConversionGoalFilter3MathCase7;
 export type PartialConversionGoalFilter3PropertiesItem =
   | EventPropertyFilter
   | PersonPropertyFilter
@@ -2594,7 +2848,7 @@ export interface PartialConversionGoalFilter3 {
   fixedProperties?: PartialConversionGoalFilter3FixedPropertiesList | null | undefined;
   id?: string | null | undefined;
   id_field?: string | null | undefined;
-  kind?: string | null | undefined;
+  kind?: PartialConversionGoalFilter3Kind | (string & {}) | null | undefined;
   math?: PartialConversionGoalFilter3Math | null | undefined;
   math_group_type_index?: MathGroupTypeIndex | (number & {}) | null | undefined;
   math_hogql?: string | null | undefined;
@@ -2629,6 +2883,119 @@ export interface MarketingAnalyticsConversionRecommendationsStartCreateRequest {
   /** False starts the first 30-day analysis once. True requests a new 14-day analysis; use only after an explicit user request. */
   refresh?: boolean | undefined;
 }
+/** * `amazon_ads` - Amazon Ads * `apple_ads` - Apple Ads * `openai_ads` - OpenAI Ads * `rokt_ads` - Rokt Ads * `twitter_ads` - X Ads * `google_ads` - Google Ads * `meta_ads` - Meta Ads * `bing_ads` - Bing Ads * `linkedin_ads` - LinkedIn Ads * `reddit_ads` - Reddit Ads * `pinterest_ads` - Pinterest Ads * `snapchat_ads` - Snapchat Ads * `tiktok_ads` - TikTok Ads */
+export type UtmMappingIntegrationEnum =
+  | "amazon_ads"
+  | "apple_ads"
+  | "openai_ads"
+  | "rokt_ads"
+  | "twitter_ads"
+  | "google_ads"
+  | "meta_ads"
+  | "bing_ads"
+  | "linkedin_ads"
+  | "reddit_ads"
+  | "pinterest_ads"
+  | "snapchat_ads"
+  | "tiktok_ads";
+/** utm_campaign values, exactly as they appear on events */
+export type MarketingAnalyticsUtmMappingsCampaignsAddCreateRequestRawCampaignValuesList =
+  Array<string>;
+export interface MarketingAnalyticsUtmMappingsCampaignsAddCreateRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** Ad platform the campaign runs on * `amazon_ads` - Amazon Ads * `apple_ads` - Apple Ads * `openai_ads` - OpenAI Ads * `rokt_ads` - Rokt Ads * `twitter_ads` - X Ads * `google_ads` - Google Ads * `meta_ads` - Meta Ads * `bing_ads` - Bing Ads * `linkedin_ads` - LinkedIn Ads * `reddit_ads` - Reddit Ads * `pinterest_ads` - Pinterest Ads * `snapchat_ads` - Snapchat Ads * `tiktok_ads` - TikTok Ads */
+  integration: UtmMappingIntegrationEnum | (string & {});
+  /** The campaign as the ad platform reports it. Its campaign ID instead when the project matches this integration on campaign_id. */
+  clean_name: string;
+  /** utm_campaign values, exactly as they appear on events */
+  raw_campaign_values: MarketingAnalyticsUtmMappingsCampaignsAddCreateRequestRawCampaignValuesList;
+}
+/** The values this request added or removed. Values already in the requested state are left out, so an empty list means nothing changed. To undo, send exactly these values to the opposite endpoint. A removed value that a new add would reject can't be put back that way. */
+export type UtmCampaignMappingWriteResponseChangedCampaignValuesList = Array<string>;
+/** Every utm_campaign value mapped to clean_name after the request */
+export type UtmCampaignMappingWriteResponseCurrentCampaignValuesList = Array<string>;
+export interface UtmCampaignMappingWriteResponse {
+  /** Integration key the campaign belongs to */
+  integration: string;
+  /** Platform campaign the raw values are mapped to */
+  clean_name: string;
+  /** The values this request added or removed. Values already in the requested state are left out, so an empty list means nothing changed. To undo, send exactly these values to the opposite endpoint. A removed value that a new add would reject can't be put back that way. */
+  changed_campaign_values: UtmCampaignMappingWriteResponseChangedCampaignValuesList;
+  /** Every utm_campaign value mapped to clean_name after the request */
+  current_campaign_values: UtmCampaignMappingWriteResponseCurrentCampaignValuesList;
+}
+/** utm_campaign values, exactly as they appear on events */
+export type MarketingAnalyticsUtmMappingsCampaignsRemoveCreateRequestRawCampaignValuesList =
+  Array<string>;
+export interface MarketingAnalyticsUtmMappingsCampaignsRemoveCreateRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** Ad platform the campaign runs on * `amazon_ads` - Amazon Ads * `apple_ads` - Apple Ads * `openai_ads` - OpenAI Ads * `rokt_ads` - Rokt Ads * `twitter_ads` - X Ads * `google_ads` - Google Ads * `meta_ads` - Meta Ads * `bing_ads` - Bing Ads * `linkedin_ads` - LinkedIn Ads * `reddit_ads` - Reddit Ads * `pinterest_ads` - Pinterest Ads * `snapchat_ads` - Snapchat Ads * `tiktok_ads` - TikTok Ads */
+  integration: UtmMappingIntegrationEnum | (string & {});
+  /** The campaign as the ad platform reports it. Its campaign ID instead when the project matches this integration on campaign_id. */
+  clean_name: string;
+  /** utm_campaign values, exactly as they appear on events */
+  raw_campaign_values: MarketingAnalyticsUtmMappingsCampaignsRemoveCreateRequestRawCampaignValuesList;
+}
+/** utm_source values, exactly as they appear on events */
+export type MarketingAnalyticsUtmMappingsSourcesAddCreateRequestRawUtmSourcesList = Array<string>;
+export interface MarketingAnalyticsUtmMappingsSourcesAddCreateRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** Ad platform the utm_source values belong to * `amazon_ads` - Amazon Ads * `apple_ads` - Apple Ads * `openai_ads` - OpenAI Ads * `rokt_ads` - Rokt Ads * `twitter_ads` - X Ads * `google_ads` - Google Ads * `meta_ads` - Meta Ads * `bing_ads` - Bing Ads * `linkedin_ads` - LinkedIn Ads * `reddit_ads` - Reddit Ads * `pinterest_ads` - Pinterest Ads * `snapchat_ads` - Snapchat Ads * `tiktok_ads` - TikTok Ads */
+  integration: UtmMappingIntegrationEnum | (string & {});
+  /** utm_source values, exactly as they appear on events */
+  raw_utm_sources: MarketingAnalyticsUtmMappingsSourcesAddCreateRequestRawUtmSourcesList;
+}
+/** The values this request added or removed. Values already in the requested state are left out, so an empty list means nothing changed. To undo, send exactly these values to the opposite endpoint. A removed value that a new add would reject can't be put back that way. */
+export type UtmSourceMappingWriteResponseChangedUtmSourcesList = Array<string>;
+/** Every custom utm_source mapped to this integration after the request */
+export type UtmSourceMappingWriteResponseCurrentUtmSourcesList = Array<string>;
+export interface UtmSourceMappingWriteResponse {
+  /** Integration key the values belong to */
+  integration: string;
+  /** The values this request added or removed. Values already in the requested state are left out, so an empty list means nothing changed. To undo, send exactly these values to the opposite endpoint. A removed value that a new add would reject can't be put back that way. */
+  changed_utm_sources: UtmSourceMappingWriteResponseChangedUtmSourcesList;
+  /** Every custom utm_source mapped to this integration after the request */
+  current_utm_sources: UtmSourceMappingWriteResponseCurrentUtmSourcesList;
+}
+/** utm_source values, exactly as they appear on events */
+export type MarketingAnalyticsUtmMappingsSourcesRemoveCreateRequestRawUtmSourcesList =
+  Array<string>;
+export interface MarketingAnalyticsUtmMappingsSourcesRemoveCreateRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** Ad platform the utm_source values belong to * `amazon_ads` - Amazon Ads * `apple_ads` - Apple Ads * `openai_ads` - OpenAI Ads * `rokt_ads` - Rokt Ads * `twitter_ads` - X Ads * `google_ads` - Google Ads * `meta_ads` - Meta Ads * `bing_ads` - Bing Ads * `linkedin_ads` - LinkedIn Ads * `reddit_ads` - Reddit Ads * `pinterest_ads` - Pinterest Ads * `snapchat_ads` - Snapchat Ads * `tiktok_ads` - TikTok Ads */
+  integration: UtmMappingIntegrationEnum | (string & {});
+  /** utm_source values, exactly as they appear on events */
+  raw_utm_sources: MarketingAnalyticsUtmMappingsSourcesRemoveCreateRequestRawUtmSourcesList;
+}
+export type CreateMarketingAnalyticsConversionGoalsReorderError =
+  | BadRequest
+  | Forbidden
+  | PosthogOpError;
+/** Reorder conversion goals Set the display order of the project's conversion goals. The goals themselves are not changed. The order sets the column order in the campaign table, the default goal in attribution, and which goals search performance shows when there are more than it supports. */
+export const createMarketingAnalyticsConversionGoalsReorder: API.OperationMethod<
+  CreateMarketingAnalyticsConversionGoalsReorderRequest,
+  ConversionGoalReorderResponse,
+  CreateMarketingAnalyticsConversionGoalsReorderError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    768,
+    __c24,
+    0,
+  ) as any as S.Schema<CreateMarketingAnalyticsConversionGoalsReorderRequest>,
+  output: __S(769, __c24, 1) as any as S.Schema<ConversionGoalReorderResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateMarketingAnalyticsConversionGoalsReorder",
+}));
+
 export type CreateMarketingAnalyticsTestMappingError = PosthogOpError;
 export const createMarketingAnalyticsTestMapping: API.OperationMethod<
   CreateMarketingAnalyticsTestMappingRequest,
@@ -2636,8 +3003,8 @@ export const createMarketingAnalyticsTestMapping: API.OperationMethod<
   CreateMarketingAnalyticsTestMappingError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<CreateMarketingAnalyticsTestMappingRequest>,
-  output: __S(385, __c12, 1) as any as S.Schema<CreateMarketingAnalyticsTestMappingResponse>,
+  input: __S(864, __c27, 0) as any as S.Schema<CreateMarketingAnalyticsTestMappingRequest>,
+  output: __S(865, __c27, 1) as any as S.Schema<CreateMarketingAnalyticsTestMappingResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2658,17 +3025,35 @@ export const deleteMarketingAnalyticsConversionGoalDestroy: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    416,
-    __c13,
+    896,
+    __c28,
     0,
   ) as any as S.Schema<DeleteMarketingAnalyticsConversionGoalDestroyRequest>,
-  output: __S(449, __c14, 1) as any as S.Schema<ConversionGoalWriteResponse>,
+  output: __S(928, __c29, 0) as any as S.Schema<ConversionGoalWriteResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteMarketingAnalyticsConversionGoalDestroy",
+}));
+
+export type GetMarketingAnalyticsBrandNameSuggestionError = PosthogOpError;
+/** Suggest brand names Suggest brand names for Google Ads recommendations from the Search Console domain, the top searches of campaigns named brand or marca, and the project name, each with the share of search term spend it matches in the last 30 days. Read-only. */
+export const getMarketingAnalyticsBrandNameSuggestion: API.OperationMethod<
+  GetMarketingAnalyticsBrandNameSuggestionRequest,
+  BrandNameSuggestionsResponse,
+  GetMarketingAnalyticsBrandNameSuggestionError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(960, __c30, 0) as any as S.Schema<GetMarketingAnalyticsBrandNameSuggestionRequest>,
+  output: __S(963, __c30, 3) as any as S.Schema<BrandNameSuggestionsResponse>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetMarketingAnalyticsBrandNameSuggestion",
 }));
 
 export type GetMarketingAnalyticsConversionGoalError = PosthogOpError;
@@ -2679,8 +3064,8 @@ export const getMarketingAnalyticsConversionGoal: API.OperationMethod<
   GetMarketingAnalyticsConversionGoalError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<GetMarketingAnalyticsConversionGoalRequest>,
-  output: __S(514, __c16, 2) as any as S.Schema<ConversionGoalsListResponse>,
+  input: __S(992, __c31, 0) as any as S.Schema<GetMarketingAnalyticsConversionGoalRequest>,
+  output: __S(1026, __c32, 2) as any as S.Schema<ConversionGoalsListResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2698,11 +3083,11 @@ export const getMarketingAnalyticsConversionRecommendation: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    544,
-    __c17,
+    1056,
+    __c33,
     0,
   ) as any as S.Schema<GetMarketingAnalyticsConversionRecommendationRequest>,
-  output: __S(581, __c18, 5) as any as S.Schema<ConversionRecommendationState>,
+  output: __S(1093, __c34, 5) as any as S.Schema<ConversionRecommendationState>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2719,8 +3104,8 @@ export const getMarketingAnalyticsDataSource: API.OperationMethod<
   GetMarketingAnalyticsDataSourceError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<GetMarketingAnalyticsDataSourceRequest>,
-  output: __S(642, __c20, 2) as any as S.Schema<DataSourceHealthResponse>,
+  input: __S(1120, __c35, 0) as any as S.Schema<GetMarketingAnalyticsDataSourceRequest>,
+  output: __S(1122, __c35, 2) as any as S.Schema<DataSourceHealthResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2737,8 +3122,8 @@ export const getMarketingAnalyticsDiagnose: API.OperationMethod<
   GetMarketingAnalyticsDiagnoseError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<GetMarketingAnalyticsDiagnoseRequest>,
-  output: __S(712, __c22, 8) as any as S.Schema<MarketingDiagnosticResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<GetMarketingAnalyticsDiagnoseRequest>,
+  output: __S(8, __c0, 8) as any as S.Schema<MarketingDiagnosticResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2755,8 +3140,8 @@ export const getMarketingAnalyticsExplainConversionGoal: API.OperationMethod<
   GetMarketingAnalyticsExplainConversionGoalError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<GetMarketingAnalyticsExplainConversionGoalRequest>,
-  output: __S(740, __c23, 4) as any as S.Schema<GoalExplanation>,
+  input: __S(32, __c1, 0) as any as S.Schema<GetMarketingAnalyticsExplainConversionGoalRequest>,
+  output: __S(36, __c1, 4) as any as S.Schema<GoalExplanation>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2773,8 +3158,8 @@ export const getMarketingAnalyticsSetupPlan: API.OperationMethod<
   GetMarketingAnalyticsSetupPlanError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<GetMarketingAnalyticsSetupPlanRequest>,
-  output: __S(5, __c0, 5) as any as S.Schema<SetupPlanResponse>,
+  input: __S(128, __c4, 0) as any as S.Schema<GetMarketingAnalyticsSetupPlanRequest>,
+  output: __S(133, __c4, 5) as any as S.Schema<SetupPlanResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2791,8 +3176,8 @@ export const getMarketingAnalyticsSourceValidation: API.OperationMethod<
   GetMarketingAnalyticsSourceValidationError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c1, 0) as any as S.Schema<GetMarketingAnalyticsSourceValidationRequest>,
-  output: __S(34, __c1, 2) as any as S.Schema<SourceValidation>,
+  input: __S(160, __c5, 0) as any as S.Schema<GetMarketingAnalyticsSourceValidationRequest>,
+  output: __S(162, __c5, 2) as any as S.Schema<SourceValidation>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2809,8 +3194,8 @@ export const getMarketingAnalyticsSuggestConversionGoal: API.OperationMethod<
   GetMarketingAnalyticsSuggestConversionGoalError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c2, 0) as any as S.Schema<GetMarketingAnalyticsSuggestConversionGoalRequest>,
-  output: __S(67, __c2, 3) as any as S.Schema<EventSuggestionsResponse>,
+  input: __S(192, __c6, 0) as any as S.Schema<GetMarketingAnalyticsSuggestConversionGoalRequest>,
+  output: __S(195, __c6, 3) as any as S.Schema<EventSuggestionsResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2827,8 +3212,8 @@ export const getMarketingAnalyticsSuggestUtmMapping: API.OperationMethod<
   GetMarketingAnalyticsSuggestUtmMappingError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c3, 0) as any as S.Schema<GetMarketingAnalyticsSuggestUtmMappingRequest>,
-  output: __S(107, __c3, 11) as any as S.Schema<UtmMappingSuggestionsResponse>,
+  input: __S(224, __c7, 0) as any as S.Schema<GetMarketingAnalyticsSuggestUtmMappingRequest>,
+  output: __S(237, __c7, 13) as any as S.Schema<UtmMappingSuggestionsResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2845,8 +3230,8 @@ export const getMarketingAnalyticsUtmAudit: API.OperationMethod<
   GetMarketingAnalyticsUtmAuditError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<GetMarketingAnalyticsUtmAuditRequest>,
-  output: __S(137, __c4, 9) as any as S.Schema<UtmAuditResponse>,
+  input: __S(256, __c8, 0) as any as S.Schema<GetMarketingAnalyticsUtmAuditRequest>,
+  output: __S(265, __c8, 9) as any as S.Schema<UtmAuditResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2862,14 +3247,50 @@ export const listMarketingAnalyticsConversionRecordings: API.OperationMethod<
   ListMarketingAnalyticsConversionRecordingsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c7, 8) as any as S.Schema<ListMarketingAnalyticsConversionRecordingsRequest>,
-  output: __S(233, __c7, 9) as any as S.Schema<ConversionRecordingsResponse>,
+  input: __S(360, __c11, 8) as any as S.Schema<ListMarketingAnalyticsConversionRecordingsRequest>,
+  output: __S(361, __c11, 9) as any as S.Schema<ConversionRecordingsResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListMarketingAnalyticsConversionRecordings",
+}));
+
+export type ListMarketingAnalyticsEntityAgesError = PosthogOpError;
+/** List first and last activity dates Find when campaigns, ad groups or ads first and last had impressions, clicks or cost in the synced ad data. Read-only. */
+export const listMarketingAnalyticsEntityAges: API.OperationMethod<
+  ListMarketingAnalyticsEntityAgesRequest,
+  EntityAgesResponse,
+  ListMarketingAnalyticsEntityAgesError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(384, __c12, 0) as any as S.Schema<ListMarketingAnalyticsEntityAgesRequest>,
+  output: __S(387, __c12, 3) as any as S.Schema<EntityAgesResponse>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListMarketingAnalyticsEntityAges",
+}));
+
+export type ListMarketingAnalyticsEntityChangesError = PosthogOpError;
+/** List the last settings or budget change of each campaign Find the last change a person made to a campaign's settings or budget in the ad platform, from the synced change history of Google Ads. Changes to ad groups, ads, keywords and assets are not counted. Read-only. */
+export const listMarketingAnalyticsEntityChanges: API.OperationMethod<
+  ListMarketingAnalyticsEntityChangesRequest,
+  EntityChangesResponse,
+  ListMarketingAnalyticsEntityChangesError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(416, __c13, 0) as any as S.Schema<ListMarketingAnalyticsEntityChangesRequest>,
+  output: __S(423, __c13, 7) as any as S.Schema<EntityChangesResponse>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListMarketingAnalyticsEntityChanges",
 }));
 
 export type MarketingAnalyticsApplySetupOpsCreateError = BadRequest | NotFound | PosthogOpError;
@@ -2880,8 +3301,8 @@ export const marketingAnalyticsApplySetupOpsCreate: API.OperationMethod<
   MarketingAnalyticsApplySetupOpsCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<MarketingAnalyticsApplySetupOpsCreateRequest>,
-  output: __S(257, __c8, 1) as any as S.Schema<ApplySetupOpsResponse>,
+  input: __S(448, __c14, 0) as any as S.Schema<MarketingAnalyticsApplySetupOpsCreateRequest>,
+  output: __S(449, __c14, 1) as any as S.Schema<ApplySetupOpsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2901,8 +3322,12 @@ export const marketingAnalyticsConversionGoalsCreateCreate: API.OperationMethod<
   MarketingAnalyticsConversionGoalsCreateCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<MarketingAnalyticsConversionGoalsCreateCreateRequest>,
-  output: __S(449, __c14, 1) as any as S.Schema<ConversionGoalWriteResponse>,
+  input: __S(
+    480,
+    __c15,
+    0,
+  ) as any as S.Schema<MarketingAnalyticsConversionGoalsCreateCreateRequest>,
+  output: __S(928, __c29, 0) as any as S.Schema<ConversionGoalWriteResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2924,11 +3349,11 @@ export const marketingAnalyticsConversionGoalsUpdatePartialUpdate: API.Operation
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    320,
-    __c10,
+    512,
+    __c16,
     0,
   ) as any as S.Schema<MarketingAnalyticsConversionGoalsUpdatePartialUpdateRequest>,
-  output: __S(449, __c14, 1) as any as S.Schema<ConversionGoalWriteResponse>,
+  output: __S(928, __c29, 0) as any as S.Schema<ConversionGoalWriteResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2946,11 +3371,11 @@ export const marketingAnalyticsConversionRecommendationsStartCreate: API.Operati
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    352,
-    __c11,
+    544,
+    __c17,
     0,
   ) as any as S.Schema<MarketingAnalyticsConversionRecommendationsStartCreateRequest>,
-  output: __S(581, __c18, 5) as any as S.Schema<ConversionRecommendationState>,
+  output: __S(1093, __c34, 5) as any as S.Schema<ConversionRecommendationState>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2959,8 +3384,258 @@ export const marketingAnalyticsConversionRecommendationsStartCreate: API.Operati
   span: "MarketingAnalyticsConversionRecommendationsStartCreate",
 }));
 
+export type MarketingAnalyticsUtmMappingsCampaignsAddCreateError =
+  | BadRequest
+  | Forbidden
+  | PosthogOpError;
+/** Add UTM campaign mappings Attribute events with these utm_campaign values to one campaign of an ad platform. Every value is saved or none is. A value that is already mapped to this campaign is skipped, and one that belongs to another campaign of the platform is rejected. */
+export const marketingAnalyticsUtmMappingsCampaignsAddCreate: API.OperationMethod<
+  MarketingAnalyticsUtmMappingsCampaignsAddCreateRequest,
+  UtmCampaignMappingWriteResponse,
+  MarketingAnalyticsUtmMappingsCampaignsAddCreateError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    576,
+    __c18,
+    0,
+  ) as any as S.Schema<MarketingAnalyticsUtmMappingsCampaignsAddCreateRequest>,
+  output: __S(608, __c19, 0) as any as S.Schema<UtmCampaignMappingWriteResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "MarketingAnalyticsUtmMappingsCampaignsAddCreate",
+}));
+
+export type MarketingAnalyticsUtmMappingsCampaignsRemoveCreateError =
+  | BadRequest
+  | Forbidden
+  | PosthogOpError;
+/** Remove UTM campaign mappings Stop attributing events with these utm_campaign values to a campaign. Values that are not mapped to it are skipped. */
+export const marketingAnalyticsUtmMappingsCampaignsRemoveCreate: API.OperationMethod<
+  MarketingAnalyticsUtmMappingsCampaignsRemoveCreateRequest,
+  UtmCampaignMappingWriteResponse,
+  MarketingAnalyticsUtmMappingsCampaignsRemoveCreateError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    640,
+    __c20,
+    0,
+  ) as any as S.Schema<MarketingAnalyticsUtmMappingsCampaignsRemoveCreateRequest>,
+  output: __S(608, __c19, 0) as any as S.Schema<UtmCampaignMappingWriteResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "MarketingAnalyticsUtmMappingsCampaignsRemoveCreate",
+}));
+
+export type MarketingAnalyticsUtmMappingsSourcesAddCreateError =
+  | BadRequest
+  | Forbidden
+  | PosthogOpError;
+/** Add UTM source mappings Attribute events with these utm_source values to an ad platform. Every value is saved or none is. A value that already counts for this platform is skipped, and one that belongs to another platform is rejected. */
+export const marketingAnalyticsUtmMappingsSourcesAddCreate: API.OperationMethod<
+  MarketingAnalyticsUtmMappingsSourcesAddCreateRequest,
+  UtmSourceMappingWriteResponse,
+  MarketingAnalyticsUtmMappingsSourcesAddCreateError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    672,
+    __c21,
+    0,
+  ) as any as S.Schema<MarketingAnalyticsUtmMappingsSourcesAddCreateRequest>,
+  output: __S(704, __c22, 0) as any as S.Schema<UtmSourceMappingWriteResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "MarketingAnalyticsUtmMappingsSourcesAddCreate",
+}));
+
+export type MarketingAnalyticsUtmMappingsSourcesRemoveCreateError =
+  | BadRequest
+  | Forbidden
+  | PosthogOpError;
+/** Remove UTM source mappings Stop attributing events with these utm_source values to an ad platform. Values that are not mapped to it are skipped. Built-in aliases are not stored in the project and can't be removed. */
+export const marketingAnalyticsUtmMappingsSourcesRemoveCreate: API.OperationMethod<
+  MarketingAnalyticsUtmMappingsSourcesRemoveCreateRequest,
+  UtmSourceMappingWriteResponse,
+  MarketingAnalyticsUtmMappingsSourcesRemoveCreateError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    736,
+    __c23,
+    0,
+  ) as any as S.Schema<MarketingAnalyticsUtmMappingsSourcesRemoveCreateRequest>,
+  output: __S(704, __c22, 0) as any as S.Schema<UtmSourceMappingWriteResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "MarketingAnalyticsUtmMappingsSourcesRemoveCreate",
+}));
+
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          attribution_lookback_days: S.optional(S.Number.pipe(T.Query())),
+          include_conversion_goals: S.optional(S.Boolean.pipe(T.Query())),
+          source_type: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/marketing_analytics/diagnose/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetMarketingAnalyticsDiagnoseRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          raw_value: S.String,
+          event_count: S.Number,
+          suggested_integration: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "UnmatchedUtmSample" });
+    case 2:
+      return S.Array(__S(1, __c0, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          integration_key: S.String,
+          display_name: S.String,
+          events_with_utm_last_7d: S.Number,
+          events_matched_last_7d: S.Number,
+          events_unmatched_likely_yours_last_7d: S.Number,
+          last_event_with_matching_utm_at: S.NullOr(S.String),
+          matched_pct: S.Number,
+          sample_unmatched_utm_sources: __S(2, __c0, 2),
+          events_matched_paid_last_7d: S.Number,
+          events_matched_tagged_medium_last_7d: S.Number,
+        }),
+      ).annotate({ identifier: "AttributionHealthEntry" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          title: S.String,
+          detail: S.String,
+          severity: S.String,
+          target_tool: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "RecommendedAction" });
+    case 5:
+      return S.Array(__S(4, __c0, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          integration_key: S.String,
+          source_type: S.String,
+          display_name: S.String,
+          overall_status: S.String,
+          diagnosis: S.String,
+          data_source: S.optional(S.NullOr(__S(1154, __c36, 2))),
+          attribution: S.optional(S.NullOr(__S(3, __c0, 3))),
+          recommended_actions: __S(5, __c0, 5),
+        }),
+      ).annotate({ identifier: "IntegrationDiagnostic" });
+    case 7:
+      return S.Array(__S(6, __c0, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          integrations: __S(7, __c0, 7),
+          overall_status: S.String,
+          summary: S.String,
+          conversion_goals: S.optional(S.NullOr(__S(1026, __c32, 2))),
+          recommended_actions: __S(5, __c0, 5),
+        }),
+      ).annotate({ identifier: "MarketingDiagnosticResponse" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          conversion_goal_id: S.String.pipe(T.Query()),
+          date_from: S.optional(S.String.pipe(T.Query())),
+          date_to: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/marketing_analytics/explain_conversion_goal/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetMarketingAnalyticsExplainConversionGoalRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          date_from: S.NullOr(S.String),
+          date_to: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "GoalExplanationPeriod" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          event_uuid: S.String,
+          timestamp: S.String,
+          distinct_id: S.String,
+          utm_source: S.NullOr(S.String),
+          utm_campaign: S.NullOr(S.String),
+          matched_integration: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "GoalEventSample" });
+    case 3:
+      return S.Array(__S(34, __c1, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          conversion_goal_id: S.String,
+          goal_name: S.String,
+          kind: S.String,
+          period: __S(33, __c1, 1),
+          total_count: S.Number,
+          integrated_count: S.NullOr(S.Number),
+          events_without_utm_source: S.NullOr(S.Number),
+          events_with_unmatched_utm_source: S.NullOr(S.Number),
+          non_integrated_count: S.NullOr(S.Number),
+          by_event: __S(96, __c3, 0),
+          by_utm_source: __S(96, __c3, 0),
+          by_matched_integration: __S(96, __c3, 0),
+          samples: __S(35, __c1, 3),
+          notes: __S(832, __c26, 0),
+        }),
+      ).annotate({ identifier: "GoalExplanation" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Unknown);
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(64, __c2, 0));
+  }
+}
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2986,9 +3661,9 @@ function __c0(j: number): any {
           confidence: S.Number,
           title: S.String,
           evidence: S.String,
-          unlocks: __S(608, __c19, 0),
+          unlocks: __S(832, __c26, 0),
           apply: S.Unknown,
-          also_recommended: __S(768, __c24, 0),
+          also_recommended: __S(64, __c2, 0),
           safe_to_batch: S.Boolean,
           rank_score: S.Number,
           integration: S.NullOr(S.String),
@@ -2999,32 +3674,32 @@ function __c0(j: number): any {
         }),
       ).annotate({ identifier: "Suggestion" });
     case 2:
-      return S.Array(__S(1, __c0, 1));
+      return S.Array(__S(129, __c4, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           capability: S.String,
           status: S.String,
           explanation: S.String,
-          blocked_by: __S(608, __c19, 0),
+          blocked_by: __S(832, __c26, 0),
         }),
       ).annotate({ identifier: "CapabilityReadiness" });
     case 4:
-      return S.Array(__S(3, __c0, 3));
+      return S.Array(__S(131, __c4, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           source_scanned_at: S.NullOr(S.String),
-          suggestions: __S(2, __c0, 2),
-          readiness: __S(4, __c0, 4),
-          degraded: __S(608, __c19, 0),
+          suggestions: __S(130, __c4, 2),
+          readiness: __S(132, __c4, 4),
+          degraded: __S(832, __c26, 0),
           truncated: S.Boolean,
           summary: S.String,
         }),
       ).annotate({ identifier: "SetupPlanResponse" });
   }
 }
-function __c1(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3039,16 +3714,16 @@ function __c1(j: number): any {
         ),
       ).annotate({ identifier: "GetMarketingAnalyticsSourceValidationRequest" });
     case 1:
-      return S.Record(S.String, __S(608, __c19, 0));
+      return S.Record(S.String, __S(832, __c26, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          errors_by_source: __S(33, __c1, 1),
+          errors_by_source: __S(161, __c5, 1),
         }),
       ).annotate({ identifier: "SourceValidation" });
   }
 }
-function __c2(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3072,25 +3747,25 @@ function __c2(j: number): any {
           distinct_users_30d: S.Number,
           pct_with_utm_source: S.Number,
           pct_with_utm_campaign: S.Number,
-          top_utm_sources: __S(800, __c25, 0),
+          top_utm_sources: __S(96, __c3, 0),
           is_already_a_goal: S.Boolean,
           suggestion_score: S.Number,
           suggestion_reason: S.String,
         }),
       ).annotate({ identifier: "CandidateEvent" });
     case 2:
-      return S.Array(__S(65, __c2, 1));
+      return S.Array(__S(193, __c6, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          candidates: __S(66, __c2, 2),
+          candidates: __S(194, __c6, 2),
           lookback_days: S.Number,
           excluded_events_count: S.Number,
         }),
       ).annotate({ identifier: "EventSuggestionsResponse" });
   }
 }
-function __c3(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3117,14 +3792,14 @@ function __c3(j: number): any {
         }),
       ).annotate({ identifier: "SourceMappingSuggestion" });
     case 2:
-      return S.Array(__S(97, __c3, 1));
+      return S.Array(__S(225, __c7, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           integration: S.String,
           integration_display_name: S.String,
           suggested_clean_name: S.String,
-          raw_campaign_values: __S(608, __c19, 0),
+          raw_campaign_values: __S(832, __c26, 0),
           confidence: S.Number,
           method: S.String,
           reason: S.String,
@@ -3132,7 +3807,7 @@ function __c3(j: number): any {
         }),
       ).annotate({ identifier: "CampaignMappingSuggestion" });
     case 4:
-      return S.Array(__S(99, __c3, 3));
+      return S.Array(__S(227, __c7, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -3142,7 +3817,7 @@ function __c3(j: number): any {
         }),
       ).annotate({ identifier: "RawUnmatchedSample" });
     case 6:
-      return S.Array(__S(101, __c3, 5));
+      return S.Array(__S(229, __c7, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -3154,7 +3829,7 @@ function __c3(j: number): any {
         }),
       ).annotate({ identifier: "CatalogueEntry" });
     case 8:
-      return S.Array(__S(103, __c3, 7));
+      return S.Array(__S(231, __c7, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -3165,24 +3840,36 @@ function __c3(j: number): any {
         }),
       ).annotate({ identifier: "CurrentMapping" });
     case 10:
-      return S.Array(__S(105, __c3, 9));
+      return S.Array(__S(233, __c7, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          source_suggestions: __S(98, __c3, 2),
-          campaign_suggestions: __S(100, __c3, 4),
-          raw_unmatched_samples: __S(102, __c3, 6),
-          full_utm_source_catalogue: __S(104, __c3, 8),
-          current_mappings: __S(106, __c3, 10),
+          integration: S.String,
+          integration_display_name: S.String,
+          clean_name: S.String,
+          raw_campaign_values: __S(832, __c26, 0),
+        }),
+      ).annotate({ identifier: "CurrentCampaignMapping" });
+    case 12:
+      return S.Array(__S(235, __c7, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          source_suggestions: __S(226, __c7, 2),
+          campaign_suggestions: __S(228, __c7, 4),
+          raw_unmatched_samples: __S(230, __c7, 6),
+          full_utm_source_catalogue: __S(232, __c7, 8),
+          current_mappings: __S(234, __c7, 10),
+          current_campaign_mappings: __S(236, __c7, 12),
           total_unmatched_events_in_window: S.Number,
           total_events_with_utm_in_window: S.Number,
           lookback_days_used: S.Number,
-          notes: __S(608, __c19, 0),
+          notes: __S(832, __c26, 0),
         }),
       ).annotate({ identifier: "UtmMappingSuggestionsResponse" });
   }
 }
-function __c4(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3206,7 +3893,7 @@ function __c4(j: number): any {
         }),
       ).annotate({ identifier: "UtmAlternativeSource" });
     case 2:
-      return S.Array(__S(129, __c4, 1));
+      return S.Array(__S(257, __c8, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -3214,15 +3901,15 @@ function __c4(j: number): any {
           severity: S.String,
           kind: S.String,
           message: S.String,
-          alternative_sources: __S(130, __c4, 2),
-          shared_with_integrations: __S(608, __c19, 0),
+          alternative_sources: __S(258, __c8, 2),
+          shared_with_integrations: __S(832, __c26, 0),
           missing_source_count: S.Number,
-          suggested_actions: __S(160, __c5, 0),
+          suggested_actions: __S(288, __c9, 0),
           mapping_candidate: S.String,
         }),
       ).annotate({ identifier: "UtmIssue" });
     case 4:
-      return S.Array(__S(131, __c4, 3));
+      return S.Array(__S(259, __c8, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -3234,11 +3921,11 @@ function __c4(j: number): any {
           impressions: S.Number,
           has_utm_events: S.Boolean,
           event_count: S.Number,
-          issues: __S(132, __c4, 4),
+          issues: __S(260, __c8, 4),
         }),
       ).annotate({ identifier: "CampaignAuditResult" });
     case 6:
-      return S.Array(__S(133, __c4, 5));
+      return S.Array(__S(261, __c8, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -3251,7 +3938,7 @@ function __c4(j: number): any {
         }),
       ).annotate({ identifier: "UtmEvent" });
     case 8:
-      return S.Array(__S(135, __c4, 7));
+      return S.Array(__S(263, __c8, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -3259,19 +3946,19 @@ function __c4(j: number): any {
           campaigns_with_issues: S.Number,
           campaigns_without_issues: S.Number,
           total_spend_at_risk: S.Number,
-          results: __S(134, __c4, 6),
-          all_utm_events: __S(136, __c4, 8),
+          results: __S(262, __c8, 6),
+          all_utm_events: __S(264, __c8, 8),
         }),
       ).annotate({ identifier: "UtmAuditResponse" });
   }
 }
-function __c5(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c6(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3287,7 +3974,7 @@ function __c6(j: number): any {
         S.Struct({
           date_from: S.optional(S.NullOr(S.String)),
           date_to: S.optional(S.NullOr(S.String)),
-          daysOfWeek: S.optional(S.NullOr(__S(193, __c6, 1))),
+          daysOfWeek: S.optional(S.NullOr(__S(321, __c10, 1))),
           excludeIncompletePeriods: S.optional(S.NullOr(S.Boolean)),
           explicitDate: S.optional(S.NullOr(S.Boolean)),
         }),
@@ -3296,7 +3983,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           includeNonIntegrated: S.optional(S.NullOr(S.Boolean)),
-          integrationSourceIds: S.optional(S.NullOr(__S(608, __c19, 0))),
+          integrationSourceIds: S.optional(S.NullOr(__S(832, __c26, 0))),
         }),
       ).annotate({ identifier: "IntegrationFilter" });
     case 4:
@@ -3309,19 +3996,19 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "CustomBotCondition" });
     case 5:
-      return S.Array(__S(196, __c6, 4));
+      return S.Array(__S(324, __c10, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           category: S.optional(S.NullOr(S.String)),
           combiner: S.String,
           id: S.String,
-          items: __S(197, __c6, 5),
+          items: __S(325, __c10, 5),
           name: S.String,
         }),
       ).annotate({ identifier: "CustomBotRule" });
     case 7:
-      return S.Array(__S(198, __c6, 6));
+      return S.Array(__S(326, __c10, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -3332,18 +4019,18 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "CustomChannelCondition" });
     case 9:
-      return S.Array(__S(200, __c6, 8));
+      return S.Array(__S(328, __c10, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
           channel_type: S.optional(S.String),
           combiner: S.optional(S.String),
           id: S.optional(S.String),
-          items: S.optional(__S(201, __c6, 9)),
+          items: S.optional(__S(329, __c10, 9)),
         }),
       ).annotate({ identifier: "CustomChannelRule" });
     case 11:
-      return S.Array(__S(202, __c6, 10));
+      return S.Array(__S(330, __c10, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
@@ -3354,7 +4041,7 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "DataWarehouseEventsModifier" });
     case 13:
-      return S.Array(__S(204, __c6, 12));
+      return S.Array(__S(332, __c10, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
@@ -3362,11 +4049,11 @@ function __c6(j: number): any {
           bounceRatePageViewMode: S.optional(S.NullOr(S.String)),
           convertToProjectTimezone: S.optional(S.NullOr(S.Boolean)),
           cookielessTrafficIsRegular: S.optional(S.NullOr(S.Boolean)),
-          customBotDefinitions: S.optional(S.NullOr(__S(199, __c6, 7))),
-          customChannelTypeRules: S.optional(S.NullOr(__S(203, __c6, 11))),
-          dataWarehouseEventsModifiers: S.optional(S.NullOr(__S(205, __c6, 13))),
+          customBotDefinitions: S.optional(S.NullOr(__S(327, __c10, 7))),
+          customChannelTypeRules: S.optional(S.NullOr(__S(331, __c10, 11))),
+          dataWarehouseEventsModifiers: S.optional(S.NullOr(__S(333, __c10, 13))),
           debug: S.optional(S.NullOr(S.Boolean)),
-          forceClickhouseDataSkippingIndexes: S.optional(S.NullOr(__S(608, __c19, 0))),
+          forceClickhouseDataSkippingIndexes: S.optional(S.NullOr(__S(832, __c26, 0))),
           formatCsvAllowDoubleQuotes: S.optional(S.NullOr(S.Boolean)),
           ignoreUnreadColumnSkipIndexes: S.optional(S.NullOr(S.Boolean)),
           inCohortVia: S.optional(S.NullOr(S.String)),
@@ -3405,7 +4092,7 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "HogQLQueryModifiers" });
     case 15:
-      return S.Array(__S(160, __c5, 0));
+      return S.Array(__S(288, __c9, 0));
     case 16:
       return S.Array(S.Unknown);
     case 17:
@@ -3432,12 +4119,12 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "QueryScanWarning" });
     case 19:
-      return S.Array(__S(210, __c6, 18));
+      return S.Array(__S(338, __c10, 18));
     case 20:
       return S.suspend(() =>
         S.Struct({
           assistant_prompt: S.optional(S.NullOr(S.String)),
-          findings: __S(211, __c6, 19),
+          findings: __S(339, __c10, 19),
           project_share: S.optional(S.NullOr(S.Number)),
           range_share: S.optional(S.NullOr(S.Number)),
         }),
@@ -3445,7 +4132,7 @@ function __c6(j: number): any {
     case 21:
       return S.suspend(() =>
         S.Struct({
-          analysis: S.optional(S.NullOr(__S(212, __c6, 20))),
+          analysis: S.optional(S.NullOr(__S(340, __c10, 20))),
           analysis_requested: S.optional(S.NullOr(S.Boolean)),
           duration_ms: S.Number,
           killed: S.optional(S.NullOr(S.Boolean)),
@@ -3467,11 +4154,11 @@ function __c6(j: number): any {
           expiration_time: S.optional(S.NullOr(S.String)),
           id: S.optional(S.String),
           insight_id: S.optional(S.NullOr(S.Number)),
-          labels: S.optional(S.NullOr(__S(608, __c19, 0))),
+          labels: S.optional(S.NullOr(__S(832, __c26, 0))),
           pickup_time: S.optional(S.NullOr(S.String)),
           query_async: S.optional(S.Boolean),
-          query_progress: S.optional(S.NullOr(__S(209, __c6, 17))),
-          query_scan: S.optional(S.NullOr(__S(213, __c6, 21))),
+          query_progress: S.optional(S.NullOr(__S(337, __c10, 17))),
+          query_scan: S.optional(S.NullOr(__S(341, __c10, 21))),
           results: S.optional(S.Unknown),
           start_time: S.optional(S.NullOr(S.String)),
           task_id: S.optional(S.NullOr(S.String)),
@@ -3499,9 +4186,9 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "MarketingAnalyticsItem" });
     case 25:
-      return S.Array(__S(216, __c6, 24));
+      return S.Array(__S(344, __c10, 24));
     case 26:
-      return S.Array(__S(217, __c6, 25));
+      return S.Array(__S(345, __c10, 25));
     case 27:
       return S.suspend(() =>
         S.Struct({
@@ -3517,7 +4204,7 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "QueryTiming" });
     case 29:
-      return S.Array(__S(220, __c6, 28));
+      return S.Array(__S(348, __c10, 28));
     case 30:
       return S.suspend(() =>
         S.Struct({
@@ -3528,10 +4215,10 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "DataWarehouseSourceUsage" });
     case 31:
-      return S.Array(__S(222, __c6, 30));
+      return S.Array(__S(350, __c10, 30));
   }
 }
-function __c7(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3545,44 +4232,45 @@ function __c7(j: number): any {
         }),
       ).annotate({ identifier: "WarehouseSuggestionNote" });
     case 1:
-      return S.Array(__S(224, __c7, 0));
+      return S.Array(__S(352, __c11, 0));
     case 2:
       return S.Array(S.Unknown);
     case 3:
       return S.suspend(() =>
         S.Struct({
-          columns: S.optional(S.NullOr(__S(768, __c24, 0))),
+          columns: S.optional(S.NullOr(__S(64, __c2, 0))),
           dataComputedAt: S.optional(S.NullOr(S.String)),
           error: S.optional(S.NullOr(S.String)),
           hasMore: S.optional(S.NullOr(S.Boolean)),
           hogql: S.optional(S.NullOr(S.String)),
           latestDayComputedAt: S.optional(S.NullOr(S.String)),
           limit: S.optional(S.NullOr(S.Number)),
-          modifiers: S.optional(S.NullOr(__S(206, __c6, 14))),
+          modifiers: S.optional(S.NullOr(__S(334, __c10, 14))),
           offset: S.optional(S.NullOr(S.Number)),
           precomputeNotReady: S.optional(S.NullOr(S.Boolean)),
-          query_status: S.optional(S.NullOr(__S(214, __c6, 22))),
-          resolved_compare_date_range: S.optional(S.NullOr(__S(215, __c6, 23))),
-          resolved_date_range: S.optional(S.NullOr(__S(215, __c6, 23))),
-          results: S.optional(__S(218, __c6, 26)),
-          samplingRate: S.optional(S.NullOr(__S(219, __c6, 27))),
-          timings: S.optional(S.NullOr(__S(221, __c6, 29))),
-          types: S.optional(S.NullOr(__S(768, __c24, 0))),
-          used_data_warehouse_sources: S.optional(S.NullOr(__S(223, __c6, 31))),
-          warehouse_suggestions: S.optional(S.NullOr(__S(225, __c7, 1))),
-          warnings: S.optional(S.NullOr(__S(226, __c7, 2))),
+          query_status: S.optional(S.NullOr(__S(342, __c10, 22))),
+          resolved_compare_date_range: S.optional(S.NullOr(__S(343, __c10, 23))),
+          resolved_date_range: S.optional(S.NullOr(__S(343, __c10, 23))),
+          results: S.optional(__S(346, __c10, 26)),
+          samplingRate: S.optional(S.NullOr(__S(347, __c10, 27))),
+          timings: S.optional(S.NullOr(__S(349, __c10, 29))),
+          types: S.optional(S.NullOr(__S(64, __c2, 0))),
+          used_data_warehouse_sources: S.optional(S.NullOr(__S(351, __c10, 31))),
+          warehouse_suggestions: S.optional(S.NullOr(__S(353, __c11, 1))),
+          warnings: S.optional(S.NullOr(__S(354, __c11, 2))),
         }),
       ).annotate({ identifier: "MarketingAnalyticsTableQueryResponse" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.NullOr(S.Boolean)),
-          forceSamplingRate: S.optional(S.NullOr(__S(219, __c6, 27))),
+          forceSamplingRate: S.optional(S.NullOr(__S(347, __c10, 27))),
         }),
       ).annotate({ identifier: "WebAnalyticsSampling" });
     case 5:
       return S.suspend(() =>
         S.Struct({
+          canvasRef: S.optional(S.NullOr(S.String)),
           name: S.optional(S.NullOr(S.String)),
           presetId: S.optional(S.NullOr(S.String)),
           productKey: S.optional(S.NullOr(S.String)),
@@ -3600,31 +4288,31 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           aggregation_group_type_index: S.optional(S.NullOr(S.Number)),
-          compareFilter: S.optional(S.NullOr(__S(192, __c6, 0))),
+          compareFilter: S.optional(S.NullOr(__S(320, __c10, 0))),
           conversionGoal: S.optional(S.NullOr(S.Unknown)),
           dataColorTheme: S.optional(S.NullOr(S.Number)),
-          dateRange: S.optional(S.NullOr(__S(194, __c6, 2))),
+          dateRange: S.optional(S.NullOr(__S(322, __c10, 2))),
           doPathCleaning: S.optional(S.NullOr(S.Boolean)),
           draftConversionGoal: S.optional(S.NullOr(S.Unknown)),
           drillDownLevel: S.optional(S.NullOr(S.String)),
           filterTestAccounts: S.optional(S.NullOr(S.Boolean)),
           includeRevenue: S.optional(S.NullOr(S.Boolean)),
-          integrationFilter: S.optional(S.NullOr(__S(195, __c6, 3))),
+          integrationFilter: S.optional(S.NullOr(__S(323, __c10, 3))),
           interval: S.optional(S.NullOr(S.String)),
           kind: S.optional(S.String),
           limit: S.optional(S.NullOr(S.Number)),
-          modifiers: S.optional(S.NullOr(__S(206, __c6, 14))),
+          modifiers: S.optional(S.NullOr(__S(334, __c10, 14))),
           offset: S.optional(S.NullOr(S.Number)),
-          orderBy: S.optional(S.NullOr(__S(207, __c6, 15))),
-          properties: S.optional(__S(208, __c6, 16)),
-          response: S.optional(S.NullOr(__S(227, __c7, 3))),
-          sampling: S.optional(S.NullOr(__S(228, __c7, 4))),
+          orderBy: S.optional(S.NullOr(__S(335, __c10, 15))),
+          properties: S.optional(__S(336, __c10, 16)),
+          response: S.optional(S.NullOr(__S(355, __c11, 3))),
+          sampling: S.optional(S.NullOr(__S(356, __c11, 4))),
           samplingFactor: S.optional(S.NullOr(S.Number)),
-          select: S.optional(S.NullOr(__S(608, __c19, 0))),
-          tags: S.optional(S.NullOr(__S(229, __c7, 5))),
+          select: S.optional(S.NullOr(__S(832, __c26, 0))),
+          tags: S.optional(S.NullOr(__S(357, __c11, 5))),
           useSessionsTable: S.optional(S.NullOr(S.Boolean)),
           version: S.optional(S.NullOr(S.Number)),
-          webQueryModifiers: S.optional(S.NullOr(__S(230, __c7, 6))),
+          webQueryModifiers: S.optional(S.NullOr(__S(358, __c11, 6))),
         }),
       ).annotate({ identifier: "MarketingAnalyticsTableQuery" });
     case 8:
@@ -3632,7 +4320,7 @@ function __c7(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           client_query_id: S.optional(S.String),
-          source: __S(231, __c7, 7),
+          source: __S(359, __c11, 7),
           goal_id: S.String,
           group: S.String,
           source_name: S.optional(S.String),
@@ -3650,20 +4338,139 @@ function __c7(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          session_ids: __S(608, __c19, 0),
+          session_ids: __S(832, __c26, 0),
           has_more: S.Boolean,
           preparing: S.Boolean,
         }),
       ).annotate({ identifier: "ConversionRecordingsResponse" });
   }
 }
-function __c8(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          ops: __S(768, __c24, 0),
+          level: S.String,
+          ids: S.optional(__S(832, __c26, 0)),
+          names: S.optional(__S(832, __c26, 0)),
+          date_from: S.optional(S.NullOr(S.String)),
+          date_to: S.optional(S.NullOr(S.String)),
+          compare: S.optional(S.Boolean),
+          compare_to: S.optional(S.NullOr(S.String)),
+          integration_source_ids: S.optional(__S(832, __c26, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/marketing_analytics/entity_ages/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListMarketingAnalyticsEntityAgesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          source: S.String,
+          id: S.String,
+          name: S.NullOr(S.String),
+          first_activity_date: S.NullOr(S.String),
+          first_activity_is_lower_bound: S.Boolean,
+          last_activity_date: S.NullOr(S.String),
+          last_activity_is_latest_synced_day: S.Boolean,
+          start_date: S.NullOr(S.String),
+          created_date: S.NullOr(S.String),
+          age_days: S.NullOr(S.Number),
+          new_for_days: S.NullOr(S.Number),
+          previous_period_activity: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "EntityAge" });
+    case 2:
+      return S.Array(__S(385, __c12, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          results: __S(386, __c12, 2),
+          range_days: S.NullOr(S.Number),
+          range_start_date: S.NullOr(S.String),
+          range_end_date: S.NullOr(S.String),
+          previous_period_start_date: S.NullOr(S.String),
+          previous_period_end_date: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "EntityAgesResponse" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          level: S.String,
+          ids: S.optional(__S(832, __c26, 0)),
+          integration_source_ids: S.optional(__S(832, __c26, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/marketing_analytics/entity_changes/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListMarketingAnalyticsEntityChangesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          field: S.String,
+          old_value: S.NullOr(S.Unknown),
+          new_value: S.NullOr(S.Unknown),
+        }),
+      ).annotate({ identifier: "EntityFieldChange" });
+    case 2:
+      return S.Array(__S(417, __c13, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          source: S.String,
+          id: S.String,
+          last_edit_date: S.String,
+          edit_dates: __S(832, __c26, 0),
+          changes: __S(418, __c13, 2),
+          more_changes_count: S.Number,
+        }),
+      ).annotate({ identifier: "EntityLastEdit" });
+    case 4:
+      return S.Array(__S(419, __c13, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          source_id: S.String,
+          source: S.String,
+          state: S.String,
+          history_table: S.NullOr(S.String),
+          history_start_date: S.NullOr(S.String),
+          history_end_date: S.NullOr(S.String),
+          currency: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "EntityChangeSource" });
+    case 6:
+      return S.Array(__S(421, __c13, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          results: __S(420, __c13, 4),
+          sources: __S(422, __c13, 6),
+          window_days: S.Number,
+          truncated: S.Boolean,
+        }),
+      ).annotate({ identifier: "EntityChangesResponse" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          ops: __S(64, __c2, 0),
           source: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -3676,14 +4483,14 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          applied: __S(768, __c24, 0),
-          undo_ops: __S(768, __c24, 0),
+          applied: __S(64, __c2, 0),
+          undo_ops: __S(64, __c2, 0),
           marketing_analytics_config: S.Unknown,
         }),
       ).annotate({ identifier: "ApplySetupOpsResponse" });
   }
 }
-function __c9(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3700,7 +4507,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "MarketingAnalyticsConversionGoalsCreateCreateRequest" });
   }
 }
-function __c10(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3718,7 +4525,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "MarketingAnalyticsConversionGoalsUpdatePartialUpdateRequest" });
   }
 }
-function __c11(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3735,7 +4542,141 @@ function __c11(j: number): any {
       ).annotate({ identifier: "MarketingAnalyticsConversionRecommendationsStartCreateRequest" });
   }
 }
-function __c12(j: number): any {
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          integration: S.String,
+          clean_name: S.String,
+          raw_campaign_values: __S(832, __c26, 0),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/marketing_analytics/utm_mappings/campaigns/add/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "MarketingAnalyticsUtmMappingsCampaignsAddCreateRequest" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          integration: S.String,
+          clean_name: S.String,
+          changed_campaign_values: __S(832, __c26, 0),
+          current_campaign_values: __S(832, __c26, 0),
+        }),
+      ).annotate({ identifier: "UtmCampaignMappingWriteResponse" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          integration: S.String,
+          clean_name: S.String,
+          raw_campaign_values: __S(832, __c26, 0),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/marketing_analytics/utm_mappings/campaigns/remove/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "MarketingAnalyticsUtmMappingsCampaignsRemoveCreateRequest" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          integration: S.String,
+          raw_utm_sources: __S(832, __c26, 0),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/marketing_analytics/utm_mappings/sources/add/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "MarketingAnalyticsUtmMappingsSourcesAddCreateRequest" });
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          integration: S.String,
+          changed_utm_sources: __S(832, __c26, 0),
+          current_utm_sources: __S(832, __c26, 0),
+        }),
+      ).annotate({ identifier: "UtmSourceMappingWriteResponse" });
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          integration: S.String,
+          raw_utm_sources: __S(832, __c26, 0),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/marketing_analytics/utm_mappings/sources/remove/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "MarketingAnalyticsUtmMappingsSourcesRemoveCreateRequest" });
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          ordered_ids: __S(832, __c26, 0),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/marketing_analytics/conversion_goals/reorder/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateMarketingAnalyticsConversionGoalsReorderRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          conversion_goals: __S(800, __c25, 0),
+        }),
+      ).annotate({ identifier: "ConversionGoalReorderResponse" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Unknown);
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3755,7 +4696,7 @@ function __c12(j: number): any {
       });
   }
 }
-function __c13(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3772,20 +4713,50 @@ function __c13(j: number): any {
       ).annotate({ identifier: "DeleteMarketingAnalyticsConversionGoalDestroyRequest" });
   }
 }
-function __c14(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
-    case 1:
       return S.suspend(() =>
         S.Struct({
           goal: S.Unknown,
-          conversion_goals: __S(448, __c14, 0),
+          conversion_goals: __S(800, __c25, 0),
         }),
       ).annotate({ identifier: "ConversionGoalWriteResponse" });
   }
 }
-function __c15(j: number): any {
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/marketing_analytics/brand_name_suggestions/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetMarketingAnalyticsBrandNameSuggestionRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          origin: S.String,
+          search_spend_share: S.NullOr(S.Number),
+        }),
+      ).annotate({ identifier: "BrandNameSuggestion" });
+    case 2:
+      return S.Array(__S(961, __c30, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          suggestions: __S(962, __c30, 2),
+        }),
+      ).annotate({ identifier: "BrandNameSuggestionsResponse" });
+  }
+}
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3801,7 +4772,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "GetMarketingAnalyticsConversionGoalRequest" });
   }
 }
-function __c16(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3823,11 +4794,11 @@ function __c16(j: number): any {
         }),
       ).annotate({ identifier: "ConversionGoalSummary" });
     case 1:
-      return S.Array(__S(512, __c16, 0));
+      return S.Array(__S(1024, __c32, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          goals: __S(513, __c16, 1),
+          goals: __S(1025, __c32, 1),
           attribution_window_days: S.Number,
           attribution_mode: S.String,
           has_misconfigured: S.Boolean,
@@ -3835,7 +4806,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "ConversionGoalsListResponse" });
   }
 }
-function __c17(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3851,7 +4822,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "GetMarketingAnalyticsConversionRecommendationRequest" });
   }
 }
-function __c18(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3877,8 +4848,8 @@ function __c18(j: number): any {
           description: S.optional(S.String),
           count: S.optional(S.NullOr(S.Number)),
           distinct_users: S.optional(S.NullOr(S.Number)),
-          numeric_properties: S.optional(__S(608, __c19, 0)),
-          property_names: S.optional(__S(608, __c19, 0)),
+          numeric_properties: S.optional(__S(832, __c26, 0)),
+          property_names: S.optional(__S(832, __c26, 0)),
           already_configured: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ConversionCandidate" });
@@ -3889,39 +4860,33 @@ function __c18(j: number): any {
           name: S.String,
           reason: S.String,
           intent: S.String,
-          questions: __S(608, __c19, 0),
-          candidate: __S(577, __c18, 1),
+          questions: __S(832, __c26, 0),
+          candidate: __S(1089, __c34, 1),
           amount_property: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ConversionRecommendation" });
     case 3:
-      return S.Array(__S(578, __c18, 2));
+      return S.Array(__S(1090, __c34, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          recommendations: S.optional(__S(579, __c18, 3)),
-          limitations: S.optional(__S(608, __c19, 0)),
+          recommendations: S.optional(__S(1091, __c34, 3)),
+          limitations: S.optional(__S(832, __c26, 0)),
         }),
       ).annotate({ identifier: "ConversionRecommendationResults" });
     case 5:
       return S.suspend(() =>
         S.Struct({
           generation_disabled_reason: S.NullOr(S.String),
-          latest_run: S.NullOr(__S(576, __c18, 0)),
-          result_run: S.NullOr(__S(576, __c18, 0)),
-          results: __S(580, __c18, 4),
+          latest_run: S.NullOr(__S(1088, __c34, 0)),
+          result_run: S.NullOr(__S(1088, __c34, 0)),
+          results: __S(1092, __c34, 4),
           can_generate: S.Boolean,
         }),
       ).annotate({ identifier: "ConversionRecommendationState" });
   }
 }
-function __c19(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c20(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3937,19 +4902,19 @@ function __c20(j: number): any {
         ),
       ).annotate({ identifier: "GetMarketingAnalyticsDataSourceRequest" });
     case 1:
-      return S.Array(__S(674, __c21, 2));
+      return S.Array(__S(1154, __c36, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          integrations: __S(641, __c20, 1),
+          integrations: __S(1121, __c35, 1),
           has_any_data: S.Boolean,
           overall_status: S.String,
-          issues_summary: __S(608, __c19, 0),
+          issues_summary: __S(832, __c26, 0),
         }),
       ).annotate({ identifier: "DataSourceHealthResponse" });
   }
 }
-function __c21(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3962,7 +4927,7 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "RequiredTableStatus" });
     case 1:
-      return S.Array(__S(672, __c21, 0));
+      return S.Array(__S(1152, __c36, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3976,165 +4941,15 @@ function __c21(j: number): any {
           rows_last_24h: S.Number,
           rows_last_7d: S.Number,
           sources_map_present: S.Boolean,
-          schema_columns_mapped: __S(608, __c19, 0),
-          schema_columns_required_missing: __S(608, __c19, 0),
-          required_tables: __S(673, __c21, 1),
+          schema_columns_mapped: __S(832, __c26, 0),
+          schema_columns_required_missing: __S(832, __c26, 0),
+          required_tables: __S(1153, __c36, 1),
           settings_url: S.String,
           schemas_url: S.NullOr(S.String),
           diagnosis: S.String,
           fix_suggestion: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "DataSourceHealthEntry" });
-  }
-}
-function __c22(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          attribution_lookback_days: S.optional(S.Number.pipe(T.Query())),
-          include_conversion_goals: S.optional(S.Boolean.pipe(T.Query())),
-          source_type: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/projects/{project_id}/marketing_analytics/diagnose/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetMarketingAnalyticsDiagnoseRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          raw_value: S.String,
-          event_count: S.Number,
-          suggested_integration: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "UnmatchedUtmSample" });
-    case 2:
-      return S.Array(__S(705, __c22, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          integration_key: S.String,
-          display_name: S.String,
-          events_with_utm_last_7d: S.Number,
-          events_matched_last_7d: S.Number,
-          events_unmatched_likely_yours_last_7d: S.Number,
-          last_event_with_matching_utm_at: S.NullOr(S.String),
-          matched_pct: S.Number,
-          sample_unmatched_utm_sources: __S(706, __c22, 2),
-          events_matched_paid_last_7d: S.Number,
-          events_matched_tagged_medium_last_7d: S.Number,
-        }),
-      ).annotate({ identifier: "AttributionHealthEntry" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          title: S.String,
-          detail: S.String,
-          severity: S.String,
-          target_tool: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "RecommendedAction" });
-    case 5:
-      return S.Array(__S(708, __c22, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          integration_key: S.String,
-          source_type: S.String,
-          display_name: S.String,
-          overall_status: S.String,
-          diagnosis: S.String,
-          data_source: S.optional(S.NullOr(__S(674, __c21, 2))),
-          attribution: S.optional(S.NullOr(__S(707, __c22, 3))),
-          recommended_actions: __S(709, __c22, 5),
-        }),
-      ).annotate({ identifier: "IntegrationDiagnostic" });
-    case 7:
-      return S.Array(__S(710, __c22, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          integrations: __S(711, __c22, 7),
-          overall_status: S.String,
-          summary: S.String,
-          conversion_goals: S.optional(S.NullOr(__S(514, __c16, 2))),
-          recommended_actions: __S(709, __c22, 5),
-        }),
-      ).annotate({ identifier: "MarketingDiagnosticResponse" });
-  }
-}
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          conversion_goal_id: S.String.pipe(T.Query()),
-          date_from: S.optional(S.String.pipe(T.Query())),
-          date_to: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/projects/{project_id}/marketing_analytics/explain_conversion_goal/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetMarketingAnalyticsExplainConversionGoalRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          date_from: S.NullOr(S.String),
-          date_to: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "GoalExplanationPeriod" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          event_uuid: S.String,
-          timestamp: S.String,
-          distinct_id: S.String,
-          utm_source: S.NullOr(S.String),
-          utm_campaign: S.NullOr(S.String),
-          matched_integration: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "GoalEventSample" });
-    case 3:
-      return S.Array(__S(738, __c23, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          conversion_goal_id: S.String,
-          goal_name: S.String,
-          kind: S.String,
-          period: __S(737, __c23, 1),
-          total_count: S.Number,
-          integrated_count: S.NullOr(S.Number),
-          events_without_utm_source: S.NullOr(S.Number),
-          events_with_unmatched_utm_source: S.NullOr(S.Number),
-          non_integrated_count: S.NullOr(S.Number),
-          by_event: __S(800, __c25, 0),
-          by_utm_source: __S(800, __c25, 0),
-          by_matched_integration: __S(800, __c25, 0),
-          samples: __S(739, __c23, 3),
-          notes: __S(608, __c19, 0),
-        }),
-      ).annotate({ identifier: "GoalExplanation" });
-  }
-}
-function __c24(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Unknown);
-  }
-}
-function __c25(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(768, __c24, 0));
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

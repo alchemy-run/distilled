@@ -14,7 +14,9 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import { reveal } from "@distilled.cloud/core/redacted";
+import { responseStatusOf } from "@distilled.cloud/core/response-status";
 import { lenient } from "@distilled.cloud/core/response-validation";
 import { loadModule } from "@distilled.cloud/core/sdk-error";
 import { refreshing } from "@distilled.cloud/core/token-cache";
@@ -54,13 +56,20 @@ const connectHostToBaseUrl = (host: string): string => {
 export const connectCredentials = (config: {
   readonly token: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
-}): Layer.Layer<ConnectCredentials> =>
-  Layer.succeed(
+}): Layer.Layer<ConnectCredentials, ConfigError> =>
+  Layer.effect(
     ConnectCredentials,
-    Effect.succeed({
-      token: config.token,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_CONNECT_API_BASE_URL,
-    }),
+    Effect.map(
+      checkBaseUrl(
+        "1Password Connect apiBaseUrl",
+        config.apiBaseUrl ?? DEFAULT_CONNECT_API_BASE_URL,
+      ),
+      (apiBaseUrl) =>
+        Effect.succeed({
+          token: config.token,
+          apiBaseUrl,
+        }),
+    ),
   );
 
 /**
@@ -74,7 +83,7 @@ export const connectCredentials = (config: {
 export const ConnectCredentialsFromEnv: Layer.Layer<ConnectCredentials, ConfigError> =
   /*@__PURE__*/ Layer.effect(
     ConnectCredentials,
-    /*@__PURE__*/ Effect.map(
+    /*@__PURE__*/ Effect.flatMap(
       /*@__PURE__*/ EffectConfig.all({
         token: /*@__PURE__*/ EffectConfig.Redacted("OP_CONNECT_TOKEN"),
         // OP_CONNECT_API_BASE_URL is used as-is; OP_CONNECT_HOST gains `/v1`.
@@ -89,7 +98,11 @@ export const ConnectCredentialsFromEnv: Layer.Layer<ConnectCredentials, ConfigEr
           () => new ConfigError({ message: "OP_CONNECT_TOKEN environment variable is required" }),
         ),
       ),
-      (config) => Effect.succeed(config),
+      (config) =>
+        Effect.map(
+          checkBaseUrl("OP_CONNECT_API_BASE_URL (or OP_CONNECT_HOST)", config.apiBaseUrl),
+          (apiBaseUrl) => Effect.succeed({ ...config, apiBaseUrl }),
+        ),
     ),
   );
 
@@ -119,13 +132,17 @@ export class EventsCredentials
 export const eventsCredentials = (config: {
   readonly token: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
-}): Layer.Layer<EventsCredentials> =>
-  Layer.succeed(
+}): Layer.Layer<EventsCredentials, ConfigError> =>
+  Layer.effect(
     EventsCredentials,
-    Effect.succeed({
-      token: config.token,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_EVENTS_API_BASE_URL,
-    }),
+    Effect.map(
+      checkBaseUrl("1Password Events apiBaseUrl", config.apiBaseUrl ?? DEFAULT_EVENTS_API_BASE_URL),
+      (apiBaseUrl) =>
+        Effect.succeed({
+          token: config.token,
+          apiBaseUrl,
+        }),
+    ),
   );
 
 /**
@@ -137,7 +154,7 @@ export const eventsCredentials = (config: {
 export const EventsCredentialsFromEnv: Layer.Layer<EventsCredentials, ConfigError> =
   /*@__PURE__*/ Layer.effect(
     EventsCredentials,
-    /*@__PURE__*/ Effect.map(
+    /*@__PURE__*/ Effect.flatMap(
       /*@__PURE__*/ EffectConfig.all({
         token: /*@__PURE__*/ EffectConfig.Redacted("OP_EVENTS_API_TOKEN"),
         apiBaseUrl: /*@__PURE__*/ EffectConfig.String("OP_EVENTS_API_BASE_URL").pipe(
@@ -149,7 +166,10 @@ export const EventsCredentialsFromEnv: Layer.Layer<EventsCredentials, ConfigErro
             new ConfigError({ message: "OP_EVENTS_API_TOKEN environment variable is required" }),
         ),
       ),
-      (config) => Effect.succeed(config),
+      (config) =>
+        Effect.map(checkBaseUrl("OP_EVENTS_API_BASE_URL", config.apiBaseUrl), (apiBaseUrl) =>
+          Effect.succeed({ ...config, apiBaseUrl }),
+        ),
     ),
   );
 
@@ -186,14 +206,18 @@ export const oauthCredentials = (config: {
   readonly clientId: string;
   readonly clientSecret: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
-}): Layer.Layer<OAuthCredentials> =>
-  Layer.succeed(
+}): Layer.Layer<OAuthCredentials, ConfigError> =>
+  Layer.effect(
     OAuthCredentials,
-    Effect.succeed({
-      clientId: config.clientId,
-      clientSecret: config.clientSecret,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_USERS_API_BASE_URL,
-    }),
+    Effect.map(
+      checkBaseUrl("1Password Users apiBaseUrl", config.apiBaseUrl ?? DEFAULT_USERS_API_BASE_URL),
+      (apiBaseUrl) =>
+        Effect.succeed({
+          clientId: config.clientId,
+          clientSecret: config.clientSecret,
+          apiBaseUrl,
+        }),
+    ),
   );
 
 const usersEnvConfig = /*@__PURE__*/ EffectConfig.all({
@@ -210,6 +234,12 @@ const usersEnvConfig = /*@__PURE__*/ EffectConfig.all({
           "OP_USERS_API_CLIENT_ID and OP_USERS_API_CLIENT_SECRET environment variables are required",
       }),
   ),
+  /*@__PURE__*/ Effect.flatMap((config) =>
+    Effect.map(checkBaseUrl("OP_USERS_API_BASE_URL", config.apiBaseUrl), (apiBaseUrl) => ({
+      ...config,
+      apiBaseUrl,
+    })),
+  ),
 );
 
 /**
@@ -222,7 +252,7 @@ const usersEnvConfig = /*@__PURE__*/ EffectConfig.all({
 export const OAuthCredentialsFromEnv: Layer.Layer<OAuthCredentials, ConfigError> =
   /*@__PURE__*/ Layer.effect(
     OAuthCredentials,
-    /*@__PURE__*/ Effect.map(/*@__PURE__*/ usersEnvConfig, (config) => Effect.succeed(config)),
+    /*@__PURE__*/ Effect.map(usersEnvConfig, (config) => Effect.succeed(config)),
   );
 
 // ---------------------------------------------------------------------------
@@ -268,12 +298,7 @@ export const exchangeAccessToken = (
   HttpClient.HttpClient
 > =>
   Effect.gen(function* () {
-    let status: number | undefined;
-    const client = HttpClient.tap(yield* HttpClient.HttpClient, (response) =>
-      Effect.sync(() => {
-        status = response.status;
-      }),
-    );
+    const client = yield* HttpClient.HttpClient;
     const token = yield* loadModule(() => import("./services/oauth.ts")).pipe(
       Effect.flatMap((OAuth) =>
         OAuth.requestAccessToken({ grant_type: "client_credentials" }).pipe(
@@ -286,6 +311,7 @@ export const exchangeAccessToken = (
         const code =
           "body" in cause ? (cause.body as { error?: unknown } | null)?.error : undefined;
         const message = cause.message || cause._tag;
+        const status = responseStatusOf(cause);
         return tokenRequestFailed(
           typeof code === "string"
             ? ` with ${status} ${code}${message === code ? "" : `: ${message}`}`
@@ -296,7 +322,7 @@ export const exchangeAccessToken = (
     );
     const accessToken = reveal(token?.access_token);
     if (typeof accessToken !== "string") {
-      return yield* tokenRequestFailed(": the response has no access_token", status);
+      return yield* tokenRequestFailed(": the response has no access_token");
     }
     return {
       accessToken: Redacted.make(accessToken),
@@ -390,13 +416,16 @@ export const usersCredentials = (
   },
   /** Token exchange; override in tests. */
   exchange: (config: OAuthConfig) => ReturnType<typeof exchangeAccessToken> = exchangeAccessToken,
-): Layer.Layer<UsersCredentials, never, HttpClient.HttpClient> =>
+): Layer.Layer<UsersCredentials, ConfigError, HttpClient.HttpClient> =>
   cachedAccessTokenLayer(
-    Effect.succeed({
-      clientId: config.clientId,
-      clientSecret: config.clientSecret,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_USERS_API_BASE_URL,
-    }),
+    Effect.map(
+      checkBaseUrl("1Password Users apiBaseUrl", config.apiBaseUrl ?? DEFAULT_USERS_API_BASE_URL),
+      (apiBaseUrl) => ({
+        clientId: config.clientId,
+        clientSecret: config.clientSecret,
+        apiBaseUrl,
+      }),
+    ),
     exchange,
   );
 
@@ -404,13 +433,17 @@ export const usersCredentials = (
 export const usersCredentialsFromAccessToken = (config: {
   readonly accessToken: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
-}): Layer.Layer<UsersCredentials> =>
-  Layer.succeed(
+}): Layer.Layer<UsersCredentials, ConfigError> =>
+  Layer.effect(
     UsersCredentials,
-    Effect.succeed({
-      accessToken: config.accessToken,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_USERS_API_BASE_URL,
-    }),
+    Effect.map(
+      checkBaseUrl("1Password Users apiBaseUrl", config.apiBaseUrl ?? DEFAULT_USERS_API_BASE_URL),
+      (apiBaseUrl) =>
+        Effect.succeed({
+          accessToken: config.accessToken,
+          apiBaseUrl,
+        }),
+    ),
   );
 
 /**
@@ -446,13 +479,20 @@ export class PartnershipCredentials
 export const partnershipCredentials = (config: {
   readonly token: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
-}): Layer.Layer<PartnershipCredentials> =>
-  Layer.succeed(
+}): Layer.Layer<PartnershipCredentials, ConfigError> =>
+  Layer.effect(
     PartnershipCredentials,
-    Effect.succeed({
-      token: config.token,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_PARTNERSHIP_API_BASE_URL,
-    }),
+    Effect.map(
+      checkBaseUrl(
+        "1Password Partnership apiBaseUrl",
+        config.apiBaseUrl ?? DEFAULT_PARTNERSHIP_API_BASE_URL,
+      ),
+      (apiBaseUrl) =>
+        Effect.succeed({
+          token: config.token,
+          apiBaseUrl,
+        }),
+    ),
   );
 
 /**
@@ -464,7 +504,7 @@ export const partnershipCredentials = (config: {
 export const PartnershipCredentialsFromEnv: Layer.Layer<PartnershipCredentials, ConfigError> =
   /*@__PURE__*/ Layer.effect(
     PartnershipCredentials,
-    /*@__PURE__*/ Effect.map(
+    /*@__PURE__*/ Effect.flatMap(
       /*@__PURE__*/ EffectConfig.all({
         token: /*@__PURE__*/ EffectConfig.Redacted("OP_PARTNERSHIP_API_TOKEN"),
         apiBaseUrl: /*@__PURE__*/ EffectConfig.String("OP_PARTNERSHIP_API_BASE_URL").pipe(
@@ -478,6 +518,9 @@ export const PartnershipCredentialsFromEnv: Layer.Layer<PartnershipCredentials, 
             }),
         ),
       ),
-      (config) => Effect.succeed(config),
+      (config) =>
+        Effect.map(checkBaseUrl("OP_PARTNERSHIP_API_BASE_URL", config.apiBaseUrl), (apiBaseUrl) =>
+          Effect.succeed({ ...config, apiBaseUrl }),
+        ),
     ),
   );

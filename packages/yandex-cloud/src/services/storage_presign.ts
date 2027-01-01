@@ -3,11 +3,8 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { YandexCloudServiceErrors } from "../errors.ts";
-import {
-  YandexCloudGrpcProtocol,
-  type YandexCloudOpError,
-  type YandexCloudOpContext,
-} from "../protocol.ts";
+import { YandexCloudGrpcProtocol } from "../protocol-grpc.ts";
+import { type YandexCloudOpError, type YandexCloudOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -31,7 +28,7 @@ export type StringMap = { [key: string]: string | undefined };
 /** PresignObjectRequest represents a single object presign request */
 export interface PresignObjectRequest {
   /** Expiration time in seconds */
-  expires?: string | undefined;
+  expires?: bigint | undefined;
   /** Object name/key */
   name?: string | undefined;
   /** HTTP method (GET, PUT, HEAD) */
@@ -83,7 +80,7 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          expires: S.optional(S.String),
+          expires: S.optional(S.BigInt.pipe(T.BigIntString())),
           name: S.optional(S.String),
           method: S.optional(S.String),
           headers: S.optional(__S(0, __c0, 0)),
@@ -113,7 +110,7 @@ function __c0(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          urls: __S(4, __c0, 4),
+          urls: __S(4, __c0, 4).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "CreatePresignResponse" });
   }

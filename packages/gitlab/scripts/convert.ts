@@ -58,12 +58,42 @@ const toPascal = (slug: string): string =>
 // ---- 1. Read the full spec -------------------------------------------------
 const fullSpec: any = parse(fs.readFileSync(specPath, "utf-8"), { maxAliasCount: -1 });
 
+const deref = (node: any): any =>
+  typeof node?.$ref === "string"
+    ? deref(
+        node.$ref
+          .slice(2)
+          .split("/")
+          .reduce((at: any, key: string) => at[key], fullSpec),
+      )
+    : node;
+
+const isFile = (schema: any): boolean => {
+  const def = deref(schema);
+  return def !== undefined && (def.format === "binary" || isFile(def.items));
+};
+
+/**
+ * A body offered as both JSON and multipart keeps only multipart when
+ * multipart has a file part. The shared converter prefers JSON, and GitLab's
+ * JSON form leaves the file (`avatar`) out.
+ */
+const preferFileUploads = (op: any): void => {
+  const content = deref(op.requestBody)?.content;
+  const multipart = deref(content?.["multipart/form-data"]?.schema);
+  if (!content?.["application/json"] || !multipart) return;
+  if (Object.values<any>(multipart.properties ?? {}).some(isFile)) {
+    delete content["application/json"];
+  }
+};
+
 // ---- 2. Bucket operations by primary tag -----------------------------------
 const tagBuckets = new Map<string, Record<string, Record<string, unknown>>>();
 for (const [route, pathItem] of Object.entries<Record<string, any>>(fullSpec.paths)) {
   for (const method of HTTP_METHODS) {
     const op = pathItem[method];
     if (!op) continue;
+    preferFileUploads(op);
     const tag: string = Array.isArray(op.tags) && op.tags.length > 0 ? op.tags[0] : "misc";
     const slug = toSlug(tag) || "misc";
     if (!tagBuckets.has(slug)) tagBuckets.set(slug, {});

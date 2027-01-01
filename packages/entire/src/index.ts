@@ -51,9 +51,12 @@ export * from "./errors.ts";
 export * as T from "./traits.ts";
 export {
   EntireCellProtocol,
+  EntireCellPublicProtocol,
   EntireCoreProtocol,
+  EntireCorePublicProtocol,
   type EntireOpError,
   type EntireOpContext,
+  type EntirePublicOpContext,
 } from "./protocol.ts";
 export { paginateCursor } from "./pagination.ts";
 export * as Retry from "./retry.ts";

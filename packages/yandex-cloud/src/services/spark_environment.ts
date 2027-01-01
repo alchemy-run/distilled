@@ -4,11 +4,8 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { YandexCloudServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
-import {
-  YandexCloudGrpcProtocol,
-  type YandexCloudOpError,
-  type YandexCloudOpContext,
-} from "../protocol.ts";
+import { YandexCloudGrpcProtocol } from "../protocol-grpc.ts";
+import { type YandexCloudOpError, type YandexCloudOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -156,9 +153,9 @@ export interface EnvironmentInfo {
   /** The time when the Environment was deleted. */
   deletedAt?: string | undefined;
   /** Actual build revision number. */
-  buildRevision: string;
+  buildRevision: bigint;
   /** Base environment actual build revision number. */
-  buildBaseRevision: string;
+  buildBaseRevision: bigint;
   /** Actual build status. */
   buildStatus: BuildStatus;
   /** Actual build creation error. */
@@ -197,7 +194,7 @@ export interface ListBaseRequest {
   /** ID of the folder to list Environments in. */
   folderId?: string | undefined;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than `page_size`, the service returns a `next_page_token` that can be used to get the next page of results in subsequent ListEnvironments requests. Acceptable values are 0 to 1000, inclusive. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set `page_token` to the `next_page_token` returned by a previous ListEnvironments request to get the next page of results. */
   pageToken?: string | undefined;
   /** String that describes a display filter. */
@@ -221,7 +218,7 @@ export interface ListEnvironmentsRequest {
   /** ID of the folder to list Environments in. */
   folderId?: string | undefined;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than `page_size`, the service returns a `next_page_token` that can be used to get the next page of results in subsequent ListEnvironments requests. Acceptable values are 0 to 1000, inclusive. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set `page_token` to the `next_page_token` returned by a previous ListEnvironments request to get the next page of results. */
   pageToken?: string | undefined;
   /** String that describes a display filter. */
@@ -249,7 +246,7 @@ export interface ListOperationsRequest {
   /** ID of the Environment. */
   environmentId?: string | undefined;
   /** The maximum number of results per page that should be returned. If the number of available results is larger than `page_size`, the service returns a `next_page_token` that can be used to get the next page of results in subsequent ListOperations requests. Acceptable values are 0 to 1000, inclusive. Default value: 100. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. Set `page_token` to the `next_page_token` returned by a previous ListOperations request to get the next page of results. */
   pageToken?: string | undefined;
 }
@@ -517,20 +514,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(4, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(5, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -551,8 +548,8 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          pipPackages: S.optional(__S(12, __c3, 0)),
-          debPackages: S.optional(__S(12, __c3, 0)),
+          pipPackages: S.optional(__S(12, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
+          debPackages: S.optional(__S(12, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "EnvironmentConfig" });
   }
@@ -597,23 +594,23 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
-          message: S.String,
+          type: S.String.pipe(S.withDecodingDefaultKey("")),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "BuildError" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          lifeStage: S.String,
-          name: S.String,
-          description: S.String,
-          labels: __S(8, __c2, 0),
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          lifeStage: S.String.pipe(S.withDecodingDefaultKey("ENVIRONMENT_LIFESTAGE_UNKNOWN")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(8, __c2, 0).pipe(S.withDecodingDefaultKey({})),
           createdAt: S.optional(S.String),
           deletedAt: S.optional(S.String),
-          buildRevision: S.String,
-          buildBaseRevision: S.String,
-          buildStatus: S.String,
+          buildRevision: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          buildBaseRevision: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          buildStatus: S.String.pipe(S.withDecodingDefaultKey("BUILD_STATUS_UNKNOWN")),
           buildError: S.optional(__S(24, __c6, 0)),
           buildCreatedAt: S.optional(S.String),
           buildDeletedAt: S.optional(S.String),
@@ -626,7 +623,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sparkVersion: S.String,
+          sparkVersion: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "BaseEnvironmentConfig" });
     case 1:
@@ -662,7 +659,7 @@ function __c9(j: number): any {
         S.Struct({
           info: S.optional(__S(25, __c6, 1)),
           baseInfo: S.optional(__S(25, __c6, 1)),
-          folderId: S.String,
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           config: S.optional(__S(13, __c3, 1)),
         }),
       ).annotate({ identifier: "GetEnvironmentResponse" });
@@ -674,7 +671,7 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String),
-          pageSize: S.optional(S.String),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           pageToken: S.optional(S.String),
           filter: S.optional(S.String),
         }).pipe(
@@ -691,8 +688,8 @@ function __c10(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          environments: __S(41, __c10, 1),
-          nextPageToken: S.String,
+          environments: __S(41, __c10, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListBaseResponse" });
   }
@@ -703,7 +700,7 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String),
-          pageSize: S.optional(S.String),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           pageToken: S.optional(S.String),
           filter: S.optional(S.String),
         }).pipe(
@@ -720,8 +717,8 @@ function __c11(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          environments: __S(45, __c11, 1),
-          nextPageToken: S.String,
+          environments: __S(45, __c11, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListEnvironmentsResponse" });
   }
@@ -732,7 +729,7 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           environmentId: S.optional(S.String),
-          pageSize: S.optional(S.String),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           pageToken: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -748,8 +745,8 @@ function __c12(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(49, __c12, 1),
-          nextPageToken: S.String,
+          operations: __S(49, __c12, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }

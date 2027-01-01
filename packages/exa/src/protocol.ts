@@ -11,9 +11,10 @@
  *     https://admin-api.exa.ai/team-management).
  *
  * Responses are plain JSON with no success envelope. Failures are
- * `{ requestId, error, tag }` (Team Management: `{ error }`); the factory maps
- * them to the operation's typed errors by status, then core's shared status
- * classes, then {@link UnknownExaError} with `tag` as its code.
+ * `{ requestId, error, tag }` (Team Management: `{ error }`; the Admin API:
+ * `{ requestId, error: { code, message } }`); the factory maps them to the
+ * operation's typed errors by status, then core's shared status classes, then
+ * {@link UnknownExaError} with `tag` or `error.code` as its code.
  */
 
 import type { ErrorOf } from "@distilled.cloud/core/protocol";
@@ -44,10 +45,17 @@ export type ExaOpError =
 /** Context (requirements) shared by every generated Exa operation. */
 export type ExaOpContext = Credentials | HttpClient.HttpClient;
 
-/** `{ requestId, error, tag }` -> `{ code: tag, message: error }`. */
+/** `{ error, tag }` or `{ error: { code, message } }` -> `{ code, message }`. */
 const errorEnvelope = (body: unknown): RestErrorEnvelope | undefined => {
   if (typeof body !== "object" || body === null) return undefined;
   const { tag, error, message } = body as Record<string, unknown>;
+  if (typeof error === "object" && error !== null) {
+    const nested = error as Record<string, unknown>;
+    return {
+      code: typeof nested.code === "string" ? nested.code : undefined,
+      message: typeof nested.message === "string" ? nested.message : undefined,
+    };
+  }
   return {
     code: typeof tag === "string" ? tag : undefined,
     message: typeof error === "string" ? error : typeof message === "string" ? message : undefined,

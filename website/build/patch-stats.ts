@@ -6,9 +6,9 @@
  * generator: one fix per RFC-6902 operation in a file's `patches`.
  *
  * "Operations" are the `API.OperationMethod` / `API.PaginatedOperationMethod`
- * exports in the generated services, plus the `client.operation(…)` exports a
- * GraphQL package generates into `src/*.ts` instead, so the ratio is fixes per
- * 100 SDK calls either way.
+ * exports in the generated services, plus the root fields a GraphQL package
+ * generates into `src/graphql.ts`, so the ratio is fixes per 100 SDK calls
+ * either way.
  */
 
 import { readdir, readFile } from "node:fs/promises";
@@ -42,7 +42,10 @@ const walk = async (dir: string, out: string[] = []): Promise<string[]> => {
 };
 
 const REST_OPERATION = /^export const [A-Za-z0-9_]+: API\.(?:Paginated)?OperationMethod</gm;
-const GRAPHQL_OPERATION = /^export const [A-Za-z0-9_]+ = client\.operation\(/gm;
+const GRAPHQL_ROOT =
+  /\broot(?:List|Connection|Leaf)?\(\s*"(?:query|mutation|subscription)",\s*"\w+",\s*(\w+)/g;
+const GRAPHQL_NAMESPACE = /^export interface (\w+(?:Query|Mutation)) \{\n([\s\S]*?)^\}/gm;
+const GRAPHQL_FIELD = /^  readonly \w+\??:/gm;
 
 const countMatches = async (files: string[], re: RegExp): Promise<number> => {
   let n = 0;
@@ -53,26 +56,35 @@ const countMatches = async (files: string[], re: RegExp): Promise<number> => {
   return n;
 };
 
-const listFiles = async (dir: string): Promise<string[]> => {
-  let entries;
+/** A root typed `*Query` or `*Mutation` only groups calls (`Eas.account().byName(…)`): count its fields. */
+const countGraphQLOperations = async (file: string): Promise<number> => {
+  let source: string;
   try {
-    entries = await readdir(dir, { withFileTypes: true });
+    source = await readFile(file, "utf8");
   } catch {
-    return [];
+    return 0;
   }
-  return entries.filter((e) => e.isFile()).map((e) => join(dir, e.name));
+  const namespaces = new Map(
+    Array.from(source.matchAll(GRAPHQL_NAMESPACE), ([, name, body]) => [
+      name,
+      body?.match(GRAPHQL_FIELD)?.length ?? 0,
+    ]),
+  );
+  let n = 0;
+  for (const [, type] of source.matchAll(GRAPHQL_ROOT)) n += namespaces.get(type) ?? 1;
+  return n;
 };
 
 /**
  * REST packages declare one `API.OperationMethod` per call under
- * `src/services` and `src/unstable-services` (patches apply to both); a
- * GraphQL package has no services directory and binds its operations in the
- * module beside it (`railway/src/graphql.ts`).
+ * `src/services` and `src/unstable-services` (patches apply to both). A
+ * GraphQL API is in `src/graphql.ts`, alone (`railway`) or beside REST
+ * services (`expo`).
  */
 const countOperations = async (srcDir: string): Promise<number> =>
   (await countMatches(await walk(join(srcDir, "services")), REST_OPERATION)) +
   (await countMatches(await walk(join(srcDir, "unstable-services")), REST_OPERATION)) +
-  (await countMatches(await listFiles(srcDir), GRAPHQL_OPERATION));
+  (await countGraphQLOperations(join(srcDir, "graphql.ts")));
 
 export const readPatchStats = async (packagesDir: string, dir: string): Promise<PatchStats> => {
   const pkgRoot = join(packagesDir, dir);

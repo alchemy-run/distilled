@@ -20,14 +20,6 @@ const ERROR_MATCHERS_TRAIT = "com.distilled.openapi#errorMatchers";
 const RAW_RESPONSE_TRAIT = "com.distilled.openapi#rawResponse";
 const SENSITIVE_TRAIT = "smithy.api#sensitive";
 
-/** Operations served without credentials — see `DopplerPublicProtocol`. */
-const PUBLIC_OPERATIONS = new Set([
-  "AuthOidc",
-  "GenerateCliAuth",
-  "AuthorizeCliAuth",
-  "RevokeCliAuth",
-]);
-
 /** Doppler's provider spec for the shared smithy→SDK compiler. */
 const dopplerSpec: SdkSpec = {
   nullableTrait: NULLABLE_TRAIT,
@@ -59,15 +51,19 @@ const dopplerSpec: SdkSpec = {
     `export const ${name} = S.Unknown as any as S.Schema<${name}>;\n`,
   ],
 
-  // One pagination profile: Doppler's page/per_page lists are not auto-
-  // detected by the converter; cursor-mode ops (if stamped) use core's
-  // paginateCursor.
+  // Doppler's page/per_page lists are stamped by patches; both profiles
+  // use core's pagination strategies.
   paginationProfiles: {
     cursor: {
       strategy: "paginateCursor",
       itemsFallback: "items",
     },
+    page: {
+      strategy: "paginatePageNumber",
+      itemsFallback: "items",
+    },
   },
+  paginationProfileFor: (trait) => (trait.mode === "page" ? "page" : "cursor"),
 
   operationDecl: {
     contextType: "DopplerOpContext",
@@ -75,25 +71,13 @@ const dopplerSpec: SdkSpec = {
     serviceErrors: "DopplerServiceErrors",
     protocol: "DopplerProtocol",
     retry: "Retry.Retry",
-    // The browser-login endpoints are public (`security: []` in the
-    // OpenAPI patch); they must never resolve or send a bearer token.
-    overrides: (ctx) =>
-      PUBLIC_OPERATIONS.has(ctx.opName)
-        ? {
-            protocol: "DopplerPublicProtocol",
-            contextType: "DopplerPublicOpContext",
-          }
-        : undefined,
+    noAuth: { protocol: "DopplerPublicProtocol", contextType: "DopplerPublicOpContext" },
   },
 
   sourceNote: ".generated-specs (specs/distilled-spec-doppler)",
 
   // Sensitive member types reference Redacted; pull the import in when used.
-  postProcess: (source) => {
-    const code = source.replace(
-      `  DopplerProtocol,`,
-      `  DopplerProtocol,\n  DopplerPublicProtocol,\n  type DopplerPublicOpContext,`,
-    );
+  postProcess: (code) => {
     return code.includes("Redacted.Redacted<")
       ? code.replace(
           `import * as S from "@distilled.cloud/core/schema-lite";\n`,
@@ -107,8 +91,8 @@ runGeneratorCli({
   description: "Generate the Doppler Effect SDK from the Smithy model",
   convert: () => import("./convert.ts"),
   root: `${import.meta.dirname}/..`,
-  // patches/ holds OpenAPI-document patches consumed by scripts/convert.ts;
-  // there is no smithy-model patch chain.
+  // Convert applies Smithy patches before naming; generate only compiles
+  // the finalized models.
   patchesDir: false,
   spec: () => dopplerSpec,
 });

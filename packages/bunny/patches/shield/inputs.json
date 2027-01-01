@@ -1,0 +1,31 @@
+{
+  "description": "Three inputs the spec gets wrong (live, 2026-12-18). (1) `GET /shield/event-logs/{shieldZoneId}/{date}/{continuationToken}` requires the token, but the first page has none: `GET /shield/event-logs/247277/12-18-2026/` -> 200 `{\"logs\":[],\"hasMoreData\":false,\"continuationToken\":\"\",\"startToken\":\"\",\"errorResponse\":null}`, and the response's own `continuationToken` is `\"\"`. A required label refuses the empty value, so the first page could not be asked for; make it optional. (2) `GET /shield/metrics/overages/{shieldZoneId}` declares `year` and `month` optional, but without them answers 400 `{...,\"year\":0,\"month\":0,...,\"error\":{\"statusCode\":400,\"success\":false,\"message\":\"Year and month must be valid calendar values.\",\"errorKey\":\"invalid_year_month\"}}`; with `?year=2026&month=12` it answers 200. Mark both required. (3) `PATCH /shield/rate-limit/{id}` is not a partial update: with only `ruleName` it answers 400 `{...,\"errorResponse\":{\"statusCode\":400,\"success\":false,\"message\":\"Ensure you have set a valid value for ActionType.\",\"errorKey\":\"model_validation.rule_configuration\"}}`. Mark `ruleConfiguration` required.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/net.bunny.shield#GetEventLogsRequest/members/continuationToken/traits/smithy.api#required"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/net.bunny.shield#GetEventLogsRequest/members/continuationToken/traits/smithy.api#documentation",
+      "value": "The Continuation Token for the next page of Event Logs. Leave it out for the first page."
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetShieldZoneMonthlyOveragesRequest/members/year/traits/smithy.api#required",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#GetShieldZoneMonthlyOveragesRequest/members/month/traits/smithy.api#required",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.shield#UpdateRateLimitRequest/members/ruleConfiguration/traits",
+      "value": {
+        "smithy.api#required": {}
+      }
+    }
+  ]
+}

@@ -4,11 +4,8 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { YandexCloudServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
-import {
-  YandexCloudGrpcProtocol,
-  type YandexCloudOpError,
-  type YandexCloudOpContext,
-} from "../protocol.ts";
+import { YandexCloudGrpcProtocol } from "../protocol-grpc.ts";
+import { type YandexCloudOpError, type YandexCloudOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -44,17 +41,17 @@ export type ScanResultStatus =
 /** A VulnerabilityStats resource. */
 export interface VulnerabilityStats {
   /** Count of CRITICAL vulnerabilities. */
-  critical: string;
+  critical: bigint;
   /** Count of HIGH vulnerabilities. */
-  high: string;
+  high: bigint;
   /** Count of MEDIUM vulnerabilities. */
-  medium: string;
+  medium: bigint;
   /** Count of LOW vulnerabilities. */
-  low: string;
+  low: bigint;
   /** Count of NEGLIGIBLE vulnerabilities. */
-  negligible: string;
+  negligible: bigint;
   /** Count of other vulnerabilities. */
-  undefined: string;
+  undefined: bigint;
 }
 export interface GetLastResponse {
   /** Output only. ID of the ScanResult. */
@@ -92,7 +89,7 @@ export interface ListScanResultsRequest {
   /** ID of the artifact to list ScanResults for. */
   artifactId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListScanResultsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 10. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListScanResultsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** Filter the list by [ScanResult.status]. */
@@ -140,7 +137,7 @@ export interface ListVulnerabilitiesRequest {
   /** ID of the ScanResult to get list of vulnerabilities for. */
   scanResultId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListVulnerabilitiesResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 10. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListVulnerabilitiesResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** Filter the list by [Vulnerability.severity] and [Vulnerability.name]. */
@@ -343,21 +340,21 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          critical: S.String,
-          high: S.String,
-          medium: S.String,
-          low: S.String,
-          negligible: S.String,
-          undefined: S.String,
+          critical: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          high: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          medium: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          low: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          negligible: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          undefined: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "VulnerabilityStats" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          artifactId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          artifactId: S.String.pipe(S.withDecodingDefaultKey("")),
           scannedAt: S.optional(S.String),
-          status: S.String,
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
           vulnerabilities: S.optional(__S(8, __c1, 0)),
         }),
       ).annotate({ identifier: "GetLastResponse" });
@@ -392,7 +389,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           artifactId: S.optional(S.String),
-          pageSize: S.optional(S.String),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           pageToken: S.optional(S.String),
           filter: S.optional(__S(24, __c3, 0)),
           orderBy: S.optional(S.String),
@@ -410,8 +407,8 @@ function __c3(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          scanResults: __S(26, __c3, 2),
-          nextPageToken: S.String,
+          scanResults: __S(26, __c3, 2).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListScanResultsResponse" });
   }
@@ -429,7 +426,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           scanResultId: S.optional(S.String),
-          pageSize: S.optional(S.String),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           pageToken: S.optional(S.String),
           filter: S.optional(__S(32, __c4, 0)),
           orderBy: S.optional(S.String),
@@ -445,15 +442,15 @@ function __c4(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          severity: S.String,
-          name: S.String,
-          packageName: S.String,
-          packageType: S.String,
-          packageVersion: S.String,
-          packageFixedVersion: S.String,
-          link: S.String,
-          source: S.String,
-          origin: S.String,
+          severity: S.String.pipe(S.withDecodingDefaultKey("SEVERITY_UNSPECIFIED")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          packageName: S.String.pipe(S.withDecodingDefaultKey("")),
+          packageType: S.String.pipe(S.withDecodingDefaultKey("")),
+          packageVersion: S.String.pipe(S.withDecodingDefaultKey("")),
+          packageFixedVersion: S.String.pipe(S.withDecodingDefaultKey("")),
+          link: S.String.pipe(S.withDecodingDefaultKey("")),
+          source: S.String.pipe(S.withDecodingDefaultKey("")),
+          origin: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Vulnerability" });
     case 3:
@@ -461,8 +458,8 @@ function __c4(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          vulnerabilities: __S(35, __c4, 3),
-          nextPageToken: S.String,
+          vulnerabilities: __S(35, __c4, 3).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListVulnerabilitiesResponse" });
   }
@@ -487,20 +484,20 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(41, __c5, 1),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(41, __c5, 1).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(42, __c5, 2)),
           response: S.optional(S.Unknown),

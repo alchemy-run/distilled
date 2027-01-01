@@ -24,9 +24,11 @@ export * as T from "./traits.ts";
 export {
   ClerkProtocol,
   ClerkPlatformProtocol,
+  ClerkPublicProtocol,
   type ClerkOpError,
   type ClerkOpContext,
   type ClerkPlatformOpContext,
+  type ClerkPublicOpContext,
 } from "./protocol.ts";
 export { paginateCursor } from "./pagination.ts";
 export * as Retry from "./retry.ts";

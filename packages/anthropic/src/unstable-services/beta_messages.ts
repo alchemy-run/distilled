@@ -75,26 +75,18 @@ export type AnthropicBeta =
   | "message-threads-2026-08-12"
   | "analytics-usage-cost-2026-08-24"
   | "experimental-claude-tag-2026-10-21"
-  | "message-batches-2024-09-24"
-  | "prompt-caching-2024-07-31"
-  | "pdfs-2024-09-25"
-  | "token-counting-2024-11-01"
-  | "token-efficient-tools-2025-02-19"
-  | "files-api-2025-04-14"
-  | "extended-cache-ttl-2025-04-11"
-  | "skills-2025-10-02"
-  | "cache-diagnosis-2026-04-07"
-  | "ce-user-management-2026-07-13"
   | "admin-ip-allowlist-2026-10-22"
   | "ce-claude-code-managed-settings-2026-10-06"
   | "ce-connectors-2026-09-16"
   | "ce-project-tags-2026-10-09"
   | "efs-2026-10-01"
   | "google-managed-data-controls-2026-09-01"
+  | "mcp-client-2026-11-21"
   | "platform-efs-attestation-2026-11-05"
+  | "resumption-2026-10-08"
+  | "thinking-display-titles-2026-12-01"
   | "user-profiles-billing-2026-10-01"
   | (string & {});
-/** Optional header to specify the beta version(s) you want to use. */
 export type CancelMessageBatchRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface CancelMessageBatchRequest {
   /** ID of the Message Batch. */
@@ -120,6 +112,8 @@ export interface BetaRequestCounts {
   /** Number of requests in the Message Batch that have completed successfully. This is zero until processing of the entire Message Batch has ended. */
   succeeded: number;
 }
+/** Object type. For Message Batches, this is always `"message_batch"`. */
+export type BetaMessageBatchType = "message_batch";
 export interface BetaMessageBatch {
   /** RFC 3339 datetime string representing the time at which the Message Batch was archived and its results became unavailable. */
   archived_at: string | null;
@@ -140,33 +134,36 @@ export interface BetaMessageBatch {
   /** URL to a `.jsonl` file containing the results of the Message Batch requests. Specified only once processing ends. Results in the file are not guaranteed to be in the same order as requests. Use the `custom_id` field to match results to requests. */
   results_url: string | null;
   /** Object type. For Message Batches, this is always `"message_batch"`. */
-  type: string;
+  type: BetaMessageBatchType;
 }
-/** Optional header to specify the beta version(s) you want to use. */
 export type CountMessageTokensRequestAnthropicBetaList = Array<AnthropicBeta>;
 /** Who is billed for a request. */
 export type BetaBillTo = "self" | "user_profile";
+export type BetaBillingPolicyType = "billing_policy";
 /** Declares which organization is billed for the request. */
 export interface BetaBillingPolicy {
   /** Who is billed. `self`, the default, bills your organization, as if `billing_policy` were omitted. `user_profile` bills the customer behind the user profile the request names; if that customer has not linked an Anthropic organization to the profile, or has not allowed your organization to bill it, the request is rejected rather than billed to you. */
   bill_to?: BetaBillTo | (string & {}) | undefined;
-  type: string;
+  type: BetaBillingPolicyType | (string & {});
 }
 /** The time-to-live for the cache control breakpoint. This may be one the following values: - `5m`: 5 minutes - `1h`: 1 hour Defaults to `5m`. See [prompt caching pricing](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) for details. */
 export type BetaCacheControlEphemeralTtl = "5m" | "1h";
+export type BetaCacheControlEphemeralType = "ephemeral";
 export interface BetaCacheControlEphemeral {
   /** The time-to-live for the cache control breakpoint. This may be one the following values: - `5m`: 5 minutes - `1h`: 1 hour Defaults to `5m`. See [prompt caching pricing](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) for details. */
   ttl?: BetaCacheControlEphemeralTtl | (string & {}) | undefined;
-  type: string;
+  type: BetaCacheControlEphemeralType | (string & {});
 }
+export type BetaSummarizeCompactionType = "summarize";
 /** Compact the whole conversation and return a signed `compaction` block, alone, that a later request sends back first in `messages`, in place of the messages it summarizes. There is no trigger and no pause flag: sending the parameter compacts, and nothing is sampled after the block. The summarization prompt is the server's own unless `instructions` are given, which then replace it for this request; a value that is empty or only whitespace counts as absent. */
 export interface BetaSummarizeCompaction {
   /** Replaces the server's default summarization prompt for this request. An empty or whitespace-only value counts as absent. */
   instructions?: string | null | undefined;
-  type: string;
+  type: BetaSummarizeCompactionType | (string & {});
 }
+export type BetaInputTokensClearAtLeastType = "input_tokens";
 export interface BetaInputTokensClearAtLeast {
-  type: string;
+  type: BetaInputTokensClearAtLeastType | (string & {});
   value: number;
 }
 export type BetaClearToolUses20250919ClearToolInputsCase1List = Array<string>;
@@ -175,13 +172,24 @@ export type BetaClearToolUses20250919ClearToolInputs =
   | boolean
   | BetaClearToolUses20250919ClearToolInputsCase1List;
 export type BetaClearToolUses20250919ExcludeToolsList = Array<string>;
-export type BetaToolUsesKeep = BetaInputTokensClearAtLeast;
-export type BetaInputTokensTrigger = BetaInputTokensClearAtLeast;
-export type BetaToolUsesTrigger = BetaInputTokensClearAtLeast;
+export type BetaToolUsesKeepType = "tool_uses";
+export interface BetaToolUsesKeep {
+  type: BetaToolUsesKeepType | (string & {});
+  value: number;
+}
+export type BetaInputTokensTriggerType = "input_tokens";
+export interface BetaInputTokensTrigger {
+  type: BetaInputTokensTriggerType;
+  value: number;
+}
+export type BetaToolUsesTriggerType = "tool_uses";
+export interface BetaToolUsesTrigger {
+  type: BetaToolUsesTriggerType;
+  value: number;
+}
 /** Condition that triggers the context management strategy */
-export type BetaClearToolUses20250919Trigger =
-  | BetaInputTokensClearAtLeast
-  | BetaInputTokensClearAtLeast;
+export type BetaClearToolUses20250919Trigger = BetaInputTokensTrigger | BetaToolUsesTrigger;
+export type BetaClearToolUses20250919Type = "clear_tool_uses_20250919";
 export interface BetaClearToolUses20250919 {
   /** Minimum number of tokens that must be cleared when triggered. Context will only be modified if at least this many tokens can be removed. */
   clear_at_least?: BetaInputTokensClearAtLeast | null | undefined;
@@ -190,23 +198,34 @@ export interface BetaClearToolUses20250919 {
   /** Tool names whose uses are preserved from clearing */
   exclude_tools?: BetaClearToolUses20250919ExcludeToolsList | null | undefined;
   /** Number of tool uses to retain in the conversation */
-  keep?: BetaInputTokensClearAtLeast | undefined;
+  keep?: BetaToolUsesKeep | undefined;
   /** Condition that triggers the context management strategy */
   trigger?: BetaClearToolUses20250919Trigger | undefined;
-  type: string;
+  type: BetaClearToolUses20250919Type;
 }
-export type BetaThinkingTurns = BetaInputTokensClearAtLeast;
+export type BetaThinkingTurnsType = "thinking_turns";
+export interface BetaThinkingTurns {
+  type: BetaThinkingTurnsType;
+  value: number;
+}
+export type BetaAllThinkingTurnsType = "all";
 export interface BetaAllThinkingTurns {
-  type: string;
+  type: BetaAllThinkingTurnsType;
 }
-export type BetaClearThinking20251015KeepCase0 = BetaInputTokensClearAtLeast | BetaAllThinkingTurns;
+export type BetaClearThinking20251015KeepCase0 = BetaThinkingTurns | BetaAllThinkingTurns;
+export type BetaClearThinking20251015KeepCase1 = "all";
 /** Number of most recent assistant turns to keep thinking blocks for. Older turns will have their thinking blocks removed. */
-export type BetaClearThinking20251015Keep = BetaClearThinking20251015KeepCase0 | string;
+export type BetaClearThinking20251015Keep =
+  | BetaClearThinking20251015KeepCase0
+  | BetaClearThinking20251015KeepCase1
+  | (string & {});
+export type BetaClearThinking20251015Type = "clear_thinking_20251015";
 export interface BetaClearThinking20251015 {
   /** Number of most recent assistant turns to keep thinking blocks for. Older turns will have their thinking blocks removed. */
   keep?: BetaClearThinking20251015Keep | undefined;
-  type: string;
+  type: BetaClearThinking20251015Type;
 }
+export type BetaCompact20260112Type = "compact_20260112";
 /** Automatically compact older context when reaching the configured trigger threshold. */
 export interface BetaCompact20260112 {
   /** Additional instructions for summarization. */
@@ -214,8 +233,8 @@ export interface BetaCompact20260112 {
   /** Whether to pause after compaction and return the compaction block to the user. */
   pause_after_compaction?: boolean | undefined;
   /** When to trigger compaction. Defaults to 150000 input tokens. */
-  trigger?: BetaInputTokensClearAtLeast | null | undefined;
-  type: string;
+  trigger?: BetaInputTokensTrigger | null | undefined;
+  type: BetaCompact20260112Type;
 }
 export type BetaContextManagementConfigEditsItem =
   | BetaClearToolUses20250919
@@ -232,31 +251,35 @@ export interface BetaRequestMCPServerToolConfiguration {
   allowed_tools?: BetaRequestMCPServerToolConfigurationAllowedToolsList | null | undefined;
   enabled?: boolean | null | undefined;
 }
+export type BetaRequestMCPServerURLDefinitionType = "url";
 export interface BetaRequestMCPServerURLDefinition {
   authorization_token?: Redacted.Redacted<string> | null | undefined;
   name: string;
   tool_configuration?: BetaRequestMCPServerToolConfiguration | null | undefined;
-  type: string;
+  type: BetaRequestMCPServerURLDefinitionType | (string & {});
   url: string;
 }
 /** MCP servers to be utilized in this request */
 export type CountMessageTokensRequestMcpServersList = Array<BetaRequestMCPServerURLDefinition>;
+export type BetaRequestCharLocationCitationType = "char_location";
 export interface BetaRequestCharLocationCitation {
   cited_text: string;
   document_index: number;
   document_title: string | null;
   end_char_index: number;
   start_char_index: number;
-  type: string;
+  type: BetaRequestCharLocationCitationType;
 }
+export type BetaRequestPageLocationCitationType = "page_location";
 export interface BetaRequestPageLocationCitation {
   cited_text: string;
   document_index: number;
   document_title: string | null;
   end_page_number: number;
   start_page_number: number;
-  type: string;
+  type: BetaRequestPageLocationCitationType;
 }
+export type BetaRequestContentBlockLocationCitationType = "content_block_location";
 export interface BetaRequestContentBlockLocationCitation {
   /** The full text of the cited block range, concatenated. Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns. */
   cited_text: string;
@@ -266,15 +289,17 @@ export interface BetaRequestContentBlockLocationCitation {
   end_block_index: number;
   /** 0-based index of the first cited block in the source's `content` array. */
   start_block_index: number;
-  type: string;
+  type: BetaRequestContentBlockLocationCitationType;
 }
+export type BetaRequestWebSearchResultLocationCitationType = "web_search_result_location";
 export interface BetaRequestWebSearchResultLocationCitation {
   cited_text: string;
   encrypted_index: string;
   title: string | null;
-  type: string;
+  type: BetaRequestWebSearchResultLocationCitationType;
   url: string;
 }
+export type BetaRequestSearchResultLocationCitationType = "search_result_location";
 export interface BetaRequestSearchResultLocationCitation {
   /** The full text of the cited block range, concatenated. Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns. */
   cited_text: string;
@@ -286,7 +311,7 @@ export interface BetaRequestSearchResultLocationCitation {
   /** 0-based index of the first cited block in the source's `content` array. */
   start_block_index: number;
   title: string | null;
-  type: string;
+  type: BetaRequestSearchResultLocationCitationType;
 }
 export type BetaRequestTextBlockCitationsItem =
   | BetaRequestCharLocationCitation
@@ -295,30 +320,34 @@ export type BetaRequestTextBlockCitationsItem =
   | BetaRequestWebSearchResultLocationCitation
   | BetaRequestSearchResultLocationCitation;
 export type BetaRequestTextBlockCitationsList = Array<BetaRequestTextBlockCitationsItem>;
+export type BetaRequestTextBlockType = "text";
 export interface BetaRequestTextBlock {
   /** Create a cache control breakpoint at this content block. */
   cache_control?: BetaCacheControlEphemeral | null | undefined;
   citations?: BetaRequestTextBlockCitationsList | null | undefined;
   text: string;
-  type: string;
+  type: BetaRequestTextBlockType;
 }
 export type BetaBase64ImageSourceMediaType =
   | "image/jpeg"
   | "image/png"
   | "image/gif"
   | "image/webp";
+export type BetaBase64ImageSourceType = "base64";
 export interface BetaBase64ImageSource {
   data: string;
   media_type: BetaBase64ImageSourceMediaType | (string & {});
-  type: string;
+  type: BetaBase64ImageSourceType;
 }
+export type BetaURLImageSourceType = "url";
 export interface BetaURLImageSource {
-  type: string;
+  type: BetaURLImageSourceType;
   url: string;
 }
+export type BetaFileImageSourceType = "file";
 export interface BetaFileImageSource {
   file_id: string;
-  type: string;
+  type: BetaFileImageSourceType;
 }
 export type BetaRequestImageBlockSource =
   | BetaBase64ImageSource
@@ -331,38 +360,57 @@ export interface BetaRequestImageTransformations {
   /** What the server does when this image exceeds the model's maximum image size. `"downsize"` (the default) scales the image down to fit, which changes the dimensions the model observes without telling you. `"error"` instead rejects the request with a 400 error naming the image's dimensions and the largest dimensions that fit, so you can scale the image deliberately -- your image is never silently scaled down. */
   oversized_image?: BetaRequestImageTransformationsOversizedImage | (string & {}) | undefined;
 }
+export type BetaRequestImageBlockType = "image";
 export interface BetaRequestImageBlock {
   /** Create a cache control breakpoint at this content block. */
   cache_control?: BetaCacheControlEphemeral | null | undefined;
   source: BetaRequestImageBlockSource;
   /** Configures the transformations the server applies to this image before the model observes it. Each key names a condition the server transforms images for; its value selects the transformation applied. Omitted keys keep their default behavior, and an empty object is equivalent to omitting the field. */
   transformations?: BetaRequestImageTransformations | null | undefined;
-  type: string;
+  type: BetaRequestImageBlockType;
 }
 export interface BetaRequestCitationsConfig {
   enabled?: boolean | undefined;
 }
+export type BetaBase64PDFSourceMediaType = "application/pdf";
+export type BetaBase64PDFSourceType = "base64";
 export interface BetaBase64PDFSource {
   data: string;
-  media_type: string;
-  type: string;
+  media_type: BetaBase64PDFSourceMediaType;
+  type: BetaBase64PDFSourceType;
 }
-export type BetaPlainTextSource = BetaBase64PDFSource;
+export type BetaPlainTextSourceMediaType = "text/plain";
+export type BetaPlainTextSourceType = "text";
+export interface BetaPlainTextSource {
+  data: string;
+  media_type: BetaPlainTextSourceMediaType;
+  type: BetaPlainTextSourceType;
+}
 export type BetaContentBlockSourceContentCase1Item = BetaRequestTextBlock | BetaRequestImageBlock;
 export type BetaContentBlockSourceContentCase1List = Array<BetaContentBlockSourceContentCase1Item>;
 export type BetaContentBlockSourceContent = string | BetaContentBlockSourceContentCase1List;
+export type BetaContentBlockSourceType = "content";
 export interface BetaContentBlockSource {
   content: BetaContentBlockSourceContent;
-  type: string;
+  type: BetaContentBlockSourceType;
 }
-export type BetaURLPDFSource = BetaURLImageSource;
-export type BetaFileDocumentSource = BetaFileImageSource;
+export type BetaURLPDFSourceType = "url";
+export interface BetaURLPDFSource {
+  type: BetaURLPDFSourceType;
+  url: string;
+}
+export type BetaFileDocumentSourceType = "file";
+export interface BetaFileDocumentSource {
+  file_id: string;
+  type: BetaFileDocumentSourceType;
+}
 export type BetaRequestDocumentBlockSource =
   | BetaBase64PDFSource
-  | BetaBase64PDFSource
+  | BetaPlainTextSource
   | BetaContentBlockSource
-  | BetaURLImageSource
-  | BetaFileImageSource;
+  | BetaURLPDFSource
+  | BetaFileDocumentSource;
+export type BetaRequestDocumentBlockType = "document";
 export interface BetaRequestDocumentBlock {
   /** Create a cache control breakpoint at this content block. */
   cache_control?: BetaCacheControlEphemeral | null | undefined;
@@ -370,9 +418,10 @@ export interface BetaRequestDocumentBlock {
   context?: string | null | undefined;
   source: BetaRequestDocumentBlockSource;
   title?: string | null | undefined;
-  type: string;
+  type: BetaRequestDocumentBlockType;
 }
 export type BetaRequestSearchResultBlockContentList = Array<BetaRequestTextBlock>;
+export type BetaRequestSearchResultBlockType = "search_result";
 export interface BetaRequestSearchResultBlock {
   /** Create a cache control breakpoint at this content block. */
   cache_control?: BetaCacheControlEphemeral | null | undefined;
@@ -380,33 +429,44 @@ export interface BetaRequestSearchResultBlock {
   content: BetaRequestSearchResultBlockContentList;
   source: string;
   title: string;
-  type: string;
+  type: BetaRequestSearchResultBlockType;
 }
+export type BetaRequestThinkingBlockType = "thinking";
 export interface BetaRequestThinkingBlock {
   /** The `signature` value of this thinking block, exactly as returned by the API in a previous response. Used to verify that the block was generated by Claude. Thinking blocks must be passed back unmodified and in their original order; a modified block results in a 400 `invalid_request_error`. */
   signature: string;
   /** The `thinking` text of this block as returned by the API. */
   thinking: string;
-  type: string;
+  type: BetaRequestThinkingBlockType;
 }
+export type BetaRequestRedactedThinkingBlockType = "redacted_thinking";
 export interface BetaRequestRedactedThinkingBlock {
   /** The `data` value of this redacted thinking block, exactly as returned by the API in a previous response. Opaque and encrypted; pass it back unchanged. */
   data: string;
-  type: string;
+  type: BetaRequestRedactedThinkingBlockType;
 }
+export type BetaDirectCallerType = "direct";
 /** Tool invocation directly from the model. */
-export type BetaDirectCaller = BetaAllThinkingTurns;
+export interface BetaDirectCaller {
+  type: BetaDirectCallerType;
+}
+export type BetaServerToolCallerType = "code_execution_20250825";
 /** Tool invocation generated by a server-side tool. */
 export interface BetaServerToolCaller {
   tool_id: string;
-  type: string;
+  type: BetaServerToolCallerType;
 }
-export type BetaServerToolCaller20260120 = BetaServerToolCaller;
+export type BetaServerToolCaller20260120Type = "code_execution_20260120";
+export interface BetaServerToolCaller20260120 {
+  tool_id: string;
+  type: BetaServerToolCaller20260120Type;
+}
 export type BetaRequestToolUseBlockCaller =
-  | BetaAllThinkingTurns
+  | BetaDirectCaller
   | BetaServerToolCaller
-  | BetaServerToolCaller;
+  | BetaServerToolCaller20260120;
 export type BetaRequestToolUseBlockInputMap = { [key: string]: unknown | undefined };
+export type BetaRequestToolUseBlockType = "tool_use";
 export interface BetaRequestToolUseBlock {
   /** Create a cache control breakpoint at this content block. */
   cache_control?: BetaCacheControlEphemeral | null | undefined;
@@ -416,29 +476,33 @@ export interface BetaRequestToolUseBlock {
   name: string;
   /** For a toolset member tool_use, the toolset family this member belongs to. */
   toolset_name?: string | null | undefined;
-  type: string;
+  type: BetaRequestToolUseBlockType;
 }
+export type BetaRequestToolReferenceBlockType = "tool_reference";
 /** Tool reference block that can be included in tool_result content. */
 export interface BetaRequestToolReferenceBlock {
   /** Create a cache control breakpoint at this content block. */
   cache_control?: BetaCacheControlEphemeral | null | undefined;
   tool_name: string;
-  type: string;
+  type: BetaRequestToolReferenceBlockType;
 }
+export type BetaBrowserStateChangeTabOpenedType = "tab_opened";
 /** A tab this call's execution opened that remains open at its end -- the creation delta of the `tabs` inventory, not an event log. Carries only the `tab_id`; the tab's `title` and `url` live on its `tabs` entry, which must include the same `tab_id`. A tab opened during a failed call gets no deferred `tab_opened`; it simply appears in the next result's `tabs` inventory. */
 export interface BetaBrowserStateChangeTabOpened {
   /** The `tab_id` of the opened tab, present in `tabs`. */
   tab_id: string;
-  type: string;
+  type: BetaBrowserStateChangeTabOpenedType;
 }
+export type BetaBrowserStateChangeDownloadStartedType = "download_started";
 /** A file download that started during this call. */
 export interface BetaBrowserStateChangeDownloadStarted {
   /** The caller-assigned identifier for this download, stable across the state changes reporting it. */
   download_id: string;
-  type: string;
+  type: BetaBrowserStateChangeDownloadStartedType;
   /** The final post-redirect URL the download was served from. */
   url: string;
 }
+export type BetaBrowserStateChangeDownloadCompletedType = "download_completed";
 /** A file download that finished during this call, reported with the same `download_id` as its `download_started` -- or without a prior `download_started`, when the download finished during the call that started it (at most one state change per `download_id` per result). */
 export interface BetaBrowserStateChangeDownloadCompleted {
   /** The caller-assigned identifier for this download, stable across the state changes reporting it. */
@@ -447,17 +511,18 @@ export interface BetaBrowserStateChangeDownloadCompleted {
   path?: string | null | undefined;
   /** The completed download's size. */
   size_bytes?: number | null | undefined;
-  type: string;
+  type: BetaBrowserStateChangeDownloadCompletedType;
   /** The final post-redirect URL the download was served from. */
   url: string;
 }
+export type BetaBrowserStateChangeDownloadFailedType = "download_failed";
 /** A file download that failed -- or was cancelled -- during this call. */
 export interface BetaBrowserStateChangeDownloadFailed {
   /** The caller-assigned identifier for this download, stable across the state changes reporting it. */
   download_id: string;
   /** The failure or cancellation detail, when known. */
   error?: string | null | undefined;
-  type: string;
+  type: BetaBrowserStateChangeDownloadFailedType;
   /** The final post-redirect URL the download was served from. */
   url: string;
 }
@@ -481,6 +546,7 @@ export interface BetaBrowserStateTabEntry {
 }
 /** All tabs open in the browser after this call -- the full inventory, not a delta. May be empty. Whenever non-empty, exactly one entry carries `active: true`. */
 export type BetaRequestBrowserStateBlockTabsList = Array<BetaBrowserStateTabEntry>;
+export type BetaRequestBrowserStateBlockType = "browser_state";
 /** The caller's browser state after a browser toolset member call -- the full inventory of open tabs, which tab is active, and any side effects (tabs opened, download state changes) the call produced. At most one per `tool_result`, only on a non-error result answering a browser toolset member `tool_use`. The server renders the model-visible text from it; the model never sees the raw fields. */
 export interface BetaRequestBrowserStateBlock {
   /** Create a cache control breakpoint at this content block. */
@@ -489,7 +555,7 @@ export interface BetaRequestBrowserStateBlock {
   state_changes?: BetaRequestBrowserStateBlockStateChangesList | null | undefined;
   /** All tabs open in the browser after this call -- the full inventory, not a delta. May be empty. Whenever non-empty, exactly one entry carries `active: true`. */
   tabs: BetaRequestBrowserStateBlockTabsList;
-  type: string;
+  type: BetaRequestBrowserStateBlockType;
 }
 export type BetaRequestToolResultBlockContentCase1Item =
   | BetaRequestTextBlock
@@ -503,6 +569,7 @@ export type BetaRequestToolResultBlockContentCase1List =
 export type BetaRequestToolResultBlockContent = string | BetaRequestToolResultBlockContentCase1List;
 /** The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise. */
 export type BetaRequestToolResultBlockStatus = "running" | "completed" | "failed";
+export type BetaRequestToolResultBlockType = "tool_result";
 export interface BetaRequestToolResultBlock {
   /** Create a cache control breakpoint at this content block. */
   cache_control?: BetaCacheControlEphemeral | null | undefined;
@@ -513,12 +580,12 @@ export interface BetaRequestToolResultBlock {
   tool_use_id: string;
   /** For a toolset member tool_result, the toolset family of the paired tool_use. */
   toolset_name?: string | null | undefined;
-  type: string;
+  type: BetaRequestToolResultBlockType;
 }
 export type BetaRequestServerToolUseBlockCaller =
-  | BetaAllThinkingTurns
+  | BetaDirectCaller
   | BetaServerToolCaller
-  | BetaServerToolCaller;
+  | BetaServerToolCaller20260120;
 export type BetaRequestServerToolUseBlockInputMap = { [key: string]: unknown | undefined };
 export type BetaRequestServerToolUseBlockName =
   | "advisor"
@@ -529,6 +596,7 @@ export type BetaRequestServerToolUseBlockName =
   | "text_editor_code_execution"
   | "tool_search_tool_regex"
   | "tool_search_tool_bm25";
+export type BetaRequestServerToolUseBlockType = "server_tool_use";
 export interface BetaRequestServerToolUseBlock {
   /** Create a cache control breakpoint at this content block. */
   cache_control?: BetaCacheControlEphemeral | null | undefined;
@@ -536,17 +604,18 @@ export interface BetaRequestServerToolUseBlock {
   id: string;
   input: BetaRequestServerToolUseBlockInputMap;
   name: BetaRequestServerToolUseBlockName | (string & {});
-  type: string;
+  type: BetaRequestServerToolUseBlockType;
 }
 export type BetaRequestWebSearchToolResultBlockCaller =
-  | BetaAllThinkingTurns
+  | BetaDirectCaller
   | BetaServerToolCaller
-  | BetaServerToolCaller;
+  | BetaServerToolCaller20260120;
+export type BetaRequestWebSearchResultBlockType = "web_search_result";
 export interface BetaRequestWebSearchResultBlock {
   encrypted_content: string;
   page_age?: string | null | undefined;
   title: string;
-  type: string;
+  type: BetaRequestWebSearchResultBlockType | (string & {});
   url: string;
 }
 export type BetaRequestWebSearchToolResultBlockContentCase0List =
@@ -558,25 +627,27 @@ export type BetaWebSearchToolResultErrorCode =
   | "too_many_requests"
   | "query_too_long"
   | "request_too_large";
+export type BetaRequestWebSearchToolResultErrorType = "web_search_tool_result_error";
 export interface BetaRequestWebSearchToolResultError {
   error_code: BetaWebSearchToolResultErrorCode | (string & {});
-  type: string;
+  type: BetaRequestWebSearchToolResultErrorType;
 }
 export type BetaRequestWebSearchToolResultBlockContent =
   | BetaRequestWebSearchToolResultBlockContentCase0List
   | BetaRequestWebSearchToolResultError;
+export type BetaRequestWebSearchToolResultBlockType = "web_search_tool_result";
 export interface BetaRequestWebSearchToolResultBlock {
   /** Create a cache control breakpoint at this content block. */
   cache_control?: BetaCacheControlEphemeral | null | undefined;
   caller?: BetaRequestWebSearchToolResultBlockCaller | undefined;
   content: BetaRequestWebSearchToolResultBlockContent;
   tool_use_id: string;
-  type: string;
+  type: BetaRequestWebSearchToolResultBlockType;
 }
 export type BetaRequestWebFetchToolResultBlockCaller =
-  | BetaAllThinkingTurns
+  | BetaDirectCaller
   | BetaServerToolCaller
-  | BetaServerToolCaller;
+  | BetaServerToolCaller20260120;
 export type BetaWebFetchToolResultErrorCode =
   | "invalid_tool_input"
   | "url_too_long"
@@ -588,28 +659,31 @@ export type BetaWebFetchToolResultErrorCode =
   | "max_uses_exceeded"
   | "unavailable"
   | "content_too_large";
+export type BetaRequestWebFetchToolResultErrorType = "web_fetch_tool_result_error";
 export interface BetaRequestWebFetchToolResultError {
   error_code: BetaWebFetchToolResultErrorCode | (string & {});
-  type: string;
+  type: BetaRequestWebFetchToolResultErrorType;
 }
+export type BetaRequestWebFetchResultBlockType = "web_fetch_result";
 export interface BetaRequestWebFetchResultBlock {
   content: BetaRequestDocumentBlock;
   /** ISO 8601 timestamp when the content was retrieved */
   retrieved_at?: string | null | undefined;
-  type: string;
+  type: BetaRequestWebFetchResultBlockType;
   /** Fetched content URL */
   url: string;
 }
 export type BetaRequestWebFetchToolResultBlockContent =
   | BetaRequestWebFetchToolResultError
   | BetaRequestWebFetchResultBlock;
+export type BetaRequestWebFetchToolResultBlockType = "web_fetch_tool_result";
 export interface BetaRequestWebFetchToolResultBlock {
   /** Create a cache control breakpoint at this content block. */
   cache_control?: BetaCacheControlEphemeral | null | undefined;
   caller?: BetaRequestWebFetchToolResultBlockCaller | undefined;
   content: BetaRequestWebFetchToolResultBlockContent;
   tool_use_id: string;
-  type: string;
+  type: BetaRequestWebFetchToolResultBlockType;
 }
 export type BetaAdvisorToolResultErrorCode =
   | "max_uses_exceeded"
@@ -619,69 +693,83 @@ export type BetaAdvisorToolResultErrorCode =
   | "unavailable"
   | "execution_time_exceeded"
   | "model_not_found";
+export type BetaRequestAdvisorToolResultErrorType = "advisor_tool_result_error";
 export interface BetaRequestAdvisorToolResultError {
   error_code: BetaAdvisorToolResultErrorCode | (string & {});
-  type: string;
+  type: BetaRequestAdvisorToolResultErrorType;
 }
+export type BetaRequestAdvisorResultBlockType = "advisor_result";
 export interface BetaRequestAdvisorResultBlock {
   stop_reason?: string | null | undefined;
   text: string;
-  type: string;
+  type: BetaRequestAdvisorResultBlockType;
 }
+export type BetaRequestAdvisorRedactedResultBlockType = "advisor_redacted_result";
 export interface BetaRequestAdvisorRedactedResultBlock {
   /** Opaque blob produced by a prior response; must be round-tripped verbatim. */
   encrypted_content: string;
   stop_reason?: string | null | undefined;
-  type: string;
+  type: BetaRequestAdvisorRedactedResultBlockType;
 }
 export type BetaRequestAdvisorToolResultBlockContent =
   | BetaRequestAdvisorToolResultError
   | BetaRequestAdvisorResultBlock
   | BetaRequestAdvisorRedactedResultBlock;
+export type BetaRequestAdvisorToolResultBlockType = "advisor_tool_result";
 export interface BetaRequestAdvisorToolResultBlock {
   /** Create a cache control breakpoint at this content block. */
   cache_control?: BetaCacheControlEphemeral | null | undefined;
   content: BetaRequestAdvisorToolResultBlockContent;
   tool_use_id: string;
-  type: string;
+  type: BetaRequestAdvisorToolResultBlockType;
 }
 export type BetaCodeExecutionToolResultErrorCode =
   | "invalid_tool_input"
   | "unavailable"
   | "too_many_requests"
   | "execution_time_exceeded";
+export type BetaRequestCodeExecutionToolResultErrorType = "code_execution_tool_result_error";
 export interface BetaRequestCodeExecutionToolResultError {
   error_code: BetaCodeExecutionToolResultErrorCode | (string & {});
-  type: string;
+  type: BetaRequestCodeExecutionToolResultErrorType;
 }
-export type BetaRequestCodeExecutionOutputBlock = BetaFileImageSource;
-export type BetaRequestCodeExecutionResultBlockContentList = Array<BetaFileImageSource>;
+export type BetaRequestCodeExecutionOutputBlockType = "code_execution_output";
+export interface BetaRequestCodeExecutionOutputBlock {
+  file_id: string;
+  type: BetaRequestCodeExecutionOutputBlockType | (string & {});
+}
+export type BetaRequestCodeExecutionResultBlockContentList =
+  Array<BetaRequestCodeExecutionOutputBlock>;
+export type BetaRequestCodeExecutionResultBlockType = "code_execution_result";
 export interface BetaRequestCodeExecutionResultBlock {
   content: BetaRequestCodeExecutionResultBlockContentList;
   return_code: number;
   stderr: string;
   stdout: string;
-  type: string;
+  type: BetaRequestCodeExecutionResultBlockType;
 }
-export type BetaRequestEncryptedCodeExecutionResultBlockContentList = Array<BetaFileImageSource>;
+export type BetaRequestEncryptedCodeExecutionResultBlockContentList =
+  Array<BetaRequestCodeExecutionOutputBlock>;
+export type BetaRequestEncryptedCodeExecutionResultBlockType = "encrypted_code_execution_result";
 /** The output and exit code of Python code that Claude ran with the code execution tool, with standard output in encrypted form, sent back in a later request. */
 export interface BetaRequestEncryptedCodeExecutionResultBlock {
   content: BetaRequestEncryptedCodeExecutionResultBlockContentList;
   encrypted_stdout: string;
   return_code: number;
   stderr: string;
-  type: string;
+  type: BetaRequestEncryptedCodeExecutionResultBlockType;
 }
 export type BetaRequestCodeExecutionToolResultBlockContent =
   | BetaRequestCodeExecutionToolResultError
   | BetaRequestCodeExecutionResultBlock
   | BetaRequestEncryptedCodeExecutionResultBlock;
+export type BetaRequestCodeExecutionToolResultBlockType = "code_execution_tool_result";
 export interface BetaRequestCodeExecutionToolResultBlock {
   /** Create a cache control breakpoint at this content block. */
   cache_control?: BetaCacheControlEphemeral | null | undefined;
   content: BetaRequestCodeExecutionToolResultBlockContent;
   tool_use_id: string;
-  type: string;
+  type: BetaRequestCodeExecutionToolResultBlockType;
 }
 export type BetaBashCodeExecutionToolResultErrorCode =
   | "invalid_tool_input"
@@ -689,28 +777,37 @@ export type BetaBashCodeExecutionToolResultErrorCode =
   | "too_many_requests"
   | "execution_time_exceeded"
   | "output_file_too_large";
+export type BetaRequestBashCodeExecutionToolResultErrorType =
+  "bash_code_execution_tool_result_error";
 export interface BetaRequestBashCodeExecutionToolResultError {
   error_code: BetaBashCodeExecutionToolResultErrorCode | (string & {});
-  type: string;
+  type: BetaRequestBashCodeExecutionToolResultErrorType;
 }
-export type BetaRequestBashCodeExecutionOutputBlock = BetaFileImageSource;
-export type BetaRequestBashCodeExecutionResultBlockContentList = Array<BetaFileImageSource>;
+export type BetaRequestBashCodeExecutionOutputBlockType = "bash_code_execution_output";
+export interface BetaRequestBashCodeExecutionOutputBlock {
+  file_id: string;
+  type: BetaRequestBashCodeExecutionOutputBlockType | (string & {});
+}
+export type BetaRequestBashCodeExecutionResultBlockContentList =
+  Array<BetaRequestBashCodeExecutionOutputBlock>;
+export type BetaRequestBashCodeExecutionResultBlockType = "bash_code_execution_result";
 export interface BetaRequestBashCodeExecutionResultBlock {
   content: BetaRequestBashCodeExecutionResultBlockContentList;
   return_code: number;
   stderr: string;
   stdout: string;
-  type: string;
+  type: BetaRequestBashCodeExecutionResultBlockType;
 }
 export type BetaRequestBashCodeExecutionToolResultBlockContent =
   | BetaRequestBashCodeExecutionToolResultError
   | BetaRequestBashCodeExecutionResultBlock;
+export type BetaRequestBashCodeExecutionToolResultBlockType = "bash_code_execution_tool_result";
 export interface BetaRequestBashCodeExecutionToolResultBlock {
   /** Create a cache control breakpoint at this content block. */
   cache_control?: BetaCacheControlEphemeral | null | undefined;
   content: BetaRequestBashCodeExecutionToolResultBlockContent;
   tool_use_id: string;
-  type: string;
+  type: BetaRequestBashCodeExecutionToolResultBlockType;
 }
 export type BetaTextEditorCodeExecutionToolResultErrorCode =
   | "invalid_tool_input"
@@ -718,72 +815,86 @@ export type BetaTextEditorCodeExecutionToolResultErrorCode =
   | "too_many_requests"
   | "execution_time_exceeded"
   | "file_not_found";
+export type BetaRequestTextEditorCodeExecutionToolResultErrorType =
+  "text_editor_code_execution_tool_result_error";
 export interface BetaRequestTextEditorCodeExecutionToolResultError {
   error_code: BetaTextEditorCodeExecutionToolResultErrorCode | (string & {});
   error_message?: string | null | undefined;
-  type: string;
+  type: BetaRequestTextEditorCodeExecutionToolResultErrorType;
 }
 export type BetaRequestTextEditorCodeExecutionViewResultBlockFileType = "text" | "image" | "pdf";
+export type BetaRequestTextEditorCodeExecutionViewResultBlockType =
+  "text_editor_code_execution_view_result";
 export interface BetaRequestTextEditorCodeExecutionViewResultBlock {
   content: string;
   file_type: BetaRequestTextEditorCodeExecutionViewResultBlockFileType | (string & {});
   num_lines?: number | null | undefined;
   start_line?: number | null | undefined;
   total_lines?: number | null | undefined;
-  type: string;
+  type: BetaRequestTextEditorCodeExecutionViewResultBlockType;
 }
+export type BetaRequestTextEditorCodeExecutionCreateResultBlockType =
+  "text_editor_code_execution_create_result";
 export interface BetaRequestTextEditorCodeExecutionCreateResultBlock {
   is_file_update: boolean;
-  type: string;
+  type: BetaRequestTextEditorCodeExecutionCreateResultBlockType;
 }
 export type BetaRequestTextEditorCodeExecutionStrReplaceResultBlockLinesList = Array<string>;
+export type BetaRequestTextEditorCodeExecutionStrReplaceResultBlockType =
+  "text_editor_code_execution_str_replace_result";
 export interface BetaRequestTextEditorCodeExecutionStrReplaceResultBlock {
   lines?: BetaRequestTextEditorCodeExecutionStrReplaceResultBlockLinesList | null | undefined;
   new_lines?: number | null | undefined;
   new_start?: number | null | undefined;
   old_lines?: number | null | undefined;
   old_start?: number | null | undefined;
-  type: string;
+  type: BetaRequestTextEditorCodeExecutionStrReplaceResultBlockType;
 }
 export type BetaRequestTextEditorCodeExecutionToolResultBlockContent =
   | BetaRequestTextEditorCodeExecutionToolResultError
   | BetaRequestTextEditorCodeExecutionViewResultBlock
   | BetaRequestTextEditorCodeExecutionCreateResultBlock
   | BetaRequestTextEditorCodeExecutionStrReplaceResultBlock;
+export type BetaRequestTextEditorCodeExecutionToolResultBlockType =
+  "text_editor_code_execution_tool_result";
 export interface BetaRequestTextEditorCodeExecutionToolResultBlock {
   /** Create a cache control breakpoint at this content block. */
   cache_control?: BetaCacheControlEphemeral | null | undefined;
   content: BetaRequestTextEditorCodeExecutionToolResultBlockContent;
   tool_use_id: string;
-  type: string;
+  type: BetaRequestTextEditorCodeExecutionToolResultBlockType;
 }
 export type BetaToolSearchToolResultErrorCode =
   | "invalid_tool_input"
   | "unavailable"
   | "too_many_requests"
   | "execution_time_exceeded";
+export type BetaRequestToolSearchToolResultErrorType = "tool_search_tool_result_error";
 export interface BetaRequestToolSearchToolResultError {
   error_code: BetaToolSearchToolResultErrorCode | (string & {});
   error_message?: string | null | undefined;
-  type: string;
+  type: BetaRequestToolSearchToolResultErrorType;
 }
 export type BetaRequestToolSearchToolSearchResultBlockToolReferencesList =
   Array<BetaRequestToolReferenceBlock>;
+export type BetaRequestToolSearchToolSearchResultBlockType = "tool_search_tool_search_result";
 export interface BetaRequestToolSearchToolSearchResultBlock {
   tool_references: BetaRequestToolSearchToolSearchResultBlockToolReferencesList;
-  type: string;
+  type: BetaRequestToolSearchToolSearchResultBlockType;
 }
 export type BetaRequestToolSearchToolResultBlockContent =
   | BetaRequestToolSearchToolResultError
   | BetaRequestToolSearchToolSearchResultBlock;
+export type BetaRequestToolSearchToolResultBlockType = "tool_search_tool_result";
 export interface BetaRequestToolSearchToolResultBlock {
   /** Create a cache control breakpoint at this content block. */
   cache_control?: BetaCacheControlEphemeral | null | undefined;
   content: BetaRequestToolSearchToolResultBlockContent;
   tool_use_id: string;
-  type: string;
+  type: BetaRequestToolSearchToolResultBlockType;
 }
 export type BetaRequestMCPToolUseBlockInputMap = { [key: string]: unknown | undefined };
+export type BetaRequestMCPToolUseBlockType = "mcp_tool_use";
 export interface BetaRequestMCPToolUseBlock {
   /** Create a cache control breakpoint at this content block. */
   cache_control?: BetaCacheControlEphemeral | null | undefined;
@@ -792,49 +903,69 @@ export interface BetaRequestMCPToolUseBlock {
   name: string;
   /** The name of the MCP server */
   server_name: string;
-  type: string;
+  type: BetaRequestMCPToolUseBlockType;
 }
-export type BetaRequestMCPToolResultBlockContentCase1List = Array<BetaRequestTextBlock>;
+export type BetaRequestMCPImageBlockType = "image";
+/** An image from an MCP tool's result, sent back from an earlier response. */
+export interface BetaRequestMCPImageBlock {
+  /** The image's media type and base64 data. */
+  source: BetaBase64ImageSource;
+  /** Configures the transformations the server applies to this image before the model observes it. */
+  transformations?: BetaRequestImageTransformations | null | undefined;
+  type: BetaRequestMCPImageBlockType;
+}
+export type BetaRequestMCPToolResultBlockContentCase1Item =
+  | BetaRequestTextBlock
+  | BetaRequestMCPImageBlock;
+export type BetaRequestMCPToolResultBlockContentCase1List =
+  Array<BetaRequestMCPToolResultBlockContentCase1Item>;
 export type BetaRequestMCPToolResultBlockContent =
   | string
   | BetaRequestMCPToolResultBlockContentCase1List;
+export type BetaRequestMCPToolResultBlockType = "mcp_tool_result";
 export interface BetaRequestMCPToolResultBlock {
   /** Create a cache control breakpoint at this content block. */
   cache_control?: BetaCacheControlEphemeral | null | undefined;
   content?: BetaRequestMCPToolResultBlockContent | undefined;
   is_error?: boolean | undefined;
   tool_use_id: string;
-  type: string;
+  type: BetaRequestMCPToolResultBlockType;
 }
+export type BetaRequestContainerUploadBlockType = "container_upload";
 /** A content block that represents a file to be uploaded to the container Files uploaded via this block will be available in the container's input directory. */
 export interface BetaRequestContainerUploadBlock {
   /** Create a cache control breakpoint at this content block. */
   cache_control?: BetaCacheControlEphemeral | null | undefined;
   file_id: string;
-  type: string;
+  type: BetaRequestContainerUploadBlockType;
 }
+export type BetaToolChangeToolReferenceType = "tool_reference";
 /** Reference to a single tool, by the name the model uses to call it: a tool declared in ``tools`` or defined by an earlier ``tool_addition`` block. Does not accept the composed ``{server}_{name}`` form the server assigns to MCP-resolved tools; use ``mcp_tool_reference`` or ``mcp_toolset_reference`` for those. */
 export interface BetaToolChangeToolReference {
   name: string;
-  type: string;
+  type: BetaToolChangeToolReferenceType;
 }
+export type BetaToolChangeMCPToolReferenceType = "mcp_tool_reference";
 /** Reference to a single MCP tool by its server and remote name; the same ``server_name``/``name`` pair ``mcp_tool_use`` carries. */
 export interface BetaToolChangeMCPToolReference {
   name: string;
   server_name: string;
-  type: string;
+  type: BetaToolChangeMCPToolReferenceType;
 }
+export type BetaToolChangeMCPToolsetReferenceType = "mcp_toolset_reference";
 /** Reference to every tool in the named MCP server's toolset. */
 export interface BetaToolChangeMCPToolsetReference {
   server_name: string;
-  type: string;
+  type: BetaToolChangeMCPToolsetReferenceType;
 }
+export type BetaToolType = "custom";
 export type BetaInputSchemaPropertiesMap = { [key: string]: unknown | undefined };
 export type BetaInputSchemaRequiredList = Array<string>;
+export type BetaInputSchemaType = "object";
 export interface BetaInputSchema {
   properties?: BetaInputSchemaPropertiesMap | null | undefined;
   required?: BetaInputSchemaRequiredList | null | undefined;
-  type: string;
+  type: BetaInputSchemaType | (string & {});
   [key: string]: unknown;
 }
 /** Specifies who can invoke a tool. Values: direct: The model can call this tool directly. code_execution_20250825: The tool can be called from the code execution environment (v1). code_execution_20260120: The tool can be called from the code execution environment (v2 with persistence). code_execution_20260521: The tool can be called from the code execution environment (v2 with persistence). */
@@ -847,7 +978,7 @@ export type BetaToolAllowedCallersList = Array<BetaAllowedCaller | (string & {})
 export type BetaToolInputExamplesItemMap = { [key: string]: unknown | undefined };
 export type BetaToolInputExamplesList = Array<BetaToolInputExamplesItemMap>;
 export interface BetaTool {
-  type?: string | null | undefined;
+  type?: BetaToolType | (string & {}) | null | undefined;
   /** Description of what this tool does. Tool descriptions should be as detailed as possible. The more information that the model has about what the tool is and how to use it, the better it will perform. You can use natural language descriptions to reinforce important aspects of the tool input JSON schema. */
   description?: string | undefined;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
@@ -868,6 +999,9 @@ export interface BetaTool {
 export type BetaBashTool20241022AllowedCallersList = Array<BetaAllowedCaller | (string & {})>;
 export type BetaBashTool20241022InputExamplesItemMap = { [key: string]: unknown | undefined };
 export type BetaBashTool20241022InputExamplesList = Array<BetaBashTool20241022InputExamplesItemMap>;
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+export type BetaBashTool20241022Name = "bash";
+export type BetaBashTool20241022Type = "bash_20241022";
 export interface BetaBashTool20241022 {
   allowed_callers?: BetaBashTool20241022AllowedCallersList | undefined;
   /** Create a cache control breakpoint at this content block. */
@@ -876,14 +1010,17 @@ export interface BetaBashTool20241022 {
   defer_loading?: boolean | undefined;
   input_examples?: BetaBashTool20241022InputExamplesList | undefined;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
-  name: string;
+  name: BetaBashTool20241022Name;
   /** When true, guarantees schema validation on tool names and inputs */
   strict?: boolean | undefined;
-  type: string;
+  type: BetaBashTool20241022Type;
 }
 export type BetaBashTool20250124AllowedCallersList = Array<BetaAllowedCaller | (string & {})>;
 export type BetaBashTool20250124InputExamplesItemMap = { [key: string]: unknown | undefined };
 export type BetaBashTool20250124InputExamplesList = Array<BetaBashTool20250124InputExamplesItemMap>;
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+export type BetaBashTool20250124Name = "bash";
+export type BetaBashTool20250124Type = "bash_20250124";
 export interface BetaBashTool20250124 {
   allowed_callers?: BetaBashTool20250124AllowedCallersList | undefined;
   /** Create a cache control breakpoint at this content block. */
@@ -892,14 +1029,17 @@ export interface BetaBashTool20250124 {
   defer_loading?: boolean | undefined;
   input_examples?: BetaBashTool20250124InputExamplesList | undefined;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
-  name: string;
+  name: BetaBashTool20250124Name;
   /** When true, guarantees schema validation on tool names and inputs */
   strict?: boolean | undefined;
-  type: string;
+  type: BetaBashTool20250124Type;
 }
 export type BetaCodeExecutionTool20250522AllowedCallersList = Array<
   BetaAllowedCaller | (string & {})
 >;
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+export type BetaCodeExecutionTool20250522Name = "code_execution";
+export type BetaCodeExecutionTool20250522Type = "code_execution_20250522";
 export interface BetaCodeExecutionTool20250522 {
   allowed_callers?: BetaCodeExecutionTool20250522AllowedCallersList | undefined;
   /** Create a cache control breakpoint at this content block. */
@@ -907,14 +1047,17 @@ export interface BetaCodeExecutionTool20250522 {
   /** If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search. */
   defer_loading?: boolean | undefined;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
-  name: string;
+  name: BetaCodeExecutionTool20250522Name;
   /** When true, guarantees schema validation on tool names and inputs */
   strict?: boolean | undefined;
-  type: string;
+  type: BetaCodeExecutionTool20250522Type;
 }
 export type BetaCodeExecutionTool20250825AllowedCallersList = Array<
   BetaAllowedCaller | (string & {})
 >;
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+export type BetaCodeExecutionTool20250825Name = "code_execution";
+export type BetaCodeExecutionTool20250825Type = "code_execution_20250825";
 export interface BetaCodeExecutionTool20250825 {
   allowed_callers?: BetaCodeExecutionTool20250825AllowedCallersList | undefined;
   /** Create a cache control breakpoint at this content block. */
@@ -922,14 +1065,17 @@ export interface BetaCodeExecutionTool20250825 {
   /** If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search. */
   defer_loading?: boolean | undefined;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
-  name: string;
+  name: BetaCodeExecutionTool20250825Name;
   /** When true, guarantees schema validation on tool names and inputs */
   strict?: boolean | undefined;
-  type: string;
+  type: BetaCodeExecutionTool20250825Type;
 }
 export type BetaCodeExecutionTool20260120AllowedCallersList = Array<
   BetaAllowedCaller | (string & {})
 >;
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+export type BetaCodeExecutionTool20260120Name = "code_execution";
+export type BetaCodeExecutionTool20260120Type = "code_execution_20260120";
 /** A `tools` entry for the code execution tool, version `code_execution_20260120`. It adds REPL state persistence to version `code_execution_20250825`. REPL state persistence applies with programmatic tool calling. With it, the Python interpreter state, such as variable bindings, persists across requests that reuse the container. See the [code execution tool guide](https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool#tool-versions) to learn what each tool version adds. */
 export interface BetaCodeExecutionTool20260120 {
   allowed_callers?: BetaCodeExecutionTool20260120AllowedCallersList | undefined;
@@ -938,14 +1084,17 @@ export interface BetaCodeExecutionTool20260120 {
   /** If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search. */
   defer_loading?: boolean | undefined;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
-  name: string;
+  name: BetaCodeExecutionTool20260120Name;
   /** When true, guarantees schema validation on tool names and inputs */
   strict?: boolean | undefined;
-  type: string;
+  type: BetaCodeExecutionTool20260120Type;
 }
 export type BetaCodeExecutionTool20260521AllowedCallersList = Array<
   BetaAllowedCaller | (string & {})
 >;
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+export type BetaCodeExecutionTool20260521Name = "code_execution";
+export type BetaCodeExecutionTool20260521Type = "code_execution_20260521";
 /** Code execution tool with REPL state persistence. */
 export interface BetaCodeExecutionTool20260521 {
   allowed_callers?: BetaCodeExecutionTool20260521AllowedCallersList | undefined;
@@ -954,10 +1103,10 @@ export interface BetaCodeExecutionTool20260521 {
   /** If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search. */
   defer_loading?: boolean | undefined;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
-  name: string;
+  name: BetaCodeExecutionTool20260521Name;
   /** When true, guarantees schema validation on tool names and inputs */
   strict?: boolean | undefined;
-  type: string;
+  type: BetaCodeExecutionTool20260521Type;
 }
 /** ``close_tab``'s config overrides. */
 export interface BetaBrowserCloseTabConfig {
@@ -1060,13 +1209,14 @@ export interface BetaBrowserToolsetConfigs {
   wait?: BetaBrowserCloseTabConfig | null | undefined;
   zoom?: BetaBrowserCloseTabConfig | null | undefined;
 }
+export type BetaBrowserToolset20260801Type = "browser_toolset_20260801";
 /** The browser toolset: a single ``tools[]`` entry (carrying no ``name``) that declares the browser tool family. The model is served the family's tool with any members disabled via ``configs`` removed from its schema. */
 export interface BetaBrowserToolset20260801 {
   /** Create a cache control breakpoint at this content block. */
   cache_control?: BetaCacheControlEphemeral | null | undefined;
   /** Sparse per-member overrides, keyed by member name. Absent, null, and {} are equivalent; a member's defaults apply wherever its key is absent. */
   configs?: BetaBrowserToolsetConfigs | null | undefined;
-  type: string;
+  type: BetaBrowserToolset20260801Type;
 }
 export type BetaComputerUseTool20241022AllowedCallersList = Array<
   BetaAllowedCaller | (string & {})
@@ -1076,6 +1226,9 @@ export type BetaComputerUseTool20241022InputExamplesItemMap = {
 };
 export type BetaComputerUseTool20241022InputExamplesList =
   Array<BetaComputerUseTool20241022InputExamplesItemMap>;
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+export type BetaComputerUseTool20241022Name = "computer";
+export type BetaComputerUseTool20241022Type = "computer_20241022";
 export interface BetaComputerUseTool20241022 {
   allowed_callers?: BetaComputerUseTool20241022AllowedCallersList | undefined;
   /** Create a cache control breakpoint at this content block. */
@@ -1090,15 +1243,18 @@ export interface BetaComputerUseTool20241022 {
   display_width_px: number;
   input_examples?: BetaComputerUseTool20241022InputExamplesList | undefined;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
-  name: string;
+  name: BetaComputerUseTool20241022Name;
   /** When true, guarantees schema validation on tool names and inputs */
   strict?: boolean | undefined;
-  type: string;
+  type: BetaComputerUseTool20241022Type;
 }
 export type BetaMemoryTool20250818AllowedCallersList = Array<BetaAllowedCaller | (string & {})>;
 export type BetaMemoryTool20250818InputExamplesItemMap = { [key: string]: unknown | undefined };
 export type BetaMemoryTool20250818InputExamplesList =
   Array<BetaMemoryTool20250818InputExamplesItemMap>;
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+export type BetaMemoryTool20250818Name = "memory";
+export type BetaMemoryTool20250818Type = "memory_20250818";
 export interface BetaMemoryTool20250818 {
   allowed_callers?: BetaMemoryTool20250818AllowedCallersList | undefined;
   /** Create a cache control breakpoint at this content block. */
@@ -1107,10 +1263,10 @@ export interface BetaMemoryTool20250818 {
   defer_loading?: boolean | undefined;
   input_examples?: BetaMemoryTool20250818InputExamplesList | undefined;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
-  name: string;
+  name: BetaMemoryTool20250818Name;
   /** When true, guarantees schema validation on tool names and inputs */
   strict?: boolean | undefined;
-  type: string;
+  type: BetaMemoryTool20250818Type;
 }
 export type BetaComputerUseTool20250124AllowedCallersList = Array<
   BetaAllowedCaller | (string & {})
@@ -1120,6 +1276,9 @@ export type BetaComputerUseTool20250124InputExamplesItemMap = {
 };
 export type BetaComputerUseTool20250124InputExamplesList =
   Array<BetaComputerUseTool20250124InputExamplesItemMap>;
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+export type BetaComputerUseTool20250124Name = "computer";
+export type BetaComputerUseTool20250124Type = "computer_20250124";
 export interface BetaComputerUseTool20250124 {
   allowed_callers?: BetaComputerUseTool20250124AllowedCallersList | undefined;
   /** Create a cache control breakpoint at this content block. */
@@ -1134,15 +1293,18 @@ export interface BetaComputerUseTool20250124 {
   display_width_px: number;
   input_examples?: BetaComputerUseTool20250124InputExamplesList | undefined;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
-  name: string;
+  name: BetaComputerUseTool20250124Name;
   /** When true, guarantees schema validation on tool names and inputs */
   strict?: boolean | undefined;
-  type: string;
+  type: BetaComputerUseTool20250124Type;
 }
 export type BetaTextEditor20241022AllowedCallersList = Array<BetaAllowedCaller | (string & {})>;
 export type BetaTextEditor20241022InputExamplesItemMap = { [key: string]: unknown | undefined };
 export type BetaTextEditor20241022InputExamplesList =
   Array<BetaTextEditor20241022InputExamplesItemMap>;
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+export type BetaTextEditor20241022Name = "str_replace_editor";
+export type BetaTextEditor20241022Type = "text_editor_20241022";
 export interface BetaTextEditor20241022 {
   allowed_callers?: BetaTextEditor20241022AllowedCallersList | undefined;
   /** Create a cache control breakpoint at this content block. */
@@ -1151,10 +1313,10 @@ export interface BetaTextEditor20241022 {
   defer_loading?: boolean | undefined;
   input_examples?: BetaTextEditor20241022InputExamplesList | undefined;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
-  name: string;
+  name: BetaTextEditor20241022Name;
   /** When true, guarantees schema validation on tool names and inputs */
   strict?: boolean | undefined;
-  type: string;
+  type: BetaTextEditor20241022Type;
 }
 export type BetaComputerUseTool20251124AllowedCallersList = Array<
   BetaAllowedCaller | (string & {})
@@ -1164,6 +1326,9 @@ export type BetaComputerUseTool20251124InputExamplesItemMap = {
 };
 export type BetaComputerUseTool20251124InputExamplesList =
   Array<BetaComputerUseTool20251124InputExamplesItemMap>;
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+export type BetaComputerUseTool20251124Name = "computer";
+export type BetaComputerUseTool20251124Type = "computer_20251124";
 export interface BetaComputerUseTool20251124 {
   allowed_callers?: BetaComputerUseTool20251124AllowedCallersList | undefined;
   /** Create a cache control breakpoint at this content block. */
@@ -1180,10 +1345,10 @@ export interface BetaComputerUseTool20251124 {
   enable_zoom?: boolean | undefined;
   input_examples?: BetaComputerUseTool20251124InputExamplesList | undefined;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
-  name: string;
+  name: BetaComputerUseTool20251124Name;
   /** When true, guarantees schema validation on tool names and inputs */
   strict?: boolean | undefined;
-  type: string;
+  type: BetaComputerUseTool20251124Type;
 }
 /** ``cursor_position``'s config overrides. */
 export type BetaComputerCursorPositionConfig = BetaBrowserCloseTabConfig;
@@ -1239,18 +1404,22 @@ export interface BetaComputerToolsetConfigs {
   wait?: BetaBrowserCloseTabConfig | null | undefined;
   zoom?: BetaBrowserCloseTabConfig | null | undefined;
 }
+export type BetaComputerToolset20260801Type = "computer_toolset_20260801";
 /** The computer toolset: a single ``tools[]`` entry (carrying no ``name``) that declares the computer tool family. The model is served the family's tool with any members disabled via ``configs`` removed from its schema. Every member is enabled by default, zoom included. The single-tool options ``display_number`` and ``enable_zoom`` are not fields of a toolset entry -- it carries only ``type``, ``configs``, and ``cache_control``; zoom is controlled via ``configs.zoom.enabled``. */
 export interface BetaComputerToolset20260801 {
   /** Create a cache control breakpoint at this content block. */
   cache_control?: BetaCacheControlEphemeral | null | undefined;
   /** Sparse per-member overrides, keyed by member name. Absent, null, and {} are equivalent; a member's defaults apply wherever its key is absent. */
   configs?: BetaComputerToolsetConfigs | null | undefined;
-  type: string;
+  type: BetaComputerToolset20260801Type;
 }
 export type BetaTextEditor20250124AllowedCallersList = Array<BetaAllowedCaller | (string & {})>;
 export type BetaTextEditor20250124InputExamplesItemMap = { [key: string]: unknown | undefined };
 export type BetaTextEditor20250124InputExamplesList =
   Array<BetaTextEditor20250124InputExamplesItemMap>;
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+export type BetaTextEditor20250124Name = "str_replace_editor";
+export type BetaTextEditor20250124Type = "text_editor_20250124";
 export interface BetaTextEditor20250124 {
   allowed_callers?: BetaTextEditor20250124AllowedCallersList | undefined;
   /** Create a cache control breakpoint at this content block. */
@@ -1259,15 +1428,18 @@ export interface BetaTextEditor20250124 {
   defer_loading?: boolean | undefined;
   input_examples?: BetaTextEditor20250124InputExamplesList | undefined;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
-  name: string;
+  name: BetaTextEditor20250124Name;
   /** When true, guarantees schema validation on tool names and inputs */
   strict?: boolean | undefined;
-  type: string;
+  type: BetaTextEditor20250124Type;
 }
 export type BetaTextEditor20250429AllowedCallersList = Array<BetaAllowedCaller | (string & {})>;
 export type BetaTextEditor20250429InputExamplesItemMap = { [key: string]: unknown | undefined };
 export type BetaTextEditor20250429InputExamplesList =
   Array<BetaTextEditor20250429InputExamplesItemMap>;
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+export type BetaTextEditor20250429Name = "str_replace_based_edit_tool";
+export type BetaTextEditor20250429Type = "text_editor_20250429";
 export interface BetaTextEditor20250429 {
   allowed_callers?: BetaTextEditor20250429AllowedCallersList | undefined;
   /** Create a cache control breakpoint at this content block. */
@@ -1276,15 +1448,18 @@ export interface BetaTextEditor20250429 {
   defer_loading?: boolean | undefined;
   input_examples?: BetaTextEditor20250429InputExamplesList | undefined;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
-  name: string;
+  name: BetaTextEditor20250429Name;
   /** When true, guarantees schema validation on tool names and inputs */
   strict?: boolean | undefined;
-  type: string;
+  type: BetaTextEditor20250429Type;
 }
 export type BetaTextEditor20250728AllowedCallersList = Array<BetaAllowedCaller | (string & {})>;
 export type BetaTextEditor20250728InputExamplesItemMap = { [key: string]: unknown | undefined };
 export type BetaTextEditor20250728InputExamplesList =
   Array<BetaTextEditor20250728InputExamplesItemMap>;
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+export type BetaTextEditor20250728Name = "str_replace_based_edit_tool";
+export type BetaTextEditor20250728Type = "text_editor_20250728";
 export interface BetaTextEditor20250728 {
   allowed_callers?: BetaTextEditor20250728AllowedCallersList | undefined;
   /** Create a cache control breakpoint at this content block. */
@@ -1295,14 +1470,18 @@ export interface BetaTextEditor20250728 {
   /** Maximum number of characters to display when viewing a file. If not specified, defaults to displaying the full file. */
   max_characters?: number | null | undefined;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
-  name: string;
+  name: BetaTextEditor20250728Name;
   /** When true, guarantees schema validation on tool names and inputs */
   strict?: boolean | undefined;
-  type: string;
+  type: BetaTextEditor20250728Type;
 }
 export type BetaWebSearchTool20250305AllowedCallersList = Array<BetaAllowedCaller | (string & {})>;
 export type BetaWebSearchTool20250305AllowedDomainsList = Array<string>;
 export type BetaWebSearchTool20250305BlockedDomainsList = Array<string>;
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+export type BetaWebSearchTool20250305Name = "web_search";
+export type BetaWebSearchTool20250305Type = "web_search_20250305";
+export type BetaUserLocationType = "approximate";
 export interface BetaUserLocation {
   /** The city of the user. */
   city?: string | null | undefined;
@@ -1312,7 +1491,7 @@ export interface BetaUserLocation {
   region?: string | null | undefined;
   /** The [IANA timezone](https://nodatime.org/TimeZones) of the user. */
   timezone?: string | null | undefined;
-  type: string;
+  type: BetaUserLocationType | (string & {});
 }
 export interface BetaWebSearchTool20250305 {
   allowed_callers?: BetaWebSearchTool20250305AllowedCallersList | undefined;
@@ -1327,48 +1506,63 @@ export interface BetaWebSearchTool20250305 {
   /** Maximum number of times the tool can be used in the API request. */
   max_uses?: number | null | undefined;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
-  name: string;
+  name: BetaWebSearchTool20250305Name;
   /** When true, guarantees schema validation on tool names and inputs */
   strict?: boolean | undefined;
-  type: string;
+  type: BetaWebSearchTool20250305Type;
   /** Parameters for the user's location. Used to provide more relevant search results. */
   user_location?: BetaUserLocation | null | undefined;
 }
 export type BetaWebFetchTool20250910AllowedCallersList = Array<BetaAllowedCaller | (string & {})>;
 export type BetaWebFetchTool20250910AllowedDomainsList = Array<string>;
 export type BetaWebFetchTool20250910BlockedDomainsList = Array<string>;
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+export type BetaWebFetchTool20250910Name = "web_fetch";
+export type BetaWebFetchTool20250910Type = "web_fetch_20250910";
+export type BetaWebFetchUrlSourceAllType = "all";
 /** The ``url_sources`` variant under which a source contributes in full: every result of the tool filter's source, or all user input. */
-export type BetaWebFetchUrlSourceAll = BetaAllThinkingTurns;
+export interface BetaWebFetchUrlSourceAll {
+  type: BetaWebFetchUrlSourceAllType;
+}
+export type BetaWebFetchUrlSourceNoneType = "none";
 /** The ``url_sources`` variant under which a source contributes nothing: no result of the tool filter's source, or no user input. */
-export type BetaWebFetchUrlSourceNone = BetaAllThinkingTurns;
+export interface BetaWebFetchUrlSourceNone {
+  type: BetaWebFetchUrlSourceNoneType;
+}
+export type BetaWebFetchUrlSourceToolReferenceType = "tool_reference";
 /** One entry of a tool filter's ``tools``: it must name a tool declared in this request's ``tools[]``. */
-export type BetaWebFetchUrlSourceToolReference = BetaToolChangeToolReference;
-export type BetaWebFetchUrlSourceOnlyToolsList = Array<BetaToolChangeToolReference>;
+export interface BetaWebFetchUrlSourceToolReference {
+  name: string;
+  type: BetaWebFetchUrlSourceToolReferenceType | (string & {});
+}
+export type BetaWebFetchUrlSourceOnlyToolsList = Array<BetaWebFetchUrlSourceToolReference>;
+export type BetaWebFetchUrlSourceOnlyType = "only";
 /** The tool filter variant under which only the named tools' results contribute. */
 export interface BetaWebFetchUrlSourceOnly {
   tools: BetaWebFetchUrlSourceOnlyToolsList;
-  type: string;
+  type: BetaWebFetchUrlSourceOnlyType;
 }
-export type BetaWebFetchUrlSourceExceptToolsList = Array<BetaToolChangeToolReference>;
+export type BetaWebFetchUrlSourceExceptToolsList = Array<BetaWebFetchUrlSourceToolReference>;
+export type BetaWebFetchUrlSourceExceptType = "except";
 /** The tool filter variant under which every result but the named tools' contributes. */
 export interface BetaWebFetchUrlSourceExcept {
   tools: BetaWebFetchUrlSourceExceptToolsList;
-  type: string;
+  type: BetaWebFetchUrlSourceExceptType;
 }
 /** Which client tools' results contribute fetchable URLs: "all", "none", or an only or except list of client tool names from tools[]. */
 export type BetaWebFetchUrlSourcesClientToolResults =
-  | BetaAllThinkingTurns
-  | BetaAllThinkingTurns
+  | BetaWebFetchUrlSourceAll
+  | BetaWebFetchUrlSourceNone
   | BetaWebFetchUrlSourceOnly
   | BetaWebFetchUrlSourceExcept;
 /** Which server tools' results contribute fetchable URLs: "all", "none", or an only or except list of server tool names from tools[]; only web_search and web_fetch results ever contribute. */
 export type BetaWebFetchUrlSourcesServerToolResults =
-  | BetaAllThinkingTurns
-  | BetaAllThinkingTurns
+  | BetaWebFetchUrlSourceAll
+  | BetaWebFetchUrlSourceNone
   | BetaWebFetchUrlSourceOnly
   | BetaWebFetchUrlSourceExcept;
 /** Whether URLs in user messages are fetchable: "all" or "none". */
-export type BetaWebFetchUrlSourcesUserInput = BetaAllThinkingTurns | BetaAllThinkingTurns;
+export type BetaWebFetchUrlSourcesUserInput = BetaWebFetchUrlSourceAll | BetaWebFetchUrlSourceNone;
 /** Which sources contribute to the set of URLs web fetch may fetch. Each key is a tagged variant: ``user_input`` is ``all`` or ``none``; the two tool filters are ``all``, ``none``, ``only`` (only the named tools' results) or ``except`` (every result but the named tools'). A named tool must be declared in this request's ``tools[]``. */
 export interface BetaWebFetchUrlSources {
   /** Which client tools' results contribute fetchable URLs: "all", "none", or an only or except list of client tool names from tools[]. */
@@ -1395,16 +1589,19 @@ export interface BetaWebFetchTool20250910 {
   /** Maximum number of times the tool can be used in the API request. */
   max_uses?: number | null | undefined;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
-  name: string;
+  name: BetaWebFetchTool20250910Name;
   /** When true, guarantees schema validation on tool names and inputs */
   strict?: boolean | undefined;
-  type: string;
+  type: BetaWebFetchTool20250910Type;
   /** Which sources contribute to the set of URLs the tool may fetch. Omitted means every source. */
   url_sources?: BetaWebFetchUrlSources | null | undefined;
 }
 export type BetaWebSearchTool20260209AllowedCallersList = Array<BetaAllowedCaller | (string & {})>;
 export type BetaWebSearchTool20260209AllowedDomainsList = Array<string>;
 export type BetaWebSearchTool20260209BlockedDomainsList = Array<string>;
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+export type BetaWebSearchTool20260209Name = "web_search";
+export type BetaWebSearchTool20260209Type = "web_search_20260209";
 export interface BetaWebSearchTool20260209 {
   allowed_callers?: BetaWebSearchTool20260209AllowedCallersList | undefined;
   /** If provided, only these domains will be included in results. Cannot be used alongside `blocked_domains`. */
@@ -1418,16 +1615,19 @@ export interface BetaWebSearchTool20260209 {
   /** Maximum number of times the tool can be used in the API request. */
   max_uses?: number | null | undefined;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
-  name: string;
+  name: BetaWebSearchTool20260209Name;
   /** When true, guarantees schema validation on tool names and inputs */
   strict?: boolean | undefined;
-  type: string;
+  type: BetaWebSearchTool20260209Type;
   /** Parameters for the user's location. Used to provide more relevant search results. */
   user_location?: BetaUserLocation | null | undefined;
 }
 export type BetaWebFetchTool20260209AllowedCallersList = Array<BetaAllowedCaller | (string & {})>;
 export type BetaWebFetchTool20260209AllowedDomainsList = Array<string>;
 export type BetaWebFetchTool20260209BlockedDomainsList = Array<string>;
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+export type BetaWebFetchTool20260209Name = "web_fetch";
+export type BetaWebFetchTool20260209Type = "web_fetch_20260209";
 export interface BetaWebFetchTool20260209 {
   allowed_callers?: BetaWebFetchTool20260209AllowedCallersList | undefined;
   /** List of domains to allow fetching from */
@@ -1445,16 +1645,19 @@ export interface BetaWebFetchTool20260209 {
   /** Maximum number of times the tool can be used in the API request. */
   max_uses?: number | null | undefined;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
-  name: string;
+  name: BetaWebFetchTool20260209Name;
   /** When true, guarantees schema validation on tool names and inputs */
   strict?: boolean | undefined;
-  type: string;
+  type: BetaWebFetchTool20260209Type;
   /** Which sources contribute to the set of URLs the tool may fetch. Omitted means every source. */
   url_sources?: BetaWebFetchUrlSources | null | undefined;
 }
 export type BetaWebFetchTool20260309AllowedCallersList = Array<BetaAllowedCaller | (string & {})>;
 export type BetaWebFetchTool20260309AllowedDomainsList = Array<string>;
 export type BetaWebFetchTool20260309BlockedDomainsList = Array<string>;
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+export type BetaWebFetchTool20260309Name = "web_fetch";
+export type BetaWebFetchTool20260309Type = "web_fetch_20260309";
 /** Web fetch tool with use_cache parameter for bypassing cached content. */
 export interface BetaWebFetchTool20260309 {
   allowed_callers?: BetaWebFetchTool20260309AllowedCallersList | undefined;
@@ -1473,10 +1676,10 @@ export interface BetaWebFetchTool20260309 {
   /** Maximum number of times the tool can be used in the API request. */
   max_uses?: number | null | undefined;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
-  name: string;
+  name: BetaWebFetchTool20260309Name;
   /** When true, guarantees schema validation on tool names and inputs */
   strict?: boolean | undefined;
-  type: string;
+  type: BetaWebFetchTool20260309Type;
   /** Which sources contribute to the set of URLs the tool may fetch. Omitted means every source. */
   url_sources?: BetaWebFetchUrlSources | null | undefined;
   /** Whether to use cached content. Set to false to bypass the cache and fetch fresh content. Only set to false when the user explicitly requests fresh content or when fetching rapidly-changing sources. */
@@ -1485,8 +1688,11 @@ export interface BetaWebFetchTool20260309 {
 export type BetaWebSearchTool20260318AllowedCallersList = Array<BetaAllowedCaller | (string & {})>;
 export type BetaWebSearchTool20260318AllowedDomainsList = Array<string>;
 export type BetaWebSearchTool20260318BlockedDomainsList = Array<string>;
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+export type BetaWebSearchTool20260318Name = "web_search";
 /** How this tool's result blocks appear in the API response when the result was consumed by a completed code_execution call in the same turn. 'full' returns the complete content (default). 'excluded' drops the nested server_tool_use and result block pair entirely. Results from direct calls, or from code_execution calls that paused before completing, are always returned in full so they can be sent back on the next turn. */
 export type BetaWebSearchTool20260318ResponseInclusion = "full" | "excluded";
+export type BetaWebSearchTool20260318Type = "web_search_20260318";
 export interface BetaWebSearchTool20260318 {
   allowed_callers?: BetaWebSearchTool20260318AllowedCallersList | undefined;
   /** If provided, only these domains will be included in results. Cannot be used alongside `blocked_domains`. */
@@ -1500,20 +1706,23 @@ export interface BetaWebSearchTool20260318 {
   /** Maximum number of times the tool can be used in the API request. */
   max_uses?: number | null | undefined;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
-  name: string;
+  name: BetaWebSearchTool20260318Name;
   /** How this tool's result blocks appear in the API response when the result was consumed by a completed code_execution call in the same turn. 'full' returns the complete content (default). 'excluded' drops the nested server_tool_use and result block pair entirely. Results from direct calls, or from code_execution calls that paused before completing, are always returned in full so they can be sent back on the next turn. */
   response_inclusion?: BetaWebSearchTool20260318ResponseInclusion | (string & {}) | undefined;
   /** When true, guarantees schema validation on tool names and inputs */
   strict?: boolean | undefined;
-  type: string;
+  type: BetaWebSearchTool20260318Type;
   /** Parameters for the user's location. Used to provide more relevant search results. */
   user_location?: BetaUserLocation | null | undefined;
 }
 export type BetaWebFetchTool20260318AllowedCallersList = Array<BetaAllowedCaller | (string & {})>;
 export type BetaWebFetchTool20260318AllowedDomainsList = Array<string>;
 export type BetaWebFetchTool20260318BlockedDomainsList = Array<string>;
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+export type BetaWebFetchTool20260318Name = "web_fetch";
 /** How this tool's result blocks appear in the API response when the result was consumed by a completed code_execution call in the same turn. 'full' returns the complete content (default). 'excluded' drops the nested server_tool_use and result block pair entirely. Results from direct calls, or from code_execution calls that paused before completing, are always returned in full so they can be sent back on the next turn. */
 export type BetaWebFetchTool20260318ResponseInclusion = "full" | "excluded";
+export type BetaWebFetchTool20260318Type = "web_fetch_20260318";
 export interface BetaWebFetchTool20260318 {
   allowed_callers?: BetaWebFetchTool20260318AllowedCallersList | undefined;
   /** List of domains to allow fetching from */
@@ -1531,12 +1740,12 @@ export interface BetaWebFetchTool20260318 {
   /** Maximum number of times the tool can be used in the API request. */
   max_uses?: number | null | undefined;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
-  name: string;
+  name: BetaWebFetchTool20260318Name;
   /** How this tool's result blocks appear in the API response when the result was consumed by a completed code_execution call in the same turn. 'full' returns the complete content (default). 'excluded' drops the nested server_tool_use and result block pair entirely. Results from direct calls, or from code_execution calls that paused before completing, are always returned in full so they can be sent back on the next turn. */
   response_inclusion?: BetaWebFetchTool20260318ResponseInclusion | (string & {}) | undefined;
   /** When true, guarantees schema validation on tool names and inputs */
   strict?: boolean | undefined;
-  type: string;
+  type: BetaWebFetchTool20260318Type;
   /** Which sources contribute to the set of URLs the tool may fetch. Omitted means every source. */
   url_sources?: BetaWebFetchUrlSources | null | undefined;
   /** Whether to use cached content. Set to false to bypass the cache and fetch fresh content. Only set to false when the user explicitly requests fresh content or when fetching rapidly-changing sources. */
@@ -1545,6 +1754,8 @@ export interface BetaWebFetchTool20260318 {
 export type BetaAdvisorTool20260301AllowedCallersList = Array<BetaAllowedCaller | (string & {})>;
 /** The model that will complete your prompt. See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options. */
 export type Model =
+  | "claude-opus-5-6"
+  | "claude-sonnet-5-6"
   | "claude-fable-5-2"
   | "claude-mythos-5-2"
   | "claude-haiku-5-5"
@@ -1565,6 +1776,9 @@ export type Model =
   | "claude-opus-4-5"
   | "claude-opus-4-5-20251101"
   | (string & {});
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+export type BetaAdvisorTool20260301Name = "advisor";
+export type BetaAdvisorTool20260301Type = "advisor_20260301";
 export interface BetaAdvisorTool20260301 {
   allowed_callers?: BetaAdvisorTool20260301AllowedCallersList | undefined;
   /** Create a cache control breakpoint at this content block. */
@@ -1579,14 +1793,16 @@ export interface BetaAdvisorTool20260301 {
   max_uses?: number | null | undefined;
   model: Model;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
-  name: string;
+  name: BetaAdvisorTool20260301Name;
   /** When true, guarantees schema validation on tool names and inputs */
   strict?: boolean | undefined;
-  type: string;
+  type: BetaAdvisorTool20260301Type;
 }
 export type BetaToolSearchToolBM2520251119AllowedCallersList = Array<
   BetaAllowedCaller | (string & {})
 >;
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+export type BetaToolSearchToolBM2520251119Name = "tool_search_tool_bm25";
 export type BetaToolSearchToolBM2520251119Type =
   | "tool_search_tool_bm25_20251119"
   | "tool_search_tool_bm25";
@@ -1597,7 +1813,7 @@ export interface BetaToolSearchToolBM2520251119 {
   /** If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search. */
   defer_loading?: boolean | undefined;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
-  name: string;
+  name: BetaToolSearchToolBM2520251119Name;
   /** When true, guarantees schema validation on tool names and inputs */
   strict?: boolean | undefined;
   type: BetaToolSearchToolBM2520251119Type | (string & {});
@@ -1605,6 +1821,8 @@ export interface BetaToolSearchToolBM2520251119 {
 export type BetaToolSearchToolRegex20251119AllowedCallersList = Array<
   BetaAllowedCaller | (string & {})
 >;
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+export type BetaToolSearchToolRegex20251119Name = "tool_search_tool_regex";
 export type BetaToolSearchToolRegex20251119Type =
   | "tool_search_tool_regex_20251119"
   | "tool_search_tool_regex";
@@ -1615,7 +1833,7 @@ export interface BetaToolSearchToolRegex20251119 {
   /** If true, tool will not be included in initial system prompt. Only loaded when returned via tool_reference from tool search. */
   defer_loading?: boolean | undefined;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
-  name: string;
+  name: BetaToolSearchToolRegex20251119Name;
   /** When true, guarantees schema validation on tool names and inputs */
   strict?: boolean | undefined;
   type: BetaToolSearchToolRegex20251119Type | (string & {});
@@ -1640,6 +1858,7 @@ export interface BetaMCPTool {
   name: string;
 }
 export type BetaMCPToolsetToolsList = Array<BetaMCPTool>;
+export type BetaMCPToolsetType = "mcp_toolset";
 /** Configuration for a group of tools from an MCP server. Allows configuring enabled status and defer_loading for all tools from an MCP server, with optional per-tool overrides. */
 export interface BetaMCPToolset {
   /** Create a cache control breakpoint at this content block. */
@@ -1652,8 +1871,11 @@ export interface BetaMCPToolset {
   mcp_server_name: string;
   /** The server's tool listing, pinned: when present, the server is not asked for its tools before sampling and exactly these entries, with `default_config` and `configs` applied, are the toolset's tools. Copy it from the `mcp_tool_listing` block of an earlier response. */
   tools?: BetaMCPToolsetToolsList | null | undefined;
-  type: string;
+  type: BetaMCPToolsetType;
 }
+/** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+export type BetaWaitTool20261101Name = "wait";
+export type BetaWaitTool20261101Type = "wait_20261101";
 /** The tool that the model calls when it has nothing to do until a running tool call has a result. Declare it from the first request of a conversation, so that `tools` does not change midway. A request must declare it once `messages` holds a `tool_result` whose `status` is `running`, or a later result for the same call. The API does not wait. After a `wait` call, send your next request when a result is ready, or when any `timeout_seconds` in the `wait` call's input or your `max_wait_seconds` has passed. In that request, answer the `wait` call with a `tool_result` of its own, and send each ready result as a `tool_result` with the `tool_use_id` of the call that it belongs to. */
 export interface BetaWaitTool20261101 {
   /** Create a cache control breakpoint at this content block. */
@@ -1661,8 +1883,8 @@ export interface BetaWaitTool20261101 {
   /** The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait. */
   max_wait_seconds?: number | undefined;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
-  name: string;
-  type: string;
+  name: BetaWaitTool20261101Name;
+  type: BetaWaitTool20261101Type;
 }
 export type BetaToolUnion =
   | BetaTool
@@ -1694,39 +1916,43 @@ export type BetaToolUnion =
   | BetaToolSearchToolRegex20251119
   | BetaMCPToolset
   | BetaWaitTool20261101;
-/** A tool defined by value: `definition` is a `tools` entry (any kind `tools` accepts, an MCP toolset included). An `mcp_toolset` given here also requires the `mcp-client-2026-09-15` beta. */
+export type BetaToolChangeToolDefinitionType = "tool_definition";
+/** A tool defined by value: `definition` is a `tools` entry (any kind `tools` accepts, an MCP toolset included). An `mcp_toolset` given here also requires `mcp-client-2026-09-15` or a later MCP beta. */
 export interface BetaToolChangeToolDefinition {
   definition: BetaToolUnion;
-  type: string;
+  type: BetaToolChangeToolDefinitionType;
 }
 export type BetaRequestToolAdditionBlockTool =
   | BetaToolChangeToolReference
   | BetaToolChangeMCPToolReference
   | BetaToolChangeMCPToolsetReference
   | BetaToolChangeToolDefinition;
-/** Mid-conversation directive to make a tool available. ``tool`` is a reference to a tool (or MCP toolset) declared in the request's ``tools``. Under the ``inline-tools-2026-09-15`` beta it may instead be a reference to a tool defined earlier in ``messages``, or a ``tool_definition`` object that carries an inline tool definition in ``definition`` (the same object a ``tools`` entry holds). An ``mcp_toolset`` definition also requires the ``mcp-client-2026-09-15`` beta. The tool is offered to the model from this point in the conversation onward. */
+export type BetaRequestToolAdditionBlockType = "tool_addition";
+/** Mid-conversation directive to make a tool available. ``tool`` is a reference to a tool (or MCP toolset) declared in the request's ``tools``. Under the ``inline-tools-2026-09-15`` beta it may instead be a reference to a tool defined earlier in ``messages``, or a ``tool_definition`` object that carries an inline tool definition in ``definition`` (the same object a ``tools`` entry holds). An ``mcp_toolset`` definition also requires ``mcp-client-2026-09-15`` or a later MCP beta. The tool is offered to the model from this point in the conversation onward. */
 export interface BetaRequestToolAdditionBlock {
   /** Create a cache control breakpoint at this content block. */
   cache_control?: BetaCacheControlEphemeral | null | undefined;
   tool: BetaRequestToolAdditionBlockTool;
-  type: string;
+  type: BetaRequestToolAdditionBlockType;
 }
 export type BetaRequestToolRemovalBlockTool =
   | BetaToolChangeToolReference
   | BetaToolChangeMCPToolReference
   | BetaToolChangeMCPToolsetReference;
+export type BetaRequestToolRemovalBlockType = "tool_removal";
 /** Mid-conversation directive to withdraw a tool. ``tool`` references a tool (or MCP toolset) by name: one declared in the request's ``tools`` or defined earlier in ``messages``. It is no longer offered to the model from this point in the conversation onward. */
 export interface BetaRequestToolRemovalBlock {
   /** Create a cache control breakpoint at this content block. */
   cache_control?: BetaCacheControlEphemeral | null | undefined;
   tool: BetaRequestToolRemovalBlockTool;
-  type: string;
+  type: BetaRequestToolRemovalBlockType;
 }
 export type BetaRequestCompactionBlockToolChangesItem =
   | BetaRequestToolAdditionBlock
   | BetaRequestToolRemovalBlock;
 export type BetaRequestCompactionBlockToolChangesList =
   Array<BetaRequestCompactionBlockToolChangesItem>;
+export type BetaRequestCompactionBlockType = "compaction";
 /** A compaction block containing summary of previous context. Users should round-trip these blocks from responses to subsequent requests to maintain context across compaction boundaries. When content is None, the block represents a failed compaction. The server treats these as no-ops. Empty string content is not allowed. */
 export interface BetaRequestCompactionBlock {
   /** Create a cache control breakpoint at this content block. */
@@ -1739,29 +1965,31 @@ export interface BetaRequestCompactionBlock {
   signature?: string | null | undefined;
   /** The tool changes of the compacted range, as the server returned them on this block: the `tool_addition` and `tool_removal` entries that take the request's `tools` to the tool set in effect at the end of the range. Send them back unchanged with the block. */
   tool_changes?: BetaRequestCompactionBlockToolChangesList | null | undefined;
-  type: string;
+  type: BetaRequestCompactionBlockType;
 }
 /** The server's tools, exactly as the response listed them. */
 export type BetaRequestMCPToolListingBlockToolsList = Array<BetaMCPTool>;
+export type BetaRequestMCPToolListingBlockType = "mcp_tool_listing";
 /** The tool listing an MCP server returned while an earlier response was produced, as that response carried it. Send the assistant message back unchanged, this block included, and the server uses this listing for the matching `mcp_toolset` instead of asking the MCP server again. */
 export interface BetaRequestMCPToolListingBlock {
   /** The name of the MCP server this listing came from, as `mcp_servers` declares it. */
   mcp_server_name: string;
   /** The server's tools, exactly as the response listed them. */
   tools: BetaRequestMCPToolListingBlockToolsList;
-  type: string;
+  type: BetaRequestMCPToolListingBlockType;
 }
 /** Identifies one hop of a fallback transition. */
 export interface BetaRequestFallbackHopInfo {
   model: Model;
 }
+export type BetaRequestFallbackBlockType = "fallback";
 /** A `fallback` block echoed back from a prior response. Accepted in `messages[].content` and not rendered into the prompt; not validated against the request's `fallbacks` chain or top-level `model`. When you send the assistant turn back, keep this block in its original position. The block marks the boundary between content produced before and after a fallback hop, and the server relies on that boundary to validate the turn: when thinking runs flank the boundary, omitting the block merges them into one span the server cannot validate (the request is rejected), and moving it into the middle of a single run is likewise rejected; between non-thinking blocks the block's placement has no effect on thinking validation. Some blocks from before the turn's final `fallback` block must be left out when you send the turn back, and no `tool_result` is sent for a `tool_use` block you left out. See the [refusals and fallback guide](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#continuing-the-conversation) to learn which blocks to keep. */
 export interface BetaRequestFallbackBlock {
   from: BetaRequestFallbackHopInfo;
   to: BetaRequestFallbackHopInfo;
   /** The response block's `trigger`, echoed verbatim. Accepted and ignored by the server; any object or `null` is allowed. */
   trigger?: unknown | undefined;
-  type: string;
+  type: BetaRequestFallbackBlockType;
 }
 export type BetaInputContentBlock =
   | BetaRequestTextBlock
@@ -1790,11 +2018,16 @@ export type BetaInputContentBlock =
   | BetaRequestFallbackBlock;
 export type BetaInputMessageContentCase1List = Array<BetaInputContentBlock>;
 export type BetaInputMessageContent = string | BetaInputMessageContentCase1List;
+export type BetaUserInputMessageRole = "user";
 export interface BetaUserInputMessage {
   content: BetaInputMessageContent;
-  role: string;
+  role: BetaUserInputMessageRole;
 }
-export type BetaAssistantInputMessage = BetaUserInputMessage;
+export type BetaAssistantInputMessageRole = "assistant";
+export interface BetaAssistantInputMessage {
+  content: BetaInputMessageContent;
+  role: BetaAssistantInputMessageRole;
+}
 export type BetaSystemInputMessageClearAt = "next_user_message" | "never";
 export type BetaSystemInputMessageContentCase1Item =
   | BetaRequestTextBlock
@@ -1809,26 +2042,30 @@ export interface BetaSystemMessageOutputConfig {
   /** How much effort the model should put into its response. Higher effort levels may result in more thorough analysis but take longer. Valid values are `low`, `medium`, `high`, `xhigh`, or `max`. */
   effort?: BetaEffortLevel | (string & {}) | null | undefined;
 }
+export type BetaSystemInputMessageRole = "system";
 export interface BetaSystemInputMessage {
   /** How long this system message's text stays in front of the model. `"never"` (the default) renders it on every request that includes it. `"next_user_message"` renders it only for the user turn it follows: once a later `role: "user"` message exists in `messages` the message stays in the array (send it unchanged) but is no longer shown to the model. Only permitted on `role: "system"` messages. */
   clear_at?: BetaSystemInputMessageClearAt | (string & {}) | null | undefined;
   content?: BetaSystemInputMessageContent | undefined;
   output_config?: BetaSystemMessageOutputConfig | null | undefined;
-  role: string;
+  role: BetaSystemInputMessageRole;
 }
 export type BetaInputMessageUnion =
   | BetaUserInputMessage
-  | BetaUserInputMessage
+  | BetaAssistantInputMessage
   | BetaSystemInputMessage;
 /** Input messages. Our models are trained to operate on alternating `user` and `assistant` conversational turns. When creating a new `Message`, you specify the prior conversational turns with the `messages` parameter, and the model then generates the next `Message` in the conversation. Consecutive `user` or `assistant` turns in your request will be combined into a single turn. Each input message must be an object with a `role` and `content`. You can specify a single `user`-role message, or you can include multiple `user` and `assistant` messages. If the final message uses the `assistant` role, the response content will continue immediately from the content in that message. This can be used to constrain part of the model's response. This is called prefill. On models that don't support prefill, creating a message that ends with a partial `assistant` response returns a 400 error. See [Prefill not supported](https://platform.claude.com/docs/en/api/errors#prefill-not-supported). Example with a single `user` message: ```json [{"role": "user", "content": "Hello, Claude"}] ``` Example with multiple conversational turns: ```json [ {"role": "user", "content": "Hello there."}, {"role": "assistant", "content": "Hi, I'm Claude. How can I help you?"}, {"role": "user", "content": "Can you explain LLMs in plain English?"}, ] ``` Example with a partially-filled response from Claude, for models that support prefill: ```json [ {"role": "user", "content": "What's the Greek name for Sun? (A) Sol (B) Helios (C) Sun"}, {"role": "assistant", "content": "The best answer is ("}, ] ``` Each input message `content` may be either a single `string` or an array of content blocks, where each block has a specific `type`. Using a `string` for `content` is shorthand for an array of one content block of type `"text"`. The following input messages are equivalent: ```json {"role": "user", "content": "Hello, Claude"} ``` ```json {"role": "user", "content": [{"type": "text", "text": "Hello, Claude"}]} ``` See [input examples](https://platform.claude.com/docs/en/build-with-claude/working-with-messages). Note that if you want to include a [system prompt](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role), you can use the top-level `system` parameter. There is a limit of 100,000 messages in a single request. */
 export type CountMessageTokensRequestMessagesList = Array<BetaInputMessageUnion>;
 /** The JSON schema of the format */
 export type BetaJsonOutputFormatSchemaMap = { [key: string]: unknown | undefined };
+export type BetaJsonOutputFormatType = "json_schema";
 export interface BetaJsonOutputFormat {
   /** The JSON schema of the format */
   schema: BetaJsonOutputFormatSchemaMap;
-  type: string;
+  type: BetaJsonOutputFormatType | (string & {});
 }
+/** The budget type. Currently only 'tokens' is supported. */
+export type BetaTokenTaskBudgetType = "tokens";
 /** User-configurable total token budget across contexts. */
 export interface BetaTokenTaskBudget {
   /** Remaining tokens in the budget. Use this to track usage across contexts when implementing compaction client-side. Defaults to total if not provided. */
@@ -1836,7 +2073,7 @@ export interface BetaTokenTaskBudget {
   /** Total token budget across all contexts in the session. */
   total: number;
   /** The budget type. Currently only 'tokens' is supported. */
-  type: string;
+  type: BetaTokenTaskBudgetType | (string & {});
 }
 export interface BetaOutputConfig {
   /** How much effort the model should put into its response. Higher effort levels may result in more thorough analysis but take longer. Valid values are `low`, `medium`, `high`, `xhigh`, or `max`. */
@@ -1846,6 +2083,19 @@ export interface BetaOutputConfig {
   /** Configuration for token budget tracking across contexts. */
   task_budget?: BetaTokenTaskBudget | null | undefined;
 }
+export type BetaResumptionEnabledType = "enabled";
+/** Pause the turn at a limit. */
+export interface BetaResumptionEnabled {
+  /** The token in `stop_details.resumption` of the response that this request continues. */
+  token?: Redacted.Redacted<string> | null | undefined;
+  type: BetaResumptionEnabledType;
+}
+export type BetaResumptionDisabledType = "disabled";
+/** End the response at a limit. */
+export interface BetaResumptionDisabled {
+  type: BetaResumptionDisabledType;
+}
+export type BetaResumptionParam = BetaResumptionEnabled | BetaResumptionDisabled;
 export type BetaSpeed = "standard" | "fast";
 export type CountMessageTokensRequestSystemCase1List = Array<BetaRequestTextBlock>;
 /** System prompt. A system prompt is a way of providing context and instructions to Claude, such as specifying a particular goal or role. See our [guide to system prompts](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role). */
@@ -1857,7 +2107,8 @@ export interface BetaThinkingBlockBinding {
   /** "error" (default) | "drop_block". What happens when a thinking block in `messages` fails the conversation check (it was created in a different conversation, or the messages before it have changed since). "error" fails the request with a 400 error. "drop_block" removes the failing blocks and the request proceeds; each removal is reported in `input_transformations`. */
   prefix_mismatch_behavior?: BetaThinkingPrefixMismatchBehavior | (string & {}) | null | undefined;
 }
-export type BetaThinkingDisplayMode = "summarized" | "omitted" | "updates";
+export type BetaThinkingDisplayMode = "summarized" | "omitted" | "updates" | "titles";
+export type BetaThinkingConfigEnabledType = "enabled";
 export interface BetaThinkingConfigEnabled {
   /** Controls for block binding: what happens when a thinking block this request sends back fails the conversation check. `null`, absent or an empty object means every default. */
   block_binding?: BetaThinkingBlockBinding | null | undefined;
@@ -1865,51 +2116,64 @@ export interface BetaThinkingConfigEnabled {
   budget_tokens: number;
   /** Controls how thinking content appears in the response. When set to `summarized`, thinking is returned normally. When set to `omitted`, thinking content is redacted but a signature is returned for multi-turn continuity. The default depends on the model; see [Controlling thinking display](https://platform.claude.com/docs/en/build-with-claude/thinking#controlling-thinking-display). */
   display?: BetaThinkingDisplayMode | (string & {}) | null | undefined;
-  type: string;
+  type: BetaThinkingConfigEnabledType;
 }
-export type BetaThinkingConfigDisabled = BetaAllThinkingTurns;
-export type BetaThinkingConfigBetweenTools = BetaAllThinkingTurns;
+export type BetaThinkingConfigDisabledType = "disabled";
+export interface BetaThinkingConfigDisabled {
+  type: BetaThinkingConfigDisabledType;
+}
+export type BetaThinkingConfigBetweenToolsType = "between_tools";
+export interface BetaThinkingConfigBetweenTools {
+  type: BetaThinkingConfigBetweenToolsType;
+}
+export type BetaThinkingConfigAdaptiveType = "adaptive";
 export interface BetaThinkingConfigAdaptive {
   /** Controls for block binding: what happens when a thinking block this request sends back fails the conversation check. `null`, absent or an empty object means every default. */
   block_binding?: BetaThinkingBlockBinding | null | undefined;
   /** Controls how thinking content appears in the response. When set to `summarized`, thinking is returned normally. When set to `omitted`, thinking content is redacted but a signature is returned for multi-turn continuity. The default depends on the model; see [Controlling thinking display](https://platform.claude.com/docs/en/build-with-claude/thinking#controlling-thinking-display). */
   display?: BetaThinkingDisplayMode | (string & {}) | null | undefined;
-  type: string;
+  type: BetaThinkingConfigAdaptiveType;
 }
 /** Configuration for Claude's thinking. With `{"type": "adaptive"}`, Claude decides when and how much to think. With `{"type": "enabled"}` (manual extended thinking), you set a `budget_tokens` of at least 1,024. Thinking tokens count toward your `max_tokens` limit. Which `type` values are accepted, and what happens when you omit `thinking`, depend on the model. See [thinking](https://platform.claude.com/docs/en/build-with-claude/thinking#configuring-thinking) for each model's behavior. */
 export type BetaThinkingConfigParam =
   | BetaThinkingConfigEnabled
-  | BetaAllThinkingTurns
-  | BetaAllThinkingTurns
+  | BetaThinkingConfigDisabled
+  | BetaThinkingConfigBetweenTools
   | BetaThinkingConfigAdaptive;
+export type BetaToolChoiceAutoType = "auto";
 /** The model will automatically decide whether to use tools. */
 export interface BetaToolChoiceAuto {
   /** Whether to disable parallel tool use. Defaults to `false`. If set to `true`, the model will output at most one tool use. */
   disable_parallel_tool_use?: boolean | undefined;
-  type: string;
+  type: BetaToolChoiceAutoType;
 }
+export type BetaToolChoiceAnyType = "any";
 /** The model will use any available tools. */
 export interface BetaToolChoiceAny {
   /** Whether to disable parallel tool use. Defaults to `false`. If set to `true`, the model will output exactly one tool use. */
   disable_parallel_tool_use?: boolean | undefined;
-  type: string;
+  type: BetaToolChoiceAnyType;
 }
+export type BetaToolChoiceToolType = "tool";
 /** The model will use the specified tool with `tool_choice.name`. */
 export interface BetaToolChoiceTool {
   /** Whether to disable parallel tool use. Defaults to `false`. If set to `true`, the model will output exactly one tool use. */
   disable_parallel_tool_use?: boolean | undefined;
   /** The name of the tool to use. */
   name: string;
-  type: string;
+  type: BetaToolChoiceToolType;
 }
+export type BetaToolChoiceNoneType = "none";
 /** The model will not be allowed to use tools. */
-export type BetaToolChoiceNone = BetaAllThinkingTurns;
+export interface BetaToolChoiceNone {
+  type: BetaToolChoiceNoneType;
+}
 /** How the model should use the provided tools. The model can use a specific tool, any available tool, decide by itself, or not use tools at all. */
 export type BetaToolChoice =
   | BetaToolChoiceAuto
   | BetaToolChoiceAny
   | BetaToolChoiceTool
-  | BetaAllThinkingTurns;
+  | BetaToolChoiceNone;
 export type CountMessageTokensRequestToolsItem =
   | BetaTool
   | BetaBashTool20241022
@@ -1968,6 +2232,8 @@ export interface CountMessageTokensRequest {
   output_config?: BetaOutputConfig | undefined;
   /** A schema to specify Claude's output format in responses. `output_config.format` replaces this parameter. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) */
   output_format?: BetaJsonOutputFormat | null | undefined;
+  /** Accepted here so that you can count the request that continues a paused turn. The request must match the paused request in the fields that this endpoint accepts. The block that the token stands for is counted. Counting does not use the token up. */
+  resumption?: BetaResumptionParam | null | undefined;
   /** The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference. Some models require the `fast-mode-2026-02-01` beta header when `speed` is `"fast"`. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) for which models. */
   speed?: BetaSpeed | (string & {}) | null | undefined;
   /** System prompt. A system prompt is a way of providing context and instructions to Claude, such as specifying a particular goal or role. See our [guide to system prompts](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role). */
@@ -1987,7 +2253,6 @@ export interface BetaCountMessageTokensResponse {
   /** The total number of tokens across the provided list of messages, system prompt, and tools. */
   input_tokens: number;
 }
-/** Optional header to specify the beta version(s) you want to use. */
 export type CreateMessageRequestAnthropicBetaList = Array<AnthropicBeta>;
 /** Input messages. Our models are trained to operate on alternating `user` and `assistant` conversational turns. When creating a new `Message`, you specify the prior conversational turns with the `messages` parameter, and the model then generates the next `Message` in the conversation. Consecutive `user` or `assistant` turns in your request will be combined into a single turn. Each input message must be an object with a `role` and `content`. You can specify a single `user`-role message, or you can include multiple `user` and `assistant` messages. If the final message uses the `assistant` role, the response content will continue immediately from the content in that message. This can be used to constrain part of the model's response. This is called prefill. On models that don't support prefill, creating a message that ends with a partial `assistant` response returns a 400 error. See [Prefill not supported](https://platform.claude.com/docs/en/api/errors#prefill-not-supported). Example with a single `user` message: ```json [{"role": "user", "content": "Hello, Claude"}] ``` Example with multiple conversational turns: ```json [ {"role": "user", "content": "Hello there."}, {"role": "assistant", "content": "Hi, I'm Claude. How can I help you?"}, {"role": "user", "content": "Can you explain LLMs in plain English?"}, ] ``` Example with a partially-filled response from Claude, for models that support prefill: ```json [ {"role": "user", "content": "What's the Greek name for Sun? (A) Sol (B) Helios (C) Sun"}, {"role": "assistant", "content": "The best answer is ("}, ] ``` Each input message `content` may be either a single `string` or an array of content blocks, where each block has a specific `type`. Using a `string` for `content` is shorthand for an array of one content block of type `"text"`. The following input messages are equivalent: ```json {"role": "user", "content": "Hello, Claude"} ``` ```json {"role": "user", "content": [{"type": "text", "text": "Hello, Claude"}]} ``` See [input examples](https://platform.claude.com/docs/en/build-with-claude/working-with-messages). Note that if you want to include a [system prompt](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role), you can use the top-level `system` parameter. There is a limit of 100,000 messages in a single request. */
 export type CreateMessageRequestMessagesList = Array<BetaInputMessageUnion>;
@@ -2027,11 +2292,13 @@ export interface BetaFallbackCreditTokenParam {
   token: Redacted.Redacted<string>;
 }
 /** The `fallback_credit_token` from a prior refusal's `stop_details`. When a preceding request was refused and returned a `fallback_credit_token`, pass that code here on the retry to have the retry's cache-creation tokens for the prefix that was warm on the refused model billed at the cache-read rate. Must be redeemed by the same organization and workspace, with the same request body (optionally extended by one appended `assistant` message whose content is the partial text -- with any trailing whitespace stripped from the final text block -- and paired server-tool blocks streamed before the refusal; the appended-assistant form is not available for requests with `output_format` set or forced `tool_choice`), on an eligible fallback model, on the same platform, and within 5 minutes of the refusal; a mismatch is a 400. A token minted mid-server-tool-loop whose partial content was continuable may only be redeemed with the appended-assistant form -- if an exact-body retry is rejected with a 400 saying the token must be redeemed by continuing the partial response, retry with the appended-assistant form instead. When the appended-assistant form is used on a model that otherwise disallows assistant-turn prefill, this token also authorizes that one prefill. */
-export type CreateMessageRequestFallbackCreditToken = string | BetaFallbackCreditTokenParam;
+export type CreateMessageRequestFallbackCreditToken =
+  | Redacted.Redacted<string>
+  | BetaFallbackCreditTokenParam;
 export type BetaFallbackConfigV2Thinking =
   | BetaThinkingConfigEnabled
-  | BetaAllThinkingTurns
-  | BetaAllThinkingTurns
+  | BetaThinkingConfigDisabled
+  | BetaThinkingConfigBetweenTools
   | BetaThinkingConfigAdaptive;
 /** One entry in the `fallbacks` chain on a `/v1/messages` request. `model` is required. The override fields (`max_tokens`, `thinking`, `output_config`, and `speed`) set the corresponding parameter for this attempt only and are validated as if the request were made to `model`. Any other key is rejected at parse time. */
 export interface BetaFallbackConfigV2 {
@@ -2047,8 +2314,12 @@ export interface BetaFallbackConfigV2 {
   [key: string]: unknown;
 }
 export type CreateMessageRequestFallbacksCase0List = Array<BetaFallbackConfigV2>;
+export type CreateMessageRequestFallbacksCase1 = "default";
 /** Opt-in server-side retry on one or more substitute models when the requested model declines for policy reasons. Tried in order: if the first entry also declines, the second is tried, and so on. Some models don't support fallbacks; on those models, a list of fallback models returns a 400 error. See [Server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#server-side-fallback). The string "default" requests the requested model's server-defined default fallback configuration. On a model that doesn't support fallbacks, the request runs on the requested model alone, so a declined request stays declined. */
-export type CreateMessageRequestFallbacks = CreateMessageRequestFallbacksCase0List | string;
+export type CreateMessageRequestFallbacks =
+  | CreateMessageRequestFallbacksCase0List
+  | CreateMessageRequestFallbacksCase1
+  | (string & {});
 /** MCP servers to be utilized in this request */
 export type CreateMessageRequestMcpServersList = Array<BetaRequestMCPServerURLDefinition>;
 export interface BetaMetadata {
@@ -2062,15 +2333,19 @@ export type CreateMessageRequestStopSequencesList = Array<string>;
 export type CreateMessageRequestSystemCase1List = Array<BetaRequestTextBlock>;
 /** System prompt. A system prompt is a way of providing context and instructions to Claude, such as specifying a particular goal or role. See our [guide to system prompts](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role). */
 export type CreateMessageRequestSystem = string | CreateMessageRequestSystemCase1List;
+export type BetaThreadCreateParamsType = "create";
 /** Start holding conversation state under this response's ``id``. */
-export type BetaThreadCreateParams = BetaAllThinkingTurns;
+export interface BetaThreadCreateParams {
+  type: BetaThreadCreateParamsType;
+}
+export type BetaThreadContinueParamsType = "continue";
 /** Resume from the response named by ``previous_message_id``. */
 export interface BetaThreadContinueParams {
   /** The `id` of the previous response in this Thread. */
   previous_message_id: string;
-  type: string;
+  type: BetaThreadContinueParamsType;
 }
-export type CreateMessageRequestThread = BetaAllThinkingTurns | BetaThreadContinueParams;
+export type CreateMessageRequestThread = BetaThreadCreateParams | BetaThreadContinueParams;
 /** Definitions of tools that the model may use. If you include `tools` in your API request, the model may return `tool_use` content blocks that represent the model's use of those tools. You can then run those tools using the tool input generated by the model and then optionally return results back to the model using `tool_result` content blocks. There are two types of tools: **client tools** and **server tools**. The behavior described below applies to client tools. For [server tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools), see their individual documentation as each has its own behavior (e.g., the [web search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool)). Each tool definition includes: * `name`: Name of the tool. * `description`: Optional, but strongly-recommended description of the tool. * `input_schema`: [JSON schema](https://json-schema.org/draft/2020-12) for the tool `input` shape that the model will produce in `tool_use` output content blocks. For example, if you defined `tools` as: ```json [ { "name": "get_stock_price", "description": "Get the current stock price for a given ticker symbol.", "input_schema": { "type": "object", "properties": { "ticker": { "type": "string", "description": "The stock ticker symbol, e.g. AAPL for Apple Inc." } }, "required": ["ticker"] } } ] ``` And then asked the model "What's the S&P 500 at today?", the model might produce `tool_use` content blocks in the response like this: ```json [ { "type": "tool_use", "id": "toolu_01D7FLrfh4GYq7yT1ULFeyMV", "name": "get_stock_price", "input": { "ticker": "^GSPC" } } ] ``` You might then run your `get_stock_price` tool with `{"ticker": "^GSPC"}` as an input, and return the following back to the model in a subsequent `user` message: ```json [ { "type": "tool_result", "tool_use_id": "toolu_01D7FLrfh4GYq7yT1ULFeyMV", "content": "259.75 USD" } ] ``` Tools can be used for workflows that include running client-side tools and functions, or more generally whenever you want the model to produce a particular JSON structure of output. See our [guide](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) for more details. */
 export type CreateMessageRequestToolsList = Array<BetaToolUnion>;
 export interface CreateMessageRequest {
@@ -2113,6 +2388,10 @@ export interface CreateMessageRequest {
   output_config?: BetaOutputConfig | undefined;
   /** A schema to specify Claude's output format in responses. `output_config.format` replaces this parameter. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) */
   output_format?: BetaJsonOutputFormat | null | undefined;
+  /** With `{"type": "enabled"}`, a response that stops at `max_tokens`, the server timeout, `pause_turn` or a refusal leaves any incomplete block out of `content`, and `stop_details.resumption` says whether a token continues the turn. After a refusal, the token is for another model. `{"type": "disabled"}`, the default, returns no token. */
+  resumption?: BetaResumptionParam | null | undefined;
+  /** How many minutes the server works on the request: an integer from 15 to 60. The default is 60. The value is an upper bound and is not precise. A request that is still running at the timeout ends in a `timeout_error`. With `resumption` enabled, it ends with `stop_reason: "server_timeout"` instead, unless it has no new output or the server cannot stop it cleanly. A client that enables `resumption` can set its own timeout to the same value. */
+  server_timeout_minutes?: number | null | undefined;
   /** Determines whether to use priority capacity (if available) or standard capacity for this request. Anthropic offers different levels of service for your API requests. See [service-tiers](https://platform.claude.com/docs/en/api/service-tiers) for details. */
   service_tier?: CreateMessageRequestServiceTier | (string & {}) | undefined;
   /** The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference. Some models require the `fast-mode-2026-02-01` beta header when `speed` is `"fast"`. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) for which models. */
@@ -2130,6 +2409,11 @@ export interface CreateMessageRequest {
   /** Definitions of tools that the model may use. If you include `tools` in your API request, the model may return `tool_use` content blocks that represent the model's use of those tools. You can then run those tools using the tool input generated by the model and then optionally return results back to the model using `tool_result` content blocks. There are two types of tools: **client tools** and **server tools**. The behavior described below applies to client tools. For [server tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools), see their individual documentation as each has its own behavior (e.g., the [web search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool)). Each tool definition includes: * `name`: Name of the tool. * `description`: Optional, but strongly-recommended description of the tool. * `input_schema`: [JSON schema](https://json-schema.org/draft/2020-12) for the tool `input` shape that the model will produce in `tool_use` output content blocks. For example, if you defined `tools` as: ```json [ { "name": "get_stock_price", "description": "Get the current stock price for a given ticker symbol.", "input_schema": { "type": "object", "properties": { "ticker": { "type": "string", "description": "The stock ticker symbol, e.g. AAPL for Apple Inc." } }, "required": ["ticker"] } } ] ``` And then asked the model "What's the S&P 500 at today?", the model might produce `tool_use` content blocks in the response like this: ```json [ { "type": "tool_use", "id": "toolu_01D7FLrfh4GYq7yT1ULFeyMV", "name": "get_stock_price", "input": { "ticker": "^GSPC" } } ] ``` You might then run your `get_stock_price` tool with `{"ticker": "^GSPC"}` as an input, and return the following back to the model in a subsequent `user` message: ```json [ { "type": "tool_result", "tool_use_id": "toolu_01D7FLrfh4GYq7yT1ULFeyMV", "content": "259.75 USD" } ] ``` Tools can be used for workflows that include running client-side tools and functions, or more generally whenever you want the model to produce a particular JSON structure of output. See our [guide](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) for more details. */
   tools?: CreateMessageRequestToolsList | undefined;
 }
+/** Object type. For Messages, this is always `"message"`. */
+export type BetaMessageType = "message";
+/** Conversational role of the generated message. This will always be `"assistant"`. */
+export type BetaMessageRole = "assistant";
+export type BetaResponseCharLocationCitationType = "char_location";
 export interface BetaResponseCharLocationCitation {
   cited_text: string;
   document_index: number;
@@ -2137,8 +2421,9 @@ export interface BetaResponseCharLocationCitation {
   end_char_index: number;
   file_id: string | null;
   start_char_index: number;
-  type: string;
+  type: BetaResponseCharLocationCitationType;
 }
+export type BetaResponsePageLocationCitationType = "page_location";
 export interface BetaResponsePageLocationCitation {
   cited_text: string;
   document_index: number;
@@ -2146,8 +2431,9 @@ export interface BetaResponsePageLocationCitation {
   end_page_number: number;
   file_id: string | null;
   start_page_number: number;
-  type: string;
+  type: BetaResponsePageLocationCitationType;
 }
+export type BetaResponseContentBlockLocationCitationType = "content_block_location";
 export interface BetaResponseContentBlockLocationCitation {
   /** The full text of the cited block range, concatenated. Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns. */
   cited_text: string;
@@ -2158,41 +2444,64 @@ export interface BetaResponseContentBlockLocationCitation {
   file_id: string | null;
   /** 0-based index of the first cited block in the source's `content` array. */
   start_block_index: number;
-  type: string;
+  type: BetaResponseContentBlockLocationCitationType;
 }
-export type BetaResponseWebSearchResultLocationCitation =
-  BetaRequestWebSearchResultLocationCitation;
-export type BetaResponseSearchResultLocationCitation = BetaRequestSearchResultLocationCitation;
+export type BetaResponseWebSearchResultLocationCitationType = "web_search_result_location";
+export interface BetaResponseWebSearchResultLocationCitation {
+  cited_text: string;
+  encrypted_index: string;
+  title: string | null;
+  type: BetaResponseWebSearchResultLocationCitationType;
+  url: string;
+}
+export type BetaResponseSearchResultLocationCitationType = "search_result_location";
+export interface BetaResponseSearchResultLocationCitation {
+  /** The full text of the cited block range, concatenated. Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns. */
+  cited_text: string;
+  /** Exclusive 0-based end index of the cited block range in the source's `content` array. Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`. */
+  end_block_index: number;
+  /** 0-based index of the cited search result among all `search_result` content blocks in the request, in the order they appear across messages and tool results. Counted separately from `document_index`; server-side web search results are not included in this count. */
+  search_result_index: number;
+  source: string;
+  /** 0-based index of the first cited block in the source's `content` array. */
+  start_block_index: number;
+  title: string | null;
+  type: BetaResponseSearchResultLocationCitationType;
+}
 export type BetaResponseTextBlockCitationsItem =
   | BetaResponseCharLocationCitation
   | BetaResponsePageLocationCitation
   | BetaResponseContentBlockLocationCitation
-  | BetaRequestWebSearchResultLocationCitation
-  | BetaRequestSearchResultLocationCitation;
+  | BetaResponseWebSearchResultLocationCitation
+  | BetaResponseSearchResultLocationCitation;
 export type BetaResponseTextBlockCitationsList = Array<BetaResponseTextBlockCitationsItem>;
+export type BetaResponseTextBlockType = "text";
 export interface BetaResponseTextBlock {
   /** Citations supporting the text block. The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`. */
   citations: BetaResponseTextBlockCitationsList | null;
   text: string;
-  type: string;
+  type: BetaResponseTextBlockType;
 }
+export type BetaResponseThinkingBlockType = "thinking";
 export interface BetaResponseThinkingBlock {
   /** A value used to verify that this thinking block was generated by Claude when it is passed back to the API. This is an opaque field and should not be interpreted or parsed. When passing thinking blocks back to the API (required when using tools with extended thinking), pass them back exactly as received, with this field intact. See [extended thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking) for details. */
   signature: string;
   /** The text of Claude's thinking process for this block. */
   thinking: string;
-  type: string;
+  type: BetaResponseThinkingBlockType;
 }
+export type BetaResponseRedactedThinkingBlockType = "redacted_thinking";
 export interface BetaResponseRedactedThinkingBlock {
   /** The contents of this redacted thinking block, returned when portions of the model's thinking were safety-redacted. This field is opaque and encrypted, with no readable content. Pass `redacted_thinking` blocks back to the API unchanged when continuing a multi-turn conversation. See [extended thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking#redacted-thinking-blocks) for details. */
   data: string;
-  type: string;
+  type: BetaResponseRedactedThinkingBlockType;
 }
 export type BetaResponseToolUseBlockCaller =
-  | BetaAllThinkingTurns
+  | BetaDirectCaller
   | BetaServerToolCaller
-  | BetaServerToolCaller;
+  | BetaServerToolCaller20260120;
 export type BetaResponseToolUseBlockInputMap = { [key: string]: unknown | undefined };
+export type BetaResponseToolUseBlockType = "tool_use";
 export interface BetaResponseToolUseBlock {
   caller?: BetaResponseToolUseBlockCaller | undefined;
   id: string;
@@ -2200,12 +2509,12 @@ export interface BetaResponseToolUseBlock {
   name: string;
   /** For a toolset member tool_use, the toolset family. */
   toolset_name?: string | null | undefined;
-  type: string;
+  type: BetaResponseToolUseBlockType;
 }
 export type BetaResponseServerToolUseBlockCaller =
-  | BetaAllThinkingTurns
+  | BetaDirectCaller
   | BetaServerToolCaller
-  | BetaServerToolCaller;
+  | BetaServerToolCaller20260120;
 export type BetaResponseServerToolUseBlockInputMap = { [key: string]: unknown | undefined };
 export type BetaResponseServerToolUseBlockName =
   | "advisor"
@@ -2216,26 +2525,29 @@ export type BetaResponseServerToolUseBlockName =
   | "text_editor_code_execution"
   | "tool_search_tool_regex"
   | "tool_search_tool_bm25";
+export type BetaResponseServerToolUseBlockType = "server_tool_use";
 export interface BetaResponseServerToolUseBlock {
   caller?: BetaResponseServerToolUseBlockCaller | undefined;
   id: string;
   input: BetaResponseServerToolUseBlockInputMap;
   name: BetaResponseServerToolUseBlockName;
-  type: string;
+  type: BetaResponseServerToolUseBlockType;
 }
 export type BetaResponseWebSearchToolResultBlockCaller =
-  | BetaAllThinkingTurns
+  | BetaDirectCaller
   | BetaServerToolCaller
-  | BetaServerToolCaller;
+  | BetaServerToolCaller20260120;
+export type BetaResponseWebSearchToolResultErrorType = "web_search_tool_result_error";
 export interface BetaResponseWebSearchToolResultError {
   error_code: BetaWebSearchToolResultErrorCode;
-  type: string;
+  type: BetaResponseWebSearchToolResultErrorType;
 }
+export type BetaResponseWebSearchResultBlockType = "web_search_result";
 export interface BetaResponseWebSearchResultBlock {
   encrypted_content: string;
   page_age: string | null;
   title: string;
-  type: string;
+  type: BetaResponseWebSearchResultBlockType;
   url: string;
 }
 export type BetaResponseWebSearchToolResultBlockContentCase1List =
@@ -2243,186 +2555,231 @@ export type BetaResponseWebSearchToolResultBlockContentCase1List =
 export type BetaResponseWebSearchToolResultBlockContent =
   | BetaResponseWebSearchToolResultError
   | BetaResponseWebSearchToolResultBlockContentCase1List;
+export type BetaResponseWebSearchToolResultBlockType = "web_search_tool_result";
 export interface BetaResponseWebSearchToolResultBlock {
   caller?: BetaResponseWebSearchToolResultBlockCaller | undefined;
   content: BetaResponseWebSearchToolResultBlockContent;
   tool_use_id: string;
-  type: string;
+  type: BetaResponseWebSearchToolResultBlockType;
 }
 export type BetaResponseWebFetchToolResultBlockCaller =
-  | BetaAllThinkingTurns
+  | BetaDirectCaller
   | BetaServerToolCaller
-  | BetaServerToolCaller;
+  | BetaServerToolCaller20260120;
+export type BetaResponseWebFetchToolResultErrorType = "web_fetch_tool_result_error";
 export interface BetaResponseWebFetchToolResultError {
   error_code: BetaWebFetchToolResultErrorCode;
-  type: string;
+  type: BetaResponseWebFetchToolResultErrorType;
 }
 export interface BetaResponseCitationsConfig {
   enabled: boolean;
 }
-export type BetaResponseDocumentBlockSource = BetaBase64PDFSource | BetaBase64PDFSource;
+export type BetaResponseDocumentBlockSource = BetaBase64PDFSource | BetaPlainTextSource;
+export type BetaResponseDocumentBlockType = "document";
 export interface BetaResponseDocumentBlock {
   /** Citation configuration for the document */
   citations: BetaResponseCitationsConfig | null;
   source: BetaResponseDocumentBlockSource;
   /** The title of the document */
   title: string | null;
-  type: string;
+  type: BetaResponseDocumentBlockType;
 }
+export type BetaResponseWebFetchResultBlockType = "web_fetch_result";
 export interface BetaResponseWebFetchResultBlock {
   content: BetaResponseDocumentBlock;
   /** ISO 8601 timestamp when the content was retrieved */
   retrieved_at: string | null;
-  type: string;
+  type: BetaResponseWebFetchResultBlockType;
   /** Fetched content URL */
   url: string;
 }
 export type BetaResponseWebFetchToolResultBlockContent =
   | BetaResponseWebFetchToolResultError
   | BetaResponseWebFetchResultBlock;
+export type BetaResponseWebFetchToolResultBlockType = "web_fetch_tool_result";
 export interface BetaResponseWebFetchToolResultBlock {
   caller?: BetaResponseWebFetchToolResultBlockCaller | undefined;
   content: BetaResponseWebFetchToolResultBlockContent;
   tool_use_id: string;
-  type: string;
+  type: BetaResponseWebFetchToolResultBlockType;
 }
+export type BetaResponseAdvisorToolResultErrorType = "advisor_tool_result_error";
 export interface BetaResponseAdvisorToolResultError {
   error_code: BetaAdvisorToolResultErrorCode;
-  type: string;
+  type: BetaResponseAdvisorToolResultErrorType;
 }
+export type BetaResponseAdvisorResultBlockType = "advisor_result";
 export interface BetaResponseAdvisorResultBlock {
   /** The advisor sub-inference's stop reason (same values as the top-level message `stop_reason`). `max_tokens` indicates the advisor's output was truncated at the tool's `max_tokens` value or the advisor model's policy cap. */
   stop_reason: string | null;
   text: string;
-  type: string;
+  type: BetaResponseAdvisorResultBlockType;
 }
+export type BetaResponseAdvisorRedactedResultBlockType = "advisor_redacted_result";
 export interface BetaResponseAdvisorRedactedResultBlock {
   /** Opaque blob containing the advisor's output. Round-trip verbatim; do not inspect or modify. */
   encrypted_content: string;
   /** The advisor sub-inference's stop reason (same values as the top-level message `stop_reason`). */
   stop_reason: string | null;
-  type: string;
+  type: BetaResponseAdvisorRedactedResultBlockType;
 }
 export type BetaResponseAdvisorToolResultBlockContent =
   | BetaResponseAdvisorToolResultError
   | BetaResponseAdvisorResultBlock
   | BetaResponseAdvisorRedactedResultBlock;
+export type BetaResponseAdvisorToolResultBlockType = "advisor_tool_result";
 export interface BetaResponseAdvisorToolResultBlock {
   content: BetaResponseAdvisorToolResultBlockContent;
   tool_use_id: string;
-  type: string;
+  type: BetaResponseAdvisorToolResultBlockType;
 }
+export type BetaResponseCodeExecutionToolResultErrorType = "code_execution_tool_result_error";
 export interface BetaResponseCodeExecutionToolResultError {
   error_code: BetaCodeExecutionToolResultErrorCode;
-  type: string;
+  type: BetaResponseCodeExecutionToolResultErrorType;
 }
-export type BetaResponseCodeExecutionOutputBlock = BetaFileImageSource;
-export type BetaResponseCodeExecutionResultBlockContentList = Array<BetaFileImageSource>;
+export type BetaResponseCodeExecutionOutputBlockType = "code_execution_output";
+export interface BetaResponseCodeExecutionOutputBlock {
+  file_id: string;
+  type: BetaResponseCodeExecutionOutputBlockType;
+}
+export type BetaResponseCodeExecutionResultBlockContentList =
+  Array<BetaResponseCodeExecutionOutputBlock>;
+export type BetaResponseCodeExecutionResultBlockType = "code_execution_result";
 export interface BetaResponseCodeExecutionResultBlock {
   content: BetaResponseCodeExecutionResultBlockContentList;
   return_code: number;
   stderr: string;
   stdout: string;
-  type: string;
+  type: BetaResponseCodeExecutionResultBlockType;
 }
-export type BetaResponseEncryptedCodeExecutionResultBlockContentList = Array<BetaFileImageSource>;
+export type BetaResponseEncryptedCodeExecutionResultBlockContentList =
+  Array<BetaResponseCodeExecutionOutputBlock>;
+export type BetaResponseEncryptedCodeExecutionResultBlockType = "encrypted_code_execution_result";
 /** The output and exit code of Python code that Claude ran with the code execution tool, with standard output in encrypted form. The API returns this block in place of `code_execution_result` when the code called the web search tool. See the [programmatic tool calling guide](https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling) to learn more about programmatic tool calling. */
 export interface BetaResponseEncryptedCodeExecutionResultBlock {
   content: BetaResponseEncryptedCodeExecutionResultBlockContentList;
   encrypted_stdout: string;
   return_code: number;
   stderr: string;
-  type: string;
+  type: BetaResponseEncryptedCodeExecutionResultBlockType;
 }
 export type BetaResponseCodeExecutionToolResultBlockContent =
   | BetaResponseCodeExecutionToolResultError
   | BetaResponseCodeExecutionResultBlock
   | BetaResponseEncryptedCodeExecutionResultBlock;
+export type BetaResponseCodeExecutionToolResultBlockType = "code_execution_tool_result";
 export interface BetaResponseCodeExecutionToolResultBlock {
   content: BetaResponseCodeExecutionToolResultBlockContent;
   tool_use_id: string;
-  type: string;
+  type: BetaResponseCodeExecutionToolResultBlockType;
 }
+export type BetaResponseBashCodeExecutionToolResultErrorType =
+  "bash_code_execution_tool_result_error";
 export interface BetaResponseBashCodeExecutionToolResultError {
   error_code: BetaBashCodeExecutionToolResultErrorCode;
-  type: string;
+  type: BetaResponseBashCodeExecutionToolResultErrorType;
 }
-export type BetaResponseBashCodeExecutionOutputBlock = BetaFileImageSource;
-export type BetaResponseBashCodeExecutionResultBlockContentList = Array<BetaFileImageSource>;
+export type BetaResponseBashCodeExecutionOutputBlockType = "bash_code_execution_output";
+export interface BetaResponseBashCodeExecutionOutputBlock {
+  file_id: string;
+  type: BetaResponseBashCodeExecutionOutputBlockType;
+}
+export type BetaResponseBashCodeExecutionResultBlockContentList =
+  Array<BetaResponseBashCodeExecutionOutputBlock>;
+export type BetaResponseBashCodeExecutionResultBlockType = "bash_code_execution_result";
 export interface BetaResponseBashCodeExecutionResultBlock {
   content: BetaResponseBashCodeExecutionResultBlockContentList;
   return_code: number;
   stderr: string;
   stdout: string;
-  type: string;
+  type: BetaResponseBashCodeExecutionResultBlockType;
 }
 export type BetaResponseBashCodeExecutionToolResultBlockContent =
   | BetaResponseBashCodeExecutionToolResultError
   | BetaResponseBashCodeExecutionResultBlock;
+export type BetaResponseBashCodeExecutionToolResultBlockType = "bash_code_execution_tool_result";
 export interface BetaResponseBashCodeExecutionToolResultBlock {
   content: BetaResponseBashCodeExecutionToolResultBlockContent;
   tool_use_id: string;
-  type: string;
+  type: BetaResponseBashCodeExecutionToolResultBlockType;
 }
+export type BetaResponseTextEditorCodeExecutionToolResultErrorType =
+  "text_editor_code_execution_tool_result_error";
 export interface BetaResponseTextEditorCodeExecutionToolResultError {
   error_code: BetaTextEditorCodeExecutionToolResultErrorCode;
   error_message: string | null;
-  type: string;
+  type: BetaResponseTextEditorCodeExecutionToolResultErrorType;
 }
 export type BetaResponseTextEditorCodeExecutionViewResultBlockFileType = "text" | "image" | "pdf";
+export type BetaResponseTextEditorCodeExecutionViewResultBlockType =
+  "text_editor_code_execution_view_result";
 export interface BetaResponseTextEditorCodeExecutionViewResultBlock {
   content: string;
   file_type: BetaResponseTextEditorCodeExecutionViewResultBlockFileType;
   num_lines: number | null;
   start_line: number | null;
   total_lines: number | null;
-  type: string;
+  type: BetaResponseTextEditorCodeExecutionViewResultBlockType;
 }
-export type BetaResponseTextEditorCodeExecutionCreateResultBlock =
-  BetaRequestTextEditorCodeExecutionCreateResultBlock;
+export type BetaResponseTextEditorCodeExecutionCreateResultBlockType =
+  "text_editor_code_execution_create_result";
+export interface BetaResponseTextEditorCodeExecutionCreateResultBlock {
+  is_file_update: boolean;
+  type: BetaResponseTextEditorCodeExecutionCreateResultBlockType;
+}
 export type BetaResponseTextEditorCodeExecutionStrReplaceResultBlockLinesList = Array<string>;
+export type BetaResponseTextEditorCodeExecutionStrReplaceResultBlockType =
+  "text_editor_code_execution_str_replace_result";
 export interface BetaResponseTextEditorCodeExecutionStrReplaceResultBlock {
   lines: BetaResponseTextEditorCodeExecutionStrReplaceResultBlockLinesList | null;
   new_lines: number | null;
   new_start: number | null;
   old_lines: number | null;
   old_start: number | null;
-  type: string;
+  type: BetaResponseTextEditorCodeExecutionStrReplaceResultBlockType;
 }
 export type BetaResponseTextEditorCodeExecutionToolResultBlockContent =
   | BetaResponseTextEditorCodeExecutionToolResultError
   | BetaResponseTextEditorCodeExecutionViewResultBlock
-  | BetaRequestTextEditorCodeExecutionCreateResultBlock
+  | BetaResponseTextEditorCodeExecutionCreateResultBlock
   | BetaResponseTextEditorCodeExecutionStrReplaceResultBlock;
+export type BetaResponseTextEditorCodeExecutionToolResultBlockType =
+  "text_editor_code_execution_tool_result";
 export interface BetaResponseTextEditorCodeExecutionToolResultBlock {
   content: BetaResponseTextEditorCodeExecutionToolResultBlockContent;
   tool_use_id: string;
-  type: string;
+  type: BetaResponseTextEditorCodeExecutionToolResultBlockType;
 }
+export type BetaResponseToolSearchToolResultErrorType = "tool_search_tool_result_error";
 export interface BetaResponseToolSearchToolResultError {
   error_code: BetaToolSearchToolResultErrorCode;
   error_message: string | null;
-  type: string;
+  type: BetaResponseToolSearchToolResultErrorType;
 }
+export type BetaResponseToolReferenceBlockType = "tool_reference";
 export interface BetaResponseToolReferenceBlock {
   tool_name: string;
-  type: string;
+  type: BetaResponseToolReferenceBlockType;
 }
 export type BetaResponseToolSearchToolSearchResultBlockToolReferencesList =
   Array<BetaResponseToolReferenceBlock>;
+export type BetaResponseToolSearchToolSearchResultBlockType = "tool_search_tool_search_result";
 export interface BetaResponseToolSearchToolSearchResultBlock {
   tool_references: BetaResponseToolSearchToolSearchResultBlockToolReferencesList;
-  type: string;
+  type: BetaResponseToolSearchToolSearchResultBlockType;
 }
 export type BetaResponseToolSearchToolResultBlockContent =
   | BetaResponseToolSearchToolResultError
   | BetaResponseToolSearchToolSearchResultBlock;
+export type BetaResponseToolSearchToolResultBlockType = "tool_search_tool_result";
 export interface BetaResponseToolSearchToolResultBlock {
   content: BetaResponseToolSearchToolResultBlockContent;
   tool_use_id: string;
-  type: string;
+  type: BetaResponseToolSearchToolResultBlockType;
 }
 export type BetaResponseMCPToolUseBlockInputMap = { [key: string]: unknown | undefined };
+export type BetaResponseMCPToolUseBlockType = "mcp_tool_use";
 export interface BetaResponseMCPToolUseBlock {
   id: string;
   input: BetaResponseMCPToolUseBlockInputMap;
@@ -2430,33 +2787,64 @@ export interface BetaResponseMCPToolUseBlock {
   name: string;
   /** The name of the MCP server */
   server_name: string;
-  type: string;
+  type: BetaResponseMCPToolUseBlockType;
 }
-export type BetaResponseMCPToolResultBlockContentCase1List = Array<BetaResponseTextBlock>;
+export type BetaResponseMCPImageBlockType = "image";
+/** An image that an MCP tool returned. A `text` block takes the place of an image that is left out. */
+export interface BetaResponseMCPImageBlock {
+  /** The image's media type and base64 data. */
+  source: BetaBase64ImageSource;
+  type: BetaResponseMCPImageBlockType;
+}
+export type BetaResponseMCPToolResultBlockContentCase1Item =
+  | BetaResponseTextBlock
+  | BetaResponseMCPImageBlock;
+export type BetaResponseMCPToolResultBlockContentCase1List =
+  Array<BetaResponseMCPToolResultBlockContentCase1Item>;
 export type BetaResponseMCPToolResultBlockContent =
   | string
   | BetaResponseMCPToolResultBlockContentCase1List;
+export type BetaResponseMCPToolResultBlockType = "mcp_tool_result";
 export interface BetaResponseMCPToolResultBlock {
   content: BetaResponseMCPToolResultBlockContent;
   is_error: boolean;
   tool_use_id: string;
-  type: string;
+  type: BetaResponseMCPToolResultBlockType;
 }
+export type BetaResponseContainerUploadBlockType = "container_upload";
 /** Response model for a file uploaded to the container. */
-export type BetaResponseContainerUploadBlock = BetaFileImageSource;
+export interface BetaResponseContainerUploadBlock {
+  file_id: string;
+  type: BetaResponseContainerUploadBlockType;
+}
+export type BetaResponseToolChangeToolReferenceType = "tool_reference";
 /** Reference to a single tool, by the name the model uses to call it, as a ``compaction`` block's ``tool_changes`` entry reports it: a tool declared in ``tools`` or defined by an earlier ``tool_addition`` block. Send it back unchanged with the block. */
-export type BetaResponseToolChangeToolReference = BetaToolChangeToolReference;
+export interface BetaResponseToolChangeToolReference {
+  name: string;
+  type: BetaResponseToolChangeToolReferenceType;
+}
+export type BetaResponseToolChangeMCPToolReferenceType = "mcp_tool_reference";
 /** Reference to a single MCP tool, by its server and its name on that server, as a ``compaction`` block's ``tool_changes`` entry reports it. Send it back unchanged with the block. */
-export type BetaResponseToolChangeMCPToolReference = BetaToolChangeMCPToolReference;
+export interface BetaResponseToolChangeMCPToolReference {
+  name: string;
+  server_name: string;
+  type: BetaResponseToolChangeMCPToolReferenceType;
+}
+export type BetaResponseToolChangeMCPToolsetReferenceType = "mcp_toolset_reference";
 /** Reference to every tool in the named MCP server's toolset, as a ``compaction`` block's ``tool_changes`` entry reports it. Send it back unchanged with the block. */
-export type BetaResponseToolChangeMCPToolsetReference = BetaToolChangeMCPToolsetReference;
+export interface BetaResponseToolChangeMCPToolsetReference {
+  server_name: string;
+  type: BetaResponseToolChangeMCPToolsetReferenceType;
+}
+export type BetaResponseToolType = "custom";
 export type BetaResponseToolInputSchemaPropertiesMap = { [key: string]: unknown | undefined };
 export type BetaResponseToolInputSchemaRequiredList = Array<string>;
+export type BetaResponseToolInputSchemaType = "object";
 /** [JSON schema](https://json-schema.org/draft/2020-12) for this tool's input. This defines the shape of the `input` that your tool accepts and that the model will produce. */
 export interface BetaResponseToolInputSchema {
   properties?: BetaResponseToolInputSchemaPropertiesMap | null | undefined;
   required?: BetaResponseToolInputSchemaRequiredList | null | undefined;
-  type: string;
+  type: BetaResponseToolInputSchemaType;
   [key: string]: unknown;
 }
 export type BetaResponseToolAllowedCallersList = Array<BetaAllowedCaller>;
@@ -2464,7 +2852,7 @@ export type BetaResponseToolInputExamplesItemMap = { [key: string]: unknown | un
 export type BetaResponseToolInputExamplesList = Array<BetaResponseToolInputExamplesItemMap>;
 /** A custom tool definition, as sent. */
 export interface BetaResponseTool {
-  type?: string | null | undefined;
+  type?: BetaResponseToolType | null | undefined;
   /** Description of what this tool does. Tool descriptions should be as detailed as possible. The more information that the model has about what the tool is and how to use it, the better it will perform. You can use natural language descriptions to reinforce important aspects of the tool input JSON schema. */
   description?: string | undefined;
   /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
@@ -2510,39 +2898,43 @@ export type BetaResponseToolUnion =
   | BetaToolSearchToolRegex20251119
   | BetaMCPToolset
   | BetaWaitTool20261101;
+export type BetaResponseToolChangeToolDefinitionType = "tool_definition";
 /** A tool defined by value, as a `compaction` block's `tool_changes` entry reports it: `definition` is the tool's definition as it was sent, in the form of a `tools` entry, without `cache_control`. Send it back unchanged with the block. */
 export interface BetaResponseToolChangeToolDefinition {
   definition: BetaResponseToolUnion;
-  type: string;
+  type: BetaResponseToolChangeToolDefinitionType;
 }
 /** The tool made available: a reference to a `tools` entry or MCP toolset, or a `tool_definition` carrying the definition by value. */
 export type BetaResponseToolAdditionBlockTool =
-  | BetaToolChangeToolReference
-  | BetaToolChangeMCPToolReference
-  | BetaToolChangeMCPToolsetReference
+  | BetaResponseToolChangeToolReference
+  | BetaResponseToolChangeMCPToolReference
+  | BetaResponseToolChangeMCPToolsetReference
   | BetaResponseToolChangeToolDefinition;
+export type BetaResponseToolAdditionBlockType = "tool_addition";
 /** An entry of a `compaction` block's `tool_changes`: a tool the compacted range made available, as a reference to a `tools` entry or MCP toolset, or as the tool definition in effect at the end of the range, by value. Send it back unchanged. */
 export interface BetaResponseToolAdditionBlock {
   /** The tool made available: a reference to a `tools` entry or MCP toolset, or a `tool_definition` carrying the definition by value. */
   tool: BetaResponseToolAdditionBlockTool;
-  type: string;
+  type: BetaResponseToolAdditionBlockType;
 }
 /** A reference to the withdrawn `tools` entry, MCP tool or MCP toolset. */
 export type BetaResponseToolRemovalBlockTool =
-  | BetaToolChangeToolReference
-  | BetaToolChangeMCPToolReference
-  | BetaToolChangeMCPToolsetReference;
+  | BetaResponseToolChangeToolReference
+  | BetaResponseToolChangeMCPToolReference
+  | BetaResponseToolChangeMCPToolsetReference;
+export type BetaResponseToolRemovalBlockType = "tool_removal";
 /** An entry of a `compaction` block's `tool_changes`: a tool of the request's `tools` (or an MCP tool or toolset) that the compacted range withdrew. Send it back unchanged. */
 export interface BetaResponseToolRemovalBlock {
   /** A reference to the withdrawn `tools` entry, MCP tool or MCP toolset. */
   tool: BetaResponseToolRemovalBlockTool;
-  type: string;
+  type: BetaResponseToolRemovalBlockType;
 }
 export type BetaResponseCompactionBlockToolChangesItem =
   | BetaResponseToolAdditionBlock
   | BetaResponseToolRemovalBlock;
 export type BetaResponseCompactionBlockToolChangesList =
   Array<BetaResponseCompactionBlockToolChangesItem>;
+export type BetaResponseCompactionBlockType = "compaction";
 /** A summary that stands in for the messages it summarizes. A block that carries a `signature` (the compact-2026-09-04 beta) never has null content. A block without a `signature` has null content when no summary was produced. A block with null content can be sent back as returned, and the server ignores it. */
 export interface BetaResponseCompactionBlock {
   /** The summary text, or null when no summary was produced. Never null on a block that carries a `signature`. */
@@ -2553,16 +2945,26 @@ export interface BetaResponseCompactionBlock {
   signature?: string | null | undefined;
   /** Under compact-2026-09-04, the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect when the summarized messages end. Absent, never `[]`, when those messages held no tool block or the server did not record the changes. The request's `tools` then apply after the summary, and a caller that still needs the changes sends them itself in a `role: "system"` message after the block. Send the block back unchanged. `null` and `[]` sent back mean absent. */
   tool_changes?: BetaResponseCompactionBlockToolChangesList | null | undefined;
-  type: string;
+  type: BetaResponseCompactionBlockType;
 }
 /** Identifies one hop of a fallback transition. */
 export type BetaResponseFallbackHopInfo = BetaRequestFallbackHopInfo;
+/** The policy category that triggered a refusal. */
+export type BetaRefusalCategory =
+  | "cyber"
+  | "bio"
+  | "frontier_llm"
+  | "reasoning_extraction"
+  | "general_harms"
+  | "cryptanalysis";
+export type BetaFallbackRefusalTriggerType = "refusal";
 /** The `from` model declined for policy reasons. */
 export interface BetaFallbackRefusalTrigger {
   /** The policy category that triggered the `from` model's refusal at this hop. `null` when the refusal doesn't map to a named category. Same vocabulary as `stop_details.category`. */
-  category: string | null;
-  type: string;
+  category: BetaRefusalCategory | null;
+  type: BetaFallbackRefusalTriggerType;
 }
+export type BetaResponseFallbackBlockType = "fallback";
 /** Marks the point in `content` where one model's output gives way to the next. One block appears per hop where a preceding model actually ran this turn and declined. A turn where no preceding model ran and declined has no such boundary and carries no block -- the signal for whether a fallback model served the response is the presence of a `fallback_message` entry in `usage.iterations`, not this block. The block is treated like a server-tool content block for streaming: it arrives via the standard `content_block_start` / `content_block_stop` pair and carries no deltas. */
 export interface BetaResponseFallbackBlock {
   /** The model whose output ends at this point -- the model that declined at this hop. When the declining hop is the requested model, its `model` echoes the top-level `model` string the caller sent (alias or canonical); when the declining hop is a fallback model, its `model` is that model's canonical id. */
@@ -2571,7 +2973,7 @@ export interface BetaResponseFallbackBlock {
   to: BetaRequestFallbackHopInfo;
   /** What caused the `from` model to hand over at this hop. */
   trigger: BetaFallbackRefusalTrigger;
-  type: string;
+  type: BetaResponseFallbackBlockType;
 }
 export type BetaResponseMCPToolInputSchemaMap = { [key: string]: unknown | undefined };
 /** A tool as an MCP server lists it: its name on that server, its description, and its input schema. */
@@ -2581,11 +2983,12 @@ export interface BetaResponseMCPTool {
   name: string;
 }
 export type BetaResponseMCPToolListingBlockToolsList = Array<BetaResponseMCPTool>;
+export type BetaResponseMCPToolListingBlockType = "mcp_tool_listing";
 /** The tool listing the server fetched from an MCP server while producing this response. Send the assistant message back unchanged, this block included, so later requests use this listing instead of asking the MCP server again. */
 export interface BetaResponseMCPToolListingBlock {
   mcp_server_name: string;
   tools: BetaResponseMCPToolListingBlockToolsList;
-  type: string;
+  type: BetaResponseMCPToolListingBlockType;
 }
 export type BetaContentBlock =
   | BetaResponseTextBlock
@@ -2602,25 +3005,102 @@ export type BetaContentBlock =
   | BetaResponseToolSearchToolResultBlock
   | BetaResponseMCPToolUseBlock
   | BetaResponseMCPToolResultBlock
-  | BetaFileImageSource
+  | BetaResponseContainerUploadBlock
   | BetaResponseCompactionBlock
   | BetaResponseFallbackBlock
   | BetaResponseMCPToolListingBlock;
 /** Content generated by the model. This is an array of content blocks, each of which has a `type` that determines its shape. Example: ```json [{"type": "text", "text": "Hi, I'm Claude."}] ``` If the request input `messages` ended with an `assistant` turn, then the response `content` will continue directly from that last turn. You can use this to constrain the model's output. For example, if the input `messages` were: ```json [ {"role": "user", "content": "What's the Greek name for Sun? (A) Sol (B) Helios (C) Sun"}, {"role": "assistant", "content": "The best answer is ("} ] ``` Then the response `content` might be: ```json [{"type": "text", "text": "B)"}] ``` */
 export type BetaMessageContentList = Array<BetaContentBlock>;
+export type BetaIncompleteTextBlockCitationsItem =
+  | BetaResponseCharLocationCitation
+  | BetaResponsePageLocationCitation
+  | BetaResponseContentBlockLocationCitation
+  | BetaResponseWebSearchResultLocationCitation
+  | BetaResponseSearchResultLocationCitation;
+export type BetaIncompleteTextBlockCitationsList = Array<BetaIncompleteTextBlockCitationsItem>;
+export type BetaIncompleteTextBlockType = "incomplete_text";
+export interface BetaIncompleteTextBlock {
+  citations: BetaIncompleteTextBlockCitationsList | null;
+  text: string;
+  type: BetaIncompleteTextBlockType;
+}
+export type BetaIncompleteThinkingBlockType = "incomplete_thinking";
+export interface BetaIncompleteThinkingBlock {
+  thinking: string;
+  type: BetaIncompleteThinkingBlockType;
+}
+/** Which party invoked the tool call: the model directly, or a server tool on its behalf. */
+export type BetaToolUseCaller =
+  | BetaDirectCaller
+  | BetaServerToolCaller
+  | BetaServerToolCaller20260120;
+export type BetaIncompleteToolUseBlockType = "incomplete_tool_use";
+export interface BetaIncompleteToolUseBlock {
+  caller?: BetaToolUseCaller | undefined;
+  name: string;
+  /** The input so far. It can be empty, and it can be invalid JSON. */
+  partial_json: string;
+  tool_use_id: string;
+  toolset_name: string | null;
+  type: BetaIncompleteToolUseBlockType;
+}
+export type BetaIncompleteServerToolUseBlockType = "incomplete_server_tool_use";
+export interface BetaIncompleteServerToolUseBlock {
+  caller?: BetaToolUseCaller | undefined;
+  name: string;
+  /** The input so far. It can be empty, and it can be invalid JSON. */
+  partial_json: string;
+  tool_use_id: string;
+  type: BetaIncompleteServerToolUseBlockType;
+}
+export type BetaIncompleteMCPToolUseBlockType = "incomplete_mcp_tool_use";
+export interface BetaIncompleteMCPToolUseBlock {
+  name: string;
+  /** The input so far. It can be empty, and it can be invalid JSON. */
+  partial_json: string;
+  server_name: string;
+  tool_use_id: string;
+  type: BetaIncompleteMCPToolUseBlockType;
+}
+export type BetaIncompleteContentBlock =
+  | BetaIncompleteTextBlock
+  | BetaIncompleteThinkingBlock
+  | BetaIncompleteToolUseBlock
+  | BetaIncompleteServerToolUseBlock
+  | BetaIncompleteMCPToolUseBlock;
+/** The block that was left out of `content` because the response stopped before the block finished. `[]` when no block was left out or the block is not shown, and in `message_start`: a streaming client builds the list from the block that closes with `incomplete: true`. Do not send an item back in a request. */
+export type BetaMessageIncompleteContentList = Array<BetaIncompleteContentBlock>;
 export type BetaStopReason =
   | "end_turn"
   | "max_tokens"
   | "stop_sequence"
   | "tool_use"
   | "pause_turn"
+  | "server_timeout"
   | "compaction"
   | "refusal"
-  | "model_context_window_exceeded";
+  | "model_context_window_exceeded"
+  | "schema_enforcement_failed";
+export type BetaResumptionAvailableOnOtherModelType = "available_on_other_model";
+/** This refusal has a token for another model. */
+export interface BetaResumptionAvailableOnOtherModel {
+  /** Opaque token that lets another model take over the turn. Send the request again with `model` set to a permitted fallback target of the model that refused, without `fallbacks`, and with `resumption` set to `{"type": "enabled", "token": "..."}`, using this value as the token. To continue the turn, end `messages` in all of the complete blocks of the turn. To start again, send none of them. The token expires 5 minutes after the refusal. */
+  token: Redacted.Redacted<string>;
+  type: BetaResumptionAvailableOnOtherModelType;
+}
+export type BetaResumptionUnavailableType = "unavailable";
+/** This stop has no token. */
+export interface BetaResumptionUnavailable {
+  type: BetaResumptionUnavailableType;
+}
+export type BetaRefusalStopDetailsResumption =
+  | BetaResumptionAvailableOnOtherModel
+  | BetaResumptionUnavailable;
+export type BetaRefusalStopDetailsType = "refusal";
 /** Structured information about a refusal. */
 export interface BetaRefusalStopDetails {
   /** The policy category that triggered the refusal. `null` when the refusal doesn't map to a named category. */
-  category: string | null;
+  category: BetaRefusalCategory | null;
   /** Human-readable explanation of the refusal. This text is not guaranteed to be stable. `null` when no explanation is available for the category. */
   explanation: string | null;
   /** Opaque code that refunds the cache-miss cost when retrying this refused request on the fallback model. Pass it as `fallback_credit_token` on the retry request. Expires 5 minutes after the refusal. The retry is sent either with the same request body (`system`, `messages`, `tools`, and other render-shaping fields), or with the same body plus one appended `assistant` message whose content is the partial text (with any trailing whitespace stripped from the final text block) and paired server-tool blocks from this refusal -- which also authorizes that appended turn as an assistant-prefill continuation on models that otherwise disallow prefill. A token minted mid-server-tool-loop whose partial content was continuable may only be redeemed the second way -- if a same-body retry is rejected with a 400 saying the token must be redeemed by continuing the partial response, retry the second way instead. Either way: same workspace, same platform; a mismatch is a 400. Resending a token for an already-warm prefix is permitted but yields no additional credit. `null` when the refused model isn't eligible for a fallback credit. */
@@ -2629,16 +3109,91 @@ export interface BetaRefusalStopDetails {
   fallback_has_prefill_claim: boolean | null;
   /** The server's suggested retry target for this refusal. Populated when a fallback attempt could not be made (the fallback model's rate limit was exhausted, or it was overloaded); names the fallback model the caller can retry directly. Null otherwise. */
   recommended_model: string | null;
-  type: string;
+  /** Whether another model can take over the turn with a token. `null` when the request does not enable `resumption`. When it is set, `fallback_credit_token` and `fallback_has_prefill_claim` are `null`. */
+  resumption: BetaRefusalStopDetailsResumption | null;
+  type: BetaRefusalStopDetailsType;
 }
+export type BetaResumptionAvailableType = "available";
+/** This stop has a token. */
+export interface BetaResumptionAvailable {
+  /** Opaque token that continues the turn. Send the request again with the response's content at the end of `messages` in an `assistant` message, and `resumption` set to `{"type": "enabled", "token": "..."}`, using this value as the token. Store the token and send it back unchanged, within 24 hours. It can be far larger than the rest of the response, and its size and encoding can change. */
+  token: Redacted.Redacted<string>;
+  type: BetaResumptionAvailableType;
+}
+export type BetaStopDetailsResumption = BetaResumptionAvailable | BetaResumptionUnavailable;
+export type BetaPauseStopDetailsType = "pause_turn";
+/** The server paused the turn. The caller continues it by sending the request again with the response's content at the end of `messages` in an `assistant` message. That request also sends the token, or disables `resumption`. */
+export interface BetaPauseStopDetails {
+  /** Whether this stop has a token. */
+  resumption: BetaStopDetailsResumption;
+  type: BetaPauseStopDetailsType;
+}
+export type BetaMaxTokensStopDetailsType = "max_tokens";
+/** The response reached `max_tokens`. */
+export interface BetaMaxTokensStopDetails {
+  /** Whether this stop has a token. */
+  resumption: BetaStopDetailsResumption;
+  type: BetaMaxTokensStopDetailsType;
+}
+export type BetaServerTimeoutStopDetailsType = "server_timeout";
+/** The response reached the server timeout. */
+export interface BetaServerTimeoutStopDetails {
+  /** Whether this stop has a token. */
+  resumption: BetaStopDetailsResumption;
+  type: BetaServerTimeoutStopDetailsType;
+}
+export type BetaEndTurnStopDetailsType = "end_turn";
+/** The model reached a natural stopping point. */
+export interface BetaEndTurnStopDetails {
+  type: BetaEndTurnStopDetailsType;
+}
+export type BetaToolUseStopDetailsType = "tool_use";
+/** The model called one or more tools. */
+export interface BetaToolUseStopDetails {
+  type: BetaToolUseStopDetailsType;
+}
+export type BetaStopSequenceStopDetailsType = "stop_sequence";
+/** The model wrote a stop sequence. */
+export interface BetaStopSequenceStopDetails {
+  type: BetaStopSequenceStopDetailsType;
+}
+export type BetaCompactionStopDetailsType = "compaction";
+/** The server compacted the conversation. */
+export interface BetaCompactionStopDetails {
+  type: BetaCompactionStopDetailsType;
+}
+export type BetaModelContextWindowExceededStopDetailsType = "model_context_window_exceeded";
+/** The turn filled the model's context window. */
+export interface BetaModelContextWindowExceededStopDetails {
+  type: BetaModelContextWindowExceededStopDetailsType;
+}
+export type BetaSchemaEnforcementFailedStopDetailsType = "schema_enforcement_failed";
+/** The model's output didn't match your schema. */
+export interface BetaSchemaEnforcementFailedStopDetails {
+  type: BetaSchemaEnforcementFailedStopDetailsType;
+}
+export type BetaStopDetails =
+  | BetaRefusalStopDetails
+  | BetaPauseStopDetails
+  | BetaMaxTokensStopDetails
+  | BetaServerTimeoutStopDetails
+  | BetaEndTurnStopDetails
+  | BetaToolUseStopDetails
+  | BetaStopSequenceStopDetails
+  | BetaCompactionStopDetails
+  | BetaModelContextWindowExceededStopDetails
+  | BetaSchemaEnforcementFailedStopDetails;
 export interface BetaCacheCreation {
   /** The number of input tokens used to create the 1 hour cache entry. */
   ephemeral_1h_input_tokens: number;
   /** The number of input tokens used to create the 5 minute cache entry. */
   ephemeral_5m_input_tokens: number;
 }
+export type BetaFallbackCreditRedeemedType = "redeemed";
 /** The reprice was applied: the retry is billed as if the conversation had been on the retry model all along. */
-export type BetaFallbackCreditRedeemed = BetaAllThinkingTurns;
+export interface BetaFallbackCreditRedeemed {
+  type: BetaFallbackCreditRedeemedType;
+}
 /** Why the reprice was not applied. A closed enum; additions to the redemption-check vocabulary arrive as deliberate schema updates. */
 export type BetaFallbackCreditNotAppliedReason =
   | "body_mismatch"
@@ -2654,21 +3209,26 @@ export type BetaFallbackCreditNotAppliedReason =
   | "wrong_platform"
   | "wrong_workspace";
 export type BetaFallbackCreditNotAppliedRemoveToRedeemList = Array<string>;
+export type BetaFallbackCreditNotAppliedType = "not_applied";
 /** No reprice was applied; ``reason`` says why. */
 export interface BetaFallbackCreditNotApplied {
   /** Why the reprice was not applied. A closed enum; additions to the redemption-check vocabulary arrive as deliberate schema updates. */
   reason: BetaFallbackCreditNotAppliedReason;
   /** Request fields to remove before retrying, so the retry can redeem this token. Present exactly when `reason` is `variant_fields_present` -- never null, never an empty array; absent otherwise. Fields are named only from your own request, and only after the sealed variant hash matched. A served best-effort retry has already been billed at normal price; nothing redeems retroactively, but a corrected re-send inside the token's five-minute window can still redeem. */
   remove_to_redeem?: BetaFallbackCreditNotAppliedRemoveToRedeemList | null | undefined;
-  type: string;
+  type: BetaFallbackCreditNotAppliedType;
 }
 /** Whether the fallback-credit reprice was applied to this response's billing. A union discriminated on `type`. `redeemed`: the retry is billed as if the conversation had been on the retry model all along -- including when the resulting shift is zero because there was nothing to move. `not_applied`: no reprice was applied; the arm's `reason` says why. */
-export type BetaFallbackCreditUsageStatus = BetaAllThinkingTurns | BetaFallbackCreditNotApplied;
+export type BetaFallbackCreditUsageStatus =
+  | BetaFallbackCreditRedeemed
+  | BetaFallbackCreditNotApplied;
 /** Outcome of the ``fallback_credit_token`` presented on this request. */
 export interface BetaFallbackCreditUsage {
   /** Whether the fallback-credit reprice was applied to this response's billing. A union discriminated on `type`. `redeemed`: the retry is billed as if the conversation had been on the retry model all along -- including when the resulting shift is zero because there was nothing to move. `not_applied`: no reprice was applied; the arm's `reason` says why. */
   status: BetaFallbackCreditUsageStatus;
 }
+/** Usage for a sampling iteration */
+export type BetaMessageIterationUsageType = "message";
 /** Token usage for a sampling iteration. */
 export interface BetaMessageIterationUsage {
   /** Breakdown of cached tokens by TTL */
@@ -2683,8 +3243,10 @@ export interface BetaMessageIterationUsage {
   /** The number of output tokens which were used. */
   output_tokens: number;
   /** Usage for a sampling iteration */
-  type: string;
+  type: BetaMessageIterationUsageType;
 }
+/** Usage for a compaction iteration */
+export type BetaCompactionIterationUsageType = "compaction";
 /** Token usage for a compaction iteration. */
 export interface BetaCompactionIterationUsage {
   /** Breakdown of cached tokens by TTL */
@@ -2698,8 +3260,10 @@ export interface BetaCompactionIterationUsage {
   /** The number of output tokens which were used. */
   output_tokens: number;
   /** Usage for a compaction iteration */
-  type: string;
+  type: BetaCompactionIterationUsageType;
 }
+/** Usage for an advisor sub-inference iteration */
+export type BetaAdvisorMessageIterationUsageType = "advisor_message";
 /** Token usage for an advisor sub-inference iteration. */
 export interface BetaAdvisorMessageIterationUsage {
   /** Breakdown of cached tokens by TTL */
@@ -2714,8 +3278,10 @@ export interface BetaAdvisorMessageIterationUsage {
   /** The number of output tokens which were used. */
   output_tokens: number;
   /** Usage for an advisor sub-inference iteration */
-  type: string;
+  type: BetaAdvisorMessageIterationUsageType;
 }
+/** Usage for the fallback-model attempt that served the response */
+export type BetaFallbackMessageIterationUsageType = "fallback_message";
 /** Token usage for the fallback-model attempt of a server-side fallback request. The terminal entry of a fallback-served turn: when a fallback hop's output is the returned message, the entry for the iteration that completed it carries this type in place of `message`. A declined hop and the serving hop's earlier tool-loop iterations produce `message` entries. Whether a fallback model served the response is signalled by the presence of this entry in `usage.iterations`. */
 export interface BetaFallbackMessageIterationUsage {
   /** Breakdown of cached tokens by TTL */
@@ -2730,7 +3296,7 @@ export interface BetaFallbackMessageIterationUsage {
   /** The number of output tokens which were used. */
   output_tokens: number;
   /** Usage for the fallback-model attempt that served the response */
-  type: string;
+  type: BetaFallbackMessageIterationUsageType;
 }
 export type BetaIterationsUsageItem =
   | BetaMessageIterationUsage
@@ -2780,13 +3346,15 @@ export type BetaThinkingDroppedInputTransformationReason =
   | "prefix_binding_mismatch"
   | "organization_binding_mismatch"
   | "end_user_binding_mismatch";
+/** Always `thinking_dropped` for this entry type. */
+export type BetaThinkingDroppedInputTransformationType = "thinking_dropped";
 export interface BetaThinkingDroppedInputTransformation {
   /** Where the removed block was in your request, as `messages.{i}.content.{j}`: `i` indexes the `messages` array you sent and `j` that message's `content` array -- the same form error messages use. */
   path: string;
   /** Which binding check removed the block: `model_binding_mismatch` -- it was created by a model whose reasoning the requested model may not read; `prefix_binding_mismatch` -- the conversation before it differs from the conversation it was created in (the rest of that turn's consecutive thinking blocks are removed with it, each with this reason); `organization_binding_mismatch` -- it was created under a different organization (an Anthropic organization, AWS account or Google Cloud project) and this organization is not one of its additional organizations; `end_user_binding_mismatch` -- it was created for a different end user, or was removed by the consumer-organization binding. A block that would fail several checks reports one reason, in this order of precedence: `organization_binding_mismatch`, `end_user_binding_mismatch`, `model_binding_mismatch`, `prefix_binding_mismatch`. */
   reason: BetaThinkingDroppedInputTransformationReason;
   /** Always `thinking_dropped` for this entry type. */
-  type: string;
+  type: BetaThinkingDroppedInputTransformationType;
 }
 /** Which binding check the block failed; the block was shown to the model all the same. Always `prefix_binding_mismatch` today -- the conversation before the block differs from the conversation it was created in, or the block carries no record of one on a model that requires it. Were the check enforced for this request, the block would have been removed or the request rejected (`thinking.block_binding.prefix_mismatch_behavior`). A removal also takes the rest of that turn's consecutive thinking blocks, whereas here each block is checked on its own, so `thinking_mismatch_allowed` entries are a lower bound on what enforcement would remove. */
 export type BetaThinkingMismatchAllowedInputTransformationReason =
@@ -2794,62 +3362,90 @@ export type BetaThinkingMismatchAllowedInputTransformationReason =
   | "prefix_binding_mismatch"
   | "organization_binding_mismatch"
   | "end_user_binding_mismatch";
+/** Always `thinking_mismatch_allowed` for this entry type. */
+export type BetaThinkingMismatchAllowedInputTransformationType = "thinking_mismatch_allowed";
 export interface BetaThinkingMismatchAllowedInputTransformation {
   /** Where the block is in your request, as `messages.{i}.content.{j}`: `i` indexes the `messages` array you sent and `j` that message's `content` array -- the same form error messages use. */
   path: string;
   /** Which binding check the block failed; the block was shown to the model all the same. Always `prefix_binding_mismatch` today -- the conversation before the block differs from the conversation it was created in, or the block carries no record of one on a model that requires it. Were the check enforced for this request, the block would have been removed or the request rejected (`thinking.block_binding.prefix_mismatch_behavior`). A removal also takes the rest of that turn's consecutive thinking blocks, whereas here each block is checked on its own, so `thinking_mismatch_allowed` entries are a lower bound on what enforcement would remove. */
   reason: BetaThinkingMismatchAllowedInputTransformationReason;
   /** Always `thinking_mismatch_allowed` for this entry type. */
-  type: string;
+  type: BetaThinkingMismatchAllowedInputTransformationType;
 }
 /** One entry of `input_transformations`: either a change the API made to the request's input before showing it to the model, or a block that failed a binding check and was still shown to the model unchanged. The `type` field says which. */
 export type BetaInputTransformation =
   | BetaThinkingDroppedInputTransformation
   | BetaThinkingMismatchAllowedInputTransformation;
 export type BetaMessageInputTransformationsList = Array<BetaInputTransformation>;
+export type BetaCacheMissModelChangedType = "model_changed";
 /** A `cache_miss_reason` for a request whose `model` or `speed` differs from the previous request's. See the [cache diagnostics guide](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics#cache-miss-reason-types) to learn what to change for each reason. */
 export interface BetaCacheMissModelChanged {
   /** Approximate number of input tokens that would have been read from cache had the prefix matched the previous request. */
   cache_missed_input_tokens: number;
-  type: string;
+  type: BetaCacheMissModelChangedType;
 }
+export type BetaCacheMissSystemChangedType = "system_changed";
 /** A `cache_miss_reason` for a request whose `system` differs from the previous request's. See the [cache diagnostics guide](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics#cache-miss-reason-types) to learn what to change for each reason. */
-export type BetaCacheMissSystemChanged = BetaCacheMissModelChanged;
+export interface BetaCacheMissSystemChanged {
+  /** Approximate number of input tokens that would have been read from cache had the prefix matched the previous request. */
+  cache_missed_input_tokens: number;
+  type: BetaCacheMissSystemChangedType;
+}
+export type BetaCacheMissToolsChangedType = "tools_changed";
 /** A `cache_miss_reason` for a request whose `tools` differ from the previous request's, for example because tools were added, removed, or reordered. See the [cache diagnostics guide](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics#cache-miss-reason-types) to learn what to change for each reason. */
-export type BetaCacheMissToolsChanged = BetaCacheMissModelChanged;
+export interface BetaCacheMissToolsChanged {
+  /** Approximate number of input tokens that would have been read from cache had the prefix matched the previous request. */
+  cache_missed_input_tokens: number;
+  type: BetaCacheMissToolsChangedType;
+}
+export type BetaCacheMissMessagesChangedType = "messages_changed";
 /** A `cache_miss_reason` for a request whose `messages` differ from the previous request's in an earlier entry, instead of only having entries appended. The `model`, `system`, and `tools` match. See the [cache diagnostics guide](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics#cache-miss-reason-types) to learn what to change for each reason. */
-export type BetaCacheMissMessagesChanged = BetaCacheMissModelChanged;
+export interface BetaCacheMissMessagesChanged {
+  /** Approximate number of input tokens that would have been read from cache had the prefix matched the previous request. */
+  cache_missed_input_tokens: number;
+  type: BetaCacheMissMessagesChangedType;
+}
+export type BetaCacheMissPreviousMessageNotFoundType = "previous_message_not_found";
 /** A `cache_miss_reason` for when the API doesn't have a stored record of the request that `diagnostics.previous_message_id` references. This doesn't mean that this request changed. See the [cache diagnostics guide](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics#cache-miss-reason-types) to learn what to change for each reason. */
-export type BetaCacheMissPreviousMessageNotFound = BetaAllThinkingTurns;
+export interface BetaCacheMissPreviousMessageNotFound {
+  type: BetaCacheMissPreviousMessageNotFoundType;
+}
+export type BetaCacheMissUnavailableType = "unavailable";
 /** A `cache_miss_reason` for when the API can't give a diagnosis. The request itself was processed normally. This includes a request whose `model`, `system`, and `tools` match the previous request's but whose other prompt-affecting parameters, such as `thinking` or `tool_choice`, differ. See the [cache diagnostics guide](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics#cache-miss-reason-types) to learn what to change for each reason. */
-export type BetaCacheMissUnavailable = BetaAllThinkingTurns;
+export interface BetaCacheMissUnavailable {
+  type: BetaCacheMissUnavailableType;
+}
 export type BetaCacheMissReason =
   | BetaCacheMissModelChanged
-  | BetaCacheMissModelChanged
-  | BetaCacheMissModelChanged
-  | BetaCacheMissModelChanged
-  | BetaAllThinkingTurns
-  | BetaAllThinkingTurns;
+  | BetaCacheMissSystemChanged
+  | BetaCacheMissToolsChanged
+  | BetaCacheMissMessagesChanged
+  | BetaCacheMissPreviousMessageNotFound
+  | BetaCacheMissUnavailable;
 /** Request-level diagnostics: why the prompt cache could not fully reuse the prefix of the request named by `diagnostics.previous_message_id`. */
 export interface BetaDiagnostics {
   /** Explains why the prompt cache could not fully reuse the prefix from the request identified by `diagnostics.previous_message_id`. `null` means diagnosis is still pending -- the response was serialized before the background comparison completed. */
   cache_miss_reason: BetaCacheMissReason | null;
 }
+/** The type of context management edit applied. */
+export type BetaResponseClearToolUses20250919EditType = "clear_tool_uses_20250919";
 export interface BetaResponseClearToolUses20250919Edit {
   /** Number of input tokens cleared by this edit. */
   cleared_input_tokens: number;
   /** Number of tool uses that were cleared. */
   cleared_tool_uses: number;
   /** The type of context management edit applied. */
-  type: string;
+  type: BetaResponseClearToolUses20250919EditType;
 }
+/** The type of context management edit applied. */
+export type BetaResponseClearThinking20251015EditType = "clear_thinking_20251015";
 export interface BetaResponseClearThinking20251015Edit {
   /** Number of input tokens cleared by this edit. */
   cleared_input_tokens: number;
   /** Number of thinking turns that were cleared. */
   cleared_thinking_turns: number;
   /** The type of context management edit applied. */
-  type: string;
+  type: BetaResponseClearThinking20251015EditType;
 }
 export type BetaResponseContextManagementAppliedEditsItem =
   | BetaResponseClearToolUses20250919Edit
@@ -2886,18 +3482,20 @@ export interface BetaMessage {
   /** Unique object identifier. The format and length of IDs may change over time. */
   id: string;
   /** Object type. For Messages, this is always `"message"`. */
-  type: string;
+  type: BetaMessageType;
   /** Conversational role of the generated message. This will always be `"assistant"`. */
-  role: string;
+  role: BetaMessageRole;
   /** Content generated by the model. This is an array of content blocks, each of which has a `type` that determines its shape. Example: ```json [{"type": "text", "text": "Hi, I'm Claude."}] ``` If the request input `messages` ended with an `assistant` turn, then the response `content` will continue directly from that last turn. You can use this to constrain the model's output. For example, if the input `messages` were: ```json [ {"role": "user", "content": "What's the Greek name for Sun? (A) Sol (B) Helios (C) Sun"}, {"role": "assistant", "content": "The best answer is ("} ] ``` Then the response `content` might be: ```json [{"type": "text", "text": "B)"}] ``` */
   content: BetaMessageContentList;
+  /** The block that was left out of `content` because the response stopped before the block finished. `[]` when no block was left out or the block is not shown, and in `message_start`: a streaming client builds the list from the block that closes with `incomplete: true`. Do not send an item back in a request. */
+  incomplete_content?: BetaMessageIncompleteContentList | undefined;
   model: Model;
-  /** The reason that we stopped. This may be one the following values: * `"end_turn"`: the model reached a natural stopping point * `"max_tokens"`: we exceeded the requested `max_tokens` or the model's maximum * `"stop_sequence"`: one of your provided custom `stop_sequences` was generated * `"tool_use"`: the model invoked one or more tools * `"pause_turn"`: we paused a long-running turn. You may provide the response back as-is in a subsequent request to let the model continue. * `"refusal"`: when streaming classifiers intervene to handle potential policy violations * `"model_context_window_exceeded"`: we exceeded the model's context window In non-streaming mode this value is always non-null. In streaming mode, it is null in the `message_start` event and non-null otherwise. */
+  /** The reason the response stopped. Possible values: * `"end_turn"`: The model reached a natural stopping point. * `"max_tokens"`: The response reached your `max_tokens` limit or the model's maximum. * `"stop_sequence"`: The model generated one of your `stop_sequences`. * `"tool_use"`: The model called one or more tools. * `"pause_turn"`: The API paused a long-running turn. To continue, send the response back as-is in another request. * `"refusal"`: Streaming classifiers intervened to handle a possible policy violation. * `"model_context_window_exceeded"`: The model reached its context window limit. * `"schema_enforcement_failed"`: The model's output didn't match the schema of your output format or strict tool. Discard the response, and don't run its tool calls. This value is null only in the `message_start` event of a streaming response. */
   stop_reason: BetaStopReason | null;
   /** Which custom stop sequence was generated, if any. This value will be a non-null string if one of your custom stop sequences was generated. */
   stop_sequence: string | null;
   /** Structured information about why model output stopped. This is `null` when the `stop_reason` has no additional detail to report. */
-  stop_details: BetaRefusalStopDetails | null;
+  stop_details: BetaStopDetails | null;
   /** Billing and rate-limit usage. Anthropic's API bills and rate-limits by token counts, as tokens represent the underlying cost to our systems. Under the hood, the API transforms requests into a format suitable for the model. The model's output then goes through a parsing stage before becoming an API response. As a result, the token counts in `usage` will not match one-to-one with the exact visible content of an API request or response. For example, `output_tokens` will be non-zero, even for an empty string response from Claude. Total input tokens in a request is the summation of `input_tokens`, `cache_creation_input_tokens`, and `cache_read_input_tokens`. */
   usage: BetaUsage;
   /** Changes the API made to the request's input before showing it to the model, and blocks that failed a binding check but were left unchanged: one entry per block, in request order. Two entry types today. `thinking_dropped` -- a `thinking`, `redacted_thinking` or `connector_text` block from the request's `messages` that was removed from the prompt instead of being shown to the model because it failed a binding check. `thinking_mismatch_allowed` -- a `thinking` or `redacted_thinking` block that failed the conversation check (the conversation before it differs from the one it was created in, or it carries no record of one on a model that requires it) and was shown to the model all the same, because that check is not enforced for this request. More entry types may be added over time; ignore types you do not recognize. Requires `anthropic-beta: thinking-binding-controls-2026-08-01`. Present on every such response from a model that supports extended thinking, as `[]` when there is no entry to report; without the beta, blocks are removed or left in place all the same but nothing is reported. Removed blocks contribute nothing to `usage.input_tokens`; blocks left in place count as sent. When streaming, the array is final in `message_start`; the final `message_delta` event carries it only when a server-side model fallback happened mid-stream, in which case it holds the serving model's entries and replaces the one in `message_start`. */
@@ -2909,17 +3507,164 @@ export interface BetaMessage {
   /** Information about the container used in this request. This will be non-null if a container tool (e.g. code execution) was used. */
   container: BetaContainer | null;
 }
-/** Optional header to specify the beta version(s) you want to use. */
+export type BetaMessageStartEventType = "message_start";
+export interface BetaMessageStartEvent {
+  message: BetaMessage;
+  type: BetaMessageStartEventType;
+}
+export interface BetaMessageDelta {
+  /** Information about the container used in this request. This will be non-null if a container tool (e.g. code execution) was used. */
+  container: BetaContainer | null;
+  /** Structured information about why model output stopped. This is `null` when the `stop_reason` has no additional detail to report. */
+  stop_details: BetaStopDetails | null;
+  stop_reason: BetaStopReason | null;
+  stop_sequence: string | null;
+}
+export type BetaMessageDeltaEventInputTransformationsList = Array<BetaInputTransformation>;
+export type BetaMessageDeltaEventType = "message_delta";
+export interface BetaMessageDeltaUsage {
+  /** The cumulative number of input tokens used to create the cache entry. */
+  cache_creation_input_tokens: number | null;
+  /** The cumulative number of input tokens read from the cache. */
+  cache_read_input_tokens: number | null;
+  /** Outcome of the `fallback_credit_token` presented on this request. Present on every response to a non-batch request that carried a `fallback_credit_token`, in either redemption mode; absent otherwise (batch items accept and ignore the token and carry no outcome object). */
+  fallback_credit: BetaFallbackCreditUsage | null;
+  /** The cumulative number of input tokens which were used. */
+  input_tokens: number | null;
+  iterations: BetaIterationsUsageList | null;
+  /** The cumulative number of output tokens which were used. */
+  output_tokens: number;
+  /** Breakdown of output tokens by category. `output_tokens` remains the inclusive, authoritative total used for billing. This object provides a read-only decomposition for observability -- for example, how many of the billed output tokens were spent on internal reasoning that may have been summarized before being returned to you. */
+  output_tokens_details: BetaOutputTokensDetails | null;
+  /** The number of server tool requests. */
+  server_tool_use: BetaServerToolUsage | null;
+}
+export interface BetaMessageDeltaEvent {
+  /** Information about context management strategies applied during the request */
+  context_management: BetaResponseContextManagement | null;
+  delta: BetaMessageDelta;
+  /** Changes the API made to the request's input before showing it to the model, and blocks that failed a binding check but were left unchanged: one entry per block, in request order. Two entry types today. `thinking_dropped` -- a `thinking`, `redacted_thinking` or `connector_text` block from the request's `messages` that was removed from the prompt instead of being shown to the model because it failed a binding check. `thinking_mismatch_allowed` -- a `thinking` or `redacted_thinking` block that failed the conversation check (the conversation before it differs from the one it was created in, or it carries no record of one on a model that requires it) and was shown to the model all the same, because that check is not enforced for this request. More entry types may be added over time; ignore types you do not recognize. Requires `anthropic-beta: thinking-binding-controls-2026-08-01`. Present on every such response from a model that supports extended thinking, as `[]` when there is no entry to report; without the beta, blocks are removed or left in place all the same but nothing is reported. Removed blocks contribute nothing to `usage.input_tokens`; blocks left in place count as sent. When streaming, the array is final in `message_start`; the final `message_delta` event carries it only when a server-side model fallback happened mid-stream, in which case it holds the serving model's entries and replaces the one in `message_start`. */
+  input_transformations?: BetaMessageDeltaEventInputTransformationsList | null | undefined;
+  type: BetaMessageDeltaEventType;
+  /** Billing and rate-limit usage. Anthropic's API bills and rate-limits by token counts, as tokens represent the underlying cost to our systems. Under the hood, the API transforms requests into a format suitable for the model. The model's output then goes through a parsing stage before becoming an API response. As a result, the token counts in `usage` will not match one-to-one with the exact visible content of an API request or response. For example, `output_tokens` will be non-zero, even for an empty string response from Claude. Total input tokens in a request is the summation of `input_tokens`, `cache_creation_input_tokens`, and `cache_read_input_tokens`. */
+  usage: BetaMessageDeltaUsage;
+}
+export type BetaMessageStopEventType = "message_stop";
+export interface BetaMessageStopEvent {
+  type: BetaMessageStopEventType;
+}
+export type BetaContentBlockStartEventContentBlock =
+  | BetaResponseTextBlock
+  | BetaResponseThinkingBlock
+  | BetaResponseRedactedThinkingBlock
+  | BetaResponseToolUseBlock
+  | BetaResponseServerToolUseBlock
+  | BetaResponseWebSearchToolResultBlock
+  | BetaResponseWebFetchToolResultBlock
+  | BetaResponseAdvisorToolResultBlock
+  | BetaResponseCodeExecutionToolResultBlock
+  | BetaResponseBashCodeExecutionToolResultBlock
+  | BetaResponseTextEditorCodeExecutionToolResultBlock
+  | BetaResponseToolSearchToolResultBlock
+  | BetaResponseMCPToolUseBlock
+  | BetaResponseMCPToolResultBlock
+  | BetaResponseContainerUploadBlock
+  | BetaResponseCompactionBlock
+  | BetaResponseFallbackBlock
+  | BetaResponseMCPToolListingBlock;
+export type BetaContentBlockStartEventType = "content_block_start";
+export interface BetaContentBlockStartEvent {
+  content_block: BetaContentBlockStartEventContentBlock;
+  index: number;
+  type: BetaContentBlockStartEventType;
+}
+export type BetaTextContentBlockDeltaType = "text_delta";
+export interface BetaTextContentBlockDelta {
+  text: string;
+  type: BetaTextContentBlockDeltaType;
+}
+export type BetaInputJsonContentBlockDeltaType = "input_json_delta";
+export interface BetaInputJsonContentBlockDelta {
+  partial_json: string;
+  type: BetaInputJsonContentBlockDeltaType;
+}
+export type BetaCitationsDeltaCitation =
+  | BetaResponseCharLocationCitation
+  | BetaResponsePageLocationCitation
+  | BetaResponseContentBlockLocationCitation
+  | BetaResponseWebSearchResultLocationCitation
+  | BetaResponseSearchResultLocationCitation;
+export type BetaCitationsDeltaType = "citations_delta";
+export interface BetaCitationsDelta {
+  citation: BetaCitationsDeltaCitation;
+  type: BetaCitationsDeltaType;
+}
+export type BetaThinkingContentBlockDeltaType = "thinking_delta";
+export interface BetaThinkingContentBlockDelta {
+  /** Estimated number of thinking tokens generated since the previous count in this response. Sum the values across the response's `thinking_delta` events for a progress indicator. Present whenever the `thinking-token-count-2026-05-13` beta is set; `null` unless thinking text is being withheld (for example, when `thinking.display` is `"omitted"`) and a count is due. Each count is a non-negative multiple of a fixed quantum and the cadence is rate-limited, so this is a deliberately lossy display hint, not a billable count; `usage.output_tokens` remains authoritative. */
+  estimated_tokens: number | null;
+  /** The incremental `thinking` text for this content block. Concatenate the `thinking` values of successive `thinking_delta` events to assemble the block's full `thinking` value. */
+  thinking: string;
+  type: BetaThinkingContentBlockDeltaType;
+}
+export type BetaSignatureContentBlockDeltaType = "signature_delta";
+export interface BetaSignatureContentBlockDelta {
+  /** The `signature` for this thinking block: an opaque value used to verify that the block was generated by Claude when it is passed back to the API. Delivered in a `signature_delta` event just before the block's `content_block_stop` event. */
+  signature: string;
+  type: BetaSignatureContentBlockDeltaType;
+}
+export type BetaCompactionContentBlockDeltaType = "compaction_delta";
+export interface BetaCompactionContentBlockDelta {
+  content: string | null;
+  /** Opaque metadata from prior compaction, to be round-tripped verbatim */
+  encrypted_content: string | null;
+  type: BetaCompactionContentBlockDeltaType;
+}
+export type BetaContentBlockDeltaEventDelta =
+  | BetaTextContentBlockDelta
+  | BetaInputJsonContentBlockDelta
+  | BetaCitationsDelta
+  | BetaThinkingContentBlockDelta
+  | BetaSignatureContentBlockDelta
+  | BetaCompactionContentBlockDelta;
+export type BetaContentBlockDeltaEventType = "content_block_delta";
+export interface BetaContentBlockDeltaEvent {
+  delta: BetaContentBlockDeltaEventDelta;
+  index: number;
+  /** `true` when the response that returned the token already showed this output. */
+  replayed?: boolean | undefined;
+  type: BetaContentBlockDeltaEventType;
+}
+export type BetaContentBlockStopEventType = "content_block_stop";
+export interface BetaContentBlockStopEvent {
+  /** `true` when the block is left out of `content`, because the response stopped or a fallback model took over before the block was complete. A `fallback` block that follows has the same `index`. Do not run an incomplete `tool_use` block, or parse the input of an incomplete `tool_use`, `server_tool_use` or `mcp_tool_use` block. `false` when the block is in `content`. */
+  incomplete?: boolean | undefined;
+  index: number;
+  type: BetaContentBlockStopEventType;
+}
+export type BetaMessageStreamEvent =
+  | BetaMessageStartEvent
+  | BetaMessageDeltaEvent
+  | BetaMessageStopEvent
+  | BetaContentBlockStartEvent
+  | BetaContentBlockDeltaEvent
+  | BetaContentBlockStopEvent;
 export type CreateMessageBatchRequestAnthropicBetaList = Array<AnthropicBeta>;
 /** Input messages. Our models are trained to operate on alternating `user` and `assistant` conversational turns. When creating a new `Message`, you specify the prior conversational turns with the `messages` parameter, and the model then generates the next `Message` in the conversation. Consecutive `user` or `assistant` turns in your request will be combined into a single turn. Each input message must be an object with a `role` and `content`. You can specify a single `user`-role message, or you can include multiple `user` and `assistant` messages. If the final message uses the `assistant` role, the response content will continue immediately from the content in that message. This can be used to constrain part of the model's response. This is called prefill. On models that don't support prefill, creating a message that ends with a partial `assistant` response returns a 400 error. See [Prefill not supported](https://platform.claude.com/docs/en/api/errors#prefill-not-supported). Example with a single `user` message: ```json [{"role": "user", "content": "Hello, Claude"}] ``` Example with multiple conversational turns: ```json [ {"role": "user", "content": "Hello there."}, {"role": "assistant", "content": "Hi, I'm Claude. How can I help you?"}, {"role": "user", "content": "Can you explain LLMs in plain English?"}, ] ``` Example with a partially-filled response from Claude, for models that support prefill: ```json [ {"role": "user", "content": "What's the Greek name for Sun? (A) Sol (B) Helios (C) Sun"}, {"role": "assistant", "content": "The best answer is ("}, ] ``` Each input message `content` may be either a single `string` or an array of content blocks, where each block has a specific `type`. Using a `string` for `content` is shorthand for an array of one content block of type `"text"`. The following input messages are equivalent: ```json {"role": "user", "content": "Hello, Claude"} ``` ```json {"role": "user", "content": [{"type": "text", "text": "Hello, Claude"}]} ``` See [input examples](https://platform.claude.com/docs/en/build-with-claude/working-with-messages). Note that if you want to include a [system prompt](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role), you can use the top-level `system` parameter. There is a limit of 100,000 messages in a single request. */
 export type BetaCreateMessageParamsMessagesList = Array<BetaInputMessageUnion>;
 /** Container identifier for reuse across requests. */
 export type BetaCreateMessageParamsContainer = BetaContainerParams | string;
 /** The `fallback_credit_token` from a prior refusal's `stop_details`. When a preceding request was refused and returned a `fallback_credit_token`, pass that code here on the retry to have the retry's cache-creation tokens for the prefix that was warm on the refused model billed at the cache-read rate. Must be redeemed by the same organization and workspace, with the same request body (optionally extended by one appended `assistant` message whose content is the partial text -- with any trailing whitespace stripped from the final text block -- and paired server-tool blocks streamed before the refusal; the appended-assistant form is not available for requests with `output_format` set or forced `tool_choice`), on an eligible fallback model, on the same platform, and within 5 minutes of the refusal; a mismatch is a 400. A token minted mid-server-tool-loop whose partial content was continuable may only be redeemed with the appended-assistant form -- if an exact-body retry is rejected with a 400 saying the token must be redeemed by continuing the partial response, retry with the appended-assistant form instead. When the appended-assistant form is used on a model that otherwise disallows assistant-turn prefill, this token also authorizes that one prefill. */
-export type BetaCreateMessageParamsFallbackCreditToken = string | BetaFallbackCreditTokenParam;
+export type BetaCreateMessageParamsFallbackCreditToken =
+  | Redacted.Redacted<string>
+  | BetaFallbackCreditTokenParam;
 export type BetaCreateMessageParamsFallbacksCase0List = Array<BetaFallbackConfigV2>;
+export type BetaCreateMessageParamsFallbacksCase1 = "default";
 /** Opt-in server-side retry on one or more substitute models when the requested model declines for policy reasons. Tried in order: if the first entry also declines, the second is tried, and so on. Some models don't support fallbacks; on those models, a list of fallback models returns a 400 error. See [Server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#server-side-fallback). The string "default" requests the requested model's server-defined default fallback configuration. On a model that doesn't support fallbacks, the request runs on the requested model alone, so a declined request stays declined. */
-export type BetaCreateMessageParamsFallbacks = BetaCreateMessageParamsFallbacksCase0List | string;
+export type BetaCreateMessageParamsFallbacks =
+  | BetaCreateMessageParamsFallbacksCase0List
+  | BetaCreateMessageParamsFallbacksCase1
+  | (string & {});
 /** MCP servers to be utilized in this request */
 export type BetaCreateMessageParamsMcpServersList = Array<BetaRequestMCPServerURLDefinition>;
 /** Determines whether to use priority capacity (if available) or standard capacity for this request. Anthropic offers different levels of service for your API requests. See [service-tiers](https://platform.claude.com/docs/en/api/service-tiers) for details. */
@@ -2929,7 +3674,7 @@ export type BetaCreateMessageParamsStopSequencesList = Array<string>;
 export type BetaCreateMessageParamsSystemCase1List = Array<BetaRequestTextBlock>;
 /** System prompt. A system prompt is a way of providing context and instructions to Claude, such as specifying a particular goal or role. See our [guide to system prompts](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role). */
 export type BetaCreateMessageParamsSystem = string | BetaCreateMessageParamsSystemCase1List;
-export type BetaCreateMessageParamsThread = BetaAllThinkingTurns | BetaThreadContinueParams;
+export type BetaCreateMessageParamsThread = BetaThreadCreateParams | BetaThreadContinueParams;
 /** Definitions of tools that the model may use. If you include `tools` in your API request, the model may return `tool_use` content blocks that represent the model's use of those tools. You can then run those tools using the tool input generated by the model and then optionally return results back to the model using `tool_result` content blocks. There are two types of tools: **client tools** and **server tools**. The behavior described below applies to client tools. For [server tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools), see their individual documentation as each has its own behavior (e.g., the [web search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool)). Each tool definition includes: * `name`: Name of the tool. * `description`: Optional, but strongly-recommended description of the tool. * `input_schema`: [JSON schema](https://json-schema.org/draft/2020-12) for the tool `input` shape that the model will produce in `tool_use` output content blocks. For example, if you defined `tools` as: ```json [ { "name": "get_stock_price", "description": "Get the current stock price for a given ticker symbol.", "input_schema": { "type": "object", "properties": { "ticker": { "type": "string", "description": "The stock ticker symbol, e.g. AAPL for Apple Inc." } }, "required": ["ticker"] } } ] ``` And then asked the model "What's the S&P 500 at today?", the model might produce `tool_use` content blocks in the response like this: ```json [ { "type": "tool_use", "id": "toolu_01D7FLrfh4GYq7yT1ULFeyMV", "name": "get_stock_price", "input": { "ticker": "^GSPC" } } ] ``` You might then run your `get_stock_price` tool with `{"ticker": "^GSPC"}` as an input, and return the following back to the model in a subsequent `user` message: ```json [ { "type": "tool_result", "tool_use_id": "toolu_01D7FLrfh4GYq7yT1ULFeyMV", "content": "259.75 USD" } ] ``` Tools can be used for workflows that include running client-side tools and functions, or more generally whenever you want the model to produce a particular JSON structure of output. See our [guide](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) for more details. */
 export type BetaCreateMessageParamsToolsList = Array<BetaToolUnion>;
 /** The parameters of a request for the next message in a conversation. See the [Messages API guide](https://platform.claude.com/docs/en/build-with-claude/working-with-messages#basic-request-and-response) to learn more about requests and responses. */
@@ -2965,6 +3710,10 @@ export interface BetaCreateMessageParams {
   output_config?: BetaOutputConfig | undefined;
   /** A schema to specify Claude's output format in responses. `output_config.format` replaces this parameter. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) */
   output_format?: BetaJsonOutputFormat | null | undefined;
+  /** With `{"type": "enabled"}`, a response that stops at `max_tokens`, the server timeout, `pause_turn` or a refusal leaves any incomplete block out of `content`, and `stop_details.resumption` says whether a token continues the turn. After a refusal, the token is for another model. `{"type": "disabled"}`, the default, returns no token. */
+  resumption?: BetaResumptionParam | null | undefined;
+  /** How many minutes the server works on the request: an integer from 15 to 60. The default is 60. The value is an upper bound and is not precise. A request that is still running at the timeout ends in a `timeout_error`. With `resumption` enabled, it ends with `stop_reason: "server_timeout"` instead, unless it has no new output or the server cannot stop it cleanly. A client that enables `resumption` can set its own timeout to the same value. */
+  server_timeout_minutes?: number | null | undefined;
   /** Determines whether to use priority capacity (if available) or standard capacity for this request. Anthropic offers different levels of service for your API requests. See [service-tiers](https://platform.claude.com/docs/en/api/service-tiers) for details. */
   service_tier?: BetaCreateMessageParamsServiceTier | (string & {}) | undefined;
   /** The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference. Some models require the `fast-mode-2026-02-01` beta header when `speed` is `"fast"`. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) for which models. */
@@ -3002,7 +3751,6 @@ export interface CreateMessageBatchRequest {
   /** List of requests for prompt completion. Each is an individual request to create a Message. */
   requests: CreateMessageBatchRequestRequestsList;
 }
-/** Optional header to specify the beta version(s) you want to use. */
 export type DeleteMessageBatchRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface DeleteMessageBatchRequest {
   /** ID of the Message Batch. */
@@ -3014,15 +3762,16 @@ export interface DeleteMessageBatchRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
+/** Deleted object type. For Message Batches, this is always `"message_batch_deleted"`. */
+export type BetaDeleteMessageBatchResponseType = "message_batch_deleted";
 export interface BetaDeleteMessageBatchResponse {
   /** ID of the Message Batch. */
   id: string;
   /** ID of the Message Batch. */
   message_batch_id: string;
   /** Deleted object type. For Message Batches, this is always `"message_batch_deleted"`. */
-  type: string;
+  type: BetaDeleteMessageBatchResponseType;
 }
-/** Optional header to specify the beta version(s) you want to use. */
 export type GetMessageBatchRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface GetMessageBatchRequest {
   /** ID of the Message Batch. */
@@ -3034,7 +3783,6 @@ export interface GetMessageBatchRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
-/** Optional header to specify the beta version(s) you want to use. */
 export type GetMessageBatchResultsRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface GetMessageBatchResultsRequest {
   /** ID of the Message Batch. */
@@ -3051,7 +3799,6 @@ export interface GetMessageBatchResultsResponse {
   /** Media type of the body, from the response's `Content-Type` header (e.g. `image/jpeg`). */
   contentType?: string | undefined;
 }
-/** Optional header to specify the beta version(s) you want to use. */
 export type ListMessageBatchesRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ListMessageBatchesRequest {
   /** ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately before this object. */
@@ -3103,8 +3850,8 @@ export const countMessageTokens: API.OperationMethod<
   CountMessageTokensError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(97, __c3, 1) as any as S.Schema<CountMessageTokensRequest>,
-  output: __S(99, __c3, 3) as any as S.Schema<BetaCountMessageTokensResponse>,
+  input: __S(96, __c3, 0) as any as S.Schema<CountMessageTokensRequest>,
+  output: __S(98, __c3, 2) as any as S.Schema<BetaCountMessageTokensResponse>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -3115,21 +3862,25 @@ export const countMessageTokens: API.OperationMethod<
 
 export type CreateMessageError = AnthropicOpError;
 /** Create a Message Send a structured list of input messages with text and/or image content, and the model will generate the next message in the conversation. The Messages API can be used for either single queries or stateless multi-turn conversations. Learn more about the Messages API in our [user guide](https://platform.claude.com/docs/en/get-started) */
-export const createMessage: API.OperationMethod<
-  CreateMessageRequest,
+export const createMessage: API.StreamableOperationMethod<
+  Omit<CreateMessageRequest, "stream">,
   BetaMessage,
   CreateMessageError,
-  AnthropicOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<CreateMessageRequest>,
-  output: __S(176, __c5, 16) as any as S.Schema<BetaMessage>,
+  AnthropicOpContext,
+  BetaMessageStreamEvent
+> = /*@__PURE__*/ API.makeStreamable(() => ({
+  input: __S(320, __c10, 0) as any as S.Schema<CreateMessageRequest>,
+  output: __S(414, __c12, 30) as any as S.Schema<BetaMessage>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
   retry: Retry.Retry,
+  framing: T.sse,
+  items: __S(429, __c13, 13),
+  streamInput: { stream: true },
   telemetry: TELEMETRY,
   span: "CreateMessage",
-}));
+})) as any;
 
 export type CreateMessageBatchError = AnthropicOpError;
 /** Create a Message Batch Send a batch of Message creation requests. The Message Batches API can be used to process multiple Messages API requests at once. Once a Message Batch is created, it begins processing immediately. Batches can take up to 24 hours to complete. Learn more about the Message Batches API in our [user guide](https://platform.claude.com/docs/en/build-with-claude/batch-processing) */
@@ -3139,7 +3890,7 @@ export const createMessageBatch: API.OperationMethod<
   CreateMessageBatchError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(227, __c7, 3) as any as S.Schema<CreateMessageBatchRequest>,
+  input: __S(483, __c15, 3) as any as S.Schema<CreateMessageBatchRequest>,
   output: __S(65, __c2, 1) as any as S.Schema<BetaMessageBatch>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
@@ -3157,8 +3908,8 @@ export const deleteMessageBatch: API.OperationMethod<
   DeleteMessageBatchError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<DeleteMessageBatchRequest>,
-  output: __S(257, __c8, 1) as any as S.Schema<BetaDeleteMessageBatchResponse>,
+  input: __S(512, __c16, 0) as any as S.Schema<DeleteMessageBatchRequest>,
+  output: __S(513, __c16, 1) as any as S.Schema<BetaDeleteMessageBatchResponse>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -3175,7 +3926,7 @@ export const getMessageBatch: API.OperationMethod<
   GetMessageBatchError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<GetMessageBatchRequest>,
+  input: __S(544, __c17, 0) as any as S.Schema<GetMessageBatchRequest>,
   output: __S(65, __c2, 1) as any as S.Schema<BetaMessageBatch>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
@@ -3193,8 +3944,8 @@ export const getMessageBatchResults: API.OperationMethod<
   GetMessageBatchResultsError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<GetMessageBatchResultsRequest>,
-  output: __S(321, __c10, 1) as any as S.Schema<GetMessageBatchResultsResponse>,
+  input: __S(576, __c18, 0) as any as S.Schema<GetMessageBatchResultsRequest>,
+  output: __S(577, __c18, 1) as any as S.Schema<GetMessageBatchResultsResponse>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -3213,8 +3964,8 @@ export const listMessageBatches: API.PaginatedOperationMethod<
   BetaMessageBatch
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(352, __c11, 0) as any as S.Schema<ListMessageBatchesRequest>,
-    output: __S(354, __c11, 2) as any as S.Schema<BetaListResponseMessageBatch>,
+    input: __S(608, __c19, 0) as any as S.Schema<ListMessageBatchesRequest>,
+    output: __S(610, __c19, 2) as any as S.Schema<BetaListResponseMessageBatch>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -3291,8 +4042,6 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
-    case 1:
       return S.suspend(() =>
         S.Struct({
           anthropicBeta: S.optional(__S(32, __c1, 0).pipe(T.Header("anthropic-beta"))),
@@ -3302,29 +4051,30 @@ function __c3(j: number): any {
           billing_policy: S.optional(S.NullOr(__S(128, __c4, 0))),
           cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
           compaction: S.optional(S.NullOr(__S(130, __c4, 2))),
-          context_management: S.optional(S.NullOr(__S(133, __c4, 5))),
-          mcp_servers: S.optional(__S(136, __c4, 8)),
-          messages: __S(138, __c4, 10),
+          context_management: S.optional(S.NullOr(__S(143, __c4, 15))),
+          mcp_servers: S.optional(__S(146, __c4, 18)),
+          messages: __S(283, __c8, 27),
           model: S.String,
-          output_config: S.optional(__S(141, __c4, 13)),
-          output_format: S.optional(S.NullOr(__S(139, __c4, 11))),
+          output_config: S.optional(__S(286, __c8, 30)),
+          output_format: S.optional(S.NullOr(__S(284, __c8, 28))),
+          resumption: S.optional(S.NullOr(__S(288, __c9, 0))),
           speed: S.optional(S.NullOr(S.String)),
-          system: S.optional(S.Unknown),
-          thinking: S.optional(S.Unknown),
-          tool_choice: S.optional(S.Unknown),
-          tools: S.optional(__S(96, __c3, 0)),
+          system: S.optional(__S(289, __c9, 1)),
+          thinking: S.optional(__S(293, __c9, 5)),
+          tool_choice: S.optional(__S(296, __c9, 8)),
+          tools: S.optional(__S(297, __c9, 9)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/messages/count_tokens", code: 200 })),
       ).annotate({ identifier: "CountMessageTokensRequest" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           original_input_tokens: S.Number,
         }),
       ).annotate({ identifier: "BetaContextManagementResponse" });
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          context_management: S.NullOr(__S(98, __c3, 2)),
+          context_management: S.NullOr(__S(97, __c3, 1)),
           input_tokens: S.Number,
         }),
       ).annotate({ identifier: "BetaCountMessageTokensResponse" });
@@ -3354,61 +4104,188 @@ function __c4(j: number): any {
         }),
       ).annotate({ identifier: "BetaSummarizeCompaction" });
     case 3:
-      return S.Array(S.String);
-    case 4:
-      return S.Array(S.Unknown);
-    case 5:
       return S.suspend(() =>
         S.Struct({
-          edits: S.optional(__S(132, __c4, 4)),
+          type: S.String,
+          value: S.Number,
+        }),
+      ).annotate({ identifier: "BetaInputTokensClearAtLeast" });
+    case 4:
+      return S.Array(S.String);
+    case 5:
+      return S.Union([S.Boolean, __S(132, __c4, 4)]);
+    case 6:
+      return S.Union([__S(131, __c4, 3), __S(131, __c4, 3)]);
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          clear_at_least: S.optional(S.NullOr(__S(131, __c4, 3))),
+          clear_tool_inputs: S.optional(S.NullOr(__S(133, __c4, 5))),
+          exclude_tools: S.optional(S.NullOr(__S(132, __c4, 4))),
+          keep: S.optional(__S(131, __c4, 3)),
+          trigger: S.optional(__S(134, __c4, 6)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaClearToolUses20250919" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaAllThinkingTurns" });
+    case 9:
+      return S.Union([__S(131, __c4, 3), __S(136, __c4, 8)]);
+    case 10:
+      return S.Union([__S(137, __c4, 9), S.String]);
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          keep: S.optional(__S(138, __c4, 10)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaClearThinking20251015" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          instructions: S.optional(S.NullOr(S.String)),
+          pause_after_compaction: S.optional(S.Boolean),
+          trigger: S.optional(S.NullOr(__S(131, __c4, 3))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaCompact20260112" });
+    case 13:
+      return S.Union([__S(135, __c4, 7), __S(139, __c4, 11), __S(140, __c4, 12)]);
+    case 14:
+      return S.Array(__S(141, __c4, 13));
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          edits: S.optional(__S(142, __c4, 14)),
         }),
       ).annotate({ identifier: "BetaContextManagementConfig" });
-    case 6:
+    case 16:
       return S.suspend(() =>
         S.Struct({
-          allowed_tools: S.optional(S.NullOr(__S(131, __c4, 3))),
+          allowed_tools: S.optional(S.NullOr(__S(132, __c4, 4))),
           enabled: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "BetaRequestMCPServerToolConfiguration" });
-    case 7:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           authorization_token: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           name: S.String,
-          tool_configuration: S.optional(S.NullOr(__S(134, __c4, 6))),
+          tool_configuration: S.optional(S.NullOr(__S(144, __c4, 16))),
           type: S.String,
           url: S.String,
         }),
       ).annotate({ identifier: "BetaRequestMCPServerURLDefinition" });
-    case 8:
-      return S.Array(__S(135, __c4, 7));
-    case 9:
-      return S.Record(S.String, S.Unknown);
-    case 10:
-      return S.Array(S.Unknown);
-    case 11:
+    case 18:
+      return S.Array(__S(145, __c4, 17));
+    case 19:
       return S.suspend(() =>
         S.Struct({
-          schema: __S(137, __c4, 9),
+          cited_text: S.String,
+          document_index: S.Number,
+          document_title: S.NullOr(S.String),
+          end_char_index: S.Number,
+          start_char_index: S.Number,
           type: S.String,
         }),
-      ).annotate({ identifier: "BetaJsonOutputFormat" });
-    case 12:
+      ).annotate({ identifier: "BetaRequestCharLocationCitation" });
+    case 20:
       return S.suspend(() =>
         S.Struct({
-          remaining: S.optional(S.NullOr(S.Number)),
-          total: S.Number,
+          cited_text: S.String,
+          document_index: S.Number,
+          document_title: S.NullOr(S.String),
+          end_page_number: S.Number,
+          start_page_number: S.Number,
           type: S.String,
         }),
-      ).annotate({ identifier: "BetaTokenTaskBudget" });
-    case 13:
+      ).annotate({ identifier: "BetaRequestPageLocationCitation" });
+    case 21:
       return S.suspend(() =>
         S.Struct({
-          effort: S.optional(S.NullOr(S.String)),
-          format: S.optional(S.NullOr(__S(139, __c4, 11))),
-          task_budget: S.optional(S.NullOr(__S(140, __c4, 12))),
+          cited_text: S.String,
+          document_index: S.Number,
+          document_title: S.NullOr(S.String),
+          end_block_index: S.Number,
+          start_block_index: S.Number,
+          type: S.String,
         }),
-      ).annotate({ identifier: "BetaOutputConfig" });
+      ).annotate({ identifier: "BetaRequestContentBlockLocationCitation" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          cited_text: S.String,
+          encrypted_index: S.String,
+          title: S.NullOr(S.String),
+          type: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestWebSearchResultLocationCitation" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          cited_text: S.String,
+          end_block_index: S.Number,
+          search_result_index: S.Number,
+          source: S.String,
+          start_block_index: S.Number,
+          title: S.NullOr(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestSearchResultLocationCitation" });
+    case 24:
+      return S.Union([
+        __S(147, __c4, 19),
+        __S(148, __c4, 20),
+        __S(149, __c4, 21),
+        __S(150, __c4, 22),
+        __S(151, __c4, 23),
+      ]);
+    case 25:
+      return S.Array(__S(152, __c4, 24));
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          citations: S.optional(S.NullOr(__S(153, __c4, 25))),
+          text: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestTextBlock" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.String,
+          media_type: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaBase64ImageSource" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "BetaURLImageSource" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          file_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaFileImageSource" });
+    case 30:
+      return S.Union([__S(155, __c4, 27), __S(156, __c4, 28), __S(157, __c4, 29)]);
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          oversized_image: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BetaRequestImageTransformations" });
   }
 }
 function __c5(j: number): any {
@@ -3416,40 +4293,1605 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          source: __S(158, __c4, 30),
+          transformations: S.optional(S.NullOr(__S(159, __c4, 31))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestImageBlock" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "BetaRequestCitationsConfig" });
+    case 2:
+      return S.Union([__S(154, __c4, 26), __S(160, __c5, 0)]);
+    case 3:
+      return S.Array(__S(162, __c5, 2));
+    case 4:
+      return S.Union([S.String, __S(163, __c5, 3)]);
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          content: __S(164, __c5, 4),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaContentBlockSource" });
+    case 6:
+      return S.Union([
+        __S(155, __c4, 27),
+        __S(155, __c4, 27),
+        __S(165, __c5, 5),
+        __S(156, __c4, 28),
+        __S(157, __c4, 29),
+      ]);
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          citations: S.optional(S.NullOr(__S(161, __c5, 1))),
+          context: S.optional(S.NullOr(S.String)),
+          source: __S(166, __c5, 6),
+          title: S.optional(S.NullOr(S.String)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestDocumentBlock" });
+    case 8:
+      return S.Array(__S(154, __c4, 26));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          citations: S.optional(__S(161, __c5, 1)),
+          content: __S(168, __c5, 8),
+          source: S.String,
+          title: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestSearchResultBlock" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          signature: S.String,
+          thinking: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestThinkingBlock" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestRedactedThinkingBlock" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          tool_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaServerToolCaller" });
+    case 13:
+      return S.Union([__S(136, __c4, 8), __S(172, __c5, 12), __S(172, __c5, 12)]);
+    case 14:
+      return S.Record(S.String, S.Unknown);
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          caller: S.optional(__S(173, __c5, 13)),
+          id: S.String,
+          input: __S(174, __c5, 14),
+          name: S.String,
+          toolset_name: S.optional(S.NullOr(S.String)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestToolUseBlock" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          tool_name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestToolReferenceBlock" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          tab_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaBrowserStateChangeTabOpened" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          download_id: S.String,
+          type: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "BetaBrowserStateChangeDownloadStarted" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          download_id: S.String,
+          path: S.optional(S.NullOr(S.String)),
+          size_bytes: S.optional(S.NullOr(S.Number)),
+          type: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "BetaBrowserStateChangeDownloadCompleted" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          download_id: S.String,
+          error: S.optional(S.NullOr(S.String)),
+          type: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "BetaBrowserStateChangeDownloadFailed" });
+    case 21:
+      return S.Union([
+        __S(177, __c5, 17),
+        __S(178, __c5, 18),
+        __S(179, __c5, 19),
+        __S(180, __c5, 20),
+      ]);
+    case 22:
+      return S.Array(__S(181, __c5, 21));
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          active: S.optional(S.Boolean),
+          tab_id: S.String,
+          title: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "BetaBrowserStateTabEntry" });
+    case 24:
+      return S.Array(__S(183, __c5, 23));
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          state_changes: S.optional(S.NullOr(__S(182, __c5, 22))),
+          tabs: __S(184, __c5, 24),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestBrowserStateBlock" });
+    case 26:
+      return S.Union([
+        __S(154, __c4, 26),
+        __S(160, __c5, 0),
+        __S(169, __c5, 9),
+        __S(167, __c5, 7),
+        __S(176, __c5, 16),
+        __S(185, __c5, 25),
+      ]);
+    case 27:
+      return S.Array(__S(186, __c5, 26));
+    case 28:
+      return S.Union([S.String, __S(187, __c5, 27)]);
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          content: S.optional(__S(188, __c5, 28)),
+          is_error: S.optional(S.Boolean),
+          status: S.optional(S.String),
+          tool_use_id: S.String,
+          toolset_name: S.optional(S.NullOr(S.String)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestToolResultBlock" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          caller: S.optional(__S(173, __c5, 13)),
+          id: S.String,
+          input: __S(174, __c5, 14),
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestServerToolUseBlock" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          encrypted_content: S.String,
+          page_age: S.optional(S.NullOr(S.String)),
+          title: S.String,
+          type: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestWebSearchResultBlock" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(191, __c5, 31));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          error_code: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestWebSearchToolResultError" });
+    case 2:
+      return S.Union([__S(192, __c6, 0), __S(193, __c6, 1)]);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          caller: S.optional(__S(173, __c5, 13)),
+          content: __S(194, __c6, 2),
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestWebSearchToolResultBlock" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          content: __S(167, __c5, 7),
+          retrieved_at: S.optional(S.NullOr(S.String)),
+          type: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestWebFetchResultBlock" });
+    case 5:
+      return S.Union([__S(193, __c6, 1), __S(196, __c6, 4)]);
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          caller: S.optional(__S(173, __c5, 13)),
+          content: __S(197, __c6, 5),
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestWebFetchToolResultBlock" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          stop_reason: S.optional(S.NullOr(S.String)),
+          text: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestAdvisorResultBlock" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          encrypted_content: S.String,
+          stop_reason: S.optional(S.NullOr(S.String)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestAdvisorRedactedResultBlock" });
+    case 9:
+      return S.Union([__S(193, __c6, 1), __S(199, __c6, 7), __S(200, __c6, 8)]);
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          content: __S(201, __c6, 9),
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestAdvisorToolResultBlock" });
+    case 11:
+      return S.Array(__S(157, __c4, 29));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          content: __S(203, __c6, 11),
+          return_code: S.Number,
+          stderr: S.String,
+          stdout: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestCodeExecutionResultBlock" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          content: __S(203, __c6, 11),
+          encrypted_stdout: S.String,
+          return_code: S.Number,
+          stderr: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestEncryptedCodeExecutionResultBlock" });
+    case 14:
+      return S.Union([__S(193, __c6, 1), __S(204, __c6, 12), __S(205, __c6, 13)]);
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          content: __S(206, __c6, 14),
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestCodeExecutionToolResultBlock" });
+    case 16:
+      return S.Union([__S(193, __c6, 1), __S(204, __c6, 12)]);
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          content: __S(208, __c6, 16),
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestBashCodeExecutionToolResultBlock" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          error_code: S.String,
+          error_message: S.optional(S.NullOr(S.String)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestTextEditorCodeExecutionToolResultError" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          content: S.String,
+          file_type: S.String,
+          num_lines: S.optional(S.NullOr(S.Number)),
+          start_line: S.optional(S.NullOr(S.Number)),
+          total_lines: S.optional(S.NullOr(S.Number)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestTextEditorCodeExecutionViewResultBlock" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          is_file_update: S.Boolean,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestTextEditorCodeExecutionCreateResultBlock" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          lines: S.optional(S.NullOr(__S(132, __c4, 4))),
+          new_lines: S.optional(S.NullOr(S.Number)),
+          new_start: S.optional(S.NullOr(S.Number)),
+          old_lines: S.optional(S.NullOr(S.Number)),
+          old_start: S.optional(S.NullOr(S.Number)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestTextEditorCodeExecutionStrReplaceResultBlock" });
+    case 22:
+      return S.Union([
+        __S(210, __c6, 18),
+        __S(211, __c6, 19),
+        __S(212, __c6, 20),
+        __S(213, __c6, 21),
+      ]);
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          content: __S(214, __c6, 22),
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestTextEditorCodeExecutionToolResultBlock" });
+    case 24:
+      return S.Array(__S(176, __c5, 16));
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          tool_references: __S(216, __c6, 24),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestToolSearchToolSearchResultBlock" });
+    case 26:
+      return S.Union([__S(210, __c6, 18), __S(217, __c6, 25)]);
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          content: __S(218, __c6, 26),
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestToolSearchToolResultBlock" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          id: S.String,
+          input: __S(174, __c5, 14),
+          name: S.String,
+          server_name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestMCPToolUseBlock" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          source: __S(155, __c4, 27),
+          transformations: S.optional(S.NullOr(__S(159, __c4, 31))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestMCPImageBlock" });
+    case 30:
+      return S.Union([__S(154, __c4, 26), __S(221, __c6, 29)]);
+    case 31:
+      return S.Array(__S(222, __c6, 30));
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([S.String, __S(223, __c6, 31)]);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          content: S.optional(__S(224, __c7, 0)),
+          is_error: S.optional(S.Boolean),
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestMCPToolResultBlock" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          file_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestContainerUploadBlock" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaToolChangeToolReference" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          server_name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaToolChangeMCPToolReference" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          server_name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaToolChangeMCPToolsetReference" });
+    case 6:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            properties: S.optional(S.NullOr(__S(174, __c5, 14))),
+            required: S.optional(S.NullOr(__S(132, __c4, 4))),
+            type: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "BetaInputSchema" });
+    case 7:
+      return S.Array(__S(174, __c5, 14));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.String),
+          name: S.String,
+          input_schema: __S(230, __c7, 6),
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          strict: S.optional(S.Boolean),
+          eager_input_streaming: S.optional(S.NullOr(S.Boolean)),
+          allowed_callers: S.optional(__S(32, __c1, 0)),
+          defer_loading: S.optional(S.Boolean),
+          input_examples: S.optional(__S(231, __c7, 7)),
+        }),
+      ).annotate({ identifier: "BetaTool" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          allowed_callers: S.optional(__S(32, __c1, 0)),
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          defer_loading: S.optional(S.Boolean),
+          input_examples: S.optional(__S(231, __c7, 7)),
+          name: S.String,
+          strict: S.optional(S.Boolean),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaBashTool20241022" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          allowed_callers: S.optional(__S(32, __c1, 0)),
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          defer_loading: S.optional(S.Boolean),
+          name: S.String,
+          strict: S.optional(S.Boolean),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaCodeExecutionTool20250522" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          defer_loading: S.optional(S.NullOr(S.Boolean)),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "BetaBrowserCloseTabConfig" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          close_tab: S.optional(S.NullOr(__S(235, __c7, 11))),
+          double_click: S.optional(S.NullOr(__S(235, __c7, 11))),
+          file_upload: S.optional(S.NullOr(__S(235, __c7, 11))),
+          find: S.optional(S.NullOr(__S(235, __c7, 11))),
+          form_input: S.optional(S.NullOr(__S(235, __c7, 11))),
+          get_page_text: S.optional(S.NullOr(__S(235, __c7, 11))),
+          hold_key: S.optional(S.NullOr(__S(235, __c7, 11))),
+          hover: S.optional(S.NullOr(__S(235, __c7, 11))),
+          javascript_exec: S.optional(S.NullOr(__S(235, __c7, 11))),
+          key: S.optional(S.NullOr(__S(235, __c7, 11))),
+          left_click: S.optional(S.NullOr(__S(235, __c7, 11))),
+          left_click_drag: S.optional(S.NullOr(__S(235, __c7, 11))),
+          left_mouse_down: S.optional(S.NullOr(__S(235, __c7, 11))),
+          left_mouse_up: S.optional(S.NullOr(__S(235, __c7, 11))),
+          list_tabs: S.optional(S.NullOr(__S(235, __c7, 11))),
+          middle_click: S.optional(S.NullOr(__S(235, __c7, 11))),
+          mouse_move: S.optional(S.NullOr(__S(235, __c7, 11))),
+          navigate: S.optional(S.NullOr(__S(235, __c7, 11))),
+          new_tab: S.optional(S.NullOr(__S(235, __c7, 11))),
+          read_console: S.optional(S.NullOr(__S(235, __c7, 11))),
+          read_network: S.optional(S.NullOr(__S(235, __c7, 11))),
+          read_page: S.optional(S.NullOr(__S(235, __c7, 11))),
+          right_click: S.optional(S.NullOr(__S(235, __c7, 11))),
+          screenshot: S.optional(S.NullOr(__S(235, __c7, 11))),
+          scroll: S.optional(S.NullOr(__S(235, __c7, 11))),
+          scroll_to: S.optional(S.NullOr(__S(235, __c7, 11))),
+          switch_tab: S.optional(S.NullOr(__S(235, __c7, 11))),
+          triple_click: S.optional(S.NullOr(__S(235, __c7, 11))),
+          type: S.optional(S.NullOr(__S(235, __c7, 11))),
+          wait: S.optional(S.NullOr(__S(235, __c7, 11))),
+          zoom: S.optional(S.NullOr(__S(235, __c7, 11))),
+        }),
+      ).annotate({ identifier: "BetaBrowserToolsetConfigs" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          configs: S.optional(S.NullOr(__S(236, __c7, 12))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaBrowserToolset20260801" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          allowed_callers: S.optional(__S(32, __c1, 0)),
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          defer_loading: S.optional(S.Boolean),
+          display_height_px: S.Number,
+          display_number: S.optional(S.NullOr(S.Number)),
+          display_width_px: S.Number,
+          input_examples: S.optional(__S(231, __c7, 7)),
+          name: S.String,
+          strict: S.optional(S.Boolean),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaComputerUseTool20241022" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          allowed_callers: S.optional(__S(32, __c1, 0)),
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          defer_loading: S.optional(S.Boolean),
+          display_height_px: S.Number,
+          display_number: S.optional(S.NullOr(S.Number)),
+          display_width_px: S.Number,
+          enable_zoom: S.optional(S.Boolean),
+          input_examples: S.optional(__S(231, __c7, 7)),
+          name: S.String,
+          strict: S.optional(S.Boolean),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaComputerUseTool20251124" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          cursor_position: S.optional(S.NullOr(__S(235, __c7, 11))),
+          double_click: S.optional(S.NullOr(__S(235, __c7, 11))),
+          hold_key: S.optional(S.NullOr(__S(235, __c7, 11))),
+          key: S.optional(S.NullOr(__S(235, __c7, 11))),
+          left_click: S.optional(S.NullOr(__S(235, __c7, 11))),
+          left_click_drag: S.optional(S.NullOr(__S(235, __c7, 11))),
+          left_mouse_down: S.optional(S.NullOr(__S(235, __c7, 11))),
+          left_mouse_up: S.optional(S.NullOr(__S(235, __c7, 11))),
+          middle_click: S.optional(S.NullOr(__S(235, __c7, 11))),
+          mouse_move: S.optional(S.NullOr(__S(235, __c7, 11))),
+          right_click: S.optional(S.NullOr(__S(235, __c7, 11))),
+          screenshot: S.optional(S.NullOr(__S(235, __c7, 11))),
+          scroll: S.optional(S.NullOr(__S(235, __c7, 11))),
+          triple_click: S.optional(S.NullOr(__S(235, __c7, 11))),
+          type: S.optional(S.NullOr(__S(235, __c7, 11))),
+          wait: S.optional(S.NullOr(__S(235, __c7, 11))),
+          zoom: S.optional(S.NullOr(__S(235, __c7, 11))),
+        }),
+      ).annotate({ identifier: "BetaComputerToolsetConfigs" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          configs: S.optional(S.NullOr(__S(240, __c7, 16))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaComputerToolset20260801" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          allowed_callers: S.optional(__S(32, __c1, 0)),
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          defer_loading: S.optional(S.Boolean),
+          input_examples: S.optional(__S(231, __c7, 7)),
+          max_characters: S.optional(S.NullOr(S.Number)),
+          name: S.String,
+          strict: S.optional(S.Boolean),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaTextEditor20250728" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          city: S.optional(S.NullOr(S.String)),
+          country: S.optional(S.NullOr(S.String)),
+          region: S.optional(S.NullOr(S.String)),
+          timezone: S.optional(S.NullOr(S.String)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaUserLocation" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          allowed_callers: S.optional(__S(32, __c1, 0)),
+          allowed_domains: S.optional(S.NullOr(__S(132, __c4, 4))),
+          blocked_domains: S.optional(S.NullOr(__S(132, __c4, 4))),
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          defer_loading: S.optional(S.Boolean),
+          max_uses: S.optional(S.NullOr(S.Number)),
+          name: S.String,
+          strict: S.optional(S.Boolean),
+          type: S.String,
+          user_location: S.optional(S.NullOr(__S(243, __c7, 19))),
+        }),
+      ).annotate({ identifier: "BetaWebSearchTool20250305" });
+    case 21:
+      return S.Array(__S(227, __c7, 3));
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          tools: __S(245, __c7, 21),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaWebFetchUrlSourceOnly" });
+    case 23:
+      return S.Union([
+        __S(136, __c4, 8),
+        __S(136, __c4, 8),
+        __S(246, __c7, 22),
+        __S(246, __c7, 22),
+      ]);
+    case 24:
+      return S.Union([__S(136, __c4, 8), __S(136, __c4, 8)]);
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          client_tool_results: S.optional(__S(247, __c7, 23)),
+          server_tool_results: S.optional(__S(247, __c7, 23)),
+          user_input: S.optional(__S(248, __c7, 24)),
+        }),
+      ).annotate({ identifier: "BetaWebFetchUrlSources" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          allowed_callers: S.optional(__S(32, __c1, 0)),
+          allowed_domains: S.optional(S.NullOr(__S(132, __c4, 4))),
+          blocked_domains: S.optional(S.NullOr(__S(132, __c4, 4))),
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          citations: S.optional(S.NullOr(__S(161, __c5, 1))),
+          defer_loading: S.optional(S.Boolean),
+          max_content_tokens: S.optional(S.NullOr(S.Number)),
+          max_uses: S.optional(S.NullOr(S.Number)),
+          name: S.String,
+          strict: S.optional(S.Boolean),
+          type: S.String,
+          url_sources: S.optional(S.NullOr(__S(249, __c7, 25))),
+        }),
+      ).annotate({ identifier: "BetaWebFetchTool20250910" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          allowed_callers: S.optional(__S(32, __c1, 0)),
+          allowed_domains: S.optional(S.NullOr(__S(132, __c4, 4))),
+          blocked_domains: S.optional(S.NullOr(__S(132, __c4, 4))),
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          citations: S.optional(S.NullOr(__S(161, __c5, 1))),
+          defer_loading: S.optional(S.Boolean),
+          max_content_tokens: S.optional(S.NullOr(S.Number)),
+          max_uses: S.optional(S.NullOr(S.Number)),
+          name: S.String,
+          strict: S.optional(S.Boolean),
+          type: S.String,
+          url_sources: S.optional(S.NullOr(__S(249, __c7, 25))),
+          use_cache: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "BetaWebFetchTool20260309" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          allowed_callers: S.optional(__S(32, __c1, 0)),
+          allowed_domains: S.optional(S.NullOr(__S(132, __c4, 4))),
+          blocked_domains: S.optional(S.NullOr(__S(132, __c4, 4))),
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          defer_loading: S.optional(S.Boolean),
+          max_uses: S.optional(S.NullOr(S.Number)),
+          name: S.String,
+          response_inclusion: S.optional(S.String),
+          strict: S.optional(S.Boolean),
+          type: S.String,
+          user_location: S.optional(S.NullOr(__S(243, __c7, 19))),
+        }),
+      ).annotate({ identifier: "BetaWebSearchTool20260318" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          allowed_callers: S.optional(__S(32, __c1, 0)),
+          allowed_domains: S.optional(S.NullOr(__S(132, __c4, 4))),
+          blocked_domains: S.optional(S.NullOr(__S(132, __c4, 4))),
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          citations: S.optional(S.NullOr(__S(161, __c5, 1))),
+          defer_loading: S.optional(S.Boolean),
+          max_content_tokens: S.optional(S.NullOr(S.Number)),
+          max_uses: S.optional(S.NullOr(S.Number)),
+          name: S.String,
+          response_inclusion: S.optional(S.String),
+          strict: S.optional(S.Boolean),
+          type: S.String,
+          url_sources: S.optional(S.NullOr(__S(249, __c7, 25))),
+          use_cache: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "BetaWebFetchTool20260318" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          allowed_callers: S.optional(__S(32, __c1, 0)),
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          caching: S.optional(S.NullOr(__S(129, __c4, 1))),
+          defer_loading: S.optional(S.Boolean),
+          max_tokens: S.optional(S.NullOr(S.Number)),
+          max_uses: S.optional(S.NullOr(S.Number)),
+          model: S.String,
+          name: S.String,
+          strict: S.optional(S.Boolean),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaAdvisorTool20260301" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          defer_loading: S.optional(S.Boolean),
+          enabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "BetaMCPToolConfig" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, __S(255, __c7, 31));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.NullOr(S.String)),
+          input_schema: __S(174, __c5, 14),
+          name: S.String,
+        }),
+      ).annotate({ identifier: "BetaMCPTool" });
+    case 2:
+      return S.Array(__S(257, __c8, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          configs: S.optional(S.NullOr(__S(256, __c8, 0))),
+          default_config: S.optional(__S(255, __c7, 31)),
+          mcp_server_name: S.String,
+          tools: S.optional(S.NullOr(__S(258, __c8, 2))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaMCPToolset" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          max_wait_seconds: S.optional(S.Number),
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaWaitTool20261101" });
+    case 5:
+      return S.Union([
+        __S(232, __c7, 8),
+        __S(233, __c7, 9),
+        __S(233, __c7, 9),
+        __S(234, __c7, 10),
+        __S(234, __c7, 10),
+        __S(234, __c7, 10),
+        __S(234, __c7, 10),
+        __S(237, __c7, 13),
+        __S(238, __c7, 14),
+        __S(233, __c7, 9),
+        __S(238, __c7, 14),
+        __S(233, __c7, 9),
+        __S(239, __c7, 15),
+        __S(241, __c7, 17),
+        __S(233, __c7, 9),
+        __S(233, __c7, 9),
+        __S(242, __c7, 18),
+        __S(244, __c7, 20),
+        __S(250, __c7, 26),
+        __S(244, __c7, 20),
+        __S(250, __c7, 26),
+        __S(251, __c7, 27),
+        __S(252, __c7, 28),
+        __S(253, __c7, 29),
+        __S(254, __c7, 30),
+        __S(234, __c7, 10),
+        __S(234, __c7, 10),
+        __S(259, __c8, 3),
+        __S(260, __c8, 4),
+      ]);
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          definition: __S(261, __c8, 5),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaToolChangeToolDefinition" });
+    case 7:
+      return S.Union([__S(227, __c7, 3), __S(228, __c7, 4), __S(229, __c7, 5), __S(262, __c8, 6)]);
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          tool: __S(263, __c8, 7),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestToolAdditionBlock" });
+    case 9:
+      return S.Union([__S(227, __c7, 3), __S(228, __c7, 4), __S(229, __c7, 5)]);
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          tool: __S(265, __c8, 9),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestToolRemovalBlock" });
+    case 11:
+      return S.Union([__S(264, __c8, 8), __S(266, __c8, 10)]);
+    case 12:
+      return S.Array(__S(267, __c8, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          content: S.optional(S.NullOr(S.String)),
+          encrypted_content: S.optional(S.NullOr(S.String)),
+          signature: S.optional(S.NullOr(S.String)),
+          tool_changes: S.optional(S.NullOr(__S(268, __c8, 12))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestCompactionBlock" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          mcp_server_name: S.String,
+          tools: __S(258, __c8, 2),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestMCPToolListingBlock" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          model: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestFallbackHopInfo" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          from: __S(271, __c8, 15),
+          to: __S(271, __c8, 15),
+          trigger: S.optional(S.Unknown),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestFallbackBlock" });
+    case 17:
+      return S.Union([
+        __S(154, __c4, 26),
+        __S(160, __c5, 0),
+        __S(167, __c5, 7),
+        __S(169, __c5, 9),
+        __S(170, __c5, 10),
+        __S(171, __c5, 11),
+        __S(175, __c5, 15),
+        __S(189, __c5, 29),
+        __S(190, __c5, 30),
+        __S(195, __c6, 3),
+        __S(198, __c6, 6),
+        __S(202, __c6, 10),
+        __S(207, __c6, 15),
+        __S(209, __c6, 17),
+        __S(215, __c6, 23),
+        __S(219, __c6, 27),
+        __S(220, __c6, 28),
+        __S(225, __c7, 1),
+        __S(226, __c7, 2),
+        __S(269, __c8, 13),
+        __S(264, __c8, 8),
+        __S(266, __c8, 10),
+        __S(270, __c8, 14),
+        __S(272, __c8, 16),
+      ]);
+    case 18:
+      return S.Array(__S(273, __c8, 17));
+    case 19:
+      return S.Union([S.String, __S(274, __c8, 18)]);
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          content: __S(275, __c8, 19),
+          role: S.String,
+        }),
+      ).annotate({ identifier: "BetaUserInputMessage" });
+    case 21:
+      return S.Union([__S(154, __c4, 26), __S(264, __c8, 8), __S(266, __c8, 10)]);
+    case 22:
+      return S.Array(__S(277, __c8, 21));
+    case 23:
+      return S.Union([S.String, __S(278, __c8, 22)]);
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          effort: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "BetaSystemMessageOutputConfig" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          clear_at: S.optional(S.NullOr(S.String)),
+          content: S.optional(__S(279, __c8, 23)),
+          output_config: S.optional(S.NullOr(__S(280, __c8, 24))),
+          role: S.String,
+        }),
+      ).annotate({ identifier: "BetaSystemInputMessage" });
+    case 26:
+      return S.Union([__S(276, __c8, 20), __S(276, __c8, 20), __S(281, __c8, 25)]);
+    case 27:
+      return S.Array(__S(282, __c8, 26));
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          schema: __S(174, __c5, 14),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaJsonOutputFormat" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          remaining: S.optional(S.NullOr(S.Number)),
+          total: S.Number,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaTokenTaskBudget" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          effort: S.optional(S.NullOr(S.String)),
+          format: S.optional(S.NullOr(__S(284, __c8, 28))),
+          task_budget: S.optional(S.NullOr(__S(285, __c8, 29))),
+        }),
+      ).annotate({ identifier: "BetaOutputConfig" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          token: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResumptionEnabled" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([__S(287, __c8, 31), __S(136, __c4, 8)]);
+    case 1:
+      return S.Union([S.String, __S(168, __c5, 8)]);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          prefix_mismatch_behavior: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "BetaThinkingBlockBinding" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          block_binding: S.optional(S.NullOr(__S(290, __c9, 2))),
+          budget_tokens: S.Number,
+          display: S.optional(S.NullOr(S.String)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaThinkingConfigEnabled" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          block_binding: S.optional(S.NullOr(__S(290, __c9, 2))),
+          display: S.optional(S.NullOr(S.String)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaThinkingConfigAdaptive" });
+    case 5:
+      return S.Union([__S(291, __c9, 3), __S(136, __c4, 8), __S(136, __c4, 8), __S(292, __c9, 4)]);
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          disable_parallel_tool_use: S.optional(S.Boolean),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaToolChoiceAuto" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          disable_parallel_tool_use: S.optional(S.Boolean),
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaToolChoiceTool" });
+    case 8:
+      return S.Union([__S(294, __c9, 6), __S(294, __c9, 6), __S(295, __c9, 7), __S(136, __c4, 8)]);
+    case 9:
+      return S.Array(__S(261, __c8, 5));
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           anthropicBeta: S.optional(__S(32, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
           anthropicUserProfileId: S.optional(S.String.pipe(T.Header("anthropic-user-profile-id"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
           model: S.String,
-          messages: __S(138, __c4, 10),
+          messages: __S(283, __c8, 27),
           billing_policy: S.optional(S.NullOr(__S(128, __c4, 0))),
           cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
           compaction: S.optional(S.NullOr(__S(130, __c4, 2))),
-          container: S.optional(S.NullOr(S.Unknown)),
-          context_management: S.optional(S.NullOr(__S(133, __c4, 5))),
-          diagnostics: S.optional(S.NullOr(__S(192, __c6, 0))),
-          fallback_credit_token: S.optional(S.NullOr(S.Unknown)),
-          fallbacks: S.optional(S.NullOr(S.Unknown)),
+          container: S.optional(S.NullOr(__S(451, __c14, 3))),
+          context_management: S.optional(S.NullOr(__S(143, __c4, 15))),
+          diagnostics: S.optional(S.NullOr(__S(452, __c14, 4))),
+          fallback_credit_token: S.optional(S.NullOr(__S(454, __c14, 6))),
+          fallbacks: S.optional(S.NullOr(__S(457, __c14, 9))),
           inference_geo: S.optional(S.NullOr(S.String)),
           max_tokens: S.Number,
-          mcp_servers: S.optional(__S(136, __c4, 8)),
-          metadata: S.optional(__S(193, __c6, 1)),
-          output_config: S.optional(__S(141, __c4, 13)),
-          output_format: S.optional(S.NullOr(__S(139, __c4, 11))),
+          mcp_servers: S.optional(__S(146, __c4, 18)),
+          metadata: S.optional(__S(458, __c14, 10)),
+          output_config: S.optional(__S(286, __c8, 30)),
+          output_format: S.optional(S.NullOr(__S(284, __c8, 28))),
+          resumption: S.optional(S.NullOr(__S(288, __c9, 0))),
+          server_timeout_minutes: S.optional(S.NullOr(S.Number)),
           service_tier: S.optional(S.String),
           speed: S.optional(S.NullOr(S.String)),
-          stop_sequences: S.optional(__S(131, __c4, 3)),
+          stop_sequences: S.optional(__S(132, __c4, 4)),
           stream: S.optional(S.Boolean),
-          system: S.optional(S.Unknown),
-          thinking: S.optional(S.Unknown),
-          thread: S.optional(S.NullOr(S.Unknown)),
-          tool_choice: S.optional(S.Unknown),
-          tools: S.optional(__S(194, __c6, 2)),
+          system: S.optional(__S(289, __c9, 1)),
+          thinking: S.optional(__S(293, __c9, 5)),
+          thread: S.optional(S.NullOr(__S(460, __c14, 12))),
+          tool_choice: S.optional(__S(296, __c9, 8)),
+          tools: S.optional(__S(297, __c9, 9)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/messages", code: 200 })),
       ).annotate({ identifier: "CreateMessageRequest" });
     case 1:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          cited_text: S.String,
+          document_index: S.Number,
+          document_title: S.NullOr(S.String),
+          end_char_index: S.Number,
+          file_id: S.NullOr(S.String),
+          start_char_index: S.Number,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseCharLocationCitation" });
     case 2:
+      return S.suspend(() =>
+        S.Struct({
+          cited_text: S.String,
+          document_index: S.Number,
+          document_title: S.NullOr(S.String),
+          end_page_number: S.Number,
+          file_id: S.NullOr(S.String),
+          start_page_number: S.Number,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponsePageLocationCitation" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          cited_text: S.String,
+          document_index: S.Number,
+          document_title: S.NullOr(S.String),
+          end_block_index: S.Number,
+          file_id: S.NullOr(S.String),
+          start_block_index: S.Number,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseContentBlockLocationCitation" });
+    case 4:
+      return S.Union([
+        __S(321, __c10, 1),
+        __S(322, __c10, 2),
+        __S(323, __c10, 3),
+        __S(150, __c4, 22),
+        __S(151, __c4, 23),
+      ]);
+    case 5:
+      return S.Array(__S(324, __c10, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          citations: S.NullOr(__S(325, __c10, 5)),
+          text: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseTextBlock" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          caller: S.optional(__S(173, __c5, 13)),
+          id: S.String,
+          input: __S(174, __c5, 14),
+          name: S.String,
+          toolset_name: S.optional(S.NullOr(S.String)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseToolUseBlock" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          caller: S.optional(__S(173, __c5, 13)),
+          id: S.String,
+          input: __S(174, __c5, 14),
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseServerToolUseBlock" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          encrypted_content: S.String,
+          page_age: S.NullOr(S.String),
+          title: S.String,
+          type: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseWebSearchResultBlock" });
+    case 10:
+      return S.Array(__S(329, __c10, 9));
+    case 11:
+      return S.Union([__S(193, __c6, 1), __S(330, __c10, 10)]);
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          caller: S.optional(__S(173, __c5, 13)),
+          content: __S(331, __c10, 11),
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseWebSearchToolResultBlock" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+        }),
+      ).annotate({ identifier: "BetaResponseCitationsConfig" });
+    case 14:
+      return S.Union([__S(155, __c4, 27), __S(155, __c4, 27)]);
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          citations: S.NullOr(__S(333, __c10, 13)),
+          source: __S(334, __c10, 14),
+          title: S.NullOr(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseDocumentBlock" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          content: __S(335, __c10, 15),
+          retrieved_at: S.NullOr(S.String),
+          type: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseWebFetchResultBlock" });
+    case 17:
+      return S.Union([__S(193, __c6, 1), __S(336, __c10, 16)]);
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          caller: S.optional(__S(173, __c5, 13)),
+          content: __S(337, __c10, 17),
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseWebFetchToolResultBlock" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          stop_reason: S.NullOr(S.String),
+          text: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseAdvisorResultBlock" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          encrypted_content: S.String,
+          stop_reason: S.NullOr(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseAdvisorRedactedResultBlock" });
+    case 21:
+      return S.Union([__S(193, __c6, 1), __S(339, __c10, 19), __S(340, __c10, 20)]);
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          content: __S(341, __c10, 21),
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseAdvisorToolResultBlock" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          content: __S(206, __c6, 14),
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseCodeExecutionToolResultBlock" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          content: __S(208, __c6, 16),
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseBashCodeExecutionToolResultBlock" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          error_code: S.String,
+          error_message: S.NullOr(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseTextEditorCodeExecutionToolResultError" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          content: S.String,
+          file_type: S.String,
+          num_lines: S.NullOr(S.Number),
+          start_line: S.NullOr(S.Number),
+          total_lines: S.NullOr(S.Number),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseTextEditorCodeExecutionViewResultBlock" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          lines: S.NullOr(__S(132, __c4, 4)),
+          new_lines: S.NullOr(S.Number),
+          new_start: S.NullOr(S.Number),
+          old_lines: S.NullOr(S.Number),
+          old_start: S.NullOr(S.Number),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseTextEditorCodeExecutionStrReplaceResultBlock" });
+    case 28:
+      return S.Union([
+        __S(345, __c10, 25),
+        __S(346, __c10, 26),
+        __S(212, __c6, 20),
+        __S(347, __c10, 27),
+      ]);
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          content: __S(348, __c10, 28),
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseTextEditorCodeExecutionToolResultBlock" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          tool_name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseToolReferenceBlock" });
+    case 31:
+      return S.Array(__S(350, __c10, 30));
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          tool_references: __S(351, __c10, 31),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseToolSearchToolSearchResultBlock" });
+    case 1:
+      return S.Union([__S(345, __c10, 25), __S(352, __c11, 0)]);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          content: __S(353, __c11, 1),
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseToolSearchToolResultBlock" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          input: __S(174, __c5, 14),
+          name: S.String,
+          server_name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseMCPToolUseBlock" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          source: __S(155, __c4, 27),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseMCPImageBlock" });
+    case 5:
+      return S.Union([__S(326, __c10, 6), __S(356, __c11, 4)]);
+    case 6:
+      return S.Array(__S(357, __c11, 5));
+    case 7:
+      return S.Union([S.String, __S(358, __c11, 6)]);
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          content: __S(359, __c11, 7),
+          is_error: S.Boolean,
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseMCPToolResultBlock" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.String),
+          name: S.String,
+          input_schema: __S(230, __c7, 6),
+          strict: S.optional(S.Boolean),
+          eager_input_streaming: S.optional(S.NullOr(S.Boolean)),
+          allowed_callers: S.optional(__S(32, __c1, 0)),
+          defer_loading: S.optional(S.Boolean),
+          input_examples: S.optional(__S(231, __c7, 7)),
+        }),
+      ).annotate({ identifier: "BetaResponseTool" });
+    case 10:
+      return S.Union([
+        __S(361, __c11, 9),
+        __S(233, __c7, 9),
+        __S(233, __c7, 9),
+        __S(234, __c7, 10),
+        __S(234, __c7, 10),
+        __S(234, __c7, 10),
+        __S(234, __c7, 10),
+        __S(237, __c7, 13),
+        __S(238, __c7, 14),
+        __S(233, __c7, 9),
+        __S(238, __c7, 14),
+        __S(233, __c7, 9),
+        __S(239, __c7, 15),
+        __S(241, __c7, 17),
+        __S(233, __c7, 9),
+        __S(233, __c7, 9),
+        __S(242, __c7, 18),
+        __S(244, __c7, 20),
+        __S(250, __c7, 26),
+        __S(244, __c7, 20),
+        __S(250, __c7, 26),
+        __S(251, __c7, 27),
+        __S(252, __c7, 28),
+        __S(253, __c7, 29),
+        __S(254, __c7, 30),
+        __S(234, __c7, 10),
+        __S(234, __c7, 10),
+        __S(259, __c8, 3),
+        __S(260, __c8, 4),
+      ]);
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          definition: __S(362, __c11, 10),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseToolChangeToolDefinition" });
+    case 12:
+      return S.Union([
+        __S(227, __c7, 3),
+        __S(228, __c7, 4),
+        __S(229, __c7, 5),
+        __S(363, __c11, 11),
+      ]);
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          tool: __S(364, __c11, 12),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseToolAdditionBlock" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          tool: __S(265, __c8, 9),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseToolRemovalBlock" });
+    case 15:
+      return S.Union([__S(365, __c11, 13), __S(366, __c11, 14)]);
+    case 16:
+      return S.Array(__S(367, __c11, 15));
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          content: S.NullOr(S.String),
+          encrypted_content: S.NullOr(S.String),
+          signature: S.optional(S.NullOr(S.String)),
+          tool_changes: S.optional(S.NullOr(__S(368, __c11, 16))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseCompactionBlock" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          category: S.NullOr(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaFallbackRefusalTrigger" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          from: __S(271, __c8, 15),
+          to: __S(271, __c8, 15),
+          trigger: __S(370, __c11, 18),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseFallbackBlock" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.String),
+          input_schema: __S(174, __c5, 14),
+          name: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseMCPTool" });
+    case 21:
+      return S.Array(__S(372, __c11, 20));
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          mcp_server_name: S.String,
+          tools: __S(373, __c11, 21),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseMCPToolListingBlock" });
+    case 23:
+      return S.Union([
+        __S(326, __c10, 6),
+        __S(170, __c5, 10),
+        __S(171, __c5, 11),
+        __S(327, __c10, 7),
+        __S(328, __c10, 8),
+        __S(332, __c10, 12),
+        __S(338, __c10, 18),
+        __S(342, __c10, 22),
+        __S(343, __c10, 23),
+        __S(344, __c10, 24),
+        __S(349, __c10, 29),
+        __S(354, __c11, 2),
+        __S(355, __c11, 3),
+        __S(360, __c11, 8),
+        __S(157, __c4, 29),
+        __S(369, __c11, 17),
+        __S(371, __c11, 19),
+        __S(374, __c11, 22),
+      ]);
+    case 24:
+      return S.Array(__S(375, __c11, 23));
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          thinking: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaIncompleteThinkingBlock" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          caller: S.optional(__S(173, __c5, 13)),
+          name: S.String,
+          partial_json: S.String,
+          tool_use_id: S.String,
+          toolset_name: S.NullOr(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaIncompleteToolUseBlock" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          caller: S.optional(__S(173, __c5, 13)),
+          name: S.String,
+          partial_json: S.String,
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaIncompleteServerToolUseBlock" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          partial_json: S.String,
+          server_name: S.String,
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaIncompleteMCPToolUseBlock" });
+    case 29:
+      return S.Union([
+        __S(326, __c10, 6),
+        __S(377, __c11, 25),
+        __S(378, __c11, 26),
+        __S(379, __c11, 27),
+        __S(380, __c11, 28),
+      ]);
+    case 30:
+      return S.Array(__S(381, __c11, 29));
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          token: S.String.pipe(T.SensitiveValue({})),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResumptionAvailableOnOtherModel" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([__S(383, __c11, 31), __S(136, __c4, 8)]);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           category: S.NullOr(S.String),
@@ -3457,71 +5899,188 @@ function __c5(j: number): any {
           fallback_credit_token: S.NullOr(S.String).pipe(T.SensitiveValue({})),
           fallback_has_prefill_claim: S.NullOr(S.Boolean),
           recommended_model: S.NullOr(S.String),
+          resumption: S.NullOr(__S(384, __c12, 0)),
           type: S.String,
         }),
       ).annotate({ identifier: "BetaRefusalStopDetails" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          resumption: __S(384, __c12, 0),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaPauseStopDetails" });
     case 3:
+      return S.Union([
+        __S(385, __c12, 1),
+        __S(386, __c12, 2),
+        __S(386, __c12, 2),
+        __S(386, __c12, 2),
+        __S(136, __c4, 8),
+        __S(136, __c4, 8),
+        __S(136, __c4, 8),
+        __S(136, __c4, 8),
+        __S(136, __c4, 8),
+        __S(136, __c4, 8),
+      ]);
+    case 4:
       return S.suspend(() =>
         S.Struct({
           ephemeral_1h_input_tokens: S.Number,
           ephemeral_5m_input_tokens: S.Number,
         }),
       ).annotate({ identifier: "BetaCacheCreation" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          status: S.Unknown,
+          reason: S.String,
+          remove_to_redeem: S.optional(S.NullOr(__S(132, __c4, 4))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaFallbackCreditNotApplied" });
+    case 6:
+      return S.Union([__S(136, __c4, 8), __S(389, __c12, 5)]);
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          status: __S(390, __c12, 6),
         }),
       ).annotate({ identifier: "BetaFallbackCreditUsage" });
-    case 5:
-      return S.Array(S.Unknown);
-    case 6:
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          cache_creation: S.NullOr(__S(388, __c12, 4)),
+          cache_creation_input_tokens: S.Number,
+          cache_read_input_tokens: S.Number,
+          input_tokens: S.Number,
+          model: S.NullOr(S.String),
+          output_tokens: S.Number,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaMessageIterationUsage" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          cache_creation: S.NullOr(__S(388, __c12, 4)),
+          cache_creation_input_tokens: S.Number,
+          cache_read_input_tokens: S.Number,
+          input_tokens: S.Number,
+          output_tokens: S.Number,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaCompactionIterationUsage" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          cache_creation: S.NullOr(__S(388, __c12, 4)),
+          cache_creation_input_tokens: S.Number,
+          cache_read_input_tokens: S.Number,
+          input_tokens: S.Number,
+          model: S.String,
+          output_tokens: S.Number,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaAdvisorMessageIterationUsage" });
+    case 11:
+      return S.Union([
+        __S(392, __c12, 8),
+        __S(393, __c12, 9),
+        __S(394, __c12, 10),
+        __S(394, __c12, 10),
+      ]);
+    case 12:
+      return S.Array(__S(395, __c12, 11));
+    case 13:
       return S.suspend(() =>
         S.Struct({
           thinking_tokens: S.Number,
         }),
       ).annotate({ identifier: "BetaOutputTokensDetails" });
-    case 7:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           web_fetch_requests: S.Number,
           web_search_requests: S.Number,
         }),
       ).annotate({ identifier: "BetaServerToolUsage" });
-    case 8:
+    case 15:
       return S.suspend(() =>
         S.Struct({
-          cache_creation: S.NullOr(__S(163, __c5, 3)),
+          cache_creation: S.NullOr(__S(388, __c12, 4)),
           cache_creation_input_tokens: S.NullOr(S.Number),
           cache_read_input_tokens: S.NullOr(S.Number),
-          fallback_credit: S.NullOr(__S(164, __c5, 4)),
+          fallback_credit: S.NullOr(__S(391, __c12, 7)),
           inference_geo: S.NullOr(S.String),
           input_tokens: S.Number,
-          iterations: S.NullOr(__S(165, __c5, 5)),
+          iterations: S.NullOr(__S(396, __c12, 12)),
           output_tokens: S.Number,
-          output_tokens_details: S.NullOr(__S(166, __c5, 6)),
-          server_tool_use: S.NullOr(__S(167, __c5, 7)),
+          output_tokens_details: S.NullOr(__S(397, __c12, 13)),
+          server_tool_use: S.NullOr(__S(398, __c12, 14)),
           service_tier: S.NullOr(S.String),
           speed: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "BetaUsage" });
-    case 9:
-      return S.Array(S.Unknown);
-    case 10:
+    case 16:
       return S.suspend(() =>
         S.Struct({
-          cache_miss_reason: S.NullOr(S.Unknown),
+          path: S.String,
+          reason: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaThinkingDroppedInputTransformation" });
+    case 17:
+      return S.Union([__S(400, __c12, 16), __S(400, __c12, 16)]);
+    case 18:
+      return S.Array(__S(401, __c12, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          cache_missed_input_tokens: S.Number,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaCacheMissModelChanged" });
+    case 20:
+      return S.Union([
+        __S(403, __c12, 19),
+        __S(403, __c12, 19),
+        __S(403, __c12, 19),
+        __S(403, __c12, 19),
+        __S(136, __c4, 8),
+        __S(136, __c4, 8),
+      ]);
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          cache_miss_reason: S.NullOr(__S(404, __c12, 20)),
         }),
       ).annotate({ identifier: "BetaDiagnostics" });
-    case 11:
-      return S.Array(S.Unknown);
-    case 12:
+    case 22:
       return S.suspend(() =>
         S.Struct({
-          applied_edits: __S(171, __c5, 11),
+          cleared_input_tokens: S.Number,
+          cleared_tool_uses: S.Number,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseClearToolUses20250919Edit" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          cleared_input_tokens: S.Number,
+          cleared_thinking_turns: S.Number,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseClearThinking20251015Edit" });
+    case 24:
+      return S.Union([__S(406, __c12, 22), __S(407, __c12, 23)]);
+    case 25:
+      return S.Array(__S(408, __c12, 24));
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          applied_edits: __S(409, __c12, 25),
         }),
       ).annotate({ identifier: "BetaResponseContextManagement" });
-    case 13:
+    case 27:
       return S.suspend(() =>
         S.Struct({
           skill_id: S.String,
@@ -3529,95 +6088,283 @@ function __c5(j: number): any {
           version: S.String,
         }),
       ).annotate({ identifier: "BetaContainerSkill" });
-    case 14:
-      return S.Array(__S(173, __c5, 13));
-    case 15:
+    case 28:
+      return S.Array(__S(411, __c12, 27));
+    case 29:
       return S.suspend(() =>
         S.Struct({
           expires_at: S.String,
           id: S.String,
-          skills: S.NullOr(__S(174, __c5, 14)),
+          skills: S.NullOr(__S(412, __c12, 28)),
         }),
       ).annotate({ identifier: "BetaContainer" });
-    case 16:
+    case 30:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           type: S.String,
           role: S.String,
-          content: __S(161, __c5, 1),
+          content: __S(376, __c11, 24),
+          incomplete_content: S.optional(__S(382, __c11, 30)),
           model: S.String,
           stop_reason: S.NullOr(S.String),
           stop_sequence: S.NullOr(S.String),
-          stop_details: S.NullOr(__S(162, __c5, 2)),
-          usage: __S(168, __c5, 8),
-          input_transformations: S.optional(S.NullOr(__S(169, __c5, 9))),
-          diagnostics: S.NullOr(__S(170, __c5, 10)),
-          context_management: S.NullOr(__S(172, __c5, 12)),
-          container: S.NullOr(__S(175, __c5, 15)),
+          stop_details: S.NullOr(__S(387, __c12, 3)),
+          usage: __S(399, __c12, 15),
+          input_transformations: S.optional(S.NullOr(__S(402, __c12, 18))),
+          diagnostics: S.NullOr(__S(405, __c12, 21)),
+          context_management: S.NullOr(__S(410, __c12, 26)),
+          container: S.NullOr(__S(413, __c12, 29)),
         }),
       ).annotate({ identifier: "BetaMessage" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          message: __S(414, __c12, 30),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaMessageStartEvent" });
   }
 }
-function __c6(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          container: S.NullOr(__S(413, __c12, 29)),
+          stop_details: S.NullOr(__S(387, __c12, 3)),
+          stop_reason: S.NullOr(S.String),
+          stop_sequence: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "BetaMessageDelta" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          cache_creation_input_tokens: S.NullOr(S.Number),
+          cache_read_input_tokens: S.NullOr(S.Number),
+          fallback_credit: S.NullOr(__S(391, __c12, 7)),
+          input_tokens: S.NullOr(S.Number),
+          iterations: S.NullOr(__S(396, __c12, 12)),
+          output_tokens: S.Number,
+          output_tokens_details: S.NullOr(__S(397, __c12, 13)),
+          server_tool_use: S.NullOr(__S(398, __c12, 14)),
+        }),
+      ).annotate({ identifier: "BetaMessageDeltaUsage" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          context_management: S.NullOr(__S(410, __c12, 26)),
+          delta: __S(416, __c13, 0),
+          input_transformations: S.optional(S.NullOr(__S(402, __c12, 18))),
+          type: S.String,
+          usage: __S(417, __c13, 1),
+        }),
+      ).annotate({ identifier: "BetaMessageDeltaEvent" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          content_block: __S(375, __c11, 23),
+          index: S.Number,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaContentBlockStartEvent" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          text: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaTextContentBlockDelta" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          partial_json: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaInputJsonContentBlockDelta" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          citation: __S(324, __c10, 4),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaCitationsDelta" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          estimated_tokens: S.NullOr(S.Number),
+          thinking: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaThinkingContentBlockDelta" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          signature: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaSignatureContentBlockDelta" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          content: S.NullOr(S.String),
+          encrypted_content: S.NullOr(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaCompactionContentBlockDelta" });
+    case 10:
+      return S.Union([
+        __S(420, __c13, 4),
+        __S(421, __c13, 5),
+        __S(422, __c13, 6),
+        __S(423, __c13, 7),
+        __S(424, __c13, 8),
+        __S(425, __c13, 9),
+      ]);
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          delta: __S(426, __c13, 10),
+          index: S.Number,
+          replayed: S.optional(S.Boolean),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaContentBlockDeltaEvent" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          incomplete: S.optional(S.Boolean),
+          index: S.Number,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaContentBlockStopEvent" });
+    case 13:
+      return S.Union([
+        __S(415, __c12, 31),
+        __S(418, __c13, 2),
+        __S(136, __c4, 8),
+        __S(419, __c13, 3),
+        __S(427, __c13, 11),
+        __S(428, __c13, 12),
+      ]);
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          skill_id: S.String,
+          type: S.String,
+          version: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BetaSkillParams" });
+    case 1:
+      return S.Array(__S(448, __c14, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.String)),
+          skills: S.optional(S.NullOr(__S(449, __c14, 1))),
+        }),
+      ).annotate({ identifier: "BetaContainerParams" });
+    case 3:
+      return S.Union([__S(450, __c14, 2), S.String]);
+    case 4:
       return S.suspend(() =>
         S.Struct({
           previous_message_id: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BetaDiagnosticsParam" });
-    case 1:
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          mode: S.optional(S.String),
+          token: S.String.pipe(T.SensitiveValue({})),
+        }),
+      ).annotate({ identifier: "BetaFallbackCreditTokenParam" });
+    case 6:
+      return S.Union([
+        /*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.SensitiveValue({})),
+        __S(453, __c14, 5),
+      ]);
+    case 7:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            max_tokens: S.optional(S.NullOr(S.Number)),
+            model: S.String,
+            output_config: S.optional(S.NullOr(__S(286, __c8, 30))),
+            speed: S.optional(S.NullOr(S.String)),
+            thinking: S.optional(S.NullOr(__S(293, __c9, 5))),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "BetaFallbackConfigV2" });
+    case 8:
+      return S.Array(__S(455, __c14, 7));
+    case 9:
+      return S.Union([__S(456, __c14, 8), S.String]);
+    case 10:
       return S.suspend(() =>
         S.Struct({
           user_id: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BetaMetadata" });
-    case 2:
-      return S.Array(S.Unknown);
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          previous_message_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaThreadContinueParams" });
+    case 12:
+      return S.Union([__S(136, __c4, 8), __S(459, __c14, 11)]);
   }
 }
-function __c7(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           model: S.String,
-          messages: __S(138, __c4, 10),
+          messages: __S(283, __c8, 27),
           billing_policy: S.optional(S.NullOr(__S(128, __c4, 0))),
           cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
           compaction: S.optional(S.NullOr(__S(130, __c4, 2))),
-          container: S.optional(S.NullOr(S.Unknown)),
-          context_management: S.optional(S.NullOr(__S(133, __c4, 5))),
-          diagnostics: S.optional(S.NullOr(__S(192, __c6, 0))),
-          fallback_credit_token: S.optional(S.NullOr(S.Unknown)),
-          fallbacks: S.optional(S.NullOr(S.Unknown)),
+          container: S.optional(S.NullOr(__S(451, __c14, 3))),
+          context_management: S.optional(S.NullOr(__S(143, __c4, 15))),
+          diagnostics: S.optional(S.NullOr(__S(452, __c14, 4))),
+          fallback_credit_token: S.optional(S.NullOr(__S(454, __c14, 6))),
+          fallbacks: S.optional(S.NullOr(__S(457, __c14, 9))),
           inference_geo: S.optional(S.NullOr(S.String)),
           max_tokens: S.Number,
-          mcp_servers: S.optional(__S(136, __c4, 8)),
-          metadata: S.optional(__S(193, __c6, 1)),
-          output_config: S.optional(__S(141, __c4, 13)),
-          output_format: S.optional(S.NullOr(__S(139, __c4, 11))),
+          mcp_servers: S.optional(__S(146, __c4, 18)),
+          metadata: S.optional(__S(458, __c14, 10)),
+          output_config: S.optional(__S(286, __c8, 30)),
+          output_format: S.optional(S.NullOr(__S(284, __c8, 28))),
+          resumption: S.optional(S.NullOr(__S(288, __c9, 0))),
+          server_timeout_minutes: S.optional(S.NullOr(S.Number)),
           service_tier: S.optional(S.String),
           speed: S.optional(S.NullOr(S.String)),
-          stop_sequences: S.optional(__S(131, __c4, 3)),
+          stop_sequences: S.optional(__S(132, __c4, 4)),
           stream: S.optional(S.Boolean),
-          system: S.optional(S.Unknown),
-          thinking: S.optional(S.Unknown),
-          thread: S.optional(S.NullOr(S.Unknown)),
-          tool_choice: S.optional(S.Unknown),
-          tools: S.optional(__S(194, __c6, 2)),
+          system: S.optional(__S(289, __c9, 1)),
+          thinking: S.optional(__S(293, __c9, 5)),
+          thread: S.optional(S.NullOr(__S(460, __c14, 12))),
+          tool_choice: S.optional(__S(296, __c9, 8)),
+          tools: S.optional(__S(297, __c9, 9)),
         }),
       ).annotate({ identifier: "BetaCreateMessageParams" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           custom_id: S.String,
-          params: __S(224, __c7, 0),
+          params: __S(480, __c15, 0),
         }),
       ).annotate({ identifier: "BetaMessageBatchIndividualRequestParams" });
     case 2:
-      return S.Array(__S(225, __c7, 1));
+      return S.Array(__S(481, __c15, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -3625,12 +6372,12 @@ function __c7(j: number): any {
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
           anthropicUserProfileId: S.optional(S.String.pipe(T.Header("anthropic-user-profile-id"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
-          requests: __S(226, __c7, 2),
+          requests: __S(482, __c15, 2),
         }).pipe(T.Http({ method: "POST", uri: "/v1/messages/batches", code: 200 })),
       ).annotate({ identifier: "CreateMessageBatchRequest" });
   }
 }
-function __c8(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3653,7 +6400,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "BetaDeleteMessageBatchResponse" });
   }
 }
-function __c9(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3668,7 +6415,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "GetMessageBatchRequest" });
   }
 }
-function __c10(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3694,7 +6441,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "GetMessageBatchResultsResponse" });
   }
 }
-function __c11(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3712,7 +6459,7 @@ function __c11(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(353, __c11, 1),
+          data: __S(609, __c19, 1),
           first_id: S.NullOr(S.String),
           has_more: S.Boolean,
           last_id: S.NullOr(S.String),

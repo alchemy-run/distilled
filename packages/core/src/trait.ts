@@ -73,6 +73,13 @@ export interface HttpTrait {
    */
   readonly contentType?: "multipart" | "form-urlencoded";
   /**
+   * How a multipart body spells a list or an object. By default it is one
+   * JSON part, and a list of files repeats the key. `"brackets"` sends one
+   * part per value: `include[]=a`, `include[]=b`, `expires_after[seconds]=60`
+   * (OpenAI).
+   */
+  readonly formStyle?: "brackets";
+  /**
    * Explicit `Content-Type` for a whole-body (`HttpBody()`) member carrying a
    * preserialized payload, when the API requires a specific media type rather
    * than JSON (e.g. `application/x-ndjson` for Vectorize insert/upsert). The
@@ -83,7 +90,8 @@ export interface HttpTrait {
    * Explicit `Accept` for the operation, when the API serves more than one
    * response media type. Atlas pins an API version this way (e.g.
    * `application/vnd.atlas.2024-05-30+json` -- `application/json` alone is a
-   * 406). Protocols that don't read it fall back to their own default.
+   * 406). `buildRequest` sends it unless a modeled `Accept` member or the
+   * protocol's headers set one.
    */
   readonly accept?: string;
   /**
@@ -126,10 +134,24 @@ export const responseCodeSymbol = /*@__PURE__*/ Symbol.for(
 export const ResponseCode = () => makeAnnotation(responseCodeSymbol, true);
 
 export const headerSymbol = /*@__PURE__*/ Symbol.for("@distilled.cloud/core/http/header");
-export const Header = (name?: string) => makeAnnotation(headerSymbol, name ?? true);
+export const headerJsonSymbol = /*@__PURE__*/ Symbol.for("@distilled.cloud/core/http/header-json");
+/**
+ * Bind a member to a request or response header. With `json`, the header
+ * carries the member's value as JSON text, keys under their wire names
+ * (OpenAPI's `content: { "application/json": ... }` on a header): Dropbox's
+ * `Dropbox-API-Arg: {"path":"/a.txt","mode":{".tag":"add"}}`. Characters
+ * outside printable ASCII go out as `\uXXXX` escapes, so the header is
+ * ASCII.
+ */
+export const Header = (name?: string, options?: { readonly json?: boolean }) =>
+  options?.json === true
+    ? all(makeAnnotation(headerSymbol, name ?? true), makeAnnotation(headerJsonSymbol, true))
+    : makeAnnotation(headerSymbol, name ?? true);
 
 export const bodySymbol = /*@__PURE__*/ Symbol.for("@distilled.cloud/core/http/body");
 export const Body = (name?: string) => makeAnnotation(bodySymbol, name ?? true);
+
+export { BigInt, BigIntString, bigIntSymbol } from "./bigint.ts";
 
 export const querySymbol = /*@__PURE__*/ Symbol.for("@distilled.cloud/core/http/query");
 export const Query = (name?: string) => makeAnnotation(querySymbol, name ?? true);

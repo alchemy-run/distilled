@@ -90,6 +90,8 @@ export type DatalabStatus =
 export interface Datalab {
   /** The unique identifier of the cluster. (UUID format) */
   id?: string | undefined;
+  /** The SRN of the cluster. */
+  srn?: string | undefined;
   /** The unique identifier of the project where the cluster has been created. (UUID format) */
   project_id?: string | undefined;
   /** The name of the cluster. */
@@ -152,6 +154,10 @@ export interface ListClusterVersionsRequest {
 export interface ClusterVersion {
   /** The version of the cluster. */
   version?: string | undefined;
+  /** The SRN of the cluster version. */
+  srn?: string | undefined;
+  /** The region on which the cluster version is available. */
+  region?: string | undefined;
   /** The end of life date of the cluster version. (RFC 3339 format) */
   end_of_life?: string | null | undefined;
   /** The creation date of the cluster version. (RFC 3339 format) */
@@ -255,6 +261,10 @@ export interface NodeType {
   name?: string | undefined;
   /** The description of the node type. */
   description?: string | undefined;
+  /** The SRN of the node type. */
+  srn?: string | undefined;
+  /** The region of the node type. */
+  region?: string | undefined;
   /** The number of vCPUs. */
   vcpus?: number | undefined;
   /** The amount of memory. */
@@ -297,6 +307,10 @@ export interface ListNotebookVersionsRequest {
 export interface NotebookVersion {
   /** The version of the notebook. */
   version?: string | undefined;
+  /** The SRN of the notebook version. */
+  srn?: string | undefined;
+  /** The region on which the notebook version is available. */
+  region?: string | undefined;
   /** The end of life date of the notebook version. (RFC 3339 format) */
   end_of_life?: string | null | undefined;
   /** The creation date of the notebook version. (RFC 3339 format) */
@@ -604,6 +618,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
+          srn: S.optional(S.String),
           project_id: S.optional(S.String),
           name: S.optional(S.String),
           description: S.optional(S.String),
@@ -693,6 +708,8 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           version: S.optional(S.String),
+          srn: S.optional(S.String),
+          region: S.optional(S.String),
           end_of_life: S.optional(S.NullOr(S.String)),
           created_at: S.optional(S.NullOr(S.String)),
           updated_at: S.optional(S.NullOr(S.String)),
@@ -775,6 +792,8 @@ function __c7(j: number): any {
           stock_status: S.optional(S.String),
           name: S.optional(S.String),
           description: S.optional(S.String),
+          srn: S.optional(S.String),
+          region: S.optional(S.String),
           vcpus: S.optional(S.Number),
           memory_gigabytes: S.optional(S.Number),
           vram_gigabytes: S.optional(S.Number),

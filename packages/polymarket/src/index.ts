@@ -25,14 +25,22 @@ export * from "./errors.ts";
 export * as T from "./traits.ts";
 export {
   BridgeProtocol,
+  BridgePublicProtocol,
   ClobProtocol,
+  ClobPublicProtocol,
   CombosRfqProtocol,
+  CombosRfqPublicProtocol,
   DataProtocol,
+  DataPublicProtocol,
   GammaProtocol,
+  GammaPublicProtocol,
   PerpsProtocol,
+  PerpsPublicProtocol,
   RelayerProtocol,
+  RelayerPublicProtocol,
   type PolymarketOpError,
   type PolymarketOpContext,
+  type PolymarketPublicOpContext,
 } from "./protocol.ts";
 export { signL2 } from "./signing.ts";
 export * as Retry from "./retry.ts";

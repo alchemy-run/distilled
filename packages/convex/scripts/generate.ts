@@ -2,7 +2,7 @@
 /**
  * generate — turn the Smithy models from scripts/convert.ts into an Effect SDK.
  *
- * Output: src/services/{management,deployment,functions}.ts + src/services/index.ts
+ * Output: src/services and src/unstable-services
  *
  * Patches apply in convert, so this script only compiles. Each service uses
  * its own protocol (see src/protocol.ts).
@@ -16,6 +16,7 @@ import {
   NULLABLE_TRAIT,
   RAW_RESPONSE_TRAIT,
 } from "@distilled.cloud/dev/codegen/openapi";
+import { JSON_PRELUDE, TS_JSON_PRELUDE } from "@distilled.cloud/dev/codegen/prelude";
 
 const SENSITIVE_TRAIT = "smithy.api#sensitive";
 const PAGINATED_TRAIT = "smithy.api#paginated";
@@ -23,6 +24,9 @@ const KEY_DICTIONARY_TRAIT = "com.convex.protocols#keyDictionary";
 
 /** The protocol each service's operations run on, by Smithy namespace. */
 const PROTOCOLS: Record<string, string> = {
+  "com.convex.cli": "ConvexCliProtocol",
+  "com.convex.dashboard": "ConvexCliProtocol",
+  "com.convex.admin": "ConvexAdminProtocol",
   "com.convex.api": "ConvexProtocol",
   "com.convex.deployment": "ConvexDeploymentProtocol",
   "com.convex.functions": "ConvexFunctionsProtocol",
@@ -93,6 +97,14 @@ const makeSpec = (protocol: string): SdkSpec => ({
   memberName,
   nullableTrait: NULLABLE_TRAIT,
   errorMatchersTrait: ERROR_MATCHERS_TRAIT,
+  prelude: {
+    ...JSON_PRELUDE,
+    Blob: "S.Union([S.instanceOf(Blob), S.instanceOf(Uint8Array), S.instanceOf(ArrayBuffer)])",
+  },
+  tsPrelude: {
+    ...TS_JSON_PRELUDE,
+    Blob: "Blob | Uint8Array | ArrayBuffer",
+  },
 
   extraBindings: [
     {
@@ -134,6 +146,12 @@ const makeSpec = (protocol: string): SdkSpec => ({
     commonErrorClasses: [],
     serviceErrors: "ConvexServiceErrors",
     protocol,
+    noAuth:
+      protocol === "ConvexCliProtocol"
+        ? { protocol: "ConvexPublicCliProtocol", contextType: "PublicCliContext" }
+        : protocol === "ConvexAdminProtocol"
+          ? { protocol: "ConvexDiagnosticProtocol", contextType: "DiagnosticContext" }
+          : undefined,
     retry: "Retry.Retry",
   },
 
@@ -158,8 +176,24 @@ runGeneratorCli({
   patchesDir: false,
   unstableOutDir: "src/unstable-services",
   spec: (model) => {
-    stampPagination((model.shapes ?? {}) as Record<string, any>);
-    stampUnionKeys((model.shapes ?? {}) as Record<string, any>);
-    return makeSpec(protocolFor(model));
+    const protocol = protocolFor(model);
+    const shapes = (model.shapes ?? {}) as Record<string, any>;
+    stampPagination(shapes);
+    if (protocol === "ConvexCliProtocol" || protocol === "ConvexAdminProtocol") {
+      for (const [id, shape] of Object.entries(shapes)) {
+        const server = shape.traits?.["smithy.api#http"]?.server;
+        if (server === undefined) continue;
+        if (
+          protocol !== "ConvexCliProtocol" ||
+          shape.traits["smithy.api#auth"]?.length !== 0 ||
+          !["auth.convex.dev", "version.convex.dev"].includes(server)
+        )
+          throw new Error(`${id}: unsupported Convex server ${server}`);
+      }
+      // Keep the case schemas for validation, including progress and completion logs.
+      return { ...makeSpec(protocol), union: undefined, unionStyle: "untagged" };
+    }
+    stampUnionKeys(shapes);
+    return makeSpec(protocol);
   },
 });

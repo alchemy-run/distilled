@@ -1,0 +1,1220 @@
+{
+  "description": "Response fields as the server sends them. Multica's client parses some responses with a zod schema whose `.transform` renames `snake_case` fields to camelCase, and the reader types the operation after that step. Each rename here is the inverse of one of those transforms (packages/core/docs/schemas.ts and packages/core/api/schemas.ts in the spec mirror). The `json` tags in server/internal/handler confirm the docs, archived inbox, storage, member and guest limit, app call and feature fields (doc.go, doc_search.go, doc_comment.go, doc_task.go, doc_collab.go, inbox_archive.go, storage_cleanup.go, storage_limit.go, member_limit.go, app_call_limit.go, paid_feature.go in multica-ai/multica@bc80d22). The billing responses come from Multica's cloud service, whose source is not public, so only the client's schemas describe them. The transforms also fill in missing fields, so a field the server omits (`omitempty`) or the schema accepts as absent is optional here. `WorkspaceFeatures.features` maps a feature to an object with `state`; the client unwraps it to the string.",
+  "patches": [
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocFolder/members/workspaceId",
+      "path": "/shapes/ai.multica.api#DocFolder/members/workspace_id",
+      "before": "parentId"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocFolder/members/parentId",
+      "path": "/shapes/ai.multica.api#DocFolder/members/parent_id",
+      "before": "title"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocFolder/members/ownerId",
+      "path": "/shapes/ai.multica.api#DocFolder/members/owner_id",
+      "before": "createdByType"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocFolder/members/createdByType",
+      "path": "/shapes/ai.multica.api#DocFolder/members/created_by_type",
+      "before": "createdById"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocFolder/members/createdById",
+      "path": "/shapes/ai.multica.api#DocFolder/members/created_by_id",
+      "before": "createdAt"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocFolder/members/createdAt",
+      "path": "/shapes/ai.multica.api#DocFolder/members/created_at",
+      "before": "updatedAt"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocFolder/members/updatedAt",
+      "path": "/shapes/ai.multica.api#DocFolder/members/updated_at"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocSummary/members/workspaceId",
+      "path": "/shapes/ai.multica.api#DocSummary/members/workspace_id",
+      "before": "folderId"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocSummary/members/folderId",
+      "path": "/shapes/ai.multica.api#DocSummary/members/folder_id",
+      "before": "title"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocSummary/members/versionCount",
+      "path": "/shapes/ai.multica.api#DocSummary/members/version_count",
+      "before": "visibility"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocSummary/members/ownerId",
+      "path": "/shapes/ai.multica.api#DocSummary/members/owner_id",
+      "before": "createdByType"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocSummary/members/createdByType",
+      "path": "/shapes/ai.multica.api#DocSummary/members/created_by_type",
+      "before": "createdById"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocSummary/members/createdById",
+      "path": "/shapes/ai.multica.api#DocSummary/members/created_by_id",
+      "before": "updatedByType"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocSummary/members/updatedByType",
+      "path": "/shapes/ai.multica.api#DocSummary/members/updated_by_type",
+      "before": "updatedById"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocSummary/members/updatedById",
+      "path": "/shapes/ai.multica.api#DocSummary/members/updated_by_id",
+      "before": "createdAt"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocSummary/members/createdAt",
+      "path": "/shapes/ai.multica.api#DocSummary/members/created_at",
+      "before": "updatedAt"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocSummary/members/updatedAt",
+      "path": "/shapes/ai.multica.api#DocSummary/members/updated_at"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#Doc/members/workspaceId",
+      "path": "/shapes/ai.multica.api#Doc/members/workspace_id",
+      "before": "folderId"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#Doc/members/folderId",
+      "path": "/shapes/ai.multica.api#Doc/members/folder_id",
+      "before": "title"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#Doc/members/versionCount",
+      "path": "/shapes/ai.multica.api#Doc/members/version_count",
+      "before": "visibility"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#Doc/members/ownerId",
+      "path": "/shapes/ai.multica.api#Doc/members/owner_id",
+      "before": "createdByType"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#Doc/members/createdByType",
+      "path": "/shapes/ai.multica.api#Doc/members/created_by_type",
+      "before": "createdById"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#Doc/members/createdById",
+      "path": "/shapes/ai.multica.api#Doc/members/created_by_id",
+      "before": "updatedByType"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#Doc/members/updatedByType",
+      "path": "/shapes/ai.multica.api#Doc/members/updated_by_type",
+      "before": "updatedById"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#Doc/members/updatedById",
+      "path": "/shapes/ai.multica.api#Doc/members/updated_by_id",
+      "before": "createdAt"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#Doc/members/createdAt",
+      "path": "/shapes/ai.multica.api#Doc/members/created_at",
+      "before": "updatedAt"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#Doc/members/updatedAt",
+      "path": "/shapes/ai.multica.api#Doc/members/updated_at",
+      "before": "content"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/ai.multica.api#SearchDocResult/members/matchedSnippet/traits/smithy.api#required"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#SearchDocResult/members/workspaceId",
+      "path": "/shapes/ai.multica.api#SearchDocResult/members/workspace_id",
+      "before": "folderId"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#SearchDocResult/members/folderId",
+      "path": "/shapes/ai.multica.api#SearchDocResult/members/folder_id",
+      "before": "title"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#SearchDocResult/members/versionCount",
+      "path": "/shapes/ai.multica.api#SearchDocResult/members/version_count",
+      "before": "visibility"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#SearchDocResult/members/ownerId",
+      "path": "/shapes/ai.multica.api#SearchDocResult/members/owner_id",
+      "before": "createdByType"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#SearchDocResult/members/createdByType",
+      "path": "/shapes/ai.multica.api#SearchDocResult/members/created_by_type",
+      "before": "createdById"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#SearchDocResult/members/createdById",
+      "path": "/shapes/ai.multica.api#SearchDocResult/members/created_by_id",
+      "before": "updatedByType"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#SearchDocResult/members/updatedByType",
+      "path": "/shapes/ai.multica.api#SearchDocResult/members/updated_by_type",
+      "before": "updatedById"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#SearchDocResult/members/updatedById",
+      "path": "/shapes/ai.multica.api#SearchDocResult/members/updated_by_id",
+      "before": "createdAt"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#SearchDocResult/members/createdAt",
+      "path": "/shapes/ai.multica.api#SearchDocResult/members/created_at",
+      "before": "updatedAt"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#SearchDocResult/members/updatedAt",
+      "path": "/shapes/ai.multica.api#SearchDocResult/members/updated_at",
+      "before": "matchSource"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#SearchDocResult/members/matchSource",
+      "path": "/shapes/ai.multica.api#SearchDocResult/members/match_source",
+      "before": "matchedSnippet"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#SearchDocResult/members/matchedSnippet",
+      "path": "/shapes/ai.multica.api#SearchDocResult/members/matched_snippet"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocComment/members/docId",
+      "path": "/shapes/ai.multica.api#DocComment/members/doc_id",
+      "before": "parentId"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocComment/members/parentId",
+      "path": "/shapes/ai.multica.api#DocComment/members/parent_id",
+      "before": "authorType"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocComment/members/authorType",
+      "path": "/shapes/ai.multica.api#DocComment/members/author_type",
+      "before": "authorId"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocComment/members/authorId",
+      "path": "/shapes/ai.multica.api#DocComment/members/author_id",
+      "before": "content"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocComment/members/anchorQuote",
+      "path": "/shapes/ai.multica.api#DocComment/members/anchor_quote",
+      "before": "anchorPrefix"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocComment/members/anchorPrefix",
+      "path": "/shapes/ai.multica.api#DocComment/members/anchor_prefix",
+      "before": "anchorSuffix"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocComment/members/anchorSuffix",
+      "path": "/shapes/ai.multica.api#DocComment/members/anchor_suffix",
+      "before": "resolvedAt"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocComment/members/resolvedAt",
+      "path": "/shapes/ai.multica.api#DocComment/members/resolved_at",
+      "before": "resolvedByType"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocComment/members/resolvedByType",
+      "path": "/shapes/ai.multica.api#DocComment/members/resolved_by_type",
+      "before": "resolvedById"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocComment/members/resolvedById",
+      "path": "/shapes/ai.multica.api#DocComment/members/resolved_by_id",
+      "before": "createdAt"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocComment/members/createdAt",
+      "path": "/shapes/ai.multica.api#DocComment/members/created_at",
+      "before": "updatedAt"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocComment/members/updatedAt",
+      "path": "/shapes/ai.multica.api#DocComment/members/updated_at"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/ai.multica.api#DocTaskRun/members/failureReason/traits/smithy.api#required"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocTaskRun/members/agentId",
+      "path": "/shapes/ai.multica.api#DocTaskRun/members/agent_id",
+      "before": "docThreadId"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocTaskRun/members/docThreadId",
+      "path": "/shapes/ai.multica.api#DocTaskRun/members/doc_thread_id",
+      "before": "status"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocTaskRun/members/failureReason",
+      "path": "/shapes/ai.multica.api#DocTaskRun/members/failure_reason",
+      "before": "error"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocTaskRun/members/cancelledBy",
+      "path": "/shapes/ai.multica.api#DocTaskRun/members/cancelled_by",
+      "before": "createdAt"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocTaskRun/members/createdAt",
+      "path": "/shapes/ai.multica.api#DocTaskRun/members/created_at",
+      "before": "completedAt"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocTaskRun/members/completedAt",
+      "path": "/shapes/ai.multica.api#DocTaskRun/members/completed_at",
+      "before": "needsVerificationFrom"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocTaskRun/members/needsVerificationFrom",
+      "path": "/shapes/ai.multica.api#DocTaskRun/members/needs_verification_from",
+      "before": "canCancel"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocTaskRun/members/canCancel",
+      "path": "/shapes/ai.multica.api#DocTaskRun/members/can_cancel"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocVersion/members/docId",
+      "path": "/shapes/ai.multica.api#DocVersion/members/doc_id",
+      "before": "number"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocVersion/members/authorType",
+      "path": "/shapes/ai.multica.api#DocVersion/members/author_type",
+      "before": "authorId"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocVersion/members/authorId",
+      "path": "/shapes/ai.multica.api#DocVersion/members/author_id",
+      "before": "message"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocVersion/members/actionRef",
+      "path": "/shapes/ai.multica.api#DocVersion/members/action_ref",
+      "before": "taskId"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocVersion/members/taskId",
+      "path": "/shapes/ai.multica.api#DocVersion/members/task_id",
+      "before": "issueId"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocVersion/members/issueId",
+      "path": "/shapes/ai.multica.api#DocVersion/members/issue_id",
+      "before": "docThreadId"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocVersion/members/docThreadId",
+      "path": "/shapes/ai.multica.api#DocVersion/members/doc_thread_id",
+      "before": "docThreadQuote"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocVersion/members/docThreadQuote",
+      "path": "/shapes/ai.multica.api#DocVersion/members/doc_thread_quote",
+      "before": "contributors"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocVersion/members/createdAt",
+      "path": "/shapes/ai.multica.api#DocVersion/members/created_at",
+      "before": "updatedAt"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocVersion/members/updatedAt",
+      "path": "/shapes/ai.multica.api#DocVersion/members/updated_at",
+      "before": "content"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#DocCollabTicketCase0/members/expiresAt",
+      "path": "/shapes/ai.multica.api#DocCollabTicketCase0/members/expires_at",
+      "before": "state"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionSummary/members/autopilotAddon/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionSummary/members/planChange/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionSummary/members/scheduledPlanChange/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionSummary/members/trial/traits/smithy.api#required"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSubscriptionSummary/members/storageUpgrade",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionSummary/members/storage_upgrade",
+      "before": "entitlement"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSubscriptionSummary/members/billingInterval",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionSummary/members/billing_interval",
+      "before": "humanMembers"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSubscriptionSummary/members/humanMembers",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionSummary/members/human_members",
+      "before": "seatCapacity"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSubscriptionSummary/members/seatCapacity",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionSummary/members/seat_capacity",
+      "before": "cancelAtPeriodEnd"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSubscriptionSummary/members/cancelAtPeriodEnd",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionSummary/members/cancel_at_period_end",
+      "before": "graceUntil"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSubscriptionSummary/members/graceUntil",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionSummary/members/grace_until",
+      "before": "hasStripeCustomer"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSubscriptionSummary/members/hasStripeCustomer",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionSummary/members/has_stripe_customer",
+      "before": "availableActions"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSubscriptionSummary/members/availableActions",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionSummary/members/available_actions",
+      "before": "autopilotAddon"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSubscriptionSummary/members/autopilotAddon",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionSummary/members/autopilot_addon",
+      "before": "autopilotTrialRuns"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSubscriptionSummary/members/autopilotTrialRuns",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionSummary/members/autopilot_trial_runs",
+      "before": "autopilotPeriodStart"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSubscriptionSummary/members/autopilotPeriodStart",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionSummary/members/autopilot_period_start",
+      "before": "planChange"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSubscriptionSummary/members/planChange",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionSummary/members/plan_change",
+      "before": "scheduledPlanChange"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSubscriptionSummary/members/scheduledPlanChange",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionSummary/members/scheduled_plan_change",
+      "before": "trial"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSubscriptionSummaryStorageUpgrade/members/proBytes",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionSummaryStorageUpgrade/members/pro_bytes",
+      "before": "businessBytes"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSubscriptionSummaryStorageUpgrade/members/businessBytes",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionSummaryStorageUpgrade/members/business_bytes",
+      "before": "scaleBytes"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSubscriptionSummaryStorageUpgrade/members/scaleBytes",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionSummaryStorageUpgrade/members/scale_bytes",
+      "before": "trialBytes"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSubscriptionSummaryStorageUpgrade/members/trialBytes",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionSummaryStorageUpgrade/members/trial_bytes"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionEntitlements/members/currentPeriodEnd/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionEntitlements/members/snapshotExpiresAt/traits/smithy.api#required"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSubscriptionEntitlements/members/workspaceId",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionEntitlements/members/workspace_id",
+      "before": "plan"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSubscriptionEntitlements/members/currentPeriodEnd",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionEntitlements/members/current_period_end",
+      "before": "snapshotExpiresAt"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSubscriptionEntitlements/members/snapshotExpiresAt",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionEntitlements/members/snapshot_expires_at",
+      "before": "version"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/ai.multica.api#WorkspaceEntitlementLimitCase1/members/limit/traits/smithy.api#required"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSubscriptionEntitlementsLimits/members/autopilotRuns",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionEntitlementsLimits/members/autopilot_runs",
+      "before": "storageBytes"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSubscriptionEntitlementsLimits/members/storageBytes",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionEntitlementsLimits/members/storage_bytes",
+      "before": "dashboardHistoryDays"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSubscriptionEntitlementsLimits/members/dashboardHistoryDays",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionEntitlementsLimits/members/dashboard_history_days",
+      "before": "appToolCalls"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSubscriptionEntitlementsLimits/members/appToolCalls",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionEntitlementsLimits/members/app_tool_calls"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/ai.multica.api#WorkspaceSeatCapacity/members/activePurchase/traits/smithy.api#required"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSeatCapacity/members/pendingQuantity",
+      "path": "/shapes/ai.multica.api#WorkspaceSeatCapacity/members/pending_quantity",
+      "before": "activePurchase"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSeatCapacity/members/activePurchase",
+      "path": "/shapes/ai.multica.api#WorkspaceSeatCapacity/members/active_purchase"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/ai.multica.api#WorkspaceSeatPurchaseSummary/members/expiresAt/traits/smithy.api#required"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSeatPurchaseSummary/members/requestId",
+      "path": "/shapes/ai.multica.api#WorkspaceSeatPurchaseSummary/members/request_id",
+      "before": "targetSeats"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSeatPurchaseSummary/members/targetSeats",
+      "path": "/shapes/ai.multica.api#WorkspaceSeatPurchaseSummary/members/target_seats",
+      "before": "status"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSeatPurchaseSummary/members/expiresAt",
+      "path": "/shapes/ai.multica.api#WorkspaceSeatPurchaseSummary/members/expires_at"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionSummaryAvailableActions/members/changePlan/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionSummaryAvailableActions/members/checkPlanChange/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionSummaryAvailableActions/members/cancelScheduledPlanChange/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionSummaryAvailableActions/members/purchaseAutopilotRuns/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionSummaryAvailableActions/members/startTrial/traits/smithy.api#required"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSubscriptionSummaryAvailableActions/members/purchaseSeats",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionSummaryAvailableActions/members/purchase_seats",
+      "before": "changePlan"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSubscriptionSummaryAvailableActions/members/changePlan",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionSummaryAvailableActions/members/change_plan",
+      "before": "checkPlanChange"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSubscriptionSummaryAvailableActions/members/checkPlanChange",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionSummaryAvailableActions/members/check_plan_change",
+      "before": "cancelScheduledPlanChange"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSubscriptionSummaryAvailableActions/members/cancelScheduledPlanChange",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionSummaryAvailableActions/members/cancel_scheduled_plan_change",
+      "before": "purchaseAutopilotRuns"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSubscriptionSummaryAvailableActions/members/purchaseAutopilotRuns",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionSummaryAvailableActions/members/purchase_autopilot_runs",
+      "before": "startTrial"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSubscriptionSummaryAvailableActions/members/startTrial",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionSummaryAvailableActions/members/start_trial"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceAutopilotAddonSummary/members/purchasedRuns",
+      "path": "/shapes/ai.multica.api#WorkspaceAutopilotAddonSummary/members/purchased_runs",
+      "before": "periodStart"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceAutopilotAddonSummary/members/periodStart",
+      "path": "/shapes/ai.multica.api#WorkspaceAutopilotAddonSummary/members/period_start",
+      "before": "periodEnd"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceAutopilotAddonSummary/members/periodEnd",
+      "path": "/shapes/ai.multica.api#WorkspaceAutopilotAddonSummary/members/period_end"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspacePlanChangeHold/members/targetPlan",
+      "path": "/shapes/ai.multica.api#WorkspacePlanChangeHold/members/target_plan",
+      "before": "state"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/ai.multica.api#WorkspaceScheduledPlanChange/members/seats/traits/smithy.api#required"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceScheduledPlanChange/members/targetPlan",
+      "path": "/shapes/ai.multica.api#WorkspaceScheduledPlanChange/members/target_plan",
+      "before": "effectiveAt"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceScheduledPlanChange/members/effectiveAt",
+      "path": "/shapes/ai.multica.api#WorkspaceScheduledPlanChange/members/effective_at",
+      "before": "seats"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceTrial/members/startedAt",
+      "path": "/shapes/ai.multica.api#WorkspaceTrial/members/started_at",
+      "before": "endsAt"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceTrial/members/endsAt",
+      "path": "/shapes/ai.multica.api#WorkspaceTrial/members/ends_at"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceFeatureLimits/members/dashboardHistoryDays",
+      "path": "/shapes/ai.multica.api#WorkspaceFeatureLimits/members/dashboard_history_days"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/ai.multica.api#MemberLimit/members/limit/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/ai.multica.api#MemberLimit/members/members/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/ai.multica.api#MemberLimit/members/pendingInvitations/traits/smithy.api#required"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#MemberLimit/members/pendingInvitations",
+      "path": "/shapes/ai.multica.api#MemberLimit/members/pending_invitations"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/ai.multica.api#GuestLimit/members/limit/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/ai.multica.api#GuestLimit/members/guests/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/ai.multica.api#GuestLimit/members/pendingInvitations/traits/smithy.api#required"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#GuestLimit/members/pendingInvitations",
+      "path": "/shapes/ai.multica.api#GuestLimit/members/pending_invitations"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/ai.multica.api#StorageUsage/members/usedBytes/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/ai.multica.api#StorageUsage/members/limitBytes/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/ai.multica.api#StorageUsage/members/reached/traits/smithy.api#required"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#StorageUsage/members/usedBytes",
+      "path": "/shapes/ai.multica.api#StorageUsage/members/used_bytes",
+      "before": "limitBytes"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#StorageUsage/members/limitBytes",
+      "path": "/shapes/ai.multica.api#StorageUsage/members/limit_bytes",
+      "before": "reached"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#StorageCleanupPreview/members/previewId",
+      "path": "/shapes/ai.multica.api#StorageCleanupPreview/members/preview_id",
+      "before": "options"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#StorageCleanupPreview/members/unusedCheckFailed",
+      "path": "/shapes/ai.multica.api#StorageCleanupPreview/members/unused_check_failed"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#StorageCleanupOption/members/olderThanDays",
+      "path": "/shapes/ai.multica.api#StorageCleanupOption/members/older_than_days",
+      "before": "attachmentCount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#StorageCleanupOption/members/attachmentCount",
+      "path": "/shapes/ai.multica.api#StorageCleanupOption/members/attachment_count",
+      "before": "issueCount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#StorageCleanupOption/members/issueCount",
+      "path": "/shapes/ai.multica.api#StorageCleanupOption/members/issue_count",
+      "before": "unusedCount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#StorageCleanupOption/members/unusedCount",
+      "path": "/shapes/ai.multica.api#StorageCleanupOption/members/unused_count",
+      "before": "totalBytes"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#StorageCleanupOption/members/totalBytes",
+      "path": "/shapes/ai.multica.api#StorageCleanupOption/members/total_bytes"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#StorageCleanupResult/members/deletedCount",
+      "path": "/shapes/ai.multica.api#StorageCleanupResult/members/deleted_count",
+      "before": "freedBytes"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#StorageCleanupResult/members/freedBytes",
+      "path": "/shapes/ai.multica.api#StorageCleanupResult/members/freed_bytes",
+      "before": "hasMore"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#StorageCleanupResult/members/hasMore",
+      "path": "/shapes/ai.multica.api#StorageCleanupResult/members/has_more",
+      "before": "remainingCount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#StorageCleanupResult/members/remainingCount",
+      "path": "/shapes/ai.multica.api#StorageCleanupResult/members/remaining_count"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/ai.multica.api#AppCallUsage/members/used/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/ai.multica.api#AppCallUsage/members/limit/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/ai.multica.api#AppCallUsage/members/reached/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/ai.multica.api#AppCallUsage/members/resetAt/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/ai.multica.api#AppCallUsage/members/members/traits/smithy.api#required"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#AppCallUsage/members/resetAt",
+      "path": "/shapes/ai.multica.api#AppCallUsage/members/reset_at",
+      "before": "members"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#AppCallMemberUsage/members/userId",
+      "path": "/shapes/ai.multica.api#AppCallMemberUsage/members/user_id",
+      "before": "calls"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionPrices/members/autopilotAddon/traits/smithy.api#required"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSubscriptionPrices/members/autopilotAddon",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionPrices/members/autopilot_addon",
+      "before": "launchDiscount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSubscriptionPrices/members/launchDiscount",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionPrices/members/launch_discount",
+      "before": "planLimits"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSubscriptionPrices/members/planLimits",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionPrices/members/plan_limits"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSubscriptionPrice/members/unitAmount",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionPrice/members/unit_amount",
+      "before": "interval"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSubscriptionPrice/members/intervalCount",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionPrice/members/interval_count"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceAutopilotAddonPrice/members/unitAmount",
+      "path": "/shapes/ai.multica.api#WorkspaceAutopilotAddonPrice/members/unit_amount",
+      "before": "runsPerPack"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceAutopilotAddonPrice/members/runsPerPack",
+      "path": "/shapes/ai.multica.api#WorkspaceAutopilotAddonPrice/members/runs_per_pack"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/ai.multica.api#WorkspaceLaunchDiscount/members/durationInMonths/traits/smithy.api#required"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceLaunchDiscount/members/percentOff",
+      "path": "/shapes/ai.multica.api#WorkspaceLaunchDiscount/members/percent_off",
+      "before": "duration"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceLaunchDiscount/members/durationInMonths",
+      "path": "/shapes/ai.multica.api#WorkspaceLaunchDiscount/members/duration_in_months",
+      "before": "endsAt"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceLaunchDiscount/members/endsAt",
+      "path": "/shapes/ai.multica.api#WorkspaceLaunchDiscount/members/ends_at"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/ai.multica.api#WorkspacePlanLimit/members/dashboardHistoryDays/traits/smithy.api#required"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspacePlanLimit/members/dashboardHistoryDays",
+      "path": "/shapes/ai.multica.api#WorkspacePlanLimit/members/dashboard_history_days",
+      "before": "autopilotRuns"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspacePlanLimit/members/autopilotRuns",
+      "path": "/shapes/ai.multica.api#WorkspacePlanLimit/members/autopilot_runs",
+      "before": "appToolCalls"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspacePlanLimit/members/appToolCalls",
+      "path": "/shapes/ai.multica.api#WorkspacePlanLimit/members/app_tool_calls",
+      "before": "storageBytes"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspacePlanLimit/members/storageBytes",
+      "path": "/shapes/ai.multica.api#WorkspacePlanLimit/members/storage_bytes"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#CreateWorkspaceSubscriptionCheckoutResponse/members/requestId",
+      "path": "/shapes/ai.multica.api#CreateWorkspaceSubscriptionCheckoutResponse/members/request_id",
+      "before": "sessionId"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#CreateWorkspaceSubscriptionCheckoutResponse/members/sessionId",
+      "path": "/shapes/ai.multica.api#CreateWorkspaceSubscriptionCheckoutResponse/members/session_id",
+      "before": "url"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSubscriptionSeatReconcileResult/members/workspaceId",
+      "path": "/shapes/ai.multica.api#WorkspaceSubscriptionSeatReconcileResult/members/workspace_id",
+      "before": "action"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSeatPurchasePreview/members/currentSeats",
+      "path": "/shapes/ai.multica.api#WorkspaceSeatPurchasePreview/members/current_seats",
+      "before": "additionalSeats"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSeatPurchasePreview/members/additionalSeats",
+      "path": "/shapes/ai.multica.api#WorkspaceSeatPurchasePreview/members/additional_seats",
+      "before": "resultingSeats"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSeatPurchasePreview/members/resultingSeats",
+      "path": "/shapes/ai.multica.api#WorkspaceSeatPurchasePreview/members/resulting_seats",
+      "before": "purchaseVersion"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSeatPurchasePreview/members/purchaseVersion",
+      "path": "/shapes/ai.multica.api#WorkspaceSeatPurchasePreview/members/purchase_version",
+      "before": "currency"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSeatPurchasePreview/members/prorationAmount",
+      "path": "/shapes/ai.multica.api#WorkspaceSeatPurchasePreview/members/proration_amount",
+      "before": "nextInvoiceAmount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSeatPurchasePreview/members/nextInvoiceAmount",
+      "path": "/shapes/ai.multica.api#WorkspaceSeatPurchasePreview/members/next_invoice_amount",
+      "before": "quotedAt"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceSeatPurchasePreview/members/quotedAt",
+      "path": "/shapes/ai.multica.api#WorkspaceSeatPurchasePreview/members/quoted_at"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#PurchaseWorkspaceSeatsResponse/members/requestId",
+      "path": "/shapes/ai.multica.api#PurchaseWorkspaceSeatsResponse/members/request_id",
+      "before": "currentSeats"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#PurchaseWorkspaceSeatsResponse/members/currentSeats",
+      "path": "/shapes/ai.multica.api#PurchaseWorkspaceSeatsResponse/members/current_seats",
+      "before": "additionalSeats"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#PurchaseWorkspaceSeatsResponse/members/additionalSeats",
+      "path": "/shapes/ai.multica.api#PurchaseWorkspaceSeatsResponse/members/additional_seats",
+      "before": "resultingSeats"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#PurchaseWorkspaceSeatsResponse/members/resultingSeats",
+      "path": "/shapes/ai.multica.api#PurchaseWorkspaceSeatsResponse/members/resulting_seats",
+      "before": "currency"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#PurchaseWorkspaceSeatsResponse/members/prorationAmount",
+      "path": "/shapes/ai.multica.api#PurchaseWorkspaceSeatsResponse/members/proration_amount",
+      "before": "nextInvoiceAmount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#PurchaseWorkspaceSeatsResponse/members/nextInvoiceAmount",
+      "path": "/shapes/ai.multica.api#PurchaseWorkspaceSeatsResponse/members/next_invoice_amount",
+      "before": "status"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/ai.multica.api#WorkspacePlanChangePreview/members/effectiveAt/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/ai.multica.api#WorkspacePlanChangePreview/members/autopilotRunsLimitAfter/traits/smithy.api#required"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspacePlanChangePreview/members/currentPlan",
+      "path": "/shapes/ai.multica.api#WorkspacePlanChangePreview/members/current_plan",
+      "before": "targetPlan"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspacePlanChangePreview/members/targetPlan",
+      "path": "/shapes/ai.multica.api#WorkspacePlanChangePreview/members/target_plan",
+      "before": "interval"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspacePlanChangePreview/members/subscriptionVersion",
+      "path": "/shapes/ai.multica.api#WorkspacePlanChangePreview/members/subscription_version",
+      "before": "currency"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspacePlanChangePreview/members/prorationAmount",
+      "path": "/shapes/ai.multica.api#WorkspacePlanChangePreview/members/proration_amount",
+      "before": "nextInvoiceAmount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspacePlanChangePreview/members/nextInvoiceAmount",
+      "path": "/shapes/ai.multica.api#WorkspacePlanChangePreview/members/next_invoice_amount",
+      "before": "invoiceNow"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspacePlanChangePreview/members/invoiceNow",
+      "path": "/shapes/ai.multica.api#WorkspacePlanChangePreview/members/invoice_now",
+      "before": "quotedAt"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspacePlanChangePreview/members/quotedAt",
+      "path": "/shapes/ai.multica.api#WorkspacePlanChangePreview/members/quoted_at",
+      "before": "effectiveAt"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspacePlanChangePreview/members/effectiveAt",
+      "path": "/shapes/ai.multica.api#WorkspacePlanChangePreview/members/effective_at",
+      "before": "autopilotRunsLimitAfter"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspacePlanChangePreview/members/autopilotRunsLimitAfter",
+      "path": "/shapes/ai.multica.api#WorkspacePlanChangePreview/members/autopilot_runs_limit_after"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/ai.multica.api#ChangeWorkspacePlanResponse/members/effectiveAt/traits/smithy.api#required"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#ChangeWorkspacePlanResponse/members/previousPlan",
+      "path": "/shapes/ai.multica.api#ChangeWorkspacePlanResponse/members/previous_plan",
+      "before": "interval"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#ChangeWorkspacePlanResponse/members/prorationAmount",
+      "path": "/shapes/ai.multica.api#ChangeWorkspacePlanResponse/members/proration_amount",
+      "before": "invoiceNow"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#ChangeWorkspacePlanResponse/members/invoiceNow",
+      "path": "/shapes/ai.multica.api#ChangeWorkspacePlanResponse/members/invoice_now",
+      "before": "effectiveAt"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#ChangeWorkspacePlanResponse/members/effectiveAt",
+      "path": "/shapes/ai.multica.api#ChangeWorkspacePlanResponse/members/effective_at"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#CreateWorkspaceAutopilotAddonCheckoutResponse/members/sessionId",
+      "path": "/shapes/ai.multica.api#CreateWorkspaceAutopilotAddonCheckoutResponse/members/session_id",
+      "before": "url"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#WorkspaceAutopilotAddonCheckout/members/sessionId",
+      "path": "/shapes/ai.multica.api#WorkspaceAutopilotAddonCheckout/members/session_id",
+      "before": "status"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#ArchivedInboxPage/members/nextCursor",
+      "path": "/shapes/ai.multica.api#ArchivedInboxPage/members/next_cursor",
+      "before": "hasMore"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#ArchivedInboxPage/members/hasMore",
+      "path": "/shapes/ai.multica.api#ArchivedInboxPage/members/has_more"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/ai.multica.api#ArchivedInboxFacets/members/unreadCount",
+      "path": "/shapes/ai.multica.api#ArchivedInboxFacets/members/unread_count"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/ai.multica.api#WorkspaceFeature",
+      "value": {
+        "type": "structure",
+        "members": {
+          "state": {
+            "target": "ai.multica.api#WorkspaceFeatureState",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/ai.multica.api#WorkspaceFeaturesFeaturesMap/value/target",
+      "value": "ai.multica.api#WorkspaceFeature"
+    }
+  ]
+}

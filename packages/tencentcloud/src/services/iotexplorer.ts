@@ -713,6 +713,7 @@ export interface CreatePrivateCARequest {
   CertName: string;
   CertText: string;
   VerifyCertText: string;
+  InstanceId?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1222,6 +1223,7 @@ export interface DeletePositionSpaceResponse {
 }
 export interface DeletePrivateCARequest {
   CertName: string;
+  InstanceId?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1230,6 +1232,7 @@ export interface DeletePrivateCAResponse {
 }
 export interface DeleteProductPrivateCARequest {
   ProductId: string;
+  InstanceId?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -2464,6 +2467,7 @@ export interface DescribePositionFenceListResponse {
 }
 export interface DescribePrivateCARequest {
   CertName: string;
+  InstanceId?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -2485,6 +2489,7 @@ export interface DescribePrivateCABindedProductsRequest {
   CertName: string;
   Offset: number;
   Limit: number;
+  InstanceId?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -2499,6 +2504,7 @@ export interface DescribePrivateCABindedProductsResponse {
   RequestId?: string | undefined;
 }
 export interface DescribePrivateCAsRequest {
+  InstanceId?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -2509,6 +2515,7 @@ export interface DescribePrivateCAsResponse {
 }
 export interface DescribeProductCARequest {
   ProductId: string;
+  InstanceId?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -3463,18 +3470,18 @@ export interface InvokeAISearchServiceRequest {
   ProductId: string;
   DeviceName: string;
   Query: string;
-  SummaryLang?: string | undefined;
-  ChannelId?: number | undefined;
   EnableSummary?: boolean | undefined;
+  SummaryLang?: string | undefined;
+  SearchMode?: number | undefined;
+  TimeZone?: string | undefined;
   StartTimeMs?: number | undefined;
   EndTimeMs?: number | undefined;
-  TimeZone?: string | undefined;
-  SearchMode?: number | undefined;
+  Order?: string | undefined;
   Limit?: number | undefined;
+  WithTaskInfo?: boolean | undefined;
+  ChannelId?: number | undefined;
   VectorSearchRadius?: number | undefined;
   VectorSearchTopK?: number | undefined;
-  Order?: string | undefined;
-  WithTaskInfo?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -4561,6 +4568,7 @@ export interface UpdatePrivateCARequest {
   CertName: string;
   CertText: string;
   VerifyCertText: string;
+  InstanceId?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -4570,6 +4578,7 @@ export interface UpdatePrivateCAResponse {
 export interface UpdateProductPrivateCARequest {
   ProductId: string;
   CertName: string;
+  InstanceId?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -10151,6 +10160,7 @@ function __c38(j: number): any {
       return S.suspend(() =>
         S.Struct({
           CertName: S.String,
+          InstanceId: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "iotexplorer", version: "2019-04-23", action: "DescribePrivateCA" }),
@@ -10190,6 +10200,7 @@ function __c40(j: number): any {
           CertName: S.String,
           Offset: S.Number,
           Limit: S.Number,
+          InstanceId: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -10223,6 +10234,7 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          InstanceId: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "iotexplorer", version: "2019-04-23", action: "DescribePrivateCAs" }),
@@ -10249,6 +10261,7 @@ function __c43(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ProductId: S.String,
+          InstanceId: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "iotexplorer", version: "2019-04-23", action: "DescribeProductCA" }),
@@ -12241,18 +12254,18 @@ function __c119(j: number): any {
           ProductId: S.String,
           DeviceName: S.String,
           Query: S.String,
-          SummaryLang: S.optional(S.String),
-          ChannelId: S.optional(S.Number),
           EnableSummary: S.optional(S.Boolean),
+          SummaryLang: S.optional(S.String),
+          SearchMode: S.optional(S.Number),
+          TimeZone: S.optional(S.String),
           StartTimeMs: S.optional(S.Number),
           EndTimeMs: S.optional(S.Number),
-          TimeZone: S.optional(S.String),
-          SearchMode: S.optional(S.Number),
+          Order: S.optional(S.String),
           Limit: S.optional(S.Number),
+          WithTaskInfo: S.optional(S.Boolean),
+          ChannelId: S.optional(S.Number),
           VectorSearchRadius: S.optional(S.Number),
           VectorSearchTopK: S.optional(S.Number),
-          Order: S.optional(S.String),
-          WithTaskInfo: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -14346,6 +14359,7 @@ function __c209(j: number): any {
           CertName: S.String,
           CertText: S.String,
           VerifyCertText: S.String,
+          InstanceId: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "iotexplorer", version: "2019-04-23", action: "UpdatePrivateCA" }),
@@ -14360,6 +14374,7 @@ function __c210(j: number): any {
         S.Struct({
           ProductId: S.String,
           CertName: S.String,
+          InstanceId: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -14798,6 +14813,7 @@ function __c231(j: number): any {
           CertName: S.String,
           CertText: S.String,
           VerifyCertText: S.String,
+          InstanceId: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "iotexplorer", version: "2019-04-23", action: "CreatePrivateCA" }),
@@ -15838,6 +15854,7 @@ function __c276(j: number): any {
       return S.suspend(() =>
         S.Struct({
           CertName: S.String,
+          InstanceId: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "iotexplorer", version: "2019-04-23", action: "DeletePrivateCA" }),
@@ -15851,6 +15868,7 @@ function __c277(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ProductId: S.String,
+          InstanceId: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({

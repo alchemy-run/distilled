@@ -224,6 +224,10 @@ export interface BulkCreateThreatIntelEventRelationshipsResponse {
   /** Number of errors encountered */
   errorCount: number;
 }
+/** Dataset-specific attributes as a JSON object, at most 16 KiB when serialized. Accepted only for datasets that support event attributes. */
+export type BulkCreateThreatIntelEventsRequestDataItemDatasetAttributes = {
+  [key: string]: unknown | undefined;
+};
 export type BulkCreateThreatIntelEventsRequestDataItemIndicator =
   BulkCreateThreatIntelEventRelationshipsRequestDataItemIndicatorsItem;
 /** Array of indicators for this event. Supports multiple indicators per event for complex scenarios. */
@@ -243,6 +247,8 @@ export interface BulkCreateThreatIntelEventsRequestDataItem {
   attacker?: string | null | undefined;
   attackerCountry?: string | undefined;
   category: string;
+  /** Dataset-specific attributes as a JSON object, at most 16 KiB when serialized. Accepted only for datasets that support event attributes. */
+  datasetAttributes?: BulkCreateThreatIntelEventsRequestDataItemDatasetAttributes | undefined;
   datasetId?: string | undefined;
   date: string;
   event: string;
@@ -328,6 +334,7 @@ export interface BulkCreateThreatIntelIndicatorsRequestIndicator {
   tlp?: string | undefined;
   value: string;
 }
+/** Indicators to create, at least 1. Accounts outside Cloudforce One may send up to 100 per request. */
 export type BulkCreateThreatIntelIndicatorsRequestIndicators =
   Array<BulkCreateThreatIntelIndicatorsRequestIndicator>;
 export interface BulkCreateThreatIntelIndicatorsRequest {
@@ -337,6 +344,7 @@ export interface BulkCreateThreatIntelIndicatorsRequest {
   datasetId: string;
   /** Global flag to automatically create indicator types if they don't exist. Individual indicators can override this with their own autoCreateType flag. When false, a non-analytics dataset still accepts pre-approved types (the same list event create accepts, such as BITCOIN or ERC-20) and registers them on first use. Analytics datasets do not check registered types. */
   autoCreateType?: boolean | undefined;
+  /** Indicators to create, at least 1. Accounts outside Cloudforce One may send up to 100 per request. */
   indicators: BulkCreateThreatIntelIndicatorsRequestIndicators;
 }
 export type BulkCreateThreatIntelIndicatorsResponse = number;
@@ -1433,6 +1441,8 @@ export interface CreateThreatIntelDatasetAccessPermissionsResponse {
   updatedAt: string;
   uuid: string;
 }
+/** Dataset-specific attributes as a JSON object, at most 16 KiB when serialized. Accepted only for datasets that support event attributes. */
+export type CreateThreatIntelEventRequestDatasetAttributes = { [key: string]: unknown | undefined };
 export type CreateThreatIntelEventRequestIndicator =
   BulkCreateThreatIntelEventRelationshipsRequestDataItemIndicatorsItem;
 /** Array of indicators for this event. Supports multiple indicators per event for complex scenarios. */
@@ -1461,6 +1471,8 @@ export interface CreateThreatIntelEventRequest {
   attacker?: string | null | undefined;
   attackerCountry?: string | undefined;
   category: string;
+  /** Dataset-specific attributes as a JSON object, at most 16 KiB when serialized. Accepted only for datasets that support event attributes. */
+  datasetAttributes?: CreateThreatIntelEventRequestDatasetAttributes | undefined;
   datasetId?: string | undefined;
   date: string;
   event: string;
@@ -1579,7 +1591,9 @@ export interface CreateThreatIntelEventLegacyTagResponse {
 export interface CreateThreatIntelEventQueryRequest {
   /** Account ID. */
   accountId: string;
-  /** Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. */
+  /** Validate the request, including whether the saved view can have alerts, without saving anything. Returns the view as it would be saved (id 0 on create), or the same error the request would return. Does not check name uniqueness. */
+  dryRun?: boolean | undefined;
+  /** Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a `saved_view_alert_*` reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported. */
   alertEnabled?: boolean | undefined;
   /** Deprecated and ignored: saved-query alerting and rules were removed. */
   alertRollupEnabled?: boolean | undefined;
@@ -1597,7 +1611,7 @@ export interface CreateThreatIntelEventQueryRequest {
 export interface CreateThreatIntelEventQueryResponse {
   /** Account ID */
   accountId: number;
-  /** Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. */
+  /** Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a `saved_view_alert_*` reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported. */
   alertEnabled: boolean;
   /** Deprecated: saved-query alerting and rules were removed. Always false. */
   alertRollupEnabled: boolean;
@@ -2986,7 +3000,9 @@ export interface EditThreatIntelEventQueryRequest {
   accountId: string;
   /** Event query ID */
   queryId: number;
-  /** Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. */
+  /** Validate the request, including whether the saved view can have alerts, without saving anything. Returns the view as it would be saved (id 0 on create), or the same error the request would return. Does not check name uniqueness. */
+  dryRun?: boolean | undefined;
+  /** Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a `saved_view_alert_*` reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported. */
   alertEnabled?: boolean | undefined;
   /** Deprecated and ignored: saved-query alerting and rules were removed. */
   alertRollupEnabled?: boolean | undefined;
@@ -3004,7 +3020,7 @@ export interface EditThreatIntelEventQueryRequest {
 export interface EditThreatIntelEventQueryResponse {
   /** Account ID */
   accountId: number;
-  /** Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. */
+  /** Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a `saved_view_alert_*` reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported. */
   alertEnabled: boolean;
   /** Deprecated: saved-query alerting and rules were removed. Always false. */
   alertRollupEnabled: boolean;
@@ -4807,7 +4823,7 @@ export interface GetThreatIntelEventQueryRequest {
 export interface GetThreatIntelEventQueryResponse {
   /** Account ID */
   accountId: number;
-  /** Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. */
+  /** Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a `saved_view_alert_*` reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported. */
   alertEnabled: boolean;
   /** Deprecated: saved-query alerting and rules were removed. Always false. */
   alertRollupEnabled: boolean;
@@ -6505,7 +6521,7 @@ export interface ListThreatIntelEventQueriesRequest {
 export interface ListThreatIntelEventQueriesResponseResultItem {
   /** Account ID */
   accountId: number;
-  /** Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. */
+  /** Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a `saved_view_alert_*` reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported. */
   alertEnabled: boolean;
   /** Deprecated: saved-query alerting and rules were removed. Always false. */
   alertRollupEnabled: boolean;
@@ -8561,6 +8577,8 @@ export interface ListThreatSignalIndicatorsRequest {
   feedId?: string | undefined;
   /** Article UUID filter. Omit to include indicators from every article. */
   articleId?: string | undefined;
+  /** Exact indicator value filter, for example `evil.example` or a full URL. Unlike `search`, it matches the whole value only. */
+  value?: string | undefined;
   /** NFC-normalized and trimmed, case-insensitive literal substring search of indicator values. Requires 3-500 Unicode code points; the upper code-point bound is described here because OpenAPI string length cannot precisely express it without imposing UTF-16 semantics. */
   search?: string | undefined;
   /** Number of indicators per cursor page, from 1 to 100. Defaults to 20. */
@@ -8569,17 +8587,26 @@ export interface ListThreatSignalIndicatorsRequest {
   sort?: string | undefined;
   /** When true on the first page, count matching indicators and return an exact total. Defaults to false; cursor pages do not recalculate totals. */
   includeTotal?: boolean | undefined;
-  /** Opaque cursor from the previous response's `pagination.cursor`. When provided, page size, ordering, and filters come from the cursor. Sending `per_page`, `sort`, `include_total`, `feed_id`, `article_id`, or `search` alongside it returns a 400 `CursorFilterConflictError`. */
+  /** Opaque cursor from the previous response's `pagination.cursor`. When provided, page size, ordering, and filters come from the cursor. Sending `per_page`, `sort`, `include_total`, `feed_id`, `article_id`, `value`, or `search` alongside it returns a 400 `CursorFilterConflictError`. */
   cursor?: string | undefined;
+}
+/** Beta. The Threat Event that carried this indicator for this article, and when. Null when none did or it is not recorded. */
+export interface ListThreatSignalIndicatorsResponseIndicatorEvent {
+  id: string;
+  publishedAt: string;
 }
 export interface ListThreatSignalIndicatorsResponseIndicator {
   articleId: string;
   articleTitle: string | null;
   /** Threat Events dataset identifier for navigating from this indicator. Null when the account feeds dataset mapping is unavailable. */
   datasetId: string | null;
+  /** Beta. The Threat Event that carried this indicator for this article, and when. Null when none did or it is not recorded. */
+  event: ListThreatSignalIndicatorsResponseIndicatorEvent | null;
   feedDisplayName: string | null;
   feedId: string;
   id: string;
+  /** Beta. When this article first mentioned the indicator; reprocessing keeps it. Null when not recorded. */
+  observedAt: string | null;
   type: string;
   value: string;
 }
@@ -9128,7 +9155,9 @@ export interface ReplaceThreatIntelEventQueryRequest {
   accountId: string;
   /** Event query ID */
   queryId: number;
-  /** Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. */
+  /** Validate the request, including whether the saved view can have alerts, without saving anything. Returns the view as it would be saved (id 0 on create), or the same error the request would return. Does not check name uniqueness. */
+  dryRun?: boolean | undefined;
+  /** Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a `saved_view_alert_*` reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported. */
   alertEnabled?: boolean | undefined;
   /** Deprecated and ignored: saved-query alerting and rules were removed. */
   alertRollupEnabled?: boolean | undefined;
@@ -9146,7 +9175,7 @@ export interface ReplaceThreatIntelEventQueryRequest {
 export interface ReplaceThreatIntelEventQueryResponse {
   /** Account ID */
   accountId: number;
-  /** Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. */
+  /** Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a `saved_view_alert_*` reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported. */
   alertEnabled: boolean;
   /** Deprecated: saved-query alerting and rules were removed. Always false. */
   alertRollupEnabled: boolean;
@@ -14746,7 +14775,7 @@ export const listThreatSignalIndicators: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(2752, __c172, 0) as any as S.Schema<ListThreatSignalIndicatorsRequest>,
-    output: __S(2756, __c172, 4) as any as S.Schema<ListThreatSignalIndicatorsResponse>,
+    output: __S(2757, __c172, 5) as any as S.Schema<ListThreatSignalIndicatorsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -15662,6 +15691,7 @@ function __c3(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           queryId: S.Number.pipe(T.Label("query_id")),
+          dryRun: S.optional(S.Boolean.pipe(T.Query("dry_run"))),
           alertEnabled: S.optional(S.Boolean.pipe(T.Body("alert_enabled"))),
           alertRollupEnabled: S.optional(S.Boolean.pipe(T.Body("alert_rollup_enabled"))),
           displayJson: S.optional(S.NullOr(S.String).pipe(T.Body("display_json"))),
@@ -20506,6 +20536,7 @@ function __c172(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           feedId: S.optional(S.String.pipe(T.Query("feed_id"))),
           articleId: S.optional(S.String.pipe(T.Query("article_id"))),
+          value: S.optional(S.String.pipe(T.Query())),
           search: S.optional(S.String.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
           sort: S.optional(S.String.pipe(T.Query())),
@@ -20524,19 +20555,28 @@ function __c172(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
+          publishedAt: S.String.pipe(T.Body("published_at")),
+        }),
+      ).annotate({ identifier: "ListThreatSignalIndicatorsResponseIndicatorEvent" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           articleId: S.String.pipe(T.Body("article_id")),
           articleTitle: S.NullOr(S.String).pipe(T.Body("article_title")),
           datasetId: S.NullOr(S.String).pipe(T.Body("dataset_id")),
+          event: S.NullOr(__S(2753, __c172, 1)),
           feedDisplayName: S.NullOr(S.String).pipe(T.Body("feed_display_name")),
           feedId: S.String.pipe(T.Body("feed_id")),
           id: S.String,
+          observedAt: S.NullOr(S.String).pipe(T.Body("observed_at")),
           type: S.String,
           value: S.String,
         }),
       ).annotate({ identifier: "ListThreatSignalIndicatorsResponseIndicator" });
-    case 2:
-      return S.Array(__S(2753, __c172, 1));
     case 3:
+      return S.Array(__S(2754, __c172, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
@@ -20548,11 +20588,11 @@ function __c172(j: number): any {
           totalCountIsExact: S.Boolean.pipe(T.Body("total_count_is_exact")),
         }),
       ).annotate({ identifier: "ListThreatSignalIndicatorsResponsePagination" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          indicators: __S(2754, __c172, 2),
-          pagination: __S(2755, __c172, 3),
+          indicators: __S(2755, __c172, 3),
+          pagination: __S(2756, __c172, 4),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListThreatSignalIndicatorsResponse" });
@@ -21143,6 +21183,7 @@ function __c192(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           queryId: S.Number.pipe(T.Label("query_id")),
+          dryRun: S.optional(S.Boolean.pipe(T.Query("dry_run"))),
           alertEnabled: S.optional(S.Boolean.pipe(T.Body("alert_enabled"))),
           alertRollupEnabled: S.optional(S.Boolean.pipe(T.Body("alert_rollup_enabled"))),
           displayJson: S.optional(S.NullOr(S.String).pipe(T.Body("display_json"))),
@@ -23318,6 +23359,7 @@ function __c266(j: number): any {
           attacker: S.optional(S.NullOr(S.String)),
           attackerCountry: S.optional(S.String),
           category: S.String,
+          datasetAttributes: S.optional(__S(4224, __c264, 0)),
           datasetId: S.optional(S.String),
           date: S.String,
           event: S.String,
@@ -23524,6 +23566,7 @@ function __c277(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          dryRun: S.optional(S.Boolean.pipe(T.Query("dry_run"))),
           alertEnabled: S.optional(S.Boolean.pipe(T.Body("alert_enabled"))),
           alertRollupEnabled: S.optional(S.Boolean.pipe(T.Body("alert_rollup_enabled"))),
           displayJson: S.optional(S.NullOr(S.String).pipe(T.Body("display_json"))),
@@ -23699,6 +23742,7 @@ function __c283(j: number): any {
           attacker: S.optional(S.NullOr(S.String)),
           attackerCountry: S.optional(S.String),
           category: S.String,
+          datasetAttributes: S.optional(__S(4224, __c264, 0)),
           datasetId: S.optional(S.String),
           date: S.String,
           event: S.String,

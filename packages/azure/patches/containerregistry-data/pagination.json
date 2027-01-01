@@ -1,0 +1,35 @@
+{
+  "description": "Page the repository, manifest and tag lists on the `Link` response header. ACR follows the Docker Registry v2 API: the next page is the `rel=\"next\"` URL of an RFC 8288 `Link` header (`</acr/v1/_catalog?last=repo-2&n=2>; rel=\"next\"`), whose `last` query value the next call sends back; the JSON body has no next link. Azure's official client reads it the same way (azure-sdk-for-python `azure-containerregistry` `_container_registry_client.py` reads `headers[\"Link\"]` through `_parse_next_link`; https://docs.docker.com/registry/spec/api/#pagination). Swap the swagger's body `nextLink` cursor on Get Repositories for link mode and and add link mode to Get Manifests and Get Tags, which the swagger leaves unpaged.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.azure.containerregistry_data#ContainerRegistryGetRepositories/traits/smithy.api#paginated",
+      "value": {
+        "mode": "link",
+        "inputToken": "last",
+        "items": "repositories",
+        "pageSize": "n"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.azure.containerregistry_data#ContainerRegistryGetManifests/traits/smithy.api#paginated",
+      "value": {
+        "mode": "link",
+        "inputToken": "last",
+        "items": "manifests",
+        "pageSize": "n"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.azure.containerregistry_data#ContainerRegistryGetTags/traits/smithy.api#paginated",
+      "value": {
+        "mode": "link",
+        "inputToken": "last",
+        "items": "tags",
+        "pageSize": "n"
+      }
+    }
+  ]
+}

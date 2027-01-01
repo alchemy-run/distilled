@@ -287,6 +287,8 @@ export type PropertyOperator =
   | "semver_wildcard"
   | "icontains_multi"
   | "not_icontains_multi";
+/** Event properties */
+export type EventPropertyFilterType = "event";
 export type EventPropertyFilterValueCase0Item = string | number | boolean;
 export type EventPropertyFilterValueCase0List = Array<EventPropertyFilterValueCase0Item>;
 export type EventPropertyFilterValue =
@@ -299,9 +301,11 @@ export interface EventPropertyFilter {
   label?: string | null | undefined;
   operator?: PropertyOperator | (string & {}) | null | undefined;
   /** Event properties */
-  type?: string | undefined;
+  type?: EventPropertyFilterType | (string & {}) | undefined;
   value?: EventPropertyFilterValue | null | undefined;
 }
+/** Person properties */
+export type PersonPropertyFilterType = "person";
 export type PersonPropertyFilterValueCase0Item = string | number | boolean;
 export type PersonPropertyFilterValueCase0List = Array<PersonPropertyFilterValueCase0Item>;
 export type PersonPropertyFilterValue =
@@ -314,9 +318,11 @@ export interface PersonPropertyFilter {
   label?: string | null | undefined;
   operator: PropertyOperator | (string & {});
   /** Person properties */
-  type?: string | undefined;
+  type?: PersonPropertyFilterType | (string & {}) | undefined;
   value?: PersonPropertyFilterValue | null | undefined;
 }
+/** Top-level columns on the persons table (e.g. created_at), not properties JSON */
+export type PersonMetadataPropertyFilterType = "person_metadata";
 export type PersonMetadataPropertyFilterValueCase0Item = string | number | boolean;
 export type PersonMetadataPropertyFilterValueCase0List =
   Array<PersonMetadataPropertyFilterValueCase0Item>;
@@ -330,10 +336,11 @@ export interface PersonMetadataPropertyFilter {
   label?: string | null | undefined;
   operator: PropertyOperator | (string & {});
   /** Top-level columns on the persons table (e.g. created_at), not properties JSON */
-  type?: string | undefined;
+  type?: PersonMetadataPropertyFilterType | (string & {}) | undefined;
   value?: PersonMetadataPropertyFilterValue | null | undefined;
 }
 export type Key10 = "tag_name" | "text" | "href" | "selector";
+export type ElementPropertyFilterType = "element";
 export type ElementPropertyFilterValueCase0Item = string | number | boolean;
 export type ElementPropertyFilterValueCase0List = Array<ElementPropertyFilterValueCase0Item>;
 export type ElementPropertyFilterValue =
@@ -345,9 +352,10 @@ export interface ElementPropertyFilter {
   key: Key10 | (string & {});
   label?: string | null | undefined;
   operator: PropertyOperator | (string & {});
-  type?: string | undefined;
+  type?: ElementPropertyFilterType | (string & {}) | undefined;
   value?: ElementPropertyFilterValue | null | undefined;
 }
+export type EventMetadataPropertyFilterType = "event_metadata";
 export type EventMetadataPropertyFilterValueCase0Item = string | number | boolean;
 export type EventMetadataPropertyFilterValueCase0List =
   Array<EventMetadataPropertyFilterValueCase0Item>;
@@ -360,9 +368,10 @@ export interface EventMetadataPropertyFilter {
   key: string;
   label?: string | null | undefined;
   operator: PropertyOperator | (string & {});
-  type?: string | undefined;
+  type?: EventMetadataPropertyFilterType | (string & {}) | undefined;
   value?: EventMetadataPropertyFilterValue | null | undefined;
 }
+export type SessionPropertyFilterType = "session";
 export type SessionPropertyFilterValueCase0Item = string | number | boolean;
 export type SessionPropertyFilterValueCase0List = Array<SessionPropertyFilterValueCase0Item>;
 export type SessionPropertyFilterValue =
@@ -374,19 +383,21 @@ export interface SessionPropertyFilter {
   key: string;
   label?: string | null | undefined;
   operator: PropertyOperator | (string & {});
-  type?: string | undefined;
+  type?: SessionPropertyFilterType | (string & {}) | undefined;
   value?: SessionPropertyFilterValue | null | undefined;
 }
+export type CohortPropertyFilterKey = "id";
+export type CohortPropertyFilterType = "cohort";
 export interface CohortPropertyFilter {
   /** Set by the feature flag API when the cohort is deleted or does not exist. */
   cohort_deleted?: boolean | null | undefined;
   /** Set by the feature flag API when the cohort does not exist, so it cannot be restored. */
   cohort_missing?: boolean | null | undefined;
   cohort_name?: string | null | undefined;
-  key?: string | undefined;
+  key?: CohortPropertyFilterKey | (string & {}) | undefined;
   label?: string | null | undefined;
   operator?: PropertyOperator | (string & {}) | null | undefined;
-  type?: string | undefined;
+  type?: CohortPropertyFilterType | (string & {}) | undefined;
   value: number;
 }
 export type RecordingPropertyFilterKey =
@@ -394,6 +405,7 @@ export type RecordingPropertyFilterKey =
   | "active_seconds"
   | "inactive_seconds"
   | (string & {});
+export type RecordingPropertyFilterType = "recording";
 export type RecordingPropertyFilterValueCase0Item = string | number | boolean;
 export type RecordingPropertyFilterValueCase0List = Array<RecordingPropertyFilterValueCase0Item>;
 export type RecordingPropertyFilterValue =
@@ -405,9 +417,10 @@ export interface RecordingPropertyFilter {
   key: RecordingPropertyFilterKey;
   label?: string | null | undefined;
   operator: PropertyOperator | (string & {});
-  type?: string | undefined;
+  type?: RecordingPropertyFilterType | (string & {}) | undefined;
   value?: RecordingPropertyFilterValue | null | undefined;
 }
+export type LogEntryPropertyFilterType = "log_entry";
 export type LogEntryPropertyFilterValueCase0Item = string | number | boolean;
 export type LogEntryPropertyFilterValueCase0List = Array<LogEntryPropertyFilterValueCase0Item>;
 export type LogEntryPropertyFilterValue =
@@ -419,10 +432,11 @@ export interface LogEntryPropertyFilter {
   key: string;
   label?: string | null | undefined;
   operator: PropertyOperator | (string & {});
-  type?: string | undefined;
+  type?: LogEntryPropertyFilterType | (string & {}) | undefined;
   value?: LogEntryPropertyFilterValue | null | undefined;
 }
 export type GroupPropertyFilterGroupKeyNamesMap = { [key: string]: string | undefined };
+export type GroupPropertyFilterType = "group";
 export type GroupPropertyFilterValueCase0Item = string | number | boolean;
 export type GroupPropertyFilterValueCase0List = Array<GroupPropertyFilterValueCase0Item>;
 export type GroupPropertyFilterValue =
@@ -436,9 +450,11 @@ export interface GroupPropertyFilter {
   key: string;
   label?: string | null | undefined;
   operator: PropertyOperator | (string & {});
-  type?: string | undefined;
+  type?: GroupPropertyFilterType | (string & {}) | undefined;
   value?: GroupPropertyFilterValue | null | undefined;
 }
+/** Event property with "$feature/" prepended */
+export type FeaturePropertyFilterType = "feature";
 export type FeaturePropertyFilterValueCase0Item = string | number | boolean;
 export type FeaturePropertyFilterValueCase0List = Array<FeaturePropertyFilterValueCase0Item>;
 export type FeaturePropertyFilterValue =
@@ -451,9 +467,13 @@ export interface FeaturePropertyFilter {
   label?: string | null | undefined;
   operator: PropertyOperator | (string & {});
   /** Event property with "$feature/" prepended */
-  type?: string | undefined;
+  type?: FeaturePropertyFilterType | (string & {}) | undefined;
   value?: FeaturePropertyFilterValue | null | undefined;
 }
+/** Only flag_evaluates_to operator is allowed for flag dependencies */
+export type FlagPropertyFilterOperator = "flag_evaluates_to";
+/** Feature flag dependency */
+export type FlagPropertyFilterType = "flag";
 /** The value can be true, false, or a variant name */
 export type FlagPropertyFilterValue = boolean | string;
 export interface FlagPropertyFilter {
@@ -461,12 +481,13 @@ export interface FlagPropertyFilter {
   key: string;
   label?: string | null | undefined;
   /** Only flag_evaluates_to operator is allowed for flag dependencies */
-  operator?: string | undefined;
+  operator?: FlagPropertyFilterOperator | (string & {}) | undefined;
   /** Feature flag dependency */
-  type?: string | undefined;
+  type?: FlagPropertyFilterType | (string & {}) | undefined;
   /** The value can be true, false, or a variant name */
   value: FlagPropertyFilterValue;
 }
+export type HogQLPropertyFilterType = "hogql";
 export type HogQLPropertyFilterValueCase0Item = string | number | boolean;
 export type HogQLPropertyFilterValueCase0List = Array<HogQLPropertyFilterValueCase0Item>;
 export type HogQLPropertyFilterValue =
@@ -477,12 +498,14 @@ export type HogQLPropertyFilterValue =
 export interface HogQLPropertyFilter {
   key: string;
   label?: string | null | undefined;
-  type?: string | undefined;
+  type?: HogQLPropertyFilterType | (string & {}) | undefined;
   value?: HogQLPropertyFilterValue | null | undefined;
 }
+export type EmptyPropertyFilterType = "empty";
 export interface EmptyPropertyFilter {
-  type?: string | undefined;
+  type?: EmptyPropertyFilterType | (string & {}) | undefined;
 }
+export type DataWarehousePropertyFilterType = "data_warehouse";
 export type DataWarehousePropertyFilterValueCase0Item = string | number | boolean;
 export type DataWarehousePropertyFilterValueCase0List =
   Array<DataWarehousePropertyFilterValueCase0Item>;
@@ -495,9 +518,10 @@ export interface DataWarehousePropertyFilter {
   key: string;
   label?: string | null | undefined;
   operator: PropertyOperator | (string & {});
-  type?: string | undefined;
+  type?: DataWarehousePropertyFilterType | (string & {}) | undefined;
   value?: DataWarehousePropertyFilterValue | null | undefined;
 }
+export type DataWarehousePersonPropertyFilterType = "data_warehouse_person_property";
 export type DataWarehousePersonPropertyFilterValueCase0Item = string | number | boolean;
 export type DataWarehousePersonPropertyFilterValueCase0List =
   Array<DataWarehousePersonPropertyFilterValueCase0Item>;
@@ -510,9 +534,10 @@ export interface DataWarehousePersonPropertyFilter {
   key: string;
   label?: string | null | undefined;
   operator: PropertyOperator | (string & {});
-  type?: string | undefined;
+  type?: DataWarehousePersonPropertyFilterType | (string & {}) | undefined;
   value?: DataWarehousePersonPropertyFilterValue | null | undefined;
 }
+export type ErrorTrackingIssueFilterType = "error_tracking_issue";
 export type ErrorTrackingIssueFilterValueCase0Item = string | number | boolean;
 export type ErrorTrackingIssueFilterValueCase0List = Array<ErrorTrackingIssueFilterValueCase0Item>;
 export type ErrorTrackingIssueFilterValue =
@@ -524,7 +549,7 @@ export interface ErrorTrackingIssueFilter {
   key: string;
   label?: string | null | undefined;
   operator: PropertyOperator | (string & {});
-  type?: string | undefined;
+  type?: ErrorTrackingIssueFilterType | (string & {}) | undefined;
   value?: ErrorTrackingIssueFilterValue | null | undefined;
 }
 export type LogPropertyFilterType = "log" | "log_attribute" | "log_resource_attribute";
@@ -538,6 +563,7 @@ export interface LogPropertyFilter {
   type: LogPropertyFilterType | (string & {});
   value?: LogPropertyFilterValue | null | undefined;
 }
+export type MetricPropertyFilterType = "metric_attribute";
 export type MetricPropertyFilterValueCase0Item = string | number | boolean;
 export type MetricPropertyFilterValueCase0List = Array<MetricPropertyFilterValueCase0Item>;
 export type MetricPropertyFilterValue =
@@ -549,7 +575,7 @@ export interface MetricPropertyFilter {
   key: string;
   label?: string | null | undefined;
   operator: PropertyOperator | (string & {});
-  type?: string | undefined;
+  type?: MetricPropertyFilterType | (string & {}) | undefined;
   value?: MetricPropertyFilterValue | null | undefined;
 }
 export type SpanPropertyFilterType = "span" | "span_attribute" | "span_resource_attribute";
@@ -563,6 +589,7 @@ export interface SpanPropertyFilter {
   type: SpanPropertyFilterType | (string & {});
   value?: SpanPropertyFilterValue | null | undefined;
 }
+export type RevenueAnalyticsPropertyFilterType = "revenue_analytics";
 export type RevenueAnalyticsPropertyFilterValueCase0Item = string | number | boolean;
 export type RevenueAnalyticsPropertyFilterValueCase0List =
   Array<RevenueAnalyticsPropertyFilterValueCase0Item>;
@@ -575,9 +602,11 @@ export interface RevenueAnalyticsPropertyFilter {
   key: string;
   label?: string | null | undefined;
   operator: PropertyOperator | (string & {});
-  type?: string | undefined;
+  type?: RevenueAnalyticsPropertyFilterType | (string & {}) | undefined;
   value?: RevenueAnalyticsPropertyFilterValue | null | undefined;
 }
+/** Customer analytics account custom property -- the key is the property definition id */
+export type AccountCustomPropertyFilterType = "account_custom_property";
 export type AccountCustomPropertyFilterValueCase0Item = string | number | boolean;
 export type AccountCustomPropertyFilterValueCase0List =
   Array<AccountCustomPropertyFilterValueCase0Item>;
@@ -591,9 +620,10 @@ export interface AccountCustomPropertyFilter {
   label?: string | null | undefined;
   operator: PropertyOperator | (string & {});
   /** Customer analytics account custom property -- the key is the property definition id */
-  type?: string | undefined;
+  type?: AccountCustomPropertyFilterType | (string & {}) | undefined;
   value?: AccountCustomPropertyFilterValue | null | undefined;
 }
+export type WorkflowVariablePropertyFilterType = "workflow_variable";
 export type WorkflowVariablePropertyFilterValueCase0Item = string | number | boolean;
 export type WorkflowVariablePropertyFilterValueCase0List =
   Array<WorkflowVariablePropertyFilterValueCase0Item>;
@@ -606,7 +636,7 @@ export interface WorkflowVariablePropertyFilter {
   key: string;
   label?: string | null | undefined;
   operator: PropertyOperator | (string & {});
-  type?: string | undefined;
+  type?: WorkflowVariablePropertyFilterType | (string & {}) | undefined;
   value?: WorkflowVariablePropertyFilterValue | null | undefined;
 }
 export type BehavioralPropertyFilterEventFiltersItem =
@@ -619,6 +649,8 @@ export type BehavioralPropertyFilterEventFiltersList =
   Array<BehavioralPropertyFilterEventFiltersItem>;
 export type BehavioralEventSource = "events" | "actions";
 export type TimeUnitType = "day" | "week" | "month" | "year";
+/** Person performed (or didn't perform) an event in a time window. ClickHouse-only -- not evaluable by flags or CDP */
+export type BehavioralPropertyFilterType = "behavioral";
 export type InlineBehavioralType = "performed_event" | "performed_event_multiple";
 export interface BehavioralPropertyFilter {
   /** Extra property filters the matching events must satisfy. Deliberately excludes nested behavioral/cohort filters and groups */
@@ -640,7 +672,7 @@ export interface BehavioralPropertyFilter {
   /** Relative time window size, paired with time_interval */
   time_value?: number | null | undefined;
   /** Person performed (or didn't perform) an event in a time window. ClickHouse-only -- not evaluable by flags or CDP */
-  type?: string | undefined;
+  type?: BehavioralPropertyFilterType | (string & {}) | undefined;
   value: InlineBehavioralType | (string & {});
 }
 export type DashboardFilterPropertiesItem =
@@ -694,6 +726,7 @@ export type AccountPersonsActorsQueryFixedPropertiesItem =
   | EmptyPropertyFilter;
 export type AccountPersonsActorsQueryFixedPropertiesList =
   Array<AccountPersonsActorsQueryFixedPropertiesItem>;
+export type AccountPersonsActorsQueryKind = "ActorsQuery";
 export type BounceRatePageViewMode =
   | "count_pageviews"
   | "uniq_urls"
@@ -868,7 +901,7 @@ export interface HogQLQueryModifiers {
   /** Remove provably redundant casts and nullability wrappers (e.g. `toString(String)`, `assumeNotNull(non_nullable)`, dead `ifNull` fallbacks) using inferred expression types */
   typeAwareCastSimplification?: boolean | null | undefined;
   useMaterializedViews?: boolean | null | undefined;
-  /** Read events from the native JSON events table (`true`) or the legacy events table (`false`). When unset, a staff person's tab switch or `ph_new_events_schema` cookie applies, then the project. A project reads the native table once PostHog has moved it there. Before that, it can opt in early by storing `true` here in its project settings. A stored `false` is ignored. */
+  /** Has no effect. Every query reads the events table of its project. The field stays so that requests and saved queries that still send it remain valid. */
   useNewEventsSchema?: boolean | null | undefined;
   usePreaggregatedIntermediateResults?: boolean | null | undefined;
   /** Try to automatically convert HogQL queries to use preaggregated tables at the AST level * */
@@ -1058,6 +1091,8 @@ export interface WarehouseSuggestionNote {
   view_name: string;
 }
 export type ActorsQueryResponseWarehouseSuggestionsList = Array<WarehouseSuggestionNote>;
+/** Tells warning kinds apart in the shared `warnings` list */
+export type DataWarehouseSyncWarningType = "warehouse_sync";
 export interface DataWarehouseSyncWarning {
   /** True when the last sync is still within the table's sync interval, so the data is current and the warning only says it will stop updating (a sync paused recently). False or absent when the data is out of date. */
   data_is_current?: boolean | null | undefined;
@@ -1076,23 +1111,27 @@ export interface DataWarehouseSyncWarning {
   /** Name of the warehouse table the warning refers to */
   table_name: string;
   /** Tells warning kinds apart in the shared `warnings` list */
-  type?: string | undefined;
+  type?: DataWarehouseSyncWarningType | (string & {}) | undefined;
 }
 /** Resource types the user has access restrictions on, referenced by the query, e.g. ["insight", "dashboard"] */
 export type AccessControlFilterWarningResourcesList = Array<string>;
+/** Tells warning kinds apart in the shared `warnings` list */
+export type AccessControlFilterWarningType = "access_control";
 export interface AccessControlFilterWarning {
   /** Human-readable warning shown to the user */
   message: string;
   /** Resource types the user has access restrictions on, referenced by the query, e.g. ["insight", "dashboard"] */
   resources: AccessControlFilterWarningResourcesList;
   /** Tells warning kinds apart in the shared `warnings` list */
-  type?: string | undefined;
+  type?: AccessControlFilterWarningType | (string & {}) | undefined;
 }
+/** Tells warning kinds apart in the shared `warnings` list */
+export type BreakdownNotAppliedWarningType = "breakdown_not_applied";
 export interface BreakdownNotAppliedWarning {
   /** Human-readable warning shown to the user */
   message: string;
   /** Tells warning kinds apart in the shared `warnings` list */
-  type?: string | undefined;
+  type?: BreakdownNotAppliedWarningType | (string & {}) | undefined;
 }
 export type ActorsQueryResponseWarningsItem =
   | DataWarehouseSyncWarning
@@ -1129,7 +1168,10 @@ export interface ActorsQueryResponse {
   warnings?: ActorsQueryResponseWarningsList | null | undefined;
 }
 export type AccountPersonsActorsQuerySelectList = Array<string>;
+export type AccountUsersQueryKind = "AccountUsersQuery";
 export interface QueryLogTags {
+  /** `<canvas id>:<source version id>` of the canvas that runs this query, if any. */
+  canvasRef?: string | null | undefined;
   /** Name of the query, preferably unique. For example web_analytics_vitals */
   name?: string | null | undefined;
   /** Short id of the saved Web analytics filter preset this query was run under, if any. */
@@ -1142,7 +1184,7 @@ export interface QueryLogTags {
 export interface AccountUsersQuery {
   /** ID of the account whose users to list. */
   accountId: string;
-  kind?: string | undefined;
+  kind?: AccountUsersQueryKind | (string & {}) | undefined;
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
   response?: ActorsQueryResponse | null | undefined;
@@ -1155,7 +1197,9 @@ export interface AccountPersonsActorsQuery {
   filterTestAccounts?: boolean | null | undefined;
   /** Currently only person filters supported. No filters for querying groups. See `filter_conditions()` in actor_strategies.py. */
   fixedProperties?: AccountPersonsActorsQueryFixedPropertiesList | null | undefined;
-  kind?: string | undefined;
+  /** Automatically include event distinct IDs for actors from a trends query. Defaults to true. */
+  includeEventDistinctIds?: boolean | null | undefined;
+  kind?: AccountPersonsActorsQueryKind | (string & {}) | undefined;
   limit?: number | null | undefined;
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
@@ -2924,6 +2968,7 @@ function __c16(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
+          canvasRef: S.optional(S.NullOr(S.String)),
           name: S.optional(S.NullOr(S.String)),
           presetId: S.optional(S.NullOr(S.String)),
           productKey: S.optional(S.NullOr(S.String)),
@@ -2946,6 +2991,7 @@ function __c16(j: number): any {
         S.Struct({
           filterTestAccounts: S.optional(S.NullOr(S.Boolean)),
           fixedProperties: S.optional(S.NullOr(__S(491, __c15, 11))),
+          includeEventDistinctIds: S.optional(S.NullOr(S.Boolean)),
           kind: S.optional(S.String),
           limit: S.optional(S.NullOr(S.Number)),
           modifiers: S.optional(S.NullOr(__S(502, __c15, 22))),

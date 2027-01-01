@@ -121,22 +121,12 @@ export interface DisableContentScanRequest {
   /** Defines an identifier. */
   zoneId: string;
 }
-export type DisableContentScanResponseResultList = Array<unknown>;
-export type DisableContentScanResponseResult =
-  | unknown
-  | DisableContentScanResponseResultList
-  | string;
-export type DisableContentScanResponse = DisableContentScanResponseResult;
+export type DisableContentScanResponse = unknown | null;
 export interface EnableContentScanRequest {
   /** Defines an identifier. */
   zoneId: string;
 }
-export type EnableContentScanResponseResultList = Array<unknown>;
-export type EnableContentScanResponseResult =
-  | unknown
-  | EnableContentScanResponseResultList
-  | string;
-export type EnableContentScanResponse = EnableContentScanResponseResult;
+export type EnableContentScanResponse = unknown | null;
 export interface GetContentScanRequest {
   /** Defines an identifier. */
   zoneId: string;
@@ -240,7 +230,7 @@ export const disableContentScan: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(20, __c5, 0) as any as S.Schema<DisableContentScanRequest>,
-  output: __S(26, __c6, 2) as any as S.Schema<DisableContentScanResponse>,
+  output: __S(24, __c6, 0) as any as S.Schema<DisableContentScanResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -258,7 +248,7 @@ export const enableContentScan: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(28, __c7, 0) as any as S.Schema<EnableContentScanRequest>,
-  output: __S(26, __c6, 2) as any as S.Schema<EnableContentScanResponse>,
+  output: __S(24, __c6, 0) as any as S.Schema<EnableContentScanResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -452,11 +442,7 @@ function __c5(j: number): any {
 function __c6(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
-    case 1:
-      return S.Union([S.Unknown, __S(24, __c6, 0), S.String]);
-    case 2:
-      return S.suspend(() => __S(25, __c6, 1).pipe(T.EnvelopePayloadRoot())).annotate({
+      return S.suspend(() => S.NullOr(S.Unknown).pipe(T.EnvelopePayloadRoot())).annotate({
         identifier: "DisableContentScanResponse",
       });
   }

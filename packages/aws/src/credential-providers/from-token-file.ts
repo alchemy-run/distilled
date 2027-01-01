@@ -31,9 +31,9 @@ export interface FromTokenFileOptions {
  */
 export const tokenFileSource = (options: FromTokenFileOptions = {}): CredentialSource =>
   Effect.gen(function* () {
-    const webIdentityTokenFile = options.webIdentityTokenFile ?? env(ENV_TOKEN_FILE);
-    const roleArn = options.roleArn ?? env(ENV_ROLE_ARN);
-    const roleSessionName = options.roleSessionName ?? env(ENV_ROLE_SESSION_NAME);
+    const webIdentityTokenFile = options.webIdentityTokenFile ?? (yield* env(ENV_TOKEN_FILE));
+    const roleArn = options.roleArn ?? (yield* env(ENV_ROLE_ARN));
+    const roleSessionName = options.roleSessionName ?? (yield* env(ENV_ROLE_SESSION_NAME));
     if (!webIdentityTokenFile || !roleArn) {
       return yield* new CredentialSourceError({
         message: "Web identity configuration not specified",

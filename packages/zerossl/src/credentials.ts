@@ -11,6 +11,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -57,4 +58,11 @@ export const CredentialsFromEnv = /*@__PURE__*/ Layer.effect(
 
 /** A fixed credentials layer. */
 export const layer = (config: Config | Effect.Effect<Config>) =>
-  Layer.succeed(Credentials, Effect.isEffect(config) ? config : Effect.succeed(config));
+  Layer.effect(
+    Credentials,
+    Effect.isEffect(config)
+      ? Effect.succeed(config)
+      : Effect.map(checkBaseUrl("ZeroSSL apiBaseUrl", config.apiBaseUrl), (apiBaseUrl) =>
+          Effect.succeed({ ...config, apiBaseUrl }),
+        ),
+  );

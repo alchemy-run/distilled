@@ -83,6 +83,7 @@ const spec: SdkSpec = {
     commonErrorClasses: [],
     serviceErrors: "HuggingFaceServiceErrors",
     protocol: "HuggingFaceProtocol",
+    noAuth: { protocol: "HuggingFacePublicProtocol", contextType: "HuggingFacePublicOpContext" },
     retry: "Retry.Retry",
   },
 

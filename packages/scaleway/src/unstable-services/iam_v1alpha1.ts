@@ -108,7 +108,16 @@ export interface SamlCertificate {
   /** The SRN of the SAML certificate. */
   srn?: string | undefined;
 }
-export type CheckPermissionsRequestPermissionsList = Array<unknown>;
+export interface CheckPermissionsRequestPermission {
+  service?: string | undefined;
+  name?: string | undefined;
+  action?: string | undefined;
+  /** One of project_id, organization_id is required. */
+  project_id?: string | null | undefined;
+  /** One of project_id, organization_id is required. */
+  organization_id?: string | null | undefined;
+}
+export type CheckPermissionsRequestPermissionsList = Array<CheckPermissionsRequestPermission>;
 export interface CheckPermissionsRequest {
   permissions?: CheckPermissionsRequestPermissionsList | undefined;
 }
@@ -257,8 +266,24 @@ export interface CreateGroupRequest {
   /** Tags associated with the group (maximum of 10 tags). */
   tags?: CreateGroupRequestTagsList | undefined;
 }
+/** Names of permission sets bound to the rule. */
+export type RuleSpecsPermissionSetNamesList = Array<unknown>;
+/** List of Project IDs the rule is scoped to. One of project_ids, organization_id is required. */
+export type RuleSpecsProjectIdsList = Array<unknown>;
+export interface RuleSpecs {
+  /** Names of permission sets bound to the rule. */
+  permission_set_names?: RuleSpecsPermissionSetNamesList | null | undefined;
+  /** Condition expression to evaluate. */
+  condition?: string | undefined;
+  /** List of Project IDs the rule is scoped to. One of project_ids, organization_id is required. */
+  project_ids?: RuleSpecsProjectIdsList | null | undefined;
+  /** ID of Organization the rule is scoped to. One of project_ids, organization_id is required. */
+  organization_id?: string | null | undefined;
+  /** Select whether the rule should remove the permissions instead of granting them. */
+  deny?: boolean | undefined;
+}
 /** Rules of the policy to create. */
-export type CreatePolicyRequestRulesList = Array<unknown>;
+export type CreatePolicyRequestRulesList = Array<RuleSpecs>;
 /** Tags associated with the policy (maximum of 10 tags). */
 export type CreatePolicyRequestTagsList = Array<string>;
 export interface CreatePolicyRequest {
@@ -294,6 +319,7 @@ export interface ScimToken {
   created_at?: string | null | undefined;
   /** (RFC 3339 format) */
   expires_at?: string | null | undefined;
+  srn?: string | undefined;
 }
 export interface CreateScimTokenResponse {
   /** The SCIM token metadata. */
@@ -508,6 +534,8 @@ export interface EnableOrganizationScimRequest {
   organization_id: string;
 }
 export interface Scim {
+  /** SRN of the SCIM configuration. */
+  srn?: string | undefined;
   /** ID of the SCIM configuration. */
   id?: string | undefined;
   /** Date and time of SCIM configuration creation. (RFC 3339 format) */
@@ -1195,7 +1223,7 @@ export interface SetOrganizationAliasRequest {
   alias?: string | undefined;
 }
 /** Rules of the policy to set. */
-export type SetRulesRequestRulesList = Array<unknown>;
+export type SetRulesRequestRulesList = Array<RuleSpecs>;
 export interface SetRulesRequest {
   /** Id of policy to update. */
   policy_id: string;
@@ -1344,7 +1372,7 @@ export interface ValidateUserMFAOTPRequest {
   one_time_password?: Redacted.Redacted<string> | undefined;
 }
 /** List of recovery codes usable for this OTP method. */
-export type ValidateUserMFAOTPResponseRecoveryCodesList = Array<string>;
+export type ValidateUserMFAOTPResponseRecoveryCodesList = Array<Redacted.Redacted<string>>;
 export interface ValidateUserMFAOTPResponse {
   /** List of recovery codes usable for this OTP method. */
   recovery_codes?: ValidateUserMFAOTPResponseRecoveryCodesList | undefined;
@@ -1410,8 +1438,8 @@ export const checkPermissions: API.OperationMethod<
   CheckPermissionsError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(248, __c31, 0) as any as S.Schema<CheckPermissionsRequest>,
-  output: __S(251, __c31, 3) as any as S.Schema<CheckPermissionsResponse>,
+  input: __S(250, __c31, 2) as any as S.Schema<CheckPermissionsRequest>,
+  output: __S(253, __c31, 5) as any as S.Schema<CheckPermissionsResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -1428,8 +1456,8 @@ export const clonePolicy: API.OperationMethod<
   ClonePolicyError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c48, 0) as any as S.Schema<ClonePolicyRequest>,
-  output: __S(392, __c49, 0) as any as S.Schema<Policy>,
+  input: __S(376, __c47, 0) as any as S.Schema<ClonePolicyRequest>,
+  output: __S(384, __c48, 0) as any as S.Schema<Policy>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -1446,8 +1474,8 @@ export const createAPIKey: API.OperationMethod<
   CreateAPIKeyError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c60, 0) as any as S.Schema<CreateAPIKeyRequest>,
-  output: __S(488, __c61, 0) as any as S.Schema<APIKey>,
+  input: __S(472, __c59, 0) as any as S.Schema<CreateAPIKeyRequest>,
+  output: __S(480, __c60, 0) as any as S.Schema<APIKey>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -1464,8 +1492,8 @@ export const createApplication: API.OperationMethod<
   CreateApplicationError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(584, __c73, 0) as any as S.Schema<CreateApplicationRequest>,
-  output: __S(592, __c74, 0) as any as S.Schema<Application>,
+  input: __S(576, __c72, 0) as any as S.Schema<CreateApplicationRequest>,
+  output: __S(584, __c73, 0) as any as S.Schema<Application>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -1482,7 +1510,7 @@ export const createGroup: API.OperationMethod<
   CreateGroupError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(680, __c85, 0) as any as S.Schema<CreateGroupRequest>,
+  input: __S(672, __c84, 0) as any as S.Schema<CreateGroupRequest>,
   output: __S(16, __c2, 0) as any as S.Schema<Group>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -1500,8 +1528,8 @@ export const createPolicy: API.OperationMethod<
   CreatePolicyError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c94, 0) as any as S.Schema<CreatePolicyRequest>,
-  output: __S(392, __c49, 0) as any as S.Schema<Policy>,
+  input: __S(744, __c93, 0) as any as S.Schema<CreatePolicyRequest>,
+  output: __S(384, __c48, 0) as any as S.Schema<Policy>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -1518,8 +1546,8 @@ export const createScimToken: API.OperationMethod<
   CreateScimTokenError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(760, __c95, 0) as any as S.Schema<CreateScimTokenRequest>,
-  output: __S(761, __c95, 1) as any as S.Schema<CreateScimTokenResponse>,
+  input: __S(768, __c96, 0) as any as S.Schema<CreateScimTokenRequest>,
+  output: __S(769, __c96, 1) as any as S.Schema<CreateScimTokenResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -1843,7 +1871,7 @@ export const getAPIKey: API.OperationMethod<
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c28, 0) as any as S.Schema<GetAPIKeyRequest>,
-  output: __S(488, __c61, 0) as any as S.Schema<APIKey>,
+  output: __S(480, __c60, 0) as any as S.Schema<APIKey>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -1861,7 +1889,7 @@ export const getApplication: API.OperationMethod<
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(232, __c29, 0) as any as S.Schema<GetApplicationRequest>,
-  output: __S(592, __c74, 0) as any as S.Schema<Application>,
+  output: __S(584, __c73, 0) as any as S.Schema<Application>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -1892,8 +1920,8 @@ export type GetJWTError = ScalewayOpError;
 /** Get a JWT */
 export const getJWT: API.OperationMethod<GetJWTRequest, JWT, GetJWTError, ScalewayOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(264, __c33, 0) as any as S.Schema<GetJWTRequest>,
-    output: __S(272, __c34, 0) as any as S.Schema<JWT>,
+    input: __S(256, __c32, 0) as any as S.Schema<GetJWTRequest>,
+    output: __S(264, __c33, 0) as any as S.Schema<JWT>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -1906,8 +1934,8 @@ export type GetLogError = ScalewayOpError;
 /** Get a log Retrieve information about a log, specified by the `log_id` parameter. The log's full details, including `id`, `ip`, `user_agent`, `action`, `bearer_id`, `resource_type` and `resource_id` are returned in the response. */
 export const getLog: API.OperationMethod<GetLogRequest, Log, GetLogError, ScalewayOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(280, __c35, 0) as any as S.Schema<GetLogRequest>,
-    output: __S(288, __c36, 0) as any as S.Schema<Log>,
+    input: __S(272, __c34, 0) as any as S.Schema<GetLogRequest>,
+    output: __S(280, __c35, 0) as any as S.Schema<Log>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -1924,8 +1952,8 @@ export const getOrganization: API.OperationMethod<
   GetOrganizationError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(296, __c37, 0) as any as S.Schema<GetOrganizationRequest>,
-  output: __S(304, __c38, 0) as any as S.Schema<Organization>,
+  input: __S(288, __c36, 0) as any as S.Schema<GetOrganizationRequest>,
+  output: __S(296, __c37, 0) as any as S.Schema<Organization>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -1942,7 +1970,7 @@ export const getOrganizationSaml: API.OperationMethod<
   GetOrganizationSamlError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(312, __c39, 0) as any as S.Schema<GetOrganizationSamlRequest>,
+  input: __S(304, __c38, 0) as any as S.Schema<GetOrganizationSamlRequest>,
   output: __S(201, __c25, 1) as any as S.Schema<Saml>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -1960,7 +1988,7 @@ export const getOrganizationScim: API.OperationMethod<
   GetOrganizationScimError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c40, 0) as any as S.Schema<GetOrganizationScimRequest>,
+  input: __S(312, __c39, 0) as any as S.Schema<GetOrganizationScimRequest>,
   output: __S(216, __c27, 0) as any as S.Schema<Scim>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -1978,8 +2006,8 @@ export const getOrganizationSecuritySettings: API.OperationMethod<
   GetOrganizationSecuritySettingsError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(328, __c41, 0) as any as S.Schema<GetOrganizationSecuritySettingsRequest>,
-  output: __S(336, __c42, 0) as any as S.Schema<OrganizationSecuritySettings>,
+  input: __S(320, __c40, 0) as any as S.Schema<GetOrganizationSecuritySettingsRequest>,
+  output: __S(328, __c41, 0) as any as S.Schema<OrganizationSecuritySettings>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -1996,8 +2024,8 @@ export const getPolicy: API.OperationMethod<
   GetPolicyError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(344, __c43, 0) as any as S.Schema<GetPolicyRequest>,
-  output: __S(392, __c49, 0) as any as S.Schema<Policy>,
+  input: __S(336, __c42, 0) as any as S.Schema<GetPolicyRequest>,
+  output: __S(384, __c48, 0) as any as S.Schema<Policy>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2014,8 +2042,8 @@ export const getQuotum: API.OperationMethod<
   GetQuotumError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c44, 0) as any as S.Schema<GetQuotumRequest>,
-  output: __S(362, __c45, 2) as any as S.Schema<Quotum>,
+  input: __S(344, __c43, 0) as any as S.Schema<GetQuotumRequest>,
+  output: __S(354, __c44, 2) as any as S.Schema<Quotum>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2032,7 +2060,7 @@ export const getSamlCertificate: API.OperationMethod<
   GetSamlCertificateError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c46, 0) as any as S.Schema<GetSamlCertificateRequest>,
+  input: __S(360, __c45, 0) as any as S.Schema<GetSamlCertificateRequest>,
   output: __S(144, __c18, 0) as any as S.Schema<SamlCertificate>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -2049,8 +2077,8 @@ export const getScimToken: API.OperationMethod<
   GetScimTokenError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(376, __c47, 0) as any as S.Schema<GetScimTokenRequest>,
-  output: __S(768, __c96, 0) as any as S.Schema<ScimToken>,
+  input: __S(368, __c46, 0) as any as S.Schema<GetScimTokenRequest>,
+  output: __S(776, __c97, 0) as any as S.Schema<ScimToken>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2067,7 +2095,7 @@ export const getSSHKey: API.OperationMethod<
   GetSSHKeyError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c50, 0) as any as S.Schema<GetSSHKeyRequest>,
+  input: __S(392, __c49, 0) as any as S.Schema<GetSSHKeyRequest>,
   output: __S(40, __c5, 0) as any as S.Schema<SSHKey>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -2081,7 +2109,7 @@ export type GetUserError = ScalewayOpError;
 /** Get a given user Retrieve information about a user, specified by the `user_id` parameter. The user's full details, including `id`, `email`, `organization_id`, `status` and `mfa` are returned in the response. */
 export const getUser: API.OperationMethod<GetUserRequest, User, GetUserError, ScalewayOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(408, __c51, 0) as any as S.Schema<GetUserRequest>,
+    input: __S(400, __c50, 0) as any as S.Schema<GetUserRequest>,
     output: __S(56, __c7, 0) as any as S.Schema<User>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
@@ -2098,8 +2126,8 @@ export const getUserConnections: API.OperationMethod<
   GetUserConnectionsError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c52, 0) as any as S.Schema<GetUserConnectionsRequest>,
-  output: __S(421, __c52, 5) as any as S.Schema<GetUserConnectionsResponse>,
+  input: __S(408, __c51, 0) as any as S.Schema<GetUserConnectionsRequest>,
+  output: __S(413, __c51, 5) as any as S.Schema<GetUserConnectionsResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2115,8 +2143,8 @@ export const initiateUserConnection: API.OperationMethod<
   InitiateUserConnectionError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(424, __c53, 0) as any as S.Schema<InitiateUserConnectionRequest>,
-  output: __S(425, __c53, 1) as any as S.Schema<InitiateUserConnectionResponse>,
+  input: __S(416, __c52, 0) as any as S.Schema<InitiateUserConnectionRequest>,
+  output: __S(417, __c52, 1) as any as S.Schema<InitiateUserConnectionResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2132,7 +2160,7 @@ export const joinUserConnection: API.OperationMethod<
   JoinUserConnectionError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c54, 0) as any as S.Schema<JoinUserConnectionRequest>,
+  input: __S(424, __c53, 0) as any as S.Schema<JoinUserConnectionRequest>,
   output: __S(80, __c10, 0) as any as S.Schema<JoinUserConnectionResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -2152,8 +2180,8 @@ export const listAPIKeys: API.PaginatedOperationMethod<
   APIKey
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(440, __c55, 0) as any as S.Schema<ListAPIKeysRequest>,
-    output: __S(442, __c55, 2) as any as S.Schema<ListAPIKeysResponse>,
+    input: __S(432, __c54, 0) as any as S.Schema<ListAPIKeysRequest>,
+    output: __S(434, __c54, 2) as any as S.Schema<ListAPIKeysResponse>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -2181,8 +2209,8 @@ export const listApplications: API.PaginatedOperationMethod<
   Application
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(448, __c56, 0) as any as S.Schema<ListApplicationsRequest>,
-    output: __S(450, __c56, 2) as any as S.Schema<ListApplicationsResponse>,
+    input: __S(440, __c55, 0) as any as S.Schema<ListApplicationsRequest>,
+    output: __S(442, __c55, 2) as any as S.Schema<ListApplicationsResponse>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -2208,8 +2236,8 @@ export const listGracePeriods: API.OperationMethod<
   ListGracePeriodsError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(456, __c57, 0) as any as S.Schema<ListGracePeriodsRequest>,
-  output: __S(459, __c57, 3) as any as S.Schema<ListGracePeriodsResponse>,
+  input: __S(448, __c56, 0) as any as S.Schema<ListGracePeriodsRequest>,
+  output: __S(451, __c56, 3) as any as S.Schema<ListGracePeriodsResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2228,8 +2256,8 @@ export const listGroups: API.PaginatedOperationMethod<
   Group
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(464, __c58, 0) as any as S.Schema<ListGroupsRequest>,
-    output: __S(466, __c58, 2) as any as S.Schema<ListGroupsResponse>,
+    input: __S(456, __c57, 0) as any as S.Schema<ListGroupsRequest>,
+    output: __S(458, __c57, 2) as any as S.Schema<ListGroupsResponse>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -2257,8 +2285,8 @@ export const listJWTs: API.PaginatedOperationMethod<
   JWT
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(472, __c59, 0) as any as S.Schema<ListJWTsRequest>,
-    output: __S(474, __c59, 2) as any as S.Schema<ListJWTsResponse>,
+    input: __S(464, __c58, 0) as any as S.Schema<ListJWTsRequest>,
+    output: __S(466, __c58, 2) as any as S.Schema<ListJWTsResponse>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -2286,8 +2314,8 @@ export const listLogs: API.PaginatedOperationMethod<
   Log
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(496, __c62, 0) as any as S.Schema<ListLogsRequest>,
-    output: __S(498, __c62, 2) as any as S.Schema<ListLogsResponse>,
+    input: __S(488, __c61, 0) as any as S.Schema<ListLogsRequest>,
+    output: __S(490, __c61, 2) as any as S.Schema<ListLogsResponse>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -2315,8 +2343,8 @@ export const listPermissionSets: API.PaginatedOperationMethod<
   PermissionSet
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(504, __c63, 0) as any as S.Schema<ListPermissionSetsRequest>,
-    output: __S(507, __c63, 3) as any as S.Schema<ListPermissionSetsResponse>,
+    input: __S(496, __c62, 0) as any as S.Schema<ListPermissionSetsRequest>,
+    output: __S(499, __c62, 3) as any as S.Schema<ListPermissionSetsResponse>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -2344,8 +2372,8 @@ export const listPolicies: API.PaginatedOperationMethod<
   Policy
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(512, __c64, 0) as any as S.Schema<ListPoliciesRequest>,
-    output: __S(514, __c64, 2) as any as S.Schema<ListPoliciesResponse>,
+    input: __S(504, __c63, 0) as any as S.Schema<ListPoliciesRequest>,
+    output: __S(506, __c63, 2) as any as S.Schema<ListPoliciesResponse>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -2373,8 +2401,8 @@ export const listQuota: API.PaginatedOperationMethod<
   Quotum
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(520, __c65, 0) as any as S.Schema<ListQuotaRequest>,
-    output: __S(522, __c65, 2) as any as S.Schema<ListQuotaResponse>,
+    input: __S(512, __c64, 0) as any as S.Schema<ListQuotaRequest>,
+    output: __S(514, __c64, 2) as any as S.Schema<ListQuotaResponse>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -2402,8 +2430,8 @@ export const listRules: API.PaginatedOperationMethod<
   Rule
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(528, __c66, 0) as any as S.Schema<ListRulesRequest>,
-    output: __S(529, __c66, 1) as any as S.Schema<ListRulesResponse>,
+    input: __S(520, __c65, 0) as any as S.Schema<ListRulesRequest>,
+    output: __S(521, __c65, 1) as any as S.Schema<ListRulesResponse>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -2429,8 +2457,8 @@ export const listSamlCertificates: API.OperationMethod<
   ListSamlCertificatesError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c68, 0) as any as S.Schema<ListSamlCertificatesRequest>,
-  output: __S(546, __c68, 2) as any as S.Schema<ListSamlCertificatesResponse>,
+  input: __S(536, __c67, 0) as any as S.Schema<ListSamlCertificatesRequest>,
+  output: __S(538, __c67, 2) as any as S.Schema<ListSamlCertificatesResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2449,8 +2477,8 @@ export const listScimTokens: API.PaginatedOperationMethod<
   ScimToken
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(552, __c69, 0) as any as S.Schema<ListScimTokensRequest>,
-    output: __S(554, __c69, 2) as any as S.Schema<ListScimTokensResponse>,
+    input: __S(544, __c68, 0) as any as S.Schema<ListScimTokensRequest>,
+    output: __S(546, __c68, 2) as any as S.Schema<ListScimTokensResponse>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -2478,8 +2506,8 @@ export const listSSHKeys: API.PaginatedOperationMethod<
   SSHKey
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(560, __c70, 0) as any as S.Schema<ListSSHKeysRequest>,
-    output: __S(562, __c70, 2) as any as S.Schema<ListSSHKeysResponse>,
+    input: __S(552, __c69, 0) as any as S.Schema<ListSSHKeysRequest>,
+    output: __S(554, __c69, 2) as any as S.Schema<ListSSHKeysResponse>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -2507,8 +2535,8 @@ export const listUsers: API.PaginatedOperationMethod<
   User
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(568, __c71, 0) as any as S.Schema<ListUsersRequest>,
-    output: __S(570, __c71, 2) as any as S.Schema<ListUsersResponse>,
+    input: __S(560, __c70, 0) as any as S.Schema<ListUsersRequest>,
+    output: __S(562, __c70, 2) as any as S.Schema<ListUsersResponse>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -2534,7 +2562,7 @@ export const lockUser: API.OperationMethod<
   LockUserError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c72, 0) as any as S.Schema<LockUserRequest>,
+  input: __S(568, __c71, 0) as any as S.Schema<LockUserRequest>,
   output: __S(56, __c7, 0) as any as S.Schema<User>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -2552,7 +2580,7 @@ export const removeGroupMember: API.OperationMethod<
   RemoveGroupMemberError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(600, __c75, 0) as any as S.Schema<RemoveGroupMemberRequest>,
+  input: __S(592, __c74, 0) as any as S.Schema<RemoveGroupMemberRequest>,
   output: __S(16, __c2, 0) as any as S.Schema<Group>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -2569,7 +2597,7 @@ export const removeUserConnection: API.OperationMethod<
   RemoveUserConnectionError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c76, 0) as any as S.Schema<RemoveUserConnectionRequest>,
+  input: __S(600, __c75, 0) as any as S.Schema<RemoveUserConnectionRequest>,
   output: __S(80, __c10, 0) as any as S.Schema<RemoveUserConnectionResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -2587,7 +2615,7 @@ export const setGroupMembers: API.OperationMethod<
   SetGroupMembersError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(616, __c77, 0) as any as S.Schema<SetGroupMembersRequest>,
+  input: __S(608, __c76, 0) as any as S.Schema<SetGroupMembersRequest>,
   output: __S(16, __c2, 0) as any as S.Schema<Group>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -2605,8 +2633,8 @@ export const setOrganizationAlias: API.OperationMethod<
   SetOrganizationAliasError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c78, 0) as any as S.Schema<SetOrganizationAliasRequest>,
-  output: __S(304, __c38, 0) as any as S.Schema<Organization>,
+  input: __S(616, __c77, 0) as any as S.Schema<SetOrganizationAliasRequest>,
+  output: __S(296, __c37, 0) as any as S.Schema<Organization>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2623,8 +2651,8 @@ export const setRules: API.OperationMethod<
   SetRulesError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(632, __c79, 0) as any as S.Schema<SetRulesRequest>,
-  output: __S(633, __c79, 1) as any as S.Schema<SetRulesResponse>,
+  input: __S(624, __c78, 0) as any as S.Schema<SetRulesRequest>,
+  output: __S(625, __c78, 1) as any as S.Schema<SetRulesResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2641,7 +2669,7 @@ export const unlockUser: API.OperationMethod<
   UnlockUserError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c80, 0) as any as S.Schema<UnlockUserRequest>,
+  input: __S(632, __c79, 0) as any as S.Schema<UnlockUserRequest>,
   output: __S(56, __c7, 0) as any as S.Schema<User>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -2659,8 +2687,8 @@ export const updateAPIKey: API.OperationMethod<
   UpdateAPIKeyError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(648, __c81, 0) as any as S.Schema<UpdateAPIKeyRequest>,
-  output: __S(488, __c61, 0) as any as S.Schema<APIKey>,
+  input: __S(640, __c80, 0) as any as S.Schema<UpdateAPIKeyRequest>,
+  output: __S(480, __c60, 0) as any as S.Schema<APIKey>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2677,8 +2705,8 @@ export const updateApplication: API.OperationMethod<
   UpdateApplicationError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c82, 0) as any as S.Schema<UpdateApplicationRequest>,
-  output: __S(592, __c74, 0) as any as S.Schema<Application>,
+  input: __S(648, __c81, 0) as any as S.Schema<UpdateApplicationRequest>,
+  output: __S(584, __c73, 0) as any as S.Schema<Application>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2695,7 +2723,7 @@ export const updateGroup: API.OperationMethod<
   UpdateGroupError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(664, __c83, 0) as any as S.Schema<UpdateGroupRequest>,
+  input: __S(656, __c82, 0) as any as S.Schema<UpdateGroupRequest>,
   output: __S(16, __c2, 0) as any as S.Schema<Group>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -2713,8 +2741,8 @@ export const updateOrganizationLoginMethods: API.OperationMethod<
   UpdateOrganizationLoginMethodsError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c84, 0) as any as S.Schema<UpdateOrganizationLoginMethodsRequest>,
-  output: __S(304, __c38, 0) as any as S.Schema<Organization>,
+  input: __S(664, __c83, 0) as any as S.Schema<UpdateOrganizationLoginMethodsRequest>,
+  output: __S(296, __c37, 0) as any as S.Schema<Organization>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2731,8 +2759,8 @@ export const updateOrganizationSecuritySettings: API.OperationMethod<
   UpdateOrganizationSecuritySettingsError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c86, 0) as any as S.Schema<UpdateOrganizationSecuritySettingsRequest>,
-  output: __S(336, __c42, 0) as any as S.Schema<OrganizationSecuritySettings>,
+  input: __S(680, __c85, 0) as any as S.Schema<UpdateOrganizationSecuritySettingsRequest>,
+  output: __S(328, __c41, 0) as any as S.Schema<OrganizationSecuritySettings>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2749,8 +2777,8 @@ export const updatePolicy: API.OperationMethod<
   UpdatePolicyError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(696, __c87, 0) as any as S.Schema<UpdatePolicyRequest>,
-  output: __S(392, __c49, 0) as any as S.Schema<Policy>,
+  input: __S(688, __c86, 0) as any as S.Schema<UpdatePolicyRequest>,
+  output: __S(384, __c48, 0) as any as S.Schema<Policy>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2767,7 +2795,7 @@ export const updateSaml: API.OperationMethod<
   UpdateSamlError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c88, 0) as any as S.Schema<UpdateSamlRequest>,
+  input: __S(696, __c87, 0) as any as S.Schema<UpdateSamlRequest>,
   output: __S(201, __c25, 1) as any as S.Schema<Saml>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -2785,7 +2813,7 @@ export const updateSSHKey: API.OperationMethod<
   UpdateSSHKeyError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(712, __c89, 0) as any as S.Schema<UpdateSSHKeyRequest>,
+  input: __S(704, __c88, 0) as any as S.Schema<UpdateSSHKeyRequest>,
   output: __S(40, __c5, 0) as any as S.Schema<SSHKey>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -2803,7 +2831,7 @@ export const updateUser: API.OperationMethod<
   UpdateUserError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c90, 0) as any as S.Schema<UpdateUserRequest>,
+  input: __S(712, __c89, 0) as any as S.Schema<UpdateUserRequest>,
   output: __S(56, __c7, 0) as any as S.Schema<User>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -2821,7 +2849,7 @@ export const updateUserPassword: API.OperationMethod<
   UpdateUserPasswordError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(728, __c91, 0) as any as S.Schema<UpdateUserPasswordRequest>,
+  input: __S(720, __c90, 0) as any as S.Schema<UpdateUserPasswordRequest>,
   output: __S(56, __c7, 0) as any as S.Schema<User>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -2839,7 +2867,7 @@ export const updateUserUsername: API.OperationMethod<
   UpdateUserUsernameError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c92, 0) as any as S.Schema<UpdateUserUsernameRequest>,
+  input: __S(728, __c91, 0) as any as S.Schema<UpdateUserUsernameRequest>,
   output: __S(56, __c7, 0) as any as S.Schema<User>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -2857,8 +2885,8 @@ export const validateUserMFAOTP: API.OperationMethod<
   ValidateUserMFAOTPError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(744, __c93, 0) as any as S.Schema<ValidateUserMFAOTPRequest>,
-  output: __S(745, __c93, 1) as any as S.Schema<ValidateUserMFAOTPResponse>,
+  input: __S(736, __c92, 0) as any as S.Schema<ValidateUserMFAOTPRequest>,
+  output: __S(738, __c92, 2) as any as S.Schema<ValidateUserMFAOTPResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -3365,6 +3393,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          srn: S.optional(S.String),
           id: S.optional(S.String),
           created_at: S.optional(S.NullOr(S.String)),
         }),
@@ -3427,7 +3456,19 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          permissions: S.optional(__S(256, __c32, 0)),
+          service: S.optional(S.String),
+          name: S.optional(S.String),
+          action: S.optional(S.String),
+          project_id: S.optional(S.NullOr(S.String)),
+          organization_id: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CheckPermissionsRequestPermission" });
+    case 1:
+      return S.Array(__S(248, __c31, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          permissions: S.optional(__S(249, __c31, 1)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -3437,29 +3478,23 @@ function __c31(j: number): any {
           }),
         ),
       ).annotate({ identifier: "CheckPermissionsRequest" });
-    case 1:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           decision: S.optional(S.String),
         }),
       ).annotate({ identifier: "CheckPermissionsResponseResponse" });
-    case 2:
-      return S.Array(__S(249, __c31, 1));
-    case 3:
+    case 4:
+      return S.Array(__S(251, __c31, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          responses: S.optional(__S(250, __c31, 2)),
+          responses: S.optional(__S(252, __c31, 4)),
         }),
       ).annotate({ identifier: "CheckPermissionsResponse" });
   }
 }
 function __c32(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Unknown);
-  }
-}
-function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3476,7 +3511,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "GetJWTRequest" });
   }
 }
-function __c34(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3494,7 +3529,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "JWT" });
   }
 }
-function __c35(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3511,7 +3546,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "GetLogRequest" });
   }
 }
-function __c36(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3530,7 +3565,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "Log" });
   }
 }
-function __c37(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3547,7 +3582,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "GetOrganizationRequest" });
   }
 }
-function __c38(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3563,7 +3598,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "Organization" });
   }
 }
-function __c39(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3580,7 +3615,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "GetOrganizationSamlRequest" });
   }
 }
-function __c40(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3597,7 +3632,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "GetOrganizationScimRequest" });
   }
 }
-function __c41(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3614,7 +3649,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "GetOrganizationSecuritySettingsRequest" });
   }
 }
-function __c42(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3628,7 +3663,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "OrganizationSecuritySettings" });
   }
 }
-function __c43(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3645,7 +3680,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "GetPolicyRequest" });
   }
 }
-function __c44(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3663,7 +3698,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "GetQuotumRequest" });
   }
 }
-function __c45(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3676,7 +3711,7 @@ function __c45(j: number): any {
         }),
       ).annotate({ identifier: "QuotumLimit" });
     case 1:
-      return S.Array(__S(360, __c45, 0));
+      return S.Array(__S(352, __c44, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3687,13 +3722,13 @@ function __c45(j: number): any {
           unit: S.optional(S.String),
           description: S.optional(S.String),
           locality_type: S.optional(S.String),
-          limits: S.optional(__S(361, __c45, 1)),
+          limits: S.optional(__S(353, __c44, 1)),
           srn: S.optional(S.String),
         }),
       ).annotate({ identifier: "Quotum" });
   }
 }
-function __c46(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3710,7 +3745,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "GetSamlCertificateRequest" });
   }
 }
-function __c47(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3727,7 +3762,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "GetScimTokenRequest" });
   }
 }
-function __c48(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3744,7 +3779,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "ClonePolicyRequest" });
   }
 }
-function __c49(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3771,7 +3806,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "Policy" });
   }
 }
-function __c50(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3788,7 +3823,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "GetSSHKeyRequest" });
   }
 }
-function __c51(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3805,7 +3840,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "GetUserRequest" });
   }
 }
-function __c52(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3839,21 +3874,21 @@ function __c52(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          organization: S.optional(__S(417, __c52, 1)),
-          user: S.optional(__S(418, __c52, 2)),
+          organization: S.optional(__S(409, __c51, 1)),
+          user: S.optional(__S(410, __c51, 2)),
         }),
       ).annotate({ identifier: "Connection" });
     case 4:
-      return S.Array(__S(419, __c52, 3));
+      return S.Array(__S(411, __c51, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          connections: S.optional(__S(420, __c52, 4)),
+          connections: S.optional(__S(412, __c51, 4)),
         }),
       ).annotate({ identifier: "GetUserConnectionsResponse" });
   }
 }
-function __c53(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3876,7 +3911,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "InitiateUserConnectionResponse" });
   }
 }
-function __c54(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3894,7 +3929,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "JoinUserConnectionRequest" });
   }
 }
-function __c55(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3922,17 +3957,17 @@ function __c55(j: number): any {
         ),
       ).annotate({ identifier: "ListAPIKeysRequest" });
     case 1:
-      return S.Array(__S(488, __c61, 0));
+      return S.Array(__S(480, __c60, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          api_keys: __S(441, __c55, 1),
+          api_keys: __S(433, __c54, 1),
           total_count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ListAPIKeysResponse" });
   }
 }
-function __c56(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3955,17 +3990,17 @@ function __c56(j: number): any {
         ),
       ).annotate({ identifier: "ListApplicationsRequest" });
     case 1:
-      return S.Array(__S(592, __c74, 0));
+      return S.Array(__S(584, __c73, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          applications: __S(449, __c56, 1),
+          applications: __S(441, __c55, 1),
           total_count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ListApplicationsResponse" });
   }
 }
-function __c57(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3989,16 +4024,16 @@ function __c57(j: number): any {
         }),
       ).annotate({ identifier: "GracePeriod" });
     case 2:
-      return S.Array(__S(457, __c57, 1));
+      return S.Array(__S(449, __c56, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          grace_periods: S.optional(__S(458, __c57, 2)),
+          grace_periods: S.optional(__S(450, __c56, 2)),
         }),
       ).annotate({ identifier: "ListGracePeriodsResponse" });
   }
 }
-function __c58(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4026,13 +4061,13 @@ function __c58(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          groups: __S(465, __c58, 1),
+          groups: __S(457, __c57, 1),
           total_count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ListGroupsResponse" });
   }
 }
-function __c59(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4052,17 +4087,17 @@ function __c59(j: number): any {
         ),
       ).annotate({ identifier: "ListJWTsRequest" });
     case 1:
-      return S.Array(__S(272, __c34, 0));
+      return S.Array(__S(264, __c33, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          jwts: __S(473, __c59, 1),
+          jwts: __S(465, __c58, 1),
           total_count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ListJWTsResponse" });
   }
 }
-function __c60(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4083,7 +4118,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "CreateAPIKeyRequest" });
   }
 }
-function __c61(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4106,7 +4141,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "APIKey" });
   }
 }
-function __c62(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4130,17 +4165,17 @@ function __c62(j: number): any {
         ),
       ).annotate({ identifier: "ListLogsRequest" });
     case 1:
-      return S.Array(__S(288, __c36, 0));
+      return S.Array(__S(280, __c35, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          logs: __S(497, __c62, 1),
+          logs: __S(489, __c61, 1),
           total_count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ListLogsResponse" });
   }
 }
-function __c63(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4165,21 +4200,21 @@ function __c63(j: number): any {
           name: S.optional(S.String),
           scope_type: S.optional(S.String),
           description: S.optional(S.String),
-          categories: S.optional(S.NullOr(__S(256, __c32, 0))),
+          categories: S.optional(S.NullOr(__S(752, __c94, 0))),
         }),
       ).annotate({ identifier: "PermissionSet" });
     case 2:
-      return S.Array(__S(505, __c63, 1));
+      return S.Array(__S(497, __c62, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          permission_sets: __S(506, __c63, 2),
+          permission_sets: __S(498, __c62, 2),
           total_count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ListPermissionSetsResponse" });
   }
 }
-function __c64(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4206,17 +4241,17 @@ function __c64(j: number): any {
         ),
       ).annotate({ identifier: "ListPoliciesRequest" });
     case 1:
-      return S.Array(__S(392, __c49, 0));
+      return S.Array(__S(384, __c48, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          policies: __S(513, __c64, 1),
+          policies: __S(505, __c63, 1),
           total_count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ListPoliciesResponse" });
   }
 }
-function __c65(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4236,17 +4271,17 @@ function __c65(j: number): any {
         ),
       ).annotate({ identifier: "ListQuotaRequest" });
     case 1:
-      return S.Array(__S(362, __c45, 2));
+      return S.Array(__S(354, __c44, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          quota: __S(521, __c65, 1),
+          quota: __S(513, __c64, 1),
           total_count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ListQuotaResponse" });
   }
 }
-function __c66(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4266,33 +4301,33 @@ function __c66(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          rules: __S(537, __c67, 1),
+          rules: __S(529, __c66, 1),
           total_count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ListRulesResponse" });
   }
 }
-function __c67(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
           srn: S.optional(S.String),
-          permission_set_names: S.optional(S.NullOr(__S(256, __c32, 0))),
+          permission_set_names: S.optional(S.NullOr(__S(752, __c94, 0))),
           permission_sets_scope_type: S.optional(S.String),
           condition: S.optional(S.String),
-          project_ids: S.optional(S.NullOr(__S(256, __c32, 0))),
+          project_ids: S.optional(S.NullOr(__S(752, __c94, 0))),
           organization_id: S.optional(S.NullOr(S.String)),
           account_root_user_id: S.optional(S.NullOr(S.String)),
           deny: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Rule" });
     case 1:
-      return S.Array(__S(536, __c67, 0));
+      return S.Array(__S(528, __c66, 0));
   }
 }
-function __c68(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4312,12 +4347,12 @@ function __c68(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          certificates: S.optional(__S(545, __c68, 1)),
+          certificates: S.optional(__S(537, __c67, 1)),
         }),
       ).annotate({ identifier: "ListSamlCertificatesResponse" });
   }
 }
-function __c69(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4336,17 +4371,17 @@ function __c69(j: number): any {
         ),
       ).annotate({ identifier: "ListScimTokensRequest" });
     case 1:
-      return S.Array(__S(768, __c96, 0));
+      return S.Array(__S(776, __c97, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          scim_tokens: __S(553, __c69, 1),
+          scim_tokens: __S(545, __c68, 1),
           total_count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ListScimTokensResponse" });
   }
 }
-function __c70(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4372,13 +4407,13 @@ function __c70(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          ssh_keys: __S(561, __c70, 1),
+          ssh_keys: __S(553, __c69, 1),
           total_count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ListSSHKeysResponse" });
   }
 }
-function __c71(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4405,13 +4440,13 @@ function __c71(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          users: __S(569, __c71, 1),
+          users: __S(561, __c70, 1),
           total_count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ListUsersResponse" });
   }
 }
-function __c72(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4428,7 +4463,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "LockUserRequest" });
   }
 }
-function __c73(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4448,7 +4483,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "CreateApplicationRequest" });
   }
 }
-function __c74(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4469,7 +4504,7 @@ function __c74(j: number): any {
       ).annotate({ identifier: "Application" });
   }
 }
-function __c75(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4488,7 +4523,7 @@ function __c75(j: number): any {
       ).annotate({ identifier: "RemoveGroupMemberRequest" });
   }
 }
-function __c76(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4506,7 +4541,7 @@ function __c76(j: number): any {
       ).annotate({ identifier: "RemoveUserConnectionRequest" });
   }
 }
-function __c77(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4525,7 +4560,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "SetGroupMembersRequest" });
   }
 }
-function __c78(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4543,13 +4578,13 @@ function __c78(j: number): any {
       ).annotate({ identifier: "SetOrganizationAliasRequest" });
   }
 }
-function __c79(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           policy_id: S.String,
-          rules: __S(256, __c32, 0),
+          rules: __S(761, __c95, 1),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -4562,12 +4597,12 @@ function __c79(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          rules: S.optional(__S(537, __c67, 1)),
+          rules: S.optional(__S(529, __c66, 1)),
         }),
       ).annotate({ identifier: "SetRulesResponse" });
   }
 }
-function __c80(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4584,7 +4619,7 @@ function __c80(j: number): any {
       ).annotate({ identifier: "UnlockUserRequest" });
   }
 }
-function __c81(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4604,7 +4639,7 @@ function __c81(j: number): any {
       ).annotate({ identifier: "UpdateAPIKeyRequest" });
   }
 }
-function __c82(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4612,7 +4647,7 @@ function __c82(j: number): any {
           application_id: S.String.pipe(T.Label()),
           name: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
-          tags: S.optional(S.NullOr(__S(256, __c32, 0))),
+          tags: S.optional(S.NullOr(__S(752, __c94, 0))),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -4624,7 +4659,7 @@ function __c82(j: number): any {
       ).annotate({ identifier: "UpdateApplicationRequest" });
   }
 }
-function __c83(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4632,7 +4667,7 @@ function __c83(j: number): any {
           group_id: S.String.pipe(T.Label()),
           name: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
-          tags: S.optional(S.NullOr(__S(256, __c32, 0))),
+          tags: S.optional(S.NullOr(__S(752, __c94, 0))),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -4644,7 +4679,7 @@ function __c83(j: number): any {
       ).annotate({ identifier: "UpdateGroupRequest" });
   }
 }
-function __c84(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4665,7 +4700,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "UpdateOrganizationLoginMethodsRequest" });
   }
 }
-function __c85(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4685,7 +4720,7 @@ function __c85(j: number): any {
       ).annotate({ identifier: "CreateGroupRequest" });
   }
 }
-function __c86(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4707,7 +4742,7 @@ function __c86(j: number): any {
       ).annotate({ identifier: "UpdateOrganizationSecuritySettingsRequest" });
   }
 }
-function __c87(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4715,7 +4750,7 @@ function __c87(j: number): any {
           policy_id: S.String.pipe(T.Label()),
           name: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
-          tags: S.optional(S.NullOr(__S(256, __c32, 0))),
+          tags: S.optional(S.NullOr(__S(752, __c94, 0))),
           user_id: S.optional(S.NullOr(S.String)),
           group_id: S.optional(S.NullOr(S.String)),
           application_id: S.optional(S.NullOr(S.String)),
@@ -4731,7 +4766,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "UpdatePolicyRequest" });
   }
 }
-function __c88(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4750,7 +4785,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "UpdateSamlRequest" });
   }
 }
-function __c89(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4769,13 +4804,13 @@ function __c89(j: number): any {
       ).annotate({ identifier: "UpdateSSHKeyRequest" });
   }
 }
-function __c90(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           user_id: S.String.pipe(T.Label()),
-          tags: S.optional(S.NullOr(__S(256, __c32, 0))),
+          tags: S.optional(S.NullOr(__S(752, __c94, 0))),
           email: S.optional(S.NullOr(S.String)),
           first_name: S.optional(S.NullOr(S.String)),
           last_name: S.optional(S.NullOr(S.String)),
@@ -4792,7 +4827,7 @@ function __c90(j: number): any {
       ).annotate({ identifier: "UpdateUserRequest" });
   }
 }
-function __c91(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4810,7 +4845,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "UpdateUserPasswordRequest" });
   }
 }
-function __c92(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4828,7 +4863,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "UpdateUserUsernameRequest" });
   }
 }
-function __c93(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4845,14 +4880,16 @@ function __c93(j: number): any {
         ),
       ).annotate({ identifier: "ValidateUserMFAOTPRequest" });
     case 1:
+      return S.Array(/*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.SensitiveValue({})));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          recovery_codes: S.optional(__S(8, __c1, 0)),
+          recovery_codes: S.optional(__S(737, __c92, 1)),
         }),
       ).annotate({ identifier: "ValidateUserMFAOTPResponse" });
   }
 }
-function __c94(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4860,7 +4897,7 @@ function __c94(j: number): any {
           name: S.String,
           description: S.optional(S.String),
           organization_id: S.optional(S.String),
-          rules: S.optional(__S(256, __c32, 0)),
+          rules: S.optional(__S(761, __c95, 1)),
           tags: S.optional(__S(8, __c1, 0)),
           user_id: S.optional(S.NullOr(S.String)),
           group_id: S.optional(S.NullOr(S.String)),
@@ -4877,7 +4914,29 @@ function __c94(j: number): any {
       ).annotate({ identifier: "CreatePolicyRequest" });
   }
 }
+function __c94(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Unknown);
+  }
+}
 function __c95(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          permission_set_names: S.optional(S.NullOr(__S(752, __c94, 0))),
+          condition: S.optional(S.String),
+          project_ids: S.optional(S.NullOr(__S(752, __c94, 0))),
+          organization_id: S.optional(S.NullOr(S.String)),
+          deny: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "RuleSpecs" });
+    case 1:
+      return S.Array(__S(760, __c95, 0));
+  }
+}
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4895,13 +4954,13 @@ function __c95(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          token: S.optional(__S(768, __c96, 0)),
+          token: S.optional(__S(776, __c97, 0)),
           bearer_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "CreateScimTokenResponse" });
   }
 }
-function __c96(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4910,6 +4969,7 @@ function __c96(j: number): any {
           scim_id: S.optional(S.String),
           created_at: S.optional(S.NullOr(S.String)),
           expires_at: S.optional(S.NullOr(S.String)),
+          srn: S.optional(S.String),
         }),
       ).annotate({ identifier: "ScimToken" });
   }

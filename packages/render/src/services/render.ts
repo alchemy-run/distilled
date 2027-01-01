@@ -132,7 +132,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -501,7 +501,7 @@ export interface CreateBuildSourceResponseServiceLinksItem {
   id: string;
   name: string;
 }
-/** Services currently linked to this build source. */
+/** Services currently linked to this build source, leaving out PR previews. */
 export type CreateBuildSourceResponseServiceLinksList =
   Array<CreateBuildSourceResponseServiceLinksItem>;
 export interface CreateBuildSourceResponse {
@@ -517,7 +517,7 @@ export interface CreateBuildSourceResponse {
   image?: CreateBuildSourceRequestImage | undefined;
   createdAt: string;
   updatedAt: string;
-  /** Services currently linked to this build source. */
+  /** Services currently linked to this build source, leaving out PR previews. */
   serviceLinks: CreateBuildSourceResponseServiceLinksList;
 }
 export interface CreateCustomDomainRequest {
@@ -1065,6 +1065,9 @@ export type CreateSandboxRequestPlan =
   | "2c-4g"
   | "4c-8g"
   | "8c-16g"
+  | "16c-32g"
+  | "32c-64g"
+  | "32c-128g"
   | (string & {});
 /** The environment variables to set when creating the sandbox. */
 export type CreateSandboxRequestEnvMap = { [key: string]: string | undefined };
@@ -1114,6 +1117,9 @@ export type CreateSandboxResponsePlan =
   | "2c-4g"
   | "4c-8g"
   | "8c-16g"
+  | "16c-32g"
+  | "32c-64g"
+  | "32c-128g"
   | (string & {});
 /** The protocol allowed for this destination. Defaults to `https`. The `allow-list` policy blocks outbound traffic that uses other protocols. */
 export type ItemsProtocol = "https";
@@ -1350,6 +1356,9 @@ export type CreateSandboxSnapshotResponsePlan =
   | "2c-4g"
   | "4c-8g"
   | "8c-16g"
+  | "16c-32g"
+  | "32c-64g"
+  | "32c-128g"
   | (string & {});
 export interface CreateSandboxSnapshotResponse {
   id: string;
@@ -1770,18 +1779,15 @@ export interface ServiceAndDeploy {
   deployId?: string | undefined;
 }
 /** Positional arguments passed to the task function */
-export type CreateTaskRequestInputCase0List = Array<unknown>;
+export type InputCase0List = Array<unknown>;
 /** Named parameters passed to the task function as keyword arguments */
-export type CreateTaskRequestInputCase1Map = { [key: string]: unknown | undefined };
+export type InputCase1Map = { [key: string]: unknown | undefined };
 /** Input data for a task. Can be either an array (for positional arguments) or an object (for named parameters). */
-export type CreateTaskRequestInput =
-  | CreateTaskRequestInputCase0List
-  | CreateTaskRequestInputCase1Map;
+export type Input = InputCase0List | InputCase1Map;
 export interface CreateTaskRequest {
   /** A task slug in the format workflow-slug/task-name. An optional version can be appended (workflow-slug/task-name:version). If no version is provided, the latest version is used. Cannot be blank. */
   task: string;
-  /** Input data for a task. Can be either an array (for positional arguments) or an object (for named parameters). */
-  input: CreateTaskRequestInput;
+  input: Input;
   /** A client-generated key that makes starting a task run safe to retry. Repeating a request with the same key within 24 hours returns the task run that the first request started instead of starting another one; the repeated request's input is ignored. Keys are scoped to a workflow. Omit the key to always start a new run. */
   idempotencyKey?: string | undefined;
 }
@@ -1796,12 +1802,6 @@ export type CreateTaskResponseStatus =
   | "suspended"
   | "sleeping";
 export type CreateTaskResponseResultsList = Array<unknown>;
-/** Positional arguments passed to the task function */
-export type InputCase0List = Array<unknown>;
-/** Named parameters passed to the task function as keyword arguments */
-export type InputCase1Map = { [key: string]: unknown | undefined };
-/** Input data for a task. Can be either an array (for positional arguments) or an object (for named parameters). */
-export type Input = InputCase0List | InputCase1Map;
 export type Status2 =
   | "pending"
   | "running"
@@ -2341,7 +2341,7 @@ export interface GetBuildSourceRequest {
   buildSourceId: string;
 }
 export type SchemaServiceLinksItem = CreateBuildSourceResponseServiceLinksItem;
-/** Services currently linked to this build source. */
+/** Services currently linked to this build source, leaving out PR previews. */
 export type SchemaServiceLinksList = Array<CreateBuildSourceResponseServiceLinksItem>;
 export interface Schema13 {
   id: string;
@@ -2356,7 +2356,7 @@ export interface Schema13 {
   image?: CreateBuildSourceRequestImage | undefined;
   createdAt: string;
   updatedAt: string;
-  /** Services currently linked to this build source. */
+  /** Services currently linked to this build source, leaving out PR previews. */
   serviceLinks: SchemaServiceLinksList;
 }
 export interface GetBuildSourceBuildRequest {
@@ -3594,6 +3594,9 @@ export type GetSandboxResponsePlan =
   | "2c-4g"
   | "4c-8g"
   | "8c-16g"
+  | "16c-32g"
+  | "32c-64g"
+  | "32c-128g"
   | (string & {});
 /** Destinations the sandbox may reach, present when `type` is `allow-list` and absent otherwise. Each domain may be listed once. */
 export type GetSandboxResponseNetworkPolicyRulesList = Array<Items7>;
@@ -3773,6 +3776,9 @@ export type SchemaPlan =
   | "2c-4g"
   | "4c-8g"
   | "8c-16g"
+  | "16c-32g"
+  | "32c-64g"
+  | "32c-128g"
   | (string & {});
 /** A saved filesystem or runtime state that can be used to create another sandbox. */
 export interface Schema28 {
@@ -3891,7 +3897,7 @@ export interface GetTaskRunsCompletedRequest {
   endTime?: string | undefined;
   /** The resolution of the returned data */
   resolutionSeconds?: number | undefined;
-  /** Task ID to query. When multiple task IDs are provided, they are ORed together */
+  /** Workflow ID to query. When several workflow IDs are provided, their counts are summed. All of them must belong to one workspace and one region. */
   resource?: string | undefined;
   /** The state of task runs to filter to. When multiple state query params are provided, they are ORed together */
   state?: GetTaskRunsCompletedRequestState | (string & {}) | undefined;
@@ -3906,7 +3912,7 @@ export interface GetTaskRunsQueuedRequest {
   endTime?: string | undefined;
   /** The resolution of the returned data */
   resolutionSeconds?: number | undefined;
-  /** Task ID to query. When multiple task IDs are provided, they are ORed together */
+  /** Workflow ID to query. When several workflow IDs are provided, their counts are summed. All of them must belong to one workspace and one region. */
   resource?: string | undefined;
 }
 export type GetTaskRunsQueuedResponse = Schema11;
@@ -5696,6 +5702,9 @@ export type _0Plan =
   | "2c-4g"
   | "4c-8g"
   | "8c-16g"
+  | "16c-32g"
+  | "32c-64g"
+  | "32c-128g"
   | (string & {});
 /** Destinations the sandbox may reach, present when `type` is `allow-list` and absent otherwise. Each domain may be listed once. */
 export type _0NetworkPolicyRulesList = Array<Items7>;
@@ -7607,7 +7616,7 @@ export const createSandbox: API.OperationMethod<
 }));
 
 export type CreateSandboxBuildError = BadRequest | Forbidden | NotFound | Conflict | RenderOpError;
-/** Create sandbox build Start converting an OCI container image into an image that sandboxes can use. New builds run asynchronously. Retrieve the build until its status is `succeeded` or `failed`. After it succeeds, provide its ID as `buildId` when creating a sandbox. If the group already has a pending, running, or succeeded build for the same name and image digest, Render returns that build. Retrying a failed build starts a new build. */
+/** Create sandbox build Start converting an OCI container image into an image that sandboxes can use. New builds run asynchronously. Retrieve the build until its status is `succeeded` or `failed`. After it succeeds, provide its ID as `buildId` when creating a sandbox. Render preserves the source image's package repository configuration. If sandboxes created from a custom Debian or Ubuntu image will run `apt-get` under an `allow-list` network policy (which permits only HTTPS egress), configure `https://` apt sources in the source image. If the group already has a pending, running, or succeeded build for the same name and image digest, Render returns that build. Retrying a failed build starts a new build. */
 export const createSandboxBuild: API.OperationMethod<
   CreateSandboxBuildRequest,
   CreateSandboxBuildResponse,
@@ -7648,7 +7657,7 @@ export type CreateSandboxGroupCredentialError =
   | NotFound
   | Conflict
   | RenderOpError;
-/** Create sandbox group credential Configure a credential for injection into matching outbound HTTPS requests from sandboxes in this group. Requires an admin. You assign the credential ID. Each group supports up to 25 credentials. Current credential settings and secret values have a combined serialized size limit of 200 KiB (204800 bytes). Render retains the current configuration and three distinct prior configurations per credential, with a total storage limit of 1 MiB including version metadata. The response confirms the configuration was saved. It does not confirm that credential injection is active for a particular sandbox. */
+/** Create sandbox group credential Configure a credential for injection into matching outbound HTTPS requests from sandboxes in this group. You assign the credential ID. Each group supports up to 25 credentials. Current credential settings and secret values have a combined serialized size limit of 200 KiB (204800 bytes). Render retains the current configuration and three distinct prior configurations per credential, with a total storage limit of 1 MiB including version metadata. The response confirms the configuration was saved. It does not confirm that credential injection is active for a particular sandbox. */
 export const createSandboxGroupCredential: API.OperationMethod<
   CreateSandboxGroupCredentialRequest,
   CreateSandboxGroupCredentialResponse,
@@ -9648,7 +9657,7 @@ export const getTaskRun: API.OperationMethod<
   span: "GetTaskRun",
 }));
 
-export type GetTaskRunsCompletedError = BadRequest | RenderOpError;
+export type GetTaskRunsCompletedError = BadRequest | NotFound | RenderOpError;
 /** Get task runs completed count Get the total number of task runs completed for one or more tasks. Optionally filter by state (succeeded/failed) or aggregate by state. */
 export const getTaskRunsCompleted: API.OperationMethod<
   GetTaskRunsCompletedRequest,
@@ -9658,7 +9667,7 @@ export const getTaskRunsCompleted: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(536, __c67, 0) as any as S.Schema<GetTaskRunsCompletedRequest>,
   output: __S(2478, __c309, 6) as any as S.Schema<GetTaskRunsCompletedResponse>,
-  errors: [BadRequest],
+  errors: [BadRequest, NotFound],
   serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,
@@ -9666,7 +9675,7 @@ export const getTaskRunsCompleted: API.OperationMethod<
   span: "GetTaskRunsCompleted",
 }));
 
-export type GetTaskRunsQueuedError = BadRequest | RenderOpError;
+export type GetTaskRunsQueuedError = BadRequest | NotFound | RenderOpError;
 /** Get task runs queued count Get the total number of task runs queued for one or more tasks. */
 export const getTaskRunsQueued: API.OperationMethod<
   GetTaskRunsQueuedRequest,
@@ -9676,7 +9685,7 @@ export const getTaskRunsQueued: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(544, __c68, 0) as any as S.Schema<GetTaskRunsQueuedRequest>,
   output: __S(2478, __c309, 6) as any as S.Schema<GetTaskRunsQueuedResponse>,
-  errors: [BadRequest],
+  errors: [BadRequest, NotFound],
   serviceErrors: RenderServiceErrors,
   protocol: RenderProtocol,
   retry: Retry.Retry,

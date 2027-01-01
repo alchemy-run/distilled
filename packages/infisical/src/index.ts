@@ -15,7 +15,13 @@
 export * from "./credentials.ts";
 export * from "./errors.ts";
 export * as T from "./traits.ts";
-export { InfisicalProtocol, type InfisicalOpError, type InfisicalOpContext } from "./protocol.ts";
+export {
+  InfisicalProtocol,
+  InfisicalPublicProtocol,
+  type InfisicalOpError,
+  type InfisicalOpContext,
+  type InfisicalPublicOpContext,
+} from "./protocol.ts";
 export { paginateCursor } from "./pagination.ts";
 export * as Retry from "./retry.ts";
 export * as Services from "./services/index.ts";

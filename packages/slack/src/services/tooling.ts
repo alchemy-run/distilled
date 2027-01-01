@@ -4,7 +4,12 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { SlackServiceErrors } from "../errors.ts";
-import { SlackProtocol, type SlackOpError, type SlackOpContext } from "../protocol.ts";
+import {
+  SlackPublicProtocol,
+  type SlackPublicOpContext,
+  type SlackOpError,
+  type SlackOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -51,13 +56,13 @@ export const rotateToken: API.OperationMethod<
   RotateTokenRequest,
   RotateTokenResponse,
   RotateTokenError,
-  SlackOpContext
+  SlackPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<RotateTokenRequest>,
   output: __S(1, __c0, 1) as any as S.Schema<RotateTokenResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
-  protocol: SlackProtocol,
+  protocol: SlackPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RotateToken",

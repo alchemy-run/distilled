@@ -9,7 +9,7 @@
  * fallback for older distilled consumers. Optional `FLY_API_HOSTNAME`
  * overrides the Machines API host (default `https://api.machines.dev`).
  *
- * Managed REST (MPG) and GraphQL add-ons (Tigris, Redis) reuse this token.
+ * GraphQL add-ons (Tigris, Redis) reuse this token.
  *
  * Sprites has its own service, {@link SpritesCredentials}: the Sprites API
  * rejects a Fly token, and the SDK never mints a Sprites token from one.
@@ -19,6 +19,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -31,7 +32,7 @@ import * as Redacted from "effect/Redacted";
  */
 export const DEFAULT_API_BASE_URL = "https://api.machines.dev";
 
-/** UI-EX REST + GraphQL host (MPG, Tigris, Redis). Not overridable via an invented env var. */
+/** GraphQL host (Tigris, Redis). Not overridable via an invented env var. */
 export const DEFAULT_FLY_API_BASE_URL = "https://api.fly.io";
 
 /** Sprites REST root. Auth is the {@link SpritesCredentials} token as a bearer. */
@@ -62,6 +63,22 @@ export class Credentials
     "Fly-ioCredentials",
   ) {}
 
+/** Base URL of the operations that send no credentials; `credentials` and `CredentialsFromEnv` set it. */
+export const ApiBaseUrl = /*@__PURE__*/ Context.Reference<Effect.Effect<string>>(
+  "Fly-ioApiBaseUrl",
+  { defaultValue: () => Effect.succeed(DEFAULT_API_BASE_URL) },
+);
+
+const layerOf = (config: Config): Layer.Layer<Credentials, ConfigError> =>
+  Layer.unwrap(
+    Effect.map(checkBaseUrl("Fly.io apiBaseUrl", config.apiBaseUrl), (apiBaseUrl) =>
+      Layer.mergeAll(
+        Layer.succeed(Credentials, Effect.succeed({ ...config, apiBaseUrl })),
+        Layer.succeed(ApiBaseUrl, Effect.succeed(apiBaseUrl)),
+      ),
+    ),
+  );
+
 const envConfig = /*@__PURE__*/ EffectConfig.all({
   apiKey: /*@__PURE__*/ EffectConfig.String("FLY_API_TOKEN").pipe(
     /*@__PURE__*/ EffectConfig.orElse(() => EffectConfig.String("FLY_IO_API_KEY")),
@@ -75,8 +92,7 @@ const envConfig = /*@__PURE__*/ EffectConfig.all({
  * Its configuration is read and checked once, when the layer is built: a
  * problem there fails the layer with `ConfigError`.
  */
-export const CredentialsFromEnv = /*@__PURE__*/ Layer.effect(
-  Credentials,
+export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.unwrap(
   /*@__PURE__*/ Effect.map(
     /*@__PURE__*/ envConfig.pipe(
       /*@__PURE__*/ Effect.mapError(
@@ -90,7 +106,7 @@ export const CredentialsFromEnv = /*@__PURE__*/ Layer.effect(
         apiBaseUrl: normalizeApiBaseUrl(apiBaseUrl || undefined),
       })),
     ),
-    (config) => Effect.succeed(config),
+    layerOf,
   ),
 );
 
@@ -98,14 +114,11 @@ export const CredentialsFromEnv = /*@__PURE__*/ Layer.effect(
 export const credentials = (config: {
   readonly apiKey: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
-}): Layer.Layer<Credentials> =>
-  Layer.succeed(
-    Credentials,
-    Effect.succeed({
-      apiKey: config.apiKey,
-      apiBaseUrl: normalizeApiBaseUrl(config.apiBaseUrl),
-    }),
-  );
+}): Layer.Layer<Credentials, ConfigError> =>
+  layerOf({
+    apiKey: config.apiKey,
+    apiBaseUrl: normalizeApiBaseUrl(config.apiBaseUrl),
+  });
 
 export interface SpritesConfig {
   /** Sprites token (`org-slug/org-id/token-id/secret`), sent as `Authorization: Bearer`. */

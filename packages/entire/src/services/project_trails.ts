@@ -344,7 +344,7 @@ export type CreateProjectTrailRequestPriority = "urgent" | "high" | "medium" | "
 export type CreateProjectTrailRequestRepoIdsList = Array<string>;
 /** Use closed only to create a dismissed plan without Changes. */
 export type CreateProjectTrailRequestStatus = "open" | "closed";
-export type CreateProjectTrailRequestType = "bug" | "feature" | "task";
+export type CreateProjectTrailRequestType = "bug" | "feature" | "task" | "security";
 export interface CreateProjectTrailRequest {
   /** Trail host slug (gh or et) */
   host: string;
@@ -352,7 +352,7 @@ export interface CreateProjectTrailRequest {
   project: string;
   /** Known target project ULID; verified against the canonical project reference */
   project_id?: string | undefined;
-  /** Required when changes is non-empty; reuse for retries (24-hour retention) */
+  /** Required for initial Changes; optional for a private report. Retry with the same credential, key and body within 24 hours. */
   idempotencyKey?: string | undefined;
   /** Actor references: ulid:ACCOUNT_ID or @username. A bare string is a GitHub login (legacy). Left out, a person's Trail is assigned to them; send [] to leave it unassigned. Automation-created Trails start unassigned. */
   assignees?: CreateProjectTrailRequestAssigneesList | null | undefined;
@@ -480,6 +480,8 @@ export type TrailResponsePhase = "planning" | "building" | "complete" | "closed"
 export type TrailResponsePriority = "urgent" | "high" | "medium" | "low" | "none";
 export interface GlobalTrailProjectCapabilitiesResponse {
   canManageTrails: boolean;
+  /** The public repository accepts a security report from this caller. Writers create ordinary writer-managed Security Trails. Present, and true, only on GET /trails with repoId; when absent, assume false. */
+  canReportSecurity?: boolean | undefined;
 }
 export type GlobalTrailProjectResponseProvider = "github" | "entire";
 export type GlobalTrailProjectReferenceResponseForge = "gh" | "et";
@@ -500,7 +502,7 @@ export interface GlobalTrailProjectResponse {
 export type TrailResponseRepoIdsList = Array<string>;
 /** Stored plan status. Only decides phase while the Trail has no Changes, where closed means the plan was dismissed. Use phase for lifecycle display. */
 export type TrailResponseStatus = "open" | "closed";
-export type TrailResponseType = "bug" | "feature" | "task";
+export type TrailResponseType = "bug" | "feature" | "task" | "security";
 export interface TrailResponse {
   /** A URL to the JSON Schema for this object. */
   _schema?: string | undefined;
@@ -612,6 +614,17 @@ export interface DeleteProjectDiscussionMessageRequest {
   ifMatch?: string | undefined;
 }
 export interface DeleteProjectDiscussionMessageResponse {}
+export type EnableProjectMythosRequestHost = "et" | "gh";
+export interface EnableProjectMythosRequest {
+  host: EnableProjectMythosRequestHost | (string & {});
+  project: string;
+  /** Known target project ULID; verified against the canonical project reference */
+  project_id?: string | undefined;
+  accept: boolean;
+  acceptance_epoch: string;
+  terms_version: string;
+}
+export interface EnableProjectMythosResponse {}
 export interface GetProjectDiscussionRequest {
   /** Trail host slug (gh or et) */
   host: string;
@@ -697,6 +710,11 @@ export interface ChangeResponseActionsSetAutoMerge {
   reason: string | null;
   state: ChangeResponseActionsSetAutoMergeState;
 }
+export type ChangeResponseActionsWithdrawApprovalState = "enabled" | "blocked" | "unavailable";
+export interface ChangeResponseActionsWithdrawApproval {
+  reason: string | null;
+  state: ChangeResponseActionsWithdrawApprovalState;
+}
 export interface ChangeResponseActions {
   approve: TrailActionAvailability;
   create_ci_pr: TrailActionAvailability;
@@ -707,6 +725,7 @@ export interface ChangeResponseActions {
   restore_branch: TrailActionAvailability;
   set_auto_merge: ChangeResponseActionsSetAutoMerge;
   update_branch: TrailActionAvailability;
+  withdraw_approval: ChangeResponseActionsWithdrawApproval;
 }
 export interface TrailAgentRefJSONPreset {
   /** Preset id (GET /agents/presets). */
@@ -725,6 +744,7 @@ export interface TrailAgentRefJSON {
 export type TrailAgentHistoryEntryJSONFieldsMap = { [key: string]: unknown | undefined };
 /** reading = a succeeded run that produced a signal value; canceled = a canceled run preserved on the chart. */
 export type TrailAgentHistoryEntryJSONKind = "reading" | "canceled";
+/** Value for legacy or dashboard size signals. Always null for workflow steps. */
 export type TrailAgentHistoryEntryJSONSizeValue = "small" | "medium" | "large";
 export interface TrailAgentHistoryEntryJSONVerdicts {
   /** Verdicts a person's decision overrode (already_closed, reopened_by_person); not counted above. */
@@ -743,11 +763,13 @@ export interface TrailAgentHistoryEntryJSON {
   kind?: TrailAgentHistoryEntryJSONKind | undefined;
   /** Set for value_type level: one of the signal's levels. */
   level_value: string | null;
+  /** Value for legacy or dashboard percent signals. Always null for workflow steps. */
   percent_value: number | null;
   /** Why the signal has its value; null for a workflow agent that declares no score, whose values are null too. */
   rationale: string | null;
   /** The run that produced it. */
   run_id: string;
+  /** Value for legacy or dashboard size signals. Always null for workflow steps. */
   size_value: TrailAgentHistoryEntryJSONSizeValue | null;
   /** The review as a whole; null for a result from before summaries, and for a workflow agent's run, which reports none. */
   summary: string | null;
@@ -757,7 +779,7 @@ export interface TrailAgentHistoryEntryJSON {
 /** At most six entries, newest first. By default, finished readings of the current value type. With agent_history=runs, includes preserved canceled runs and a kind discriminator on every entry. */
 export type TrailAgentJSONHistoryList = Array<TrailAgentHistoryEntryJSON>;
 export interface TrailAgentJSONLatestRunError {
-  /** Set when the run was refused for billing (billing_trial_ended, billing_credit_exhausted, billing_over_limit, billing_blocked, billing_not_enrolled or billing_no_paid_balance), failed on the repository's own model key (llm_key_quota_exhausted or llm_key_rejected), hit the free plan's per-run cost cap (free_run_cap), or never started because Core's runner admission stayed unavailable (admission_unavailable); null otherwise. */
+  /** Set when the run was refused for billing (billing_trial_ended, billing_credit_exhausted, billing_over_limit, billing_blocked, billing_not_enrolled or billing_no_paid_balance), failed on the repository's own model key (llm_key_quota_exhausted or llm_key_rejected), hit the free plan's per-run cost cap (free_run_cap), never started because Core's runner admission stayed unavailable (admission_unavailable), or failed in a hosted workflow review session (workflow_review_workspace_failed, workflow_review_workspace_expired, workflow_review_turn_failed, workflow_review_not_published or workflow_review_failed); failed or timed-out write runs also carry an execution code such as sandbox_prepare_failed, sandbox_unavailable, timeout, harness_crashed, model_unavailable, write_result_unavailable or platform_error. This is an open vocabulary; older runs may have null codes. */
   code: string | null;
   message: string;
 }
@@ -778,6 +800,7 @@ export interface TrailAgentJSONLatestRun {
 }
 /** A workflow agent's output fields, by name, as the run reported them, a text as {text, truncated}; absent when it declares none. */
 export type TrailAgentJSONReadingFieldsMap = { [key: string]: unknown | undefined };
+/** Value for legacy or dashboard size signals. Always null for workflow steps. */
 export type TrailAgentJSONReadingSizeValue = "small" | "medium" | "large";
 export type TrailAgentJSONReadingVerdicts = TrailAgentHistoryEntryJSONVerdicts;
 export interface TrailAgentJSONReading {
@@ -788,11 +811,13 @@ export interface TrailAgentJSONReading {
   head_sha: string | null;
   /** Set for value_type level: one of the signal's levels. */
   level_value: string | null;
+  /** Value for legacy or dashboard percent signals. Always null for workflow steps. */
   percent_value: number | null;
   /** Why the signal has its value; null for a workflow agent that declares no score, whose values are null too. */
   rationale: string | null;
   /** The run that produced it. */
   run_id: string;
+  /** Value for legacy or dashboard size signals. Always null for workflow steps. */
   size_value: TrailAgentJSONReadingSizeValue | null;
   /** The review as a whole; null for a result from before summaries, and for a workflow agent's run, which reports none. */
   summary: string | null;
@@ -1099,6 +1124,32 @@ export interface TrailRunnerItemJSON {
   state: string;
 }
 export type ChangeResponseRunnersList = Array<TrailRunnerItemJSON>;
+export type ChangeWorkflowClassifierJSONAnswer = boolean | string;
+/** Classifier type (boolean or level). Read a level classifier's ordered levels from GET /{host}/{project}/workflows/{id}. */
+export type ChangeWorkflowClassifierJSONType = "boolean" | "level";
+export interface ChangeWorkflowClassifierJSON {
+  /** As an if writes it: true or false for boolean, the level's name for level. Null until asked, or when unanswered. */
+  answer: ChangeWorkflowClassifierJSONAnswer | null;
+  /** The decision model that answers, as the workflow's file names it. */
+  model: string;
+  name: string;
+  /** The model's probability, from 0 to 1: of yes for boolean (true when at or above threshold), of the level for level. Null with answer. */
+  probability: number | null;
+  /** boolean only: the probability of yes at or above which the answer is true, as the file sets it. Null for level. */
+  threshold: number | null;
+  /** Classifier type (boolean or level). Read a level classifier's ordered levels from GET /{host}/{project}/workflows/{id}. */
+  type: ChangeWorkflowClassifierJSONType;
+}
+/** Each classifier with its answer at the Change's head, in file order. */
+export type ChangeWorkflowJSONClassifiersList = Array<ChangeWorkflowClassifierJSON>;
+export type WorkflowSkippedJSONReason = "invalid" | "disabled" | "base" | "head" | "paths";
+export interface WorkflowSkippedJSON {
+  /** One sentence, as in: This Change touches none of src/**. */
+  message: string;
+  reason: WorkflowSkippedJSONReason;
+}
+/** all: every entry must hold. any: one must. */
+export type WorkflowAfterMatch = "all" | "any";
 export interface WorkflowAfterField {
   /** A level field's least level that holds. */
   at_least?: string | undefined;
@@ -1107,30 +1158,28 @@ export interface WorkflowAfterField {
   /** A boolean field's expected value. */
   is?: boolean | undefined;
 }
-/** Tests on its output fields, every one of which must hold; a test on an agent that errored or was skipped does not. Absent when outcome is set. */
-export type WorkflowAfterAgentFieldsList = Array<WorkflowAfterField>;
-/** clean: its run filed no findings itself. findings: its run filed findings itself. Absent when fields is set. */
-export type WorkflowAfterAgentOutcome = "clean" | "findings";
-export interface WorkflowAfterAgent {
-  /** The other agent's name in the workflow. */
-  agent: string;
-  /** Tests on its output fields, every one of which must hold; a test on an agent that errored or was skipped does not. Absent when outcome is set. */
-  fields?: WorkflowAfterAgentFieldsList | null | undefined;
-  /** clean: its run filed no findings itself. findings: its run filed findings itself. Absent when fields is set. */
-  outcome?: WorkflowAfterAgentOutcome | undefined;
+/** Tests on its output fields, every one of which must hold; a test on a step that errored or was skipped does not. Absent when outcome is set or when waiting for any settled outcome (after: all). */
+export type WorkflowAfterStepFieldsList = Array<WorkflowAfterField>;
+/** clean: its run filed no findings itself. findings: its run filed findings itself. Absent when fields is set or when waiting for any settled outcome (after: all). */
+export type WorkflowAfterStepOutcome = "clean" | "findings";
+export interface WorkflowAfterStep {
+  /** Tests on its output fields, every one of which must hold; a test on a step that errored or was skipped does not. Absent when outcome is set or when waiting for any settled outcome (after: all). */
+  fields?: WorkflowAfterStepFieldsList | null | undefined;
+  /** clean: its run filed no findings itself. findings: its run filed findings itself. Absent when fields is set or when waiting for any settled outcome (after: all). */
+  outcome?: WorkflowAfterStepOutcome | undefined;
+  /** The other step's name in the workflow. */
+  step: string;
 }
-/** In the order written. */
-export type WorkflowAfterAgentsList = Array<WorkflowAfterAgent>;
-/** all: every entry must hold. any: one must. */
-export type WorkflowAfterMatch = "all" | "any";
+/** In the order written, or in file order for after: all. */
+export type WorkflowAfterStepsList = Array<WorkflowAfterStep>;
 export interface WorkflowAfter {
-  /** In the order written. */
-  agents: WorkflowAfterAgentsList | null;
   /** all: every entry must hold. any: one must. */
   match: WorkflowAfterMatch;
+  /** In the order written, or in file order for after: all. */
+  steps: WorkflowAfterStepsList | null;
 }
 /** At most six entries, newest first. By default, finished readings of the current value type. With agent_history=runs, includes preserved canceled runs and a kind discriminator on every entry. */
-export type ChangeWorkflowAgentJSONHistoryList = Array<TrailAgentHistoryEntryJSON>;
+export type ChangeWorkflowStepJSONHistoryList = Array<TrailAgentHistoryEntryJSON>;
 export type TrailAgentRunJSONError = TrailAgentJSONLatestRunError;
 export type TrailAgentRunJSONStatus =
   | "queued"
@@ -1149,7 +1198,7 @@ export interface TrailAgentRunJSON {
 }
 /** level only: the levels, lowest first. */
 export type WorkflowOutputFieldLevelsList = Array<string>;
-/** Only on the score, the one field the Change shows as the agent's reading: which values are good. */
+/** Only on the score, the one field the Change shows as the step's reading: which values are good. */
 export type WorkflowOutputFieldPolarity = "higher_is_better" | "lower_is_better";
 /** level: one of levels. text: a text, cut where it runs over the limit and stored as {text, truncated}. */
 export type WorkflowOutputFieldType = "boolean" | "level" | "text";
@@ -1158,16 +1207,18 @@ export interface WorkflowOutputField {
   description: string;
   /** level only: the levels, lowest first. */
   levels?: WorkflowOutputFieldLevelsList | null | undefined;
+  /** Unique field name in the agent's declared output. */
   name: string;
-  /** Only on the score, the one field the Change shows as the agent's reading: which values are good. */
+  /** Only on the score, the one field the Change shows as the step's reading: which values are good. */
   polarity?: WorkflowOutputFieldPolarity | undefined;
   /** level: one of levels. text: a text, cut where it runs over the limit and stored as {text, truncated}. */
   type: WorkflowOutputFieldType;
 }
-/** The fields each run reports, as GET .../workflows/{id} serves them; the one with polarity is the score, the reading the agent's runs show. */
-export type ChangeWorkflowAgentJSONOutputList = Array<WorkflowOutputField>;
+/** The fields each run reports, as GET .../workflows/{id} serves them; the one with polarity is the score, the reading the step's runs show. */
+export type ChangeWorkflowStepJSONOutputList = Array<WorkflowOutputField>;
 /** A workflow agent's output fields, by name, as the run reported them, a text as {text, truncated}; absent when it declares none. */
 export type TrailAgentReadingJSONFieldsMap = { [key: string]: unknown | undefined };
+/** Value for legacy or dashboard size signals. Always null for workflow steps. */
 export type TrailAgentReadingJSONSizeValue = "small" | "medium" | "large";
 export type TrailAgentReadingJSONVerdicts = TrailAgentHistoryEntryJSONVerdicts;
 export interface TrailAgentReadingJSON {
@@ -1178,79 +1229,57 @@ export interface TrailAgentReadingJSON {
   head_sha: string | null;
   /** Set for value_type level: one of the signal's levels. */
   level_value: string | null;
+  /** Value for legacy or dashboard percent signals. Always null for workflow steps. */
   percent_value: number | null;
   /** Why the signal has its value; null for a workflow agent that declares no score, whose values are null too. */
   rationale: string | null;
   /** The run that produced it. */
   run_id: string;
+  /** Value for legacy or dashboard size signals. Always null for workflow steps. */
   size_value: TrailAgentReadingJSONSizeValue | null;
   /** The review as a whole; null for a result from before summaries, and for a workflow agent's run, which reports none. */
   summary: string | null;
   updated_at: string;
   verdicts: TrailAgentHistoryEntryJSONVerdicts;
 }
-/** What did not hold; the agent is not required at this head: if, an entry of its if (a classifier's answer); after, an entry of its after (how an agent it names ended, or what it reported); paths, none of its own paths changed; change_closed, the Change is merged or closed. */
-export type AgentSkippedJSONReason = "if" | "after" | "paths" | "change_closed";
-export interface AgentSkippedJSON {
+/** What did not hold; the step is not required at this head: if, an entry of its if (a classifier's answer); after, an entry of its after (how a step it names ended, or what it reported); paths, none of its own paths changed; change_closed, the Change is merged or closed. */
+export type StepSkippedJSONReason = "if" | "after" | "paths" | "change_closed";
+export interface StepSkippedJSON {
   /** One sentence naming what did not hold, as in: risky was no. */
   message: string;
-  /** What did not hold; the agent is not required at this head: if, an entry of its if (a classifier's answer); after, an entry of its after (how an agent it names ended, or what it reported); paths, none of its own paths changed; change_closed, the Change is merged or closed. */
-  reason: AgentSkippedJSONReason;
+  /** What did not hold; the step is not required at this head: if, an entry of its if (a classifier's answer); after, an entry of its after (how a step it names ended, or what it reported); paths, none of its own paths changed; change_closed, the Change is merged or closed. */
+  reason: StepSkippedJSONReason;
 }
 /** Where it stands at the Change's head: pending, the head is not processed yet and nothing is decided; starting, it will run and has no run yet; ran, it has a run at this head, and latest_run.status says how it is going or how it ended; skipped, it will not run at this head; waiting, it waits for what waiting_for names. */
-export type ChangeWorkflowAgentJSONState = "pending" | "starting" | "ran" | "skipped" | "waiting";
-/** What it waits for, with state waiting: ready, it runs once the Change is ready for review; not_ready, it runs only before; agents, its after names agents that have not finished at the Change's head; manual_start, neither the Change nor its Trail was created by someone with an Entire account to run it as, so it does not start on its own: it is still required, and a member starts it or re-runs the review. Null otherwise. */
-export type ChangeWorkflowAgentJSONWaitingFor = "ready" | "not_ready" | "agents" | "manual_start";
-export interface ChangeWorkflowAgentJSON {
-  /** The agents it runs after and how they must end, as GET .../workflows/{id} serves it; null when it has none. */
+export type ChangeWorkflowStepJSONState = "pending" | "starting" | "ran" | "skipped" | "waiting";
+/** What it waits for, with state waiting: ready, it runs once the Change is ready for review; not_ready, it runs only before; steps, its after names steps that have not finished at the Change's head; manual_start, neither the Change nor its Trail was created by someone with an Entire account to run it as, so it does not start on its own: it is still required, and a member starts it or re-runs the review. Null otherwise. */
+export type ChangeWorkflowStepJSONWaitingFor = "ready" | "not_ready" | "steps" | "manual_start";
+export interface ChangeWorkflowStepJSON {
+  /** The steps it runs after and how they must end, as GET .../workflows/{id} serves it; null when it has none. */
   after: WorkflowAfter | null;
   /** At most six entries, newest first. By default, finished readings of the current value type. With agent_history=runs, includes preserved canceled runs and a kind discriminator on every entry. */
-  history: ChangeWorkflowAgentJSONHistoryList | null;
-  /** The agent (ULID), as runs and findings name it. */
+  history: ChangeWorkflowStepJSONHistoryList | null;
+  /** The step (ULID), as runs and findings name it. */
   id: string;
   /** The agent's latest run on the Change, finished or not; null while it waits for its first. */
   latest_run: TrailAgentRunJSON | null;
   name: string;
-  /** The fields each run reports, as GET .../workflows/{id} serves them; the one with polarity is the score, the reading the agent's runs show. */
-  output: ChangeWorkflowAgentJSONOutputList | null;
+  /** The fields each run reports, as GET .../workflows/{id} serves them; the one with polarity is the score, the reading the step's runs show. */
+  output: ChangeWorkflowStepJSONOutputList | null;
   /** The latest finished reading of the signal's current value type; null until one exists. */
   reading: TrailAgentReadingJSON | null;
   /** Why it will not run at the Change's head, with state skipped; null otherwise, and when its workflow was skipped, whose skipped says why. */
-  skipped: AgentSkippedJSON | null;
+  skipped: StepSkippedJSON | null;
   /** Where it stands at the Change's head: pending, the head is not processed yet and nothing is decided; starting, it will run and has no run yet; ran, it has a run at this head, and latest_run.status says how it is going or how it ended; skipped, it will not run at this head; waiting, it waits for what waiting_for names. */
-  state: ChangeWorkflowAgentJSONState;
+  state: ChangeWorkflowStepJSONState;
   /** The reading minus the one before it (percent points, or steps of small/medium/large, false/true); null without two. Canceled entries do not contribute. */
   trend_delta: number | null;
-  /** What it waits for, with state waiting: ready, it runs once the Change is ready for review; not_ready, it runs only before; agents, its after names agents that have not finished at the Change's head; manual_start, neither the Change nor its Trail was created by someone with an Entire account to run it as, so it does not start on its own: it is still required, and a member starts it or re-runs the review. Null otherwise. */
-  waiting_for: ChangeWorkflowAgentJSONWaitingFor | null;
+  /** What it waits for, with state waiting: ready, it runs once the Change is ready for review; not_ready, it runs only before; steps, its after names steps that have not finished at the Change's head; manual_start, neither the Change nor its Trail was created by someone with an Entire account to run it as, so it does not start on its own: it is still required, and a member starts it or re-runs the review. Null otherwise. */
+  waiting_for: ChangeWorkflowStepJSONWaitingFor | null;
 }
-/** The workflow's agents in file order, each with its state and runs on the Change. An agent's latest_run is its latest at the Change's head: null when it has none there. */
-export type ChangeWorkflowJSONAgentsList = Array<ChangeWorkflowAgentJSON>;
-export type ChangeWorkflowClassifierJSONAnswer = boolean | string;
-export type ChangeWorkflowClassifierJSONType = "boolean" | "level";
-export interface ChangeWorkflowClassifierJSON {
-  /** As an if writes it: true or false for boolean, the level's name for level. Null until asked, or when unanswered. */
-  answer: ChangeWorkflowClassifierJSONAnswer | null;
-  /** The decision model that answers, as the workflow's file names it. */
-  model: string;
-  name: string;
-  /** The model's probability, from 0 to 1: of yes for boolean (true when at or above threshold), of the level for level. Null with answer. */
-  probability: number | null;
-  /** boolean only: the probability of yes at or above which the answer is true, as the file sets it. Null for level. */
-  threshold: number | null;
-  type: ChangeWorkflowClassifierJSONType;
-}
-/** Each classifier with its answer at the Change's head, in file order. */
-export type ChangeWorkflowJSONClassifiersList = Array<ChangeWorkflowClassifierJSON>;
-export type WorkflowSkippedJSONReason = "invalid" | "disabled" | "base" | "head" | "paths";
-export interface WorkflowSkippedJSON {
-  /** One sentence, as in: This Change touches none of src/**. */
-  message: string;
-  reason: WorkflowSkippedJSONReason;
-}
+/** The workflow's steps in file order, each with its state and runs on the Change. A step's latest_run is its latest at the Change's head: null when it has none there. */
+export type ChangeWorkflowJSONStepsList = Array<ChangeWorkflowStepJSON>;
 export interface ChangeWorkflowJSON {
-  /** The workflow's agents in file order, each with its state and runs on the Change. An agent's latest_run is its latest at the Change's head: null when it has none there. */
-  agents: ChangeWorkflowJSONAgentsList | null;
   /** Why the classifiers could not be answered at the head, for a person; every entry of an if then counted as true. Null when they were answered or not asked. */
   classifier_error: string | null;
   /** Each classifier with its answer at the Change's head, in file order. */
@@ -1258,10 +1287,12 @@ export interface ChangeWorkflowJSON {
   /** The workflow (GET .../workflows/{id}). */
   id: string;
   name: string;
-  /** Why the workflow was not considered for this Change; null when it was. A skipped workflow asks no classifiers, has no agent skips and blocks nothing. */
+  /** Why the workflow was not considered for this Change; null when it was. A skipped workflow asks no classifiers, has no step skips and blocks nothing. */
   skipped: WorkflowSkippedJSON | null;
+  /** The workflow's steps in file order, each with its state and runs on the Change. A step's latest_run is its latest at the Change's head: null when it has none there. */
+  steps: ChangeWorkflowJSONStepsList | null;
 }
-/** The repository's workflows: whether each one was considered for this Change or why not, classifier answers at its head and its agents in file order, each with its state and runs. */
+/** The repository's workflows: whether each one was considered for this Change or why not, classifier answers at its head and its steps in file order, each with its state and runs. */
 export type ChangeResponseWorkflowsList = Array<ChangeWorkflowJSON>;
 export interface ChangeResponse {
   /** A URL to the JSON Schema for this object. */
@@ -1313,7 +1344,7 @@ export interface ChangeResponse {
   updated_at: string;
   /** Web app page for this code work; absent when this deployment has no frontend origin */
   url?: string | undefined;
-  /** The repository's workflows: whether each one was considered for this Change or why not, classifier answers at its head and its agents in file order, each with its state and runs. */
+  /** The repository's workflows: whether each one was considered for this Change or why not, classifier answers at its head and its steps in file order, each with its state and runs. */
   workflows: ChangeResponseWorkflowsList | null;
 }
 export interface ListProjectDiscussionEventsRequest {
@@ -1374,9 +1405,9 @@ export type ListProjectTrailFacetsRequestStatusNotList = Array<string>;
 export type ListProjectTrailFacetsRequestPriorityList = Array<string>;
 /** Exclude these priorities (repeatable or comma-separated) */
 export type ListProjectTrailFacetsRequestPriorityNotList = Array<string>;
-/** Match any of these types (repeatable or comma-separated) */
+/** Match any of these types: bug, feature, task, security (repeatable or comma-separated) */
 export type ListProjectTrailFacetsRequestTypeList = Array<string>;
-/** Exclude these types (repeatable or comma-separated) */
+/** Exclude these types: bug, feature, task, security (repeatable or comma-separated) */
 export type ListProjectTrailFacetsRequestTypeNotList = Array<string>;
 /** Match any of these author facet values, including saved Agent refs (repeatable or comma-separated) */
 export type ListProjectTrailFacetsRequestAuthorList = Array<string>;
@@ -1404,9 +1435,9 @@ export interface ListProjectTrailFacetsRequest {
   priority?: ListProjectTrailFacetsRequestPriorityList | undefined;
   /** Exclude these priorities (repeatable or comma-separated) */
   priorityNot?: ListProjectTrailFacetsRequestPriorityNotList | undefined;
-  /** Match any of these types (repeatable or comma-separated) */
+  /** Match any of these types: bug, feature, task, security (repeatable or comma-separated) */
   type?: ListProjectTrailFacetsRequestTypeList | undefined;
-  /** Exclude these types (repeatable or comma-separated) */
+  /** Exclude these types: bug, feature, task, security (repeatable or comma-separated) */
   typeNot?: ListProjectTrailFacetsRequestTypeNotList | undefined;
   /** Match any of these author facet values, including saved Agent refs (repeatable or comma-separated) */
   author?: ListProjectTrailFacetsRequestAuthorList | undefined;
@@ -1479,9 +1510,9 @@ export type ListProjectTrailsRequestStatusNotList = Array<string>;
 export type ListProjectTrailsRequestPriorityList = Array<string>;
 /** Exclude these priorities (repeatable or comma-separated) */
 export type ListProjectTrailsRequestPriorityNotList = Array<string>;
-/** Match any of these types (repeatable or comma-separated) */
+/** Match any of these types: bug, feature, task, security (repeatable or comma-separated) */
 export type ListProjectTrailsRequestTypeList = Array<string>;
-/** Exclude these types (repeatable or comma-separated) */
+/** Exclude these types: bug, feature, task, security (repeatable or comma-separated) */
 export type ListProjectTrailsRequestTypeNotList = Array<string>;
 /** Match any of these author facet values, including saved Agent refs (repeatable or comma-separated) */
 export type ListProjectTrailsRequestAuthorList = Array<string>;
@@ -1521,9 +1552,9 @@ export interface ListProjectTrailsRequest {
   priority?: ListProjectTrailsRequestPriorityList | undefined;
   /** Exclude these priorities (repeatable or comma-separated) */
   priorityNot?: ListProjectTrailsRequestPriorityNotList | undefined;
-  /** Match any of these types (repeatable or comma-separated) */
+  /** Match any of these types: bug, feature, task, security (repeatable or comma-separated) */
   type?: ListProjectTrailsRequestTypeList | undefined;
-  /** Exclude these types (repeatable or comma-separated) */
+  /** Exclude these types: bug, feature, task, security (repeatable or comma-separated) */
   typeNot?: ListProjectTrailsRequestTypeNotList | undefined;
   /** Match any of these author facet values, including saved Agent refs (repeatable or comma-separated) */
   author?: ListProjectTrailsRequestAuthorList | undefined;
@@ -1539,6 +1570,8 @@ export interface ListProjectTrailsRequest {
   phase?: ListProjectTrailsRequestPhaseList | undefined;
   /** Exclude these derived phases (repeatable or comma-separated) */
   phaseNot?: ListProjectTrailsRequestPhaseNotList | undefined;
+  /** Only Trails opened by this security report run. Their priority is the severity. */
+  securityRun?: string | undefined;
   sort?: ListProjectTrailsRequestSort | (string & {}) | undefined;
   groupBy?: ListProjectTrailsRequestGroupBy | (string & {}) | undefined;
   pageSize?: number | undefined;
@@ -1577,7 +1610,7 @@ export type ProjectTrailListItemResponseReadiness = "ready" | "in_review" | "non
 export type ProjectTrailListItemResponseRepoIdsList = Array<string>;
 /** Stored plan status. Only decides phase while the Trail has no Changes, where closed means the plan was dismissed. Use phase for lifecycle display. */
 export type ProjectTrailListItemResponseStatus = "open" | "closed";
-export type ProjectTrailListItemResponseType = "bug" | "feature" | "task";
+export type ProjectTrailListItemResponseType = "bug" | "feature" | "task" | "security";
 export interface ProjectTrailListItemResponse {
   /** Account IDs aligned with assignees */
   assigneeAccountIds: ProjectTrailListItemResponseAssigneeAccountIdsList | null;
@@ -1636,6 +1669,162 @@ export interface ProjectTrailsListResponse {
   jurisdiction: string;
   nextPageToken: string | null;
 }
+export type PauseProjectMythosScheduleRequestHost = "et" | "gh";
+export interface PauseProjectMythosScheduleRequest {
+  host: PauseProjectMythosScheduleRequestHost | (string & {});
+  project: string;
+  repo_id: string;
+  /** Known target project ULID; verified against the canonical project reference */
+  project_id?: string | undefined;
+}
+export interface PauseProjectMythosScheduleResponse {}
+export type ProjectMythosRemoveScheduleRequestHost = "et" | "gh";
+export interface ProjectMythosRemoveScheduleRequest {
+  host: ProjectMythosRemoveScheduleRequestHost | (string & {});
+  project: string;
+  repo_id: string;
+  /** Known target project ULID; verified against the canonical project reference */
+  project_id?: string | undefined;
+}
+export interface ProjectMythosRemoveScheduleResponse {}
+export type ProjectMythosScheduleRequestHost = "et" | "gh";
+/** The kind of report the schedule runs. Omitted, a new schedule is normal and an existing deep one is refused with 409. An existing schedule changes to the mode sent. */
+export type ProjectMythosScheduleRequestMode = "normal" | "deep";
+export interface ProjectMythosScheduleRequest {
+  host: ProjectMythosScheduleRequestHost | (string & {});
+  project: string;
+  repo_id: string;
+  /** Known target project ULID; verified against the canonical project reference */
+  project_id?: string | undefined;
+  /** Refuse to replace an existing schedule with 409, except by an identical active one. */
+  create_only?: boolean | undefined;
+  cron: string;
+  /** The kind of report the schedule runs. Omitted, a new schedule is normal and an existing deep one is refused with 409. An existing schedule changes to the mode sent. */
+  mode?: ProjectMythosScheduleRequestMode | (string & {}) | undefined;
+  /** The current paused schedule's revision ULID from settings. Omit for an ordinary save. */
+  resume_revision?: string | undefined;
+}
+export interface ProjectMythosScheduleResponse {}
+export type ProjectMythosSelectRequestHost = "et" | "gh";
+export interface ProjectMythosSelectRequest {
+  host: ProjectMythosSelectRequestHost | (string & {});
+  project: string;
+  repo_id: string;
+  /** Known target project ULID; verified against the canonical project reference */
+  project_id?: string | undefined;
+  selected: boolean;
+}
+export interface ProjectMythosSelectResponse {}
+export type ProjectMythosSettingsRequestHost = "et" | "gh";
+export interface ProjectMythosSettingsRequest {
+  host: ProjectMythosSettingsRequestHost | (string & {});
+  project: string;
+  /** Known target project ULID; verified against the canonical project reference */
+  project_id?: string | undefined;
+  /** Opaque next_cursor from a previous repository page. */
+  cursor?: string | undefined;
+  /** Repositories per page (default 30, maximum 100). */
+  per_page?: number | undefined;
+  /** An ETag of these settings. A match returns 304 without a body. */
+  ifNoneMatch?: string | undefined;
+}
+/** Whether the Project has Deep reports: locked until an organization admin requests them, requested until they are approved and available, then enabled. Accepting report terms alone is no request. Absent if the caller cannot use Deep reports from their location or region. */
+export type MythosSettingsDeepAccess = "locked" | "requested" | "enabled";
+export interface MythosEvent {
+  action: string;
+  actor_id: string;
+  created_at: string;
+  repo_id?: string | undefined;
+}
+export type MythosSettingsEventsList = Array<MythosEvent>;
+export interface MythosSettingsOpenTrails {
+  high: number;
+  low: number;
+  medium: number;
+}
+export type MythosTrailCounts = MythosSettingsOpenTrails;
+/** The kind of report the schedule runs. Absent for normal. */
+export type MythosScheduleMode = "normal" | "deep";
+export interface MythosSchedule {
+  cron: string;
+  /** The kind of report the schedule runs. Absent for normal. */
+  mode?: MythosScheduleMode | undefined;
+  next_at?: string | undefined;
+  owner_id: string;
+  pause_reason?: string | undefined;
+  paused: boolean;
+  revision: string;
+  run_count: number;
+}
+export interface MythosRepository {
+  /** Security Trails in this repository's effective scope that the caller may read in the closed phase; omitted when unavailable. */
+  dismissed_trails?: number | undefined;
+  id: string;
+  in_progress?: number | undefined;
+  ineligible?: boolean | undefined;
+  /** Security Trails in this repository's effective scope that the caller may read in the complete phase; omitted when unavailable. */
+  merged_trails?: number | undefined;
+  name: string;
+  open_trails?: MythosSettingsOpenTrails | undefined;
+  schedule?: MythosSchedule | undefined;
+  selected: boolean;
+}
+export type MythosSettingsRepositoriesList = Array<MythosRepository>;
+export type MythosRunAlreadyReportedTrailsList = Array<number>;
+/** The kind of report. Absent for normal. */
+export type MythosRunMode = "normal" | "deep";
+export interface MythosRun {
+  /** A URL to the JSON Schema for this object. */
+  _schema?: string | undefined;
+  actor_id: string;
+  already_reported?: number | undefined;
+  already_reported_trails?: MythosRunAlreadyReportedTrailsList | null | undefined;
+  created_at: string;
+  /** What the run's model calls cost in US dollars at Entire's default rates when they were made, on any status. While the run is active, the cost so far. Absent without complete pricing. */
+  estimated_cost_usd?: number | undefined;
+  first_report?: boolean | undefined;
+  id: string;
+  /** The kind of report. Absent for normal. */
+  mode?: MythosRunMode | undefined;
+  /** The review reached its time, token or call limit (reason) before it was done. The run succeeded with what was reported until then, so it does not cover the whole repository. Absent otherwise. */
+  partial?: boolean | undefined;
+  /** Why a run failed, was denied or, with partial, was cut off. */
+  reason?: string | undefined;
+  repo_id: string;
+  status: string;
+  /** Input, output, cache read and cache write tokens of the run's model calls together. Absent when none are recorded. */
+  total_tokens?: number | undefined;
+  trails?: MythosSettingsOpenTrails | undefined;
+  trigger: string;
+}
+export type MythosSettingsRunsList = Array<MythosRun>;
+export interface MythosSettings {
+  /** A URL to the JSON Schema for this object. */
+  _schema?: string | undefined;
+  acceptance_epoch: string;
+  accepted_at?: string | undefined;
+  accepted_by?: string | undefined;
+  /** The caller can request Deep reports for the Project. */
+  can_enable: boolean;
+  /** Whether the Project has Deep reports: locked until an organization admin requests them, requested until they are approved and available, then enabled. Accepting report terms alone is no request. Absent if the caller cannot use Deep reports from their location or region. */
+  deep_access?: MythosSettingsDeepAccess | undefined;
+  /** Security Trails of the Project that the caller may read in the closed phase; absent until reports are enabled. */
+  dismissed_trails?: number | undefined;
+  /** Normal reports are available. They need no acceptance of terms. */
+  enabled: boolean;
+  events: MythosSettingsEventsList | null;
+  /** Security Trails of the Project that the caller may read in the building phase; absent until reports are enabled. */
+  in_progress?: number | undefined;
+  /** Security Trails of the Project that the caller may read in the complete phase; absent until reports are enabled. */
+  merged_trails?: number | undefined;
+  /** Opaque cursor for the next repository page, omitted on the last page. */
+  next_cursor?: string | undefined;
+  open_trails?: MythosSettingsOpenTrails | undefined;
+  repositories: MythosSettingsRepositoriesList | null;
+  runs: MythosSettingsRunsList | null;
+  terms_url: string;
+  terms_version: string;
+}
 export interface ProjectTrailIntentDocumentEnsureRequest {
   host: string;
   project: string;
@@ -1652,6 +1841,37 @@ export interface EditorDocumentIdentityJSON {
   jurisdiction: string;
   primary_processing_cell: string;
   project_id: string;
+}
+export type RequestProjectMythosDeepAccessRequestHost = "et" | "gh";
+export interface RequestProjectMythosDeepAccessRequest {
+  host: RequestProjectMythosDeepAccessRequestHost | (string & {});
+  project: string;
+  /** Known target project ULID; verified against the canonical project reference */
+  project_id?: string | undefined;
+  accept: boolean;
+  acceptance_epoch: string;
+  terms_version: string;
+}
+export interface RequestProjectMythosDeepAccessResponse {}
+export type RunProjectMythosRequestHost = "et" | "gh";
+export interface RunProjectMythosRequest {
+  host: RunProjectMythosRequestHost | (string & {});
+  project: string;
+  repo_id: string;
+  /** Known target project ULID; verified against the canonical project reference */
+  project_id?: string | undefined;
+  /** Required. Reuse this key for retries of one manual run. Keys are scoped to the login token family (otherwise the individual bearer), caller, organization and Project and retained for at least 90 days. The same key for another repository or kind of report returns 409. Retries return the original result with Idempotency-Replayed: true, subject to current access. */
+  idempotencyKey?: string | undefined;
+}
+export type RunProjectMythosDeepRequestHost = "et" | "gh";
+export interface RunProjectMythosDeepRequest {
+  host: RunProjectMythosDeepRequestHost | (string & {});
+  project: string;
+  repo_id: string;
+  /** Known target project ULID; verified against the canonical project reference */
+  project_id?: string | undefined;
+  /** Required. Reuse this key for retries of one manual run. Keys are scoped to the login token family (otherwise the individual bearer), caller, organization and Project and retained for at least 90 days. The same key for another repository or kind of report returns 409. Retries return the original result with Idempotency-Replayed: true, subject to current access. */
+  idempotencyKey?: string | undefined;
 }
 export interface UpdateProjectDiscussionRequest {
   /** Trail host slug (gh or et) */
@@ -1695,7 +1915,7 @@ export type UpdateProjectTrailRequestPriority = "urgent" | "high" | "medium" | "
 export type UpdateProjectTrailRequestRepoIdsList = Array<string>;
 /** Only when capabilities.canChangeStatus is true: closed dismisses a plan and open restores it. Restore a dismissed plan before adding Changes. Changing status on a linked Trail returns 409 trail_has_changes. */
 export type UpdateProjectTrailRequestStatus = "open" | "closed";
-export type UpdateProjectTrailRequestType = "bug" | "feature" | "task";
+export type UpdateProjectTrailRequestType = "bug" | "feature" | "task" | "security";
 export interface UpdateProjectTrailRequest {
   /** Trail host slug (gh or et) */
   host: string;
@@ -1766,8 +1986,8 @@ export const createProjectDiscussionMessage: API.OperationMethod<
   CreateProjectDiscussionMessageError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<CreateProjectDiscussionMessageRequest>,
-  output: __S(544, __c17, 0) as any as S.Schema<TrailDiscussionMessageResponseBody>,
+  input: __S(576, __c18, 0) as any as S.Schema<CreateProjectDiscussionMessageRequest>,
+  output: __S(608, __c19, 0) as any as S.Schema<TrailDiscussionMessageResponseBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1777,15 +1997,15 @@ export const createProjectDiscussionMessage: API.OperationMethod<
 }));
 
 export type CreateProjectTrailError = EntireOpError;
-/** Create a project trail Repo writers need push (an automation: push or write_trails) on every repository in a nonempty project scope. Automations cannot set assignees. Unscoped creation and initial Changes require project management. Initial Changes require Idempotency-Key; database writes are atomic, Git refs are not. */
+/** Create a project trail Repo writers need push (an automation: push or write_trails) on every repository in a nonempty project scope. Automations cannot set assignees. Unscoped creation and initial Changes require project management. Initial Changes require Idempotency-Key; database writes are atomic, Git refs are not. A security Trail needs push on every repository in a nonempty scope, also from project managers and automations. Without push, a signed-in person may submit one to a single public repository, with only a title and an intent. It starts unassigned and gives no edit access. For these reports Idempotency-Key is optional, scoped to the credential and project for 24 hours. Retrying the same report returns the original creation with Idempotency-Replayed: true; different content returns 409 idempotency_conflict. */
 export const createProjectTrail: API.OperationMethod<
   CreateProjectTrailRequest,
   TrailResponse,
   CreateProjectTrailError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(578, __c18, 2) as any as S.Schema<CreateProjectTrailRequest>,
-  output: __S(640, __c20, 0) as any as S.Schema<TrailResponse>,
+  input: __S(930, __c29, 2) as any as S.Schema<CreateProjectTrailRequest>,
+  output: __S(1056, __c33, 0) as any as S.Schema<TrailResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1802,8 +2022,8 @@ export const createTrailChange: API.OperationMethod<
   CreateTrailChangeError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<CreateTrailChangeRequest>,
-  output: __S(737, __c23, 1) as any as S.Schema<TrailChangeCreateOutputBody>,
+  input: __S(1088, __c34, 0) as any as S.Schema<CreateTrailChangeRequest>,
+  output: __S(1089, __c34, 1) as any as S.Schema<TrailChangeCreateOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1820,14 +2040,32 @@ export const deleteProjectDiscussionMessage: API.OperationMethod<
   DeleteProjectDiscussionMessageError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<DeleteProjectDiscussionMessageRequest>,
-  output: __S(769, __c24, 1) as any as S.Schema<DeleteProjectDiscussionMessageResponse>,
+  input: __S(1120, __c35, 0) as any as S.Schema<DeleteProjectDiscussionMessageRequest>,
+  output: __S(1152, __c36, 0) as any as S.Schema<DeleteProjectDiscussionMessageResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteProjectDiscussionMessage",
+}));
+
+export type EnableProjectMythosError = EntireOpError;
+/** Accept report terms as an organization admin for all repositories Requires a project administrator and the project security reports feature. The reviewer reads a repository's default branch. Each reported problem opens a Security Trail, which only the reporter and repository writers can read. In a private repository, when the run owner has Push, an applicable fix can also open a linked Change visible to repository readers. A public repository never gets one. 403 reports_suspended means that reports are suspended for the organization, the Project or the caller. Only Deep reports and their terms depend on location, which takes a signed request with exactly one project_id matching the Project: 403 reports_location_restricted means the request did not pass location verification, and 403 reports_region_ineligible that Deep reports are not available in the organization's or the caller's region. Viewing settings, normal reports, and pausing or removing any schedule do not. This is no request for Deep reports, and normal ones do not need it. */
+export const enableProjectMythos: API.OperationMethod<
+  EnableProjectMythosRequest,
+  EnableProjectMythosResponse,
+  EnableProjectMythosError,
+  EntireOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1184, __c37, 0) as any as S.Schema<EnableProjectMythosRequest>,
+  output: __S(1152, __c36, 0) as any as S.Schema<EnableProjectMythosResponse>,
+  errors: [],
+  serviceErrors: EntireServiceErrors,
+  protocol: EntireCellProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EnableProjectMythos",
 }));
 
 export type GetProjectDiscussionError = EntireOpError;
@@ -1838,8 +2076,8 @@ export const getProjectDiscussion: API.OperationMethod<
   GetProjectDiscussionError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<GetProjectDiscussionRequest>,
-  output: __S(801, __c25, 1) as any as S.Schema<DiscussionDetailResponseBody>,
+  input: __S(1216, __c38, 0) as any as S.Schema<GetProjectDiscussionRequest>,
+  output: __S(1217, __c38, 1) as any as S.Schema<DiscussionDetailResponseBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1856,8 +2094,8 @@ export const getProjectTrail: API.OperationMethod<
   GetProjectTrailError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<GetProjectTrailRequest>,
-  output: __S(640, __c20, 0) as any as S.Schema<TrailResponse>,
+  input: __S(1248, __c39, 0) as any as S.Schema<GetProjectTrailRequest>,
+  output: __S(1056, __c33, 0) as any as S.Schema<TrailResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1876,8 +2114,8 @@ export const getProjectTrailTimeline: API.PaginatedOperationMethod<
   unknown
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(864, __c27, 0) as any as S.Schema<GetProjectTrailTimelineRequest>,
-    output: __S(866, __c27, 2) as any as S.Schema<ProjectTrailTimelineResponse>,
+    input: __S(1280, __c40, 0) as any as S.Schema<GetProjectTrailTimelineRequest>,
+    output: __S(1282, __c40, 2) as any as S.Schema<ProjectTrailTimelineResponse>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCellProtocol,
@@ -1902,8 +2140,8 @@ export const getTrailChange: API.OperationMethod<
   GetTrailChangeError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<GetTrailChangeRequest>,
-  output: __S(951, __c29, 23) as any as S.Schema<ChangeResponse>,
+  input: __S(224, __c7, 0) as any as S.Schema<GetTrailChangeRequest>,
+  output: __S(279, __c8, 23) as any as S.Schema<ChangeResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1920,8 +2158,8 @@ export const listProjectDiscussionEvents: API.OperationMethod<
   ListProjectDiscussionEventsError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<ListProjectDiscussionEventsRequest>,
-  output: __S(227, __c7, 3) as any as S.Schema<DiscussionEventsResponseBody>,
+  input: __S(288, __c9, 0) as any as S.Schema<ListProjectDiscussionEventsRequest>,
+  output: __S(291, __c9, 3) as any as S.Schema<DiscussionEventsResponseBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1940,8 +2178,8 @@ export const listProjectDiscussions: API.PaginatedOperationMethod<
   DiscussionSummaryJSON
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(256, __c8, 0) as any as S.Schema<ListProjectDiscussionsRequest>,
-    output: __S(258, __c8, 2) as any as S.Schema<DiscussionsListResponseBody>,
+    input: __S(320, __c10, 0) as any as S.Schema<ListProjectDiscussionsRequest>,
+    output: __S(322, __c10, 2) as any as S.Schema<DiscussionsListResponseBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCellProtocol,
@@ -1966,8 +2204,8 @@ export const listProjectTrailFacets: API.OperationMethod<
   ListProjectTrailFacetsError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<ListProjectTrailFacetsRequest>,
-  output: __S(293, __c9, 5) as any as S.Schema<GlobalProjectTrailFacetsResponse>,
+  input: __S(352, __c11, 0) as any as S.Schema<ListProjectTrailFacetsRequest>,
+  output: __S(357, __c11, 5) as any as S.Schema<GlobalProjectTrailFacetsResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1984,8 +2222,8 @@ export const listProjectTrailRepositories: API.OperationMethod<
   ListProjectTrailRepositoriesError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<ListProjectTrailRepositoriesRequest>,
-  output: __S(323, __c10, 3) as any as S.Schema<ProjectTrailRepositoriesResponse>,
+  input: __S(384, __c12, 0) as any as S.Schema<ListProjectTrailRepositoriesRequest>,
+  output: __S(387, __c12, 3) as any as S.Schema<ProjectTrailRepositoriesResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -2004,8 +2242,8 @@ export const listProjectTrails: API.PaginatedOperationMethod<
   ProjectTrailListItemResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(352, __c11, 0) as any as S.Schema<ListProjectTrailsRequest>,
-    output: __S(359, __c11, 7) as any as S.Schema<ProjectTrailsListResponse>,
+    input: __S(416, __c13, 0) as any as S.Schema<ListProjectTrailsRequest>,
+    output: __S(423, __c13, 7) as any as S.Schema<ProjectTrailsListResponse>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCellProtocol,
@@ -2022,6 +2260,96 @@ export const listProjectTrails: API.PaginatedOperationMethod<
   paginateCursor,
 ) as any;
 
+export type PauseProjectMythosScheduleError = EntireOpError;
+/** Pause future scheduled reports without changing selection or active reviews Requires a project administrator and the project security reports feature. The reviewer reads a repository's default branch. Each reported problem opens a Security Trail, which only the reporter and repository writers can read. In a private repository, when the run owner has Push, an applicable fix can also open a linked Change visible to repository readers. A public repository never gets one. 403 reports_suspended means that reports are suspended for the organization, the Project or the caller. Only Deep reports and their terms depend on location, which takes a signed request with exactly one project_id matching the Project: 403 reports_location_restricted means the request did not pass location verification, and 403 reports_region_ineligible that Deep reports are not available in the organization's or the caller's region. Viewing settings, normal reports, and pausing or removing any schedule do not. */
+export const pauseProjectMythosSchedule: API.OperationMethod<
+  PauseProjectMythosScheduleRequest,
+  PauseProjectMythosScheduleResponse,
+  PauseProjectMythosScheduleError,
+  EntireOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(448, __c14, 0) as any as S.Schema<PauseProjectMythosScheduleRequest>,
+  output: __S(1152, __c36, 0) as any as S.Schema<PauseProjectMythosScheduleResponse>,
+  errors: [],
+  serviceErrors: EntireServiceErrors,
+  protocol: EntireCellProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PauseProjectMythosSchedule",
+}));
+
+export type ProjectMythosRemoveScheduleError = EntireOpError;
+/** Remove a security report schedule Requires a project administrator and the project security reports feature. The reviewer reads a repository's default branch. Each reported problem opens a Security Trail, which only the reporter and repository writers can read. In a private repository, when the run owner has Push, an applicable fix can also open a linked Change visible to repository readers. A public repository never gets one. 403 reports_suspended means that reports are suspended for the organization, the Project or the caller. Only Deep reports and their terms depend on location, which takes a signed request with exactly one project_id matching the Project: 403 reports_location_restricted means the request did not pass location verification, and 403 reports_region_ineligible that Deep reports are not available in the organization's or the caller's region. Viewing settings, normal reports, and pausing or removing any schedule do not. */
+export const projectMythosRemoveSchedule: API.OperationMethod<
+  ProjectMythosRemoveScheduleRequest,
+  ProjectMythosRemoveScheduleResponse,
+  ProjectMythosRemoveScheduleError,
+  EntireOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(480, __c15, 0) as any as S.Schema<ProjectMythosRemoveScheduleRequest>,
+  output: __S(1152, __c36, 0) as any as S.Schema<ProjectMythosRemoveScheduleResponse>,
+  errors: [],
+  serviceErrors: EntireServiceErrors,
+  protocol: EntireCellProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ProjectMythosRemoveSchedule",
+}));
+
+export type ProjectMythosScheduleError = EntireOpError;
+/** Set or resume a UTC schedule owned by the caller Requires a project administrator and the project security reports feature. The reviewer reads a repository's default branch. Each reported problem opens a Security Trail, which only the reporter and repository writers can read. In a private repository, when the run owner has Push, an applicable fix can also open a linked Change visible to repository readers. A public repository never gets one. 403 reports_suspended means that reports are suspended for the organization, the Project or the caller. Only Deep reports and their terms depend on location, which takes a signed request with exactly one project_id matching the Project: 403 reports_location_restricted means the request did not pass location verification, and 403 reports_region_ineligible that Deep reports are not available in the organization's or the caller's region. Viewing settings, normal reports, and pausing or removing any schedule do not. 403 report_deep_unavailable if mode is deep and deep_access is not enabled. It is never saved as a normal schedule instead. */
+export const projectMythosSchedule: API.OperationMethod<
+  ProjectMythosScheduleRequest,
+  ProjectMythosScheduleResponse,
+  ProjectMythosScheduleError,
+  EntireOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(512, __c16, 0) as any as S.Schema<ProjectMythosScheduleRequest>,
+  output: __S(1152, __c36, 0) as any as S.Schema<ProjectMythosScheduleResponse>,
+  errors: [],
+  serviceErrors: EntireServiceErrors,
+  protocol: EntireCellProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ProjectMythosSchedule",
+}));
+
+export type ProjectMythosSelectError = EntireOpError;
+/** Include or exclude a repository Requires a project administrator and the project security reports feature. The reviewer reads a repository's default branch. Each reported problem opens a Security Trail, which only the reporter and repository writers can read. In a private repository, when the run owner has Push, an applicable fix can also open a linked Change visible to repository readers. A public repository never gets one. 403 reports_suspended means that reports are suspended for the organization, the Project or the caller. Only Deep reports and their terms depend on location, which takes a signed request with exactly one project_id matching the Project: 403 reports_location_restricted means the request did not pass location verification, and 403 reports_region_ineligible that Deep reports are not available in the organization's or the caller's region. Viewing settings, normal reports, and pausing or removing any schedule do not. */
+export const projectMythosSelect: API.OperationMethod<
+  ProjectMythosSelectRequest,
+  ProjectMythosSelectResponse,
+  ProjectMythosSelectError,
+  EntireOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(544, __c17, 0) as any as S.Schema<ProjectMythosSelectRequest>,
+  output: __S(1152, __c36, 0) as any as S.Schema<ProjectMythosSelectResponse>,
+  errors: [],
+  serviceErrors: EntireServiceErrors,
+  protocol: EntireCellProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ProjectMythosSelect",
+}));
+
+export type ProjectMythosSettingsError = EntireOpError;
+/** Get security report settings and recent activity Requires a project administrator and the project security reports feature. The reviewer reads a repository's default branch. Each reported problem opens a Security Trail, which only the reporter and repository writers can read. In a private repository, when the run owner has Push, an applicable fix can also open a linked Change visible to repository readers. A public repository never gets one. 403 reports_suspended means that reports are suspended for the organization, the Project or the caller. Only Deep reports and their terms depend on location, which takes a signed request with exactly one project_id matching the Project: 403 reports_location_restricted means the request did not pass location verification, and 403 reports_region_ineligible that Deep reports are not available in the organization's or the caller's region. Viewing settings, normal reports, and pausing or removing any schedule do not. Repositories are ordered by public repository ID ascending. No filters or custom sorting are supported. Runs include active ones. Runs and events are limited to the latest 50 each for the Project, then restricted to repositories on this page. Project-wide events appear on the first page. */
+export const projectMythosSettings: API.OperationMethod<
+  ProjectMythosSettingsRequest,
+  MythosSettings,
+  ProjectMythosSettingsError,
+  EntireOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(640, __c20, 0) as any as S.Schema<ProjectMythosSettingsRequest>,
+  output: __S(647, __c20, 7) as any as S.Schema<MythosSettings>,
+  errors: [],
+  serviceErrors: EntireServiceErrors,
+  protocol: EntireCellProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ProjectMythosSettings",
+}));
+
 export type ProjectTrailIntentDocumentEnsureError = EntireOpError;
 /** Ensure a project Trail's collaborative intent document */
 export const projectTrailIntentDocumentEnsure: API.OperationMethod<
@@ -2030,14 +2358,68 @@ export const projectTrailIntentDocumentEnsure: API.OperationMethod<
   ProjectTrailIntentDocumentEnsureError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<ProjectTrailIntentDocumentEnsureRequest>,
-  output: __S(385, __c12, 1) as any as S.Schema<EditorDocumentIdentityJSON>,
+  input: __S(704, __c22, 0) as any as S.Schema<ProjectTrailIntentDocumentEnsureRequest>,
+  output: __S(705, __c22, 1) as any as S.Schema<EditorDocumentIdentityJSON>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ProjectTrailIntentDocumentEnsure",
+}));
+
+export type RequestProjectMythosDeepAccessError = EntireOpError;
+/** Request Deep reports for the Project as an organization admin Requires a project administrator and the project security reports feature. The reviewer reads a repository's default branch. Each reported problem opens a Security Trail, which only the reporter and repository writers can read. In a private repository, when the run owner has Push, an applicable fix can also open a linked Change visible to repository readers. A public repository never gets one. 403 reports_suspended means that reports are suspended for the organization, the Project or the caller. Only Deep reports and their terms depend on location, which takes a signed request with exactly one project_id matching the Project: 403 reports_location_restricted means the request did not pass location verification, and 403 reports_region_ineligible that Deep reports are not available in the organization's or the caller's region. Viewing settings, normal reports, and pausing or removing any schedule do not. Accepts the terms in terms_version and acceptance_epoch from settings and records the request. Deep reports stay unavailable until an operator approves the Project; see deep_access. Repeating a request changes nothing. 409 means that the terms or the owner changed: refresh settings. */
+export const requestProjectMythosDeepAccess: API.OperationMethod<
+  RequestProjectMythosDeepAccessRequest,
+  RequestProjectMythosDeepAccessResponse,
+  RequestProjectMythosDeepAccessError,
+  EntireOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(736, __c23, 0) as any as S.Schema<RequestProjectMythosDeepAccessRequest>,
+  output: __S(1152, __c36, 0) as any as S.Schema<RequestProjectMythosDeepAccessResponse>,
+  errors: [],
+  serviceErrors: EntireServiceErrors,
+  protocol: EntireCellProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RequestProjectMythosDeepAccess",
+}));
+
+export type RunProjectMythosError = EntireOpError;
+/** Queue a security review of the default branch Requires a project administrator and the project security reports feature. The reviewer reads a repository's default branch. Each reported problem opens a Security Trail, which only the reporter and repository writers can read. In a private repository, when the run owner has Push, an applicable fix can also open a linked Change visible to repository readers. A public repository never gets one. 403 reports_suspended means that reports are suspended for the organization, the Project or the caller. Only Deep reports and their terms depend on location, which takes a signed request with exactly one project_id matching the Project: 403 reports_location_restricted means the request did not pass location verification, and 403 reports_region_ineligible that Deep reports are not available in the organization's or the caller's region. Viewing settings, normal reports, and pausing or removing any schedule do not. The run is returned as queued; poll the settings for its result. 409 report_run_active means the repository already has a queued or running report. 429 report_daily_limit means the Project or organization has no reports left for this UTC day. */
+export const runProjectMythos: API.OperationMethod<
+  RunProjectMythosRequest,
+  MythosRun,
+  RunProjectMythosError,
+  EntireOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(768, __c24, 0) as any as S.Schema<RunProjectMythosRequest>,
+  output: __S(674, __c21, 2) as any as S.Schema<MythosRun>,
+  errors: [],
+  serviceErrors: EntireServiceErrors,
+  protocol: EntireCellProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RunProjectMythos",
+}));
+
+export type RunProjectMythosDeepError = EntireOpError;
+/** Queue a Deep security review of the default branch Requires a project administrator and the project security reports feature. The reviewer reads a repository's default branch. Each reported problem opens a Security Trail, which only the reporter and repository writers can read. In a private repository, when the run owner has Push, an applicable fix can also open a linked Change visible to repository readers. A public repository never gets one. 403 reports_suspended means that reports are suspended for the organization, the Project or the caller. Only Deep reports and their terms depend on location, which takes a signed request with exactly one project_id matching the Project: 403 reports_location_restricted means the request did not pass location verification, and 403 reports_region_ineligible that Deep reports are not available in the organization's or the caller's region. Viewing settings, normal reports, and pausing or removing any schedule do not. 403 report_deep_unavailable unless deep_access is enabled. It is never queued as a normal report instead. The run is returned as queued; poll the settings for its result. 409 report_run_active means the repository already has a queued or running report. 429 report_daily_limit means the Project or organization has no reports left for this UTC day. */
+export const runProjectMythosDeep: API.OperationMethod<
+  RunProjectMythosDeepRequest,
+  MythosRun,
+  RunProjectMythosDeepError,
+  EntireOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(800, __c25, 0) as any as S.Schema<RunProjectMythosDeepRequest>,
+  output: __S(674, __c21, 2) as any as S.Schema<MythosRun>,
+  errors: [],
+  serviceErrors: EntireServiceErrors,
+  protocol: EntireCellProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RunProjectMythosDeep",
 }));
 
 export type UpdateProjectDiscussionError = EntireOpError;
@@ -2048,8 +2430,8 @@ export const updateProjectDiscussion: API.OperationMethod<
   UpdateProjectDiscussionError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<UpdateProjectDiscussionRequest>,
-  output: __S(417, __c13, 1) as any as S.Schema<DiscussionUpdateResponseBody>,
+  input: __S(832, __c26, 0) as any as S.Schema<UpdateProjectDiscussionRequest>,
+  output: __S(833, __c26, 1) as any as S.Schema<DiscussionUpdateResponseBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -2066,8 +2448,8 @@ export const updateProjectDiscussionMessage: API.OperationMethod<
   UpdateProjectDiscussionMessageError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<UpdateProjectDiscussionMessageRequest>,
-  output: __S(544, __c17, 0) as any as S.Schema<TrailDiscussionMessageResponseBody>,
+  input: __S(864, __c27, 0) as any as S.Schema<UpdateProjectDiscussionMessageRequest>,
+  output: __S(608, __c19, 0) as any as S.Schema<TrailDiscussionMessageResponseBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -2084,8 +2466,8 @@ export const updateProjectTrail: API.OperationMethod<
   UpdateProjectTrailError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<UpdateProjectTrailRequest>,
-  output: __S(640, __c20, 0) as any as S.Schema<TrailResponse>,
+  input: __S(896, __c28, 0) as any as S.Schema<UpdateProjectTrailRequest>,
+  output: __S(1056, __c33, 0) as any as S.Schema<TrailResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -2395,6 +2777,532 @@ function __c7(j: number): any {
           host: S.String.pipe(T.Label()),
           project: S.String.pipe(T.Label()),
           trailId: S.String.pipe(T.Label()),
+          changeId: S.String.pipe(T.Label()),
+          project_id: S.optional(S.String.pipe(T.Query())),
+          agent_history: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/v1/{host}/{project}/trails/{trailId}/changes/{changeId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetTrailChangeRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          reason: S.NullOr(S.String),
+          state: S.String,
+        }),
+      ).annotate({ identifier: "TrailActionAvailability" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          approve: __S(225, __c7, 1),
+          create_ci_pr: __S(225, __c7, 1),
+          delete_branch: __S(225, __c7, 1),
+          edit_memories: __S(225, __c7, 1),
+          merge: __S(225, __c7, 1),
+          merge_with_bypass: __S(225, __c7, 1),
+          restore_branch: __S(225, __c7, 1),
+          set_auto_merge: __S(225, __c7, 1),
+          update_branch: __S(225, __c7, 1),
+          withdraw_approval: __S(225, __c7, 1),
+        }),
+      ).annotate({ identifier: "ChangeResponseActions" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          version: S.Number,
+        }),
+      ).annotate({ identifier: "TrailAgentRefJSONPreset" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          preset: __S(227, __c7, 3),
+        }),
+      ).annotate({ identifier: "TrailAgentRefJSON" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          decided_by_person: S.Number,
+          fixed: S.Number,
+          no_longer_applies: S.Number,
+          still_present: S.Number,
+        }),
+      ).annotate({ identifier: "TrailAgentHistoryEntryJSONVerdicts" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          boolean_value: S.NullOr(S.Boolean),
+          fields: S.optional(__S(992, __c31, 0)),
+          head_sha: S.NullOr(S.String),
+          kind: S.optional(S.String),
+          level_value: S.NullOr(S.String),
+          percent_value: S.NullOr(S.Number),
+          rationale: S.NullOr(S.String),
+          run_id: S.String,
+          size_value: S.NullOr(S.String),
+          summary: S.NullOr(S.String),
+          updated_at: S.String,
+          verdicts: __S(229, __c7, 5),
+        }),
+      ).annotate({ identifier: "TrailAgentHistoryEntryJSON" });
+    case 7:
+      return S.Array(__S(230, __c7, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.NullOr(S.String),
+          message: S.String,
+        }),
+      ).annotate({ identifier: "TrailAgentJSONLatestRunError" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          created_at: S.String,
+          error: __S(232, __c7, 8),
+          head_sha: S.NullOr(S.String),
+          id: S.String,
+          status: S.String,
+        }),
+      ).annotate({ identifier: "TrailAgentJSONLatestRun" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          boolean_value: S.NullOr(S.Boolean),
+          fields: S.optional(__S(992, __c31, 0)),
+          head_sha: S.NullOr(S.String),
+          level_value: S.NullOr(S.String),
+          percent_value: S.NullOr(S.Number),
+          rationale: S.NullOr(S.String),
+          run_id: S.String,
+          size_value: S.NullOr(S.String),
+          summary: S.NullOr(S.String),
+          updated_at: S.String,
+          verdicts: __S(229, __c7, 5),
+        }),
+      ).annotate({ identifier: "TrailAgentJSONReading" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          levels: S.optional(S.NullOr(__S(960, __c30, 0))),
+          polarity: S.String,
+          value_type: S.String,
+        }),
+      ).annotate({ identifier: "TrailAgentJSONSignal" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          agent: __S(228, __c7, 4),
+          history: S.NullOr(__S(231, __c7, 7)),
+          latest_run: __S(233, __c7, 9),
+          reading: __S(234, __c7, 10),
+          signal: __S(235, __c7, 11),
+          trend_delta: S.NullOr(S.Number),
+          waiting_for: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "TrailAgentJSON" });
+    case 13:
+      return S.Array(__S(236, __c7, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          identity: __S(36, __c1, 4),
+          login: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "TrailAuthor" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          available: S.Boolean,
+          enabled: S.Boolean,
+          enabled_at: S.NullOr(S.String),
+          enabled_by: __S(238, __c7, 14),
+          source: S.NullOr(S.String),
+          unavailable_reason: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ChangeResponseAutoMerge" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "TrailDeploymentGroup" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          completed_at: S.optional(S.String),
+          conclusion: S.optional(S.String),
+          deadline_at: S.optional(S.String),
+          environment: S.optional(S.String),
+          environment_url: S.optional(S.String),
+          external_updated_at: S.String,
+          group: S.optional(__S(240, __c7, 16)),
+          id: S.String,
+          key: S.String,
+          logs_url: S.optional(S.String),
+          name: S.String,
+          plugin: S.String,
+          service_account_id: S.NullOr(S.String),
+          stale: S.Boolean,
+          started_at: S.optional(S.String),
+          status: S.String,
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TrailDeployment" });
+    case 18:
+      return S.Array(__S(241, __c7, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          availability: S.String,
+          items: S.NullOr(__S(242, __c7, 18)),
+          ready: S.Number,
+          total: S.Number,
+        }),
+      ).annotate({ identifier: "ChangeResponseDeployments" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          conclusion: S.NullOr(S.String),
+          exit_status: S.optional(S.Number),
+          id: S.String,
+          name: S.String,
+          status: S.String,
+        }),
+      ).annotate({ identifier: "CheckRunStep" });
+    case 21:
+      return S.Array(__S(244, __c7, 20));
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          app_name: S.NullOr(S.String),
+          commit_status: S.optional(S.Boolean),
+          completed_at: S.NullOr(S.String),
+          conclusion: S.NullOr(S.String),
+          details_url: S.NullOr(S.String),
+          name: S.String,
+          source: S.optional(S.String),
+          started_at: S.NullOr(S.String),
+          status: S.String,
+          steps: S.optional(S.NullOr(__S(245, __c7, 21))),
+        }),
+      ).annotate({ identifier: "TrailCheckRunJSON" });
+    case 23:
+      return S.Array(__S(246, __c7, 22));
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          availability: S.String,
+          runs: S.NullOr(__S(247, __c7, 23)),
+        }),
+      ).annotate({ identifier: "TrailMergeabilityResponseChecks" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          reason: S.String,
+          required_approving_review_count: S.Number,
+        }),
+      ).annotate({ identifier: "TrailMergeabilityResponseForgeMergeBlock" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          actor_account_id: S.optional(S.String),
+          login: S.String,
+          reason: S.NullOr(S.String),
+          reviewed_head_sha: S.NullOr(S.String),
+          state: S.String,
+        }),
+      ).annotate({ identifier: "ApprovalReviewer" });
+    case 27:
+      return S.Array(__S(250, __c7, 26));
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          blocking: S.Boolean,
+          completed_at: S.NullOr(S.String),
+          created_at: S.String,
+          evaluated_at_sha: S.NullOr(S.String),
+          finding_count: S.NullOr(S.Number),
+          gate_definition_id: S.String,
+          gate_key: S.String,
+          gate_type: S.String,
+          head_sha: S.NullOr(S.String),
+          id: S.String,
+          not_applicable_reason: S.optional(S.String),
+          outcome: S.NullOr(S.String),
+          rationale: S.NullOr(S.String),
+          reviewers: __S(251, __c7, 27),
+          runner_ids: __S(960, __c30, 0),
+          stale_reason: S.NullOr(S.String),
+          state: S.optional(S.String),
+          status: S.String,
+          value: S.Unknown,
+        }),
+      ).annotate({ identifier: "GateResult" });
+    case 29:
+      return S.Array(__S(252, __c7, 28));
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+          auto_merge_policy: S.String,
+          behind_by: S.Number,
+          bypass_policy: S.String,
+          checks: __S(248, __c7, 24),
+          comparison_status: S.String,
+          conflict_status: S.String,
+          delete_branch_on_merge: S.NullOr(S.Boolean),
+          forge_merge_block: __S(249, __c7, 25),
+          gates: S.NullOr(__S(253, __c7, 29)),
+          head_sha: S.NullOr(S.String),
+          mergeable: S.Boolean,
+        }),
+      ).annotate({ identifier: "TrailMergeabilityResponse" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          boolean_value: S.NullOr(S.Boolean),
+          evaluating: S.optional(S.Boolean),
+          head_sha: S.NullOr(S.String),
+          percent_value: S.NullOr(S.Number),
+          rationale: S.NullOr(S.String),
+          run_id: S.String,
+          size_value: S.NullOr(S.String),
+          updated_at: S.String,
+        }),
+      ).annotate({ identifier: "TrailMonitorHistoryItemJSON" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(255, __c7, 31));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          failed_at: S.String,
+          head_sha: S.NullOr(S.String),
+          run_id: S.String,
+        }),
+      ).annotate({ identifier: "TrailMonitorFailedAttemptJSON" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          boolean_value: S.NullOr(S.Boolean),
+          evaluated_at_sha: S.NullOr(S.String),
+          evaluating: S.Boolean,
+          head_sha: S.NullOr(S.String),
+          history: S.NullOr(__S(256, __c8, 0)),
+          key: S.String,
+          label: S.String,
+          last_failed_attempt: __S(257, __c8, 1),
+          outcome: S.NullOr(S.String),
+          percent_value: S.NullOr(S.Number),
+          polarity: S.NullOr(S.String),
+          rationale: S.NullOr(S.String),
+          run_id: S.String,
+          size_value: S.NullOr(S.String),
+          stale_reason: S.NullOr(S.String),
+          state: S.String,
+          trend_delta: S.NullOr(S.Number),
+          updated_at: S.String,
+          value_type: S.String,
+        }),
+      ).annotate({ identifier: "TrailMonitorItemJSON" });
+    case 3:
+      return S.Array(__S(258, __c8, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          host: S.String,
+          id: S.String,
+          jurisdiction: S.String,
+          number: S.Number,
+          path: S.String,
+          primary_processing_cell: S.String,
+          project: S.String,
+          project_id: S.String,
+          url: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ChangeResponseParent" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          actor_account_id: S.optional(S.String),
+          identity: __S(36, __c1, 4),
+          is_approval_stale: S.optional(S.Boolean),
+          login: S.String,
+          status: S.String,
+        }),
+      ).annotate({ identifier: "TrailReviewer" });
+    case 6:
+      return S.Array(__S(261, __c8, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          evaluated_at_sha: S.NullOr(S.String),
+          outcome: S.NullOr(S.String),
+          run_id: S.NullOr(S.String),
+          runner_id: S.String,
+          stale_reason: S.NullOr(S.String),
+          started_at: S.NullOr(S.String),
+          state: S.String,
+        }),
+      ).annotate({ identifier: "TrailRunnerItemJSON" });
+    case 8:
+      return S.Array(__S(263, __c8, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          answer: S.NullOr(S.Unknown),
+          model: S.String,
+          name: S.String,
+          probability: S.NullOr(S.Number),
+          threshold: S.NullOr(S.Number),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ChangeWorkflowClassifierJSON" });
+    case 10:
+      return S.Array(__S(265, __c8, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          message: S.String,
+          reason: S.String,
+        }),
+      ).annotate({ identifier: "WorkflowSkippedJSON" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          at_least: S.optional(S.String),
+          field: S.String,
+          is: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "WorkflowAfterField" });
+    case 13:
+      return S.Array(__S(268, __c8, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          fields: S.optional(S.NullOr(__S(269, __c8, 13))),
+          outcome: S.optional(S.String),
+          step: S.String,
+        }),
+      ).annotate({ identifier: "WorkflowAfterStep" });
+    case 15:
+      return S.Array(__S(270, __c8, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          match: S.String,
+          steps: S.NullOr(__S(271, __c8, 15)),
+        }),
+      ).annotate({ identifier: "WorkflowAfter" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.String,
+          levels: S.optional(S.NullOr(__S(960, __c30, 0))),
+          name: S.String,
+          polarity: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "WorkflowOutputField" });
+    case 18:
+      return S.Array(__S(273, __c8, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          after: S.NullOr(__S(272, __c8, 16)),
+          history: S.NullOr(__S(231, __c7, 7)),
+          id: S.String,
+          latest_run: S.NullOr(__S(233, __c7, 9)),
+          name: S.String,
+          output: S.NullOr(__S(274, __c8, 18)),
+          reading: S.NullOr(__S(234, __c7, 10)),
+          skipped: S.NullOr(__S(267, __c8, 11)),
+          state: S.String,
+          trend_delta: S.NullOr(S.Number),
+          waiting_for: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ChangeWorkflowStepJSON" });
+    case 20:
+      return S.Array(__S(275, __c8, 19));
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          classifier_error: S.NullOr(S.String),
+          classifiers: S.NullOr(__S(266, __c8, 10)),
+          id: S.String,
+          name: S.String,
+          skipped: S.NullOr(__S(267, __c8, 11)),
+          steps: S.NullOr(__S(276, __c8, 20)),
+        }),
+      ).annotate({ identifier: "ChangeWorkflowJSON" });
+    case 22:
+      return S.Array(__S(277, __c8, 21));
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+          actions: __S(226, __c7, 2),
+          agents: S.NullOr(__S(237, __c7, 13)),
+          author: __S(238, __c7, 14),
+          auto_merge: __S(239, __c7, 15),
+          base: S.String,
+          base_missing: S.Boolean,
+          base_sha: S.NullOr(S.String),
+          body_document: __S(993, __c31, 1),
+          branch: S.NullOr(S.String),
+          branch_state: S.String,
+          code_changes: S.String,
+          config_source: S.String,
+          created_at: S.String,
+          deployments: S.optional(__S(243, __c7, 19)),
+          gh_pr_id: S.optional(S.Number),
+          has_code_changes: S.Boolean,
+          head_sha: S.NullOr(S.String),
+          id: S.String,
+          last_activity_at: S.String,
+          lifecycle_sync: S.String,
+          merge_base_sha: S.NullOr(S.String),
+          mergeability: __S(254, __c7, 30),
+          merged_at: S.NullOr(S.String),
+          merged_base: S.optional(S.String),
+          monitors: S.NullOr(__S(259, __c8, 3)),
+          number: S.Number,
+          original_branch: S.NullOr(S.String),
+          parent: S.optional(__S(260, __c8, 4)),
+          ready_for_review: S.Boolean,
+          repository: S.String,
+          repositoryId: S.String,
+          reviewers: S.NullOr(__S(262, __c8, 6)),
+          runners: S.NullOr(__S(264, __c8, 8)),
+          status: S.String,
+          title: S.String,
+          trailId: S.String,
+          updated_at: S.String,
+          url: S.optional(S.String),
+          workflows: S.NullOr(__S(278, __c8, 22)),
+        }),
+      ).annotate({ identifier: "ChangeResponse" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          host: S.String.pipe(T.Label()),
+          project: S.String.pipe(T.Label()),
+          trailId: S.String.pipe(T.Label()),
           project_id: S.optional(S.String.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.String.pipe(T.Query())),
@@ -2422,17 +3330,17 @@ function __c7(j: number): any {
         }),
       ).annotate({ identifier: "DiscussionEventJSON" });
     case 2:
-      return S.Array(__S(225, __c7, 1));
+      return S.Array(__S(289, __c9, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          events: S.NullOr(__S(226, __c7, 2)),
+          events: S.NullOr(__S(290, __c9, 2)),
         }),
       ).annotate({ identifier: "DiscussionEventsResponseBody" });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2458,33 +3366,33 @@ function __c8(j: number): any {
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
           eventCursor: S.String,
-          items: S.NullOr(__S(257, __c8, 1)),
+          items: S.NullOr(__S(321, __c10, 1)),
           nextPageToken: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "DiscussionsListResponseBody" });
   }
 }
-function __c9(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           projectId: S.String.pipe(T.Query()),
           repoId: S.optional(S.String.pipe(T.Query())),
-          status: S.optional(__S(672, __c21, 0).pipe(T.Query())),
-          statusNot: S.optional(__S(672, __c21, 0).pipe(T.Query())),
-          priority: S.optional(__S(672, __c21, 0).pipe(T.Query())),
-          priorityNot: S.optional(__S(672, __c21, 0).pipe(T.Query())),
-          type: S.optional(__S(672, __c21, 0).pipe(T.Query())),
-          typeNot: S.optional(__S(672, __c21, 0).pipe(T.Query())),
-          author: S.optional(__S(672, __c21, 0).pipe(T.Query())),
-          authorNot: S.optional(__S(672, __c21, 0).pipe(T.Query())),
-          assignee: S.optional(__S(672, __c21, 0).pipe(T.Query())),
-          assigneeNot: S.optional(__S(672, __c21, 0).pipe(T.Query())),
+          status: S.optional(__S(960, __c30, 0).pipe(T.Query())),
+          statusNot: S.optional(__S(960, __c30, 0).pipe(T.Query())),
+          priority: S.optional(__S(960, __c30, 0).pipe(T.Query())),
+          priorityNot: S.optional(__S(960, __c30, 0).pipe(T.Query())),
+          type: S.optional(__S(960, __c30, 0).pipe(T.Query())),
+          typeNot: S.optional(__S(960, __c30, 0).pipe(T.Query())),
+          author: S.optional(__S(960, __c30, 0).pipe(T.Query())),
+          authorNot: S.optional(__S(960, __c30, 0).pipe(T.Query())),
+          assignee: S.optional(__S(960, __c30, 0).pipe(T.Query())),
+          assigneeNot: S.optional(__S(960, __c30, 0).pipe(T.Query())),
           search: S.optional(S.String.pipe(T.Query())),
-          phase: S.optional(__S(672, __c21, 0).pipe(T.Query())),
-          phaseNot: S.optional(__S(672, __c21, 0).pipe(T.Query())),
-          facet: S.optional(__S(672, __c21, 0).pipe(T.Query())),
+          phase: S.optional(__S(960, __c30, 0).pipe(T.Query())),
+          phaseNot: S.optional(__S(960, __c30, 0).pipe(T.Query())),
+          facet: S.optional(__S(960, __c30, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/trails/facets", code: 200 })),
       ).annotate({ identifier: "ListProjectTrailFacetsRequest" });
     case 1:
@@ -2499,31 +3407,31 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "GlobalProjectTrailFacetBucketResponse" });
     case 2:
-      return S.Array(__S(289, __c9, 1));
+      return S.Array(__S(353, __c11, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          buckets: S.NullOr(__S(290, __c9, 2)),
+          buckets: S.NullOr(__S(354, __c11, 2)),
         }),
       ).annotate({ identifier: "GlobalProjectTrailFacetResponse" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          assignee: S.optional(__S(291, __c9, 3)),
-          author: S.optional(__S(291, __c9, 3)),
+          assignee: S.optional(__S(355, __c11, 3)),
+          author: S.optional(__S(355, __c11, 3)),
         }),
       ).annotate({ identifier: "GlobalProjectTrailFacetSetResponse" });
     case 5:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          facets: __S(292, __c9, 4),
+          facets: __S(356, __c11, 4),
           jurisdiction: S.String,
         }),
       ).annotate({ identifier: "GlobalProjectTrailFacetsResponse" });
   }
 }
-function __c10(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2541,36 +3449,37 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "ProjectTrailRepositoryResponse" });
     case 2:
-      return S.Array(__S(321, __c10, 1));
+      return S.Array(__S(385, __c12, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          repositories: S.NullOr(__S(322, __c10, 2)),
+          repositories: S.NullOr(__S(386, __c12, 2)),
         }),
       ).annotate({ identifier: "ProjectTrailRepositoriesResponse" });
   }
 }
-function __c11(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           projectId: S.String.pipe(T.Query()),
           repoId: S.optional(S.String.pipe(T.Query())),
-          status: S.optional(__S(672, __c21, 0).pipe(T.Query())),
-          statusNot: S.optional(__S(672, __c21, 0).pipe(T.Query())),
-          priority: S.optional(__S(672, __c21, 0).pipe(T.Query())),
-          priorityNot: S.optional(__S(672, __c21, 0).pipe(T.Query())),
-          type: S.optional(__S(672, __c21, 0).pipe(T.Query())),
-          typeNot: S.optional(__S(672, __c21, 0).pipe(T.Query())),
-          author: S.optional(__S(672, __c21, 0).pipe(T.Query())),
-          authorNot: S.optional(__S(672, __c21, 0).pipe(T.Query())),
-          assignee: S.optional(__S(672, __c21, 0).pipe(T.Query())),
-          assigneeNot: S.optional(__S(672, __c21, 0).pipe(T.Query())),
+          status: S.optional(__S(960, __c30, 0).pipe(T.Query())),
+          statusNot: S.optional(__S(960, __c30, 0).pipe(T.Query())),
+          priority: S.optional(__S(960, __c30, 0).pipe(T.Query())),
+          priorityNot: S.optional(__S(960, __c30, 0).pipe(T.Query())),
+          type: S.optional(__S(960, __c30, 0).pipe(T.Query())),
+          typeNot: S.optional(__S(960, __c30, 0).pipe(T.Query())),
+          author: S.optional(__S(960, __c30, 0).pipe(T.Query())),
+          authorNot: S.optional(__S(960, __c30, 0).pipe(T.Query())),
+          assignee: S.optional(__S(960, __c30, 0).pipe(T.Query())),
+          assigneeNot: S.optional(__S(960, __c30, 0).pipe(T.Query())),
           search: S.optional(S.String.pipe(T.Query())),
-          phase: S.optional(__S(672, __c21, 0).pipe(T.Query())),
-          phaseNot: S.optional(__S(672, __c21, 0).pipe(T.Query())),
+          phase: S.optional(__S(960, __c30, 0).pipe(T.Query())),
+          phaseNot: S.optional(__S(960, __c30, 0).pipe(T.Query())),
+          securityRun: S.optional(S.String.pipe(T.Query())),
           sort: S.optional(S.String.pipe(T.Query())),
           groupBy: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -2587,7 +3496,7 @@ function __c11(j: number): any {
         }),
       ).annotate({ identifier: "GlobalProjectTrailGroupTotalResponse" });
     case 2:
-      return S.Array(__S(353, __c11, 1));
+      return S.Array(__S(417, __c13, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -2599,37 +3508,37 @@ function __c11(j: number): any {
         }),
       ).annotate({ identifier: "GlobalProjectTrailPageGroupResponse" });
     case 4:
-      return S.Array(__S(355, __c11, 3));
+      return S.Array(__S(419, __c13, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          assigneeAccountIds: S.NullOr(__S(608, __c19, 0)),
-          assigneeProfiles: S.optional(S.NullOr(__S(610, __c19, 2))),
-          assignees: S.NullOr(__S(672, __c21, 0)),
-          author: S.optional(__S(609, __c19, 1)),
+          assigneeAccountIds: S.NullOr(__S(1024, __c32, 0)),
+          assigneeProfiles: S.optional(S.NullOr(__S(1026, __c32, 2))),
+          assignees: S.NullOr(__S(960, __c30, 0)),
+          author: S.optional(__S(1025, __c32, 1)),
           authorAccountId: S.String,
           body: S.String,
-          bodyDocument: S.optional(__S(705, __c22, 1)),
-          capabilities: S.optional(__S(611, __c19, 3)),
-          changes: S.NullOr(__S(614, __c19, 6)),
+          bodyDocument: S.optional(__S(993, __c31, 1)),
+          capabilities: S.optional(__S(1027, __c32, 3)),
+          changes: S.NullOr(__S(1030, __c32, 6)),
           closedAt: S.NullOr(S.String),
           createdAt: S.String,
           groupKey: S.String,
           id: S.String,
           intent: S.String,
-          intentDocument: S.optional(__S(705, __c22, 1)),
+          intentDocument: S.optional(__S(993, __c31, 1)),
           isPossiblyPartial: S.optional(S.Boolean),
           lastActivityAt: S.String,
           lastVisitedAt: S.NullOr(S.String),
-          metadata: __S(704, __c22, 0),
+          metadata: __S(992, __c31, 0),
           metadataUpdatedAt: S.String,
           number: S.Number,
           phase: S.String,
           priority: S.String,
-          project: S.optional(__S(617, __c19, 9)),
+          project: S.optional(__S(1033, __c32, 9)),
           projectId: S.String,
           readiness: S.String,
-          repoIds: S.NullOr(__S(672, __c21, 0)),
+          repoIds: S.NullOr(__S(960, __c30, 0)),
           status: S.String,
           title: S.String,
           type: S.String,
@@ -2637,23 +3546,250 @@ function __c11(j: number): any {
         }),
       ).annotate({ identifier: "ProjectTrailListItemResponse" });
     case 6:
-      return S.Array(__S(357, __c11, 5));
+      return S.Array(__S(421, __c13, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          capabilities: __S(615, __c19, 7),
+          capabilities: __S(1031, __c32, 7),
           groupBy: S.String,
-          groupTotals: S.NullOr(__S(354, __c11, 2)),
-          groups: S.NullOr(__S(356, __c11, 4)),
-          items: S.NullOr(__S(358, __c11, 6)),
+          groupTotals: S.NullOr(__S(418, __c13, 2)),
+          groups: S.NullOr(__S(420, __c13, 4)),
+          items: S.NullOr(__S(422, __c13, 6)),
           jurisdiction: S.String,
           nextPageToken: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ProjectTrailsListResponse" });
   }
 }
-function __c12(j: number): any {
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          host: S.String.pipe(T.Label()),
+          project: S.String.pipe(T.Label()),
+          repo_id: S.String.pipe(T.Label()),
+          project_id: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/v1/{host}/{project}/mythos/repositories/{repo_id}/schedule/pause",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "PauseProjectMythosScheduleRequest" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          host: S.String.pipe(T.Label()),
+          project: S.String.pipe(T.Label()),
+          repo_id: S.String.pipe(T.Label()),
+          project_id: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/api/v1/{host}/{project}/mythos/repositories/{repo_id}/schedule",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ProjectMythosRemoveScheduleRequest" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          host: S.String.pipe(T.Label()),
+          project: S.String.pipe(T.Label()),
+          repo_id: S.String.pipe(T.Label()),
+          project_id: S.optional(S.String.pipe(T.Query())),
+          create_only: S.optional(S.Boolean),
+          cron: S.String,
+          mode: S.optional(S.String),
+          resume_revision: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/api/v1/{host}/{project}/mythos/repositories/{repo_id}/schedule",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ProjectMythosScheduleRequest" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          host: S.String.pipe(T.Label()),
+          project: S.String.pipe(T.Label()),
+          repo_id: S.String.pipe(T.Label()),
+          project_id: S.optional(S.String.pipe(T.Query())),
+          selected: S.Boolean,
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/api/v1/{host}/{project}/mythos/repositories/{repo_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ProjectMythosSelectRequest" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          host: S.String.pipe(T.Label()),
+          project: S.String.pipe(T.Label()),
+          trailId: S.String.pipe(T.Label()),
+          discussionId: S.String.pipe(T.Label()),
+          project_id: S.optional(S.String.pipe(T.Query())),
+          body: S.optional(S.Unknown),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/v1/{host}/{project}/trails/{trailId}/discussions/{discussionId}/messages",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateProjectDiscussionMessageRequest" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+          message: __S(162, __c5, 2),
+        }),
+      ).annotate({ identifier: "TrailDiscussionMessageResponseBody" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          host: S.String.pipe(T.Label()),
+          project: S.String.pipe(T.Label()),
+          project_id: S.optional(S.String.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+          ifNoneMatch: S.optional(S.String.pipe(T.Header("If-None-Match"))),
+        }).pipe(T.Http({ method: "GET", uri: "/api/v1/{host}/{project}/mythos", code: 200 })),
+      ).annotate({ identifier: "ProjectMythosSettingsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          actor_id: S.String,
+          created_at: S.String,
+          repo_id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MythosEvent" });
+    case 2:
+      return S.Array(__S(641, __c20, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          cron: S.String,
+          mode: S.optional(S.String),
+          next_at: S.optional(S.String),
+          owner_id: S.String,
+          pause_reason: S.optional(S.String),
+          paused: S.Boolean,
+          revision: S.String,
+          run_count: S.Number,
+        }),
+      ).annotate({ identifier: "MythosSchedule" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          dismissed_trails: S.optional(S.Number),
+          id: S.String,
+          in_progress: S.optional(S.Number),
+          ineligible: S.optional(S.Boolean),
+          merged_trails: S.optional(S.Number),
+          name: S.String,
+          open_trails: S.optional(__S(672, __c21, 0)),
+          schedule: S.optional(__S(643, __c20, 3)),
+          selected: S.Boolean,
+        }),
+      ).annotate({ identifier: "MythosRepository" });
+    case 5:
+      return S.Array(__S(644, __c20, 4));
+    case 6:
+      return S.Array(__S(674, __c21, 2));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+          acceptance_epoch: S.String,
+          accepted_at: S.optional(S.String),
+          accepted_by: S.optional(S.String),
+          can_enable: S.Boolean,
+          deep_access: S.optional(S.String),
+          dismissed_trails: S.optional(S.Number),
+          enabled: S.Boolean,
+          events: S.NullOr(__S(642, __c20, 2)),
+          in_progress: S.optional(S.Number),
+          merged_trails: S.optional(S.Number),
+          next_cursor: S.optional(S.String),
+          open_trails: S.optional(__S(672, __c21, 0)),
+          repositories: S.NullOr(__S(645, __c20, 5)),
+          runs: S.NullOr(__S(646, __c20, 6)),
+          terms_url: S.String,
+          terms_version: S.String,
+        }),
+      ).annotate({ identifier: "MythosSettings" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          high: S.Number,
+          low: S.Number,
+          medium: S.Number,
+        }),
+      ).annotate({ identifier: "MythosSettingsOpenTrails" });
+    case 1:
+      return S.Array(S.Number);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+          actor_id: S.String,
+          already_reported: S.optional(S.Number),
+          already_reported_trails: S.optional(S.NullOr(__S(673, __c21, 1))),
+          created_at: S.String,
+          estimated_cost_usd: S.optional(S.Number),
+          first_report: S.optional(S.Boolean),
+          id: S.String,
+          mode: S.optional(S.String),
+          partial: S.optional(S.Boolean),
+          reason: S.optional(S.String),
+          repo_id: S.String,
+          status: S.String,
+          total_tokens: S.optional(S.Number),
+          trails: S.optional(__S(672, __c21, 0)),
+          trigger: S.String,
+        }),
+      ).annotate({ identifier: "MythosRun" });
+  }
+}
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2683,7 +3819,68 @@ function __c12(j: number): any {
       ).annotate({ identifier: "EditorDocumentIdentityJSON" });
   }
 }
-function __c13(j: number): any {
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          host: S.String.pipe(T.Label()),
+          project: S.String.pipe(T.Label()),
+          project_id: S.optional(S.String.pipe(T.Query())),
+          accept: S.Boolean,
+          acceptance_epoch: S.String,
+          terms_version: S.String,
+        }).pipe(
+          T.Http({ method: "POST", uri: "/api/v1/{host}/{project}/mythos/deep-access", code: 200 }),
+        ),
+      ).annotate({ identifier: "RequestProjectMythosDeepAccessRequest" });
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          host: S.String.pipe(T.Label()),
+          project: S.String.pipe(T.Label()),
+          repo_id: S.String.pipe(T.Label()),
+          project_id: S.optional(S.String.pipe(T.Query())),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/v1/{host}/{project}/mythos/repositories/{repo_id}/runs",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "RunProjectMythosRequest" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          host: S.String.pipe(T.Label()),
+          project: S.String.pipe(T.Label()),
+          repo_id: S.String.pipe(T.Label()),
+          project_id: S.optional(S.String.pipe(T.Query())),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/v1/{host}/{project}/mythos/repositories/{repo_id}/deep-runs",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "RunProjectMythosDeepRequest" });
+  }
+}
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2713,7 +3910,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "DiscussionUpdateResponseBody" });
   }
 }
-function __c14(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2736,7 +3933,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "UpdateProjectDiscussionMessageRequest" });
   }
 }
-function __c15(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2747,12 +3944,12 @@ function __c15(j: number): any {
           project_id: S.optional(S.String.pipe(T.Query())),
           intent_document: S.optional(S.Boolean.pipe(T.Query())),
           ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
-          assignees: S.optional(__S(672, __c21, 0)),
+          assignees: S.optional(__S(960, __c30, 0)),
           body: S.optional(S.String),
           intent: S.optional(S.String),
-          metadata: S.optional(__S(704, __c22, 0)),
+          metadata: S.optional(__S(992, __c31, 0)),
           priority: S.optional(S.String),
-          repoIds: S.optional(__S(672, __c21, 0)),
+          repoIds: S.optional(__S(960, __c30, 0)),
           status: S.optional(S.String),
           title: S.optional(S.String),
           type: S.optional(S.String),
@@ -2762,39 +3959,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "UpdateProjectTrailRequest" });
   }
 }
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          host: S.String.pipe(T.Label()),
-          project: S.String.pipe(T.Label()),
-          trailId: S.String.pipe(T.Label()),
-          discussionId: S.String.pipe(T.Label()),
-          project_id: S.optional(S.String.pipe(T.Query())),
-          body: S.optional(S.Unknown),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/v1/{host}/{project}/trails/{trailId}/discussions/{discussionId}/messages",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreateProjectDiscussionMessageRequest" });
-  }
-}
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          message: __S(162, __c5, 2),
-        }),
-      ).annotate({ identifier: "TrailDiscussionMessageResponseBody" });
-  }
-}
-function __c18(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2810,7 +3975,7 @@ function __c18(j: number): any {
         }),
       ).annotate({ identifier: "InitialTrailChangeBody" });
     case 1:
-      return S.Array(__S(576, __c18, 0));
+      return S.Array(__S(928, __c29, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2820,13 +3985,13 @@ function __c18(j: number): any {
           idempotencyKey: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
-          assignees: S.optional(S.NullOr(__S(672, __c21, 0))),
+          assignees: S.optional(S.NullOr(__S(960, __c30, 0))),
           body: S.optional(S.String),
-          changes: S.optional(S.NullOr(__S(577, __c18, 1))),
+          changes: S.optional(S.NullOr(__S(929, __c29, 1))),
           intent: S.optional(S.String),
-          metadata: S.optional(__S(704, __c22, 0)),
+          metadata: S.optional(__S(992, __c31, 0)),
           priority: S.optional(S.String),
-          repoIds: S.optional(S.NullOr(__S(672, __c21, 0))),
+          repoIds: S.optional(S.NullOr(__S(960, __c30, 0))),
           status: S.optional(S.String),
           title: S.String,
           type: S.optional(S.String),
@@ -2834,7 +3999,32 @@ function __c18(j: number): any {
       ).annotate({ identifier: "CreateProjectTrailRequest" });
   }
 }
-function __c19(j: number): any {
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Unknown);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+          content_json: S.Unknown,
+          document_key: S.String,
+          etag: S.String,
+          id: S.String,
+          schema_version: S.Number,
+          text_snapshot: S.String,
+          updated_at: S.String,
+        }),
+      ).annotate({ identifier: "TrailResponseBodyDocument" });
+  }
+}
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.Array(/*@__PURE__*/ S.NullOr(S.String));
@@ -2850,7 +4040,7 @@ function __c19(j: number): any {
         }),
       ).annotate({ identifier: "TrailPersonResponse" });
     case 2:
-      return S.Array(__S(609, __c19, 1));
+      return S.Array(__S(1025, __c32, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -2880,7 +4070,7 @@ function __c19(j: number): any {
           hasCodeChanges: S.Boolean,
           id: S.String,
           lastActivityAt: S.String,
-          mergeability: __S(612, __c19, 4),
+          mergeability: __S(1028, __c32, 4),
           mergedBase: S.optional(S.String),
           number: S.Number,
           originalBranch: S.String,
@@ -2893,11 +4083,12 @@ function __c19(j: number): any {
         }),
       ).annotate({ identifier: "ProjectTrailChangeReadiness" });
     case 6:
-      return S.Array(__S(613, __c19, 5));
+      return S.Array(__S(1029, __c32, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           canManageTrails: S.Boolean,
+          canReportSecurity: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GlobalTrailProjectCapabilitiesResponse" });
     case 8:
@@ -2910,48 +4101,48 @@ function __c19(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          capabilities: __S(615, __c19, 7),
+          capabilities: __S(1031, __c32, 7),
           id: S.String,
           jurisdiction: S.String,
           name: S.String,
           primaryProcessingCell: S.optional(S.String),
           provider: S.String,
-          reference: __S(616, __c19, 8),
+          reference: __S(1032, __c32, 8),
         }),
       ).annotate({ identifier: "GlobalTrailProjectResponse" });
   }
 }
-function __c20(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          assigneeAccountIds: S.NullOr(__S(608, __c19, 0)),
-          assigneeProfiles: S.optional(S.NullOr(__S(610, __c19, 2))),
-          assignees: S.NullOr(__S(672, __c21, 0)),
-          author: S.optional(__S(609, __c19, 1)),
+          assigneeAccountIds: S.NullOr(__S(1024, __c32, 0)),
+          assigneeProfiles: S.optional(S.NullOr(__S(1026, __c32, 2))),
+          assignees: S.NullOr(__S(960, __c30, 0)),
+          author: S.optional(__S(1025, __c32, 1)),
           authorAccountId: S.String,
           body: S.String,
-          bodyDocument: S.optional(__S(705, __c22, 1)),
-          capabilities: S.optional(__S(611, __c19, 3)),
-          changes: S.optional(__S(614, __c19, 6)),
+          bodyDocument: S.optional(__S(993, __c31, 1)),
+          capabilities: S.optional(__S(1027, __c32, 3)),
+          changes: S.optional(__S(1030, __c32, 6)),
           closedAt: S.NullOr(S.String),
           createdAt: S.String,
           id: S.String,
           intent: S.String,
-          intentDocument: S.optional(__S(705, __c22, 1)),
+          intentDocument: S.optional(__S(993, __c31, 1)),
           isPossiblyPartial: S.optional(S.Boolean),
           lastActivityAt: S.String,
           lastVisitedAt: S.NullOr(S.String),
-          metadata: __S(704, __c22, 0),
+          metadata: __S(992, __c31, 0),
           metadataUpdatedAt: S.String,
           number: S.Number,
           phase: S.String,
           priority: S.String,
-          project: S.optional(__S(617, __c19, 9)),
+          project: S.optional(__S(1033, __c32, 9)),
           projectId: S.String,
-          repoIds: S.NullOr(__S(672, __c21, 0)),
+          repoIds: S.NullOr(__S(960, __c30, 0)),
           status: S.String,
           title: S.String,
           type: S.String,
@@ -2960,32 +4151,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "TrailResponse" });
   }
 }
-function __c21(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c22(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.Unknown);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          content_json: S.Unknown,
-          document_key: S.String,
-          etag: S.String,
-          id: S.String,
-          schema_version: S.Number,
-          text_snapshot: S.String,
-          updated_at: S.String,
-        }),
-      ).annotate({ identifier: "TrailResponseBodyDocument" });
-  }
-}
-function __c23(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3026,7 +4192,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "TrailChangeCreateOutputBody" });
   }
 }
-function __c24(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3046,13 +4212,34 @@ function __c24(j: number): any {
           }),
         ),
       ).annotate({ identifier: "DeleteProjectDiscussionMessageRequest" });
-    case 1:
+  }
+}
+function __c36(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() => S.Struct({})).annotate({
         identifier: "DeleteProjectDiscussionMessageResponse",
       });
   }
 }
-function __c25(j: number): any {
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          host: S.String.pipe(T.Label()),
+          project: S.String.pipe(T.Label()),
+          project_id: S.optional(S.String.pipe(T.Query())),
+          accept: S.Boolean,
+          acceptance_epoch: S.String,
+          terms_version: S.String,
+        }).pipe(
+          T.Http({ method: "POST", uri: "/api/v1/{host}/{project}/mythos/enable", code: 200 }),
+        ),
+      ).annotate({ identifier: "EnableProjectMythosRequest" });
+  }
+}
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3081,7 +4268,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "DiscussionDetailResponseBody" });
   }
 }
-function __c26(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3098,7 +4285,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "GetProjectTrailRequest" });
   }
 }
-function __c27(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3123,535 +4310,10 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          items: S.NullOr(__S(865, __c27, 1)),
+          items: S.NullOr(__S(1281, __c40, 1)),
           next_cursor: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProjectTrailTimelineResponse" });
-  }
-}
-function __c28(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          host: S.String.pipe(T.Label()),
-          project: S.String.pipe(T.Label()),
-          trailId: S.String.pipe(T.Label()),
-          changeId: S.String.pipe(T.Label()),
-          project_id: S.optional(S.String.pipe(T.Query())),
-          agent_history: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/v1/{host}/{project}/trails/{trailId}/changes/{changeId}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetTrailChangeRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          reason: S.NullOr(S.String),
-          state: S.String,
-        }),
-      ).annotate({ identifier: "TrailActionAvailability" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          approve: __S(897, __c28, 1),
-          create_ci_pr: __S(897, __c28, 1),
-          delete_branch: __S(897, __c28, 1),
-          edit_memories: __S(897, __c28, 1),
-          merge: __S(897, __c28, 1),
-          merge_with_bypass: __S(897, __c28, 1),
-          restore_branch: __S(897, __c28, 1),
-          set_auto_merge: __S(897, __c28, 1),
-          update_branch: __S(897, __c28, 1),
-        }),
-      ).annotate({ identifier: "ChangeResponseActions" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          version: S.Number,
-        }),
-      ).annotate({ identifier: "TrailAgentRefJSONPreset" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          name: S.String,
-          preset: __S(899, __c28, 3),
-        }),
-      ).annotate({ identifier: "TrailAgentRefJSON" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          decided_by_person: S.Number,
-          fixed: S.Number,
-          no_longer_applies: S.Number,
-          still_present: S.Number,
-        }),
-      ).annotate({ identifier: "TrailAgentHistoryEntryJSONVerdicts" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          boolean_value: S.NullOr(S.Boolean),
-          fields: S.optional(__S(704, __c22, 0)),
-          head_sha: S.NullOr(S.String),
-          kind: S.optional(S.String),
-          level_value: S.NullOr(S.String),
-          percent_value: S.NullOr(S.Number),
-          rationale: S.NullOr(S.String),
-          run_id: S.String,
-          size_value: S.NullOr(S.String),
-          summary: S.NullOr(S.String),
-          updated_at: S.String,
-          verdicts: __S(901, __c28, 5),
-        }),
-      ).annotate({ identifier: "TrailAgentHistoryEntryJSON" });
-    case 7:
-      return S.Array(__S(902, __c28, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          code: S.NullOr(S.String),
-          message: S.String,
-        }),
-      ).annotate({ identifier: "TrailAgentJSONLatestRunError" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          created_at: S.String,
-          error: __S(904, __c28, 8),
-          head_sha: S.NullOr(S.String),
-          id: S.String,
-          status: S.String,
-        }),
-      ).annotate({ identifier: "TrailAgentJSONLatestRun" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          boolean_value: S.NullOr(S.Boolean),
-          fields: S.optional(__S(704, __c22, 0)),
-          head_sha: S.NullOr(S.String),
-          level_value: S.NullOr(S.String),
-          percent_value: S.NullOr(S.Number),
-          rationale: S.NullOr(S.String),
-          run_id: S.String,
-          size_value: S.NullOr(S.String),
-          summary: S.NullOr(S.String),
-          updated_at: S.String,
-          verdicts: __S(901, __c28, 5),
-        }),
-      ).annotate({ identifier: "TrailAgentJSONReading" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          levels: S.optional(S.NullOr(__S(672, __c21, 0))),
-          polarity: S.String,
-          value_type: S.String,
-        }),
-      ).annotate({ identifier: "TrailAgentJSONSignal" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          agent: __S(900, __c28, 4),
-          history: S.NullOr(__S(903, __c28, 7)),
-          latest_run: __S(905, __c28, 9),
-          reading: __S(906, __c28, 10),
-          signal: __S(907, __c28, 11),
-          trend_delta: S.NullOr(S.Number),
-          waiting_for: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "TrailAgentJSON" });
-    case 13:
-      return S.Array(__S(908, __c28, 12));
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          identity: __S(36, __c1, 4),
-          login: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "TrailAuthor" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          available: S.Boolean,
-          enabled: S.Boolean,
-          enabled_at: S.NullOr(S.String),
-          enabled_by: __S(910, __c28, 14),
-          source: S.NullOr(S.String),
-          unavailable_reason: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "ChangeResponseAutoMerge" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.String,
-          name: S.String,
-        }),
-      ).annotate({ identifier: "TrailDeploymentGroup" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          completed_at: S.optional(S.String),
-          conclusion: S.optional(S.String),
-          deadline_at: S.optional(S.String),
-          environment: S.optional(S.String),
-          environment_url: S.optional(S.String),
-          external_updated_at: S.String,
-          group: S.optional(__S(912, __c28, 16)),
-          id: S.String,
-          key: S.String,
-          logs_url: S.optional(S.String),
-          name: S.String,
-          plugin: S.String,
-          service_account_id: S.NullOr(S.String),
-          stale: S.Boolean,
-          started_at: S.optional(S.String),
-          status: S.String,
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TrailDeployment" });
-    case 18:
-      return S.Array(__S(913, __c28, 17));
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          availability: S.String,
-          items: S.NullOr(__S(914, __c28, 18)),
-          ready: S.Number,
-          total: S.Number,
-        }),
-      ).annotate({ identifier: "ChangeResponseDeployments" });
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          conclusion: S.NullOr(S.String),
-          exit_status: S.optional(S.Number),
-          id: S.String,
-          name: S.String,
-          status: S.String,
-        }),
-      ).annotate({ identifier: "CheckRunStep" });
-    case 21:
-      return S.Array(__S(916, __c28, 20));
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          app_name: S.NullOr(S.String),
-          commit_status: S.optional(S.Boolean),
-          completed_at: S.NullOr(S.String),
-          conclusion: S.NullOr(S.String),
-          details_url: S.NullOr(S.String),
-          name: S.String,
-          source: S.optional(S.String),
-          started_at: S.NullOr(S.String),
-          status: S.String,
-          steps: S.optional(S.NullOr(__S(917, __c28, 21))),
-        }),
-      ).annotate({ identifier: "TrailCheckRunJSON" });
-    case 23:
-      return S.Array(__S(918, __c28, 22));
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          availability: S.String,
-          runs: S.NullOr(__S(919, __c28, 23)),
-        }),
-      ).annotate({ identifier: "TrailMergeabilityResponseChecks" });
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          reason: S.String,
-          required_approving_review_count: S.Number,
-        }),
-      ).annotate({ identifier: "TrailMergeabilityResponseForgeMergeBlock" });
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          actor_account_id: S.optional(S.String),
-          login: S.String,
-          reason: S.NullOr(S.String),
-          reviewed_head_sha: S.NullOr(S.String),
-          state: S.String,
-        }),
-      ).annotate({ identifier: "ApprovalReviewer" });
-    case 27:
-      return S.Array(__S(922, __c28, 26));
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          blocking: S.Boolean,
-          completed_at: S.NullOr(S.String),
-          created_at: S.String,
-          evaluated_at_sha: S.NullOr(S.String),
-          finding_count: S.NullOr(S.Number),
-          gate_definition_id: S.String,
-          gate_key: S.String,
-          gate_type: S.String,
-          head_sha: S.NullOr(S.String),
-          id: S.String,
-          not_applicable_reason: S.optional(S.String),
-          outcome: S.NullOr(S.String),
-          rationale: S.NullOr(S.String),
-          reviewers: __S(923, __c28, 27),
-          runner_ids: __S(672, __c21, 0),
-          stale_reason: S.NullOr(S.String),
-          state: S.optional(S.String),
-          status: S.String,
-          value: S.Unknown,
-        }),
-      ).annotate({ identifier: "GateResult" });
-    case 29:
-      return S.Array(__S(924, __c28, 28));
-    case 30:
-      return S.suspend(() =>
-        S.Struct({
-          _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          auto_merge_policy: S.String,
-          behind_by: S.Number,
-          bypass_policy: S.String,
-          checks: __S(920, __c28, 24),
-          comparison_status: S.String,
-          conflict_status: S.String,
-          delete_branch_on_merge: S.NullOr(S.Boolean),
-          forge_merge_block: __S(921, __c28, 25),
-          gates: S.NullOr(__S(925, __c28, 29)),
-          head_sha: S.NullOr(S.String),
-          mergeable: S.Boolean,
-        }),
-      ).annotate({ identifier: "TrailMergeabilityResponse" });
-    case 31:
-      return S.suspend(() =>
-        S.Struct({
-          boolean_value: S.NullOr(S.Boolean),
-          evaluating: S.optional(S.Boolean),
-          head_sha: S.NullOr(S.String),
-          percent_value: S.NullOr(S.Number),
-          rationale: S.NullOr(S.String),
-          run_id: S.String,
-          size_value: S.NullOr(S.String),
-          updated_at: S.String,
-        }),
-      ).annotate({ identifier: "TrailMonitorHistoryItemJSON" });
-  }
-}
-function __c29(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(927, __c28, 31));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          failed_at: S.String,
-          head_sha: S.NullOr(S.String),
-          run_id: S.String,
-        }),
-      ).annotate({ identifier: "TrailMonitorFailedAttemptJSON" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          boolean_value: S.NullOr(S.Boolean),
-          evaluated_at_sha: S.NullOr(S.String),
-          evaluating: S.Boolean,
-          head_sha: S.NullOr(S.String),
-          history: S.NullOr(__S(928, __c29, 0)),
-          key: S.String,
-          label: S.String,
-          last_failed_attempt: __S(929, __c29, 1),
-          outcome: S.NullOr(S.String),
-          percent_value: S.NullOr(S.Number),
-          polarity: S.NullOr(S.String),
-          rationale: S.NullOr(S.String),
-          run_id: S.String,
-          size_value: S.NullOr(S.String),
-          stale_reason: S.NullOr(S.String),
-          state: S.String,
-          trend_delta: S.NullOr(S.Number),
-          updated_at: S.String,
-          value_type: S.String,
-        }),
-      ).annotate({ identifier: "TrailMonitorItemJSON" });
-    case 3:
-      return S.Array(__S(930, __c29, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          host: S.String,
-          id: S.String,
-          jurisdiction: S.String,
-          number: S.Number,
-          path: S.String,
-          primary_processing_cell: S.String,
-          project: S.String,
-          project_id: S.String,
-          url: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ChangeResponseParent" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          actor_account_id: S.optional(S.String),
-          identity: __S(36, __c1, 4),
-          is_approval_stale: S.optional(S.Boolean),
-          login: S.String,
-          status: S.String,
-        }),
-      ).annotate({ identifier: "TrailReviewer" });
-    case 6:
-      return S.Array(__S(933, __c29, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          evaluated_at_sha: S.NullOr(S.String),
-          outcome: S.NullOr(S.String),
-          run_id: S.NullOr(S.String),
-          runner_id: S.String,
-          stale_reason: S.NullOr(S.String),
-          started_at: S.NullOr(S.String),
-          state: S.String,
-        }),
-      ).annotate({ identifier: "TrailRunnerItemJSON" });
-    case 8:
-      return S.Array(__S(935, __c29, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          at_least: S.optional(S.String),
-          field: S.String,
-          is: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "WorkflowAfterField" });
-    case 10:
-      return S.Array(__S(937, __c29, 9));
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          agent: S.String,
-          fields: S.optional(S.NullOr(__S(938, __c29, 10))),
-          outcome: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "WorkflowAfterAgent" });
-    case 12:
-      return S.Array(__S(939, __c29, 11));
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          agents: S.NullOr(__S(940, __c29, 12)),
-          match: S.String,
-        }),
-      ).annotate({ identifier: "WorkflowAfter" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.String,
-          levels: S.optional(S.NullOr(__S(672, __c21, 0))),
-          name: S.String,
-          polarity: S.optional(S.String),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkflowOutputField" });
-    case 15:
-      return S.Array(__S(942, __c29, 14));
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          message: S.String,
-          reason: S.String,
-        }),
-      ).annotate({ identifier: "AgentSkippedJSON" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          after: S.NullOr(__S(941, __c29, 13)),
-          history: S.NullOr(__S(903, __c28, 7)),
-          id: S.String,
-          latest_run: S.NullOr(__S(905, __c28, 9)),
-          name: S.String,
-          output: S.NullOr(__S(943, __c29, 15)),
-          reading: S.NullOr(__S(906, __c28, 10)),
-          skipped: S.NullOr(__S(944, __c29, 16)),
-          state: S.String,
-          trend_delta: S.NullOr(S.Number),
-          waiting_for: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "ChangeWorkflowAgentJSON" });
-    case 18:
-      return S.Array(__S(945, __c29, 17));
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          answer: S.NullOr(S.Unknown),
-          model: S.String,
-          name: S.String,
-          probability: S.NullOr(S.Number),
-          threshold: S.NullOr(S.Number),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "ChangeWorkflowClassifierJSON" });
-    case 20:
-      return S.Array(__S(947, __c29, 19));
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          agents: S.NullOr(__S(946, __c29, 18)),
-          classifier_error: S.NullOr(S.String),
-          classifiers: S.NullOr(__S(948, __c29, 20)),
-          id: S.String,
-          name: S.String,
-          skipped: S.NullOr(__S(944, __c29, 16)),
-        }),
-      ).annotate({ identifier: "ChangeWorkflowJSON" });
-    case 22:
-      return S.Array(__S(949, __c29, 21));
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          actions: __S(898, __c28, 2),
-          agents: S.NullOr(__S(909, __c28, 13)),
-          author: __S(910, __c28, 14),
-          auto_merge: __S(911, __c28, 15),
-          base: S.String,
-          base_missing: S.Boolean,
-          base_sha: S.NullOr(S.String),
-          body_document: __S(705, __c22, 1),
-          branch: S.NullOr(S.String),
-          branch_state: S.String,
-          code_changes: S.String,
-          config_source: S.String,
-          created_at: S.String,
-          deployments: S.optional(__S(915, __c28, 19)),
-          gh_pr_id: S.optional(S.Number),
-          has_code_changes: S.Boolean,
-          head_sha: S.NullOr(S.String),
-          id: S.String,
-          last_activity_at: S.String,
-          lifecycle_sync: S.String,
-          merge_base_sha: S.NullOr(S.String),
-          mergeability: __S(926, __c28, 30),
-          merged_at: S.NullOr(S.String),
-          merged_base: S.optional(S.String),
-          monitors: S.NullOr(__S(931, __c29, 3)),
-          number: S.Number,
-          original_branch: S.NullOr(S.String),
-          parent: S.optional(__S(932, __c29, 4)),
-          ready_for_review: S.Boolean,
-          repository: S.String,
-          repositoryId: S.String,
-          reviewers: S.NullOr(__S(934, __c29, 6)),
-          runners: S.NullOr(__S(936, __c29, 8)),
-          status: S.String,
-          title: S.String,
-          trailId: S.String,
-          updated_at: S.String,
-          url: S.optional(S.String),
-          workflows: S.NullOr(__S(950, __c29, 22)),
-        }),
-      ).annotate({ identifier: "ChangeResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

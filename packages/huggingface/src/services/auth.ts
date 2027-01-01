@@ -75,13 +75,21 @@ export interface GetUserInfoResponseBodyAuthAccessToken {
 export interface GetUserInfoResponseBodyAuthResource {
   sub: string;
 }
+/** The agent the OAuth token acts as, on behalf of the user */
+export interface GetUserInfoResponseBodyAuthAgent {
+  name: string;
+}
 export interface GetUserInfoResponseBodyAuth {
   type: string;
   accessToken?: GetUserInfoResponseBodyAuthAccessToken | undefined;
   expiresAt?: string | undefined;
   resource?: GetUserInfoResponseBodyAuthResource | undefined;
+  /** The agent the OAuth token acts as, on behalf of the user */
+  agent?: GetUserInfoResponseBodyAuthAgent | undefined;
 }
+export type GetUserInfoResponseBodyType = "user";
 export type GetUserInfoResponseBodyBillingMode = "prepaid" | "postpaid";
+export type GetUserInfoResponseBodyOrgsItemType = "org";
 export type GetUserInfoResponseBodyOrgsItemBillingMode = "prepaid" | "postpaid";
 export type GetUserInfoResponseBodyOrgsItemPlan = "team" | "enterprise" | "plus" | "academia";
 export type GetUserInfoResponseBodyOrgsItemRoleInOrg =
@@ -115,7 +123,7 @@ export interface GetUserInfoResponseBodyOrgsItemResourceGroupsItem {
 export type GetUserInfoResponseBodyOrgsItemResourceGroupsList =
   Array<GetUserInfoResponseBodyOrgsItemResourceGroupsItem>;
 export interface GetUserInfoResponseBodyOrgsItem {
-  type: string;
+  type: GetUserInfoResponseBodyOrgsItemType;
   id: string;
   name: string;
   fullname: string;
@@ -134,7 +142,7 @@ export interface GetUserInfoResponseBodyOrgsItem {
 export type GetUserInfoResponseBodyOrgsList = Array<GetUserInfoResponseBodyOrgsItem>;
 export interface GetUserInfoResponseBody {
   auth: GetUserInfoResponseBodyAuth;
-  type: string;
+  type: GetUserInfoResponseBodyType;
   id: string;
   name: string;
   fullname: string;
@@ -157,7 +165,7 @@ export const getUserInfo: API.OperationMethod<
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<GetUserInfoRequest>,
-  output: __S(15, __c0, 15) as any as S.Schema<GetUserInfoResponse>,
+  output: __S(16, __c0, 16) as any as S.Schema<GetUserInfoResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -222,13 +230,20 @@ function __c0(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
+          name: S.String,
+        }),
+      ).annotate({ identifier: "GetUserInfoResponseBodyAuthAgent" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
           type: S.String,
           accessToken: S.optional(__S(7, __c0, 7)),
           expiresAt: S.optional(S.String),
           resource: S.optional(__S(8, __c0, 8)),
+          agent: S.optional(__S(9, __c0, 9)),
         }),
       ).annotate({ identifier: "GetUserInfoResponseBodyAuth" });
-    case 10:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -236,9 +251,9 @@ function __c0(j: number): any {
           role: S.String,
         }),
       ).annotate({ identifier: "GetUserInfoResponseBodyOrgsItemResourceGroupsItem" });
-    case 11:
-      return S.Array(__S(10, __c0, 10));
     case 12:
+      return S.Array(__S(11, __c0, 11));
+    case 13:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
@@ -254,15 +269,15 @@ function __c0(j: number): any {
           plan: S.optional(S.String),
           roleInOrg: S.optional(S.String),
           securityRestrictions: S.optional(__S(5, __c0, 5)),
-          resourceGroups: S.optional(__S(11, __c0, 11)),
+          resourceGroups: S.optional(__S(12, __c0, 12)),
         }),
       ).annotate({ identifier: "GetUserInfoResponseBodyOrgsItem" });
-    case 13:
-      return S.Array(__S(12, __c0, 12));
     case 14:
+      return S.Array(__S(13, __c0, 13));
+    case 15:
       return S.suspend(() =>
         S.Struct({
-          auth: __S(9, __c0, 9),
+          auth: __S(10, __c0, 10),
           type: S.String,
           id: S.String,
           name: S.String,
@@ -274,11 +289,11 @@ function __c0(j: number): any {
           periodEnd: S.optional(S.NullOr(S.Number)),
           emailVerified: S.optional(S.Boolean),
           isPro: S.Boolean,
-          orgs: __S(13, __c0, 13),
+          orgs: __S(14, __c0, 14),
         }),
       ).annotate({ identifier: "GetUserInfoResponseBody" });
-    case 15:
-      return S.suspend(() => __S(14, __c0, 14).pipe(T.RawResponseRoot())).annotate({
+    case 16:
+      return S.suspend(() => __S(15, __c0, 15).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetUserInfoResponse",
       });
   }

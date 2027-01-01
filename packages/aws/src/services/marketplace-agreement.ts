@@ -146,7 +146,7 @@ export class ResourceNotFoundException
       ),
     },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ServiceQuotaExceededException
   extends /*@__PURE__*/ S.TaggedError<ServiceQuotaExceededException>()(
     "ServiceQuotaExceededException",
@@ -436,7 +436,7 @@ export interface AcceptorContact {
   lastName: redacted.Redacted<string>;
   emailAddress: redacted.Redacted<string>;
   companyName: redacted.Redacted<string>;
-  countryCode: string;
+  countryCode: redacted.Redacted<string>;
 }
 export interface CreateAgreementRequestInput {
   clientToken?: string | undefined;
@@ -3598,7 +3598,7 @@ function __c9(j: number): any {
           lastName: SensitiveString,
           emailAddress: SensitiveString,
           companyName: SensitiveString,
-          countryCode: S.String,
+          countryCode: SensitiveString,
         }),
       ).annotate({ identifier: "AcceptorContact" });
   }

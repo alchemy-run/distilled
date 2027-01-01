@@ -40,6 +40,7 @@ const executorSpec: SdkSpec = {
     commonErrorType: "ExecutorOpError",
     serviceErrors: "ExecutorServiceErrors",
     protocol: "ExecutorProtocol",
+    noAuth: { protocol: "ExecutorPublicProtocol", contextType: "ExecutorPublicOpContext" },
     retry: "Retry.Retry",
   },
 

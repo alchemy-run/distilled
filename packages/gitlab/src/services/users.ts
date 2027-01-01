@@ -63,6 +63,8 @@ export interface CreateUserRequest {
   bio?: string | null | undefined;
   /** The location of the user */
   location?: string | null | undefined;
+  /** The job title of the user. Empty string or nil clears the field. */
+  job_title?: string | null | undefined;
   /** The pronouns of the user */
   pronouns?: string | null | undefined;
   /** The public email of the user. Must be a verified email address of the user. */
@@ -370,12 +372,14 @@ export interface DeleteUserRequest {
   /** If `true`, contributions that would usually be [moved to a ghost user](https://docs.gitlab.com/user/profile/account/delete_account/#associated-records) are deleted instead, along with groups owned solely by this user. */
   hard_delete?: boolean | undefined;
 }
+export interface DeleteUserResponse {}
 export interface DeleteUserEmailRequest {
   /** ID of the user. */
   id: number;
   /** ID of the email. */
   email_id: number;
 }
+export interface DeleteUserEmailResponse {}
 export interface DeleteUserEmailByEmailIdRequest {
   /** ID of the email. */
   email_id: number;
@@ -387,6 +391,7 @@ export interface DeleteUserIdentityRequest {
   /** Name of the external authentication provider. */
   provider: string;
 }
+export interface DeleteUserIdentityResponse {}
 export interface DeleteUserPhoneNumberRequest {
   /** ID of the user. */
   id: number;
@@ -452,6 +457,8 @@ export interface APIEntitiesUserProfile {
   is_followed?: boolean | undefined;
   local_time?: string | undefined;
   bio_html?: string | undefined;
+  /** The user's local time in ISO 8601 format, without a time zone offset. For example, `2021-07-20T15:30:00`. The value is `null` if the user has no time zone set. */
+  local_time_iso8601?: string | null | undefined;
 }
 export interface GetUser2Request {}
 /** Custom attributes of the user. Returned only when an administrator sets `with_custom_attributes` to `true` on an endpoint that accepts it: the users, projects, and groups endpoints. When Admin Mode is enabled, the token also needs the `admin_mode` scope. */
@@ -776,6 +783,8 @@ export interface PutUserRequest {
   bio?: string | null | undefined;
   /** The location of the user */
   location?: string | null | undefined;
+  /** The job title of the user. Empty string or nil clears the field. */
+  job_title?: string | null | undefined;
   /** The pronouns of the user */
   pronouns?: string | null | undefined;
   /** The public email of the user. Must be a verified email address of the user. */
@@ -876,6 +885,7 @@ export interface UpdateUserDisableTwoFactorRequest {
   /** ID of the user. */
   id: number;
 }
+export interface UpdateUserDisableTwoFactorResponse {}
 /** Time after which the status is cleared automatically. */
 export type UpdateUserStatusRequestClearStatusAfter =
   | "30_minutes"
@@ -1187,12 +1197,12 @@ export type DeleteUserError = GitLabOpError;
 /** Delete a user Deletes a user. Administrators only. */
 export const deleteUser: API.OperationMethod<
   DeleteUserRequest,
-  APIEntitiesEmail,
+  DeleteUserResponse,
   DeleteUserError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(60, __c15, 0) as any as S.Schema<DeleteUserRequest>,
-  output: __S(204, __c51, 0) as any as S.Schema<APIEntitiesEmail>,
+  output: __S(24, __c6, 0) as any as S.Schema<DeleteUserResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -1205,12 +1215,12 @@ export type DeleteUserEmailError = GitLabOpError;
 /** Delete an email address for a user Deletes a specified email address for a user account. You cannot delete a primary email address. Administrators only. */
 export const deleteUserEmail: API.OperationMethod<
   DeleteUserEmailRequest,
-  APIEntitiesEmail,
+  DeleteUserEmailResponse,
   DeleteUserEmailError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c16, 0) as any as S.Schema<DeleteUserEmailRequest>,
-  output: __S(204, __c51, 0) as any as S.Schema<APIEntitiesEmail>,
+  output: __S(24, __c6, 0) as any as S.Schema<DeleteUserEmailResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -1241,12 +1251,12 @@ export type DeleteUserIdentityError = GitLabOpError;
 /** Delete authentication identity from a user Deletes a user authentication identity using the provider name associated with that identity. Administrators only. */
 export const deleteUserIdentity: API.OperationMethod<
   DeleteUserIdentityRequest,
-  APIEntitiesUserWithAdmin,
+  DeleteUserIdentityResponse,
   DeleteUserIdentityError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(72, __c18, 0) as any as S.Schema<DeleteUserIdentityRequest>,
-  output: __S(8, __c2, 0) as any as S.Schema<APIEntitiesUserWithAdmin>,
+  output: __S(24, __c6, 0) as any as S.Schema<DeleteUserIdentityResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -1672,12 +1682,12 @@ export type UpdateUserDisableTwoFactorError = GitLabOpError;
 /** Disable two-factor authentication for a user Disables two-factor authentication for a specified user account. Two-factor authentication cannot be disabled for administrators, including your own account. Administrators only. */
 export const updateUserDisableTwoFactor: API.OperationMethod<
   UpdateUserDisableTwoFactorRequest,
-  APIEntitiesUserWithAdmin,
+  UpdateUserDisableTwoFactorResponse,
   UpdateUserDisableTwoFactorError,
   GitLabOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(188, __c47, 0) as any as S.Schema<UpdateUserDisableTwoFactorRequest>,
-  output: __S(8, __c2, 0) as any as S.Schema<APIEntitiesUserWithAdmin>,
+  output: __S(24, __c6, 0) as any as S.Schema<UpdateUserDisableTwoFactorResponse>,
   errors: [],
   serviceErrors: GitLabServiceErrors,
   protocol: GitLabProtocol,
@@ -1728,6 +1738,7 @@ function __c0(j: number): any {
           provider: S.optional(S.NullOr(S.String)),
           bio: S.optional(S.NullOr(S.String)),
           location: S.optional(S.NullOr(S.String)),
+          job_title: S.optional(S.NullOr(S.String)),
           pronouns: S.optional(S.NullOr(S.String)),
           public_email: S.optional(S.NullOr(S.String)),
           commit_email: S.optional(S.NullOr(S.String)),
@@ -2097,6 +2108,7 @@ function __c21(j: number): any {
           is_followed: S.optional(S.Boolean),
           local_time: S.optional(S.String),
           bio_html: S.optional(S.String),
+          local_time_iso8601: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "APIEntitiesUserProfile" });
   }
@@ -2475,6 +2487,7 @@ function __c43(j: number): any {
           provider: S.optional(S.NullOr(S.String)),
           bio: S.optional(S.NullOr(S.String)),
           location: S.optional(S.NullOr(S.String)),
+          job_title: S.optional(S.NullOr(S.String)),
           pronouns: S.optional(S.NullOr(S.String)),
           public_email: S.optional(S.NullOr(S.String)),
           commit_email: S.optional(S.NullOr(S.String)),

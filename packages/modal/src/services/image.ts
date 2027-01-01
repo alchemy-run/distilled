@@ -70,6 +70,10 @@ export interface ImageFromIdRequest {
 }
 export type StringMap = { [key: string]: string | undefined };
 export type StringList = Array<string>;
+/** CPU architecture an image is built for and must run on. */
+export type Arch = "ARCH_UNSPECIFIED" | "ARCH_X86_64" | "ARCH_AARCH64" | (string & {});
+/** OS that an image is built for and runs on. */
+export type Os = "OS_UNSPECIFIED" | "OS_LINUX" | "OS_WINDOWS_SERVER" | "OS_DARWIN" | (string & {});
 export interface ImageMetadata {
   /** The output of `python -VV. Not set if missing */
   pythonVersionInfo?: string | undefined;
@@ -85,6 +89,10 @@ export interface ImageMetadata {
   entrypoint: StringList;
   /** The image's CMD: the default arguments to the entrypoint when a container is started without any, including a CMD inherited from a base image. Empty if unset. */
   cmd: StringList;
+  /** CPU architecture the image runs on. ARCH_UNSPECIFIED means x86_64. */
+  arch: Arch;
+  /** Operating system the image runs. OS_UNSPECIFIED means Linux. */
+  os: Os;
 }
 export interface ImageFromIdResponse {
   imageId: string;
@@ -169,10 +177,6 @@ export interface VolumeMount {
   subPath?: string | undefined;
 }
 export type VolumeMountList = Array<VolumeMount>;
-/** CPU architecture an image is built for and must run on. */
-export type Arch = "ARCH_UNSPECIFIED" | "ARCH_X86_64" | "ARCH_AARCH64" | (string & {});
-/** OS that an image is built for and runs on. */
-export type Os = "OS_UNSPECIFIED" | "OS_LINUX" | "OS_WINDOWS_SERVER" | "OS_DARWIN" | (string & {});
 export interface Image {
   baseImages?: BaseImageList | undefined;
   dockerfileCommands?: StringList | undefined;
@@ -271,7 +275,7 @@ export interface MountFile {
   /** SHA-256 checksum of the file. */
   sha256Hex?: string | undefined;
   /** Size of the file in bytes -- ignored in MountBuild(). */
-  size?: string | undefined;
+  size?: bigint | undefined;
   /** Unix file permission bits `st_mode`. */
   mode?: number | undefined;
 }
@@ -310,8 +314,8 @@ export type FileDescriptor =
   | (string & {});
 export type ProgressType = "IMAGE_SNAPSHOT_UPLOAD" | "FUNCTION_QUEUED" | (string & {});
 export interface TaskProgress {
-  len: string;
-  pos: string;
+  len: bigint;
+  pos: bigint;
   progressType: ProgressType;
   description: string;
 }
@@ -323,7 +327,7 @@ export interface TaskLogs {
   taskProgress?: TaskProgress | undefined;
   functionCallId: string;
   inputId: string;
-  timestampNs: string;
+  timestampNs: bigint;
   containerId: string;
   containerName: string;
 }
@@ -762,6 +766,8 @@ function __c7(j: number): any {
           imageBuilderVersion: S.optional(S.String),
           entrypoint: __S(113, __c7, 1),
           cmd: __S(113, __c7, 1),
+          arch: S.String,
+          os: S.String,
         }),
       ).annotate({ identifier: "ImageMetadata" });
   }
@@ -929,7 +935,7 @@ function __c12(j: number): any {
         S.Struct({
           filename: S.optional(S.String),
           sha256Hex: S.optional(S.String),
-          size: S.optional(S.String),
+          size: S.optional(S.BigInt.pipe(T.BigIntString())),
           mode: S.optional(S.Number),
         }),
       ).annotate({ identifier: "MountFile" });
@@ -969,8 +975,8 @@ function __c13(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          len: S.String,
-          pos: S.String,
+          len: S.BigInt.pipe(T.BigIntString()),
+          pos: S.BigInt.pipe(T.BigIntString()),
           progressType: S.String,
           description: S.String,
         }),
@@ -985,7 +991,7 @@ function __c13(j: number): any {
           taskProgress: S.optional(__S(209, __c13, 1)),
           functionCallId: S.String,
           inputId: S.String,
-          timestampNs: S.String,
+          timestampNs: S.BigInt.pipe(T.BigIntString()),
           containerId: S.String,
           containerName: S.String,
         }),

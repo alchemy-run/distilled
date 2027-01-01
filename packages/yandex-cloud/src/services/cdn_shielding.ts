@@ -4,11 +4,8 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { YandexCloudServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
-import {
-  YandexCloudGrpcProtocol,
-  type YandexCloudOpError,
-  type YandexCloudOpContext,
-} from "../protocol.ts";
+import { YandexCloudGrpcProtocol } from "../protocol-grpc.ts";
+import { type YandexCloudOpError, type YandexCloudOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -32,7 +29,7 @@ export interface ActivateShieldingRequest {
   /** ID of the resource to activate shielding for. */
   resourceId?: string | undefined;
   /** ID of the location to activate shielding in, allowing selection of a suitable geographical location. */
-  locationId?: string | undefined;
+  locationId?: bigint | undefined;
 }
 export type DocumentList = Array<unknown>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). The error model is designed to be: - Simple to use and understand for most users - Flexible enough to meet unexpected needs # Overview The `Status` message contains three pieces of data: error code, error message, and error details. The error code should be an enum value of [google.rpc.Code][google.rpc.Code], but it may accept additional error codes if needed. The error message should be a developer-facing English message that helps developers *understand* and *resolve* the error. If a localized user-facing error message is needed, put the localized message in the error details or localize it in the client. The optional error details may contain arbitrary information about the error. There is a predefined set of error detail types in the package `google.rpc` that can be used for common error conditions. # Language mapping The `Status` message is the logical representation of the error model, but it is not necessarily the actual wire format. When the `Status` message is exposed in different client libraries and different wire protocols, it can be mapped differently. For example, it will likely be mapped to some exceptions in Java, but more likely mapped to some error codes in C. # Other uses The error model and the `Status` message can be used in a variety of environments, either with or without APIs, to provide a consistent developer experience across different environments. Example uses of this error model include: - Partial errors. If a service needs to return partial errors to the client, it may embed the `Status` in the normal response to indicate the partial errors. - Workflow errors. A typical workflow has multiple steps. Each step may have a `Status` message for error reporting. - Batch operations. If a client uses batch request and batch response, the `Status` message should be used directly inside batch response, one for each error sub-response. - Asynchronous operations. If an API call embeds asynchronous operation results in its response, the status of those operations should be represented directly using the `Status` message. - Logging. If some API errors are stored in logs, the message `Status` could be used directly after any stripping needed for security/privacy reasons. */
@@ -94,7 +91,7 @@ export interface GetShieldingDetailsRequest {
 }
 export interface GetShieldingDetailsResponse {
   /** Unique identifier for the geographical location of the shielding server. */
-  locationId: string;
+  locationId: bigint;
   /** Name of the data center where the shielding server is located. */
   dataCenter: string;
   /** Country where the shielding server's data center is located, useful for understanding geographical distribution. */
@@ -106,7 +103,7 @@ export interface ListAvailableLocationsRequest {
   /** ID of the folder for which to request a list of locations where shielding can be activated. */
   folderId?: string | undefined;
   /** Maximum number of results per page. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListShieldingLocationsResponse.next_page_token] returned by a previous list response. */
   pageToken?: string | undefined;
   /** ID of the resource for which to request a list of locations where shielding can be activated. */
@@ -115,7 +112,7 @@ export interface ListAvailableLocationsRequest {
 /** Message representing the details of a shielding server. */
 export interface ShieldingDetails {
   /** Unique identifier for the geographical location of the shielding server. */
-  locationId: string;
+  locationId: bigint;
   /** Name of the data center where the shielding server is located. */
   dataCenter: string;
   /** Country where the shielding server's data center is located, useful for understanding geographical distribution. */
@@ -134,7 +131,7 @@ export interface UpdateShieldingRequest {
   /** ID of the resource for which shielding parameters are being updated. */
   resourceId?: string | undefined;
   /** ID of the location for updating shielding parameters, allowing for geographical adjustments. */
-  locationId?: string | undefined;
+  locationId?: bigint | undefined;
 }
 export interface UpdateShieldingResponse {
   /** ID of the operation. */
@@ -263,7 +260,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceId: S.optional(S.String),
-          locationId: S.optional(S.String),
+          locationId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -282,20 +279,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(4, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(5, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -342,10 +339,10 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          locationId: S.String,
-          dataCenter: S.String,
-          country: S.String,
-          city: S.String,
+          locationId: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
+          dataCenter: S.String.pipe(S.withDecodingDefaultKey("")),
+          country: S.String.pipe(S.withDecodingDefaultKey("")),
+          city: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GetShieldingDetailsResponse" });
   }
@@ -356,7 +353,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String),
-          pageSize: S.optional(S.String),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           pageToken: S.optional(S.String),
           resourceId: S.optional(S.String),
         }).pipe(
@@ -373,8 +370,8 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          shieldingLocations: __S(21, __c5, 1),
-          nextPageToken: S.String,
+          shieldingLocations: __S(21, __c5, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAvailableLocationsResponse" });
   }
@@ -385,7 +382,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceId: S.optional(S.String),
-          locationId: S.optional(S.String),
+          locationId: S.optional(S.BigInt.pipe(T.BigIntString())),
         }).pipe(
           T.Http({
             method: "POST",

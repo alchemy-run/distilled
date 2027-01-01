@@ -112,7 +112,7 @@ export class TableEntityNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/odata.error/code": "ResourceNotFound" } }],
   )
 {
@@ -130,7 +130,7 @@ export class TableNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [
       { status: 404, body: { "/odata.error/code": "TableNotFound" } },
       { status: 404, body: { "/odata.error/code": "ResourceNotFound" } },
@@ -455,7 +455,7 @@ export interface TableQueryResponse {
   /** The metadata response of the table. */
   odata_metadata?: string | undefined;
   /** The requested list of tables. */
-  value?: TableQueryResponseValueList | undefined;
+  value: TableQueryResponseValueList;
   /** Continuation token: pass it as `NextTableName` to read the next page. Absent on the last page. */
   xMsContinuationNextTableName?: string | undefined;
 }
@@ -493,7 +493,7 @@ export interface TableEntityQueryResponse {
   /** The metadata response of the table. */
   odata_metadata?: string | undefined;
   /** List of table entities. */
-  value?: TableEntityQueryResponseValueList | undefined;
+  value: TableEntityQueryResponseValueList;
   /** Continuation token: pass it as `NextPartitionKey` to read the next page. Absent on the last page. */
   xMsContinuationNextPartitionKey?: string | undefined;
   /** Continuation token: pass it as `NextRowKey` to read the next page. */
@@ -750,12 +750,13 @@ export const SetTableAccessPolicy: API.OperationMethod<
 
 export type TableQueryError = TablePermissionDenied | AzureOpError;
 /** Queries tables under the given account. */
-export const TableQuery: API.OperationMethod<
+export const TableQuery: API.PaginatedOperationMethod<
   TableQueryRequest,
   TableQueryResponse,
   TableQueryError,
-  AzureOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  AzureOpContext,
+  TableProperties
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(96, __c12, 0) as any as S.Schema<TableQueryRequest>,
   output: __S(99, __c12, 3) as any as S.Schema<TableQueryResponse>,
   errors: [TablePermissionDenied],
@@ -764,16 +765,24 @@ export const TableQuery: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "TableQuery",
-}));
+  pagination: {
+    mode: "cursor",
+    inputToken: "NextTableName",
+    outputToken: "xMsContinuationNextTableName",
+    items: "value",
+    pageSize: "_top",
+  } as const,
+})) as any;
 
 export type TableQueryEntitiesError = TableNotFound | TablePermissionDenied | AzureOpError;
 /** Queries entities under the given table. */
-export const TableQueryEntities: API.OperationMethod<
+export const TableQueryEntities: API.PaginatedOperationMethod<
   TableQueryEntitiesRequest,
   TableEntityQueryResponse,
   TableQueryEntitiesError,
-  AzureOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  AzureOpContext,
+  TableEntityQueryResponseValueItemMap
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(104, __c13, 0) as any as S.Schema<TableQueryEntitiesRequest>,
   output: __S(106, __c13, 2) as any as S.Schema<TableEntityQueryResponse>,
   errors: [TableNotFound, TablePermissionDenied],
@@ -782,7 +791,15 @@ export const TableQueryEntities: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "TableQueryEntities",
-}));
+  pagination: {
+    mode: "cursor",
+    inputToken: "NextPartitionKey",
+    outputToken: "xMsContinuationNextPartitionKey",
+    extraTokens: { NextRowKey: "xMsContinuationNextRowKey" },
+    items: "value",
+    pageSize: "_top",
+  } as const,
+})) as any;
 
 export type TableQueryEntityWithPartitionAndRowKeyError =
   | TableEntityNotFound
@@ -1187,7 +1204,7 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           odata_metadata: S.optional(S.String.pipe(T.Body("odata.metadata"))),
-          value: S.optional(__S(98, __c12, 2)),
+          value: __S(98, __c12, 2),
           xMsContinuationNextTableName: S.optional(
             S.String.pipe(T.Header("x-ms-continuation-NextTableName")),
           ),
@@ -1234,7 +1251,7 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           odata_metadata: S.optional(S.String.pipe(T.Body("odata.metadata"))),
-          value: S.optional(__S(105, __c13, 1)),
+          value: __S(105, __c13, 1),
           xMsContinuationNextPartitionKey: S.optional(
             S.String.pipe(T.Header("x-ms-continuation-NextPartitionKey")),
           ),

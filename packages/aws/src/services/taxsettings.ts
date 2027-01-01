@@ -172,7 +172,7 @@ export class ResourceNotFoundException
       errorCode: S.String,
     },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ValidationException
   extends /*@__PURE__*/ S.TaggedError<ValidationException>()(
     "ValidationException",
@@ -544,14 +544,14 @@ export interface VerificationDetails {
 }
 export type CertifiedEmailId = string;
 export interface TaxRegistrationEntry {
-  registrationId: string;
+  registrationId: redacted.Redacted<string>;
   registrationType: TaxRegistrationType;
-  legalName?: string | undefined;
+  legalName?: redacted.Redacted<string> | undefined;
   legalAddress?: Address | undefined;
   sector?: Sector | undefined;
   additionalTaxInformation?: AdditionalInfoRequest | undefined;
   verificationDetails?: VerificationDetails | undefined;
-  certifiedEmailId?: string | undefined;
+  certifiedEmailId?: redacted.Redacted<string> | undefined;
 }
 export interface BatchPutTaxRegistrationRequest {
   accountIds: string[];
@@ -591,7 +591,7 @@ export interface GetTaxRegistrationRequest {
 }
 export type TaxDocumentAccessToken = string;
 export interface TaxDocumentMetadata {
-  taxDocumentAccessToken: string;
+  taxDocumentAccessToken: redacted.Redacted<string>;
   taxDocumentName: string;
 }
 export type TaxDocumentMetadatas = TaxDocumentMetadata[];
@@ -654,13 +654,13 @@ export interface TaxRegistrationStatusReason {
   message?: string | undefined;
 }
 export interface TaxRegistration {
-  registrationId: string;
+  registrationId: redacted.Redacted<string>;
   registrationType: TaxRegistrationType;
-  legalName: string;
+  legalName: redacted.Redacted<string>;
   status: TaxRegistrationStatus;
   sector?: Sector | undefined;
   taxDocumentMetadatas?: TaxDocumentMetadata[] | undefined;
-  certifiedEmailId?: string | undefined;
+  certifiedEmailId?: redacted.Redacted<string> | undefined;
   additionalTaxInformation?: AdditionalInfoResponse | undefined;
   statusReason?: TaxRegistrationStatusReason | undefined;
   legalAddress: Address;
@@ -691,11 +691,11 @@ export interface ListSupplementalTaxRegistrationsRequest {
 }
 export type SupplementalTaxRegistrationType = "VAT" | (string & {});
 export interface SupplementalTaxRegistration {
-  registrationId: string;
+  registrationId: redacted.Redacted<string>;
   registrationType: SupplementalTaxRegistrationType;
-  legalName: string;
+  legalName: redacted.Redacted<string>;
   address: Address;
-  authorityId: string;
+  authorityId: redacted.Redacted<string>;
   status: TaxRegistrationStatus;
 }
 export type SupplementalTaxRegistrationList = SupplementalTaxRegistration[];
@@ -720,13 +720,13 @@ export interface Jurisdiction {
   countryCode: string;
 }
 export interface TaxRegistrationWithJurisdiction {
-  registrationId: string;
+  registrationId: redacted.Redacted<string>;
   registrationType: TaxRegistrationType;
-  legalName: string;
+  legalName: redacted.Redacted<string>;
   status: TaxRegistrationStatus;
   sector?: Sector | undefined;
   taxDocumentMetadatas?: TaxDocumentMetadata[] | undefined;
-  certifiedEmailId?: string | undefined;
+  certifiedEmailId?: redacted.Redacted<string> | undefined;
   additionalTaxInformation?: AdditionalInfoResponse | undefined;
   statusReason?: TaxRegistrationStatusReason | undefined;
   jurisdiction: Jurisdiction;
@@ -741,14 +741,14 @@ export type Seller = string;
 export type AddressRoleType = "TaxAddress" | "BillingAddress" | "ContactAddress" | (string & {});
 export type AddressRoleMap = { [key in AddressRoleType]?: Jurisdiction | undefined };
 export interface AccountMetaData {
-  accountName?: string | undefined;
-  seller?: string | undefined;
+  accountName?: redacted.Redacted<string> | undefined;
+  seller?: redacted.Redacted<string> | undefined;
   address?: Address | undefined;
   addressType?: AddressRoleType | undefined;
   addressRoleMap?: { [key: string]: Jurisdiction | undefined } | undefined;
 }
 export interface AccountDetails {
-  accountId?: string | undefined;
+  accountId?: redacted.Redacted<string> | undefined;
   taxRegistration?: TaxRegistrationWithJurisdiction | undefined;
   taxInheritanceDetails?: TaxInheritanceDetails | undefined;
   accountMetaData?: AccountMetaData | undefined;
@@ -759,9 +759,9 @@ export interface ListTaxRegistrationsResponse {
   nextToken?: string | undefined;
 }
 export interface SupplementalTaxRegistrationEntry {
-  registrationId: string;
+  registrationId: redacted.Redacted<string>;
   registrationType: SupplementalTaxRegistrationType;
-  legalName: string;
+  legalName: redacted.Redacted<string>;
   address: Address;
 }
 export interface PutSupplementalTaxRegistrationRequest {
@@ -1740,13 +1740,13 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          registrationId: S.String,
+          registrationId: SensitiveString,
           registrationType: S.String,
-          legalName: S.String,
+          legalName: SensitiveString,
           status: S.String,
           sector: S.optional(S.String),
           taxDocumentMetadatas: S.optional(__S(224, __c7, 0)),
-          certifiedEmailId: S.optional(S.String),
+          certifiedEmailId: S.optional(SensitiveString),
           additionalTaxInformation: S.optional(__S(228, __c7, 4)),
           statusReason: S.optional(__S(229, __c7, 5)),
           legalAddress: __S(768, __c24, 0),
@@ -1762,7 +1762,7 @@ function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ taxDocumentAccessToken: S.String, taxDocumentName: S.String }),
+        S.Struct({ taxDocumentAccessToken: SensitiveString, taxDocumentName: S.String }),
       ).annotate({ identifier: "TaxDocumentMetadata" });
   }
 }
@@ -1878,11 +1878,11 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          registrationId: S.String,
+          registrationId: SensitiveString,
           registrationType: S.String,
-          legalName: S.String,
+          legalName: SensitiveString,
           address: __S(768, __c24, 0),
-          authorityId: S.String,
+          authorityId: SensitiveString,
           status: S.String,
         }),
       ).annotate({ identifier: "SupplementalTaxRegistration" });
@@ -1940,13 +1940,13 @@ function __c11(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          registrationId: S.String,
+          registrationId: SensitiveString,
           registrationType: S.String,
-          legalName: S.String,
+          legalName: SensitiveString,
           status: S.String,
           sector: S.optional(S.String),
           taxDocumentMetadatas: S.optional(__S(224, __c7, 0)),
-          certifiedEmailId: S.optional(S.String),
+          certifiedEmailId: S.optional(SensitiveString),
           additionalTaxInformation: S.optional(__S(228, __c7, 4)),
           statusReason: S.optional(__S(229, __c7, 5)),
           jurisdiction: __S(353, __c11, 1),
@@ -1964,8 +1964,8 @@ function __c11(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          accountName: S.optional(S.String),
-          seller: S.optional(S.String),
+          accountName: S.optional(SensitiveString),
+          seller: S.optional(SensitiveString),
           address: S.optional(__S(768, __c24, 0)),
           addressType: S.optional(S.String),
           addressRoleMap: S.optional(__S(356, __c11, 4)),
@@ -1974,7 +1974,7 @@ function __c11(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          accountId: S.optional(S.String),
+          accountId: S.optional(SensitiveString),
           taxRegistration: S.optional(__S(354, __c11, 2)),
           taxInheritanceDetails: S.optional(__S(355, __c11, 3)),
           accountMetaData: S.optional(__S(357, __c11, 5)),
@@ -1993,9 +1993,9 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          registrationId: S.String,
+          registrationId: SensitiveString,
           registrationType: S.String,
-          legalName: S.String,
+          legalName: SensitiveString,
           address: __S(768, __c24, 0),
         }),
       ).annotate({ identifier: "SupplementalTaxRegistrationEntry" });
@@ -2483,14 +2483,14 @@ function __c26(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          registrationId: S.String,
+          registrationId: SensitiveString,
           registrationType: S.String,
-          legalName: S.optional(S.String),
+          legalName: S.optional(SensitiveString),
           legalAddress: S.optional(__S(768, __c24, 0)),
           sector: S.optional(S.String),
           additionalTaxInformation: S.optional(__S(832, __c26, 0)),
           verificationDetails: S.optional(__S(837, __c26, 5)),
-          certifiedEmailId: S.optional(S.String),
+          certifiedEmailId: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "TaxRegistrationEntry" });
   }

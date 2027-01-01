@@ -1,0 +1,52 @@
+{
+  "description": "The spec types every PATCH body as `Patch`, a bare object, and names the patch types only as media types, so the update operations had no body. Probed 2026-12-19 on Grafana 13.4.0 (grafana/grafana:13.4.0, Open Source) with raw HTTP as the server admin, on a dashboard created through this version. PATCH with application/json answered 415 Unsupported Media Type. application/merge-patch+json and application/json-patch+json answered 200 with `spec.title` changed. application/strategic-merge-patch+json answered 500 `no kind \"Dashboard\" is registered for the internal version of group \"dashboard.grafana.app\" in scheme \"pkg/runtime/scheme.go:111\"`. application/apply-patch+yaml with fieldManager answered 409 `Apply failed with 1 conflict: conflict with \"node\" using dashboard.grafana.app/v1beta1: .spec.title`, and with force=true 500 `failed to convert to unversioned (/probe-dash; dashboard.grafana.app/v1beta1, Kind=Dashboard): no kind \"Dashboard\" is registered …`. So only the merge and JSON patch types are kept, as in dashboard_v1. Each patched update operation gets a required `contentType` header that names the patch type, and an optional `patch` document for a JSON patch (an array of operations). For the other types, scripts/generate.ts adds the resource's own fields to the input. This is how folder and @distilled.cloud/kubernetes patch.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.dashboard.v1beta1#PatchType",
+      "value": {
+        "type": "enum",
+        "members": {
+          "APPLICATION_JSON_PATCH_JSON": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "application/json-patch+json"
+            }
+          },
+          "APPLICATION_MERGE_PATCH_JSON": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "application/merge-patch+json"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "How the server applies a PATCH body."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.dashboard.v1beta1#UpdateDashboardRequest/members/contentType",
+      "value": {
+        "target": "com.grafana.dashboard.v1beta1#PatchType",
+        "traits": {
+          "smithy.api#httpHeader": "Content-Type",
+          "smithy.api#required": {},
+          "smithy.api#documentation": "Patch type of the body."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.dashboard.v1beta1#UpdateDashboardRequest/members/patch",
+      "value": {
+        "target": "smithy.api#Document",
+        "traits": {
+          "smithy.api#httpPayload": {},
+          "smithy.api#documentation": "A JSON patch (application/json-patch+json): an array of operations, sent as the whole body. For the other patch types, set the resource fields instead."
+        }
+      }
+    }
+  ]
+}

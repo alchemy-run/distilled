@@ -538,6 +538,28 @@ export class UnknownPlan
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+/** Daytona error `UNPAID_INVOICES` (HTTP 409, source `DAYTONA_API`). */
+export class UnpaidInvoices
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<UnpaidInvoices>()("UnpaidInvoices", {
+      message: S.String,
+      source: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.NullOr(S.String)),
+      trace_id: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.NullOr(S.String)),
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withConflictError),
+    [{ status: 409, body: { "/code": "UNPAID_INVOICES" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly source?: string | null;
+  declare readonly trace_id?: string | null;
+  declare readonly body?: ErrorBody | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 export interface CreateInvoicePaymentSessionRequest {
   /** The organization ID */
   org_id: string;
@@ -1309,6 +1331,7 @@ export type ApiErrorCode =
   | "PLAN_CHANGE_PENDING"
   | "PLAN_MANAGED_BY_OPERATOR"
   | "PAYMENT_METHOD_REQUIRED"
+  | "UNPAID_INVOICES"
   | "BILLING_ACCOUNT_CONFLICT"
   | "UNKNOWN_PLAN"
   | "PLAN_REQUIRES_SALES"
@@ -1343,6 +1366,7 @@ export type ApiErrorCode =
   | "NO_ACTIVE_RESERVATION"
   | "NO_FREE_SLOT"
   | "RESERVATION_NOT_FOUND"
+  | "RESERVATION_UNAVAILABLE"
   | "NO_MAC_AVAILABLE"
   | "MAC_DISK_FULL"
   | "DISK_NOT_READY"
@@ -2437,6 +2461,7 @@ export type SetPlanError =
   | PlanChangePending
   | PlanManagedByOperator
   | PaymentMethodRequired
+  | UnpaidInvoices
   | BillingAccountConflict
   | RateLimited
   | Overloaded
@@ -2463,6 +2488,7 @@ export const setPlan: API.OperationMethod<
     PlanChangePending,
     PlanManagedByOperator,
     PaymentMethodRequired,
+    UnpaidInvoices,
     BillingAccountConflict,
     RateLimited,
     Overloaded,

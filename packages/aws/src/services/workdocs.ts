@@ -149,7 +149,7 @@ export class EntityNotExistsException
       ),
     },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class FailedDependencyException
   extends /*@__PURE__*/ S.TaggedError<FailedDependencyException>()(
     "FailedDependencyException",
@@ -254,7 +254,7 @@ export class UnauthorizedResourceAccessException
     "UnauthorizedResourceAccessException",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError, C.withAuthError) {}
+  ).pipe(C.withNotFoundError, C.withAuthError) {}
 export type AuthenticationHeaderType = redacted.Redacted<string>;
 export type ResourceIdType = string;
 export type DocumentVersionIdType = string;

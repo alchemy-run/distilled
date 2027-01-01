@@ -66,7 +66,7 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -105,6 +105,7 @@ export interface CohortsRemovePersonFromStaticCohortPartialUpdateRequest {
 export interface CohortsRemovePersonFromStaticCohortPartialUpdateResponse {}
 export type PropertyGroupOperatorEnum = "AND" | "OR";
 export type BehavioralFilterBytecodeList = Array<unknown>;
+export type BehavioralFilterType = "behavioral";
 export type BehavioralFilterKey = string | number;
 export type BehavioralFilterSeqEvent = string | number;
 export type EventPropFilterTypeEnum = "event" | "element";
@@ -114,8 +115,9 @@ export interface EventPropFilter {
   value?: unknown | undefined;
   operator?: string | null | undefined;
 }
+export type HogQLFilterType = "hogql";
 export interface HogQLFilter {
-  type?: string | undefined;
+  type?: HogQLFilterType | (string & {}) | undefined;
   key?: string | undefined;
   value?: unknown | undefined;
 }
@@ -125,7 +127,7 @@ export interface BehavioralFilter {
   bytecode?: BehavioralFilterBytecodeList | null | undefined;
   bytecode_error?: string | null | undefined;
   conditionHash?: string | null | undefined;
-  type?: string | undefined;
+  type?: BehavioralFilterType | (string & {}) | undefined;
   key?: BehavioralFilterKey | undefined;
   value?: string | undefined;
   event_type?: string | undefined;
@@ -145,27 +147,31 @@ export interface BehavioralFilter {
   explicit_datetime_to?: string | null | undefined;
 }
 export type CohortFilterBytecodeList = Array<unknown>;
+export type CohortFilterType = "cohort";
+export type CohortFilterKey = "id";
 export interface CohortFilter {
   bytecode?: CohortFilterBytecodeList | null | undefined;
   bytecode_error?: string | null | undefined;
   conditionHash?: string | null | undefined;
-  type?: string | undefined;
-  key?: string | undefined;
+  type?: CohortFilterType | (string & {}) | undefined;
+  key?: CohortFilterKey | (string & {}) | undefined;
   value?: number | undefined;
   negation?: boolean | undefined;
 }
 export type PersonFilterBytecodeList = Array<unknown>;
+export type PersonFilterType = "person";
 export interface PersonFilter {
   operator?: string | null | undefined;
   value?: unknown | undefined;
   bytecode?: PersonFilterBytecodeList | null | undefined;
   bytecode_error?: string | null | undefined;
   conditionHash?: string | null | undefined;
-  type?: string | undefined;
+  type?: PersonFilterType | (string & {}) | undefined;
   key?: string | undefined;
   negation?: boolean | undefined;
 }
 export type PersonMetadataFilterBytecodeList = Array<unknown>;
+export type PersonMetadataFilterType = "person_metadata";
 /** Filter on a top-level persons-table column (e.g. created_at) rather than the properties JSON. The matching key must be one of PERSON_METADATA_FIELDS. */
 export interface PersonMetadataFilter {
   operator?: string | null | undefined;
@@ -173,7 +179,7 @@ export interface PersonMetadataFilter {
   bytecode?: PersonMetadataFilterBytecodeList | null | undefined;
   bytecode_error?: string | null | undefined;
   conditionHash?: string | null | undefined;
-  type: string;
+  type: PersonMetadataFilterType;
   key: string;
   negation?: boolean | undefined;
 }
@@ -215,6 +221,7 @@ export interface CreateCohortRequest {
   deleted?: boolean | undefined;
   filters?: CohortFilters | null | undefined;
   query?: unknown | undefined;
+  /** Whether the cohort is static: a fixed list of persons, instead of one that `filters` recalculate. Set it when you create the cohort. An update can't change a static cohort to dynamic. */
   is_static?: boolean | undefined;
   /** Type of cohort based on filter complexity * `static` - static * `person_property` - person_property * `behavioral` - behavioral * `realtime` - realtime * `analytical` - analytical */
   cohort_type?: CreateCohortRequestCohortType | null | undefined;
@@ -302,10 +309,14 @@ export interface CohortRealtimeReadiness {
   ready_at: string | null;
   /** The build preparing the cohort. Null unless the state is `building` or `rebuilding`. */
   build: CohortHistoryBuild | null;
+  /** Why real-time cohorts can't run one of this cohort's SQL expression event filters, such as "Real-time cohorts can't run this SQL expression filter: `lower` is not available in real time". Set only while real-time is on. Always null in list responses. */
+  sql_expression_warning?: string | null | undefined;
   /** Why feature flags can't target the cohort. On a `daily` cohort, the first of these that keeps it off real-time: `unsupported_criteria`, one of its criteria can't be matched in real time, such as a sequence of events or a lifecycle criterion. `action_criteria`, one of its criteria matches on an action. `includes_non_realtime_cohort`, it includes a cohort that was not real-time when it was last saved. `history_over_limit`, its criteria look back further than real-time cohorts can. `members_over_limit`, it matches more people than a real-time cohort can hold. `test_account_filter`, it filters out internal and test users. On an `off` cohort, the first of these that keeps it from being turned on: `unsupported_time_range`, one of its event criteria uses a time range real-time cohorts don't support. `negated_criteria`, some people match it only through negated criteria, such as did not complete an event. `history_over_limit`, its criteria look back further than the project's plan allows. On a `needs_attention` cohort, why nothing can prepare it: `too_large_to_build`, the events in its criteria happen too often for PostHog to prepare it automatically. `unsupported_time_range`, one of its event criteria uses a time range real-time cohorts don't support, so PostHog can't prepare it. `negated_criteria`, some people match it only through negated criteria, so PostHog can't prepare it. Null in every other case, including a `daily` cohort whose stored criteria don't show why. * `history_over_limit` - History over limit * `too_large_to_build` - Too large to build * `unsupported_criteria` - Unsupported criteria * `action_criteria` - Action criteria * `includes_non_realtime_cohort` - Includes a cohort that is not realtime * `members_over_limit` - Members over limit * `test_account_filter` - Test account filter * `unsupported_time_range` - Unsupported time range * `negated_criteria` - Negated criteria */
   reason: CohortRealtimeUnavailableReasonEnum | null;
   /** The most days real-time cohort criteria can look back on the project's plan. Null unless the reason is `history_over_limit`. */
   history_limit_days: number | null;
+  /** What the last save found wrong with one of the cohort's SQL expression event filters, such as "`lower` is not available in real time". Null unless the reason is `unsupported_criteria` and its SQL expression filters are the only criteria that keep the cohort off real time. */
+  sql_expression_problem: string | null;
 }
 export type CohortOutputExperimentSetList = Array<number>;
 export type SearchMatchTypeEnum = "exact" | "similar";
@@ -332,6 +343,7 @@ export interface CohortOutput {
   last_import_total_count?: number | null | undefined;
   /** How many of the IDs in the most recent static cohort import matched no person, and so were not added to the cohort. */
   last_import_unmatched_count?: number | null | undefined;
+  /** Whether the cohort is static: a fixed list of persons, instead of one that `filters` recalculate. Set it when you create the cohort. An update can't change a static cohort to dynamic. */
   is_static?: boolean | undefined;
   /** Type of cohort based on filter complexity * `static` - static * `person_property` - person_property * `behavioral` - behavioral * `realtime` - realtime * `analytical` - analytical */
   cohort_type?: CohortOutputCohortType | null | undefined;
@@ -395,6 +407,8 @@ export interface Detail {
   name: string;
   short_id: string;
   type: string;
+  /** Scope-specific facts about the change, such as the summary of a feature flag configuration change. Absent when the change has none. */
+  context?: unknown | undefined;
 }
 export interface ActivityLogEntry {
   id: string;
@@ -551,6 +565,8 @@ export interface SerializedMatchedRecording {
 }
 /** Recordings that matched the query. Empty unless the endpoint asks for them. */
 export type SerializedPersonActorMatchedRecordingsList = Array<SerializedMatchedRecording>;
+/** Marks this actor as a person. */
+export type SerializedPersonActorType = "person";
 /** The person's distinct IDs, newest first. */
 export type SerializedPersonActorDistinctIdsList = Array<string>;
 export interface SerializedPersonActor {
@@ -565,7 +581,7 @@ export interface SerializedPersonActor {
   /** The actor's value at the data point it was queried for. Null unless the query computes one. */
   value_at_data_point: number | null;
   /** Marks this actor as a person. */
-  type: string;
+  type: SerializedPersonActorType;
   /** The person's UUID. Same value as `id`. */
   uuid: string;
   /** Display name, resolved from the person's properties or distinct IDs. */
@@ -739,6 +755,7 @@ export interface UpdateCohortRequest {
   deleted?: boolean | undefined;
   filters?: CohortFilters | null | undefined;
   query?: unknown | undefined;
+  /** Whether the cohort is static: a fixed list of persons, instead of one that `filters` recalculate. Set it when you create the cohort. An update can't change a static cohort to dynamic. */
   is_static?: boolean | undefined;
   /** Type of cohort based on filter complexity * `static` - static * `person_property` - person_property * `behavioral` - behavioral * `realtime` - realtime * `analytical` - analytical */
   cohort_type?: UpdateCohortRequestCohortType | null | undefined;
@@ -764,6 +781,7 @@ export interface UpdateCohortsPartialRequest {
   deleted?: boolean | undefined;
   filters?: CohortFilters | null | undefined;
   query?: unknown | undefined;
+  /** Whether the cohort is static: a fixed list of persons, instead of one that `filters` recalculate. Set it when you create the cohort. An update can't change a static cohort to dynamic. */
   is_static?: boolean | undefined;
   /** Type of cohort based on filter complexity * `static` - static * `person_property` - person_property * `behavioral` - behavioral * `realtime` - realtime * `analytical` - analytical */
   cohort_type?: UpdateCohortsPartialRequestCohortType | null | undefined;
@@ -1547,8 +1565,10 @@ function __c16(j: number): any {
           state: S.String,
           ready_at: S.NullOr(S.String),
           build: S.NullOr(__S(261, __c16, 5)),
+          sql_expression_warning: S.optional(S.NullOr(S.String)),
           reason: S.NullOr(S.String),
           history_limit_days: S.NullOr(S.Number),
+          sql_expression_problem: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "CohortRealtimeReadiness" });
     case 7:
@@ -1672,6 +1692,7 @@ function __c19(j: number): any {
           name: S.String,
           short_id: S.String,
           type: S.String,
+          context: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "Detail" });
     case 6:

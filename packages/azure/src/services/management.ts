@@ -1450,6 +1450,7 @@ function __c10(j: number): any {
             code: 200,
             apiVersion: "2023-04-01",
             nextLink: "nextLink",
+            nextLinkMethod: "POST",
           }),
         ),
       ).annotate({ identifier: "ListEntitiesRequest" });

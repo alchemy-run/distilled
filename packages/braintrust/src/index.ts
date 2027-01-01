@@ -33,8 +33,10 @@ export * from "./errors.ts";
 export * as T from "./traits.ts";
 export {
   BraintrustProtocol,
+  BraintrustPublicProtocol,
   type BraintrustOpError,
   type BraintrustOpContext,
+  type BraintrustPublicOpContext,
 } from "./protocol.ts";
 export { paginateCursor, paginateKeyset } from "./pagination.ts";
 export * as Retry from "./retry.ts";

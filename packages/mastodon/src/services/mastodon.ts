@@ -4053,7 +4053,7 @@ export interface Instance {
   /** A short, plain-text description defined by the admin. */
   description: string;
   /** The current Wrapstodon ([Annual report](https://docs.joinmastodon.org/methods/annual_reports/) campaign identifier (year), if any. */
-  wrapstodon?: string | null | undefined;
+  wrapstodon?: number | null | undefined;
   /** Usage data for this server. */
   usage: InstanceUsage;
   /** An image used to represent this server. */
@@ -11469,7 +11469,7 @@ function __c171(j: number): any {
           version: S.String,
           source_url: S.String,
           description: S.String,
-          wrapstodon: S.optional(S.NullOr(S.String)),
+          wrapstodon: S.optional(S.NullOr(S.Number)),
           usage: __S(5474, __c171, 2),
           thumbnail: __S(5476, __c171, 4),
           icon: S.optional(__S(5478, __c171, 6)),

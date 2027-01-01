@@ -5,7 +5,13 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { OktaServiceErrors } from "../errors.ts";
-import { OktaProtocol, type OktaOpError, type OktaOpContext } from "../protocol.ts";
+import {
+  OktaProtocol,
+  OktaPublicProtocol,
+  type OktaPublicOpContext,
+  type OktaOpError,
+  type OktaOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -100,7 +106,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -803,7 +809,12 @@ export interface ActivateAuthenticatorMethodRequest {
   methodType: ActivateAuthenticatorMethodRequestMethodType | (string & {});
 }
 /** The type of authenticator method */
-export type AuthenticatorMethodSimpleType = "sms";
+export type AuthenticatorMethodSimpleType =
+  | "sms"
+  | "voice"
+  | "email"
+  | "password"
+  | "security_question";
 export interface LinksSelfAndLifecycle {
   self?: HrefObjectSelfLink | undefined;
   activate?: HrefObjectSelfLink | undefined;
@@ -2952,43 +2963,77 @@ export interface Group {
   _links?: GroupLinks | undefined;
 }
 /** Status of the OAuth 2.0 client JSON Web Key */
-export type OAuth2ClientJsonWebKeyRsaRequestStatus = "ACTIVE" | "INACTIVE";
+export type OAuth2ClientJsonSigningKeyRequestOAuth2ClientJsonWebKeyRsaRequestStatus =
+  | "ACTIVE"
+  | "INACTIVE";
 /** Cryptographic algorithm family for the certificate's key pair */
-export type OAuth2ClientJsonWebKeyRsaRequestKty = "RSA";
+export type OAuth2ClientJsonSigningKeyRequestOAuth2ClientJsonWebKeyRsaRequestKty = "RSA";
+/** Acceptable use of the JSON Web Key */
+export type OAuth2ClientJsonSigningKeyRequestOAuth2ClientJsonWebKeyRsaRequestUse = "sig";
 /** An RSA signing key */
-export interface OAuth2ClientJsonWebKeyRsaRequest {
+export interface OAuth2ClientJsonSigningKeyRequestOAuth2ClientJsonWebKeyRsaRequest {
   /** Unique identifier of the JSON Web Key in the OAUth 2.0 client's JWKS */
   kid?: string | null | undefined;
   /** Status of the OAuth 2.0 client JSON Web Key */
-  status?: OAuth2ClientJsonWebKeyRsaRequestStatus | (string & {}) | undefined;
+  status?:
+    | OAuth2ClientJsonSigningKeyRequestOAuth2ClientJsonWebKeyRsaRequestStatus
+    | (string & {})
+    | undefined;
   /** RSA key value (exponent) for key binding */
   e?: string | undefined;
   /** Cryptographic algorithm family for the certificate's key pair */
-  kty?: OAuth2ClientJsonWebKeyRsaRequestKty | (string & {}) | undefined;
+  kty?:
+    | OAuth2ClientJsonSigningKeyRequestOAuth2ClientJsonWebKeyRsaRequestKty
+    | (string & {})
+    | undefined;
   /** RSA key value (modulus) for key binding */
   n?: string | undefined;
+  /** Algorithm used in the key */
+  alg?: string | undefined;
+  /** Acceptable use of the JSON Web Key */
+  use?:
+    | OAuth2ClientJsonSigningKeyRequestOAuth2ClientJsonWebKeyRsaRequestUse
+    | (string & {})
+    | undefined;
 }
 /** Status of the OAuth 2.0 client JSON Web Key */
-export type OAuth2ClientJsonWebKeyECRequestStatus = "ACTIVE" | "INACTIVE";
+export type OAuth2ClientJsonSigningKeyRequestOAuth2ClientJsonWebKeyECRequestStatus =
+  | "ACTIVE"
+  | "INACTIVE";
 /** Cryptographic algorithm family for the certificate's key pair */
-export type OAuth2ClientJsonWebKeyECRequestKty = "EC";
+export type OAuth2ClientJsonSigningKeyRequestOAuth2ClientJsonWebKeyECRequestKty = "EC";
+/** Acceptable use of the JSON Web Key */
+export type OAuth2ClientJsonSigningKeyRequestOAuth2ClientJsonWebKeyECRequestUse = "sig";
 /** An EC signing key */
-export interface OAuth2ClientJsonWebKeyECRequest {
+export interface OAuth2ClientJsonSigningKeyRequestOAuth2ClientJsonWebKeyECRequest {
   /** Unique identifier of the JSON Web Key in the OAUth 2.0 client's JWKS */
   kid?: string | null | undefined;
   /** Status of the OAuth 2.0 client JSON Web Key */
-  status?: OAuth2ClientJsonWebKeyECRequestStatus | (string & {}) | undefined;
+  status?:
+    | OAuth2ClientJsonSigningKeyRequestOAuth2ClientJsonWebKeyECRequestStatus
+    | (string & {})
+    | undefined;
   /** Cryptographic algorithm family for the certificate's key pair */
-  kty?: OAuth2ClientJsonWebKeyECRequestKty | (string & {}) | undefined;
+  kty?:
+    | OAuth2ClientJsonSigningKeyRequestOAuth2ClientJsonWebKeyECRequestKty
+    | (string & {})
+    | undefined;
   /** The public x coordinate for the elliptic curve point */
   x?: string | undefined;
   /** The public y coordinate for the elliptic curve point */
   y?: string | undefined;
+  /** Algorithm used in the key */
+  alg?: string | undefined;
+  /** Acceptable use of the JSON Web Key */
+  use?:
+    | OAuth2ClientJsonSigningKeyRequestOAuth2ClientJsonWebKeyECRequestUse
+    | (string & {})
+    | undefined;
 }
 /** A [JSON Web Key (JWK)](https://tools.ietf.org/html/rfc7517) is a JSON representation of a cryptographic key. Okta uses signing keys to verify the signature of a JWT when provided for the `private_key_jwt` client authentication method or for a signed authorize request object. Okta supports both RSA and Elliptic Curve (EC) keys for signing tokens. */
 export type OAuth2ClientJsonSigningKeyRequest =
-  | OAuth2ClientJsonWebKeyRsaRequest
-  | OAuth2ClientJsonWebKeyECRequest;
+  | OAuth2ClientJsonSigningKeyRequestOAuth2ClientJsonWebKeyRsaRequest
+  | OAuth2ClientJsonSigningKeyRequestOAuth2ClientJsonWebKeyECRequest;
 /** Status of the OAuth 2.0 client JSON Web Key */
 export type OAuth2ClientJsonEncryptionKeyRequestStatus = "ACTIVE" | "INACTIVE";
 /** Cryptographic algorithm family for the certificate's key pair */
@@ -16815,7 +16860,7 @@ export interface GetUserRiskRequest {
   userId: string;
 }
 /** The risk level associated with the user */
-export type UserRiskLevelExistsRiskLevel = "HIGH";
+export type UserRiskLevelExistsRiskLevel = "HIGH" | "MEDIUM" | "LOW";
 export interface UserRiskLevelExistsLinks {
   self?: HrefObjectSelfLink | undefined;
   user?: HrefObjectSelfLink | undefined;
@@ -19118,11 +19163,16 @@ export type ReplaceAuthenticatorMethodRequestMethodType =
   | "webauthn"
   | "tac";
 /** The type of authenticator method */
-export type AuthenticatorMethodSimpleInputType = "sms";
+export type AuthenticatorMethodSimpleInputType =
+  | "sms"
+  | "voice"
+  | "email"
+  | "password"
+  | "security_question";
 export interface AuthenticatorMethodSimpleInput {
   status?: unknown | undefined;
   /** The type of authenticator method */
-  type: AuthenticatorMethodSimpleInputType;
+  type: AuthenticatorMethodSimpleInputType | (string & {});
   _links?: LinksSelfAndLifecycleInput | undefined;
 }
 /** The type of authenticator method */
@@ -26122,13 +26172,13 @@ export const getAppleAppSiteAssociationWellKnownURI: API.OperationMethod<
   GetAppleAppSiteAssociationWellKnownURIRequest,
   GetAppleAppSiteAssociationWellKnownURIResponse,
   GetAppleAppSiteAssociationWellKnownURIError,
-  OktaOpContext
+  OktaPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6976, __c218, 0) as any as S.Schema<GetAppleAppSiteAssociationWellKnownURIRequest>,
   output: __S(7008, __c219, 0) as any as S.Schema<GetAppleAppSiteAssociationWellKnownURIResponse>,
   errors: [],
   serviceErrors: OktaServiceErrors,
-  protocol: OktaProtocol,
+  protocol: OktaPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetAppleAppSiteAssociationWellKnownURI",
@@ -26248,13 +26298,13 @@ export const getAssetLinksWellKnownURI: API.OperationMethod<
   GetAssetLinksWellKnownURIRequest,
   GetAssetLinksWellKnownURIResponse,
   GetAssetLinksWellKnownURIError,
-  OktaOpContext
+  OktaPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7392, __c231, 0) as any as S.Schema<GetAssetLinksWellKnownURIRequest>,
   output: __S(7393, __c231, 1) as any as S.Schema<GetAssetLinksWellKnownURIResponse>,
   errors: [NotFound],
   serviceErrors: OktaServiceErrors,
-  protocol: OktaProtocol,
+  protocol: OktaPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetAssetLinksWellKnownURI",
@@ -28626,13 +28676,13 @@ export const getWebAuthnWellKnownURI: API.OperationMethod<
   GetWebAuthnWellKnownURIRequest,
   GetWebAuthnWellKnownURIResponse,
   GetWebAuthnWellKnownURIError,
-  OktaOpContext
+  OktaPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(14144, __c442, 0) as any as S.Schema<GetWebAuthnWellKnownURIRequest>,
   output: __S(7008, __c219, 0) as any as S.Schema<GetWebAuthnWellKnownURIResponse>,
   errors: [NotFound],
   serviceErrors: OktaServiceErrors,
-  protocol: OktaProtocol,
+  protocol: OktaPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetWebAuthnWellKnownURI",
@@ -28644,7 +28694,7 @@ export const getWellKnownAppAuthenticatorConfiguration: API.OperationMethod<
   GetWellKnownAppAuthenticatorConfigurationRequest,
   GetWellKnownAppAuthenticatorConfigurationResponse,
   GetWellKnownAppAuthenticatorConfigurationError,
-  OktaOpContext
+  OktaPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(14176, __c443, 0) as any as S.Schema<GetWellKnownAppAuthenticatorConfigurationRequest>,
   output: __S(
@@ -28654,7 +28704,7 @@ export const getWellKnownAppAuthenticatorConfiguration: API.OperationMethod<
   ) as any as S.Schema<GetWellKnownAppAuthenticatorConfigurationResponse>,
   errors: [BadRequest],
   serviceErrors: OktaServiceErrors,
-  protocol: OktaProtocol,
+  protocol: OktaPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetWellKnownAppAuthenticatorConfiguration",
@@ -28666,13 +28716,13 @@ export const getWellknownOrgMetadata: API.OperationMethod<
   GetWellknownOrgMetadataRequest,
   WellKnownOrgMetadata,
   GetWellknownOrgMetadataError,
-  OktaOpContext
+  OktaPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(14208, __c444, 0) as any as S.Schema<GetWellknownOrgMetadataRequest>,
   output: __S(14210, __c444, 2) as any as S.Schema<WellKnownOrgMetadata>,
   errors: [],
   serviceErrors: OktaServiceErrors,
-  protocol: OktaProtocol,
+  protocol: OktaPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetWellknownOrgMetadata",
@@ -28684,13 +28734,13 @@ export const getWellknownSsfMetadata: API.OperationMethod<
   GetWellknownSsfMetadataRequest,
   WellKnownSSFMetadata,
   GetWellknownSsfMetadataError,
-  OktaOpContext
+  OktaPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(14240, __c445, 0) as any as S.Schema<GetWellknownSsfMetadataRequest>,
   output: __S(14243, __c445, 3) as any as S.Schema<WellKnownSSFMetadata>,
   errors: [Forbidden, NotFound],
   serviceErrors: OktaServiceErrors,
-  protocol: OktaProtocol,
+  protocol: OktaPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetWellknownSsfMetadata",
@@ -31299,13 +31349,13 @@ export const publishSecurityEventTokens: API.OperationMethod<
   PublishSecurityEventTokensRequest,
   PublishSecurityEventTokensResponse,
   PublishSecurityEventTokensError,
-  OktaOpContext
+  OktaPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(20256, __c633, 0) as any as S.Schema<PublishSecurityEventTokensRequest>,
   output: __S(26496, __c828, 0) as any as S.Schema<PublishSecurityEventTokensResponse>,
   errors: [BadRequest],
   serviceErrors: OktaServiceErrors,
-  protocol: OktaProtocol,
+  protocol: OktaPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "PublishSecurityEventTokens",

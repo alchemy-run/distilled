@@ -72,7 +72,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -82,15 +82,17 @@ export class NotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+export type CreateVaultProviderRequestConfigCase0ProviderType = "hashicorp";
 export interface CreateVaultProviderRequestConfigCase0 {
-  providerType: string;
+  providerType: CreateVaultProviderRequestConfigCase0ProviderType;
   url: string;
   token: Redacted.Redacted<string>;
   namespace?: string | undefined;
   mount?: string | undefined;
 }
+export type CreateVaultProviderRequestConfigCase1ProviderType = "infisical";
 export interface CreateVaultProviderRequestConfigCase1 {
-  providerType: string;
+  providerType: CreateVaultProviderRequestConfigCase1ProviderType;
   siteUrl?: string | undefined;
   clientId: string;
   clientSecret: Redacted.Redacted<string>;
@@ -98,48 +100,60 @@ export interface CreateVaultProviderRequestConfigCase1 {
   environmentSlug: string;
   secretPath?: string | undefined;
 }
+export type CreateVaultProviderRequestConfigCase2ProviderType = "aws";
 export interface CreateVaultProviderRequestConfigCase2 {
-  providerType: string;
+  providerType: CreateVaultProviderRequestConfigCase2ProviderType;
   region: string;
   accessKeyId: Redacted.Redacted<string>;
   secretAccessKey: Redacted.Redacted<string>;
   endpoint?: string | undefined;
 }
+export type CreateVaultProviderRequestConfigCase3ProviderType = "aws-parameter-store";
 export interface CreateVaultProviderRequestConfigCase3 {
-  providerType: string;
+  providerType: CreateVaultProviderRequestConfigCase3ProviderType;
   region: string;
   accessKeyId: Redacted.Redacted<string>;
   secretAccessKey: Redacted.Redacted<string>;
   endpoint?: string | undefined;
   parameterPath?: string | undefined;
 }
+export type CreateVaultProviderRequestConfigCase4ProviderType = "doppler";
 export interface CreateVaultProviderRequestConfigCase4 {
-  providerType: string;
+  providerType: CreateVaultProviderRequestConfigCase4ProviderType;
   serviceToken: Redacted.Redacted<string>;
   project?: string | undefined;
   config?: string | undefined;
 }
+export type CreateVaultProviderRequestConfigCase5ProviderType = "azure";
 export interface CreateVaultProviderRequestConfigCase5 {
-  providerType: string;
+  providerType: CreateVaultProviderRequestConfigCase5ProviderType;
   vaultUri: string;
   tenantId: string;
   clientId: string;
   clientSecret: Redacted.Redacted<string>;
 }
+export type CreateVaultProviderRequestConfigCase6ProviderType = "scaleway";
 export interface CreateVaultProviderRequestConfigCase6 {
-  providerType: string;
+  providerType: CreateVaultProviderRequestConfigCase6ProviderType;
   region?: string | undefined;
   projectId: string;
   secretKey: Redacted.Redacted<string>;
   apiUrl?: string | undefined;
 }
+export type CreateVaultProviderRequestConfigCase7ProviderType = "phase";
 export interface CreateVaultProviderRequestConfigCase7 {
-  providerType: string;
+  providerType: CreateVaultProviderRequestConfigCase7ProviderType;
   token: Redacted.Redacted<string>;
   appId: string;
   env: string;
   path?: string | undefined;
   apiUrl?: string | undefined;
+}
+export type CreateVaultProviderRequestConfigCase8ProviderType = "onepassword";
+export interface CreateVaultProviderRequestConfigCase8 {
+  providerType: CreateVaultProviderRequestConfigCase8ProviderType;
+  serviceAccountToken: Redacted.Redacted<string>;
+  environmentId: string;
 }
 export type CreateVaultProviderRequestConfig =
   | CreateVaultProviderRequestConfigCase0
@@ -149,7 +163,8 @@ export type CreateVaultProviderRequestConfig =
   | CreateVaultProviderRequestConfigCase4
   | CreateVaultProviderRequestConfigCase5
   | CreateVaultProviderRequestConfigCase6
-  | CreateVaultProviderRequestConfigCase7;
+  | CreateVaultProviderRequestConfigCase7
+  | CreateVaultProviderRequestConfigCase8;
 export type CreateVaultProviderRequestAssignmentsItemEnvironmentIdsList = Array<string>;
 export interface CreateVaultProviderRequestAssignmentsItem {
   projectId: string;
@@ -179,45 +194,177 @@ export interface ListVaultProviderSecretNamesRequest {
   environmentId?: string | undefined;
 }
 export type ListVaultProviderSecretNamesResponse = unknown;
-export type TestVaultProviderConnectionRequestConfigCase0 = CreateVaultProviderRequestConfigCase0;
-export type TestVaultProviderConnectionRequestConfigCase1 = CreateVaultProviderRequestConfigCase1;
-export type TestVaultProviderConnectionRequestConfigCase2 = CreateVaultProviderRequestConfigCase2;
-export type TestVaultProviderConnectionRequestConfigCase3 = CreateVaultProviderRequestConfigCase3;
-export type TestVaultProviderConnectionRequestConfigCase4 = CreateVaultProviderRequestConfigCase4;
-export type TestVaultProviderConnectionRequestConfigCase5 = CreateVaultProviderRequestConfigCase5;
-export type TestVaultProviderConnectionRequestConfigCase6 = CreateVaultProviderRequestConfigCase6;
-export type TestVaultProviderConnectionRequestConfigCase7 = CreateVaultProviderRequestConfigCase7;
+export type TestVaultProviderConnectionRequestConfigCase0ProviderType = "hashicorp";
+export interface TestVaultProviderConnectionRequestConfigCase0 {
+  providerType: TestVaultProviderConnectionRequestConfigCase0ProviderType;
+  url: string;
+  token: Redacted.Redacted<string>;
+  namespace?: string | undefined;
+  mount?: string | undefined;
+}
+export type TestVaultProviderConnectionRequestConfigCase1ProviderType = "infisical";
+export interface TestVaultProviderConnectionRequestConfigCase1 {
+  providerType: TestVaultProviderConnectionRequestConfigCase1ProviderType;
+  siteUrl?: string | undefined;
+  clientId: string;
+  clientSecret: Redacted.Redacted<string>;
+  projectId: string;
+  environmentSlug: string;
+  secretPath?: string | undefined;
+}
+export type TestVaultProviderConnectionRequestConfigCase2ProviderType = "aws";
+export interface TestVaultProviderConnectionRequestConfigCase2 {
+  providerType: TestVaultProviderConnectionRequestConfigCase2ProviderType;
+  region: string;
+  accessKeyId: Redacted.Redacted<string>;
+  secretAccessKey: Redacted.Redacted<string>;
+  endpoint?: string | undefined;
+}
+export type TestVaultProviderConnectionRequestConfigCase3ProviderType = "aws-parameter-store";
+export interface TestVaultProviderConnectionRequestConfigCase3 {
+  providerType: TestVaultProviderConnectionRequestConfigCase3ProviderType;
+  region: string;
+  accessKeyId: Redacted.Redacted<string>;
+  secretAccessKey: Redacted.Redacted<string>;
+  endpoint?: string | undefined;
+  parameterPath?: string | undefined;
+}
+export type TestVaultProviderConnectionRequestConfigCase4ProviderType = "doppler";
+export interface TestVaultProviderConnectionRequestConfigCase4 {
+  providerType: TestVaultProviderConnectionRequestConfigCase4ProviderType;
+  serviceToken: Redacted.Redacted<string>;
+  project?: string | undefined;
+  config?: string | undefined;
+}
+export type TestVaultProviderConnectionRequestConfigCase5ProviderType = "azure";
+export interface TestVaultProviderConnectionRequestConfigCase5 {
+  providerType: TestVaultProviderConnectionRequestConfigCase5ProviderType;
+  vaultUri: string;
+  tenantId: string;
+  clientId: string;
+  clientSecret: Redacted.Redacted<string>;
+}
+export type TestVaultProviderConnectionRequestConfigCase6ProviderType = "scaleway";
+export interface TestVaultProviderConnectionRequestConfigCase6 {
+  providerType: TestVaultProviderConnectionRequestConfigCase6ProviderType;
+  region?: string | undefined;
+  projectId: string;
+  secretKey: Redacted.Redacted<string>;
+  apiUrl?: string | undefined;
+}
+export type TestVaultProviderConnectionRequestConfigCase7ProviderType = "phase";
+export interface TestVaultProviderConnectionRequestConfigCase7 {
+  providerType: TestVaultProviderConnectionRequestConfigCase7ProviderType;
+  token: Redacted.Redacted<string>;
+  appId: string;
+  env: string;
+  path?: string | undefined;
+  apiUrl?: string | undefined;
+}
+export type TestVaultProviderConnectionRequestConfigCase8ProviderType = "onepassword";
+export interface TestVaultProviderConnectionRequestConfigCase8 {
+  providerType: TestVaultProviderConnectionRequestConfigCase8ProviderType;
+  serviceAccountToken: Redacted.Redacted<string>;
+  environmentId: string;
+}
 export type TestVaultProviderConnectionRequestConfig =
-  | CreateVaultProviderRequestConfigCase0
-  | CreateVaultProviderRequestConfigCase1
-  | CreateVaultProviderRequestConfigCase2
-  | CreateVaultProviderRequestConfigCase3
-  | CreateVaultProviderRequestConfigCase4
-  | CreateVaultProviderRequestConfigCase5
-  | CreateVaultProviderRequestConfigCase6
-  | CreateVaultProviderRequestConfigCase7;
+  | TestVaultProviderConnectionRequestConfigCase0
+  | TestVaultProviderConnectionRequestConfigCase1
+  | TestVaultProviderConnectionRequestConfigCase2
+  | TestVaultProviderConnectionRequestConfigCase3
+  | TestVaultProviderConnectionRequestConfigCase4
+  | TestVaultProviderConnectionRequestConfigCase5
+  | TestVaultProviderConnectionRequestConfigCase6
+  | TestVaultProviderConnectionRequestConfigCase7
+  | TestVaultProviderConnectionRequestConfigCase8;
 export interface TestVaultProviderConnectionRequest {
   vaultProviderId?: string | undefined;
   config?: TestVaultProviderConnectionRequestConfig | undefined;
 }
 export type TestVaultProviderConnectionResponse = unknown;
-export type UpdateVaultProviderRequestConfigCase0 = CreateVaultProviderRequestConfigCase0;
-export type UpdateVaultProviderRequestConfigCase1 = CreateVaultProviderRequestConfigCase1;
-export type UpdateVaultProviderRequestConfigCase2 = CreateVaultProviderRequestConfigCase2;
-export type UpdateVaultProviderRequestConfigCase3 = CreateVaultProviderRequestConfigCase3;
-export type UpdateVaultProviderRequestConfigCase4 = CreateVaultProviderRequestConfigCase4;
-export type UpdateVaultProviderRequestConfigCase5 = CreateVaultProviderRequestConfigCase5;
-export type UpdateVaultProviderRequestConfigCase6 = CreateVaultProviderRequestConfigCase6;
-export type UpdateVaultProviderRequestConfigCase7 = CreateVaultProviderRequestConfigCase7;
+export type UpdateVaultProviderRequestConfigCase0ProviderType = "hashicorp";
+export interface UpdateVaultProviderRequestConfigCase0 {
+  providerType: UpdateVaultProviderRequestConfigCase0ProviderType;
+  url: string;
+  token: Redacted.Redacted<string>;
+  namespace?: string | undefined;
+  mount?: string | undefined;
+}
+export type UpdateVaultProviderRequestConfigCase1ProviderType = "infisical";
+export interface UpdateVaultProviderRequestConfigCase1 {
+  providerType: UpdateVaultProviderRequestConfigCase1ProviderType;
+  siteUrl?: string | undefined;
+  clientId: string;
+  clientSecret: Redacted.Redacted<string>;
+  projectId: string;
+  environmentSlug: string;
+  secretPath?: string | undefined;
+}
+export type UpdateVaultProviderRequestConfigCase2ProviderType = "aws";
+export interface UpdateVaultProviderRequestConfigCase2 {
+  providerType: UpdateVaultProviderRequestConfigCase2ProviderType;
+  region: string;
+  accessKeyId: Redacted.Redacted<string>;
+  secretAccessKey: Redacted.Redacted<string>;
+  endpoint?: string | undefined;
+}
+export type UpdateVaultProviderRequestConfigCase3ProviderType = "aws-parameter-store";
+export interface UpdateVaultProviderRequestConfigCase3 {
+  providerType: UpdateVaultProviderRequestConfigCase3ProviderType;
+  region: string;
+  accessKeyId: Redacted.Redacted<string>;
+  secretAccessKey: Redacted.Redacted<string>;
+  endpoint?: string | undefined;
+  parameterPath?: string | undefined;
+}
+export type UpdateVaultProviderRequestConfigCase4ProviderType = "doppler";
+export interface UpdateVaultProviderRequestConfigCase4 {
+  providerType: UpdateVaultProviderRequestConfigCase4ProviderType;
+  serviceToken: Redacted.Redacted<string>;
+  project?: string | undefined;
+  config?: string | undefined;
+}
+export type UpdateVaultProviderRequestConfigCase5ProviderType = "azure";
+export interface UpdateVaultProviderRequestConfigCase5 {
+  providerType: UpdateVaultProviderRequestConfigCase5ProviderType;
+  vaultUri: string;
+  tenantId: string;
+  clientId: string;
+  clientSecret: Redacted.Redacted<string>;
+}
+export type UpdateVaultProviderRequestConfigCase6ProviderType = "scaleway";
+export interface UpdateVaultProviderRequestConfigCase6 {
+  providerType: UpdateVaultProviderRequestConfigCase6ProviderType;
+  region?: string | undefined;
+  projectId: string;
+  secretKey: Redacted.Redacted<string>;
+  apiUrl?: string | undefined;
+}
+export type UpdateVaultProviderRequestConfigCase7ProviderType = "phase";
+export interface UpdateVaultProviderRequestConfigCase7 {
+  providerType: UpdateVaultProviderRequestConfigCase7ProviderType;
+  token: Redacted.Redacted<string>;
+  appId: string;
+  env: string;
+  path?: string | undefined;
+  apiUrl?: string | undefined;
+}
+export type UpdateVaultProviderRequestConfigCase8ProviderType = "onepassword";
+export interface UpdateVaultProviderRequestConfigCase8 {
+  providerType: UpdateVaultProviderRequestConfigCase8ProviderType;
+  serviceAccountToken: Redacted.Redacted<string>;
+  environmentId: string;
+}
 export type UpdateVaultProviderRequestConfig =
-  | CreateVaultProviderRequestConfigCase0
-  | CreateVaultProviderRequestConfigCase1
-  | CreateVaultProviderRequestConfigCase2
-  | CreateVaultProviderRequestConfigCase3
-  | CreateVaultProviderRequestConfigCase4
-  | CreateVaultProviderRequestConfigCase5
-  | CreateVaultProviderRequestConfigCase6
-  | CreateVaultProviderRequestConfigCase7;
+  | UpdateVaultProviderRequestConfigCase0
+  | UpdateVaultProviderRequestConfigCase1
+  | UpdateVaultProviderRequestConfigCase2
+  | UpdateVaultProviderRequestConfigCase3
+  | UpdateVaultProviderRequestConfigCase4
+  | UpdateVaultProviderRequestConfigCase5
+  | UpdateVaultProviderRequestConfigCase6
+  | UpdateVaultProviderRequestConfigCase7
+  | UpdateVaultProviderRequestConfigCase8;
 export type UpdateVaultProviderRequestAssignmentsItemEnvironmentIdsList = Array<string>;
 export interface UpdateVaultProviderRequestAssignmentsItem {
   projectId: string;

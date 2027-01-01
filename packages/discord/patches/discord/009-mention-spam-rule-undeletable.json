@@ -1,0 +1,31 @@
+{
+  "description": "Type Discord's refusal to delete a guild's mention-spam AutoMod rule. In a Community guild, DELETE /guilds/{guild_id}/auto-moderation/rules/{rule_id} on the rule with trigger_type 5 (MENTION_SPAM) answers 403 with JSON code 200006, \"Mention Spam AutoMod rule cannot be deleted from community servers\" (observed live 2026-12-17 against a Community test guild). Alchemy disables the rule instead of deleting it on destroy.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#MentionSpamRuleUndeletable",
+      "before": "com.discord.api#Discord",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 403,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 403,
+              "code": 200006
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.discord.api#DeleteAutoModerationRule/errors/-",
+      "value": {
+        "target": "com.discord.api#MentionSpamRuleUndeletable"
+      }
+    }
+  ]
+}

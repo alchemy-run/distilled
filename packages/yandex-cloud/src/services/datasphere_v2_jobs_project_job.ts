@@ -5,11 +5,8 @@ import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { YandexCloudServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
-import {
-  YandexCloudGrpcProtocol,
-  type YandexCloudOpError,
-  type YandexCloudOpContext,
-} from "../protocol.ts";
+import { YandexCloudGrpcProtocol } from "../protocol-grpc.ts";
+import { type YandexCloudOpError, type YandexCloudOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -54,7 +51,7 @@ export interface File {
   /** SHA256 of the file. */
   sha256?: string | undefined;
   /** File size in bytes. */
-  sizeBytes?: string | undefined;
+  sizeBytes?: bigint | undefined;
   /** File compression info */
   compressionType?: FileCompressionType | undefined;
 }
@@ -111,7 +108,7 @@ export type ExtendedWorkingStorageStorageType = "STORAGE_TYPE_UNSPECIFIED" | "SS
 /** Extended working storage configuration. */
 export interface ExtendedWorkingStorage {
   type?: ExtendedWorkingStorageStorageType | undefined;
-  sizeGb?: string | undefined;
+  sizeGb?: bigint | undefined;
 }
 export interface Argument {
   name?: string | undefined;
@@ -125,7 +122,7 @@ export interface OutputDatasetDesc {
   description?: string | undefined;
   labels?: StringMap | undefined;
   /** Size of dataset to create */
-  sizeGb?: string | undefined;
+  sizeGb?: bigint | undefined;
   /** Var name to replace in cmd, like in FileDesc */
   var?: string | undefined;
 }
@@ -133,7 +130,7 @@ export type OutputDatasetDescList = Array<OutputDatasetDesc>;
 export interface GracefulShutdownParameters {
   timeout?: string | undefined;
   /** default 15 (SIGTERM) */
-  signal?: string | undefined;
+  signal?: bigint | undefined;
 }
 export interface SparkParameters {
   /** ID of the Spark connector. */
@@ -417,7 +414,7 @@ export interface GetProjectJobResponse {
   /** Job diagnostics files. */
   diagnosticFiles: FileList;
   /** Job total data size. */
-  dataSizeBytes: string;
+  dataSizeBytes: bigint;
   /** Start job timestamp. */
   startedAt?: string | undefined;
   /** Details. */
@@ -435,7 +432,7 @@ export interface ListProjectJobRequest {
   /** ID of the project. */
   projectId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListProjectJobResponse.page_token] that can be used to get the next page of results in subsequent list requests. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListProjectJobResponse.page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** restrictions: * only `status` field is supported * only `IN` operator is supported example: * only running jobs == "status IN (EXECUTING, UPLOADING_OUTPUT)" */
@@ -473,7 +470,7 @@ export interface Job {
   /** Job diagnostics files. */
   diagnosticFiles: FileList;
   /** Job total data size. */
-  dataSizeBytes: string;
+  dataSizeBytes: bigint;
   /** Start job timestamp. */
   startedAt?: string | undefined;
   /** Details. */
@@ -761,20 +758,20 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(96, __c3, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(96, __c3, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(97, __c3, 1)),
           response: S.optional(S.Unknown),
@@ -787,17 +784,21 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          path: S.optional(S.String),
-          var: S.optional(S.String),
+          path: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          var: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "FileDesc" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           desc: S.optional(__S(128, __c4, 0)),
-          sha256: S.optional(S.String),
-          sizeBytes: S.optional(S.String),
-          compressionType: S.optional(S.String),
+          sha256: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          sizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          compressionType: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("FILE_COMPRESSION_TYPE_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "File" });
     case 2:
@@ -815,8 +816,8 @@ function __c5(j: number): any {
         S.Struct({
           passwordPlainText: S.optional(S.String.pipe(T.SensitiveValue({}))),
           passwordDsSecretName: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          imageUrl: S.optional(S.String),
-          username: S.optional(S.String),
+          imageUrl: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          username: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "DockerImageSpec" });
     case 3:
@@ -824,19 +825,19 @@ function __c5(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          indexUrl: S.optional(S.String),
-          extraIndexUrls: S.optional(__S(161, __c5, 1)),
-          trustedHosts: S.optional(__S(161, __c5, 1)),
-          noDeps: S.optional(S.Boolean),
+          indexUrl: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          extraIndexUrls: S.optional(__S(161, __c5, 1)).pipe(S.withDecodingDefaultKey([])),
+          trustedHosts: S.optional(__S(161, __c5, 1)).pipe(S.withDecodingDefaultKey([])),
+          noDeps: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "PipOptions" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          condaYaml: S.optional(S.String),
-          localModules: S.optional(__S(130, __c4, 2)),
-          pythonVersion: S.optional(S.String),
-          requirements: S.optional(__S(161, __c5, 1)),
+          condaYaml: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          localModules: S.optional(__S(130, __c4, 2)).pipe(S.withDecodingDefaultKey([])),
+          pythonVersion: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          requirements: S.optional(__S(161, __c5, 1)).pipe(S.withDecodingDefaultKey([])),
           pipOptions: S.optional(__S(164, __c5, 4)),
         }),
       ).annotate({ identifier: "PythonEnv" });
@@ -845,14 +846,14 @@ function __c5(j: number): any {
         S.Struct({
           dockerImageResourceId: S.optional(S.String),
           dockerImageSpec: S.optional(__S(162, __c5, 2)),
-          vars: S.optional(__S(163, __c5, 3)),
+          vars: S.optional(__S(163, __c5, 3)).pipe(S.withDecodingDefaultKey({})),
           pythonEnv: S.optional(__S(165, __c5, 5)),
         }),
       ).annotate({ identifier: "Environment" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "CloudInstanceType" });
     case 8:
@@ -860,15 +861,15 @@ function __c5(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
-          sizeGb: S.optional(S.String),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("STORAGE_TYPE_UNSPECIFIED")),
+          sizeGb: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ExtendedWorkingStorage" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          value: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          value: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Argument" });
     case 11:
@@ -876,11 +877,11 @@ function __c5(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          description: S.optional(S.String),
-          labels: S.optional(__S(163, __c5, 3)),
-          sizeGb: S.optional(S.String),
-          var: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          description: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          labels: S.optional(__S(163, __c5, 3)).pipe(S.withDecodingDefaultKey({})),
+          sizeGb: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
+          var: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "OutputDatasetDesc" });
     case 13:
@@ -889,29 +890,29 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           timeout: S.optional(S.String),
-          signal: S.optional(S.String),
+          signal: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "GracefulShutdownParameters" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          connectorId: S.optional(S.String),
+          connectorId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "SparkParameters" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          inputFiles: S.optional(__S(130, __c4, 2)),
-          outputFiles: S.optional(__S(160, __c5, 0)),
-          s3MountIds: S.optional(__S(161, __c5, 1)),
-          datasetIds: S.optional(__S(161, __c5, 1)),
-          cmd: S.optional(S.String),
+          inputFiles: S.optional(__S(130, __c4, 2)).pipe(S.withDecodingDefaultKey([])),
+          outputFiles: S.optional(__S(160, __c5, 0)).pipe(S.withDecodingDefaultKey([])),
+          s3MountIds: S.optional(__S(161, __c5, 1)).pipe(S.withDecodingDefaultKey([])),
+          datasetIds: S.optional(__S(161, __c5, 1)).pipe(S.withDecodingDefaultKey([])),
+          cmd: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           env: S.optional(__S(166, __c5, 6)),
-          attachProjectDisk: S.optional(S.Boolean),
-          cloudInstanceTypes: S.optional(__S(168, __c5, 8)),
+          attachProjectDisk: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          cloudInstanceTypes: S.optional(__S(168, __c5, 8)).pipe(S.withDecodingDefaultKey([])),
           extendedWorkingStorage: S.optional(__S(169, __c5, 9)),
-          arguments: S.optional(__S(171, __c5, 11)),
-          outputDatasets: S.optional(__S(173, __c5, 13)),
+          arguments: S.optional(__S(171, __c5, 11)).pipe(S.withDecodingDefaultKey([])),
+          outputDatasets: S.optional(__S(173, __c5, 13)).pipe(S.withDecodingDefaultKey([])),
           gracefulShutdownParameters: S.optional(__S(174, __c5, 14)),
           sparkParameters: S.optional(__S(175, __c5, 15)),
         }),
@@ -1029,7 +1030,7 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           file: S.optional(__S(129, __c4, 1)),
-          url: S.String,
+          url: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "StorageFile" });
     case 2:
@@ -1037,7 +1038,7 @@ function __c11(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          downloadFiles: __S(354, __c11, 2),
+          downloadFiles: __S(354, __c11, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "DownloadJobFilesResponse" });
   }
@@ -1083,8 +1084,8 @@ function __c14(j: number): any {
         S.Struct({
           outputFileDesc: S.optional(__S(128, __c4, 0)),
           logFileName: S.optional(S.String),
-          description: S.String,
-          type: S.String,
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          type: S.String.pipe(S.withDecodingDefaultKey("ERROR_TYPE_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "FileUploadError" });
     case 1:
@@ -1093,7 +1094,7 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           desc: S.optional(__S(172, __c5, 12)),
-          id: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "OutputDataset" });
     case 3:
@@ -1101,28 +1102,28 @@ function __c14(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          name: S.String,
-          desc: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          desc: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
           finishedAt: S.optional(S.String),
-          status: S.String,
-          config: S.String,
-          createdById: S.String,
-          projectId: S.String,
+          status: S.String.pipe(S.withDecodingDefaultKey("JOB_STATUS_UNSPECIFIED")),
+          config: S.String.pipe(S.withDecodingDefaultKey("")),
+          createdById: S.String.pipe(S.withDecodingDefaultKey("")),
+          projectId: S.String.pipe(S.withDecodingDefaultKey("")),
           jobParameters: S.optional(__S(176, __c5, 16)),
           dataExpiresAt: S.optional(S.String),
-          dataCleared: S.Boolean,
-          outputFiles: __S(130, __c4, 2),
-          logFiles: __S(130, __c4, 2),
-          diagnosticFiles: __S(130, __c4, 2),
-          dataSizeBytes: S.String,
+          dataCleared: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          outputFiles: __S(130, __c4, 2).pipe(S.withDecodingDefaultKey([])),
+          logFiles: __S(130, __c4, 2).pipe(S.withDecodingDefaultKey([])),
+          diagnosticFiles: __S(130, __c4, 2).pipe(S.withDecodingDefaultKey([])),
+          dataSizeBytes: S.BigInt.pipe(T.BigIntString()).pipe(S.withDecodingDefaultKey("0")),
           startedAt: S.optional(S.String),
-          statusDetails: S.String,
+          statusDetails: S.String.pipe(S.withDecodingDefaultKey("")),
           actualCloudInstanceType: S.optional(__S(167, __c5, 7)),
-          parentJobId: S.String,
-          fileErrors: __S(449, __c14, 1),
-          outputDatasets: __S(451, __c14, 3),
+          parentJobId: S.String.pipe(S.withDecodingDefaultKey("")),
+          fileErrors: __S(449, __c14, 1).pipe(S.withDecodingDefaultKey([])),
+          outputDatasets: __S(451, __c14, 3).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetProjectJobResponse" });
   }
@@ -1133,7 +1134,7 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           projectId: S.optional(S.String),
-          pageSize: S.optional(S.String),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString())),
           pageToken: S.optional(S.String),
           filter: S.optional(S.String),
         }).pipe(
@@ -1150,8 +1151,8 @@ function __c15(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          jobs: __S(481, __c15, 1),
-          nextPageToken: S.String,
+          jobs: __S(481, __c15, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListProjectJobResponse" });
   }

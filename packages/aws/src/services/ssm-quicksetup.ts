@@ -3,6 +3,7 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import * as TxXray from "@distilled.cloud/core/telemetry-xray";
 import type * as HttpClient from "effect/http/HttpClient";
+import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
@@ -10,6 +11,7 @@ import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
+import { SensitiveString } from "../sensitive.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
@@ -116,7 +118,7 @@ export class ResourceNotFoundException
     "ResourceNotFoundException",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ThrottlingException
   extends /*@__PURE__*/ S.TaggedError<ThrottlingException>()(
     "ThrottlingException",
@@ -139,12 +141,12 @@ export interface ConfigurationDefinitionInput {
   LocalDeploymentAdministrationRoleArn?: string | undefined;
 }
 export type ConfigurationDefinitionsInputList = ConfigurationDefinitionInput[];
-export type TagsMap = { [key: string]: string | undefined };
+export type TagsMap = { [key: string]: redacted.Redacted<string> | undefined };
 export interface CreateConfigurationManagerInput {
   Name?: string | undefined;
   Description?: string | undefined;
   ConfigurationDefinitions: ConfigurationDefinitionInput[];
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface CreateConfigurationManagerOutput {
   ManagerArn: string;
@@ -211,7 +213,7 @@ export interface GetConfigurationManagerOutput {
   LastModifiedAt?: Date | undefined;
   StatusSummaries?: StatusSummary[] | undefined;
   ConfigurationDefinitions?: ConfigurationDefinition[] | undefined;
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface GetServiceSettingsRequest {}
 export interface ServiceSettings {
@@ -287,8 +289,8 @@ export interface ListTagsForResourceRequest {
   ResourceArn: string;
 }
 export interface TagEntry {
-  Key?: string | undefined;
-  Value?: string | undefined;
+  Key?: redacted.Redacted<string> | undefined;
+  Value?: redacted.Redacted<string> | undefined;
 }
 export type Tags = TagEntry[];
 export interface ListTagsForResourceResponse {
@@ -296,7 +298,7 @@ export interface ListTagsForResourceResponse {
 }
 export interface TagResourceInput {
   ResourceArn: string;
-  Tags: { [key: string]: string | undefined };
+  Tags: { [key: string]: redacted.Redacted<string> | undefined };
 }
 export interface TagResourceResponse {}
 export type TagKeys = string[];
@@ -376,8 +378,8 @@ export const deleteConfigurationManager: API.OperationMethod<
   DeleteConfigurationManagerError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<DeleteConfigurationManagerInput>,
-  output: __S(120, __c15, 0) as any as S.Schema<DeleteConfigurationManagerResponse>,
+  input: __S(120, __c15, 0) as any as S.Schema<DeleteConfigurationManagerInput>,
+  output: __S(128, __c16, 0) as any as S.Schema<DeleteConfigurationManagerResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -411,8 +413,8 @@ export const getConfiguration: API.OperationMethod<
   GetConfigurationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<GetConfigurationInput>,
-  output: __S(129, __c16, 1) as any as S.Schema<GetConfigurationOutput>,
+  input: __S(136, __c17, 0) as any as S.Schema<GetConfigurationInput>,
+  output: __S(137, __c17, 1) as any as S.Schema<GetConfigurationOutput>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -446,8 +448,8 @@ export const getConfigurationManager: API.OperationMethod<
   GetConfigurationManagerError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<GetConfigurationManagerInput>,
-  output: __S(147, __c18, 3) as any as S.Schema<GetConfigurationManagerOutput>,
+  input: __S(152, __c19, 0) as any as S.Schema<GetConfigurationManagerInput>,
+  output: __S(155, __c19, 3) as any as S.Schema<GetConfigurationManagerOutput>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -649,7 +651,7 @@ export const tagResource: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(56, __c7, 0) as any as S.Schema<TagResourceInput>,
-  output: __S(120, __c15, 0) as any as S.Schema<TagResourceResponse>,
+  output: __S(128, __c16, 0) as any as S.Schema<TagResourceResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -684,7 +686,7 @@ export const untagResource: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c8, 0) as any as S.Schema<UntagResourceInput>,
-  output: __S(120, __c15, 0) as any as S.Schema<UntagResourceResponse>,
+  output: __S(128, __c16, 0) as any as S.Schema<UntagResourceResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -719,7 +721,7 @@ export const updateConfigurationDefinition: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(72, __c9, 0) as any as S.Schema<UpdateConfigurationDefinitionInput>,
-  output: __S(120, __c15, 0) as any as S.Schema<UpdateConfigurationDefinitionResponse>,
+  output: __S(128, __c16, 0) as any as S.Schema<UpdateConfigurationDefinitionResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -754,7 +756,7 @@ export const updateConfigurationManager: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(80, __c10, 0) as any as S.Schema<UpdateConfigurationManagerInput>,
-  output: __S(120, __c15, 0) as any as S.Schema<UpdateConfigurationManagerResponse>,
+  output: __S(128, __c16, 0) as any as S.Schema<UpdateConfigurationManagerResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -788,7 +790,7 @@ export const updateServiceSettings: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(88, __c11, 0) as any as S.Schema<UpdateServiceSettingsInput>,
-  output: __S(120, __c15, 0) as any as S.Schema<UpdateServiceSettingsResponse>,
+  output: __S(128, __c16, 0) as any as S.Schema<UpdateServiceSettingsResponse>,
   errors: [
     AccessDeniedException,
     ConflictException,
@@ -859,7 +861,7 @@ function __c1(j: number): any {
           ManagerArn: S.String,
           Description: S.optional(S.String),
           Name: S.optional(S.String),
-          StatusSummaries: S.optional(__S(137, __c17, 1)),
+          StatusSummaries: S.optional(__S(145, __c18, 1)),
           ConfigurationDefinitionSummaries: S.optional(__S(10, __c1, 2)),
         }),
       ).annotate({ identifier: "ConfigurationManagerSummary" });
@@ -923,7 +925,7 @@ function __c4(j: number): any {
           Account: S.optional(S.String),
           CreatedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           FirstClassParameters: S.optional(__S(104, __c13, 0)),
-          StatusSummaries: S.optional(__S(137, __c17, 1)),
+          StatusSummaries: S.optional(__S(145, __c18, 1)),
         }),
       ).annotate({ identifier: "ConfigurationSummary" });
     case 2:
@@ -981,7 +983,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "ListTagsForResourceRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ Key: S.optional(S.String), Value: S.optional(S.String) }),
+        S.Struct({ Key: S.optional(SensitiveString), Value: S.optional(SensitiveString) }),
       ).annotate({ identifier: "TagEntry" });
     case 2:
       return S.Array(__S(49, __c6, 1));
@@ -997,7 +999,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ResourceArn: S.String.pipe(T.HttpLabel("ResourceArn")),
-          Tags: __S(104, __c13, 0),
+          Tags: __S(112, __c14, 0),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/tags/{ResourceArn}" }),
@@ -1106,7 +1108,7 @@ function __c12(j: number): any {
           Name: S.optional(S.String),
           Description: S.optional(S.String),
           ConfigurationDefinitions: __S(97, __c12, 1),
-          Tags: S.optional(__S(104, __c13, 0)),
+          Tags: S.optional(__S(112, __c14, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/configurationManager" }),
@@ -1133,6 +1135,12 @@ function __c13(j: number): any {
 function __c14(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, /*@__PURE__*/ SensitiveString.pipe(S.optional));
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({ ManagerArn: S.String.pipe(T.HttpLabel("ManagerArn")) }).pipe(
           T.all(
@@ -1147,7 +1155,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "DeleteConfigurationManagerInput" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -1155,7 +1163,7 @@ function __c15(j: number): any {
       });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1182,13 +1190,13 @@ function __c16(j: number): any {
           Region: S.optional(S.String),
           CreatedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           LastModifiedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
-          StatusSummaries: S.optional(__S(137, __c17, 1)),
+          StatusSummaries: S.optional(__S(145, __c18, 1)),
           Parameters: S.optional(__S(104, __c13, 0)),
         }),
       ).annotate({ identifier: "GetConfigurationOutput" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1201,10 +1209,10 @@ function __c17(j: number): any {
         }),
       ).annotate({ identifier: "StatusSummary" });
     case 1:
-      return S.Array(__S(136, __c17, 0));
+      return S.Array(__S(144, __c18, 0));
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1231,7 +1239,7 @@ function __c18(j: number): any {
         }),
       ).annotate({ identifier: "ConfigurationDefinition" });
     case 2:
-      return S.Array(__S(145, __c18, 1));
+      return S.Array(__S(153, __c19, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -1240,9 +1248,9 @@ function __c18(j: number): any {
           Name: S.optional(S.String),
           CreatedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           LastModifiedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
-          StatusSummaries: S.optional(__S(137, __c17, 1)),
-          ConfigurationDefinitions: S.optional(__S(146, __c18, 2)),
-          Tags: S.optional(__S(104, __c13, 0)),
+          StatusSummaries: S.optional(__S(145, __c18, 1)),
+          ConfigurationDefinitions: S.optional(__S(154, __c19, 2)),
+          Tags: S.optional(__S(112, __c14, 0)),
         }),
       ).annotate({ identifier: "GetConfigurationManagerOutput" });
   }

@@ -69,7 +69,7 @@ export type UniFiOpError =
  */
 export type UniFiConsoleOpContext = ApiKey | HttpClient.HttpClient;
 
-/** Context of every Site Manager, Mobility and Carrier Fabric operation. */
+/** Context of every Site Manager and Mobility operation. */
 export type UniFiCloudOpContext = ApiKey | HttpClient.HttpClient;
 
 /** The input member that picks the console for one call (scripts/generate.ts adds it). */
@@ -193,7 +193,7 @@ const cloudCredentials = /*@__PURE__*/ Effect.flatten(ApiKey);
 export const UniFiCloudProtocol = /*@__PURE__*/ restProtocol({
   credentials: cloudCredentials,
   baseUrl: (creds) => creds.apiBaseUrl,
-  headers: (creds) => ({ "X-API-KEY": Redacted.value(creds.apiKey), Accept: "application/json" }),
+  headers: (creds) => ({ "X-API-KEY": Redacted.value(creds.apiKey) }),
   unknownError: (info) => new UnknownUniFiError(unknownErrorProps(info)),
   parseError: ({ body, cause }) => new UniFiParseError({ body, cause }),
 });

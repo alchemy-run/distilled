@@ -49,6 +49,7 @@ const MIRROR_OWNER = "distilled-mirror";
 interface SpecRepo {
   readonly package: string;
   readonly mirror?: string;
+  readonly source?: string;
   readonly blocked?: string;
 }
 
@@ -64,11 +65,12 @@ const manifestPath = join(STACK, "SpecRepos.ts");
 const manifest = (await import(manifestPath)) as {
   SPEC_REPOS: readonly SpecRepo[];
   repositoryName: (specRepo: SpecRepo) => string;
+  sourceDir: (specRepo: SpecRepo) => string;
   SHARED: ReadonlyArray<readonly [string, string]>;
   PER_REPO: ReadonlyArray<readonly [string, string]>;
   MODELS: readonly [string, string];
 };
-const { SPEC_REPOS, repositoryName, SHARED, PER_REPO, MODELS } = manifest;
+const { SPEC_REPOS, repositoryName, sourceDir, SHARED, PER_REPO, MODELS } = manifest;
 
 const mirrorUrl = (specRepo: SpecRepo) =>
   `https://github.com/${MIRROR_OWNER}/${repositoryName(specRepo)}.git`;
@@ -104,9 +106,16 @@ const run = (cmd: string[], cwd: string) => {
  * its `../specs` writes land where the submodule would put them.
  */
 const local = (pkg: string) => {
-  const source = join(STACK, "spec-repos", pkg);
+  const specRepos = SPEC_REPOS.filter((r) => r.package === pkg);
+  if (specRepos.length > 1) {
+    die(
+      `${pkg} reads ${specRepos.length} mirrors (${specRepos.map(repositoryName).join(", ")}), and ` +
+        `specs/.local holds one. Use \`pnpm --filter @distilled.cloud/${pkg} run specs:update\`.`,
+    );
+  }
+  const [specRepo] = specRepos;
+  const source = join(STACK, "spec-repos", specRepo ? sourceDir(specRepo) : pkg);
   if (!existsSync(source)) {
-    const specRepo = SPEC_REPOS.find((r) => r.package === pkg);
     die(
       specRepo?.blocked !== undefined
         ? `${pkg}'s mirror is blocked: ${specRepo.blocked}`
@@ -171,8 +180,12 @@ const local = (pkg: string) => {
  * someone runs this command again after the deploy.
  */
 const link = (pkg: string) => {
-  const specRepo = SPEC_REPOS.find((r) => r.package === pkg);
-  if (!specRepo) die(`No SPEC_REPOS entry for "${pkg}".`);
+  const specRepos = SPEC_REPOS.filter((r) => r.package === pkg);
+  if (specRepos.length === 0) die(`No SPEC_REPOS entry for "${pkg}".`);
+  for (const specRepo of specRepos) linkMirror(pkg, specRepo);
+};
+
+const linkMirror = (pkg: string, specRepo: SpecRepo) => {
   const path = submodulePath(specRepo);
   const url = mirrorUrl(specRepo);
 
@@ -242,17 +255,57 @@ const link = (pkg: string) => {
 const QUOTE = "[\"'`]";
 const NOT_QUOTE = "[^\"'`]";
 
+/** `1.2.3` and `1.2.3-rc.4`: one version, with no range, tag or URL. */
+const EXACT_VERSION = /^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/;
+
+/**
+ * The dependencies of a mirror that are not one exact version. The mirror's
+ * run holds the key that files issues in alchemy-run/distilled, so a range
+ * or `latest` would let a new release of a dependency run beside that key.
+ */
+const unpinnedDependencies = (source: string): string[] => {
+  const file = join(STACK, "spec-repos", source, "package.json");
+  if (!existsSync(file)) return [];
+  const manifest: Record<string, unknown> = JSON.parse(readFileSync(file, "utf8"));
+  const errors: string[] = [];
+  for (const field of ["dependencies", "devDependencies", "optionalDependencies"]) {
+    for (const [name, version] of Object.entries(manifest[field] ?? {})) {
+      if (typeof version !== "string" || !EXACT_VERSION.test(version)) {
+        errors.push(
+          `spec-repos/${source}/package.json: ${name} is ${JSON.stringify(version)} — ` +
+            `name one exact version, for example "1.2.3"`,
+        );
+      }
+    }
+  }
+  return errors;
+};
+
+/** The actions of the mirror workflow that are not named by a commit. */
+const unpinnedActions = (): string[] => {
+  const workflow = readFileSync(join(STACK, "scaffold", "update-specs.yml"), "utf8");
+  return [...workflow.matchAll(/^\s*(?:- )?uses:\s*(\S+)/gm)]
+    .map(([, action]) => action!)
+    .filter((action) => !/@[0-9a-f]{40}$/.test(action))
+    .map(
+      (action) =>
+        `scaffold/update-specs.yml: ${action} is not named by a commit — ` +
+        `use the 40-character commit id, with the version in a comment`,
+    );
+};
+
 const check = () => {
   const errors: string[] = [];
-  const covered = new Map(SPEC_REPOS.map((r) => [r.package, r]));
+  const covered = new Set(SPEC_REPOS.map((r) => r.package));
+  const sources = new Set(SPEC_REPOS.map(sourceDir));
 
   // 1. Manifest ↔ fetch scripts.
   for (const specRepo of SPEC_REPOS) {
-    const dir = join(STACK, "spec-repos", specRepo.package);
+    const dir = join(STACK, "spec-repos", sourceDir(specRepo));
     if (specRepo.blocked !== undefined) {
       if (existsSync(dir)) {
         errors.push(
-          `${specRepo.package} is marked blocked but has spec-repos/${specRepo.package}/ — ` +
+          `${specRepo.package} is marked blocked but has spec-repos/${sourceDir(specRepo)}/ — ` +
             `the stack skips its scaffold, so those files are never committed anywhere.`,
         );
       }
@@ -260,12 +313,14 @@ const check = () => {
     }
     for (const [from] of PER_REPO) {
       if (!existsSync(join(dir, from))) {
-        errors.push(`spec-repos/${specRepo.package}/${from} is missing`);
+        errors.push(`spec-repos/${sourceDir(specRepo)}/${from} is missing`);
       }
     }
+    errors.push(...unpinnedDependencies(sourceDir(specRepo)));
   }
+  errors.push(...unpinnedActions());
   for (const entry of readdirSync(join(STACK, "spec-repos")).sort()) {
-    if (!covered.has(entry)) {
+    if (!sources.has(entry)) {
       errors.push(`spec-repos/${entry}/ has no SPEC_REPOS entry — the stack will not deploy it`);
     }
   }

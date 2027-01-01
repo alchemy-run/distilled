@@ -1,0 +1,30 @@
+{
+  "description": "The spec says a single DELETE answers a meta/v1 `Status`. Grafana answers the deleted object instead: `DELETE …/receivers/{name}` answered `kind: \"Receiver\"` with its metadata and spec, and `…/routingtrees/{name}`, `…/templategroups/{name}`, `…/timeintervals/{name}` and `…/inhibitionrules/{name}` answered a `RoutingTree`, `TemplateGroup`, `TimeInterval` and `InhibitionRule` the same way (Grafana 13.4.0, 2026-12-18). Rechecked 2026-12-19 through the SDK under strict response validation: each of the five deletes decoded as its object. A missing object still answers 404 with a `Status` (`deleteReceiver` again: `NotFound`). The output of each is the object it deletes. `DeleteConfig` is left as it is: the config is a singleton, and deleting it answers 403 `Config is a singleton and cannot be deleted` (2026-12-19).",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#DeleteReceiver/output/target",
+      "value": "com.grafana.notifications.alerting.v1beta1#Receiver"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#DeleteRoutingTree/output/target",
+      "value": "com.grafana.notifications.alerting.v1beta1#RoutingTree"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#DeleteTemplateGroup/output/target",
+      "value": "com.grafana.notifications.alerting.v1beta1#TemplateGroup"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#DeleteTimeInterval/output/target",
+      "value": "com.grafana.notifications.alerting.v1beta1#TimeInterval"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.notifications.alerting.v1beta1#DeleteInhibitionRule/output/target",
+      "value": "com.grafana.notifications.alerting.v1beta1#InhibitionRule"
+    }
+  ]
+}

@@ -92,6 +92,7 @@ const spec: SdkSpec = {
     commonErrorClasses: [],
     serviceErrors: "WhopServiceErrors",
     protocol: "WhopProtocol",
+    noAuth: { protocol: "WhopPublicProtocol", contextType: "WhopPublicOpContext" },
     retry: "Retry.Retry",
   },
 

@@ -1,0 +1,10 @@
+{
+  "description": "OIDCTokenExchange trades a workload's OIDC identity token for a Modal access token; the identity token in the body is the credential. Modal's Python client calls it on `_Client.anonymous`, with no Modal credentials (https://github.com/modal-labs/modal-client/blob/3a738d67d61c83090cb07a07accea82a2dda3744/py/modal/_utils/oidc_token_fetcher.py#L55-L63), and its test servicer lists it as a method that doesn't require authentication (https://github.com/modal-labs/modal-client/blob/3a738d67d61c83090cb07a07accea82a2dda3744/py/test/conftest.py#L1287-L1293).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.modal.oidc#OIDCTokenExchange/traits/smithy.api#auth",
+      "value": []
+    }
+  ]
+}

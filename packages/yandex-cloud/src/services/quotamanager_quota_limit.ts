@@ -55,7 +55,7 @@ export interface ListQuotaLimitsRequest {
   /** The service for which quota limits are being requested. */
   service?: string | undefined;
   /** The maximum number of quota limits to return per response. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Token to retrieve the next page of results. Omitted on the first request. */
   pageToken?: string | undefined;
 }
@@ -80,7 +80,7 @@ export interface ListServicesRequest {
   /** The type of resources for which services are being requested. */
   resourceType?: string | undefined;
   /** The maximum number of services to return per response. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Token to retrieve the next page of results. Omitted on the first request. */
   pageToken?: string | undefined;
 }
@@ -195,14 +195,14 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          type: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Resource" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          quotaId: S.String,
+          quotaId: S.String.pipe(S.withDecodingDefaultKey("")),
           limit: S.optional(S.Number),
           usage: S.optional(S.Number),
         }),
@@ -216,7 +216,7 @@ function __c2(j: number): any {
         S.Struct({
           resource: S.optional(__S(4, __c1, 0).pipe(T.Query())),
           service: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -233,8 +233,8 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resource: S.optional(__S(4, __c1, 0)),
-          quotaLimits: __S(9, __c2, 1),
-          nextPageToken: S.String,
+          quotaLimits: __S(9, __c2, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListQuotaLimitsResponse" });
   }
@@ -245,7 +245,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceType: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -259,8 +259,8 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          name: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Service" });
     case 2:
@@ -268,8 +268,8 @@ function __c3(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          services: __S(14, __c3, 2),
-          nextPageToken: S.String,
+          services: __S(14, __c3, 2).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListServicesResponse" });
   }

@@ -88,6 +88,7 @@ import {
   getAwsApiService,
   getAwsAuthSigv2,
   getAwsAuthSigv4,
+  getHttpTrait,
   getProtocol,
   hasHttpPayload,
   hasNoAuth,
@@ -236,28 +237,46 @@ type Fiber = Parameters<typeof SigV4.signSync>[1];
 const withAwsContext = <A, E, R>(
   context: Context.Context<any>,
   callRegion: string | undefined,
+  unsigned: boolean,
   f: (
-    credentials: Credentials.ResolvedCredentials,
+    credentials: Credentials.ResolvedCredentials | undefined,
     region: string,
     customEndpoint: string | undefined,
   ) => Effect.Effect<A, E, R>,
-): Effect.Effect<A, E | Credentials.ProviderError, R> =>
-  API.withValue(Context.get(context, Credentials.Credentials), (credentials) => {
-    // The call's own `region`, else this scope's `Region` override, else
-    // the region the credentials authenticated against. `Region` is
-    // optional -- it isn't in any operation's requirements.
-    const withRegion = (region: string) => {
+): Effect.Effect<A, E | InvalidInput | Credentials.ProviderError, R> => {
+  const withRegion =
+    (credentials: Credentials.ResolvedCredentials | undefined) => (region: string) => {
       const endpoint = Context.getOrUndefined(context, Endpoint.Endpoint);
       return endpoint === undefined
         ? f(credentials, region, undefined)
         : API.withValue(endpoint, (custom) => f(credentials, region, custom));
     };
-    if (callRegion !== undefined) return withRegion(callRegion);
+  if (unsigned) {
+    if (callRegion !== undefined) return withRegion(undefined)(callRegion);
+    const regionOverride = Context.getOrUndefined(context, Region.Region);
+    if (regionOverride !== undefined) return API.withValue(regionOverride, withRegion(undefined));
+    const credentials = Context.getOrUndefined(context, Credentials.Credentials);
+    return credentials === undefined
+      ? Effect.fail(
+          new InvalidInput({
+            member: "region",
+            message:
+              "No region for this call: pass `region`, or provide a Region layer or Credentials",
+          }),
+        )
+      : API.withValue(credentials, (resolved) => withRegion(undefined)(resolved.region));
+  }
+  return API.withValue(Context.get(context, Credentials.Credentials), (credentials) => {
+    // The call's own `region`, else this scope's `Region` override, else
+    // the region the credentials authenticated against. `Region` is
+    // optional -- it isn't in any operation's requirements.
+    if (callRegion !== undefined) return withRegion(credentials)(callRegion);
     const regionOverride = Context.getOrUndefined(context, Region.Region);
     return regionOverride === undefined
-      ? withRegion(credentials.region)
-      : API.withValue(regionOverride, withRegion);
+      ? withRegion(credentials)(credentials.region)
+      : API.withValue(regionOverride, withRegion(credentials));
   });
+};
 
 /**
  * Turn a serialized request into the signed HTTP request: endpoint
@@ -270,7 +289,7 @@ const toHttpRequest = (
   prepared: Prepared,
   input: unknown,
   request: Request,
-  credentials: Credentials.ResolvedCredentials,
+  credentials: Credentials.ResolvedCredentials | undefined,
   region: string,
   customEndpoint: string | undefined,
   fiber: Fiber,
@@ -399,6 +418,23 @@ const toHttpRequest = (
 
   const fullPath = queryString ? `${resolvedRequest.path}?${queryString}` : resolvedRequest.path;
 
+  // For streaming bodies, we can't compute a hash
+  // so we use UNSIGNED-PAYLOAD and don't pass the body to the signer
+  const isStreamingBody = isStreamBody(resolvedRequest.body);
+  if (credentials === undefined) {
+    // Lower-case names, as the signer returns them: `httpRequestOf` reads
+    // `content-type` and `content-length` by that name.
+    const headers: Record<string, string> = {};
+    for (const name of Object.keys(resolvedRequest.headers)) {
+      headers[name.toLowerCase()] = resolvedRequest.headers[name]!;
+    }
+    return httpRequestOf(
+      { method: resolvedRequest.method, url: `${endpoint}${fullPath}`, headers },
+      resolvedRequest.body,
+      isStreamingBody,
+    );
+  }
+
   if (presign !== undefined) {
     return presign.presign(
       {
@@ -418,22 +454,6 @@ const toHttpRequest = (
 
   if (sigv2) return sigv2.sign(resolvedRequest, endpoint, fullPath, credentials);
 
-  // For streaming bodies, we can't compute a hash
-  // so we use UNSIGNED-PAYLOAD and don't pass the body to the signer
-  const isStreamingBody = isStreamBody(resolvedRequest.body);
-  if (prepared.noAuth) {
-    // Lower-case names, as the signer returns them: `httpRequestOf` reads
-    // `content-type` and `content-length` by that name.
-    const headers: Record<string, string> = {};
-    for (const name of Object.keys(resolvedRequest.headers)) {
-      headers[name.toLowerCase()] = resolvedRequest.headers[name]!;
-    }
-    return httpRequestOf(
-      { method: resolvedRequest.method, url: `${endpoint}${fullPath}`, headers },
-      resolvedRequest.body,
-      isStreamingBody,
-    );
-  }
   // Check if content-sha256 header is already set (e.g., by checksum middleware)
   // Check if service provides its own checksum (e.g., EBS x-amz-Checksum header)
   // In this case, the body should not be included in SigV4 signing
@@ -682,8 +702,9 @@ const encodeWith = <A, E, R>(
   const callRegion = prepared.regionInput
     ? (input as Partial<Region.RegionInput> | undefined)?.region
     : undefined;
+  const unsigned = prepared.noAuth && presign === undefined && prepared.sigv2 === undefined;
   const sendSigned = (request: Request) =>
-    withAwsContext(context, callRegion, (credentials, region, custom) => {
+    withAwsContext(context, callRegion, unsigned, (credentials, region, custom) => {
       Telemetry.annotate(context, "cloud.region", region);
       const oneShot = isOneShotBody(request.body);
       const fWith = (r: HttpClientRequest.HttpClientRequest) => f(r, oneShot);
@@ -791,12 +812,14 @@ const call = (op: ProtocolOperation, input: unknown) =>
     const run = (plan: Plan) => {
       const client = Context.get(context, HttpClient.HttpClient);
       return encodeWith(prepared, plan, fiber as unknown as Fiber, input, (request, oneShot) =>
-        Effect.flatMap(Send.send(context, client, request, oneShot), (response) =>
-          Telemetry.phase(
-            context,
-            "aws.deserialize",
-            decodeWith(prepared, plan, context, response, op.errors),
-          ),
+        Effect.flatMap(
+          Send.send(context, client, request, oneShot, getHttpTrait(prepared.op.input.ast)?.uri),
+          (response) =>
+            Telemetry.phase(
+              context,
+              "aws.deserialize",
+              decodeWith(prepared, plan, context, response, op.errors),
+            ),
         ),
       );
     };

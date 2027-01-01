@@ -23,7 +23,7 @@
     },
     {
       "op": "remove",
-      "path": "/shapes/com.coinflow.merchant#PickIWithdrawExcludeKeyofIWithdrawProviderCryptoPayoutInfo/members/token/traits/smithy.api#sensitive"
+      "path": "/shapes/com.coinflow.merchant#SubjectPayoutResponseCryptoPayoutInfo/members/token/traits/smithy.api#sensitive"
     },
     {
       "op": "remove",
@@ -36,6 +36,10 @@
     {
       "op": "remove",
       "path": "/shapes/com.coinflow.merchant#PaymentWithEnhancedResponseCryptoInfo/members/token/traits/smithy.api#sensitive"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.coinflow.merchant#SubjectPaymentResponseCryptoInfo/members/token/traits/smithy.api#sensitive"
     },
     {
       "op": "remove",

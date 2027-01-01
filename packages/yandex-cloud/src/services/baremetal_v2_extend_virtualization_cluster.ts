@@ -4,9 +4,9 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { YandexCloudServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
+import { YandexCloudGrpcProtocol } from "../protocol-grpc.ts";
 import {
   YandexCloudProtocol,
-  YandexCloudGrpcProtocol,
   type YandexCloudOpError,
   type YandexCloudOpContext,
 } from "../protocol.ts";
@@ -65,7 +65,7 @@ export interface NodeGroup {
   /** ID of the configuration. Required when automatically leasing new servers for the group (scenarios 1 and 2). Left blank when the group consists solely of custom servers (scenario 3). */
   configurationId?: string | undefined;
   /** Total number of nodes in the group, including both newly leased and already leased (existing) servers listed in `server_ids`. Must be greater than or equal to `len(server_ids)`. The number of new servers leased for the group is `node_count - len(server_ids)`. Required (non-zero) when automatically leasing new servers for the group; */
-  nodeCount?: string | undefined;
+  nodeCount?: bigint | undefined;
   /** Nodes in the group with detailed information. Set after group is filled. */
   nodes?: NodeList | undefined;
   /** IDs of already leased servers to include in the NodeGroup. WARNING: the OS on these servers will be reinstalled as part of cluster creation, just like for newly leased servers. All data on the servers will be lost. */
@@ -136,7 +136,7 @@ export interface ListVirtualizationClusterOperationsRequest {
   /** ID of the cluster to list operations for. */
   virtualizationClusterId: string;
   /** The maximum number of results per page to return. If the number of available results is greater than `page_size`, the service returns a [ListVirtualizationClusterOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value is 20. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListVirtualizationClusterOperationsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
@@ -184,7 +184,7 @@ export interface ListVirtualizationClustersRequest {
   /** ID of the parent folder. To get the folder ID, use a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId: string;
   /** The maximum number of results per page to return. If the number of available results is greater than `page_size`, the service returns a [ListVirtualizationClustersResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value is 20. */
-  pageSize?: string | undefined;
+  pageSize?: bigint | undefined;
   /** Page token. To get the next page of results, set `page_token` to the [ListVirtualizationClustersResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** By which column the listing should be ordered and in which direction. */
@@ -380,26 +380,26 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          virtualizationClusterId: S.String,
-          cloudId: S.String,
-          folderId: S.String,
-          name: S.String,
-          description: S.String,
-          state: S.String,
+          virtualizationClusterId: S.String.pipe(S.withDecodingDefaultKey("")),
+          cloudId: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          state: S.String.pipe(S.withDecodingDefaultKey("STATE_UNSPECIFIED")),
           createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
-          annotations: __S(8, __c1, 0),
-          hardwarePoolId: S.String,
+          annotations: __S(8, __c1, 0).pipe(S.withDecodingDefaultKey({})),
+          hardwarePoolId: S.String.pipe(S.withDecodingDefaultKey("")),
           hostRoles: S.optional(__S(14, __c1, 6)),
           bastion: S.optional(__S(9, __c1, 1)),
-          vmSubnetIds: __S(11, __c1, 3),
-          managementSubnetId: S.String,
-          migrationSubnetId: S.String,
-          storageSubnetId: S.String,
-          adminCredentialsLockboxSecretId: S.String,
-          managementIpAddress: S.String,
-          clusterDomain: S.String,
-          billingStatus: S.String,
+          vmSubnetIds: __S(11, __c1, 3).pipe(S.withDecodingDefaultKey([])),
+          managementSubnetId: S.String.pipe(S.withDecodingDefaultKey("")),
+          migrationSubnetId: S.String.pipe(S.withDecodingDefaultKey("")),
+          storageSubnetId: S.String.pipe(S.withDecodingDefaultKey("")),
+          adminCredentialsLockboxSecretId: S.String.pipe(S.withDecodingDefaultKey("")),
+          managementIpAddress: S.String.pipe(S.withDecodingDefaultKey("")),
+          clusterDomain: S.String.pipe(S.withDecodingDefaultKey("")),
+          billingStatus: S.String.pipe(S.withDecodingDefaultKey("BILLING_STATUS_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "GetVirtualizationClusterResponse" });
   }
@@ -411,10 +411,10 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          serverId: S.optional(S.String),
-          configurationId: S.optional(S.String),
-          managementIpAddress: S.optional(S.String),
-          hostname: S.optional(S.String),
+          serverId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          configurationId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          managementIpAddress: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          hostname: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Node" });
     case 2:
@@ -424,10 +424,12 @@ function __c1(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          configurationId: S.optional(S.String),
-          nodeCount: S.optional(S.String),
-          nodes: S.optional(__S(10, __c1, 2)),
-          serverIds: S.optional(__S(11, __c1, 3)),
+          configurationId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          nodeCount: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          nodes: S.optional(__S(10, __c1, 2)).pipe(S.withDecodingDefaultKey([])),
+          serverIds: S.optional(__S(11, __c1, 3)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "NodeGroup" });
     case 5:
@@ -435,8 +437,8 @@ function __c1(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          compute: S.optional(__S(13, __c1, 5)),
-          storage: S.optional(__S(13, __c1, 5)),
+          compute: S.optional(__S(13, __c1, 5)).pipe(S.withDecodingDefaultKey([])),
+          storage: S.optional(__S(13, __c1, 5)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "VirtualizationHostRoles" });
   }
@@ -449,7 +451,7 @@ function __c2(j: number): any {
           cloudId: S.String.pipe(T.Label()),
           folderId: S.String.pipe(T.Label()),
           virtualizationClusterId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -465,8 +467,8 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(17, __c2, 1),
-          nextPageToken: S.String,
+          operations: __S(17, __c2, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListVirtualizationClusterOperationsResponse" });
   }
@@ -478,20 +480,20 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(24, __c3, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(24, __c3, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(25, __c3, 1)),
           response: S.optional(S.Unknown),
@@ -506,7 +508,7 @@ function __c4(j: number): any {
         S.Struct({
           cloudId: S.String.pipe(T.Label()),
           folderId: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.BigInt.pipe(T.BigIntString()).pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
@@ -524,8 +526,8 @@ function __c4(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          clusters: __S(33, __c4, 1),
-          nextPageToken: S.String,
+          clusters: __S(33, __c4, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListVirtualizationClustersResponse" });
   }
@@ -535,26 +537,28 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          virtualizationClusterId: S.optional(S.String),
-          cloudId: S.optional(S.String),
-          folderId: S.optional(S.String),
-          name: S.optional(S.String),
-          description: S.optional(S.String),
-          state: S.optional(S.String),
+          virtualizationClusterId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          cloudId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          folderId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          description: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          state: S.optional(S.String).pipe(S.withDecodingDefaultKey("STATE_UNSPECIFIED")),
           createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
-          annotations: S.optional(__S(8, __c1, 0)),
-          hardwarePoolId: S.optional(S.String),
+          annotations: S.optional(__S(8, __c1, 0)).pipe(S.withDecodingDefaultKey({})),
+          hardwarePoolId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           hostRoles: S.optional(__S(14, __c1, 6)),
           bastion: S.optional(__S(9, __c1, 1)),
-          vmSubnetIds: S.optional(__S(11, __c1, 3)),
-          managementSubnetId: S.optional(S.String),
-          migrationSubnetId: S.optional(S.String),
-          storageSubnetId: S.optional(S.String),
-          adminCredentialsLockboxSecretId: S.optional(S.String),
-          managementIpAddress: S.optional(S.String),
-          clusterDomain: S.optional(S.String),
-          billingStatus: S.optional(S.String),
+          vmSubnetIds: S.optional(__S(11, __c1, 3)).pipe(S.withDecodingDefaultKey([])),
+          managementSubnetId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          migrationSubnetId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          storageSubnetId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          adminCredentialsLockboxSecretId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          managementIpAddress: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          clusterDomain: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          billingStatus: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BILLING_STATUS_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "VirtualizationCluster" });
   }

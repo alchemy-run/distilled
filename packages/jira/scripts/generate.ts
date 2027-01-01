@@ -76,6 +76,7 @@ const spec: SdkSpec = {
     serviceErrors: "JiraServiceErrors",
     protocol: "JiraProtocol",
     retry: "Retry.Retry",
+    noAuth: { protocol: "JiraOAuthProtocol", contextType: "JiraOAuthOpContext" },
   },
 
   // `effect/Redacted` is only referenced by modules with sensitive members —

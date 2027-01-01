@@ -71,7 +71,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -90,7 +90,20 @@ export type ExportAuditLogRequestAction =
   | "redeploy"
   | "login"
   | "logout"
-  | "download";
+  | "restore"
+  | "download"
+  | "run"
+  | "start"
+  | "stop"
+  | "reload"
+  | "rebuild"
+  | "move"
+  | "export"
+  | "import"
+  | "open"
+  | "enable"
+  | "disable"
+  | "reset";
 export type ExportAuditLogRequestResourceType =
   | "project"
   | "service"
@@ -104,19 +117,65 @@ export type ExportAuditLogRequestResourceType =
   | "server"
   | "sshKey"
   | "gitProvider"
+  | "destination"
   | "notification"
   | "settings"
-  | "session";
+  | "session"
+  | "port"
+  | "redirect"
+  | "security"
+  | "schedule"
+  | "backup"
+  | "volumeBackup"
+  | "docker"
+  | "swarm"
+  | "previewDeployment"
+  | "organization"
+  | "invitation"
+  | "cluster"
+  | "mount"
+  | "application"
+  | "compose"
+  | "network"
+  | "vaultProvider"
+  | "dnsProvider"
+  | "sandbox"
+  | "telemetryProvider"
+  | "ai"
+  | "resourceLimitProfile"
+  | "apiKey"
+  | "sso"
+  | "scim"
+  | "licenseKey"
+  | "whitelabeling"
+  | "cloudServer"
+  | "billing"
+  | "tag"
+  | "terminal"
+  | "auditLog"
+  | "password"
+  | "twoFactor"
+  | "passkey";
+export type ExportAuditLogRequestStatus = "success" | "failed" | "denied";
+export type ExportAuditLogRequestFormat = "csv" | "tsv" | "json";
 export interface ExportAuditLogRequest {
   userId?: string | undefined;
   userEmail?: string | undefined;
   resourceName?: string | undefined;
+  search?: string | undefined;
   action?: ExportAuditLogRequestAction | (string & {}) | undefined;
   resourceType?: ExportAuditLogRequestResourceType | (string & {}) | undefined;
+  status?: ExportAuditLogRequestStatus | (string & {}) | undefined;
   from?: string | undefined;
   to?: string | undefined;
+  offset?: number | undefined;
+  format?: ExportAuditLogRequestFormat | (string & {}) | undefined;
 }
 export type ExportAuditLogResponse = unknown;
+export interface GetAuditLogRequest {
+  id: string;
+}
+export type GetAuditLogResponse = unknown;
 export type ListAuditLogsRequestAction =
   | "create"
   | "update"
@@ -126,7 +185,20 @@ export type ListAuditLogsRequestAction =
   | "redeploy"
   | "login"
   | "logout"
-  | "download";
+  | "restore"
+  | "download"
+  | "run"
+  | "start"
+  | "stop"
+  | "reload"
+  | "rebuild"
+  | "move"
+  | "export"
+  | "import"
+  | "open"
+  | "enable"
+  | "disable"
+  | "reset";
 export type ListAuditLogsRequestResourceType =
   | "project"
   | "service"
@@ -140,15 +212,54 @@ export type ListAuditLogsRequestResourceType =
   | "server"
   | "sshKey"
   | "gitProvider"
+  | "destination"
   | "notification"
   | "settings"
-  | "session";
+  | "session"
+  | "port"
+  | "redirect"
+  | "security"
+  | "schedule"
+  | "backup"
+  | "volumeBackup"
+  | "docker"
+  | "swarm"
+  | "previewDeployment"
+  | "organization"
+  | "invitation"
+  | "cluster"
+  | "mount"
+  | "application"
+  | "compose"
+  | "network"
+  | "vaultProvider"
+  | "dnsProvider"
+  | "sandbox"
+  | "telemetryProvider"
+  | "ai"
+  | "resourceLimitProfile"
+  | "apiKey"
+  | "sso"
+  | "scim"
+  | "licenseKey"
+  | "whitelabeling"
+  | "cloudServer"
+  | "billing"
+  | "tag"
+  | "terminal"
+  | "auditLog"
+  | "password"
+  | "twoFactor"
+  | "passkey";
+export type ListAuditLogsRequestStatus = "success" | "failed" | "denied";
 export interface ListAuditLogsRequest {
   userId?: string | undefined;
   userEmail?: string | undefined;
   resourceName?: string | undefined;
+  search?: string | undefined;
   action?: ListAuditLogsRequestAction | (string & {}) | undefined;
   resourceType?: ListAuditLogsRequestResourceType | (string & {}) | undefined;
+  status?: ListAuditLogsRequestStatus | (string & {}) | undefined;
   from?: string | undefined;
   to?: string | undefined;
   limit?: number | undefined;
@@ -210,6 +321,23 @@ export const exportAuditLog: API.OperationMethod<
   span: "ExportAuditLog",
 }));
 
+export type GetAuditLogError = BadRequest | Forbidden | NotFound | DokployOpError;
+export const getAuditLog: API.OperationMethod<
+  GetAuditLogRequest,
+  GetAuditLogResponse,
+  GetAuditLogError,
+  DokployOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(12, __c3, 0) as any as S.Schema<GetAuditLogRequest>,
+  output: __S(8, __c2, 0) as any as S.Schema<GetAuditLogResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: DokployServiceErrors,
+  protocol: DokployProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetAuditLog",
+}));
+
 export type ListAuditLogsError = BadRequest | Forbidden | NotFound | DokployOpError;
 export const listAuditLogs: API.OperationMethod<
   ListAuditLogsRequest,
@@ -217,7 +345,7 @@ export const listAuditLogs: API.OperationMethod<
   ListAuditLogsError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<ListAuditLogsRequest>,
+  input: __S(16, __c4, 0) as any as S.Schema<ListAuditLogsRequest>,
   output: __S(8, __c2, 0) as any as S.Schema<ListAuditLogsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -256,10 +384,14 @@ function __c1(j: number): any {
           userId: S.optional(S.String.pipe(T.Query())),
           userEmail: S.optional(S.String.pipe(T.Query())),
           resourceName: S.optional(S.String.pipe(T.Query())),
+          search: S.optional(S.String.pipe(T.Query())),
           action: S.optional(S.String.pipe(T.Query())),
           resourceType: S.optional(S.String.pipe(T.Query())),
+          status: S.optional(S.String.pipe(T.Query())),
           from: S.optional(S.String.pipe(T.Query())),
           to: S.optional(S.String.pipe(T.Query())),
+          offset: S.optional(S.Number.pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/auditLog.export", code: 200 })),
       ).annotate({ identifier: "ExportAuditLogRequest" });
   }
@@ -277,11 +409,23 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.String.pipe(T.Query()),
+        }).pipe(T.Http({ method: "GET", uri: "/auditLog.one", code: 200 })),
+      ).annotate({ identifier: "GetAuditLogRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           userId: S.optional(S.String.pipe(T.Query())),
           userEmail: S.optional(S.String.pipe(T.Query())),
           resourceName: S.optional(S.String.pipe(T.Query())),
+          search: S.optional(S.String.pipe(T.Query())),
           action: S.optional(S.String.pipe(T.Query())),
           resourceType: S.optional(S.String.pipe(T.Query())),
+          status: S.optional(S.String.pipe(T.Query())),
           from: S.optional(S.String.pipe(T.Query())),
           to: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),

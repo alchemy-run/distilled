@@ -14,8 +14,10 @@
  *     is `"verbNoun"`
  *   • input `<Op>Request`: path params → `smithy.api#httpLabel` (+required),
  *     query params → `smithy.api#httpQuery`, header params →
- *     `smithy.api#httpHeader` when `headerParams` is on (dropped otherwise,
- *     as cookie params always are),
+ *     `smithy.api#httpHeader` when `headerParams` is on, and always for an
+ *     idempotency-key header (`Idempotency-Key`, `X-Idempotency-Key`, …) so
+ *     core fills it once per call (other headers are dropped, as cookie
+ *     params always are),
  *     body properties flattened alongside
  *     (labels win, then query, then headers, then body);
  *     non-object bodies become a sole `body` member with `smithy.api#httpPayload`
@@ -51,10 +53,17 @@ import {
   COMMA_DELIMITED_TRAIT,
   DEEP_OBJECT_TRAIT,
   ERROR_BODIES_TRAIT,
+  JSON_HEADER_TRAIT,
   QUERY_PARAMS_TRAIT,
   RAW_RESPONSE_TRAIT,
 } from "./generator.ts";
-import { ADDITIONAL_PROPERTIES_TRAIT, OPEN_ENUM_TRAIT, SERVER_STREAMING_TRAIT } from "./members.ts";
+import { isIdempotencyKeyHeader } from "./idempotency.ts";
+import {
+  ADDITIONAL_PROPERTIES_TRAIT,
+  OPEN_ENUM_TRAIT,
+  SERVER_STREAMING_TRAIT,
+  STREAM_WHEN_TRAIT,
+} from "./members.ts";
 import {
   isMechanicalOperationId,
   isVerbatimRouteId,
@@ -89,6 +98,22 @@ export const ERROR_MATCHERS_TRAIT = "com.distilled.openapi#errorMatchers";
  * form-urlencoded is left to provider SdkSpecs/protocols.
  */
 export const CONTENT_TYPE_TRAIT = "com.distilled.openapi#contentType";
+/**
+ * Smithy's auth trait. Convert writes it empty (`[]`, the operation takes no
+ * credentials) when every security requirement in effect for the operation
+ * is empty: `security: []` or `security: [{}]`. An optional scheme
+ * (`[{}, { bearer: [] }]`) keeps the credentials.
+ */
+export const AUTH_TRAIT = "smithy.api#auth";
+
+const needsNoAuth = (security: unknown): boolean =>
+  Array.isArray(security) &&
+  security.every(
+    (requirement) =>
+      requirement !== null &&
+      typeof requirement === "object" &&
+      Object.keys(requirement).length === 0,
+  );
 /**
  * The `apiVersion` recorded on every operation when
  * {@link OpenApiConvertOptions.apiVersion} is set (Azure ARM style). The
@@ -148,7 +173,10 @@ const CARRIER_WORDS = new Set([
   "base64",
   "encoded",
   "json",
+  "content",
 ]);
+/** Words that say how a key is encoded; a bare `pem` is as often a certificate. */
+const ENCODING_WORDS = new Set(["pem"]);
 /** One-word nouns that name a secret. */
 const SECRET_NOUNS = new Set([
   "password",
@@ -160,12 +188,17 @@ const SECRET_NOUNS = new Set([
   "credentials",
   "kubeconfig",
   "otp",
+  "jwt",
+  "cvc",
+  "cvv",
 ]);
 /** Nouns that name a secret only with the words before them. */
 const SECRET_PHRASES = [
   "api key",
   "apikey",
   "private key",
+  "private ssh key",
+  "private pem",
   "secret key",
   "signing key",
   "encryption key",
@@ -181,6 +214,10 @@ const SECRET_PHRASES = [
   "account access key",
   "storage access key",
   "secret access key",
+  "recovery code",
+  "recovery codes",
+  "backup code",
+  "backup codes",
 ].map((p) => p.split(" "));
 /** A `token` after one of these is a cursor, a version or a request id. */
 const NOT_SECRET_TOKEN = new Set([
@@ -254,14 +291,14 @@ const endsWithPhrase = (ws: readonly string[], end: number): boolean =>
  */
 export const isSecretName = (
   name: string,
-  where: "body" | "query" | "header" = "body",
+  where: "body" | "query" | "header" | "path" = "body",
   notSecret: ReadonlySet<string> = new Set(),
 ): boolean => {
   const ws = nameWords(name);
   // `connection string` is a phrase before `string` is a carrier word.
   if (endsWithPhrase(ws, ws.length - 1) && !ws.some((w) => NOT_SECRET_FORMS.has(w))) return true;
   let end = ws.length - 1;
-  while (end >= 0 && CARRIER_WORDS.has(ws[end]!)) end--;
+  while (end >= 0 && (CARRIER_WORDS.has(ws[end]!) || ENCODING_WORDS.has(ws[end]!))) end--;
   if (end < 0) return false;
   const noun = ws[end]!;
   if (notSecret.has(noun)) return false;
@@ -294,6 +331,8 @@ const PARENT_NOISE_WORDS = new Set([
   "props",
   "spec",
   "payload",
+  "attributes",
+  "created",
 ]);
 
 /**
@@ -305,7 +344,7 @@ export const isSecretParentName = (
   parent: string,
   notSecret: ReadonlySet<string> = new Set(),
 ): boolean => {
-  const ws = nameWords(parent).filter((w) => !PARENT_NOISE_WORDS.has(w) && !/^v?\d+$/.test(w));
+  const ws = parentWords(parent);
   const last = ws.length - 1;
   if (last < 0) return false;
   const noun = ws[last]!.replace(/s$/, "");
@@ -316,6 +355,28 @@ export const isSecretParentName = (
     noun === "password" ||
     noun === "credential" ||
     endsWithPhrase(ws, last)
+  );
+};
+
+const parentWords = (parent: string): string[] =>
+  nameWords(parent).filter((w) => !PARENT_NOISE_WORDS.has(w) && !/^v?\d+$/.test(w));
+
+/**
+ * Whether an object named `parent` is a token or an API key, so its bare
+ * `key` member holds it: `ApiKey`, `FullPersonalAccessTokenAttributes`.
+ * In a `Secret`, `key` is the secret's name.
+ */
+export const isKeyParentName = (
+  parent: string,
+  notSecret: ReadonlySet<string> = new Set(),
+): boolean => {
+  const ws = parentWords(parent);
+  const last = ws.length - 1;
+  if (last < 0 || ws.some((w) => NOT_SECRET_FORMS.has(w))) return false;
+  const noun = ws[last]!.replace(/s$/, "");
+  if (notSecret.has(noun)) return false;
+  return (
+    noun === "token" || noun === "apikey" || (noun === "key" && last > 0 && ws[last - 1] === "api")
   );
 };
 
@@ -330,7 +391,7 @@ export const isSecretParentName = (
 export const isSensitiveMemberName = (
   name: string,
   options: {
-    readonly where?: "body" | "query" | "header";
+    readonly where?: "body" | "query" | "header" | "path";
     /** The name of the structure that holds the member. */
     readonly parent?: string;
     readonly patterns?: readonly RegExp[];
@@ -344,8 +405,9 @@ export const isSensitiveMemberName = (
     isSecretName(name, where, notSecret) ||
     (where === "body" &&
       options.parent !== undefined &&
-      nameWords(name).every((w) => CARRIER_WORDS.has(w)) &&
-      isSecretParentName(options.parent, notSecret))
+      (nameWords(name).every((w) => CARRIER_WORDS.has(w))
+        ? isSecretParentName(options.parent, notSecret)
+        : /^key$/i.test(name) && isKeyParentName(options.parent, notSecret)))
   );
 };
 
@@ -404,7 +466,10 @@ export interface OpenApiConvertOptions {
    * declare ones the protocol already sends itself (Accept, Authorization,
    * an API-version pin). Providers whose headers are real per-call inputs
    * — Vercel's `x-Artifact-*` remote-cache metadata, `x-Vercel-Digest` —
-   * ask for them.
+   * ask for them. An idempotency-key header (`Idempotency-Key`,
+   * `X-Idempotency-Key`, `X-Neon-Idempotency-Key`) is always emitted even
+   * when this is off: core fills it once per call and reuses it on every
+   * retry, so a retried create stays idempotent.
    */
   readonly headerParams?: boolean;
   /**
@@ -432,6 +497,32 @@ export interface OpenApiConvertOptions {
    * Default false: such a response is left without a body.
    */
   readonly serverStreaming?: boolean;
+  /**
+   * Schemas of `components.schemas` to convert even when no operation uses
+   * them, each with every schema it references. A package's patch files
+   * list them (`schemas` in a patch file, read with `patchSchemas`), for a
+   * patch that targets a spec schema no operation reaches. A name the spec
+   * lacks fails the convert; a name an operation already reaches warns, so
+   * the patch can drop it.
+   */
+  readonly extraSchemas?: readonly string[];
+  /**
+   * The inputs that ask this API for a stream, for a success response that
+   * documents both a body and a stream of messages: `[{ stream: true }]`
+   * for an API that answers JSON, or Server-Sent Events when the request
+   * sets `stream`. Such an operation takes the first entry whose members
+   * its input has, keeps its body as the output, and carries the
+   * `streamWhen` trait with the schema of one message, so the generator
+   * emits it as `API.makeStreamable`. An operation with none of them keeps
+   * its body alone, with a warning. Default: the stream is ignored.
+   */
+  readonly streamWhen?: ReadonlyArray<Readonly<Record<string, string | boolean>>>;
+  /**
+   * Keep a request body `{ properties, oneOf: [A, B] }` a union of A and B,
+   * each with the properties, sent as the whole body. Default false: the body
+   * becomes one object with every arm's members optional.
+   */
+  readonly unionInputs?: boolean;
   /**
    * Names for the hosts an OpenAPI 3 operation (or its path item) declares
    * in its own `servers`, keyed by that URL. An operation on a named host
@@ -645,6 +736,7 @@ interface Ctx {
   readonly sensitivePatterns: readonly RegExp[];
   readonly notSecretNouns: ReadonlySet<string>;
   readonly binaryTypes: boolean;
+  readonly unionInputs: boolean;
   /**
    * The operation being converted, by its final and its upstream name. Shapes
    * inline in the operation are named from the final one, which
@@ -1141,6 +1233,66 @@ const stringEnumMembers = (values: readonly string[]): Record<string, any> => {
   return members;
 };
 
+/** Whether a union arm can carry an object's members: an object, or only constraints on one. */
+const isObjectBranch = (ctx: Ctx, branch: any, depth = 0): boolean => {
+  const r = deref(ctx, branch);
+  if (!r || typeof r !== "object" || depth > MAX_SCHEMA_DEPTH) return false;
+  if (r.const !== undefined || r.enum !== undefined) return false;
+  const branches = r.oneOf ?? r.anyOf;
+  if (Array.isArray(branches)) return branches.every((b) => isObjectBranch(ctx, b, depth + 1));
+  return r.type === undefined || typeOf(r) === "object";
+};
+
+/** A schema without its `oneOf`/`anyOf`, or those of the schemas it extends. */
+const withoutUnions = (ctx: Ctx, def: any, depth = 0): any => {
+  const { description: _description, oneOf: _oneOf, anyOf: _anyOf, ...own } = deref(ctx, def) ?? {};
+  if (!Array.isArray(own.allOf) || depth > MAX_SCHEMA_DEPTH) return own;
+  return { ...own, allOf: own.allOf.map((sub: any) => withoutUnions(ctx, sub, depth + 1)) };
+};
+
+/**
+ * What a schema declares beside its `oneOf`/`anyOf`, as an object every arm
+ * extends; `undefined` when it declares no members, or an arm is no object.
+ */
+const unionBase = (ctx: Ctx, def: any): any => {
+  const resolved = deref(ctx, def);
+  const branches = resolved?.oneOf ?? resolved?.anyOf;
+  if (!Array.isArray(branches)) return undefined;
+  const base = withoutUnions(ctx, resolved);
+  if (Object.keys(flattenObject(ctx, base).properties).length === 0) return undefined;
+  return branches.every((b) => isNullBranch(ctx, b) || isObjectBranch(ctx, b)) ? base : undefined;
+};
+
+/** Whether no arm declares a member: the arms only say which members go together. */
+const onlyConstrains = (ctx: Ctx, branches: readonly any[]): boolean =>
+  branches.every((b) => {
+    const r = deref(ctx, b);
+    const nested = r?.oneOf ?? r?.anyOf;
+    return (
+      Object.keys(flattenObject(ctx, b).properties).length === 0 &&
+      (!Array.isArray(nested) || onlyConstrains(ctx, nested))
+    );
+  });
+
+/** Whether an arm already has every member of `base`, as one that extends its parent does. */
+const hasBase = (ctx: Ctx, branch: any, base: any, depth = 0): boolean => {
+  const own = flattenObject(ctx, branch);
+  const shared = flattenObject(ctx, base);
+  if (
+    Object.keys(shared.properties).every((k) => k in own.properties) &&
+    [...shared.required].every((k) => own.required.has(k))
+  ) {
+    return true;
+  }
+  const r = deref(ctx, branch);
+  const nested = r?.oneOf ?? r?.anyOf;
+  return (
+    depth < MAX_SCHEMA_DEPTH &&
+    Array.isArray(nested) &&
+    nested.every((b) => hasBase(ctx, b, base, depth + 1))
+  );
+};
+
 const stringBranchLiterals = (ctx: Ctx, branch: any): readonly string[] | undefined => {
   const r = deref(ctx, branch);
   if (!r || typeof r !== "object") return undefined;
@@ -1284,9 +1436,36 @@ const convertSchema = (
       else real.push(b);
     }
     if (real.length === 0) return inline(PRELUDE.Document, nullable);
-    if (real.length === 1) {
-      const r = convertSchema(ctx, real[0], hint, depth + 1, dir, reservedId);
+    const base = unionBase(ctx, def);
+    if (base !== undefined && onlyConstrains(ctx, real)) {
+      const r = convertSchema(
+        ctx,
+        { ...base, description: def.description },
+        hint,
+        depth + 1,
+        dir,
+        reservedId,
+      );
       return { target: r.target, nullable: nullable || r.nullable };
+    }
+    // The arm goes first: of a member both declare, its own is the narrower.
+    const withBase = (b: any): any => {
+      if (base === undefined || hasBase(ctx, b, base)) return b;
+      const { description, oneOf, anyOf, ...own } = deref(ctx, b);
+      const arms = oneOf ?? anyOf;
+      return { description, ...(arms ? { oneOf: arms } : {}), allOf: [own, base] };
+    };
+    if (real.length === 1) {
+      const r = convertSchema(ctx, withBase(real[0]), hint, depth + 1, dir, reservedId);
+      return { target: r.target, nullable: nullable || r.nullable };
+    }
+    // A list of string constants (`oneOf: [{ const: "a" }, { const: "b" }]`) is one enum.
+    if (real.every((b) => typeof deref(ctx, b)?.const === "string")) {
+      const values = [...new Set(real.map((b): string => deref(ctx, b).const))];
+      return {
+        target: emit({ type: "enum", members: stringEnumMembers(values), traits: docTraits }, hint),
+        nullable,
+      };
     }
     // Distinct branches → a union shape. Members are synthesized case names;
     // duplicate targets are deduped.
@@ -1297,7 +1476,8 @@ const convertSchema = (
         typeof b?.$ref === "string"
           ? pascal(String(b.$ref).split("/").pop() ?? `Case${i}`)
           : `Case${i}`;
-      const r = convertSchema(ctx, b, `${hint}${branchName}`, depth + 1, dir);
+      const armHint = branchName.startsWith(hint) ? branchName : `${hint}${branchName}`;
+      const r = convertSchema(ctx, withBase(b), armHint, depth + 1, dir);
       if (seenTargets.has(r.target)) return;
       seenTargets.add(r.target);
       let mn = memberIdent(branchName);
@@ -1522,6 +1702,7 @@ const specMarksSecret = (ctx: Ctx, def: any, depth = 0): boolean => {
   if (typeof def.$ref === "string") {
     return specMarksSecret(ctx, resolvePointer(ctx.spec, def.$ref), depth + 1);
   }
+  if (def.type === "array" && specMarksSecret(ctx, def.items, depth + 1)) return true;
   return ["allOf", "anyOf", "oneOf"].some(
     (k) => Array.isArray(def[k]) && def[k].some((s: any) => specMarksSecret(ctx, s, depth + 1)),
   );
@@ -1531,7 +1712,11 @@ const specMarksSecret = (ctx: Ctx, def: any, depth = 0): boolean => {
  * What a converted member target holds that a sensitive mark can cover: a
  * string, or a map of strings (the mark goes on the map's value).
  */
-const secretCarrier = (ctx: Ctx, target: string, def?: any): "string" | "map" | undefined => {
+const secretCarrier = (
+  ctx: Ctx,
+  target: string,
+  def?: any,
+): "string" | "map" | "list" | "union" | undefined => {
   if (target === PRELUDE.String) return "string";
   // A `type: string` schema the converter could not narrow (`allOf` of
   // patterns) becomes a Document; it still holds a string.
@@ -1542,14 +1727,32 @@ const secretCarrier = (ctx: Ctx, target: string, def?: any): "string" | "map" | 
   const shape = ctx.shapes[target];
   if (shape?.type === "string") return "string";
   if (shape?.type === "map" && secretCarrier(ctx, shape.value?.target) === "string") return "map";
+  if (shape?.type === "list" && secretCarrier(ctx, shape.member?.target) === "string")
+    return "list";
+  if (shape?.type === "union" && Object.values<any>(shape.members ?? {}).some(isStringArm(ctx)))
+    return "union";
   return undefined;
+};
+
+const isStringArm =
+  (ctx: Ctx) =>
+  (arm: { target: string }): boolean =>
+    arm.target === PRELUDE.String || ctx.shapes[arm.target]?.type === "string";
+
+/** Whether `{label}` follows the collection it is named after: `/secrets/{secret}`, `/api_keys/{api_key}`. */
+const labelNamesItsCollection = (uri: string, label: string): boolean => {
+  const segments = uri.split("/");
+  const collection = segments[segments.indexOf(`{${label}}`) - 1] ?? "";
+  const noun = nameWords(label).join(" ");
+  return nameWords(collection).join(" ").replace(/s$/, "") === noun;
 };
 
 /**
  * Mark a member sensitive when the spec says so or its name names a secret
  * (see {@link isSecretName}; a bare `value` / `data` member counts inside an
  * object {@link isSecretParentName} names a secret). A string member gets
- * `smithy.api#sensitive`; a map of strings gets it on its value.
+ * `smithy.api#sensitive`; a map or a list of strings gets it on its value,
+ * and a union (a secret or a reference to one) on its string arms.
  */
 const markIfSensitive = (
   ctx: Ctx,
@@ -1559,7 +1762,9 @@ const markIfSensitive = (
     def: any;
     target: string;
     parent: string;
-    where: "body" | "query" | "header";
+    where: "body" | "query" | "header" | "path";
+    /** `false` when the name says nothing: `{secret}` in `/secrets/{secret}` is an id. */
+    named?: boolean;
   },
 ): void => {
   const carrier = secretCarrier(ctx, member.target, member.def);
@@ -1572,19 +1777,28 @@ const markIfSensitive = (
       ? ops.upstream + member.parent.slice(ops.final.length)
       : member.parent;
   const byName =
+    member.named !== false &&
     ctx.sensitivePatterns.length > 0 &&
     isSensitiveMemberName(member.name, {
       where: member.where,
       parent,
-      patterns: ctx.sensitivePatterns,
+      patterns: member.where === "path" ? [] : ctx.sensitivePatterns,
       notSecret: ctx.notSecretNouns,
     });
   if (!byName && !specMarksSecret(ctx, member.def)) return;
   if (carrier === "string") {
     traits["smithy.api#sensitive"] = {};
+  } else if (carrier === "union") {
+    const arms = ctx.shapes[member.target].members;
+    for (const [name, arm] of Object.entries<any>(arms)) {
+      if (isStringArm(ctx)(arm)) {
+        arms[name] = { ...arm, traits: { ...arm.traits, "smithy.api#sensitive": {} } };
+      }
+    }
   } else {
-    const map = ctx.shapes[member.target];
-    map.value = { ...map.value, traits: { ...map.value.traits, "smithy.api#sensitive": {} } };
+    const shape = ctx.shapes[member.target];
+    const key = carrier === "map" ? "value" : "member";
+    shape[key] = { ...shape[key], traits: { ...shape[key].traits, "smithy.api#sensitive": {} } };
   }
 };
 
@@ -1647,7 +1861,17 @@ interface Param {
   /** Swagger 2.0 `collectionFormat`, as written. */
   collectionFormat?: string;
   schema: any;
+  /** The schema came from `content: { "application/json" }`: the value travels as JSON text. */
+  json?: boolean;
 }
+
+/**
+ * The schema of an OpenAPI 3 header (a header parameter or a response
+ * header) that declares `content: { "application/json": { schema } }`
+ * instead of `schema`.
+ */
+const jsonContentSchema = (def: any): any =>
+  def.schema === undefined ? def.content?.["application/json"]?.schema : undefined;
 
 /** Normalize a (possibly `$ref`'d) parameter; Swagger 2.0 carries the schema inline. */
 const normalizeParam = (ctx: Ctx, raw: any): Param | undefined => {
@@ -1658,6 +1882,7 @@ const normalizeParam = (ctx: Ctx, raw: any): Param | undefined => {
   // Swagger 2.0: `in: body` parameters carry their (usually `$ref`'d)
   // schema under `schema`; all other locations describe the type inline on
   // the parameter itself.
+  const json = ctx.version !== "2.0" && p.in === "header" ? jsonContentSchema(p) : undefined;
   const schema =
     ctx.version === "2.0"
       ? p.in === "body"
@@ -1669,7 +1894,7 @@ const normalizeParam = (ctx: Ctx, raw: any): Param | undefined => {
             format: p.format,
             "x-nullable": p["x-nullable"],
           }
-      : (p.schema ?? { type: "string" });
+      : (p.schema ?? json ?? { type: "string" });
   return {
     in: p.in,
     name: p.name,
@@ -1678,6 +1903,7 @@ const normalizeParam = (ctx: Ctx, raw: any): Param | undefined => {
     ...(typeof p.style === "string" ? { style: p.style } : {}),
     ...(typeof p.explode === "boolean" ? { explode: p.explode } : {}),
     ...(typeof p.collectionFormat === "string" ? { collectionFormat: p.collectionFormat } : {}),
+    ...(json !== undefined ? { json: true } : {}),
     schema,
   };
 };
@@ -1797,8 +2023,8 @@ const successHeaders = (
   ctx: Ctx,
   responses: any,
   allowed: ReadonlySet<string>,
-): Array<{ name: string; schema: any; description?: string }> => {
-  const out: Array<{ name: string; schema: any; description?: string }> = [];
+): Array<{ name: string; schema: any; json: boolean; description?: string }> => {
+  const out: Array<{ name: string; schema: any; json: boolean; description?: string }> = [];
   const seen = new Set<string>();
   for (const code of Object.keys(responses ?? {}).sort()) {
     if (!/^2\d\d$/.test(code)) continue;
@@ -1810,9 +2036,11 @@ const successHeaders = (
       seen.add(lower);
       const header = rawHeader?.$ref ? resolvePointer(ctx.spec, rawHeader.$ref) : rawHeader;
       if (!header || typeof header !== "object") continue;
+      const json = ctx.version === "2.0" ? undefined : jsonContentSchema(header);
       out.push({
         name,
-        schema: ctx.version === "2.0" ? header : (header.schema ?? {}),
+        schema: ctx.version === "2.0" ? header : (header.schema ?? json ?? {}),
+        json: json !== undefined,
         ...(typeof header.description === "string" ? { description: header.description } : {}),
       });
     }
@@ -1897,12 +2125,23 @@ const isSseEvent = (ctx: Ctx, schema: any): boolean => {
   return props.includes("data") && props.every((p) => SSE_EVENT_FIELDS.has(p));
 };
 
+/** One message of a streaming response: see {@link streamItemSchema}. */
+interface StreamItem {
+  readonly schema: any;
+  readonly mediaType: string;
+  readonly envelope: boolean;
+}
+
+const mediaTypeOf = (type: string): string => type.split(";")[0]!.trim().toLowerCase();
+
 /**
  * The schema of one message of a streaming response and the media type it is
- * streamed as, or `undefined` when the success response is not one. A response is a stream when its only
- * content is a streaming media type ({@link STREAM_MEDIA_TYPES}); its schema
- * then describes one message, the usual reading of an event stream. A schema
- * that is a bare string says nothing about a message, so it is no stream.
+ * streamed as, or `undefined` when the success response is not one. A
+ * response is a stream when its only content is a streaming media type
+ * ({@link STREAM_MEDIA_TYPES}), or with `mixed` when it documents a body
+ * beside one; its schema then describes one message, the usual reading of an
+ * event stream. A schema that is a bare string says nothing about a message,
+ * so it is no stream.
  *
  * An SSE schema that describes the whole event (`{ event, data, id? }`) sets
  * `envelope`: each message is the event with its `data` parsed, and the SDK
@@ -1912,7 +2151,8 @@ const streamItemSchema = (
   ctx: Ctx,
   responses: any,
   order: readonly string[],
-): { readonly schema: any; readonly mediaType: string; readonly envelope: boolean } | undefined => {
+  mixed = false,
+): StreamItem | undefined => {
   if (ctx.version === "2.0") return undefined;
   for (const code of order) {
     const raw = responses?.[code];
@@ -1921,17 +2161,13 @@ const streamItemSchema = (
     const content = resp?.content;
     if (!content || typeof content !== "object") return undefined;
     const types = Object.keys(content);
-    if (
-      types.length === 0 ||
-      !types.every((t) => STREAM_MEDIA_TYPES.has(t.split(";")[0]!.trim().toLowerCase()))
-    ) {
-      return undefined;
-    }
-    for (const [type, media] of Object.entries<any>(content)) {
-      const schema = media?.schema;
+    const streamed = types.filter((t) => STREAM_MEDIA_TYPES.has(mediaTypeOf(t)));
+    if (streamed.length === 0 || streamed.length < types.length !== mixed) return undefined;
+    for (const type of streamed) {
+      const schema = content[type]?.schema;
       if (schema === undefined || typeof schema !== "object") continue;
       if (deref(ctx, schema)?.type === "string") continue;
-      const mediaType = type.split(";")[0]!.trim().toLowerCase();
+      const mediaType = mediaTypeOf(type);
       if (mediaType !== "text/event-stream" || !isSseEvent(ctx, schema)) {
         return { schema, mediaType, envelope: false };
       }
@@ -2111,6 +2347,7 @@ const DEFAULT_SUCCESS_STATUSES = ["200", "201", "204"];
 interface TaggedError {
   readonly tag: string;
   readonly description: string | undefined;
+  readonly retryable: boolean;
 }
 
 /**
@@ -2143,7 +2380,12 @@ const taggedErrorsOf = (
           ? property.enum[0]
           : undefined;
     if (tag === undefined) untyped = true;
-    else tags.push({ tag, description: trimDescription(object?.description) });
+    else
+      tags.push({
+        tag,
+        description: trimDescription(object?.description),
+        retryable: object?.["x-retryable"] === true,
+      });
   }
   return { tags, untyped };
 };
@@ -2152,11 +2394,23 @@ const jsonPointerToken = (key: string): string => key.replace(/~/g, "~0").replac
 
 export { RENAME_METADATA_KEY };
 
+/** `node` with every string `const` also given as an `enum` of one. */
+const constsToEnums = (node: any): any => {
+  if (Array.isArray(node)) return node.map(constsToEnums);
+  if (node === null || typeof node !== "object") return node;
+  const out = Object.fromEntries(
+    Object.entries(node).map(([key, value]) => [key, constsToEnums(value)]),
+  );
+  return typeof out.const === "string" && out.enum === undefined
+    ? { ...out, type: "string", enum: [out.const] }
+    : out;
+};
+
 export const convertOpenApiToSmithy = (
   input: unknown,
   options: OpenApiConvertOptions,
 ): SmithyModel => {
-  const { spec, stats } = unionizeDiscriminators(input);
+  const { spec, stats } = unionizeDiscriminators(constsToEnums(input));
   for (const conflict of stats.conflicts) {
     console.warn(`   ⚠️  ${options.namespace}: discriminator keys disagree for ${conflict}`);
   }
@@ -2209,6 +2463,7 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
     sensitivePatterns: options.sensitivePatterns ?? SENSITIVE_FIELD_PATTERNS,
     notSecretNouns: new Set(options.notSecretNouns ?? []),
     binaryTypes: options.binaryTypes ?? false,
+    unionInputs: options.unionInputs ?? false,
     refDepth: 0,
   };
   const statusToErrorClass = options.statusToErrorClass ?? DEFAULT_STATUS_TO_ERROR_CLASS;
@@ -2265,7 +2520,10 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
   const serviceName = uniqueName(ctx, options.serviceName);
 
   const usedErrors = new Map<string, number>(); // class name → first status
-  const usedTags = new Map<string, { statuses: number[]; description: string | undefined }>();
+  const usedTags = new Map<
+    string,
+    { statuses: number[]; description: string | undefined; retryable: boolean }
+  >();
   // A documented error-body schema → its shape (undefined: untyped), so a
   // schema repeated inline across operations becomes one shape.
   const errorBodyShapes = new Map<string, string | undefined>();
@@ -2384,14 +2642,21 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
         const san = memberIdent(raw);
         if (san !== raw) uri = uri.split(`{${raw}}`).join(`{${san}}`);
         const p = params.find((x) => x.in === "path" && x.name === raw);
-        addMember(san, {
-          target: labelTarget(ctx, p?.schema, `${opName}Request${pascal(san)}`),
-          traits: {
-            "smithy.api#httpLabel": {},
-            "smithy.api#required": {},
-            ...(p?.description ? { "smithy.api#documentation": p.description } : {}),
-          },
+        const target = labelTarget(ctx, p?.schema, `${opName}Request${pascal(san)}`);
+        const traits: Record<string, any> = {
+          "smithy.api#httpLabel": {},
+          "smithy.api#required": {},
+          ...(p?.description ? { "smithy.api#documentation": p.description } : {}),
+        };
+        markIfSensitive(ctx, traits, {
+          name: raw,
+          def: p?.schema,
+          target,
+          parent: `${opName}Request`,
+          where: "path",
+          named: !labelNamesItsCollection(uri, san),
         });
+        addMember(san, { target, traits });
       }
 
       // ---- Query params ----
@@ -2419,27 +2684,30 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
         addMember(san, { target: conv.target, traits });
       }
 
-      // ---- Header params (opt-in) ----
-      if (options.headerParams) {
-        for (const p of params) {
-          if (p.in !== "header") continue;
-          const conv = convertSchema(ctx, p.schema, `${opName}Request${pascal(p.name)}`, 0, "in");
-          const traits: Record<string, any> = {
-            // The wire name rides on the trait, so the member is free to be
-            // a normal identifier.
-            "smithy.api#httpHeader": p.name,
-            ...(p.required ? { "smithy.api#required": {} } : {}),
-            ...(p.description ? { "smithy.api#documentation": p.description } : {}),
-          };
-          markIfSensitive(ctx, traits, {
-            name: p.name,
-            def: p.schema,
-            target: conv.target,
-            parent: `${opName}Request`,
-            where: "header",
-          });
-          addMember(headerMemberName(p.name), { target: conv.target, traits });
-        }
+      // ---- Header params ----
+      // `headerParams` opts in to every declared header; an idempotency key
+      // is always kept, because core fills it once per call and reuses it on
+      // every retry (`markIdempotencyKeyHeaders` marks it in finalizeConvert).
+      for (const p of params) {
+        if (p.in !== "header") continue;
+        if (!options.headerParams && !isIdempotencyKeyHeader(p.name)) continue;
+        const conv = convertSchema(ctx, p.schema, `${opName}Request${pascal(p.name)}`, 0, "in");
+        const traits: Record<string, any> = {
+          // The wire name rides on the trait, so the member is free to be
+          // a normal identifier.
+          "smithy.api#httpHeader": p.name,
+          ...(p.json ? { [JSON_HEADER_TRAIT]: {} } : {}),
+          ...(p.required ? { "smithy.api#required": {} } : {}),
+          ...(p.description ? { "smithy.api#documentation": p.description } : {}),
+        };
+        markIfSensitive(ctx, traits, {
+          name: p.name,
+          def: p.schema,
+          target: conv.target,
+          parent: `${opName}Request`,
+          where: "header",
+        });
+        addMember(headerMemberName(p.name), { target: conv.target, traits });
       }
 
       // ---- Request body (json > form-urlencoded > multipart) ----
@@ -2476,7 +2744,8 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
       }
       if (bodySchema !== undefined) {
         const flat = flattenObject(ctx, bodySchema, 0, true, true);
-        if (Object.keys(flat.properties).length > 0) {
+        const unionInput = ctx.unionInputs && unionBase(ctx, bodySchema) !== undefined;
+        if (!unionInput && Object.keys(flat.properties).length > 0) {
           const bodyMembers = buildMembers(
             ctx,
             flat.properties,
@@ -2571,12 +2840,15 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
         });
       } else if (respSchema !== undefined) {
         const flat = flattenObject(ctx, respSchema);
-        if (Object.keys(flat.properties).length > 0) {
-          const resolved = deref(ctx, respSchema);
-          const isPlainRef =
-            typeof respSchema.$ref === "string" &&
-            !Array.isArray(resolved?.allOf) &&
-            isNameable(ctx, resolved);
+        const resolved = deref(ctx, respSchema);
+        const isPlainRef =
+          typeof respSchema.$ref === "string" &&
+          !Array.isArray(resolved?.allOf) &&
+          isNameable(ctx, resolved);
+        const isUnion =
+          unionBase(ctx, respSchema) !== undefined &&
+          !onlyConstrains(ctx, resolved.oneOf ?? resolved.anyOf);
+        if ((isPlainRef || !isUnion) && Object.keys(flat.properties).length > 0) {
           if (isPlainRef) {
             // Reuse the named component shape as the output directly.
             outputTarget = convertSchema(ctx, respSchema, opName, 0, "out").target;
@@ -2618,15 +2890,40 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
         }
       }
 
+      // ---- Stream the input asks for (opt-in) ----
+      const conditional =
+        options.streamWhen !== undefined && method !== "head"
+          ? streamItemSchema(ctx, op.responses, successStatuses, true)
+          : undefined;
+      let streamWhen: Record<string, unknown> | undefined;
+      if (conditional !== undefined) {
+        const input = options.streamWhen!.find((entry) =>
+          Object.keys(entry).every((name) => name in members),
+        );
+        if (input === undefined) {
+          console.warn(
+            `   ⚠️  ${method.toUpperCase()} ${rawPath}: documents a stream, but its input has no member of \`streamWhen\``,
+          );
+        } else {
+          streamWhen = {
+            input,
+            items: convertSchema(ctx, conditional.schema, `${opName}StreamItem`, 0, "out").target,
+            mediaType: conditional.mediaType,
+            ...(conditional.envelope ? { envelope: true } : {}),
+          };
+        }
+      }
+
       // ---- Response headers (opt-in) ----
       let pendingHeaders: Record<string, any> | undefined;
       if (allowedResponseHeaders.size > 0 && method !== "head") {
         const headers = successHeaders(ctx, op.responses, allowedResponseHeaders);
         const current = outputTarget === PRELUDE.Unit ? undefined : ctx.shapes[outputTarget];
         // A raw-root wrapper collapses to its payload, so it has nowhere to
-        // carry headers.
+        // carry headers. A binary body does not: core streams it into its
+        // member and fills the headers around it.
         const rawRoot = Object.values<any>(current?.members ?? {}).some(
-          (m) => m?.traits?.[RAW_RESPONSE_TRAIT] !== undefined,
+          (m) => m?.traits?.[RAW_RESPONSE_TRAIT] !== undefined && m.target !== "smithy.api#Blob",
         );
         if (
           headers.length > 0 &&
@@ -2650,6 +2947,7 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
               ).target,
               traits: {
                 "smithy.api#httpHeader": header.name,
+                ...(header.json ? { [JSON_HEADER_TRAIT]: {} } : {}),
                 ...(header.description ? { "smithy.api#documentation": header.description } : {}),
               },
             };
@@ -2681,9 +2979,9 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
         if (defaultErrorStatuses.has(status)) continue;
         if (discriminator !== undefined) {
           const tagged = taggedOf(op.responses[status]);
-          for (const { tag, description } of tagged.tags) {
+          for (const { tag, description, retryable } of tagged.tags) {
             const id = tagIds.get(tag)!;
-            const used = usedTags.get(tag) ?? { statuses: [], description };
+            const used = usedTags.get(tag) ?? { statuses: [], description, retryable };
             if (!used.statuses.includes(Number(status))) used.statuses.push(Number(status));
             used.description ??= description;
             usedTags.set(tag, used);
@@ -2712,6 +3010,7 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
       const server = serverName(op.servers ?? (pathItem as any).servers);
       if (server !== undefined) httpTrait.server = server;
       const traits: Record<string, any> = { "smithy.api#http": httpTrait };
+      if (needsNoAuth(op.security ?? doc.security)) traits[AUTH_TRAIT] = [];
       const documentation = opDoc(op);
       if (documentation) traits["smithy.api#documentation"] = documentation;
       if (pagination) traits["smithy.api#paginated"] = pagination;
@@ -2720,6 +3019,7 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
           ? { mediaType: stream.mediaType, envelope: true }
           : { mediaType: stream.mediaType };
       }
+      if (streamWhen !== undefined) traits[STREAM_WHEN_TRAIT] = streamWhen;
       if (errorBodies.length > 0) traits[ERROR_BODIES_TRAIT] = errorBodies;
       if (contentType) traits[CONTENT_TYPE_TRAIT] = contentType;
       if (options.apiVersion !== undefined) {
@@ -2784,6 +3084,21 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
     }
   }
 
+  // ---- Schemas no operation reaches, which a patch names ----
+  for (const name of options.extraSchemas ?? []) {
+    const ref = `#/components/schemas/${jsonPointerToken(name)}`;
+    if (resolvePointer(ctx.spec, ref) === undefined) {
+      throw new Error(`${options.namespace}: extraSchemas names ${name}, which the spec lacks`);
+    }
+    if ([...ctx.refs.keys()].some((key) => key.endsWith(`:${ref}`))) {
+      console.warn(
+        `   ⚠️  ${options.namespace}: an operation already uses ${name}; drop it from the patch's \`schemas\``,
+      );
+      continue;
+    }
+    convertSchema(ctx, { $ref: ref }, pascal(name), 0, "out");
+  }
+
   // ---- Error shapes (one per used class) ----
   for (const [cls, status] of usedErrors) {
     const id = errorIds.get(cls)!;
@@ -2808,7 +3123,7 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
 
   // ---- Discriminated error shapes (one per used value) ----
   const tagPointer = discriminator === undefined ? "" : `/${jsonPointerToken(discriminator)}`;
-  for (const [tag, { statuses, description }] of usedTags) {
+  for (const [tag, { statuses, description, retryable }] of usedTags) {
     const status = statuses[0]!;
     ctx.shapes[tagIds.get(tag)!] = {
       type: "structure",
@@ -2816,6 +3131,7 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
       traits: {
         "smithy.api#error": status < 500 ? "client" : "server",
         "smithy.api#httpError": status,
+        ...(retryable ? { "smithy.api#retryable": {} } : {}),
         ...(description ? { "smithy.api#documentation": description } : {}),
         [ERROR_MATCHERS_TRAIT]: statuses.map((s) => ({
           status: s,

@@ -1,0 +1,27 @@
+{
+  "description": "The spec marks neither Edge Script list as paginated, so callers read one page. Both take `page` (1-based) and `perPage` and answer `{ Items, CurrentPage, TotalItems, HasMoreItems }`. Observed live 2026-12-19 with six scripts: GET /compute/script?page=1&perPage=5 -> 5 Items, `HasMoreItems: true`, `TotalItems: 6`; page=2 -> 1 Item, `HasMoreItems: false`; page=3 -> `Items: []`. With six releases, GET /compute/script/{id}/releases?page=1&perPage=5 -> 5 Items and page=2 -> 1 Item, `HasMoreItems: false`. Declare page-number pagination on both: `CurrentPage` echoes the page asked for, so core `paginatePageNumber` adds one per page and stops at the empty page.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.scripting#ListEdgeScriptsEndpointListEdgeScriptsByAccount/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "outputToken": "CurrentPage",
+        "items": "Items",
+        "pageSize": "perPage"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.scripting#GetEdgeScriptReleaseEndpointGetReleases/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "outputToken": "CurrentPage",
+        "items": "Items",
+        "pageSize": "perPage"
+      }
+    }
+  ]
+}

@@ -3,6 +3,7 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import * as TxXray from "@distilled.cloud/core/telemetry-xray";
 import type * as HttpClient from "effect/http/HttpClient";
+import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
@@ -10,6 +11,7 @@ import { awsServiceErrorsWith } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
+import { SensitiveString } from "../sensitive.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
@@ -129,7 +131,7 @@ export class NotFoundException
     "NotFoundException",
     { message: /*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class RequestTimeoutException
   extends /*@__PURE__*/ S.TaggedError<RequestTimeoutException>()(
     "RequestTimeoutException",
@@ -447,8 +449,8 @@ export interface PutVectorsOutput {}
 export type TopK = number;
 export type QueryTextString = string;
 export interface QueryText {
-  text: string;
-  metadataKey: string;
+  text: redacted.Redacted<string>;
+  metadataKey: redacted.Redacted<string>;
 }
 export type QueryTextList = QueryText[];
 export type QueryVectorsNextToken = string;
@@ -2140,9 +2142,9 @@ function __c29(j: number): any {
 function __c30(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ text: S.String, metadataKey: S.String })).annotate({
-        identifier: "QueryText",
-      });
+      return S.suspend(() =>
+        S.Struct({ text: SensitiveString, metadataKey: SensitiveString }),
+      ).annotate({ identifier: "QueryText" });
     case 1:
       return S.Array(__S(480, __c30, 0));
     case 2:

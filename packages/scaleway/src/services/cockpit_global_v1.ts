@@ -34,6 +34,8 @@ export interface Grafana {
   grafana_url?: string | undefined;
   /** ID of the project. */
   project_id?: string | undefined;
+  /** Grafana org id. */
+  grafana_org_id?: number | undefined;
   /** The SRN of the grafana. */
   srn?: string | undefined;
 }
@@ -187,6 +189,7 @@ function __c0(j: number): any {
         S.Struct({
           grafana_url: S.optional(S.String),
           project_id: S.optional(S.String),
+          grafana_org_id: S.optional(S.Number),
           srn: S.optional(S.String),
         }),
       ).annotate({ identifier: "Grafana" });

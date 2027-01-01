@@ -26,19 +26,7 @@ const parse = (line: string): { readonly json: unknown } | undefined => {
 };
 
 export const ndjson: StreamFraming = {
-  collect: (text, contentType) => {
-    if (contentType?.split(";")[0]!.trim().toLowerCase() !== "application/x-ndjson") {
-      return undefined;
-    }
-    const items: unknown[] = [];
-    for (const line of text.split(/\r?\n/)) {
-      if (!nonEmpty(line)) continue;
-      const parsed = parse(line);
-      if (parsed === undefined) return { json: undefined, nonJson: true };
-      items.push(parsed.json);
-    }
-    return { json: { items }, nonJson: false };
-  },
+  mediaType: "application/x-ndjson",
   stream: (open) =>
     Stream.unwrap(
       Effect.map(open, ({ body, item, invalid }) =>

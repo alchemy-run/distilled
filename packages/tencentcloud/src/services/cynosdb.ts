@@ -1917,6 +1917,7 @@ export interface CynosdbInstance {
   GdnId?: string | undefined;
   RealZone?: string | undefined;
   ServerlessQuotaInfo?: InstanceServerlessQuotaInfo | undefined;
+  ServerlessGroupId?: string | undefined;
 }
 export type CynosdbInstanceList = Array<CynosdbInstance>;
 export interface OldAddrInfo {
@@ -2340,6 +2341,7 @@ export interface CynosdbInstanceDetail {
   SlaveZones?: StringList | undefined;
   StorageVersion?: string | undefined;
   ServerlessQuotaInfo?: InstanceServerlessQuotaInfo | undefined;
+  ServerlessGroupId?: string | undefined;
 }
 export interface DescribeInstanceDetailResponse {
   Detail?: CynosdbInstanceDetail | undefined;
@@ -3059,6 +3061,7 @@ export interface ProxyGroup {
   ClusterId?: string | undefined;
   AppId?: number | undefined;
   OpenRw?: string | undefined;
+  ServerlessGroupId?: string | undefined;
   CreateTime?: string | undefined;
   UpdateTime?: string | undefined;
 }
@@ -3668,7 +3671,7 @@ export interface GdnTaskInfo {
   IsSupportForce?: string | undefined;
 }
 export interface AIOptimizerTaskData {
-  TemplateID?: string | undefined;
+  TemplateId?: string | undefined;
 }
 export interface BizTaskInfo {
   ID?: number | undefined;
@@ -10526,6 +10529,7 @@ function __c31(j: number): any {
           ClusterId: S.optional(S.String),
           AppId: S.optional(S.Number),
           OpenRw: S.optional(S.String),
+          ServerlessGroupId: S.optional(S.String),
           CreateTime: S.optional(S.String),
           UpdateTime: S.optional(S.String),
         }),
@@ -11544,7 +11548,7 @@ function __c52(j: number): any {
     case 23:
       return S.suspend(() =>
         S.Struct({
-          TemplateID: S.optional(S.String),
+          TemplateId: S.optional(S.String),
         }),
       ).annotate({ identifier: "AIOptimizerTaskData" });
     case 24:
@@ -17028,6 +17032,7 @@ function __c284(j: number): any {
           GdnId: S.optional(S.String),
           RealZone: S.optional(S.String),
           ServerlessQuotaInfo: S.optional(__S(8864, __c277, 0)),
+          ServerlessGroupId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CynosdbInstance" });
     case 1:
@@ -17745,6 +17750,7 @@ function __c307(j: number): any {
           SlaveZones: S.optional(__S(64, __c2, 0)),
           StorageVersion: S.optional(S.String),
           ServerlessQuotaInfo: S.optional(__S(8864, __c277, 0)),
+          ServerlessGroupId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CynosdbInstanceDetail" });
     case 2:

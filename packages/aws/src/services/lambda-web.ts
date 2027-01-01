@@ -3,6 +3,7 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import * as TxXray from "@distilled.cloud/core/telemetry-xray";
 import type * as HttpClient from "effect/http/HttpClient";
+import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
@@ -10,6 +11,7 @@ import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
+import { SensitiveString } from "../sensitive.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
@@ -128,7 +130,7 @@ export class ResourceNotFoundException
       resourceType: /*@__PURE__*/ S.optional(S.String),
     },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ServiceQuotaExceededException
   extends /*@__PURE__*/ S.TaggedError<ServiceQuotaExceededException>()(
     "ServiceQuotaExceededException",
@@ -182,7 +184,7 @@ export interface BuildConfig {
   runtimeConfig: RuntimeConfig;
 }
 export type RoleArn = string;
-export type EnvironmentVariables = { [key: string]: string | undefined };
+export type EnvironmentVariables = { [key: string]: redacted.Redacted<string> | undefined };
 export type ApplicationLogLevel =
   | "TRACE"
   | "DEBUG"
@@ -205,7 +207,7 @@ export interface ServiceConfig {
   timeoutSeconds?: number | undefined;
   egressNetworkConnectorArn?: string | undefined;
   maxConcurrencyPerEnvironment?: number | undefined;
-  environmentVariables?: { [key: string]: string | undefined } | undefined;
+  environmentVariables?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   telemetryConfig?: TelemetryConfig | undefined;
 }
 export interface RevisionConfig {
@@ -1295,7 +1297,7 @@ function __c0(j: number): any {
           description: S.optional(S.String),
           kmsKeyArn: S.optional(S.String),
           buildConfig: __S(195, __c24, 3),
-          serviceConfig: __S(198, __c24, 6),
+          serviceConfig: __S(199, __c24, 7),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/2025-03-07/web-functions/{functionName}/revisions" }),
@@ -1326,7 +1328,7 @@ function __c1(j: number): any {
           description: S.optional(S.String),
           kmsKeyArn: S.optional(S.String),
           buildConfig: __S(195, __c24, 3),
-          serviceConfig: __S(198, __c24, 6),
+          serviceConfig: __S(199, __c24, 7),
           state: S.String,
           stateReason: S.String,
           errors: S.optional(__S(9, __c1, 1)),
@@ -1782,7 +1784,7 @@ function __c23(j: number): any {
           description: S.optional(S.String),
           kmsKeyArn: S.optional(S.String),
           buildConfig: __S(195, __c24, 3),
-          serviceConfig: __S(198, __c24, 6),
+          serviceConfig: __S(199, __c24, 7),
         }),
       ).annotate({ identifier: "RevisionConfig" });
     case 1:
@@ -1851,6 +1853,8 @@ function __c24(j: number): any {
         S.Struct({ codeConfig: __S(193, __c24, 1), runtimeConfig: __S(194, __c24, 2) }),
       ).annotate({ identifier: "BuildConfig" });
     case 4:
+      return S.Record(S.String, /*@__PURE__*/ SensitiveString.pipe(S.optional));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           logGroup: S.optional(S.String),
@@ -1858,19 +1862,19 @@ function __c24(j: number): any {
           systemLogLevel: S.optional(S.String),
         }),
       ).annotate({ identifier: "LoggingConfig" });
-    case 5:
-      return S.suspend(() => S.Struct({ loggingConfig: S.optional(__S(196, __c24, 4)) })).annotate({
+    case 6:
+      return S.suspend(() => S.Struct({ loggingConfig: S.optional(__S(197, __c24, 5)) })).annotate({
         identifier: "TelemetryConfig",
       });
-    case 6:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           executionRoleArn: S.String,
           timeoutSeconds: S.optional(S.Number),
           egressNetworkConnectorArn: S.optional(S.String),
           maxConcurrencyPerEnvironment: S.optional(S.Number),
-          environmentVariables: S.optional(__S(200, __c25, 0)),
-          telemetryConfig: S.optional(__S(197, __c24, 5)),
+          environmentVariables: S.optional(__S(196, __c24, 4)),
+          telemetryConfig: S.optional(__S(198, __c24, 6)),
         }),
       ).annotate({ identifier: "ServiceConfig" });
   }

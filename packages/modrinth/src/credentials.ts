@@ -11,6 +11,9 @@
  * identifying User-Agent are rejected.
  */
 
+import * as EffectConfig from "@distilled.cloud/core/config";
+import type { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -40,27 +43,35 @@ export const fromApiKey = (config: {
   readonly apiKey?: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
   readonly userAgent?: string;
-}): Layer.Layer<Credentials> =>
-  Layer.succeed(
+}): Layer.Layer<Credentials, ConfigError> =>
+  Layer.effect(
     Credentials,
-    Effect.succeed({
-      apiKey: config.apiKey !== undefined ? config.apiKey : undefined,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
-      userAgent: config.userAgent ?? DEFAULT_USER_AGENT,
-    }),
+    Effect.map(
+      checkBaseUrl("Modrinth apiBaseUrl", config.apiBaseUrl ?? DEFAULT_API_BASE_URL),
+      (apiBaseUrl) =>
+        Effect.succeed({
+          apiKey: config.apiKey !== undefined ? config.apiKey : undefined,
+          apiBaseUrl,
+          userAgent: config.userAgent ?? DEFAULT_USER_AGENT,
+        }),
+    ),
   );
 
 /**
  * Reads MODRINTH_API_KEY (optional), MODRINTH_API_BASE_URL (optional),
  * and MODRINTH_USER_AGENT (optional). Public endpoints work with no key.
  */
-export const CredentialsFromEnv: Layer.Layer<Credentials> = /*@__PURE__*/ Layer.succeed(
+export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.effect(
   Credentials,
-  /*@__PURE__*/ Effect.succeed({
-    apiKey: process.env.MODRINTH_API_KEY
-      ? /*@__PURE__*/ Redacted.make(process.env.MODRINTH_API_KEY)
-      : undefined,
-    apiBaseUrl: process.env.MODRINTH_API_BASE_URL ?? DEFAULT_API_BASE_URL,
-    userAgent: process.env.MODRINTH_USER_AGENT ?? DEFAULT_USER_AGENT,
+  /*@__PURE__*/ Effect.gen(function* () {
+    const apiKey = yield* EffectConfig.get("MODRINTH_API_KEY");
+    return Effect.succeed({
+      apiKey: apiKey ? Redacted.make(apiKey) : undefined,
+      apiBaseUrl: yield* checkBaseUrl(
+        "MODRINTH_API_BASE_URL",
+        (yield* EffectConfig.get("MODRINTH_API_BASE_URL")) ?? DEFAULT_API_BASE_URL,
+      ),
+      userAgent: (yield* EffectConfig.get("MODRINTH_USER_AGENT")) ?? DEFAULT_USER_AGENT,
+    });
   }),
 );

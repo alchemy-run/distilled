@@ -8,6 +8,9 @@
  * basic auth (username defaults to `opencode`).
  */
 
+import * as EffectConfig from "@distilled.cloud/core/config";
+import type { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -32,14 +35,18 @@ export const fromPassword = (config: {
   readonly password?: Redacted.Redacted<string>;
   readonly username?: string;
   readonly apiBaseUrl?: string;
-}): Layer.Layer<Credentials> =>
-  Layer.succeed(
+}): Layer.Layer<Credentials, ConfigError> =>
+  Layer.effect(
     Credentials,
-    Effect.succeed({
-      username: config.username ?? DEFAULT_USERNAME,
-      password: config.password !== undefined ? config.password : undefined,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
-    }),
+    Effect.map(
+      checkBaseUrl("Opencode apiBaseUrl", config.apiBaseUrl ?? DEFAULT_API_BASE_URL),
+      (apiBaseUrl) =>
+        Effect.succeed({
+          username: config.username ?? DEFAULT_USERNAME,
+          password: config.password !== undefined ? config.password : undefined,
+          apiBaseUrl,
+        }),
+    ),
   );
 
 /**
@@ -48,13 +55,18 @@ export const fromPassword = (config: {
  * (optional). Defaults to {@link DEFAULT_API_BASE_URL} with no
  * Authorization header.
  */
-export const CredentialsFromEnv: Layer.Layer<Credentials> = /*@__PURE__*/ Layer.succeed(
+export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.effect(
   Credentials,
-  /*@__PURE__*/ Effect.succeed({
-    username: process.env.OPENCODE_SERVER_USERNAME ?? DEFAULT_USERNAME,
-    password: process.env.OPENCODE_SERVER_PASSWORD
-      ? /*@__PURE__*/ Redacted.make(process.env.OPENCODE_SERVER_PASSWORD)
-      : undefined,
-    apiBaseUrl: process.env.OPENCODE_API_BASE_URL ?? DEFAULT_API_BASE_URL,
+  /*@__PURE__*/ Effect.gen(function* () {
+    const username = (yield* EffectConfig.get("OPENCODE_SERVER_USERNAME")) ?? DEFAULT_USERNAME;
+    const password = yield* EffectConfig.get("OPENCODE_SERVER_PASSWORD");
+    return Effect.succeed({
+      username,
+      password: password ? Redacted.make(password) : undefined,
+      apiBaseUrl: yield* checkBaseUrl(
+        "OPENCODE_API_BASE_URL",
+        (yield* EffectConfig.get("OPENCODE_API_BASE_URL")) ?? DEFAULT_API_BASE_URL,
+      ),
+    });
   }),
 );

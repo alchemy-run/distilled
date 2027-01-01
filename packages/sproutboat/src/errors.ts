@@ -7,8 +7,8 @@
  * Sproutboat error bodies are `{ error, reason?, path?, need?,
  * retry_after_s? }`: `error` is a message for people, `reason` a stable,
  * machine-readable cause (`route-taken`, `source-missing`, ...). The typed
- * classes for single reasons are generated per operation from
- * `patches/`.
+ * classes for single reasons are generated per operation from the spec's
+ * per-reason schemas.
  */
 export {
   BadGateway,

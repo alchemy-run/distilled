@@ -1,5 +1,5 @@
 {
-  "description": "Railway variables hold a service's configuration and secrets (Railway docs, 'Using Variables': 'Variables provide a way to manage configuration and secrets across services in Railway'), such as a `DATABASE_URL` connection string or an `API_KEY`. The inputs that set them carry no sensitive mark, so a plain value shows in debug logs: VariableUpsertInput.value (variableUpsert) is named `value`, which the shared secret-name rule can't read, and the `EnvironmentVariables` maps (VariableCollectionUpsertInput.variables for variableCollectionUpsert, ServiceCreateInput.variables, SandboxCreateInput.variables, SandboxTemplateInput.variables and TemplateDeployService.variables) are a JSON scalar the rule never marks. Mark them sensitive, so they accept a `Redacted` value. Not every variable is a secret; the mark errs on the safe side. Source: https://docs.railway.com/guides/variables and the introspection schema in spec-mirror-railway (2026-11-26).",
+  "description": "Mark scalar GraphQL inputs and arguments that carry secrets under generic names so their generated types require `Redacted.Redacted<T>` (the client unwraps `Redacted` values before sending the request). Covers Railway variables (`VariableUpsertInput.value` and the `EnvironmentVariables` / `JSON` maps on `VariableCollectionUpsertInput.variables`, `ServiceCreateInput.variables`, `SandboxCreateInput.variables`, `SandboxTemplateInput.variables`, `TemplateDeployService.variables`, `CloudAgentCreateInput.variables`, and `Mutation.cloudAgentFork(variables)`), notification channel configs (`CreateNotificationRuleInput.channelConfigs`, `UpdateNotificationRuleInput.channelConfigs`), custom webhook header values (`WebhookHeaderInput.value`), email-change confirmation nonces (`Mutation.emailChangeConfirm(nonce)`), two-factor recovery and linking inputs (`RecoveryCodeValidateInput.code`, `RecoveryCodeValidateInput.twoFactorLinkingKey`, `TwoFactorInfoValidateInput.twoFactorLinkingKey`), SSH signup pairing codes (`Query.sshSignupInfo(code)`, `Mutation.sshSignupApprove(code)`), and login-session and project/workspace invite codes paired with the sensitive outputs in `90-sensitive-fields.json`. Not every variable, webhook header, or notification channel config is a secret; the mark errs on the safe side. Source: https://docs.railway.com/guides/variables and the introspection schema in spec-mirror-railway.",
   "patches": [
     {
       "op": "add",
@@ -29,6 +29,121 @@
     {
       "op": "add",
       "path": "/types/TemplateDeployService/inputFields/variables/sensitive",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/types/CloudAgentCreateInput/inputFields/variables/sensitive",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/types/CreateNotificationRuleInput/inputFields/channelConfigs/sensitive",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/types/LoginSessionAuthInput/inputFields/code/sensitive",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/types/Mutation/fields/cloudAgentFork/args/variables/sensitive",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/types/Mutation/fields/emailChangeConfirm/args/nonce/sensitive",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/types/Mutation/fields/inviteCodeUse/args/code/sensitive",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/types/Mutation/fields/loginSessionCancel/args/code/sensitive",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/types/Mutation/fields/loginSessionConsume/args/code/sensitive",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/types/Mutation/fields/loginSessionVerify/args/code/sensitive",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/types/Mutation/fields/projectInvitationAccept/args/code/sensitive",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/types/Mutation/fields/sshSignupApprove/args/code/sensitive",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/types/Mutation/fields/workspaceInviteCodeUse/args/code/sensitive",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/types/Query/fields/inviteCode/args/code/sensitive",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/types/Query/fields/loginSessionOrigin/args/code/sensitive",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/types/Query/fields/projectInvitation/args/code/sensitive",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/types/Query/fields/sshSignupInfo/args/code/sensitive",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/types/Query/fields/workspaceByCode/args/code/sensitive",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/types/RecoveryCodeValidateInput/inputFields/code/sensitive",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/types/RecoveryCodeValidateInput/inputFields/twoFactorLinkingKey/sensitive",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/types/TwoFactorInfoValidateInput/inputFields/twoFactorLinkingKey/sensitive",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/types/UpdateNotificationRuleInput/inputFields/channelConfigs/sensitive",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/types/WebhookHeaderInput/inputFields/value/sensitive",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/types/WorkspaceUserInviteInput/inputFields/code/sensitive",
       "value": true
     }
   ]

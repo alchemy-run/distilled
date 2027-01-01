@@ -653,6 +653,8 @@ export interface ListLargeFilesRequest {
   sort?: ListLargeFilesRequestSort | (string & {}) | undefined;
   xet?: string | undefined;
 }
+export type ListLargeFilesResponseBodyItemPusherType = "user";
+export type ListLargeFilesResponseBodyItemPusherPrimaryOrgType = "org";
 export type ListLargeFilesResponseBodyItemPusherPrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -668,7 +670,7 @@ export interface ListLargeFilesResponseBodyItemPusherPrimaryOrg {
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: ListLargeFilesResponseBodyItemPusherPrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: ListLargeFilesResponseBodyItemPusherPrimaryOrgPlan | undefined;
@@ -687,7 +689,7 @@ export interface ListLargeFilesResponseBodyItemPusher {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: ListLargeFilesResponseBodyItemPusherType;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: ListLargeFilesResponseBodyItemPusherPrimaryOrg | undefined;
@@ -1058,13 +1060,15 @@ export type ListVariablesResponseBodyMap = {
   [key: string]: ListVariablesResponseBodyValue | undefined;
 };
 export type ListVariablesResponse = ListVariablesResponseBodyMap;
+/** Returns json information about the XET file info - if the file is a xet file */
+export type ResolveFileRequestAccept = "application/vnd.xet-fileinfo+json";
 export interface ResolveFileRequest {
   namespace: string;
   repo: string;
   rev: string;
   path: string;
   range?: string | undefined;
-  accept?: string | undefined;
+  accept?: ResolveFileRequestAccept | (string & {}) | undefined;
 }
 export interface ResolveFileResponse {
   /** The XET hash of the file */
@@ -1078,13 +1082,15 @@ export interface ResolveFileResponse {
   /** The size of the file */
   size: number;
 }
+/** Returns json information about the XET file info - if the file is a xet file */
+export type ResolveFileCachedRequestAccept = "application/vnd.xet-fileinfo+json";
 export interface ResolveFileCachedRequest {
   namespace: string;
   repo: string;
   rev: string;
   path: string;
   range?: string | undefined;
-  accept?: string | undefined;
+  accept?: ResolveFileCachedRequestAccept | (string & {}) | undefined;
 }
 export interface ResolveFileCachedResponse {
   /** The XET hash of the file */
@@ -1171,7 +1177,7 @@ export interface SetSpaceVolumesRequestVolumesItem {
   mountPath: string;
   /** Git revision (only for repos, defaults to 'main') */
   revision?: string | undefined;
-  /** Read-only mount: the default for repos and container creds (`false` on `container-creds` mounts a push credential), `false` by default for buckets. */
+  /** Read-only mount: the default for repos, `false` by default for buckets. */
   readOnly?: boolean | undefined;
   /** Subfolder prefix inside the bucket/repo to mount, e.g. 'path/to/dir' */
   path?: string | undefined;
@@ -1256,8 +1262,12 @@ export interface UpdateHardwareFlavorRequest {
   sleepTimeSeconds?: UpdateHardwareFlavorRequestSleepTimeSeconds | undefined;
 }
 export interface UpdateHardwareFlavorResponse {}
-/** Repository visibility. `protected` is only supported for Spaces. */
-export type UpdateRepoSettingsRequestVisibility = "private" | "public" | "protected";
+/** Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces. */
+export type UpdateRepoSettingsRequestVisibility =
+  | "public"
+  | "private"
+  | "protected"
+  | "protected-listed";
 export type UpdateRepoSettingsRequestDiscussionsSorting =
   | "recently-created"
   | "trending"
@@ -1279,7 +1289,7 @@ export interface UpdateRepoSettingsRequest {
   namespace: string;
   repo: string;
   private?: boolean | undefined;
-  /** Repository visibility. `protected` is only supported for Spaces. */
+  /** Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces. */
   visibility?: UpdateRepoSettingsRequestVisibility | (string & {}) | undefined;
   discussionsDisabled?: boolean | undefined;
   discussionsSorting?: UpdateRepoSettingsRequestDiscussionsSorting | (string & {}) | undefined;
@@ -1294,8 +1304,12 @@ export interface UpdateRepoSettingsRequest {
     | (string & {})
     | undefined;
 }
-/** Repository visibility. `protected` is only supported for Spaces. */
-export type UpdateRepoSettingsResponseVisibility = "private" | "public" | "protected";
+/** Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces. */
+export type UpdateRepoSettingsResponseVisibility =
+  | "public"
+  | "private"
+  | "protected"
+  | "protected-listed";
 export type UpdateRepoSettingsResponseDiscussionsSorting =
   | "recently-created"
   | "trending"
@@ -1313,7 +1327,7 @@ export type UpdateRepoSettingsResponseGatedProfileSharing =
 export type UpdateRepoSettingsResponseGatedNotificationsMode = "bulk" | "real-time";
 export interface UpdateRepoSettingsResponse {
   private?: boolean | undefined;
-  /** Repository visibility. `protected` is only supported for Spaces. */
+  /** Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces. */
   visibility?: UpdateRepoSettingsResponseVisibility | undefined;
   discussionsDisabled?: boolean | undefined;
   discussionsSorting?: UpdateRepoSettingsResponseDiscussionsSorting | undefined;

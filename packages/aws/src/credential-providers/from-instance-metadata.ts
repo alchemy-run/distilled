@@ -37,25 +37,27 @@ export interface FromInstanceMetadataOptions {
 
 const instanceMetadataEndpoint = (
   profileConfig: Readonly<Record<string, string | undefined>> | undefined,
-): Effect.Effect<string, CredentialSourceError> => {
-  const endpoint = env(ENV_IMDS_ENDPOINT) ?? profileConfig?.ec2_metadata_service_endpoint;
-  if (endpoint) return Effect.succeed(endpoint);
-  const mode =
-    env(ENV_IMDS_ENDPOINT_MODE) ?? profileConfig?.ec2_metadata_service_endpoint_mode ?? "IPv4";
-  switch (mode) {
-    case "IPv4":
-      return Effect.succeed("http://169.254.169.254");
-    case "IPv6":
-      return Effect.succeed("http://[fd00:ec2::254]");
-    default:
-      return Effect.fail(
-        new CredentialSourceError({
+): Effect.Effect<string, CredentialSourceError> =>
+  Effect.gen(function* () {
+    const endpoint =
+      (yield* env(ENV_IMDS_ENDPOINT)) ?? profileConfig?.ec2_metadata_service_endpoint;
+    if (endpoint) return endpoint;
+    const mode =
+      (yield* env(ENV_IMDS_ENDPOINT_MODE)) ??
+      profileConfig?.ec2_metadata_service_endpoint_mode ??
+      "IPv4";
+    switch (mode) {
+      case "IPv4":
+        return "http://169.254.169.254";
+      case "IPv6":
+        return "http://[fd00:ec2::254]";
+      default:
+        return yield* new CredentialSourceError({
           message: `Unsupported endpoint mode: ${mode}. Select from IPv4, IPv6`,
           tryNextLink: false,
-        }),
-      );
-  }
-};
+        });
+    }
+  });
 
 const STATIC_STABILITY_REFRESH_INTERVAL_SECONDS = 5 * 60;
 const STATIC_STABILITY_DOC_URL =
@@ -119,40 +121,41 @@ export const instanceMetadataSource = (
 
   const v1FallbackBlocked = (
     profileConfig: Readonly<Record<string, string | undefined>> | undefined,
-  ): CredentialSourceError | undefined => {
-    const envValue = env(ENV_IMDS_V1_DISABLED);
-    const blockedByEnv = !!envValue && envValue !== "false";
-    const profileValue =
-      envValue === undefined ? profileConfig?.ec2_metadata_v1_disabled : undefined;
-    const blockedByProfile = !!profileValue && profileValue !== "false";
-    if (!options.ec2MetadataV1Disabled && !blockedByEnv && !blockedByProfile) return;
-    const causes: string[] = [];
-    if (options.ec2MetadataV1Disabled)
-      causes.push("credential provider initialization (runtime option ec2MetadataV1Disabled)");
-    if (blockedByProfile) causes.push("config file profile (ec2_metadata_v1_disabled)");
-    if (blockedByEnv) causes.push(`process environment variable (${ENV_IMDS_V1_DISABLED})`);
-    return new CredentialSourceError({
-      message: `AWS EC2 Metadata v1 fallback has been blocked by AWS SDK configuration in the following: [${causes.join(", ")}].`,
-      tryNextLink: false,
+  ): Effect.Effect<CredentialSourceError | undefined, CredentialSourceError> =>
+    Effect.gen(function* () {
+      const envValue = yield* env(ENV_IMDS_V1_DISABLED);
+      const blockedByEnv = !!envValue && envValue !== "false";
+      const profileValue =
+        envValue === undefined ? profileConfig?.ec2_metadata_v1_disabled : undefined;
+      const blockedByProfile = !!profileValue && profileValue !== "false";
+      if (!options.ec2MetadataV1Disabled && !blockedByEnv && !blockedByProfile) return;
+      const causes: string[] = [];
+      if (options.ec2MetadataV1Disabled)
+        causes.push("credential provider initialization (runtime option ec2MetadataV1Disabled)");
+      if (blockedByProfile) causes.push("config file profile (ec2_metadata_v1_disabled)");
+      if (blockedByEnv) causes.push(`process environment variable (${ENV_IMDS_V1_DISABLED})`);
+      return new CredentialSourceError({
+        message: `AWS EC2 Metadata v1 fallback has been blocked by AWS SDK configuration in the following: [${causes.join(", ")}].`,
+        tryNextLink: false,
+      });
     });
-  };
 
   const getCredentials = (
     endpoint: string,
     headers: Record<string, string>,
     profileConfig: Readonly<Record<string, string | undefined>> | undefined,
   ): CredentialSource =>
-    Effect.suspend(() => {
+    Effect.gen(function* () {
       const isV1 = disableFetchToken || headers[X_AWS_EC2_METADATA_TOKEN] === undefined;
       if (isV1) {
-        const blocked = v1FallbackBlocked(profileConfig);
-        if (blocked) return Effect.fail(blocked);
+        const blocked = yield* v1FallbackBlocked(profileConfig);
+        if (blocked) return yield* blocked;
       }
       const onUnauthorized = (error: CredentialSourceError) => {
         if (statusOf(error) === 401) disableFetchToken = false;
         return Effect.fail(error);
       };
-      return retry(
+      return yield* retry(
         imdsRequest(endpoint, IMDS_PATH, "GET", headers).pipe(Effect.catch(onUnauthorized)),
         maxRetries,
       ).pipe(

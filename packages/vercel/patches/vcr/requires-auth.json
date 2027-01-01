@@ -1,0 +1,61 @@
+{
+  "description": "The spec sets `security: []` on every Vercel Container Registry operation (/v2/...), so the converter marks them as taking no credentials. The registry needs credentials: the spec's own description of GET /v2/ says it \"Returns a 401 challenge when no credentials are provided\", and a live GET https://api.vercel.com/v2/ without credentials on 2026-12-19 answered 401 `{\"errors\":[{\"code\":\"UNAUTHORIZED\",\"message\":\"authentication required\"}]}` with `www-authenticate: Basic realm=\"Vercel Container Registry\"`. This removes the mark, so they send the caller's credentials as before.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.vercel.vcr#GetRoot/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.vercel.vcr#GetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.vercel.vcr#DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.vercel.vcr#HeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.vercel.vcr#GetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.vercel.vcr#ReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.vercel.vcr#UpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.vercel.vcr#DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.vercel.vcr#CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploads/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.vercel.vcr#GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReference/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.vercel.vcr#ReplaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReference/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.vercel.vcr#DeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReference/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.vercel.vcr#HeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReference/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.vercel.vcr#GetByTeamSlugByProjectSlugByRepositoryNameTagsList/traits/smithy.api#auth"
+    }
+  ]
+}

@@ -74,10 +74,7 @@ const spec: SdkSpec = {
   // type is the case union, the schema stays opaque — the API returns one
   // arm's plain value, not an all-keys-with-nulls merge, so no runtime case
   // discrimination is needed.
-  union: ({ name, caseTargets, tsRef }) => [
-    `export type ${name} = ${caseTargets.map(tsRef).join(" | ") || "unknown"};`,
-    `export const ${name} = S.Unknown as any as S.Schema<${name}>;\n`,
-  ],
+  unionStyle: "untagged",
 
   sourceNote: ".generated-specs (specs/spec-mirror-vercel/specs/openapi.json)",
 
@@ -90,6 +87,7 @@ const spec: SdkSpec = {
     serviceErrors: "VercelServiceErrors",
     protocol: "VercelProtocol",
     retry: "Retry.Retry",
+    noAuth: { protocol: "VercelPublicProtocol", contextType: "VercelPublicOpContext" },
   },
 
   // `effect/Redacted` is only referenced by modules with sensitive members —

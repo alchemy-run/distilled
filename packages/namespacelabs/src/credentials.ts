@@ -1,6 +1,6 @@
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
-import { invalidHostLabelConfig } from "@distilled.cloud/core/protocol-http";
+import { checkBaseUrl, invalidHostLabelConfig } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -57,9 +57,17 @@ export const resolveConfig = (options: Options): Config => {
   };
 };
 
+const HOST_URLS = [
+  "computeBaseUrl",
+  "storageBaseUrl",
+  "globalBaseUrl",
+  "privateApiBaseUrl",
+] as const;
+
 /**
  * `hosts`, failing with `ConfigError` when the region is not one DNS label:
- * it becomes a label of the compute and storage host names. The layers run
+ * it becomes a label of the compute and storage host names, or a host is not
+ * a base URL. The layers run
  * this once, when they are built.
  */
 const checkHosts = <H extends Hosts>(hosts: H): Effect.Effect<H, ConfigError> => {
@@ -67,7 +75,15 @@ const checkHosts = <H extends Hosts>(hosts: H): Effect.Effect<H, ConfigError> =>
     hosts.region === undefined
       ? undefined
       : invalidHostLabelConfig("Namespace region", hosts.region);
-  return invalid === undefined ? Effect.succeed(hosts) : Effect.fail(invalid);
+  if (invalid !== undefined) return Effect.fail(invalid);
+  return Effect.gen(function* () {
+    const checked: { -readonly [K in (typeof HOST_URLS)[number]]?: string } = {};
+    for (const key of HOST_URLS) {
+      const url = hosts[key];
+      if (url !== undefined) checked[key] = yield* checkBaseUrl(`Namespace ${key}`, url);
+    }
+    return { ...hosts, ...checked };
+  });
 };
 
 /**
