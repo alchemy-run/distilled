@@ -89,7 +89,8 @@ program.pipe(Effect.scoped, Effect.runPromise).finally(() => server.kill());
 
 The connection opens when the `connect` layer is built and closes with its scope. A broken or closed connection
 fails what waits with `CodexConnectionError`; a message that is not JSON-RPC fails the waiting requests with
-`CodexParseError`.
+`CodexParseError`. The `body` of that error is `Redacted`, so a log does not show it; `Redacted.value(error.body)`
+reads it.
 
 Each item of a stream is a `Result`. Under `ResponseValidation.strict` or `additionalProperties`, a message that does
 not match its schema is a failed `Result` with a `CodexParseError`, and the stream goes on. Only the connection ends it.

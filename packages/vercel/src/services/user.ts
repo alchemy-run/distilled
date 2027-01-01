@@ -11563,12 +11563,20 @@ export interface UserEventPayloadCase591 {
   /** Caller-reported surface, not proof of a browser interaction or consent. */
   source?: string | undefined;
 }
-export type UserEventPayloadCase592NextRepositoryScope = "all" | "none" | "selected";
+export type UserEventPayloadCase592NextRepositoryScope =
+  | "all"
+  | "none"
+  | "project-linked"
+  | "selected";
 /** Mirrors the `code-review` setting value in `@api/api-settings`. */
 export interface UserEventPayloadCase592Next {
   repositoryScope?: UserEventPayloadCase592NextRepositoryScope | undefined;
 }
-export type UserEventPayloadCase592PreviousRepositoryScope = "all" | "none" | "selected";
+export type UserEventPayloadCase592PreviousRepositoryScope =
+  | "all"
+  | "none"
+  | "project-linked"
+  | "selected";
 /** Mirrors the `code-review` setting value in `@api/api-settings`. */
 export interface UserEventPayloadCase592Previous {
   repositoryScope?: UserEventPayloadCase592PreviousRepositoryScope | undefined;
@@ -11582,7 +11590,11 @@ export interface UserEventPayloadCase592 {
 }
 export type UserEventPayloadCase593NextProjectIdsList = Array<string>;
 export type UserEventPayloadCase593NextProjectScope = "all" | "none" | "selected";
-export type UserEventPayloadCase593NextRepositoryScope = "all" | "none" | "selected";
+export type UserEventPayloadCase593NextRepositoryScope =
+  | "all"
+  | "none"
+  | "project-linked"
+  | "selected";
 /** Mirrors the `security-review` setting value in `@api/api-settings`. */
 export interface UserEventPayloadCase593Next {
   enabled: boolean;
@@ -11592,7 +11604,11 @@ export interface UserEventPayloadCase593Next {
 }
 export type UserEventPayloadCase593PreviousProjectIdsList = Array<string>;
 export type UserEventPayloadCase593PreviousProjectScope = "all" | "none" | "selected";
-export type UserEventPayloadCase593PreviousRepositoryScope = "all" | "none" | "selected";
+export type UserEventPayloadCase593PreviousRepositoryScope =
+  | "all"
+  | "none"
+  | "project-linked"
+  | "selected";
 /** Mirrors the `security-review` setting value in `@api/api-settings`. */
 export interface UserEventPayloadCase593Previous {
   enabled: boolean;
@@ -11607,7 +11623,11 @@ export interface UserEventPayloadCase593 {
   /** Mirrors the `security-review` setting value in `@api/api-settings`. */
   previous: UserEventPayloadCase593Previous;
 }
-export type UserEventPayloadCase594NextRepositoryScope = "all" | "none" | "selected";
+export type UserEventPayloadCase594NextRepositoryScope =
+  | "all"
+  | "none"
+  | "project-linked"
+  | "selected";
 export interface UserEventPayloadCase594Next {
   enabled: boolean;
   repositoryScope?: UserEventPayloadCase594NextRepositoryScope | undefined;
@@ -11618,7 +11638,11 @@ export interface UserEventPayloadCase594Next {
   repositoriesWithoutAttachScreenshots?: number | undefined;
   repositoriesWithoutAutofix?: number | undefined;
 }
-export type UserEventPayloadCase594PreviousRepositoryScope = "all" | "none" | "selected";
+export type UserEventPayloadCase594PreviousRepositoryScope =
+  | "all"
+  | "none"
+  | "project-linked"
+  | "selected";
 export interface UserEventPayloadCase594Previous {
   enabled: boolean;
   repositoryScope?: UserEventPayloadCase594PreviousRepositoryScope | undefined;
@@ -13975,8 +13999,8 @@ export const getAuthUser: API.OperationMethod<
   GetAuthUserError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c1, 0) as any as S.Schema<GetAuthUserRequest>,
-  output: __S(17, __c1, 1) as any as S.Schema<GetAuthUserResponse>,
+  input: __S(32, __c1, 0) as any as S.Schema<GetAuthUserRequest>,
+  output: __S(59, __c1, 27) as any as S.Schema<GetAuthUserResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -13993,8 +14017,8 @@ export const listEventTypes: API.OperationMethod<
   ListEventTypesError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<ListEventTypesRequest>,
-  output: __S(37, __c2, 5) as any as S.Schema<ListEventTypesResponse>,
+  input: __S(96, __c3, 0) as any as S.Schema<ListEventTypesRequest>,
+  output: __S(101, __c3, 5) as any as S.Schema<ListEventTypesResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -14011,8 +14035,8 @@ export const listUserEvents: API.OperationMethod<
   ListUserEventsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(65, __c4, 1) as any as S.Schema<ListUserEventsRequest>,
-  output: __S(74, __c4, 10) as any as S.Schema<ListUserEventsResponse>,
+  input: __S(160, __c5, 0) as any as S.Schema<ListUserEventsRequest>,
+  output: __S(1033, __c32, 9) as any as S.Schema<ListUserEventsResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -14058,12 +14082,261 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          user: S.Unknown,
+          avatar: S.NullOr(S.String),
+          name: S.String,
+          slug: S.String,
+          teamId: S.String,
+          workEmail: S.String,
+        }),
+      ).annotate({ identifier: "AuthUserAccountUpdateContextManagedTeamsItem" });
+    case 2:
+      return S.Array(__S(33, __c1, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          avatar: S.NullOr(S.String),
+          name: S.String,
+          slug: S.String,
+          teamId: S.String,
+        }),
+      ).annotate({ identifier: "AuthUserAccountUpdateContextOrphanSsoTeam" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          canOptOut: S.Boolean,
+          managedTeams: __S(34, __c1, 2),
+          organization: S.optional(__S(64, __c2, 0)),
+          orphanSsoTeam: S.optional(__S(35, __c1, 3)),
+          verifiedEmuDomains: __S(65, __c2, 1),
+        }),
+      ).annotate({ identifier: "AuthUserAccountUpdateContext" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          favoritesViewPreference: S.optional(S.NullOr(S.String)),
+          recentsViewPreference: S.optional(S.NullOr(S.String)),
+          scopeId: S.String,
+          viewPreference: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AuthUserActiveDashboardViewsItem" });
+    case 6:
+      return S.Array(__S(37, __c1, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          excessBillingEnabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "AuthUserDataCache" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.Number,
+          scopeId: S.String,
+        }),
+      ).annotate({ identifier: "AuthUserDismissedToastsItemDismissalsItem" });
+    case 9:
+      return S.Array(__S(40, __c1, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          dismissals: __S(41, __c1, 9),
+          name: S.String,
+        }),
+      ).annotate({ identifier: "AuthUserDismissedToastsItem" });
+    case 11:
+      return S.Array(__S(42, __c1, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String,
+          teamId: S.String,
+        }),
+      ).annotate({ identifier: "AuthUserFavoriteProjectsAndSpacesItem" });
+    case 13:
+      return S.Array(__S(44, __c1, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          blockedFrom: S.optional(S.Number),
+          blockedUntil: S.optional(S.Number),
+          blockReason: S.String,
+          isCurrentlyBlocked: S.Boolean,
+        }),
+      ).annotate({ identifier: "AuthUserFeatureBlocksSpeedInsightsFree" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          blockedFrom: S.optional(S.Number),
+          blockedUntil: S.optional(S.Number),
+          isCurrentlyBlocked: S.Boolean,
+        }),
+      ).annotate({ identifier: "AuthUserFeatureBlocksWebAnalytics" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          speedInsightsFree: S.optional(__S(46, __c1, 14)),
+          webAnalytics: S.optional(__S(47, __c1, 15)),
+        }),
+      ).annotate({ identifier: "AuthUserFeatureBlocks" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          gitNamespaceId: S.NullOr(__S(66, __c2, 2)),
+          scopeId: S.String,
+        }),
+      ).annotate({ identifier: "AuthUserPreferredScopesAndGitNamespacesItem" });
+    case 18:
+      return S.Array(__S(49, __c1, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          enhancedBuilds: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "AuthUserResourceConfigBuildEntitlements" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          configuration: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AuthUserResourceConfigBuildQueue" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          customRules: S.optional(S.Number),
+          ipBlocks: S.optional(S.Number),
+          ipBypass: S.optional(S.Number),
+          rateLimit: S.optional(S.Number),
+          securityLists: S.optional(S.Number),
+          teamLevelConditions: S.optional(S.Number),
+          teamLevelRules: S.optional(S.Number),
+          teamLevelRulesets: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "AuthUserResourceConfigSecurity" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          awsAccountIds: S.optional(__S(65, __c2, 1)),
+          awsAccountType: S.optional(S.String),
+          blobStores: S.optional(S.Number),
+          buildEntitlements: S.optional(__S(51, __c1, 19)),
+          buildQueue: S.optional(__S(52, __c1, 20)),
+          bulkRedirectsFreeLimitOverride: S.optional(S.Number),
+          cfZoneName: S.optional(S.String),
+          concurrentBuilds: S.optional(S.Number),
+          cronJobsPerProject: S.optional(S.Number),
+          customEnvironmentsPerProject: S.optional(S.Number),
+          edgeConfigs: S.optional(S.Number),
+          edgeConfigSize: S.optional(S.Number),
+          edgeFunctionExecutionTimeoutMs: S.optional(S.Number),
+          edgeFunctionMaxSizeBytes: S.optional(S.Number),
+          elasticConcurrencyEnabled: S.optional(S.Boolean),
+          enableMessageboardPrivateBoards: S.optional(S.Boolean),
+          flagsExplorerOverridesThreshold: S.optional(S.Number),
+          flagsExplorerUnlimitedOverrides: S.optional(S.Boolean),
+          imageOptimizationType: S.optional(S.String),
+          integrationStores: S.optional(S.Number),
+          kvDatabases: S.optional(S.Number),
+          messageboardAttachmentBytes: S.optional(S.Number),
+          messageboardBoards: S.optional(S.Number),
+          messageboardChannelsPerBoard: S.optional(S.Number),
+          messageboardMessages: S.optional(S.Number),
+          messageboardStoredAttachmentBytes: S.optional(S.Number),
+          microfrontendGroupsPerTeam: S.optional(S.Number),
+          microfrontendProjectsPerGroup: S.optional(S.Number),
+          nodeType: S.optional(S.String),
+          postgresDatabases: S.optional(S.Number),
+          security: S.optional(__S(53, __c1, 21)),
+          serverlessFunctionMaxDuration: S.optional(S.Number),
+          serverlessFunctionMaxMemorySize: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "AuthUserResourceConfig" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          blockedAt: S.Number,
+          blockedDueToOverageType: S.optional(S.String),
+          reason: S.String,
+          unpauseAt: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "AuthUserSoftBlock" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          accountUpdateContext: S.optional(__S(36, __c1, 4)),
+          activeDashboardViews: S.optional(__S(38, __c1, 6)),
+          avatar: S.NullOr(S.String),
+          billing: S.NullOr(S.Unknown),
+          createdAt: S.Number,
+          dataCache: S.optional(__S(39, __c1, 7)),
+          defaultTeamId: S.NullOr(S.String),
+          dismissedToasts: S.optional(__S(43, __c1, 11)),
+          email: S.String,
+          favoriteProjectsAndSpaces: S.optional(__S(45, __c1, 13)),
+          featureBlocks: S.optional(__S(48, __c1, 16)),
+          hasTrialAvailable: S.Boolean,
+          id: S.String,
+          importFlowGitNamespace: S.optional(S.NullOr(__S(66, __c2, 2))),
+          importFlowGitNamespaceId: S.optional(S.NullOr(__S(66, __c2, 2))),
+          importFlowGitProvider: S.optional(S.NullOr(S.String)),
+          isAccountUpdateRequired: S.optional(S.Boolean),
+          isEnterpriseManaged: S.optional(S.Boolean),
+          name: S.NullOr(S.String),
+          preferredScopesAndGitNamespaces: S.optional(__S(50, __c1, 18)),
+          remoteCaching: S.optional(__S(67, __c2, 3)),
+          resourceConfig: __S(54, __c1, 22),
+          shouldShowEnterpriseManagedWelcome: S.optional(S.Boolean),
+          softBlock: S.NullOr(__S(55, __c1, 23)),
+          stagingPrefix: S.String,
+          username: S.String,
+        }),
+      ).annotate({ identifier: "AuthUser" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          avatar: S.NullOr(S.String),
+          defaultTeamId: S.NullOr(S.String),
+          email: S.String,
+          id: S.String,
+          isEnterpriseManaged: S.optional(S.Boolean),
+          limited: S.Boolean,
+          name: S.NullOr(S.String),
+          shouldShowEnterpriseManagedWelcome: S.optional(S.Boolean),
+          username: S.String,
+        }),
+      ).annotate({ identifier: "AuthUserLimited" });
+    case 26:
+      return S.Union([__S(56, __c1, 24), __S(57, __c1, 25)]);
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          user: __S(58, __c1, 26),
         }),
       ).annotate({ identifier: "GetAuthUserResponse" });
   }
 }
 function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          slug: S.String,
+        }),
+      ).annotate({ identifier: "AuthUserAccountUpdateContextOrganization" });
+    case 1:
+      return S.Array(S.String);
+    case 2:
+      return S.Union([S.String, S.Number]);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "AuthUserRemoteCaching" });
+  }
+}
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14080,39 +14353,37 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "ListEventTypesResponseCategoriesItem" });
     case 2:
-      return S.Array(__S(33, __c2, 1));
+      return S.Array(__S(97, __c3, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          categories: __S(48, __c3, 0),
+          categories: __S(128, __c4, 0),
           deprecated: S.optional(S.Boolean),
           description: S.String,
           name: S.String,
-          replacedBy: S.optional(__S(48, __c3, 0)),
+          replacedBy: S.optional(__S(128, __c4, 0)),
         }),
       ).annotate({ identifier: "ListEventType" });
     case 4:
-      return S.Array(__S(35, __c2, 3));
+      return S.Array(__S(99, __c3, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          categories: __S(34, __c2, 2),
-          types: __S(36, __c2, 4),
+          categories: __S(98, __c3, 2),
+          types: __S(100, __c3, 4),
         }),
       ).annotate({ identifier: "ListEventTypesResponse" });
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
   }
 }
 function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
-    case 1:
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           limit: S.optional(S.Number.pipe(T.Query())),
@@ -14128,7 +14399,7 @@ function __c4(j: number): any {
           slug: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v3/events", code: 200 })),
       ).annotate({ identifier: "ListUserEventsRequest" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           display: S.optional(S.String),
@@ -14136,9 +14407,9 @@ function __c4(j: number): any {
           value: S.String,
         }),
       ).annotate({ identifier: "UserEventDetailsItem" });
+    case 2:
+      return S.Array(__S(161, __c5, 1));
     case 3:
-      return S.Array(__S(66, __c4, 2));
-    case 4:
       return S.suspend(() =>
         S.Struct({
           end: S.Number,
@@ -14146,9 +14417,8388 @@ function __c4(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "UserEventEntitiesItem" });
+    case 4:
+      return S.Array(__S(163, __c5, 3));
     case 5:
-      return S.Array(__S(68, __c4, 4));
+      return S.suspend(() =>
+        S.Struct({
+          issuer: S.String,
+          kind: S.String,
+          value: S.String,
+          githubUserId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase1ActAsReferencesItemCase0" });
     case 6:
+      return S.Union([__S(165, __c5, 5), __S(165, __c5, 5), __S(165, __c5, 5), __S(165, __c5, 5)]);
+    case 7:
+      return S.Array(__S(166, __c5, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          actAsReferences: S.optional(__S(167, __c5, 7)),
+          policyId: S.String,
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase1" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          expiresAt: S.NullOr(S.String),
+          grantId: S.NullOr(S.String),
+          namedSandboxId: S.String,
+          permission: S.NullOr(S.String),
+          projectId: S.String,
+          repositoryId: S.String,
+          sandboxId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase2" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          slackConfigured: S.Boolean,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase3" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          id: S.String,
+          projectId: S.String,
+          projectName: S.optional(S.String),
+          slug: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase4" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          id: S.String,
+          name: S.String,
+          projectId: S.String,
+          projectName: S.optional(S.String),
+          slug: S.String,
+          state: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase5" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          id: S.String,
+          name: S.String,
+          projectId: S.String,
+          projectName: S.optional(S.String),
+          slug: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase6" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          environment: S.String,
+          label: S.optional(S.String),
+          projectId: S.optional(S.String),
+          projectName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase7" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          environment: __S(65, __c2, 1),
+          projectId: S.optional(S.String),
+          projectName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase8" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          acceptedTokenCount: S.optional(S.Number),
+          clientId: S.optional(S.String),
+          clientName: S.optional(S.String),
+          clientUid: S.optional(S.String),
+          environments: S.optional(__S(65, __c2, 1)),
+          eventName: S.optional(S.String),
+          fields: S.optional(__S(65, __c2, 1)),
+          importedTokenCount: S.optional(S.Number),
+          installationId: S.optional(S.String),
+          projectId: S.optional(S.String),
+          projectName: S.optional(S.String),
+          requestId: S.optional(S.String),
+          requestName: S.optional(S.String),
+          result: S.optional(S.String),
+          subjectType: S.optional(S.String),
+          subscriptionId: S.optional(S.String),
+          tokenCount: S.optional(S.Number),
+          tokensDeleted: S.optional(S.Number),
+          triggerDestinationCount: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase9" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          namespace: S.String,
+          projectId: S.String,
+          projectName: S.String,
+          scheduleId: S.String,
+          scheduleName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase10" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          namespace: S.String,
+          projectId: S.String,
+          projectName: S.String,
+          scheduleId: S.String,
+          scheduleName: S.String,
+          updatedFields: __S(128, __c4, 0),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase11" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String,
+          runId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase12" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          provider: S.optional(S.String),
+          providerAccount: S.optional(S.String),
+          stripeAccount: S.optional(S.String),
+          stripeOrganisation: S.optional(S.String),
+          accountRequestId: S.String,
+          teamId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase13" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          provider: S.optional(S.String),
+          providerAccount: S.optional(S.String),
+          stripeAccount: S.optional(S.String),
+          stripeOrganisation: S.optional(S.String),
+          teamId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase14" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          provider: S.optional(S.String),
+          providerAccount: S.optional(S.String),
+          stripeAccount: S.optional(S.String),
+          stripeOrganisation: S.optional(S.String),
+          teamId: S.String,
+          teamSlug: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase15" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          provider: S.optional(S.String),
+          providerAccount: S.optional(S.String),
+          stripeAccount: S.optional(S.String),
+          stripeOrganisation: S.optional(S.String),
+          blockCode: S.String,
+          reason: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase16" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          provider: S.optional(S.String),
+          providerAccount: S.optional(S.String),
+          stripeAccount: S.optional(S.String),
+          projectName: S.String,
+          resourceId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase17" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          provider: S.optional(S.String),
+          providerAccount: S.optional(S.String),
+          stripeAccount: S.optional(S.String),
+          stripeOrganisation: S.optional(S.String),
+          teamId: S.String,
+          actorId: S.String,
+          actorName: S.optional(S.String),
+          actorType: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase18" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          provider: S.optional(S.String),
+          providerAccount: S.optional(S.String),
+          stripeAccount: S.optional(S.String),
+          stripeOrganisation: S.optional(S.String),
+          fromPlan: S.String,
+          resourceId: S.String,
+          teamId: S.String,
+          toPlan: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase19" });
+    case 27:
+      return S.Record(S.String, S.String);
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          allowListedReadyStateReasonInternal: S.optional(S.String),
+          id: S.String,
+          meta: __S(187, __c5, 27),
+          name: S.String,
+          readyState: S.optional(S.String),
+          url: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase20Deployment" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          alias: S.optional(S.String),
+          aliasId: S.optional(S.String),
+          aliasUpdatedAt: S.optional(S.Number),
+          deployment: S.optional(S.NullOr(__S(188, __c5, 28))),
+          deploymentId: S.optional(S.NullOr(S.String)),
+          deploymentUrl: S.optional(S.String),
+          oldDeploymentId: S.optional(S.NullOr(S.String)),
+          redirect: S.optional(S.String),
+          redirectStatusCode: S.optional(S.NullOr(S.Number)),
+          ruleCount: S.optional(S.Number),
+          system: S.optional(S.Boolean),
+          target: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase20" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          aliasCount: S.Number,
+          deployment: S.optional(S.NullOr(__S(188, __c5, 28))),
+          projectId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase21" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase22NewTeam" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          alias: S.String,
+          name: S.optional(S.String),
+          newTeam: S.optional(__S(191, __c5, 31)),
+          oldTeam: S.optional(__S(191, __c5, 31)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase22" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          alias: S.String,
+          aliasId: S.String,
+          deploymentId: S.NullOr(S.String),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase23" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          alias: S.optional(S.String),
+          email: S.optional(S.String),
+          username: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase24" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          alias: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase25" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          alias: S.optional(S.String),
+          email: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase26" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          alias: S.optional(S.String),
+          aliasId: S.optional(S.String),
+          projectId: S.optional(S.String),
+          projectName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase27" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          alias: S.String,
+          projectId: S.optional(S.String),
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase28" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          alias: S.String,
+          aliasId: S.String,
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase29" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          alias: S.String,
+          deploymentUrl: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase30" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          alias: S.optional(S.String),
+          userId: S.optional(S.String),
+          username: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase31" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          alias: S.optional(S.String),
+          aliasId: S.optional(S.String),
+          userId: S.optional(S.String),
+          username: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase32" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          attackModeActiveUntil: S.optional(S.NullOr(S.Number)),
+          attackModeEnabled: S.Boolean,
+          prevAttackModeActiveUntil: S.optional(S.NullOr(S.Number)),
+          prevAttackModeEnabled: S.optional(S.Boolean),
+          projectId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase33" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          autoExposeSystemEnvs: S.Boolean,
+          projectId: S.optional(S.String),
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase34" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase35Project" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          bulkRedirectsLimit: S.Number,
+          prevBulkRedirectsLimit: S.Number,
+          project: __S(205, __c6, 13),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase35" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          project: __S(205, __c6, 13),
+          versionId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase36" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          cn: S.optional(S.String),
+          cns: S.optional(__S(65, __c2, 1)),
+          custom: S.Boolean,
+          id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase37" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          cns: __S(65, __c2, 1),
+          custom: S.Boolean,
+          id: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase38" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          cn: S.optional(S.String),
+          cns: S.optional(__S(65, __c2, 1)),
+          id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase39" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          newTeam: S.optional(__S(191, __c5, 31)),
+          oldTeam: S.optional(__S(191, __c5, 31)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase40" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          dst: S.String,
+          src: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase41" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          cn: S.optional(S.String),
+          cns: S.optional(__S(65, __c2, 1)),
+          id: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase42" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          cn: S.optional(S.String),
+          cns: S.optional(__S(65, __c2, 1)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase43" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase44Configuration" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          buildsEnabled: S.optional(S.Boolean),
+          configuration: __S(215, __c6, 23),
+          project: __S(215, __c6, 23),
+          team: __S(205, __c6, 13),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase44" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          buildsEnabled: S.optional(S.Boolean),
+          configuration: __S(215, __c6, 23),
+          passive: S.optional(S.Boolean),
+          project: __S(215, __c6, 23),
+          team: __S(205, __c6, 13),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase45" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          configuration: __S(215, __c6, 23),
+          project: __S(215, __c6, 23),
+          team: __S(205, __c6, 13),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase46" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          githubLogin: S.String,
+          host: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase47" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          githubLogin: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase48" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          githubLogin: S.String,
+          host: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase49" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          installationId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase50" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          gitlabEmail: S.String,
+          gitlabLogin: S.String,
+          gitlabName: S.optional(S.String),
+          zeitAccount: S.optional(S.String),
+          zeitAccountType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase51" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          gitlabLogin: S.String,
+          gitlabUserId: S.Number,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase52" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          bitbucketEmail: S.String,
+          bitbucketLogin: S.String,
+          bitbucketName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase53" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          bitbucketAccountId: S.String,
+          bitbucketLogin: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase54" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          prevPurchasedAmount: S.Number,
+          project: __S(205, __c6, 13),
+          purchasedAmount: S.Number,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase55" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          reason: S.optional(S.String),
+          suffix: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase56" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          status: S.String,
+          suffix: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase57" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          suffix: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase58" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          hookName: S.String,
+          projectId: S.String,
+          projectName: S.String,
+          ref: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase59" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.Number,
+          id: S.String,
+          name: S.String,
+          ref: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase60JobDeployHook" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          deployHook: __S(232, __c7, 8),
+          state: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase60Job" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          job: __S(233, __c7, 9),
+          project: __S(191, __c5, 31),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase60" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          alias: S.optional(__S(65, __c2, 1)),
+          deployment: S.optional(S.NullOr(__S(188, __c5, 28))),
+          deploymentId: S.optional(S.String),
+          forced: S.optional(S.Boolean),
+          gitCredentialSource: S.optional(S.String),
+          name: S.optional(S.String),
+          plan: S.optional(S.String),
+          project: S.optional(S.String),
+          projectId: S.optional(S.String),
+          regions: S.optional(__S(65, __c2, 1)),
+          target: S.optional(S.NullOr(S.String)),
+          type: S.optional(S.String),
+          url: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase61" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          onCommit: S.Boolean,
+          onPullRequest: S.Boolean,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase62JobCase0GitComments" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          owner: S.String,
+          ref: S.String,
+          repoUuid: S.String,
+          sha: S.String,
+          slug: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase62JobCase0HeadInfo" });
+    case 14:
+      return S.Array(__S(65, __c2, 1));
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          gitUserLogin: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase62JobCase0NsnbSideEffect" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          authorized: S.optional(S.Boolean),
+          authorizedBy: S.optional(S.String),
+          commitVerification: S.optional(S.String),
+          connectedProjectCount: S.optional(S.Number),
+          createdAt: S.optional(S.Number),
+          customEnvId: S.optional(S.NullOr(S.String)),
+          deployHook: S.optional(__S(232, __c7, 8)),
+          deploymentId: S.optional(S.String),
+          eventful: S.optional(S.Boolean),
+          forceNew: S.optional(S.Boolean),
+          gitComments: S.optional(__S(236, __c7, 12)),
+          gitHashtagVercel: S.optional(__S(128, __c4, 0)),
+          headInfo: __S(237, __c7, 13),
+          isManualGitDeploy: S.optional(S.Boolean),
+          jobPairs: S.optional(__S(238, __c7, 14)),
+          jobProjectIds: S.optional(__S(65, __c2, 1)),
+          linkedProjectId: S.optional(S.String),
+          manualParentJobId: S.optional(S.String),
+          name: S.String,
+          nsnbSideEffect: S.optional(__S(239, __c7, 15)),
+          owner: S.String,
+          prId: S.optional(S.Number),
+          prIdOrZero: S.optional(S.Number),
+          projectId: S.optional(S.String),
+          provider: S.String,
+          ref: S.String,
+          repoPushedAt: S.optional(S.NullOr(S.Number)),
+          repoUuid: S.String,
+          sha: S.String,
+          silent: S.optional(S.Boolean),
+          skippedJobPairs: S.optional(__S(238, __c7, 14)),
+          slug: S.String,
+          target: S.optional(S.NullOr(S.String)),
+          type: S.String,
+          url: S.optional(S.String),
+          withCache: S.optional(S.Boolean),
+          workspaceUuid: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase62JobCase0" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.optional(S.Number),
+          customEnvId: S.optional(S.NullOr(S.String)),
+          eventful: S.optional(S.Boolean),
+          gitComments: S.optional(__S(236, __c7, 12)),
+          headInfo: __S(237, __c7, 13),
+          linkedProjectId: S.optional(S.String),
+          name: S.String,
+          owner: S.String,
+          prId: S.Number,
+          projectId: S.optional(S.String),
+          provider: S.String,
+          ref: S.String,
+          repoUuid: S.String,
+          sha: S.String,
+          slug: S.String,
+          type: S.String,
+          workspaceUuid: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase62JobCase1" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          org: S.String,
+          ref: S.String,
+          repo: S.String,
+          repoId: S.Number,
+          sha: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase62JobCase2HeadInfo" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          authorized: S.optional(S.Boolean),
+          authorizedBy: S.optional(S.String),
+          beforeSha: S.optional(S.String),
+          committerGitUserId: S.optional(S.Number),
+          committerGitUserType: S.optional(S.String),
+          commitVerification: S.optional(S.String),
+          connectedProjectCount: S.optional(S.Number),
+          createdAt: S.optional(S.Number),
+          customEnvId: S.optional(S.NullOr(S.String)),
+          customHost: S.optional(S.String),
+          defaultBranch: S.optional(S.String),
+          deployHook: S.optional(__S(232, __c7, 8)),
+          deploymentId: S.optional(S.String),
+          eventful: S.optional(S.Boolean),
+          forceNew: S.optional(S.Boolean),
+          gitComments: S.optional(__S(236, __c7, 12)),
+          gitHashtagVercel: S.optional(__S(128, __c4, 0)),
+          githubDeploymentId: S.optional(S.String),
+          headInfo: __S(242, __c7, 18),
+          installationId: S.Number,
+          isManualGitDeploy: S.optional(S.Boolean),
+          isPrivate: S.Boolean,
+          jobPairs: S.optional(__S(238, __c7, 14)),
+          jobProjectIds: S.optional(__S(65, __c2, 1)),
+          linkedProjectId: S.optional(S.String),
+          manualParentJobId: S.optional(S.String),
+          nsnbSideEffect: S.optional(__S(239, __c7, 15)),
+          org: S.String,
+          prId: S.Number,
+          prIdOrZero: S.optional(S.Number),
+          projectId: S.optional(S.String),
+          provider: S.String,
+          repo: S.String,
+          repoId: S.Number,
+          skippedJobPairs: S.optional(__S(238, __c7, 14)),
+          target: S.optional(S.NullOr(S.String)),
+          type: S.String,
+          url: S.optional(S.String),
+          withCache: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase62JobCase2" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          earliestSha: S.optional(S.String),
+          total: S.Number,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase62JobCase3CommitInfo" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          authorized: S.optional(S.Boolean),
+          authorizedBy: S.optional(S.String),
+          beforeSha: S.optional(S.String),
+          commitInfo: S.optional(__S(244, __c7, 20)),
+          committerGitUserId: S.optional(S.Number),
+          committerGitUserType: S.optional(S.String),
+          commitVerification: S.optional(S.String),
+          connectedProjectCount: S.optional(S.Number),
+          createdAt: S.optional(S.Number),
+          customEnvId: S.optional(S.NullOr(S.String)),
+          customHost: S.optional(S.String),
+          defaultBranch: S.optional(S.String),
+          deployHook: S.optional(__S(232, __c7, 8)),
+          deploymentId: S.optional(S.String),
+          eventful: S.optional(S.Boolean),
+          forced: S.optional(S.Boolean),
+          forceNew: S.optional(S.Boolean),
+          gitComments: S.optional(__S(236, __c7, 12)),
+          gitHashtagVercel: S.optional(__S(128, __c4, 0)),
+          githubDeploymentId: S.optional(S.String),
+          headInfo: __S(242, __c7, 18),
+          installationId: S.Number,
+          isManualGitDeploy: S.optional(S.Boolean),
+          isPrivate: S.Boolean,
+          jobPairs: S.optional(__S(238, __c7, 14)),
+          jobProjectIds: S.optional(__S(65, __c2, 1)),
+          linkedProjectId: S.optional(S.String),
+          manualParentJobId: S.optional(S.String),
+          nsnbSideEffect: S.optional(__S(239, __c7, 15)),
+          org: S.String,
+          prId: S.NullOr(S.Number),
+          prIdOrZero: S.optional(S.Number),
+          projectId: S.optional(S.String),
+          provider: S.String,
+          repo: S.String,
+          repoId: S.Number,
+          repoPushedAt: S.NullOr(S.Number),
+          skippedJobPairs: S.optional(__S(238, __c7, 14)),
+          target: S.optional(S.NullOr(S.String)),
+          type: S.String,
+          url: S.optional(S.String),
+          withCache: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase62JobCase3" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          beforeSha: S.optional(S.String),
+          createdAt: S.optional(S.Number),
+          customEnvId: S.optional(S.NullOr(S.Unknown)),
+          customHost: S.optional(S.String),
+          eventful: S.optional(S.Boolean),
+          gitComments: S.optional(__S(236, __c7, 12)),
+          headInfo: __S(242, __c7, 18),
+          installationId: S.Number,
+          isPrivate: S.Boolean,
+          linkedProjectId: S.optional(S.String),
+          org: S.String,
+          prId: S.Number,
+          projectId: S.NullOr(S.Unknown),
+          provider: S.String,
+          repo: S.String,
+          repoId: S.Number,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase62JobCase4" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          authorAvatar: S.optional(S.NullOr(S.String)),
+          authorEmail: S.optional(S.NullOr(S.String)),
+          authorId: S.optional(S.NullOr(S.Number)),
+          authorLogin: S.optional(S.NullOr(S.String)),
+          authorName: S.optional(S.NullOr(S.String)),
+          id: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase62JobCase5Commit" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          defaultBranch: S.optional(S.NullOr(S.String)),
+          id: S.String,
+          name: S.optional(S.NullOr(S.String)),
+          namespace: S.optional(S.NullOr(S.String)),
+          path: S.optional(S.NullOr(S.String)),
+          url: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase62JobCase5HeadInfoProject" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          project: __S(248, __c7, 24),
+          ref: S.String,
+          sha: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase62JobCase5HeadInfo" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          authorized: S.optional(S.Boolean),
+          authorizedBy: S.optional(S.String),
+          commit: S.optional(__S(247, __c7, 23)),
+          commitVerification: S.optional(S.String),
+          connectedProjectCount: S.optional(S.Number),
+          createdAt: S.optional(S.Number),
+          customEnvId: S.optional(S.NullOr(S.String)),
+          deployHook: S.optional(__S(232, __c7, 8)),
+          deploymentId: S.optional(S.String),
+          eventful: S.optional(S.Boolean),
+          forceNew: S.optional(S.Boolean),
+          gitComments: S.optional(__S(236, __c7, 12)),
+          gitHashtagVercel: S.optional(__S(128, __c4, 0)),
+          headInfo: __S(249, __c7, 25),
+          isManualGitDeploy: S.optional(S.Boolean),
+          jobPairs: S.optional(__S(238, __c7, 14)),
+          jobProjectIds: S.optional(__S(65, __c2, 1)),
+          linkedProjectId: S.optional(S.String),
+          manualParentJobId: S.optional(S.String),
+          nsnbSideEffect: S.optional(__S(239, __c7, 15)),
+          prId: S.optional(S.Number),
+          prIdOrZero: S.optional(S.Number),
+          project: __S(248, __c7, 24),
+          projectId: S.optional(S.String),
+          provider: S.String,
+          ref: S.String,
+          repoPushedAt: S.optional(S.NullOr(S.Number)),
+          sha: S.String,
+          silent: S.optional(S.Boolean),
+          skippedJobPairs: S.optional(__S(238, __c7, 14)),
+          target: S.optional(S.NullOr(S.String)),
+          type: S.String,
+          url: S.optional(S.String),
+          withCache: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase62JobCase5" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.optional(S.Number),
+          customEnvId: S.optional(S.NullOr(S.String)),
+          eventful: S.optional(S.Boolean),
+          gitComments: S.optional(__S(236, __c7, 12)),
+          headInfo: __S(249, __c7, 25),
+          linkedProjectId: S.optional(S.String),
+          prId: S.Number,
+          project: __S(248, __c7, 24),
+          projectId: S.optional(S.String),
+          provider: S.String,
+          ref: S.String,
+          sha: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase62JobCase6" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          date: S.String,
+          email: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase62JobCase7HeadInfoCommitMetadataAuthor" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          author: __S(252, __c7, 28),
+          committer: __S(252, __c7, 28),
+          message: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase62JobCase7HeadInfoCommitMetadata" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          commitMetadata: S.optional(__S(253, __c7, 29)),
+          org: S.String,
+          ref: S.String,
+          repo: S.String,
+          sha: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase62JobCase7HeadInfo" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          authorized: S.optional(S.Boolean),
+          authorizedBy: S.optional(S.String),
+          commitVerification: S.optional(S.String),
+          connectedProjectCount: S.optional(S.Number),
+          customEnvId: S.optional(S.NullOr(S.String)),
+          deployHook: S.optional(__S(232, __c7, 8)),
+          deploymentId: S.optional(S.String),
+          gitComments: S.optional(__S(236, __c7, 12)),
+          gitHashtagVercel: S.optional(__S(128, __c4, 0)),
+          headInfo: __S(254, __c7, 30),
+          isManualGitDeploy: S.optional(S.Boolean),
+          jobPairs: S.optional(__S(238, __c7, 14)),
+          jobProjectIds: S.optional(__S(65, __c2, 1)),
+          linkedProjectId: S.optional(S.String),
+          manualParentJobId: S.optional(S.String),
+          nsnbSideEffect: S.optional(__S(239, __c7, 15)),
+          org: S.String,
+          prId: S.optional(S.NullOr(S.Number)),
+          prIdOrZero: S.optional(S.Number),
+          projectId: S.optional(S.String),
+          provider: S.String,
+          ref: S.String,
+          repo: S.String,
+          repoId: S.String,
+          repoPushedAt: S.optional(S.NullOr(S.Number)),
+          sha: S.String,
+          skippedJobPairs: S.optional(__S(238, __c7, 14)),
+          target: S.optional(S.NullOr(S.String)),
+          type: S.String,
+          url: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase62JobCase7" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          owner: S.String,
+          ownerId: S.String,
+          ref: S.String,
+          repo: S.String,
+          repoId: S.String,
+          sha: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase62JobCase8HeadInfo" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          authorized: S.optional(S.Boolean),
+          authorizedBy: S.optional(S.String),
+          beforeSha: S.optional(S.String),
+          commitVerification: S.optional(S.String),
+          connectedProjectCount: S.optional(S.Number),
+          createdAt: S.optional(S.Number),
+          customEnvId: S.optional(S.NullOr(S.String)),
+          defaultBranch: S.optional(S.String),
+          deployHook: S.optional(__S(232, __c7, 8)),
+          deploymentId: S.optional(S.String),
+          eventful: S.optional(S.Boolean),
+          forced: S.optional(S.Boolean),
+          forceNew: S.optional(S.Boolean),
+          gitComments: S.optional(__S(236, __c7, 12)),
+          gitHashtagVercel: S.optional(__S(128, __c4, 0)),
+          headInfo: __S(256, __c8, 0),
+          installationId: S.String,
+          isManualGitDeploy: S.optional(S.Boolean),
+          jobPairs: S.optional(__S(238, __c7, 14)),
+          jobProjectIds: S.optional(__S(65, __c2, 1)),
+          linkedProjectId: S.optional(S.String),
+          manualParentJobId: S.optional(S.String),
+          nsnbSideEffect: S.optional(__S(239, __c7, 15)),
+          owner: S.String,
+          prId: S.optional(S.NullOr(S.Number)),
+          prIdOrZero: S.optional(S.Number),
+          projectId: S.optional(S.String),
+          provider: S.String,
+          ref: S.String,
+          repo: S.String,
+          repoId: S.String,
+          repoPushedAt: S.optional(S.NullOr(S.Number)),
+          sha: S.String,
+          skippedJobPairs: S.optional(__S(238, __c7, 14)),
+          target: S.optional(S.NullOr(S.String)),
+          type: S.String,
+          url: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase62JobCase8" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.optional(S.Number),
+          customEnvId: S.optional(S.NullOr(S.Unknown)),
+          eventful: S.optional(S.Boolean),
+          gitComments: S.optional(__S(236, __c7, 12)),
+          headInfo: __S(256, __c8, 0),
+          installationId: S.String,
+          linkedProjectId: S.optional(S.String),
+          owner: S.String,
+          prId: S.Number,
+          projectId: S.NullOr(S.Unknown),
+          provider: S.String,
+          repo: S.String,
+          repoId: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase62JobCase9" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          owner: S.String,
+          ownerId: S.optional(S.String),
+          ref: S.String,
+          repo: S.String,
+          repoId: S.String,
+          sha: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase62JobCase10HeadInfo" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          authorized: S.optional(S.Boolean),
+          authorizedBy: S.optional(S.String),
+          beforeSha: S.optional(S.String),
+          commitVerification: S.optional(S.String),
+          connectedProjectCount: S.optional(S.Number),
+          createdAt: S.optional(S.Number),
+          customEnvId: S.optional(S.NullOr(S.String)),
+          defaultBranch: S.optional(S.String),
+          deployHook: S.optional(__S(232, __c7, 8)),
+          deploymentId: S.optional(S.String),
+          eventful: S.optional(S.Boolean),
+          forced: S.optional(S.Boolean),
+          forceNew: S.optional(S.Boolean),
+          gitComments: S.optional(__S(236, __c7, 12)),
+          gitHashtagVercel: S.optional(__S(128, __c4, 0)),
+          headInfo: __S(259, __c8, 3),
+          installationId: S.String,
+          isManualGitDeploy: S.optional(S.Boolean),
+          jobPairs: S.optional(__S(238, __c7, 14)),
+          jobProjectIds: S.optional(__S(65, __c2, 1)),
+          linkedProjectId: S.optional(S.String),
+          manualParentJobId: S.optional(S.String),
+          nsnbSideEffect: S.optional(__S(239, __c7, 15)),
+          owner: S.String,
+          ownerId: S.String,
+          prId: S.optional(S.NullOr(S.Number)),
+          prIdOrZero: S.optional(S.Number),
+          projectId: S.optional(S.String),
+          provider: S.String,
+          ref: S.String,
+          repo: S.String,
+          repoId: S.String,
+          repoPushedAt: S.optional(S.NullOr(S.Number)),
+          sha: S.String,
+          skippedJobPairs: S.optional(__S(238, __c7, 14)),
+          target: S.optional(S.NullOr(S.String)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase62JobCase10" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.optional(S.Number),
+          customEnvId: S.optional(S.NullOr(S.Unknown)),
+          eventful: S.optional(S.Boolean),
+          gitComments: S.optional(__S(236, __c7, 12)),
+          headInfo: __S(256, __c8, 0),
+          installationId: S.String,
+          linkedProjectId: S.optional(S.String),
+          owner: S.String,
+          ownerId: S.String,
+          prId: S.Number,
+          projectId: S.NullOr(S.Unknown),
+          provider: S.String,
+          repo: S.String,
+          repoId: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase62JobCase11" });
+    case 6:
+      return S.Union([
+        __S(240, __c7, 16),
+        __S(241, __c7, 17),
+        __S(243, __c7, 19),
+        __S(245, __c7, 21),
+        __S(246, __c7, 22),
+        __S(250, __c7, 26),
+        __S(251, __c7, 27),
+        __S(255, __c7, 31),
+        __S(257, __c8, 1),
+        __S(258, __c8, 2),
+        __S(260, __c8, 4),
+        __S(261, __c8, 5),
+      ]);
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          job: __S(262, __c8, 6),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase62" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          newTeam: S.optional(__S(191, __c5, 31)),
+          oldTeam: S.optional(__S(191, __c5, 31)),
+          url: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase63" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          gitCommitterName: S.String,
+          gitUserPlatform: S.String,
+          projectId: S.optional(S.String),
+          projectName: S.String,
+          reason: S.optional(S.String),
+          sha: S.String,
+          source: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase64" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          deploymentId: S.optional(S.String),
+          projectId: S.optional(S.String),
+          projectName: S.String,
+          ruleName: S.String,
+          ruleProvenance: S.String,
+          source: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase65" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          deploymentId: S.String,
+          deploymentName: S.NullOr(S.String),
+          deploymentUrl: S.NullOr(S.String),
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase66" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          configurationId: S.String,
+          integrationId: S.String,
+          integrationName: S.String,
+          integrationSlug: S.String,
+          ownerId: S.String,
+          projectIds: S.optional(__S(65, __c2, 1)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase67" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          domain: S.String,
+          id: S.String,
+          mxPriority: S.optional(S.Number),
+          name: S.String,
+          type: S.String,
+          value: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase68" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          domain: S.String,
+          id: S.String,
+          initiator: S.String,
+          mxPriority: S.optional(S.Number),
+          name: S.String,
+          previousValue: S.optional(S.String),
+          source: S.optional(S.String),
+          type: S.String,
+          value: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase69" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          domain: S.String,
+          id: S.String,
+          name: S.String,
+          type: S.String,
+          value: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase70" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          zone: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase71" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          currency: S.optional(S.String),
+          name: S.String,
+          price: S.Number,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase72" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          cdnEnabled: S.Boolean,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase73" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          newTeam: S.optional(__S(191, __c5, 31)),
+          oldTeam: S.optional(__S(191, __c5, 31)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase74" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          ownerName: S.String,
+          teamId: S.String,
+          userId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase75" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          domainId: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase76" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          nameservers: __S(65, __c2, 1),
+          previousServiceType: S.String,
+          serviceType: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase77" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          customNameservers: S.NullOr(__S(65, __c2, 1)),
+          domain: S.String,
+          prevCustomNameservers: S.NullOr(__S(65, __c2, 1)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase78" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          domain: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase79" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          domain: S.String,
+          echMode: S.String,
+          previousEchMode: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase80" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          domain: S.String,
+          zone: S.Boolean,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase81" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          domain: S.String,
+          initiator: S.String,
+          previousZone: S.optional(S.Boolean),
+          source: S.optional(S.String),
+          zone: S.Boolean,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase82" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          fromId: S.NullOr(S.String),
+          fromName: S.NullOr(S.String),
+          name: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase83" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          destinationId: S.NullOr(S.String),
+          destinationName: S.NullOr(S.String),
+          name: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase84" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          destinationId: S.String,
+          destinationName: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase85" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          domain: S.String,
+          renew: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase86" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          currency: S.optional(S.String),
+          name: S.String,
+          price: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase87" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          drainName: S.NullOr(S.String),
+          drainUrl: S.NullOr(S.String),
+          id: S.optional(S.String),
+          integrationName: S.optional(S.String),
+          oidcAuthMode: S.optional(S.String),
+          staticIp: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase89" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          drainUrl: S.NullOr(S.String),
+          integrationName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase90" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          drainName: S.NullOr(S.String),
+          drainUrl: S.NullOr(S.String),
+          id: S.optional(S.String),
+          integrationName: S.optional(S.String),
+          oidcAuthMode: S.optional(S.String),
+          previousOidcAuthMode: S.optional(S.String),
+          previousStaticIp: S.optional(S.Boolean),
+          staticIp: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase91" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          email: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase92" });
+    case 5:
+      return S.Union([S.String, __S(65, __c2, 1)]);
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          customEnvironmentSlugs: S.optional(__S(65, __c2, 1)),
+          edgeConfigId: S.optional(S.NullOr(S.String)),
+          edgeConfigTokenId: S.optional(S.NullOr(S.String)),
+          gitBranch: S.optional(S.String),
+          id: S.optional(S.String),
+          ipAddress: S.optional(S.String),
+          key: S.optional(S.String),
+          keys: S.optional(__S(65, __c2, 1)),
+          projectId: S.optional(S.String),
+          projectName: S.optional(S.String),
+          source: S.optional(S.String),
+          target: S.optional(__S(293, __c9, 5)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase93" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          changedComment: S.optional(S.Boolean),
+          changedGitBranch: S.optional(S.Boolean),
+          changedValue: S.Boolean,
+          customEnvironmentSlugsById: S.optional(__S(187, __c5, 27)),
+          key: S.optional(S.String),
+          newCustomEnvironmentIds: S.optional(__S(65, __c2, 1)),
+          newKey: S.optional(S.String),
+          newTarget: S.optional(__S(128, __c4, 0)),
+          newType: S.optional(S.String),
+          oldCustomEnvironmentIds: S.optional(__S(65, __c2, 1)),
+          oldTarget: S.optional(__S(128, __c4, 0)),
+          oldType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase94UpdateDiff" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          customEnvironmentSlugs: S.optional(__S(65, __c2, 1)),
+          edgeConfigId: S.optional(S.NullOr(S.String)),
+          edgeConfigTokenId: S.optional(S.NullOr(S.String)),
+          gitBranch: S.optional(S.String),
+          id: S.optional(S.String),
+          ipAddress: S.optional(S.String),
+          key: S.optional(S.String),
+          keys: S.optional(__S(65, __c2, 1)),
+          projectId: S.optional(S.String),
+          projectName: S.optional(S.String),
+          source: S.optional(S.String),
+          target: S.optional(__S(293, __c9, 5)),
+          updateDiff: S.optional(__S(295, __c9, 7)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase94" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          customEnvironmentSlugs: S.optional(__S(65, __c2, 1)),
+          edgeConfigId: S.optional(S.NullOr(S.String)),
+          edgeConfigTokenId: S.optional(S.NullOr(S.String)),
+          gitBranch: S.optional(S.String),
+          id: S.optional(S.String),
+          ipAddress: S.optional(S.String),
+          key: S.optional(S.String),
+          keys: S.optional(__S(65, __c2, 1)),
+          projectId: S.optional(S.String),
+          projectName: S.optional(S.String),
+          source: S.optional(S.String),
+          target: S.optional(__S(293, __c9, 5)),
+          deploymentId: S.String,
+          deploymentUrl: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase95" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          changedFields: S.optional(__S(65, __c2, 1)),
+          key: S.String,
+          organizationId: S.String,
+          provider: S.String,
+          repository: S.String,
+          visibility: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase96" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          avatar: S.optional(S.String),
+          id: S.String,
+          name: S.optional(S.NullOr(S.String)),
+          type: S.String,
+          username: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase97LastEditedByPrincipalCase0" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          avatar: S.optional(S.String),
+          id: S.String,
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase97LastEditedByPrincipalCase1" });
+    case 13:
+      return S.Union([__S(299, __c9, 11), __S(300, __c9, 12)]);
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          applyToAllCustomEnvironments: S.optional(S.Boolean),
+          comment: S.optional(S.String),
+          created: S.optional(S.String),
+          createdAt: S.optional(S.Number),
+          createdBy: S.optional(S.NullOr(S.String)),
+          customEnvironmentIds: S.optional(__S(65, __c2, 1)),
+          decrypted: S.optional(S.Boolean),
+          deletedAt: S.optional(S.Number),
+          deletedBy: S.optional(S.NullOr(S.String)),
+          id: S.optional(S.String),
+          key: S.optional(S.String),
+          lastEditedByDisplayName: S.optional(S.String),
+          lastEditedByPrincipal: S.optional(__S(301, __c9, 13)),
+          ownerId: S.optional(S.NullOr(S.String)),
+          projectId: S.optional(__S(65, __c2, 1)),
+          target: S.optional(__S(128, __c4, 0)),
+          type: S.optional(S.String),
+          updatedAt: S.optional(S.Number),
+          updatedBy: S.optional(S.NullOr(S.String)),
+          value: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          ipAddress: S.optional(S.String),
+          projectNames: S.optional(__S(65, __c2, 1)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase97" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          envId: S.String,
+          envKey: S.String,
+          organizationId: S.String,
+          provider: S.String,
+          repository: S.String,
+          target: __S(128, __c4, 0),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase98" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          applyToAllCustomEnvironments: S.optional(S.Boolean),
+          comment: S.optional(S.String),
+          created: S.optional(S.String),
+          createdAt: S.optional(S.Number),
+          createdBy: S.optional(S.NullOr(S.String)),
+          customEnvironmentIds: S.optional(__S(65, __c2, 1)),
+          decrypted: S.optional(S.Boolean),
+          deletedAt: S.optional(S.Number),
+          deletedBy: S.optional(S.NullOr(S.String)),
+          id: S.optional(S.String),
+          key: S.optional(S.String),
+          lastEditedByDisplayName: S.optional(S.String),
+          lastEditedByPrincipal: S.optional(__S(301, __c9, 13)),
+          ownerId: S.optional(S.NullOr(S.String)),
+          projectId: S.optional(__S(65, __c2, 1)),
+          target: S.optional(__S(128, __c4, 0)),
+          type: S.optional(S.String),
+          updatedAt: S.optional(S.Number),
+          updatedBy: S.optional(S.NullOr(S.String)),
+          value: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase99NewEnvVar" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String,
+          projectName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase99UpdateDiffNewProjectsItem" });
+    case 18:
+      return S.Array(__S(305, __c9, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          changedComment: S.optional(S.Boolean),
+          changedGitBranch: S.optional(S.Boolean),
+          changedValue: S.Boolean,
+          customEnvironmentSlugsById: S.optional(__S(187, __c5, 27)),
+          key: S.optional(S.String),
+          newCustomEnvironmentIds: S.optional(__S(65, __c2, 1)),
+          newKey: S.optional(S.String),
+          newTarget: S.optional(__S(128, __c4, 0)),
+          newType: S.optional(S.String),
+          oldCustomEnvironmentIds: S.optional(__S(65, __c2, 1)),
+          oldTarget: S.optional(__S(128, __c4, 0)),
+          oldType: S.optional(S.String),
+          id: S.String,
+          newProjects: S.optional(__S(306, __c9, 18)),
+          oldProjects: S.optional(__S(306, __c9, 18)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase99UpdateDiff" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          newEnvVar: S.optional(__S(304, __c9, 16)),
+          oldEnvVar: S.optional(__S(304, __c9, 16)),
+          updateDiff: S.optional(__S(307, __c9, 19)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase99" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          fromDeploymentId: S.String,
+          projectId: S.String,
+          projectName: S.String,
+          reason: S.optional(S.String),
+          toDeploymentId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase100" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          configurationId: S.String,
+          integrationId: S.String,
+          integrationName: S.optional(S.String),
+          integrationSlug: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase101ConfigurationsItem" });
+    case 23:
+      return S.Array(__S(310, __c9, 22));
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          configurations: __S(311, __c9, 23),
+          ownerId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase101" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          claims: S.optional(__S(187, __c5, 27)),
+          configurationId: S.String,
+          integrationId: S.String,
+          integrationName: S.String,
+          integrationSlug: S.String,
+          resourceId: S.String,
+          resourceName: S.String,
+          role: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase102" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          integrationName: S.optional(S.String),
+          logDrainUrl: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase103" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          integrationName: S.optional(S.String),
+          logDrainUrl: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase104" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          provider: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase105" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          configRevision: S.Number,
+          managedProductId: S.String,
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase106" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          managedProductId: S.String,
+          method: S.String,
+          path: S.String,
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase107" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String,
+          projectName: S.String,
+          toDeploymentId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase108" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          group: __S(64, __c2, 0),
+          project: __S(205, __c6, 13),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase110" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          defaultRoute: S.optional(S.String),
+          enabled: S.Boolean,
+          freeProjectForLegacyLimits: S.optional(S.Boolean),
+          groupIds: __S(65, __c2, 1),
+          isDefaultApp: S.Boolean,
+          updatedAt: S.Number,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase111PrevProjectMicrofrontendsCase0" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          defaultRoute: S.optional(S.String),
+          doNotInheritDefaultAppManagedRules: S.optional(S.Boolean),
+          doNotRouteWithMicrofrontendsRouting: S.optional(S.Boolean),
+          enabled: S.Boolean,
+          freeProjectForLegacyLimits: S.optional(S.Boolean),
+          groupIds: __S(65, __c2, 1),
+          inheritStandardProtectionAsAll: S.optional(S.Boolean),
+          isDefaultApp: S.optional(S.Boolean),
+          routeObservabilityToThisProject: S.optional(S.Boolean),
+          updatedAt: S.Number,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase111PrevProjectMicrofrontendsCase1" });
+    case 3:
+      return S.Array(S.Unknown);
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          freeProjectForLegacyLimits: S.optional(S.Boolean),
+          groupIds: __S(323, __c10, 3),
+          updatedAt: S.Number,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase111PrevProjectMicrofrontendsCase2" });
+    case 5:
+      return S.Union([__S(321, __c10, 1), __S(322, __c10, 2), __S(324, __c10, 4)]);
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          microfrontends: S.optional(__S(325, __c10, 5)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase111PrevProject" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          project: __S(326, __c10, 6),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase111Prev" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          microfrontends: S.optional(__S(325, __c10, 5)),
+          name: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase111Project" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          group: __S(64, __c2, 0),
+          prev: __S(327, __c10, 7),
+          project: __S(328, __c10, 8),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase111" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          alertId: S.String,
+          alertName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase112" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          reason: S.String,
+          actorId: S.String,
+          actorName: S.optional(S.String),
+          actorType: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase113" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          blockReason: S.optional(S.String),
+          cause: S.String,
+          ownerId: S.String,
+          siftRoute: S.optional(__S(191, __c5, 31)),
+          source: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase114" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          cause: S.String,
+          ownerId: S.String,
+          reason: S.optional(S.NullOr(S.String)),
+          source: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase115" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          blockReason: S.optional(S.String),
+          cause: S.String,
+          ownerId: S.String,
+          source: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase116" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          cause: S.String,
+          ownerId: S.String,
+          source: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase117" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          allowUnsafeScriptSrcKeywords: S.Boolean,
+          computedConnectSrc: S.optional(S.String),
+          computedConnectSrcPreview: S.optional(S.String),
+          computedScriptSrc: S.optional(S.String),
+          computedScriptSrcPreview: S.optional(S.String),
+          connectSrcNotificationsEnabled: S.optional(S.Boolean),
+          enabled: S.Boolean,
+          enforcementScope: S.optional(S.String),
+          enforcePercentage: S.Number,
+          mode: S.String,
+          newResourceBlockingPolicy: S.String,
+          omitScriptNonce: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase118Next" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          next: __S(336, __c10, 16),
+          previous: S.NullOr(__S(336, __c10, 16)),
+          projectId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase118" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          headerName: S.String,
+          justification: S.String,
+          previousStatus: S.String,
+          projectId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase119" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          headerName: S.String,
+          justification: S.NullOr(S.String),
+          previousStatus: S.String,
+          projectId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase120" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          connectSrcCount: S.Number,
+          connectSrcNormalizationRulesCleared: S.optional(S.Boolean),
+          connectSrcOriginCount: S.Number,
+          connectSrcUserNormalizationRuleCount: S.optional(S.Number),
+          deletedCount: S.Number,
+          headerCount: S.Number,
+          projectId: S.String,
+          projectName: S.String,
+          scriptCount: S.Number,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase121" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          approvalScope: S.optional(S.String),
+          justification: S.String,
+          kind: S.optional(S.String),
+          previousStatus: S.String,
+          projectId: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase122" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String,
+          resourceUrl: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase123" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          headerName: S.String,
+          projectId: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase124" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          headerName: S.optional(S.String),
+          justification: S.NullOr(S.String),
+          kind: S.optional(S.String),
+          previousStatus: S.String,
+          projectId: S.String,
+          url: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase126" });
+    case 25:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            justification: S.String,
+            pattern: S.String,
+            projectId: S.String,
+            projectName: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "UserEventPayloadCase127" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          newName: S.String,
+          oldName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase128" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          connectorId: S.String,
+          connectorService: S.String,
+          connectorType: S.String,
+          emailVerified: S.optional(S.Boolean),
+          environment: S.String,
+          externalIssuer: S.String,
+          externalSubject: S.String,
+          host: S.String,
+          installationId: S.optional(S.String),
+          projectId: S.String,
+          sessionId: S.String,
+          tenantId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase129" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          connectorId: S.String,
+          deploymentType: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase130NextPassport" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          passport: S.optional(S.NullOr(__S(348, __c10, 28))),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase130Next" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          next: __S(349, __c10, 29),
+          previous: __S(349, __c10, 29),
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase130" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          next: __S(349, __c10, 29),
+          previous: __S(349, __c10, 29),
+          scope: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase131" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          previewDeploymentSuffix: S.optional(S.NullOr(S.String)),
+          previousPreviewDeploymentSuffix: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase132" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          previousTeamSuffix: S.NullOr(S.String),
+          projectCount: S.Number,
+          reason: S.String,
+          actorId: S.String,
+          actorName: S.optional(S.String),
+          actorType: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase133" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          branch: S.String,
+          projectId: S.optional(S.String),
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase134" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          directoryListing: S.Boolean,
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase135" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          canceledAt: S.optional(S.NullOr(S.Number)),
+          disabledAt: S.Number,
+          enabledAt: S.Number,
+          id: S.String,
+          paidAt: S.optional(S.Number),
+          sampleRatePercent: S.optional(S.NullOr(S.Number)),
+          spendLimitInDollars: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase136PrevProjectAnalytics" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          prevProjectAnalytics: S.NullOr(__S(356, __c11, 4)),
+          projectAnalytics: S.NullOr(__S(356, __c11, 4)),
+          projectId: S.String,
+          projectName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase136" });
+    case 6:
+      return S.Record(S.String, S.Unknown);
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          prevProjectAnalytics: S.optional(S.NullOr(__S(358, __c11, 6))),
+          projectAnalytics: S.optional(__S(358, __c11, 6)),
+          projectId: S.String,
+          projectName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase137" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          isEnvVar: S.optional(S.Boolean),
+          note: S.optional(S.String),
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase138" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          avatar: S.optional(S.NullOr(S.String)),
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase139" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          avatarDarkMode: S.optional(S.NullOr(S.String)),
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase140" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          enableAffectedProjectsDeployments: S.Boolean,
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase141" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          enableExternalRewriteCaching: S.Boolean,
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase142" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          next: S.Unknown,
+          previous: S.Unknown,
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase143" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          productionDeploymentsFastLane: S.Boolean,
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase144" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String,
+          projectName: S.String,
+          sourceFilesOutsideRootDirectory: S.Boolean,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase145" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          nextArchitecture: S.String,
+          previousArchitecture: S.String,
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase146" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          deploymentId: S.optional(S.String),
+          isSystemInitiated: S.optional(S.Boolean),
+          nextBuildMachineSelection: S.String,
+          nextBuildMachineType: S.String,
+          previousBuildMachineSelection: S.String,
+          previousBuildMachineType: S.optional(S.String),
+          projectId: S.optional(S.String),
+          projectName: S.String,
+          reason: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase147" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String,
+          projectName: S.String,
+          widget: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase148" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          certId: S.optional(S.String),
+          origin: S.optional(S.String),
+          projectId: S.optional(S.String),
+          projectName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase149" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.optional(S.String),
+          projectName: S.optional(S.String),
+          target: S.optional(__S(65, __c2, 1)),
+          updated: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase150" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          securityGroupId: S.optional(S.String),
+          subnetIds: __S(65, __c2, 1),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase151ProjectNewConnectConfigurationsItemAws" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          aws: S.optional(__S(373, __c11, 21)),
+          buildsEnabled: S.Boolean,
+          connectConfigurationId: S.String,
+          createdAt: S.Number,
+          dc: S.optional(S.String),
+          envId: S.String,
+          passive: S.Boolean,
+          updatedAt: S.Number,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase151ProjectNewConnectConfigurationsItem" });
+    case 23:
+      return S.Array(__S(374, __c11, 22));
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.optional(S.String),
+          newConnectConfigurations: S.NullOr(__S(375, __c11, 23)),
+          oldConnectConfigurations: S.NullOr(__S(375, __c11, 23)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase151Project" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          project: __S(376, __c11, 24),
+          team: __S(205, __c6, 13),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase151" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase153" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          deploymentSources: S.optional(S.NullOr(__S(323, __c10, 3))),
+          gitSources: S.optional(S.NullOr(__S(323, __c10, 3))),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase154Next" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          next: S.NullOr(__S(379, __c11, 27)),
+          previous: S.NullOr(__S(379, __c11, 27)),
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase154" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          buildQueueConfiguration: S.optional(S.String),
+          elasticConcurrencyEnabled: S.Boolean,
+          oldBuildQueueConfiguration: S.optional(S.String),
+          oldElasticConcurrencyEnabled: S.Boolean,
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase155" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          autoAssignCustomDomains: S.Boolean,
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase156" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          previewDeploymentsEnabled: S.Boolean,
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase157" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pattern: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase158NextBranchMatcher" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          branchMatcher: S.optional(__S(384, __c12, 0)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase158Next" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          customEnvironmentId: S.String,
+          customEnvironmentSlug: S.String,
+          next: __S(385, __c12, 1),
+          previous: __S(385, __c12, 1),
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase158" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          customEnvironmentId: S.String,
+          customEnvironmentSlug: S.String,
+          enableSchedulesByDefault: S.Boolean,
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase159" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          customEnvironmentId: S.String,
+          customEnvironmentSlug: S.String,
+          enableSchedulesByDefault: S.optional(S.Boolean),
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase160" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          customEnvironmentId: S.String,
+          customEnvironmentSlug: S.String,
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase161" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase162" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          expiresAt: S.Number,
+          projectId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase163" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          enableFunctionsBeta: S.Boolean,
+          projectId: S.String,
+          projectName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase164" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          functionDefaultTimeout: S.Number,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase165Next" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          functionDefaultTimeout: S.NullOr(S.Number),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase165Previous" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          next: __S(393, __c12, 9),
+          previous: __S(394, __c12, 10),
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase165" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          functionDefaultMemoryType: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase166Next" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          functionDefaultMemoryType: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase166Previous" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          next: __S(396, __c12, 12),
+          previous: __S(397, __c12, 13),
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase166" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          functionDefaultRegions: __S(65, __c2, 1),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase167Next" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          functionDefaultRegions: S.NullOr(__S(65, __c2, 1)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase167Previous" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          next: __S(399, __c12, 15),
+          previous: __S(400, __c12, 16),
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase167" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          functionZeroConfigFailover: S.Boolean,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase168Next" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          functionZeroConfigFailover: S.NullOr(S.Boolean),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase168Previous" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          next: __S(402, __c12, 18),
+          previous: __S(403, __c12, 19),
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase168" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          previewDeploymentSuffix: S.NullOr(S.String),
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase169" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          newProjectName: S.String,
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase170" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          gitProvider: S.String,
+          gitRepoId: S.String,
+          gitRepositoryName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase171Next" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          next: __S(407, __c12, 23),
+          previous: S.optional(__S(407, __c12, 23)),
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase171" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          gitProvider: S.String,
+          gitRepoId: S.String,
+          gitRepositoryName: S.String,
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase172" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          onPullRequest: S.Boolean,
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase173" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          onCommit: S.Boolean,
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase174" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          disableRepositoryDispatchEvents: S.Boolean,
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase175" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          createDeployments: S.String,
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase176" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String,
+          projectName: S.String,
+          requireVerifiedCommits: S.NullOr(S.Boolean),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase177" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          requireVerifiedCommits: S.Boolean,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase178" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          disableRepositoryDispatchEvents: S.Boolean,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase179" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          gitCommitStatus: S.Boolean,
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase180" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          gitLFS: S.Boolean,
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase181" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          propagateFailures: S.Boolean,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase182ConsolidatedGitCommitStatus" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          consolidatedGitCommitStatus: S.NullOr(__S(419, __c13, 3)),
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase182" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          commandForIgnoringBuildStep: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase183Next" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          next: __S(421, __c13, 5),
+          previous: __S(421, __c13, 5),
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase183" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          configuredBy: S.optional(S.String),
+          domain: S.String,
+          gitBranch: S.NullOr(S.String),
+          projectId: S.String,
+          projectName: S.String,
+          redirect: S.NullOr(S.String),
+          redirectStatusCode: S.NullOr(S.Number),
+          target: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase184" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          domain: S.String,
+          projectId: S.String,
+          projectName: S.String,
+          redirect: S.optional(S.NullOr(S.String)),
+          redirectStatusCode: S.optional(S.NullOr(S.Number)),
+          target: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase185" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          domain: S.String,
+          newProjectId: S.String,
+          newProjectName: S.String,
+          oldProjectId: S.String,
+          oldProjectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase186" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          domain: S.String,
+          projectId: S.String,
+          projectName: S.String,
+          redirect: S.optional(S.NullOr(S.String)),
+          redirectStatusCode: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase187" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          membershipCreatedAt: S.Number,
+          projectId: S.String,
+          role: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase188ProjectsItem" });
+    case 12:
+      return S.Array(__S(427, __c13, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          uid: S.String,
+          username: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase188TeamMembership" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          directoryType: S.optional(S.String),
+          projects: __S(428, __c13, 12),
+          teamMembership: S.optional(__S(429, __c13, 13)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase188" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          configuredBy: S.optional(S.NullOr(S.String)),
+          domain: S.String,
+          prevConfiguredBy: S.optional(S.NullOr(S.String)),
+          projectId: S.String,
+          projectName: S.String,
+          target: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase189" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          newProjectId: S.optional(S.String),
+          newProjectName: S.String,
+          originAccountName: S.String,
+          previousProjectId: S.optional(S.String),
+          previousProjectName: S.String,
+          transferId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase190" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          destinationAccountName: S.NullOr(S.String),
+          previousProjectId: S.optional(S.String),
+          projectName: S.String,
+          transferId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase191" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          destinationAccountId: S.String,
+          destinationAccountName: S.String,
+          originAccountName: S.String,
+          projectId: S.String,
+          projectName: S.String,
+          transferId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase192" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          destinationAccountName: S.String,
+          newProjectId: S.optional(S.String),
+          newProjectName: S.String,
+          previousProjectId: S.optional(S.String),
+          previousProjectName: S.String,
+          transferId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase193" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String,
+          projectName: S.String,
+          source: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase194" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          value: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase195OldOptionsAllowlistPathsItem" });
+    case 22:
+      return S.Array(__S(437, __c13, 21));
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          paths: __S(438, __c13, 22),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase195OldOptionsAllowlist" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          oldOptionsAllowlist: S.optional(S.NullOr(__S(439, __c13, 23))),
+          optionsAllowlist: S.optional(S.NullOr(__S(439, __c13, 23))),
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase195" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          deploymentType: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase196OldPasswordProtectionCase0" });
+    case 26:
+      return S.Union([__S(441, __c13, 25), S.String]);
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          oldPasswordProtection: S.NullOr(__S(442, __c13, 26)),
+          passwordChanged: S.optional(S.Boolean),
+          passwordProtection: S.NullOr(__S(442, __c13, 26)),
+          projectId: S.optional(S.String),
+          projectName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase196" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          enableBuilds: S.optional(S.Boolean),
+          enableFunctions: S.optional(S.Boolean),
+          envId: S.String,
+          perimeterId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase197NextItem" });
+    case 29:
+      return S.Array(__S(444, __c13, 28));
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          next: __S(445, __c13, 29),
+          previous: __S(445, __c13, 29),
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase197" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          consent: S.String,
+          projectId: S.optional(S.String),
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase198" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String,
+          projectName: S.String,
+          removeVercelRequestHeaders: S.Boolean,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase199" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase200RollbackDescriptionPrincipalCase0Project" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          project: __S(449, __c14, 1),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase200RollbackDescriptionPrincipalCase0" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          clientId: S.optional(S.String),
+          id: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase200RollbackDescriptionPrincipalCase1App" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          app: __S(451, __c14, 3),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase200RollbackDescriptionPrincipalCase1" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          configurationId: S.String,
+          integrationId: S.String,
+        }),
+      ).annotate({
+        identifier: "UserEventPayloadCase200RollbackDescriptionPrincipalCase2Integration",
+      });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          integration: __S(453, __c14, 5),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase200RollbackDescriptionPrincipalCase2" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase200RollbackDescriptionPrincipalCase3" });
+    case 8:
+      return S.Union([__S(452, __c14, 4), __S(454, __c14, 6)]);
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          via: S.NullOr(__S(456, __c14, 8)),
+          user: __S(449, __c14, 1),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase200RollbackDescriptionPrincipalCase4" });
+    case 10:
+      return S.Union([
+        __S(450, __c14, 2),
+        __S(452, __c14, 4),
+        __S(454, __c14, 6),
+        __S(455, __c14, 7),
+        __S(457, __c14, 9),
+      ]);
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.Number,
+          description: S.String,
+          principal: S.optional(__S(458, __c14, 10)),
+          userId: S.optional(S.String),
+          username: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase200RollbackDescription" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          deploymentId: S.String,
+          projectAccountId: S.String,
+          projectId: S.String,
+          projectName: S.String,
+          rollbackDescription: S.optional(__S(459, __c14, 11)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase200" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String,
+          projectName: S.String,
+          targetDeploymentId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase201" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String,
+          projectName: S.String,
+          targetDeploymentId: S.optional(S.String),
+          newTargetPercentage: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase202" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          failoverRegions: S.optional(__S(65, __c2, 1)),
+          projectId: S.String,
+          projectName: S.String,
+          region: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase203" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          issuerMode: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase204Next" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          issuerMode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase204Previous" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          next: __S(464, __c14, 16),
+          previous: __S(465, __c14, 17),
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase204" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          customerSupportCodeVisibility: S.Boolean,
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase205" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          gitForkProtection: S.Boolean,
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase206" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String,
+          projectName: S.String,
+          protectedSourcemaps: S.Boolean,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase207" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          inheritDeploymentProtection: S.Boolean,
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase208" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String,
+          projectName: S.String,
+          publicSource: S.Boolean,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase209" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          expiration: S.optional(S.String),
+          expirationCanceled: S.optional(S.String),
+          expirationErrored: S.optional(S.String),
+          expirationProduction: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase210Next" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          next: __S(472, __c14, 24),
+          previous: __S(472, __c14, 24),
+          projectId: S.optional(S.String),
+          projectName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase210" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          skewProtectionBoundaryAt: S.Number,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase211Next" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          skewProtectionBoundaryAt: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase211Previous" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          next: __S(474, __c14, 26),
+          previous: __S(475, __c14, 27),
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase211" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          skewProtectionMaxAge: S.Number,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase212Next" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          skewProtectionMaxAge: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase212Previous" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          next: __S(477, __c14, 29),
+          previous: __S(478, __c14, 30),
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase212" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          skewProtectionAllowedDomains: __S(65, __c2, 1),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase213Next" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          skewProtectionAllowedDomains: S.optional(__S(65, __c2, 1)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase213Previous" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          next: __S(480, __c15, 0),
+          previous: __S(481, __c15, 1),
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase213" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          april2026SecurityIncidentMigrationAppliedFrom: S.optional(S.NullOr(S.String)),
+          cve55182MigrationAppliedFrom: S.optional(S.NullOr(S.String)),
+          deploymentType: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase214OldSsoProtectionCase0" });
+    case 4:
+      return S.Union([__S(483, __c15, 3), S.String]);
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          oldSsoProtection: S.NullOr(__S(484, __c15, 4)),
+          projectId: S.optional(S.String),
+          projectName: S.optional(S.String),
+          ssoProtection: S.NullOr(__S(484, __c15, 4)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase214" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          buildRegion: S.optional(S.String),
+          builds: S.optional(S.Boolean),
+          enabled: S.Boolean,
+          regions: S.optional(__S(65, __c2, 1)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase215NextProjectStaticIps" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          staticIps: __S(486, __c15, 6),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase215NextProject" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          project: __S(487, __c15, 7),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase215Next" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          next: __S(488, __c15, 8),
+          previous: __S(488, __c15, 8),
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase215" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          addedAddresses: S.optional(S.NullOr(__S(65, __c2, 1))),
+          oldTrustedIps: S.optional(S.NullOr(S.String)),
+          projectId: S.String,
+          projectName: S.String,
+          removedAddresses: S.optional(S.NullOr(__S(65, __c2, 1))),
+          trustedIps: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase216" });
+    case 11:
+      return S.Array(__S(205, __c6, 13));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          addedProjects: __S(491, __c15, 11),
+          addedProviders: __S(65, __c2, 1),
+          enableVercelCiSameRepository: S.optional(S.Boolean),
+          projectId: S.String,
+          projectName: S.String,
+          removedProjects: __S(491, __c15, 11),
+          removedProviders: __S(65, __c2, 1),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase217" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          alias: S.String,
+          projectId: S.optional(S.String),
+          sandboxId: S.optional(S.String),
+          sandboxName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase218" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          instances: S.Number,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase219" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          email: S.String,
+          verified: S.Boolean,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase220" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          email: S.String,
+          verified: S.Boolean,
+          actorId: S.String,
+          actorName: S.optional(S.String),
+          actorType: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase221" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          email: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase222" });
+    case 18:
+      return S.Union([S.String, __S(191, __c5, 31)]);
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          name: __S(498, __c15, 18),
+          uid: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase223" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          newName: S.String,
+          oldName: S.String,
+          uid: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase224" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          firstEnabledAt: S.optional(S.Number),
+          projectId: S.optional(S.String),
+          projectName: S.optional(S.String),
+          updatedAt: S.Number,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase225" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          bio: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase226" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          max: S.Number,
+          min: S.Number,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase227ScalingRulesValue" });
+    case 24:
+      return S.Record(S.String, __S(503, __c15, 23));
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          max: S.Number,
+          min: S.Number,
+          scalingRules: __S(504, __c15, 24),
+          url: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase227" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          sampleRatePercent: S.NullOr(S.Number),
+          spendLimitInDollars: S.NullOr(S.Number),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase228Previous" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          analyticsId: S.optional(S.String),
+          previous: __S(506, __c15, 26),
+          projectId: S.optional(S.String),
+          projectName: S.optional(S.String),
+          sampleRatePercent: S.NullOr(S.Number),
+          spendLimitInDollars: S.NullOr(S.Number),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase228" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          storeType: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase229" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          access: S.optional(S.String),
+          computeUnitsMax: S.optional(S.Number),
+          computeUnitsMin: S.optional(S.Number),
+          id: S.String,
+          name: S.optional(S.String),
+          suspendTimeoutSeconds: S.optional(S.Number),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase230" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          ownerId: S.optional(S.String),
+          store: __S(205, __c6, 13),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase231" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          access: S.optional(S.String),
+          computeUnitsMax: S.optional(S.Number),
+          computeUnitsMin: S.optional(S.Number),
+          id: S.String,
+          name: S.optional(S.String),
+          suspendTimeoutSeconds: S.optional(S.Number),
+          type: S.String,
+          locked: S.Boolean,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase232" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          actorId: S.optional(S.String),
+          actorType: S.optional(S.String),
+          caseNumber: S.optional(S.String),
+          client: S.optional(S.String),
+          reason: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase233" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          slug: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase234" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          disabled: S.optional(S.Boolean),
+          actorName: S.optional(S.String),
+          actorType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase235" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          isSystemInitiated: S.optional(S.Boolean),
+          next: S.optional(S.String),
+          previous: S.optional(S.String),
+          reason: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase236" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.String,
+          slug: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase237ReasonsItem" });
+    case 5:
+      return S.Array(__S(516, __c16, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          confirmed: S.Boolean,
+          confirmedAt: S.optional(S.Number),
+          role: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase237RemovedUsersValue" });
+    case 7:
+      return S.Record(S.String, __S(518, __c16, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          by: S.String,
+          byUid: S.optional(S.String),
+          reasons: S.optional(__S(517, __c16, 5)),
+          removedMemberCount: S.optional(S.Number),
+          removedUsers: S.optional(__S(519, __c16, 7)),
+          slug: S.String,
+          teamId: S.String,
+          timestamp: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase237" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          domain: S.optional(S.String),
+          enabled: S.Boolean,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase238" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.NullOr(S.Boolean),
+          environment: S.String,
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase239" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.String,
+          environment: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase240" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          emailDomain: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase241" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          bitbucketUsername: S.optional(S.NullOr(S.String)),
+          githubUsername: S.optional(S.NullOr(S.String)),
+          gitlabUsername: S.optional(S.NullOr(S.String)),
+          gitUsername: S.optional(S.String),
+          teamId: S.optional(S.String),
+          teamName: S.String,
+          updatedUid: S.optional(S.String),
+          username: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase242" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          email: S.String,
+          username: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase243DeletedUser" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          automated: S.optional(S.Boolean),
+          bitbucketUsername: S.optional(S.NullOr(S.String)),
+          deletedUid: S.optional(S.String),
+          deletedUser: S.optional(__S(526, __c16, 14)),
+          directoryType: S.optional(S.String),
+          githubUsername: S.optional(S.NullOr(S.String)),
+          gitlabUsername: S.optional(S.NullOr(S.String)),
+          newPlan: S.optional(S.String),
+          previousPlan: S.optional(S.String),
+          reason: S.optional(S.String),
+          role: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase243" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          username: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase244User" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          entitlement: S.String,
+          user: __S(528, __c16, 16),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase244" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          entitlement: S.String,
+          previousCanceledAt: S.optional(S.String),
+          user: __S(528, __c16, 16),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase245" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          directoryType: S.optional(S.String),
+          entitlement: S.String,
+          user: __S(528, __c16, 16),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase246" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          email: S.String,
+          name: S.optional(S.String),
+          userId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase247InvitedBy" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          entitlements: S.optional(__S(65, __c2, 1)),
+          invitedBy: S.optional(__S(532, __c16, 20)),
+          origin: S.optional(S.String),
+          role: S.optional(S.String),
+          teamPermissions: S.optional(__S(65, __c2, 1)),
+          teamRoles: S.optional(__S(65, __c2, 1)),
+          teamSlug: S.optional(S.String),
+          uid: S.optional(S.String),
+          updatedUid: S.optional(S.String),
+          updatedUser: S.optional(__S(526, __c16, 14)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase247" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          bitbucketUsername: S.optional(S.String),
+          githubUsername: S.optional(S.String),
+          gitlabUsername: S.optional(S.String),
+          gitUsername: S.optional(S.String),
+          requestedTeamName: S.String,
+          requestedTeamSlug: S.optional(S.String),
+          requestedUserName: S.optional(S.String),
+          source: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase248" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          nextConcurrentBuilds: S.Number,
+          previousConcurrentBuilds: S.Number,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase249" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          end: S.Number,
+          start: S.Number,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase250Trial" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          plan: S.String,
+          trial: S.optional(S.NullOr(__S(536, __c16, 24))),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase250" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          convertedFromTrial: S.Boolean,
+          invoiceId: S.String,
+          plan: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase251" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          inviteCode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase252" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase253" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          actorId: S.String,
+          actorName: S.optional(S.String),
+          actorType: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase254" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          remoteCaching: S.optional(__S(67, __c2, 3)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase255" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          deletedCount: S.Number,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase256" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          enrolled: S.optional(S.Boolean),
+          actorName: S.optional(S.String),
+          actorType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase257" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase258" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          scope: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase259" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          enforced: S.Boolean,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase260" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          accessGroupId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase261NextValueCase0" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          teamPermissions: S.optional(__S(128, __c4, 0)),
+          teamRoles: __S(128, __c4, 0),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase261NextValueCase1" });
+    case 6:
+      return S.Union([__S(548, __c17, 4), __S(549, __c17, 5), S.String]);
+    case 7:
+      return S.Record(S.String, __S(550, __c17, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          next: S.optional(__S(551, __c17, 7)),
+          previous: S.optional(__S(551, __c17, 7)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase261" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          domain: S.String,
+          ips: __S(65, __c2, 1),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase262" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          tokenTypes: __S(65, __c2, 1),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase263" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          alertGroupId: S.optional(S.String),
+          projectIds: S.optional(__S(65, __c2, 1)),
+          types: S.optional(__S(65, __c2, 1)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase264Filters" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          exportId: S.String,
+          filters: S.optional(__S(555, __c17, 11)),
+          format: S.String,
+          from: S.Number,
+          to: S.Number,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase264" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          fileId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase265" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          slug: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase266" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          slug: S.optional(S.String),
+          actorId: S.String,
+          actorName: S.optional(S.String),
+          actorType: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase267" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          env: S.optional(S.String),
+          rate: S.Number,
+          requestPath: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase268SamplingItem" });
+    case 17:
+      return S.Array(__S(560, __c17, 16));
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String,
+          projectName: S.String,
+          sampling: S.optional(__S(561, __c17, 17)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase268" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          reason: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase269" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          actorId: S.optional(S.String),
+          actorName: S.optional(S.String),
+          actorType: S.optional(S.String),
+          reason: S.optional(S.String),
+          recoveryCodes: S.Number,
+          totp: S.Boolean,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase270" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          deletedAt: S.optional(S.NullOr(S.Number)),
+          username: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase271" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          deletedAt: S.optional(S.NullOr(S.Number)),
+          username: S.String,
+          actorId: S.String,
+          actorName: S.optional(S.String),
+          actorType: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase272" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          username: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase273" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          teamName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase274" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          teamId: S.String,
+          teamName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase275" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          actorId: S.String,
+          actorType: S.String,
+          reason: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase276" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          actorId: S.String,
+          actorType: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase277" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          actorId: S.String,
+          actorType: S.String,
+          enabled: S.Boolean,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase278" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          actorId: S.String,
+          actorType: S.String,
+          autoBlockPrevented: S.Boolean,
+          preventUntil: S.optional(S.Number),
+          reason: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase279" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          email: S.String,
+          prevEmail: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase280" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          email: S.String,
+          prevEmail: S.String,
+          actorId: S.String,
+          actorName: S.optional(S.String),
+          actorType: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase281" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          authoritative: S.Boolean,
+          basis: S.String,
+          emailDomain: S.String,
+          emailVerified: S.Boolean,
+          hostedDomainMatch: S.Boolean,
+          mxOutcome: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase282Decision" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          decision: __S(576, __c18, 0),
+          outcome: S.String,
+          provider: S.String,
+          providerSubjectId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase282" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          username: S.String,
+          actorId: S.String,
+          actorName: S.optional(S.String),
+          actorType: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase283" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          ciEnabled: S.Boolean,
+          organizationId: S.String,
+          repository: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase284" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          cadence: S.String,
+          projectIds: __S(65, __c2, 1),
+          scope: S.optional(S.String),
+          team: __S(215, __c6, 23),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase285" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          issuerUrls: __S(65, __c2, 1),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase286Next" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          next: __S(581, __c18, 5),
+          previous: __S(581, __c18, 5),
+          scope: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase286" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          checkId: S.String,
+          checkName: S.String,
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase287" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          targets: __S(65, __c2, 1),
+        }),
+      ).annotate({ identifier: "DeploymentCheckUpdatedPayloadNext" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          checkId: S.String,
+          checkName: S.String,
+          next: S.optional(__S(584, __c18, 8)),
+          previous: S.optional(__S(584, __c18, 8)),
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "DeploymentCheckUpdatedPayload" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          meta: __S(187, __c5, 27),
+          name: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase289Deployment" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          deployment: __S(586, __c18, 10),
+          deploymentId: S.String,
+          projectId: S.optional(S.String),
+          url: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase289" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          actorAccountId: S.NullOr(S.String),
+          actorLogin: S.NullOr(S.String),
+          destinationBranch: S.NullOr(S.String),
+          destinationRepo: S.String,
+          failureCode: S.optional(S.String),
+          failureStage: S.optional(S.String),
+          installationId: S.NullOr(S.String),
+          outcome: S.String,
+          provider: S.String,
+          resultCommitSha: S.NullOr(S.String),
+          sourceCommitSha: S.NullOr(S.String),
+          sourceRepo: S.NullOr(S.String),
+          usedAppToken: S.Boolean,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase290" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          claimed: S.Boolean,
+          externalId: S.String,
+          name: S.optional(S.String),
+          namespace: S.optional(S.String),
+          namespaceId: S.String,
+          projectId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase291" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          organizationId: S.optional(S.String),
+          repository: S.optional(S.String),
+          repositoryId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase292" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          commitSha: S.String,
+          invocationId: S.String,
+          organizationId: S.String,
+          pullRequestNumber: S.Number,
+          repository: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase293" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          attempt: S.Number,
+          invocationId: S.String,
+          mode: S.String,
+          organizationId: S.String,
+          repository: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase294" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          analysisId: S.String,
+          commitSha: S.String,
+          organizationId: S.String,
+          repository: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase295" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          actorAccountId: S.NullOr(S.Number),
+          actorLogin: S.String,
+          gitOwnerName: S.String,
+          gitRepositoryName: S.String,
+          headSha: S.String,
+          isAuthor: S.optional(S.Boolean),
+          prNumber: S.Number,
+          reviewUrl: S.String,
+          team: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase296" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          autoAddReviewers: S.Boolean,
+          enabled: S.Boolean,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase297Next" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          gitOwnerName: S.String,
+          gitRepositoryName: S.String,
+          next: __S(595, __c18, 19),
+          previous: __S(595, __c18, 19),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase297" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          boardId: S.String,
+          grantId: S.String,
+          operationId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase298" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          boardId: S.String,
+          operationId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase299" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          boardId: S.optional(S.String),
+          name: S.optional(S.String),
+          actorName: S.optional(S.String),
+          actorType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase300" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          boardId: S.String,
+          fields: __S(65, __c2, 1),
+          name: S.String,
+          operationId: S.String,
+          previousName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase301" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          boardId: S.String,
+          environment: S.String,
+          name: S.String,
+          operationId: S.String,
+          projectId: S.String,
+          userId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase302" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          boardId: S.String,
+          channelId: S.String,
+          operationId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase303" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          boardId: S.String,
+          channelId: S.String,
+          environment: S.String,
+          name: S.optional(S.String),
+          operationId: S.String,
+          projectId: S.String,
+          userId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase304" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          boardId: S.String,
+          channelId: S.String,
+          fields: __S(65, __c2, 1),
+          operationId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase305" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          boardId: S.String,
+          channelId: S.String,
+          environment: S.optional(S.String),
+          operationId: S.String,
+          projectId: S.optional(S.String),
+          source: S.String,
+          syncId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase306" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          boardId: S.String,
+          operationId: S.String,
+          visibility: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase307" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          boardId: S.String,
+          environments: __S(65, __c2, 1),
+          operationId: S.String,
+          projectId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase308" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          boardId: S.String,
+          operationId: S.String,
+          projectId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase309" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          operationId: S.String,
+          schemaId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase310" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          accessPolicy: __S(205, __c6, 13),
+          parentAccessPolicy: S.optional(__S(205, __c6, 13)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase311" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          addedRestrictions: S.optional(__S(65, __c2, 1)),
+          descriptionChanged: S.optional(S.Boolean),
+          removedRestrictions: S.optional(__S(65, __c2, 1)),
+          updatedRestrictions: S.optional(__S(65, __c2, 1)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase312Changes" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          accessPolicy: __S(205, __c6, 13),
+          changes: S.optional(__S(611, __c19, 3)),
+          parentAccessPolicy: S.optional(S.NullOr(__S(205, __c6, 13))),
+          previousName: S.optional(S.String),
+          previousParentAccessPolicy: S.optional(__S(205, __c6, 13)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase312" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          accessPolicy: __S(205, __c6, 13),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase313" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          kind: S.String,
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase314Member" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          accessPolicy: __S(215, __c6, 23),
+          member: __S(614, __c19, 6),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase314" });
+    case 8:
+      return S.Array(S.Number);
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          alertThresholds: S.optional(__S(616, __c19, 8)),
+          expiresAt: S.optional(S.Number),
+          limitAmount: S.Number,
+          refreshPeriod: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase315Budget" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          accessPolicy: S.optional(__S(215, __c6, 23)),
+          apiKey: __S(205, __c6, 13),
+          budget: S.optional(S.NullOr(__S(617, __c19, 9))),
+          bypassAll: S.optional(S.Boolean),
+          zdrExemption: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase315" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          apiKey: __S(205, __c6, 13),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase316" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          apiKey: __S(205, __c6, 13),
+          budget: S.optional(S.NullOr(__S(617, __c19, 9))),
+          change: S.String,
+          justification: S.optional(S.String),
+          previousBudget: S.optional(S.NullOr(__S(617, __c19, 9))),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase317" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          deferredInvoiceTargetBalance: S.String,
+          maximumMonthlySpend: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase318Commitment" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          maximumMonthlySpend: S.NullOr(S.String),
+          minimumBalance: S.String,
+          targetBalance: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase318PreviousCase0" });
+    case 15:
+      return S.Union([__S(622, __c19, 14), __S(621, __c19, 13)]);
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          change: S.String,
+          commitment: S.optional(__S(621, __c19, 13)),
+          previous: S.optional(__S(623, __c19, 15)),
+          settings: S.optional(__S(622, __c19, 14)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase318" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          memberCount: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase319AutoRouter" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          autoRouter: __S(625, __c19, 17),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase319" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          autoRouter: __S(625, __c19, 17),
+          changedFields: S.optional(__S(128, __c4, 0)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase320" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          alertThresholds: S.optional(__S(616, __c19, 8)),
+          expiresAt: S.optional(S.Number),
+          limitAmount: S.Number,
+          refreshPeriod: S.String,
+          appliesTo: S.optional(__S(128, __c4, 0)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase321Budget" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          budget: S.optional(S.NullOr(__S(628, __c19, 20))),
+          change: S.String,
+          justification: S.optional(S.String),
+          previousBudget: S.optional(S.NullOr(__S(628, __c19, 20))),
+          scopeType: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase321" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          providerSlug: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase322Credential" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          credential: __S(630, __c19, 22),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase322" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          active: S.optional(S.Boolean),
+          keyReplaced: S.optional(S.Boolean),
+          previousName: S.optional(S.String),
+          zeroDataRetention: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase323Changes" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          changes: S.optional(__S(632, __c19, 24)),
+          credential: __S(630, __c19, 22),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase323" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          added: __S(65, __c2, 1),
+          changed: __S(65, __c2, 1),
+          credential: __S(630, __c19, 22),
+          removed: __S(65, __c2, 1),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase324" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase325" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          amount: S.String,
+          purchaseIntentId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase326" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          from: S.Boolean,
+          to: S.Boolean,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase327PiiRedaction" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          moderationPolicyCount: S.Number,
+          piiRedaction: __S(637, __c19, 29),
+          policiesAdded: __S(65, __c2, 1),
+          policiesModified: __S(65, __c2, 1),
+          policiesRemoved: __S(65, __c2, 1),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase327" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          countries: __S(65, __c2, 1),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase328" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          mode: S.String,
+          via: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase329" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          previousKind: S.NullOr(S.String),
+          via: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase330" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          endpointOrigin: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase331" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          endpointOrigin: S.String,
+          host: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase332" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          failureMode: S.optional(S.String),
+          mode: S.optional(S.String),
+          rolloutPercent: S.optional(S.Number),
+          timeoutMs: S.optional(S.Number),
+          via: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase333" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          previousSecretGracePeriodHours: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase334" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          headerNames: __S(65, __c2, 1),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase335" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          regions: __S(65, __c2, 1),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase336" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          added: __S(65, __c2, 1),
+          removed: __S(65, __c2, 1),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase337" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          actorName: S.optional(S.String),
+          actorType: S.optional(S.String),
+          locked: __S(65, __c2, 1),
+          unlocked: __S(65, __c2, 1),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase338" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          providerSlug: S.String,
+          slug: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase339PrivateModel" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          privateModel: __S(650, __c20, 10),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase339" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          privateModel: __S(513, __c16, 1),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase340" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          privateProvider: __S(513, __c16, 1),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase341" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          displayName: S.optional(S.String),
+          id: S.String,
+          memberCount: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase342Router" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          router: __S(654, __c20, 14),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase342" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          changedFields: S.optional(__S(128, __c4, 0)),
+          router: __S(654, __c20, 14),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase343" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          model: S.optional(S.String),
+          rewriteModel: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase344Rule" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          rule: __S(657, __c20, 17),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase344" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          changedFields: S.optional(__S(128, __c4, 0)),
+          enabled: S.optional(S.Boolean),
+          previousRewriteModel: S.optional(S.String),
+          rule: __S(657, __c20, 17),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase345" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          appId: S.optional(S.String),
+          appName: S.optional(S.String),
+          budget: S.optional(S.NullOr(__S(617, __c19, 9))),
+          change: S.String,
+          justification: S.optional(S.String),
+          previousBudget: S.optional(S.NullOr(__S(617, __c19, 9))),
+          projectId: S.optional(S.String),
+          projectName: S.optional(S.String),
+          scopeType: S.String,
+          userId: S.optional(S.String),
+          userName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase346" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          ceilingDays: S.optional(S.Number),
+          ceilingMode: S.String,
+          defaultDays: S.optional(S.Number),
+          defaultMode: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase347Retention" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          retention: __S(661, __c20, 21),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase347" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          previousRetention: S.optional(S.String),
+          retention: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase348" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          displayName: S.optional(S.String),
+          id: S.String,
+          modelSlug: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase349VirtualModelConfig" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          virtualModelConfig: __S(664, __c20, 24),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase349" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          changedFields: S.optional(__S(128, __c4, 0)),
+          virtualModelConfig: __S(664, __c20, 24),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase350" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          ownerId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase351" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          branch: S.optional(S.String),
+          databaseId: S.String,
+          deploymentId: S.optional(S.String),
+          environment: S.String,
+          projectId: S.String,
+          projectName: S.String,
+          region: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase352" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          branch: S.optional(S.String),
+          databaseId: S.String,
+          environment: S.String,
+          projectId: S.String,
+          projectName: S.String,
+          expiresAt: S.Number,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase353" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          command: S.NullOr(S.String),
+          rowCount: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase354QueriesItem" });
+    case 31:
+      return S.Array(__S(670, __c20, 30));
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          branch: S.optional(S.String),
+          databaseId: S.String,
+          environment: S.String,
+          projectId: S.String,
+          projectName: S.String,
+          errorCode: S.NullOr(S.String),
+          failedQueryIndex: S.NullOr(S.Number),
+          queries: __S(671, __c20, 31),
+          queryCount: S.Number,
+          queryType: S.String,
+          readonly: S.Boolean,
+          rolledBack: S.Boolean,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase354" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          poolTier: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase355Next" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          next: __S(673, __c21, 1),
+          previous: __S(673, __c21, 1),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase355" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          connections: S.Number,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase356Next" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          branch: S.optional(S.String),
+          databaseId: S.String,
+          environment: S.String,
+          projectId: S.String,
+          projectName: S.String,
+          region: S.String,
+          next: __S(675, __c21, 3),
+          previous: __S(675, __c21, 3),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase356" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String,
+          projectName: S.String,
+          srcImages: __S(65, __c2, 1),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase357" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String,
+          projectName: S.String,
+          tags: __S(65, __c2, 1),
+          target: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase358" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          path: S.String,
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase359" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase360" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          expiresAt: S.optional(S.NullOr(S.Number)),
+          projectId: S.String,
+          scope: S.String,
+          source: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase361" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String,
+          scope: S.String,
+          source: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase362" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          configVersion: __S(66, __c2, 2),
+          projectId: S.String,
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase363" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          configVersion: __S(66, __c2, 2),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase364" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          configChangeCount: S.optional(S.Number),
+          configChanges: S.optional(__S(323, __c10, 3)),
+          configVersion: __S(66, __c2, 2),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase365" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          id: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase366ConfigChangesItem" });
+    case 15:
+      return S.Array(__S(686, __c21, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          configChangeCount: S.optional(S.Number),
+          configChanges: S.optional(__S(687, __c21, 15)),
+          configVersion: __S(66, __c2, 2),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase366" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          configChangeCount: S.Number,
+          configChanges: __S(323, __c10, 3),
+          configVersion: S.Number,
+          projectId: S.String,
+          projectName: S.optional(S.String),
+          restore: S.Boolean,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase367" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.optional(S.String),
+          active: S.Boolean,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase368RuleGroupsValue" });
+    case 19:
+      return S.Record(S.String, __S(690, __c21, 18));
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String,
+          ruleGroups: __S(691, __c21, 19),
+          rulesetName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase368" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.optional(S.String),
+          active: S.Boolean,
+          projectId: S.String,
+          rulesetName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase369" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          consumerProjectId: S.String,
+          consumerProjectName: S.optional(S.String),
+          projectId: S.String,
+          projectName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase370" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase371" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          environment: S.String,
+          expiresIn: S.Number,
+          flags: __S(65, __c2, 1),
+          projectId: S.String,
+          projectIds: __S(65, __c2, 1),
+          projectName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase372" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          newOwnerId: S.String,
+          previousOwnerId: S.String,
+          projectId: S.String,
+          projectName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase373" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          edgeConfigDigest: S.String,
+          edgeConfigId: S.String,
+          edgeConfigSlug: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase374" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          edgeConfigDigest: S.String,
+          edgeConfigId: S.String,
+          edgeConfigSlug: S.String,
+          edgeConfigBackupVersionId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase375" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          edgeConfigId: S.String,
+          edgeConfigSchema: S.optional(S.Unknown),
+          edgeConfigSlug: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase376" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          edgeConfigDigest: S.optional(S.String),
+          edgeConfigId: S.String,
+          edgeConfigSlug: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase377" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          slug: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase378EdgeConfig" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          slug: S.optional(S.String),
+          type: S.String,
+          username: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase378FromAccount" });
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          edgeConfig: __S(702, __c21, 30),
+          fromAccount: __S(703, __c21, 31),
+          toAccount: __S(703, __c21, 31),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase378" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          edgeConfigId: S.String,
+          edgeConfigSlug: S.String,
+          edgeConfigTokenId: S.String,
+          label: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase379" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          edgeConfigId: S.String,
+          edgeConfigSlug: S.String,
+          edgeConfigTokenIds: __S(65, __c2, 1),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase380" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          canceledAt: S.optional(S.Number),
+          disabledAt: S.optional(S.Number),
+          enabledAt: S.optional(S.Number),
+          hasData: S.optional(S.Boolean),
+          id: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase381PrevProjectWebAnalytics" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          prevProjectWebAnalytics: S.optional(S.NullOr(__S(707, __c22, 3))),
+          projectId: S.String,
+          projectName: S.String,
+          projectWebAnalytics: S.optional(__S(707, __c22, 3)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase381" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          documentId: S.String,
+          fingerprint: S.String,
+          slug: S.String,
+          title: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase382" });
+    case 6:
+      return S.Array(__S(709, __c22, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.Number,
+          documents: __S(710, __c22, 6),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase383" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          protectedProjectCount: S.Number,
+          protectionEnabled: S.Boolean,
+          vulnerabilities: __S(65, __c2, 1),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase384" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          configuration: __S(205, __c6, 13),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase385" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          configuration: __S(215, __c6, 23),
+          newName: S.String,
+          team: __S(205, __c6, 13),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase386" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          version: S.Number,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase387Perimeter" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          perimeter: __S(715, __c22, 11),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase387" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          perimeter: __S(715, __c22, 11),
+          sourceVersion: S.Number,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase388" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          awsServiceName: S.String,
+          configurationId: S.String,
+          id: S.String,
+          name: S.String,
+          privateDnsNames: S.optional(__S(65, __c2, 1)),
+          vercelRegion: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase389Endpoint" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          endpoint: __S(718, __c22, 14),
+          networkName: S.optional(S.String),
+          scope: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase389" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          awsServiceName: S.String,
+          id: S.String,
+          name: S.String,
+          privateDnsNames: S.optional(__S(65, __c2, 1)),
+          projectId: S.String,
+          vercelRegion: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase390Endpoint" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          endpoint: __S(720, __c22, 16),
+          projectName: S.optional(S.String),
+          scope: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase390" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          privateLinkEndpoint: __S(205, __c6, 13),
+          projectId: S.String,
+          projectName: S.optional(S.String),
+          scope: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase391" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          awsState: S.String,
+          previousStatus: S.String,
+          status: S.String,
+          endpoint: __S(205, __c6, 13),
+          projectId: S.String,
+          scope: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase392" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          awsState: S.String,
+          previousStatus: S.String,
+          status: S.String,
+          configurationId: S.String,
+          endpoint: __S(205, __c6, 13),
+          scope: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase393" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          current: __S(718, __c22, 14),
+          networkName: S.optional(S.String),
+          prev: __S(718, __c22, 14),
+          scope: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase394" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          current: __S(720, __c22, 16),
+          prev: __S(720, __c22, 16),
+          projectName: S.optional(S.String),
+          scope: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase395" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          environmentIds: S.optional(__S(65, __c2, 1)),
+          name: S.String,
+          privateDnsNames: S.optional(__S(65, __c2, 1)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase396PreviousEndpoint" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          environmentIds: S.optional(__S(65, __c2, 1)),
+          name: S.String,
+          privateDnsNames: S.optional(__S(65, __c2, 1)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase396PrivateLinkEndpoint" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          previousEndpoint: __S(727, __c22, 23),
+          privateLinkEndpoint: __S(728, __c22, 24),
+          projectId: S.String,
+          projectName: S.optional(S.String),
+          scope: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase396" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String,
+          id: S.String,
+          region: S.String,
+          vpcId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase397Peering" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          configuration: __S(215, __c6, 23),
+          peering: __S(730, __c22, 26),
+          team: __S(205, __c6, 13),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase397" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          configuration: __S(215, __c6, 23),
+          peering: __S(215, __c6, 23),
+          team: __S(205, __c6, 13),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase398" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          configuration: __S(215, __c6, 23),
+          newName: S.optional(S.String),
+          peering: __S(215, __c6, 23),
+          team: __S(205, __c6, 13),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase399" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          accessGroup: __S(205, __c6, 13),
+          entitlements: S.optional(__S(65, __c2, 1)),
+          teamPermissions: S.optional(__S(65, __c2, 1)),
+          teamRoles: S.optional(__S(65, __c2, 1)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase400" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          accessGroup: __S(205, __c6, 13),
+          author: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase401" });
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accessGroup: __S(205, __c6, 13),
+          next_role: S.optional(S.NullOr(S.String)),
+          previous_role: S.optional(S.String),
+          project: __S(215, __c6, 23),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase402" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          accessGroup: __S(205, __c6, 13),
+          entitlementsAdded: S.optional(__S(65, __c2, 1)),
+          entitlementsRemoved: S.optional(__S(65, __c2, 1)),
+          name: S.optional(S.String),
+          previousName: S.optional(S.String),
+          previousTeamPermissions: S.optional(__S(65, __c2, 1)),
+          previousTeamRoles: S.optional(__S(65, __c2, 1)),
+          teamPermissions: S.optional(__S(65, __c2, 1)),
+          teamRoles: S.optional(__S(65, __c2, 1)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase403" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          username: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase404User" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          accessGroup: __S(215, __c6, 23),
+          directoryType: S.optional(S.String),
+          user: __S(738, __c23, 2),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase404" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          purpose: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase405ApiKey" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          apiKey: __S(740, __c23, 4),
+          changedFields: __S(65, __c2, 1),
+          previousName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase405" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          appId: S.optional(S.String),
+          appName: S.String,
+          permissions: S.optional(__S(128, __c4, 0)),
+          scopes: __S(128, __c4, 0),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase406" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          appId: S.optional(S.String),
+          appName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase407" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          appId: S.optional(S.String),
+          appName: S.String,
+          nextPermissions: S.optional(__S(128, __c4, 0)),
+          nextScopes: __S(128, __c4, 0),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase408" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(455, __c14, 7),
+          required: S.Boolean,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase409AfterResourcesProjectIds" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          projectIds: __S(745, __c23, 9),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase409AfterResources" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          permissions: S.optional(__S(128, __c4, 0)),
+          resources: S.optional(__S(746, __c23, 10)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase409After" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          after: S.optional(__S(747, __c23, 11)),
+          appId: S.optional(S.String),
+          appName: S.String,
+          before: S.optional(__S(747, __c23, 11)),
+          installationId: S.optional(S.String),
+          organizationId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase409" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          appId: S.optional(S.String),
+          appName: S.String,
+          organizationId: S.optional(S.String),
+          permissions: S.optional(__S(128, __c4, 0)),
+          resources: S.optional(__S(746, __c23, 10)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase410" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          appId: S.optional(S.String),
+          appName: S.String,
+          secretLastFourChars: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase411" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          app: S.optional(__S(205, __c6, 13)),
+          appId: S.optional(S.String),
+          appName: S.String,
+          issuedBefore: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase412" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          appId: S.optional(S.String),
+          appName: S.String,
+          organizationId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase413" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          expiresAt: S.Number,
+          name: S.optional(S.String),
+          originSessionId: S.String,
+          sessionId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase414" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          sessionId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase415" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          avatar: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase416" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          oldPasswordProtection: S.NullOr(__S(441, __c13, 25)),
+          passwordChanged: S.optional(S.Boolean),
+          passwordProtection: S.NullOr(__S(441, __c13, 25)),
+          scope: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase417" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          oldSsoProtection: S.NullOr(__S(483, __c15, 3)),
+          scope: S.String,
+          ssoProtection: S.NullOr(__S(483, __c15, 3)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase418" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          mode: S.NullOr(S.String),
+          previousMode: S.NullOr(S.String),
+          scope: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase419" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          mode: S.String,
+          previousMode: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase420" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          previousRule: __S(497, __c15, 17),
+          team: __S(215, __c6, 23),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase421" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          nextRule: S.optional(__S(497, __c15, 17)),
+          previousRule: S.optional(__S(497, __c15, 17)),
+          team: __S(215, __c6, 23),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase422" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          deletedUid: S.optional(S.String),
+          deletedUser: S.optional(__S(526, __c16, 14)),
+          emailDomain: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase423" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          algorithm: S.String,
+          appId: S.optional(S.String),
+          grantId: S.optional(S.String),
+          issuerId: S.String,
+          issuerName: S.String,
+          issuerUrl: S.optional(S.String),
+          managedBy: S.optional(S.String),
+          origin: S.String,
+          policyKind: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase424" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          issuerId: S.String,
+          issuerName: S.String,
+          managedBy: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase425" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          issuerId: S.String,
+          issuerName: S.String,
+          keyId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase426" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          appId: S.optional(S.String),
+          clientId: S.optional(S.String),
+          environments: S.optional(__S(65, __c2, 1)),
+          grantId: S.optional(S.String),
+          issuerId: S.String,
+          issuerName: S.String,
+          issuerUrl: S.optional(S.String),
+          kind: S.String,
+          projectId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase427" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          appId: S.optional(S.String),
+          changedFields: S.optional(__S(65, __c2, 1)),
+          grantId: S.optional(S.String),
+          issuerId: S.String,
+          issuerName: S.String,
+          issuerUrl: S.optional(S.String),
+          kind: S.String,
+          policyKey: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase428" });
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          appId: S.optional(S.String),
+          grantId: S.optional(S.String),
+          issuerId: S.String,
+          issuerName: S.String,
+          issuerUrl: S.optional(S.String),
+          kind: S.String,
+          policyKey: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase429" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          legacy: S.optional(S.Boolean),
+          origin: S.String,
+          ssoType: S.optional(S.String),
+          teamId: S.optional(S.String),
+          username: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase430FactorsCase0Item" });
+    case 2:
+      return S.Array(__S(769, __c24, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          origin: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase430FactorsCase1ItemCase1" });
+    case 4:
+      return S.Union([__S(769, __c24, 1), __S(771, __c24, 3)]);
+    case 5:
+      return S.Array(__S(772, __c24, 4));
+    case 6:
+      return S.Union([__S(770, __c24, 2), __S(773, __c24, 5)]);
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          en: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase430GeolocationCityNames" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          names: __S(775, __c24, 7),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase430GeolocationCity" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          city: S.optional(__S(776, __c24, 8)),
+          country: __S(776, __c24, 8),
+          most_specific_subdivision: S.optional(__S(776, __c24, 8)),
+          regionName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase430Geolocation" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          env: S.optional(S.String),
+          factors: S.optional(__S(774, __c24, 6)),
+          geolocation: S.optional(S.NullOr(__S(777, __c24, 9))),
+          loginSessionId: S.optional(S.String),
+          os: S.optional(S.String),
+          ssoType: S.optional(S.String),
+          userAgent: S.optional(S.String),
+          username: S.optional(S.String),
+          viaApple: S.optional(S.Boolean),
+          viaBitbucket: S.optional(S.Boolean),
+          viaGithub: S.optional(S.Boolean),
+          viaGitlab: S.optional(S.Boolean),
+          viaGoogle: S.optional(S.Boolean),
+          viaOTP: S.optional(S.Boolean),
+          viaPasskey: S.optional(S.Boolean),
+          viaSamlSso: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase430" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          login: S.String,
+          provider: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase431" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          enablePolyrepoBranchRouting: S.optional(S.Boolean),
+          fallbackEnvironment: S.String,
+          name: S.String,
+          slug: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase432Prev" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          enablePolyrepoBranchRouting: S.optional(S.Boolean),
+          fallbackEnvironment: S.optional(S.String),
+          id: S.String,
+          name: S.optional(S.String),
+          prev: __S(780, __c24, 12),
+          slug: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase432" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String,
+          userId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase433" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String,
+          organizationSlug: S.String,
+          targetUser: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase434" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String,
+          organizationSlug: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase435" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          avatar: S.NullOr(S.String),
+          organizationId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase436" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          organizationId: S.String,
+          rootTeamId: S.String,
+          slug: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase437" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          domain: S.String,
+          organizationId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase438" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          directoryId: S.String,
+          organizationId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase439" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          teamRoles: __S(128, __c4, 0),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase440NextTeamsValue" });
+    case 22:
+      return S.Record(S.String, __S(789, __c24, 21));
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          organizationPermissions: __S(128, __c4, 0),
+          teamRoles: __S(128, __c4, 0),
+          teams: __S(790, __c24, 22),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase440Next" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          directoryGroupId: S.String,
+          directoryId: S.String,
+          groupName: S.String,
+          next: __S(791, __c24, 23),
+          organizationId: S.String,
+          previous: S.optional(S.NullOr(__S(791, __c24, 23))),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase440" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          directoryGroupId: S.String,
+          directoryId: S.String,
+          organizationId: S.String,
+          previous: S.optional(__S(791, __c24, 23)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase441" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          copiedDomains: __S(65, __c2, 1),
+          enabledOrganizationEmu: S.Boolean,
+          enabledTeamIds: __S(65, __c2, 1),
+          organizationId: S.String,
+          teamId: S.String,
+          teamSlug: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase442" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          enforcedTeamIds: __S(65, __c2, 1),
+          organizationId: S.String,
+          previousEnabled: S.Boolean,
+          trigger: S.String,
+          unenforcedTeamIds: __S(65, __c2, 1),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase443" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          organizationId: S.String,
+          teamId: S.String,
+          teamSlug: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase444" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          mode: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase445Next" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          next: __S(797, __c24, 29),
+          previous: __S(797, __c24, 29),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase445" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          organizationId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase446" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String,
+          slug: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase447" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          billingPlan: S.String,
+          organizationId: S.String,
+          teamId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase448" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          dsyncMode: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase449Next" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          next: __S(802, __c25, 2),
+          organizationId: S.String,
+          previous: __S(802, __c25, 2),
+          startedExit: S.optional(S.Boolean),
+          teamId: S.String,
+          teamName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase449" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          connectionType: S.String,
+          enforced: S.Boolean,
+          organizationId: S.String,
+          organizationSlug: S.String,
+          sourceTeamId: S.String,
+          sourceTeamName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase450" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          connectionType: S.String,
+          organizationId: S.String,
+          organizationSlug: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase451" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          enforced: S.Boolean,
+          organizationId: S.String,
+          organizationSlug: S.String,
+          previousEnforced: S.Boolean,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase452" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          organizationId: S.String,
+          organizationSlug: S.String,
+          previousEnabled: S.Boolean,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase453" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          mode: S.String,
+          organizationId: S.String,
+          previousMode: S.String,
+          teamId: S.String,
+          teamName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase454" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          name: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase455Project" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.Number,
+          role: S.String,
+          uid: S.String,
+          username: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase455ProjectMembership" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          project: __S(809, __c25, 9),
+          projectMembership: S.NullOr(__S(810, __c25, 10)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase455" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          invitedUserId: S.optional(S.String),
+          invitedUserName: S.String,
+          name: S.String,
+          role: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase456Project" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          project: __S(812, __c25, 12),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase456" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          project: __S(809, __c25, 9),
+          removedMembership: __S(810, __c25, 10),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase457" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.optional(S.Number),
+          role: S.optional(S.String),
+          uid: S.optional(S.String),
+          previousRole: S.optional(S.String),
+          username: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase458ProjectMembership" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          project: __S(205, __c6, 13),
+          projectMembership: __S(815, __c25, 15),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase458" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          deliveryMode: S.String,
+          destinationAccountId: S.optional(S.String),
+          destinationAccountName: S.optional(S.String),
+          originAccountId: S.String,
+          originAccountName: S.String,
+          projectId: S.String,
+          projectName: S.String,
+          requestedByUserId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase459" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          deliveryMode: S.String,
+          destinationAccountId: S.optional(S.String),
+          destinationAccountName: S.optional(S.String),
+          originAccountId: S.String,
+          originAccountName: S.String,
+          projectId: S.String,
+          projectName: S.String,
+          requestedByUserId: S.optional(S.String),
+          expiresAt: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase460" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          deliveryMode: S.String,
+          destinationAccountId: S.optional(S.String),
+          destinationAccountName: S.optional(S.String),
+          originAccountId: S.String,
+          originAccountName: S.String,
+          projectId: S.String,
+          projectName: S.String,
+          requestedByUserId: S.optional(S.String),
+          actorType: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase461" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          gitProvider: S.String,
+          gitProviderGroupDescriptor: S.String,
+          gitScope: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase462" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          connectionId: S.String,
+          connectionType: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase463" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          connectionId: S.optional(S.String),
+          actorName: S.optional(S.String),
+          actorType: S.optional(S.String),
+          certificateFingerprints: __S(65, __c2, 1),
+          activatedFromPending: S.optional(S.Boolean),
+          attributeMappingChanged: S.optional(S.Boolean),
+          attributeMappingOnly: S.optional(S.Boolean),
+          created: S.Boolean,
+          previousCertificateFingerprints: S.optional(__S(65, __c2, 1)),
+          rebind: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase464" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          activatedFromPending: S.optional(S.Boolean),
+          attributeMappingChanged: S.optional(S.Boolean),
+          attributeMappingOnly: S.optional(S.Boolean),
+          certificateFingerprints: __S(65, __c2, 1),
+          connectionId: S.String,
+          created: S.Boolean,
+          previousCertificateFingerprints: S.optional(__S(65, __c2, 1)),
+          rebind: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase465" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          connectionId: S.String,
+          certificateFingerprints: __S(65, __c2, 1),
+          attributeMappingChanged: S.optional(S.Boolean),
+          attributeMappingOnly: S.optional(S.Boolean),
+          liveCertificateFingerprints: __S(65, __c2, 1),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase466" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          connectionId: S.optional(S.String),
+          actorName: S.optional(S.String),
+          actorType: S.optional(S.String),
+          certificateFingerprints: S.optional(__S(65, __c2, 1)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase467" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          certificateFingerprints: __S(65, __c2, 1),
+          connectionId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase468" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          connectionId: S.optional(S.String),
+          to: S.optional(S.String),
+          certificateFingerprints: S.optional(__S(65, __c2, 1)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase469" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          connectionId: S.optional(S.String),
+          to: S.optional(S.String),
+          certificateFingerprints: S.optional(__S(65, __c2, 1)),
+          actorType: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase470" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          connectionId: S.optional(S.String),
+          actorName: S.optional(S.String),
+          actorType: S.optional(S.String),
+          keyId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase471" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          connectionId: S.optional(S.String),
+          actorName: S.optional(S.String),
+          actorType: S.optional(S.String),
+          keyId: S.String,
+          signingEnabled: S.Boolean,
+          signingKeyId: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase472" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          env: S.optional(S.String),
+          factors: S.optional(__S(770, __c24, 2)),
+          geolocation: S.optional(S.NullOr(__S(777, __c24, 9))),
+          os: S.optional(S.String),
+          ssoType: S.optional(S.String),
+          userAgent: S.optional(S.String),
+          username: S.optional(S.String),
+          viaApple: S.optional(S.Boolean),
+          viaBitbucket: S.optional(S.Boolean),
+          viaGithub: S.optional(S.Boolean),
+          viaGitlab: S.optional(S.Boolean),
+          viaGoogle: S.optional(S.Boolean),
+          viaOTP: S.optional(S.Boolean),
+          viaPasskey: S.optional(S.Boolean),
+          viaSamlSso: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase473" });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          bitbucketEmail: S.String,
+          bitbucketLogin: S.String,
+          bitbucketName: S.String,
+          email: S.String,
+          zeitAccount: S.String,
+          zeitAccountType: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase474" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          email: S.String,
+          githubLogin: S.String,
+          zeitAccount: S.String,
+          zeitAccountType: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase475" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          email: S.String,
+          gitlabEmail: S.String,
+          gitlabLogin: S.String,
+          gitlabName: S.String,
+          zeitAccount: S.String,
+          zeitAccountType: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase476" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          acceptanceId: S.String,
+          termsVersion: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase477" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          next: S.NullOr(S.String),
+          previous: S.NullOr(S.String),
+          teamSlug: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase478" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          targetId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase479" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          next: S.NullOr(__S(379, __c11, 27)),
+          previous: S.NullOr(__S(379, __c11, 27)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase480" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          scope: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase481" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          deletedCount: S.Number,
+          inviteIds: __S(65, __c2, 1),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase482" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          expiresAt: S.String,
+          maxUses: S.Number,
+          name: S.optional(S.String),
+          publicId: S.String,
+          role: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase483" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          publicId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase484" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          directoryType: S.optional(S.String),
+          entitlements: S.optional(__S(65, __c2, 1)),
+          invitationRole: S.optional(S.String),
+          invitedEmail: S.optional(S.String),
+          invitedUid: S.optional(S.String),
+          invitedUser: S.optional(__S(526, __c16, 14)),
+          origin: S.optional(S.String),
+          ssoType: S.optional(S.String),
+          teamSlug: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase485" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          bitbucketUsername: S.optional(S.NullOr(S.String)),
+          githubUsername: S.optional(S.NullOr(S.String)),
+          gitlabUsername: S.optional(S.NullOr(S.String)),
+          gitUsername: S.optional(S.NullOr(S.String)),
+          teamName: S.String,
+          username: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase486" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          directoryType: S.optional(S.String),
+          origin: S.optional(S.String),
+          previousRole: S.String,
+          previousTeamPermissions: S.optional(__S(128, __c4, 0)),
+          previousTeamRoles: S.optional(__S(128, __c4, 0)),
+          role: S.optional(S.String),
+          ssoType: S.optional(S.String),
+          teamPermissions: S.optional(__S(128, __c4, 0)),
+          teamRoles: S.optional(__S(128, __c4, 0)),
+          teamSlug: S.optional(S.String),
+          updatedUid: S.optional(S.String),
+          updatedUser: S.optional(__S(526, __c16, 14)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase487" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          authorized: S.Boolean,
+          email: S.optional(S.String),
+          reason: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase488" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          consent: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase489" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase490" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          organizationId: S.String,
+          teamIds: __S(65, __c2, 1),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase491" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          teamName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase492" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          scope: S.String,
+          scopeId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase493" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          flowId: S.optional(S.String),
+          loginSessionId: S.optional(S.String),
+          method: S.String,
+          reason: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase494" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          allowedMethods: __S(128, __c4, 0),
+          firstFactor: S.String,
+          flowId: S.String,
+          loginSessionId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase495" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          reason: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase496" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          totpVerified: S.Boolean,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase497Next" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          method: S.optional(S.String),
+          next: __S(855, __c26, 23),
+          previous: __S(855, __c26, 23),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase497" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          context: S.optional(S.String),
+          remaining: S.Number,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase498" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          mfaEnabled: S.Boolean,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase499" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          mfa: __S(855, __c26, 23),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase500" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          next: __S(855, __c26, 23),
+          previous: __S(855, __c26, 23),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase502" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          accessTokenRotation: S.Boolean,
+          integrationId: S.String,
+          integrationName: S.String,
+          integrationSlug: S.String,
+          permanentTokensExpireAt: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase503" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          configurationId: S.String,
+          integrationId: S.String,
+          integrationName: S.String,
+          integrationSlug: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase504" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          configurationId: S.String,
+          integrationId: S.String,
+          integrationName: S.optional(S.String),
+          integrationSlug: S.String,
+          newOwner: S.NullOr(__S(528, __c16, 16)),
+          userId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase505" });
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          configurationId: S.String,
+          confirmedScopes: __S(65, __c2, 1),
+          integrationId: S.String,
+          integrationName: S.String,
+          integrationSlug: S.String,
+          ownerId: S.String,
+          projectIds: S.optional(__S(65, __c2, 1)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase506" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          configurationId: S.String,
+          id: S.String,
+          name: S.String,
+          slug: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase507Integration" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          integration: __S(865, __c27, 1),
+          destinationTeamId: S.String,
+          destinationTeamName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase507" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          integration: __S(865, __c27, 1),
+          originTeamId: S.String,
+          originTeamName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase508" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          billingPlanId: S.String,
+          billingPlanName: S.optional(S.String),
+          configurationId: S.String,
+          integrationId: S.String,
+          integrationName: S.String,
+          integrationSlug: S.String,
+          ownerId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase509" });
+    case 5:
+      return S.Union([__S(65, __c2, 1), S.String]);
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          configurationId: S.String,
+          integrationId: S.String,
+          integrationName: S.String,
+          integrationSlug: S.String,
+          ownerId: S.String,
+          projectIds: S.optional(__S(869, __c27, 5)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase510" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          integrationId: S.String,
+          integrationName: S.String,
+          integrationSlug: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase511" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          command: S.String,
+          errorCode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase512CommandsItem" });
+    case 9:
+      return S.Array(__S(872, __c27, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          configurationId: S.String,
+          errorCode: S.optional(S.String),
+          integrationId: S.String,
+          integrationProductSlug: S.String,
+          integrationSlug: S.String,
+          resourceId: S.String,
+          commands: __S(873, __c27, 9),
+          errorIndex: S.optional(S.Number),
+          readonly: S.Boolean,
+          requestKind: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase512" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          configurationId: S.String,
+          errorCode: S.optional(S.String),
+          integrationId: S.String,
+          integrationProductSlug: S.String,
+          integrationSlug: S.String,
+          resourceId: S.String,
+          pattern: S.optional(S.String),
+          requestKind: S.String,
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase513" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          configurationId: S.String,
+          errorCode: S.optional(S.String),
+          integrationId: S.String,
+          integrationProductSlug: S.String,
+          integrationSlug: S.String,
+          resourceId: S.String,
+          keys: __S(65, __c2, 1),
+          requestKind: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase514" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          configurationId: S.String,
+          errorCode: S.optional(S.String),
+          integrationId: S.String,
+          integrationProductSlug: S.String,
+          integrationSlug: S.String,
+          resourceId: S.String,
+          key: S.String,
+          requestKind: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase515" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          column: S.String,
+          value: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase516QueriesItemPrimaryKeyItem" });
+    case 15:
+      return S.Array(__S(878, __c27, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          command: S.NullOr(S.String),
+          primaryKey: S.optional(__S(879, __c27, 15)),
+          rowCount: S.optional(S.Number),
+          tables: S.optional(__S(65, __c2, 1)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase516QueriesItem" });
+    case 17:
+      return S.Array(__S(880, __c27, 16));
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          configurationId: S.String,
+          databaseName: S.String,
+          errorCode: S.NullOr(S.String),
+          failedQueryIndex: S.NullOr(S.Number),
+          integrationId: S.String,
+          integrationProductSlug: S.String,
+          integrationSlug: S.String,
+          queries: __S(881, __c27, 17),
+          queryCount: S.Number,
+          queryType: S.String,
+          readonly: S.Boolean,
+          resourceId: S.String,
+          rolledBack: S.Boolean,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase516" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          activation: S.String,
+          integrationId: S.String,
+          integrationName: S.String,
+          integrationSlug: S.String,
+          revokePreviousAfterHours: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase517" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          integrationId: S.String,
+          integrationName: S.String,
+          integrationSlug: S.String,
+          keyId: S.String,
+          revokePreviousAfterHours: S.Number,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase518" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          activationDelayHours: S.Number,
+          intervalHours: S.Number,
+          revokePreviousAfterHours: S.Number,
+          startAt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase519RotationPolicy" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          integrationId: S.String,
+          integrationName: S.String,
+          integrationSlug: S.String,
+          rotationPolicy: S.NullOr(__S(885, __c27, 21)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase519" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          integrationId: S.String,
+          integrationName: S.String,
+          integrationSlug: S.String,
+          previousSecretExpiresAt: S.NullOr(S.Number),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase520" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          invoiceCollection: S.Boolean,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase521" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          endDate: S.String,
+          percent: S.String,
+          periodNumber: S.Number,
+          startDate: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase522PeriodsItem" });
+    case 26:
+      return S.Array(__S(889, __c27, 25));
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          periods: __S(890, __c27, 26),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase522" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          allowedIntegrationCount: S.optional(S.Number),
+          allowedIntegrationIds: S.optional(__S(65, __c2, 1)),
+          enabled: S.Boolean,
+          resourceOnlyIntegrationCount: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase523" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase524Store" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          store: __S(893, __c27, 29),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase524" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          store: __S(893, __c27, 29),
+          destinationTeamId: S.String,
+          destinationTeamName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase525" });
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          store: __S(893, __c27, 29),
+          originTeamId: S.String,
+          originTeamName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase526" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase527" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          currency: S.optional(S.String),
+          price: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase528" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          amount: S.Number,
+          invoiceId: S.String,
+          lineItemCount: S.Number,
+          refundReason: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase529" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          amount: S.Number,
+          invoiceId: S.String,
+          newInvoiceId: S.String,
+          settlementMethod: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase530" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          invoiceId: S.String,
+          modificationCount: S.Number,
+          newInvoiceId: S.String,
+          originalInvoiceLinked: S.Boolean,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase531" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase532" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          paymentMethodId: S.String,
+          subscriptionId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase533" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          brand: S.optional(S.String),
+          last4: S.optional(S.String),
+          paymentMethodId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase534" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          changedFields: __S(128, __c4, 0),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase535" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.optional(S.String),
+          planSlug: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase536" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          planSlug: S.String,
+          reason: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase537DataCase0" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          planSlug: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase537DataCase1" });
+    case 13:
+      return S.Union([__S(907, __c28, 11), __S(908, __c28, 12)]);
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.optional(S.String),
+          action: S.String,
+          data: __S(909, __c28, 13),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase537" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.optional(S.String),
+          action: S.String,
+          data: __S(908, __c28, 12),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase538" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.optional(S.String),
+          action: S.String,
+          data: __S(358, __c11, 6),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase539" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionId: S.optional(S.String),
+          productAliases: __S(65, __c2, 1),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase540" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          source: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase541" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          effectiveAt: S.Number,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase542" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          commitId: S.optional(S.String),
+          dsyncConnectedAt: S.optional(S.Number),
+          dsyncUserId: S.optional(S.String),
+          gitUserId: S.optional(__S(66, __c2, 2)),
+          gitUserLogin: S.optional(S.String),
+          idpUserId: S.optional(S.String),
+          origin: S.String,
+          repoId: S.optional(S.String),
+          repoPath: S.optional(S.String),
+          ssoConnectedAt: S.optional(S.Number),
+          ssoIdFingerprint: S.optional(S.String),
+          ssoUserId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase543RemovedUsersValueJoinedFrom" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          confirmed: S.Boolean,
+          confirmedAt: S.optional(S.Number),
+          joinedFrom: S.optional(__S(916, __c28, 20)),
+          role: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase543RemovedUsersValue" });
+    case 22:
+      return S.Record(S.String, __S(917, __c28, 21));
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          automated: S.optional(S.Boolean),
+          isDowngrade: S.optional(S.Boolean),
+          isReactivate: S.optional(S.Boolean),
+          isTrialUpgrade: S.optional(S.Boolean),
+          plan: S.String,
+          prevPlan: S.optional(S.String),
+          priorPlan: S.optional(S.String),
+          reason: S.optional(S.String),
+          removedMemberCount: S.optional(S.Number),
+          removedUsers: S.optional(__S(918, __c28, 22)),
+          timestamp: S.optional(S.Number),
+          userAgent: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase543" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          automated: S.optional(S.Boolean),
+          isDowngrade: S.optional(S.Boolean),
+          isReactivate: S.optional(S.Boolean),
+          isTrialUpgrade: S.optional(S.Boolean),
+          plan: S.String,
+          prevPlan: S.optional(S.String),
+          priorPlan: S.optional(S.String),
+          reason: S.optional(S.String),
+          removedMemberCount: S.optional(S.Number),
+          removedUsers: S.optional(__S(918, __c28, 22)),
+          timestamp: S.optional(S.Number),
+          userAgent: S.optional(S.String),
+          actorId: S.String,
+          actorName: S.optional(S.String),
+          actorType: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase544" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          currency: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          price: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase545" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          budgetId: S.optional(S.String),
+          budgetScope: S.optional(S.String),
+          projectId: S.String,
+          projectName: S.optional(S.String),
+          reasonCode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase546" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String,
+          projectName: S.optional(S.String),
+          reasonCode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase547" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          blockedUntil: S.Number,
+          budgetId: S.String,
+          budgetScope: S.optional(S.String),
+          budgetScopeId: S.optional(S.String),
+          feature: S.String,
+          productName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase548" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          blockedUntil: S.optional(S.Number),
+          budgetId: S.String,
+          budgetScope: S.optional(S.String),
+          budgetScopeId: S.optional(S.String),
+          feature: S.String,
+          productName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase549" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.Number,
+          fixedBudget: S.Number,
+          id: S.String,
+          isActive: S.Boolean,
+          notifiedAt: __S(616, __c19, 8),
+          pauseProjects: S.optional(S.Boolean),
+          previousSpend: __S(616, __c19, 8),
+          scope: S.optional(S.String),
+          scopeId: S.optional(S.String),
+          teamId: S.String,
+          type: S.String,
+          updatedAt: S.optional(S.Number),
+          webhookId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase550BudgetBudgetItem" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          budgetItem: __S(926, __c28, 30),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase550Budget" });
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          budget: __S(927, __c28, 31),
+          projectId: S.optional(S.String),
+          projectName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase550" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          budget: __S(926, __c28, 30),
+          projectId: S.optional(S.String),
+          projectName: S.optional(S.String),
+          scopeName: S.optional(S.String),
+          webhookUrl: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase551" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          budget: __S(926, __c28, 30),
+          projectId: S.optional(S.String),
+          projectName: S.optional(S.String),
+          scopeName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase552" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          budget: __S(926, __c28, 30),
+          prevBudget: S.optional(__S(926, __c28, 30)),
+          prevWebhookUrl: S.optional(S.String),
+          projectId: S.optional(S.String),
+          projectName: S.optional(S.String),
+          scopeName: S.optional(S.String),
+          webhookUrl: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase553" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.optional(S.String),
+          projectName: S.optional(S.String),
+          webhookUrl: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase554" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          tier: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase555" });
+    case 6:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            metricName: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "UserEventPayloadCase556" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.optional(S.String),
+          projectName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase557" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          detectionKey: S.optional(S.String),
+          previousExpiresAt: S.optional(S.NullOr(S.Number)),
+          ruleId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase558RulesItem" });
+    case 9:
+      return S.Array(__S(936, __c29, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          actionId: S.String,
+          detectionId: S.optional(S.String),
+          expiresAt: S.optional(S.NullOr(S.Number)),
+          groupId: S.String,
+          occurredAt: S.Number,
+          projectId: S.String,
+          rules: S.optional(__S(937, __c29, 9)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase558" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          ruleName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase559" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          isDefault: S.Boolean,
+          minimumSeverity: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase560" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          nextProjectCount: S.NullOr(S.Number),
+          previousProjectCount: S.NullOr(S.Number),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase561" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          customAlertTitle: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase562" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          alertId: S.String,
+          startedAt: S.Number,
+          title: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase563DetectionsItem" });
+    case 16:
+      return S.Array(__S(943, __c29, 15));
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          alertType: S.String,
+          groupId: S.String,
+          projectId: S.String,
+          severity: S.optional(S.String),
+          detectionCount: S.Number,
+          detections: __S(944, __c29, 16),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase563" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          maskedEmail: S.optional(S.String),
+          userId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase564DestinationsEmailRecipientsItemCase0" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          maskedEmail: S.String,
+          userId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase564DestinationsEmailRecipientsItemCase1" });
+    case 20:
+      return S.Union([__S(946, __c29, 18), __S(947, __c29, 19)]);
+    case 21:
+      return S.Array(__S(948, __c29, 20));
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          channelId: S.String,
+          configurationId: S.optional(S.String),
+          slackWorkspaceId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase564DestinationsSlackItem" });
+    case 23:
+      return S.Array(__S(950, __c29, 22));
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          integration: S.optional(S.String),
+          webhookId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase564DestinationsWebhooksItem" });
+    case 25:
+      return S.Array(__S(952, __c29, 24));
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          email: S.optional(S.Boolean),
+          emailRecipients: S.optional(__S(949, __c29, 21)),
+          inApp: S.optional(S.Boolean),
+          push: S.optional(S.Boolean),
+          slack: S.optional(__S(951, __c29, 23)),
+          unavailable: S.optional(__S(128, __c4, 0)),
+          webhooks: S.optional(__S(953, __c29, 25)),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase564Destinations" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          alertType: S.String,
+          groupId: S.String,
+          projectId: S.String,
+          severity: S.optional(S.String),
+          destinations: __S(954, __c29, 26),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase564" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          groupId: S.String,
+          projectId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase565" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          alertType: S.String,
+          groupId: S.String,
+          projectId: S.String,
+          severity: S.optional(S.String),
+          destinations: __S(954, __c29, 26),
+          title: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase566" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          alertType: S.String,
+          groupId: S.String,
+          projectId: S.String,
+          severity: S.optional(S.String),
+          alertId: S.String,
+          resolvedAt: S.optional(S.Number),
+          startedAt: S.Number,
+          title: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase567" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          driveName: S.String,
+          projectId: S.String,
+          projectName: S.String,
+          region: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase568" });
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          driveName: S.String,
+          projectId: S.String,
+          projectName: S.String,
+          region: S.String,
+          snapshotId: S.String,
+          snapshotName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase569" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String,
+          sandboxId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase570" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          expiryNotificationLeadTime: S.Number,
+          projectId: S.String,
+          projectName: S.String,
+          sandboxName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase571" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          processes: S.String,
+          projectId: S.String,
+          sandboxName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase572" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          email: S.String,
+          name: S.String,
+          projectId: S.String,
+          sandboxId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase573" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String,
+          projectName: S.String,
+          snapshotId: S.String,
+          targetRegions: __S(65, __c2, 1),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase574" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String,
+          projectName: S.String,
+          repositoryName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase575" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          digest: S.String,
+          projectId: S.String,
+          projectName: S.String,
+          reference: S.String,
+          repositoryName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase576" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          digest: S.String,
+          projectId: S.optional(S.String),
+          projectName: S.String,
+          pullingTeamId: S.String,
+          reference: S.String,
+          repositoryName: S.String,
+          repositoryOwnerTeamId: S.String,
+          repositoryProjectId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase577" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String,
+          projectName: S.String,
+          reference: S.String,
+          repositoryName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase578" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String,
+          projectName: S.String,
+          repositoryName: S.String,
+          sharedWithTeamId: S.String,
+          sharedWithTeamSlug: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase579" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String,
+          projectName: S.String,
+          repositoryName: S.String,
+          sharedWithTeamId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase580" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String,
+          projectName: S.String,
+          public: S.Boolean,
+          repositoryName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase581" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String,
+          projectName: S.String,
+          removedTeamIds: __S(65, __c2, 1),
+          repositoryName: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase582" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          cacheCreationInputTokens: S.Number,
+          cacheReadInputTokens: S.Number,
+          eventId: S.String,
+          inputTokens: S.Number,
+          modelId: S.String,
+          outputTokens: S.Number,
+          timestamp: S.String,
+          totalTokens: S.Number,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase583EventsItem" });
+    case 15:
+      return S.Array(__S(974, __c30, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          chatId: S.String,
+          events: __S(975, __c30, 15),
+          inputTokens: S.Number,
+          messageId: S.String,
+          model: S.String,
+          outputTokens: S.Number,
+          timestamp: S.Number,
+          useCase: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase583" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          chatId: S.String,
+          chatTitle: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase584" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          chatId: S.String,
+          chatTitle: S.optional(S.String),
+          messageId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase585" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          access: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase586NextCase0" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          access: S.String,
+          limit: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase586NextCase1" });
+    case 21:
+      return S.Union([__S(979, __c30, 19), __S(980, __c30, 20)]);
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          next: __S(981, __c30, 21),
+          previous: __S(981, __c30, 21),
+          userId: S.String,
+          userName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase586" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          next: __S(981, __c30, 21),
+          previous: __S(981, __c30, 21),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase587" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          decision: S.String,
+          version: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase588" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          billingConsent: S.String,
+          source: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase589" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          initial: S.Boolean,
+          submitted: S.Boolean,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase590CodeReviewSelection" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          maximumOverdraft: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase590Next" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          codeReviewEnabled: S.Boolean,
+          codeReviewSelection: S.optional(__S(986, __c30, 26)),
+          cumulativeBalance: S.String,
+          endpoint: S.String,
+          ledgerId: S.String,
+          next: __S(987, __c30, 27),
+          previous: __S(987, __c30, 27),
+          removedTopupIds: __S(65, __c2, 1),
+          source: S.String,
+          topupCleanupCompleted: S.Boolean,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase590" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          includeDrafts: S.Boolean,
+          scope: S.String,
+          selectedRepos: S.optional(S.NullOr(__S(65, __c2, 1))),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase591Next" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.optional(S.String),
+          codeReviewSelection: S.optional(__S(986, __c30, 26)),
+          endpoint: S.optional(S.String),
+          next: __S(989, __c30, 29),
+          previous: S.optional(__S(989, __c30, 29)),
+          source: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase591" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          repositoryScope: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase592Next" });
+  }
+}
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          next: __S(991, __c30, 31),
+          previous: __S(991, __c30, 31),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase592" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          projectIds: S.optional(__S(65, __c2, 1)),
+          projectScope: S.optional(S.String),
+          repositoryScope: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase593Next" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          next: __S(993, __c31, 1),
+          previous: __S(993, __c31, 1),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase593" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          repositoryScope: S.optional(S.String),
+          attachScreenshots: S.optional(S.Boolean),
+          autofix: S.optional(S.Boolean),
+          repositoriesWithAttachScreenshots: S.optional(S.Number),
+          repositoriesWithAutofix: S.optional(S.Number),
+          repositoriesWithoutAttachScreenshots: S.optional(S.Number),
+          repositoriesWithoutAutofix: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase594Next" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          next: __S(995, __c31, 3),
+          previous: __S(995, __c31, 3),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase594" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          amount: S.String,
+          currency: S.String,
+          expiresAt: S.String,
+          trialCreditsIssuedAt: S.Number,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase595" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          automationId: S.String,
+          outcome: S.String,
+          planTemplateId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase596" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          eventId: S.String,
+          occurredAt: S.Number,
+          sessionId: S.String,
+          sessionKind: S.String,
+          surface: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase597" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          eventId: S.String,
+          occurredAt: S.Number,
+          sessionId: S.String,
+          sessionKind: S.String,
+          surface: S.String,
+          elevatedScopeCount: S.Number,
+          elevatedScopes: __S(65, __c2, 1),
+          githubScopeCount: S.Number,
+          githubScopes: __S(65, __c2, 1),
+          mergedScopeCount: S.Number,
+          mergedScopes: __S(65, __c2, 1),
+          planId: S.String,
+          requestedScopeCount: S.Number,
+          requestedScopes: __S(65, __c2, 1),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase598" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          eventId: S.String,
+          occurredAt: S.Number,
+          sessionId: S.String,
+          sessionKind: S.String,
+          surface: S.String,
+          elevatedScopeCount: S.Number,
+          elevatedScopes: __S(65, __c2, 1),
+          githubScopeCount: S.Number,
+          githubScopes: __S(65, __c2, 1),
+          mergedScopeCount: S.Number,
+          mergedScopes: __S(65, __c2, 1),
+          planId: S.String,
+          requestedScopeCount: S.Number,
+          requestedScopes: __S(65, __c2, 1),
+          outcome: S.String,
+          reason: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase599" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          eventId: S.String,
+          occurredAt: S.Number,
+          sessionId: S.String,
+          sessionKind: S.String,
+          surface: S.String,
+          branchRef: S.NullOr(S.String),
+          commitSha: S.optional(S.NullOr(S.String)),
+          deploymentId: S.NullOr(S.String),
+          environment: S.NullOr(S.String),
+          findingId: S.String,
+          findingNumber: S.Number,
+          pullRequestNumber: S.optional(S.NullOr(S.Number)),
+          repository: S.optional(S.NullOr(S.String)),
+          severity: S.String,
+          targetId: S.String,
+          targetKind: S.String,
+          targetName: S.String,
+          vulnerabilityClass: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase600" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          eventId: S.String,
+          occurredAt: S.Number,
+          sessionId: S.String,
+          sessionKind: S.String,
+          surface: S.String,
+          branchRef: S.NullOr(S.String),
+          commitSha: S.optional(S.NullOr(S.String)),
+          deploymentId: S.NullOr(S.String),
+          environment: S.NullOr(S.String),
+          findingId: S.String,
+          findingNumber: S.Number,
+          pullRequestNumber: S.optional(S.NullOr(S.Number)),
+          repository: S.optional(S.NullOr(S.String)),
+          severity: S.String,
+          targetId: S.String,
+          targetKind: S.String,
+          targetName: S.String,
+          vulnerabilityClass: S.String,
+          closeReason: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase601" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          eventId: S.String,
+          occurredAt: S.Number,
+          sessionId: S.String,
+          sessionKind: S.String,
+          surface: S.String,
+          branchRef: S.NullOr(S.String),
+          commitSha: S.optional(S.NullOr(S.String)),
+          deploymentId: S.NullOr(S.String),
+          environment: S.NullOr(S.String),
+          findingId: S.String,
+          findingNumber: S.Number,
+          pullRequestNumber: S.optional(S.NullOr(S.Number)),
+          repository: S.optional(S.NullOr(S.String)),
+          severity: S.String,
+          targetId: S.String,
+          targetKind: S.String,
+          targetName: S.String,
+          vulnerabilityClass: S.String,
+          dismissalReason: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase602" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          eventId: S.String,
+          occurredAt: S.Number,
+          sessionId: S.String,
+          sessionKind: S.String,
+          surface: S.String,
+          branchRef: S.NullOr(S.String),
+          commitSha: S.optional(S.NullOr(S.String)),
+          deploymentId: S.NullOr(S.String),
+          environment: S.NullOr(S.String),
+          findingId: S.String,
+          findingNumber: S.Number,
+          pullRequestNumber: S.optional(S.NullOr(S.Number)),
+          repository: S.optional(S.NullOr(S.String)),
+          severity: S.String,
+          targetId: S.String,
+          targetKind: S.String,
+          targetName: S.String,
+          vulnerabilityClass: S.String,
+          fixCommitSha: S.NullOr(S.String),
+          fixPullRequestNumber: S.Number,
+          fixRepository: S.String,
+          outcome: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase603" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          eventId: S.String,
+          occurredAt: S.Number,
+          projectId: S.NullOr(S.String),
+          projectName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase604" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          deploymentId: S.String,
+          projectId: S.String,
+          projectName: S.optional(S.String),
+          runId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase605" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          domain: S.String,
+          projectId: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase606" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          method: S.String,
+          secretId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase607AppClientAuthenticationUsed" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          clientAuthenticationUsed: __S(1009, __c31, 17),
+          clientId: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase607App" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          app: S.optional(__S(1010, __c31, 18)),
+          appName: S.String,
+          atTTL: S.Number,
+          authMethod: S.String,
+          geolocation: S.optional(S.NullOr(__S(777, __c24, 9))),
+          grantType: S.String,
+          includesRefreshToken: S.optional(S.Boolean),
+          ip: S.optional(S.NullOr(S.String)),
+          issuerUrl: S.optional(S.String),
+          oidcJti: S.optional(S.String),
+          oidcSubject: S.optional(S.String),
+          policyId: S.optional(S.String),
+          publicId: S.optional(S.String),
+          refreshTokenPrefix: S.optional(S.String),
+          refreshTokenPublicId: S.optional(S.String),
+          refreshTokenSuffix: S.optional(S.String),
+          rtTTL: S.optional(S.Number),
+          scope: S.String,
+          sessionId: S.optional(S.String),
+          tokenPrefix: S.optional(S.String),
+          tokenSuffix: S.optional(S.String),
+          userAgent: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase607" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          value: S.String,
+          wildcards: S.Boolean,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase608PolicyClaimsItemValuesItem" });
+    case 21:
+      return S.Array(__S(1012, __c31, 20));
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          values: __S(1013, __c31, 21),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase608PolicyClaimsItem" });
+    case 23:
+      return S.Array(__S(1014, __c31, 22));
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          projectIds: __S(65, __c2, 1),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase608PolicyResources" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          accessTokenTtl: S.optional(S.NullOr(S.Number)),
+          claims: __S(1015, __c31, 23),
+          clientId: S.String,
+          createdAt: S.Number,
+          issuerUrl: S.String,
+          name: S.NullOr(S.String),
+          permissions: __S(65, __c2, 1),
+          policyId: S.String,
+          resources: S.NullOr(__S(1016, __c31, 24)),
+          teamId: S.String,
+          updatedAt: S.Number,
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase608Policy" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          policy: __S(1017, __c31, 25),
+          appName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase608" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          after: __S(1017, __c31, 25),
+          before: __S(1017, __c31, 25),
+          appName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase609" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          createdByParentTeamId: S.optional(S.String),
+          expiresAt: S.optional(S.Number),
+          geolocation: S.optional(S.NullOr(__S(777, __c24, 9))),
+          hasAuthorizationDetails: S.optional(S.Boolean),
+          ip: S.optional(S.NullOr(S.String)),
+          organizationId: S.optional(S.String),
+          organizationScope: S.optional(S.Boolean),
+          organizationSlug: S.optional(S.String),
+          origin: S.String,
+          projectId: S.optional(S.String),
+          projectName: S.optional(S.String),
+          projectScope: S.optional(S.String),
+          reqId: S.optional(S.String),
+          reqUrl: S.optional(S.String),
+          scope: S.String,
+          source: S.optional(S.String),
+          teamId: S.optional(S.String),
+          teamSlug: S.optional(S.String),
+          tokenId: S.String,
+          tokenName: S.String,
+          tokenPrefix: S.optional(S.String),
+          tokenSuffix: S.optional(S.String),
+          userAgent: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase610" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          actorTokenId: S.String,
+          createdByParentTeamId: S.optional(S.String),
+          expired: S.optional(S.Boolean),
+          geolocation: S.optional(S.NullOr(__S(777, __c24, 9))),
+          ip: S.optional(S.NullOr(S.String)),
+          leaked: S.optional(S.Boolean),
+          logoutSource: S.optional(S.String),
+          organizationId: S.optional(S.String),
+          organizationSlug: S.optional(S.String),
+          origin: S.optional(S.String),
+          reason: S.optional(S.String),
+          reqId: S.optional(S.String),
+          reqUrl: S.optional(S.String),
+          revoked: S.optional(S.Boolean),
+          scope: S.optional(S.String),
+          source: S.optional(S.String),
+          teamId: S.optional(S.String),
+          tokenId: S.String,
+          tokenName: S.String,
+          tokenType: S.String,
+          userAgent: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase611" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          actorTokenId: S.String,
+          deletedCount: S.Number,
+          geolocation: S.optional(S.NullOr(__S(777, __c24, 9))),
+          ip: S.optional(S.NullOr(S.String)),
+          reqId: S.optional(S.String),
+          reqUrl: S.optional(S.String),
+          userAgent: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserEventPayloadCase612" });
+    case 31:
+      return S.Union([
+        S.Unknown,
+        __S(168, __c5, 8),
+        __S(169, __c5, 9),
+        __S(170, __c5, 10),
+        __S(171, __c5, 11),
+        __S(172, __c5, 12),
+        __S(173, __c5, 13),
+        __S(174, __c5, 14),
+        __S(175, __c5, 15),
+        __S(176, __c5, 16),
+        __S(177, __c5, 17),
+        __S(178, __c5, 18),
+        __S(179, __c5, 19),
+        __S(180, __c5, 20),
+        __S(181, __c5, 21),
+        __S(182, __c5, 22),
+        __S(183, __c5, 23),
+        __S(184, __c5, 24),
+        __S(185, __c5, 25),
+        __S(186, __c5, 26),
+        __S(189, __c5, 29),
+        __S(190, __c5, 30),
+        __S(192, __c6, 0),
+        __S(193, __c6, 1),
+        __S(194, __c6, 2),
+        __S(195, __c6, 3),
+        __S(196, __c6, 4),
+        __S(197, __c6, 5),
+        __S(198, __c6, 6),
+        __S(199, __c6, 7),
+        __S(200, __c6, 8),
+        __S(201, __c6, 9),
+        __S(202, __c6, 10),
+        __S(203, __c6, 11),
+        __S(204, __c6, 12),
+        __S(206, __c6, 14),
+        __S(207, __c6, 15),
+        __S(208, __c6, 16),
+        __S(209, __c6, 17),
+        __S(210, __c6, 18),
+        __S(211, __c6, 19),
+        __S(212, __c6, 20),
+        __S(213, __c6, 21),
+        __S(214, __c6, 22),
+        __S(216, __c6, 24),
+        __S(217, __c6, 25),
+        __S(218, __c6, 26),
+        __S(219, __c6, 27),
+        __S(220, __c6, 28),
+        __S(221, __c6, 29),
+        __S(222, __c6, 30),
+        __S(223, __c6, 31),
+        __S(224, __c7, 0),
+        __S(225, __c7, 1),
+        __S(226, __c7, 2),
+        __S(227, __c7, 3),
+        __S(228, __c7, 4),
+        __S(229, __c7, 5),
+        __S(230, __c7, 6),
+        __S(231, __c7, 7),
+        __S(234, __c7, 10),
+        __S(235, __c7, 11),
+        __S(263, __c8, 7),
+        __S(264, __c8, 8),
+        __S(265, __c8, 9),
+        __S(266, __c8, 10),
+        __S(267, __c8, 11),
+        __S(268, __c8, 12),
+        __S(269, __c8, 13),
+        __S(270, __c8, 14),
+        __S(271, __c8, 15),
+        __S(272, __c8, 16),
+        __S(273, __c8, 17),
+        __S(274, __c8, 18),
+        __S(275, __c8, 19),
+        __S(276, __c8, 20),
+        __S(277, __c8, 21),
+        __S(278, __c8, 22),
+        __S(279, __c8, 23),
+        __S(280, __c8, 24),
+        __S(281, __c8, 25),
+        __S(282, __c8, 26),
+        __S(283, __c8, 27),
+        __S(284, __c8, 28),
+        __S(285, __c8, 29),
+        __S(286, __c8, 30),
+        __S(287, __c8, 31),
+        __S(288, __c9, 0),
+        __S(191, __c5, 31),
+        __S(289, __c9, 1),
+        __S(290, __c9, 2),
+        __S(291, __c9, 3),
+        __S(292, __c9, 4),
+        __S(294, __c9, 6),
+        __S(296, __c9, 8),
+        __S(297, __c9, 9),
+        __S(298, __c9, 10),
+        __S(302, __c9, 14),
+        __S(303, __c9, 15),
+        __S(308, __c9, 20),
+        __S(309, __c9, 21),
+        __S(312, __c9, 24),
+        __S(313, __c9, 25),
+        __S(314, __c9, 26),
+        __S(315, __c9, 27),
+        __S(316, __c9, 28),
+        __S(317, __c9, 29),
+        __S(318, __c9, 30),
+        __S(319, __c9, 31),
+        __S(64, __c2, 0),
+        __S(320, __c10, 0),
+        __S(329, __c10, 9),
+        __S(330, __c10, 10),
+        __S(331, __c10, 11),
+        __S(332, __c10, 12),
+        __S(333, __c10, 13),
+        __S(334, __c10, 14),
+        __S(335, __c10, 15),
+        __S(337, __c10, 17),
+        __S(338, __c10, 18),
+        __S(339, __c10, 19),
+        __S(340, __c10, 20),
+        __S(341, __c10, 21),
+        __S(342, __c10, 22),
+        __S(343, __c10, 23),
+        __S(342, __c10, 22),
+        __S(344, __c10, 24),
+        __S(345, __c10, 25),
+        __S(346, __c10, 26),
+        __S(347, __c10, 27),
+        __S(350, __c10, 30),
+        __S(351, __c10, 31),
+        __S(352, __c11, 0),
+        __S(353, __c11, 1),
+        __S(354, __c11, 2),
+        __S(355, __c11, 3),
+        __S(357, __c11, 5),
+        __S(359, __c11, 7),
+        __S(360, __c11, 8),
+        __S(361, __c11, 9),
+        __S(362, __c11, 10),
+        __S(363, __c11, 11),
+        __S(364, __c11, 12),
+        __S(365, __c11, 13),
+        __S(366, __c11, 14),
+        __S(367, __c11, 15),
+        __S(368, __c11, 16),
+        __S(369, __c11, 17),
+        __S(370, __c11, 18),
+        __S(371, __c11, 19),
+        __S(372, __c11, 20),
+        __S(377, __c11, 25),
+        __S(305, __c9, 17),
+        __S(378, __c11, 26),
+        __S(380, __c11, 28),
+        __S(381, __c11, 29),
+        __S(382, __c11, 30),
+        __S(383, __c11, 31),
+        __S(386, __c12, 2),
+        __S(387, __c12, 3),
+        __S(388, __c12, 4),
+        __S(389, __c12, 5),
+        __S(390, __c12, 6),
+        __S(391, __c12, 7),
+        __S(392, __c12, 8),
+        __S(395, __c12, 11),
+        __S(398, __c12, 14),
+        __S(401, __c12, 17),
+        __S(404, __c12, 20),
+        __S(405, __c12, 21),
+        __S(406, __c12, 22),
+        __S(408, __c12, 24),
+        __S(409, __c12, 25),
+        __S(410, __c12, 26),
+        __S(411, __c12, 27),
+        __S(412, __c12, 28),
+        __S(413, __c12, 29),
+        __S(414, __c12, 30),
+        __S(415, __c12, 31),
+        __S(416, __c13, 0),
+        __S(417, __c13, 1),
+        __S(418, __c13, 2),
+        __S(420, __c13, 4),
+        __S(422, __c13, 6),
+        __S(423, __c13, 7),
+        __S(424, __c13, 8),
+        __S(425, __c13, 9),
+        __S(426, __c13, 10),
+        __S(430, __c13, 14),
+        __S(431, __c13, 15),
+        __S(432, __c13, 16),
+        __S(433, __c13, 17),
+        __S(434, __c13, 18),
+        __S(435, __c13, 19),
+        __S(436, __c13, 20),
+        __S(440, __c13, 24),
+        __S(443, __c13, 27),
+        __S(446, __c13, 30),
+        __S(447, __c13, 31),
+        __S(448, __c14, 0),
+        __S(460, __c14, 12),
+        __S(461, __c14, 13),
+        __S(462, __c14, 14),
+        __S(463, __c14, 15),
+        __S(466, __c14, 18),
+        __S(467, __c14, 19),
+        __S(468, __c14, 20),
+        __S(469, __c14, 21),
+        __S(470, __c14, 22),
+        __S(471, __c14, 23),
+        __S(473, __c14, 25),
+        __S(476, __c14, 28),
+        __S(479, __c14, 31),
+        __S(482, __c15, 2),
+        __S(485, __c15, 5),
+        __S(489, __c15, 9),
+        __S(490, __c15, 10),
+        __S(492, __c15, 12),
+        __S(493, __c15, 13),
+        __S(494, __c15, 14),
+        __S(495, __c15, 15),
+        __S(496, __c15, 16),
+        __S(497, __c15, 17),
+        __S(499, __c15, 19),
+        __S(500, __c15, 20),
+        __S(501, __c15, 21),
+        __S(502, __c15, 22),
+        __S(505, __c15, 25),
+        __S(507, __c15, 27),
+        __S(508, __c15, 28),
+        __S(509, __c15, 29),
+        __S(510, __c15, 30),
+        __S(511, __c15, 31),
+        __S(512, __c16, 0),
+        __S(513, __c16, 1),
+        __S(514, __c16, 2),
+        __S(515, __c16, 3),
+        __S(520, __c16, 8),
+        __S(521, __c16, 9),
+        __S(522, __c16, 10),
+        __S(523, __c16, 11),
+        __S(524, __c16, 12),
+        __S(525, __c16, 13),
+        __S(527, __c16, 15),
+        __S(529, __c16, 17),
+        __S(530, __c16, 18),
+        __S(531, __c16, 19),
+        __S(533, __c16, 21),
+        __S(534, __c16, 22),
+        __S(535, __c16, 23),
+        __S(537, __c16, 25),
+        __S(538, __c16, 26),
+        __S(539, __c16, 27),
+        __S(540, __c16, 28),
+        __S(541, __c16, 29),
+        __S(542, __c16, 30),
+        __S(543, __c16, 31),
+        __S(544, __c17, 0),
+        __S(545, __c17, 1),
+        __S(546, __c17, 2),
+        __S(547, __c17, 3),
+        __S(552, __c17, 8),
+        __S(553, __c17, 9),
+        __S(554, __c17, 10),
+        __S(556, __c17, 12),
+        __S(557, __c17, 13),
+        __S(558, __c17, 14),
+        __S(559, __c17, 15),
+        __S(562, __c17, 18),
+        __S(563, __c17, 19),
+        __S(564, __c17, 20),
+        __S(565, __c17, 21),
+        __S(566, __c17, 22),
+        __S(567, __c17, 23),
+        __S(568, __c17, 24),
+        __S(569, __c17, 25),
+        __S(570, __c17, 26),
+        __S(571, __c17, 27),
+        __S(572, __c17, 28),
+        __S(573, __c17, 29),
+        __S(574, __c17, 30),
+        __S(575, __c17, 31),
+        __S(577, __c18, 1),
+        __S(578, __c18, 2),
+        __S(579, __c18, 3),
+        __S(580, __c18, 4),
+        __S(582, __c18, 6),
+        __S(583, __c18, 7),
+        __S(585, __c18, 9),
+        __S(587, __c18, 11),
+        __S(588, __c18, 12),
+        __S(589, __c18, 13),
+        __S(590, __c18, 14),
+        __S(591, __c18, 15),
+        __S(592, __c18, 16),
+        __S(593, __c18, 17),
+        __S(594, __c18, 18),
+        __S(596, __c18, 20),
+        __S(597, __c18, 21),
+        __S(598, __c18, 22),
+        __S(599, __c18, 23),
+        __S(600, __c18, 24),
+        __S(601, __c18, 25),
+        __S(602, __c18, 26),
+        __S(603, __c18, 27),
+        __S(604, __c18, 28),
+        __S(605, __c18, 29),
+        __S(606, __c18, 30),
+        __S(607, __c18, 31),
+        __S(608, __c19, 0),
+        __S(609, __c19, 1),
+        __S(610, __c19, 2),
+        __S(612, __c19, 4),
+        __S(613, __c19, 5),
+        __S(615, __c19, 7),
+        __S(618, __c19, 10),
+        __S(619, __c19, 11),
+        __S(620, __c19, 12),
+        __S(624, __c19, 16),
+        __S(626, __c19, 18),
+        __S(627, __c19, 19),
+        __S(629, __c19, 21),
+        __S(631, __c19, 23),
+        __S(633, __c19, 25),
+        __S(634, __c19, 26),
+        __S(635, __c19, 27),
+        __S(636, __c19, 28),
+        __S(638, __c19, 30),
+        __S(639, __c19, 31),
+        __S(640, __c20, 0),
+        __S(641, __c20, 1),
+        __S(642, __c20, 2),
+        __S(643, __c20, 3),
+        __S(644, __c20, 4),
+        __S(645, __c20, 5),
+        __S(646, __c20, 6),
+        __S(647, __c20, 7),
+        __S(648, __c20, 8),
+        __S(649, __c20, 9),
+        __S(651, __c20, 11),
+        __S(652, __c20, 12),
+        __S(653, __c20, 13),
+        __S(655, __c20, 15),
+        __S(656, __c20, 16),
+        __S(658, __c20, 18),
+        __S(659, __c20, 19),
+        __S(660, __c20, 20),
+        __S(662, __c20, 22),
+        __S(663, __c20, 23),
+        __S(665, __c20, 25),
+        __S(666, __c20, 26),
+        __S(667, __c20, 27),
+        __S(668, __c20, 28),
+        __S(669, __c20, 29),
+        __S(672, __c21, 0),
+        __S(674, __c21, 2),
+        __S(676, __c21, 4),
+        __S(677, __c21, 5),
+        __S(678, __c21, 6),
+        __S(679, __c21, 7),
+        __S(680, __c21, 8),
+        __S(681, __c21, 9),
+        __S(682, __c21, 10),
+        __S(683, __c21, 11),
+        __S(684, __c21, 12),
+        __S(685, __c21, 13),
+        __S(688, __c21, 16),
+        __S(689, __c21, 17),
+        __S(692, __c21, 20),
+        __S(693, __c21, 21),
+        __S(694, __c21, 22),
+        __S(695, __c21, 23),
+        __S(696, __c21, 24),
+        __S(697, __c21, 25),
+        __S(698, __c21, 26),
+        __S(699, __c21, 27),
+        __S(700, __c21, 28),
+        __S(701, __c21, 29),
+        __S(704, __c22, 0),
+        __S(705, __c22, 1),
+        __S(706, __c22, 2),
+        __S(708, __c22, 4),
+        __S(709, __c22, 5),
+        __S(711, __c22, 7),
+        __S(712, __c22, 8),
+        __S(713, __c22, 9),
+        __S(714, __c22, 10),
+        __S(716, __c22, 12),
+        __S(717, __c22, 13),
+        __S(719, __c22, 15),
+        __S(721, __c22, 17),
+        __S(722, __c22, 18),
+        __S(723, __c22, 19),
+        __S(724, __c22, 20),
+        __S(725, __c22, 21),
+        __S(726, __c22, 22),
+        __S(729, __c22, 25),
+        __S(731, __c22, 27),
+        __S(732, __c22, 28),
+        __S(733, __c22, 29),
+        __S(734, __c22, 30),
+        __S(735, __c22, 31),
+        __S(736, __c23, 0),
+        __S(737, __c23, 1),
+        __S(739, __c23, 3),
+        __S(741, __c23, 5),
+        __S(742, __c23, 6),
+        __S(743, __c23, 7),
+        __S(744, __c23, 8),
+        __S(748, __c23, 12),
+        __S(749, __c23, 13),
+        __S(750, __c23, 14),
+        __S(751, __c23, 15),
+        __S(752, __c23, 16),
+        __S(753, __c23, 17),
+        __S(754, __c23, 18),
+        __S(755, __c23, 19),
+        __S(756, __c23, 20),
+        __S(757, __c23, 21),
+        __S(758, __c23, 22),
+        __S(759, __c23, 23),
+        __S(760, __c23, 24),
+        __S(761, __c23, 25),
+        __S(762, __c23, 26),
+        __S(763, __c23, 27),
+        __S(764, __c23, 28),
+        __S(765, __c23, 29),
+        __S(766, __c23, 30),
+        __S(767, __c23, 31),
+        __S(768, __c24, 0),
+        __S(778, __c24, 10),
+        __S(779, __c24, 11),
+        __S(781, __c24, 13),
+        __S(782, __c24, 14),
+        __S(783, __c24, 15),
+        __S(784, __c24, 16),
+        __S(785, __c24, 17),
+        __S(786, __c24, 18),
+        __S(787, __c24, 19),
+        __S(788, __c24, 20),
+        __S(792, __c24, 24),
+        __S(793, __c24, 25),
+        __S(794, __c24, 26),
+        __S(795, __c24, 27),
+        __S(796, __c24, 28),
+        __S(798, __c24, 30),
+        __S(799, __c24, 31),
+        __S(800, __c25, 0),
+        __S(801, __c25, 1),
+        __S(803, __c25, 3),
+        __S(804, __c25, 4),
+        __S(805, __c25, 5),
+        __S(806, __c25, 6),
+        __S(807, __c25, 7),
+        __S(808, __c25, 8),
+        __S(811, __c25, 11),
+        __S(813, __c25, 13),
+        __S(814, __c25, 14),
+        __S(816, __c25, 16),
+        __S(817, __c25, 17),
+        __S(818, __c25, 18),
+        __S(819, __c25, 19),
+        __S(820, __c25, 20),
+        __S(821, __c25, 21),
+        __S(822, __c25, 22),
+        __S(823, __c25, 23),
+        __S(824, __c25, 24),
+        __S(825, __c25, 25),
+        __S(826, __c25, 26),
+        __S(827, __c25, 27),
+        __S(828, __c25, 28),
+        __S(829, __c25, 29),
+        __S(830, __c25, 30),
+        __S(831, __c25, 31),
+        __S(832, __c26, 0),
+        __S(833, __c26, 1),
+        __S(834, __c26, 2),
+        __S(835, __c26, 3),
+        __S(836, __c26, 4),
+        __S(837, __c26, 5),
+        __S(838, __c26, 6),
+        __S(839, __c26, 7),
+        __S(840, __c26, 8),
+        __S(841, __c26, 9),
+        __S(842, __c26, 10),
+        __S(843, __c26, 11),
+        __S(844, __c26, 12),
+        __S(845, __c26, 13),
+        __S(846, __c26, 14),
+        __S(847, __c26, 15),
+        __S(848, __c26, 16),
+        __S(849, __c26, 17),
+        __S(850, __c26, 18),
+        __S(851, __c26, 19),
+        __S(852, __c26, 20),
+        __S(853, __c26, 21),
+        __S(854, __c26, 22),
+        __S(856, __c26, 24),
+        __S(857, __c26, 25),
+        __S(858, __c26, 26),
+        __S(859, __c26, 27),
+        __S(855, __c26, 23),
+        __S(860, __c26, 28),
+        __S(861, __c26, 29),
+        __S(862, __c26, 30),
+        __S(863, __c26, 31),
+        __S(864, __c27, 0),
+        __S(866, __c27, 2),
+        __S(867, __c27, 3),
+        __S(868, __c27, 4),
+        __S(870, __c27, 6),
+        __S(871, __c27, 7),
+        __S(874, __c27, 10),
+        __S(875, __c27, 11),
+        __S(876, __c27, 12),
+        __S(877, __c27, 13),
+        __S(882, __c27, 18),
+        __S(883, __c27, 19),
+        __S(884, __c27, 20),
+        __S(886, __c27, 22),
+        __S(887, __c27, 23),
+        __S(888, __c27, 24),
+        __S(891, __c27, 27),
+        __S(892, __c27, 28),
+        __S(894, __c27, 30),
+        __S(895, __c27, 31),
+        __S(896, __c28, 0),
+        __S(897, __c28, 1),
+        __S(898, __c28, 2),
+        __S(899, __c28, 3),
+        __S(900, __c28, 4),
+        __S(901, __c28, 5),
+        __S(902, __c28, 6),
+        __S(903, __c28, 7),
+        __S(904, __c28, 8),
+        __S(905, __c28, 9),
+        __S(906, __c28, 10),
+        __S(910, __c28, 14),
+        __S(911, __c28, 15),
+        __S(912, __c28, 16),
+        __S(913, __c28, 17),
+        __S(914, __c28, 18),
+        __S(915, __c28, 19),
+        __S(919, __c28, 23),
+        __S(920, __c28, 24),
+        __S(921, __c28, 25),
+        __S(922, __c28, 26),
+        __S(923, __c28, 27),
+        __S(924, __c28, 28),
+        __S(925, __c28, 29),
+        __S(928, __c29, 0),
+        __S(929, __c29, 1),
+        __S(930, __c29, 2),
+        __S(931, __c29, 3),
+        __S(932, __c29, 4),
+        __S(933, __c29, 5),
+        __S(934, __c29, 6),
+        __S(935, __c29, 7),
+        __S(938, __c29, 10),
+        __S(939, __c29, 11),
+        __S(940, __c29, 12),
+        __S(941, __c29, 13),
+        __S(942, __c29, 14),
+        __S(945, __c29, 17),
+        __S(955, __c29, 27),
+        __S(956, __c29, 28),
+        __S(957, __c29, 29),
+        __S(958, __c29, 30),
+        __S(959, __c29, 31),
+        __S(960, __c30, 0),
+        __S(961, __c30, 1),
+        __S(962, __c30, 2),
+        __S(963, __c30, 3),
+        __S(964, __c30, 4),
+        __S(965, __c30, 5),
+        __S(966, __c30, 6),
+        __S(967, __c30, 7),
+        __S(968, __c30, 8),
+        __S(969, __c30, 9),
+        __S(970, __c30, 10),
+        __S(971, __c30, 11),
+        __S(972, __c30, 12),
+        __S(973, __c30, 13),
+        __S(976, __c30, 16),
+        __S(977, __c30, 17),
+        __S(978, __c30, 18),
+        __S(982, __c30, 22),
+        __S(983, __c30, 23),
+        __S(984, __c30, 24),
+        __S(985, __c30, 25),
+        __S(988, __c30, 28),
+        __S(990, __c30, 30),
+        __S(992, __c31, 0),
+        __S(994, __c31, 2),
+        __S(996, __c31, 4),
+        __S(997, __c31, 5),
+        __S(998, __c31, 6),
+        __S(999, __c31, 7),
+        __S(1000, __c31, 8),
+        __S(1001, __c31, 9),
+        __S(1002, __c31, 10),
+        __S(1003, __c31, 11),
+        __S(1004, __c31, 12),
+        __S(1005, __c31, 13),
+        __S(1006, __c31, 14),
+        __S(1007, __c31, 15),
+        __S(1008, __c31, 16),
+        __S(1011, __c31, 19),
+        __S(1018, __c31, 26),
+        __S(1019, __c31, 27),
+        __S(1020, __c31, 28),
+        __S(1021, __c31, 29),
+        __S(1022, __c31, 30),
+      ]);
+  }
+}
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          avatar: S.String,
+          email: S.String,
+          slug: S.optional(S.String),
+          type: S.optional(S.String),
+          uid: S.String,
+          username: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPrincipalCase0" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          clientId: S.String,
+          id: S.optional(S.String),
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPrincipalCase1" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          avatar: S.optional(S.String),
+          id: S.String,
+          name: S.String,
+          slug: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPrincipalCase2" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          email: S.optional(S.String),
+          id: S.String,
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "UserEventPrincipalCase3" });
+    case 4:
+      return S.Union([
+        __S(1024, __c32, 0),
+        __S(1025, __c32, 1),
+        __S(1026, __c32, 2),
+        __S(1027, __c32, 3),
+        __S(455, __c14, 7),
+      ]);
+    case 5:
       return S.suspend(() =>
         S.Struct({
           avatar: S.String,
@@ -14158,18 +22808,18 @@ function __c4(j: number): any {
           username: S.String,
         }),
       ).annotate({ identifier: "UserEventUser" });
+    case 6:
+      return S.Array(__S(1028, __c32, 4));
     case 7:
-      return S.Array(S.Unknown);
-    case 8:
       return S.suspend(() =>
         S.Struct({
-          categories: S.optional(__S(48, __c3, 0)),
+          categories: S.optional(__S(128, __c4, 0)),
           createdAt: S.Number,
-          details: S.optional(__S(67, __c4, 3)),
-          entities: __S(69, __c4, 5),
+          details: S.optional(__S(162, __c5, 2)),
+          entities: __S(164, __c5, 4),
           id: S.String,
-          payload: S.optional(S.Unknown),
-          principal: S.optional(S.Unknown),
+          payload: S.optional(__S(1023, __c31, 31)),
+          principal: S.optional(__S(1028, __c32, 4)),
           principalId: S.String,
           requestId: S.optional(S.String),
           sessionId: S.optional(S.String),
@@ -14177,18 +22827,18 @@ function __c4(j: number): any {
           text: S.String,
           tokenId: S.optional(S.String),
           type: S.optional(S.String),
-          user: S.optional(__S(70, __c4, 6)),
+          user: S.optional(__S(1029, __c32, 5)),
           userId: S.optional(S.String),
-          via: S.optional(__S(71, __c4, 7)),
-          viaIds: S.optional(__S(64, __c4, 0)),
+          via: S.optional(__S(1030, __c32, 6)),
+          viaIds: S.optional(__S(65, __c2, 1)),
         }),
       ).annotate({ identifier: "UserEvent" });
+    case 8:
+      return S.Array(__S(1031, __c32, 7));
     case 9:
-      return S.Array(__S(72, __c4, 8));
-    case 10:
       return S.suspend(() =>
         S.Struct({
-          events: __S(73, __c4, 9),
+          events: __S(1032, __c32, 8),
         }),
       ).annotate({ identifier: "ListUserEventsResponse" });
   }

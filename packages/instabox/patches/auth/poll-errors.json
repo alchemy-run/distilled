@@ -1,0 +1,167 @@
+{
+  "description": "The codes a poll for a sign-in answers until the person decides, from the spec's descriptions of pollAgentToken and pollDeviceToken.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.auth#AuthorizationPending",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "smithy.api#documentation": "The person has not decided yet. Poll again after `body.error.retryAfterSeconds`, or the flow's `interval`.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/error/code": "authorization_pending"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.auth#SlowDown",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "smithy.api#documentation": "Polled too fast. Wait `body.error.retryAfterSeconds`, or add 5 seconds to the interval.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/error/code": "slow_down"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.auth#ExpiredToken",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "smithy.api#documentation": "The code ran out, or the registration is over. Start again.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/error/code": "expired_token"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.auth#AccessDenied",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "smithy.api#documentation": "The person declined, or the account is gone or disabled.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/error/code": "access_denied"
+              }
+            },
+            {
+              "status": 403,
+              "body": {
+                "/error/code": "access_denied"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.auth#PollAgentToken/errors/0",
+      "value": {
+        "target": "com.instabox.auth#AccessDenied"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.auth#PollAgentToken/errors/0",
+      "value": {
+        "target": "com.instabox.auth#ExpiredToken"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.auth#PollAgentToken/errors/0",
+      "value": {
+        "target": "com.instabox.auth#SlowDown"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.auth#PollAgentToken/errors/0",
+      "value": {
+        "target": "com.instabox.auth#AuthorizationPending"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.auth#PollDeviceToken/errors/0",
+      "value": {
+        "target": "com.instabox.auth#AccessDenied"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.auth#PollDeviceToken/errors/0",
+      "value": {
+        "target": "com.instabox.auth#ExpiredToken"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.auth#PollDeviceToken/errors/0",
+      "value": {
+        "target": "com.instabox.auth#SlowDown"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.auth#PollDeviceToken/errors/0",
+      "value": {
+        "target": "com.instabox.auth#AuthorizationPending"
+      }
+    }
+  ]
+}

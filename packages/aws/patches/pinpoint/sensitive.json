@@ -1,0 +1,80 @@
+{
+  "description": "The AWS API reference documents ApiKey, ClientSecret, Credential, Otp, PrivateKey, SecretKey, TokenKey as a credential, a key or a one-time code, and the model does not mark them sensitive.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.pinpoint#ADMChannelRequest/members/ClientSecret/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.pinpoint#APNSChannelRequest/members/PrivateKey/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.pinpoint#APNSChannelRequest/members/TokenKey/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.pinpoint#APNSSandboxChannelRequest/members/PrivateKey/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.pinpoint#APNSSandboxChannelRequest/members/TokenKey/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.pinpoint#APNSVoipChannelRequest/members/PrivateKey/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.pinpoint#APNSVoipChannelRequest/members/TokenKey/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.pinpoint#APNSVoipSandboxChannelRequest/members/PrivateKey/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.pinpoint#APNSVoipSandboxChannelRequest/members/TokenKey/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.pinpoint#BaiduChannelRequest/members/ApiKey/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.pinpoint#BaiduChannelRequest/members/SecretKey/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.pinpoint#BaiduChannelResponse/members/Credential/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.pinpoint#GCMChannelRequest/members/ApiKey/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.pinpoint#GCMChannelResponse/members/Credential/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.pinpoint#VerifyOTPMessageRequestParameters/members/Otp/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

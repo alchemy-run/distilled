@@ -39,17 +39,17 @@ export class BadRequest
       message: S.String,
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.suspend(() => S.Unknown),
-          /*@__PURE__*/ S.suspend(() => S.Unknown),
-          /*@__PURE__*/ S.suspend(() => __S(3, __c0, 3)),
-          /*@__PURE__*/ S.suspend(() => S.Unknown),
-          /*@__PURE__*/ S.suspend(() => S.Unknown),
-          /*@__PURE__*/ S.suspend(() => S.Unknown),
-          /*@__PURE__*/ S.suspend(() => S.Unknown),
-          /*@__PURE__*/ S.suspend(() => S.Unknown),
-          /*@__PURE__*/ S.suspend(() => S.Unknown),
-          /*@__PURE__*/ S.suspend(() => S.Unknown),
-          /*@__PURE__*/ S.suspend(() => S.Unknown),
+          /*@__PURE__*/ S.suspend(() => __S(38, __c1, 6)),
+          /*@__PURE__*/ S.suspend(() => __S(39, __c1, 7)),
+          /*@__PURE__*/ S.suspend(() => __S(37, __c1, 5)),
+          /*@__PURE__*/ S.suspend(() => __S(40, __c1, 8)),
+          /*@__PURE__*/ S.suspend(() => __S(41, __c1, 9)),
+          /*@__PURE__*/ S.suspend(() => __S(41, __c1, 9)),
+          /*@__PURE__*/ S.suspend(() => __S(42, __c1, 10)),
+          /*@__PURE__*/ S.suspend(() => __S(41, __c1, 9)),
+          /*@__PURE__*/ S.suspend(() => __S(43, __c1, 11)),
+          /*@__PURE__*/ S.suspend(() => __S(44, __c1, 12)),
+          /*@__PURE__*/ S.suspend(() => __S(40, __c1, 8)),
           S.String,
         ]),
       ),
@@ -82,7 +82,7 @@ export class Conflict
       code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(4, __c1, 0)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
@@ -102,9 +102,9 @@ export class Forbidden
       message: S.String,
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.suspend(() => S.Unknown),
-          /*@__PURE__*/ S.suspend(() => __S(4, __c1, 0)),
-          /*@__PURE__*/ S.suspend(() => S.Unknown),
+          /*@__PURE__*/ S.suspend(() => __S(448, __c14, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(448, __c14, 0)),
           S.String,
         ]),
       ),
@@ -126,8 +126,8 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.suspend(() => __S(4, __c1, 0)),
-          /*@__PURE__*/ S.suspend(() => __S(4, __c1, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
           S.String,
         ]),
       ),
@@ -1128,8 +1128,8 @@ export const buyDomains: API.OperationMethod<
   BuyDomainsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(70, __c17, 2) as any as S.Schema<BuyDomainsRequest>,
-  output: __S(82, __c20, 2) as any as S.Schema<BuyDomainsResponse>,
+  input: __S(610, __c19, 2) as any as S.Schema<BuyDomainsRequest>,
+  output: __S(706, __c22, 2) as any as S.Schema<BuyDomainsResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1146,8 +1146,8 @@ export const buySingleDomain: API.OperationMethod<
   BuySingleDomainError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(84, __c21, 0) as any as S.Schema<BuySingleDomainRequest>,
-  output: __S(82, __c20, 2) as any as S.Schema<BuySingleDomainResponse>,
+  input: __S(736, __c23, 0) as any as S.Schema<BuySingleDomainRequest>,
+  output: __S(706, __c22, 2) as any as S.Schema<BuySingleDomainResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1164,8 +1164,8 @@ export const getBulkAvailability: API.OperationMethod<
   GetBulkAvailabilityError,
   VercelPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c22, 0) as any as S.Schema<GetBulkAvailabilityRequest>,
-  output: __S(91, __c22, 3) as any as S.Schema<GetBulkAvailabilityResponse>,
+  input: __S(768, __c24, 0) as any as S.Schema<GetBulkAvailabilityRequest>,
+  output: __S(770, __c24, 2) as any as S.Schema<GetBulkAvailabilityResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: VercelServiceErrors,
   protocol: VercelPublicProtocol,
@@ -1182,8 +1182,8 @@ export const getBulkPrice: API.OperationMethod<
   GetBulkPriceError,
   VercelPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c24, 0) as any as S.Schema<GetBulkPriceRequest>,
-  output: __S(99, __c24, 3) as any as S.Schema<GetBulkPriceResponse>,
+  input: __S(864, __c27, 0) as any as S.Schema<GetBulkPriceRequest>,
+  output: __S(867, __c27, 3) as any as S.Schema<GetBulkPriceResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: VercelServiceErrors,
   protocol: VercelPublicProtocol,
@@ -1200,8 +1200,8 @@ export const getContactInfoSchema: API.OperationMethod<
   GetContactInfoSchemaError,
   VercelPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(100, __c25, 0) as any as S.Schema<GetContactInfoSchemaRequest>,
-  output: __S(101, __c25, 1) as any as S.Schema<GetContactInfoSchemaResponse>,
+  input: __S(928, __c29, 0) as any as S.Schema<GetContactInfoSchemaRequest>,
+  output: __S(929, __c29, 1) as any as S.Schema<GetContactInfoSchemaResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: VercelServiceErrors,
   protocol: VercelPublicProtocol,
@@ -1218,8 +1218,8 @@ export const getDomainAuthCode: API.OperationMethod<
   GetDomainAuthCodeError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c26, 0) as any as S.Schema<GetDomainAuthCodeRequest>,
-  output: __S(105, __c26, 1) as any as S.Schema<GetDomainAuthCodeResponse>,
+  input: __S(960, __c30, 0) as any as S.Schema<GetDomainAuthCodeRequest>,
+  output: __S(961, __c30, 1) as any as S.Schema<GetDomainAuthCodeResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1236,8 +1236,8 @@ export const getDomainAvailability: API.OperationMethod<
   GetDomainAvailabilityError,
   VercelPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<GetDomainAvailabilityRequest>,
-  output: __S(9, __c2, 1) as any as S.Schema<GetDomainAvailabilityResponse>,
+  input: __S(64, __c2, 0) as any as S.Schema<GetDomainAvailabilityRequest>,
+  output: __S(65, __c2, 1) as any as S.Schema<GetDomainAvailabilityResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelPublicProtocol,
@@ -1254,8 +1254,8 @@ export const getDomainContactVerification: API.OperationMethod<
   GetDomainContactVerificationError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<GetDomainContactVerificationRequest>,
-  output: __S(13, __c3, 1) as any as S.Schema<GetDomainContactVerificationResponse>,
+  input: __S(96, __c3, 0) as any as S.Schema<GetDomainContactVerificationRequest>,
+  output: __S(100, __c3, 4) as any as S.Schema<GetDomainContactVerificationResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1272,8 +1272,8 @@ export const getDomainPrice: API.OperationMethod<
   GetDomainPriceError,
   VercelPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<GetDomainPriceRequest>,
-  output: __S(17, __c4, 1) as any as S.Schema<GetDomainPriceResponse>,
+  input: __S(128, __c4, 0) as any as S.Schema<GetDomainPriceRequest>,
+  output: __S(160, __c5, 0) as any as S.Schema<GetDomainPriceResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: VercelServiceErrors,
   protocol: VercelPublicProtocol,
@@ -1290,8 +1290,8 @@ export const getDomainTransferIn: API.OperationMethod<
   GetDomainTransferInError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<GetDomainTransferInRequest>,
-  output: __S(21, __c5, 1) as any as S.Schema<GetDomainTransferInResponse>,
+  input: __S(192, __c6, 0) as any as S.Schema<GetDomainTransferInRequest>,
+  output: __S(193, __c6, 1) as any as S.Schema<GetDomainTransferInResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1308,8 +1308,8 @@ export const getOrder: API.OperationMethod<
   GetOrderError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<GetOrderRequest>,
-  output: __S(26, __c6, 2) as any as S.Schema<GetOrderResponse>,
+  input: __S(224, __c7, 0) as any as S.Schema<GetOrderRequest>,
+  output: __S(251, __c7, 27) as any as S.Schema<GetOrderResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1326,8 +1326,8 @@ export const getSupportedTlds: API.OperationMethod<
   GetSupportedTldsError,
   VercelPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<GetSupportedTldsRequest>,
-  output: __S(29, __c7, 1) as any as S.Schema<GetSupportedTldsResponse>,
+  input: __S(256, __c8, 0) as any as S.Schema<GetSupportedTldsRequest>,
+  output: __S(257, __c8, 1) as any as S.Schema<GetSupportedTldsResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: VercelServiceErrors,
   protocol: VercelPublicProtocol,
@@ -1344,8 +1344,8 @@ export const getTld: API.OperationMethod<
   GetTldError,
   VercelPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<GetTldRequest>,
-  output: __S(33, __c8, 1) as any as S.Schema<GetTldResponse>,
+  input: __S(288, __c9, 0) as any as S.Schema<GetTldRequest>,
+  output: __S(289, __c9, 1) as any as S.Schema<GetTldResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: VercelServiceErrors,
   protocol: VercelPublicProtocol,
@@ -1362,8 +1362,8 @@ export const getTldPrice: API.OperationMethod<
   GetTldPriceError,
   VercelPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36, __c9, 0) as any as S.Schema<GetTldPriceRequest>,
-  output: __S(37, __c9, 1) as any as S.Schema<GetTldPriceResponse>,
+  input: __S(320, __c10, 0) as any as S.Schema<GetTldPriceRequest>,
+  output: __S(160, __c5, 0) as any as S.Schema<GetTldPriceResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: VercelServiceErrors,
   protocol: VercelPublicProtocol,
@@ -1380,8 +1380,8 @@ export const renewDomain: API.OperationMethod<
   RenewDomainError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<RenewDomainRequest>,
-  output: __S(82, __c20, 2) as any as S.Schema<RenewDomainResponse>,
+  input: __S(352, __c11, 0) as any as S.Schema<RenewDomainRequest>,
+  output: __S(706, __c22, 2) as any as S.Schema<RenewDomainResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1398,8 +1398,8 @@ export const searchDomains: API.OperationMethod<
   SearchDomainsError,
   VercelPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<SearchDomainsRequest>,
-  output: __S(50, __c12, 2) as any as S.Schema<SearchDomainsResponse>,
+  input: __S(416, __c13, 0) as any as S.Schema<SearchDomainsRequest>,
+  output: __S(420, __c13, 4) as any as S.Schema<SearchDomainsResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: VercelServiceErrors,
   protocol: VercelPublicProtocol,
@@ -1416,8 +1416,8 @@ export const transferInDomain: API.OperationMethod<
   TransferInDomainError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(52, __c13, 0) as any as S.Schema<TransferInDomainRequest>,
-  output: __S(82, __c20, 2) as any as S.Schema<TransferInDomainResponse>,
+  input: __S(480, __c15, 0) as any as S.Schema<TransferInDomainRequest>,
+  output: __S(706, __c22, 2) as any as S.Schema<TransferInDomainResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1434,8 +1434,8 @@ export const updateDomainAutoRenew: API.OperationMethod<
   UpdateDomainAutoRenewError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c14, 0) as any as S.Schema<UpdateDomainAutoRenewRequest>,
-  output: __S(60, __c15, 0) as any as S.Schema<UpdateDomainAutoRenewResponse>,
+  input: __S(512, __c16, 0) as any as S.Schema<UpdateDomainAutoRenewRequest>,
+  output: __S(544, __c17, 0) as any as S.Schema<UpdateDomainAutoRenewResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1452,8 +1452,8 @@ export const updateDomainNameservers: API.OperationMethod<
   UpdateDomainNameserversError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c16, 0) as any as S.Schema<UpdateDomainNameserversRequest>,
-  output: __S(60, __c15, 0) as any as S.Schema<UpdateDomainNameserversResponse>,
+  input: __S(576, __c18, 0) as any as S.Schema<UpdateDomainNameserversRequest>,
+  output: __S(544, __c17, 0) as any as S.Schema<UpdateDomainNameserversResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1466,28 +1466,6 @@ export const updateDomainNameservers: API.OperationMethod<
 function __c0(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          path: __S(0, __c0, 0),
-          message: S.String,
-        }),
-      ).annotate({ identifier: "Issue" });
-    case 2:
-      return S.Array(__S(1, __c0, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          issues: __S(2, __c0, 2),
-          message: S.String,
-        }),
-      ).annotate({ identifier: "HttpApiDecodeError" });
-  }
-}
-function __c1(j: number): any {
-  switch (j) {
-    case 0:
       return S.suspend(() =>
         S.Struct({
           status: S.Number,
@@ -1495,6 +1473,92 @@ function __c1(j: number): any {
           message: S.String,
         }),
       ).annotate({ identifier: "DomainTooShort" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          _tag: S.String,
+          key: S.String,
+        }),
+      ).annotate({ identifier: "PropertyKeyCase2" });
+    case 1:
+      return S.Union([S.String, S.Number, __S(32, __c1, 0)]);
+    case 2:
+      return S.Array(__S(33, __c1, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          path: __S(34, __c1, 2),
+          message: S.String,
+        }),
+      ).annotate({ identifier: "Issue" });
+    case 4:
+      return S.Array(__S(35, __c1, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          issues: __S(36, __c1, 4),
+          message: S.String,
+        }),
+      ).annotate({ identifier: "HttpApiDecodeError" });
+    case 6:
+      return S.Union([
+        __S(0, __c0, 0),
+        __S(0, __c0, 0),
+        __S(0, __c0, 0),
+        __S(0, __c0, 0),
+        __S(0, __c0, 0),
+        __S(0, __c0, 0),
+        __S(0, __c0, 0),
+        __S(0, __c0, 0),
+        __S(0, __c0, 0),
+        __S(0, __c0, 0),
+        __S(0, __c0, 0),
+        __S(37, __c1, 5),
+      ]);
+    case 7:
+      return S.Union([
+        __S(0, __c0, 0),
+        __S(0, __c0, 0),
+        __S(0, __c0, 0),
+        __S(0, __c0, 0),
+        __S(0, __c0, 0),
+        __S(0, __c0, 0),
+        __S(0, __c0, 0),
+        __S(0, __c0, 0),
+        __S(0, __c0, 0),
+        __S(37, __c1, 5),
+      ]);
+    case 8:
+      return S.Union([__S(0, __c0, 0), __S(0, __c0, 0), __S(0, __c0, 0), __S(37, __c1, 5)]);
+    case 9:
+      return S.Union([__S(0, __c0, 0), __S(37, __c1, 5)]);
+    case 10:
+      return S.Union([__S(0, __c0, 0), __S(0, __c0, 0), __S(37, __c1, 5)]);
+    case 11:
+      return S.Union([
+        __S(0, __c0, 0),
+        __S(0, __c0, 0),
+        __S(0, __c0, 0),
+        __S(0, __c0, 0),
+        __S(0, __c0, 0),
+        __S(0, __c0, 0),
+        __S(37, __c1, 5),
+      ]);
+    case 12:
+      return S.Union([
+        __S(0, __c0, 0),
+        __S(0, __c0, 0),
+        __S(0, __c0, 0),
+        __S(0, __c0, 0),
+        __S(0, __c0, 0),
+        __S(0, __c0, 0),
+        __S(0, __c0, 0),
+        __S(37, __c1, 5),
+      ]);
   }
 }
 function __c2(j: number): any {
@@ -1532,7 +1596,23 @@ function __c3(j: number): any {
         ),
       ).annotate({ identifier: "GetDomainContactVerificationRequest" });
     case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() =>
+        S.Struct({
+          verified: S.Boolean,
+        }),
+      ).annotate({ identifier: "ContactVerified" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          verified: S.Boolean,
+          verifyBy: S.String,
+          email: S.String,
+        }),
+      ).annotate({ identifier: "ContactPendingVerification" });
+    case 3:
+      return S.Union([__S(97, __c3, 1), __S(98, __c3, 2)]);
+    case 4:
+      return S.suspend(() => __S(99, __c3, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetDomainContactVerificationResponse",
       });
   }
@@ -1547,18 +1627,22 @@ function __c4(j: number): any {
           teamId: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/registrar/domains/{domain}/price", code: 200 })),
       ).annotate({ identifier: "GetDomainPriceRequest" });
-    case 1:
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           years: S.Number,
-          purchasePrice: S.Unknown,
-          renewalPrice: S.Unknown,
-          transferPrice: S.Unknown,
+          purchasePrice: __S(896, __c28, 0),
+          renewalPrice: __S(896, __c28, 0),
+          transferPrice: __S(896, __c28, 0),
         }),
       ).annotate({ identifier: "GetDomainPriceResponse" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1577,7 +1661,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "GetDomainTransferInResponse" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1587,19 +1671,186 @@ function __c6(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/registrar/orders/{orderId}", code: 200 })),
       ).annotate({ identifier: "GetOrderRequest" });
     case 1:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          detectedLanguageCode: S.String,
+        }),
+      ).annotate({ identifier: "GetOrderResponseDomainsItemCase0ErrorCase0Case0Details" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          orderId: S.String,
-          domains: __S(25, __c6, 1),
+          code: S.String,
+          details: __S(225, __c7, 1),
+        }),
+      ).annotate({ identifier: "GetOrderResponseDomainsItemCase0ErrorCase0Case0" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.String,
+        }),
+      ).annotate({ identifier: "GetOrderResponseDomainsItemCase0ErrorCase0Case2" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          numDaysUntilTransferrable: S.Number,
+        }),
+      ).annotate({ identifier: "GetOrderResponseDomainsItemCase0ErrorCase0Case5Details" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.String,
+          details: __S(228, __c7, 4),
+        }),
+      ).annotate({ identifier: "GetOrderResponseDomainsItemCase0ErrorCase0Case5" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          invalidField: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetOrderResponseDomainsItemCase0ErrorCase0Case9Details" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.String,
+          details: __S(230, __c7, 6),
+        }),
+      ).annotate({ identifier: "GetOrderResponseDomainsItemCase0ErrorCase0Case9" });
+    case 8:
+      return S.Union([
+        __S(226, __c7, 2),
+        __S(226, __c7, 2),
+        __S(227, __c7, 3),
+        __S(227, __c7, 3),
+        __S(227, __c7, 3),
+        __S(229, __c7, 5),
+        __S(227, __c7, 3),
+        __S(227, __c7, 3),
+        __S(227, __c7, 3),
+        __S(231, __c7, 7),
+      ]);
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.String,
+          details: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "GetOrderResponseDomainsItemCase0ErrorCase1" });
+    case 10:
+      return S.Union([__S(232, __c7, 8), __S(233, __c7, 9)]);
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          purchaseType: S.String,
+          autoRenew: S.Boolean,
+          years: S.Number,
+          domainName: S.String,
           status: S.String,
-          error: S.optional(S.Unknown),
+          price: S.Number,
+          error: S.optional(__S(234, __c7, 10)),
+        }),
+      ).annotate({ identifier: "GetOrderResponseDomainsItemCase0" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          purchaseType: S.String,
+          years: S.Number,
+          domainName: S.String,
+          status: S.String,
+          price: S.Number,
+          error: S.optional(__S(234, __c7, 10)),
+        }),
+      ).annotate({ identifier: "GetOrderResponseDomainsItemCase1" });
+    case 13:
+      return S.Union([__S(235, __c7, 11), __S(236, __c7, 12), __S(235, __c7, 11)]);
+    case 14:
+      return S.Array(__S(237, __c7, 13));
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          reason: S.String,
+        }),
+      ).annotate({ identifier: "GetOrderResponseErrorCase0Case0Details" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.String,
+          details: S.optional(__S(239, __c7, 15)),
+        }),
+      ).annotate({ identifier: "GetOrderResponseErrorCase0Case0" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          tldName: S.String,
+          endsAt: S.String,
+        }),
+      ).annotate({ identifier: "GetOrderResponseErrorCase0Case2DetailsTldsItem" });
+    case 18:
+      return S.Array(__S(241, __c7, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          tlds: __S(242, __c7, 18),
+        }),
+      ).annotate({ identifier: "GetOrderResponseErrorCase0Case2Details" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.String,
+          details: __S(243, __c7, 19),
+        }),
+      ).annotate({ identifier: "GetOrderResponseErrorCase0Case2" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          expectedPrice: S.Number,
+          actualPrice: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "GetOrderResponseErrorCase0Case3Details" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.String,
+          details: __S(245, __c7, 21),
+        }),
+      ).annotate({ identifier: "GetOrderResponseErrorCase0Case3" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          message: S.String,
+          domainNames: __S(832, __c26, 0),
+        }),
+      ).annotate({ identifier: "GetOrderResponseErrorCase0Case5Details" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.String,
+          details: __S(247, __c7, 23),
+        }),
+      ).annotate({ identifier: "GetOrderResponseErrorCase0Case5" });
+    case 25:
+      return S.Union([
+        __S(240, __c7, 16),
+        __S(227, __c7, 3),
+        __S(244, __c7, 20),
+        __S(246, __c7, 22),
+        __S(227, __c7, 3),
+        __S(248, __c7, 24),
+        __S(227, __c7, 3),
+      ]);
+    case 26:
+      return S.Union([__S(249, __c7, 25), __S(233, __c7, 9)]);
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          orderId: S.String,
+          domains: __S(238, __c7, 14),
+          status: S.String,
+          error: S.optional(__S(250, __c7, 26)),
         }),
       ).annotate({ identifier: "GetOrderResponse" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1608,12 +1859,12 @@ function __c7(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/registrar/tlds/supported", code: 200 })),
       ).annotate({ identifier: "GetSupportedTldsRequest" });
     case 1:
-      return S.suspend(() => __S(92, __c23, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(832, __c26, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetSupportedTldsResponse",
       });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1625,12 +1876,12 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          supportedLanguageCodes: __S(76, __c19, 0),
+          supportedLanguageCodes: __S(672, __c21, 0),
         }),
       ).annotate({ identifier: "GetTldResponse" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1640,18 +1891,9 @@ function __c9(j: number): any {
           teamId: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/registrar/tlds/{tld}/price", code: 200 })),
       ).annotate({ identifier: "GetTldPriceRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          years: S.Number,
-          purchasePrice: S.Unknown,
-          renewalPrice: S.Unknown,
-          transferPrice: S.Unknown,
-        }),
-      ).annotate({ identifier: "GetTldPriceResponse" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1660,12 +1902,12 @@ function __c10(j: number): any {
           teamId: S.optional(S.String.pipe(T.Query())),
           years: S.Number,
           expectedPrice: S.Number,
-          contactInformation: S.optional(__S(44, __c11, 0)),
+          contactInformation: S.optional(__S(384, __c12, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/registrar/domains/{domain}/renew", code: 200 })),
       ).annotate({ identifier: "RenewDomainRequest" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1686,26 +1928,45 @@ function __c11(j: number): any {
       ).annotate({ identifier: "RenewDomainRequestContactInformation" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           teamId: S.optional(S.String.pipe(T.Query())),
-          domains: __S(92, __c23, 0),
+          domains: __S(832, __c26, 0),
         }).pipe(T.Http({ method: "POST", uri: "/v1/registrar/domains/search", code: 200 })),
       ).annotate({ identifier: "SearchDomainsRequest" });
     case 1:
-      return S.Array(S.Unknown);
-    case 2:
       return S.suspend(() =>
         S.Struct({
-          results: __S(49, __c12, 1),
+          domain: S.String,
+          available: S.Boolean,
+          years: S.Number,
+          price: S.Number,
+          renewalPrice: S.Number,
+          premium: S.Boolean,
+        }),
+      ).annotate({ identifier: "SearchDomainsResponseResultsItemCase1" });
+    case 2:
+      return S.Union([__S(800, __c25, 0), __S(417, __c13, 1)]);
+    case 3:
+      return S.Array(__S(418, __c13, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          results: __S(419, __c13, 3),
         }),
       ).annotate({ identifier: "SearchDomainsResponse" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([__S(0, __c0, 0), __S(0, __c0, 0)]);
+  }
+}
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1716,14 +1977,14 @@ function __c13(j: number): any {
           autoRenew: S.Boolean,
           years: S.Number,
           expectedPrice: S.Number,
-          contactInformation: __S(44, __c11, 0),
+          contactInformation: __S(384, __c12, 0),
         }).pipe(
           T.Http({ method: "POST", uri: "/v1/registrar/domains/{domain}/transfer", code: 200 }),
         ),
       ).annotate({ identifier: "TransferInDomainRequest" });
   }
 }
-function __c14(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1737,7 +1998,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "UpdateDomainAutoRenewRequest" });
   }
 }
-function __c15(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -1745,21 +2006,21 @@ function __c15(j: number): any {
       });
   }
 }
-function __c16(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
           teamId: S.optional(S.String.pipe(T.Query())),
-          nameservers: __S(92, __c23, 0),
+          nameservers: __S(832, __c26, 0),
         }).pipe(
           T.Http({ method: "PATCH", uri: "/v1/registrar/domains/{domain}/nameservers", code: 200 }),
         ),
       ).annotate({ identifier: "UpdateDomainNameserversRequest" });
   }
 }
-function __c17(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1772,21 +2033,21 @@ function __c17(j: number): any {
         }),
       ).annotate({ identifier: "BuyDomainsRequestDomainsItem" });
     case 1:
-      return S.Array(__S(68, __c17, 0));
+      return S.Array(__S(608, __c19, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           teamId: S.optional(S.String.pipe(T.Query())),
-          domains: __S(69, __c17, 1),
-          contactInformation: __S(73, __c18, 1),
+          domains: __S(609, __c19, 1),
+          contactInformation: __S(641, __c20, 1),
         }).pipe(T.Http({ method: "POST", uri: "/v1/registrar/domains/buy", code: 200 })),
       ).annotate({ identifier: "BuyDomainsRequest" });
   }
 }
-function __c18(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, __S(76, __c19, 0));
+      return S.Record(S.String, __S(672, __c21, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -1802,18 +2063,18 @@ function __c18(j: number): any {
           country: S.String,
           companyName: S.optional(S.String),
           fax: S.optional(S.String),
-          additional: S.optional(__S(72, __c18, 0)),
+          additional: S.optional(__S(640, __c20, 0)),
         }),
       ).annotate({ identifier: "BuyDomainsRequestContactInformation" });
   }
 }
-function __c19(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c20(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1823,17 +2084,17 @@ function __c20(j: number): any {
         }),
       ).annotate({ identifier: "BuyDomainsResponseLinksValue" });
     case 1:
-      return S.Record(S.String, __S(80, __c20, 0));
+      return S.Record(S.String, __S(704, __c22, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           orderId: S.String,
-          _links: __S(81, __c20, 1),
+          _links: __S(705, __c22, 1),
         }),
       ).annotate({ identifier: "BuyDomainsResponse" });
   }
 }
-function __c21(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1843,42 +2104,10 @@ function __c21(j: number): any {
           autoRenew: S.Boolean,
           years: S.Number,
           expectedPrice: S.Number,
-          contactInformation: __S(73, __c18, 1),
+          contactInformation: __S(641, __c20, 1),
           languageCode: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/v1/registrar/domains/{domain}/buy", code: 200 })),
       ).annotate({ identifier: "BuySingleDomainRequest" });
-  }
-}
-function __c22(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          teamId: S.optional(S.String.pipe(T.Query())),
-          domains: __S(92, __c23, 0),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/registrar/domains/availability", code: 200 })),
-      ).annotate({ identifier: "GetBulkAvailabilityRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          domain: S.String,
-          available: S.Boolean,
-        }),
-      ).annotate({ identifier: "GetBulkAvailabilityResponseResultsItem" });
-    case 2:
-      return S.Array(__S(89, __c22, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          results: __S(90, __c22, 2),
-        }),
-      ).annotate({ identifier: "GetBulkAvailabilityResponse" });
-  }
-}
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
   }
 }
 function __c24(j: number): any {
@@ -1887,7 +2116,43 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           teamId: S.optional(S.String.pipe(T.Query())),
-          domains: __S(92, __c23, 0),
+          domains: __S(832, __c26, 0),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/registrar/domains/availability", code: 200 })),
+      ).annotate({ identifier: "GetBulkAvailabilityRequest" });
+    case 1:
+      return S.Array(__S(800, __c25, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          results: __S(769, __c24, 1),
+        }),
+      ).annotate({ identifier: "GetBulkAvailabilityResponse" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          domain: S.String,
+          available: S.Boolean,
+        }),
+      ).annotate({ identifier: "GetBulkAvailabilityResponseResultsItem" });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          teamId: S.optional(S.String.pipe(T.Query())),
+          domains: __S(832, __c26, 0),
           years: S.optional(S.Number),
         }).pipe(T.Http({ method: "POST", uri: "/v1/registrar/domains/price", code: 200 })),
       ).annotate({ identifier: "GetBulkPriceRequest" });
@@ -1896,22 +2161,28 @@ function __c24(j: number): any {
         S.Struct({
           domain: S.String,
           years: S.Number,
-          purchasePrice: S.Unknown,
-          renewalPrice: S.Unknown,
-          transferPrice: S.Unknown,
+          purchasePrice: __S(896, __c28, 0),
+          renewalPrice: __S(896, __c28, 0),
+          transferPrice: __S(896, __c28, 0),
         }),
       ).annotate({ identifier: "GetBulkPriceResponseResultsItem" });
     case 2:
-      return S.Array(__S(97, __c24, 1));
+      return S.Array(__S(865, __c27, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          results: __S(98, __c24, 2),
+          results: __S(866, __c27, 2),
         }),
       ).annotate({ identifier: "GetBulkPriceResponse" });
   }
 }
-function __c25(j: number): any {
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([S.Number, S.String]);
+  }
+}
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1932,7 +2203,7 @@ function __c25(j: number): any {
       });
   }
 }
-function __c26(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

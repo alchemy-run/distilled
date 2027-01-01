@@ -14,6 +14,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -33,18 +34,20 @@ export interface Config {
 export class Credentials
   extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()("NpmCredentials") {}
 
-const trimSlash = (url: string): string => url.replace(/\/+$/, "");
-
 /** Registry of the operations that send no credentials; every credentials layer sets it. */
 export const RegistryUrl = /*@__PURE__*/ Context.Reference<Effect.Effect<string>>(
   "NpmRegistryUrl",
   { defaultValue: () => Effect.succeed(DEFAULT_REGISTRY_URL) },
 );
 
-const layer = (config: Config): Layer.Layer<Credentials> =>
-  Layer.mergeAll(
-    Layer.succeed(Credentials, Effect.succeed(config)),
-    Layer.succeed(RegistryUrl, Effect.succeed(config.registryUrl)),
+const layer = (config: Config): Layer.Layer<Credentials, ConfigError> =>
+  Layer.unwrap(
+    Effect.map(checkBaseUrl("npm registryUrl", config.registryUrl), (registryUrl) =>
+      Layer.mergeAll(
+        Layer.succeed(Credentials, Effect.succeed({ ...config, registryUrl })),
+        Layer.succeed(RegistryUrl, Effect.succeed(registryUrl)),
+      ),
+    ),
   );
 
 const envConfig = /*@__PURE__*/ EffectConfig.all({
@@ -70,7 +73,7 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
       ),
       /*@__PURE__*/ Effect.map(({ token, registryUrl }) => ({
         token: Option.getOrUndefined(token),
-        registryUrl: trimSlash(registryUrl),
+        registryUrl,
       })),
     ),
     layer,
@@ -84,8 +87,8 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
 export const credentials = (config: {
   readonly token?: Redacted.Redacted<string>;
   readonly registryUrl?: string;
-}): Layer.Layer<Credentials> =>
+}): Layer.Layer<Credentials, ConfigError> =>
   layer({
     token: config.token,
-    registryUrl: trimSlash(config.registryUrl ?? DEFAULT_REGISTRY_URL),
+    registryUrl: config.registryUrl ?? DEFAULT_REGISTRY_URL,
   });

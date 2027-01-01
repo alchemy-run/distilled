@@ -2450,7 +2450,7 @@ export interface CreateParticipantRequest {
 }
 export type ParticipantToken = string;
 export interface ParticipantTokenCredentials {
-  ParticipantToken?: string | undefined;
+  ParticipantToken?: redacted.Redacted<string> | undefined;
   Expiry?: string | undefined;
 }
 export type ParticipantId = string;
@@ -9460,7 +9460,7 @@ export interface StartAssistantContactRequest {
 export interface StartAssistantContactResponse {
   ContactId?: string | undefined;
   ParticipantId?: string | undefined;
-  ParticipantToken?: string | undefined;
+  ParticipantToken?: redacted.Redacted<string> | undefined;
   ContinuedFromContactId?: string | undefined;
 }
 export interface StartAttachedFileUploadRequest {
@@ -9524,7 +9524,7 @@ export interface StartChatContactRequest {
   ChatStreamingConfiguration?: ChatStreamingConfiguration | undefined;
 }
 export interface ConnectionCredentials {
-  ConnectionToken?: string | undefined;
+  ConnectionToken?: redacted.Redacted<string> | undefined;
   Expiry?: string | undefined;
 }
 export type PreSignedConnectionUrl = string;
@@ -9536,7 +9536,7 @@ export type StreamingId = string;
 export interface StartChatContactResponse {
   ContactId?: string | undefined;
   ParticipantId?: string | undefined;
-  ParticipantToken?: string | undefined;
+  ParticipantToken?: redacted.Redacted<string> | undefined;
   ContinuedFromContactId?: string | undefined;
   ConnectionCredentials?: ConnectionCredentials | undefined;
   Websocket?: Websocket | undefined;
@@ -9843,7 +9843,7 @@ export interface StartWebRTCContactResponse {
   ConnectionData?: ConnectionData | undefined;
   ContactId?: string | undefined;
   ParticipantId?: string | undefined;
-  ParticipantToken?: string | undefined;
+  ParticipantToken?: redacted.Redacted<string> | undefined;
 }
 export type DisconnectReasonCode = string;
 export interface DisconnectReason {
@@ -38119,7 +38119,7 @@ function __c322(j: number): any {
         S.Struct({
           ContactId: S.optional(S.String),
           ParticipantId: S.optional(S.String),
-          ParticipantToken: S.optional(S.String),
+          ParticipantToken: S.optional(SensitiveString),
           ContinuedFromContactId: S.optional(S.String),
         }),
       ).annotate({ identifier: "StartAssistantContactResponse" });
@@ -38218,7 +38218,7 @@ function __c326(j: number): any {
       ).annotate({ identifier: "StartChatContactRequest" });
     case 2:
       return S.suspend(() =>
-        S.Struct({ ConnectionToken: S.optional(S.String), Expiry: S.optional(S.String) }),
+        S.Struct({ ConnectionToken: S.optional(SensitiveString), Expiry: S.optional(S.String) }),
       ).annotate({ identifier: "ConnectionCredentials" });
     case 3:
       return S.suspend(() =>
@@ -38229,7 +38229,7 @@ function __c326(j: number): any {
         S.Struct({
           ContactId: S.optional(S.String),
           ParticipantId: S.optional(S.String),
-          ParticipantToken: S.optional(S.String),
+          ParticipantToken: S.optional(SensitiveString),
           ContinuedFromContactId: S.optional(S.String),
           ConnectionCredentials: S.optional(__S(10434, __c326, 2)),
           Websocket: S.optional(__S(10435, __c326, 3)),
@@ -38797,7 +38797,7 @@ function __c346(j: number): any {
           ConnectionData: S.optional(__S(11079, __c346, 7)),
           ContactId: S.optional(S.String),
           ParticipantId: S.optional(S.String),
-          ParticipantToken: S.optional(S.String),
+          ParticipantToken: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "StartWebRTCContactResponse" });
   }
@@ -43498,7 +43498,7 @@ function __c534(j: number): any {
       ).annotate({ identifier: "CreateParticipantRequest" });
     case 2:
       return S.suspend(() =>
-        S.Struct({ ParticipantToken: S.optional(S.String), Expiry: S.optional(S.String) }),
+        S.Struct({ ParticipantToken: S.optional(SensitiveString), Expiry: S.optional(S.String) }),
       ).annotate({ identifier: "ParticipantTokenCredentials" });
     case 3:
       return S.suspend(() =>

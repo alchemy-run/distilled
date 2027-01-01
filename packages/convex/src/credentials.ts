@@ -18,6 +18,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -52,7 +53,7 @@ const envConfig = /*@__PURE__*/ EffectConfig.all({
  */
 export const CredentialsFromEnv = /*@__PURE__*/ Layer.effect(
   Credentials,
-  /*@__PURE__*/ Effect.map(
+  /*@__PURE__*/ Effect.flatMap(
     /*@__PURE__*/ envConfig.pipe(
       /*@__PURE__*/ Effect.mapError(
         () =>
@@ -61,7 +62,10 @@ export const CredentialsFromEnv = /*@__PURE__*/ Layer.effect(
           }),
       ),
     ),
-    (config) => Effect.succeed(config),
+    (config) =>
+      Effect.map(checkBaseUrl("CONVEX_API_BASE_URL", config.apiBaseUrl), (apiBaseUrl) =>
+        Effect.succeed({ ...config, apiBaseUrl }),
+      ),
   ),
 );
 
@@ -77,11 +81,9 @@ export const fromDeployment = (input: {
   readonly url: string;
   readonly token?: Redacted.Redacted<string>;
 }) =>
-  Layer.succeed(
+  Layer.effect(
     Credentials,
-    Effect.succeed({
-      token: input.token,
-      apiBaseUrl: DEFAULT_API_BASE_URL,
-      deploymentUrl: input.url,
-    }),
+    Effect.map(checkBaseUrl("Convex deployment url", input.url), (deploymentUrl) =>
+      Effect.succeed({ token: input.token, apiBaseUrl: DEFAULT_API_BASE_URL, deploymentUrl }),
+    ),
   );

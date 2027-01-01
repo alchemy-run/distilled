@@ -11313,6 +11313,7 @@ export type ModifyTeamFirewallConfigDraftRequestBodyCase8ValueActionMitigateLogH
   Array<string>;
 export type ModifyTeamFirewallConfigDraftRequestBodyCase8ValueActionMitigateLogHeaders =
   | ModifyTeamFirewallConfigDraftRequestBodyCase8ValueActionMitigateLogHeadersCase0
+  | (string & {})
   | ModifyTeamFirewallConfigDraftRequestBodyCase8ValueActionMitigateLogHeadersCase1List;
 export interface ModifyTeamFirewallConfigDraftRequestBodyCase8ValueActionMitigate {
   action: ModifyTeamFirewallConfigDraftRequestBodyCase8ValueActionMitigateAction | (string & {});
@@ -11467,6 +11468,7 @@ export type ModifyTeamFirewallConfigDraftRequestBodyCase9ValueActionMitigateLogH
   Array<string>;
 export type ModifyTeamFirewallConfigDraftRequestBodyCase9ValueActionMitigateLogHeaders =
   | ModifyTeamFirewallConfigDraftRequestBodyCase9ValueActionMitigateLogHeadersCase0
+  | (string & {})
   | ModifyTeamFirewallConfigDraftRequestBodyCase9ValueActionMitigateLogHeadersCase1List;
 export interface ModifyTeamFirewallConfigDraftRequestBodyCase9ValueActionMitigate {
   action: ModifyTeamFirewallConfigDraftRequestBodyCase9ValueActionMitigateAction | (string & {});
@@ -12634,6 +12636,7 @@ export type PutFirewallConfigRequestRulesItemActionMitigateRateLimitCase0ActionC
   | "rate_limit";
 export type PutFirewallConfigRequestRulesItemActionMitigateRateLimitCase0Action =
   | PutFirewallConfigRequestRulesItemActionMitigateRateLimitCase0ActionCase0
+  | (string & {})
   | unknown;
 export interface PutFirewallConfigRequestRulesItemActionMitigateRateLimitCase0 {
   algo: PutFirewallConfigRequestRulesItemActionMitigateRateLimitCase0Algo | (string & {});
@@ -15209,6 +15212,7 @@ export type UpdateFirewallConfigRequestBodyCase3ValueActionMitigateLogHeadersCas
   Array<string>;
 export type UpdateFirewallConfigRequestBodyCase3ValueActionMitigateLogHeaders =
   | UpdateFirewallConfigRequestBodyCase3ValueActionMitigateLogHeadersCase0
+  | (string & {})
   | UpdateFirewallConfigRequestBodyCase3ValueActionMitigateLogHeadersCase1List;
 export interface UpdateFirewallConfigRequestBodyCase3ValueActionMitigate {
   action: UpdateFirewallConfigRequestBodyCase3ValueActionMitigateAction | (string & {});
@@ -15354,6 +15358,7 @@ export type UpdateFirewallConfigRequestBodyCase4ValueActionMitigateLogHeadersCas
   Array<string>;
 export type UpdateFirewallConfigRequestBodyCase4ValueActionMitigateLogHeaders =
   | UpdateFirewallConfigRequestBodyCase4ValueActionMitigateLogHeadersCase0
+  | (string & {})
   | UpdateFirewallConfigRequestBodyCase4ValueActionMitigateLogHeadersCase1List;
 export interface UpdateFirewallConfigRequestBodyCase4ValueActionMitigate {
   action: UpdateFirewallConfigRequestBodyCase4ValueActionMitigateAction | (string & {});
@@ -15530,6 +15535,7 @@ export type UpdateFirewallConfigRequestBodyCase15ValueCase0 = "*";
 export type UpdateFirewallConfigRequestBodyCase15ValueCase1List = Array<string>;
 export type UpdateFirewallConfigRequestBodyCase15Value =
   | UpdateFirewallConfigRequestBodyCase15ValueCase0
+  | (string & {})
   | UpdateFirewallConfigRequestBodyCase15ValueCase1List;
 /** Update log headers configuration */
 export interface UpdateFirewallConfigRequestBodyCase15 {
@@ -16110,6 +16116,7 @@ export type UpdateTeamFirewallConfigRequestBodyCase8ValueActionMitigateLogHeader
   Array<string>;
 export type UpdateTeamFirewallConfigRequestBodyCase8ValueActionMitigateLogHeaders =
   | UpdateTeamFirewallConfigRequestBodyCase8ValueActionMitigateLogHeadersCase0
+  | (string & {})
   | UpdateTeamFirewallConfigRequestBodyCase8ValueActionMitigateLogHeadersCase1List;
 export interface UpdateTeamFirewallConfigRequestBodyCase8ValueActionMitigate {
   action: UpdateTeamFirewallConfigRequestBodyCase8ValueActionMitigateAction | (string & {});
@@ -16260,6 +16267,7 @@ export type UpdateTeamFirewallConfigRequestBodyCase9ValueActionMitigateLogHeader
   Array<string>;
 export type UpdateTeamFirewallConfigRequestBodyCase9ValueActionMitigateLogHeaders =
   | UpdateTeamFirewallConfigRequestBodyCase9ValueActionMitigateLogHeadersCase0
+  | (string & {})
   | UpdateTeamFirewallConfigRequestBodyCase9ValueActionMitigateLogHeadersCase1List;
 export interface UpdateTeamFirewallConfigRequestBodyCase9ValueActionMitigate {
   action: UpdateTeamFirewallConfigRequestBodyCase9ValueActionMitigateAction | (string & {});
@@ -17229,8 +17237,8 @@ export const activateTeamFirewallConfig: API.OperationMethod<
   ActivateTeamFirewallConfigError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c35, 0) as any as S.Schema<ActivateTeamFirewallConfigRequest>,
-  output: __S(1128, __c35, 8) as any as S.Schema<ActivateTeamFirewallConfigResponse>,
+  input: __S(1248, __c39, 0) as any as S.Schema<ActivateTeamFirewallConfigRequest>,
+  output: __S(1405, __c43, 29) as any as S.Schema<ActivateTeamFirewallConfigResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -17247,8 +17255,8 @@ export const addBypassIp: API.OperationMethod<
   AddBypassIpError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<AddBypassIpRequest>,
-  output: __S(1185, __c37, 1) as any as S.Schema<AddBypassIpResponse>,
+  input: __S(1408, __c44, 0) as any as S.Schema<AddBypassIpRequest>,
+  output: __S(1414, __c44, 6) as any as S.Schema<AddBypassIpResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -17270,8 +17278,8 @@ export const approvePageIntegrityItem: API.OperationMethod<
   ApprovePageIntegrityItemError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c38, 0) as any as S.Schema<ApprovePageIntegrityItemRequest>,
-  output: __S(1217, __c38, 1) as any as S.Schema<ApprovePageIntegrityItemResponse>,
+  input: __S(1476, __c46, 4) as any as S.Schema<ApprovePageIntegrityItemRequest>,
+  output: __S(1507, __c47, 3) as any as S.Schema<ApprovePageIntegrityItemResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -17293,8 +17301,8 @@ export const batchApprovePageIntegrityItems: API.OperationMethod<
   BatchApprovePageIntegrityItemsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<BatchApprovePageIntegrityItemsRequest>,
-  output: __S(1250, __c39, 2) as any as S.Schema<BatchApprovePageIntegrityItemsResponse>,
+  input: __S(1604, __c50, 4) as any as S.Schema<BatchApprovePageIntegrityItemsRequest>,
+  output: __S(1641, __c51, 9) as any as S.Schema<BatchApprovePageIntegrityItemsResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -17317,8 +17325,8 @@ export const batchDeletePageIntegrityItems: API.OperationMethod<
   BatchDeletePageIntegrityItemsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1281, __c40, 1) as any as S.Schema<BatchDeletePageIntegrityItemsRequest>,
-  output: __S(1284, __c40, 4) as any as S.Schema<BatchDeletePageIntegrityItemsResponse>,
+  input: __S(1698, __c53, 2) as any as S.Schema<BatchDeletePageIntegrityItemsRequest>,
+  output: __S(1701, __c53, 5) as any as S.Schema<BatchDeletePageIntegrityItemsResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -17341,8 +17349,8 @@ export const batchRejectPageIntegrityItems: API.OperationMethod<
   BatchRejectPageIntegrityItemsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<BatchRejectPageIntegrityItemsRequest>,
-  output: __S(2, __c0, 2) as any as S.Schema<BatchRejectPageIntegrityItemsResponse>,
+  input: __S(4, __c0, 4) as any as S.Schema<BatchRejectPageIntegrityItemsRequest>,
+  output: __S(1641, __c51, 9) as any as S.Schema<BatchRejectPageIntegrityItemsResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -17393,9 +17401,9 @@ export const createSecurityFirewallConfigByConfigVersionActivate: API.OperationM
     0,
   ) as any as S.Schema<CreateSecurityFirewallConfigByConfigVersionActivateRequest>,
   output: __S(
-    72,
-    __c2,
-    8,
+    1405,
+    __c43,
+    29,
   ) as any as S.Schema<CreateSecurityFirewallConfigByConfigVersionActivateResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
@@ -17420,7 +17428,7 @@ export const deletePageIntegrityResource: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c3, 0) as any as S.Schema<DeletePageIntegrityResourceRequest>,
-  output: __S(97, __c3, 1) as any as S.Schema<DeletePageIntegrityResourceResponse>,
+  output: __S(100, __c3, 4) as any as S.Schema<DeletePageIntegrityResourceResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -17479,8 +17487,8 @@ export const generateFirewallRule: API.OperationMethod<
   GenerateFirewallRuleError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(225, __c7, 1) as any as S.Schema<GenerateFirewallRuleRequest>,
-  output: __S(234, __c7, 10) as any as S.Schema<GenerateFirewallRuleResponse>,
+  input: __S(224, __c7, 0) as any as S.Schema<GenerateFirewallRuleRequest>,
+  output: __S(233, __c7, 9) as any as S.Schema<GenerateFirewallRuleResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -17497,8 +17505,8 @@ export const getActiveAttackStatus: API.OperationMethod<
   GetActiveAttackStatusError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<GetActiveAttackStatusRequest>,
-  output: __S(297, __c9, 9) as any as S.Schema<GetActiveAttackStatusResponse>,
+  input: __S(256, __c8, 0) as any as S.Schema<GetActiveAttackStatusRequest>,
+  output: __S(265, __c8, 9) as any as S.Schema<GetActiveAttackStatusResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -17515,8 +17523,8 @@ export const getBypassIp: API.OperationMethod<
   GetBypassIpError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(322, __c10, 2) as any as S.Schema<GetBypassIpRequest>,
-  output: __S(324, __c10, 4) as any as S.Schema<GetBypassIpResponse>,
+  input: __S(288, __c9, 0) as any as S.Schema<GetBypassIpRequest>,
+  output: __S(290, __c9, 2) as any as S.Schema<GetBypassIpResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -17533,8 +17541,8 @@ export const getFirewallConfig: API.OperationMethod<
   GetFirewallConfigError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<GetFirewallConfigRequest>,
-  output: __S(360, __c11, 8) as any as S.Schema<GetFirewallConfigResponse>,
+  input: __S(320, __c10, 0) as any as S.Schema<GetFirewallConfigRequest>,
+  output: __S(1405, __c43, 29) as any as S.Schema<GetFirewallConfigResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -17551,8 +17559,8 @@ export const getPageIntegrityConfig: API.OperationMethod<
   GetPageIntegrityConfigError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<GetPageIntegrityConfigRequest>,
-  output: __S(393, __c12, 9) as any as S.Schema<GetPageIntegrityConfigResponse>,
+  input: __S(352, __c11, 0) as any as S.Schema<GetPageIntegrityConfigRequest>,
+  output: __S(361, __c11, 9) as any as S.Schema<GetPageIntegrityConfigResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -17574,8 +17582,8 @@ export const getPageIntegrityScriptSrcPreview: API.OperationMethod<
   GetPageIntegrityScriptSrcPreviewError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<GetPageIntegrityScriptSrcPreviewRequest>,
-  output: __S(449, __c14, 1) as any as S.Schema<GetPageIntegrityScriptSrcPreviewResponse>,
+  input: __S(416, __c13, 0) as any as S.Schema<GetPageIntegrityScriptSrcPreviewRequest>,
+  output: __S(417, __c13, 1) as any as S.Schema<GetPageIntegrityScriptSrcPreviewResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -17592,8 +17600,8 @@ export const getSecurityFirewallConfig: API.OperationMethod<
   GetSecurityFirewallConfigError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<GetSecurityFirewallConfigRequest>,
-  output: __S(506, __c15, 26) as any as S.Schema<GetSecurityFirewallConfigResponse>,
+  input: __S(448, __c14, 0) as any as S.Schema<GetSecurityFirewallConfigRequest>,
+  output: __S(481, __c15, 1) as any as S.Schema<GetSecurityFirewallConfigResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -17651,7 +17659,7 @@ export const getTeamFirewallConfig: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(608, __c19, 0) as any as S.Schema<GetTeamFirewallConfigRequest>,
-  output: __S(616, __c19, 8) as any as S.Schema<GetTeamFirewallConfigResponse>,
+  output: __S(1405, __c43, 29) as any as S.Schema<GetTeamFirewallConfigResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -17669,7 +17677,7 @@ export const getTeamFirewallConfigProjects: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(640, __c20, 0) as any as S.Schema<GetTeamFirewallConfigProjectsRequest>,
-  output: __S(651, __c20, 11) as any as S.Schema<GetTeamFirewallConfigProjectsResponse>,
+  output: __S(643, __c20, 3) as any as S.Schema<GetTeamFirewallConfigProjectsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -17692,7 +17700,7 @@ export const listPageIntegrityItems: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(672, __c21, 0) as any as S.Schema<ListPageIntegrityItemsRequest>,
-  output: __S(673, __c21, 1) as any as S.Schema<ListPageIntegrityItemsResponse>,
+  output: __S(690, __c21, 18) as any as S.Schema<ListPageIntegrityItemsResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -17738,7 +17746,7 @@ export const listSuggestedScriptApprovalPatterns: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(736, __c23, 0) as any as S.Schema<ListSuggestedScriptApprovalPatternsRequest>,
-  output: __S(737, __c23, 1) as any as S.Schema<ListSuggestedScriptApprovalPatternsResponse>,
+  output: __S(742, __c23, 6) as any as S.Schema<ListSuggestedScriptApprovalPatternsResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -17756,7 +17764,7 @@ export const listTeamFirewallConfigs: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(768, __c24, 0) as any as S.Schema<ListTeamFirewallConfigsRequest>,
-  output: __S(794, __c24, 26) as any as S.Schema<ListTeamFirewallConfigsResponse>,
+  output: __S(481, __c15, 1) as any as S.Schema<ListTeamFirewallConfigsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -17780,7 +17788,7 @@ export const modifyTeamFirewallConfigDraft: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(800, __c25, 0) as any as S.Schema<ModifyTeamFirewallConfigDraftRequest>,
-  output: __S(808, __c25, 8) as any as S.Schema<ModifyTeamFirewallConfigDraftResponse>,
+  output: __S(1405, __c43, 29) as any as S.Schema<ModifyTeamFirewallConfigDraftResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -17803,8 +17811,8 @@ export const putFirewallConfig: API.OperationMethod<
   PutFirewallConfigError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(840, __c26, 8) as any as S.Schema<PutFirewallConfigRequest>,
-  output: __S(849, __c26, 17) as any as S.Schema<PutFirewallConfigResponse>,
+  input: __S(971, __c30, 11) as any as S.Schema<PutFirewallConfigRequest>,
+  output: __S(997, __c31, 5) as any as S.Schema<PutFirewallConfigResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -17827,8 +17835,8 @@ export const putPageIntegrityConfig: API.OperationMethod<
   PutPageIntegrityConfigError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(905, __c28, 9) as any as S.Schema<PutPageIntegrityConfigRequest>,
-  output: __S(910, __c28, 14) as any as S.Schema<PutPageIntegrityConfigResponse>,
+  input: __S(1033, __c32, 9) as any as S.Schema<PutPageIntegrityConfigRequest>,
+  output: __S(1038, __c32, 14) as any as S.Schema<PutPageIntegrityConfigResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -17851,8 +17859,8 @@ export const putTeamFirewallConfig: API.OperationMethod<
   PutTeamFirewallConfigError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(937, __c29, 9) as any as S.Schema<PutTeamFirewallConfigRequest>,
-  output: __S(946, __c29, 18) as any as S.Schema<PutTeamFirewallConfigResponse>,
+  input: __S(1072, __c33, 16) as any as S.Schema<PutTeamFirewallConfigRequest>,
+  output: __S(997, __c31, 5) as any as S.Schema<PutTeamFirewallConfigResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -17875,8 +17883,8 @@ export const rejectPageIntegrityItem: API.OperationMethod<
   RejectPageIntegrityItemError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c30, 0) as any as S.Schema<RejectPageIntegrityItemRequest>,
-  output: __S(961, __c30, 1) as any as S.Schema<RejectPageIntegrityItemResponse>,
+  input: __S(1092, __c34, 4) as any as S.Schema<RejectPageIntegrityItemRequest>,
+  output: __S(1507, __c47, 3) as any as S.Schema<RejectPageIntegrityItemResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -17898,8 +17906,8 @@ export const removeBypassIp: API.OperationMethod<
   RemoveBypassIpError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<RemoveBypassIpRequest>,
-  output: __S(993, __c31, 1) as any as S.Schema<RemoveBypassIpResponse>,
+  input: __S(1120, __c35, 0) as any as S.Schema<RemoveBypassIpRequest>,
+  output: __S(1121, __c35, 1) as any as S.Schema<RemoveBypassIpResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -17916,8 +17924,8 @@ export const updateAttackChallengeMode: API.OperationMethod<
   UpdateAttackChallengeModeError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<UpdateAttackChallengeModeRequest>,
-  output: __S(1025, __c32, 1) as any as S.Schema<UpdateAttackChallengeModeResponse>,
+  input: __S(1155, __c36, 3) as any as S.Schema<UpdateAttackChallengeModeRequest>,
+  output: __S(1156, __c36, 4) as any as S.Schema<UpdateAttackChallengeModeResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -17940,8 +17948,8 @@ export const updateFirewallConfig: API.OperationMethod<
   UpdateFirewallConfigError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<UpdateFirewallConfigRequest>,
-  output: __S(1057, __c33, 1) as any as S.Schema<UpdateFirewallConfigResponse>,
+  input: __S(1187, __c37, 3) as any as S.Schema<UpdateFirewallConfigRequest>,
+  output: __S(1188, __c37, 4) as any as S.Schema<UpdateFirewallConfigResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -17964,8 +17972,8 @@ export const updateTeamFirewallConfig: API.OperationMethod<
   UpdateTeamFirewallConfigError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<UpdateTeamFirewallConfigRequest>,
-  output: __S(1096, __c34, 8) as any as S.Schema<UpdateTeamFirewallConfigResponse>,
+  input: __S(1216, __c38, 0) as any as S.Schema<UpdateTeamFirewallConfigRequest>,
+  output: __S(1405, __c43, 29) as any as S.Schema<UpdateTeamFirewallConfigResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -17980,10 +17988,36 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          kind: S.String,
+          justification: S.optional(S.String),
+          items: __S(1665, __c52, 1),
+        }),
+      ).annotate({ identifier: "BatchRejectPageIntegrityItemsRequestBodyCase0" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          justification: S.optional(S.String),
+          items: __S(1633, __c51, 1),
+        }),
+      ).annotate({ identifier: "BatchRejectPageIntegrityItemsRequestBodyCase1" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          justification: S.optional(S.String),
+          items: __S(1635, __c51, 3),
+        }),
+      ).annotate({ identifier: "BatchRejectPageIntegrityItemsRequestBodyCase2" });
+    case 3:
+      return S.Union([__S(0, __c0, 0), __S(1, __c0, 1), __S(2, __c0, 2)]);
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
           projectId: S.String.pipe(T.Query()),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-          body: S.Unknown.pipe(T.HttpBody()),
+          body: __S(3, __c0, 3).pipe(T.HttpBody()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -17992,16 +18026,6 @@ function __c0(j: number): any {
           }),
         ),
       ).annotate({ identifier: "BatchRejectPageIntegrityItemsRequest" });
-    case 1:
-      return S.Array(S.Unknown);
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          failed: S.Number,
-          results: __S(1, __c0, 1),
-          succeeded: S.Number,
-        }),
-      ).annotate({ identifier: "BatchRejectPageIntegrityItemsResponse" });
   }
 }
 function __c1(j: number): any {
@@ -18058,69 +18082,6 @@ function __c2(j: number): any {
           }),
         ),
       ).annotate({ identifier: "CreateSecurityFirewallConfigByConfigVersionActivateRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.optional(S.String),
-          neg: S.optional(S.Boolean),
-          op: S.String,
-          type: S.String,
-          value: S.optional(S.Unknown),
-        }),
-      ).annotate({
-        identifier:
-          "CreateSecurityFirewallConfigByConfigVersionActivateResponseConditionsItemConditionGroupItemConditionsItem",
-      });
-    case 2:
-      return S.Array(__S(65, __c2, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          conditions: __S(66, __c2, 2),
-        }),
-      ).annotate({
-        identifier:
-          "CreateSecurityFirewallConfigByConfigVersionActivateResponseConditionsItemConditionGroupItem",
-      });
-    case 4:
-      return S.Array(__S(67, __c2, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          active: S.Boolean,
-          conditionGroup: __S(68, __c2, 4),
-          description: S.optional(S.String),
-          id: S.String,
-          name: S.String,
-        }),
-      ).annotate({
-        identifier: "CreateSecurityFirewallConfigByConfigVersionActivateResponseConditionsItem",
-      });
-    case 6:
-      return S.Array(__S(69, __c2, 5));
-    case 7:
-      return S.Array(S.Unknown);
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          botIdEnabled: S.optional(S.Boolean),
-          botIdRoutes: S.optional(__S(1153, __c36, 1)),
-          changes: __S(1156, __c36, 4),
-          conditions: S.optional(__S(70, __c2, 6)),
-          crs: S.optional(__S(1158, __c36, 6)),
-          firewallEnabled: S.Boolean,
-          id: S.String,
-          ips: __S(1160, __c36, 8),
-          logHeaders: S.optional(S.Unknown),
-          managedRules: S.optional(__S(1162, __c36, 10)),
-          ownerId: S.String,
-          projectKey: S.String,
-          rules: __S(71, __c2, 7),
-          rulesets: S.optional(S.Unknown),
-          updatedAt: S.String,
-          version: S.Number,
-        }),
-      ).annotate({ identifier: "CreateSecurityFirewallConfigByConfigVersionActivateResponse" });
   }
 }
 function __c3(j: number): any {
@@ -18139,7 +18100,23 @@ function __c3(j: number): any {
         ),
       ).annotate({ identifier: "DeletePageIntegrityResourceRequest" });
     case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() =>
+        S.Struct({
+          resourceUrl: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "DeletePageIntegrityResourceResponseBodyCase0" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          headerName: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "DeletePageIntegrityResourceResponseBodyCase1" });
+    case 3:
+      return S.Union([__S(97, __c3, 1), __S(98, __c3, 2), __S(97, __c3, 1)]);
+    case 4:
+      return S.suspend(() => __S(99, __c3, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "DeletePageIntegrityResourceResponse",
       });
   }
@@ -18193,15 +18170,6 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          location: S.String,
-          permanent: S.Boolean,
-        }),
-      ).annotate({
-        identifier: "ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect",
-      });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           projectId: S.optional(S.String.pipe(T.Query())),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
@@ -18209,79 +18177,73 @@ function __c7(j: number): any {
           T.Http({ method: "POST", uri: "/v1/security/firewall/config/generate-rule", code: 200 }),
         ),
       ).annotate({ identifier: "GenerateFirewallRuleRequest" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.NullOr(S.String)),
           algo: S.String,
-          keys: __S(256, __c8, 0),
+          keys: __S(1280, __c40, 0),
           limit: S.Number,
           window: S.Number,
         }),
       ).annotate({ identifier: "GenerateFirewallRuleResponseRuleActionMitigateRateLimit" });
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           action: S.String,
           actionDuration: S.optional(S.NullOr(S.String)),
-          rateLimit: S.optional(S.NullOr(__S(226, __c7, 2))),
-          redirect: S.optional(S.NullOr(__S(224, __c7, 0))),
+          rateLimit: S.optional(S.NullOr(__S(225, __c7, 1))),
+          redirect: S.optional(S.NullOr(__S(1312, __c41, 0))),
         }),
       ).annotate({ identifier: "GenerateFirewallRuleResponseRuleActionMitigate" });
-    case 4:
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          mitigate: S.optional(__S(227, __c7, 3)),
+          mitigate: S.optional(__S(226, __c7, 2)),
         }),
       ).annotate({ identifier: "GenerateFirewallRuleResponseRuleAction" });
-    case 5:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           key: S.optional(S.String),
           neg: S.Boolean,
           op: S.String,
           type: S.String,
-          value: S.optional(S.Unknown),
+          value: S.optional(__S(1344, __c42, 0)),
         }),
       ).annotate({
         identifier: "GenerateFirewallRuleResponseRuleConditionGroupItemConditionsItem",
       });
+    case 5:
+      return S.Array(__S(228, __c7, 4));
     case 6:
-      return S.Array(__S(229, __c7, 5));
-    case 7:
       return S.suspend(() =>
         S.Struct({
-          conditions: __S(230, __c7, 6),
+          conditions: __S(229, __c7, 5),
         }),
       ).annotate({ identifier: "GenerateFirewallRuleResponseRuleConditionGroupItem" });
+    case 7:
+      return S.Array(__S(230, __c7, 6));
     case 8:
-      return S.Array(__S(231, __c7, 7));
-    case 9:
       return S.suspend(() =>
         S.Struct({
-          action: __S(228, __c7, 4),
+          action: __S(227, __c7, 3),
           active: S.Boolean,
-          conditionGroup: __S(232, __c7, 8),
+          conditionGroup: __S(231, __c7, 7),
           description: S.optional(S.String),
           name: S.String,
         }),
       ).annotate({ identifier: "GenerateFirewallRuleResponseRule" });
-    case 10:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           error: S.optional(S.String),
-          rule: S.optional(__S(233, __c7, 9)),
+          rule: S.optional(__S(232, __c7, 8)),
         }),
       ).annotate({ identifier: "GenerateFirewallRuleResponse" });
   }
 }
 function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18306,7 +18268,7 @@ function __c9(j: number): any {
           "GetActiveAttackStatusResponseAnomaliesItemAffectedHostMapValueAnomalyAlertsValue",
       });
     case 2:
-      return S.Record(S.String, __S(289, __c9, 1));
+      return S.Record(S.String, __S(257, __c8, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -18317,20 +18279,20 @@ function __c9(j: number): any {
         identifier: "GetActiveAttackStatusResponseAnomaliesItemAffectedHostMapValueDdosAlertsValue",
       });
     case 4:
-      return S.Record(S.String, __S(291, __c9, 3));
+      return S.Record(S.String, __S(259, __c8, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          anomalyAlerts: S.optional(__S(290, __c9, 2)),
-          ddosAlerts: S.optional(__S(292, __c9, 4)),
+          anomalyAlerts: S.optional(__S(258, __c8, 2)),
+          ddosAlerts: S.optional(__S(260, __c8, 4)),
         }),
       ).annotate({ identifier: "GetActiveAttackStatusResponseAnomaliesItemAffectedHostMapValue" });
     case 6:
-      return S.Record(S.String, __S(293, __c9, 5));
+      return S.Record(S.String, __S(261, __c8, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          affectedHostMap: __S(294, __c9, 6),
+          affectedHostMap: __S(262, __c8, 6),
           atMinute: S.Number,
           endTime: S.NullOr(S.Number),
           ownerId: S.String,
@@ -18340,39 +18302,18 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "GetActiveAttackStatusResponseAnomaliesItem" });
     case 8:
-      return S.Array(__S(295, __c9, 7));
+      return S.Array(__S(263, __c8, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          anomalies: __S(296, __c9, 8),
+          anomalies: __S(264, __c8, 8),
         }),
       ).annotate({ identifier: "GetActiveAttackStatusResponse" });
   }
 }
-function __c10(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Action: S.optional(S.String),
-          ActorId: S.optional(S.String),
-          CreatedAt: S.String,
-          DeletedAt: S.optional(S.String),
-          Domain: S.String,
-          ExpiresAt: S.optional(S.NullOr(S.Number)),
-          Id: S.String,
-          Ip: S.String,
-          IsProjectRule: S.optional(S.Boolean),
-          Note: S.optional(S.String),
-          OwnerId: S.String,
-          ProjectId: S.optional(S.String),
-          UpdatedAt: S.String,
-          UpdatedAtHour: S.String,
-        }),
-      ).annotate({ identifier: "AddBypassIpResponseBodyCase1ResultItem" });
-    case 1:
-      return S.Array(__S(320, __c10, 0));
-    case 2:
       return S.suspend(() =>
         S.Struct({
           projectId: S.String.pipe(T.Query()),
@@ -18385,23 +18326,23 @@ function __c10(j: number): any {
           slug: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/security/firewall/bypass", code: 200 })),
       ).annotate({ identifier: "GetBypassIpRequest" });
-    case 3:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           Id: S.String,
           OwnerId: S.String,
         }),
       ).annotate({ identifier: "GetBypassIpResponsePagination" });
-    case 4:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          pagination: S.optional(__S(323, __c10, 3)),
-          result: __S(321, __c10, 1),
+          pagination: S.optional(__S(289, __c9, 1)),
+          result: __S(1441, __c45, 1),
         }),
       ).annotate({ identifier: "GetBypassIpResponse" });
   }
 }
-function __c11(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18414,66 +18355,9 @@ function __c11(j: number): any {
           T.Http({ method: "GET", uri: "/v1/security/firewall/config/{configVersion}", code: 200 }),
         ),
       ).annotate({ identifier: "GetFirewallConfigRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.optional(S.String),
-          neg: S.optional(S.Boolean),
-          op: S.String,
-          type: S.String,
-          value: S.optional(S.Unknown),
-        }),
-      ).annotate({
-        identifier: "GetFirewallConfigResponseConditionsItemConditionGroupItemConditionsItem",
-      });
-    case 2:
-      return S.Array(__S(353, __c11, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          conditions: __S(354, __c11, 2),
-        }),
-      ).annotate({ identifier: "GetFirewallConfigResponseConditionsItemConditionGroupItem" });
-    case 4:
-      return S.Array(__S(355, __c11, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          active: S.Boolean,
-          conditionGroup: __S(356, __c11, 4),
-          description: S.optional(S.String),
-          id: S.String,
-          name: S.String,
-        }),
-      ).annotate({ identifier: "GetFirewallConfigResponseConditionsItem" });
-    case 6:
-      return S.Array(__S(357, __c11, 5));
-    case 7:
-      return S.Array(S.Unknown);
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          botIdEnabled: S.optional(S.Boolean),
-          botIdRoutes: S.optional(__S(1153, __c36, 1)),
-          changes: __S(1156, __c36, 4),
-          conditions: S.optional(__S(358, __c11, 6)),
-          crs: S.optional(__S(1158, __c36, 6)),
-          firewallEnabled: S.Boolean,
-          id: S.String,
-          ips: __S(1160, __c36, 8),
-          logHeaders: S.optional(S.Unknown),
-          managedRules: S.optional(__S(1162, __c36, 10)),
-          ownerId: S.String,
-          projectKey: S.String,
-          rules: __S(359, __c11, 7),
-          rulesets: S.optional(S.Unknown),
-          updatedAt: S.String,
-          version: S.Number,
-        }),
-      ).annotate({ identifier: "GetFirewallConfigResponse" });
   }
 }
-function __c12(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18497,7 +18381,7 @@ function __c12(j: number): any {
         }),
       ).annotate({ identifier: "GetPageIntegrityConfigResponseEnforcementWarningsItem" });
     case 2:
-      return S.Array(__S(385, __c12, 1));
+      return S.Array(__S(353, __c11, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -18506,14 +18390,14 @@ function __c12(j: number): any {
         }),
       ).annotate({ identifier: "GetPageIntegrityConfigResponseNotificationsUserPreferencesItem" });
     case 4:
-      return S.Array(__S(387, __c12, 3));
+      return S.Array(__S(355, __c11, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           autosubscribeOwners: S.Boolean,
           connectSrcEnabled: S.optional(S.Boolean),
           enabled: S.Boolean,
-          userPreferences: __S(388, __c12, 4),
+          userPreferences: __S(356, __c11, 4),
         }),
       ).annotate({ identifier: "GetPageIntegrityConfigResponseNotifications" });
     case 6:
@@ -18536,50 +18420,42 @@ function __c12(j: number): any {
         }),
       ).annotate({ identifier: "GetPageIntegrityConfigResponseRuntimeFindingsItem" });
     case 7:
-      return S.Array(__S(390, __c12, 6));
+      return S.Array(__S(358, __c11, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          rules: __S(425, __c13, 9),
+          rules: __S(392, __c12, 8),
         }),
       ).annotate({ identifier: "GetPageIntegrityConfigResponseScriptApprovalRules" });
     case 9:
       return S.suspend(() =>
         S.Struct({
           allowUnsafeScriptSrcKeywords: S.Boolean,
-          compiledPathRegexes: S.optional(__S(256, __c8, 0)),
+          compiledPathRegexes: S.optional(__S(1280, __c40, 0)),
           computedConnectSrc: S.String,
           computedScriptSrc: S.String,
-          connectSrcNormalizationRules: __S(421, __c13, 5),
+          connectSrcNormalizationRules: __S(388, __c12, 4),
           enabled: S.Boolean,
-          enabledForPaths: __S(423, __c13, 7),
+          enabledForPaths: __S(390, __c12, 6),
           enforcementScope: S.String,
-          enforcementWarnings: __S(386, __c12, 2),
+          enforcementWarnings: __S(354, __c11, 2),
           enforcePercentage: S.Number,
           mode: S.String,
           newResourceBlockingPolicy: S.String,
-          notifications: S.optional(__S(389, __c12, 5)),
+          notifications: S.optional(__S(357, __c11, 5)),
           omitScriptNonce: S.Boolean,
-          runtimeFindings: __S(391, __c12, 7),
-          scriptApprovalRules: __S(392, __c12, 8),
+          runtimeFindings: __S(359, __c11, 7),
+          scriptApprovalRules: __S(360, __c11, 8),
           updatedAt: S.optional(S.Number),
           updatedBy: S.optional(S.String),
-          updater: S.optional(__S(416, __c13, 0)),
+          updater: S.optional(__S(1536, __c48, 0)),
         }),
       ).annotate({ identifier: "GetPageIntegrityConfigResponse" });
   }
 }
-function __c13(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          name: S.optional(S.String),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "ApprovePageIntegrityItemResponseBodyCase0Modifier" });
-    case 1:
       return S.suspend(() =>
         S.Struct({
           disabled: S.Boolean,
@@ -18589,9 +18465,9 @@ function __c13(j: number): any {
       ).annotate({
         identifier: "GetPageIntegrityConfigResponseConnectSrcNormalizationRulesDefaultsItem",
       });
+    case 1:
+      return S.Array(__S(384, __c12, 0));
     case 2:
-      return S.Array(__S(417, __c13, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
           justification: S.NullOr(S.String),
@@ -18600,43 +18476,43 @@ function __c13(j: number): any {
       ).annotate({
         identifier: "GetPageIntegrityConfigResponseConnectSrcNormalizationRulesUserRulesItem",
       });
+    case 3:
+      return S.Array(__S(386, __c12, 2));
     case 4:
-      return S.Array(__S(419, __c13, 3));
-    case 5:
       return S.suspend(() =>
         S.Struct({
-          defaults: __S(418, __c13, 2),
-          disabledDefaults: __S(256, __c8, 0),
-          userRules: __S(420, __c13, 4),
+          defaults: __S(385, __c12, 1),
+          disabledDefaults: __S(1280, __c40, 0),
+          userRules: __S(387, __c12, 3),
         }),
       ).annotate({ identifier: "GetPageIntegrityConfigResponseConnectSrcNormalizationRules" });
-    case 6:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           match: S.String,
           value: S.String,
         }),
       ).annotate({ identifier: "GetPageIntegrityConfigResponseEnabledForPathsItem" });
+    case 6:
+      return S.Array(__S(389, __c12, 5));
     case 7:
-      return S.Array(__S(422, __c13, 6));
-    case 8:
       return S.suspend(() =>
         S.Struct({
           approvedRowCount: S.Number,
           createdAt: S.Number,
           createdBy: S.String,
-          creator: __S(416, __c13, 0),
+          creator: __S(1536, __c48, 0),
           justification: S.String,
           pattern: S.String,
           reconciliationStatus: S.String,
           scope: S.String,
         }),
       ).annotate({ identifier: "GetPageIntegrityConfigResponseScriptApprovalRulesRulesItem" });
-    case 9:
-      return S.Array(__S(424, __c13, 8));
+    case 8:
+      return S.Array(__S(391, __c12, 7));
   }
 }
-function __c14(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18665,7 +18541,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "GetPageIntegrityScriptSrcPreviewResponse" });
   }
 }
-function __c15(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18673,194 +18549,18 @@ function __c15(j: number): any {
           T.Http({ method: "GET", uri: "/v1/security/firewall/config", code: 200 }),
         ),
       ).annotate({ identifier: "GetSecurityFirewallConfigRequest" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(1405, __c43, 29));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          key: S.optional(S.String),
-          neg: S.optional(S.Boolean),
-          op: S.String,
-          type: S.String,
-          value: S.optional(S.Unknown),
-        }),
-      ).annotate({
-        identifier:
-          "GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItem",
-      });
-    case 2:
-      return S.Array(__S(481, __c15, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          conditions: __S(482, __c15, 2),
-        }),
-      ).annotate({
-        identifier: "GetSecurityFirewallConfigResponseActiveConditionsItemConditionGroupItem",
-      });
-    case 4:
-      return S.Array(__S(483, __c15, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          active: S.Boolean,
-          conditionGroup: __S(484, __c15, 4),
-          description: S.optional(S.String),
-          id: S.String,
-          name: S.String,
-        }),
-      ).annotate({ identifier: "GetSecurityFirewallConfigResponseActiveConditionsItem" });
-    case 6:
-      return S.Array(__S(485, __c15, 5));
-    case 7:
-      return S.Array(S.Unknown);
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          botIdEnabled: S.optional(S.Boolean),
-          botIdRoutes: S.optional(__S(1153, __c36, 1)),
-          changes: __S(1156, __c36, 4),
-          conditions: S.optional(__S(486, __c15, 6)),
-          crs: S.optional(__S(1158, __c36, 6)),
-          firewallEnabled: S.Boolean,
-          id: S.String,
-          ips: __S(1160, __c36, 8),
-          logHeaders: S.optional(S.Unknown),
-          managedRules: S.optional(__S(1162, __c36, 10)),
-          ownerId: S.String,
-          projectKey: S.String,
-          rules: __S(487, __c15, 7),
-          rulesets: S.optional(S.Unknown),
-          updatedAt: S.String,
-          version: S.Number,
-        }),
-      ).annotate({ identifier: "GetSecurityFirewallConfigResponseActive" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.optional(S.String),
-          neg: S.optional(S.Boolean),
-          op: S.String,
-          type: S.String,
-          value: S.optional(S.Unknown),
-        }),
-      ).annotate({
-        identifier:
-          "GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItemConditionsItem",
-      });
-    case 10:
-      return S.Array(__S(489, __c15, 9));
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          conditions: __S(490, __c15, 10),
-        }),
-      ).annotate({
-        identifier: "GetSecurityFirewallConfigResponseDraftConditionsItemConditionGroupItem",
-      });
-    case 12:
-      return S.Array(__S(491, __c15, 11));
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          active: S.Boolean,
-          conditionGroup: __S(492, __c15, 12),
-          description: S.optional(S.String),
-          id: S.String,
-          name: S.String,
-        }),
-      ).annotate({ identifier: "GetSecurityFirewallConfigResponseDraftConditionsItem" });
-    case 14:
-      return S.Array(__S(493, __c15, 13));
-    case 15:
-      return S.Array(S.Unknown);
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          botIdEnabled: S.optional(S.Boolean),
-          botIdRoutes: S.optional(__S(1153, __c36, 1)),
-          changes: __S(1156, __c36, 4),
-          conditions: S.optional(__S(494, __c15, 14)),
-          crs: S.optional(__S(1158, __c36, 6)),
-          firewallEnabled: S.Boolean,
-          id: S.String,
-          ips: __S(1160, __c36, 8),
-          logHeaders: S.optional(S.Unknown),
-          managedRules: S.optional(__S(1162, __c36, 10)),
-          ownerId: S.String,
-          projectKey: S.String,
-          rules: __S(495, __c15, 15),
-          rulesets: S.optional(S.Unknown),
-          updatedAt: S.String,
-          version: S.Number,
-        }),
-      ).annotate({ identifier: "GetSecurityFirewallConfigResponseDraft" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.optional(S.String),
-          neg: S.optional(S.Boolean),
-          op: S.String,
-          type: S.String,
-          value: S.optional(S.Unknown),
-        }),
-      ).annotate({
-        identifier:
-          "GetSecurityFirewallConfigResponseVersionsItemConditionsItemConditionGroupItemConditionsItem",
-      });
-    case 18:
-      return S.Array(__S(497, __c15, 17));
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          conditions: __S(498, __c15, 18),
-        }),
-      ).annotate({
-        identifier: "GetSecurityFirewallConfigResponseVersionsItemConditionsItemConditionGroupItem",
-      });
-    case 20:
-      return S.Array(__S(499, __c15, 19));
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          active: S.Boolean,
-          conditionGroup: __S(500, __c15, 20),
-          description: S.optional(S.String),
-          id: S.String,
-          name: S.String,
-        }),
-      ).annotate({ identifier: "GetSecurityFirewallConfigResponseVersionsItemConditionsItem" });
-    case 22:
-      return S.Array(__S(501, __c15, 21));
-    case 23:
-      return S.Array(S.Unknown);
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          botIdEnabled: S.optional(S.Boolean),
-          botIdRoutes: S.optional(__S(1153, __c36, 1)),
-          changes: __S(1156, __c36, 4),
-          conditions: S.optional(__S(502, __c15, 22)),
-          crs: S.optional(__S(1158, __c36, 6)),
-          firewallEnabled: S.Boolean,
-          id: S.String,
-          ips: __S(1160, __c36, 8),
-          logHeaders: S.optional(S.Unknown),
-          managedRules: S.optional(__S(1162, __c36, 10)),
-          ownerId: S.String,
-          projectKey: S.String,
-          rules: __S(503, __c15, 23),
-          rulesets: S.optional(S.Unknown),
-          updatedAt: S.String,
-          version: S.Number,
-        }),
-      ).annotate({ identifier: "GetSecurityFirewallConfigResponseVersionsItem" });
-    case 25:
-      return S.Array(__S(504, __c15, 24));
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          active: S.NullOr(__S(488, __c15, 8)),
-          draft: S.NullOr(__S(496, __c15, 16)),
-          versions: __S(505, __c15, 25),
+          active: S.NullOr(__S(1405, __c43, 29)),
+          draft: S.NullOr(__S(1405, __c43, 29)),
+          versions: __S(480, __c15, 0),
         }),
       ).annotate({ identifier: "GetSecurityFirewallConfigResponse" });
   }
@@ -18877,12 +18577,12 @@ function __c16(j: number): any {
           startTimestamp: S.optional(S.Number.pipe(T.Query())),
           endTimestamp: S.optional(S.Number.pipe(T.Query())),
           hosts: S.optional(S.String.pipe(T.Query())),
-          ip: S.optional(__S(256, __c8, 0).pipe(T.Query())),
+          ip: S.optional(__S(1280, __c40, 0).pipe(T.Query())),
           isActive: S.optional(S.Boolean.pipe(T.Query())),
           action: S.optional(__S(544, __c17, 0).pipe(T.Query())),
           actionType: S.optional(__S(544, __c17, 0).pipe(T.Query())),
           ruleKind: S.optional(S.String.pipe(T.Query())),
-          ruleId: S.optional(__S(256, __c8, 0).pipe(T.Query())),
+          ruleId: S.optional(__S(1280, __c40, 0).pipe(T.Query())),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/security/firewall/events", code: 200 })),
@@ -18935,12 +18635,12 @@ function __c18(j: number): any {
           startTimestamp: S.optional(S.Number.pipe(T.Query())),
           endTimestamp: S.optional(S.Number.pipe(T.Query())),
           hosts: S.optional(S.String.pipe(T.Query())),
-          ip: S.optional(__S(256, __c8, 0).pipe(T.Query())),
+          ip: S.optional(__S(1280, __c40, 0).pipe(T.Query())),
           isActive: S.optional(S.Boolean.pipe(T.Query())),
           action: S.optional(__S(544, __c17, 0).pipe(T.Query())),
           actionType: S.optional(__S(544, __c17, 0).pipe(T.Query())),
           ruleKind: S.optional(S.String.pipe(T.Query())),
-          ruleId: S.optional(__S(256, __c8, 0).pipe(T.Query())),
+          ruleId: S.optional(__S(1280, __c40, 0).pipe(T.Query())),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/security/firewall/events/summary", code: 200 })),
@@ -18976,63 +18676,6 @@ function __c19(j: number): any {
           }),
         ),
       ).annotate({ identifier: "GetTeamFirewallConfigRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.optional(S.String),
-          neg: S.optional(S.Boolean),
-          op: S.String,
-          type: S.String,
-          value: S.optional(S.Unknown),
-        }),
-      ).annotate({
-        identifier: "GetTeamFirewallConfigResponseConditionsItemConditionGroupItemConditionsItem",
-      });
-    case 2:
-      return S.Array(__S(609, __c19, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          conditions: __S(610, __c19, 2),
-        }),
-      ).annotate({ identifier: "GetTeamFirewallConfigResponseConditionsItemConditionGroupItem" });
-    case 4:
-      return S.Array(__S(611, __c19, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          active: S.Boolean,
-          conditionGroup: __S(612, __c19, 4),
-          description: S.optional(S.String),
-          id: S.String,
-          name: S.String,
-        }),
-      ).annotate({ identifier: "GetTeamFirewallConfigResponseConditionsItem" });
-    case 6:
-      return S.Array(__S(613, __c19, 5));
-    case 7:
-      return S.Array(S.Unknown);
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          botIdEnabled: S.optional(S.Boolean),
-          botIdRoutes: S.optional(__S(1153, __c36, 1)),
-          changes: __S(1156, __c36, 4),
-          conditions: S.optional(__S(614, __c19, 6)),
-          crs: S.optional(__S(1158, __c36, 6)),
-          firewallEnabled: S.Boolean,
-          id: S.String,
-          ips: __S(1160, __c36, 8),
-          logHeaders: S.optional(S.Unknown),
-          managedRules: S.optional(__S(1162, __c36, 10)),
-          ownerId: S.String,
-          projectKey: S.String,
-          rules: __S(615, __c19, 7),
-          rulesets: S.optional(S.Unknown),
-          updatedAt: S.String,
-          version: S.Number,
-        }),
-      ).annotate({ identifier: "GetTeamFirewallConfigResponse" });
   }
 }
 function __c20(j: number): any {
@@ -19050,81 +18693,18 @@ function __c20(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          key: S.optional(S.String),
-          neg: S.optional(S.Boolean),
-          op: S.String,
-          type: S.String,
-          value: S.optional(S.Unknown),
-        }),
-      ).annotate({
-        identifier:
-          "GetTeamFirewallConfigProjectsResponseBodyValueConfigConditionsItemConditionGroupItemConditionsItem",
-      });
-    case 2:
-      return S.Array(__S(641, __c20, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          conditions: __S(642, __c20, 2),
-        }),
-      ).annotate({
-        identifier:
-          "GetTeamFirewallConfigProjectsResponseBodyValueConfigConditionsItemConditionGroupItem",
-      });
-    case 4:
-      return S.Array(__S(643, __c20, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          active: S.Boolean,
-          conditionGroup: __S(644, __c20, 4),
-          description: S.optional(S.String),
-          id: S.String,
-          name: S.String,
-        }),
-      ).annotate({
-        identifier: "GetTeamFirewallConfigProjectsResponseBodyValueConfigConditionsItem",
-      });
-    case 6:
-      return S.Array(__S(645, __c20, 5));
-    case 7:
-      return S.Array(S.Unknown);
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          botIdEnabled: S.optional(S.Boolean),
-          botIdRoutes: S.optional(__S(1153, __c36, 1)),
-          changes: __S(1156, __c36, 4),
-          conditions: S.optional(__S(646, __c20, 6)),
-          crs: S.optional(__S(1158, __c36, 6)),
-          firewallEnabled: S.Boolean,
-          id: S.String,
-          ips: __S(1160, __c36, 8),
-          logHeaders: S.optional(S.Unknown),
-          managedRules: S.optional(__S(1162, __c36, 10)),
-          ownerId: S.String,
-          projectKey: S.String,
-          rules: __S(647, __c20, 7),
-          rulesets: S.optional(S.Unknown),
-          updatedAt: S.String,
-          version: S.Number,
-        }),
-      ).annotate({ identifier: "GetTeamFirewallConfigProjectsResponseBodyValueConfig" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
           avatarDarkModeUrl: S.optional(S.NullOr(S.String)),
           avatarUrl: S.NullOr(S.String),
-          config: S.NullOr(__S(648, __c20, 8)),
+          config: S.NullOr(__S(1405, __c43, 29)),
           id: S.String,
           name: S.String,
           slug: S.String,
         }),
       ).annotate({ identifier: "GetTeamFirewallConfigProjectsResponseBodyValue" });
-    case 10:
-      return S.Record(S.String, __S(649, __c20, 9));
-    case 11:
-      return S.suspend(() => __S(650, __c20, 10).pipe(T.RawResponseRoot())).annotate({
+    case 2:
+      return S.Record(S.String, __S(641, __c20, 1));
+    case 3:
+      return S.suspend(() => __S(642, __c20, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetTeamFirewallConfigProjectsResponse",
       });
   }
@@ -19148,7 +18728,168 @@ function __c21(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/security/page-integrity/resources", code: 200 })),
       ).annotate({ identifier: "ListPageIntegrityItemsRequest" });
     case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() =>
+        S.Struct({
+          actor: __S(1536, __c48, 0),
+          approvalRuleKey: S.optional(S.String),
+          hash: S.NullOr(S.String),
+          justification: S.NullOr(S.String),
+          ruleCreatedAt: S.optional(S.Number),
+          source: S.optional(S.String),
+          status: S.String,
+          timestamp: S.Number,
+          userId: S.String,
+        }),
+      ).annotate({
+        identifier: "ListPageIntegrityItemsResponseBodyCase0ItemCase0DecisionHistoryItem",
+      });
+    case 2:
+      return S.Array(__S(673, __c21, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          computedMemberRatio: S.Number,
+          encodedExecutionDensity: S.Number,
+          hexIdentifierRatio: S.Number,
+          highEntropyLiteralRatio: S.Number,
+          indirectExecutionChain: S.Number,
+          stringArrayIndirection: S.Number,
+        }),
+      ).annotate({
+        identifier: "ListPageIntegrityItemsResponseBodyCase0ItemCase0StaticSignalsObfuscation",
+      });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          destinationHosts: __S(1280, __c40, 0),
+          hasDynamicDestinations: S.Boolean,
+          inputCapture: __S(1280, __c40, 0),
+          networkApis: __S(1280, __c40, 0),
+          obfuscation: S.optional(__S(675, __c21, 3)),
+          targetingKeywords: __S(1280, __c40, 0),
+        }),
+      ).annotate({ identifier: "ListPageIntegrityItemsResponseBodyCase0ItemCase0StaticSignals" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          approvalRuleKey: S.optional(S.NullOr(S.String)),
+          approvalScope: S.NullOr(S.String),
+          astHash: S.NullOr(S.String),
+          contentHash: S.NullOr(S.String),
+          decisionHistory: __S(674, __c21, 2),
+          firstSeen: S.Number,
+          id: S.String,
+          justification: S.NullOr(S.String),
+          kind: S.String,
+          lastChecked: S.Number,
+          lastSeen: S.Number,
+          modifiedAt: S.NullOr(S.Number),
+          modifiedBy: S.NullOr(S.String),
+          modifier: S.optional(__S(1536, __c48, 0)),
+          seenInPreview: S.Boolean,
+          seenInProduction: S.Boolean,
+          seenOnPages: __S(1280, __c40, 0),
+          source: S.String,
+          staticSignals: S.NullOr(__S(676, __c21, 4)),
+          status: S.String,
+        }),
+      ).annotate({ identifier: "ListPageIntegrityItemsResponseBodyCase0ItemCase0" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          decisionHistory: __S(674, __c21, 2),
+          hash: S.String,
+          modifiedAt: S.NullOr(S.Number),
+          modifiedBy: S.NullOr(S.String),
+          modifier: S.optional(__S(1536, __c48, 0)),
+          value: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ListPageIntegrityItemsResponseBodyCase0ItemCase1ApprovedItem" });
+    case 7:
+      return S.Array(__S(678, __c21, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          decisionHistory: __S(674, __c21, 2),
+          firstSeen: S.Number,
+          hash: S.String,
+          lastSeen: S.Number,
+          observationCount: S.Number,
+          sampleDeploymentId: S.NullOr(S.String),
+          samplePath: S.NullOr(S.String),
+          value: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ListPageIntegrityItemsResponseBodyCase0ItemCase1PendingItem" });
+    case 9:
+      return S.Array(__S(680, __c21, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          approved: __S(679, __c21, 7),
+          headerName: S.String,
+          id: S.String,
+          kind: S.String,
+          pending: __S(681, __c21, 9),
+          rejected: __S(679, __c21, 7),
+        }),
+      ).annotate({ identifier: "ListPageIntegrityItemsResponseBodyCase0ItemCase1" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          appliedDomain: S.NullOr(S.String),
+          justification: S.NullOr(S.String),
+          normalized: S.Boolean,
+          pathPattern: S.optional(S.NullOr(S.String)),
+          ruleSource: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ListPageIntegrityItemsResponseBodyCase0ItemCase2Normalization" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          allowlistedValue: S.NullOr(S.String),
+          allowlistScope: S.optional(S.NullOr(S.String)),
+          approvalScope: S.NullOr(S.String),
+          decisionHistory: __S(674, __c21, 2),
+          firstSeen: S.Number,
+          id: S.String,
+          initiatingScripts: __S(1280, __c40, 0),
+          justification: S.NullOr(S.String),
+          kind: S.String,
+          lastSeen: S.Number,
+          modifiedAt: S.NullOr(S.Number),
+          modifiedBy: S.NullOr(S.String),
+          modifier: S.optional(__S(1536, __c48, 0)),
+          normalization: S.NullOr(__S(683, __c21, 11)),
+          seenInPreview: S.Boolean,
+          seenInProduction: S.Boolean,
+          seenOnPages: __S(1280, __c40, 0),
+          source: S.String,
+          status: S.String,
+        }),
+      ).annotate({ identifier: "ListPageIntegrityItemsResponseBodyCase0ItemCase2" });
+    case 13:
+      return S.Union([__S(677, __c21, 5), __S(682, __c21, 10), __S(684, __c21, 12)]);
+    case 14:
+      return S.Array(__S(685, __c21, 13));
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.Number,
+          next: S.NullOr(S.String),
+          total: S.Number,
+        }),
+      ).annotate({ identifier: "ListPageIntegrityItemsResponseBodyCase1Pagination" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(686, __c21, 14),
+          pagination: __S(687, __c21, 15),
+        }),
+      ).annotate({ identifier: "ListPageIntegrityItemsResponseBodyCase1" });
+    case 17:
+      return S.Union([__S(686, __c21, 14), __S(688, __c21, 16)]);
+    case 18:
+      return S.suspend(() => __S(689, __c21, 17).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListPageIntegrityItemsResponse",
       });
   }
@@ -19234,7 +18975,33 @@ function __c23(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          suggestions: S.Unknown,
+          alreadyApproved: S.Number,
+          approved: S.Number,
+          awaitingContent: S.Number,
+          eligiblePending: S.Number,
+          leftForReview: S.Number,
+          pattern: S.String,
+          rejected: S.Number,
+        }),
+      ).annotate({ identifier: "ListSuggestedScriptApprovalPatternsResponseSuggestionsCase0Item" });
+    case 2:
+      return S.Array(__S(737, __c23, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.Number,
+          pattern: S.String,
+          sampleUrls: __S(1280, __c40, 0),
+        }),
+      ).annotate({ identifier: "ListSuggestedScriptApprovalPatternsResponseSuggestionsCase1Item" });
+    case 4:
+      return S.Array(__S(739, __c23, 3));
+    case 5:
+      return S.Union([__S(738, __c23, 2), __S(740, __c23, 4)]);
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          suggestions: __S(741, __c23, 5),
         }),
       ).annotate({ identifier: "ListSuggestedScriptApprovalPatternsResponse" });
   }
@@ -19248,196 +19015,6 @@ function __c24(j: number): any {
           slug: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/security/firewall/team-config", code: 200 })),
       ).annotate({ identifier: "ListTeamFirewallConfigsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.optional(S.String),
-          neg: S.optional(S.Boolean),
-          op: S.String,
-          type: S.String,
-          value: S.optional(S.Unknown),
-        }),
-      ).annotate({
-        identifier:
-          "ListTeamFirewallConfigsResponseActiveConditionsItemConditionGroupItemConditionsItem",
-      });
-    case 2:
-      return S.Array(__S(769, __c24, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          conditions: __S(770, __c24, 2),
-        }),
-      ).annotate({
-        identifier: "ListTeamFirewallConfigsResponseActiveConditionsItemConditionGroupItem",
-      });
-    case 4:
-      return S.Array(__S(771, __c24, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          active: S.Boolean,
-          conditionGroup: __S(772, __c24, 4),
-          description: S.optional(S.String),
-          id: S.String,
-          name: S.String,
-        }),
-      ).annotate({ identifier: "ListTeamFirewallConfigsResponseActiveConditionsItem" });
-    case 6:
-      return S.Array(__S(773, __c24, 5));
-    case 7:
-      return S.Array(S.Unknown);
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          botIdEnabled: S.optional(S.Boolean),
-          botIdRoutes: S.optional(__S(1153, __c36, 1)),
-          changes: __S(1156, __c36, 4),
-          conditions: S.optional(__S(774, __c24, 6)),
-          crs: S.optional(__S(1158, __c36, 6)),
-          firewallEnabled: S.Boolean,
-          id: S.String,
-          ips: __S(1160, __c36, 8),
-          logHeaders: S.optional(S.Unknown),
-          managedRules: S.optional(__S(1162, __c36, 10)),
-          ownerId: S.String,
-          projectKey: S.String,
-          rules: __S(775, __c24, 7),
-          rulesets: S.optional(S.Unknown),
-          updatedAt: S.String,
-          version: S.Number,
-        }),
-      ).annotate({ identifier: "ListTeamFirewallConfigsResponseActive" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.optional(S.String),
-          neg: S.optional(S.Boolean),
-          op: S.String,
-          type: S.String,
-          value: S.optional(S.Unknown),
-        }),
-      ).annotate({
-        identifier:
-          "ListTeamFirewallConfigsResponseDraftConditionsItemConditionGroupItemConditionsItem",
-      });
-    case 10:
-      return S.Array(__S(777, __c24, 9));
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          conditions: __S(778, __c24, 10),
-        }),
-      ).annotate({
-        identifier: "ListTeamFirewallConfigsResponseDraftConditionsItemConditionGroupItem",
-      });
-    case 12:
-      return S.Array(__S(779, __c24, 11));
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          active: S.Boolean,
-          conditionGroup: __S(780, __c24, 12),
-          description: S.optional(S.String),
-          id: S.String,
-          name: S.String,
-        }),
-      ).annotate({ identifier: "ListTeamFirewallConfigsResponseDraftConditionsItem" });
-    case 14:
-      return S.Array(__S(781, __c24, 13));
-    case 15:
-      return S.Array(S.Unknown);
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          botIdEnabled: S.optional(S.Boolean),
-          botIdRoutes: S.optional(__S(1153, __c36, 1)),
-          changes: __S(1156, __c36, 4),
-          conditions: S.optional(__S(782, __c24, 14)),
-          crs: S.optional(__S(1158, __c36, 6)),
-          firewallEnabled: S.Boolean,
-          id: S.String,
-          ips: __S(1160, __c36, 8),
-          logHeaders: S.optional(S.Unknown),
-          managedRules: S.optional(__S(1162, __c36, 10)),
-          ownerId: S.String,
-          projectKey: S.String,
-          rules: __S(783, __c24, 15),
-          rulesets: S.optional(S.Unknown),
-          updatedAt: S.String,
-          version: S.Number,
-        }),
-      ).annotate({ identifier: "ListTeamFirewallConfigsResponseDraft" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.optional(S.String),
-          neg: S.optional(S.Boolean),
-          op: S.String,
-          type: S.String,
-          value: S.optional(S.Unknown),
-        }),
-      ).annotate({
-        identifier:
-          "ListTeamFirewallConfigsResponseVersionsItemConditionsItemConditionGroupItemConditionsItem",
-      });
-    case 18:
-      return S.Array(__S(785, __c24, 17));
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          conditions: __S(786, __c24, 18),
-        }),
-      ).annotate({
-        identifier: "ListTeamFirewallConfigsResponseVersionsItemConditionsItemConditionGroupItem",
-      });
-    case 20:
-      return S.Array(__S(787, __c24, 19));
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          active: S.Boolean,
-          conditionGroup: __S(788, __c24, 20),
-          description: S.optional(S.String),
-          id: S.String,
-          name: S.String,
-        }),
-      ).annotate({ identifier: "ListTeamFirewallConfigsResponseVersionsItemConditionsItem" });
-    case 22:
-      return S.Array(__S(789, __c24, 21));
-    case 23:
-      return S.Array(S.Unknown);
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          botIdEnabled: S.optional(S.Boolean),
-          botIdRoutes: S.optional(__S(1153, __c36, 1)),
-          changes: __S(1156, __c36, 4),
-          conditions: S.optional(__S(790, __c24, 22)),
-          crs: S.optional(__S(1158, __c36, 6)),
-          firewallEnabled: S.Boolean,
-          id: S.String,
-          ips: __S(1160, __c36, 8),
-          logHeaders: S.optional(S.Unknown),
-          managedRules: S.optional(__S(1162, __c36, 10)),
-          ownerId: S.String,
-          projectKey: S.String,
-          rules: __S(791, __c24, 23),
-          rulesets: S.optional(S.Unknown),
-          updatedAt: S.String,
-          version: S.Number,
-        }),
-      ).annotate({ identifier: "ListTeamFirewallConfigsResponseVersionsItem" });
-    case 25:
-      return S.Array(__S(792, __c24, 24));
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          active: S.NullOr(__S(776, __c24, 8)),
-          draft: S.NullOr(__S(784, __c24, 16)),
-          versions: __S(793, __c24, 25),
-        }),
-      ).annotate({ identifier: "ListTeamFirewallConfigsResponse" });
   }
 }
 function __c25(j: number): any {
@@ -19448,7 +19025,7 @@ function __c25(j: number): any {
           configVersion: S.String.pipe(T.Label()),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-          body: S.Unknown.pipe(T.HttpBody()),
+          body: __S(935, __c29, 7).pipe(T.HttpBody()),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -19457,107 +19034,350 @@ function __c25(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ModifyTeamFirewallConfigDraftRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.optional(S.String),
-          neg: S.optional(S.Boolean),
-          op: S.String,
-          type: S.String,
-          value: S.optional(S.Unknown),
-        }),
-      ).annotate({
-        identifier:
-          "ModifyTeamFirewallConfigDraftResponseConditionsItemConditionGroupItemConditionsItem",
-      });
-    case 2:
-      return S.Array(__S(801, __c25, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          conditions: __S(802, __c25, 2),
-        }),
-      ).annotate({
-        identifier: "ModifyTeamFirewallConfigDraftResponseConditionsItemConditionGroupItem",
-      });
-    case 4:
-      return S.Array(__S(803, __c25, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          active: S.Boolean,
-          conditionGroup: __S(804, __c25, 4),
-          description: S.optional(S.String),
-          id: S.String,
-          name: S.String,
-        }),
-      ).annotate({ identifier: "ModifyTeamFirewallConfigDraftResponseConditionsItem" });
-    case 6:
-      return S.Array(__S(805, __c25, 5));
-    case 7:
-      return S.Array(S.Unknown);
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          botIdEnabled: S.optional(S.Boolean),
-          botIdRoutes: S.optional(__S(1153, __c36, 1)),
-          changes: __S(1156, __c36, 4),
-          conditions: S.optional(__S(806, __c25, 6)),
-          crs: S.optional(__S(1158, __c36, 6)),
-          firewallEnabled: S.Boolean,
-          id: S.String,
-          ips: __S(1160, __c36, 8),
-          logHeaders: S.optional(S.Unknown),
-          managedRules: S.optional(__S(1162, __c36, 10)),
-          ownerId: S.String,
-          projectKey: S.String,
-          rules: __S(807, __c25, 7),
-          rulesets: S.optional(S.Unknown),
-          updatedAt: S.String,
-          version: S.Number,
-        }),
-      ).annotate({ identifier: "ModifyTeamFirewallConfigDraftResponse" });
   }
 }
 function __c26(j: number): any {
   switch (j) {
     case 0:
+      return S.Union([S.String, __S(1280, __c40, 0), S.Number]);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           op: S.String,
           neg: S.optional(S.Boolean),
           key: S.optional(S.String),
-          value: S.optional(S.Unknown),
+          value: S.optional(__S(832, __c26, 0)),
         }),
       ).annotate({
-        identifier: "PutFirewallConfigRequestRulesItemConditionGroupItemConditionsItem",
+        identifier:
+          "ModifyTeamFirewallConfigDraftRequestBodyCase0ValueConditionGroupItemConditionsItem",
       });
+    case 2:
+      return S.Array(__S(833, __c26, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          conditions: __S(834, __c26, 2),
+        }),
+      ).annotate({
+        identifier: "ModifyTeamFirewallConfigDraftRequestBodyCase0ValueConditionGroupItem",
+      });
+    case 4:
+      return S.Array(__S(835, __c26, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+        }),
+      ).annotate({
+        identifier: "ModifyTeamFirewallConfigDraftRequestBodyCase0ValueActionMitigate",
+      });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          active: S.Boolean,
+          action: S.String,
+        }),
+      ).annotate({ identifier: "ModifyTeamFirewallConfigDraftRequestBodyCase12Value" });
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          mitigate: S.optional(__S(837, __c26, 5)),
+        }),
+      ).annotate({ identifier: "ModifyTeamFirewallConfigDraftRequestBodyCase0ValueAction" });
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          id: S.String,
+          value: S.optional(S.NullOr(S.Unknown)),
+        }),
+      ).annotate({ identifier: "ModifyTeamFirewallConfigDraftRequestBodyCase2" });
     case 1:
-      return S.Array(__S(832, __c26, 0));
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          id: S.String,
+          value: S.Number,
+        }),
+      ).annotate({ identifier: "ModifyTeamFirewallConfigDraftRequestBodyCase3" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          conditions: __S(833, __c26, 1),
+          action: S.String,
+          id: S.optional(S.NullOr(S.Unknown)),
+          value: S.Boolean,
         }),
-      ).annotate({ identifier: "PutFirewallConfigRequestRulesItemConditionGroupItem" });
+      ).annotate({ identifier: "ModifyTeamFirewallConfigDraftRequestBodyCase7" });
     case 3:
-      return S.Array(__S(834, __c26, 2));
+      return S.suspend(() =>
+        S.Struct({
+          algo: S.String,
+          window: S.Number,
+          limit: S.Number,
+          keys: __S(1280, __c40, 0),
+          action: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({
+        identifier: "ModifyTeamFirewallConfigDraftRequestBodyCase8ValueActionMitigateRateLimit",
+      });
+    case 4:
+      return S.Union([S.String, __S(1280, __c40, 0)]);
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          rateLimit: S.optional(S.NullOr(__S(899, __c28, 3))),
+          redirect: S.optional(S.NullOr(__S(1312, __c41, 0))),
+          actionDuration: S.optional(S.NullOr(S.String)),
+          bypassSystem: S.optional(S.NullOr(S.Boolean)),
+          logHeaders: S.optional(__S(900, __c28, 4)),
+        }),
+      ).annotate({
+        identifier: "ModifyTeamFirewallConfigDraftRequestBodyCase8ValueActionMitigate",
+      });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          mitigate: S.optional(__S(901, __c28, 5)),
+        }),
+      ).annotate({ identifier: "ModifyTeamFirewallConfigDraftRequestBodyCase8ValueAction" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          description: S.optional(S.String),
+          active: S.Boolean,
+          conditionGroup: __S(836, __c26, 4),
+          action: __S(902, __c28, 6),
+          valid: S.optional(S.Boolean),
+          validationErrors: S.optional(S.NullOr(__S(1280, __c40, 0))),
+        }),
+      ).annotate({ identifier: "ModifyTeamFirewallConfigDraftRequestBodyCase8Value" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          id: S.optional(S.NullOr(S.Unknown)),
+          value: __S(903, __c28, 7),
+        }),
+      ).annotate({ identifier: "ModifyTeamFirewallConfigDraftRequestBodyCase8" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          id: S.String,
+          value: __S(903, __c28, 7),
+        }),
+      ).annotate({ identifier: "ModifyTeamFirewallConfigDraftRequestBodyCase9" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          id: S.String,
+          value: __S(838, __c26, 6),
+        }),
+      ).annotate({ identifier: "ModifyTeamFirewallConfigDraftRequestBodyCase12" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          id: S.optional(S.NullOr(S.Unknown)),
+          value: S.optional(S.NullOr(S.Unknown)),
+        }),
+      ).annotate({ identifier: "ModifyTeamFirewallConfigDraftRequestBodyCase13" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          hostname: S.String,
+          ip: S.String,
+          notes: S.optional(S.String),
+          action: S.String,
+        }),
+      ).annotate({ identifier: "ModifyTeamFirewallConfigDraftRequestBodyCase14Value" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          id: S.optional(S.NullOr(S.Unknown)),
+          value: __S(908, __c28, 12),
+        }),
+      ).annotate({ identifier: "ModifyTeamFirewallConfigDraftRequestBodyCase14" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          id: S.String,
+          value: __S(908, __c28, 12),
+        }),
+      ).annotate({ identifier: "ModifyTeamFirewallConfigDraftRequestBodyCase15" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.optional(S.String),
+          active: S.Boolean,
+        }),
+      ).annotate({ identifier: "ModifyTeamFirewallConfigDraftRequestBodyCase17Value" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          id: S.String,
+          value: __S(911, __c28, 15),
+        }),
+      ).annotate({ identifier: "ModifyTeamFirewallConfigDraftRequestBodyCase17" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          active: S.Boolean,
+          action: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ModifyTeamFirewallConfigDraftRequestBodyCase18ValueValue" });
+    case 18:
+      return S.Record(S.String, __S(913, __c28, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          id: S.String,
+          value: __S(914, __c28, 18),
+        }),
+      ).annotate({ identifier: "ModifyTeamFirewallConfigDraftRequestBodyCase18" });
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          description: S.optional(S.String),
+          active: S.Boolean,
+          conditionGroup: __S(836, __c26, 4),
+          action: S.optional(__S(864, __c27, 0)),
+          valid: S.optional(S.Boolean),
+          validationErrors: S.optional(S.NullOr(__S(1280, __c40, 0))),
+        }),
+      ).annotate({ identifier: "ModifyTeamFirewallConfigDraftRequestBodyCase0Value" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          id: S.optional(S.NullOr(S.Unknown)),
+          value: __S(928, __c29, 0),
+        }),
+      ).annotate({ identifier: "ModifyTeamFirewallConfigDraftRequestBodyCase0" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          id: S.String,
+          value: __S(928, __c29, 0),
+        }),
+      ).annotate({ identifier: "ModifyTeamFirewallConfigDraftRequestBodyCase1" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          description: S.optional(S.String),
+          active: S.Boolean,
+          conditionGroup: __S(836, __c26, 4),
+          valid: S.optional(S.Boolean),
+          validationErrors: S.optional(S.NullOr(__S(1280, __c40, 0))),
+        }),
+      ).annotate({ identifier: "ModifyTeamFirewallConfigDraftRequestBodyCase4Value" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           action: S.String,
-          rateLimit: S.optional(S.NullOr(S.Unknown)),
-          redirect: S.optional(S.NullOr(S.Unknown)),
+          id: S.optional(S.NullOr(S.Unknown)),
+          value: __S(931, __c29, 3),
+        }),
+      ).annotate({ identifier: "ModifyTeamFirewallConfigDraftRequestBodyCase4" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          id: S.String,
+          value: __S(931, __c29, 3),
+        }),
+      ).annotate({ identifier: "ModifyTeamFirewallConfigDraftRequestBodyCase5" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          id: S.optional(S.NullOr(S.Unknown)),
+          value: S.NullOr(S.Unknown),
+        }),
+      ).annotate({ identifier: "ModifyTeamFirewallConfigDraftRequestBodyCase20" });
+    case 7:
+      return S.Union([
+        __S(929, __c29, 1),
+        __S(930, __c29, 2),
+        __S(896, __c28, 0),
+        __S(897, __c28, 1),
+        __S(932, __c29, 4),
+        __S(933, __c29, 5),
+        __S(896, __c28, 0),
+        __S(898, __c28, 2),
+        __S(904, __c28, 8),
+        __S(905, __c28, 9),
+        __S(896, __c28, 0),
+        __S(897, __c28, 1),
+        __S(906, __c28, 10),
+        __S(907, __c28, 11),
+        __S(909, __c28, 13),
+        __S(910, __c28, 14),
+        __S(896, __c28, 0),
+        __S(912, __c28, 16),
+        __S(915, __c28, 19),
+        __S(898, __c28, 2),
+        __S(934, __c29, 6),
+      ]);
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([S.String, S.Unknown]);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          algo: S.String,
+          window: S.Number,
+          limit: S.Number,
+          keys: __S(1280, __c40, 0),
+          action: S.optional(S.NullOr(__S(960, __c30, 0))),
+        }),
+      ).annotate({ identifier: "PutFirewallConfigRequestRulesItemActionMitigateRateLimitCase0" });
+    case 2:
+      return S.Union([__S(961, __c30, 1), S.Unknown]);
+    case 3:
+      return S.Union([__S(1312, __c41, 0), S.Unknown]);
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          rateLimit: S.optional(S.NullOr(__S(962, __c30, 2))),
+          redirect: S.optional(S.NullOr(__S(963, __c30, 3))),
           actionDuration: S.optional(S.NullOr(S.String)),
           bypassSystem: S.optional(S.NullOr(S.Boolean)),
-          logHeaders: S.optional(S.Unknown),
+          logHeaders: S.optional(__S(993, __c31, 1)),
         }),
       ).annotate({ identifier: "PutFirewallConfigRequestRulesItemActionMitigate" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          mitigate: S.optional(__S(836, __c26, 4)),
+          mitigate: S.optional(__S(964, __c30, 4)),
         }),
       ).annotate({ identifier: "PutFirewallConfigRequestRulesItemAction" });
     case 6:
@@ -19567,15 +19387,32 @@ function __c26(j: number): any {
           name: S.String,
           description: S.optional(S.String),
           active: S.Boolean,
-          conditionGroup: __S(835, __c26, 3),
-          action: __S(837, __c26, 5),
+          conditionGroup: __S(836, __c26, 4),
+          action: __S(965, __c30, 5),
           valid: S.optional(S.Boolean),
-          validationErrors: S.optional(S.NullOr(__S(256, __c8, 0))),
+          validationErrors: S.optional(S.NullOr(__S(1280, __c40, 0))),
         }),
       ).annotate({ identifier: "PutFirewallConfigRequestRulesItem" });
     case 7:
-      return S.Array(__S(838, __c26, 6));
+      return S.Array(__S(966, __c30, 6));
     case 8:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          name: S.String,
+          description: S.optional(S.String),
+          active: S.Boolean,
+          conditionGroup: __S(836, __c26, 4),
+          action: S.optional(__S(864, __c27, 0)),
+          valid: S.optional(S.Boolean),
+          validationErrors: S.optional(S.NullOr(__S(1280, __c40, 0))),
+        }),
+      ).annotate({ identifier: "PutFirewallConfigRequestRulesetsCase0Item" });
+    case 9:
+      return S.Array(__S(968, __c30, 8));
+    case 10:
+      return S.Union([__S(969, __c30, 9), __S(994, __c31, 2)]);
+    case 11:
       return S.suspend(() =>
         S.Struct({
           projectId: S.String.pipe(T.Query()),
@@ -19583,105 +19420,39 @@ function __c26(j: number): any {
           slug: S.optional(S.String.pipe(T.Query())),
           firewallEnabled: S.Boolean,
           managedRules: S.optional(S.Unknown),
-          crs: S.optional(__S(865, __c27, 1)),
-          rules: S.optional(__S(839, __c26, 7)),
-          rulesets: S.optional(S.Unknown),
-          ips: S.optional(__S(867, __c27, 3)),
+          crs: S.optional(__S(992, __c31, 0)),
+          rules: S.optional(__S(967, __c30, 7)),
+          rulesets: S.optional(__S(970, __c30, 10)),
+          ips: S.optional(__S(996, __c31, 4)),
           botIdEnabled: S.optional(S.Boolean),
-          logHeaders: S.optional(S.Unknown),
+          logHeaders: S.optional(__S(993, __c31, 1)),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/security/firewall/config", code: 200 })),
       ).annotate({ identifier: "PutFirewallConfigRequest" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.optional(S.String),
-          neg: S.optional(S.Boolean),
-          op: S.String,
-          type: S.String,
-          value: S.optional(S.Unknown),
-        }),
-      ).annotate({
-        identifier: "PutFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItem",
-      });
-    case 10:
-      return S.Array(__S(841, __c26, 9));
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          conditions: __S(842, __c26, 10),
-        }),
-      ).annotate({ identifier: "PutFirewallConfigResponseActiveConditionsItemConditionGroupItem" });
-    case 12:
-      return S.Array(__S(843, __c26, 11));
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          active: S.Boolean,
-          conditionGroup: __S(844, __c26, 12),
-          description: S.optional(S.String),
-          id: S.String,
-          name: S.String,
-        }),
-      ).annotate({ identifier: "PutFirewallConfigResponseActiveConditionsItem" });
-    case 14:
-      return S.Array(__S(845, __c26, 13));
-    case 15:
-      return S.Array(S.Unknown);
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          botIdEnabled: S.optional(S.Boolean),
-          botIdRoutes: S.optional(__S(1153, __c36, 1)),
-          changes: __S(1156, __c36, 4),
-          conditions: S.optional(__S(846, __c26, 14)),
-          crs: S.optional(__S(1158, __c36, 6)),
-          firewallEnabled: S.Boolean,
-          id: S.String,
-          ips: __S(1160, __c36, 8),
-          logHeaders: S.optional(S.Unknown),
-          managedRules: S.optional(__S(1162, __c36, 10)),
-          ownerId: S.String,
-          projectKey: S.String,
-          rules: __S(847, __c26, 15),
-          rulesets: S.optional(S.Unknown),
-          updatedAt: S.String,
-          version: S.Number,
-        }),
-      ).annotate({ identifier: "PutFirewallConfigResponseActive" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          active: __S(848, __c26, 16),
-        }),
-      ).annotate({ identifier: "PutFirewallConfigResponse" });
   }
 }
-function __c27(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          active: S.Boolean,
-          action: S.String,
-        }),
-      ).annotate({ identifier: "ModifyTeamFirewallConfigDraftRequestBodyCase12Value" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          sd: S.optional(__S(864, __c27, 0)),
-          ma: S.optional(__S(864, __c27, 0)),
-          lfi: S.optional(__S(864, __c27, 0)),
-          rfi: S.optional(__S(864, __c27, 0)),
-          rce: S.optional(__S(864, __c27, 0)),
-          php: S.optional(__S(864, __c27, 0)),
-          gen: S.optional(__S(864, __c27, 0)),
-          xss: S.optional(__S(864, __c27, 0)),
-          sqli: S.optional(__S(864, __c27, 0)),
-          sf: S.optional(__S(864, __c27, 0)),
-          java: S.optional(__S(864, __c27, 0)),
+          sd: S.optional(__S(838, __c26, 6)),
+          ma: S.optional(__S(838, __c26, 6)),
+          lfi: S.optional(__S(838, __c26, 6)),
+          rfi: S.optional(__S(838, __c26, 6)),
+          rce: S.optional(__S(838, __c26, 6)),
+          php: S.optional(__S(838, __c26, 6)),
+          gen: S.optional(__S(838, __c26, 6)),
+          xss: S.optional(__S(838, __c26, 6)),
+          sqli: S.optional(__S(838, __c26, 6)),
+          sf: S.optional(__S(838, __c26, 6)),
+          java: S.optional(__S(838, __c26, 6)),
         }),
       ).annotate({ identifier: "PutFirewallConfigRequestCrs" });
+    case 1:
+      return S.Union([S.String, __S(1280, __c40, 0)]);
     case 2:
+      return S.Record(S.String, __S(837, __c26, 5));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
@@ -19691,11 +19462,17 @@ function __c27(j: number): any {
           action: S.String,
         }),
       ).annotate({ identifier: "PutFirewallConfigRequestIpsItem" });
-    case 3:
-      return S.Array(__S(866, __c27, 2));
+    case 4:
+      return S.Array(__S(995, __c31, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          active: __S(1405, __c43, 29),
+        }),
+      ).annotate({ identifier: "PutFirewallConfigResponse" });
   }
 }
-function __c28(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19705,14 +19482,14 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "PutPageIntegrityConfigRequestNotificationsUserPreferencesItem" });
     case 1:
-      return S.Array(__S(896, __c28, 0));
+      return S.Array(__S(1024, __c32, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           enabled: S.Boolean,
           autosubscribeOwners: S.optional(S.Boolean),
           connectSrcEnabled: S.optional(S.Boolean),
-          userPreferences: S.optional(__S(897, __c28, 1)),
+          userPreferences: S.optional(__S(1025, __c32, 1)),
         }),
       ).annotate({ identifier: "PutPageIntegrityConfigRequestNotifications" });
     case 3:
@@ -19725,12 +19502,12 @@ function __c28(j: number): any {
         identifier: "PutPageIntegrityConfigRequestConnectSrcNormalizationRulesUserRulesItem",
       });
     case 4:
-      return S.Array(__S(899, __c28, 3));
+      return S.Array(__S(1027, __c32, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          userRules: S.optional(__S(900, __c28, 4)),
-          disabledDefaults: S.optional(__S(256, __c8, 0)),
+          userRules: S.optional(__S(1028, __c32, 4)),
+          disabledDefaults: S.optional(__S(1280, __c40, 0)),
         }),
       ).annotate({ identifier: "PutPageIntegrityConfigRequestConnectSrcNormalizationRules" });
     case 6:
@@ -19742,11 +19519,11 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "PutPageIntegrityConfigRequestScriptApprovalRulesRulesItem" });
     case 7:
-      return S.Array(__S(902, __c28, 6));
+      return S.Array(__S(1030, __c32, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          rules: __S(903, __c28, 7),
+          rules: __S(1031, __c32, 7),
         }),
       ).annotate({ identifier: "PutPageIntegrityConfigRequestScriptApprovalRules" });
     case 9:
@@ -19762,10 +19539,10 @@ function __c28(j: number): any {
           newResourceBlockingPolicy: S.optional(S.String),
           allowUnsafeScriptSrcKeywords: S.optional(S.Boolean),
           omitScriptNonce: S.optional(S.Boolean),
-          enabledForPaths: __S(423, __c13, 7),
-          notifications: S.optional(__S(898, __c28, 2)),
-          connectSrcNormalizationRules: S.optional(__S(901, __c28, 5)),
-          scriptApprovalRules: S.optional(__S(904, __c28, 8)),
+          enabledForPaths: __S(390, __c12, 6),
+          notifications: S.optional(__S(1026, __c32, 2)),
+          connectSrcNormalizationRules: S.optional(__S(1029, __c32, 5)),
+          scriptApprovalRules: S.optional(__S(1032, __c32, 8)),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/security/page-integrity/config", code: 200 })),
       ).annotate({ identifier: "PutPageIntegrityConfigRequest" });
     case 10:
@@ -19784,187 +19561,183 @@ function __c28(j: number): any {
         identifier: "PutPageIntegrityConfigResponseScriptApprovalRulesReconciliationItem",
       });
     case 12:
-      return S.Array(__S(907, __c28, 11));
+      return S.Array(__S(1035, __c32, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          reconciliation: __S(908, __c28, 12),
-          rules: __S(425, __c13, 9),
+          reconciliation: __S(1036, __c32, 12),
+          rules: __S(392, __c12, 8),
         }),
       ).annotate({ identifier: "PutPageIntegrityConfigResponseScriptApprovalRules" });
     case 14:
       return S.suspend(() =>
         S.Struct({
           allowUnsafeScriptSrcKeywords: S.Boolean,
-          compiledPathRegexes: S.optional(__S(256, __c8, 0)),
+          compiledPathRegexes: S.optional(__S(1280, __c40, 0)),
           computedScriptSrc: S.String,
-          connectSrcNormalizationRules: __S(421, __c13, 5),
+          connectSrcNormalizationRules: __S(388, __c12, 4),
           enabled: S.Boolean,
-          enabledForPaths: __S(423, __c13, 7),
+          enabledForPaths: __S(390, __c12, 6),
           enforcementScope: S.String,
           enforcePercentage: S.Number,
           mode: S.String,
           newResourceBlockingPolicy: S.String,
-          notifications: S.optional(__S(906, __c28, 10)),
+          notifications: S.optional(__S(1034, __c32, 10)),
           omitScriptNonce: S.Boolean,
-          scriptApprovalRules: __S(909, __c28, 13),
+          scriptApprovalRules: __S(1037, __c32, 13),
           updatedAt: S.Number,
           updatedBy: S.String,
-          updater: __S(416, __c13, 0),
+          updater: __S(1536, __c48, 0),
         }),
       ).annotate({ identifier: "PutPageIntegrityConfigResponse" });
   }
 }
-function __c29(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.Unknown);
-    case 1:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
-          op: S.String,
-          neg: S.optional(S.Boolean),
-          key: S.optional(S.String),
-          value: S.optional(S.Unknown),
+          active: S.optional(S.Boolean),
+          action: S.optional(S.String),
         }),
       ).annotate({
-        identifier: "PutTeamFirewallConfigRequestRulesItemConditionGroupItemConditionsItem",
+        identifier: "PutTeamFirewallConfigRequestManagedRulesValueCase1RuleGroupsValue",
       });
+    case 1:
+      return S.Record(S.String, __S(1056, __c33, 0));
     case 2:
-      return S.Array(__S(929, __c29, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
-          conditions: __S(930, __c29, 2),
+          active: S.Boolean,
+          action: S.optional(S.String),
+          ruleGroups: S.optional(__S(1057, __c33, 1)),
         }),
-      ).annotate({ identifier: "PutTeamFirewallConfigRequestRulesItemConditionGroupItem" });
+      ).annotate({ identifier: "PutTeamFirewallConfigRequestManagedRulesValueCase1" });
+    case 3:
+      return S.Union([S.Unknown, __S(1058, __c33, 2)]);
     case 4:
-      return S.Array(__S(931, __c29, 3));
+      return S.Record(S.String, __S(1059, __c33, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          action: S.String,
-          rateLimit: S.optional(S.Unknown),
-          redirect: S.optional(S.Unknown),
-          actionDuration: S.optional(S.NullOr(S.String)),
-          bypassSystem: S.optional(S.NullOr(S.Boolean)),
-          logHeaders: S.optional(S.Unknown),
+          algo: S.String,
+          window: S.Number,
+          limit: S.Number,
+          keys: __S(1280, __c40, 0),
+          action: S.optional(S.String),
         }),
-      ).annotate({ identifier: "PutTeamFirewallConfigRequestRulesItemActionMitigate" });
+      ).annotate({
+        identifier: "PutTeamFirewallConfigRequestRulesItemActionMitigateRateLimitCase0",
+      });
     case 6:
+      return S.Union([__S(1061, __c33, 5), S.String]);
+    case 7:
+      return S.Union([__S(1312, __c41, 0), S.String]);
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          mitigate: S.optional(__S(933, __c29, 5)),
+          action: S.String,
+          rateLimit: S.optional(__S(1062, __c33, 6)),
+          redirect: S.optional(__S(1063, __c33, 7)),
+          actionDuration: S.optional(S.NullOr(S.String)),
+          bypassSystem: S.optional(S.NullOr(S.Boolean)),
+          logHeaders: S.optional(__S(993, __c31, 1)),
+        }),
+      ).annotate({ identifier: "PutTeamFirewallConfigRequestRulesItemActionMitigate" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          mitigate: S.optional(__S(1064, __c33, 8)),
         }),
       ).annotate({ identifier: "PutTeamFirewallConfigRequestRulesItemAction" });
-    case 7:
+    case 10:
+      return S.Union([__S(1280, __c40, 0), S.String]);
+    case 11:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
           name: S.String,
           description: S.optional(S.String),
           active: S.Boolean,
-          conditionGroup: __S(932, __c29, 4),
-          action: __S(934, __c29, 6),
+          conditionGroup: __S(836, __c26, 4),
+          action: __S(1065, __c33, 9),
           valid: S.optional(S.Boolean),
-          validationErrors: S.optional(S.Unknown),
+          validationErrors: S.optional(__S(1066, __c33, 10)),
         }),
       ).annotate({ identifier: "PutTeamFirewallConfigRequestRulesItem" });
-    case 8:
-      return S.Array(__S(935, __c29, 7));
-    case 9:
+    case 12:
+      return S.Array(__S(1067, __c33, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          name: S.String,
+          description: S.optional(S.String),
+          active: S.Boolean,
+          conditionGroup: __S(836, __c26, 4),
+          action: S.optional(__S(864, __c27, 0)),
+          valid: S.optional(S.Boolean),
+          validationErrors: S.optional(__S(1066, __c33, 10)),
+        }),
+      ).annotate({ identifier: "PutTeamFirewallConfigRequestRulesetsCase0Item" });
+    case 14:
+      return S.Array(__S(1069, __c33, 13));
+    case 15:
+      return S.Union([__S(1070, __c33, 14), __S(994, __c31, 2)]);
+    case 16:
       return S.suspend(() =>
         S.Struct({
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
           firewallEnabled: S.Boolean,
-          managedRules: S.optional(__S(928, __c29, 0)),
-          crs: S.optional(__S(865, __c27, 1)),
-          rules: S.optional(__S(936, __c29, 8)),
-          rulesets: S.optional(S.Unknown),
-          ips: S.optional(__S(867, __c27, 3)),
+          managedRules: S.optional(__S(1060, __c33, 4)),
+          crs: S.optional(__S(992, __c31, 0)),
+          rules: S.optional(__S(1068, __c33, 12)),
+          rulesets: S.optional(__S(1071, __c33, 15)),
+          ips: S.optional(__S(996, __c31, 4)),
           botIdEnabled: S.optional(S.Boolean),
-          logHeaders: S.optional(S.Unknown),
+          logHeaders: S.optional(__S(993, __c31, 1)),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/security/firewall/team-config", code: 200 })),
       ).annotate({ identifier: "PutTeamFirewallConfigRequest" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.optional(S.String),
-          neg: S.optional(S.Boolean),
-          op: S.String,
-          type: S.String,
-          value: S.optional(S.Unknown),
-        }),
-      ).annotate({
-        identifier:
-          "PutTeamFirewallConfigResponseActiveConditionsItemConditionGroupItemConditionsItem",
-      });
-    case 11:
-      return S.Array(__S(938, __c29, 10));
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          conditions: __S(939, __c29, 11),
-        }),
-      ).annotate({
-        identifier: "PutTeamFirewallConfigResponseActiveConditionsItemConditionGroupItem",
-      });
-    case 13:
-      return S.Array(__S(940, __c29, 12));
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          active: S.Boolean,
-          conditionGroup: __S(941, __c29, 13),
-          description: S.optional(S.String),
-          id: S.String,
-          name: S.String,
-        }),
-      ).annotate({ identifier: "PutTeamFirewallConfigResponseActiveConditionsItem" });
-    case 15:
-      return S.Array(__S(942, __c29, 14));
-    case 16:
-      return S.Array(S.Unknown);
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          botIdEnabled: S.optional(S.Boolean),
-          botIdRoutes: S.optional(__S(1153, __c36, 1)),
-          changes: __S(1156, __c36, 4),
-          conditions: S.optional(__S(943, __c29, 15)),
-          crs: S.optional(__S(1158, __c36, 6)),
-          firewallEnabled: S.Boolean,
-          id: S.String,
-          ips: __S(1160, __c36, 8),
-          logHeaders: S.optional(S.Unknown),
-          managedRules: S.optional(__S(1162, __c36, 10)),
-          ownerId: S.String,
-          projectKey: S.String,
-          rules: __S(944, __c29, 16),
-          rulesets: S.optional(S.Unknown),
-          updatedAt: S.String,
-          version: S.Number,
-        }),
-      ).annotate({ identifier: "PutTeamFirewallConfigResponseActive" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          active: __S(945, __c29, 17),
-        }),
-      ).annotate({ identifier: "PutTeamFirewallConfigResponse" });
   }
 }
-function __c30(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          id: S.String,
+          justification: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RejectPageIntegrityItemRequestBodyCase0" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          id: S.String,
+          justification: S.optional(S.String),
+          hash: S.String,
+        }),
+      ).annotate({ identifier: "RejectPageIntegrityItemRequestBodyCase1" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          id: S.String,
+          justification: S.optional(S.String),
+          allowlistScope: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RejectPageIntegrityItemRequestBodyCase2" });
+    case 3:
+      return S.Union([__S(1088, __c34, 0), __S(1089, __c34, 1), __S(1090, __c34, 2)]);
+    case 4:
       return S.suspend(() =>
         S.Struct({
           projectId: S.String.pipe(T.Query()),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-          body: S.Unknown.pipe(T.HttpBody()),
+          body: __S(1091, __c34, 3).pipe(T.HttpBody()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -19973,13 +19746,9 @@ function __c30(j: number): any {
           }),
         ),
       ).annotate({ identifier: "RejectPageIntegrityItemRequest" });
-    case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
-        identifier: "RejectPageIntegrityItemResponse",
-      });
   }
 }
-function __c31(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20002,17 +19771,34 @@ function __c31(j: number): any {
       ).annotate({ identifier: "RemoveBypassIpResponse" });
   }
 }
-function __c32(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          projectId: S.String,
+          attackModeEnabled: S.Boolean,
+          attackModeActiveUntil: S.Number,
+        }),
+      ).annotate({ identifier: "UpdateAttackChallengeModeRequestBodyCase0" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String,
+          attackModeEnabled: S.Boolean,
+        }),
+      ).annotate({ identifier: "UpdateAttackChallengeModeRequestBodyCase1" });
+    case 2:
+      return S.Union([__S(1152, __c36, 0), __S(1153, __c36, 1)]);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-          body: S.Unknown.pipe(T.HttpBody()),
+          body: __S(1154, __c36, 2).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "POST", uri: "/v1/security/attack-mode", code: 200 })),
       ).annotate({ identifier: "UpdateAttackChallengeModeRequest" });
-    case 1:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           attackModeEnabled: S.Boolean,
@@ -20021,96 +19807,71 @@ function __c32(j: number): any {
       ).annotate({ identifier: "UpdateAttackChallengeModeResponse" });
   }
 }
-function __c33(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          id: S.String,
+          value: __S(837, __c26, 5),
+        }),
+      ).annotate({ identifier: "UpdateFirewallConfigRequestBodyCase0" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          id: S.optional(S.NullOr(S.Unknown)),
+          value: S.NullOr(__S(900, __c28, 4)),
+        }),
+      ).annotate({ identifier: "UpdateFirewallConfigRequestBodyCase15" });
+    case 2:
+      return S.Union([
+        __S(1184, __c37, 0),
+        __S(896, __c28, 0),
+        __S(898, __c28, 2),
+        __S(904, __c28, 8),
+        __S(905, __c28, 9),
+        __S(896, __c28, 0),
+        __S(897, __c28, 1),
+        __S(906, __c28, 10),
+        __S(907, __c28, 11),
+        __S(909, __c28, 13),
+        __S(910, __c28, 14),
+        __S(896, __c28, 0),
+        __S(912, __c28, 16),
+        __S(915, __c28, 19),
+        __S(898, __c28, 2),
+        __S(1185, __c37, 1),
+      ]);
+    case 3:
       return S.suspend(() =>
         S.Struct({
           projectId: S.String.pipe(T.Query()),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-          body: S.Unknown.pipe(T.HttpBody()),
+          body: __S(1186, __c37, 2).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/security/firewall/config", code: 200 })),
       ).annotate({ identifier: "UpdateFirewallConfigRequest" });
-    case 1:
+    case 4:
       return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
         identifier: "UpdateFirewallConfigResponse",
       });
   }
 }
-function __c34(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-          body: S.Unknown.pipe(T.HttpBody()),
+          body: __S(935, __c29, 7).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/security/firewall/team-config", code: 200 })),
       ).annotate({ identifier: "UpdateTeamFirewallConfigRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.optional(S.String),
-          neg: S.optional(S.Boolean),
-          op: S.String,
-          type: S.String,
-          value: S.optional(S.Unknown),
-        }),
-      ).annotate({
-        identifier:
-          "UpdateTeamFirewallConfigResponseConditionsItemConditionGroupItemConditionsItem",
-      });
-    case 2:
-      return S.Array(__S(1089, __c34, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          conditions: __S(1090, __c34, 2),
-        }),
-      ).annotate({
-        identifier: "UpdateTeamFirewallConfigResponseConditionsItemConditionGroupItem",
-      });
-    case 4:
-      return S.Array(__S(1091, __c34, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          active: S.Boolean,
-          conditionGroup: __S(1092, __c34, 4),
-          description: S.optional(S.String),
-          id: S.String,
-          name: S.String,
-        }),
-      ).annotate({ identifier: "UpdateTeamFirewallConfigResponseConditionsItem" });
-    case 6:
-      return S.Array(__S(1093, __c34, 5));
-    case 7:
-      return S.Array(S.Unknown);
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          botIdEnabled: S.optional(S.Boolean),
-          botIdRoutes: S.optional(__S(1153, __c36, 1)),
-          changes: __S(1156, __c36, 4),
-          conditions: S.optional(__S(1094, __c34, 6)),
-          crs: S.optional(__S(1158, __c36, 6)),
-          firewallEnabled: S.Boolean,
-          id: S.String,
-          ips: __S(1160, __c36, 8),
-          logHeaders: S.optional(S.Unknown),
-          managedRules: S.optional(__S(1162, __c36, 10)),
-          ownerId: S.String,
-          projectKey: S.String,
-          rules: __S(1095, __c34, 7),
-          rulesets: S.optional(S.Unknown),
-          updatedAt: S.String,
-          version: S.Number,
-        }),
-      ).annotate({ identifier: "UpdateTeamFirewallConfigResponse" });
   }
 }
-function __c35(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20126,69 +19887,34 @@ function __c35(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ActivateTeamFirewallConfigRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.optional(S.String),
-          neg: S.optional(S.Boolean),
-          op: S.String,
-          type: S.String,
-          value: S.optional(S.Unknown),
-        }),
-      ).annotate({
-        identifier:
-          "ActivateTeamFirewallConfigResponseConditionsItemConditionGroupItemConditionsItem",
-      });
-    case 2:
-      return S.Array(__S(1121, __c35, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          conditions: __S(1122, __c35, 2),
-        }),
-      ).annotate({
-        identifier: "ActivateTeamFirewallConfigResponseConditionsItemConditionGroupItem",
-      });
-    case 4:
-      return S.Array(__S(1123, __c35, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          active: S.Boolean,
-          conditionGroup: __S(1124, __c35, 4),
-          description: S.optional(S.String),
-          id: S.String,
-          name: S.String,
-        }),
-      ).annotate({ identifier: "ActivateTeamFirewallConfigResponseConditionsItem" });
-    case 6:
-      return S.Array(__S(1125, __c35, 5));
-    case 7:
-      return S.Array(S.Unknown);
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          botIdEnabled: S.optional(S.Boolean),
-          botIdRoutes: S.optional(__S(1153, __c36, 1)),
-          changes: __S(1156, __c36, 4),
-          conditions: S.optional(__S(1126, __c35, 6)),
-          crs: S.optional(__S(1158, __c36, 6)),
-          firewallEnabled: S.Boolean,
-          id: S.String,
-          ips: __S(1160, __c36, 8),
-          logHeaders: S.optional(S.Unknown),
-          managedRules: S.optional(__S(1162, __c36, 10)),
-          ownerId: S.String,
-          projectKey: S.String,
-          rules: __S(1127, __c35, 7),
-          rulesets: S.optional(S.Unknown),
-          updatedAt: S.String,
-          version: S.Number,
-        }),
-      ).annotate({ identifier: "ActivateTeamFirewallConfigResponse" });
   }
 }
-function __c36(j: number): any {
+function __c40(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c41(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          location: S.String,
+          permanent: S.Boolean,
+        }),
+      ).annotate({
+        identifier: "ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRedirect",
+      });
+  }
+}
+function __c42(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([S.String, S.Number, __S(1280, __c40, 0)]);
+  }
+}
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20199,7 +19925,7 @@ function __c36(j: number): any {
         }),
       ).annotate({ identifier: "ActivateTeamFirewallConfigResponseBotIdRoutesItem" });
     case 1:
-      return S.Array(__S(1152, __c36, 0));
+      return S.Array(__S(1376, __c43, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -20211,35 +19937,72 @@ function __c36(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          creator: S.optional(__S(1154, __c36, 2)),
+          creator: S.optional(__S(1378, __c43, 2)),
         }),
       ).annotate({ identifier: "ActivateTeamFirewallConfigResponseChangesItem" });
     case 4:
-      return S.Array(__S(1155, __c36, 3));
+      return S.Array(__S(1379, __c43, 3));
     case 5:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.optional(S.String),
+          neg: S.optional(S.Boolean),
+          op: S.String,
+          type: S.String,
+          value: S.optional(__S(1344, __c42, 0)),
+        }),
+      ).annotate({
+        identifier:
+          "ActivateTeamFirewallConfigResponseConditionsItemConditionGroupItemConditionsItem",
+      });
+    case 6:
+      return S.Array(__S(1381, __c43, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          conditions: __S(1382, __c43, 6),
+        }),
+      ).annotate({
+        identifier: "ActivateTeamFirewallConfigResponseConditionsItemConditionGroupItem",
+      });
+    case 8:
+      return S.Array(__S(1383, __c43, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          active: S.Boolean,
+          conditionGroup: __S(1384, __c43, 8),
+          description: S.optional(S.String),
+          id: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "ActivateTeamFirewallConfigResponseConditionsItem" });
+    case 10:
+      return S.Array(__S(1385, __c43, 9));
+    case 11:
       return S.suspend(() =>
         S.Struct({
           action: S.String,
           active: S.Boolean,
         }),
       ).annotate({ identifier: "ActivateTeamFirewallConfigResponseCrsGen" });
-    case 6:
+    case 12:
       return S.suspend(() =>
         S.Struct({
-          gen: __S(1157, __c36, 5),
-          java: __S(1157, __c36, 5),
-          lfi: __S(1157, __c36, 5),
-          ma: __S(1157, __c36, 5),
-          php: __S(1157, __c36, 5),
-          rce: __S(1157, __c36, 5),
-          rfi: __S(1157, __c36, 5),
-          sd: __S(1157, __c36, 5),
-          sf: __S(1157, __c36, 5),
-          sqli: __S(1157, __c36, 5),
-          xss: __S(1157, __c36, 5),
+          gen: __S(1387, __c43, 11),
+          java: __S(1387, __c43, 11),
+          lfi: __S(1387, __c43, 11),
+          ma: __S(1387, __c43, 11),
+          php: __S(1387, __c43, 11),
+          rce: __S(1387, __c43, 11),
+          rfi: __S(1387, __c43, 11),
+          sd: __S(1387, __c43, 11),
+          sf: __S(1387, __c43, 11),
+          sqli: __S(1387, __c43, 11),
+          xss: __S(1387, __c43, 11),
         }),
       ).annotate({ identifier: "ActivateTeamFirewallConfigResponseCrs" });
-    case 7:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           action: S.String,
@@ -20249,9 +20012,11 @@ function __c36(j: number): any {
           notes: S.optional(S.String),
         }),
       ).annotate({ identifier: "ActivateTeamFirewallConfigResponseIpsItem" });
-    case 8:
-      return S.Array(__S(1159, __c36, 7));
-    case 9:
+    case 14:
+      return S.Array(__S(1389, __c43, 13));
+    case 15:
+      return S.Union([__S(1280, __c40, 0), S.String]);
+    case 16:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
@@ -20261,19 +20026,116 @@ function __c36(j: number): any {
           username: S.optional(S.String),
         }),
       ).annotate({ identifier: "ActivateTeamFirewallConfigResponseManagedRulesAiBots" });
-    case 10:
+    case 17:
       return S.suspend(() =>
         S.Struct({
-          ai_bots: S.optional(__S(1161, __c36, 9)),
-          bot_protection: S.optional(__S(1161, __c36, 9)),
-          owasp: S.optional(__S(1161, __c36, 9)),
-          traffic_sources: S.optional(__S(1161, __c36, 9)),
-          vercel_ruleset: S.optional(__S(1161, __c36, 9)),
+          ai_bots: S.optional(__S(1392, __c43, 16)),
+          bot_protection: S.optional(__S(1392, __c43, 16)),
+          owasp: S.optional(__S(1392, __c43, 16)),
+          traffic_sources: S.optional(__S(1392, __c43, 16)),
+          vercel_ruleset: S.optional(__S(1392, __c43, 16)),
         }),
       ).annotate({ identifier: "ActivateTeamFirewallConfigResponseManagedRules" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.optional(S.NullOr(S.String)),
+          algo: S.String,
+          keys: __S(1280, __c40, 0),
+          limit: S.Number,
+          window: S.Number,
+        }),
+      ).annotate({
+        identifier: "ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigateRateLimit",
+      });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          actionDuration: S.optional(S.NullOr(S.String)),
+          bypassSystem: S.optional(S.NullOr(S.Boolean)),
+          logHeaders: S.optional(__S(1391, __c43, 15)),
+          rateLimit: S.optional(S.NullOr(__S(1394, __c43, 18))),
+          redirect: S.optional(S.NullOr(__S(1312, __c41, 0))),
+        }),
+      ).annotate({ identifier: "ActivateTeamFirewallConfigResponseRulesItemCase0ActionMitigate" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          mitigate: S.optional(__S(1395, __c43, 19)),
+        }),
+      ).annotate({ identifier: "ActivateTeamFirewallConfigResponseRulesItemCase0Action" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          action: __S(1396, __c43, 20),
+          active: S.Boolean,
+          conditionGroup: __S(1384, __c43, 8),
+          description: S.optional(S.String),
+          id: S.String,
+          name: S.String,
+          valid: S.Boolean,
+          validationErrors: S.NullOr(S.Unknown),
+        }),
+      ).annotate({ identifier: "ActivateTeamFirewallConfigResponseRulesItemCase0" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          action: __S(1396, __c43, 20),
+          active: S.Boolean,
+          conditionGroup: __S(1384, __c43, 8),
+          description: S.optional(S.String),
+          id: S.String,
+          name: S.String,
+          valid: S.Boolean,
+          validationErrors: __S(1280, __c40, 0),
+        }),
+      ).annotate({ identifier: "ActivateTeamFirewallConfigResponseRulesItemCase1" });
+    case 23:
+      return S.Union([__S(1397, __c43, 21), __S(1398, __c43, 22)]);
+    case 24:
+      return S.Array(__S(1399, __c43, 23));
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          active: S.Boolean,
+          conditionGroup: __S(1384, __c43, 8),
+          description: S.optional(S.String),
+          id: S.String,
+          name: S.String,
+          action: S.optional(__S(1396, __c43, 20)),
+        }),
+      ).annotate({ identifier: "ActivateTeamFirewallConfigResponseRulesetsCase0Item" });
+    case 26:
+      return S.Array(__S(1401, __c43, 25));
+    case 27:
+      return S.Record(S.String, __S(1395, __c43, 19));
+    case 28:
+      return S.Union([__S(1402, __c43, 26), __S(1403, __c43, 27)]);
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          botIdEnabled: S.optional(S.Boolean),
+          botIdRoutes: S.optional(__S(1377, __c43, 1)),
+          changes: __S(1380, __c43, 4),
+          conditions: S.optional(__S(1386, __c43, 10)),
+          crs: S.optional(__S(1388, __c43, 12)),
+          firewallEnabled: S.Boolean,
+          id: S.String,
+          ips: __S(1390, __c43, 14),
+          logHeaders: S.optional(__S(1391, __c43, 15)),
+          managedRules: S.optional(__S(1393, __c43, 17)),
+          ownerId: S.String,
+          projectKey: S.String,
+          rules: __S(1400, __c43, 24),
+          rulesets: S.optional(__S(1404, __c43, 28)),
+          updatedAt: S.String,
+          version: S.Number,
+        }),
+      ).annotate({ identifier: "ActivateTeamFirewallConfigResponse" });
   }
 }
-function __c37(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20290,20 +20152,106 @@ function __c37(j: number): any {
         }).pipe(T.Http({ method: "POST", uri: "/v1/security/firewall/bypass", code: 200 })),
       ).annotate({ identifier: "AddBypassIpRequest" });
     case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() =>
+        S.Struct({
+          Domain: S.String,
+          Id: S.String,
+          Ip: S.optional(S.String),
+          IsProjectRule: S.Boolean,
+          Note: S.String,
+          OwnerId: S.String,
+          ProjectId: S.String,
+        }),
+      ).annotate({ identifier: "AddBypassIpResponseBodyCase0ResultItem" });
+    case 2:
+      return S.Array(__S(1409, __c44, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+          pagination: S.NullOr(S.Unknown),
+          result: __S(1410, __c44, 2),
+        }),
+      ).annotate({ identifier: "AddBypassIpResponseBodyCase0" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+          result: S.optional(__S(1441, __c45, 1)),
+        }),
+      ).annotate({ identifier: "AddBypassIpResponseBodyCase1" });
+    case 5:
+      return S.Union([__S(1411, __c44, 3), __S(1412, __c44, 4)]);
+    case 6:
+      return S.suspend(() => __S(1413, __c44, 5).pipe(T.RawResponseRoot())).annotate({
         identifier: "AddBypassIpResponse",
       });
   }
 }
-function __c38(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Action: S.optional(S.String),
+          ActorId: S.optional(S.String),
+          CreatedAt: S.String,
+          DeletedAt: S.optional(S.String),
+          Domain: S.String,
+          ExpiresAt: S.optional(S.NullOr(S.Number)),
+          Id: S.String,
+          Ip: S.String,
+          IsProjectRule: S.optional(S.Boolean),
+          Note: S.optional(S.String),
+          OwnerId: S.String,
+          ProjectId: S.optional(S.String),
+          UpdatedAt: S.String,
+          UpdatedAtHour: S.String,
+        }),
+      ).annotate({ identifier: "AddBypassIpResponseBodyCase1ResultItem" });
+    case 1:
+      return S.Array(__S(1440, __c45, 0));
+  }
+}
+function __c46(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          id: S.String,
+          justification: S.String,
+          scope: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ApprovePageIntegrityItemRequestBodyCase0" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          id: S.String,
+          justification: S.String,
+          hash: S.String,
+        }),
+      ).annotate({ identifier: "ApprovePageIntegrityItemRequestBodyCase1" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          id: S.String,
+          justification: S.String,
+          allowlistScope: S.optional(S.String),
+          scope: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ApprovePageIntegrityItemRequestBodyCase2" });
+    case 3:
+      return S.Union([__S(1472, __c46, 0), __S(1473, __c46, 1), __S(1474, __c46, 2)]);
+    case 4:
       return S.suspend(() =>
         S.Struct({
           projectId: S.String.pipe(T.Query()),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-          body: S.Unknown.pipe(T.HttpBody()),
+          body: __S(1475, __c46, 3).pipe(T.HttpBody()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -20312,21 +20260,108 @@ function __c38(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ApprovePageIntegrityItemRequest" });
+  }
+}
+function __c47(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          approvalScope: S.optional(S.String),
+          id: S.String,
+          justification: S.NullOr(S.String),
+          kind: S.String,
+          modifiedBy: S.String,
+          modifier: S.optional(__S(1536, __c48, 0)),
+          status: S.String,
+        }),
+      ).annotate({ identifier: "ApprovePageIntegrityItemResponseBodyCase0" });
     case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() =>
+        S.Struct({
+          allowlistScope: S.String,
+          approvalScope: S.optional(S.String),
+          id: S.String,
+          justification: S.NullOr(S.String),
+          kind: S.String,
+          modifiedBy: S.String,
+          modifier: S.optional(__S(1536, __c48, 0)),
+          status: S.String,
+        }),
+      ).annotate({ identifier: "ApprovePageIntegrityItemResponseBodyCase2" });
+    case 2:
+      return S.Union([__S(1504, __c47, 0), __S(1568, __c49, 0), __S(1505, __c47, 1)]);
+    case 3:
+      return S.suspend(() => __S(1506, __c47, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ApprovePageIntegrityItemResponse",
       });
   }
 }
-function __c39(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ApprovePageIntegrityItemResponseBodyCase0Modifier" });
+  }
+}
+function __c49(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          hash: S.String,
+          id: S.String,
+          justification: S.optional(S.NullOr(S.String)),
+          kind: S.String,
+          modifiedBy: S.NullOr(S.String),
+          modifier: S.optional(__S(1536, __c48, 0)),
+          status: S.String,
+        }),
+      ).annotate({ identifier: "ApprovePageIntegrityItemResponseBodyCase1" });
+  }
+}
+function __c50(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          justification: S.String,
+          items: __S(1665, __c52, 1),
+          scope: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BatchApprovePageIntegrityItemsRequestBodyCase0" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          justification: S.String,
+          items: __S(1633, __c51, 1),
+        }),
+      ).annotate({ identifier: "BatchApprovePageIntegrityItemsRequestBodyCase1" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          justification: S.String,
+          items: __S(1635, __c51, 3),
+          scope: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BatchApprovePageIntegrityItemsRequestBodyCase2" });
+    case 3:
+      return S.Union([__S(1600, __c50, 0), __S(1601, __c50, 1), __S(1602, __c50, 2)]);
+    case 4:
       return S.suspend(() =>
         S.Struct({
           projectId: S.String.pipe(T.Query()),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-          body: S.Unknown.pipe(T.HttpBody()),
+          body: __S(1603, __c50, 3).pipe(T.HttpBody()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -20335,34 +20370,116 @@ function __c39(j: number): any {
           }),
         ),
       ).annotate({ identifier: "BatchApprovePageIntegrityItemsRequest" });
+  }
+}
+function __c51(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          hash: S.String,
+        }),
+      ).annotate({ identifier: "BatchApprovePageIntegrityItemsRequestBodyCase1ItemsItem" });
     case 1:
-      return S.Array(S.Unknown);
+      return S.Array(__S(1632, __c51, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
+          allowlistScope: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BatchApprovePageIntegrityItemsRequestBodyCase2ItemsItem" });
+    case 3:
+      return S.Array(__S(1634, __c51, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          approvalScope: S.optional(S.String),
+          id: S.String,
+          justification: S.NullOr(S.String),
+          kind: S.String,
+          modifiedBy: S.String,
+          modifier: __S(1536, __c48, 0),
+          status: S.String,
+        }),
+      ).annotate({ identifier: "BatchApprovePageIntegrityItemsResponseResultsItemCase0" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          allowlistScope: S.String,
+          approvalScope: S.optional(S.String),
+          id: S.String,
+          justification: S.NullOr(S.String),
+          kind: S.String,
+          modifiedBy: S.String,
+          modifier: __S(1536, __c48, 0),
+          status: S.String,
+        }),
+      ).annotate({ identifier: "BatchApprovePageIntegrityItemsResponseResultsItemCase2" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          error: __S(1666, __c52, 2),
+          id: S.String,
+        }),
+      ).annotate({ identifier: "BatchApprovePageIntegrityItemsResponseResultsItemCase3" });
+    case 7:
+      return S.Union([
+        __S(1636, __c51, 4),
+        __S(1568, __c49, 0),
+        __S(1637, __c51, 5),
+        __S(1638, __c51, 6),
+      ]);
+    case 8:
+      return S.Array(__S(1639, __c51, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
           failed: S.Number,
-          results: __S(1249, __c39, 1),
+          results: __S(1640, __c51, 8),
           succeeded: S.Number,
         }),
       ).annotate({ identifier: "BatchApprovePageIntegrityItemsResponse" });
   }
 }
-function __c40(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+        }),
+      ).annotate({ identifier: "BatchApprovePageIntegrityItemsRequestBodyCase0ItemsItem" });
+    case 1:
+      return S.Array(__S(1664, __c52, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           code: S.String,
           message: S.String,
         }),
       ).annotate({ identifier: "BatchApprovePageIntegrityItemsResponseResultsItemCase3Error" });
+  }
+}
+function __c53(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          items: __S(1665, __c52, 1),
+        }),
+      ).annotate({ identifier: "BatchDeletePageIntegrityItemsRequestBodyCase0" });
     case 1:
+      return S.Union([__S(1696, __c53, 0), __S(1696, __c53, 0), __S(1696, __c53, 0)]);
+    case 2:
       return S.suspend(() =>
         S.Struct({
           projectId: S.String.pipe(T.Query()),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-          body: S.Unknown.pipe(T.HttpBody()),
+          body: __S(1697, __c53, 1).pipe(T.HttpBody()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -20371,20 +20488,20 @@ function __c40(j: number): any {
           }),
         ),
       ).annotate({ identifier: "BatchDeletePageIntegrityItemsRequest" });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          error: S.optional(__S(1280, __c40, 0)),
+          error: S.optional(__S(1666, __c52, 2)),
           id: S.String,
         }),
       ).annotate({ identifier: "BatchDeletePageIntegrityItemsResponseResultsItem" });
-    case 3:
-      return S.Array(__S(1282, __c40, 2));
     case 4:
+      return S.Array(__S(1699, __c53, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           failed: S.Number,
-          results: __S(1283, __c40, 3),
+          results: __S(1700, __c53, 4),
           succeeded: S.Number,
         }),
       ).annotate({ identifier: "BatchDeletePageIntegrityItemsResponse" });

@@ -24,7 +24,7 @@
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
-import { invalidHostLabelConfig } from "@distilled.cloud/core/protocol-http";
+import { checkBaseUrl, invalidHostLabelConfig } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -67,7 +67,12 @@ export const check = (config: Config): Effect.Effect<Checked<Config>, ConfigErro
       ? undefined
       : invalidHostLabelConfig("S2 basin", config.basin);
   // The one place that says a Config is checked.
-  return invalid === undefined ? Effect.succeed(config as Checked<Config>) : Effect.fail(invalid);
+  if (invalid !== undefined) return Effect.fail(invalid);
+  return Effect.gen(function* () {
+    const accountBaseUrl = yield* checkBaseUrl("S2 accountBaseUrl", config.accountBaseUrl);
+    yield* checkBaseUrl("S2 basinBaseUrl", config.basinBaseUrl.replace("{basin}", "basin"));
+    return { ...config, accountBaseUrl } as Checked<Config>;
+  });
 };
 
 /** A layer that resolves and checks `config` once, when it is built. */

@@ -353,6 +353,7 @@ export interface UpdateApplicationRequestHealthCheckSwarm {
   Interval?: number | undefined;
   Timeout?: number | undefined;
   StartPeriod?: number | undefined;
+  StartInterval?: number | undefined;
   Retries?: number | undefined;
 }
 export interface UpdateApplicationRequestRestartPolicySwarm {
@@ -383,7 +384,7 @@ export interface UpdateApplicationRequestPlacementSwarm {
   Platforms?: UpdateApplicationRequestPlacementSwarmPlatformsList | undefined;
 }
 export interface UpdateApplicationRequestUpdateConfigSwarm {
-  Parallelism: number;
+  Parallelism?: number | undefined;
   Delay?: number | undefined;
   FailureAction?: string | undefined;
   Monitor?: number | undefined;
@@ -1641,6 +1642,7 @@ function __c31(j: number): any {
           Interval: S.optional(S.Number),
           Timeout: S.optional(S.Number),
           StartPeriod: S.optional(S.Number),
+          StartInterval: S.optional(S.Number),
           Retries: S.optional(S.Number),
         }),
       ).annotate({ identifier: "UpdateApplicationRequestHealthCheckSwarm" });
@@ -1688,7 +1690,7 @@ function __c31(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          Parallelism: S.Number,
+          Parallelism: S.optional(S.Number),
           Delay: S.optional(S.Number),
           FailureAction: S.optional(S.String),
           Monitor: S.optional(S.Number),

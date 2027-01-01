@@ -730,7 +730,7 @@ export interface PullRequestBuildPolicy {
 export interface Webhook {
   url?: string | undefined;
   payloadUrl?: string | undefined;
-  secret?: string | undefined;
+  secret?: redacted.Redacted<string> | undefined;
   branchFilter?: string | undefined;
   filterGroups?: WebhookFilter[][] | undefined;
   buildType?: WebhookBuildType | undefined;
@@ -1462,7 +1462,7 @@ export interface StartSandboxConnectionInput {
 }
 export interface SSMSession {
   sessionId?: string | undefined;
-  tokenValue?: string | undefined;
+  tokenValue?: redacted.Redacted<string> | undefined;
   streamUrl?: string | undefined;
 }
 export interface StartSandboxConnectionOutput {
@@ -3177,7 +3177,7 @@ function __c4(j: number): any {
         S.Struct({
           url: S.optional(S.String),
           payloadUrl: S.optional(S.String),
-          secret: S.optional(S.String),
+          secret: S.optional(SensitiveString),
           branchFilter: S.optional(S.String),
           filterGroups: S.optional(__S(66, __c4, 2)),
           buildType: S.optional(S.String),
@@ -4290,7 +4290,7 @@ function __c68(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sessionId: S.optional(S.String),
-          tokenValue: S.optional(S.String),
+          tokenValue: S.optional(SensitiveString),
           streamUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "SSMSession" });

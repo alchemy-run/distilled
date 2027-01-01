@@ -2380,8 +2380,8 @@ export const createConnector: API.OperationMethod<
   CreateConnectorError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<CreateConnectorRequest>,
-  output: __S(121, __c15, 1) as any as S.Schema<ConnectConnectorCreateResult>,
+  input: __S(464, __c14, 16) as any as S.Schema<CreateConnectorRequest>,
+  output: __S(489, __c15, 9) as any as S.Schema<ConnectConnectorCreateResult>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -2404,8 +2404,8 @@ export const createConnectorAuthorizationRequest: API.OperationMethod<
   CreateConnectorAuthorizationRequestError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c21, 0) as any as S.Schema<CreateConnectorAuthorizationRequestRequest>,
-  output: __S(170, __c21, 2) as any as S.Schema<CreateConnectorAuthorizationRequestResponse>,
+  input: __S(672, __c21, 0) as any as S.Schema<CreateConnectorAuthorizationRequestRequest>,
+  output: __S(674, __c21, 2) as any as S.Schema<CreateConnectorAuthorizationRequestResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -2428,8 +2428,8 @@ export const deleteConnector: API.OperationMethod<
   DeleteConnectorError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c23, 0) as any as S.Schema<DeleteConnectorRequest>,
-  output: __S(192, __c24, 0) as any as S.Schema<DeleteConnectorResponse>,
+  input: __S(736, __c23, 0) as any as S.Schema<DeleteConnectorRequest>,
+  output: __S(768, __c24, 0) as any as S.Schema<DeleteConnectorResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -2452,8 +2452,8 @@ export const deleteConnectorProjectConnection: API.OperationMethod<
   DeleteConnectorProjectConnectionError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<DeleteConnectorProjectConnectionRequest>,
-  output: __S(192, __c24, 0) as any as S.Schema<DeleteConnectorProjectConnectionResponse>,
+  input: __S(800, __c25, 0) as any as S.Schema<DeleteConnectorProjectConnectionRequest>,
+  output: __S(768, __c24, 0) as any as S.Schema<DeleteConnectorProjectConnectionResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -2476,8 +2476,8 @@ export const disconnectConnectorProjectEnvironment: API.OperationMethod<
   DisconnectConnectorProjectEnvironmentError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<DisconnectConnectorProjectEnvironmentRequest>,
-  output: __S(192, __c24, 0) as any as S.Schema<DisconnectConnectorProjectEnvironmentResponse>,
+  input: __S(832, __c26, 0) as any as S.Schema<DisconnectConnectorProjectEnvironmentRequest>,
+  output: __S(768, __c24, 0) as any as S.Schema<DisconnectConnectorProjectEnvironmentResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -2500,8 +2500,8 @@ export const ejectManagedConnector: API.OperationMethod<
   EjectManagedConnectorError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<EjectManagedConnectorRequest>,
-  output: __S(16, __c2, 0) as any as S.Schema<ConnectConnector>,
+  input: __S(32, __c1, 0) as any as S.Schema<EjectManagedConnectorRequest>,
+  output: __S(489, __c15, 9) as any as S.Schema<ConnectConnector>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -2524,8 +2524,8 @@ export const getConnector: API.OperationMethod<
   GetConnectorError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<GetConnectorRequest>,
-  output: __S(16, __c2, 0) as any as S.Schema<ConnectConnector>,
+  input: __S(64, __c2, 0) as any as S.Schema<GetConnectorRequest>,
+  output: __S(489, __c15, 9) as any as S.Schema<ConnectConnector>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -2547,8 +2547,8 @@ export const getConnectorProjectConnection: API.OperationMethod<
   GetConnectorProjectConnectionError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<GetConnectorProjectConnectionRequest>,
-  output: __S(43, __c5, 3) as any as S.Schema<ConnectProjectConnection>,
+  input: __S(96, __c3, 0) as any as S.Schema<GetConnectorProjectConnectionRequest>,
+  output: __S(131, __c4, 3) as any as S.Schema<ConnectProjectConnection>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -2571,8 +2571,8 @@ export const getConnectorToken: API.OperationMethod<
   GetConnectorTokenError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<GetConnectorTokenRequest>,
-  output: __S(50, __c6, 2) as any as S.Schema<GetConnectorTokenResponse>,
+  input: __S(160, __c5, 0) as any as S.Schema<GetConnectorTokenRequest>,
+  output: __S(162, __c5, 2) as any as S.Schema<GetConnectorTokenResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -2594,8 +2594,8 @@ export const listConnectorProjectConnections: API.OperationMethod<
   ListConnectorProjectConnectionsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<ListConnectorProjectConnectionsRequest>,
-  output: __S(57, __c7, 1) as any as S.Schema<ConnectConnectorProjectConnectionList>,
+  input: __S(192, __c6, 0) as any as S.Schema<ListConnectorProjectConnectionsRequest>,
+  output: __S(193, __c6, 1) as any as S.Schema<ConnectConnectorProjectConnectionList>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -2618,8 +2618,8 @@ export const listConnectors: API.OperationMethod<
   ListConnectorsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<ListConnectorsRequest>,
-  output: __S(82, __c10, 2) as any as S.Schema<ConnectConnectorList>,
+  input: __S(288, __c9, 0) as any as S.Schema<ListConnectorsRequest>,
+  output: __S(290, __c9, 2) as any as S.Schema<ConnectConnectorList>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -2640,8 +2640,8 @@ export const listProjectConnectorConnections: API.OperationMethod<
   ListProjectConnectorConnectionsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<ListProjectConnectorConnectionsRequest>,
-  output: __S(89, __c11, 1) as any as S.Schema<ConnectProjectConnectorConnectionList>,
+  input: __S(320, __c10, 0) as any as S.Schema<ListProjectConnectorConnectionsRequest>,
+  output: __S(321, __c10, 1) as any as S.Schema<ConnectProjectConnectorConnectionList>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -2664,8 +2664,8 @@ export const replaceConnectorTriggerDestinations: API.OperationMethod<
   ReplaceConnectorTriggerDestinationsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(97, __c12, 1) as any as S.Schema<ReplaceConnectorTriggerDestinationsRequest>,
-  output: __S(16, __c2, 0) as any as S.Schema<ConnectConnector>,
+  input: __S(357, __c11, 5) as any as S.Schema<ReplaceConnectorTriggerDestinationsRequest>,
+  output: __S(489, __c15, 9) as any as S.Schema<ConnectConnector>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -2688,8 +2688,8 @@ export const updateConnector: API.OperationMethod<
   UpdateConnectorError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<UpdateConnectorRequest>,
-  output: __S(109, __c13, 5) as any as S.Schema<ConnectConnectorUpdateResult>,
+  input: __S(399, __c12, 15) as any as S.Schema<UpdateConnectorRequest>,
+  output: __S(404, __c12, 20) as any as S.Schema<ConnectConnectorUpdateResult>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -2712,8 +2712,8 @@ export const upsertConnectorProjectConnection: API.OperationMethod<
   UpsertConnectorProjectConnectionError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<UpsertConnectorProjectConnectionRequest>,
-  output: __S(43, __c5, 3) as any as S.Schema<ConnectProjectConnection>,
+  input: __S(416, __c13, 0) as any as S.Schema<UpsertConnectorProjectConnectionRequest>,
+  output: __S(131, __c4, 3) as any as S.Schema<ConnectProjectConnection>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -2765,56 +2765,6 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          accentColor: S.optional(S.String),
-          appTokens: S.optional(__S(129, __c16, 1)),
-          backgroundColor: S.optional(S.String),
-          clientUrl: S.optional(S.NullOr(S.String)),
-          connectionMethod: S.optional(S.String),
-          createdAt: S.Number,
-          createdBy: S.optional(S.Unknown),
-          creationMode: S.optional(S.String),
-          defaultInstallationId: S.optional(S.String),
-          devsite: S.optional(S.String),
-          displayName: S.String,
-          docsite: S.optional(S.String),
-          events: S.optional(__S(160, __c20, 0)),
-          hasMcpEventDeliveries: S.optional(S.Boolean),
-          icon: S.optional(S.String),
-          id: S.String,
-          knownStale: S.optional(S.Boolean),
-          managed: S.optional(__S(130, __c16, 2)),
-          mcpEventsUiVisibility: S.optional(S.String),
-          name: S.String,
-          redirectUri: S.optional(S.String),
-          reinstallAt: S.optional(S.Number),
-          service: S.String,
-          serviceIcon: S.optional(S.String),
-          supportedSubjectTypes: __S(160, __c20, 0),
-          supportsIcon: S.Unknown,
-          supportsInstallation: S.Boolean,
-          supportsManagedEjection: S.optional(S.Boolean),
-          supportsRevocation: S.Boolean,
-          supportsTriggers: S.Boolean,
-          target: S.optional(S.String),
-          triggerDestinations: S.optional(__S(132, __c16, 4)),
-          triggers: S.optional(__S(128, __c16, 0)),
-          type: S.String,
-          typeIcon: S.optional(S.String),
-          typeName: S.String,
-          uid: S.String,
-          updatedAt: S.Number,
-          updatedBy: S.optional(S.Unknown),
-          userTokens: S.optional(__S(133, __c16, 5)),
-          website: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ConnectConnector" });
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           connector: S.String.pipe(T.Label()),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
@@ -2822,7 +2772,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "GetConnectorRequest" });
   }
 }
-function __c4(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2841,7 +2791,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "GetConnectorProjectConnectionRequest" });
   }
 }
-function __c5(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2851,11 +2801,11 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "ConnectProjectConnectionProjectCustomEnvironmentsItem" });
     case 1:
-      return S.Array(__S(40, __c5, 0));
+      return S.Array(__S(128, __c4, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          customEnvironments: S.optional(__S(41, __c5, 1)),
+          customEnvironments: S.optional(__S(129, __c4, 1)),
           id: S.String,
           name: S.String,
         }),
@@ -2865,14 +2815,14 @@ function __c5(j: number): any {
         S.Struct({
           connectorId: S.String,
           createdAt: S.Number,
-          enabledEnvironments: __S(136, __c17, 0),
-          project: __S(42, __c5, 2),
+          enabledEnvironments: __S(512, __c16, 0),
+          project: __S(130, __c4, 2),
           updatedAt: S.Number,
         }),
       ).annotate({ identifier: "ConnectProjectConnection" });
   }
 }
-function __c6(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2880,12 +2830,12 @@ function __c6(j: number): any {
           connector: S.String.pipe(T.Label()),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-          subject: S.optional(S.Unknown),
+          subject: S.optional(__S(709, __c22, 5)),
           installationId: S.optional(S.String),
-          audience: S.optional(__S(160, __c20, 0)),
-          scopes: S.optional(__S(160, __c20, 0)),
-          resources: S.optional(__S(160, __c20, 0)),
-          authorizationDetails: S.optional(__S(177, __c22, 1)),
+          audience: S.optional(__S(576, __c18, 0)),
+          scopes: S.optional(__S(576, __c18, 0)),
+          resources: S.optional(__S(576, __c18, 0)),
+          authorizationDetails: S.optional(__S(711, __c22, 7)),
           validityBufferMs: S.optional(S.Number),
         }).pipe(T.Http({ method: "POST", uri: "/v1/connect/token/{connector}", code: 200 })),
       ).annotate({ identifier: "GetConnectorTokenRequest" });
@@ -2902,12 +2852,12 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           authorizationId: S.optional(S.String),
-          claims: S.optional(__S(144, __c18, 0)),
-          connector: __S(49, __c6, 1),
+          claims: S.optional(__S(608, __c19, 0)),
+          connector: __S(161, __c5, 1),
           expiresAt: S.Number,
           externalSubject: S.optional(S.String),
           installationId: S.optional(S.String),
-          metadata: S.optional(__S(144, __c18, 0)),
+          metadata: S.optional(__S(608, __c19, 0)),
           name: S.optional(S.String),
           tenantId: S.optional(S.String),
           token: S.String.pipe(T.SensitiveValue({})),
@@ -2917,7 +2867,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "GetConnectorTokenResponse" });
   }
 }
-function __c7(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2934,13 +2884,13 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          pagination: __S(64, __c8, 0),
-          projects: __S(72, __c9, 0),
+          pagination: __S(224, __c7, 0),
+          projects: __S(256, __c8, 0),
         }),
       ).annotate({ identifier: "ConnectConnectorProjectConnectionList" });
   }
 }
-function __c8(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2950,13 +2900,13 @@ function __c8(j: number): any {
       ).annotate({ identifier: "ConnectPagination" });
   }
 }
-function __c9(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(43, __c5, 3));
+      return S.Array(__S(131, __c4, 3));
   }
 }
-function __c10(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2973,17 +2923,17 @@ function __c10(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v2/connect/connectors", code: 200 })),
       ).annotate({ identifier: "ListConnectorsRequest" });
     case 1:
-      return S.Array(__S(16, __c2, 0));
+      return S.Array(__S(489, __c15, 9));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          connectors: __S(81, __c10, 1),
-          pagination: __S(64, __c8, 0),
+          connectors: __S(289, __c9, 1),
+          pagination: __S(224, __c7, 0),
         }),
       ).annotate({ identifier: "ConnectConnectorList" });
   }
 }
-function __c11(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3000,23 +2950,48 @@ function __c11(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          connectors: __S(72, __c9, 0),
-          pagination: __S(64, __c8, 0),
+          connectors: __S(256, __c8, 0),
+          pagination: __S(224, __c7, 0),
         }),
       ).annotate({ identifier: "ConnectProjectConnectorConnectionList" });
   }
 }
-function __c12(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String,
+          path: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ConnectTriggerDestinationInputCase0" });
     case 1:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String,
+          branch: S.String,
+          path: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ConnectTriggerDestinationInputCase1" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String,
+          customEnvironmentId: S.String,
+          path: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ConnectTriggerDestinationInputCase2" });
+    case 3:
+      return S.Union([__S(352, __c11, 0), __S(353, __c11, 1), __S(354, __c11, 2)]);
+    case 4:
+      return S.Array(__S(355, __c11, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           connector: S.String.pipe(T.Label()),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-          destinations: __S(96, __c12, 0),
+          destinations: __S(356, __c11, 4),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -3027,20 +3002,174 @@ function __c12(j: number): any {
       ).annotate({ identifier: "ReplaceConnectorTriggerDestinationsRequest" });
   }
 }
-function __c13(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          serverUrl: S.optional(S.String),
+          serverConfig: S.optional(__S(547, __c17, 3)),
+          clientId: S.optional(S.String),
+          clientName: S.optional(S.String),
+          clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          tokenEndpointAuthMethod: S.optional(S.String),
+          responseType: S.optional(S.String),
+          pkceRequired: S.optional(S.Boolean),
+          codeChallengeMethod: S.optional(S.String),
+          userAuthorization: S.optional(__S(548, __c17, 4)),
+          refreshTokens: S.optional(__S(480, __c15, 0)),
+          clientCredentials: S.optional(__S(548, __c17, 4)),
+          forwardedClaims: S.optional(__S(550, __c17, 6)),
+          defaultAudience: S.optional(S.String),
+          defaultResource: S.optional(S.String),
+          defaultTokenExpiresIn: S.optional(S.Number),
+          authorizationUrlParams: S.optional(__S(640, __c20, 0)),
+          jwtBearer: S.optional(__S(551, __c17, 7)),
+          clientAssertion: S.optional(__S(552, __c17, 8)),
+        }),
+      ).annotate({ identifier: "ConnectConnectorUpdateDataCase0" });
+    case 1:
+      return S.Union([S.Number, S.String]);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          value: S.optional(S.String),
+          scope: S.optional(S.String),
+          expiresAt: S.optional(__S(385, __c12, 1)),
+        }),
+      ).annotate({ identifier: "ConnectConnectorUpdateDataCase1ToUpdateItem" });
+    case 3:
+      return S.Array(__S(386, __c12, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          toDelete: S.optional(__S(576, __c18, 0)),
+          toAdd: S.optional(__S(554, __c17, 10)),
+          toUpdate: S.optional(__S(387, __c12, 3)),
+          instructions: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ConnectConnectorUpdateDataCase1" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          appId: S.optional(S.Number),
+          appSlug: S.optional(S.String),
+          appName: S.optional(S.String),
+          clientId: S.optional(S.String),
+          owner: S.optional(__S(555, __c17, 11)),
+          clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          privateKeyPem: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          webhookSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          extras: S.optional(__S(608, __c19, 0)),
+        }),
+      ).annotate({ identifier: "ConnectConnectorUpdateDataCase2" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          appId: S.optional(S.String),
+          appName: S.optional(S.String),
+          clientId: S.optional(S.String),
+          clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          webhookSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          appScopes: S.optional(__S(576, __c18, 0)),
+          userScopes: S.optional(__S(576, __c18, 0)),
+          ownerOrganization: S.optional(__S(556, __c17, 12)),
+          application: S.optional(__S(557, __c17, 13)),
+          extras: S.optional(__S(608, __c19, 0)),
+        }),
+      ).annotate({ identifier: "ConnectConnectorUpdateDataCase3" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          consumerKey: S.optional(S.String),
+          consumerSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          loginHost: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ConnectConnectorUpdateDataCase4" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          appId: S.optional(S.String),
+          appName: S.optional(S.String),
+          clientId: S.optional(S.String),
+          clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          slackTeam: S.optional(__S(558, __c17, 14)),
+          signingSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          verificationToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          botScopes: S.optional(__S(576, __c18, 0)),
+          userScopes: S.optional(__S(576, __c18, 0)),
+          slashCommands: S.optional(__S(560, __c17, 16)),
+          shortcuts: S.optional(__S(562, __c17, 18)),
+          appHome: S.optional(__S(563, __c17, 19)),
+          richPreviews: S.optional(__S(564, __c17, 20)),
+          codeChannels: S.optional(__S(565, __c17, 21)),
+          extras: S.optional(__S(608, __c19, 0)),
+        }),
+      ).annotate({ identifier: "ConnectConnectorUpdateDataCase5" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          accountIdentifier: S.optional(S.String),
+          defaultSessionRole: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ConnectConnectorUpdateDataCase6" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          accountIdentifier: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ConnectConnectorUpdateDataCase7" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          apiToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          phoneNumbers: S.optional(__S(576, __c18, 0)),
+        }),
+      ).annotate({ identifier: "ConnectConnectorUpdateDataCase8" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          apiKeyId: S.optional(S.String),
+          apiSecretKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          phoneNumbers: S.optional(__S(576, __c18, 0)),
+        }),
+      ).annotate({ identifier: "ConnectConnectorUpdateDataCase9" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          projectSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          webhookSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          repairWebhook: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ConnectConnectorUpdateDataCase10" });
+    case 14:
+      return S.Union([
+        __S(384, __c12, 0),
+        __S(388, __c12, 4),
+        __S(389, __c12, 5),
+        __S(390, __c12, 6),
+        __S(391, __c12, 7),
+        __S(392, __c12, 8),
+        __S(393, __c12, 9),
+        __S(394, __c12, 10),
+        __S(395, __c12, 11),
+        __S(396, __c12, 12),
+        __S(397, __c12, 13),
+        __S(608, __c19, 0),
+      ]);
+    case 15:
       return S.suspend(() =>
         S.Struct({
           connector: S.String.pipe(T.Label()),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
           triggers: S.optional(S.Boolean),
-          triggerVerificationInput: S.optional(__S(144, __c18, 0)),
-          triggerRegistrationInput: S.optional(__S(144, __c18, 0)),
-          events: S.optional(__S(160, __c20, 0)),
+          triggerVerificationInput: S.optional(__S(608, __c19, 0)),
+          triggerRegistrationInput: S.optional(__S(608, __c19, 0)),
+          events: S.optional(__S(576, __c18, 0)),
           mcpEventsUiVisibility: S.optional(S.String),
-          data: S.optional(S.Unknown),
+          data: S.optional(__S(398, __c12, 14)),
           icon: S.optional(S.String),
           backgroundColor: S.optional(S.String),
           accentColor: S.optional(S.String),
@@ -3048,42 +3177,42 @@ function __c13(j: number): any {
           name: S.optional(S.String),
         }).pipe(T.Http({ method: "PATCH", uri: "/v2/connect/connectors/{connector}", code: 200 })),
       ).annotate({ identifier: "UpdateConnectorRequest" });
-    case 1:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           scope: S.String,
         }),
       ).annotate({ identifier: "ConnectReconsent" });
-    case 2:
+    case 17:
       return S.suspend(() =>
         S.Struct({
-          fields: S.optional(__S(160, __c20, 0)),
+          fields: S.optional(__S(576, __c18, 0)),
           message: S.String,
-          vendor: S.optional(__S(144, __c18, 0)),
+          vendor: S.optional(__S(608, __c19, 0)),
         }),
       ).annotate({ identifier: "ConnectServiceSyncError" });
-    case 3:
-      return S.Array(__S(106, __c13, 2));
-    case 4:
+    case 18:
+      return S.Array(__S(401, __c12, 17));
+    case 19:
       return S.suspend(() =>
         S.Struct({
-          errors: S.optional(__S(107, __c13, 3)),
+          errors: S.optional(__S(402, __c12, 18)),
           status: S.String,
         }),
       ).annotate({ identifier: "ConnectServiceSync" });
-    case 5:
+    case 20:
       return S.suspend(() =>
         S.Struct({
-          connector: __S(16, __c2, 0),
-          reconsentNeeded: S.optional(__S(105, __c13, 1)),
+          connector: __S(489, __c15, 9),
+          reconsentNeeded: S.optional(__S(400, __c12, 16)),
           reinstallNeeded: S.optional(S.Boolean),
-          serviceSync: S.optional(__S(108, __c13, 4)),
+          serviceSync: S.optional(__S(403, __c12, 19)),
           uninstallNeeded: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ConnectConnectorUpdateResult" });
   }
 }
-function __c14(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3092,7 +3221,7 @@ function __c14(j: number): any {
           projectId: S.String.pipe(T.Label()),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-          environments: __S(136, __c17, 0),
+          environments: __S(512, __c16, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -3103,83 +3232,207 @@ function __c14(j: number): any {
       ).annotate({ identifier: "UpsertConnectorProjectConnectionRequest" });
   }
 }
-function __c15(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          serverUrl: S.optional(S.String),
+          serverConfig: S.optional(__S(547, __c17, 3)),
+          clientId: S.String,
+          clientName: S.optional(S.String),
+          clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          tokenEndpointAuthMethod: S.optional(S.String),
+          responseType: S.optional(S.String),
+          pkceRequired: S.optional(S.Boolean),
+          codeChallengeMethod: S.optional(S.String),
+          userAuthorization: S.optional(__S(548, __c17, 4)),
+          refreshTokens: S.optional(__S(480, __c15, 0)),
+          clientCredentials: S.optional(__S(548, __c17, 4)),
+          forwardedClaims: S.optional(__S(550, __c17, 6)),
+          defaultAudience: S.optional(S.String),
+          defaultResource: S.optional(S.String),
+          defaultTokenExpiresIn: S.optional(S.Number),
+          authorizationUrlParams: S.optional(__S(640, __c20, 0)),
+          jwtBearer: S.optional(__S(551, __c17, 7)),
+          clientAssertion: S.optional(__S(552, __c17, 8)),
+        }),
+      ).annotate({ identifier: "ConnectConnectorCreateDataCase0" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          subjectType: S.optional(S.String),
+          values: S.optional(__S(554, __c17, 10)),
+          serviceUrls: S.optional(__S(576, __c18, 0)),
+          instructions: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ConnectConnectorCreateDataCase1" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          appId: S.Number,
+          appSlug: S.String,
+          appName: S.String,
+          clientId: S.String,
+          owner: S.optional(__S(555, __c17, 11)),
+          clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          privateKeyPem: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          webhookSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          extras: S.optional(__S(608, __c19, 0)),
+        }),
+      ).annotate({ identifier: "ConnectConnectorCreateDataCase2" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          appId: S.optional(S.String),
+          appName: S.optional(S.String),
+          clientId: S.String,
+          clientSecret: S.String.pipe(T.SensitiveValue({})),
+          webhookSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          appScopes: S.optional(__S(576, __c18, 0)),
+          userScopes: S.optional(__S(576, __c18, 0)),
+          ownerOrganization: S.optional(__S(556, __c17, 12)),
+          application: S.optional(__S(557, __c17, 13)),
+          extras: S.optional(__S(608, __c19, 0)),
+        }),
+      ).annotate({ identifier: "ConnectConnectorCreateDataCase3" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          apiToken: S.String.pipe(T.SensitiveValue({})),
+          phoneNumbers: S.optional(__S(576, __c18, 0)),
+        }),
+      ).annotate({ identifier: "ConnectConnectorCreateDataCase4" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          consumerKey: S.String,
+          consumerSecret: S.String.pipe(T.SensitiveValue({})),
+          loginHost: S.String,
+        }),
+      ).annotate({ identifier: "ConnectConnectorCreateDataCase5" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          apiKeyId: S.String,
+          apiSecretKey: S.String.pipe(T.SensitiveValue({})),
+          phoneNumbers: S.optional(__S(576, __c18, 0)),
+        }),
+      ).annotate({ identifier: "ConnectConnectorCreateDataCase6" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          appId: S.String,
+          appName: S.String,
+          clientId: S.String,
+          clientSecret: S.String.pipe(T.SensitiveValue({})),
+          slackTeam: S.optional(__S(558, __c17, 14)),
+          signingSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          verificationToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          botScopes: S.optional(__S(576, __c18, 0)),
+          userScopes: S.optional(__S(576, __c18, 0)),
+          slashCommands: S.optional(__S(560, __c17, 16)),
+          shortcuts: S.optional(__S(562, __c17, 18)),
+          appHome: S.optional(__S(563, __c17, 19)),
+          richPreviews: S.optional(__S(564, __c17, 20)),
+          codeChannels: S.optional(__S(565, __c17, 21)),
+          extras: S.optional(__S(608, __c19, 0)),
+        }),
+      ).annotate({ identifier: "ConnectConnectorCreateDataCase7" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          clientName: S.optional(S.String),
+          accountIdentifier: S.String,
+          defaultSessionRole: S.optional(S.String),
+          extras: S.optional(__S(608, __c19, 0)),
+        }),
+      ).annotate({ identifier: "ConnectConnectorCreateDataCase8" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          clientName: S.optional(S.String),
+          accountIdentifier: S.optional(S.String),
+          extras: S.optional(__S(608, __c19, 0)),
+        }),
+      ).annotate({ identifier: "ConnectConnectorCreateDataCase9" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String,
+          projectSecret: S.String.pipe(T.SensitiveValue({})),
+          webhookSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "ConnectConnectorCreateDataCase10" });
+    case 11:
+      return S.Union([
+        __S(448, __c14, 0),
+        __S(449, __c14, 1),
+        __S(450, __c14, 2),
+        __S(451, __c14, 3),
+        __S(452, __c14, 4),
+        __S(453, __c14, 5),
+        __S(454, __c14, 6),
+        __S(455, __c14, 7),
+        __S(456, __c14, 8),
+        __S(457, __c14, 9),
+        __S(458, __c14, 10),
+        __S(608, __c19, 0),
+      ]);
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.optional(S.String),
+          path: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateConnectorRequestTriggerDestinationCase0" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.optional(S.String),
+          branch: S.String,
+          path: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateConnectorRequestTriggerDestinationCase1" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.optional(S.String),
+          customEnvironmentId: S.String,
+          path: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateConnectorRequestTriggerDestinationCase2" });
+    case 15:
+      return S.Union([__S(460, __c14, 12), __S(461, __c14, 13), __S(462, __c14, 14)]);
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-          data: S.Unknown,
+          data: __S(459, __c14, 11),
           icon: S.optional(S.String),
           backgroundColor: S.optional(S.String),
           accentColor: S.optional(S.String),
           type: S.optional(S.String),
           service: S.optional(S.String),
           connectionMethod: S.optional(S.String),
-          params: S.optional(__S(152, __c19, 0)),
+          params: S.optional(__S(640, __c20, 0)),
           target: S.optional(S.String),
           uid: S.optional(S.String),
           name: S.optional(S.String),
           projectId: S.optional(S.String),
-          environments: S.optional(__S(136, __c17, 0)),
+          environments: S.optional(__S(512, __c16, 0)),
           triggers: S.optional(S.Boolean),
           triggerType: S.optional(S.String),
-          triggerVerificationInput: S.optional(__S(144, __c18, 0)),
-          triggerRegistrationInput: S.optional(__S(144, __c18, 0)),
-          triggerDestination: S.optional(S.Unknown),
-          events: S.optional(__S(160, __c20, 0)),
+          triggerVerificationInput: S.optional(__S(608, __c19, 0)),
+          triggerRegistrationInput: S.optional(__S(608, __c19, 0)),
+          triggerDestination: S.optional(__S(463, __c14, 15)),
+          events: S.optional(__S(576, __c18, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/connect/connectors", code: 200 })),
       ).annotate({ identifier: "CreateConnectorRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          accentColor: S.optional(S.String),
-          appTokens: S.optional(__S(129, __c16, 1)),
-          backgroundColor: S.optional(S.String),
-          clientUrl: S.optional(S.NullOr(S.String)),
-          connectionMethod: S.optional(S.String),
-          createdAt: S.Number,
-          createdBy: S.optional(S.Unknown),
-          creationMode: S.optional(S.String),
-          defaultInstallationId: S.optional(S.String),
-          devsite: S.optional(S.String),
-          displayName: S.String,
-          docsite: S.optional(S.String),
-          events: S.optional(__S(160, __c20, 0)),
-          hasMcpEventDeliveries: S.optional(S.Boolean),
-          icon: S.optional(S.String),
-          id: S.String,
-          knownStale: S.optional(S.Boolean),
-          managed: S.optional(__S(130, __c16, 2)),
-          mcpEventsUiVisibility: S.optional(S.String),
-          name: S.String,
-          redirectUri: S.optional(S.String),
-          reinstallAt: S.optional(S.Number),
-          service: S.String,
-          serviceIcon: S.optional(S.String),
-          supportedSubjectTypes: __S(160, __c20, 0),
-          supportsIcon: S.Unknown,
-          supportsInstallation: S.Boolean,
-          supportsManagedEjection: S.optional(S.Boolean),
-          supportsRevocation: S.Boolean,
-          supportsTriggers: S.Boolean,
-          target: S.optional(S.String),
-          triggerDestinations: S.optional(__S(132, __c16, 4)),
-          triggers: S.optional(__S(128, __c16, 0)),
-          type: S.String,
-          typeIcon: S.optional(S.String),
-          typeName: S.String,
-          uid: S.String,
-          updatedAt: S.Number,
-          updatedBy: S.optional(S.Unknown),
-          userTokens: S.optional(__S(133, __c16, 5)),
-          website: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ConnectConnectorCreateResult" });
   }
 }
-function __c16(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3194,8 +3447,8 @@ function __c16(j: number): any {
           isStaticCredential: S.Boolean,
           permissionsUrl: S.optional(S.String),
           requiresReinstallation: S.optional(S.Boolean),
-          scopes: S.optional(__S(160, __c20, 0)),
-          supportedAuthorizationDetails: S.optional(__S(160, __c20, 0)),
+          scopes: S.optional(__S(576, __c18, 0)),
+          supportedAuthorizationDetails: S.optional(__S(576, __c18, 0)),
           supportsRefinement: S.Boolean,
           supportsResources: S.optional(S.Boolean),
         }),
@@ -3203,10 +3456,27 @@ function __c16(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ConnectConnectorCreateResultCreatedByCase0" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          environment: S.String,
+          id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ConnectConnectorCreateResultCreatedByCase2" });
+    case 4:
+      return S.Union([__S(482, __c15, 2), __S(482, __c15, 2), __S(483, __c15, 3)]);
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
           sync: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ConnectConnectorCreateResultManaged" });
-    case 3:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           branch: S.optional(S.String),
@@ -3215,44 +3485,297 @@ function __c16(j: number): any {
           projectId: S.String,
         }),
       ).annotate({ identifier: "ConnectTriggerDestination" });
-    case 4:
-      return S.Array(__S(131, __c16, 3));
-    case 5:
+    case 7:
+      return S.Array(__S(486, __c15, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
           crossInstallation: S.Boolean,
           isStaticCredential: S.Boolean,
           manualCredentialInput: S.optional(S.Boolean),
-          scopes: S.optional(__S(160, __c20, 0)),
-          supportedAuthorizationDetails: S.optional(__S(160, __c20, 0)),
+          scopes: S.optional(__S(576, __c18, 0)),
+          supportedAuthorizationDetails: S.optional(__S(576, __c18, 0)),
           supportsRefinement: S.Boolean,
           supportsResources: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ConnectConnectorCreateResultUserTokens" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          accentColor: S.optional(S.String),
+          appTokens: S.optional(__S(481, __c15, 1)),
+          backgroundColor: S.optional(S.String),
+          clientUrl: S.optional(S.NullOr(S.String)),
+          connectionMethod: S.optional(S.String),
+          createdAt: S.Number,
+          createdBy: S.optional(__S(484, __c15, 4)),
+          creationMode: S.optional(S.String),
+          defaultInstallationId: S.optional(S.String),
+          devsite: S.optional(S.String),
+          displayName: S.String,
+          docsite: S.optional(S.String),
+          events: S.optional(__S(576, __c18, 0)),
+          hasMcpEventDeliveries: S.optional(S.Boolean),
+          icon: S.optional(S.String),
+          id: S.String,
+          knownStale: S.optional(S.Boolean),
+          managed: S.optional(__S(485, __c15, 5)),
+          mcpEventsUiVisibility: S.optional(S.String),
+          name: S.String,
+          redirectUri: S.optional(S.String),
+          reinstallAt: S.optional(S.Number),
+          service: S.String,
+          serviceIcon: S.optional(S.String),
+          supportedSubjectTypes: __S(576, __c18, 0),
+          supportsIcon: S.Unknown,
+          supportsInstallation: S.Boolean,
+          supportsManagedEjection: S.optional(S.Boolean),
+          supportsRevocation: S.Boolean,
+          supportsTriggers: S.Boolean,
+          target: S.optional(S.String),
+          triggerDestinations: S.optional(__S(487, __c15, 7)),
+          triggers: S.optional(__S(480, __c15, 0)),
+          type: S.String,
+          typeIcon: S.optional(S.String),
+          typeName: S.String,
+          uid: S.String,
+          updatedAt: S.Number,
+          updatedBy: S.optional(__S(484, __c15, 4)),
+          userTokens: S.optional(__S(488, __c15, 8)),
+          website: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ConnectConnectorCreateResult" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
   }
 }
 function __c17(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            kty: S.String,
+            kid: S.optional(S.String),
+            use: S.optional(S.String),
+            key_ops: S.optional(__S(576, __c18, 0)),
+            alg: S.optional(S.String),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ConnectConnectorCreateDataCase0ServerConfigJwksKeysItem" });
+    case 1:
+      return S.Array(__S(544, __c17, 0));
+    case 2:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            keys: __S(545, __c17, 1),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ConnectConnectorCreateDataCase0ServerConfigJwks" });
+    case 3:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            issuer: S.optional(S.String),
+            authorization_endpoint: S.optional(S.String),
+            token_endpoint: S.optional(S.String),
+            userinfo_endpoint: S.optional(S.String),
+            jwks_uri: S.optional(S.String),
+            jwks: S.optional(__S(546, __c17, 2)),
+            revocation_endpoint: S.optional(S.String),
+            introspection_endpoint: S.optional(S.String),
+            end_session_endpoint: S.optional(S.String),
+            device_authorization_endpoint: S.optional(S.String),
+            registration_endpoint: S.optional(S.String),
+            response_types_supported: S.optional(__S(576, __c18, 0)),
+            token_endpoint_auth_methods_supported: S.optional(__S(576, __c18, 0)),
+            token_endpoint_auth_signing_alg_values_supported: S.optional(__S(576, __c18, 0)),
+            scopes_supported: S.optional(__S(576, __c18, 0)),
+            grant_types_supported: S.optional(__S(576, __c18, 0)),
+            authorization_grant_profiles_supported: S.optional(__S(576, __c18, 0)),
+            identity_chaining_requested_token_types_supported: S.optional(__S(576, __c18, 0)),
+            response_modes_supported: S.optional(__S(576, __c18, 0)),
+            subject_types_supported: S.optional(__S(576, __c18, 0)),
+            id_token_signing_alg_values_supported: S.optional(__S(576, __c18, 0)),
+            id_token_encryption_alg_values_supported: S.optional(__S(576, __c18, 0)),
+            id_token_encryption_enc_values_supported: S.optional(__S(576, __c18, 0)),
+            claim_types_supported: S.optional(__S(576, __c18, 0)),
+            claims_supported: S.optional(__S(576, __c18, 0)),
+            code_challenge_methods_supported: S.optional(__S(576, __c18, 0)),
+            prompt_values_supported: S.optional(__S(576, __c18, 0)),
+            claims_parameter_supported: S.optional(S.Boolean),
+            request_parameter_supported: S.optional(S.Boolean),
+            request_uri_parameter_supported: S.optional(S.Boolean),
+            require_request_uri_registration: S.optional(S.Boolean),
+            service_documentation: S.optional(S.String),
+            op_policy_uri: S.optional(S.String),
+            op_tos_uri: S.optional(S.String),
+            logo_uri: S.optional(S.String),
+            client_id_metadata_document_supported: S.optional(S.Boolean),
+            authorization_details_types_supported: S.optional(__S(576, __c18, 0)),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ConnectConnectorCreateDataCase0ServerConfig" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          scopes: S.optional(__S(576, __c18, 0)),
+        }),
+      ).annotate({ identifier: "ConnectConnectorCreateDataCase0UserAuthorization" });
+    case 5:
+      return S.Array(/*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.SensitiveValue({})));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          idToken: S.optional(__S(549, __c17, 5)),
+        }),
+      ).annotate({ identifier: "ConnectConnectorCreateDataCase0ForwardedClaims" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.Boolean),
+          scopes: S.optional(__S(576, __c18, 0)),
+          sub: S.optional(S.String),
+          iss: S.optional(S.String),
+          aud: S.optional(S.String),
+          additionalClaims: S.optional(__S(608, __c19, 0)),
+          ttl: S.optional(S.Number),
+          useClientCredentials: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ConnectConnectorCreateDataCase0JwtBearer" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          ttl: S.optional(S.Number),
+          claims: S.optional(__S(608, __c19, 0)),
+        }),
+      ).annotate({ identifier: "ConnectConnectorCreateDataCase0ClientAssertion" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          value: S.String,
+          scope: S.optional(S.String),
+          expiresAt: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ConnectConnectorCreateDataCase1ValuesItem" });
+    case 10:
+      return S.Array(__S(553, __c17, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.Number,
+          slug: S.String,
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ConnectConnectorCreateDataCase2Owner" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          slug: S.String,
+          name: S.String,
+          logoUrl: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ConnectConnectorCreateDataCase3OwnerOrganization" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          clientId: S.String,
+          name: S.String,
+          description: S.optional(S.NullOr(S.String)),
+          developer: S.optional(S.NullOr(S.String)),
+          developerUrl: S.optional(S.NullOr(S.String)),
+          imageUrl: S.optional(S.NullOr(S.String)),
+          redirectUris: S.optional(__S(576, __c18, 0)),
+          distribution: S.optional(S.NullOr(S.String)),
+          webhookResourceTypes: S.optional(__S(576, __c18, 0)),
+          webhookUrl: S.optional(S.NullOr(S.String)),
+          webhookEnabled: S.optional(S.Boolean),
+          createdAt: S.optional(S.String),
+          updatedAt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ConnectConnectorCreateDataCase3Application" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.optional(S.String),
+          domain: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ConnectConnectorCreateDataCase7SlackTeam" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          command: S.String,
+          description: S.String,
+          usageHint: S.optional(S.String),
+          shouldEscape: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ConnectConnectorCreateDataCase7SlashCommandsItem" });
+    case 16:
+      return S.Array(__S(559, __c17, 15));
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          name: S.String,
+          callbackId: S.String,
+          description: S.String,
+        }),
+      ).annotate({ identifier: "ConnectConnectorCreateDataCase7ShortcutsItem" });
+    case 18:
+      return S.Array(__S(561, __c17, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          homeTabEnabled: S.optional(S.Boolean),
+          messagesTabEnabled: S.optional(S.Boolean),
+          messagesTabReadOnlyEnabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ConnectConnectorCreateDataCase7AppHome" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          isActive: S.optional(S.Boolean),
+          entityTypes: S.optional(__S(576, __c18, 0)),
+        }),
+      ).annotate({ identifier: "ConnectConnectorCreateDataCase7RichPreviews" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ConnectConnectorCreateDataCase7CodeChannels" });
   }
 }
 function __c18(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.Unknown);
+      return S.Array(S.String);
   }
 }
 function __c19(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.String);
+      return S.Record(S.String, S.Unknown);
   }
 }
 function __c20(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.Record(S.String, S.String);
   }
 }
 function __c21(j: number): any {
@@ -3263,19 +3786,19 @@ function __c21(j: number): any {
           connector: S.String.pipe(T.Label()),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-          subject: S.optional(S.Unknown),
+          subject: S.optional(__S(709, __c22, 5)),
           installationId: S.optional(S.String),
-          audience: S.optional(__S(160, __c20, 0)),
-          scopes: S.optional(__S(160, __c20, 0)),
-          resources: S.optional(__S(160, __c20, 0)),
-          authorizationDetails: S.optional(__S(177, __c22, 1)),
+          audience: S.optional(__S(576, __c18, 0)),
+          scopes: S.optional(__S(576, __c18, 0)),
+          resources: S.optional(__S(576, __c18, 0)),
+          authorizationDetails: S.optional(__S(711, __c22, 7)),
           validityBufferMs: S.optional(S.Number),
           returnUrl: S.optional(S.String),
           webhook: S.optional(S.String),
           prompt: S.optional(S.String),
           deviceCode: S.optional(S.Boolean),
           expiresInMs: S.optional(S.Number),
-          additionalParams: S.optional(__S(152, __c19, 0)),
+          additionalParams: S.optional(__S(640, __c20, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/connect/authorize/{connector}", code: 200 })),
       ).annotate({ identifier: "CreateConnectorAuthorizationRequestRequest" });
     case 1:
@@ -3293,7 +3816,7 @@ function __c21(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          connector: __S(169, __c21, 1),
+          connector: __S(673, __c21, 1),
           deviceCode: S.optional(S.String),
           expiresAt: S.Number,
           request: S.String,
@@ -3309,6 +3832,63 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
+            type: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "CreateConnectorAuthorizationRequestRequestSubjectCase0" });
+    case 1:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            type: S.String,
+            id: S.optional(S.String),
+            issuer: S.optional(S.String),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "CreateConnectorAuthorizationRequestRequestSubjectCase1" });
+    case 2:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            type: S.String,
+            sub: S.optional(S.String),
+            iss: S.optional(S.String),
+            aud: S.optional(S.String),
+            additionalClaims: S.optional(__S(608, __c19, 0)),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "CreateConnectorAuthorizationRequestRequestSubjectCase2" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          token: S.String.pipe(T.SensitiveValue({})),
+        }),
+      ).annotate({ identifier: "CreateConnectorAuthorizationRequestRequestSubjectCase3" });
+    case 4:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            type: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "CreateConnectorAuthorizationRequestRequestSubjectCase4" });
+    case 5:
+      return S.Union([
+        __S(704, __c22, 0),
+        __S(705, __c22, 1),
+        __S(706, __c22, 2),
+        __S(707, __c22, 3),
+        __S(708, __c22, 4),
+      ]);
+    case 6:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
             type: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
@@ -3316,8 +3896,8 @@ function __c22(j: number): any {
       ).annotate({
         identifier: "CreateConnectorAuthorizationRequestRequestAuthorizationDetailsItem",
       });
-    case 1:
-      return S.Array(__S(176, __c22, 0));
+    case 7:
+      return S.Array(__S(710, __c22, 6));
   }
 }
 function __c23(j: number): any {

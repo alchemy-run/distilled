@@ -1,0 +1,10 @@
+{
+  "description": "server.pairing.open returns a pairing link. help.json (server.pairing.open output_schema.link) says \"Show it as a QR code or copy it to the new device. ... Don't log it.\", and its notes say \"It holds a one-time token. Don't log it, and don't save it.\" The link is redacted.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.superlogical.rex.server#PairingOpenResponse/members/link/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

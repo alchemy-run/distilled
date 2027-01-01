@@ -655,10 +655,11 @@ export type FetchPostPageErrorErrorType =
   | "rate_limit_error"
   | "target_error"
   | "api_error";
-/** Stable machine-readable code, one per entry in the error catalog (docs/error-catalog.json). Every error response from the endpoints in this document carries one; branch on it (or on type) rather than on `error` or `message`. Rate limits: rate_limit_per_second (your organization), public_rate_limit_per_second, public_rate_limit_hourly and keyless_monthly_budget_exhausted (keyless, per IP), public_rate_limit_domain (keyless requests that target a restricted site, shared by all callers), paid_rate_limit_per_second (x402); public_domain_requires_api_key (keyless requests that target a restricted site need an API key; not retryable). Our own capacity: search_rate_limited, fetch_rate_limited, search_overloaded. Credits and payment: insufficient_credits, payment_required, payment_settlement_failed, payments_unavailable, payments_region_unavailable, payment_facilitator_error. Fetch target: target_unreachable, target_timeout, target_blocked, target_rate_limited, page_not_found, target_paywalled, target_wrong_page, content_not_extracted, target_http_error, private_url_not_allowed. Validation: missing_parameter, invalid_parameter, unknown_parameter, missing_app_title, invalid_request, request_too_large. Console contact form: attachment_too_large, too_many_attachments, invalid_upload, contact_delivery_failed, contact_delivery_rejected, contact_delivery_unconfirmed. Authentication: missing_api_key, invalid_api_key, invalid_bearer_token, credentials_forbidden, auth_unavailable. Fallbacks for anything else: forbidden, not_found, unprocessable, unauthenticated, rate_limited, request_rejected, internal_error. New codes may be added; existing ones are never renamed. */
+/** Stable machine-readable code, one per entry in the error catalog (docs/error-catalog.json). Every error response from the endpoints in this document carries one; branch on it (or on type) rather than on `error` or `message`. Rate limits: rate_limit_per_second (your organization), public_rate_limit_per_second, public_rate_limit_hourly and keyless_monthly_budget_exhausted (keyless, per IP), public_rate_limit_domain (keyless requests that target a restricted site, shared by all callers), site_fetch_limit (fetches from a restricted site, such as LinkedIn, by an organization that has not made a payment), paid_rate_limit_per_second (x402); public_domain_requires_api_key (keyless requests that target a restricted site need an API key; not retryable). Our own capacity: search_rate_limited, fetch_rate_limited, search_overloaded. Credits and payment: insufficient_credits, payment_required, payment_settlement_failed, payments_unavailable, payments_region_unavailable, payment_facilitator_error. Fetch target: target_unreachable, target_timeout, target_blocked, target_rate_limited, page_not_found, target_paywalled, target_wrong_page, content_not_extracted, target_http_error, private_url_not_allowed. Validation: missing_parameter, invalid_parameter, unknown_parameter, missing_app_title, invalid_request, request_too_large. Console contact form: attachment_too_large, too_many_attachments, invalid_upload, contact_delivery_failed, contact_delivery_rejected, contact_delivery_unconfirmed. Authentication: missing_api_key, invalid_api_key, api_key_expired, invalid_bearer_token, credentials_forbidden, auth_unavailable. Fallbacks for anything else: forbidden, not_found, unprocessable, unauthenticated, rate_limited, request_rejected, internal_error. New codes may be added; existing ones are never renamed. */
 export type FetchPostPageErrorErrorCode =
   | "admin_required"
   | "allowance_unavailable"
+  | "api_key_expired"
   | "api_key_required"
   | "attachment_too_large"
   | "auth_internal_error"
@@ -799,7 +800,8 @@ export type FetchPostPageErrorErrorCode =
   | "zeroclick_signature_invalid"
   | "zeroclick_signature_malformed"
   | "zeroclick_signature_missing"
-  | "zeroclick_signing_key_unknown";
+  | "zeroclick_signing_key_unknown"
+  | "site_fetch_limit";
 /** What the limit counts: your organization (all its keys), your signed-in user (session requests without an organization), your IP address (keyless), the paying wallet or agent (pay per request), or every keyless request that targets a restricted site. */
 export type FetchPostPageErrorErrorLimitScope =
   | "organization"
@@ -808,7 +810,7 @@ export type FetchPostPageErrorErrorLimitScope =
   | "payer"
   | "agent"
   | "site";
-export type FetchPostPageErrorErrorLimitWindow = "second" | "minute" | "hour";
+export type FetchPostPageErrorErrorLimitWindow = "second" | "minute" | "hour" | "day";
 /** On 429s from a Keenable rate limit: which limit was hit. */
 export interface FetchPostPageErrorErrorLimit {
   /** What the limit counts: your organization (all its keys), your signed-in user (session requests without an organization), your IP address (keyless), the paying wallet or agent (pay per request), or every keyless request that targets a restricted site. */
@@ -832,7 +834,7 @@ export interface FetchPostPageErrorError {
   message: string;
   /** Structured details (validation errors, etc.) */
   details?: unknown | undefined;
-  /** Stable machine-readable code, one per entry in the error catalog (docs/error-catalog.json). Every error response from the endpoints in this document carries one; branch on it (or on type) rather than on `error` or `message`. Rate limits: rate_limit_per_second (your organization), public_rate_limit_per_second, public_rate_limit_hourly and keyless_monthly_budget_exhausted (keyless, per IP), public_rate_limit_domain (keyless requests that target a restricted site, shared by all callers), paid_rate_limit_per_second (x402); public_domain_requires_api_key (keyless requests that target a restricted site need an API key; not retryable). Our own capacity: search_rate_limited, fetch_rate_limited, search_overloaded. Credits and payment: insufficient_credits, payment_required, payment_settlement_failed, payments_unavailable, payments_region_unavailable, payment_facilitator_error. Fetch target: target_unreachable, target_timeout, target_blocked, target_rate_limited, page_not_found, target_paywalled, target_wrong_page, content_not_extracted, target_http_error, private_url_not_allowed. Validation: missing_parameter, invalid_parameter, unknown_parameter, missing_app_title, invalid_request, request_too_large. Console contact form: attachment_too_large, too_many_attachments, invalid_upload, contact_delivery_failed, contact_delivery_rejected, contact_delivery_unconfirmed. Authentication: missing_api_key, invalid_api_key, invalid_bearer_token, credentials_forbidden, auth_unavailable. Fallbacks for anything else: forbidden, not_found, unprocessable, unauthenticated, rate_limited, request_rejected, internal_error. New codes may be added; existing ones are never renamed. */
+  /** Stable machine-readable code, one per entry in the error catalog (docs/error-catalog.json). Every error response from the endpoints in this document carries one; branch on it (or on type) rather than on `error` or `message`. Rate limits: rate_limit_per_second (your organization), public_rate_limit_per_second, public_rate_limit_hourly and keyless_monthly_budget_exhausted (keyless, per IP), public_rate_limit_domain (keyless requests that target a restricted site, shared by all callers), site_fetch_limit (fetches from a restricted site, such as LinkedIn, by an organization that has not made a payment), paid_rate_limit_per_second (x402); public_domain_requires_api_key (keyless requests that target a restricted site need an API key; not retryable). Our own capacity: search_rate_limited, fetch_rate_limited, search_overloaded. Credits and payment: insufficient_credits, payment_required, payment_settlement_failed, payments_unavailable, payments_region_unavailable, payment_facilitator_error. Fetch target: target_unreachable, target_timeout, target_blocked, target_rate_limited, page_not_found, target_paywalled, target_wrong_page, content_not_extracted, target_http_error, private_url_not_allowed. Validation: missing_parameter, invalid_parameter, unknown_parameter, missing_app_title, invalid_request, request_too_large. Console contact form: attachment_too_large, too_many_attachments, invalid_upload, contact_delivery_failed, contact_delivery_rejected, contact_delivery_unconfirmed. Authentication: missing_api_key, invalid_api_key, api_key_expired, invalid_bearer_token, credentials_forbidden, auth_unavailable. Fallbacks for anything else: forbidden, not_found, unprocessable, unauthenticated, rate_limited, request_rejected, internal_error. New codes may be added; existing ones are never renamed. */
   code?: FetchPostPageErrorErrorCode | undefined;
   /** One sentence on what to do next, including whether retrying helps. Set together with code. Never echoes the API key or the request body. */
   fix?: string | undefined;
@@ -1839,6 +1841,8 @@ export interface SelectX402Request {
   query: string;
   /** true or false. true returns a few preview rows instead of every row. */
   show_preview?: boolean | undefined;
+  /** The most this query may be charged, in US dollars, in whole cents. A query that needs more fails, or covers fewer rows and says so in `notes`. */
+  max_usd?: number | undefined;
   /** The signed x402 v2 payment, base64-encoded. Leave it out to get the offer: the call fails with `PaymentRequired`, whose `headers["payment-required"]` holds it. Sign one of its `accepts` and call again with the payment here. */
   paymentSignature?: Redacted.Redacted<string> | undefined;
 }
@@ -1858,7 +1862,7 @@ export interface SelectX402Response {
   /** A few rows and the columns, when the rows do not fit or show_preview is true. */
   preview?: unknown | undefined;
   notes?: SelectX402ResponseNotesList | undefined;
-  /** What this query was charged, as a decimal amount in US dollars: the price in the 402 offer. */
+  /** What this query was charged, as a decimal amount in US dollars: at most `max_usd`. */
   charged_usd: string;
   /** Base64-encoded x402 settlement receipt: transaction hash, network, payer. */
   paymentResponse?: string | undefined;
@@ -2071,10 +2075,11 @@ export type ApiErrorType =
   | "rate_limit_error"
   | "target_error"
   | "api_error";
-/** Stable machine-readable code, one per entry in the error catalog (docs/error-catalog.json). Every error response from the endpoints in this document carries one; branch on it (or on type) rather than on `error` or `message`. Rate limits: rate_limit_per_second (your organization), public_rate_limit_per_second, public_rate_limit_hourly and keyless_monthly_budget_exhausted (keyless, per IP), public_rate_limit_domain (keyless requests that target a restricted site, shared by all callers), paid_rate_limit_per_second (x402); public_domain_requires_api_key (keyless requests that target a restricted site need an API key; not retryable). Our own capacity: search_rate_limited, fetch_rate_limited, search_overloaded. Credits and payment: insufficient_credits, payment_required, payment_settlement_failed, payments_unavailable, payments_region_unavailable, payment_facilitator_error. Fetch target: target_unreachable, target_timeout, target_blocked, target_rate_limited, page_not_found, target_paywalled, target_wrong_page, content_not_extracted, target_http_error, private_url_not_allowed. Validation: missing_parameter, invalid_parameter, unknown_parameter, missing_app_title, invalid_request, request_too_large. Console contact form: attachment_too_large, too_many_attachments, invalid_upload, contact_delivery_failed, contact_delivery_rejected, contact_delivery_unconfirmed. Authentication: missing_api_key, invalid_api_key, invalid_bearer_token, credentials_forbidden, auth_unavailable. Fallbacks for anything else: forbidden, not_found, unprocessable, unauthenticated, rate_limited, request_rejected, internal_error. New codes may be added; existing ones are never renamed. */
+/** Stable machine-readable code, one per entry in the error catalog (docs/error-catalog.json). Every error response from the endpoints in this document carries one; branch on it (or on type) rather than on `error` or `message`. Rate limits: rate_limit_per_second (your organization), public_rate_limit_per_second, public_rate_limit_hourly and keyless_monthly_budget_exhausted (keyless, per IP), public_rate_limit_domain (keyless requests that target a restricted site, shared by all callers), site_fetch_limit (fetches from a restricted site, such as LinkedIn, by an organization that has not made a payment), paid_rate_limit_per_second (x402); public_domain_requires_api_key (keyless requests that target a restricted site need an API key; not retryable). Our own capacity: search_rate_limited, fetch_rate_limited, search_overloaded. Credits and payment: insufficient_credits, payment_required, payment_settlement_failed, payments_unavailable, payments_region_unavailable, payment_facilitator_error. Fetch target: target_unreachable, target_timeout, target_blocked, target_rate_limited, page_not_found, target_paywalled, target_wrong_page, content_not_extracted, target_http_error, private_url_not_allowed. Validation: missing_parameter, invalid_parameter, unknown_parameter, missing_app_title, invalid_request, request_too_large. Console contact form: attachment_too_large, too_many_attachments, invalid_upload, contact_delivery_failed, contact_delivery_rejected, contact_delivery_unconfirmed. Authentication: missing_api_key, invalid_api_key, api_key_expired, invalid_bearer_token, credentials_forbidden, auth_unavailable. Fallbacks for anything else: forbidden, not_found, unprocessable, unauthenticated, rate_limited, request_rejected, internal_error. New codes may be added; existing ones are never renamed. */
 export type ApiErrorCode =
   | "admin_required"
   | "allowance_unavailable"
+  | "api_key_expired"
   | "api_key_required"
   | "attachment_too_large"
   | "auth_internal_error"
@@ -2215,10 +2220,11 @@ export type ApiErrorCode =
   | "zeroclick_signature_invalid"
   | "zeroclick_signature_malformed"
   | "zeroclick_signature_missing"
-  | "zeroclick_signing_key_unknown";
+  | "zeroclick_signing_key_unknown"
+  | "site_fetch_limit";
 /** What the limit counts: your organization (all its keys), your signed-in user (session requests without an organization), your IP address (keyless), the paying wallet or agent (pay per request), or every keyless request that targets a restricted site. */
 export type ApiErrorLimitScope = "organization" | "user" | "ip" | "payer" | "agent" | "site";
-export type ApiErrorLimitWindow = "second" | "minute" | "hour";
+export type ApiErrorLimitWindow = "second" | "minute" | "hour" | "day";
 /** On 429s from a Keenable rate limit: which limit was hit. */
 export interface ApiErrorLimit {
   /** What the limit counts: your organization (all its keys), your signed-in user (session requests without an organization), your IP address (keyless), the paying wallet or agent (pay per request), or every keyless request that targets a restricted site. */
@@ -2242,7 +2248,7 @@ export interface ApiError {
   message: string;
   /** Structured details (validation errors, etc.) */
   details?: unknown | undefined;
-  /** Stable machine-readable code, one per entry in the error catalog (docs/error-catalog.json). Every error response from the endpoints in this document carries one; branch on it (or on type) rather than on `error` or `message`. Rate limits: rate_limit_per_second (your organization), public_rate_limit_per_second, public_rate_limit_hourly and keyless_monthly_budget_exhausted (keyless, per IP), public_rate_limit_domain (keyless requests that target a restricted site, shared by all callers), paid_rate_limit_per_second (x402); public_domain_requires_api_key (keyless requests that target a restricted site need an API key; not retryable). Our own capacity: search_rate_limited, fetch_rate_limited, search_overloaded. Credits and payment: insufficient_credits, payment_required, payment_settlement_failed, payments_unavailable, payments_region_unavailable, payment_facilitator_error. Fetch target: target_unreachable, target_timeout, target_blocked, target_rate_limited, page_not_found, target_paywalled, target_wrong_page, content_not_extracted, target_http_error, private_url_not_allowed. Validation: missing_parameter, invalid_parameter, unknown_parameter, missing_app_title, invalid_request, request_too_large. Console contact form: attachment_too_large, too_many_attachments, invalid_upload, contact_delivery_failed, contact_delivery_rejected, contact_delivery_unconfirmed. Authentication: missing_api_key, invalid_api_key, invalid_bearer_token, credentials_forbidden, auth_unavailable. Fallbacks for anything else: forbidden, not_found, unprocessable, unauthenticated, rate_limited, request_rejected, internal_error. New codes may be added; existing ones are never renamed. */
+  /** Stable machine-readable code, one per entry in the error catalog (docs/error-catalog.json). Every error response from the endpoints in this document carries one; branch on it (or on type) rather than on `error` or `message`. Rate limits: rate_limit_per_second (your organization), public_rate_limit_per_second, public_rate_limit_hourly and keyless_monthly_budget_exhausted (keyless, per IP), public_rate_limit_domain (keyless requests that target a restricted site, shared by all callers), site_fetch_limit (fetches from a restricted site, such as LinkedIn, by an organization that has not made a payment), paid_rate_limit_per_second (x402); public_domain_requires_api_key (keyless requests that target a restricted site need an API key; not retryable). Our own capacity: search_rate_limited, fetch_rate_limited, search_overloaded. Credits and payment: insufficient_credits, payment_required, payment_settlement_failed, payments_unavailable, payments_region_unavailable, payment_facilitator_error. Fetch target: target_unreachable, target_timeout, target_blocked, target_rate_limited, page_not_found, target_paywalled, target_wrong_page, content_not_extracted, target_http_error, private_url_not_allowed. Validation: missing_parameter, invalid_parameter, unknown_parameter, missing_app_title, invalid_request, request_too_large. Console contact form: attachment_too_large, too_many_attachments, invalid_upload, contact_delivery_failed, contact_delivery_rejected, contact_delivery_unconfirmed. Authentication: missing_api_key, invalid_api_key, api_key_expired, invalid_bearer_token, credentials_forbidden, auth_unavailable. Fallbacks for anything else: forbidden, not_found, unprocessable, unauthenticated, rate_limited, request_rejected, internal_error. New codes may be added; existing ones are never renamed. */
   code?: ApiErrorCode | undefined;
   /** One sentence on what to do next, including whether retrying helps. Set together with code. Never echoes the API key or the request body. */
   fix?: string | undefined;
@@ -2296,10 +2302,11 @@ export type TimeMachineFetchErrorType =
   | "rate_limit_error"
   | "target_error"
   | "api_error";
-/** Stable machine-readable code, one per entry in the error catalog (docs/error-catalog.json). Every error response from the endpoints in this document carries one; branch on it (or on type) rather than on `error` or `message`. Rate limits: rate_limit_per_second (your organization), public_rate_limit_per_second, public_rate_limit_hourly and keyless_monthly_budget_exhausted (keyless, per IP), public_rate_limit_domain (keyless requests that target a restricted site, shared by all callers), paid_rate_limit_per_second (x402); public_domain_requires_api_key (keyless requests that target a restricted site need an API key; not retryable). Our own capacity: search_rate_limited, fetch_rate_limited, search_overloaded. Credits and payment: insufficient_credits, payment_required, payment_settlement_failed, payments_unavailable, payments_region_unavailable, payment_facilitator_error. Fetch target: target_unreachable, target_timeout, target_blocked, target_rate_limited, page_not_found, target_paywalled, target_wrong_page, content_not_extracted, target_http_error, private_url_not_allowed. Validation: missing_parameter, invalid_parameter, unknown_parameter, missing_app_title, invalid_request, request_too_large. Console contact form: attachment_too_large, too_many_attachments, invalid_upload, contact_delivery_failed, contact_delivery_rejected, contact_delivery_unconfirmed. Authentication: missing_api_key, invalid_api_key, invalid_bearer_token, credentials_forbidden, auth_unavailable. Fallbacks for anything else: forbidden, not_found, unprocessable, unauthenticated, rate_limited, request_rejected, internal_error. New codes may be added; existing ones are never renamed. */
+/** Stable machine-readable code, one per entry in the error catalog (docs/error-catalog.json). Every error response from the endpoints in this document carries one; branch on it (or on type) rather than on `error` or `message`. Rate limits: rate_limit_per_second (your organization), public_rate_limit_per_second, public_rate_limit_hourly and keyless_monthly_budget_exhausted (keyless, per IP), public_rate_limit_domain (keyless requests that target a restricted site, shared by all callers), site_fetch_limit (fetches from a restricted site, such as LinkedIn, by an organization that has not made a payment), paid_rate_limit_per_second (x402); public_domain_requires_api_key (keyless requests that target a restricted site need an API key; not retryable). Our own capacity: search_rate_limited, fetch_rate_limited, search_overloaded. Credits and payment: insufficient_credits, payment_required, payment_settlement_failed, payments_unavailable, payments_region_unavailable, payment_facilitator_error. Fetch target: target_unreachable, target_timeout, target_blocked, target_rate_limited, page_not_found, target_paywalled, target_wrong_page, content_not_extracted, target_http_error, private_url_not_allowed. Validation: missing_parameter, invalid_parameter, unknown_parameter, missing_app_title, invalid_request, request_too_large. Console contact form: attachment_too_large, too_many_attachments, invalid_upload, contact_delivery_failed, contact_delivery_rejected, contact_delivery_unconfirmed. Authentication: missing_api_key, invalid_api_key, api_key_expired, invalid_bearer_token, credentials_forbidden, auth_unavailable. Fallbacks for anything else: forbidden, not_found, unprocessable, unauthenticated, rate_limited, request_rejected, internal_error. New codes may be added; existing ones are never renamed. */
 export type TimeMachineFetchErrorCode =
   | "admin_required"
   | "allowance_unavailable"
+  | "api_key_expired"
   | "api_key_required"
   | "attachment_too_large"
   | "auth_internal_error"
@@ -2440,7 +2447,8 @@ export type TimeMachineFetchErrorCode =
   | "zeroclick_signature_invalid"
   | "zeroclick_signature_malformed"
   | "zeroclick_signature_missing"
-  | "zeroclick_signing_key_unknown";
+  | "zeroclick_signing_key_unknown"
+  | "site_fetch_limit";
 /** What the limit counts: your organization (all its keys), your signed-in user (session requests without an organization), your IP address (keyless), the paying wallet or agent (pay per request), or every keyless request that targets a restricted site. */
 export type TimeMachineFetchErrorLimitScope =
   | "organization"
@@ -2449,7 +2457,7 @@ export type TimeMachineFetchErrorLimitScope =
   | "payer"
   | "agent"
   | "site";
-export type TimeMachineFetchErrorLimitWindow = "second" | "minute" | "hour";
+export type TimeMachineFetchErrorLimitWindow = "second" | "minute" | "hour" | "day";
 /** On 429s from a Keenable rate limit: which limit was hit. */
 export interface TimeMachineFetchErrorLimit {
   /** What the limit counts: your organization (all its keys), your signed-in user (session requests without an organization), your IP address (keyless), the paying wallet or agent (pay per request), or every keyless request that targets a restricted site. */
@@ -2474,7 +2482,7 @@ export interface TimeMachineFetchError {
   message: string;
   /** Structured details (validation errors, etc.) */
   details?: unknown | undefined;
-  /** Stable machine-readable code, one per entry in the error catalog (docs/error-catalog.json). Every error response from the endpoints in this document carries one; branch on it (or on type) rather than on `error` or `message`. Rate limits: rate_limit_per_second (your organization), public_rate_limit_per_second, public_rate_limit_hourly and keyless_monthly_budget_exhausted (keyless, per IP), public_rate_limit_domain (keyless requests that target a restricted site, shared by all callers), paid_rate_limit_per_second (x402); public_domain_requires_api_key (keyless requests that target a restricted site need an API key; not retryable). Our own capacity: search_rate_limited, fetch_rate_limited, search_overloaded. Credits and payment: insufficient_credits, payment_required, payment_settlement_failed, payments_unavailable, payments_region_unavailable, payment_facilitator_error. Fetch target: target_unreachable, target_timeout, target_blocked, target_rate_limited, page_not_found, target_paywalled, target_wrong_page, content_not_extracted, target_http_error, private_url_not_allowed. Validation: missing_parameter, invalid_parameter, unknown_parameter, missing_app_title, invalid_request, request_too_large. Console contact form: attachment_too_large, too_many_attachments, invalid_upload, contact_delivery_failed, contact_delivery_rejected, contact_delivery_unconfirmed. Authentication: missing_api_key, invalid_api_key, invalid_bearer_token, credentials_forbidden, auth_unavailable. Fallbacks for anything else: forbidden, not_found, unprocessable, unauthenticated, rate_limited, request_rejected, internal_error. New codes may be added; existing ones are never renamed. */
+  /** Stable machine-readable code, one per entry in the error catalog (docs/error-catalog.json). Every error response from the endpoints in this document carries one; branch on it (or on type) rather than on `error` or `message`. Rate limits: rate_limit_per_second (your organization), public_rate_limit_per_second, public_rate_limit_hourly and keyless_monthly_budget_exhausted (keyless, per IP), public_rate_limit_domain (keyless requests that target a restricted site, shared by all callers), site_fetch_limit (fetches from a restricted site, such as LinkedIn, by an organization that has not made a payment), paid_rate_limit_per_second (x402); public_domain_requires_api_key (keyless requests that target a restricted site need an API key; not retryable). Our own capacity: search_rate_limited, fetch_rate_limited, search_overloaded. Credits and payment: insufficient_credits, payment_required, payment_settlement_failed, payments_unavailable, payments_region_unavailable, payment_facilitator_error. Fetch target: target_unreachable, target_timeout, target_blocked, target_rate_limited, page_not_found, target_paywalled, target_wrong_page, content_not_extracted, target_http_error, private_url_not_allowed. Validation: missing_parameter, invalid_parameter, unknown_parameter, missing_app_title, invalid_request, request_too_large. Console contact form: attachment_too_large, too_many_attachments, invalid_upload, contact_delivery_failed, contact_delivery_rejected, contact_delivery_unconfirmed. Authentication: missing_api_key, invalid_api_key, api_key_expired, invalid_bearer_token, credentials_forbidden, auth_unavailable. Fallbacks for anything else: forbidden, not_found, unprocessable, unauthenticated, rate_limited, request_rejected, internal_error. New codes may be added; existing ones are never renamed. */
   code?: TimeMachineFetchErrorCode | undefined;
   /** One sentence on what to do next, including whether retrying helps. Set together with code. Never echoes the API key or the request body. */
   fix?: string | undefined;
@@ -3092,7 +3100,7 @@ export type SelectX402Error =
   | PaymentRequired
   | UnavailableForLegalReasons
   | KeenableOpError;
-/** Query the web with SQL, paid per request (x402) Runs one read-only SQL query in a DuckDB dialect over live web results and returns a table, paid per request with x402; no account or API key. WEB_SEARCH and WEB_FETCH read pages, and semantic functions such as SEM_EXTRACT and SEM_MATCH extract fields or filter rows with an LLM. Write the query from the guide at https://select.keenable.ai/guide.md. The price is stated in the 402 offer ($0.10 per query by default), paid with the exact scheme on Base only. The body is checked before the offer, so a bad body gets 400 without one. A query that answers 200 settles the price, whatever it cost; a 400 or a 429 settles nothing, nor does a 502 from SELECT or from payment verification; after payment_facilitator_error Keenable could not confirm whether the payment settled (see the 502 response). */
+/** Query the web with SQL, paid per request (x402) Runs one read-only SQL query in a DuckDB dialect over live web results and returns a table, paid per request with x402; no account or API key. WEB_SEARCH and WEB_FETCH read pages, and semantic functions such as SEM_EXTRACT and SEM_MATCH extract fields or filter rows with an LLM. Write the query from the guide at https://select.keenable.ai/guide.md. It is paid with the upto scheme on Base only: the 402 offer states the most the query may be charged (`max_usd`), and a query that answers 200 settles only the price of the web searches, page fetches and model calls it made, rounded up to a cent and at least $0.01. The body is checked before the offer, so a bad body gets 400 without one; a 400 or a 429 settles nothing, nor does a 502 from SELECT or from payment verification; after payment_facilitator_error Keenable could not confirm whether the payment settled (see the 502 response). */
 export const selectX402: API.OperationMethod<
   SelectX402Request,
   SelectX402Response,
@@ -4277,6 +4285,7 @@ function __c34(j: number): any {
         S.Struct({
           query: S.String,
           show_preview: S.optional(S.Boolean),
+          max_usd: S.optional(S.Number),
           paymentSignature: S.optional(
             S.String.pipe(T.Header("PAYMENT-SIGNATURE"), T.SensitiveValue({})),
           ),

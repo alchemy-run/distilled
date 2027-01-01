@@ -9,7 +9,7 @@
 import * as Category from "@distilled.cloud/core/category";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
-import { checkLabel } from "@distilled.cloud/core/protocol-http";
+import { checkBaseUrl, checkLabel } from "@distilled.cloud/core/protocol-http";
 import * as Schema from "@distilled.cloud/core/schema-lite-typed";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -134,12 +134,13 @@ export class Credentials
 export const check = (config: Config): Effect.Effect<Checked<Config>, ConfigError> =>
   // An empty subscription ID may be "" (an optional label).
   checkLabel("subscriptionId", config.subscriptionId, false, true).pipe(
-    // The one place that says a Config is checked.
-    Effect.as(config as Checked<Config>),
     Effect.mapError(
       () =>
         new ConfigError({
           message: `The configured subscriptionId ${JSON.stringify(String(config.subscriptionId))} cannot be a URL path segment`,
         }),
     ),
+    Effect.andThen(checkBaseUrl("Azure apiBaseUrl", config.apiBaseUrl)),
+    // The one place that says a Config is checked.
+    Effect.map((apiBaseUrl) => ({ ...config, apiBaseUrl }) as Checked<Config>),
   );

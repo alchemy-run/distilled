@@ -35,7 +35,7 @@
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
-import { checkLabel } from "@distilled.cloud/core/protocol-http";
+import { baseUrlFromConfig } from "@distilled.cloud/core/protocol-http";
 import { reveal } from "@distilled.cloud/core/redacted";
 import { responseStatusOf } from "@distilled.cloud/core/response-status";
 import { lenient } from "@distilled.cloud/core/response-validation";
@@ -47,6 +47,7 @@ import * as HttpClient from "effect/http/HttpClient";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
+import { invalidSandboxId } from "../sandbox-id.ts";
 import { TokenRequestFailed } from "./errors.ts";
 
 /** Daytona Cloud's v2 API. */
@@ -143,7 +144,7 @@ export const resolveToolboxBaseUrl = (toolboxBaseUrl: string, sandboxId: string)
 const invalid = (message: string) => Effect.fail(new ConfigError({ message }));
 
 /**
- * An http(s) URL with a host and no query or fragment, as a base URL: the
+ * An http(s) URL with a host and no user, query or fragment, as a base URL: the
  * trailing `/` removed, any path kept. `{...}` placeholders may appear in the
  * path only, and only when `placeholders` allows them.
  */
@@ -158,25 +159,19 @@ const baseUrl = (
   const authorityEnd = rest.search(/[/?#]/);
   const authority = authorityEnd >= 0 ? rest.slice(0, authorityEnd) : rest;
   const afterAuthority = authorityEnd >= 0 ? rest.slice(authorityEnd) : "";
-  if (/[?#]/.test(afterAuthority)) {
-    return invalid(`${name} must not have a query or fragment: ${trimmed}`);
-  }
   if (/[{}]/.test(authority) || /[{}]/.test(trimmed.slice(0, Math.max(schemeEnd, 0)))) {
-    return invalid(`${name} may hold a {sandboxId} placeholder in its path only: ${trimmed}`);
+    return invalid(`${name} may hold a {sandboxId} placeholder in its path only`);
   }
   if (!placeholders && /[{}]/.test(afterAuthority)) {
-    return invalid(`${name} must not hold a placeholder: ${trimmed}`);
+    return invalid(`${name} must not hold a placeholder`);
   }
   // Parse with the placeholders masked: WHATWG `URL` would encode the braces.
   const masked = trimmed.replace(/\{[^{}/]*\}/g, "placeholder");
   if (/[{}]/.test(masked)) {
-    return invalid(`${name} has an unbalanced placeholder: ${trimmed}`);
+    return invalid(`${name} has an unbalanced placeholder`);
   }
-  if (!URL.canParse(masked)) return invalid(`${name} is not a URL: ${trimmed}`);
-  const url = new URL(masked);
-  if ((url.protocol !== "https:" && url.protocol !== "http:") || url.hostname === "") {
-    return invalid(`${name} must be an http(s) URL with a host: ${trimmed}`);
-  }
+  const checked = baseUrlFromConfig(name, masked);
+  if (typeof checked !== "string") return Effect.fail(checked);
   return Effect.succeed(trimmed.replace(/\/+$/, ""));
 };
 
@@ -186,21 +181,9 @@ const checkToken = (
 ): Effect.Effect<Redacted.Redacted<string>, ConfigError> =>
   Redacted.value(token).trim() === "" ? invalid(`Daytona ${name} is empty`) : Effect.succeed(token);
 
-/** Whether `value` holds a C0 control character or DEL. */
-const hasControl = (value: string): boolean =>
-  Array.from(value).some((c) => c.charCodeAt(0) < 0x20 || c.charCodeAt(0) === 0x7f);
-
-/**
- * A sandbox id goes into the toolbox URL's path as one segment: not blank,
- * no `/`, `?`, `#` or control character, and none of what core's
- * `checkLabel` refuses (`.`, `..`, a lone UTF-16 surrogate).
- */
 const checkSandboxId = (sandboxId: string | undefined): Effect.Effect<void, ConfigError> => {
-  if (sandboxId === undefined) return Effect.void;
-  const message = `Daytona sandboxId must be one non-empty path segment, got ${JSON.stringify(String(sandboxId))}`;
-  return sandboxId.trim() === "" || /[/?#]/.test(sandboxId) || hasControl(sandboxId)
-    ? invalid(message)
-    : checkLabel("sandboxId", sandboxId).pipe(Effect.mapError(() => new ConfigError({ message })));
+  const refused = sandboxId === undefined ? undefined : invalidSandboxId(sandboxId);
+  return refused === undefined ? Effect.void : Effect.fail(refused);
 };
 
 /** A region goes into the `x-daytona-region` header. */

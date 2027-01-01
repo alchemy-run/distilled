@@ -27,6 +27,7 @@
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { baseUrlFromConfig } from "@distilled.cloud/core/protocol-http";
 import { reveal } from "@distilled.cloud/core/redacted";
 import { responseStatusOf } from "@distilled.cloud/core/response-status";
 import { lenient } from "@distilled.cloud/core/response-validation";
@@ -79,14 +80,8 @@ const MIN_KEEP_S = 30;
  * the start of every request URL). For a `Credentials` layer of your own.
  */
 export const check = (config: Config): Effect.Effect<Checked<Config>, ConfigError> => {
-  if (!/^https?:\/\/[^/?#]+(\/[^?#]*)?$/.test(config.apiBaseUrl)) {
-    return Effect.fail(
-      new ConfigError({
-        message: `The WeChat API base URL must be an http(s) URL with no query, got "${config.apiBaseUrl}"`,
-      }),
-    );
-  }
-  const apiBaseUrl = config.apiBaseUrl.replace(/\/+$/, "");
+  const apiBaseUrl = baseUrlFromConfig("WeChat API base URL", config.apiBaseUrl);
+  if (typeof apiBaseUrl !== "string") return Effect.fail(apiBaseUrl);
   if ("accessToken" in config) {
     if (Redacted.value(config.accessToken).trim() === "") {
       return Effect.fail(new ConfigError({ message: "The WeChat access token is empty" }));

@@ -18,7 +18,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
-import { invalidHostLabelConfig } from "@distilled.cloud/core/protocol-http";
+import { checkBaseUrl, invalidHostLabelConfig } from "@distilled.cloud/core/protocol-http";
 import { reveal } from "@distilled.cloud/core/redacted";
 import { responseStatusOf } from "@distilled.cloud/core/response-status";
 import { lenient } from "@distilled.cloud/core/response-validation";
@@ -76,7 +76,7 @@ const resolveApiBaseUrl = (
   apiBaseUrl: string | undefined,
 ): Effect.Effect<string, ConfigError> =>
   apiBaseUrl !== undefined
-    ? Effect.succeed(apiBaseUrl)
+    ? checkBaseUrl("Auth0 apiBaseUrl", apiBaseUrl)
     : Effect.as(checkDomain(domain), apiBaseUrlForDomain(domain));
 
 export interface Config {
@@ -168,7 +168,7 @@ export const makeClientCredentials = (
   Effect.gen(function* () {
     yield* checkDomain(config.domain);
     const client = yield* HttpClient.HttpClient;
-    const apiBaseUrl = config.apiBaseUrl ?? apiBaseUrlForDomain(config.domain);
+    const apiBaseUrl = yield* resolveApiBaseUrl(config.domain, config.apiBaseUrl);
     const tenantRoot = tenantRootForDomain(config.domain);
     const exchange = loadModule(() => import("./token-operation.ts")).pipe(
       Effect.flatMap(({ postOauthToken }) =>

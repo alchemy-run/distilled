@@ -14,7 +14,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
-import { invalidHostLabelConfig } from "@distilled.cloud/core/protocol-http";
+import { checkBaseUrl, invalidHostLabelConfig } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -37,7 +37,7 @@ const resolveApiBaseUrl = (
   site: string,
   apiBaseUrl: string | undefined,
 ): Effect.Effect<string, ConfigError> => {
-  if (apiBaseUrl !== undefined) return Effect.succeed(apiBaseUrl);
+  if (apiBaseUrl !== undefined) return checkBaseUrl("Datadog apiBaseUrl", apiBaseUrl);
   const invalid = invalidHostLabelConfig("Datadog site", site, true);
   return invalid === undefined ? Effect.succeed(apiBaseUrlForSite(site)) : Effect.fail(invalid);
 };

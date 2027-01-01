@@ -1,0 +1,10 @@
+{
+  "description": "The AWS API reference documents BearerToken as a credential, a key or a one-time code, and the model does not mark it sensitive.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.cloudformation#RecordHandlerProgressInput/members/BearerToken/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

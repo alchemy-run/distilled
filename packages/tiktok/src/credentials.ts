@@ -27,6 +27,7 @@
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { baseUrlFromConfig } from "@distilled.cloud/core/protocol-http";
 import { reveal } from "@distilled.cloud/core/redacted";
 import { responseStatusOf } from "@distilled.cloud/core/response-status";
 import { lenient } from "@distilled.cloud/core/response-validation";
@@ -95,34 +96,13 @@ export const PublicBaseUrl = /*@__PURE__*/ Context.Reference<string>("TiktokPubl
 
 const blank = (secret: Redacted.Redacted<string>): boolean => Redacted.value(secret).trim() === "";
 
-/** An absolute http(s) URL without credentials, query, or fragment. */
-const isBaseUrl = (value: string): boolean => {
-  if (!URL.canParse(value)) return false;
-  const url = new URL(value);
-  return (
-    (url.protocol === "https:" || url.protocol === "http:") &&
-    url.username === "" &&
-    url.password === "" &&
-    url.search === "" &&
-    url.hash === ""
-  );
-};
-
-const trimSlash = (url: string): string => url.replace(/\/+$/, "");
-
 /**
  * Validate `config` at layer construction time. Fails with `ConfigError` if
  * any required secret/key is empty or `apiBaseUrl` is not a clean http(s) URL.
  */
 export const check = (config: Config): Effect.Effect<Checked<Config>, ConfigError> => {
-  if (!isBaseUrl(config.apiBaseUrl)) {
-    return Effect.fail(
-      new ConfigError({
-        message: `The configured TikTok API base URL ${JSON.stringify(String(config.apiBaseUrl))} is not an absolute http(s) URL without credentials, query, or fragment`,
-      }),
-    );
-  }
-  const apiBaseUrl = trimSlash(config.apiBaseUrl);
+  const apiBaseUrl = baseUrlFromConfig("TikTok API base URL", config.apiBaseUrl);
+  if (typeof apiBaseUrl !== "string") return Effect.fail(apiBaseUrl);
   if ("accessToken" in config) {
     if (blank(config.accessToken)) {
       return Effect.fail(new ConfigError({ message: "The TikTok access token is empty" }));

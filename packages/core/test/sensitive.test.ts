@@ -7,6 +7,7 @@ import {
   redactParsed,
   redactPlain,
   sensitiveValueSymbol,
+  wrapSensitive,
 } from "../src/sensitive.ts";
 import { makeAnnotation } from "../src/trait.ts";
 
@@ -101,5 +102,18 @@ describe("redactParsed", () => {
   test("returns a value with no secret type unchanged", () => {
     const value = { name: "db" };
     expect(redactParsed(S.Struct({ name: S.String }).ast, value)).toBe(value);
+  });
+});
+
+describe("wrapSensitive", () => {
+  test("wraps a string that a union's sensitive arm accepts, and walks its object arm", () => {
+    const ast = S.Struct({
+      token: S.Union([S.String.pipe(Secret()), S.Struct({ arn: S.String })]),
+      name: S.Union([S.String, S.Struct({ arn: S.String })]),
+    }).ast;
+    const out = wrapSensitive(ast, { token: "t", name: "n" }) as { token: unknown; name: unknown };
+    expect(Redacted.isRedacted(out.token)).toBe(true);
+    expect(out.name).toBe("n");
+    expect(wrapSensitive(ast, { token: { arn: "a" } })).toEqual({ token: { arn: "a" } });
   });
 });

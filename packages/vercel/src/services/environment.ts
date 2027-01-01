@@ -1147,8 +1147,8 @@ export const createCustomEnvironment: API.OperationMethod<
   CreateCustomEnvironmentError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<CreateCustomEnvironmentRequest>,
-  output: __S(149, __c9, 5) as any as S.Schema<CreateCustomEnvironmentResponse>,
+  input: __S(48, __c6, 0) as any as S.Schema<CreateCustomEnvironmentRequest>,
+  output: __S(77, __c9, 5) as any as S.Schema<CreateCustomEnvironmentResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1170,8 +1170,8 @@ export const createSharedEnvVariable: API.OperationMethod<
   CreateSharedEnvVariableError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(162, __c10, 2) as any as S.Schema<CreateSharedEnvVariableRequest>,
-  output: __S(168, __c10, 8) as any as S.Schema<CreateSharedEnvVariableResponse>,
+  input: __S(82, __c10, 2) as any as S.Schema<CreateSharedEnvVariableRequest>,
+  output: __S(83, __c10, 3) as any as S.Schema<CreateSharedEnvVariableResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1193,8 +1193,8 @@ export const deleteSharedEnvVariable: API.OperationMethod<
   DeleteSharedEnvVariableError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<DeleteSharedEnvVariableRequest>,
-  output: __S(196, __c12, 4) as any as S.Schema<DeleteSharedEnvVariableResponse>,
+  input: __S(128, __c16, 0) as any as S.Schema<DeleteSharedEnvVariableRequest>,
+  output: __S(129, __c16, 1) as any as S.Schema<DeleteSharedEnvVariableResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1211,8 +1211,8 @@ export const getCustomEnvironment: API.OperationMethod<
   GetCustomEnvironmentError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<GetCustomEnvironmentRequest>,
-  output: __S(149, __c9, 5) as any as S.Schema<GetCustomEnvironmentResponse>,
+  input: __S(136, __c17, 0) as any as S.Schema<GetCustomEnvironmentRequest>,
+  output: __S(77, __c9, 5) as any as S.Schema<GetCustomEnvironmentResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1229,8 +1229,8 @@ export const getProjectCustomEnvironments: API.OperationMethod<
   GetProjectCustomEnvironmentsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<GetProjectCustomEnvironmentsRequest>,
-  output: __S(227, __c14, 3) as any as S.Schema<GetProjectCustomEnvironmentsResponse>,
+  input: __S(144, __c18, 0) as any as S.Schema<GetProjectCustomEnvironmentsRequest>,
+  output: __S(147, __c18, 3) as any as S.Schema<GetProjectCustomEnvironmentsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1248,7 +1248,7 @@ export const getSharedEnvVar: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<GetSharedEnvVarRequest>,
-  output: __S(1, __c0, 1) as any as S.Schema<GetSharedEnvVarResponse>,
+  output: __S(96, __c12, 0) as any as S.Schema<GetSharedEnvVarResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1265,8 +1265,8 @@ export const listSharedEnvVariable: API.OperationMethod<
   ListSharedEnvVariableError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c1, 0) as any as S.Schema<ListSharedEnvVariableRequest>,
-  output: __S(20, __c1, 4) as any as S.Schema<ListSharedEnvVariableResponse>,
+  input: __S(8, __c1, 0) as any as S.Schema<ListSharedEnvVariableRequest>,
+  output: __S(12, __c1, 4) as any as S.Schema<ListSharedEnvVariableResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1283,8 +1283,8 @@ export const removeCustomEnvironment: API.OperationMethod<
   RemoveCustomEnvironmentError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<RemoveCustomEnvironmentRequest>,
-  output: __S(149, __c9, 5) as any as S.Schema<RemoveCustomEnvironmentResponse>,
+  input: __S(16, __c2, 0) as any as S.Schema<RemoveCustomEnvironmentRequest>,
+  output: __S(77, __c9, 5) as any as S.Schema<RemoveCustomEnvironmentResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1301,8 +1301,8 @@ export const unlinkSharedEnvVariable: API.OperationMethod<
   UnlinkSharedEnvVariableError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<UnlinkSharedEnvVariableRequest>,
-  output: __S(49, __c3, 1) as any as S.Schema<UnlinkSharedEnvVariableResponse>,
+  input: __S(24, __c3, 0) as any as S.Schema<UnlinkSharedEnvVariableRequest>,
+  output: __S(25, __c3, 1) as any as S.Schema<UnlinkSharedEnvVariableResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1324,8 +1324,8 @@ export const updateCustomEnvironment: API.OperationMethod<
   UpdateCustomEnvironmentError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<UpdateCustomEnvironmentRequest>,
-  output: __S(149, __c9, 5) as any as S.Schema<UpdateCustomEnvironmentResponse>,
+  input: __S(32, __c4, 0) as any as S.Schema<UpdateCustomEnvironmentRequest>,
+  output: __S(77, __c9, 5) as any as S.Schema<UpdateCustomEnvironmentResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1347,8 +1347,8 @@ export const updateSharedEnvVariable: API.OperationMethod<
   UpdateSharedEnvVariableError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(83, __c5, 3) as any as S.Schema<UpdateSharedEnvVariableRequest>,
-  output: __S(89, __c5, 9) as any as S.Schema<UpdateSharedEnvVariableResponse>,
+  input: __S(43, __c5, 3) as any as S.Schema<UpdateSharedEnvVariableRequest>,
+  output: __S(44, __c5, 4) as any as S.Schema<UpdateSharedEnvVariableResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1368,31 +1368,6 @@ function __c0(j: number): any {
           slug: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/env/{id}", code: 200 })),
       ).annotate({ identifier: "GetSharedEnvVarRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          applyToAllCustomEnvironments: S.optional(S.Boolean),
-          comment: S.optional(S.String),
-          created: S.optional(S.String),
-          createdAt: S.optional(S.Number),
-          createdBy: S.optional(S.NullOr(S.String)),
-          customEnvironmentIds: S.optional(__S(128, __c8, 0)),
-          decrypted: S.optional(S.Boolean),
-          deletedAt: S.optional(S.Number),
-          deletedBy: S.optional(S.NullOr(S.String)),
-          id: S.optional(S.String),
-          key: S.optional(S.String),
-          lastEditedByDisplayName: S.optional(S.String),
-          lastEditedByPrincipal: S.optional(S.Unknown),
-          ownerId: S.optional(S.NullOr(S.String)),
-          projectId: S.optional(__S(128, __c8, 0)),
-          target: S.optional(__S(176, __c11, 0)),
-          type: S.optional(S.String),
-          updatedAt: S.optional(S.Number),
-          updatedBy: S.optional(S.NullOr(S.String)),
-          value: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "GetSharedEnvVarResponse" });
   }
 }
 function __c1(j: number): any {
@@ -1417,18 +1392,18 @@ function __c1(j: number): any {
           created: S.String,
           createdAt: S.optional(S.Number),
           createdBy: S.optional(S.NullOr(S.String)),
-          customEnvironmentIds: S.optional(__S(128, __c8, 0)),
+          customEnvironmentIds: S.optional(__S(64, __c8, 0)),
           decrypted: S.Boolean,
           deletedAt: S.optional(S.Number),
           deletedBy: S.optional(S.NullOr(S.String)),
           id: S.String,
           key: S.String,
           lastEditedByDisplayName: S.optional(S.String),
-          lastEditedByPrincipal: S.optional(S.Unknown),
+          lastEditedByPrincipal: S.optional(__S(90, __c11, 2)),
           ownerId: S.optional(S.NullOr(S.String)),
-          projectId: S.optional(__S(128, __c8, 0)),
-          securityIssues: __S(176, __c11, 0),
-          target: S.optional(__S(176, __c11, 0)),
+          projectId: S.optional(__S(64, __c8, 0)),
+          securityIssues: __S(112, __c14, 0),
+          target: S.optional(__S(112, __c14, 0)),
           type: S.optional(S.String),
           updatedAt: S.optional(S.Number),
           updatedBy: S.optional(S.NullOr(S.String)),
@@ -1436,7 +1411,7 @@ function __c1(j: number): any {
         }),
       ).annotate({ identifier: "ListSharedEnvVariableResponseDataItem" });
     case 2:
-      return S.Array(__S(17, __c1, 1));
+      return S.Array(__S(9, __c1, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -1448,8 +1423,8 @@ function __c1(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(18, __c1, 2),
-          pagination: __S(19, __c1, 3),
+          data: __S(10, __c1, 2),
+          pagination: __S(11, __c1, 3),
         }),
       ).annotate({ identifier: "ListSharedEnvVariableResponse" });
   }
@@ -1503,7 +1478,7 @@ function __c4(j: number): any {
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
           description: S.optional(S.String),
-          branchMatcher: S.optional(S.NullOr(__S(112, __c7, 0))),
+          branchMatcher: S.optional(S.NullOr(__S(56, __c7, 0))),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -1519,8 +1494,8 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          link: S.optional(__S(128, __c8, 0)),
-          unlink: S.optional(__S(128, __c8, 0)),
+          link: S.optional(__S(64, __c8, 0)),
+          unlink: S.optional(__S(64, __c8, 0)),
         }),
       ).annotate({ identifier: "UpdateSharedEnvVariableRequestUpdatesValueProjectIdUpdates" });
     case 1:
@@ -1528,79 +1503,28 @@ function __c5(j: number): any {
         S.Struct({
           key: S.optional(S.String),
           value: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          target: S.optional(__S(176, __c11, 0)),
-          projectId: S.optional(__S(128, __c8, 0)),
-          projectIdUpdates: S.optional(__S(80, __c5, 0)),
+          target: S.optional(__S(112, __c14, 0)),
+          projectId: S.optional(__S(64, __c8, 0)),
+          projectIdUpdates: S.optional(__S(40, __c5, 0)),
           type: S.optional(S.String),
           comment: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpdateSharedEnvVariableRequestUpdatesValue" });
     case 2:
-      return S.Record(S.String, __S(81, __c5, 1));
+      return S.Record(S.String, __S(41, __c5, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-          updates: __S(82, __c5, 2),
+          updates: __S(42, __c5, 2),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/env", code: 200 })),
       ).annotate({ identifier: "UpdateSharedEnvVariableRequest" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          action: S.optional(S.String),
-          code: S.String,
-          envVarId: S.optional(S.String),
-          envVarKey: S.optional(S.String),
-          gitBranch: S.optional(S.String),
-          key: S.optional(S.String),
-          link: S.optional(S.String),
-          message: S.String,
-          project: S.optional(S.String),
-          target: S.optional(S.Unknown),
-          value: S.optional(S.Unknown),
-        }),
-      ).annotate({ identifier: "UpdateSharedEnvVariableResponseFailedItemError" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          error: __S(84, __c5, 4),
-        }),
-      ).annotate({ identifier: "UpdateSharedEnvVariableResponseFailedItem" });
-    case 6:
-      return S.Array(__S(85, __c5, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          applyToAllCustomEnvironments: S.optional(S.Boolean),
-          comment: S.optional(S.String),
-          created: S.optional(S.String),
-          createdAt: S.optional(S.Number),
-          createdBy: S.optional(S.NullOr(S.String)),
-          customEnvironmentIds: S.optional(__S(128, __c8, 0)),
-          decrypted: S.optional(S.Boolean),
-          deletedAt: S.optional(S.Number),
-          deletedBy: S.optional(S.NullOr(S.String)),
-          id: S.optional(S.String),
-          key: S.optional(S.String),
-          lastEditedByDisplayName: S.optional(S.String),
-          lastEditedByPrincipal: S.optional(S.Unknown),
-          ownerId: S.optional(S.NullOr(S.String)),
-          projectId: S.optional(__S(128, __c8, 0)),
-          target: S.optional(__S(176, __c11, 0)),
-          type: S.optional(S.String),
-          updatedAt: S.optional(S.Number),
-          updatedBy: S.optional(S.NullOr(S.String)),
-          value: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "UpdateSharedEnvVariableResponseUpdatedItem" });
-    case 8:
-      return S.Array(__S(87, __c5, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          failed: __S(86, __c5, 6),
-          updated: __S(88, __c5, 8),
+          failed: __S(124, __c15, 4),
+          updated: __S(104, __c13, 0),
         }),
       ).annotate({ identifier: "UpdateSharedEnvVariableResponse" });
   }
@@ -1614,7 +1538,7 @@ function __c6(j: number): any {
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
           description: S.optional(S.String),
-          branchMatcher: S.optional(__S(112, __c7, 0)),
+          branchMatcher: S.optional(__S(56, __c7, 0)),
           copyEnvVarsFrom: S.optional(S.String),
         }).pipe(
           T.Http({ method: "POST", uri: "/v9/projects/{idOrName}/custom-environments", code: 200 }),
@@ -1658,7 +1582,7 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "CreateCustomEnvironmentResponseDomainsItemVerificationItem" });
     case 2:
-      return S.Array(__S(145, __c9, 1));
+      return S.Array(__S(73, __c9, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -1671,20 +1595,20 @@ function __c9(j: number): any {
           redirect: S.optional(S.NullOr(S.String)),
           redirectStatusCode: S.optional(S.NullOr(S.Number)),
           updatedAt: S.optional(S.Number),
-          verification: S.optional(__S(146, __c9, 2)),
+          verification: S.optional(__S(74, __c9, 2)),
           verified: S.Boolean,
         }),
       ).annotate({ identifier: "CreateCustomEnvironmentResponseDomainsItem" });
     case 4:
-      return S.Array(__S(147, __c9, 3));
+      return S.Array(__S(75, __c9, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          branchMatcher: S.optional(__S(144, __c9, 0)),
+          branchMatcher: S.optional(__S(72, __c9, 0)),
           createdAt: S.Number,
-          currentDeploymentAliases: S.optional(__S(128, __c8, 0)),
+          currentDeploymentAliases: S.optional(__S(64, __c8, 0)),
           description: S.optional(S.String),
-          domains: S.optional(__S(148, __c9, 4)),
+          domains: S.optional(__S(76, __c9, 4)),
           id: S.String,
           slug: S.String,
           type: S.String,
@@ -1704,74 +1628,23 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "CreateSharedEnvVariableRequestEvsItem" });
     case 1:
-      return S.Array(__S(160, __c10, 0));
+      return S.Array(__S(80, __c10, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-          evs: __S(161, __c10, 1),
+          evs: __S(81, __c10, 1),
           type: S.optional(S.String),
-          target: S.optional(__S(176, __c11, 0)),
-          projectId: S.optional(__S(128, __c8, 0)),
+          target: S.optional(__S(112, __c14, 0)),
+          projectId: S.optional(__S(64, __c8, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/env", code: 200 })),
       ).annotate({ identifier: "CreateSharedEnvVariableRequest" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          applyToAllCustomEnvironments: S.optional(S.Boolean),
-          comment: S.optional(S.String),
-          created: S.optional(S.String),
-          createdAt: S.optional(S.Number),
-          createdBy: S.optional(S.NullOr(S.String)),
-          customEnvironmentIds: S.optional(__S(128, __c8, 0)),
-          decrypted: S.optional(S.Boolean),
-          deletedAt: S.optional(S.Number),
-          deletedBy: S.optional(S.NullOr(S.String)),
-          id: S.optional(S.String),
-          key: S.optional(S.String),
-          lastEditedByDisplayName: S.optional(S.String),
-          lastEditedByPrincipal: S.optional(S.Unknown),
-          ownerId: S.optional(S.NullOr(S.String)),
-          projectId: S.optional(__S(128, __c8, 0)),
-          target: S.optional(__S(176, __c11, 0)),
-          type: S.optional(S.String),
-          updatedAt: S.optional(S.Number),
-          updatedBy: S.optional(S.NullOr(S.String)),
-          value: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "CreateSharedEnvVariableResponseCreatedItem" });
-    case 4:
-      return S.Array(__S(163, __c10, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.optional(S.String),
-          code: S.String,
-          envVarId: S.optional(S.String),
-          envVarKey: S.optional(S.String),
-          gitBranch: S.optional(S.String),
-          key: S.optional(S.String),
-          link: S.optional(S.String),
-          message: S.String,
-          project: S.optional(S.String),
-          target: S.optional(S.Unknown),
-          value: S.optional(S.Unknown),
-        }),
-      ).annotate({ identifier: "CreateSharedEnvVariableResponseFailedItemError" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          error: __S(165, __c10, 5),
-        }),
-      ).annotate({ identifier: "CreateSharedEnvVariableResponseFailedItem" });
-    case 7:
-      return S.Array(__S(166, __c10, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          created: __S(164, __c10, 4),
-          failed: __S(167, __c10, 7),
+          created: __S(104, __c13, 0),
+          failed: __S(124, __c15, 4),
         }),
       ).annotate({ identifier: "CreateSharedEnvVariableResponse" });
   }
@@ -1779,7 +1652,30 @@ function __c10(j: number): any {
 function __c11(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          avatar: S.optional(S.String),
+          id: S.String,
+          name: S.optional(S.NullOr(S.String)),
+          type: S.String,
+          username: S.String,
+        }),
+      ).annotate({
+        identifier: "CreateSharedEnvVariableResponseCreatedItemLastEditedByPrincipalCase0",
+      });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          avatar: S.optional(S.String),
+          id: S.String,
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({
+        identifier: "CreateSharedEnvVariableResponseCreatedItemLastEditedByPrincipalCase1",
+      });
+    case 2:
+      return S.Union([__S(88, __c11, 0), __S(89, __c11, 1)]);
   }
 }
 function __c12(j: number): any {
@@ -1787,12 +1683,49 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          teamId: S.optional(S.String.pipe(T.Query())),
-          slug: S.optional(S.String.pipe(T.Query())),
-          ids: __S(128, __c8, 0),
-        }).pipe(T.Http({ method: "DELETE", uri: "/v1/env", code: 200 })),
-      ).annotate({ identifier: "DeleteSharedEnvVariableRequest" });
+          applyToAllCustomEnvironments: S.optional(S.Boolean),
+          comment: S.optional(S.String),
+          created: S.optional(S.String),
+          createdAt: S.optional(S.Number),
+          createdBy: S.optional(S.NullOr(S.String)),
+          customEnvironmentIds: S.optional(__S(64, __c8, 0)),
+          decrypted: S.optional(S.Boolean),
+          deletedAt: S.optional(S.Number),
+          deletedBy: S.optional(S.NullOr(S.String)),
+          id: S.optional(S.String),
+          key: S.optional(S.String),
+          lastEditedByDisplayName: S.optional(S.String),
+          lastEditedByPrincipal: S.optional(__S(90, __c11, 2)),
+          ownerId: S.optional(S.NullOr(S.String)),
+          projectId: S.optional(__S(64, __c8, 0)),
+          target: S.optional(__S(112, __c14, 0)),
+          type: S.optional(S.String),
+          updatedAt: S.optional(S.Number),
+          updatedBy: S.optional(S.NullOr(S.String)),
+          value: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "CreateSharedEnvVariableResponseCreatedItem" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(96, __c12, 0));
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([__S(112, __c14, 0), S.String]);
     case 1:
+      return S.Union([S.String, __S(112, __c14, 0)]);
+    case 2:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
@@ -1804,28 +1737,40 @@ function __c12(j: number): any {
           link: S.optional(S.String),
           message: S.String,
           project: S.optional(S.String),
-          target: S.optional(S.Unknown),
-          value: S.optional(S.Unknown),
+          target: S.optional(__S(120, __c15, 0)),
+          value: S.optional(__S(121, __c15, 1)),
         }),
-      ).annotate({ identifier: "DeleteSharedEnvVariableResponseFailedItemError" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          error: __S(193, __c12, 1),
-        }),
-      ).annotate({ identifier: "DeleteSharedEnvVariableResponseFailedItem" });
+      ).annotate({ identifier: "CreateSharedEnvVariableResponseFailedItemError" });
     case 3:
-      return S.Array(__S(194, __c12, 2));
-    case 4:
       return S.suspend(() =>
         S.Struct({
-          deleted: __S(128, __c8, 0),
-          failed: __S(195, __c12, 3),
+          error: __S(122, __c15, 2),
+        }),
+      ).annotate({ identifier: "CreateSharedEnvVariableResponseFailedItem" });
+    case 4:
+      return S.Array(__S(123, __c15, 3));
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+          ids: __S(64, __c8, 0),
+        }).pipe(T.Http({ method: "DELETE", uri: "/v1/env", code: 200 })),
+      ).annotate({ identifier: "DeleteSharedEnvVariableRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          deleted: __S(64, __c8, 0),
+          failed: __S(124, __c15, 4),
         }),
       ).annotate({ identifier: "DeleteSharedEnvVariableResponse" });
   }
 }
-function __c13(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1844,7 +1789,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "GetCustomEnvironmentRequest" });
   }
 }
-function __c14(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1864,12 +1809,12 @@ function __c14(j: number): any {
         }),
       ).annotate({ identifier: "GetProjectCustomEnvironmentsResponseAccountLimit" });
     case 2:
-      return S.Array(__S(149, __c9, 5));
+      return S.Array(__S(77, __c9, 5));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          accountLimit: __S(225, __c14, 1),
-          environments: __S(226, __c14, 2),
+          accountLimit: __S(145, __c18, 1),
+          environments: __S(146, __c18, 2),
         }),
       ).annotate({ identifier: "GetProjectCustomEnvironmentsResponse" });
   }

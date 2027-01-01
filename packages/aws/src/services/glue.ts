@@ -2297,7 +2297,7 @@ export interface SourceControlDetails {
   Folder?: string | undefined;
   LastCommitId?: string | undefined;
   AuthStrategy?: SourceControlAuthStrategy | undefined;
-  AuthToken?: string | undefined;
+  AuthToken?: redacted.Redacted<string> | undefined;
 }
 export type MaintenanceWindow = string;
 export type AutoUpgradeStatus =
@@ -8163,7 +8163,7 @@ export interface UpdateJobFromSourceControlRequest {
   Folder?: string | undefined;
   CommitId?: string | undefined;
   AuthStrategy?: SourceControlAuthStrategy | undefined;
-  AuthToken?: string | undefined;
+  AuthToken?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateJobFromSourceControlResponse {
   JobName?: string | undefined;
@@ -8220,7 +8220,7 @@ export interface UpdateSourceControlFromJobRequest {
   Folder?: string | undefined;
   CommitId?: string | undefined;
   AuthStrategy?: SourceControlAuthStrategy | undefined;
-  AuthToken?: string | undefined;
+  AuthToken?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateSourceControlFromJobResponse {
   JobName?: string | undefined;
@@ -26010,7 +26010,7 @@ function __c319(j: number): any {
           Folder: S.optional(S.String),
           CommitId: S.optional(S.String),
           AuthStrategy: S.optional(S.String),
-          AuthToken: S.optional(S.String),
+          AuthToken: S.optional(SensitiveString),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateJobFromSourceControlRequest" });
   }
@@ -26085,7 +26085,7 @@ function __c324(j: number): any {
           Folder: S.optional(S.String),
           CommitId: S.optional(S.String),
           AuthStrategy: S.optional(S.String),
-          AuthToken: S.optional(S.String),
+          AuthToken: S.optional(SensitiveString),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "UpdateSourceControlFromJobRequest" });
   }
@@ -28514,7 +28514,7 @@ function __c383(j: number): any {
           Folder: S.optional(S.String),
           LastCommitId: S.optional(S.String),
           AuthStrategy: S.optional(S.String),
-          AuthToken: S.optional(S.String),
+          AuthToken: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "SourceControlDetails" });
   }

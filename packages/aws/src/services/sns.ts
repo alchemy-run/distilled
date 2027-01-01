@@ -452,7 +452,7 @@ export type Token = string;
 export type AuthenticateOnUnsubscribe = string;
 export interface ConfirmSubscriptionInput {
   TopicArn: string;
-  Token: string;
+  Token: redacted.Redacted<string>;
   AuthenticateOnUnsubscribe?: string | undefined;
 }
 export type SubscriptionARN = string;
@@ -817,7 +817,7 @@ export interface UntagResourceResponse {}
 export type OTPCode = string;
 export interface VerifySMSSandboxPhoneNumberInput {
   PhoneNumber: redacted.Redacted<string>;
-  OneTimePassword: string;
+  OneTimePassword: redacted.Redacted<string>;
 }
 export interface VerifySMSSandboxPhoneNumberResult {}
 export type AddPermissionError =
@@ -2810,7 +2810,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           TopicArn: S.String,
-          Token: S.String,
+          Token: SensitiveString,
           AuthenticateOnUnsubscribe: S.optional(S.String),
         }).pipe(T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "ConfirmSubscriptionInput" });
@@ -3534,7 +3534,7 @@ function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ PhoneNumber: SensitiveString, OneTimePassword: S.String }).pipe(
+        S.Struct({ PhoneNumber: SensitiveString, OneTimePassword: SensitiveString }).pipe(
           T.all(ns, T.Http({ method: "POST", uri: "/" }), svc, auth, proto, ver, rules),
         ),
       ).annotate({ identifier: "VerifySMSSandboxPhoneNumberInput" });

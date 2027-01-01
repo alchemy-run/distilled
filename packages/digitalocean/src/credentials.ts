@@ -9,6 +9,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -50,17 +51,25 @@ export const ApiBaseUrls = /*@__PURE__*/ Context.Reference<Effect.Effect<BaseUrl
   { defaultValue: () => Effect.succeed({ apiBaseUrl: DEFAULT_API_BASE_URL }) },
 );
 
-const configLayer = (config: Config): Layer.Layer<Credentials> =>
-  Layer.mergeAll(
-    Layer.succeed(Credentials, Effect.succeed(config)),
-    Layer.succeed(
-      ApiBaseUrls,
-      Effect.succeed({
-        apiBaseUrl: config.apiBaseUrl,
-        inferenceBaseUrl: config.inferenceBaseUrl,
-        actionsBaseUrl: config.actionsBaseUrl,
-      }),
-    ),
+const configLayer = (config: Config): Layer.Layer<Credentials, ConfigError> =>
+  Layer.unwrap(
+    Effect.gen(function* () {
+      const baseUrls: BaseUrls = {
+        apiBaseUrl: yield* checkBaseUrl("DigitalOcean apiBaseUrl", config.apiBaseUrl),
+        inferenceBaseUrl:
+          config.inferenceBaseUrl === undefined
+            ? undefined
+            : yield* checkBaseUrl("DigitalOcean inferenceBaseUrl", config.inferenceBaseUrl),
+        actionsBaseUrl:
+          config.actionsBaseUrl === undefined
+            ? undefined
+            : yield* checkBaseUrl("DigitalOcean actionsBaseUrl", config.actionsBaseUrl),
+      };
+      return Layer.mergeAll(
+        Layer.succeed(Credentials, Effect.succeed({ ...config, ...baseUrls })),
+        Layer.succeed(ApiBaseUrls, Effect.succeed(baseUrls)),
+      );
+    }),
   );
 
 /** Layer from a redacted API token + optional base URLs. */
@@ -71,7 +80,7 @@ export const fromApiKey = (config: {
   readonly spacesSecretAccessKey?: Redacted.Redacted<string>;
   readonly inferenceBaseUrl?: string;
   readonly actionsBaseUrl?: string;
-}): Layer.Layer<Credentials> =>
+}): Layer.Layer<Credentials, ConfigError> =>
   configLayer({
     apiKey: config.apiKey,
     apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,

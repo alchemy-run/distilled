@@ -1,0 +1,36 @@
+{
+  "description": "The published support responses are bare objects without detailed schemas. Preserve their complete JSON instead of inventing ticket/message fields.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.support#ResponseObject",
+      "value": {
+        "type": "map",
+        "key": {
+          "target": "smithy.api#String"
+        },
+        "value": {
+          "target": "smithy.api#Document"
+        },
+        "traits": {
+          "smithy.api#documentation": "Support response object. The server's inner fields are not fully specified."
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.instabox.support#ListSupportTicketsResponse/members/body/target",
+      "value": "com.instabox.support#ResponseObject"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.instabox.support#GetSupportTicketResponse/members/body/target",
+      "value": "com.instabox.support#ResponseObject"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.instabox.support#ReplySupportTicketResponse/members/body/target",
+      "value": "com.instabox.support#ResponseObject"
+    }
+  ]
+}

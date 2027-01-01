@@ -95,6 +95,7 @@ const OPERATIONS: DocsNames["operations"] = {
   "GET /v1/instances/{id}/metrics": "getInstanceMetrics",
   "GET /v1/instances/{id}/events": "listInstanceEvents",
   "POST /v1/instances/{id}/signed-url": "createInstanceSignedUrl",
+  "POST /v1/instances/{id}/signed-url/revoke": "revokeInstanceSignedUrl",
   "GET /v1/instances/{id}/public-ports": "listInstancePublicPorts",
   "POST /v1/instances/{id}/public-ports": "createInstancePublicPort",
   "DELETE /v1/instances/{id}/public-ports/{port}": "deleteInstancePublicPort",

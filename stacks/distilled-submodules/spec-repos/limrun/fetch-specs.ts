@@ -1,54 +1,54 @@
 #!/usr/bin/env node
 /**
- * Mirrors the Limrun API spec into ../specs/.
+ * Fetches Limrun's OpenAPI document to ../specs/.
  *
- * Limrun publishes no canonical OpenAPI document. The public description of
- * its control-plane API is the endpoint contract the official Go SDK keeps
- * at `testdata/openapi.yaml` in limrun-inc/go-sdk. Only that file is
- * downloaded, straight from raw.githubusercontent.com — the upstream
- * repository is never cloned.
+ * Limrun's website hosts it, without authentication.
  *
  * Usage:
  *   node fetch-specs.ts
  *
- * The spec is saved to:
- *   ../specs/openapi.yaml
+ * The specs are saved to:
+ *   ../specs/openapi.json
  */
 
-import { mkdirSync } from "fs";
-import { writeFile } from "fs/promises";
-
-/** Upstream repository, as `<owner>/<repo>`. */
-const REPO = "limrun-inc/go-sdk";
-/** Branch (or tag/commit) to mirror. */
-const REF = "main";
-/** Path within {@link REPO}. */
-const PATH = "testdata/openapi.yaml";
+import { mkdir, rm, writeFile } from "fs/promises";
 
 const SPECS_DIR = "../specs";
-const OUTPUT_PATH = `${SPECS_DIR}/openapi.yaml`;
 
-mkdirSync(SPECS_DIR, { recursive: true });
+const SPECS = {
+  "openapi.json": "https://limrun.com/openapi.json",
+};
 
-async function main() {
-  const url = `https://raw.githubusercontent.com/${REPO}/${REF}/${PATH}`;
+async function fetchSpec(url: string): Promise<Record<string, any>> {
   console.log(`Fetching ${url}...`);
-
-  const response = await fetch(url);
+  const response = await fetch(url, {
+    headers: { accept: "application/json", "user-agent": "distilled.cloud-limrun-spec-mirror" },
+  });
   if (!response.ok) {
     throw new Error(`Failed to fetch ${url}: ${response.status} ${response.statusText}`);
   }
-
-  const text = await response.text();
-
-  if (!/^openapi: ['"]?3\./m.test(text) || !/^paths:/m.test(text)) {
-    throw new Error(`${url} returned a body without top-level \`openapi\`/\`paths\``);
+  const spec = (await response.json()) as Record<string, any>;
+  if (typeof spec.openapi !== "string" || Object.keys(spec.paths ?? {}).length === 0) {
+    throw new Error(`${url} returned JSON without \`openapi\`/\`paths\``);
   }
+  // Names that collide are numbered in document order.
+  spec.paths = Object.fromEntries(
+    Object.entries(spec.paths).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)),
+  );
+  return spec;
+}
 
-  console.log(`Writing ${OUTPUT_PATH}...`);
-  await writeFile(OUTPUT_PATH, text.endsWith("\n") ? text : `${text}\n`);
+async function main() {
+  const specs: Array<readonly [file: string, spec: Record<string, any>]> = [];
+  for (const [file, url] of Object.entries(SPECS)) specs.push([file, await fetchSpec(url)]);
 
-  console.log(`Done! ${text.match(/^  \/\S+:$/gm)?.length ?? 0} paths`);
+  await rm(SPECS_DIR, { recursive: true, force: true });
+  await mkdir(SPECS_DIR, { recursive: true });
+  for (const [file, spec] of specs) {
+    await writeFile(`${SPECS_DIR}/${file}`, JSON.stringify(spec, null, 2) + "\n");
+    console.log(`  ${file}: OpenAPI ${spec.openapi}, ${Object.keys(spec.paths).length} paths`);
+  }
+  console.log("Done!");
 }
 
 main().catch((err) => {

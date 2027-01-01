@@ -3765,7 +3765,7 @@ export type IfMatchSize = number;
 export interface DeleteObjectRequest {
   Bucket: string;
   Key: string;
-  MFA?: string | undefined;
+  MFA?: redacted.Redacted<string> | undefined;
   VersionId?: string | undefined;
   RequestPayer?: RequestPayer | undefined;
   BypassGovernanceRetention?: boolean | undefined;
@@ -3813,7 +3813,7 @@ export interface Delete {
 export interface DeleteObjectsRequest {
   Bucket: string;
   Delete: Delete;
-  MFA?: string | undefined;
+  MFA?: redacted.Redacted<string> | undefined;
   RequestPayer?: RequestPayer | undefined;
   BypassGovernanceRetention?: boolean | undefined;
   ExpectedBucketOwner?: string | undefined;
@@ -5585,7 +5585,7 @@ export interface PutBucketVersioningRequest {
   Bucket: string;
   ContentMD5?: string | undefined;
   ChecksumAlgorithm?: ChecksumAlgorithm | undefined;
-  MFA?: string | undefined;
+  MFA?: redacted.Redacted<string> | undefined;
   VersioningConfiguration: VersioningConfiguration;
   ExpectedBucketOwner?: string | undefined;
 }
@@ -17525,7 +17525,7 @@ function __c63(j: number): any {
           ChecksumAlgorithm: S.optional(S.String).pipe(
             T.HttpHeader("x-amz-sdk-checksum-algorithm"),
           ),
-          MFA: S.optional(S.String).pipe(T.HttpHeader("x-amz-mfa")),
+          MFA: S.optional(SensitiveString).pipe(T.HttpHeader("x-amz-mfa")),
           VersioningConfiguration: __S(2016, __c63, 0)
             .pipe(T.HttpPayload(), T.XmlName("VersioningConfiguration"))
             .annotate({ identifier: "VersioningConfiguration" }),
@@ -20021,7 +20021,7 @@ function __c112(j: number): any {
         S.Struct({
           Bucket: S.String.pipe(T.HttpLabel("Bucket"), T.ContextParam("Bucket")),
           Key: S.String.pipe(T.HttpLabel("Key"), T.ContextParam("Key")),
-          MFA: S.optional(S.String).pipe(T.HttpHeader("x-amz-mfa")),
+          MFA: S.optional(SensitiveString).pipe(T.HttpHeader("x-amz-mfa")),
           VersionId: S.optional(S.String).pipe(T.HttpQuery("versionId")),
           RequestPayer: S.optional(S.String).pipe(T.HttpHeader("x-amz-request-payer")),
           BypassGovernanceRetention: S.optional(S.Boolean).pipe(
@@ -20120,7 +20120,7 @@ function __c114(j: number): any {
           Delete: __S(3650, __c114, 2)
             .pipe(T.HttpPayload(), T.XmlName("Delete"))
             .annotate({ identifier: "Delete" }),
-          MFA: S.optional(S.String).pipe(T.HttpHeader("x-amz-mfa")),
+          MFA: S.optional(SensitiveString).pipe(T.HttpHeader("x-amz-mfa")),
           RequestPayer: S.optional(S.String).pipe(T.HttpHeader("x-amz-request-payer")),
           BypassGovernanceRetention: S.optional(S.Boolean).pipe(
             T.HttpHeader("x-amz-bypass-governance-retention"),
