@@ -195,7 +195,6 @@ export type BlockchainETH = "eth";
 export type BlockchainPOLYGON = "polygon";
 export type BlockchainBASE = "base";
 export type BlockchainARBITRUM = "arbitrum";
-export type BlockchainMONAD = "monad";
 export type BlockchainTEMPO = "tempo";
 export type OperationalBlockchain =
   | BlockchainSOLANA
@@ -203,7 +202,6 @@ export type OperationalBlockchain =
   | BlockchainPOLYGON
   | BlockchainBASE
   | BlockchainARBITRUM
-  | BlockchainMONAD
   | BlockchainTEMPO;
 export interface CreatePlanRequest {
   name: string;
@@ -278,16 +276,7 @@ export interface GetSubscriptionsRequest {
   /** - can be the id or the plan code */
   planId: string;
 }
-export type Blockchain =
-  | "solana"
-  | "eth"
-  | "polygon"
-  | "base"
-  | "user"
-  | "arbitrum"
-  | "stellar"
-  | "monad"
-  | "tempo";
+export type Blockchain = "solana" | "eth" | "polygon" | "base" | "user" | "arbitrum" | "tempo";
 export type SubscriptionStatus =
   | "Active"
   | "Canceled"

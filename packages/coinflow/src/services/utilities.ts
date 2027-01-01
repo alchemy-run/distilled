@@ -53,16 +53,7 @@ export class PreconditionFailed
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export type Blockchain =
-  | "solana"
-  | "eth"
-  | "polygon"
-  | "base"
-  | "user"
-  | "arbitrum"
-  | "stellar"
-  | "monad"
-  | "tempo";
+export type Blockchain = "solana" | "eth" | "polygon" | "base" | "user" | "arbitrum" | "tempo";
 export interface GetContractAddressesRequest {
   /** - Blockchain to get the contract address of */
   blockchain: Blockchain | (string & {});
