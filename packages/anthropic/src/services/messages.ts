@@ -2025,26 +2025,14 @@ export type StopReason =
   | "refusal"
   | "model_context_window_exceeded"
   | "schema_enforcement_failed";
-/** The request could enable cyber harm, such as malware or exploit development. Benign cybersecurity work can also trigger this category. */
-export type RefusalCategoryCase0 = "cyber";
-/** The request could enable biological harm, such as dangerous lab methods. Beneficial life sciences work can also trigger this category. */
-export type RefusalCategoryCase1 = "bio";
-/** The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category. */
-export type RefusalCategoryCase2 = "frontier_llm";
-/** The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking). */
-export type RefusalCategoryCase3 = "reasoning_extraction";
-/** The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category. */
-export type RefusalCategoryCase4 = "general_harms";
-/** The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category. */
-export type RefusalCategoryCase5 = "cryptanalysis";
 /** The policy category that triggered a refusal. */
 export type RefusalCategory =
-  | RefusalCategoryCase0
-  | RefusalCategoryCase1
-  | RefusalCategoryCase2
-  | RefusalCategoryCase3
-  | RefusalCategoryCase4
-  | RefusalCategoryCase5;
+  | "cyber"
+  | "bio"
+  | "frontier_llm"
+  | "reasoning_extraction"
+  | "general_harms"
+  | "cryptanalysis";
 export type RefusalStopDetailsType = "refusal";
 /** Structured information about a refusal. */
 export interface RefusalStopDetails {
@@ -2496,13 +2484,13 @@ export const createMessage: API.StreamableOperationMethod<
   MessageStreamEvent
 > = /*@__PURE__*/ API.makeStreamable(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<CreateMessageRequest>,
-  output: __S(269, __c8, 13) as any as S.Schema<Message>,
+  output: __S(268, __c8, 12) as any as S.Schema<Message>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
   retry: Retry.Retry,
   framing: T.sse,
-  items: __S(283, __c8, 27),
+  items: __S(282, __c8, 26),
   streamInput: { stream: true },
   telemetry: TELEMETRY,
   span: "CreateMessage",
@@ -3880,73 +3868,71 @@ function __c8(j: number): any {
     case 0:
       return S.Array(__S(255, __c7, 31));
     case 1:
-      return S.Union([S.String, S.String, S.String, S.String, S.String, S.String]);
-    case 2:
       return S.suspend(() =>
         S.Struct({
-          category: S.NullOr(__S(257, __c8, 1)),
+          category: S.NullOr(S.String),
           explanation: S.NullOr(S.String),
           type: S.String,
         }),
       ).annotate({ identifier: "RefusalStopDetails" });
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           ephemeral_1h_input_tokens: S.Number,
           ephemeral_5m_input_tokens: S.Number,
         }),
       ).annotate({ identifier: "CacheCreation" });
-    case 4:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           thinking_tokens: S.Number,
         }),
       ).annotate({ identifier: "OutputTokensDetails" });
-    case 5:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           web_fetch_requests: S.Number,
           web_search_requests: S.Number,
         }),
       ).annotate({ identifier: "ServerToolUsage" });
-    case 6:
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          cache_creation: S.NullOr(__S(259, __c8, 3)),
+          cache_creation: S.NullOr(__S(258, __c8, 2)),
           cache_creation_input_tokens: S.NullOr(S.Number),
           cache_read_input_tokens: S.NullOr(S.Number),
           inference_geo: S.NullOr(S.String),
           input_tokens: S.Number,
           output_tokens: S.Number,
-          output_tokens_details: S.NullOr(__S(260, __c8, 4)),
-          server_tool_use: S.NullOr(__S(261, __c8, 5)),
+          output_tokens_details: S.NullOr(__S(259, __c8, 3)),
+          server_tool_use: S.NullOr(__S(260, __c8, 4)),
           service_tier: S.NullOr(S.String),
           speed: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "Usage" });
-    case 7:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           cache_missed_input_tokens: S.Number,
           type: S.String,
         }),
       ).annotate({ identifier: "CacheMissModelChanged" });
-    case 8:
+    case 7:
       return S.Union([
-        __S(263, __c8, 7),
-        __S(263, __c8, 7),
-        __S(263, __c8, 7),
-        __S(263, __c8, 7),
+        __S(262, __c8, 6),
+        __S(262, __c8, 6),
+        __S(262, __c8, 6),
+        __S(262, __c8, 6),
         __S(122, __c3, 26),
         __S(122, __c3, 26),
       ]);
-    case 9:
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          cache_miss_reason: S.NullOr(__S(264, __c8, 8)),
+          cache_miss_reason: S.NullOr(__S(263, __c8, 7)),
         }),
       ).annotate({ identifier: "Diagnostics" });
-    case 10:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           skill_id: S.String,
@@ -3954,17 +3940,17 @@ function __c8(j: number): any {
           version: S.String,
         }),
       ).annotate({ identifier: "ContainerSkill" });
+    case 10:
+      return S.Array(__S(265, __c8, 9));
     case 11:
-      return S.Array(__S(266, __c8, 10));
-    case 12:
       return S.suspend(() =>
         S.Struct({
           expires_at: S.String,
           id: S.String,
-          skills: S.NullOr(__S(267, __c8, 11)),
+          skills: S.NullOr(__S(266, __c8, 10)),
         }),
       ).annotate({ identifier: "Container" });
-    case 13:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -3974,48 +3960,48 @@ function __c8(j: number): any {
           model: S.String,
           stop_reason: S.NullOr(S.String),
           stop_sequence: S.NullOr(S.String),
-          stop_details: S.NullOr(__S(258, __c8, 2)),
-          usage: __S(262, __c8, 6),
-          diagnostics: S.NullOr(__S(265, __c8, 9)),
-          container: S.NullOr(__S(268, __c8, 12)),
+          stop_details: S.NullOr(__S(257, __c8, 1)),
+          usage: __S(261, __c8, 5),
+          diagnostics: S.NullOr(__S(264, __c8, 8)),
+          container: S.NullOr(__S(267, __c8, 11)),
         }),
       ).annotate({ identifier: "Message" });
-    case 14:
+    case 13:
       return S.suspend(() =>
         S.Struct({
-          message: __S(269, __c8, 13),
+          message: __S(268, __c8, 12),
           type: S.String,
         }),
       ).annotate({ identifier: "MessageStartEvent" });
-    case 15:
+    case 14:
       return S.suspend(() =>
         S.Struct({
-          container: S.NullOr(__S(268, __c8, 12)),
-          stop_details: S.NullOr(__S(258, __c8, 2)),
+          container: S.NullOr(__S(267, __c8, 11)),
+          stop_details: S.NullOr(__S(257, __c8, 1)),
           stop_reason: S.NullOr(S.String),
           stop_sequence: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "MessageDelta" });
-    case 16:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           cache_creation_input_tokens: S.NullOr(S.Number),
           cache_read_input_tokens: S.NullOr(S.Number),
           input_tokens: S.NullOr(S.Number),
           output_tokens: S.Number,
-          output_tokens_details: S.NullOr(__S(260, __c8, 4)),
-          server_tool_use: S.NullOr(__S(261, __c8, 5)),
+          output_tokens_details: S.NullOr(__S(259, __c8, 3)),
+          server_tool_use: S.NullOr(__S(260, __c8, 4)),
         }),
       ).annotate({ identifier: "MessageDeltaUsage" });
-    case 17:
+    case 16:
       return S.suspend(() =>
         S.Struct({
-          delta: __S(271, __c8, 15),
+          delta: __S(270, __c8, 14),
           type: S.String,
-          usage: __S(272, __c8, 16),
+          usage: __S(271, __c8, 15),
         }),
       ).annotate({ identifier: "MessageDeltaEvent" });
-    case 18:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           content_block: __S(255, __c7, 31),
@@ -4023,72 +4009,72 @@ function __c8(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "ContentBlockStartEvent" });
-    case 19:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           text: S.String,
           type: S.String,
         }),
       ).annotate({ identifier: "TextContentBlockDelta" });
-    case 20:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           partial_json: S.String,
           type: S.String,
         }),
       ).annotate({ identifier: "InputJsonContentBlockDelta" });
-    case 21:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           citation: __S(228, __c7, 4),
           type: S.String,
         }),
       ).annotate({ identifier: "CitationsDelta" });
-    case 22:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           thinking: S.String,
           type: S.String,
         }),
       ).annotate({ identifier: "ThinkingContentBlockDelta" });
-    case 23:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           signature: S.String,
           type: S.String,
         }),
       ).annotate({ identifier: "SignatureContentBlockDelta" });
-    case 24:
+    case 23:
       return S.Union([
+        __S(274, __c8, 18),
         __S(275, __c8, 19),
         __S(276, __c8, 20),
         __S(277, __c8, 21),
         __S(278, __c8, 22),
-        __S(279, __c8, 23),
       ]);
-    case 25:
+    case 24:
       return S.suspend(() =>
         S.Struct({
-          delta: __S(280, __c8, 24),
+          delta: __S(279, __c8, 23),
           index: S.Number,
           type: S.String,
         }),
       ).annotate({ identifier: "ContentBlockDeltaEvent" });
-    case 26:
+    case 25:
       return S.suspend(() =>
         S.Struct({
           index: S.Number,
           type: S.String,
         }),
       ).annotate({ identifier: "ContentBlockStopEvent" });
-    case 27:
+    case 26:
       return S.Union([
-        __S(270, __c8, 14),
-        __S(273, __c8, 17),
+        __S(269, __c8, 13),
+        __S(272, __c8, 16),
         __S(122, __c3, 26),
-        __S(274, __c8, 18),
+        __S(273, __c8, 17),
+        __S(280, __c8, 24),
         __S(281, __c8, 25),
-        __S(282, __c8, 26),
       ]);
   }
 }

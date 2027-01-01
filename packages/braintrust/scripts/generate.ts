@@ -1,6 +1,17 @@
 #!/usr/bin/env -S node --conditions=bun
+/**
+ * generate — compile the Braintrust Smithy models (one per spec tag,
+ * converted in-process by scripts/convert.ts) into the Braintrust Effect SDK.
+ *
+ * Output: src/services/<tag_slug>.ts  +  src/services/index.ts
+ *
+ * The RFC-6902 patches in patches/<model>/*.json apply to the Smithy models
+ * via finalizeConvert in scripts/convert.ts — never here.
+ */
+
 import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
+import { streamsOutput } from "@distilled.cloud/dev/codegen/members";
 import {
   ERROR_MATCHERS_TRAIT,
   NULLABLE_TRAIT,
@@ -33,10 +44,11 @@ const spec: SdkSpec = {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
 
-  union: ({ name, caseTargets, tsRef }) => [
-    `export type ${name} = ${caseTargets.map(tsRef).join(" | ") || "unknown"};`,
-    `export const ${name} = S.Unknown as any as S.Schema<${name}>;\n`,
-  ],
+  // `oneOf` unions (function data, prompt messages, automation configs) get
+  // a schema per arm: that is what lets the protocol wrap a sensitive member
+  // inside one (a websocket function's `credentials_secret`) in Redacted,
+  // and what validating response modes check against.
+  unionStyle: "untagged",
 
   paginationProfiles: {
     keyset: {
@@ -47,12 +59,23 @@ const spec: SdkSpec = {
       strategy: "paginateCursor",
       itemsFallback: "events",
     },
+    // The two token lists that ignore their paging parameters
+    // (patches/*/single-page-lists.patch.json): core's default strategy
+    // reads them in one request.
+    single: {
+      itemsFallback: "objects",
+    },
   },
   paginationProfileFor: (trait) => trait?.mode,
 
   sourceNote: ".generated-specs (specs/spec-mirror-braintrust/specs/openapi.json)",
 
+  // An operation whose patch makes it stream Server-Sent Events
+  // (`functions/invoke-function-stream`, `evals/eval-stream`) generates as
+  // API.makeStreamable with the SSE framing in src/traits.ts.
+  streams: true,
   operationDecl: {
+    extraConfig: (ctx) => (streamsOutput(ctx.op.def.traits) ? ["framing: T.sse"] : []),
     contextType: "BraintrustOpContext",
     commonErrorType: "BraintrustOpError",
     serviceErrors: "BraintrustServiceErrors",

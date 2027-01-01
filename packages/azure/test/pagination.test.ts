@@ -18,6 +18,7 @@ import { describe, expect, test } from "vitest";
 import { ARM_SCOPE, check, Credentials, fromClientSecret } from "../src/credentials.ts";
 import * as Retry from "../src/retry.ts";
 import { ListServers } from "../src/services/analysisservices.ts";
+import { ListEntities } from "../src/services/management.ts";
 import { ListResourceGroups } from "../src/services/resources.ts";
 import * as blob from "../src/services/storage-blob.ts";
 
@@ -84,6 +85,22 @@ const collect = <A, E>(
 const json = (body: unknown): Canned => ({ body: JSON.stringify(body) });
 
 describe("nextLink pagination", () => {
+  test("an operation with nextLinkMethod POST fetches its next page with POST", async () => {
+    const page2 = `${ARM}/providers/Microsoft.Management/getEntities?api-version=2023-04-01&%24skipToken=page2`;
+    const { calls, layer } = fakePages([
+      json({ value: [{ name: "root" }], nextLink: page2 }),
+      json({ value: [{ name: "sub-1" }] }),
+    ]);
+
+    const items = await collect(ListEntities.items({ _top: 1 }), layer);
+
+    expect(items.map((e) => e.name)).toEqual(["root", "sub-1"]);
+    expect(calls.map((c) => `${c.method} ${c.url}`)).toEqual([
+      `POST ${ARM}/providers/Microsoft.Management/getEntities?%24top=1&api-version=2023-04-01`,
+      `POST ${page2}`,
+    ]);
+  });
+
   test(".items() follows nextLink through three pages to the end", async () => {
     const page2 = `${RG_LIST}?api-version=2025-04-01&%24skiptoken=page2`;
     const page3 = `${RG_LIST}?api-version=2025-04-01&%24skiptoken=page3`;

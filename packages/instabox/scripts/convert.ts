@@ -82,7 +82,6 @@ await runOpenApiConvert({
     skipDeprecated: true,
     headerParams: true,
     binaryTypes: true,
-    constEnums: true,
     successStatuses: ["200", "201", "202", "204", "206"],
     responseHeaders: [
       "Accept-Ranges",

@@ -13,6 +13,9 @@ import type * as T from "../traits.ts";
 
 export type { ProtectSubscriptionError, SubscribeUpdatesConnection };
 
+export type DeviceAddType = "add";
+/** The model key of the nvr */
+export type NvrModelKey = "nvr";
 /** Feature flags. */
 export interface NvrFeatureFlags {
   /** Whether UniFi OS runs the external Alarm Manager instead of Protect. When false, Protect runs the local Alarm Manager; when true, UniFi OS runs the external Alarm Manager. */
@@ -59,7 +62,7 @@ export interface NvrArmMode {
 }
 export interface Nvr {
   id: string;
-  modelKey: string;
+  modelKey: NvrModelKey;
   name: string | null;
   type: string;
   guid: string | null;
@@ -68,6 +71,8 @@ export interface Nvr {
   doorbellSettings: DoorbellSettings;
   armMode: NvrArmMode;
 }
+/** The model key of the camera */
+export type CameraModelKey = "camera";
 /** Connection state of the device. */
 export type DeviceState = "CONNECTED" | "CONNECTING" | "DISCONNECTED";
 /** The location of the overlay on the screen. */
@@ -190,7 +195,7 @@ export interface SmartDetectSettings {
 }
 export interface Camera {
   id: string;
-  modelKey: string;
+  modelKey: CameraModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -208,6 +213,8 @@ export interface Camera {
   smartDetectSettings: SmartDetectSettings;
   hasPackageCamera: boolean;
 }
+/** The model key of the chime */
+export type ChimeModelKey = "chime";
 /** The list of (doorbell-only) cameras which this chime is paired to. */
 export type ChimeCameraIdsList = Array<string>;
 export interface RingSettings {
@@ -224,7 +231,7 @@ export interface RingSettings {
 export type ChimeRingSettingsList = Array<RingSettings>;
 export interface Chime {
   id: string;
-  modelKey: string;
+  modelKey: ChimeModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -235,10 +242,16 @@ export interface Chime {
   /** List of custom ringtone settings for (doorbell-only) cameras paired to this chime. */
   ringSettings: ChimeRingSettingsList;
 }
+/** The model key of the light */
+export type LightModelKey = "light";
+/** When will floodlight turn on. */
+export type LightMode = "always" | "motion" | "off";
+/** At what time is the lighting mode relevant and acted upon (this has no effect when mode is off). */
+export type EnableAt = "fulltime" | "dark";
 /** Settings for when and how your light gets activated */
 export interface LightModeSettings {
-  mode?: string | undefined;
-  enableAt?: string | undefined;
+  mode?: LightMode | (string & {}) | undefined;
+  enableAt?: EnableAt | (string & {}) | undefined;
 }
 /** Hardware settings for light device. */
 export interface LightDeviceSettings {
@@ -253,7 +266,7 @@ export interface LightDeviceSettings {
 }
 export interface Light {
   id: string;
-  modelKey: string;
+  modelKey: LightModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -269,9 +282,11 @@ export interface Light {
   /** Which camera is configured to be paired to this light. */
   camera: string | null;
 }
+/** The model key of the viewer */
+export type ViewerModelKey = "viewer";
 export interface Viewer {
   id: string;
-  modelKey: string;
+  modelKey: ViewerModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -280,6 +295,8 @@ export interface Viewer {
   liveview: string | null;
   streamLimit: number;
 }
+/** The model key of the speaker */
+export type SpeakerModelKey = "speaker";
 /** Current status of the speaker */
 export type SpeakerStateStatus = "idle" | "streaming" | "playing" | "tts_playing" | "uploading";
 /** Current mode of the speaker */
@@ -295,7 +312,7 @@ export interface SpeakerFeatureFlags {
 }
 export interface Speaker {
   id: string;
-  modelKey: string;
+  modelKey: SpeakerModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -307,11 +324,13 @@ export interface Speaker {
   speakerState: SpeakerState;
   featureFlags: SpeakerFeatureFlags;
 }
+/** The model key of the bridge */
+export type BridgeModelKey = "bridge";
 /** Array of IoT devices mac that bridge is reserving for */
 export type BridgeClients = Array<string>;
 export interface Bridge {
   id: string;
-  modelKey: string;
+  modelKey: BridgeModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -321,6 +340,8 @@ export interface Bridge {
   clients: BridgeClients;
   maxClients: number;
 }
+/** The model key of the sensor */
+export type SensorModelKey = "sensor";
 /** Mounting type of the sensor. */
 export type SensorMountType = "door" | "window" | "garage" | "leak" | "none";
 /** [DEPRECATED] Use wirelessConnectionState.batteryStatus instead. Battery status. */
@@ -459,7 +480,7 @@ export interface WirelessConnectionState {
 }
 export interface Sensor {
   id: string;
-  modelKey: string;
+  modelKey: SensorModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -490,6 +511,8 @@ export interface Sensor {
   isMountedIncorrectly: boolean | null;
   wirelessConnectionState: WirelessConnectionState;
 }
+/** The model key of the siren */
+export type SirenModelKey = "siren";
 /** Status LED settings. */
 export interface SirenLedSettingsExternal {
   isEnabled: boolean;
@@ -504,7 +527,7 @@ export interface SirenStatus {
 export type SirenConnectionType = "ucp4" | "lora";
 export interface Siren {
   id: string;
-  modelKey: string;
+  modelKey: SirenModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -516,6 +539,8 @@ export interface Siren {
   connectionType: SirenConnectionType | (string & {});
   wirelessConnectionState: WirelessConnectionState;
 }
+/** The model key of the fob */
+export type FobModelKey = "fob";
 /** Fob presence/away state. */
 export type FobAwayState = "ONLINE" | "RECENTLY_SEEN" | "NO_RECENT_HEARTBEAT" | "DEVICE_LOST";
 /** Label style applied when this fob is rendered in button selection lists. */
@@ -558,7 +583,7 @@ export interface FobKeypadSettings {
 }
 export interface Fob {
   id: string;
-  modelKey: string;
+  modelKey: FobModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -571,6 +596,8 @@ export interface Fob {
   keypadSettings: FobKeypadSettings;
   wirelessConnectionState: WirelessConnectionState;
 }
+/** The model key of the relay */
+export type RelayModelKey = "relay";
 /** Status LED settings. */
 export type RelayLedSettings = SirenLedSettingsExternal;
 /** The type of device connected to this relay output. */
@@ -608,7 +635,7 @@ export interface RelayInput {
 export type RelayInputs = Array<RelayInput>;
 export interface Relay {
   id: string;
-  modelKey: string;
+  modelKey: RelayModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -619,16 +646,30 @@ export interface Relay {
   inputs: RelayInputs;
   wirelessConnectionState: WirelessConnectionState;
 }
+/** The model key of the aiprocessor */
+export type AiprocessorModelKey = "aiprocessor";
 export interface AiProcessor {
   id: string;
-  modelKey: string;
+  modelKey: AiprocessorModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
   guid: string | null;
   mac: string;
 }
-export type AiPort = AiProcessor;
+/** The model key of the aiport */
+export type AiportModelKey = "aiport";
+export interface AiPort {
+  id: string;
+  modelKey: AiportModelKey;
+  state: DeviceState | (string & {});
+  name: string | null;
+  type: string | null;
+  guid: string | null;
+  mac: string;
+}
+/** The model key of the linkstation */
+export type LinkstationModelKey = "linkstation";
 /** Status LED settings. */
 export type LinkStationLedSettings = SirenLedSettingsExternal;
 export type AlarmHubStatusArmed = "on" | "off";
@@ -764,6 +805,7 @@ export interface AlarmHubStatusOutputValue {
 }
 export type AlarmHubStatusOutputMap = { [key: string]: AlarmHubStatusOutputValue | undefined };
 export type AlarmHubStatusInputValueEnable = "on" | "off";
+export type AlarmHubStatusInputValueType = "no" | "nc";
 export type AlarmHubStatusInputValueStatus = "normal" | "alarm" | "fault" | "short" | "cut";
 export type AlarmHubStatusInputValueInputType =
   | "MOTION"
@@ -776,7 +818,7 @@ export type AlarmHubStatusInputValueTriggerWhenDisarmed = "on" | "off";
 export type AlarmHubStatusInputValueTriggerOnCurrentArmingProfile = "on" | "off";
 export interface AlarmHubStatusInputValue {
   enable: AlarmHubStatusInputValueEnable | (string & {});
-  type: string;
+  type: AlarmHubStatusInputValueType | (string & {});
   eolr: number;
   resistor: number;
   status: AlarmHubStatusInputValueStatus | (string & {});
@@ -981,7 +1023,7 @@ export interface LinkStationThreadState {
 }
 export interface LinkStation {
   id: string;
-  modelKey: string;
+  modelKey: LinkstationModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -1006,15 +1048,16 @@ export type Device =
   | Fob
   | Relay
   | AiProcessor
-  | AiProcessor
+  | AiPort
   | LinkStation;
 export interface DeviceAdd {
-  type: string;
+  type: DeviceAddType;
   item: Device;
 }
+export type DeviceUpdateType = "update";
 export interface NvrPartialWithReference {
   id: string;
-  modelKey: string;
+  modelKey: NvrModelKey;
   name?: string | null | undefined;
   type?: string | undefined;
   guid?: string | null | undefined;
@@ -1025,7 +1068,7 @@ export interface NvrPartialWithReference {
 }
 export interface CameraPartialWithReference {
   id: string;
-  modelKey: string;
+  modelKey: CameraModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1049,7 +1092,7 @@ export type ChimePartialWithReferenceCameraIdsList = Array<string>;
 export type ChimePartialWithReferenceRingSettingsList = Array<RingSettings>;
 export interface ChimePartialWithReference {
   id: string;
-  modelKey: string;
+  modelKey: ChimeModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1062,7 +1105,7 @@ export interface ChimePartialWithReference {
 }
 export interface LightPartialWithReference {
   id: string;
-  modelKey: string;
+  modelKey: LightModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1080,7 +1123,7 @@ export interface LightPartialWithReference {
 }
 export interface ViewerPartialWithReference {
   id: string;
-  modelKey: string;
+  modelKey: ViewerModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1091,7 +1134,7 @@ export interface ViewerPartialWithReference {
 }
 export interface SpeakerPartialWithReference {
   id: string;
-  modelKey: string;
+  modelKey: SpeakerModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1105,7 +1148,7 @@ export interface SpeakerPartialWithReference {
 }
 export interface BridgePartialWithReference {
   id: string;
-  modelKey: string;
+  modelKey: BridgeModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1117,7 +1160,7 @@ export interface BridgePartialWithReference {
 }
 export interface SensorPartialWithReference {
   id: string;
-  modelKey: string;
+  modelKey: SensorModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1150,7 +1193,7 @@ export interface SensorPartialWithReference {
 }
 export interface SirenPartialWithReference {
   id: string;
-  modelKey: string;
+  modelKey: SirenModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1164,7 +1207,7 @@ export interface SirenPartialWithReference {
 }
 export interface FobPartialWithReference {
   id: string;
-  modelKey: string;
+  modelKey: FobModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1179,7 +1222,7 @@ export interface FobPartialWithReference {
 }
 export interface RelayPartialWithReference {
   id: string;
-  modelKey: string;
+  modelKey: RelayModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1192,17 +1235,25 @@ export interface RelayPartialWithReference {
 }
 export interface AiProcessorPartialWithReference {
   id: string;
-  modelKey: string;
+  modelKey: AiprocessorModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
   guid?: string | null | undefined;
   mac?: string | undefined;
 }
-export type AiPortPartialWithReference = AiProcessorPartialWithReference;
+export interface AiPortPartialWithReference {
+  id: string;
+  modelKey: AiportModelKey;
+  state?: DeviceState | (string & {}) | undefined;
+  name?: string | null | undefined;
+  type?: string | null | undefined;
+  guid?: string | null | undefined;
+  mac?: string | undefined;
+}
 export interface LinkStationPartialWithReference {
   id: string;
-  modelKey: string;
+  modelKey: LinkstationModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1227,55 +1278,96 @@ export type DevicePartialWithReference =
   | FobPartialWithReference
   | RelayPartialWithReference
   | AiProcessorPartialWithReference
-  | AiProcessorPartialWithReference
+  | AiPortPartialWithReference
   | LinkStationPartialWithReference;
 export interface DeviceUpdate {
-  type: string;
+  type: DeviceUpdateType;
   item: DevicePartialWithReference;
 }
+export type DeviceRemoveType = "remove";
 export interface NvrReference {
   id: string;
-  modelKey: string;
+  modelKey: NvrModelKey;
 }
-export type CameraReference = NvrReference;
-export type ChimeReference = NvrReference;
-export type LightReference = NvrReference;
-export type ViewerReference = NvrReference;
-export type SpeakerReference = NvrReference;
-export type BridgeReference = NvrReference;
-export type SensorReference = NvrReference;
-export type SirenReference = NvrReference;
-export type FobReference = NvrReference;
-export type RelayReference = NvrReference;
-export type AiProcessorReference = NvrReference;
-export type AiPortReference = NvrReference;
-export type LinkStationReference = NvrReference;
+export interface CameraReference {
+  id: string;
+  modelKey: CameraModelKey;
+}
+export interface ChimeReference {
+  id: string;
+  modelKey: ChimeModelKey;
+}
+export interface LightReference {
+  id: string;
+  modelKey: LightModelKey;
+}
+export interface ViewerReference {
+  id: string;
+  modelKey: ViewerModelKey;
+}
+export interface SpeakerReference {
+  id: string;
+  modelKey: SpeakerModelKey;
+}
+export interface BridgeReference {
+  id: string;
+  modelKey: BridgeModelKey;
+}
+export interface SensorReference {
+  id: string;
+  modelKey: SensorModelKey;
+}
+export interface SirenReference {
+  id: string;
+  modelKey: SirenModelKey;
+}
+export interface FobReference {
+  id: string;
+  modelKey: FobModelKey;
+}
+export interface RelayReference {
+  id: string;
+  modelKey: RelayModelKey;
+}
+export interface AiProcessorReference {
+  id: string;
+  modelKey: AiprocessorModelKey;
+}
+export interface AiPortReference {
+  id: string;
+  modelKey: AiportModelKey;
+}
+export interface LinkStationReference {
+  id: string;
+  modelKey: LinkstationModelKey;
+}
 export type DeviceReference =
   | NvrReference
-  | NvrReference
-  | NvrReference
-  | NvrReference
-  | NvrReference
-  | NvrReference
-  | NvrReference
-  | NvrReference
-  | NvrReference
-  | NvrReference
-  | NvrReference
-  | NvrReference
-  | NvrReference
-  | NvrReference;
+  | CameraReference
+  | ChimeReference
+  | LightReference
+  | ViewerReference
+  | SpeakerReference
+  | BridgeReference
+  | SensorReference
+  | SirenReference
+  | FobReference
+  | RelayReference
+  | AiProcessorReference
+  | AiPortReference
+  | LinkStationReference;
 export interface DeviceRemove {
-  type: string;
+  type: DeviceRemoveType;
   item: DeviceReference;
 }
 /** A device which was created, updated or deleted */
 export type DeviceEventCase0 = DeviceAdd | DeviceUpdate | DeviceRemove;
+export type DevicesAddType = "add";
 export type DeviceBulkCase0IdCase1List = Array<string>;
 export type DeviceBulkCase0Id = string | DeviceBulkCase0IdCase1List;
 export interface DeviceBulkCase0 {
   id: DeviceBulkCase0Id;
-  modelKey: string;
+  modelKey: NvrModelKey;
   name: string | null;
   type: string;
   guid: string | null;
@@ -1288,7 +1380,7 @@ export type DeviceBulkCase1IdCase1List = Array<string>;
 export type DeviceBulkCase1Id = string | DeviceBulkCase1IdCase1List;
 export interface DeviceBulkCase1 {
   id: DeviceBulkCase1Id;
-  modelKey: string;
+  modelKey: CameraModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -1314,7 +1406,7 @@ export type DeviceBulkCase2CameraIdsList = Array<string>;
 export type DeviceBulkCase2RingSettingsList = Array<RingSettings>;
 export interface DeviceBulkCase2 {
   id: DeviceBulkCase2Id;
-  modelKey: string;
+  modelKey: ChimeModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -1329,7 +1421,7 @@ export type DeviceBulkCase3IdCase1List = Array<string>;
 export type DeviceBulkCase3Id = string | DeviceBulkCase3IdCase1List;
 export interface DeviceBulkCase3 {
   id: DeviceBulkCase3Id;
-  modelKey: string;
+  modelKey: LightModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -1349,7 +1441,7 @@ export type DeviceBulkCase4IdCase1List = Array<string>;
 export type DeviceBulkCase4Id = string | DeviceBulkCase4IdCase1List;
 export interface DeviceBulkCase4 {
   id: DeviceBulkCase4Id;
-  modelKey: string;
+  modelKey: ViewerModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -1362,7 +1454,7 @@ export type DeviceBulkCase5IdCase1List = Array<string>;
 export type DeviceBulkCase5Id = string | DeviceBulkCase5IdCase1List;
 export interface DeviceBulkCase5 {
   id: DeviceBulkCase5Id;
-  modelKey: string;
+  modelKey: SpeakerModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -1378,7 +1470,7 @@ export type DeviceBulkCase6IdCase1List = Array<string>;
 export type DeviceBulkCase6Id = string | DeviceBulkCase6IdCase1List;
 export interface DeviceBulkCase6 {
   id: DeviceBulkCase6Id;
-  modelKey: string;
+  modelKey: BridgeModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -1392,7 +1484,7 @@ export type DeviceBulkCase7IdCase1List = Array<string>;
 export type DeviceBulkCase7Id = string | DeviceBulkCase7IdCase1List;
 export interface DeviceBulkCase7 {
   id: DeviceBulkCase7Id;
-  modelKey: string;
+  modelKey: SensorModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -1427,7 +1519,7 @@ export type DeviceBulkCase8IdCase1List = Array<string>;
 export type DeviceBulkCase8Id = string | DeviceBulkCase8IdCase1List;
 export interface DeviceBulkCase8 {
   id: DeviceBulkCase8Id;
-  modelKey: string;
+  modelKey: SirenModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -1443,7 +1535,7 @@ export type DeviceBulkCase9IdCase1List = Array<string>;
 export type DeviceBulkCase9Id = string | DeviceBulkCase9IdCase1List;
 export interface DeviceBulkCase9 {
   id: DeviceBulkCase9Id;
-  modelKey: string;
+  modelKey: FobModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -1460,7 +1552,7 @@ export type DeviceBulkCase10IdCase1List = Array<string>;
 export type DeviceBulkCase10Id = string | DeviceBulkCase10IdCase1List;
 export interface DeviceBulkCase10 {
   id: DeviceBulkCase10Id;
-  modelKey: string;
+  modelKey: RelayModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -1475,7 +1567,7 @@ export type DeviceBulkCase11IdCase1List = Array<string>;
 export type DeviceBulkCase11Id = string | DeviceBulkCase11IdCase1List;
 export interface DeviceBulkCase11 {
   id: DeviceBulkCase11Id;
-  modelKey: string;
+  modelKey: AiprocessorModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -1486,7 +1578,7 @@ export type DeviceBulkCase12IdCase1List = Array<string>;
 export type DeviceBulkCase12Id = string | DeviceBulkCase12IdCase1List;
 export interface DeviceBulkCase12 {
   id: DeviceBulkCase12Id;
-  modelKey: string;
+  modelKey: AiportModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -1497,7 +1589,7 @@ export type DeviceBulkCase13IdCase1List = Array<string>;
 export type DeviceBulkCase13Id = string | DeviceBulkCase13IdCase1List;
 export interface DeviceBulkCase13 {
   id: DeviceBulkCase13Id;
-  modelKey: string;
+  modelKey: LinkstationModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -1525,16 +1617,17 @@ export type DeviceBulk =
   | DeviceBulkCase12
   | DeviceBulkCase13;
 export interface DevicesAdd {
-  type: string;
+  type: DevicesAddType;
   item: DeviceBulk;
 }
+export type DevicesBulkUpdateType = "update";
 export type DeviceBulkPartialWithReferenceCase0IdCase1List = Array<string>;
 export type DeviceBulkPartialWithReferenceCase0Id =
   | string
   | DeviceBulkPartialWithReferenceCase0IdCase1List;
 export interface DeviceBulkPartialWithReferenceCase0 {
   id: DeviceBulkPartialWithReferenceCase0Id;
-  modelKey: string;
+  modelKey: NvrModelKey;
   name?: string | null | undefined;
   type?: string | undefined;
   guid?: string | null | undefined;
@@ -1549,7 +1642,7 @@ export type DeviceBulkPartialWithReferenceCase1Id =
   | DeviceBulkPartialWithReferenceCase1IdCase1List;
 export interface DeviceBulkPartialWithReferenceCase1 {
   id: DeviceBulkPartialWithReferenceCase1Id;
-  modelKey: string;
+  modelKey: CameraModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1577,7 +1670,7 @@ export type DeviceBulkPartialWithReferenceCase2CameraIdsList = Array<string>;
 export type DeviceBulkPartialWithReferenceCase2RingSettingsList = Array<RingSettings>;
 export interface DeviceBulkPartialWithReferenceCase2 {
   id: DeviceBulkPartialWithReferenceCase2Id;
-  modelKey: string;
+  modelKey: ChimeModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1594,7 +1687,7 @@ export type DeviceBulkPartialWithReferenceCase3Id =
   | DeviceBulkPartialWithReferenceCase3IdCase1List;
 export interface DeviceBulkPartialWithReferenceCase3 {
   id: DeviceBulkPartialWithReferenceCase3Id;
-  modelKey: string;
+  modelKey: LightModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1616,7 +1709,7 @@ export type DeviceBulkPartialWithReferenceCase4Id =
   | DeviceBulkPartialWithReferenceCase4IdCase1List;
 export interface DeviceBulkPartialWithReferenceCase4 {
   id: DeviceBulkPartialWithReferenceCase4Id;
-  modelKey: string;
+  modelKey: ViewerModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1631,7 +1724,7 @@ export type DeviceBulkPartialWithReferenceCase5Id =
   | DeviceBulkPartialWithReferenceCase5IdCase1List;
 export interface DeviceBulkPartialWithReferenceCase5 {
   id: DeviceBulkPartialWithReferenceCase5Id;
-  modelKey: string;
+  modelKey: SpeakerModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1649,7 +1742,7 @@ export type DeviceBulkPartialWithReferenceCase6Id =
   | DeviceBulkPartialWithReferenceCase6IdCase1List;
 export interface DeviceBulkPartialWithReferenceCase6 {
   id: DeviceBulkPartialWithReferenceCase6Id;
-  modelKey: string;
+  modelKey: BridgeModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1665,7 +1758,7 @@ export type DeviceBulkPartialWithReferenceCase7Id =
   | DeviceBulkPartialWithReferenceCase7IdCase1List;
 export interface DeviceBulkPartialWithReferenceCase7 {
   id: DeviceBulkPartialWithReferenceCase7Id;
-  modelKey: string;
+  modelKey: SensorModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1702,7 +1795,7 @@ export type DeviceBulkPartialWithReferenceCase8Id =
   | DeviceBulkPartialWithReferenceCase8IdCase1List;
 export interface DeviceBulkPartialWithReferenceCase8 {
   id: DeviceBulkPartialWithReferenceCase8Id;
-  modelKey: string;
+  modelKey: SirenModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1720,7 +1813,7 @@ export type DeviceBulkPartialWithReferenceCase9Id =
   | DeviceBulkPartialWithReferenceCase9IdCase1List;
 export interface DeviceBulkPartialWithReferenceCase9 {
   id: DeviceBulkPartialWithReferenceCase9Id;
-  modelKey: string;
+  modelKey: FobModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1739,7 +1832,7 @@ export type DeviceBulkPartialWithReferenceCase10Id =
   | DeviceBulkPartialWithReferenceCase10IdCase1List;
 export interface DeviceBulkPartialWithReferenceCase10 {
   id: DeviceBulkPartialWithReferenceCase10Id;
-  modelKey: string;
+  modelKey: RelayModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1756,7 +1849,7 @@ export type DeviceBulkPartialWithReferenceCase11Id =
   | DeviceBulkPartialWithReferenceCase11IdCase1List;
 export interface DeviceBulkPartialWithReferenceCase11 {
   id: DeviceBulkPartialWithReferenceCase11Id;
-  modelKey: string;
+  modelKey: AiprocessorModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1769,7 +1862,7 @@ export type DeviceBulkPartialWithReferenceCase12Id =
   | DeviceBulkPartialWithReferenceCase12IdCase1List;
 export interface DeviceBulkPartialWithReferenceCase12 {
   id: DeviceBulkPartialWithReferenceCase12Id;
-  modelKey: string;
+  modelKey: AiportModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1782,7 +1875,7 @@ export type DeviceBulkPartialWithReferenceCase13Id =
   | DeviceBulkPartialWithReferenceCase13IdCase1List;
 export interface DeviceBulkPartialWithReferenceCase13 {
   id: DeviceBulkPartialWithReferenceCase13Id;
-  modelKey: string;
+  modelKey: LinkstationModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1810,92 +1903,93 @@ export type DeviceBulkPartialWithReference =
   | DeviceBulkPartialWithReferenceCase12
   | DeviceBulkPartialWithReferenceCase13;
 export interface DevicesBulkUpdate {
-  type: string;
+  type: DevicesBulkUpdateType;
   item: DeviceBulkPartialWithReference;
 }
+export type DevicesBulkRemoveType = "remove";
 export type DeviceBulkReferenceCase0IdCase1List = Array<string>;
 export type DeviceBulkReferenceCase0Id = string | DeviceBulkReferenceCase0IdCase1List;
 export interface DeviceBulkReferenceCase0 {
   id: DeviceBulkReferenceCase0Id;
-  modelKey: string;
+  modelKey: NvrModelKey;
 }
 export type DeviceBulkReferenceCase1IdCase1List = Array<string>;
 export type DeviceBulkReferenceCase1Id = string | DeviceBulkReferenceCase1IdCase1List;
 export interface DeviceBulkReferenceCase1 {
   id: DeviceBulkReferenceCase1Id;
-  modelKey: string;
+  modelKey: CameraModelKey;
 }
 export type DeviceBulkReferenceCase2IdCase1List = Array<string>;
 export type DeviceBulkReferenceCase2Id = string | DeviceBulkReferenceCase2IdCase1List;
 export interface DeviceBulkReferenceCase2 {
   id: DeviceBulkReferenceCase2Id;
-  modelKey: string;
+  modelKey: ChimeModelKey;
 }
 export type DeviceBulkReferenceCase3IdCase1List = Array<string>;
 export type DeviceBulkReferenceCase3Id = string | DeviceBulkReferenceCase3IdCase1List;
 export interface DeviceBulkReferenceCase3 {
   id: DeviceBulkReferenceCase3Id;
-  modelKey: string;
+  modelKey: LightModelKey;
 }
 export type DeviceBulkReferenceCase4IdCase1List = Array<string>;
 export type DeviceBulkReferenceCase4Id = string | DeviceBulkReferenceCase4IdCase1List;
 export interface DeviceBulkReferenceCase4 {
   id: DeviceBulkReferenceCase4Id;
-  modelKey: string;
+  modelKey: ViewerModelKey;
 }
 export type DeviceBulkReferenceCase5IdCase1List = Array<string>;
 export type DeviceBulkReferenceCase5Id = string | DeviceBulkReferenceCase5IdCase1List;
 export interface DeviceBulkReferenceCase5 {
   id: DeviceBulkReferenceCase5Id;
-  modelKey: string;
+  modelKey: SpeakerModelKey;
 }
 export type DeviceBulkReferenceCase6IdCase1List = Array<string>;
 export type DeviceBulkReferenceCase6Id = string | DeviceBulkReferenceCase6IdCase1List;
 export interface DeviceBulkReferenceCase6 {
   id: DeviceBulkReferenceCase6Id;
-  modelKey: string;
+  modelKey: BridgeModelKey;
 }
 export type DeviceBulkReferenceCase7IdCase1List = Array<string>;
 export type DeviceBulkReferenceCase7Id = string | DeviceBulkReferenceCase7IdCase1List;
 export interface DeviceBulkReferenceCase7 {
   id: DeviceBulkReferenceCase7Id;
-  modelKey: string;
+  modelKey: SensorModelKey;
 }
 export type DeviceBulkReferenceCase8IdCase1List = Array<string>;
 export type DeviceBulkReferenceCase8Id = string | DeviceBulkReferenceCase8IdCase1List;
 export interface DeviceBulkReferenceCase8 {
   id: DeviceBulkReferenceCase8Id;
-  modelKey: string;
+  modelKey: SirenModelKey;
 }
 export type DeviceBulkReferenceCase9IdCase1List = Array<string>;
 export type DeviceBulkReferenceCase9Id = string | DeviceBulkReferenceCase9IdCase1List;
 export interface DeviceBulkReferenceCase9 {
   id: DeviceBulkReferenceCase9Id;
-  modelKey: string;
+  modelKey: FobModelKey;
 }
 export type DeviceBulkReferenceCase10IdCase1List = Array<string>;
 export type DeviceBulkReferenceCase10Id = string | DeviceBulkReferenceCase10IdCase1List;
 export interface DeviceBulkReferenceCase10 {
   id: DeviceBulkReferenceCase10Id;
-  modelKey: string;
+  modelKey: RelayModelKey;
 }
 export type DeviceBulkReferenceCase11IdCase1List = Array<string>;
 export type DeviceBulkReferenceCase11Id = string | DeviceBulkReferenceCase11IdCase1List;
 export interface DeviceBulkReferenceCase11 {
   id: DeviceBulkReferenceCase11Id;
-  modelKey: string;
+  modelKey: AiprocessorModelKey;
 }
 export type DeviceBulkReferenceCase12IdCase1List = Array<string>;
 export type DeviceBulkReferenceCase12Id = string | DeviceBulkReferenceCase12IdCase1List;
 export interface DeviceBulkReferenceCase12 {
   id: DeviceBulkReferenceCase12Id;
-  modelKey: string;
+  modelKey: AiportModelKey;
 }
 export type DeviceBulkReferenceCase13IdCase1List = Array<string>;
 export type DeviceBulkReferenceCase13Id = string | DeviceBulkReferenceCase13IdCase1List;
 export interface DeviceBulkReferenceCase13 {
   id: DeviceBulkReferenceCase13Id;
-  modelKey: string;
+  modelKey: LinkstationModelKey;
 }
 export type DeviceBulkReference =
   | DeviceBulkReferenceCase0
@@ -1913,24 +2007,29 @@ export type DeviceBulkReference =
   | DeviceBulkReferenceCase12
   | DeviceBulkReferenceCase13;
 export interface DevicesBulkRemove {
-  type: string;
+  type: DevicesBulkRemoveType;
   item: DeviceBulkReference;
 }
 /** Devices which were created, updated or deleted */
 export type DeviceEventCase1 = DevicesAdd | DevicesBulkUpdate | DevicesBulkRemove;
 /** Device(s) which was created, updated or deleted */
 export type DeviceEvent = DeviceEventCase0 | DeviceEventCase1;
+export type EventAddType = "add";
+/** The model key of the event */
+export type EventModelKey = "event";
+export type RingEventType = "ring";
 /** A device ring button has been pressed */
 export interface RingEvent {
   id: string;
-  modelKey: string;
-  type: string;
+  modelKey: EventModelKey;
+  type: RingEventType;
   /** Unix timestamp of the start time of the event. */
   start: number;
   /** Unix timestamp of the end time of the event. */
   end?: number | null | undefined;
   device: string;
 }
+export type SensorExtremeValueEventType = "sensorExtremeValues";
 export type SensorExtremeValueEventMetadataSensorTypeText =
   | "temperature"
   | "light"
@@ -1964,8 +2063,8 @@ export interface SensorExtremeValueEventMetadata {
 /** The value of a metric measured by a sensor has gone in or out of range */
 export interface SensorExtremeValueEvent {
   id: string;
-  modelKey: string;
-  type: string;
+  modelKey: EventModelKey;
+  type: SensorExtremeValueEventType;
   /** Unix timestamp of the start time of the event. */
   start: number;
   /** Unix timestamp of the end time of the event. */
@@ -1973,6 +2072,7 @@ export interface SensorExtremeValueEvent {
   device: string;
   metadata: SensorExtremeValueEventMetadata;
 }
+export type SensorWaterLeakEventType = "sensorWaterLeak";
 export interface SensorWaterLeakEventMetadataSensorMountType {
   text: SensorMountType | (string & {});
 }
@@ -1982,8 +2082,8 @@ export interface SensorWaterLeakEventMetadata {
 /** Water leak in the given mount point has started or ended */
 export interface SensorWaterLeakEvent {
   id: string;
-  modelKey: string;
-  type: string;
+  modelKey: EventModelKey;
+  type: SensorWaterLeakEventType;
   /** Unix timestamp of the start time of the event. */
   start: number;
   /** Unix timestamp of the end time of the event. */
@@ -1991,8 +2091,19 @@ export interface SensorWaterLeakEvent {
   device: string;
   metadata: SensorWaterLeakEventMetadata;
 }
+export type SensorTamperEventType = "sensorTamper";
 /** Sensor tamper has been detected */
-export type SensorTamperEvent = RingEvent;
+export interface SensorTamperEvent {
+  id: string;
+  modelKey: EventModelKey;
+  type: SensorTamperEventType;
+  /** Unix timestamp of the start time of the event. */
+  start: number;
+  /** Unix timestamp of the end time of the event. */
+  end?: number | null | undefined;
+  device: string;
+}
+export type SensorBatteryLowEventType = "sensorBatteryLow";
 /** Decimal value of the available sensor battery percentage */
 export interface SensorBatteryLowEventMetadataSensorBatteryPercentage {
   number: number;
@@ -2004,8 +2115,8 @@ export interface SensorBatteryLowEventMetadata {
 /** Sensor battery level is getting low */
 export interface SensorBatteryLowEvent {
   id: string;
-  modelKey: string;
-  type: string;
+  modelKey: EventModelKey;
+  type: SensorBatteryLowEventType;
   /** Unix timestamp of the start time of the event. */
   start: number;
   /** Unix timestamp of the end time of the event. */
@@ -2013,6 +2124,7 @@ export interface SensorBatteryLowEvent {
   device: string;
   metadata: SensorBatteryLowEventMetadata;
 }
+export type SensorAlarmEventType = "sensorAlarm";
 export type SensorAlarmEventMetadataAlarmTypeText =
   | "smoke"
   | "CO"
@@ -2032,8 +2144,8 @@ export interface SensorAlarmEventMetadata {
 /** Sensor has started or finished enduring an alarming state */
 export interface SensorAlarmEvent {
   id: string;
-  modelKey: string;
-  type: string;
+  modelKey: EventModelKey;
+  type: SensorAlarmEventType;
   /** Unix timestamp of the start time of the event. */
   start: number;
   /** Unix timestamp of the end time of the event. */
@@ -2041,16 +2153,49 @@ export interface SensorAlarmEvent {
   device: string;
   metadata: SensorAlarmEventMetadata;
 }
+export type SensorVapeEventType = "sensorVape";
 /** Sensor has detected vape */
-export type SensorVapeEvent = RingEvent;
+export interface SensorVapeEvent {
+  id: string;
+  modelKey: EventModelKey;
+  type: SensorVapeEventType;
+  /** Unix timestamp of the start time of the event. */
+  start: number;
+  /** Unix timestamp of the end time of the event. */
+  end?: number | null | undefined;
+  device: string;
+}
+export type SensorOpenEventType = "sensorOpened";
 export type SensorOpenEventMetadataSensorMountType = SensorWaterLeakEventMetadataSensorMountType;
 export type SensorOpenEventMetadata = SensorWaterLeakEventMetadata;
 /** Sensor in a given mount type has entered an open state */
-export type SensorOpenEvent = SensorWaterLeakEvent;
+export interface SensorOpenEvent {
+  id: string;
+  modelKey: EventModelKey;
+  type: SensorOpenEventType;
+  /** Unix timestamp of the start time of the event. */
+  start: number;
+  /** Unix timestamp of the end time of the event. */
+  end?: number | null | undefined;
+  device: string;
+  metadata: SensorWaterLeakEventMetadata;
+}
+export type SensorClosedEventType = "sensorClosed";
 export type SensorClosedEventMetadataSensorMountType = SensorWaterLeakEventMetadataSensorMountType;
 export type SensorClosedEventMetadata = SensorWaterLeakEventMetadata;
 /** Sensor in a given mount type has entered a closed state */
-export type SensorClosedEvent = SensorWaterLeakEvent;
+export interface SensorClosedEvent {
+  id: string;
+  modelKey: EventModelKey;
+  type: SensorClosedEventType;
+  /** Unix timestamp of the start time of the event. */
+  start: number;
+  /** Unix timestamp of the end time of the event. */
+  end?: number | null | undefined;
+  device: string;
+  metadata: SensorWaterLeakEventMetadata;
+}
+export type SensorSmokeTestEventType = "sensorSmokeTest";
 export type SensorSmokeTestEventMetadataSource = "remote" | "local";
 export interface SensorSmokeTestEventMetadata {
   source?: SensorSmokeTestEventMetadataSource | (string & {}) | undefined;
@@ -2058,8 +2203,8 @@ export interface SensorSmokeTestEventMetadata {
 /** Smoke detector test has been initiated */
 export interface SensorSmokeTestEvent {
   id: string;
-  modelKey: string;
-  type: string;
+  modelKey: EventModelKey;
+  type: SensorSmokeTestEventType;
   /** Unix timestamp of the start time of the event. */
   start: number;
   /** Unix timestamp of the end time of the event. */
@@ -2067,18 +2212,79 @@ export interface SensorSmokeTestEvent {
   device: string;
   metadata: SensorSmokeTestEventMetadata;
 }
+export type SensorSmokeBatteryLowEventType = "sensorSmokeBatteryLow";
 /** Smoke/CO detector internal battery is low (replacement required) */
-export type SensorSmokeBatteryLowEvent = RingEvent;
+export interface SensorSmokeBatteryLowEvent {
+  id: string;
+  modelKey: EventModelKey;
+  type: SensorSmokeBatteryLowEventType;
+  /** Unix timestamp of the start time of the event. */
+  start: number;
+  /** Unix timestamp of the end time of the event. */
+  end?: number | null | undefined;
+  device: string;
+}
+export type SensorSmokeNeedsCleaningEventType = "sensorSmokeNeedsCleaning";
 /** Smoke sensor requires cleaning */
-export type SensorSmokeNeedsCleaningEvent = RingEvent;
+export interface SensorSmokeNeedsCleaningEvent {
+  id: string;
+  modelKey: EventModelKey;
+  type: SensorSmokeNeedsCleaningEventType;
+  /** Unix timestamp of the start time of the event. */
+  start: number;
+  /** Unix timestamp of the end time of the event. */
+  end?: number | null | undefined;
+  device: string;
+}
+export type SensorSmokeFaultEventType = "sensorSmokeFault";
 /** Smoke sensor fault detected */
-export type SensorSmokeFaultEvent = RingEvent;
+export interface SensorSmokeFaultEvent {
+  id: string;
+  modelKey: EventModelKey;
+  type: SensorSmokeFaultEventType;
+  /** Unix timestamp of the start time of the event. */
+  start: number;
+  /** Unix timestamp of the end time of the event. */
+  end?: number | null | undefined;
+  device: string;
+}
+export type SensorCoFaultEventType = "sensorCoFault";
 /** CO sensor fault detected */
-export type SensorCoFaultEvent = RingEvent;
+export interface SensorCoFaultEvent {
+  id: string;
+  modelKey: EventModelKey;
+  type: SensorCoFaultEventType;
+  /** Unix timestamp of the start time of the event. */
+  start: number;
+  /** Unix timestamp of the end time of the event. */
+  end?: number | null | undefined;
+  device: string;
+}
+export type SensorSmokeEndOfLifeEventType = "sensorSmokeEndOfLife";
 /** Smoke/CO detector has reached end of service life */
-export type SensorSmokeEndOfLifeEvent = RingEvent;
+export interface SensorSmokeEndOfLifeEvent {
+  id: string;
+  modelKey: EventModelKey;
+  type: SensorSmokeEndOfLifeEventType;
+  /** Unix timestamp of the start time of the event. */
+  start: number;
+  /** Unix timestamp of the end time of the event. */
+  end?: number | null | undefined;
+  device: string;
+}
+export type SensorMotionEventType = "sensorMotion";
 /** Sensor has started or finished detecting motion */
-export type SensorMotionEvent = RingEvent;
+export interface SensorMotionEvent {
+  id: string;
+  modelKey: EventModelKey;
+  type: SensorMotionEventType;
+  /** Unix timestamp of the start time of the event. */
+  start: number;
+  /** Unix timestamp of the end time of the event. */
+  end?: number | null | undefined;
+  device: string;
+}
+export type SensorButtonPressedEventType = "sensorButtonPressed";
 export type SensorButtonPressedEventMetadataButtonText =
   | "function"
   | "alarmHubButton"
@@ -2102,8 +2308,8 @@ export interface SensorButtonPressedEventMetadata {
 /** A sensor button has been pressed */
 export interface SensorButtonPressedEvent {
   id: string;
-  modelKey: string;
-  type: string;
+  modelKey: EventModelKey;
+  type: SensorButtonPressedEventType;
   /** Unix timestamp of the start time of the event. */
   start: number;
   /** Unix timestamp of the end time of the event. */
@@ -2111,17 +2317,29 @@ export interface SensorButtonPressedEvent {
   device: string;
   metadata: SensorButtonPressedEventMetadata;
 }
+export type LightMotionEventType = "lightMotion";
 /** Floodlight has encountered motion */
 export interface LightMotionEvent {
   id: string;
-  modelKey: string;
-  type: string;
+  modelKey: EventModelKey;
+  type: LightMotionEventType;
   /** Unix timestamp of the start time of the event. */
   start: number;
   device: string;
 }
+export type CameraMotionEventType = "motion";
 /** Camera has started or finished detecting motion */
-export type CameraMotionEvent = RingEvent;
+export interface CameraMotionEvent {
+  id: string;
+  modelKey: EventModelKey;
+  type: CameraMotionEventType;
+  /** Unix timestamp of the start time of the event. */
+  start: number;
+  /** Unix timestamp of the end time of the event. */
+  end?: number | null | undefined;
+  device: string;
+}
+export type CameraSmartDetectAudioEventType = "smartAudioDetect";
 /** A type of smart detection based on the audio feed */
 export type CameraSmartDetectAudioEventSmartDetectTypesItem =
   | "alrmSmoke"
@@ -2139,8 +2357,8 @@ export type CameraSmartDetectAudioEventSmartDetectTypesList = Array<
 /** Camera has started or finished a smart audio-based detection */
 export interface CameraSmartDetectAudioEvent {
   id: string;
-  modelKey: string;
-  type: string;
+  modelKey: EventModelKey;
+  type: CameraSmartDetectAudioEventType;
   /** Unix timestamp of the start time of the event. */
   start: number;
   /** Unix timestamp of the end time of the event. */
@@ -2148,6 +2366,7 @@ export interface CameraSmartDetectAudioEvent {
   device: string;
   smartDetectTypes: CameraSmartDetectAudioEventSmartDetectTypesList | null;
 }
+export type CameraSmartDetectZoneEventType = "smartDetectZone";
 /** A type of smart detection based on the video feed */
 export type CameraSmartDetectZoneEventSmartDetectTypesItem =
   | "person"
@@ -2162,8 +2381,8 @@ export type CameraSmartDetectZoneEventSmartDetectTypesList = Array<
 /** Camera has started or finished a smart video-based zone detection */
 export interface CameraSmartDetectZoneEvent {
   id: string;
-  modelKey: string;
-  type: string;
+  modelKey: EventModelKey;
+  type: CameraSmartDetectZoneEventType;
   /** Unix timestamp of the start time of the event. */
   start: number;
   /** Unix timestamp of the end time of the event. */
@@ -2171,6 +2390,7 @@ export interface CameraSmartDetectZoneEvent {
   device: string;
   smartDetectTypes: CameraSmartDetectZoneEventSmartDetectTypesList | null;
 }
+export type CameraSmartDetectLineEventType = "smartDetectLine";
 /** A type of smart detection based on the video feed */
 export type CameraSmartDetectLineEventSmartDetectTypesItem =
   | "person"
@@ -2185,8 +2405,8 @@ export type CameraSmartDetectLineEventSmartDetectTypesList = Array<
 /** Camera has started or finished a smart video-based line detection */
 export interface CameraSmartDetectLineEvent {
   id: string;
-  modelKey: string;
-  type: string;
+  modelKey: EventModelKey;
+  type: CameraSmartDetectLineEventType;
   /** Unix timestamp of the start time of the event. */
   start: number;
   /** Unix timestamp of the end time of the event. */
@@ -2194,6 +2414,7 @@ export interface CameraSmartDetectLineEvent {
   device: string;
   smartDetectTypes: CameraSmartDetectLineEventSmartDetectTypesList | null;
 }
+export type CameraSmartDetectLoiterEventType = "smartDetectLoiterZone";
 /** A type of smart detection based on the video feed */
 export type CameraSmartDetectLoiterEventSmartDetectTypesItem =
   | "person"
@@ -2208,8 +2429,8 @@ export type CameraSmartDetectLoiterEventSmartDetectTypesList = Array<
 /** Camera has started or finished a smart video-based loiter detection */
 export interface CameraSmartDetectLoiterEvent {
   id: string;
-  modelKey: string;
-  type: string;
+  modelKey: EventModelKey;
+  type: CameraSmartDetectLoiterEventType;
   /** Unix timestamp of the start time of the event. */
   start: number;
   /** Unix timestamp of the end time of the event. */
@@ -2217,6 +2438,7 @@ export interface CameraSmartDetectLoiterEvent {
   device: string;
   smartDetectTypes: CameraSmartDetectLoiterEventSmartDetectTypesList | null;
 }
+export type RelayInputChangedEventType = "relayInputChanged";
 export type RelayInputChangedEventMetadataInputStateText = "circuitClosed" | "circuitOpen";
 /** The state of the relay input circuit */
 export interface RelayInputChangedEventMetadataInputState {
@@ -2235,8 +2457,8 @@ export interface RelayInputChangedEventMetadata {
 /** A relay input has changed state (circuit opened or closed) */
 export interface RelayInputChangedEvent {
   id: string;
-  modelKey: string;
-  type: string;
+  modelKey: EventModelKey;
+  type: RelayInputChangedEventType;
   /** Unix timestamp of the start time of the event. */
   start: number;
   /** Unix timestamp of the end time of the event. */
@@ -2244,6 +2466,7 @@ export interface RelayInputChangedEvent {
   device: string;
   metadata: RelayInputChangedEventMetadata;
 }
+export type CameraDigitalInputChangedEventType = "cameraDigitalInputChanged";
 export type CameraDigitalInputChangedEventMetadataInputStateText = "circuitClosed" | "circuitOpen";
 /** The state of the relay input circuit */
 export interface CameraDigitalInputChangedEventMetadataInputState {
@@ -2267,8 +2490,8 @@ export interface CameraDigitalInputChangedEventMetadata {
 /** An ONVIF camera digital input has changed state (circuit opened or closed) */
 export interface CameraDigitalInputChangedEvent {
   id: string;
-  modelKey: string;
-  type: string;
+  modelKey: EventModelKey;
+  type: CameraDigitalInputChangedEventType;
   /** Unix timestamp of the start time of the event. */
   start: number;
   /** Unix timestamp of the end time of the event. */
@@ -2276,6 +2499,7 @@ export interface CameraDigitalInputChangedEvent {
   device: string;
   metadata: CameraDigitalInputChangedEventMetadata;
 }
+export type AlarmHubMotionEventType = "alarmHubMotion";
 /** The alarm hub input pin channel */
 export type AlarmHubMotionEventMetadataPin = RelayInputChangedEventMetadataInputChannel;
 /** The status of the alarm hub input */
@@ -2297,8 +2521,8 @@ export interface AlarmHubMotionEventMetadata {
 /** Alarm hub motion input has been triggered */
 export interface AlarmHubMotionEvent {
   id: string;
-  modelKey: string;
-  type: string;
+  modelKey: EventModelKey;
+  type: AlarmHubMotionEventType;
   /** Unix timestamp of the start time of the event. */
   start: number;
   /** Unix timestamp of the end time of the event. */
@@ -2306,6 +2530,7 @@ export interface AlarmHubMotionEvent {
   device: string;
   metadata?: AlarmHubMotionEventMetadata | undefined;
 }
+export type AlarmHubEntryOpenedEventType = "alarmHubEntryOpened";
 /** The alarm hub input pin channel */
 export type AlarmHubEntryOpenedEventMetadataPin = RelayInputChangedEventMetadataInputChannel;
 /** The status of the alarm hub input */
@@ -2316,7 +2541,18 @@ export type AlarmHubEntryOpenedEventMetadataDeviceId = RelayInputChangedEventMet
 export type AlarmHubEntryOpenedEventMetadataDeviceName = RelayInputChangedEventMetadataInputChannel;
 export type AlarmHubEntryOpenedEventMetadata = AlarmHubMotionEventMetadata;
 /** Alarm hub entry sensor has opened */
-export type AlarmHubEntryOpenedEvent = AlarmHubMotionEvent;
+export interface AlarmHubEntryOpenedEvent {
+  id: string;
+  modelKey: EventModelKey;
+  type: AlarmHubEntryOpenedEventType;
+  /** Unix timestamp of the start time of the event. */
+  start: number;
+  /** Unix timestamp of the end time of the event. */
+  end?: number | null | undefined;
+  device: string;
+  metadata?: AlarmHubMotionEventMetadata | undefined;
+}
+export type AlarmHubEntryClosedEventType = "alarmHubEntryClosed";
 /** The alarm hub input pin channel */
 export type AlarmHubEntryClosedEventMetadataPin = RelayInputChangedEventMetadataInputChannel;
 /** The status of the alarm hub input */
@@ -2327,7 +2563,18 @@ export type AlarmHubEntryClosedEventMetadataDeviceId = RelayInputChangedEventMet
 export type AlarmHubEntryClosedEventMetadataDeviceName = RelayInputChangedEventMetadataInputChannel;
 export type AlarmHubEntryClosedEventMetadata = AlarmHubMotionEventMetadata;
 /** Alarm hub entry sensor has closed */
-export type AlarmHubEntryClosedEvent = AlarmHubMotionEvent;
+export interface AlarmHubEntryClosedEvent {
+  id: string;
+  modelKey: EventModelKey;
+  type: AlarmHubEntryClosedEventType;
+  /** Unix timestamp of the start time of the event. */
+  start: number;
+  /** Unix timestamp of the end time of the event. */
+  end?: number | null | undefined;
+  device: string;
+  metadata?: AlarmHubMotionEventMetadata | undefined;
+}
+export type AlarmHubSmokeEventType = "alarmHubSmoke";
 /** The alarm hub input pin channel */
 export type AlarmHubSmokeEventMetadataPin = RelayInputChangedEventMetadataInputChannel;
 /** The status of the alarm hub input */
@@ -2363,8 +2610,8 @@ export interface AlarmHubSmokeEventMetadata {
 /** Alarm hub smoke detector has been triggered */
 export interface AlarmHubSmokeEvent {
   id: string;
-  modelKey: string;
-  type: string;
+  modelKey: EventModelKey;
+  type: AlarmHubSmokeEventType;
   /** Unix timestamp of the start time of the event. */
   start: number;
   /** Unix timestamp of the end time of the event. */
@@ -2372,6 +2619,7 @@ export interface AlarmHubSmokeEvent {
   device: string;
   metadata?: AlarmHubSmokeEventMetadata | undefined;
 }
+export type AlarmHubGlassBreakEventType = "alarmHubGlassBreak";
 /** The alarm hub input pin channel */
 export type AlarmHubGlassBreakEventMetadataPin = RelayInputChangedEventMetadataInputChannel;
 /** The status of the alarm hub input */
@@ -2407,8 +2655,8 @@ export interface AlarmHubGlassBreakEventMetadata {
 /** Alarm hub glass break detector has been triggered */
 export interface AlarmHubGlassBreakEvent {
   id: string;
-  modelKey: string;
-  type: string;
+  modelKey: EventModelKey;
+  type: AlarmHubGlassBreakEventType;
   /** Unix timestamp of the start time of the event. */
   start: number;
   /** Unix timestamp of the end time of the event. */
@@ -2416,6 +2664,7 @@ export interface AlarmHubGlassBreakEvent {
   device: string;
   metadata?: AlarmHubGlassBreakEventMetadata | undefined;
 }
+export type AlarmHubButtonPressEventType = "alarmHubButtonPress";
 /** The alarm hub input pin channel */
 export type AlarmHubButtonPressEventMetadataPin = RelayInputChangedEventMetadataInputChannel;
 /** The status of the alarm hub input */
@@ -2469,8 +2718,8 @@ export interface AlarmHubButtonPressEventMetadata {
 /** Alarm hub emergency button has been pressed */
 export interface AlarmHubButtonPressEvent {
   id: string;
-  modelKey: string;
-  type: string;
+  modelKey: EventModelKey;
+  type: AlarmHubButtonPressEventType;
   /** Unix timestamp of the start time of the event. */
   start: number;
   /** Unix timestamp of the end time of the event. */
@@ -2478,6 +2727,7 @@ export interface AlarmHubButtonPressEvent {
   device: string;
   metadata?: AlarmHubButtonPressEventMetadata | undefined;
 }
+export type AlarmHubTamperEventType = "alarmHubTamper";
 /** The alarm hub input pin channel */
 export type AlarmHubTamperEventMetadataPin = RelayInputChangedEventMetadataInputChannel;
 /** The status of the alarm hub input */
@@ -2513,8 +2763,8 @@ export interface AlarmHubTamperEventMetadata {
 /** Alarm hub input has been tampered with */
 export interface AlarmHubTamperEvent {
   id: string;
-  modelKey: string;
-  type: string;
+  modelKey: EventModelKey;
+  type: AlarmHubTamperEventType;
   /** Unix timestamp of the start time of the event. */
   start: number;
   /** Unix timestamp of the end time of the event. */
@@ -2522,6 +2772,7 @@ export interface AlarmHubTamperEvent {
   device: string;
   metadata?: AlarmHubTamperEventMetadata | undefined;
 }
+export type AlarmHubDeviceTamperEventType = "alarmHubDeviceTamper";
 export type AlarmHubDeviceTamperEventMetadataStatusText = "tampered" | "restored";
 /** The physical tamper state of the alarm hub */
 export interface AlarmHubDeviceTamperEventMetadataStatus {
@@ -2544,8 +2795,8 @@ export interface AlarmHubDeviceTamperEventMetadata {
 /** Alarm hub device tamper status has changed */
 export interface AlarmHubDeviceTamperEvent {
   id: string;
-  modelKey: string;
-  type: string;
+  modelKey: EventModelKey;
+  type: AlarmHubDeviceTamperEventType;
   /** Unix timestamp of the start time of the event. */
   start: number;
   /** Unix timestamp of the end time of the event. */
@@ -2553,12 +2804,43 @@ export interface AlarmHubDeviceTamperEvent {
   device: string;
   metadata?: AlarmHubDeviceTamperEventMetadata | undefined;
 }
+export type AlarmHubRelaySwitchedEventType = "alarmHubRelaySwitched";
 /** Alarm hub relay output has been switched */
-export type AlarmHubRelaySwitchedEvent = RingEvent;
+export interface AlarmHubRelaySwitchedEvent {
+  id: string;
+  modelKey: EventModelKey;
+  type: AlarmHubRelaySwitchedEventType;
+  /** Unix timestamp of the start time of the event. */
+  start: number;
+  /** Unix timestamp of the end time of the event. */
+  end?: number | null | undefined;
+  device: string;
+}
+export type AlarmHubBatteryLowEventType = "alarmHubBatteryLow";
 /** Alarm hub battery level is low */
-export type AlarmHubBatteryLowEvent = RingEvent;
+export interface AlarmHubBatteryLowEvent {
+  id: string;
+  modelKey: EventModelKey;
+  type: AlarmHubBatteryLowEventType;
+  /** Unix timestamp of the start time of the event. */
+  start: number;
+  /** Unix timestamp of the end time of the event. */
+  end?: number | null | undefined;
+  device: string;
+}
+export type AlarmHubBatteryConnectedEventType = "alarmHubBatteryConnected";
 /** Alarm hub battery has been connected */
-export type AlarmHubBatteryConnectedEvent = RingEvent;
+export interface AlarmHubBatteryConnectedEvent {
+  id: string;
+  modelKey: EventModelKey;
+  type: AlarmHubBatteryConnectedEventType;
+  /** Unix timestamp of the start time of the event. */
+  start: number;
+  /** Unix timestamp of the end time of the event. */
+  end?: number | null | undefined;
+  device: string;
+}
+export type NfcCardScannedEventType = "nfcCardScanned";
 export interface NfcMetadataNfc {
   /** The unique id of the UniFi Identity user. Matches the id field of the corresponding UlpUser. Matches the ucoreUserId field of the corresponding Protect User. Null if the credential was not recognized. */
   ulpId: string | null;
@@ -2569,8 +2851,8 @@ export interface NfcMetadata {
 /** An NFC card was scanned at a device */
 export interface NfcCardScannedEvent {
   id: string;
-  modelKey: string;
-  type: string;
+  modelKey: EventModelKey;
+  type: NfcCardScannedEventType;
   /** Unix timestamp of the start time of the event. */
   start: number;
   /** Unix timestamp of the end time of the event. */
@@ -2578,6 +2860,7 @@ export interface NfcCardScannedEvent {
   device: string;
   metadata: NfcMetadata;
 }
+export type FingerprintIdentifiedEventType = "fingerprintIdentified";
 export type FingerprintMetadataFingerprint = NfcMetadataNfc;
 export interface FingerprintMetadata {
   fingerprint: NfcMetadataNfc;
@@ -2585,8 +2868,8 @@ export interface FingerprintMetadata {
 /** A fingerprint was scanned at a device */
 export interface FingerprintIdentifiedEvent {
   id: string;
-  modelKey: string;
-  type: string;
+  modelKey: EventModelKey;
+  type: FingerprintIdentifiedEventType;
   /** Unix timestamp of the start time of the event. */
   start: number;
   /** Unix timestamp of the end time of the event. */
@@ -2598,22 +2881,22 @@ export type Event =
   | RingEvent
   | SensorExtremeValueEvent
   | SensorWaterLeakEvent
-  | RingEvent
+  | SensorTamperEvent
   | SensorBatteryLowEvent
   | SensorAlarmEvent
-  | RingEvent
-  | SensorWaterLeakEvent
-  | SensorWaterLeakEvent
+  | SensorVapeEvent
+  | SensorOpenEvent
+  | SensorClosedEvent
   | SensorSmokeTestEvent
-  | RingEvent
-  | RingEvent
-  | RingEvent
-  | RingEvent
-  | RingEvent
-  | RingEvent
+  | SensorSmokeBatteryLowEvent
+  | SensorSmokeNeedsCleaningEvent
+  | SensorSmokeFaultEvent
+  | SensorCoFaultEvent
+  | SensorSmokeEndOfLifeEvent
+  | SensorMotionEvent
   | SensorButtonPressedEvent
   | LightMotionEvent
-  | RingEvent
+  | CameraMotionEvent
   | CameraSmartDetectAudioEvent
   | CameraSmartDetectZoneEvent
   | CameraSmartDetectLineEvent
@@ -2621,25 +2904,31 @@ export type Event =
   | RelayInputChangedEvent
   | CameraDigitalInputChangedEvent
   | AlarmHubMotionEvent
-  | AlarmHubMotionEvent
-  | AlarmHubMotionEvent
+  | AlarmHubEntryOpenedEvent
+  | AlarmHubEntryClosedEvent
   | AlarmHubSmokeEvent
   | AlarmHubGlassBreakEvent
   | AlarmHubButtonPressEvent
   | AlarmHubTamperEvent
   | AlarmHubDeviceTamperEvent
-  | RingEvent
-  | RingEvent
-  | RingEvent
+  | AlarmHubRelaySwitchedEvent
+  | AlarmHubBatteryLowEvent
+  | AlarmHubBatteryConnectedEvent
   | NfcCardScannedEvent
   | FingerprintIdentifiedEvent;
 export interface EventAdd {
-  type: string;
+  type: EventAddType;
   item: Event;
 }
-export type EventUpdate = EventAdd;
+export type EventUpdateType = "update";
+export interface EventUpdate {
+  type: EventUpdateType;
+  item: Event;
+}
 /** An event that was created or updated */
-export type ModelUpdateEventCase1 = EventAdd | EventAdd;
+export type ModelUpdateEventCase1 = EventAdd | EventUpdate;
+export type IntegrationExternalArmProfileAddType = "add";
+export type IntegrationExternalArmProfileModelKey = "externalArmProfile";
 export type IntegrationExternalArmProfileAlarmIdsList = Array<string>;
 export type IntegrationExternalArmProfileState =
   | "disarmed"
@@ -2647,6 +2936,7 @@ export type IntegrationExternalArmProfileState =
   | "armed"
   | "breaching"
   | "breached";
+export type IntegrationExternalProfileIntervalsType = "intervals";
 export interface IntegrationExternalProfileTime {
   hour: number;
   minute: number;
@@ -2658,11 +2948,12 @@ export interface IntegrationExternalProfileInterval {
 export type IntegrationExternalProfileIntervalsEntriesList =
   Array<IntegrationExternalProfileInterval>;
 export interface IntegrationExternalProfileIntervals {
-  type: string;
+  type: IntegrationExternalProfileIntervalsType;
   entries: IntegrationExternalProfileIntervalsEntriesList;
 }
+export type IntegrationExternalProfileAllDayType = "all_day";
 export interface IntegrationExternalProfileAllDay {
-  type: string;
+  type: IntegrationExternalProfileAllDayType;
 }
 export type IntegrationExternalProfileScheduleSun =
   | IntegrationExternalProfileIntervals
@@ -2696,7 +2987,7 @@ export interface IntegrationExternalProfileSchedule {
 }
 export interface IntegrationExternalArmProfile {
   id: string;
-  modelKey: string;
+  modelKey: IntegrationExternalArmProfileModelKey | (string & {});
   title: string;
   alarm_ids: IntegrationExternalArmProfileAlarmIdsList;
   created_at: string;
@@ -2713,9 +3004,11 @@ export interface IntegrationExternalArmProfile {
   has_pin?: boolean | undefined;
 }
 export interface IntegrationExternalArmProfileAdd {
-  type: string;
+  type: IntegrationExternalArmProfileAddType;
   item: IntegrationExternalArmProfile;
 }
+export type IntegrationExternalArmProfileUpdateType = "update";
+export type IntegrationExternalArmProfilePartialWithReferenceModelKey = "externalArmProfile";
 export type IntegrationExternalArmProfilePartialWithReferenceAlarmIdsList = Array<string>;
 export type IntegrationExternalArmProfilePartialWithReferenceState =
   | "disarmed"
@@ -2725,7 +3018,7 @@ export type IntegrationExternalArmProfilePartialWithReferenceState =
   | "breached";
 export interface IntegrationExternalArmProfilePartialWithReference {
   id: string;
-  modelKey: string;
+  modelKey: IntegrationExternalArmProfilePartialWithReferenceModelKey | (string & {});
   title?: string | undefined;
   alarm_ids?: IntegrationExternalArmProfilePartialWithReferenceAlarmIdsList | undefined;
   created_at?: string | undefined;
@@ -2742,15 +3035,19 @@ export interface IntegrationExternalArmProfilePartialWithReference {
   has_pin?: boolean | undefined;
 }
 export interface IntegrationExternalArmProfileUpdate {
-  type: string;
+  type: IntegrationExternalArmProfileUpdateType;
   item: IntegrationExternalArmProfilePartialWithReference;
 }
-export type IntegrationExternalArmProfileRemove = IntegrationExternalArmProfileAdd;
+export type IntegrationExternalArmProfileRemoveType = "remove";
+export interface IntegrationExternalArmProfileRemove {
+  type: IntegrationExternalArmProfileRemoveType;
+  item: IntegrationExternalArmProfile;
+}
 /** An external arm profile which was created, updated or removed */
 export type IntegrationExternalArmProfileEvent =
   | IntegrationExternalArmProfileAdd
   | IntegrationExternalArmProfileUpdate
-  | IntegrationExternalArmProfileAdd;
+  | IntegrationExternalArmProfileRemove;
 /** A model which was created, updated or removed */
 export type ModelUpdateEvent =
   | DeviceEvent

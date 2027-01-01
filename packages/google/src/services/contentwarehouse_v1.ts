@@ -2799,12 +2799,13 @@ export type LinkedSourcesProjectsLocationsDocumentsError =
   | ServiceDisabled
   | GcpOpError;
 /** Return all source document-links from the document. */
-export const linkedSourcesProjectsLocationsDocuments: API.OperationMethod<
+export const linkedSourcesProjectsLocationsDocuments: API.PaginatedOperationMethod<
   LinkedSourcesProjectsLocationsDocumentsRequest,
   GoogleCloudContentwarehouseV1ListLinkedSourcesResponse,
   LinkedSourcesProjectsLocationsDocumentsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudContentwarehouseV1ListLinkedSourcesResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(577, __c18, 1) as any as S.Schema<LinkedSourcesProjectsLocationsDocumentsRequest>,
   output: __S(
     578,
@@ -2818,7 +2819,8 @@ export const linkedSourcesProjectsLocationsDocuments: API.OperationMethod<
   telemetry: TELEMETRY,
   span: "LinkedSourcesProjectsLocationsDocuments",
   retryPolicy: { maxAttempts: 1 },
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type LinkedTargetsProjectsLocationsDocumentsError =
   | NotFound
@@ -3118,12 +3120,13 @@ export type SearchProjectsLocationsDocumentsError =
   | ServiceDisabled
   | GcpOpError;
 /** Searches for documents using provided SearchDocumentsRequest. This call only returns documents that the caller has permission to search against. */
-export const searchProjectsLocationsDocuments: API.OperationMethod<
+export const searchProjectsLocationsDocuments: API.PaginatedOperationMethod<
   SearchProjectsLocationsDocumentsRequest,
   GoogleCloudContentwarehouseV1SearchDocumentsResponse,
   SearchProjectsLocationsDocumentsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudContentwarehouseV1SearchDocumentsResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1038, __c32, 14) as any as S.Schema<SearchProjectsLocationsDocumentsRequest>,
   output: __S(
     1048,
@@ -3137,7 +3140,8 @@ export const searchProjectsLocationsDocuments: API.OperationMethod<
   telemetry: TELEMETRY,
   span: "SearchProjectsLocationsDocuments",
   retryPolicy: { maxAttempts: 1 },
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type SetAclProjectsError =
   | NotFound

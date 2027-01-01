@@ -1423,12 +1423,13 @@ export const searchNearbyPlaces: API.OperationMethod<
 
 export type SearchTextPlacesError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
 /** Text query based place search. */
-export const searchTextPlaces: API.OperationMethod<
+export const searchTextPlaces: API.PaginatedOperationMethod<
   SearchTextPlacesRequest,
   GoogleMapsPlacesV1SearchTextResponse,
   SearchTextPlacesError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleMapsPlacesV1SearchTextResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(357, __c11, 5) as any as S.Schema<SearchTextPlacesRequest>,
   output: __S(367, __c11, 15) as any as S.Schema<GoogleMapsPlacesV1SearchTextResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -1437,7 +1438,8 @@ export const searchTextPlaces: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchTextPlaces",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {

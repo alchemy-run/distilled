@@ -28,6 +28,8 @@ const TELEMETRY = {
 } as const;
 
 export interface GetWhoamiRequest {}
+/** Discriminator identifying the caller as a user (JWT or clickhousectl token). */
+export type WhoamiUserActorType = "user";
 export interface WhoamiOrganization {
   /** ID of the organization the user belongs to. */
   organizationId: string;
@@ -38,7 +40,7 @@ export interface WhoamiOrganization {
 export type WhoamiUserOrganizationsList = Array<WhoamiOrganization>;
 export interface WhoamiUser {
   /** Discriminator identifying the caller as a user (JWT or clickhousectl token). */
-  actorType: string;
+  actorType: WhoamiUserActorType;
   /** Unique ID of the user. */
   userId: string;
   /** Email address of the user. */
@@ -48,6 +50,8 @@ export interface WhoamiUser {
   /** Organizations the user belongs to. */
   organizations: WhoamiUserOrganizationsList;
 }
+/** Discriminator identifying the caller as an organization API key. */
+export type WhoamiApiKeyActorType = "apiKey";
 export interface WhoamiApiKeyClaimable {
   /** When the organization and all its resources are deleted if nobody claims it. This is the organization's deadline, not the API key's expiry. */
   expiresAt: string;
@@ -57,7 +61,7 @@ export interface WhoamiApiKeyAttrs {
 }
 export interface WhoamiApiKey {
   /** Discriminator identifying the caller as an organization API key. */
-  actorType: string;
+  actorType: WhoamiApiKeyActorType;
   /** Unique ID of the API key. */
   keyId: string;
   /** Name of the API key. */

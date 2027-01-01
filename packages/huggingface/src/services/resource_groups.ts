@@ -85,6 +85,7 @@ export interface AddUsersResponseSpendLimits {
   jobs?: number | undefined;
   endpoints?: number | undefined;
 }
+export type AddUsersResponseUsersItemType = "user";
 export type AddUsersResponseUsersItemRole =
   | "admin"
   | "write"
@@ -105,7 +106,7 @@ export type AddUsersResponseUsersItemOrgRole =
   | "read"
   | "no_access";
 export interface AddUsersResponseUsersItem {
-  type: string;
+  type: AddUsersResponseUsersItemType;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   fullname: string;
@@ -133,8 +134,9 @@ export interface AddUsersResponseResourcesItemCase0 {
   addedBy?: string | undefined;
   private: boolean;
 }
+export type AddUsersResponseResourcesItemCase1Type = "collection";
 export interface AddUsersResponseResourcesItemCase1 {
-  type: string;
+  type: AddUsersResponseResourcesItemCase1Type;
   /** A hex string of 24 characters representing an ObjectId. */
   id: string;
   slug: string;
@@ -142,20 +144,36 @@ export interface AddUsersResponseResourcesItemCase1 {
   addedBy?: string | undefined;
   private: boolean;
 }
-export type AddUsersResponseResourcesItemCase2 = AddUsersResponseResourcesItemCase1;
+export type AddUsersResponseResourcesItemCase2Type = "blog";
+export interface AddUsersResponseResourcesItemCase2 {
+  type: AddUsersResponseResourcesItemCase2Type;
+  /** A hex string of 24 characters representing an ObjectId. */
+  id: string;
+  slug: string;
+  title: string;
+  addedBy?: string | undefined;
+  private: boolean;
+}
+export type AddUsersResponseResourcesItemCase3Type = "job";
 export interface AddUsersResponseResourcesItemCase3 {
-  type: string;
+  type: AddUsersResponseResourcesItemCase3Type;
   id: string;
   name?: string | undefined;
   addedBy?: string | undefined;
 }
-export type AddUsersResponseResourcesItemCase4 = AddUsersResponseResourcesItemCase3;
+export type AddUsersResponseResourcesItemCase4Type = "scheduled-job";
+export interface AddUsersResponseResourcesItemCase4 {
+  type: AddUsersResponseResourcesItemCase4Type;
+  id: string;
+  name?: string | undefined;
+  addedBy?: string | undefined;
+}
 export type AddUsersResponseResourcesItem =
   | AddUsersResponseResourcesItemCase0
   | AddUsersResponseResourcesItemCase1
-  | AddUsersResponseResourcesItemCase1
+  | AddUsersResponseResourcesItemCase2
   | AddUsersResponseResourcesItemCase3
-  | AddUsersResponseResourcesItemCase3;
+  | AddUsersResponseResourcesItemCase4;
 export type AddUsersResponseResourcesList = Array<AddUsersResponseResourcesItem>;
 export interface AddUsersResponse {
   /** A hex string of 24 characters representing an ObjectId. */
@@ -208,6 +226,7 @@ export type ChangeUserRoleResponseAutoJoin =
   | ChangeUserRoleResponseAutoJoinCase0
   | AddUsersResponseAutoJoinCase1;
 export type ChangeUserRoleResponseSpendLimits = AddUsersResponseSpendLimits;
+export type ChangeUserRoleResponseUsersItemType = "user";
 export type ChangeUserRoleResponseUsersItemRole =
   | "admin"
   | "write"
@@ -228,7 +247,7 @@ export type ChangeUserRoleResponseUsersItemOrgRole =
   | "read"
   | "no_access";
 export interface ChangeUserRoleResponseUsersItem {
-  type: string;
+  type: ChangeUserRoleResponseUsersItemType;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   fullname: string;
@@ -256,16 +275,46 @@ export interface ChangeUserRoleResponseResourcesItemCase0 {
   addedBy?: string | undefined;
   private: boolean;
 }
-export type ChangeUserRoleResponseResourcesItemCase1 = AddUsersResponseResourcesItemCase1;
-export type ChangeUserRoleResponseResourcesItemCase2 = AddUsersResponseResourcesItemCase1;
-export type ChangeUserRoleResponseResourcesItemCase3 = AddUsersResponseResourcesItemCase3;
-export type ChangeUserRoleResponseResourcesItemCase4 = AddUsersResponseResourcesItemCase3;
+export type ChangeUserRoleResponseResourcesItemCase1Type = "collection";
+export interface ChangeUserRoleResponseResourcesItemCase1 {
+  type: ChangeUserRoleResponseResourcesItemCase1Type;
+  /** A hex string of 24 characters representing an ObjectId. */
+  id: string;
+  slug: string;
+  title: string;
+  addedBy?: string | undefined;
+  private: boolean;
+}
+export type ChangeUserRoleResponseResourcesItemCase2Type = "blog";
+export interface ChangeUserRoleResponseResourcesItemCase2 {
+  type: ChangeUserRoleResponseResourcesItemCase2Type;
+  /** A hex string of 24 characters representing an ObjectId. */
+  id: string;
+  slug: string;
+  title: string;
+  addedBy?: string | undefined;
+  private: boolean;
+}
+export type ChangeUserRoleResponseResourcesItemCase3Type = "job";
+export interface ChangeUserRoleResponseResourcesItemCase3 {
+  type: ChangeUserRoleResponseResourcesItemCase3Type;
+  id: string;
+  name?: string | undefined;
+  addedBy?: string | undefined;
+}
+export type ChangeUserRoleResponseResourcesItemCase4Type = "scheduled-job";
+export interface ChangeUserRoleResponseResourcesItemCase4 {
+  type: ChangeUserRoleResponseResourcesItemCase4Type;
+  id: string;
+  name?: string | undefined;
+  addedBy?: string | undefined;
+}
 export type ChangeUserRoleResponseResourcesItem =
   | ChangeUserRoleResponseResourcesItemCase0
-  | AddUsersResponseResourcesItemCase1
-  | AddUsersResponseResourcesItemCase1
-  | AddUsersResponseResourcesItemCase3
-  | AddUsersResponseResourcesItemCase3;
+  | ChangeUserRoleResponseResourcesItemCase1
+  | ChangeUserRoleResponseResourcesItemCase2
+  | ChangeUserRoleResponseResourcesItemCase3
+  | ChangeUserRoleResponseResourcesItemCase4;
 export type ChangeUserRoleResponseResourcesList = Array<ChangeUserRoleResponseResourcesItem>;
 export interface ChangeUserRoleResponse {
   /** A hex string of 24 characters representing an ObjectId. */
@@ -337,6 +386,7 @@ export type CreateResourceGroupResponseAutoJoin =
   | CreateResourceGroupResponseAutoJoinCase0
   | AddUsersResponseAutoJoinCase1;
 export type CreateResourceGroupResponseSpendLimits = AddUsersResponseSpendLimits;
+export type CreateResourceGroupResponseUsersItemType = "user";
 export type CreateResourceGroupResponseUsersItemRole =
   | "admin"
   | "write"
@@ -357,7 +407,7 @@ export type CreateResourceGroupResponseUsersItemOrgRole =
   | "read"
   | "no_access";
 export interface CreateResourceGroupResponseUsersItem {
-  type: string;
+  type: CreateResourceGroupResponseUsersItemType;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   fullname: string;
@@ -385,16 +435,46 @@ export interface CreateResourceGroupResponseResourcesItemCase0 {
   addedBy?: string | undefined;
   private: boolean;
 }
-export type CreateResourceGroupResponseResourcesItemCase1 = AddUsersResponseResourcesItemCase1;
-export type CreateResourceGroupResponseResourcesItemCase2 = AddUsersResponseResourcesItemCase1;
-export type CreateResourceGroupResponseResourcesItemCase3 = AddUsersResponseResourcesItemCase3;
-export type CreateResourceGroupResponseResourcesItemCase4 = AddUsersResponseResourcesItemCase3;
+export type CreateResourceGroupResponseResourcesItemCase1Type = "collection";
+export interface CreateResourceGroupResponseResourcesItemCase1 {
+  type: CreateResourceGroupResponseResourcesItemCase1Type;
+  /** A hex string of 24 characters representing an ObjectId. */
+  id: string;
+  slug: string;
+  title: string;
+  addedBy?: string | undefined;
+  private: boolean;
+}
+export type CreateResourceGroupResponseResourcesItemCase2Type = "blog";
+export interface CreateResourceGroupResponseResourcesItemCase2 {
+  type: CreateResourceGroupResponseResourcesItemCase2Type;
+  /** A hex string of 24 characters representing an ObjectId. */
+  id: string;
+  slug: string;
+  title: string;
+  addedBy?: string | undefined;
+  private: boolean;
+}
+export type CreateResourceGroupResponseResourcesItemCase3Type = "job";
+export interface CreateResourceGroupResponseResourcesItemCase3 {
+  type: CreateResourceGroupResponseResourcesItemCase3Type;
+  id: string;
+  name?: string | undefined;
+  addedBy?: string | undefined;
+}
+export type CreateResourceGroupResponseResourcesItemCase4Type = "scheduled-job";
+export interface CreateResourceGroupResponseResourcesItemCase4 {
+  type: CreateResourceGroupResponseResourcesItemCase4Type;
+  id: string;
+  name?: string | undefined;
+  addedBy?: string | undefined;
+}
 export type CreateResourceGroupResponseResourcesItem =
   | CreateResourceGroupResponseResourcesItemCase0
-  | AddUsersResponseResourcesItemCase1
-  | AddUsersResponseResourcesItemCase1
-  | AddUsersResponseResourcesItemCase3
-  | AddUsersResponseResourcesItemCase3;
+  | CreateResourceGroupResponseResourcesItemCase1
+  | CreateResourceGroupResponseResourcesItemCase2
+  | CreateResourceGroupResponseResourcesItemCase3
+  | CreateResourceGroupResponseResourcesItemCase4;
 export type CreateResourceGroupResponseResourcesList =
   Array<CreateResourceGroupResponseResourcesItem>;
 export interface CreateResourceGroupResponse {
@@ -436,6 +516,7 @@ export type GetResourceGroupResponseAutoJoin =
   | GetResourceGroupResponseAutoJoinCase0
   | AddUsersResponseAutoJoinCase1;
 export type GetResourceGroupResponseSpendLimits = AddUsersResponseSpendLimits;
+export type GetResourceGroupResponseUsersItemType = "user";
 export type GetResourceGroupResponseUsersItemRole =
   | "admin"
   | "write"
@@ -456,7 +537,7 @@ export type GetResourceGroupResponseUsersItemOrgRole =
   | "read"
   | "no_access";
 export interface GetResourceGroupResponseUsersItem {
-  type: string;
+  type: GetResourceGroupResponseUsersItemType;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   fullname: string;
@@ -484,16 +565,46 @@ export interface GetResourceGroupResponseResourcesItemCase0 {
   addedBy?: string | undefined;
   private: boolean;
 }
-export type GetResourceGroupResponseResourcesItemCase1 = AddUsersResponseResourcesItemCase1;
-export type GetResourceGroupResponseResourcesItemCase2 = AddUsersResponseResourcesItemCase1;
-export type GetResourceGroupResponseResourcesItemCase3 = AddUsersResponseResourcesItemCase3;
-export type GetResourceGroupResponseResourcesItemCase4 = AddUsersResponseResourcesItemCase3;
+export type GetResourceGroupResponseResourcesItemCase1Type = "collection";
+export interface GetResourceGroupResponseResourcesItemCase1 {
+  type: GetResourceGroupResponseResourcesItemCase1Type;
+  /** A hex string of 24 characters representing an ObjectId. */
+  id: string;
+  slug: string;
+  title: string;
+  addedBy?: string | undefined;
+  private: boolean;
+}
+export type GetResourceGroupResponseResourcesItemCase2Type = "blog";
+export interface GetResourceGroupResponseResourcesItemCase2 {
+  type: GetResourceGroupResponseResourcesItemCase2Type;
+  /** A hex string of 24 characters representing an ObjectId. */
+  id: string;
+  slug: string;
+  title: string;
+  addedBy?: string | undefined;
+  private: boolean;
+}
+export type GetResourceGroupResponseResourcesItemCase3Type = "job";
+export interface GetResourceGroupResponseResourcesItemCase3 {
+  type: GetResourceGroupResponseResourcesItemCase3Type;
+  id: string;
+  name?: string | undefined;
+  addedBy?: string | undefined;
+}
+export type GetResourceGroupResponseResourcesItemCase4Type = "scheduled-job";
+export interface GetResourceGroupResponseResourcesItemCase4 {
+  type: GetResourceGroupResponseResourcesItemCase4Type;
+  id: string;
+  name?: string | undefined;
+  addedBy?: string | undefined;
+}
 export type GetResourceGroupResponseResourcesItem =
   | GetResourceGroupResponseResourcesItemCase0
-  | AddUsersResponseResourcesItemCase1
-  | AddUsersResponseResourcesItemCase1
-  | AddUsersResponseResourcesItemCase3
-  | AddUsersResponseResourcesItemCase3;
+  | GetResourceGroupResponseResourcesItemCase1
+  | GetResourceGroupResponseResourcesItemCase2
+  | GetResourceGroupResponseResourcesItemCase3
+  | GetResourceGroupResponseResourcesItemCase4;
 export type GetResourceGroupResponseResourcesList = Array<GetResourceGroupResponseResourcesItem>;
 export interface GetResourceGroupResponse {
   /** A hex string of 24 characters representing an ObjectId. */
@@ -526,6 +637,7 @@ export type GetResourceGroupsResponseBodyItemAutoJoin =
   | GetResourceGroupsResponseBodyItemAutoJoinCase0
   | AddUsersResponseAutoJoinCase1;
 export type GetResourceGroupsResponseBodyItemSpendLimits = AddUsersResponseSpendLimits;
+export type GetResourceGroupsResponseBodyItemUsersItemType = "user";
 export type GetResourceGroupsResponseBodyItemUsersItemRole =
   | "admin"
   | "write"
@@ -546,7 +658,7 @@ export type GetResourceGroupsResponseBodyItemUsersItemOrgRole =
   | "read"
   | "no_access";
 export interface GetResourceGroupsResponseBodyItemUsersItem {
-  type: string;
+  type: GetResourceGroupsResponseBodyItemUsersItemType;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   fullname: string;
@@ -575,20 +687,46 @@ export interface GetResourceGroupsResponseBodyItemResourcesItemCase0 {
   addedBy?: string | undefined;
   private: boolean;
 }
-export type GetResourceGroupsResponseBodyItemResourcesItemCase1 =
-  AddUsersResponseResourcesItemCase1;
-export type GetResourceGroupsResponseBodyItemResourcesItemCase2 =
-  AddUsersResponseResourcesItemCase1;
-export type GetResourceGroupsResponseBodyItemResourcesItemCase3 =
-  AddUsersResponseResourcesItemCase3;
-export type GetResourceGroupsResponseBodyItemResourcesItemCase4 =
-  AddUsersResponseResourcesItemCase3;
+export type GetResourceGroupsResponseBodyItemResourcesItemCase1Type = "collection";
+export interface GetResourceGroupsResponseBodyItemResourcesItemCase1 {
+  type: GetResourceGroupsResponseBodyItemResourcesItemCase1Type;
+  /** A hex string of 24 characters representing an ObjectId. */
+  id: string;
+  slug: string;
+  title: string;
+  addedBy?: string | undefined;
+  private: boolean;
+}
+export type GetResourceGroupsResponseBodyItemResourcesItemCase2Type = "blog";
+export interface GetResourceGroupsResponseBodyItemResourcesItemCase2 {
+  type: GetResourceGroupsResponseBodyItemResourcesItemCase2Type;
+  /** A hex string of 24 characters representing an ObjectId. */
+  id: string;
+  slug: string;
+  title: string;
+  addedBy?: string | undefined;
+  private: boolean;
+}
+export type GetResourceGroupsResponseBodyItemResourcesItemCase3Type = "job";
+export interface GetResourceGroupsResponseBodyItemResourcesItemCase3 {
+  type: GetResourceGroupsResponseBodyItemResourcesItemCase3Type;
+  id: string;
+  name?: string | undefined;
+  addedBy?: string | undefined;
+}
+export type GetResourceGroupsResponseBodyItemResourcesItemCase4Type = "scheduled-job";
+export interface GetResourceGroupsResponseBodyItemResourcesItemCase4 {
+  type: GetResourceGroupsResponseBodyItemResourcesItemCase4Type;
+  id: string;
+  name?: string | undefined;
+  addedBy?: string | undefined;
+}
 export type GetResourceGroupsResponseBodyItemResourcesItem =
   | GetResourceGroupsResponseBodyItemResourcesItemCase0
-  | AddUsersResponseResourcesItemCase1
-  | AddUsersResponseResourcesItemCase1
-  | AddUsersResponseResourcesItemCase3
-  | AddUsersResponseResourcesItemCase3;
+  | GetResourceGroupsResponseBodyItemResourcesItemCase1
+  | GetResourceGroupsResponseBodyItemResourcesItemCase2
+  | GetResourceGroupsResponseBodyItemResourcesItemCase3
+  | GetResourceGroupsResponseBodyItemResourcesItemCase4;
 export type GetResourceGroupsResponseBodyItemResourcesList =
   Array<GetResourceGroupsResponseBodyItemResourcesItem>;
 export interface GetResourceGroupsResponseBodyItem {
@@ -648,6 +786,7 @@ export interface InviteExternalUserResponseAuthorServiceAccount {
   orgAvatarUrl: string;
   description?: string | undefined;
 }
+export type InviteExternalUserResponseAuthorType = "user";
 /** The user who issued the invitation */
 export interface InviteExternalUserResponseAuthor {
   /** A hex string of 24 characters representing an ObjectId. */
@@ -675,7 +814,7 @@ export interface InviteExternalUserResponseAuthor {
   primaryOrgAvatarUrl?: string | undefined;
   /** Set when the user is a service account */
   serviceAccount?: InviteExternalUserResponseAuthorServiceAccount | undefined;
-  type: string;
+  type: InviteExternalUserResponseAuthorType;
 }
 export type InviteExternalUserResponseInviteeOrgsItem = InviteExternalUserResponseAuthorOrgsItem;
 export type InviteExternalUserResponseInviteeOrgsList =
@@ -683,6 +822,7 @@ export type InviteExternalUserResponseInviteeOrgsList =
 /** Set when the user is a service account */
 export type InviteExternalUserResponseInviteeServiceAccount =
   InviteExternalUserResponseAuthorServiceAccount;
+export type InviteExternalUserResponseInviteeType = "user";
 export interface InviteExternalUserResponseInvitee {
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
@@ -709,7 +849,7 @@ export interface InviteExternalUserResponseInvitee {
   primaryOrgAvatarUrl?: string | undefined;
   /** Set when the user is a service account */
   serviceAccount?: InviteExternalUserResponseAuthorServiceAccount | undefined;
-  type: string;
+  type: InviteExternalUserResponseInviteeType;
 }
 export type InviteExternalUserResponseResourceGroupRole = "read" | "write";
 /** Set when the invitation only grants access to one resource group */
@@ -732,7 +872,10 @@ export interface InviteExternalUserResponse {
   /** Set when the invitation only grants access to one resource group */
   resourceGroup?: InviteExternalUserResponseResourceGroup | undefined;
 }
-export type JoinConfigureAutoRequestAutoJoinCase0Enabled = boolean | string;
+export type JoinConfigureAutoRequestAutoJoinCase0EnabledCase1 = "true";
+export type JoinConfigureAutoRequestAutoJoinCase0Enabled =
+  | boolean
+  | JoinConfigureAutoRequestAutoJoinCase0EnabledCase1;
 export type JoinConfigureAutoRequestAutoJoinCase0Role =
   | "admin"
   | "write"
@@ -746,7 +889,10 @@ export interface JoinConfigureAutoRequestAutoJoinCase0 {
   role: JoinConfigureAutoRequestAutoJoinCase0Role | (string & {});
   scope?: JoinConfigureAutoRequestAutoJoinCase0Scope | (string & {}) | undefined;
 }
-export type JoinConfigureAutoRequestAutoJoinCase1Enabled = boolean | string;
+export type JoinConfigureAutoRequestAutoJoinCase1EnabledCase1 = "false";
+export type JoinConfigureAutoRequestAutoJoinCase1Enabled =
+  | boolean
+  | JoinConfigureAutoRequestAutoJoinCase1EnabledCase1;
 export interface JoinConfigureAutoRequestAutoJoinCase1 {
   enabled: JoinConfigureAutoRequestAutoJoinCase1Enabled;
 }
@@ -776,6 +922,7 @@ export type JoinConfigureAutoResponseAutoJoin =
   | JoinConfigureAutoResponseAutoJoinCase0
   | AddUsersResponseAutoJoinCase1;
 export type JoinConfigureAutoResponseSpendLimits = AddUsersResponseSpendLimits;
+export type JoinConfigureAutoResponseUsersItemType = "user";
 export type JoinConfigureAutoResponseUsersItemRole =
   | "admin"
   | "write"
@@ -796,7 +943,7 @@ export type JoinConfigureAutoResponseUsersItemOrgRole =
   | "read"
   | "no_access";
 export interface JoinConfigureAutoResponseUsersItem {
-  type: string;
+  type: JoinConfigureAutoResponseUsersItemType;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   fullname: string;
@@ -824,16 +971,46 @@ export interface JoinConfigureAutoResponseResourcesItemCase0 {
   addedBy?: string | undefined;
   private: boolean;
 }
-export type JoinConfigureAutoResponseResourcesItemCase1 = AddUsersResponseResourcesItemCase1;
-export type JoinConfigureAutoResponseResourcesItemCase2 = AddUsersResponseResourcesItemCase1;
-export type JoinConfigureAutoResponseResourcesItemCase3 = AddUsersResponseResourcesItemCase3;
-export type JoinConfigureAutoResponseResourcesItemCase4 = AddUsersResponseResourcesItemCase3;
+export type JoinConfigureAutoResponseResourcesItemCase1Type = "collection";
+export interface JoinConfigureAutoResponseResourcesItemCase1 {
+  type: JoinConfigureAutoResponseResourcesItemCase1Type;
+  /** A hex string of 24 characters representing an ObjectId. */
+  id: string;
+  slug: string;
+  title: string;
+  addedBy?: string | undefined;
+  private: boolean;
+}
+export type JoinConfigureAutoResponseResourcesItemCase2Type = "blog";
+export interface JoinConfigureAutoResponseResourcesItemCase2 {
+  type: JoinConfigureAutoResponseResourcesItemCase2Type;
+  /** A hex string of 24 characters representing an ObjectId. */
+  id: string;
+  slug: string;
+  title: string;
+  addedBy?: string | undefined;
+  private: boolean;
+}
+export type JoinConfigureAutoResponseResourcesItemCase3Type = "job";
+export interface JoinConfigureAutoResponseResourcesItemCase3 {
+  type: JoinConfigureAutoResponseResourcesItemCase3Type;
+  id: string;
+  name?: string | undefined;
+  addedBy?: string | undefined;
+}
+export type JoinConfigureAutoResponseResourcesItemCase4Type = "scheduled-job";
+export interface JoinConfigureAutoResponseResourcesItemCase4 {
+  type: JoinConfigureAutoResponseResourcesItemCase4Type;
+  id: string;
+  name?: string | undefined;
+  addedBy?: string | undefined;
+}
 export type JoinConfigureAutoResponseResourcesItem =
   | JoinConfigureAutoResponseResourcesItemCase0
-  | AddUsersResponseResourcesItemCase1
-  | AddUsersResponseResourcesItemCase1
-  | AddUsersResponseResourcesItemCase3
-  | AddUsersResponseResourcesItemCase3;
+  | JoinConfigureAutoResponseResourcesItemCase1
+  | JoinConfigureAutoResponseResourcesItemCase2
+  | JoinConfigureAutoResponseResourcesItemCase3
+  | JoinConfigureAutoResponseResourcesItemCase4;
 export type JoinConfigureAutoResponseResourcesList = Array<JoinConfigureAutoResponseResourcesItem>;
 export interface JoinConfigureAutoResponse {
   /** A hex string of 24 characters representing an ObjectId. */
@@ -890,6 +1067,7 @@ export type ListPendingInvitationsResponseBodyItemAuthorOrgsList =
 /** Set when the user is a service account */
 export type ListPendingInvitationsResponseBodyItemAuthorServiceAccount =
   InviteExternalUserResponseAuthorServiceAccount;
+export type ListPendingInvitationsResponseBodyItemAuthorType = "user";
 /** The user who issued the invitation */
 export interface ListPendingInvitationsResponseBodyItemAuthor {
   /** A hex string of 24 characters representing an ObjectId. */
@@ -917,7 +1095,7 @@ export interface ListPendingInvitationsResponseBodyItemAuthor {
   primaryOrgAvatarUrl?: string | undefined;
   /** Set when the user is a service account */
   serviceAccount?: InviteExternalUserResponseAuthorServiceAccount | undefined;
-  type: string;
+  type: ListPendingInvitationsResponseBodyItemAuthorType;
 }
 export type ListPendingInvitationsResponseBodyItemInviteeOrgsItem =
   InviteExternalUserResponseAuthorOrgsItem;
@@ -926,6 +1104,7 @@ export type ListPendingInvitationsResponseBodyItemInviteeOrgsList =
 /** Set when the user is a service account */
 export type ListPendingInvitationsResponseBodyItemInviteeServiceAccount =
   InviteExternalUserResponseAuthorServiceAccount;
+export type ListPendingInvitationsResponseBodyItemInviteeType = "user";
 export interface ListPendingInvitationsResponseBodyItemInvitee {
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
@@ -952,7 +1131,7 @@ export interface ListPendingInvitationsResponseBodyItemInvitee {
   primaryOrgAvatarUrl?: string | undefined;
   /** Set when the user is a service account */
   serviceAccount?: InviteExternalUserResponseAuthorServiceAccount | undefined;
-  type: string;
+  type: ListPendingInvitationsResponseBodyItemInviteeType;
 }
 export type ListPendingInvitationsResponseBodyItemResourceGroupRole = "read" | "write";
 /** Set when the invitation only grants access to one resource group */
@@ -1001,6 +1180,7 @@ export type RemoveUserResponseAutoJoin =
   | RemoveUserResponseAutoJoinCase0
   | AddUsersResponseAutoJoinCase1;
 export type RemoveUserResponseSpendLimits = AddUsersResponseSpendLimits;
+export type RemoveUserResponseUsersItemType = "user";
 export type RemoveUserResponseUsersItemRole =
   | "admin"
   | "write"
@@ -1021,7 +1201,7 @@ export type RemoveUserResponseUsersItemOrgRole =
   | "read"
   | "no_access";
 export interface RemoveUserResponseUsersItem {
-  type: string;
+  type: RemoveUserResponseUsersItemType;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   fullname: string;
@@ -1049,16 +1229,46 @@ export interface RemoveUserResponseResourcesItemCase0 {
   addedBy?: string | undefined;
   private: boolean;
 }
-export type RemoveUserResponseResourcesItemCase1 = AddUsersResponseResourcesItemCase1;
-export type RemoveUserResponseResourcesItemCase2 = AddUsersResponseResourcesItemCase1;
-export type RemoveUserResponseResourcesItemCase3 = AddUsersResponseResourcesItemCase3;
-export type RemoveUserResponseResourcesItemCase4 = AddUsersResponseResourcesItemCase3;
+export type RemoveUserResponseResourcesItemCase1Type = "collection";
+export interface RemoveUserResponseResourcesItemCase1 {
+  type: RemoveUserResponseResourcesItemCase1Type;
+  /** A hex string of 24 characters representing an ObjectId. */
+  id: string;
+  slug: string;
+  title: string;
+  addedBy?: string | undefined;
+  private: boolean;
+}
+export type RemoveUserResponseResourcesItemCase2Type = "blog";
+export interface RemoveUserResponseResourcesItemCase2 {
+  type: RemoveUserResponseResourcesItemCase2Type;
+  /** A hex string of 24 characters representing an ObjectId. */
+  id: string;
+  slug: string;
+  title: string;
+  addedBy?: string | undefined;
+  private: boolean;
+}
+export type RemoveUserResponseResourcesItemCase3Type = "job";
+export interface RemoveUserResponseResourcesItemCase3 {
+  type: RemoveUserResponseResourcesItemCase3Type;
+  id: string;
+  name?: string | undefined;
+  addedBy?: string | undefined;
+}
+export type RemoveUserResponseResourcesItemCase4Type = "scheduled-job";
+export interface RemoveUserResponseResourcesItemCase4 {
+  type: RemoveUserResponseResourcesItemCase4Type;
+  id: string;
+  name?: string | undefined;
+  addedBy?: string | undefined;
+}
 export type RemoveUserResponseResourcesItem =
   | RemoveUserResponseResourcesItemCase0
-  | AddUsersResponseResourcesItemCase1
-  | AddUsersResponseResourcesItemCase1
-  | AddUsersResponseResourcesItemCase3
-  | AddUsersResponseResourcesItemCase3;
+  | RemoveUserResponseResourcesItemCase1
+  | RemoveUserResponseResourcesItemCase2
+  | RemoveUserResponseResourcesItemCase3
+  | RemoveUserResponseResourcesItemCase4;
 export type RemoveUserResponseResourcesList = Array<RemoveUserResponseResourcesItem>;
 export interface RemoveUserResponse {
   /** A hex string of 24 characters representing an ObjectId. */
@@ -1083,6 +1293,7 @@ export type ResendInvitationResponseAuthorOrgsList =
 /** Set when the user is a service account */
 export type ResendInvitationResponseAuthorServiceAccount =
   InviteExternalUserResponseAuthorServiceAccount;
+export type ResendInvitationResponseAuthorType = "user";
 /** The user who issued the invitation */
 export interface ResendInvitationResponseAuthor {
   /** A hex string of 24 characters representing an ObjectId. */
@@ -1110,7 +1321,7 @@ export interface ResendInvitationResponseAuthor {
   primaryOrgAvatarUrl?: string | undefined;
   /** Set when the user is a service account */
   serviceAccount?: InviteExternalUserResponseAuthorServiceAccount | undefined;
-  type: string;
+  type: ResendInvitationResponseAuthorType;
 }
 export type ResendInvitationResponseInviteeOrgsItem = InviteExternalUserResponseAuthorOrgsItem;
 export type ResendInvitationResponseInviteeOrgsList =
@@ -1118,6 +1329,7 @@ export type ResendInvitationResponseInviteeOrgsList =
 /** Set when the user is a service account */
 export type ResendInvitationResponseInviteeServiceAccount =
   InviteExternalUserResponseAuthorServiceAccount;
+export type ResendInvitationResponseInviteeType = "user";
 export interface ResendInvitationResponseInvitee {
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
@@ -1144,7 +1356,7 @@ export interface ResendInvitationResponseInvitee {
   primaryOrgAvatarUrl?: string | undefined;
   /** Set when the user is a service account */
   serviceAccount?: InviteExternalUserResponseAuthorServiceAccount | undefined;
-  type: string;
+  type: ResendInvitationResponseInviteeType;
 }
 export type ResendInvitationResponseResourceGroupRole = "read" | "write";
 /** Set when the invitation only grants access to one resource group */
@@ -1223,6 +1435,7 @@ export type UpdateResourceGroupResponseAutoJoin =
   | UpdateResourceGroupResponseAutoJoinCase0
   | AddUsersResponseAutoJoinCase1;
 export type UpdateResourceGroupResponseSpendLimits = AddUsersResponseSpendLimits;
+export type UpdateResourceGroupResponseUsersItemType = "user";
 export type UpdateResourceGroupResponseUsersItemRole =
   | "admin"
   | "write"
@@ -1243,7 +1456,7 @@ export type UpdateResourceGroupResponseUsersItemOrgRole =
   | "read"
   | "no_access";
 export interface UpdateResourceGroupResponseUsersItem {
-  type: string;
+  type: UpdateResourceGroupResponseUsersItemType;
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
   fullname: string;
@@ -1271,16 +1484,46 @@ export interface UpdateResourceGroupResponseResourcesItemCase0 {
   addedBy?: string | undefined;
   private: boolean;
 }
-export type UpdateResourceGroupResponseResourcesItemCase1 = AddUsersResponseResourcesItemCase1;
-export type UpdateResourceGroupResponseResourcesItemCase2 = AddUsersResponseResourcesItemCase1;
-export type UpdateResourceGroupResponseResourcesItemCase3 = AddUsersResponseResourcesItemCase3;
-export type UpdateResourceGroupResponseResourcesItemCase4 = AddUsersResponseResourcesItemCase3;
+export type UpdateResourceGroupResponseResourcesItemCase1Type = "collection";
+export interface UpdateResourceGroupResponseResourcesItemCase1 {
+  type: UpdateResourceGroupResponseResourcesItemCase1Type;
+  /** A hex string of 24 characters representing an ObjectId. */
+  id: string;
+  slug: string;
+  title: string;
+  addedBy?: string | undefined;
+  private: boolean;
+}
+export type UpdateResourceGroupResponseResourcesItemCase2Type = "blog";
+export interface UpdateResourceGroupResponseResourcesItemCase2 {
+  type: UpdateResourceGroupResponseResourcesItemCase2Type;
+  /** A hex string of 24 characters representing an ObjectId. */
+  id: string;
+  slug: string;
+  title: string;
+  addedBy?: string | undefined;
+  private: boolean;
+}
+export type UpdateResourceGroupResponseResourcesItemCase3Type = "job";
+export interface UpdateResourceGroupResponseResourcesItemCase3 {
+  type: UpdateResourceGroupResponseResourcesItemCase3Type;
+  id: string;
+  name?: string | undefined;
+  addedBy?: string | undefined;
+}
+export type UpdateResourceGroupResponseResourcesItemCase4Type = "scheduled-job";
+export interface UpdateResourceGroupResponseResourcesItemCase4 {
+  type: UpdateResourceGroupResponseResourcesItemCase4Type;
+  id: string;
+  name?: string | undefined;
+  addedBy?: string | undefined;
+}
 export type UpdateResourceGroupResponseResourcesItem =
   | UpdateResourceGroupResponseResourcesItemCase0
-  | AddUsersResponseResourcesItemCase1
-  | AddUsersResponseResourcesItemCase1
-  | AddUsersResponseResourcesItemCase3
-  | AddUsersResponseResourcesItemCase3;
+  | UpdateResourceGroupResponseResourcesItemCase1
+  | UpdateResourceGroupResponseResourcesItemCase2
+  | UpdateResourceGroupResponseResourcesItemCase3
+  | UpdateResourceGroupResponseResourcesItemCase4;
 export type UpdateResourceGroupResponseResourcesList =
   Array<UpdateResourceGroupResponseResourcesItem>;
 export interface UpdateResourceGroupResponse {

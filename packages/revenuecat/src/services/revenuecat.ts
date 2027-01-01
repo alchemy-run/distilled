@@ -5261,64 +5261,199 @@ export type CreateWebhooksIntegrationRequestAppIdsList = Array<string>;
 export type WebhooksIntegrationSettingsInputEnvironment = "production" | "sandbox";
 /** Which events are sent. With `recommended`, the ones RevenueCat recommends, including the ones it adds later: `events` then has only the paywall events, with the name each is sent under, and no event is switched. With `specific`, the ones enabled under `events`: they start as the recommended ones, and at least one stays enabled. `"recommended"` on create unless sent. */
 export type WebhooksIntegrationSettingsInputEventSelection = "recommended" | "specific";
+/** The name the event is sent under. Read-only. */
+export type WebhooksIntegrationSettingsInputEventsInitialPurchaseEventName = "INITIAL_PURCHASE";
 /** A first purchase of a subscription that does not start a trial. It is also sent for a purchase that starts a free trial, with `period_type` `TRIAL`. */
 export interface WebhooksIntegrationSettingsInputEventsInitialPurchaseEvent {
   /** The name the event is sent under. Read-only. */
-  name?: string | undefined;
+  name?: WebhooksIntegrationSettingsInputEventsInitialPurchaseEventName | (string & {}) | undefined;
   /** Whether the event is sent. */
   enabled?: boolean | undefined;
 }
+/** The name the event is sent under. Read-only. */
+export type WebhooksIntegrationSettingsInputEventsRenewalEventName = "RENEWAL";
 /** A renewal of a paid subscription. It is also sent for the renewal that ends a free trial, with `period_type` `TRIAL`. */
-export type WebhooksIntegrationSettingsInputEventsRenewalEvent =
-  WebhooksIntegrationSettingsInputEventsInitialPurchaseEvent;
+export interface WebhooksIntegrationSettingsInputEventsRenewalEvent {
+  /** The name the event is sent under. Read-only. */
+  name?: WebhooksIntegrationSettingsInputEventsRenewalEventName | (string & {}) | undefined;
+  /** Whether the event is sent. */
+  enabled?: boolean | undefined;
+}
+/** The name the event is sent under. Read-only. */
+export type WebhooksIntegrationSettingsInputEventsCancellationEventName = "CANCELLATION";
 /** A cancellation of a paid subscription. It is also sent for a cancellation during a free trial, with `period_type` `TRIAL`. */
-export type WebhooksIntegrationSettingsInputEventsCancellationEvent =
-  WebhooksIntegrationSettingsInputEventsInitialPurchaseEvent;
+export interface WebhooksIntegrationSettingsInputEventsCancellationEvent {
+  /** The name the event is sent under. Read-only. */
+  name?: WebhooksIntegrationSettingsInputEventsCancellationEventName | (string & {}) | undefined;
+  /** Whether the event is sent. */
+  enabled?: boolean | undefined;
+}
+/** The name the event is sent under. Read-only. */
+export type WebhooksIntegrationSettingsInputEventsUncancellationEventName = "UNCANCELLATION";
 /** A cancelled subscription set to renew again. */
-export type WebhooksIntegrationSettingsInputEventsUncancellationEvent =
-  WebhooksIntegrationSettingsInputEventsInitialPurchaseEvent;
+export interface WebhooksIntegrationSettingsInputEventsUncancellationEvent {
+  /** The name the event is sent under. Read-only. */
+  name?: WebhooksIntegrationSettingsInputEventsUncancellationEventName | (string & {}) | undefined;
+  /** Whether the event is sent. */
+  enabled?: boolean | undefined;
+}
+/** The name the event is sent under. Read-only. */
+export type WebhooksIntegrationSettingsInputEventsNonRenewingPurchaseEventName =
+  "NON_RENEWING_PURCHASE";
 /** A purchase that does not renew. */
-export type WebhooksIntegrationSettingsInputEventsNonRenewingPurchaseEvent =
-  WebhooksIntegrationSettingsInputEventsInitialPurchaseEvent;
+export interface WebhooksIntegrationSettingsInputEventsNonRenewingPurchaseEvent {
+  /** The name the event is sent under. Read-only. */
+  name?:
+    | WebhooksIntegrationSettingsInputEventsNonRenewingPurchaseEventName
+    | (string & {})
+    | undefined;
+  /** Whether the event is sent. */
+  enabled?: boolean | undefined;
+}
+/** The name the event is sent under. Read-only. */
+export type WebhooksIntegrationSettingsInputEventsSubscriptionPausedEventName =
+  "SUBSCRIPTION_PAUSED";
 /** A subscription paused by the customer. */
-export type WebhooksIntegrationSettingsInputEventsSubscriptionPausedEvent =
-  WebhooksIntegrationSettingsInputEventsInitialPurchaseEvent;
+export interface WebhooksIntegrationSettingsInputEventsSubscriptionPausedEvent {
+  /** The name the event is sent under. Read-only. */
+  name?:
+    | WebhooksIntegrationSettingsInputEventsSubscriptionPausedEventName
+    | (string & {})
+    | undefined;
+  /** Whether the event is sent. */
+  enabled?: boolean | undefined;
+}
+/** The name the event is sent under. Read-only. */
+export type WebhooksIntegrationSettingsInputEventsExpirationEventName = "EXPIRATION";
 /** A subscription that expired. */
-export type WebhooksIntegrationSettingsInputEventsExpirationEvent =
-  WebhooksIntegrationSettingsInputEventsInitialPurchaseEvent;
+export interface WebhooksIntegrationSettingsInputEventsExpirationEvent {
+  /** The name the event is sent under. Read-only. */
+  name?: WebhooksIntegrationSettingsInputEventsExpirationEventName | (string & {}) | undefined;
+  /** Whether the event is sent. */
+  enabled?: boolean | undefined;
+}
+/** The name the event is sent under. Read-only. */
+export type WebhooksIntegrationSettingsInputEventsBillingIssueEventName = "BILLING_ISSUE";
 /** A failed attempt to charge the customer. */
-export type WebhooksIntegrationSettingsInputEventsBillingIssueEvent =
-  WebhooksIntegrationSettingsInputEventsInitialPurchaseEvent;
+export interface WebhooksIntegrationSettingsInputEventsBillingIssueEvent {
+  /** The name the event is sent under. Read-only. */
+  name?: WebhooksIntegrationSettingsInputEventsBillingIssueEventName | (string & {}) | undefined;
+  /** Whether the event is sent. */
+  enabled?: boolean | undefined;
+}
+/** The name the event is sent under. Read-only. */
+export type WebhooksIntegrationSettingsInputEventsProductChangeEventName = "PRODUCT_CHANGE";
 /** A change of the product of a subscription. */
-export type WebhooksIntegrationSettingsInputEventsProductChangeEvent =
-  WebhooksIntegrationSettingsInputEventsInitialPurchaseEvent;
+export interface WebhooksIntegrationSettingsInputEventsProductChangeEvent {
+  /** The name the event is sent under. Read-only. */
+  name?: WebhooksIntegrationSettingsInputEventsProductChangeEventName | (string & {}) | undefined;
+  /** Whether the event is sent. */
+  enabled?: boolean | undefined;
+}
+/** The name the event is sent under. Read-only. */
+export type WebhooksIntegrationSettingsInputEventsTransferEventName = "TRANSFER";
 /** Purchases moved from one customer to another. */
-export type WebhooksIntegrationSettingsInputEventsTransferEvent =
-  WebhooksIntegrationSettingsInputEventsInitialPurchaseEvent;
+export interface WebhooksIntegrationSettingsInputEventsTransferEvent {
+  /** The name the event is sent under. Read-only. */
+  name?: WebhooksIntegrationSettingsInputEventsTransferEventName | (string & {}) | undefined;
+  /** Whether the event is sent. */
+  enabled?: boolean | undefined;
+}
+/** The name the event is sent under. Read-only. */
+export type WebhooksIntegrationSettingsInputEventsPurchaseRedeemedEventName = "PURCHASE_REDEEMED";
 /** A web purchase redeemed in the app. */
-export type WebhooksIntegrationSettingsInputEventsPurchaseRedeemedEvent =
-  WebhooksIntegrationSettingsInputEventsInitialPurchaseEvent;
+export interface WebhooksIntegrationSettingsInputEventsPurchaseRedeemedEvent {
+  /** The name the event is sent under. Read-only. */
+  name?:
+    | WebhooksIntegrationSettingsInputEventsPurchaseRedeemedEventName
+    | (string & {})
+    | undefined;
+  /** Whether the event is sent. */
+  enabled?: boolean | undefined;
+}
+/** The name the event is sent under. Read-only. */
+export type WebhooksIntegrationSettingsInputEventsSubscriptionExtendedEventName =
+  "SUBSCRIPTION_EXTENDED";
 /** A subscription whose period was extended. */
-export type WebhooksIntegrationSettingsInputEventsSubscriptionExtendedEvent =
-  WebhooksIntegrationSettingsInputEventsInitialPurchaseEvent;
+export interface WebhooksIntegrationSettingsInputEventsSubscriptionExtendedEvent {
+  /** The name the event is sent under. Read-only. */
+  name?:
+    | WebhooksIntegrationSettingsInputEventsSubscriptionExtendedEventName
+    | (string & {})
+    | undefined;
+  /** Whether the event is sent. */
+  enabled?: boolean | undefined;
+}
+/** The name the event is sent under. Read-only. */
+export type WebhooksIntegrationSettingsInputEventsInvoiceIssuanceEventName = "INVOICE_ISSUANCE";
 /** An invoice issued for a purchase. */
-export type WebhooksIntegrationSettingsInputEventsInvoiceIssuanceEvent =
-  WebhooksIntegrationSettingsInputEventsInitialPurchaseEvent;
+export interface WebhooksIntegrationSettingsInputEventsInvoiceIssuanceEvent {
+  /** The name the event is sent under. Read-only. */
+  name?: WebhooksIntegrationSettingsInputEventsInvoiceIssuanceEventName | (string & {}) | undefined;
+  /** Whether the event is sent. */
+  enabled?: boolean | undefined;
+}
+/** The name the event is sent under. Read-only. */
+export type WebhooksIntegrationSettingsInputEventsTemporaryEntitlementGrantEventName =
+  "TEMPORARY_ENTITLEMENT_GRANT";
 /** An entitlement granted for a short time, while a purchase is validated. */
-export type WebhooksIntegrationSettingsInputEventsTemporaryEntitlementGrantEvent =
-  WebhooksIntegrationSettingsInputEventsInitialPurchaseEvent;
+export interface WebhooksIntegrationSettingsInputEventsTemporaryEntitlementGrantEvent {
+  /** The name the event is sent under. Read-only. */
+  name?:
+    | WebhooksIntegrationSettingsInputEventsTemporaryEntitlementGrantEventName
+    | (string & {})
+    | undefined;
+  /** Whether the event is sent. */
+  enabled?: boolean | undefined;
+}
+/** The name the event is sent under. Read-only. */
+export type WebhooksIntegrationSettingsInputEventsRefundReversedEventName = "REFUND_REVERSED";
 /** A refund that was reversed. */
-export type WebhooksIntegrationSettingsInputEventsRefundReversedEvent =
-  WebhooksIntegrationSettingsInputEventsInitialPurchaseEvent;
+export interface WebhooksIntegrationSettingsInputEventsRefundReversedEvent {
+  /** The name the event is sent under. Read-only. */
+  name?: WebhooksIntegrationSettingsInputEventsRefundReversedEventName | (string & {}) | undefined;
+  /** Whether the event is sent. */
+  enabled?: boolean | undefined;
+}
+/** The name the event is sent under. Read-only. */
+export type WebhooksIntegrationSettingsInputEventsVirtualCurrencyTransactionEventName =
+  "VIRTUAL_CURRENCY_TRANSACTION";
 /** A change of the virtual currency balance of a customer. */
-export type WebhooksIntegrationSettingsInputEventsVirtualCurrencyTransactionEvent =
-  WebhooksIntegrationSettingsInputEventsInitialPurchaseEvent;
+export interface WebhooksIntegrationSettingsInputEventsVirtualCurrencyTransactionEvent {
+  /** The name the event is sent under. Read-only. */
+  name?:
+    | WebhooksIntegrationSettingsInputEventsVirtualCurrencyTransactionEventName
+    | (string & {})
+    | undefined;
+  /** Whether the event is sent. */
+  enabled?: boolean | undefined;
+}
+/** The name the event is sent under. Read-only. */
+export type WebhooksIntegrationSettingsInputEventsExperimentEnrollmentEventName =
+  "EXPERIMENT_ENROLLMENT";
 /** A customer enrolled in an experiment. It is not one of the recommended events. */
-export type WebhooksIntegrationSettingsInputEventsExperimentEnrollmentEvent =
-  WebhooksIntegrationSettingsInputEventsInitialPurchaseEvent;
+export interface WebhooksIntegrationSettingsInputEventsExperimentEnrollmentEvent {
+  /** The name the event is sent under. Read-only. */
+  name?:
+    | WebhooksIntegrationSettingsInputEventsExperimentEnrollmentEventName
+    | (string & {})
+    | undefined;
+  /** Whether the event is sent. */
+  enabled?: boolean | undefined;
+}
+/** The name the event is sent under. Read-only. */
+export type WebhooksIntegrationSettingsInputEventsExperimentExposureEventName =
+  "EXPERIMENT_EXPOSURE";
 /** A customer shown a variant of an experiment for the first time. It is not one of the recommended events. */
-export type WebhooksIntegrationSettingsInputEventsExperimentExposureEvent =
-  WebhooksIntegrationSettingsInputEventsInitialPurchaseEvent;
+export interface WebhooksIntegrationSettingsInputEventsExperimentExposureEvent {
+  /** The name the event is sent under. Read-only. */
+  name?:
+    | WebhooksIntegrationSettingsInputEventsExperimentExposureEventName
+    | (string & {})
+    | undefined;
+  /** Whether the event is sent. */
+  enabled?: boolean | undefined;
+}
 /** A paywall shown. */
 export type WebhooksIntegrationSettingsInputEventsPaywallImpressionEvent =
   AirshipIntegrationSettingsInputEventsInitialPurchaseEvent;
@@ -5339,52 +5474,52 @@ export interface WebhooksIntegrationSettingsInputEvents {
   /** A first purchase of a subscription that does not start a trial. It is also sent for a purchase that starts a free trial, with `period_type` `TRIAL`. */
   initial_purchase_event?: WebhooksIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
   /** A renewal of a paid subscription. It is also sent for the renewal that ends a free trial, with `period_type` `TRIAL`. */
-  renewal_event?: WebhooksIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  renewal_event?: WebhooksIntegrationSettingsInputEventsRenewalEvent | undefined;
   /** A cancellation of a paid subscription. It is also sent for a cancellation during a free trial, with `period_type` `TRIAL`. */
-  cancellation_event?: WebhooksIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  cancellation_event?: WebhooksIntegrationSettingsInputEventsCancellationEvent | undefined;
   /** A cancelled subscription set to renew again. */
-  uncancellation_event?: WebhooksIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  uncancellation_event?: WebhooksIntegrationSettingsInputEventsUncancellationEvent | undefined;
   /** A purchase that does not renew. */
   non_renewing_purchase_event?:
-    | WebhooksIntegrationSettingsInputEventsInitialPurchaseEvent
+    | WebhooksIntegrationSettingsInputEventsNonRenewingPurchaseEvent
     | undefined;
   /** A subscription paused by the customer. */
   subscription_paused_event?:
-    | WebhooksIntegrationSettingsInputEventsInitialPurchaseEvent
+    | WebhooksIntegrationSettingsInputEventsSubscriptionPausedEvent
     | undefined;
   /** A subscription that expired. */
-  expiration_event?: WebhooksIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  expiration_event?: WebhooksIntegrationSettingsInputEventsExpirationEvent | undefined;
   /** A failed attempt to charge the customer. */
-  billing_issue_event?: WebhooksIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  billing_issue_event?: WebhooksIntegrationSettingsInputEventsBillingIssueEvent | undefined;
   /** A change of the product of a subscription. */
-  product_change_event?: WebhooksIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  product_change_event?: WebhooksIntegrationSettingsInputEventsProductChangeEvent | undefined;
   /** Purchases moved from one customer to another. */
-  transfer_event?: WebhooksIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  transfer_event?: WebhooksIntegrationSettingsInputEventsTransferEvent | undefined;
   /** A web purchase redeemed in the app. */
-  purchase_redeemed_event?: WebhooksIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  purchase_redeemed_event?: WebhooksIntegrationSettingsInputEventsPurchaseRedeemedEvent | undefined;
   /** A subscription whose period was extended. */
   subscription_extended_event?:
-    | WebhooksIntegrationSettingsInputEventsInitialPurchaseEvent
+    | WebhooksIntegrationSettingsInputEventsSubscriptionExtendedEvent
     | undefined;
   /** An invoice issued for a purchase. */
-  invoice_issuance_event?: WebhooksIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  invoice_issuance_event?: WebhooksIntegrationSettingsInputEventsInvoiceIssuanceEvent | undefined;
   /** An entitlement granted for a short time, while a purchase is validated. */
   temporary_entitlement_grant_event?:
-    | WebhooksIntegrationSettingsInputEventsInitialPurchaseEvent
+    | WebhooksIntegrationSettingsInputEventsTemporaryEntitlementGrantEvent
     | undefined;
   /** A refund that was reversed. */
-  refund_reversed_event?: WebhooksIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
+  refund_reversed_event?: WebhooksIntegrationSettingsInputEventsRefundReversedEvent | undefined;
   /** A change of the virtual currency balance of a customer. */
   virtual_currency_transaction_event?:
-    | WebhooksIntegrationSettingsInputEventsInitialPurchaseEvent
+    | WebhooksIntegrationSettingsInputEventsVirtualCurrencyTransactionEvent
     | undefined;
   /** A customer enrolled in an experiment. It is not one of the recommended events. */
   experiment_enrollment_event?:
-    | WebhooksIntegrationSettingsInputEventsInitialPurchaseEvent
+    | WebhooksIntegrationSettingsInputEventsExperimentEnrollmentEvent
     | undefined;
   /** A customer shown a variant of an experiment for the first time. It is not one of the recommended events. */
   experiment_exposure_event?:
-    | WebhooksIntegrationSettingsInputEventsInitialPurchaseEvent
+    | WebhooksIntegrationSettingsInputEventsExperimentExposureEvent
     | undefined;
   /** A paywall shown. */
   paywall_impression_event?: AirshipIntegrationSettingsInputEventsInitialPurchaseEvent | undefined;
@@ -8079,65 +8214,190 @@ export type WebhooksIntegrationAppIdsList = Array<string>;
 export type WebhooksIntegrationSettingsEnvironment = "production" | "sandbox";
 /** Which events are sent. With `recommended`, the ones RevenueCat recommends, including the ones it adds later: `events` then has only the paywall events, with the name each is sent under, and no event is switched. With `specific`, the ones enabled under `events`: they start as the recommended ones, and at least one stays enabled. */
 export type WebhooksIntegrationSettingsEventSelection = "recommended" | "specific";
+/** The name the event is sent under. Read-only. */
+export type WebhooksIntegrationSettingsEventsInitialPurchaseEventName = "INITIAL_PURCHASE";
 /** A first purchase of a subscription that does not start a trial. It is also sent for a purchase that starts a free trial, with `period_type` `TRIAL`. */
 export interface WebhooksIntegrationSettingsEventsInitialPurchaseEvent {
   /** The name the event is sent under. Read-only. */
-  name?: string | undefined;
+  name?: WebhooksIntegrationSettingsEventsInitialPurchaseEventName | undefined;
   /** Whether the event is sent. */
   enabled?: boolean | undefined;
   [key: string]: unknown;
 }
+/** The name the event is sent under. Read-only. */
+export type WebhooksIntegrationSettingsEventsRenewalEventName = "RENEWAL";
 /** A renewal of a paid subscription. It is also sent for the renewal that ends a free trial, with `period_type` `TRIAL`. */
-export type WebhooksIntegrationSettingsEventsRenewalEvent =
-  WebhooksIntegrationSettingsEventsInitialPurchaseEvent;
+export interface WebhooksIntegrationSettingsEventsRenewalEvent {
+  /** The name the event is sent under. Read-only. */
+  name?: WebhooksIntegrationSettingsEventsRenewalEventName | undefined;
+  /** Whether the event is sent. */
+  enabled?: boolean | undefined;
+  [key: string]: unknown;
+}
+/** The name the event is sent under. Read-only. */
+export type WebhooksIntegrationSettingsEventsCancellationEventName = "CANCELLATION";
 /** A cancellation of a paid subscription. It is also sent for a cancellation during a free trial, with `period_type` `TRIAL`. */
-export type WebhooksIntegrationSettingsEventsCancellationEvent =
-  WebhooksIntegrationSettingsEventsInitialPurchaseEvent;
+export interface WebhooksIntegrationSettingsEventsCancellationEvent {
+  /** The name the event is sent under. Read-only. */
+  name?: WebhooksIntegrationSettingsEventsCancellationEventName | undefined;
+  /** Whether the event is sent. */
+  enabled?: boolean | undefined;
+  [key: string]: unknown;
+}
+/** The name the event is sent under. Read-only. */
+export type WebhooksIntegrationSettingsEventsUncancellationEventName = "UNCANCELLATION";
 /** A cancelled subscription set to renew again. */
-export type WebhooksIntegrationSettingsEventsUncancellationEvent =
-  WebhooksIntegrationSettingsEventsInitialPurchaseEvent;
+export interface WebhooksIntegrationSettingsEventsUncancellationEvent {
+  /** The name the event is sent under. Read-only. */
+  name?: WebhooksIntegrationSettingsEventsUncancellationEventName | undefined;
+  /** Whether the event is sent. */
+  enabled?: boolean | undefined;
+  [key: string]: unknown;
+}
+/** The name the event is sent under. Read-only. */
+export type WebhooksIntegrationSettingsEventsNonRenewingPurchaseEventName = "NON_RENEWING_PURCHASE";
 /** A purchase that does not renew. */
-export type WebhooksIntegrationSettingsEventsNonRenewingPurchaseEvent =
-  WebhooksIntegrationSettingsEventsInitialPurchaseEvent;
+export interface WebhooksIntegrationSettingsEventsNonRenewingPurchaseEvent {
+  /** The name the event is sent under. Read-only. */
+  name?: WebhooksIntegrationSettingsEventsNonRenewingPurchaseEventName | undefined;
+  /** Whether the event is sent. */
+  enabled?: boolean | undefined;
+  [key: string]: unknown;
+}
+/** The name the event is sent under. Read-only. */
+export type WebhooksIntegrationSettingsEventsSubscriptionPausedEventName = "SUBSCRIPTION_PAUSED";
 /** A subscription paused by the customer. */
-export type WebhooksIntegrationSettingsEventsSubscriptionPausedEvent =
-  WebhooksIntegrationSettingsEventsInitialPurchaseEvent;
+export interface WebhooksIntegrationSettingsEventsSubscriptionPausedEvent {
+  /** The name the event is sent under. Read-only. */
+  name?: WebhooksIntegrationSettingsEventsSubscriptionPausedEventName | undefined;
+  /** Whether the event is sent. */
+  enabled?: boolean | undefined;
+  [key: string]: unknown;
+}
+/** The name the event is sent under. Read-only. */
+export type WebhooksIntegrationSettingsEventsExpirationEventName = "EXPIRATION";
 /** A subscription that expired. */
-export type WebhooksIntegrationSettingsEventsExpirationEvent =
-  WebhooksIntegrationSettingsEventsInitialPurchaseEvent;
+export interface WebhooksIntegrationSettingsEventsExpirationEvent {
+  /** The name the event is sent under. Read-only. */
+  name?: WebhooksIntegrationSettingsEventsExpirationEventName | undefined;
+  /** Whether the event is sent. */
+  enabled?: boolean | undefined;
+  [key: string]: unknown;
+}
+/** The name the event is sent under. Read-only. */
+export type WebhooksIntegrationSettingsEventsBillingIssueEventName = "BILLING_ISSUE";
 /** A failed attempt to charge the customer. */
-export type WebhooksIntegrationSettingsEventsBillingIssueEvent =
-  WebhooksIntegrationSettingsEventsInitialPurchaseEvent;
+export interface WebhooksIntegrationSettingsEventsBillingIssueEvent {
+  /** The name the event is sent under. Read-only. */
+  name?: WebhooksIntegrationSettingsEventsBillingIssueEventName | undefined;
+  /** Whether the event is sent. */
+  enabled?: boolean | undefined;
+  [key: string]: unknown;
+}
+/** The name the event is sent under. Read-only. */
+export type WebhooksIntegrationSettingsEventsProductChangeEventName = "PRODUCT_CHANGE";
 /** A change of the product of a subscription. */
-export type WebhooksIntegrationSettingsEventsProductChangeEvent =
-  WebhooksIntegrationSettingsEventsInitialPurchaseEvent;
+export interface WebhooksIntegrationSettingsEventsProductChangeEvent {
+  /** The name the event is sent under. Read-only. */
+  name?: WebhooksIntegrationSettingsEventsProductChangeEventName | undefined;
+  /** Whether the event is sent. */
+  enabled?: boolean | undefined;
+  [key: string]: unknown;
+}
+/** The name the event is sent under. Read-only. */
+export type WebhooksIntegrationSettingsEventsTransferEventName = "TRANSFER";
 /** Purchases moved from one customer to another. */
-export type WebhooksIntegrationSettingsEventsTransferEvent =
-  WebhooksIntegrationSettingsEventsInitialPurchaseEvent;
+export interface WebhooksIntegrationSettingsEventsTransferEvent {
+  /** The name the event is sent under. Read-only. */
+  name?: WebhooksIntegrationSettingsEventsTransferEventName | undefined;
+  /** Whether the event is sent. */
+  enabled?: boolean | undefined;
+  [key: string]: unknown;
+}
+/** The name the event is sent under. Read-only. */
+export type WebhooksIntegrationSettingsEventsPurchaseRedeemedEventName = "PURCHASE_REDEEMED";
 /** A web purchase redeemed in the app. */
-export type WebhooksIntegrationSettingsEventsPurchaseRedeemedEvent =
-  WebhooksIntegrationSettingsEventsInitialPurchaseEvent;
+export interface WebhooksIntegrationSettingsEventsPurchaseRedeemedEvent {
+  /** The name the event is sent under. Read-only. */
+  name?: WebhooksIntegrationSettingsEventsPurchaseRedeemedEventName | undefined;
+  /** Whether the event is sent. */
+  enabled?: boolean | undefined;
+  [key: string]: unknown;
+}
+/** The name the event is sent under. Read-only. */
+export type WebhooksIntegrationSettingsEventsSubscriptionExtendedEventName =
+  "SUBSCRIPTION_EXTENDED";
 /** A subscription whose period was extended. */
-export type WebhooksIntegrationSettingsEventsSubscriptionExtendedEvent =
-  WebhooksIntegrationSettingsEventsInitialPurchaseEvent;
+export interface WebhooksIntegrationSettingsEventsSubscriptionExtendedEvent {
+  /** The name the event is sent under. Read-only. */
+  name?: WebhooksIntegrationSettingsEventsSubscriptionExtendedEventName | undefined;
+  /** Whether the event is sent. */
+  enabled?: boolean | undefined;
+  [key: string]: unknown;
+}
+/** The name the event is sent under. Read-only. */
+export type WebhooksIntegrationSettingsEventsInvoiceIssuanceEventName = "INVOICE_ISSUANCE";
 /** An invoice issued for a purchase. */
-export type WebhooksIntegrationSettingsEventsInvoiceIssuanceEvent =
-  WebhooksIntegrationSettingsEventsInitialPurchaseEvent;
+export interface WebhooksIntegrationSettingsEventsInvoiceIssuanceEvent {
+  /** The name the event is sent under. Read-only. */
+  name?: WebhooksIntegrationSettingsEventsInvoiceIssuanceEventName | undefined;
+  /** Whether the event is sent. */
+  enabled?: boolean | undefined;
+  [key: string]: unknown;
+}
+/** The name the event is sent under. Read-only. */
+export type WebhooksIntegrationSettingsEventsTemporaryEntitlementGrantEventName =
+  "TEMPORARY_ENTITLEMENT_GRANT";
 /** An entitlement granted for a short time, while a purchase is validated. */
-export type WebhooksIntegrationSettingsEventsTemporaryEntitlementGrantEvent =
-  WebhooksIntegrationSettingsEventsInitialPurchaseEvent;
+export interface WebhooksIntegrationSettingsEventsTemporaryEntitlementGrantEvent {
+  /** The name the event is sent under. Read-only. */
+  name?: WebhooksIntegrationSettingsEventsTemporaryEntitlementGrantEventName | undefined;
+  /** Whether the event is sent. */
+  enabled?: boolean | undefined;
+  [key: string]: unknown;
+}
+/** The name the event is sent under. Read-only. */
+export type WebhooksIntegrationSettingsEventsRefundReversedEventName = "REFUND_REVERSED";
 /** A refund that was reversed. */
-export type WebhooksIntegrationSettingsEventsRefundReversedEvent =
-  WebhooksIntegrationSettingsEventsInitialPurchaseEvent;
+export interface WebhooksIntegrationSettingsEventsRefundReversedEvent {
+  /** The name the event is sent under. Read-only. */
+  name?: WebhooksIntegrationSettingsEventsRefundReversedEventName | undefined;
+  /** Whether the event is sent. */
+  enabled?: boolean | undefined;
+  [key: string]: unknown;
+}
+/** The name the event is sent under. Read-only. */
+export type WebhooksIntegrationSettingsEventsVirtualCurrencyTransactionEventName =
+  "VIRTUAL_CURRENCY_TRANSACTION";
 /** A change of the virtual currency balance of a customer. */
-export type WebhooksIntegrationSettingsEventsVirtualCurrencyTransactionEvent =
-  WebhooksIntegrationSettingsEventsInitialPurchaseEvent;
+export interface WebhooksIntegrationSettingsEventsVirtualCurrencyTransactionEvent {
+  /** The name the event is sent under. Read-only. */
+  name?: WebhooksIntegrationSettingsEventsVirtualCurrencyTransactionEventName | undefined;
+  /** Whether the event is sent. */
+  enabled?: boolean | undefined;
+  [key: string]: unknown;
+}
+/** The name the event is sent under. Read-only. */
+export type WebhooksIntegrationSettingsEventsExperimentEnrollmentEventName =
+  "EXPERIMENT_ENROLLMENT";
 /** A customer enrolled in an experiment. It is not one of the recommended events. */
-export type WebhooksIntegrationSettingsEventsExperimentEnrollmentEvent =
-  WebhooksIntegrationSettingsEventsInitialPurchaseEvent;
+export interface WebhooksIntegrationSettingsEventsExperimentEnrollmentEvent {
+  /** The name the event is sent under. Read-only. */
+  name?: WebhooksIntegrationSettingsEventsExperimentEnrollmentEventName | undefined;
+  /** Whether the event is sent. */
+  enabled?: boolean | undefined;
+  [key: string]: unknown;
+}
+/** The name the event is sent under. Read-only. */
+export type WebhooksIntegrationSettingsEventsExperimentExposureEventName = "EXPERIMENT_EXPOSURE";
 /** A customer shown a variant of an experiment for the first time. It is not one of the recommended events. */
-export type WebhooksIntegrationSettingsEventsExperimentExposureEvent =
-  WebhooksIntegrationSettingsEventsInitialPurchaseEvent;
+export interface WebhooksIntegrationSettingsEventsExperimentExposureEvent {
+  /** The name the event is sent under. Read-only. */
+  name?: WebhooksIntegrationSettingsEventsExperimentExposureEventName | undefined;
+  /** Whether the event is sent. */
+  enabled?: boolean | undefined;
+  [key: string]: unknown;
+}
 /** A paywall shown. */
 export interface WebhooksIntegrationSettingsEventsPaywallImpressionEvent {
   /** The name the event is sent under. */
@@ -8163,43 +8423,49 @@ export interface WebhooksIntegrationSettingsEvents {
   /** A first purchase of a subscription that does not start a trial. It is also sent for a purchase that starts a free trial, with `period_type` `TRIAL`. */
   initial_purchase_event?: WebhooksIntegrationSettingsEventsInitialPurchaseEvent | undefined;
   /** A renewal of a paid subscription. It is also sent for the renewal that ends a free trial, with `period_type` `TRIAL`. */
-  renewal_event?: WebhooksIntegrationSettingsEventsInitialPurchaseEvent | undefined;
+  renewal_event?: WebhooksIntegrationSettingsEventsRenewalEvent | undefined;
   /** A cancellation of a paid subscription. It is also sent for a cancellation during a free trial, with `period_type` `TRIAL`. */
-  cancellation_event?: WebhooksIntegrationSettingsEventsInitialPurchaseEvent | undefined;
+  cancellation_event?: WebhooksIntegrationSettingsEventsCancellationEvent | undefined;
   /** A cancelled subscription set to renew again. */
-  uncancellation_event?: WebhooksIntegrationSettingsEventsInitialPurchaseEvent | undefined;
+  uncancellation_event?: WebhooksIntegrationSettingsEventsUncancellationEvent | undefined;
   /** A purchase that does not renew. */
-  non_renewing_purchase_event?: WebhooksIntegrationSettingsEventsInitialPurchaseEvent | undefined;
+  non_renewing_purchase_event?:
+    | WebhooksIntegrationSettingsEventsNonRenewingPurchaseEvent
+    | undefined;
   /** A subscription paused by the customer. */
-  subscription_paused_event?: WebhooksIntegrationSettingsEventsInitialPurchaseEvent | undefined;
+  subscription_paused_event?: WebhooksIntegrationSettingsEventsSubscriptionPausedEvent | undefined;
   /** A subscription that expired. */
-  expiration_event?: WebhooksIntegrationSettingsEventsInitialPurchaseEvent | undefined;
+  expiration_event?: WebhooksIntegrationSettingsEventsExpirationEvent | undefined;
   /** A failed attempt to charge the customer. */
-  billing_issue_event?: WebhooksIntegrationSettingsEventsInitialPurchaseEvent | undefined;
+  billing_issue_event?: WebhooksIntegrationSettingsEventsBillingIssueEvent | undefined;
   /** A change of the product of a subscription. */
-  product_change_event?: WebhooksIntegrationSettingsEventsInitialPurchaseEvent | undefined;
+  product_change_event?: WebhooksIntegrationSettingsEventsProductChangeEvent | undefined;
   /** Purchases moved from one customer to another. */
-  transfer_event?: WebhooksIntegrationSettingsEventsInitialPurchaseEvent | undefined;
+  transfer_event?: WebhooksIntegrationSettingsEventsTransferEvent | undefined;
   /** A web purchase redeemed in the app. */
-  purchase_redeemed_event?: WebhooksIntegrationSettingsEventsInitialPurchaseEvent | undefined;
+  purchase_redeemed_event?: WebhooksIntegrationSettingsEventsPurchaseRedeemedEvent | undefined;
   /** A subscription whose period was extended. */
-  subscription_extended_event?: WebhooksIntegrationSettingsEventsInitialPurchaseEvent | undefined;
+  subscription_extended_event?:
+    | WebhooksIntegrationSettingsEventsSubscriptionExtendedEvent
+    | undefined;
   /** An invoice issued for a purchase. */
-  invoice_issuance_event?: WebhooksIntegrationSettingsEventsInitialPurchaseEvent | undefined;
+  invoice_issuance_event?: WebhooksIntegrationSettingsEventsInvoiceIssuanceEvent | undefined;
   /** An entitlement granted for a short time, while a purchase is validated. */
   temporary_entitlement_grant_event?:
-    | WebhooksIntegrationSettingsEventsInitialPurchaseEvent
+    | WebhooksIntegrationSettingsEventsTemporaryEntitlementGrantEvent
     | undefined;
   /** A refund that was reversed. */
-  refund_reversed_event?: WebhooksIntegrationSettingsEventsInitialPurchaseEvent | undefined;
+  refund_reversed_event?: WebhooksIntegrationSettingsEventsRefundReversedEvent | undefined;
   /** A change of the virtual currency balance of a customer. */
   virtual_currency_transaction_event?:
-    | WebhooksIntegrationSettingsEventsInitialPurchaseEvent
+    | WebhooksIntegrationSettingsEventsVirtualCurrencyTransactionEvent
     | undefined;
   /** A customer enrolled in an experiment. It is not one of the recommended events. */
-  experiment_enrollment_event?: WebhooksIntegrationSettingsEventsInitialPurchaseEvent | undefined;
+  experiment_enrollment_event?:
+    | WebhooksIntegrationSettingsEventsExperimentEnrollmentEvent
+    | undefined;
   /** A customer shown a variant of an experiment for the first time. It is not one of the recommended events. */
-  experiment_exposure_event?: WebhooksIntegrationSettingsEventsInitialPurchaseEvent | undefined;
+  experiment_exposure_event?: WebhooksIntegrationSettingsEventsExperimentExposureEvent | undefined;
   /** A paywall shown. */
   paywall_impression_event?: WebhooksIntegrationSettingsEventsPaywallImpressionEvent | undefined;
   /** A paywall closed. */

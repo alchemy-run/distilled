@@ -70,15 +70,17 @@ export interface ExistencePropertyFilterCase1 {
 }
 export type ExistencePropertyFilter = ExistencePropertyFilterCase0 | ExistencePropertyFilterCase1;
 export type TextPropertyFilter = TextPropertyFilterCase0 | ExistencePropertyFilter;
+export type PropertyFilterCase0Type = "title";
 export interface PropertyFilterCase0 {
   title: TextPropertyFilter;
   property: string;
-  type?: string | undefined;
+  type?: PropertyFilterCase0Type | (string & {}) | undefined;
 }
+export type PropertyFilterCase1Type = "rich_text";
 export interface PropertyFilterCase1 {
   rich_text: TextPropertyFilter;
   property: string;
-  type?: string | undefined;
+  type?: PropertyFilterCase1Type | (string & {}) | undefined;
 }
 export interface NumberPropertyFilterCase0Case0 {
   equals: number;
@@ -106,10 +108,11 @@ export type NumberPropertyFilterCase0 =
   | NumberPropertyFilterCase0Case4
   | NumberPropertyFilterCase0Case5;
 export type NumberPropertyFilter = NumberPropertyFilterCase0 | ExistencePropertyFilter;
+export type PropertyFilterCase2Type = "number";
 export interface PropertyFilterCase2 {
   number: NumberPropertyFilter;
   property: string;
-  type?: string | undefined;
+  type?: PropertyFilterCase2Type | (string & {}) | undefined;
 }
 export interface CheckboxPropertyFilterCase0 {
   equals: boolean;
@@ -118,10 +121,11 @@ export interface CheckboxPropertyFilterCase1 {
   does_not_equal: boolean;
 }
 export type CheckboxPropertyFilter = CheckboxPropertyFilterCase0 | CheckboxPropertyFilterCase1;
+export type PropertyFilterCase3Type = "checkbox";
 export interface PropertyFilterCase3 {
   checkbox: CheckboxPropertyFilter;
   property: string;
-  type?: string | undefined;
+  type?: PropertyFilterCase3Type | (string & {}) | undefined;
 }
 export type StringOrStringArrayCase1List = Array<string>;
 export type StringOrStringArray = string | StringOrStringArrayCase1List;
@@ -135,10 +139,11 @@ export type SelectPropertyFilterCase0 =
   | SelectPropertyFilterCase0Case0
   | SelectPropertyFilterCase0Case1;
 export type SelectPropertyFilter = SelectPropertyFilterCase0 | ExistencePropertyFilter;
+export type PropertyFilterCase4Type = "select";
 export interface PropertyFilterCase4 {
   select: SelectPropertyFilter;
   property: string;
-  type?: string | undefined;
+  type?: PropertyFilterCase4Type | (string & {}) | undefined;
 }
 export interface MultiSelectPropertyFilterCase0Case0 {
   contains: StringOrStringArray;
@@ -150,10 +155,11 @@ export type MultiSelectPropertyFilterCase0 =
   | MultiSelectPropertyFilterCase0Case0
   | MultiSelectPropertyFilterCase0Case1;
 export type MultiSelectPropertyFilter = MultiSelectPropertyFilterCase0 | ExistencePropertyFilter;
+export type PropertyFilterCase5Type = "multi_select";
 export interface PropertyFilterCase5 {
   multi_select: MultiSelectPropertyFilter;
   property: string;
-  type?: string | undefined;
+  type?: PropertyFilterCase5Type | (string & {}) | undefined;
 }
 export type StatusValueFilterCase0 = SelectPropertyFilterCase0Case0;
 export type StatusValueFilterCase1 = SelectPropertyFilterCase0Case1;
@@ -172,10 +178,11 @@ export type StatusValueFilter =
   | StatusValueFilterCase2
   | StatusValueFilterCase3;
 export type StatusPropertyFilter = StatusValueFilter | ExistencePropertyFilter;
+export type PropertyFilterCase6Type = "status";
 export interface PropertyFilterCase6 {
   status: StatusPropertyFilter;
   property: string;
-  type?: string | undefined;
+  type?: PropertyFilterCase6Type | (string & {}) | undefined;
 }
 export type DateOrRelativeDate =
   | "today"
@@ -236,10 +243,11 @@ export type DatePropertyFilterCase0 =
   | DatePropertyFilterCase0Case10
   | DatePropertyFilterCase0Case11;
 export type DatePropertyFilter = DatePropertyFilterCase0 | ExistencePropertyFilter;
+export type PropertyFilterCase7Type = "date";
 export interface PropertyFilterCase7 {
   date: DatePropertyFilter;
   property: string;
-  type?: string | undefined;
+  type?: PropertyFilterCase7Type | (string & {}) | undefined;
 }
 export type PersonIdOrMe = "me" | (string & {});
 export interface PeoplePropertyFilterCase0Case0 {
@@ -252,30 +260,35 @@ export type PeoplePropertyFilterCase0 =
   | PeoplePropertyFilterCase0Case0
   | PeoplePropertyFilterCase0Case1;
 export type PeoplePropertyFilter = PeoplePropertyFilterCase0 | ExistencePropertyFilter;
+export type PropertyFilterCase8Type = "people";
 export interface PropertyFilterCase8 {
   people: PeoplePropertyFilter;
   property: string;
-  type?: string | undefined;
+  type?: PropertyFilterCase8Type | (string & {}) | undefined;
 }
+export type PropertyFilterCase9Type = "files";
 export interface PropertyFilterCase9 {
   files: ExistencePropertyFilter;
   property: string;
-  type?: string | undefined;
+  type?: PropertyFilterCase9Type | (string & {}) | undefined;
 }
+export type PropertyFilterCase10Type = "url";
 export interface PropertyFilterCase10 {
   url: TextPropertyFilter;
   property: string;
-  type?: string | undefined;
+  type?: PropertyFilterCase10Type | (string & {}) | undefined;
 }
+export type PropertyFilterCase11Type = "email";
 export interface PropertyFilterCase11 {
   email: TextPropertyFilter;
   property: string;
-  type?: string | undefined;
+  type?: PropertyFilterCase11Type | (string & {}) | undefined;
 }
+export type PropertyFilterCase12Type = "phone_number";
 export interface PropertyFilterCase12 {
   phone_number: TextPropertyFilter;
   property: string;
-  type?: string | undefined;
+  type?: PropertyFilterCase12Type | (string & {}) | undefined;
 }
 export type RelationPropertyFilterCase0Case0 = TextPropertyFilterCase0Case2;
 export type RelationPropertyFilterCase0Case1 = TextPropertyFilterCase0Case3;
@@ -283,30 +296,35 @@ export type RelationPropertyFilterCase0 =
   | TextPropertyFilterCase0Case2
   | TextPropertyFilterCase0Case3;
 export type RelationPropertyFilter = RelationPropertyFilterCase0 | ExistencePropertyFilter;
+export type PropertyFilterCase13Type = "relation";
 export interface PropertyFilterCase13 {
   relation: RelationPropertyFilter;
   property: string;
-  type?: string | undefined;
+  type?: PropertyFilterCase13Type | (string & {}) | undefined;
 }
+export type PropertyFilterCase14Type = "created_by";
 export interface PropertyFilterCase14 {
   created_by: PeoplePropertyFilter;
   property: string;
-  type?: string | undefined;
+  type?: PropertyFilterCase14Type | (string & {}) | undefined;
 }
+export type PropertyFilterCase15Type = "created_time";
 export interface PropertyFilterCase15 {
   created_time: DatePropertyFilter;
   property: string;
-  type?: string | undefined;
+  type?: PropertyFilterCase15Type | (string & {}) | undefined;
 }
+export type PropertyFilterCase16Type = "last_edited_by";
 export interface PropertyFilterCase16 {
   last_edited_by: PeoplePropertyFilter;
   property: string;
-  type?: string | undefined;
+  type?: PropertyFilterCase16Type | (string & {}) | undefined;
 }
+export type PropertyFilterCase17Type = "last_edited_time";
 export interface PropertyFilterCase17 {
   last_edited_time: DatePropertyFilter;
   property: string;
-  type?: string | undefined;
+  type?: PropertyFilterCase17Type | (string & {}) | undefined;
 }
 export interface FormulaPropertyFilterCase0 {
   string: TextPropertyFilter;
@@ -325,15 +343,17 @@ export type FormulaPropertyFilter =
   | FormulaPropertyFilterCase1
   | FormulaPropertyFilterCase2
   | FormulaPropertyFilterCase3;
+export type PropertyFilterCase18Type = "formula";
 export interface PropertyFilterCase18 {
   formula: FormulaPropertyFilter;
   property: string;
-  type?: string | undefined;
+  type?: PropertyFilterCase18Type | (string & {}) | undefined;
 }
+export type PropertyFilterCase19Type = "unique_id";
 export interface PropertyFilterCase19 {
   unique_id: NumberPropertyFilter;
   property: string;
-  type?: string | undefined;
+  type?: PropertyFilterCase19Type | (string & {}) | undefined;
 }
 export interface RollupSubfilterPropertyFilterCase0 {
   rich_text: TextPropertyFilter;
@@ -387,10 +407,11 @@ export type RollupPropertyFilter =
   | RollupPropertyFilterCase2
   | FormulaPropertyFilterCase3
   | FormulaPropertyFilterCase2;
+export type PropertyFilterCase20Type = "rollup";
 export interface PropertyFilterCase20 {
   rollup: RollupPropertyFilter;
   property: string;
-  type?: string | undefined;
+  type?: PropertyFilterCase20Type | (string & {}) | undefined;
 }
 export type VerificationPropertyStatusFilterStatus = "verified" | "expired" | "none";
 export interface VerificationPropertyStatusFilter {
@@ -403,10 +424,11 @@ export interface VerificationPropertyDoesNotEqualFilter {
 export type PropertyFilterCase21Verification =
   | VerificationPropertyStatusFilter
   | VerificationPropertyDoesNotEqualFilter;
+export type PropertyFilterCase21Type = "verification";
 export interface PropertyFilterCase21 {
   verification: PropertyFilterCase21Verification;
   property: string;
-  type?: string | undefined;
+  type?: PropertyFilterCase21Type | (string & {}) | undefined;
 }
 export type PropertyFilter =
   | PropertyFilterCase0
@@ -431,15 +453,19 @@ export type PropertyFilter =
   | PropertyFilterCase19
   | PropertyFilterCase20
   | PropertyFilterCase21;
+export type TimestampCreatedTimeFilterTimestamp = "created_time";
+export type TimestampCreatedTimeFilterType = "created_time";
 export interface TimestampCreatedTimeFilter {
   created_time: DatePropertyFilter;
-  timestamp: string;
-  type?: string | undefined;
+  timestamp: TimestampCreatedTimeFilterTimestamp;
+  type?: TimestampCreatedTimeFilterType | (string & {}) | undefined;
 }
+export type TimestampLastEditedTimeFilterTimestamp = "last_edited_time";
+export type TimestampLastEditedTimeFilterType = "last_edited_time";
 export interface TimestampLastEditedTimeFilter {
   last_edited_time: DatePropertyFilter;
-  timestamp: string;
-  type?: string | undefined;
+  timestamp: TimestampLastEditedTimeFilterTimestamp;
+  type?: TimestampLastEditedTimeFilterType | (string & {}) | undefined;
 }
 export type TimestampFilter = TimestampCreatedTimeFilter | TimestampLastEditedTimeFilter;
 export type PropertyOrTimestampFilter = PropertyFilter | TimestampFilter;
@@ -480,96 +506,118 @@ export interface ViewSortRequestCase1 {
 /** Sort by property name or ID, or by timestamp. */
 export type ViewSortRequest = ViewSortRequestCase0 | ViewSortRequestCase1;
 export type ViewSortsRequest = Array<ViewSortRequest>;
+export type QuickFilterConditionRequestCase1Case0Type = "title";
 export interface QuickFilterConditionRequestCase1Case0 {
   title: TextPropertyFilter;
-  type?: string | undefined;
+  type?: QuickFilterConditionRequestCase1Case0Type | (string & {}) | undefined;
 }
+export type QuickFilterConditionRequestCase1Case1Type = "rich_text";
 export interface QuickFilterConditionRequestCase1Case1 {
   rich_text: TextPropertyFilter;
-  type?: string | undefined;
+  type?: QuickFilterConditionRequestCase1Case1Type | (string & {}) | undefined;
 }
+export type QuickFilterConditionRequestCase1Case2Type = "number";
 export interface QuickFilterConditionRequestCase1Case2 {
   number: NumberPropertyFilter;
-  type?: string | undefined;
+  type?: QuickFilterConditionRequestCase1Case2Type | (string & {}) | undefined;
 }
+export type QuickFilterConditionRequestCase1Case3Type = "checkbox";
 export interface QuickFilterConditionRequestCase1Case3 {
   checkbox: CheckboxPropertyFilter;
-  type?: string | undefined;
+  type?: QuickFilterConditionRequestCase1Case3Type | (string & {}) | undefined;
 }
+export type QuickFilterConditionRequestCase1Case4Type = "select";
 export interface QuickFilterConditionRequestCase1Case4 {
   select: SelectPropertyFilter;
-  type?: string | undefined;
+  type?: QuickFilterConditionRequestCase1Case4Type | (string & {}) | undefined;
 }
+export type QuickFilterConditionRequestCase1Case5Type = "multi_select";
 export interface QuickFilterConditionRequestCase1Case5 {
   multi_select: MultiSelectPropertyFilter;
-  type?: string | undefined;
+  type?: QuickFilterConditionRequestCase1Case5Type | (string & {}) | undefined;
 }
+export type QuickFilterConditionRequestCase1Case6Type = "status";
 export interface QuickFilterConditionRequestCase1Case6 {
   status: StatusPropertyFilter;
-  type?: string | undefined;
+  type?: QuickFilterConditionRequestCase1Case6Type | (string & {}) | undefined;
 }
+export type QuickFilterConditionRequestCase1Case7Type = "date";
 export interface QuickFilterConditionRequestCase1Case7 {
   date: DatePropertyFilter;
-  type?: string | undefined;
+  type?: QuickFilterConditionRequestCase1Case7Type | (string & {}) | undefined;
 }
+export type QuickFilterConditionRequestCase1Case8Type = "people";
 export interface QuickFilterConditionRequestCase1Case8 {
   people: PeoplePropertyFilter;
-  type?: string | undefined;
+  type?: QuickFilterConditionRequestCase1Case8Type | (string & {}) | undefined;
 }
+export type QuickFilterConditionRequestCase1Case9Type = "files";
 export interface QuickFilterConditionRequestCase1Case9 {
   files: ExistencePropertyFilter;
-  type?: string | undefined;
+  type?: QuickFilterConditionRequestCase1Case9Type | (string & {}) | undefined;
 }
+export type QuickFilterConditionRequestCase1Case10Type = "url";
 export interface QuickFilterConditionRequestCase1Case10 {
   url: TextPropertyFilter;
-  type?: string | undefined;
+  type?: QuickFilterConditionRequestCase1Case10Type | (string & {}) | undefined;
 }
+export type QuickFilterConditionRequestCase1Case11Type = "email";
 export interface QuickFilterConditionRequestCase1Case11 {
   email: TextPropertyFilter;
-  type?: string | undefined;
+  type?: QuickFilterConditionRequestCase1Case11Type | (string & {}) | undefined;
 }
+export type QuickFilterConditionRequestCase1Case12Type = "phone_number";
 export interface QuickFilterConditionRequestCase1Case12 {
   phone_number: TextPropertyFilter;
-  type?: string | undefined;
+  type?: QuickFilterConditionRequestCase1Case12Type | (string & {}) | undefined;
 }
+export type QuickFilterConditionRequestCase1Case13Type = "relation";
 export interface QuickFilterConditionRequestCase1Case13 {
   relation: RelationPropertyFilter;
-  type?: string | undefined;
+  type?: QuickFilterConditionRequestCase1Case13Type | (string & {}) | undefined;
 }
+export type QuickFilterConditionRequestCase1Case14Type = "created_by";
 export interface QuickFilterConditionRequestCase1Case14 {
   created_by: PeoplePropertyFilter;
-  type?: string | undefined;
+  type?: QuickFilterConditionRequestCase1Case14Type | (string & {}) | undefined;
 }
+export type QuickFilterConditionRequestCase1Case15Type = "created_time";
 export interface QuickFilterConditionRequestCase1Case15 {
   created_time: DatePropertyFilter;
-  type?: string | undefined;
+  type?: QuickFilterConditionRequestCase1Case15Type | (string & {}) | undefined;
 }
+export type QuickFilterConditionRequestCase1Case16Type = "last_edited_by";
 export interface QuickFilterConditionRequestCase1Case16 {
   last_edited_by: PeoplePropertyFilter;
-  type?: string | undefined;
+  type?: QuickFilterConditionRequestCase1Case16Type | (string & {}) | undefined;
 }
+export type QuickFilterConditionRequestCase1Case17Type = "last_edited_time";
 export interface QuickFilterConditionRequestCase1Case17 {
   last_edited_time: DatePropertyFilter;
-  type?: string | undefined;
+  type?: QuickFilterConditionRequestCase1Case17Type | (string & {}) | undefined;
 }
+export type QuickFilterConditionRequestCase1Case18Type = "formula";
 export interface QuickFilterConditionRequestCase1Case18 {
   formula: FormulaPropertyFilter;
-  type?: string | undefined;
+  type?: QuickFilterConditionRequestCase1Case18Type | (string & {}) | undefined;
 }
+export type QuickFilterConditionRequestCase1Case19Type = "unique_id";
 export interface QuickFilterConditionRequestCase1Case19 {
   unique_id: NumberPropertyFilter;
-  type?: string | undefined;
+  type?: QuickFilterConditionRequestCase1Case19Type | (string & {}) | undefined;
 }
+export type QuickFilterConditionRequestCase1Case20Type = "rollup";
 export interface QuickFilterConditionRequestCase1Case20 {
   rollup: RollupPropertyFilter;
-  type?: string | undefined;
+  type?: QuickFilterConditionRequestCase1Case20Type | (string & {}) | undefined;
 }
 export type QuickFilterConditionRequestCase1Case21Verification =
   | VerificationPropertyStatusFilter
   | VerificationPropertyDoesNotEqualFilter;
+export type QuickFilterConditionRequestCase1Case21Type = "verification";
 export interface QuickFilterConditionRequestCase1Case21 {
   verification: QuickFilterConditionRequestCase1Case21Verification;
-  type?: string | undefined;
+  type?: QuickFilterConditionRequestCase1Case21Type | (string & {}) | undefined;
 }
 export type QuickFilterConditionRequestCase1 =
   | QuickFilterConditionRequestCase1Case0
@@ -600,17 +648,21 @@ export type QuickFilterConditionRequest = unknown | QuickFilterConditionRequestC
 export type CreateViewRequestQuickFiltersMap = {
   [key: string]: QuickFilterConditionRequest | undefined;
 };
+/** The parent type. Must be "page_id". */
+export type CreateDatabaseForViewRequestParentType = "page_id";
 /** The parent page for the new linked database block. */
 export interface CreateDatabaseForViewRequestParent {
   /** The parent type. Must be "page_id". */
-  type: string;
+  type: CreateDatabaseForViewRequestParentType | (string & {});
   /** The ID of the page to create the database on. */
   page_id: string;
 }
+/** Position type. "after_block" places the new database after the specified block in the page. */
+export type CreateDatabaseForViewRequestPositionType = "after_block";
 /** Where to place the new database block within the parent page. Defaults to appending at the end. */
 export interface CreateDatabaseForViewRequestPosition {
   /** Position type. "after_block" places the new database after the specified block in the page. */
-  type: string;
+  type: CreateDatabaseForViewRequestPositionType | (string & {});
   /** The ID of an existing block in the page. The new database will be placed after this block. */
   block_id: string;
 }
@@ -622,6 +674,8 @@ export interface CreateDatabaseForViewRequest {
   /** Whether to show the data source title above the new linked database's views. Defaults to true. */
   show_data_source_title?: boolean | undefined;
 }
+/** The view type. Must be "table". */
+export type TableViewConfigRequestType = "table";
 /** How to display status properties (select dropdown or checkbox). */
 export type ViewPropertyConfigRequestStatusShowAs = "select" | "checkbox";
 /** Property width mode in compact card layouts (board/gallery). */
@@ -676,11 +730,13 @@ export interface SelectGroupByConfigRequest {
   /** Whether to hide groups that have no items. */
   hide_empty_groups?: boolean | undefined;
 }
+/** The property type for grouping. */
+export type StatusGroupByConfigRequestType = "status";
 /** How to group status values. "group" groups by status group (To Do/In Progress/Done), "option" groups by individual option. */
 export type StatusGroupByConfigRequestGroupBy = "group" | "option";
 export interface StatusGroupByConfigRequest {
   /** The property type for grouping. */
-  type: string;
+  type: StatusGroupByConfigRequestType;
   /** Property ID to group by. */
   property_id: string;
   /** How to group status values. "group" groups by status group (To Do/In Progress/Done), "option" groups by individual option. */
@@ -702,9 +758,11 @@ export interface PersonGroupByConfigRequest {
   /** Whether to hide groups that have no items. */
   hide_empty_groups?: boolean | undefined;
 }
+/** The property type for grouping. */
+export type RelationGroupByConfigRequestType = "relation";
 export interface RelationGroupByConfigRequest {
   /** The property type for grouping. */
-  type: string;
+  type: RelationGroupByConfigRequestType;
   /** Property ID to group by. */
   property_id: string;
   /** Sort order for groups. */
@@ -748,9 +806,11 @@ export interface TextGroupByConfigRequest {
   /** Whether to hide groups that have no items. */
   hide_empty_groups?: boolean | undefined;
 }
+/** The property type for grouping. */
+export type NumberGroupByConfigRequestType = "number";
 export interface NumberGroupByConfigRequest {
   /** The property type for grouping. */
-  type: string;
+  type: NumberGroupByConfigRequestType;
   /** Property ID to group by. */
   property_id: string;
   /** Sort order for groups. */
@@ -764,14 +824,29 @@ export interface NumberGroupByConfigRequest {
   /** Size of each bucket in number grouping. Must be greater than 0. */
   range_size?: number | undefined;
 }
-export type CheckboxGroupByConfigRequest = RelationGroupByConfigRequest;
+/** The property type for grouping. */
+export type CheckboxGroupByConfigRequestType = "checkbox";
+export interface CheckboxGroupByConfigRequest {
+  /** The property type for grouping. */
+  type: CheckboxGroupByConfigRequestType;
+  /** Property ID to group by. */
+  property_id: string;
+  /** Sort order for groups. */
+  sort: GroupSortRequest;
+  /** Whether to hide groups that have no items. */
+  hide_empty_groups?: boolean | undefined;
+}
+/** The property type for grouping. */
+export type FormulaGroupByConfigRequestType = "formula";
+/** The formula result type for grouping. */
+export type FormulaDateSubGroupByRequestType = "date";
 /** Granularity for date grouping. */
 export type FormulaDateSubGroupByRequestGroupBy = "relative" | "day" | "week" | "month" | "year";
 /** Start day of week for week grouping (0 = Sunday, 1 = Monday). */
 export type FormulaDateSubGroupByRequestStartDayOfWeek = 0 | 1;
 export interface FormulaDateSubGroupByRequest {
   /** The formula result type for grouping. */
-  type: string;
+  type: FormulaDateSubGroupByRequestType;
   /** Granularity for date grouping. */
   group_by: FormulaDateSubGroupByRequestGroupBy | (string & {});
   /** Sort order for groups. */
@@ -779,19 +854,23 @@ export interface FormulaDateSubGroupByRequest {
   /** Start day of week for week grouping (0 = Sunday, 1 = Monday). */
   start_day_of_week?: FormulaDateSubGroupByRequestStartDayOfWeek | (number & {}) | undefined;
 }
+/** The formula result type for grouping. */
+export type FormulaTextSubGroupByRequestType = "text";
 /** How to group text values. "exact" = exact match, "alphabet_prefix" = first letter. */
 export type FormulaTextSubGroupByRequestGroupBy = "exact" | "alphabet_prefix";
 export interface FormulaTextSubGroupByRequest {
   /** The formula result type for grouping. */
-  type: string;
+  type: FormulaTextSubGroupByRequestType;
   /** How to group text values. "exact" = exact match, "alphabet_prefix" = first letter. */
   group_by: FormulaTextSubGroupByRequestGroupBy | (string & {});
   /** Sort order for groups. */
   sort: GroupSortRequest;
 }
+/** The formula result type for grouping. */
+export type FormulaNumberSubGroupByRequestType = "number";
 export interface FormulaNumberSubGroupByRequest {
   /** The formula result type for grouping. */
-  type: string;
+  type: FormulaNumberSubGroupByRequestType;
   /** Sort order for groups. */
   sort: GroupSortRequest;
   /** Start of the range for number grouping buckets. */
@@ -801,9 +880,11 @@ export interface FormulaNumberSubGroupByRequest {
   /** Size of each bucket in number grouping. Must be greater than 0. */
   range_size?: number | undefined;
 }
+/** The formula result type for grouping. */
+export type FormulaCheckboxSubGroupByRequestType = "checkbox";
 export interface FormulaCheckboxSubGroupByRequest {
   /** The formula result type for grouping. */
-  type: string;
+  type: FormulaCheckboxSubGroupByRequestType;
   /** Sort order for groups. */
   sort: GroupSortRequest;
 }
@@ -815,7 +896,7 @@ export type FormulaGroupByConfigRequestGroupBy =
   | FormulaCheckboxSubGroupByRequest;
 export interface FormulaGroupByConfigRequest {
   /** The property type for grouping. */
-  type: string;
+  type: FormulaGroupByConfigRequestType;
   /** Property ID of the formula to group by. */
   property_id: string;
   /** Sub-group-by configuration based on the formula result type. */
@@ -832,7 +913,7 @@ export type GroupByConfigRequest =
   | DateGroupByConfigRequest
   | TextGroupByConfigRequest
   | NumberGroupByConfigRequest
-  | RelationGroupByConfigRequest
+  | CheckboxGroupByConfigRequest
   | FormulaGroupByConfigRequest;
 /** How sub-items are displayed. "show" renders hierarchically with toggles, "hidden" shows parents with a count, "flattened" shows sub-items with a parent indicator, "disabled" turns off sub-item rendering. */
 export type SubtaskConfigRequestDisplayMode = "show" | "hidden" | "flattened" | "disabled";
@@ -850,7 +931,7 @@ export interface SubtaskConfigRequest {
 }
 export interface TableViewConfigRequest {
   /** The view type. Must be "table". */
-  type: string;
+  type: TableViewConfigRequestType;
   /** Property visibility and display configuration. Pass null to clear. */
   properties?: TableViewConfigRequestPropertiesList | null | undefined;
   /** Group-by configuration for the table. Pass null to remove grouping. */
@@ -864,6 +945,8 @@ export interface TableViewConfigRequest {
   /** Whether to show vertical grid lines between columns. */
   show_vertical_lines?: boolean | undefined;
 }
+/** The view type. Must be "board". */
+export type BoardViewConfigRequestType = "board";
 export type BoardViewConfigRequestPropertiesList = Array<ViewPropertyConfigRequest>;
 /** Source of the cover image. */
 export type CoverConfigRequestType = "page_cover" | "page_content" | "property";
@@ -881,7 +964,7 @@ export type BoardViewConfigRequestCoverAspect = "contain" | "cover";
 export type BoardViewConfigRequestCardLayout = "list" | "compact";
 export interface BoardViewConfigRequest {
   /** The view type. Must be "board". */
-  type: string;
+  type: BoardViewConfigRequestType;
   /** Group-by configuration for board columns. */
   group_by: GroupByConfigRequest;
   /** Secondary group-by configuration for sub-grouping within columns. Pass null to remove sub-grouping. */
@@ -897,12 +980,14 @@ export interface BoardViewConfigRequest {
   /** Card layout mode. "list" shows full cards, "compact" shows condensed cards. Pass null to clear. */
   card_layout?: BoardViewConfigRequestCardLayout | (string & {}) | null | undefined;
 }
+/** The view type. Must be "calendar". */
+export type CalendarViewConfigRequestType = "calendar";
 export type CalendarViewConfigRequestPropertiesList = Array<ViewPropertyConfigRequest>;
 /** One of: `week`, `month` */
 export type CalendarViewConfigRequestViewRange = "week" | "month";
 export interface CalendarViewConfigRequest {
   /** The view type. Must be "calendar". */
-  type: string;
+  type: CalendarViewConfigRequestType;
   /** Property ID of the date property used to position items on the calendar. */
   date_property_id: string;
   /** Property visibility and display configuration on calendar cards. Pass null to clear. */
@@ -912,6 +997,8 @@ export interface CalendarViewConfigRequest {
   /** Whether to show weekend days. Pass null to clear. */
   show_weekends?: boolean | null | undefined;
 }
+/** The view type. Must be "timeline". */
+export type TimelineViewConfigRequestType = "timeline";
 export type TimelineViewConfigRequestPropertiesList = Array<ViewPropertyConfigRequest>;
 export type TimelineViewConfigRequestTablePropertiesList = Array<ViewPropertyConfigRequest>;
 /** Zoom level for the timeline. */
@@ -936,7 +1023,7 @@ export interface TimelineArrowsByRequest {
 }
 export interface TimelineViewConfigRequest {
   /** The view type. Must be "timeline". */
-  type: string;
+  type: TimelineViewConfigRequestType;
   /** Property ID of the date property used for the start of timeline items. */
   date_property_id: string;
   /** Property ID of the date property used for the end of timeline items. Pass null to clear. */
@@ -954,6 +1041,8 @@ export interface TimelineViewConfigRequest {
   /** Whether to color timeline items by a property. Pass null to clear. */
   color_by?: boolean | null | undefined;
 }
+/** The view type. Must be "gallery". */
+export type GalleryViewConfigRequestType = "gallery";
 export type GalleryViewConfigRequestPropertiesList = Array<ViewPropertyConfigRequest>;
 /** One of: `small`, `medium`, `large` */
 export type GalleryViewConfigRequestCoverSize = "small" | "medium" | "large";
@@ -963,7 +1052,7 @@ export type GalleryViewConfigRequestCoverAspect = "contain" | "cover";
 export type GalleryViewConfigRequestCardLayout = "list" | "compact";
 export interface GalleryViewConfigRequest {
   /** The view type. Must be "gallery". */
-  type: string;
+  type: GalleryViewConfigRequestType;
   /** Property visibility and display configuration on gallery cards. Pass null to clear. */
   properties?: GalleryViewConfigRequestPropertiesList | null | undefined;
   /** Cover image configuration for cards. Pass null to clear. */
@@ -975,19 +1064,23 @@ export interface GalleryViewConfigRequest {
   /** Card layout mode. "list" shows full cards, "compact" shows condensed cards. Pass null to clear. */
   card_layout?: GalleryViewConfigRequestCardLayout | (string & {}) | null | undefined;
 }
+/** The view type. Must be "list". */
+export type ListViewConfigRequestType = "list";
 export type ListViewConfigRequestPropertiesList = Array<ViewPropertyConfigRequest>;
 export interface ListViewConfigRequest {
   /** The view type. Must be "list". */
-  type: string;
+  type: ListViewConfigRequestType;
   /** Property visibility and display configuration. Pass null to clear. */
   properties?: ListViewConfigRequestPropertiesList | null | undefined;
 }
+/** The view type. Must be "map". */
+export type MapViewConfigRequestType = "map";
 /** One of: `small`, `medium`, `large`, `extra_large` */
 export type MapViewConfigRequestHeight = "small" | "medium" | "large" | "extra_large";
 export type MapViewConfigRequestPropertiesList = Array<ViewPropertyConfigRequest>;
 export interface MapViewConfigRequest {
   /** The view type. Must be "map". */
-  type: string;
+  type: MapViewConfigRequestType;
   /** Map display height. Pass null to clear. */
   height?: MapViewConfigRequestHeight | (string & {}) | null | undefined;
   /** Property ID of the location property used to position items on the map. Pass null to clear. */
@@ -995,6 +1088,8 @@ export interface MapViewConfigRequest {
   /** Property visibility and display configuration on map pin cards. Pass null to clear. */
   properties?: MapViewConfigRequestPropertiesList | null | undefined;
 }
+/** The view type. Must be "form". */
+export type FormViewConfigRequestType = "form";
 /** One of: `none`, `comment_only`, `reader`, `read_and_write`, `editor` */
 export type FormViewConfigRequestSubmissionPermissions =
   | "none"
@@ -1004,7 +1099,7 @@ export type FormViewConfigRequestSubmissionPermissions =
   | "editor";
 export interface FormViewConfigRequest {
   /** The view type. Must be "form". */
-  type: string;
+  type: FormViewConfigRequestType;
   /** Whether the form is closed for submissions. Pass null to clear. */
   is_form_closed?: boolean | null | undefined;
   /** Whether anonymous (non-logged-in) submissions are allowed. Pass null to clear. */
@@ -1016,6 +1111,8 @@ export interface FormViewConfigRequest {
     | null
     | undefined;
 }
+/** The view type. Must be "chart". */
+export type ChartViewConfigRequestType = "chart";
 /** The chart type. */
 export type ChartViewConfigRequestChartType = "column" | "bar" | "line" | "donut" | "number";
 /** The aggregation operator. "count" counts all rows and does not require a property_id. All other operators require a property_id. */
@@ -1107,7 +1204,7 @@ export interface ChartReferenceLineRequest {
 export type ChartViewConfigRequestReferenceLinesList = Array<ChartReferenceLineRequest>;
 export interface ChartViewConfigRequest {
   /** The view type. Must be "chart". */
-  type: string;
+  type: ChartViewConfigRequestType;
   /** The chart type. */
   chart_type: ChartViewConfigRequestChartType | (string & {});
   /** X-axis grouping configuration for grouped data mode. Pass null to clear. */
@@ -1172,17 +1269,23 @@ export type ViewConfigRequest =
   | MapViewConfigRequest
   | FormViewConfigRequest
   | ChartViewConfigRequest;
+/** Position type. "start" places the view as the first tab. */
+export type ViewPositionRequestCase0Type = "start";
 export interface ViewPositionRequestCase0 {
   /** Position type. "start" places the view as the first tab. */
-  type: string;
+  type: ViewPositionRequestCase0Type;
 }
+/** Position type. "end" places the view as the last tab. */
+export type ViewPositionRequestCase1Type = "end";
 export interface ViewPositionRequestCase1 {
   /** Position type. "end" places the view as the last tab. */
-  type: string;
+  type: ViewPositionRequestCase1Type;
 }
+/** Position type. "after_view" places the new view immediately after the specified view. */
+export type ViewPositionRequestCase2Type = "after_view";
 export interface ViewPositionRequestCase2 {
   /** Position type. "after_view" places the new view immediately after the specified view. */
-  type: string;
+  type: ViewPositionRequestCase2Type;
   /** The ID of an existing view in the database. The new view will be placed after this view. */
   view_id: string;
 }
@@ -1191,15 +1294,19 @@ export type ViewPositionRequest =
   | ViewPositionRequestCase0
   | ViewPositionRequestCase1
   | ViewPositionRequestCase2;
+/** Placement type. "new_row" creates a new row containing the widget. */
+export type WidgetPlacementRequestCase0Type = "new_row";
 export interface WidgetPlacementRequestCase0 {
   /** Placement type. "new_row" creates a new row containing the widget. */
-  type: string;
+  type: WidgetPlacementRequestCase0Type;
   /** The 0-based row position to insert the new row at. If omitted, the new row is appended at the end. */
   row_index?: number | undefined;
 }
+/** Placement type. "existing_row" adds the widget to an existing row (side-by-side with other widgets). */
+export type WidgetPlacementRequestCase1Type = "existing_row";
 export interface WidgetPlacementRequestCase1 {
   /** Placement type. "existing_row" adds the widget to an existing row (side-by-side with other widgets). */
-  type: string;
+  type: WidgetPlacementRequestCase1Type;
   /** The 0-based index of the existing row to add the widget to. */
   row_index: number;
 }
@@ -1231,9 +1338,13 @@ export interface CreateViewRequest {
   /** Where to place the new widget in a dashboard view. Only applicable when view_id is provided. Defaults to creating a new row at the end. */
   placement?: WidgetPlacementRequest | undefined;
 }
+/** The object type name. */
+export type PartialDataSourceViewObjectResponseObject = "view";
+/** The parent type. */
+export type DatabaseParentResponseType = "database_id";
 export interface DatabaseParentResponse {
   /** The parent type. */
-  type: string;
+  type: DatabaseParentResponseType;
   /** The ID of the parent database. */
   database_id: string;
 }
@@ -1251,7 +1362,7 @@ export type PartialDataSourceViewObjectResponseType =
   | "dashboard";
 export interface PartialDataSourceViewObjectResponse {
   /** The object type name. */
-  object: string;
+  object: PartialDataSourceViewObjectResponseObject;
   /** The ID of the view. */
   id: string;
   /** The parent database of the view. */
@@ -1259,6 +1370,8 @@ export interface PartialDataSourceViewObjectResponse {
   /** The view type. */
   type: PartialDataSourceViewObjectResponseType;
 }
+/** The object type name. */
+export type DataSourceViewObjectResponseObject = "view";
 /** The view type. */
 export type DataSourceViewObjectResponseType =
   | "table"
@@ -1271,10 +1384,12 @@ export type DataSourceViewObjectResponseType =
   | "chart"
   | "map"
   | "dashboard";
+/** Always `user` */
+export type PartialUserObjectResponseObject = "user";
 export interface PartialUserObjectResponse {
   id: string;
   /** Always `user` */
-  object: string;
+  object: PartialUserObjectResponseObject;
 }
 /** A filter condition on a specific property. The property field specifies which property to filter, and an additional field specifies the filter type and condition (e.g., title, rich_text, number, checkbox, select, multi_select, date, people, files, relation, formula, rollup, etc.). */
 export interface ViewPropertyFilterResponse {
@@ -1352,6 +1467,8 @@ export interface TimestampSortResponse {
 export type ViewSortResponse = PropertySortResponse | TimestampSortResponse;
 export type DataSourceViewObjectResponseSortsList = Array<ViewSortResponse>;
 export type DataSourceViewObjectResponseQuickFiltersMap = { [key: string]: unknown | undefined };
+/** The view configuration type. */
+export type TableViewConfigResponseType = "table";
 /** How to display status properties (as select dropdown or checkbox). */
 export type ViewPropertyConfigResponseStatusShowAs = "select" | "checkbox";
 /** Property width mode in compact card layouts (board/gallery). */
@@ -1408,11 +1525,13 @@ export interface SelectGroupByConfigResponse {
   /** Whether to hide groups that have no items. */
   hide_empty_groups?: boolean | undefined;
 }
+/** The property type for grouping. */
+export type StatusGroupByConfigResponseType = "status";
 /** How to group status values. "group" groups by status group (To Do/In Progress/Done), "option" groups by individual option. */
 export type StatusGroupByConfigResponseGroupBy = "group" | "option";
 export interface StatusGroupByConfigResponse {
   /** The property type for grouping. */
-  type: string;
+  type: StatusGroupByConfigResponseType;
   /** Property ID to group by. */
   property_id: string;
   /** How to group status values. "group" groups by status group (To Do/In Progress/Done), "option" groups by individual option. */
@@ -1438,9 +1557,11 @@ export interface PersonGroupByConfigResponse {
   /** Whether to hide groups that have no items. */
   hide_empty_groups?: boolean | undefined;
 }
+/** The property type for grouping. */
+export type RelationGroupByConfigResponseType = "relation";
 export interface RelationGroupByConfigResponse {
   /** The property type for grouping. */
-  type: string;
+  type: RelationGroupByConfigResponseType;
   /** Property ID to group by. */
   property_id: string;
   /** Sort order for groups. */
@@ -1490,11 +1611,13 @@ export interface TextGroupByConfigResponse {
   /** Whether to hide groups that have no items. */
   hide_empty_groups?: boolean | undefined;
 }
+/** The property type for grouping. */
+export type NumberGroupByConfigResponseType = "number";
 /** How numbers are grouped. "unique" puts each value in its own group. "range" puts values in buckets set by range_start, range_end, and range_size. */
 export type NumberGroupByConfigResponseGroupBy = "unique" | "range";
 export interface NumberGroupByConfigResponse {
   /** The property type for grouping. */
-  type: string;
+  type: NumberGroupByConfigResponseType;
   /** Property ID to group by. */
   property_id: string;
   /** Sort order for groups (ascending or descending only). */
@@ -1512,9 +1635,11 @@ export interface NumberGroupByConfigResponse {
   /** Size of each bucket in number grouping. Always greater than 0. */
   range_size?: number | undefined;
 }
+/** The property type for grouping. */
+export type CheckboxGroupByConfigResponseType = "checkbox";
 export interface CheckboxGroupByConfigResponse {
   /** The property type for grouping. */
-  type: string;
+  type: CheckboxGroupByConfigResponseType;
   /** Property ID to group by. */
   property_id: string;
   /** Sort order for groups (only manual for checkbox). */
@@ -1524,13 +1649,17 @@ export interface CheckboxGroupByConfigResponse {
   /** Whether to hide groups that have no items. */
   hide_empty_groups?: boolean | undefined;
 }
+/** The property type for grouping. */
+export type FormulaGroupByConfigResponseType = "formula";
+/** The formula result type for grouping. */
+export type FormulaDateSubGroupByResponseType = "date";
 /** Granularity for date grouping. */
 export type FormulaDateSubGroupByResponseGroupBy = "relative" | "day" | "week" | "month" | "year";
 /** Start day of week for week grouping (0 = Sunday, 1 = Monday). */
 export type FormulaDateSubGroupByResponseStartDayOfWeek = 0 | 1;
 export interface FormulaDateSubGroupByResponse {
   /** The formula result type for grouping. */
-  type: string;
+  type: FormulaDateSubGroupByResponseType;
   /** Granularity for date grouping. */
   group_by: FormulaDateSubGroupByResponseGroupBy;
   /** Sort order for groups. */
@@ -1538,21 +1667,25 @@ export interface FormulaDateSubGroupByResponse {
   /** Start day of week for week grouping (0 = Sunday, 1 = Monday). */
   start_day_of_week?: FormulaDateSubGroupByResponseStartDayOfWeek | undefined;
 }
+/** The formula result type for grouping. */
+export type FormulaTextSubGroupByResponseType = "text";
 /** How to group text values. "exact" = exact match, "alphabet_prefix" = first letter. */
 export type FormulaTextSubGroupByResponseGroupBy = "exact" | "alphabet_prefix";
 export interface FormulaTextSubGroupByResponse {
   /** The formula result type for grouping. */
-  type: string;
+  type: FormulaTextSubGroupByResponseType;
   /** How to group text values. "exact" = exact match, "alphabet_prefix" = first letter. */
   group_by: FormulaTextSubGroupByResponseGroupBy;
   /** Sort order for groups. */
   sort: GroupSortResponse;
 }
+/** The formula result type for grouping. */
+export type FormulaNumberSubGroupByResponseType = "number";
 /** How numbers are grouped. "unique" puts each value in its own group. "range" puts values in buckets set by range_start, range_end, and range_size. */
 export type FormulaNumberSubGroupByResponseGroupBy = "unique" | "range";
 export interface FormulaNumberSubGroupByResponse {
   /** The formula result type for grouping. */
-  type: string;
+  type: FormulaNumberSubGroupByResponseType;
   /** Sort order for groups (ascending or descending only). */
   sort: GroupSortResponse;
   /** How numbers are grouped. "unique" puts each value in its own group. "range" puts values in buckets set by range_start, range_end, and range_size. */
@@ -1564,9 +1697,11 @@ export interface FormulaNumberSubGroupByResponse {
   /** Size of each bucket in number grouping. Always greater than 0. */
   range_size?: number | undefined;
 }
+/** The formula result type for grouping. */
+export type FormulaCheckboxSubGroupByResponseType = "checkbox";
 export interface FormulaCheckboxSubGroupByResponse {
   /** The formula result type for grouping. */
-  type: string;
+  type: FormulaCheckboxSubGroupByResponseType;
   /** Sort order for groups (only manual for checkbox). */
   sort: GroupSortResponse;
 }
@@ -1578,7 +1713,7 @@ export type FormulaSubGroupByResponse =
   | FormulaCheckboxSubGroupByResponse;
 export interface FormulaGroupByConfigResponse {
   /** The property type for grouping. */
-  type: string;
+  type: FormulaGroupByConfigResponseType;
   /** Property ID of the formula to group by. */
   property_id: string;
   /** Sub-group-by configuration based on the formula result type. */
@@ -1615,7 +1750,7 @@ export interface SubtaskConfigResponse {
 }
 export interface TableViewConfigResponse {
   /** The view configuration type. */
-  type: string;
+  type: TableViewConfigResponseType;
   /** Columns/properties visible in the table view. */
   properties?: TableViewConfigResponsePropertiesList | undefined;
   /** Vertical (row) grouping configuration. */
@@ -1629,6 +1764,8 @@ export interface TableViewConfigResponse {
   /** Whether to show vertical lines between columns. */
   show_vertical_lines?: boolean | undefined;
 }
+/** The view configuration type. */
+export type BoardViewConfigResponseType = "board";
 /** Properties to display on each card. */
 export type BoardViewConfigResponsePropertiesList = Array<ViewPropertyConfigResponse>;
 /** Source of the cover image. */
@@ -1651,7 +1788,7 @@ export type BoardViewConfigResponseCoverAspect = "contain" | "cover";
 export type BoardViewConfigResponseCardLayout = "list" | "compact";
 export interface BoardViewConfigResponse {
   /** The view configuration type. */
-  type: string;
+  type: BoardViewConfigResponseType;
   /** Column (horizontal) grouping - required for board view. */
   group_by: GroupByConfigResponse;
   /** Sub-grouping (vertical swimlanes within columns). */
@@ -1667,13 +1804,15 @@ export interface BoardViewConfigResponse {
   /** Card layout mode (list shows all properties, compact shows inline). */
   card_layout?: BoardViewConfigResponseCardLayout | undefined;
 }
+/** The view configuration type. */
+export type CalendarViewConfigResponseType = "calendar";
 /** Properties to display on calendar event cards. */
 export type CalendarViewConfigResponsePropertiesList = Array<ViewPropertyConfigResponse>;
 /** Calendar view range. */
 export type CalendarViewConfigResponseViewRange = "week" | "month";
 export interface CalendarViewConfigResponse {
   /** The view configuration type. */
-  type: string;
+  type: CalendarViewConfigResponseType;
   /** Date property used to position items on the calendar - required. */
   date_property_id: string;
   /** Date property name (convenience field). */
@@ -1685,6 +1824,8 @@ export interface CalendarViewConfigResponse {
   /** Whether to show weekend days. */
   show_weekends?: boolean | undefined;
 }
+/** The view configuration type. */
+export type TimelineViewConfigResponseType = "timeline";
 /** Properties to display on timeline items. */
 export type TimelineViewConfigResponsePropertiesList = Array<ViewPropertyConfigResponse>;
 /** Properties to display in the table panel (when show_table is true). */
@@ -1711,7 +1852,7 @@ export interface TimelineArrowsByResponse {
 }
 export interface TimelineViewConfigResponse {
   /** The view configuration type. */
-  type: string;
+  type: TimelineViewConfigResponseType;
   /** Start date property - required. */
   date_property_id: string;
   /** Start date property name (convenience field). */
@@ -1735,6 +1876,8 @@ export interface TimelineViewConfigResponse {
   /** Whether to color-code items by property. */
   color_by?: boolean | undefined;
 }
+/** The view configuration type. */
+export type GalleryViewConfigResponseType = "gallery";
 /** Properties to display on gallery cards. */
 export type GalleryViewConfigResponsePropertiesList = Array<ViewPropertyConfigResponse>;
 /** Cover image size. */
@@ -1745,7 +1888,7 @@ export type GalleryViewConfigResponseCoverAspect = "contain" | "cover";
 export type GalleryViewConfigResponseCardLayout = "list" | "compact";
 export interface GalleryViewConfigResponse {
   /** The view configuration type. */
-  type: string;
+  type: GalleryViewConfigResponseType;
   /** Properties to display on gallery cards. */
   properties?: GalleryViewConfigResponsePropertiesList | undefined;
   /** Grouping configuration. */
@@ -1759,23 +1902,27 @@ export interface GalleryViewConfigResponse {
   /** Card layout mode (list shows all properties, compact shows inline). */
   card_layout?: GalleryViewConfigResponseCardLayout | undefined;
 }
+/** The view configuration type. */
+export type ListViewConfigResponseType = "list";
 /** Properties to display in list items. */
 export type ListViewConfigResponsePropertiesList = Array<ViewPropertyConfigResponse>;
 export interface ListViewConfigResponse {
   /** The view configuration type. */
-  type: string;
+  type: ListViewConfigResponseType;
   /** Properties to display in list items. */
   properties?: ListViewConfigResponsePropertiesList | undefined;
   /** Grouping configuration. */
   group_by?: GroupByConfigResponse | undefined;
 }
+/** The view configuration type. */
+export type MapViewConfigResponseType = "map";
 /** Map display height. */
 export type MapViewConfigResponseHeight = "small" | "medium" | "large" | "extra_large";
 /** Properties to display on map pin cards. */
 export type MapViewConfigResponsePropertiesList = Array<ViewPropertyConfigResponse>;
 export interface MapViewConfigResponse {
   /** The view configuration type. */
-  type: string;
+  type: MapViewConfigResponseType;
   /** Map display height. */
   height?: MapViewConfigResponseHeight | undefined;
   /** Property ID of the location property used to position items on the map. */
@@ -1785,6 +1932,8 @@ export interface MapViewConfigResponse {
   /** Properties to display on map pin cards. */
   properties?: MapViewConfigResponsePropertiesList | undefined;
 }
+/** The view configuration type. */
+export type FormViewConfigResponseType = "form";
 /** Permission level granted to the submitter on the created page after form submission. */
 export type FormViewConfigResponseSubmissionPermissions =
   | "none"
@@ -1794,7 +1943,7 @@ export type FormViewConfigResponseSubmissionPermissions =
   | "editor";
 export interface FormViewConfigResponse {
   /** The view configuration type. */
-  type: string;
+  type: FormViewConfigResponseType;
   /** Whether the form is closed for submissions. */
   is_form_closed?: boolean | undefined;
   /** Whether anonymous (non-logged-in) submissions are allowed. */
@@ -1802,6 +1951,8 @@ export interface FormViewConfigResponse {
   /** Permission level granted to the submitter on the created page after form submission. */
   submission_permissions?: FormViewConfigResponseSubmissionPermissions | undefined;
 }
+/** The view configuration type. */
+export type ChartViewConfigResponseType = "chart";
 /** The chart type: column (vertical bars), bar (horizontal bars), line, donut, or number (single value display). */
 export type ChartViewConfigResponseChartType = "column" | "bar" | "line" | "donut" | "number";
 /** The aggregation operator. "count" counts all rows and does not require a property_id. All other operators require a property_id. */
@@ -1893,7 +2044,7 @@ export interface ChartReferenceLineResponse {
 export type ChartViewConfigResponseReferenceLinesList = Array<ChartReferenceLineResponse>;
 export interface ChartViewConfigResponse {
   /** The view configuration type. */
-  type: string;
+  type: ChartViewConfigResponseType;
   /** The chart type: column (vertical bars), bar (horizontal bars), line, donut, or number (single value display). */
   chart_type: ChartViewConfigResponseChartType;
   /** X-axis grouping configuration for column/bar/line/donut charts using grouped data. Null when using results (raw property values) mode. */
@@ -1947,6 +2098,8 @@ export interface ChartViewConfigResponse {
   /** Whether chart elements are colored by their numeric value (gradient coloring). */
   color_by_value?: boolean | undefined;
 }
+/** The view configuration type. */
+export type DashboardViewConfigResponseType = "dashboard";
 export interface DashboardWidgetResponse {
   /** The ID of this widget module. */
   id: string;
@@ -1971,7 +2124,7 @@ export interface DashboardRowResponse {
 export type DashboardViewConfigResponseRowsList = Array<DashboardRowResponse>;
 export interface DashboardViewConfigResponse {
   /** The view configuration type. */
-  type: string;
+  type: DashboardViewConfigResponseType;
   /** The rows that make up the dashboard layout. Each row contains one or more widget modules. */
   rows: DashboardViewConfigResponseRowsList;
 }
@@ -1989,7 +2142,7 @@ export type ViewConfigResponse =
   | DashboardViewConfigResponse;
 export interface DataSourceViewObjectResponse {
   /** The object type name. */
-  object: string;
+  object: DataSourceViewObjectResponseObject;
   /** The ID of the view. */
   id: string;
   /** The parent database of the view. */
@@ -2030,6 +2183,8 @@ export interface CreateViewQueryRequest {
   /** The number of results to return per page. Maximum: 100 */
   page_size?: number | undefined;
 }
+/** The object type. */
+export type ViewQueryResponseObject = "view_query";
 export interface PageReferenceResponse {
   /** The object type. */
   object: string;
@@ -2040,15 +2195,17 @@ export interface PageReferenceResponse {
 export type ViewQueryResponseResultsList = Array<PageReferenceResponse>;
 /** Whether the result set is complete or incomplete. `incomplete` means the response does not include all rows that match the query parameters (e.g. due to a server-side pagination depth limit). */
 export type RequestStatusResponseType = "complete" | "incomplete";
+/** Why the result set is incomplete. Only present when `type` is `incomplete`. */
+export type RequestStatusResponseIncompleteReason = "query_result_limit_reached";
 export interface RequestStatusResponse {
   /** Whether the result set is complete or incomplete. `incomplete` means the response does not include all rows that match the query parameters (e.g. due to a server-side pagination depth limit). */
   type: RequestStatusResponseType;
   /** Why the result set is incomplete. Only present when `type` is `incomplete`. */
-  incomplete_reason?: string | undefined;
+  incomplete_reason?: RequestStatusResponseIncompleteReason | undefined;
 }
 export interface ViewQueryResponse {
   /** The object type. */
-  object: string;
+  object: ViewQueryResponseObject;
   /** The query ID. */
   id: string;
   /** The view this query was executed against. */
@@ -2073,9 +2230,11 @@ export interface DeleteViewQueryRequest {
   view_id: string;
   query_id: string;
 }
+/** The object type. */
+export type DeletedViewQueryResponseObject = "view_query";
 export interface DeletedViewQueryResponse {
   /** The object type. */
-  object: string;
+  object: DeletedViewQueryResponseObject;
   /** The ID of the deleted view query. */
   id: string;
   /** Whether the view query was deleted. */
@@ -2094,21 +2253,27 @@ export interface GetViewQueryResultsRequest {
   start_cursor?: string | undefined;
   page_size?: number | undefined;
 }
+/** Always `list` */
+export type GetViewQueryResultsResponseObject = "list";
+/** The page object type name. */
+export type PartialPageObjectResponseObject = "page";
 export interface PartialPageObjectResponse {
   /** The page object type name. */
-  object: string;
+  object: PartialPageObjectResponseObject;
   /** The ID of the page. */
   id: string;
 }
 export type GetViewQueryResultsResponseResultsList = Array<PartialPageObjectResponse>;
+/** Always `page` */
+export type GetViewQueryResultsResponseType = "page";
 export interface GetViewQueryResultsResponse {
   /** Always `list` */
-  object: string;
+  object: GetViewQueryResultsResponseObject;
   next_cursor: string | null;
   has_more: boolean;
   results: GetViewQueryResultsResponseResultsList;
   /** Always `page` */
-  type: string;
+  type: GetViewQueryResultsResponseType;
   page: unknown;
   request_status?: RequestStatusResponse | undefined;
 }
@@ -2118,21 +2283,27 @@ export interface ListViewsRequest {
   start_cursor?: string | undefined;
   page_size?: number | undefined;
 }
+/** Always `list` */
+export type ListViewsResponseObject = "list";
+/** The object type name. */
+export type DataSourceViewReferenceResponseObject = "view";
 export interface DataSourceViewReferenceResponse {
   /** The object type name. */
-  object: string;
+  object: DataSourceViewReferenceResponseObject;
   /** The ID of the view. */
   id: string;
 }
 export type ListViewsResponseResultsList = Array<DataSourceViewReferenceResponse>;
+/** Always `view` */
+export type ListViewsResponseType = "view";
 export interface ListViewsResponse {
   /** Always `list` */
-  object: string;
+  object: ListViewsResponseObject;
   next_cursor: string | null;
   has_more: boolean;
   results: ListViewsResponseResultsList;
   /** Always `view` */
-  type: string;
+  type: ListViewsResponseType;
   view: unknown;
   request_status?: RequestStatusResponse | undefined;
 }
@@ -2192,7 +2363,7 @@ export const createViewQuery: API.OperationMethod<
   NotionOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c1, 0) as any as S.Schema<CreateViewQueryRequest>,
-  output: __S(9, __c1, 1) as any as S.Schema<ViewQueryResponse>,
+  output: __S(11, __c1, 3) as any as S.Schema<ViewQueryResponse>,
   errors: [],
   serviceErrors: NotionServiceErrors,
   protocol: NotionProtocol,
@@ -2293,8 +2464,8 @@ export const listViews: API.PaginatedOperationMethod<
   DataSourceViewReferenceResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(56, __c7, 0) as any as S.Schema<ListViewsRequest>,
-    output: __S(57, __c7, 1) as any as S.Schema<ListViewsResponse>,
+    input: __S(64, __c8, 0) as any as S.Schema<ListViewsRequest>,
+    output: __S(65, __c8, 1) as any as S.Schema<ListViewsResponse>,
     errors: [],
     serviceErrors: NotionServiceErrors,
     protocol: NotionProtocol,
@@ -2319,8 +2490,8 @@ export const updateView: API.OperationMethod<
   UpdateViewError,
   NotionOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(67, __c8, 3) as any as S.Schema<UpdateViewRequest>,
-  output: __S(68, __c8, 4) as any as S.Schema<UpdateViewResponse>,
+  input: __S(75, __c9, 3) as any as S.Schema<UpdateViewRequest>,
+  output: __S(76, __c9, 4) as any as S.Schema<UpdateViewResponse>,
   errors: [],
   serviceErrors: NotionServiceErrors,
   protocol: NotionProtocol,
@@ -2395,13 +2566,22 @@ function __c1(j: number): any {
         S.Struct({
           object: S.String,
           id: S.String,
+        }),
+      ).annotate({ identifier: "PageReferenceResponse" });
+    case 2:
+      return S.Array(__S(9, __c1, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          id: S.String,
           view_id: S.String,
           expires_at: S.String,
           total_count: S.Number,
-          results: __S(17, __c2, 1),
+          results: __S(10, __c1, 2),
           next_cursor: S.NullOr(S.String),
           has_more: S.Boolean,
-          request_status: S.optional(__S(18, __c2, 2)),
+          request_status: S.optional(__S(16, __c2, 0)),
         }),
       ).annotate({ identifier: "ViewQueryResponse" });
   }
@@ -2409,15 +2589,6 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          object: S.String,
-          id: S.String,
-        }),
-      ).annotate({ identifier: "PageReferenceResponse" });
-    case 1:
-      return S.Array(__S(16, __c2, 0));
-    case 2:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
@@ -2506,15 +2677,28 @@ function __c6(j: number): any {
           object: S.String,
           next_cursor: S.NullOr(S.String),
           has_more: S.Boolean,
-          results: __S(17, __c2, 1),
+          results: __S(57, __c7, 1),
           type: S.String,
           page: S.Unknown,
-          request_status: S.optional(__S(18, __c2, 2)),
+          request_status: S.optional(__S(16, __c2, 0)),
         }),
       ).annotate({ identifier: "GetViewQueryResultsResponse" });
   }
 }
 function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          id: S.String,
+        }),
+      ).annotate({ identifier: "PartialPageObjectResponse" });
+    case 1:
+      return S.Array(__S(56, __c7, 0));
+  }
+}
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2531,15 +2715,15 @@ function __c7(j: number): any {
           object: S.String,
           next_cursor: S.NullOr(S.String),
           has_more: S.Boolean,
-          results: __S(17, __c2, 1),
+          results: __S(57, __c7, 1),
           type: S.String,
           view: S.Unknown,
-          request_status: S.optional(__S(18, __c2, 2)),
+          request_status: S.optional(__S(16, __c2, 0)),
         }),
       ).annotate({ identifier: "ListViewsResponse" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2549,7 +2733,7 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "ViewSortRequestCase0" });
     case 1:
-      return S.Array(__S(64, __c8, 0));
+      return S.Array(__S(72, __c9, 0));
     case 2:
       return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.Unknown));
     case 3:
@@ -2558,8 +2742,8 @@ function __c8(j: number): any {
           view_id: S.String.pipe(T.Label()),
           name: S.optional(S.String),
           filter: S.optional(S.NullOr(S.Unknown)),
-          sorts: S.optional(S.NullOr(__S(65, __c8, 1))),
-          quick_filters: S.optional(S.NullOr(__S(66, __c8, 2))),
+          sorts: S.optional(S.NullOr(__S(73, __c9, 1))),
+          quick_filters: S.optional(S.NullOr(__S(74, __c9, 2))),
           configuration: S.optional(S.Unknown),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/views/{view_id}", code: 200 })),
       ).annotate({ identifier: "UpdateViewRequest" });

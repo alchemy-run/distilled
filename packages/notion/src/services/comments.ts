@@ -26,29 +26,37 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
+/** Always `file_upload` */
+export type CreateCommentRequestAttachmentsItemType = "file_upload";
 export interface CreateCommentRequestAttachmentsItem {
   /** ID of a FileUpload object that has the status `uploaded`. */
   file_upload_id: string;
   /** Always `file_upload` */
-  type?: string | undefined;
+  type?: CreateCommentRequestAttachmentsItemType | (string & {}) | undefined;
 }
 /** An array of files to attach to the comment. Maximum of 3 allowed. */
 export type CreateCommentRequestAttachmentsList = Array<CreateCommentRequestAttachmentsItem>;
+/** Always `integration` */
+export type CreateCommentRequestDisplayNameCase0Type = "integration";
 export interface CreateCommentRequestDisplayNameCase0 {
   /** Always `integration` */
-  type: string;
+  type: CreateCommentRequestDisplayNameCase0Type;
 }
+/** Always `user` */
+export type CreateCommentRequestDisplayNameCase1Type = "user";
 export interface CreateCommentRequestDisplayNameCase1 {
   /** Always `user` */
-  type: string;
+  type: CreateCommentRequestDisplayNameCase1Type;
 }
+/** Always `custom` */
+export type CreateCommentRequestDisplayNameCase2Type = "custom";
 export interface CreateCommentRequestDisplayNameCase2Custom {
   /** The custom display name to use */
   name: string;
 }
 export interface CreateCommentRequestDisplayNameCase2 {
   /** Always `custom` */
-  type: string;
+  type: CreateCommentRequestDisplayNameCase2Type;
   custom: CreateCommentRequestDisplayNameCase2Custom;
 }
 /** Display name for the comment. */
@@ -58,17 +66,21 @@ export type CreateCommentRequestDisplayName =
   | CreateCommentRequestDisplayNameCase2;
 /** The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on `2026-03-11` and older. On `2026-12-01`, `v2` is the default and `v1` returns a `400` `validation_error`. */
 export type CreateCommentRequestMarkdownVersion = "v1" | "v2";
+/** Always `page_id` */
+export type CreateCommentRequestParentCase0Type = "page_id";
 export interface CreateCommentRequestParentCase0 {
   /** The ID of the parent page (with or without dashes), for example, 195de9221179449fab8075a27c979105 */
   page_id: string;
   /** Always `page_id` */
-  type?: string | undefined;
+  type?: CreateCommentRequestParentCase0Type | (string & {}) | undefined;
 }
+/** Always `block_id` */
+export type CreateCommentRequestParentCase1Type = "block_id";
 export interface CreateCommentRequestParentCase1 {
   /** The ID of the parent block (with or without dashes), for example, 195de9221179449fab8075a27c979105 */
   block_id: string;
   /** Always `block_id` */
-  type?: string | undefined;
+  type?: CreateCommentRequestParentCase1Type | (string & {}) | undefined;
 }
 /** The parent of the comment. This can be a page or a block. */
 export type CreateCommentRequestParent =
@@ -110,6 +122,8 @@ export interface AnnotationRequest {
   /** The color of the text. */
   color?: ApiColor | (string & {}) | undefined;
 }
+/** Always `text` */
+export type RichTextItemRequestType = "text";
 export interface RichTextItemRequestTextLink {
   /** The URL of the link. */
   url: string;
@@ -121,18 +135,24 @@ export interface RichTextItemRequestText {
   /** An object with information about any inline link in this text, if included. */
   link?: RichTextItemRequestTextLink | null | undefined;
 }
+/** Always `user` */
+export type RichTextItemRequestMentionCase0Type = "user";
+/** The user object type name. */
+export type PartialUserObjectRequestObject = "user";
 export interface PartialUserObjectRequest {
   /** The ID of the user. */
   id: string;
   /** The user object type name. */
-  object?: string | undefined;
+  object?: PartialUserObjectRequestObject | (string & {}) | undefined;
 }
 export interface RichTextItemRequestMentionCase0 {
   /** Always `user` */
-  type?: string | undefined;
+  type?: RichTextItemRequestMentionCase0Type | (string & {}) | undefined;
   /** Details of the user mention. */
   user: PartialUserObjectRequest;
 }
+/** Always `date` */
+export type RichTextItemRequestMentionCase1Type = "date";
 export interface DateRequest {
   /** The start date of the date object. */
   start: string;
@@ -143,10 +163,12 @@ export interface DateRequest {
 }
 export interface RichTextItemRequestMentionCase1 {
   /** Always `date` */
-  type?: string | undefined;
+  type?: RichTextItemRequestMentionCase1Type | (string & {}) | undefined;
   /** Details of the date mention. */
   date: DateRequest;
 }
+/** Always `page` */
+export type RichTextItemRequestMentionCase2Type = "page";
 /** Details of the page mention. */
 export interface RichTextItemRequestMentionCase2Page {
   /** The ID of the page in the mention. */
@@ -154,10 +176,12 @@ export interface RichTextItemRequestMentionCase2Page {
 }
 export interface RichTextItemRequestMentionCase2 {
   /** Always `page` */
-  type?: string | undefined;
+  type?: RichTextItemRequestMentionCase2Type | (string & {}) | undefined;
   /** Details of the page mention. */
   page: RichTextItemRequestMentionCase2Page;
 }
+/** Always `database` */
+export type RichTextItemRequestMentionCase3Type = "database";
 /** Details of the database mention. */
 export interface RichTextItemRequestMentionCase3Database {
   /** The ID of the database in the mention. */
@@ -165,35 +189,45 @@ export interface RichTextItemRequestMentionCase3Database {
 }
 export interface RichTextItemRequestMentionCase3 {
   /** Always `database` */
-  type?: string | undefined;
+  type?: RichTextItemRequestMentionCase3Type | (string & {}) | undefined;
   /** Details of the database mention. */
   database: RichTextItemRequestMentionCase3Database;
 }
+/** Always `template_mention` */
+export type RichTextItemRequestMentionCase4Type = "template_mention";
+/** Always `template_mention_date` */
+export type TemplateMentionDateTemplateMentionRequestType = "template_mention_date";
 /** The date of the template mention. */
 export type TemplateMentionDateTemplateMentionRequestTemplateMentionDate = "today" | "now";
 export interface TemplateMentionDateTemplateMentionRequest {
   /** Always `template_mention_date` */
-  type?: string | undefined;
+  type?: TemplateMentionDateTemplateMentionRequestType | (string & {}) | undefined;
   /** The date of the template mention. */
   template_mention_date:
     | TemplateMentionDateTemplateMentionRequestTemplateMentionDate
     | (string & {});
 }
+/** Always `template_mention_user` */
+export type TemplateMentionUserTemplateMentionRequestType = "template_mention_user";
+/** The user of the template mention. */
+export type TemplateMentionUserTemplateMentionRequestTemplateMentionUser = "me";
 export interface TemplateMentionUserTemplateMentionRequest {
   /** Always `template_mention_user` */
-  type?: string | undefined;
+  type?: TemplateMentionUserTemplateMentionRequestType | (string & {}) | undefined;
   /** The user of the template mention. */
-  template_mention_user: string;
+  template_mention_user: TemplateMentionUserTemplateMentionRequestTemplateMentionUser;
 }
 export type TemplateMentionRequest =
   | TemplateMentionDateTemplateMentionRequest
   | TemplateMentionUserTemplateMentionRequest;
 export interface RichTextItemRequestMentionCase4 {
   /** Always `template_mention` */
-  type?: string | undefined;
+  type?: RichTextItemRequestMentionCase4Type | (string & {}) | undefined;
   /** Details of the template mention. */
   template_mention: TemplateMentionRequest;
 }
+/** Always `custom_emoji` */
+export type RichTextItemRequestMentionCase5Type = "custom_emoji";
 /** Details of the custom emoji mention. */
 export interface RichTextItemRequestMentionCase5CustomEmoji {
   /** The ID of the custom emoji. */
@@ -205,7 +239,7 @@ export interface RichTextItemRequestMentionCase5CustomEmoji {
 }
 export interface RichTextItemRequestMentionCase5 {
   /** Always `custom_emoji` */
-  type?: string | undefined;
+  type?: RichTextItemRequestMentionCase5Type | (string & {}) | undefined;
   /** Details of the custom emoji mention. */
   custom_emoji: RichTextItemRequestMentionCase5CustomEmoji;
 }
@@ -226,7 +260,7 @@ export interface RichTextItemRequest {
   /** All rich text objects contain an annotations object that sets the styling for the rich text. */
   annotations?: AnnotationRequest | undefined;
   /** Always `text` */
-  type?: string | undefined;
+  type?: RichTextItemRequestType | (string & {}) | undefined;
   /** If a rich text object's type value is `text`, then the corresponding text field contains an object including the text content and any inline link. */
   text?: RichTextItemRequestText | undefined;
   /** Mention objects represent an inline mention of a database, date, link preview mention, page, template mention, or user. A mention is created in the Notion UI when a user types `@` followed by the name of the reference. */
@@ -252,27 +286,37 @@ export interface CreateCommentRequest {
   /** The ID of the discussion to comment on. */
   discussion_id?: string | undefined;
 }
+/** The comment object type name. */
+export type PartialCommentObjectResponseObject = "comment";
 export interface PartialCommentObjectResponse {
   /** The comment object type name. */
-  object: string;
+  object: PartialCommentObjectResponseObject;
   /** The ID of the comment. */
   id: string;
 }
+/** The comment object type name. */
+export type CommentObjectResponseObject = "comment";
+/** Always `page_id` */
+export type PageIdCommentParentResponseType = "page_id";
 export interface PageIdCommentParentResponse {
   /** Always `page_id` */
-  type: string;
+  type: PageIdCommentParentResponseType;
   page_id: string;
 }
+/** Always `block_id` */
+export type BlockIdCommentParentResponseType = "block_id";
 export interface BlockIdCommentParentResponse {
   /** Always `block_id` */
-  type: string;
+  type: BlockIdCommentParentResponseType;
   block_id: string;
 }
 export type CommentParentResponse = PageIdCommentParentResponse | BlockIdCommentParentResponse;
+/** Always `user` */
+export type PartialUserObjectResponseObject = "user";
 export interface PartialUserObjectResponse {
   id: string;
   /** Always `user` */
-  object: string;
+  object: PartialUserObjectResponseObject;
 }
 export interface AnnotationResponse {
   bold: boolean;
@@ -282,6 +326,8 @@ export interface AnnotationResponse {
   code: boolean;
   color: ApiColor;
 }
+/** Always `text` */
+export type RichTextItemResponseType = "text";
 export type RichTextItemResponseTextLink = RichTextItemRequestTextLink;
 /** If a rich text object's type value is `text`, then the corresponding text field contains an object including the text content and any inline link. */
 export interface RichTextItemResponseText {
@@ -290,6 +336,12 @@ export interface RichTextItemResponseText {
   /** An object with information about any inline link in this text, if included. */
   link: RichTextItemRequestTextLink | null;
 }
+/** Always `user` */
+export type RichTextItemResponseMentionCase0Type = "user";
+/** The user object type name. */
+export type UserObjectResponseObject = "user";
+/** Indicates this user is a person. */
+export type UserObjectResponseType = "person";
 /** Details about the person, when the `type` of the user is `person`. */
 export interface UserObjectResponsePerson {
   /** The email of the person. */
@@ -297,19 +349,25 @@ export interface UserObjectResponsePerson {
   /** Whether the person's email is verified. */
   email_verified?: boolean | undefined;
 }
+/** Always `user` */
+export type BotInfoResponseOwnerCase0Type = "user";
+/** The user object type name. */
+export type BotInfoResponseOwnerCase0UserCase0Object = "user";
+/** The type of the user. */
+export type BotInfoResponseOwnerCase0UserCase0Type = "person";
 /** The person info of the user. */
 export type BotInfoResponseOwnerCase0UserCase0Person = UserObjectResponsePerson;
 export interface BotInfoResponseOwnerCase0UserCase0 {
   /** The ID of the user. */
   id: string;
   /** The user object type name. */
-  object: string;
+  object: BotInfoResponseOwnerCase0UserCase0Object;
   /** The name of the user. */
   name: string | null;
   /** The avatar URL of the user. */
   avatar_url: string | null;
   /** The type of the user. */
-  type: string;
+  type: BotInfoResponseOwnerCase0UserCase0Type;
   /** The person info of the user. */
   person: UserObjectResponsePerson;
 }
@@ -319,13 +377,15 @@ export type BotInfoResponseOwnerCase0User =
   | PartialUserObjectResponse;
 export interface BotInfoResponseOwnerCase0 {
   /** Always `user` */
-  type: string;
+  type: BotInfoResponseOwnerCase0Type;
   /** Details about the owner of the bot, when the `type` of the owner is `user`. This means the bot is for a integration. */
   user: BotInfoResponseOwnerCase0User;
 }
+/** Always `workspace` */
+export type BotInfoResponseOwnerCase1Type = "workspace";
 export interface BotInfoResponseOwnerCase1 {
   /** Always `workspace` */
-  type: string;
+  type: BotInfoResponseOwnerCase1Type;
   /** Details about the owner of the bot, when the `type` of the owner is `workspace`. This means the bot is for an internal integration. */
   workspace: boolean;
 }
@@ -352,7 +412,7 @@ export interface UserObjectResponse {
   /** The ID of the user. */
   id: string;
   /** The user object type name. */
-  object: string;
+  object: UserObjectResponseObject;
   /** The name of the user. */
   name: string | null;
   /** The avatar URL of the user. */
@@ -360,7 +420,7 @@ export interface UserObjectResponse {
   /** The ID of the Custom Agent this bot acts for. Only present when the user is a Custom Agent's bot. */
   agent_id?: string | undefined;
   /** Indicates this user is a person. */
-  type?: string | undefined;
+  type?: UserObjectResponseType | undefined;
   /** Details about the person, when the `type` of the user is `person`. */
   person?: UserObjectResponsePerson | undefined;
   /** Details about the bot, when the `type` of the user is `bot`. */
@@ -369,10 +429,12 @@ export interface UserObjectResponse {
 export type UserValueResponse = PartialUserObjectResponse | UserObjectResponse;
 export interface RichTextItemResponseMentionCase0 {
   /** Always `user` */
-  type: string;
+  type: RichTextItemResponseMentionCase0Type;
   /** Details of the user mention. */
   user: UserValueResponse;
 }
+/** Always `date` */
+export type RichTextItemResponseMentionCase1Type = "date";
 export interface DateResponse {
   /** The start date of the date object. */
   start: string;
@@ -383,20 +445,24 @@ export interface DateResponse {
 }
 export interface RichTextItemResponseMentionCase1 {
   /** Always `date` */
-  type: string;
+  type: RichTextItemResponseMentionCase1Type;
   /** Details of the date mention. */
   date: DateResponse;
 }
+/** Always `link_preview` */
+export type RichTextItemResponseMentionCase2Type = "link_preview";
 export interface LinkPreviewMentionResponse {
   /** The URL of the link preview mention. */
   url: string;
 }
 export interface RichTextItemResponseMentionCase2 {
   /** Always `link_preview` */
-  type: string;
+  type: RichTextItemResponseMentionCase2Type;
   /** Details of the link preview mention. */
   link_preview: LinkPreviewMentionResponse;
 }
+/** Always `link_mention` */
+export type RichTextItemResponseMentionCase3Type = "link_mention";
 export interface LinkMentionResponse {
   /** The href of the link mention. */
   href: string;
@@ -423,49 +489,63 @@ export interface LinkMentionResponse {
 }
 export interface RichTextItemResponseMentionCase3 {
   /** Always `link_mention` */
-  type: string;
+  type: RichTextItemResponseMentionCase3Type;
   /** Details of the link mention. */
   link_mention: LinkMentionResponse;
 }
+/** Always `page` */
+export type RichTextItemResponseMentionCase4Type = "page";
 /** Details of the page mention. */
 export type RichTextItemResponseMentionCase4Page = RichTextItemRequestMentionCase2Page;
 export interface RichTextItemResponseMentionCase4 {
   /** Always `page` */
-  type: string;
+  type: RichTextItemResponseMentionCase4Type;
   /** Details of the page mention. */
   page: RichTextItemRequestMentionCase2Page;
 }
+/** Always `database` */
+export type RichTextItemResponseMentionCase5Type = "database";
 /** Details of the database mention. */
 export type RichTextItemResponseMentionCase5Database = RichTextItemRequestMentionCase3Database;
 export interface RichTextItemResponseMentionCase5 {
   /** Always `database` */
-  type: string;
+  type: RichTextItemResponseMentionCase5Type;
   /** Details of the database mention. */
   database: RichTextItemRequestMentionCase3Database;
 }
+/** Always `template_mention` */
+export type RichTextItemResponseMentionCase6Type = "template_mention";
+/** Always `template_mention_date` */
+export type TemplateMentionDateTemplateMentionResponseType = "template_mention_date";
 /** The date of the template mention. */
 export type TemplateMentionDateTemplateMentionResponseTemplateMentionDate = "today" | "now";
 export interface TemplateMentionDateTemplateMentionResponse {
   /** Always `template_mention_date` */
-  type: string;
+  type: TemplateMentionDateTemplateMentionResponseType;
   /** The date of the template mention. */
   template_mention_date: TemplateMentionDateTemplateMentionResponseTemplateMentionDate;
 }
+/** Always `template_mention_user` */
+export type TemplateMentionUserTemplateMentionResponseType = "template_mention_user";
+/** The user of the template mention. */
+export type TemplateMentionUserTemplateMentionResponseTemplateMentionUser = "me";
 export interface TemplateMentionUserTemplateMentionResponse {
   /** Always `template_mention_user` */
-  type: string;
+  type: TemplateMentionUserTemplateMentionResponseType;
   /** The user of the template mention. */
-  template_mention_user: string;
+  template_mention_user: TemplateMentionUserTemplateMentionResponseTemplateMentionUser;
 }
 export type TemplateMentionResponse =
   | TemplateMentionDateTemplateMentionResponse
   | TemplateMentionUserTemplateMentionResponse;
 export interface RichTextItemResponseMentionCase6 {
   /** Always `template_mention` */
-  type: string;
+  type: RichTextItemResponseMentionCase6Type;
   /** Details of the template mention. */
   template_mention: TemplateMentionResponse;
 }
+/** Always `custom_emoji` */
+export type RichTextItemResponseMentionCase7Type = "custom_emoji";
 export interface CustomEmojiResponse {
   /** The ID of the custom emoji. */
   id: string;
@@ -476,7 +556,7 @@ export interface CustomEmojiResponse {
 }
 export interface RichTextItemResponseMentionCase7 {
   /** Always `custom_emoji` */
-  type: string;
+  type: RichTextItemResponseMentionCase7Type;
   /** Details of the custom emoji mention. */
   custom_emoji: CustomEmojiResponse;
 }
@@ -500,7 +580,7 @@ export interface RichTextItemResponse {
   /** All rich text objects contain an annotations object that sets the styling for the rich text. */
   annotations: AnnotationResponse;
   /** Always `text` */
-  type?: string | undefined;
+  type?: RichTextItemResponseType | undefined;
   /** If a rich text object's type value is `text`, then the corresponding text field contains an object including the text content and any inline link. */
   text?: RichTextItemResponseText | undefined;
   /** Mention objects represent an inline mention of a database, date, link preview mention, page, template mention, or user. A mention is created in the Notion UI when a user types `@` followed by the name of the reference. */
@@ -540,7 +620,7 @@ export interface CommentObjectResponseAttachmentsItem {
 export type CommentObjectResponseAttachmentsList = Array<CommentObjectResponseAttachmentsItem>;
 export interface CommentObjectResponse {
   /** The comment object type name. */
-  object: string;
+  object: CommentObjectResponseObject;
   /** The ID of the comment. */
   id: string;
   /** The parent of the comment. */
@@ -583,23 +663,29 @@ export interface ListCommentsRequest {
   start_cursor?: string | undefined;
   page_size?: number | undefined;
 }
+/** Always `list` */
+export type ListCommentsResponseObject = "list";
 export type ListCommentsResponseResultsList = Array<CommentObjectResponse>;
+/** Always `comment` */
+export type ListCommentsResponseType = "comment";
 /** Whether the result set is complete or incomplete. `incomplete` means the response does not include all rows that match the query parameters (e.g. due to a server-side pagination depth limit). */
 export type RequestStatusResponseType = "complete" | "incomplete";
+/** Why the result set is incomplete. Only present when `type` is `incomplete`. */
+export type RequestStatusResponseIncompleteReason = "query_result_limit_reached";
 export interface RequestStatusResponse {
   /** Whether the result set is complete or incomplete. `incomplete` means the response does not include all rows that match the query parameters (e.g. due to a server-side pagination depth limit). */
   type: RequestStatusResponseType;
   /** Why the result set is incomplete. Only present when `type` is `incomplete`. */
-  incomplete_reason?: string | undefined;
+  incomplete_reason?: RequestStatusResponseIncompleteReason | undefined;
 }
 export interface ListCommentsResponse {
   /** Always `list` */
-  object: string;
+  object: ListCommentsResponseObject;
   next_cursor: string | null;
   has_more: boolean;
   results: ListCommentsResponseResultsList;
   /** Always `comment` */
-  type: string;
+  type: ListCommentsResponseType;
   comment: unknown;
   request_status?: RequestStatusResponse | undefined;
 }

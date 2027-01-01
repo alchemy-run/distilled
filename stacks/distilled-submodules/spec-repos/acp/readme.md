@@ -7,6 +7,8 @@ A git mirror of the [Agent Client Protocol](https://github.com/agentclientprotoc
 - `specs/meta.json` — `schema/v1/meta.json`
 - `specs/release.json` — the release tag both came from
 
+and the same three files from the latest `schema-v2.*` release (`schema/v2/`) → `specs/v2/`.
+
 Nothing else from `agentclientprotocol/agent-client-protocol` is mirrored, so this repository stays small
 enough to use as a git submodule — the upstream repository is never cloned.
 

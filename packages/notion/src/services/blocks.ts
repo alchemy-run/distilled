@@ -62,6 +62,8 @@ export interface AnnotationRequest {
   /** The color of the text. */
   color?: ApiColor | (string & {}) | undefined;
 }
+/** Always `text` */
+export type RichTextItemRequestType = "text";
 export interface RichTextItemRequestTextLink {
   /** The URL of the link. */
   url: string;
@@ -73,18 +75,24 @@ export interface RichTextItemRequestText {
   /** An object with information about any inline link in this text, if included. */
   link?: RichTextItemRequestTextLink | null | undefined;
 }
+/** Always `user` */
+export type RichTextItemRequestMentionCase0Type = "user";
+/** The user object type name. */
+export type PartialUserObjectRequestObject = "user";
 export interface PartialUserObjectRequest {
   /** The ID of the user. */
   id: string;
   /** The user object type name. */
-  object?: string | undefined;
+  object?: PartialUserObjectRequestObject | (string & {}) | undefined;
 }
 export interface RichTextItemRequestMentionCase0 {
   /** Always `user` */
-  type?: string | undefined;
+  type?: RichTextItemRequestMentionCase0Type | (string & {}) | undefined;
   /** Details of the user mention. */
   user: PartialUserObjectRequest;
 }
+/** Always `date` */
+export type RichTextItemRequestMentionCase1Type = "date";
 export interface DateRequest {
   /** The start date of the date object. */
   start: string;
@@ -95,10 +103,12 @@ export interface DateRequest {
 }
 export interface RichTextItemRequestMentionCase1 {
   /** Always `date` */
-  type?: string | undefined;
+  type?: RichTextItemRequestMentionCase1Type | (string & {}) | undefined;
   /** Details of the date mention. */
   date: DateRequest;
 }
+/** Always `page` */
+export type RichTextItemRequestMentionCase2Type = "page";
 /** Details of the page mention. */
 export interface RichTextItemRequestMentionCase2Page {
   /** The ID of the page in the mention. */
@@ -106,10 +116,12 @@ export interface RichTextItemRequestMentionCase2Page {
 }
 export interface RichTextItemRequestMentionCase2 {
   /** Always `page` */
-  type?: string | undefined;
+  type?: RichTextItemRequestMentionCase2Type | (string & {}) | undefined;
   /** Details of the page mention. */
   page: RichTextItemRequestMentionCase2Page;
 }
+/** Always `database` */
+export type RichTextItemRequestMentionCase3Type = "database";
 /** Details of the database mention. */
 export interface RichTextItemRequestMentionCase3Database {
   /** The ID of the database in the mention. */
@@ -117,35 +129,45 @@ export interface RichTextItemRequestMentionCase3Database {
 }
 export interface RichTextItemRequestMentionCase3 {
   /** Always `database` */
-  type?: string | undefined;
+  type?: RichTextItemRequestMentionCase3Type | (string & {}) | undefined;
   /** Details of the database mention. */
   database: RichTextItemRequestMentionCase3Database;
 }
+/** Always `template_mention` */
+export type RichTextItemRequestMentionCase4Type = "template_mention";
+/** Always `template_mention_date` */
+export type TemplateMentionDateTemplateMentionRequestType = "template_mention_date";
 /** The date of the template mention. */
 export type TemplateMentionDateTemplateMentionRequestTemplateMentionDate = "today" | "now";
 export interface TemplateMentionDateTemplateMentionRequest {
   /** Always `template_mention_date` */
-  type?: string | undefined;
+  type?: TemplateMentionDateTemplateMentionRequestType | (string & {}) | undefined;
   /** The date of the template mention. */
   template_mention_date:
     | TemplateMentionDateTemplateMentionRequestTemplateMentionDate
     | (string & {});
 }
+/** Always `template_mention_user` */
+export type TemplateMentionUserTemplateMentionRequestType = "template_mention_user";
+/** The user of the template mention. */
+export type TemplateMentionUserTemplateMentionRequestTemplateMentionUser = "me";
 export interface TemplateMentionUserTemplateMentionRequest {
   /** Always `template_mention_user` */
-  type?: string | undefined;
+  type?: TemplateMentionUserTemplateMentionRequestType | (string & {}) | undefined;
   /** The user of the template mention. */
-  template_mention_user: string;
+  template_mention_user: TemplateMentionUserTemplateMentionRequestTemplateMentionUser;
 }
 export type TemplateMentionRequest =
   | TemplateMentionDateTemplateMentionRequest
   | TemplateMentionUserTemplateMentionRequest;
 export interface RichTextItemRequestMentionCase4 {
   /** Always `template_mention` */
-  type?: string | undefined;
+  type?: RichTextItemRequestMentionCase4Type | (string & {}) | undefined;
   /** Details of the template mention. */
   template_mention: TemplateMentionRequest;
 }
+/** Always `custom_emoji` */
+export type RichTextItemRequestMentionCase5Type = "custom_emoji";
 /** Details of the custom emoji mention. */
 export interface RichTextItemRequestMentionCase5CustomEmoji {
   /** The ID of the custom emoji. */
@@ -157,7 +179,7 @@ export interface RichTextItemRequestMentionCase5CustomEmoji {
 }
 export interface RichTextItemRequestMentionCase5 {
   /** Always `custom_emoji` */
-  type?: string | undefined;
+  type?: RichTextItemRequestMentionCase5Type | (string & {}) | undefined;
   /** Details of the custom emoji mention. */
   custom_emoji: RichTextItemRequestMentionCase5CustomEmoji;
 }
@@ -178,7 +200,7 @@ export interface RichTextItemRequest {
   /** All rich text objects contain an annotations object that sets the styling for the rich text. */
   annotations?: AnnotationRequest | undefined;
   /** Always `text` */
-  type?: string | undefined;
+  type?: RichTextItemRequestType | (string & {}) | undefined;
   /** If a rich text object's type value is `text`, then the corresponding text field contains an object including the text content and any inline link. */
   text?: RichTextItemRequestText | undefined;
   /** Mention objects represent an inline mention of a database, date, link preview mention, page, template mention, or user. A mention is created in the Notion UI when a user types `@` followed by the name of the reference. */
@@ -194,84 +216,103 @@ export interface MediaContentWithUrlAndCaptionRequest {
 export interface FileUploadIdRequest {
   id: string;
 }
+export type EmbedFileUploadRequestType = "file_upload";
 export type EmbedFileUploadRequestCaptionList = Array<RichTextItemRequest>;
 export interface EmbedFileUploadRequest {
   file_upload: FileUploadIdRequest;
-  type?: string | undefined;
+  type?: EmbedFileUploadRequestType | (string & {}) | undefined;
   caption?: EmbedFileUploadRequestCaptionList | undefined;
 }
 export type BlockObjectRequestCase0Embed =
   | MediaContentWithUrlAndCaptionRequest
   | EmbedFileUploadRequest;
+export type BlockObjectRequestCase0Type = "embed";
+export type BlockObjectRequestCase0Object = "block";
 export interface BlockObjectRequestCase0 {
   embed: BlockObjectRequestCase0Embed;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestCase0Type | (string & {}) | undefined;
+  object?: BlockObjectRequestCase0Object | (string & {}) | undefined;
 }
+export type BlockObjectRequestCase1Type = "bookmark";
+export type BlockObjectRequestCase1Object = "block";
 export interface BlockObjectRequestCase1 {
   bookmark: MediaContentWithUrlAndCaptionRequest;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestCase1Type | (string & {}) | undefined;
+  object?: BlockObjectRequestCase1Object | (string & {}) | undefined;
 }
 export interface ExternalFileRequest {
   url: string;
 }
+export type MediaContentWithFileAndCaptionRequestCase0Type = "external";
 export type MediaContentWithFileAndCaptionRequestCase0CaptionList = Array<RichTextItemRequest>;
 export interface MediaContentWithFileAndCaptionRequestCase0 {
   external: ExternalFileRequest;
-  type?: string | undefined;
+  type?: MediaContentWithFileAndCaptionRequestCase0Type | (string & {}) | undefined;
   caption?: MediaContentWithFileAndCaptionRequestCase0CaptionList | undefined;
 }
+export type MediaContentWithFileAndCaptionRequestCase1Type = "file_upload";
 export type MediaContentWithFileAndCaptionRequestCase1CaptionList = Array<RichTextItemRequest>;
 export interface MediaContentWithFileAndCaptionRequestCase1 {
   file_upload: FileUploadIdRequest;
-  type?: string | undefined;
+  type?: MediaContentWithFileAndCaptionRequestCase1Type | (string & {}) | undefined;
   caption?: MediaContentWithFileAndCaptionRequestCase1CaptionList | undefined;
 }
 export type MediaContentWithFileAndCaptionRequest =
   | MediaContentWithFileAndCaptionRequestCase0
   | MediaContentWithFileAndCaptionRequestCase1;
+export type BlockObjectRequestCase2Type = "image";
+export type BlockObjectRequestCase2Object = "block";
 export interface BlockObjectRequestCase2 {
   image: MediaContentWithFileAndCaptionRequest;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestCase2Type | (string & {}) | undefined;
+  object?: BlockObjectRequestCase2Object | (string & {}) | undefined;
 }
+export type BlockObjectRequestCase3Type = "video";
+export type BlockObjectRequestCase3Object = "block";
 export interface BlockObjectRequestCase3 {
   video: MediaContentWithFileAndCaptionRequest;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestCase3Type | (string & {}) | undefined;
+  object?: BlockObjectRequestCase3Object | (string & {}) | undefined;
 }
+export type BlockObjectRequestCase4Type = "pdf";
+export type BlockObjectRequestCase4Object = "block";
 export interface BlockObjectRequestCase4 {
   pdf: MediaContentWithFileAndCaptionRequest;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestCase4Type | (string & {}) | undefined;
+  object?: BlockObjectRequestCase4Object | (string & {}) | undefined;
 }
+export type MediaContentWithFileNameAndCaptionRequestCase0Type = "external";
 export type MediaContentWithFileNameAndCaptionRequestCase0CaptionList = Array<RichTextItemRequest>;
 export interface MediaContentWithFileNameAndCaptionRequestCase0 {
   external: ExternalFileRequest;
-  type?: string | undefined;
+  type?: MediaContentWithFileNameAndCaptionRequestCase0Type | (string & {}) | undefined;
   caption?: MediaContentWithFileNameAndCaptionRequestCase0CaptionList | undefined;
   name?: string | undefined;
 }
+export type MediaContentWithFileNameAndCaptionRequestCase1Type = "file_upload";
 export type MediaContentWithFileNameAndCaptionRequestCase1CaptionList = Array<RichTextItemRequest>;
 export interface MediaContentWithFileNameAndCaptionRequestCase1 {
   file_upload: FileUploadIdRequest;
-  type?: string | undefined;
+  type?: MediaContentWithFileNameAndCaptionRequestCase1Type | (string & {}) | undefined;
   caption?: MediaContentWithFileNameAndCaptionRequestCase1CaptionList | undefined;
   name?: string | undefined;
 }
 export type MediaContentWithFileNameAndCaptionRequest =
   | MediaContentWithFileNameAndCaptionRequestCase0
   | MediaContentWithFileNameAndCaptionRequestCase1;
+export type BlockObjectRequestCase5Type = "file";
+export type BlockObjectRequestCase5Object = "block";
 export interface BlockObjectRequestCase5 {
   file: MediaContentWithFileNameAndCaptionRequest;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestCase5Type | (string & {}) | undefined;
+  object?: BlockObjectRequestCase5Object | (string & {}) | undefined;
 }
+export type BlockObjectRequestCase6Type = "audio";
+export type BlockObjectRequestCase6Object = "block";
 export interface BlockObjectRequestCase6 {
   audio: MediaContentWithFileAndCaptionRequest;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestCase6Type | (string & {}) | undefined;
+  object?: BlockObjectRequestCase6Object | (string & {}) | undefined;
 }
 export type BlockObjectRequestCase7CodeRichTextList = Array<RichTextItemRequest>;
 export type LanguageRequest =
@@ -371,60 +412,78 @@ export interface BlockObjectRequestCase7Code {
   language: LanguageRequest | (string & {});
   caption?: BlockObjectRequestCase7CodeCaptionList | undefined;
 }
+export type BlockObjectRequestCase7Type = "code";
+export type BlockObjectRequestCase7Object = "block";
 export interface BlockObjectRequestCase7 {
   code: BlockObjectRequestCase7Code;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestCase7Type | (string & {}) | undefined;
+  object?: BlockObjectRequestCase7Object | (string & {}) | undefined;
 }
 export interface ContentWithExpressionRequest {
   expression: string;
 }
+export type BlockObjectRequestCase8Type = "equation";
+export type BlockObjectRequestCase8Object = "block";
 export interface BlockObjectRequestCase8 {
   equation: ContentWithExpressionRequest;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestCase8Type | (string & {}) | undefined;
+  object?: BlockObjectRequestCase8Object | (string & {}) | undefined;
 }
+export type BlockObjectRequestCase9Type = "divider";
+export type BlockObjectRequestCase9Object = "block";
 export interface BlockObjectRequestCase9 {
   divider: unknown;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestCase9Type | (string & {}) | undefined;
+  object?: BlockObjectRequestCase9Object | (string & {}) | undefined;
 }
+export type BlockObjectRequestCase10Type = "breadcrumb";
+export type BlockObjectRequestCase10Object = "block";
 export interface BlockObjectRequestCase10 {
   breadcrumb: unknown;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestCase10Type | (string & {}) | undefined;
+  object?: BlockObjectRequestCase10Object | (string & {}) | undefined;
 }
 export type ParagraphWithSingleLevelOfChildrenRequestRichTextList = Array<RichTextItemRequest>;
+/** Always `file_upload` */
+export type FileUploadPageIconRequestType = "file_upload";
 export interface FileUploadPageIconRequestFileUpload {
   /** ID of a FileUpload object that has the status `uploaded`. */
   id: string;
 }
 export interface FileUploadPageIconRequest {
   /** Always `file_upload` */
-  type?: string | undefined;
+  type?: FileUploadPageIconRequestType | (string & {}) | undefined;
   file_upload: FileUploadPageIconRequestFileUpload;
 }
+/** Always `emoji` */
+export type EmojiPageIconRequestType = "emoji";
 export interface EmojiPageIconRequest {
   /** Always `emoji` */
-  type?: string | undefined;
+  type?: EmojiPageIconRequestType | (string & {}) | undefined;
   /** An emoji character. */
   emoji: string;
 }
+/** Always `external` */
+export type ExternalPageIconRequestType = "external";
 export interface ExternalPageIconRequestExternal {
   /** The URL of the external file. */
   url: string;
 }
 export interface ExternalPageIconRequest {
   /** Always `external` */
-  type?: string | undefined;
+  type?: ExternalPageIconRequestType | (string & {}) | undefined;
   external: ExternalPageIconRequestExternal;
 }
+/** Always `custom_emoji` */
+export type CustomEmojiPageIconRequestType = "custom_emoji";
 export type CustomEmojiPageIconRequestCustomEmoji = RichTextItemRequestMentionCase5CustomEmoji;
 export interface CustomEmojiPageIconRequest {
   /** Always `custom_emoji` */
-  type?: string | undefined;
+  type?: CustomEmojiPageIconRequestType | (string & {}) | undefined;
   custom_emoji: RichTextItemRequestMentionCase5CustomEmoji;
 }
+/** Always `icon` */
+export type IconPageIconRequestType = "icon";
 /** One of: `gray`, `lightgray`, `brown`, `yellow`, `orange`, `green`, `blue`, `purple`, `pink`, `red` */
 export type NoticonColor =
   | "gray"
@@ -446,7 +505,7 @@ export interface IconPageIconRequestIcon {
 }
 export interface IconPageIconRequest {
   /** Always `icon` */
-  type?: string | undefined;
+  type?: IconPageIconRequestType | (string & {}) | undefined;
   /** A Notion native icon, specified by name and optional color. */
   icon: IconPageIconRequestIcon;
 }
@@ -459,17 +518,55 @@ export type PageIconRequest =
 export type BlockObjectRequestWithoutChildrenCase0Embed =
   | MediaContentWithUrlAndCaptionRequest
   | EmbedFileUploadRequest;
+export type BlockObjectRequestWithoutChildrenCase0Type = "embed";
+export type BlockObjectRequestWithoutChildrenCase0Object = "block";
 export interface BlockObjectRequestWithoutChildrenCase0 {
   embed: BlockObjectRequestWithoutChildrenCase0Embed;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestWithoutChildrenCase0Type | (string & {}) | undefined;
+  object?: BlockObjectRequestWithoutChildrenCase0Object | (string & {}) | undefined;
 }
-export type BlockObjectRequestWithoutChildrenCase1 = BlockObjectRequestCase1;
-export type BlockObjectRequestWithoutChildrenCase2 = BlockObjectRequestCase2;
-export type BlockObjectRequestWithoutChildrenCase3 = BlockObjectRequestCase3;
-export type BlockObjectRequestWithoutChildrenCase4 = BlockObjectRequestCase4;
-export type BlockObjectRequestWithoutChildrenCase5 = BlockObjectRequestCase5;
-export type BlockObjectRequestWithoutChildrenCase6 = BlockObjectRequestCase6;
+export type BlockObjectRequestWithoutChildrenCase1Type = "bookmark";
+export type BlockObjectRequestWithoutChildrenCase1Object = "block";
+export interface BlockObjectRequestWithoutChildrenCase1 {
+  bookmark: MediaContentWithUrlAndCaptionRequest;
+  type?: BlockObjectRequestWithoutChildrenCase1Type | (string & {}) | undefined;
+  object?: BlockObjectRequestWithoutChildrenCase1Object | (string & {}) | undefined;
+}
+export type BlockObjectRequestWithoutChildrenCase2Type = "image";
+export type BlockObjectRequestWithoutChildrenCase2Object = "block";
+export interface BlockObjectRequestWithoutChildrenCase2 {
+  image: MediaContentWithFileAndCaptionRequest;
+  type?: BlockObjectRequestWithoutChildrenCase2Type | (string & {}) | undefined;
+  object?: BlockObjectRequestWithoutChildrenCase2Object | (string & {}) | undefined;
+}
+export type BlockObjectRequestWithoutChildrenCase3Type = "video";
+export type BlockObjectRequestWithoutChildrenCase3Object = "block";
+export interface BlockObjectRequestWithoutChildrenCase3 {
+  video: MediaContentWithFileAndCaptionRequest;
+  type?: BlockObjectRequestWithoutChildrenCase3Type | (string & {}) | undefined;
+  object?: BlockObjectRequestWithoutChildrenCase3Object | (string & {}) | undefined;
+}
+export type BlockObjectRequestWithoutChildrenCase4Type = "pdf";
+export type BlockObjectRequestWithoutChildrenCase4Object = "block";
+export interface BlockObjectRequestWithoutChildrenCase4 {
+  pdf: MediaContentWithFileAndCaptionRequest;
+  type?: BlockObjectRequestWithoutChildrenCase4Type | (string & {}) | undefined;
+  object?: BlockObjectRequestWithoutChildrenCase4Object | (string & {}) | undefined;
+}
+export type BlockObjectRequestWithoutChildrenCase5Type = "file";
+export type BlockObjectRequestWithoutChildrenCase5Object = "block";
+export interface BlockObjectRequestWithoutChildrenCase5 {
+  file: MediaContentWithFileNameAndCaptionRequest;
+  type?: BlockObjectRequestWithoutChildrenCase5Type | (string & {}) | undefined;
+  object?: BlockObjectRequestWithoutChildrenCase5Object | (string & {}) | undefined;
+}
+export type BlockObjectRequestWithoutChildrenCase6Type = "audio";
+export type BlockObjectRequestWithoutChildrenCase6Object = "block";
+export interface BlockObjectRequestWithoutChildrenCase6 {
+  audio: MediaContentWithFileAndCaptionRequest;
+  type?: BlockObjectRequestWithoutChildrenCase6Type | (string & {}) | undefined;
+  object?: BlockObjectRequestWithoutChildrenCase6Object | (string & {}) | undefined;
+}
 export type BlockObjectRequestWithoutChildrenCase7CodeRichTextList = Array<RichTextItemRequest>;
 export type BlockObjectRequestWithoutChildrenCase7CodeCaptionList = Array<RichTextItemRequest>;
 export interface BlockObjectRequestWithoutChildrenCase7Code {
@@ -477,57 +574,88 @@ export interface BlockObjectRequestWithoutChildrenCase7Code {
   language: LanguageRequest | (string & {});
   caption?: BlockObjectRequestWithoutChildrenCase7CodeCaptionList | undefined;
 }
+export type BlockObjectRequestWithoutChildrenCase7Type = "code";
+export type BlockObjectRequestWithoutChildrenCase7Object = "block";
 export interface BlockObjectRequestWithoutChildrenCase7 {
   code: BlockObjectRequestWithoutChildrenCase7Code;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestWithoutChildrenCase7Type | (string & {}) | undefined;
+  object?: BlockObjectRequestWithoutChildrenCase7Object | (string & {}) | undefined;
 }
-export type BlockObjectRequestWithoutChildrenCase8 = BlockObjectRequestCase8;
-export type BlockObjectRequestWithoutChildrenCase9 = BlockObjectRequestCase9;
-export type BlockObjectRequestWithoutChildrenCase10 = BlockObjectRequestCase10;
+export type BlockObjectRequestWithoutChildrenCase8Type = "equation";
+export type BlockObjectRequestWithoutChildrenCase8Object = "block";
+export interface BlockObjectRequestWithoutChildrenCase8 {
+  equation: ContentWithExpressionRequest;
+  type?: BlockObjectRequestWithoutChildrenCase8Type | (string & {}) | undefined;
+  object?: BlockObjectRequestWithoutChildrenCase8Object | (string & {}) | undefined;
+}
+export type BlockObjectRequestWithoutChildrenCase9Type = "divider";
+export type BlockObjectRequestWithoutChildrenCase9Object = "block";
+export interface BlockObjectRequestWithoutChildrenCase9 {
+  divider: unknown;
+  type?: BlockObjectRequestWithoutChildrenCase9Type | (string & {}) | undefined;
+  object?: BlockObjectRequestWithoutChildrenCase9Object | (string & {}) | undefined;
+}
+export type BlockObjectRequestWithoutChildrenCase10Type = "breadcrumb";
+export type BlockObjectRequestWithoutChildrenCase10Object = "block";
+export interface BlockObjectRequestWithoutChildrenCase10 {
+  breadcrumb: unknown;
+  type?: BlockObjectRequestWithoutChildrenCase10Type | (string & {}) | undefined;
+  object?: BlockObjectRequestWithoutChildrenCase10Object | (string & {}) | undefined;
+}
+export type BlockObjectRequestWithoutChildrenCase11Type = "tab";
+export type BlockObjectRequestWithoutChildrenCase11Object = "block";
 export interface BlockObjectRequestWithoutChildrenCase11 {
   tab: unknown;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestWithoutChildrenCase11Type | (string & {}) | undefined;
+  object?: BlockObjectRequestWithoutChildrenCase11Object | (string & {}) | undefined;
 }
 export interface BlockObjectRequestWithoutChildrenCase12TableOfContents {
   color?: ApiColor | (string & {}) | undefined;
 }
+export type BlockObjectRequestWithoutChildrenCase12Type = "table_of_contents";
+export type BlockObjectRequestWithoutChildrenCase12Object = "block";
 export interface BlockObjectRequestWithoutChildrenCase12 {
   table_of_contents: BlockObjectRequestWithoutChildrenCase12TableOfContents;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestWithoutChildrenCase12Type | (string & {}) | undefined;
+  object?: BlockObjectRequestWithoutChildrenCase12Object | (string & {}) | undefined;
 }
+export type BlockObjectRequestWithoutChildrenCase13LinkToPageCase0Type = "page_id";
 export interface BlockObjectRequestWithoutChildrenCase13LinkToPageCase0 {
   page_id: string;
-  type?: string | undefined;
+  type?: BlockObjectRequestWithoutChildrenCase13LinkToPageCase0Type | (string & {}) | undefined;
 }
+export type BlockObjectRequestWithoutChildrenCase13LinkToPageCase1Type = "database_id";
 export interface BlockObjectRequestWithoutChildrenCase13LinkToPageCase1 {
   database_id: string;
-  type?: string | undefined;
+  type?: BlockObjectRequestWithoutChildrenCase13LinkToPageCase1Type | (string & {}) | undefined;
 }
+export type BlockObjectRequestWithoutChildrenCase13LinkToPageCase2Type = "comment_id";
 export interface BlockObjectRequestWithoutChildrenCase13LinkToPageCase2 {
   comment_id: string;
-  type?: string | undefined;
+  type?: BlockObjectRequestWithoutChildrenCase13LinkToPageCase2Type | (string & {}) | undefined;
 }
 export type BlockObjectRequestWithoutChildrenCase13LinkToPage =
   | BlockObjectRequestWithoutChildrenCase13LinkToPageCase0
   | BlockObjectRequestWithoutChildrenCase13LinkToPageCase1
   | BlockObjectRequestWithoutChildrenCase13LinkToPageCase2;
+export type BlockObjectRequestWithoutChildrenCase13Type = "link_to_page";
+export type BlockObjectRequestWithoutChildrenCase13Object = "block";
 export interface BlockObjectRequestWithoutChildrenCase13 {
   link_to_page: BlockObjectRequestWithoutChildrenCase13LinkToPage;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestWithoutChildrenCase13Type | (string & {}) | undefined;
+  object?: BlockObjectRequestWithoutChildrenCase13Object | (string & {}) | undefined;
 }
 export type ContentWithTableRowRequestCellsItemList = Array<RichTextItemRequest>;
 export type ContentWithTableRowRequestCellsList = Array<ContentWithTableRowRequestCellsItemList>;
 export interface ContentWithTableRowRequest {
   cells: ContentWithTableRowRequestCellsList;
 }
+export type BlockObjectRequestWithoutChildrenCase14Type = "table_row";
+export type BlockObjectRequestWithoutChildrenCase14Object = "block";
 export interface BlockObjectRequestWithoutChildrenCase14 {
   table_row: ContentWithTableRowRequest;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestWithoutChildrenCase14Type | (string & {}) | undefined;
+  object?: BlockObjectRequestWithoutChildrenCase14Object | (string & {}) | undefined;
 }
 export type CustomBlockDataSourceRequestPropertyIdsByKeyMap = { [key: string]: string | undefined };
 export interface CustomBlockDataSourceRequest {
@@ -541,10 +669,12 @@ export interface CustomBlockConfigurationRequest {
   data_sources?: CustomBlockConfigurationRequestDataSourcesList | undefined;
   definition_id?: string | undefined;
 }
+export type BlockObjectRequestWithoutChildrenCase15Type = "custom_block";
+export type BlockObjectRequestWithoutChildrenCase15Object = "block";
 export interface BlockObjectRequestWithoutChildrenCase15 {
   custom_block: CustomBlockConfigurationRequest;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestWithoutChildrenCase15Type | (string & {}) | undefined;
+  object?: BlockObjectRequestWithoutChildrenCase15Object | (string & {}) | undefined;
 }
 export type HeaderContentWithRichTextAndColorRequestRichTextList = Array<RichTextItemRequest>;
 export interface HeaderContentWithRichTextAndColorRequest {
@@ -552,25 +682,33 @@ export interface HeaderContentWithRichTextAndColorRequest {
   color?: ApiColor | (string & {}) | undefined;
   is_toggleable?: boolean | undefined;
 }
+export type BlockObjectRequestWithoutChildrenCase16Type = "heading_1";
+export type BlockObjectRequestWithoutChildrenCase16Object = "block";
 export interface BlockObjectRequestWithoutChildrenCase16 {
   heading_1: HeaderContentWithRichTextAndColorRequest;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestWithoutChildrenCase16Type | (string & {}) | undefined;
+  object?: BlockObjectRequestWithoutChildrenCase16Object | (string & {}) | undefined;
 }
+export type BlockObjectRequestWithoutChildrenCase17Type = "heading_2";
+export type BlockObjectRequestWithoutChildrenCase17Object = "block";
 export interface BlockObjectRequestWithoutChildrenCase17 {
   heading_2: HeaderContentWithRichTextAndColorRequest;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestWithoutChildrenCase17Type | (string & {}) | undefined;
+  object?: BlockObjectRequestWithoutChildrenCase17Object | (string & {}) | undefined;
 }
+export type BlockObjectRequestWithoutChildrenCase18Type = "heading_3";
+export type BlockObjectRequestWithoutChildrenCase18Object = "block";
 export interface BlockObjectRequestWithoutChildrenCase18 {
   heading_3: HeaderContentWithRichTextAndColorRequest;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestWithoutChildrenCase18Type | (string & {}) | undefined;
+  object?: BlockObjectRequestWithoutChildrenCase18Object | (string & {}) | undefined;
 }
+export type BlockObjectRequestWithoutChildrenCase19Type = "heading_4";
+export type BlockObjectRequestWithoutChildrenCase19Object = "block";
 export interface BlockObjectRequestWithoutChildrenCase19 {
   heading_4: HeaderContentWithRichTextAndColorRequest;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestWithoutChildrenCase19Type | (string & {}) | undefined;
+  object?: BlockObjectRequestWithoutChildrenCase19Object | (string & {}) | undefined;
 }
 export type ContentWithRichTextColorAndIconRequestRichTextList = Array<RichTextItemRequest>;
 export interface ContentWithRichTextColorAndIconRequest {
@@ -578,30 +716,38 @@ export interface ContentWithRichTextColorAndIconRequest {
   color?: ApiColor | (string & {}) | undefined;
   icon?: PageIconRequest | undefined;
 }
+export type BlockObjectRequestWithoutChildrenCase20Type = "paragraph";
+export type BlockObjectRequestWithoutChildrenCase20Object = "block";
 export interface BlockObjectRequestWithoutChildrenCase20 {
   paragraph: ContentWithRichTextColorAndIconRequest;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestWithoutChildrenCase20Type | (string & {}) | undefined;
+  object?: BlockObjectRequestWithoutChildrenCase20Object | (string & {}) | undefined;
 }
 export type ContentWithRichTextAndColorRequestRichTextList = Array<RichTextItemRequest>;
 export interface ContentWithRichTextAndColorRequest {
   rich_text: ContentWithRichTextAndColorRequestRichTextList;
   color?: ApiColor | (string & {}) | undefined;
 }
+export type BlockObjectRequestWithoutChildrenCase21Type = "bulleted_list_item";
+export type BlockObjectRequestWithoutChildrenCase21Object = "block";
 export interface BlockObjectRequestWithoutChildrenCase21 {
   bulleted_list_item: ContentWithRichTextAndColorRequest;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestWithoutChildrenCase21Type | (string & {}) | undefined;
+  object?: BlockObjectRequestWithoutChildrenCase21Object | (string & {}) | undefined;
 }
+export type BlockObjectRequestWithoutChildrenCase22Type = "numbered_list_item";
+export type BlockObjectRequestWithoutChildrenCase22Object = "block";
 export interface BlockObjectRequestWithoutChildrenCase22 {
   numbered_list_item: ContentWithRichTextAndColorRequest;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestWithoutChildrenCase22Type | (string & {}) | undefined;
+  object?: BlockObjectRequestWithoutChildrenCase22Object | (string & {}) | undefined;
 }
+export type BlockObjectRequestWithoutChildrenCase23Type = "quote";
+export type BlockObjectRequestWithoutChildrenCase23Object = "block";
 export interface BlockObjectRequestWithoutChildrenCase23 {
   quote: ContentWithRichTextAndColorRequest;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestWithoutChildrenCase23Type | (string & {}) | undefined;
+  object?: BlockObjectRequestWithoutChildrenCase23Object | (string & {}) | undefined;
 }
 export type BlockObjectRequestWithoutChildrenCase24ToDoRichTextList = Array<RichTextItemRequest>;
 export interface BlockObjectRequestWithoutChildrenCase24ToDo {
@@ -609,24 +755,30 @@ export interface BlockObjectRequestWithoutChildrenCase24ToDo {
   checked?: boolean | undefined;
   color?: ApiColor | (string & {}) | undefined;
 }
+export type BlockObjectRequestWithoutChildrenCase24Type = "to_do";
+export type BlockObjectRequestWithoutChildrenCase24Object = "block";
 export interface BlockObjectRequestWithoutChildrenCase24 {
   to_do: BlockObjectRequestWithoutChildrenCase24ToDo;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestWithoutChildrenCase24Type | (string & {}) | undefined;
+  object?: BlockObjectRequestWithoutChildrenCase24Object | (string & {}) | undefined;
 }
+export type BlockObjectRequestWithoutChildrenCase25Type = "toggle";
+export type BlockObjectRequestWithoutChildrenCase25Object = "block";
 export interface BlockObjectRequestWithoutChildrenCase25 {
   toggle: ContentWithRichTextAndColorRequest;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestWithoutChildrenCase25Type | (string & {}) | undefined;
+  object?: BlockObjectRequestWithoutChildrenCase25Object | (string & {}) | undefined;
 }
 export type ContentWithRichTextRequestRichTextList = Array<RichTextItemRequest>;
 export interface ContentWithRichTextRequest {
   rich_text: ContentWithRichTextRequestRichTextList;
 }
+export type BlockObjectRequestWithoutChildrenCase26Type = "template";
+export type BlockObjectRequestWithoutChildrenCase26Object = "block";
 export interface BlockObjectRequestWithoutChildrenCase26 {
   template: ContentWithRichTextRequest;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestWithoutChildrenCase26Type | (string & {}) | undefined;
+  object?: BlockObjectRequestWithoutChildrenCase26Object | (string & {}) | undefined;
 }
 export type BlockObjectRequestWithoutChildrenCase27CalloutRichTextList = Array<RichTextItemRequest>;
 export interface BlockObjectRequestWithoutChildrenCase27Callout {
@@ -634,35 +786,43 @@ export interface BlockObjectRequestWithoutChildrenCase27Callout {
   icon?: PageIconRequest | undefined;
   color?: ApiColor | (string & {}) | undefined;
 }
+export type BlockObjectRequestWithoutChildrenCase27Type = "callout";
+export type BlockObjectRequestWithoutChildrenCase27Object = "block";
 export interface BlockObjectRequestWithoutChildrenCase27 {
   callout: BlockObjectRequestWithoutChildrenCase27Callout;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestWithoutChildrenCase27Type | (string & {}) | undefined;
+  object?: BlockObjectRequestWithoutChildrenCase27Object | (string & {}) | undefined;
 }
+export type BlockObjectRequestWithoutChildrenCase28SyncedBlockSyncedFromType = "block_id";
 export interface BlockObjectRequestWithoutChildrenCase28SyncedBlockSyncedFrom {
   block_id: string;
-  type?: string | undefined;
+  type?:
+    | BlockObjectRequestWithoutChildrenCase28SyncedBlockSyncedFromType
+    | (string & {})
+    | undefined;
 }
 export interface BlockObjectRequestWithoutChildrenCase28SyncedBlock {
   synced_from: BlockObjectRequestWithoutChildrenCase28SyncedBlockSyncedFrom | null;
 }
+export type BlockObjectRequestWithoutChildrenCase28Type = "synced_block";
+export type BlockObjectRequestWithoutChildrenCase28Object = "block";
 export interface BlockObjectRequestWithoutChildrenCase28 {
   synced_block: BlockObjectRequestWithoutChildrenCase28SyncedBlock;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestWithoutChildrenCase28Type | (string & {}) | undefined;
+  object?: BlockObjectRequestWithoutChildrenCase28Object | (string & {}) | undefined;
 }
 export type BlockObjectRequestWithoutChildren =
   | BlockObjectRequestWithoutChildrenCase0
-  | BlockObjectRequestCase1
-  | BlockObjectRequestCase2
-  | BlockObjectRequestCase3
-  | BlockObjectRequestCase4
-  | BlockObjectRequestCase5
-  | BlockObjectRequestCase6
+  | BlockObjectRequestWithoutChildrenCase1
+  | BlockObjectRequestWithoutChildrenCase2
+  | BlockObjectRequestWithoutChildrenCase3
+  | BlockObjectRequestWithoutChildrenCase4
+  | BlockObjectRequestWithoutChildrenCase5
+  | BlockObjectRequestWithoutChildrenCase6
   | BlockObjectRequestWithoutChildrenCase7
-  | BlockObjectRequestCase8
-  | BlockObjectRequestCase9
-  | BlockObjectRequestCase10
+  | BlockObjectRequestWithoutChildrenCase8
+  | BlockObjectRequestWithoutChildrenCase9
+  | BlockObjectRequestWithoutChildrenCase10
   | BlockObjectRequestWithoutChildrenCase11
   | BlockObjectRequestWithoutChildrenCase12
   | BlockObjectRequestWithoutChildrenCase13
@@ -689,69 +849,147 @@ export interface ParagraphWithSingleLevelOfChildrenRequest {
   icon?: PageIconRequest | undefined;
   children?: ParagraphWithSingleLevelOfChildrenRequestChildrenList | undefined;
 }
+export type TabItemRequestWithSingleLevelOfChildrenType = "paragraph";
+export type TabItemRequestWithSingleLevelOfChildrenObject = "block";
 export interface TabItemRequestWithSingleLevelOfChildren {
   paragraph: ParagraphWithSingleLevelOfChildrenRequest;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: TabItemRequestWithSingleLevelOfChildrenType | (string & {}) | undefined;
+  object?: TabItemRequestWithSingleLevelOfChildrenObject | (string & {}) | undefined;
 }
 export type TabRequestWithNestedTabItemChildrenChildrenList =
   Array<TabItemRequestWithSingleLevelOfChildren>;
 export interface TabRequestWithNestedTabItemChildren {
   children: TabRequestWithNestedTabItemChildrenChildrenList;
 }
+export type BlockObjectRequestCase11Type = "tab";
+export type BlockObjectRequestCase11Object = "block";
 export interface BlockObjectRequestCase11 {
   tab: TabRequestWithNestedTabItemChildren;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestCase11Type | (string & {}) | undefined;
+  object?: BlockObjectRequestCase11Object | (string & {}) | undefined;
 }
 export type BlockObjectRequestCase12TableOfContents =
   BlockObjectRequestWithoutChildrenCase12TableOfContents;
-export type BlockObjectRequestCase12 = BlockObjectRequestWithoutChildrenCase12;
-export type BlockObjectRequestCase13LinkToPageCase0 =
-  BlockObjectRequestWithoutChildrenCase13LinkToPageCase0;
-export type BlockObjectRequestCase13LinkToPageCase1 =
-  BlockObjectRequestWithoutChildrenCase13LinkToPageCase1;
-export type BlockObjectRequestCase13LinkToPageCase2 =
-  BlockObjectRequestWithoutChildrenCase13LinkToPageCase2;
+export type BlockObjectRequestCase12Type = "table_of_contents";
+export type BlockObjectRequestCase12Object = "block";
+export interface BlockObjectRequestCase12 {
+  table_of_contents: BlockObjectRequestWithoutChildrenCase12TableOfContents;
+  type?: BlockObjectRequestCase12Type | (string & {}) | undefined;
+  object?: BlockObjectRequestCase12Object | (string & {}) | undefined;
+}
+export type BlockObjectRequestCase13LinkToPageCase0Type = "page_id";
+export interface BlockObjectRequestCase13LinkToPageCase0 {
+  page_id: string;
+  type?: BlockObjectRequestCase13LinkToPageCase0Type | (string & {}) | undefined;
+}
+export type BlockObjectRequestCase13LinkToPageCase1Type = "database_id";
+export interface BlockObjectRequestCase13LinkToPageCase1 {
+  database_id: string;
+  type?: BlockObjectRequestCase13LinkToPageCase1Type | (string & {}) | undefined;
+}
+export type BlockObjectRequestCase13LinkToPageCase2Type = "comment_id";
+export interface BlockObjectRequestCase13LinkToPageCase2 {
+  comment_id: string;
+  type?: BlockObjectRequestCase13LinkToPageCase2Type | (string & {}) | undefined;
+}
 export type BlockObjectRequestCase13LinkToPage =
-  | BlockObjectRequestWithoutChildrenCase13LinkToPageCase0
-  | BlockObjectRequestWithoutChildrenCase13LinkToPageCase1
-  | BlockObjectRequestWithoutChildrenCase13LinkToPageCase2;
+  | BlockObjectRequestCase13LinkToPageCase0
+  | BlockObjectRequestCase13LinkToPageCase1
+  | BlockObjectRequestCase13LinkToPageCase2;
+export type BlockObjectRequestCase13Type = "link_to_page";
+export type BlockObjectRequestCase13Object = "block";
 export interface BlockObjectRequestCase13 {
   link_to_page: BlockObjectRequestCase13LinkToPage;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestCase13Type | (string & {}) | undefined;
+  object?: BlockObjectRequestCase13Object | (string & {}) | undefined;
 }
-export type BlockObjectRequestCase14 = BlockObjectRequestWithoutChildrenCase14;
-export type BlockObjectRequestCase15 = BlockObjectRequestWithoutChildrenCase15;
-export type TableRowRequest = BlockObjectRequestWithoutChildrenCase14;
-export type TableRequestWithTableRowChildrenChildrenList =
-  Array<BlockObjectRequestWithoutChildrenCase14>;
+export type BlockObjectRequestCase14Type = "table_row";
+export type BlockObjectRequestCase14Object = "block";
+export interface BlockObjectRequestCase14 {
+  table_row: ContentWithTableRowRequest;
+  type?: BlockObjectRequestCase14Type | (string & {}) | undefined;
+  object?: BlockObjectRequestCase14Object | (string & {}) | undefined;
+}
+export type BlockObjectRequestCase15Type = "custom_block";
+export type BlockObjectRequestCase15Object = "block";
+export interface BlockObjectRequestCase15 {
+  custom_block: CustomBlockConfigurationRequest;
+  type?: BlockObjectRequestCase15Type | (string & {}) | undefined;
+  object?: BlockObjectRequestCase15Object | (string & {}) | undefined;
+}
+export type TableRowRequestType = "table_row";
+export type TableRowRequestObject = "block";
+export interface TableRowRequest {
+  table_row: ContentWithTableRowRequest;
+  type?: TableRowRequestType | (string & {}) | undefined;
+  object?: TableRowRequestObject | (string & {}) | undefined;
+}
+export type TableRequestWithTableRowChildrenChildrenList = Array<TableRowRequest>;
 export interface TableRequestWithTableRowChildren {
   table_width: number;
   children: TableRequestWithTableRowChildrenChildrenList;
   has_column_header?: boolean | undefined;
   has_row_header?: boolean | undefined;
 }
+export type BlockObjectRequestCase16Type = "table";
+export type BlockObjectRequestCase16Object = "block";
 export interface BlockObjectRequestCase16 {
   table: TableRequestWithTableRowChildren;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestCase16Type | (string & {}) | undefined;
+  object?: BlockObjectRequestCase16Object | (string & {}) | undefined;
 }
 export type BlockObjectWithSingleLevelOfChildrenRequestCase0Embed =
   | MediaContentWithUrlAndCaptionRequest
   | EmbedFileUploadRequest;
+export type BlockObjectWithSingleLevelOfChildrenRequestCase0Type = "embed";
+export type BlockObjectWithSingleLevelOfChildrenRequestCase0Object = "block";
 export interface BlockObjectWithSingleLevelOfChildrenRequestCase0 {
   embed: BlockObjectWithSingleLevelOfChildrenRequestCase0Embed;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectWithSingleLevelOfChildrenRequestCase0Type | (string & {}) | undefined;
+  object?: BlockObjectWithSingleLevelOfChildrenRequestCase0Object | (string & {}) | undefined;
 }
-export type BlockObjectWithSingleLevelOfChildrenRequestCase1 = BlockObjectRequestCase1;
-export type BlockObjectWithSingleLevelOfChildrenRequestCase2 = BlockObjectRequestCase2;
-export type BlockObjectWithSingleLevelOfChildrenRequestCase3 = BlockObjectRequestCase3;
-export type BlockObjectWithSingleLevelOfChildrenRequestCase4 = BlockObjectRequestCase4;
-export type BlockObjectWithSingleLevelOfChildrenRequestCase5 = BlockObjectRequestCase5;
-export type BlockObjectWithSingleLevelOfChildrenRequestCase6 = BlockObjectRequestCase6;
+export type BlockObjectWithSingleLevelOfChildrenRequestCase1Type = "bookmark";
+export type BlockObjectWithSingleLevelOfChildrenRequestCase1Object = "block";
+export interface BlockObjectWithSingleLevelOfChildrenRequestCase1 {
+  bookmark: MediaContentWithUrlAndCaptionRequest;
+  type?: BlockObjectWithSingleLevelOfChildrenRequestCase1Type | (string & {}) | undefined;
+  object?: BlockObjectWithSingleLevelOfChildrenRequestCase1Object | (string & {}) | undefined;
+}
+export type BlockObjectWithSingleLevelOfChildrenRequestCase2Type = "image";
+export type BlockObjectWithSingleLevelOfChildrenRequestCase2Object = "block";
+export interface BlockObjectWithSingleLevelOfChildrenRequestCase2 {
+  image: MediaContentWithFileAndCaptionRequest;
+  type?: BlockObjectWithSingleLevelOfChildrenRequestCase2Type | (string & {}) | undefined;
+  object?: BlockObjectWithSingleLevelOfChildrenRequestCase2Object | (string & {}) | undefined;
+}
+export type BlockObjectWithSingleLevelOfChildrenRequestCase3Type = "video";
+export type BlockObjectWithSingleLevelOfChildrenRequestCase3Object = "block";
+export interface BlockObjectWithSingleLevelOfChildrenRequestCase3 {
+  video: MediaContentWithFileAndCaptionRequest;
+  type?: BlockObjectWithSingleLevelOfChildrenRequestCase3Type | (string & {}) | undefined;
+  object?: BlockObjectWithSingleLevelOfChildrenRequestCase3Object | (string & {}) | undefined;
+}
+export type BlockObjectWithSingleLevelOfChildrenRequestCase4Type = "pdf";
+export type BlockObjectWithSingleLevelOfChildrenRequestCase4Object = "block";
+export interface BlockObjectWithSingleLevelOfChildrenRequestCase4 {
+  pdf: MediaContentWithFileAndCaptionRequest;
+  type?: BlockObjectWithSingleLevelOfChildrenRequestCase4Type | (string & {}) | undefined;
+  object?: BlockObjectWithSingleLevelOfChildrenRequestCase4Object | (string & {}) | undefined;
+}
+export type BlockObjectWithSingleLevelOfChildrenRequestCase5Type = "file";
+export type BlockObjectWithSingleLevelOfChildrenRequestCase5Object = "block";
+export interface BlockObjectWithSingleLevelOfChildrenRequestCase5 {
+  file: MediaContentWithFileNameAndCaptionRequest;
+  type?: BlockObjectWithSingleLevelOfChildrenRequestCase5Type | (string & {}) | undefined;
+  object?: BlockObjectWithSingleLevelOfChildrenRequestCase5Object | (string & {}) | undefined;
+}
+export type BlockObjectWithSingleLevelOfChildrenRequestCase6Type = "audio";
+export type BlockObjectWithSingleLevelOfChildrenRequestCase6Object = "block";
+export interface BlockObjectWithSingleLevelOfChildrenRequestCase6 {
+  audio: MediaContentWithFileAndCaptionRequest;
+  type?: BlockObjectWithSingleLevelOfChildrenRequestCase6Type | (string & {}) | undefined;
+  object?: BlockObjectWithSingleLevelOfChildrenRequestCase6Object | (string & {}) | undefined;
+}
 export type BlockObjectWithSingleLevelOfChildrenRequestCase7CodeRichTextList =
   Array<RichTextItemRequest>;
 export type BlockObjectWithSingleLevelOfChildrenRequestCase7CodeCaptionList =
@@ -761,48 +999,110 @@ export interface BlockObjectWithSingleLevelOfChildrenRequestCase7Code {
   language: LanguageRequest | (string & {});
   caption?: BlockObjectWithSingleLevelOfChildrenRequestCase7CodeCaptionList | undefined;
 }
+export type BlockObjectWithSingleLevelOfChildrenRequestCase7Type = "code";
+export type BlockObjectWithSingleLevelOfChildrenRequestCase7Object = "block";
 export interface BlockObjectWithSingleLevelOfChildrenRequestCase7 {
   code: BlockObjectWithSingleLevelOfChildrenRequestCase7Code;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectWithSingleLevelOfChildrenRequestCase7Type | (string & {}) | undefined;
+  object?: BlockObjectWithSingleLevelOfChildrenRequestCase7Object | (string & {}) | undefined;
 }
-export type BlockObjectWithSingleLevelOfChildrenRequestCase8 = BlockObjectRequestCase8;
-export type BlockObjectWithSingleLevelOfChildrenRequestCase9 = BlockObjectRequestCase9;
-export type BlockObjectWithSingleLevelOfChildrenRequestCase10 = BlockObjectRequestCase10;
-export type TabItemRequestWithoutChildren = BlockObjectRequestWithoutChildrenCase20;
-export type TabRequestWithTabItemChildrenChildrenList =
-  Array<BlockObjectRequestWithoutChildrenCase20>;
+export type BlockObjectWithSingleLevelOfChildrenRequestCase8Type = "equation";
+export type BlockObjectWithSingleLevelOfChildrenRequestCase8Object = "block";
+export interface BlockObjectWithSingleLevelOfChildrenRequestCase8 {
+  equation: ContentWithExpressionRequest;
+  type?: BlockObjectWithSingleLevelOfChildrenRequestCase8Type | (string & {}) | undefined;
+  object?: BlockObjectWithSingleLevelOfChildrenRequestCase8Object | (string & {}) | undefined;
+}
+export type BlockObjectWithSingleLevelOfChildrenRequestCase9Type = "divider";
+export type BlockObjectWithSingleLevelOfChildrenRequestCase9Object = "block";
+export interface BlockObjectWithSingleLevelOfChildrenRequestCase9 {
+  divider: unknown;
+  type?: BlockObjectWithSingleLevelOfChildrenRequestCase9Type | (string & {}) | undefined;
+  object?: BlockObjectWithSingleLevelOfChildrenRequestCase9Object | (string & {}) | undefined;
+}
+export type BlockObjectWithSingleLevelOfChildrenRequestCase10Type = "breadcrumb";
+export type BlockObjectWithSingleLevelOfChildrenRequestCase10Object = "block";
+export interface BlockObjectWithSingleLevelOfChildrenRequestCase10 {
+  breadcrumb: unknown;
+  type?: BlockObjectWithSingleLevelOfChildrenRequestCase10Type | (string & {}) | undefined;
+  object?: BlockObjectWithSingleLevelOfChildrenRequestCase10Object | (string & {}) | undefined;
+}
+export type TabItemRequestWithoutChildrenType = "paragraph";
+export type TabItemRequestWithoutChildrenObject = "block";
+export interface TabItemRequestWithoutChildren {
+  paragraph: ContentWithRichTextColorAndIconRequest;
+  type?: TabItemRequestWithoutChildrenType | (string & {}) | undefined;
+  object?: TabItemRequestWithoutChildrenObject | (string & {}) | undefined;
+}
+export type TabRequestWithTabItemChildrenChildrenList = Array<TabItemRequestWithoutChildren>;
 export interface TabRequestWithTabItemChildren {
   children: TabRequestWithTabItemChildrenChildrenList;
 }
+export type BlockObjectWithSingleLevelOfChildrenRequestCase11Type = "tab";
+export type BlockObjectWithSingleLevelOfChildrenRequestCase11Object = "block";
 export interface BlockObjectWithSingleLevelOfChildrenRequestCase11 {
   tab: TabRequestWithTabItemChildren;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectWithSingleLevelOfChildrenRequestCase11Type | (string & {}) | undefined;
+  object?: BlockObjectWithSingleLevelOfChildrenRequestCase11Object | (string & {}) | undefined;
 }
 export type BlockObjectWithSingleLevelOfChildrenRequestCase12TableOfContents =
   BlockObjectRequestWithoutChildrenCase12TableOfContents;
-export type BlockObjectWithSingleLevelOfChildrenRequestCase12 =
-  BlockObjectRequestWithoutChildrenCase12;
-export type BlockObjectWithSingleLevelOfChildrenRequestCase13LinkToPageCase0 =
-  BlockObjectRequestWithoutChildrenCase13LinkToPageCase0;
-export type BlockObjectWithSingleLevelOfChildrenRequestCase13LinkToPageCase1 =
-  BlockObjectRequestWithoutChildrenCase13LinkToPageCase1;
-export type BlockObjectWithSingleLevelOfChildrenRequestCase13LinkToPageCase2 =
-  BlockObjectRequestWithoutChildrenCase13LinkToPageCase2;
+export type BlockObjectWithSingleLevelOfChildrenRequestCase12Type = "table_of_contents";
+export type BlockObjectWithSingleLevelOfChildrenRequestCase12Object = "block";
+export interface BlockObjectWithSingleLevelOfChildrenRequestCase12 {
+  table_of_contents: BlockObjectRequestWithoutChildrenCase12TableOfContents;
+  type?: BlockObjectWithSingleLevelOfChildrenRequestCase12Type | (string & {}) | undefined;
+  object?: BlockObjectWithSingleLevelOfChildrenRequestCase12Object | (string & {}) | undefined;
+}
+export type BlockObjectWithSingleLevelOfChildrenRequestCase13LinkToPageCase0Type = "page_id";
+export interface BlockObjectWithSingleLevelOfChildrenRequestCase13LinkToPageCase0 {
+  page_id: string;
+  type?:
+    | BlockObjectWithSingleLevelOfChildrenRequestCase13LinkToPageCase0Type
+    | (string & {})
+    | undefined;
+}
+export type BlockObjectWithSingleLevelOfChildrenRequestCase13LinkToPageCase1Type = "database_id";
+export interface BlockObjectWithSingleLevelOfChildrenRequestCase13LinkToPageCase1 {
+  database_id: string;
+  type?:
+    | BlockObjectWithSingleLevelOfChildrenRequestCase13LinkToPageCase1Type
+    | (string & {})
+    | undefined;
+}
+export type BlockObjectWithSingleLevelOfChildrenRequestCase13LinkToPageCase2Type = "comment_id";
+export interface BlockObjectWithSingleLevelOfChildrenRequestCase13LinkToPageCase2 {
+  comment_id: string;
+  type?:
+    | BlockObjectWithSingleLevelOfChildrenRequestCase13LinkToPageCase2Type
+    | (string & {})
+    | undefined;
+}
 export type BlockObjectWithSingleLevelOfChildrenRequestCase13LinkToPage =
-  | BlockObjectRequestWithoutChildrenCase13LinkToPageCase0
-  | BlockObjectRequestWithoutChildrenCase13LinkToPageCase1
-  | BlockObjectRequestWithoutChildrenCase13LinkToPageCase2;
+  | BlockObjectWithSingleLevelOfChildrenRequestCase13LinkToPageCase0
+  | BlockObjectWithSingleLevelOfChildrenRequestCase13LinkToPageCase1
+  | BlockObjectWithSingleLevelOfChildrenRequestCase13LinkToPageCase2;
+export type BlockObjectWithSingleLevelOfChildrenRequestCase13Type = "link_to_page";
+export type BlockObjectWithSingleLevelOfChildrenRequestCase13Object = "block";
 export interface BlockObjectWithSingleLevelOfChildrenRequestCase13 {
   link_to_page: BlockObjectWithSingleLevelOfChildrenRequestCase13LinkToPage;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectWithSingleLevelOfChildrenRequestCase13Type | (string & {}) | undefined;
+  object?: BlockObjectWithSingleLevelOfChildrenRequestCase13Object | (string & {}) | undefined;
 }
-export type BlockObjectWithSingleLevelOfChildrenRequestCase14 =
-  BlockObjectRequestWithoutChildrenCase14;
-export type BlockObjectWithSingleLevelOfChildrenRequestCase15 =
-  BlockObjectRequestWithoutChildrenCase15;
+export type BlockObjectWithSingleLevelOfChildrenRequestCase14Type = "table_row";
+export type BlockObjectWithSingleLevelOfChildrenRequestCase14Object = "block";
+export interface BlockObjectWithSingleLevelOfChildrenRequestCase14 {
+  table_row: ContentWithTableRowRequest;
+  type?: BlockObjectWithSingleLevelOfChildrenRequestCase14Type | (string & {}) | undefined;
+  object?: BlockObjectWithSingleLevelOfChildrenRequestCase14Object | (string & {}) | undefined;
+}
+export type BlockObjectWithSingleLevelOfChildrenRequestCase15Type = "custom_block";
+export type BlockObjectWithSingleLevelOfChildrenRequestCase15Object = "block";
+export interface BlockObjectWithSingleLevelOfChildrenRequestCase15 {
+  custom_block: CustomBlockConfigurationRequest;
+  type?: BlockObjectWithSingleLevelOfChildrenRequestCase15Type | (string & {}) | undefined;
+  object?: BlockObjectWithSingleLevelOfChildrenRequestCase15Object | (string & {}) | undefined;
+}
 export type HeaderContentWithSingleLevelOfChildrenRequestRichTextList = Array<RichTextItemRequest>;
 export type HeaderContentWithSingleLevelOfChildrenRequestChildrenList =
   Array<BlockObjectRequestWithoutChildren>;
@@ -812,28 +1112,41 @@ export interface HeaderContentWithSingleLevelOfChildrenRequest {
   is_toggleable?: boolean | undefined;
   children?: HeaderContentWithSingleLevelOfChildrenRequestChildrenList | undefined;
 }
+export type BlockObjectWithSingleLevelOfChildrenRequestCase16Type = "heading_1";
+export type BlockObjectWithSingleLevelOfChildrenRequestCase16Object = "block";
 export interface BlockObjectWithSingleLevelOfChildrenRequestCase16 {
   heading_1: HeaderContentWithSingleLevelOfChildrenRequest;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectWithSingleLevelOfChildrenRequestCase16Type | (string & {}) | undefined;
+  object?: BlockObjectWithSingleLevelOfChildrenRequestCase16Object | (string & {}) | undefined;
 }
+export type BlockObjectWithSingleLevelOfChildrenRequestCase17Type = "heading_2";
+export type BlockObjectWithSingleLevelOfChildrenRequestCase17Object = "block";
 export interface BlockObjectWithSingleLevelOfChildrenRequestCase17 {
   heading_2: HeaderContentWithSingleLevelOfChildrenRequest;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectWithSingleLevelOfChildrenRequestCase17Type | (string & {}) | undefined;
+  object?: BlockObjectWithSingleLevelOfChildrenRequestCase17Object | (string & {}) | undefined;
 }
+export type BlockObjectWithSingleLevelOfChildrenRequestCase18Type = "heading_3";
+export type BlockObjectWithSingleLevelOfChildrenRequestCase18Object = "block";
 export interface BlockObjectWithSingleLevelOfChildrenRequestCase18 {
   heading_3: HeaderContentWithSingleLevelOfChildrenRequest;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectWithSingleLevelOfChildrenRequestCase18Type | (string & {}) | undefined;
+  object?: BlockObjectWithSingleLevelOfChildrenRequestCase18Object | (string & {}) | undefined;
 }
+export type BlockObjectWithSingleLevelOfChildrenRequestCase19Type = "heading_4";
+export type BlockObjectWithSingleLevelOfChildrenRequestCase19Object = "block";
 export interface BlockObjectWithSingleLevelOfChildrenRequestCase19 {
   heading_4: HeaderContentWithSingleLevelOfChildrenRequest;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectWithSingleLevelOfChildrenRequestCase19Type | (string & {}) | undefined;
+  object?: BlockObjectWithSingleLevelOfChildrenRequestCase19Object | (string & {}) | undefined;
 }
-export type BlockObjectWithSingleLevelOfChildrenRequestCase20 =
-  TabItemRequestWithSingleLevelOfChildren;
+export type BlockObjectWithSingleLevelOfChildrenRequestCase20Type = "paragraph";
+export type BlockObjectWithSingleLevelOfChildrenRequestCase20Object = "block";
+export interface BlockObjectWithSingleLevelOfChildrenRequestCase20 {
+  paragraph: ParagraphWithSingleLevelOfChildrenRequest;
+  type?: BlockObjectWithSingleLevelOfChildrenRequestCase20Type | (string & {}) | undefined;
+  object?: BlockObjectWithSingleLevelOfChildrenRequestCase20Object | (string & {}) | undefined;
+}
 export type ContentWithSingleLevelOfChildrenRequestRichTextList = Array<RichTextItemRequest>;
 export type ContentWithSingleLevelOfChildrenRequestChildrenList =
   Array<BlockObjectRequestWithoutChildren>;
@@ -842,22 +1155,34 @@ export interface ContentWithSingleLevelOfChildrenRequest {
   color?: ApiColor | (string & {}) | undefined;
   children?: ContentWithSingleLevelOfChildrenRequestChildrenList | undefined;
 }
+export type BlockObjectWithSingleLevelOfChildrenRequestCase21Type = "bulleted_list_item";
+export type BlockObjectWithSingleLevelOfChildrenRequestCase21Object = "block";
 export interface BlockObjectWithSingleLevelOfChildrenRequestCase21 {
   bulleted_list_item: ContentWithSingleLevelOfChildrenRequest;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectWithSingleLevelOfChildrenRequestCase21Type | (string & {}) | undefined;
+  object?: BlockObjectWithSingleLevelOfChildrenRequestCase21Object | (string & {}) | undefined;
 }
+export type BlockObjectWithSingleLevelOfChildrenRequestCase22Type = "numbered_list_item";
+export type BlockObjectWithSingleLevelOfChildrenRequestCase22Object = "block";
 export interface BlockObjectWithSingleLevelOfChildrenRequestCase22 {
   numbered_list_item: ContentWithSingleLevelOfChildrenRequest;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectWithSingleLevelOfChildrenRequestCase22Type | (string & {}) | undefined;
+  object?: BlockObjectWithSingleLevelOfChildrenRequestCase22Object | (string & {}) | undefined;
 }
+export type BlockObjectWithSingleLevelOfChildrenRequestCase23Type = "quote";
+export type BlockObjectWithSingleLevelOfChildrenRequestCase23Object = "block";
 export interface BlockObjectWithSingleLevelOfChildrenRequestCase23 {
   quote: ContentWithSingleLevelOfChildrenRequest;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectWithSingleLevelOfChildrenRequestCase23Type | (string & {}) | undefined;
+  object?: BlockObjectWithSingleLevelOfChildrenRequestCase23Object | (string & {}) | undefined;
 }
-export type BlockObjectWithSingleLevelOfChildrenRequestCase24 = BlockObjectRequestCase16;
+export type BlockObjectWithSingleLevelOfChildrenRequestCase24Type = "table";
+export type BlockObjectWithSingleLevelOfChildrenRequestCase24Object = "block";
+export interface BlockObjectWithSingleLevelOfChildrenRequestCase24 {
+  table: TableRequestWithTableRowChildren;
+  type?: BlockObjectWithSingleLevelOfChildrenRequestCase24Type | (string & {}) | undefined;
+  object?: BlockObjectWithSingleLevelOfChildrenRequestCase24Object | (string & {}) | undefined;
+}
 export type BlockObjectWithSingleLevelOfChildrenRequestCase25ToDoRichTextList =
   Array<RichTextItemRequest>;
 export type BlockObjectWithSingleLevelOfChildrenRequestCase25ToDoChildrenList =
@@ -868,15 +1193,19 @@ export interface BlockObjectWithSingleLevelOfChildrenRequestCase25ToDo {
   children?: BlockObjectWithSingleLevelOfChildrenRequestCase25ToDoChildrenList | undefined;
   checked?: boolean | undefined;
 }
+export type BlockObjectWithSingleLevelOfChildrenRequestCase25Type = "to_do";
+export type BlockObjectWithSingleLevelOfChildrenRequestCase25Object = "block";
 export interface BlockObjectWithSingleLevelOfChildrenRequestCase25 {
   to_do: BlockObjectWithSingleLevelOfChildrenRequestCase25ToDo;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectWithSingleLevelOfChildrenRequestCase25Type | (string & {}) | undefined;
+  object?: BlockObjectWithSingleLevelOfChildrenRequestCase25Object | (string & {}) | undefined;
 }
+export type BlockObjectWithSingleLevelOfChildrenRequestCase26Type = "toggle";
+export type BlockObjectWithSingleLevelOfChildrenRequestCase26Object = "block";
 export interface BlockObjectWithSingleLevelOfChildrenRequestCase26 {
   toggle: ContentWithSingleLevelOfChildrenRequest;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectWithSingleLevelOfChildrenRequestCase26Type | (string & {}) | undefined;
+  object?: BlockObjectWithSingleLevelOfChildrenRequestCase26Object | (string & {}) | undefined;
 }
 export type BlockObjectWithSingleLevelOfChildrenRequestCase27TemplateRichTextList =
   Array<RichTextItemRequest>;
@@ -886,10 +1215,12 @@ export interface BlockObjectWithSingleLevelOfChildrenRequestCase27Template {
   rich_text: BlockObjectWithSingleLevelOfChildrenRequestCase27TemplateRichTextList;
   children?: BlockObjectWithSingleLevelOfChildrenRequestCase27TemplateChildrenList | undefined;
 }
+export type BlockObjectWithSingleLevelOfChildrenRequestCase27Type = "template";
+export type BlockObjectWithSingleLevelOfChildrenRequestCase27Object = "block";
 export interface BlockObjectWithSingleLevelOfChildrenRequestCase27 {
   template: BlockObjectWithSingleLevelOfChildrenRequestCase27Template;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectWithSingleLevelOfChildrenRequestCase27Type | (string & {}) | undefined;
+  object?: BlockObjectWithSingleLevelOfChildrenRequestCase27Object | (string & {}) | undefined;
 }
 export type BlockObjectWithSingleLevelOfChildrenRequestCase28CalloutRichTextList =
   Array<RichTextItemRequest>;
@@ -901,50 +1232,60 @@ export interface BlockObjectWithSingleLevelOfChildrenRequestCase28Callout {
   children?: BlockObjectWithSingleLevelOfChildrenRequestCase28CalloutChildrenList | undefined;
   icon?: PageIconRequest | undefined;
 }
+export type BlockObjectWithSingleLevelOfChildrenRequestCase28Type = "callout";
+export type BlockObjectWithSingleLevelOfChildrenRequestCase28Object = "block";
 export interface BlockObjectWithSingleLevelOfChildrenRequestCase28 {
   callout: BlockObjectWithSingleLevelOfChildrenRequestCase28Callout;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectWithSingleLevelOfChildrenRequestCase28Type | (string & {}) | undefined;
+  object?: BlockObjectWithSingleLevelOfChildrenRequestCase28Object | (string & {}) | undefined;
 }
-export type BlockObjectWithSingleLevelOfChildrenRequestCase29SyncedBlockSyncedFrom =
-  BlockObjectRequestWithoutChildrenCase28SyncedBlockSyncedFrom;
+export type BlockObjectWithSingleLevelOfChildrenRequestCase29SyncedBlockSyncedFromType = "block_id";
+export interface BlockObjectWithSingleLevelOfChildrenRequestCase29SyncedBlockSyncedFrom {
+  block_id: string;
+  type?:
+    | BlockObjectWithSingleLevelOfChildrenRequestCase29SyncedBlockSyncedFromType
+    | (string & {})
+    | undefined;
+}
 export type BlockObjectWithSingleLevelOfChildrenRequestCase29SyncedBlockChildrenList =
   Array<BlockObjectRequestWithoutChildren>;
 export interface BlockObjectWithSingleLevelOfChildrenRequestCase29SyncedBlock {
-  synced_from: BlockObjectRequestWithoutChildrenCase28SyncedBlockSyncedFrom | null;
+  synced_from: BlockObjectWithSingleLevelOfChildrenRequestCase29SyncedBlockSyncedFrom | null;
   children?: BlockObjectWithSingleLevelOfChildrenRequestCase29SyncedBlockChildrenList | undefined;
 }
+export type BlockObjectWithSingleLevelOfChildrenRequestCase29Type = "synced_block";
+export type BlockObjectWithSingleLevelOfChildrenRequestCase29Object = "block";
 export interface BlockObjectWithSingleLevelOfChildrenRequestCase29 {
   synced_block: BlockObjectWithSingleLevelOfChildrenRequestCase29SyncedBlock;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectWithSingleLevelOfChildrenRequestCase29Type | (string & {}) | undefined;
+  object?: BlockObjectWithSingleLevelOfChildrenRequestCase29Object | (string & {}) | undefined;
 }
 export type BlockObjectWithSingleLevelOfChildrenRequest =
   | BlockObjectWithSingleLevelOfChildrenRequestCase0
-  | BlockObjectRequestCase1
-  | BlockObjectRequestCase2
-  | BlockObjectRequestCase3
-  | BlockObjectRequestCase4
-  | BlockObjectRequestCase5
-  | BlockObjectRequestCase6
+  | BlockObjectWithSingleLevelOfChildrenRequestCase1
+  | BlockObjectWithSingleLevelOfChildrenRequestCase2
+  | BlockObjectWithSingleLevelOfChildrenRequestCase3
+  | BlockObjectWithSingleLevelOfChildrenRequestCase4
+  | BlockObjectWithSingleLevelOfChildrenRequestCase5
+  | BlockObjectWithSingleLevelOfChildrenRequestCase6
   | BlockObjectWithSingleLevelOfChildrenRequestCase7
-  | BlockObjectRequestCase8
-  | BlockObjectRequestCase9
-  | BlockObjectRequestCase10
+  | BlockObjectWithSingleLevelOfChildrenRequestCase8
+  | BlockObjectWithSingleLevelOfChildrenRequestCase9
+  | BlockObjectWithSingleLevelOfChildrenRequestCase10
   | BlockObjectWithSingleLevelOfChildrenRequestCase11
-  | BlockObjectRequestWithoutChildrenCase12
+  | BlockObjectWithSingleLevelOfChildrenRequestCase12
   | BlockObjectWithSingleLevelOfChildrenRequestCase13
-  | BlockObjectRequestWithoutChildrenCase14
-  | BlockObjectRequestWithoutChildrenCase15
+  | BlockObjectWithSingleLevelOfChildrenRequestCase14
+  | BlockObjectWithSingleLevelOfChildrenRequestCase15
   | BlockObjectWithSingleLevelOfChildrenRequestCase16
   | BlockObjectWithSingleLevelOfChildrenRequestCase17
   | BlockObjectWithSingleLevelOfChildrenRequestCase18
   | BlockObjectWithSingleLevelOfChildrenRequestCase19
-  | TabItemRequestWithSingleLevelOfChildren
+  | BlockObjectWithSingleLevelOfChildrenRequestCase20
   | BlockObjectWithSingleLevelOfChildrenRequestCase21
   | BlockObjectWithSingleLevelOfChildrenRequestCase22
   | BlockObjectWithSingleLevelOfChildrenRequestCase23
-  | BlockObjectRequestCase16
+  | BlockObjectWithSingleLevelOfChildrenRequestCase24
   | BlockObjectWithSingleLevelOfChildrenRequestCase25
   | BlockObjectWithSingleLevelOfChildrenRequestCase26
   | BlockObjectWithSingleLevelOfChildrenRequestCase27
@@ -957,21 +1298,31 @@ export interface ColumnWithChildrenRequest {
   /** Ratio between 0 and 1 of the width of this column relative to all columns in the list. If not provided, uses an equal width. */
   width_ratio?: number | undefined;
 }
+export type ColumnBlockWithChildrenRequestType = "column";
+export type ColumnBlockWithChildrenRequestObject = "block";
 export interface ColumnBlockWithChildrenRequest {
   column: ColumnWithChildrenRequest;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: ColumnBlockWithChildrenRequestType | (string & {}) | undefined;
+  object?: ColumnBlockWithChildrenRequestObject | (string & {}) | undefined;
 }
 export type ColumnListRequestChildrenList = Array<ColumnBlockWithChildrenRequest>;
 export interface ColumnListRequest {
   children: ColumnListRequestChildrenList;
 }
+export type BlockObjectRequestCase17Type = "column_list";
+export type BlockObjectRequestCase17Object = "block";
 export interface BlockObjectRequestCase17 {
   column_list: ColumnListRequest;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestCase17Type | (string & {}) | undefined;
+  object?: BlockObjectRequestCase17Object | (string & {}) | undefined;
 }
-export type BlockObjectRequestCase18 = ColumnBlockWithChildrenRequest;
+export type BlockObjectRequestCase18Type = "column";
+export type BlockObjectRequestCase18Object = "block";
+export interface BlockObjectRequestCase18 {
+  column: ColumnWithChildrenRequest;
+  type?: BlockObjectRequestCase18Type | (string & {}) | undefined;
+  object?: BlockObjectRequestCase18Object | (string & {}) | undefined;
+}
 export type BlockObjectRequestCase19Heading1RichTextList = Array<RichTextItemRequest>;
 export type BlockObjectRequestCase19Heading1ChildrenList =
   Array<BlockObjectWithSingleLevelOfChildrenRequest>;
@@ -981,10 +1332,12 @@ export interface BlockObjectRequestCase19Heading1 {
   is_toggleable?: boolean | undefined;
   children?: BlockObjectRequestCase19Heading1ChildrenList | undefined;
 }
+export type BlockObjectRequestCase19Type = "heading_1";
+export type BlockObjectRequestCase19Object = "block";
 export interface BlockObjectRequestCase19 {
   heading_1: BlockObjectRequestCase19Heading1;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestCase19Type | (string & {}) | undefined;
+  object?: BlockObjectRequestCase19Object | (string & {}) | undefined;
 }
 export type BlockObjectRequestCase20Heading2RichTextList = Array<RichTextItemRequest>;
 export type BlockObjectRequestCase20Heading2ChildrenList =
@@ -995,10 +1348,12 @@ export interface BlockObjectRequestCase20Heading2 {
   is_toggleable?: boolean | undefined;
   children?: BlockObjectRequestCase20Heading2ChildrenList | undefined;
 }
+export type BlockObjectRequestCase20Type = "heading_2";
+export type BlockObjectRequestCase20Object = "block";
 export interface BlockObjectRequestCase20 {
   heading_2: BlockObjectRequestCase20Heading2;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestCase20Type | (string & {}) | undefined;
+  object?: BlockObjectRequestCase20Object | (string & {}) | undefined;
 }
 export type BlockObjectRequestCase21Heading3RichTextList = Array<RichTextItemRequest>;
 export type BlockObjectRequestCase21Heading3ChildrenList =
@@ -1009,10 +1364,12 @@ export interface BlockObjectRequestCase21Heading3 {
   is_toggleable?: boolean | undefined;
   children?: BlockObjectRequestCase21Heading3ChildrenList | undefined;
 }
+export type BlockObjectRequestCase21Type = "heading_3";
+export type BlockObjectRequestCase21Object = "block";
 export interface BlockObjectRequestCase21 {
   heading_3: BlockObjectRequestCase21Heading3;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestCase21Type | (string & {}) | undefined;
+  object?: BlockObjectRequestCase21Object | (string & {}) | undefined;
 }
 export type BlockObjectRequestCase22Heading4RichTextList = Array<RichTextItemRequest>;
 export type BlockObjectRequestCase22Heading4ChildrenList =
@@ -1023,10 +1380,12 @@ export interface BlockObjectRequestCase22Heading4 {
   is_toggleable?: boolean | undefined;
   children?: BlockObjectRequestCase22Heading4ChildrenList | undefined;
 }
+export type BlockObjectRequestCase22Type = "heading_4";
+export type BlockObjectRequestCase22Object = "block";
 export interface BlockObjectRequestCase22 {
   heading_4: BlockObjectRequestCase22Heading4;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestCase22Type | (string & {}) | undefined;
+  object?: BlockObjectRequestCase22Object | (string & {}) | undefined;
 }
 export type BlockObjectRequestCase23ParagraphRichTextList = Array<RichTextItemRequest>;
 export type BlockObjectRequestCase23ParagraphChildrenList =
@@ -1037,10 +1396,12 @@ export interface BlockObjectRequestCase23Paragraph {
   icon?: PageIconRequest | undefined;
   children?: BlockObjectRequestCase23ParagraphChildrenList | undefined;
 }
+export type BlockObjectRequestCase23Type = "paragraph";
+export type BlockObjectRequestCase23Object = "block";
 export interface BlockObjectRequestCase23 {
   paragraph: BlockObjectRequestCase23Paragraph;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestCase23Type | (string & {}) | undefined;
+  object?: BlockObjectRequestCase23Object | (string & {}) | undefined;
 }
 export type BlockObjectRequestCase24BulletedListItemRichTextList = Array<RichTextItemRequest>;
 export type BlockObjectRequestCase24BulletedListItemChildrenList =
@@ -1050,10 +1411,12 @@ export interface BlockObjectRequestCase24BulletedListItem {
   color?: ApiColor | (string & {}) | undefined;
   children?: BlockObjectRequestCase24BulletedListItemChildrenList | undefined;
 }
+export type BlockObjectRequestCase24Type = "bulleted_list_item";
+export type BlockObjectRequestCase24Object = "block";
 export interface BlockObjectRequestCase24 {
   bulleted_list_item: BlockObjectRequestCase24BulletedListItem;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestCase24Type | (string & {}) | undefined;
+  object?: BlockObjectRequestCase24Object | (string & {}) | undefined;
 }
 export type BlockObjectRequestCase25NumberedListItemRichTextList = Array<RichTextItemRequest>;
 export type BlockObjectRequestCase25NumberedListItemChildrenList =
@@ -1063,10 +1426,12 @@ export interface BlockObjectRequestCase25NumberedListItem {
   color?: ApiColor | (string & {}) | undefined;
   children?: BlockObjectRequestCase25NumberedListItemChildrenList | undefined;
 }
+export type BlockObjectRequestCase25Type = "numbered_list_item";
+export type BlockObjectRequestCase25Object = "block";
 export interface BlockObjectRequestCase25 {
   numbered_list_item: BlockObjectRequestCase25NumberedListItem;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestCase25Type | (string & {}) | undefined;
+  object?: BlockObjectRequestCase25Object | (string & {}) | undefined;
 }
 export type BlockObjectRequestCase26QuoteRichTextList = Array<RichTextItemRequest>;
 export type BlockObjectRequestCase26QuoteChildrenList =
@@ -1076,10 +1441,12 @@ export interface BlockObjectRequestCase26Quote {
   color?: ApiColor | (string & {}) | undefined;
   children?: BlockObjectRequestCase26QuoteChildrenList | undefined;
 }
+export type BlockObjectRequestCase26Type = "quote";
+export type BlockObjectRequestCase26Object = "block";
 export interface BlockObjectRequestCase26 {
   quote: BlockObjectRequestCase26Quote;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestCase26Type | (string & {}) | undefined;
+  object?: BlockObjectRequestCase26Object | (string & {}) | undefined;
 }
 export type BlockObjectRequestCase27ToDoRichTextList = Array<RichTextItemRequest>;
 export type BlockObjectRequestCase27ToDoChildrenList =
@@ -1090,10 +1457,12 @@ export interface BlockObjectRequestCase27ToDo {
   children?: BlockObjectRequestCase27ToDoChildrenList | undefined;
   checked?: boolean | undefined;
 }
+export type BlockObjectRequestCase27Type = "to_do";
+export type BlockObjectRequestCase27Object = "block";
 export interface BlockObjectRequestCase27 {
   to_do: BlockObjectRequestCase27ToDo;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestCase27Type | (string & {}) | undefined;
+  object?: BlockObjectRequestCase27Object | (string & {}) | undefined;
 }
 export type BlockObjectRequestCase28ToggleRichTextList = Array<RichTextItemRequest>;
 export type BlockObjectRequestCase28ToggleChildrenList =
@@ -1103,10 +1472,12 @@ export interface BlockObjectRequestCase28Toggle {
   color?: ApiColor | (string & {}) | undefined;
   children?: BlockObjectRequestCase28ToggleChildrenList | undefined;
 }
+export type BlockObjectRequestCase28Type = "toggle";
+export type BlockObjectRequestCase28Object = "block";
 export interface BlockObjectRequestCase28 {
   toggle: BlockObjectRequestCase28Toggle;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestCase28Type | (string & {}) | undefined;
+  object?: BlockObjectRequestCase28Object | (string & {}) | undefined;
 }
 export type BlockObjectRequestCase29TemplateRichTextList = Array<RichTextItemRequest>;
 export type BlockObjectRequestCase29TemplateChildrenList =
@@ -1115,10 +1486,12 @@ export interface BlockObjectRequestCase29Template {
   rich_text: BlockObjectRequestCase29TemplateRichTextList;
   children?: BlockObjectRequestCase29TemplateChildrenList | undefined;
 }
+export type BlockObjectRequestCase29Type = "template";
+export type BlockObjectRequestCase29Object = "block";
 export interface BlockObjectRequestCase29 {
   template: BlockObjectRequestCase29Template;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestCase29Type | (string & {}) | undefined;
+  object?: BlockObjectRequestCase29Object | (string & {}) | undefined;
 }
 export type BlockObjectRequestCase30CalloutRichTextList = Array<RichTextItemRequest>;
 export type BlockObjectRequestCase30CalloutChildrenList =
@@ -1129,23 +1502,30 @@ export interface BlockObjectRequestCase30Callout {
   children?: BlockObjectRequestCase30CalloutChildrenList | undefined;
   icon?: PageIconRequest | undefined;
 }
+export type BlockObjectRequestCase30Type = "callout";
+export type BlockObjectRequestCase30Object = "block";
 export interface BlockObjectRequestCase30 {
   callout: BlockObjectRequestCase30Callout;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestCase30Type | (string & {}) | undefined;
+  object?: BlockObjectRequestCase30Object | (string & {}) | undefined;
 }
-export type BlockObjectRequestCase31SyncedBlockSyncedFrom =
-  BlockObjectRequestWithoutChildrenCase28SyncedBlockSyncedFrom;
+export type BlockObjectRequestCase31SyncedBlockSyncedFromType = "block_id";
+export interface BlockObjectRequestCase31SyncedBlockSyncedFrom {
+  block_id: string;
+  type?: BlockObjectRequestCase31SyncedBlockSyncedFromType | (string & {}) | undefined;
+}
 export type BlockObjectRequestCase31SyncedBlockChildrenList =
   Array<BlockObjectWithSingleLevelOfChildrenRequest>;
 export interface BlockObjectRequestCase31SyncedBlock {
-  synced_from: BlockObjectRequestWithoutChildrenCase28SyncedBlockSyncedFrom | null;
+  synced_from: BlockObjectRequestCase31SyncedBlockSyncedFrom | null;
   children?: BlockObjectRequestCase31SyncedBlockChildrenList | undefined;
 }
+export type BlockObjectRequestCase31Type = "synced_block";
+export type BlockObjectRequestCase31Object = "block";
 export interface BlockObjectRequestCase31 {
   synced_block: BlockObjectRequestCase31SyncedBlock;
-  type?: string | undefined;
-  object?: string | undefined;
+  type?: BlockObjectRequestCase31Type | (string & {}) | undefined;
+  object?: BlockObjectRequestCase31Object | (string & {}) | undefined;
 }
 export type BlockObjectRequest =
   | BlockObjectRequestCase0
@@ -1160,13 +1540,13 @@ export type BlockObjectRequest =
   | BlockObjectRequestCase9
   | BlockObjectRequestCase10
   | BlockObjectRequestCase11
-  | BlockObjectRequestWithoutChildrenCase12
+  | BlockObjectRequestCase12
   | BlockObjectRequestCase13
-  | BlockObjectRequestWithoutChildrenCase14
-  | BlockObjectRequestWithoutChildrenCase15
+  | BlockObjectRequestCase14
+  | BlockObjectRequestCase15
   | BlockObjectRequestCase16
   | BlockObjectRequestCase17
-  | ColumnBlockWithChildrenRequest
+  | BlockObjectRequestCase18
   | BlockObjectRequestCase19
   | BlockObjectRequestCase20
   | BlockObjectRequestCase21
@@ -1181,19 +1561,24 @@ export type BlockObjectRequest =
   | BlockObjectRequestCase30
   | BlockObjectRequestCase31;
 export type AppendBlockChildrenRequestChildrenList = Array<BlockObjectRequest>;
+export type ContentPositionSchemaCase0Type = "after_block";
 export type ContentPositionSchemaCase0AfterBlock = FileUploadIdRequest;
 export interface ContentPositionSchemaCase0 {
-  type: string;
+  type: ContentPositionSchemaCase0Type;
   after_block: FileUploadIdRequest;
 }
+export type ContentPositionSchemaCase1Type = "start";
 export interface ContentPositionSchemaCase1 {
-  type: string;
+  type: ContentPositionSchemaCase1Type;
 }
-export type ContentPositionSchemaCase2 = ContentPositionSchemaCase1;
+export type ContentPositionSchemaCase2Type = "end";
+export interface ContentPositionSchemaCase2 {
+  type: ContentPositionSchemaCase2Type;
+}
 export type ContentPositionSchema =
   | ContentPositionSchemaCase0
   | ContentPositionSchemaCase1
-  | ContentPositionSchemaCase1;
+  | ContentPositionSchemaCase2;
 export type PageWriteNotificationsSchemaMode = "default" | "silent";
 /** Controls the notifications Notion sends people about this change. Set mode to "silent" to skip page update notifications, @mention notifications, and notifications to people added to a Person property, or "default" to use the standard behavior. Database automations, reminders, and connection webhooks still work as usual. Page history, page activity, and workspace audit logs still record the change. */
 export interface PageWriteNotificationsSchema {
@@ -1205,10 +1590,14 @@ export interface AppendBlockChildrenRequest {
   position?: ContentPositionSchema | undefined;
   notifications?: PageWriteNotificationsSchema | undefined;
 }
+export type AppendBlockChildrenResponseType = "block";
+export type AppendBlockChildrenResponseObject = "list";
+export type PartialBlockObjectResponseObject = "block";
 export interface PartialBlockObjectResponse {
-  object: string;
+  object: PartialBlockObjectResponseObject;
   id: string;
 }
+export type ParagraphBlockObjectResponseType = "paragraph";
 export interface AnnotationResponse {
   bold: boolean;
   italic: boolean;
@@ -1217,6 +1606,8 @@ export interface AnnotationResponse {
   code: boolean;
   color: ApiColor;
 }
+/** Always `text` */
+export type RichTextItemResponseType = "text";
 export type RichTextItemResponseTextLink = RichTextItemRequestTextLink;
 /** If a rich text object's type value is `text`, then the corresponding text field contains an object including the text content and any inline link. */
 export interface RichTextItemResponseText {
@@ -1225,11 +1616,19 @@ export interface RichTextItemResponseText {
   /** An object with information about any inline link in this text, if included. */
   link: RichTextItemRequestTextLink | null;
 }
+/** Always `user` */
+export type RichTextItemResponseMentionCase0Type = "user";
+/** Always `user` */
+export type PartialUserObjectResponseObject = "user";
 export interface PartialUserObjectResponse {
   id: string;
   /** Always `user` */
-  object: string;
+  object: PartialUserObjectResponseObject;
 }
+/** The user object type name. */
+export type UserObjectResponseObject = "user";
+/** Indicates this user is a person. */
+export type UserObjectResponseType = "person";
 /** Details about the person, when the `type` of the user is `person`. */
 export interface UserObjectResponsePerson {
   /** The email of the person. */
@@ -1237,19 +1636,25 @@ export interface UserObjectResponsePerson {
   /** Whether the person's email is verified. */
   email_verified?: boolean | undefined;
 }
+/** Always `user` */
+export type BotInfoResponseOwnerCase0Type = "user";
+/** The user object type name. */
+export type BotInfoResponseOwnerCase0UserCase0Object = "user";
+/** The type of the user. */
+export type BotInfoResponseOwnerCase0UserCase0Type = "person";
 /** The person info of the user. */
 export type BotInfoResponseOwnerCase0UserCase0Person = UserObjectResponsePerson;
 export interface BotInfoResponseOwnerCase0UserCase0 {
   /** The ID of the user. */
   id: string;
   /** The user object type name. */
-  object: string;
+  object: BotInfoResponseOwnerCase0UserCase0Object;
   /** The name of the user. */
   name: string | null;
   /** The avatar URL of the user. */
   avatar_url: string | null;
   /** The type of the user. */
-  type: string;
+  type: BotInfoResponseOwnerCase0UserCase0Type;
   /** The person info of the user. */
   person: UserObjectResponsePerson;
 }
@@ -1259,13 +1664,15 @@ export type BotInfoResponseOwnerCase0User =
   | PartialUserObjectResponse;
 export interface BotInfoResponseOwnerCase0 {
   /** Always `user` */
-  type: string;
+  type: BotInfoResponseOwnerCase0Type;
   /** Details about the owner of the bot, when the `type` of the owner is `user`. This means the bot is for a integration. */
   user: BotInfoResponseOwnerCase0User;
 }
+/** Always `workspace` */
+export type BotInfoResponseOwnerCase1Type = "workspace";
 export interface BotInfoResponseOwnerCase1 {
   /** Always `workspace` */
-  type: string;
+  type: BotInfoResponseOwnerCase1Type;
   /** Details about the owner of the bot, when the `type` of the owner is `workspace`. This means the bot is for an internal integration. */
   workspace: boolean;
 }
@@ -1292,7 +1699,7 @@ export interface UserObjectResponse {
   /** The ID of the user. */
   id: string;
   /** The user object type name. */
-  object: string;
+  object: UserObjectResponseObject;
   /** The name of the user. */
   name: string | null;
   /** The avatar URL of the user. */
@@ -1300,7 +1707,7 @@ export interface UserObjectResponse {
   /** The ID of the Custom Agent this bot acts for. Only present when the user is a Custom Agent's bot. */
   agent_id?: string | undefined;
   /** Indicates this user is a person. */
-  type?: string | undefined;
+  type?: UserObjectResponseType | undefined;
   /** Details about the person, when the `type` of the user is `person`. */
   person?: UserObjectResponsePerson | undefined;
   /** Details about the bot, when the `type` of the user is `bot`. */
@@ -1309,10 +1716,12 @@ export interface UserObjectResponse {
 export type UserValueResponse = PartialUserObjectResponse | UserObjectResponse;
 export interface RichTextItemResponseMentionCase0 {
   /** Always `user` */
-  type: string;
+  type: RichTextItemResponseMentionCase0Type;
   /** Details of the user mention. */
   user: UserValueResponse;
 }
+/** Always `date` */
+export type RichTextItemResponseMentionCase1Type = "date";
 export interface DateResponse {
   /** The start date of the date object. */
   start: string;
@@ -1323,20 +1732,24 @@ export interface DateResponse {
 }
 export interface RichTextItemResponseMentionCase1 {
   /** Always `date` */
-  type: string;
+  type: RichTextItemResponseMentionCase1Type;
   /** Details of the date mention. */
   date: DateResponse;
 }
+/** Always `link_preview` */
+export type RichTextItemResponseMentionCase2Type = "link_preview";
 export interface LinkPreviewMentionResponse {
   /** The URL of the link preview mention. */
   url: string;
 }
 export interface RichTextItemResponseMentionCase2 {
   /** Always `link_preview` */
-  type: string;
+  type: RichTextItemResponseMentionCase2Type;
   /** Details of the link preview mention. */
   link_preview: LinkPreviewMentionResponse;
 }
+/** Always `link_mention` */
+export type RichTextItemResponseMentionCase3Type = "link_mention";
 export interface LinkMentionResponse {
   /** The href of the link mention. */
   href: string;
@@ -1363,49 +1776,63 @@ export interface LinkMentionResponse {
 }
 export interface RichTextItemResponseMentionCase3 {
   /** Always `link_mention` */
-  type: string;
+  type: RichTextItemResponseMentionCase3Type;
   /** Details of the link mention. */
   link_mention: LinkMentionResponse;
 }
+/** Always `page` */
+export type RichTextItemResponseMentionCase4Type = "page";
 /** Details of the page mention. */
 export type RichTextItemResponseMentionCase4Page = RichTextItemRequestMentionCase2Page;
 export interface RichTextItemResponseMentionCase4 {
   /** Always `page` */
-  type: string;
+  type: RichTextItemResponseMentionCase4Type;
   /** Details of the page mention. */
   page: RichTextItemRequestMentionCase2Page;
 }
+/** Always `database` */
+export type RichTextItemResponseMentionCase5Type = "database";
 /** Details of the database mention. */
 export type RichTextItemResponseMentionCase5Database = RichTextItemRequestMentionCase3Database;
 export interface RichTextItemResponseMentionCase5 {
   /** Always `database` */
-  type: string;
+  type: RichTextItemResponseMentionCase5Type;
   /** Details of the database mention. */
   database: RichTextItemRequestMentionCase3Database;
 }
+/** Always `template_mention` */
+export type RichTextItemResponseMentionCase6Type = "template_mention";
+/** Always `template_mention_date` */
+export type TemplateMentionDateTemplateMentionResponseType = "template_mention_date";
 /** The date of the template mention. */
 export type TemplateMentionDateTemplateMentionResponseTemplateMentionDate = "today" | "now";
 export interface TemplateMentionDateTemplateMentionResponse {
   /** Always `template_mention_date` */
-  type: string;
+  type: TemplateMentionDateTemplateMentionResponseType;
   /** The date of the template mention. */
   template_mention_date: TemplateMentionDateTemplateMentionResponseTemplateMentionDate;
 }
+/** Always `template_mention_user` */
+export type TemplateMentionUserTemplateMentionResponseType = "template_mention_user";
+/** The user of the template mention. */
+export type TemplateMentionUserTemplateMentionResponseTemplateMentionUser = "me";
 export interface TemplateMentionUserTemplateMentionResponse {
   /** Always `template_mention_user` */
-  type: string;
+  type: TemplateMentionUserTemplateMentionResponseType;
   /** The user of the template mention. */
-  template_mention_user: string;
+  template_mention_user: TemplateMentionUserTemplateMentionResponseTemplateMentionUser;
 }
 export type TemplateMentionResponse =
   | TemplateMentionDateTemplateMentionResponse
   | TemplateMentionUserTemplateMentionResponse;
 export interface RichTextItemResponseMentionCase6 {
   /** Always `template_mention` */
-  type: string;
+  type: RichTextItemResponseMentionCase6Type;
   /** Details of the template mention. */
   template_mention: TemplateMentionResponse;
 }
+/** Always `custom_emoji` */
+export type RichTextItemResponseMentionCase7Type = "custom_emoji";
 export interface CustomEmojiResponse {
   /** The ID of the custom emoji. */
   id: string;
@@ -1416,7 +1843,7 @@ export interface CustomEmojiResponse {
 }
 export interface RichTextItemResponseMentionCase7 {
   /** Always `custom_emoji` */
-  type: string;
+  type: RichTextItemResponseMentionCase7Type;
   /** Details of the custom emoji mention. */
   custom_emoji: CustomEmojiResponse;
 }
@@ -1440,7 +1867,7 @@ export interface RichTextItemResponse {
   /** All rich text objects contain an annotations object that sets the styling for the rich text. */
   annotations: AnnotationResponse;
   /** Always `text` */
-  type?: string | undefined;
+  type?: RichTextItemResponseType | undefined;
   /** If a rich text object's type value is `text`, then the corresponding text field contains an object including the text content and any inline link. */
   text?: RichTextItemResponseText | undefined;
   /** Mention objects represent an inline mention of a database, date, link preview mention, page, template mention, or user. A mention is created in the Notion UI when a user types `@` followed by the name of the reference. */
@@ -1449,12 +1876,16 @@ export interface RichTextItemResponse {
   equation?: RichTextItemRequestEquation | undefined;
 }
 export type ContentWithRichTextColorAndIconResponseRichTextList = Array<RichTextItemResponse>;
+/** Type of icon. In this case, an emoji. */
+export type EmojiPageIconResponseType = "emoji";
 export interface EmojiPageIconResponse {
   /** Type of icon. In this case, an emoji. */
-  type: string;
+  type: EmojiPageIconResponseType;
   /** The emoji character used as the icon. */
   emoji: string;
 }
+/** Type of icon. In this case, a file. */
+export type FilePageIconResponseType = "file";
 export interface InternalFileResponse {
   /** The URL of the file. */
   url: string;
@@ -1463,10 +1894,12 @@ export interface InternalFileResponse {
 }
 export interface FilePageIconResponse {
   /** Type of icon. In this case, a file. */
-  type: string;
+  type: FilePageIconResponseType;
   /** The file URL for the icon. */
   file: InternalFileResponse;
 }
+/** Type of icon. In this case, an external URL. */
+export type ExternalPageIconResponseType = "external";
 /** The external URL for the icon. */
 export interface ExternalPageIconResponseExternal {
   /** The URL of the external file or resource. */
@@ -1474,16 +1907,20 @@ export interface ExternalPageIconResponseExternal {
 }
 export interface ExternalPageIconResponse {
   /** Type of icon. In this case, an external URL. */
-  type: string;
+  type: ExternalPageIconResponseType;
   /** The external URL for the icon. */
   external: ExternalPageIconResponseExternal;
 }
+/** Type of icon. In this case, a custom emoji. */
+export type CustomEmojiPageIconResponseType = "custom_emoji";
 export interface CustomEmojiPageIconResponse {
   /** Type of icon. In this case, a custom emoji. */
-  type: string;
+  type: CustomEmojiPageIconResponseType;
   /** The custom emoji details for the icon. */
   custom_emoji: CustomEmojiResponse;
 }
+/** Type of icon. In this case, a Notion native icon. */
+export type IconPageIconResponseType = "icon";
 export interface NoticonIconResponse {
   /** The name of the Notion icon (e.g. pizza, meeting, home). See the Notion icon picker for valid names. */
   name: string;
@@ -1492,7 +1929,7 @@ export interface NoticonIconResponse {
 }
 export interface IconPageIconResponse {
   /** Type of icon. In this case, a Notion native icon. */
-  type: string;
+  type: IconPageIconResponseType;
   /** The Notion native icon, specified by name and color. */
   icon: NoticonIconResponse;
 }
@@ -1507,41 +1944,53 @@ export interface ContentWithRichTextColorAndIconResponse {
   color: ApiColor;
   icon: PageIconResponse | null;
 }
+/** The parent type. */
+export type DatabaseParentResponseType = "database_id";
 export interface DatabaseParentResponse {
   /** The parent type. */
-  type: string;
+  type: DatabaseParentResponseType;
   /** The ID of the parent database. */
   database_id: string;
 }
+/** The parent type. */
+export type DataSourceParentResponseType = "data_source_id";
 export interface DataSourceParentResponse {
   /** The parent type. */
-  type: string;
+  type: DataSourceParentResponseType;
   /** The ID of the parent data source. */
   data_source_id: string;
   /** The ID of the data source's parent database. */
   database_id: string;
 }
+/** The parent type. */
+export type PageIdParentForBlockBasedObjectResponseType = "page_id";
 export interface PageIdParentForBlockBasedObjectResponse {
   /** The parent type. */
-  type: string;
+  type: PageIdParentForBlockBasedObjectResponseType;
   /** The ID of the parent page. */
   page_id: string;
 }
+/** The parent type. */
+export type BlockIdParentForBlockBasedObjectResponseType = "block_id";
 export interface BlockIdParentForBlockBasedObjectResponse {
   /** The parent type. */
-  type: string;
+  type: BlockIdParentForBlockBasedObjectResponseType;
   /** The ID of the parent block. */
   block_id: string;
 }
+/** The parent type. */
+export type AgentIdParentForBlockBasedObjectResponseType = "agent_id";
 export interface AgentIdParentForBlockBasedObjectResponse {
   /** The parent type. */
-  type: string;
+  type: AgentIdParentForBlockBasedObjectResponseType;
   /** The ID of the parent agent. */
   agent_id: string;
 }
+/** The parent type. */
+export type WorkspaceParentForBlockBasedObjectResponseType = "workspace";
 export interface WorkspaceParentForBlockBasedObjectResponse {
   /** The parent type. */
-  type: string;
+  type: WorkspaceParentForBlockBasedObjectResponseType;
   /** Always true for workspace parent. */
   workspace: boolean;
 }
@@ -1552,11 +2001,12 @@ export type ParentForBlockBasedObjectResponse =
   | BlockIdParentForBlockBasedObjectResponse
   | AgentIdParentForBlockBasedObjectResponse
   | WorkspaceParentForBlockBasedObjectResponse;
+export type ParagraphBlockObjectResponseObject = "block";
 export interface ParagraphBlockObjectResponse {
-  type: string;
+  type: ParagraphBlockObjectResponseType;
   paragraph: ContentWithRichTextColorAndIconResponse;
   parent: ParentForBlockBasedObjectResponse;
-  object: string;
+  object: ParagraphBlockObjectResponseObject;
   id: string;
   created_time: string;
   created_by: PartialUserObjectResponse;
@@ -1565,17 +2015,19 @@ export interface ParagraphBlockObjectResponse {
   has_children: boolean;
   in_trash: boolean;
 }
+export type Heading1BlockObjectResponseType = "heading_1";
 export type HeaderContentWithRichTextAndColorResponseRichTextList = Array<RichTextItemResponse>;
 export interface HeaderContentWithRichTextAndColorResponse {
   rich_text: HeaderContentWithRichTextAndColorResponseRichTextList;
   color: ApiColor;
   is_toggleable: boolean;
 }
+export type Heading1BlockObjectResponseObject = "block";
 export interface Heading1BlockObjectResponse {
-  type: string;
+  type: Heading1BlockObjectResponseType;
   heading_1: HeaderContentWithRichTextAndColorResponse;
   parent: ParentForBlockBasedObjectResponse;
-  object: string;
+  object: Heading1BlockObjectResponseObject;
   id: string;
   created_time: string;
   created_by: PartialUserObjectResponse;
@@ -1584,11 +2036,13 @@ export interface Heading1BlockObjectResponse {
   has_children: boolean;
   in_trash: boolean;
 }
+export type Heading2BlockObjectResponseType = "heading_2";
+export type Heading2BlockObjectResponseObject = "block";
 export interface Heading2BlockObjectResponse {
-  type: string;
+  type: Heading2BlockObjectResponseType;
   heading_2: HeaderContentWithRichTextAndColorResponse;
   parent: ParentForBlockBasedObjectResponse;
-  object: string;
+  object: Heading2BlockObjectResponseObject;
   id: string;
   created_time: string;
   created_by: PartialUserObjectResponse;
@@ -1597,11 +2051,13 @@ export interface Heading2BlockObjectResponse {
   has_children: boolean;
   in_trash: boolean;
 }
+export type Heading3BlockObjectResponseType = "heading_3";
+export type Heading3BlockObjectResponseObject = "block";
 export interface Heading3BlockObjectResponse {
-  type: string;
+  type: Heading3BlockObjectResponseType;
   heading_3: HeaderContentWithRichTextAndColorResponse;
   parent: ParentForBlockBasedObjectResponse;
-  object: string;
+  object: Heading3BlockObjectResponseObject;
   id: string;
   created_time: string;
   created_by: PartialUserObjectResponse;
@@ -1610,11 +2066,13 @@ export interface Heading3BlockObjectResponse {
   has_children: boolean;
   in_trash: boolean;
 }
+export type Heading4BlockObjectResponseType = "heading_4";
+export type Heading4BlockObjectResponseObject = "block";
 export interface Heading4BlockObjectResponse {
-  type: string;
+  type: Heading4BlockObjectResponseType;
   heading_4: HeaderContentWithRichTextAndColorResponse;
   parent: ParentForBlockBasedObjectResponse;
-  object: string;
+  object: Heading4BlockObjectResponseObject;
   id: string;
   created_time: string;
   created_by: PartialUserObjectResponse;
@@ -1623,16 +2081,18 @@ export interface Heading4BlockObjectResponse {
   has_children: boolean;
   in_trash: boolean;
 }
+export type BulletedListItemBlockObjectResponseType = "bulleted_list_item";
 export type ContentWithRichTextAndColorResponseRichTextList = Array<RichTextItemResponse>;
 export interface ContentWithRichTextAndColorResponse {
   rich_text: ContentWithRichTextAndColorResponseRichTextList;
   color: ApiColor;
 }
+export type BulletedListItemBlockObjectResponseObject = "block";
 export interface BulletedListItemBlockObjectResponse {
-  type: string;
+  type: BulletedListItemBlockObjectResponseType;
   bulleted_list_item: ContentWithRichTextAndColorResponse;
   parent: ParentForBlockBasedObjectResponse;
-  object: string;
+  object: BulletedListItemBlockObjectResponseObject;
   id: string;
   created_time: string;
   created_by: PartialUserObjectResponse;
@@ -1641,6 +2101,7 @@ export interface BulletedListItemBlockObjectResponse {
   has_children: boolean;
   in_trash: boolean;
 }
+export type NumberedListItemBlockObjectResponseType = "numbered_list_item";
 export type ContentWithRichTextAndColorAndListResponseRichTextList = Array<RichTextItemResponse>;
 export type NumberedListFormat = "numbers" | "letters" | "roman";
 export interface ContentWithRichTextAndColorAndListResponse {
@@ -1649,11 +2110,12 @@ export interface ContentWithRichTextAndColorAndListResponse {
   list_start_index?: number | undefined;
   list_format?: NumberedListFormat | undefined;
 }
+export type NumberedListItemBlockObjectResponseObject = "block";
 export interface NumberedListItemBlockObjectResponse {
-  type: string;
+  type: NumberedListItemBlockObjectResponseType;
   numbered_list_item: ContentWithRichTextAndColorAndListResponse;
   parent: ParentForBlockBasedObjectResponse;
-  object: string;
+  object: NumberedListItemBlockObjectResponseObject;
   id: string;
   created_time: string;
   created_by: PartialUserObjectResponse;
@@ -1662,11 +2124,13 @@ export interface NumberedListItemBlockObjectResponse {
   has_children: boolean;
   in_trash: boolean;
 }
+export type QuoteBlockObjectResponseType = "quote";
+export type QuoteBlockObjectResponseObject = "block";
 export interface QuoteBlockObjectResponse {
-  type: string;
+  type: QuoteBlockObjectResponseType;
   quote: ContentWithRichTextAndColorResponse;
   parent: ParentForBlockBasedObjectResponse;
-  object: string;
+  object: QuoteBlockObjectResponseObject;
   id: string;
   created_time: string;
   created_by: PartialUserObjectResponse;
@@ -1675,17 +2139,19 @@ export interface QuoteBlockObjectResponse {
   has_children: boolean;
   in_trash: boolean;
 }
+export type ToDoBlockObjectResponseType = "to_do";
 export type ToDoBlockObjectResponseToDoRichTextList = Array<RichTextItemResponse>;
 export interface ToDoBlockObjectResponseToDo {
   rich_text: ToDoBlockObjectResponseToDoRichTextList;
   color: ApiColor;
   checked: boolean;
 }
+export type ToDoBlockObjectResponseObject = "block";
 export interface ToDoBlockObjectResponse {
-  type: string;
+  type: ToDoBlockObjectResponseType;
   to_do: ToDoBlockObjectResponseToDo;
   parent: ParentForBlockBasedObjectResponse;
-  object: string;
+  object: ToDoBlockObjectResponseObject;
   id: string;
   created_time: string;
   created_by: PartialUserObjectResponse;
@@ -1694,11 +2160,13 @@ export interface ToDoBlockObjectResponse {
   has_children: boolean;
   in_trash: boolean;
 }
+export type ToggleBlockObjectResponseType = "toggle";
+export type ToggleBlockObjectResponseObject = "block";
 export interface ToggleBlockObjectResponse {
-  type: string;
+  type: ToggleBlockObjectResponseType;
   toggle: ContentWithRichTextAndColorResponse;
   parent: ParentForBlockBasedObjectResponse;
-  object: string;
+  object: ToggleBlockObjectResponseObject;
   id: string;
   created_time: string;
   created_by: PartialUserObjectResponse;
@@ -1707,15 +2175,17 @@ export interface ToggleBlockObjectResponse {
   has_children: boolean;
   in_trash: boolean;
 }
+export type TemplateBlockObjectResponseType = "template";
 export type TemplateBlockObjectResponseTemplateRichTextList = Array<RichTextItemResponse>;
 export interface TemplateBlockObjectResponseTemplate {
   rich_text: TemplateBlockObjectResponseTemplateRichTextList;
 }
+export type TemplateBlockObjectResponseObject = "block";
 export interface TemplateBlockObjectResponse {
-  type: string;
+  type: TemplateBlockObjectResponseType;
   template: TemplateBlockObjectResponseTemplate;
   parent: ParentForBlockBasedObjectResponse;
-  object: string;
+  object: TemplateBlockObjectResponseObject;
   id: string;
   created_time: string;
   created_by: PartialUserObjectResponse;
@@ -1724,18 +2194,21 @@ export interface TemplateBlockObjectResponse {
   has_children: boolean;
   in_trash: boolean;
 }
+export type SyncedBlockBlockObjectResponseType = "synced_block";
+export type SyncedBlockBlockObjectResponseSyncedBlockSyncedFromType = "block_id";
 export interface SyncedBlockBlockObjectResponseSyncedBlockSyncedFrom {
-  type: string;
+  type: SyncedBlockBlockObjectResponseSyncedBlockSyncedFromType;
   block_id: string;
 }
 export interface SyncedBlockBlockObjectResponseSyncedBlock {
   synced_from: SyncedBlockBlockObjectResponseSyncedBlockSyncedFrom | null;
 }
+export type SyncedBlockBlockObjectResponseObject = "block";
 export interface SyncedBlockBlockObjectResponse {
-  type: string;
+  type: SyncedBlockBlockObjectResponseType;
   synced_block: SyncedBlockBlockObjectResponseSyncedBlock;
   parent: ParentForBlockBasedObjectResponse;
-  object: string;
+  object: SyncedBlockBlockObjectResponseObject;
   id: string;
   created_time: string;
   created_by: PartialUserObjectResponse;
@@ -1744,14 +2217,16 @@ export interface SyncedBlockBlockObjectResponse {
   has_children: boolean;
   in_trash: boolean;
 }
+export type ChildPageBlockObjectResponseType = "child_page";
 export interface TitleObjectResponse {
   title: string;
 }
+export type ChildPageBlockObjectResponseObject = "block";
 export interface ChildPageBlockObjectResponse {
-  type: string;
+  type: ChildPageBlockObjectResponseType;
   child_page: TitleObjectResponse;
   parent: ParentForBlockBasedObjectResponse;
-  object: string;
+  object: ChildPageBlockObjectResponseObject;
   id: string;
   created_time: string;
   created_by: PartialUserObjectResponse;
@@ -1760,11 +2235,13 @@ export interface ChildPageBlockObjectResponse {
   has_children: boolean;
   in_trash: boolean;
 }
+export type ChildDatabaseBlockObjectResponseType = "child_database";
+export type ChildDatabaseBlockObjectResponseObject = "block";
 export interface ChildDatabaseBlockObjectResponse {
-  type: string;
+  type: ChildDatabaseBlockObjectResponseType;
   child_database: TitleObjectResponse;
   parent: ParentForBlockBasedObjectResponse;
-  object: string;
+  object: ChildDatabaseBlockObjectResponseObject;
   id: string;
   created_time: string;
   created_by: PartialUserObjectResponse;
@@ -1773,12 +2250,14 @@ export interface ChildDatabaseBlockObjectResponse {
   has_children: boolean;
   in_trash: boolean;
 }
+export type EquationBlockObjectResponseType = "equation";
 export type ExpressionObjectResponse = ContentWithExpressionRequest;
+export type EquationBlockObjectResponseObject = "block";
 export interface EquationBlockObjectResponse {
-  type: string;
+  type: EquationBlockObjectResponseType;
   equation: ContentWithExpressionRequest;
   parent: ParentForBlockBasedObjectResponse;
-  object: string;
+  object: EquationBlockObjectResponseObject;
   id: string;
   created_time: string;
   created_by: PartialUserObjectResponse;
@@ -1787,6 +2266,7 @@ export interface EquationBlockObjectResponse {
   has_children: boolean;
   in_trash: boolean;
 }
+export type CodeBlockObjectResponseType = "code";
 export type CodeBlockObjectResponseCodeRichTextList = Array<RichTextItemResponse>;
 export type CodeBlockObjectResponseCodeCaptionList = Array<RichTextItemResponse>;
 export interface CodeBlockObjectResponseCode {
@@ -1794,11 +2274,12 @@ export interface CodeBlockObjectResponseCode {
   caption: CodeBlockObjectResponseCodeCaptionList;
   language: LanguageRequest;
 }
+export type CodeBlockObjectResponseObject = "block";
 export interface CodeBlockObjectResponse {
-  type: string;
+  type: CodeBlockObjectResponseType;
   code: CodeBlockObjectResponseCode;
   parent: ParentForBlockBasedObjectResponse;
-  object: string;
+  object: CodeBlockObjectResponseObject;
   id: string;
   created_time: string;
   created_by: PartialUserObjectResponse;
@@ -1807,17 +2288,19 @@ export interface CodeBlockObjectResponse {
   has_children: boolean;
   in_trash: boolean;
 }
+export type CalloutBlockObjectResponseType = "callout";
 export type CalloutBlockObjectResponseCalloutRichTextList = Array<RichTextItemResponse>;
 export interface CalloutBlockObjectResponseCallout {
   rich_text: CalloutBlockObjectResponseCalloutRichTextList;
   color: ApiColor;
   icon: PageIconResponse | null;
 }
+export type CalloutBlockObjectResponseObject = "block";
 export interface CalloutBlockObjectResponse {
-  type: string;
+  type: CalloutBlockObjectResponseType;
   callout: CalloutBlockObjectResponseCallout;
   parent: ParentForBlockBasedObjectResponse;
-  object: string;
+  object: CalloutBlockObjectResponseObject;
   id: string;
   created_time: string;
   created_by: PartialUserObjectResponse;
@@ -1826,11 +2309,13 @@ export interface CalloutBlockObjectResponse {
   has_children: boolean;
   in_trash: boolean;
 }
+export type DividerBlockObjectResponseType = "divider";
+export type DividerBlockObjectResponseObject = "block";
 export interface DividerBlockObjectResponse {
-  type: string;
+  type: DividerBlockObjectResponseType;
   divider: unknown;
   parent: ParentForBlockBasedObjectResponse;
-  object: string;
+  object: DividerBlockObjectResponseObject;
   id: string;
   created_time: string;
   created_by: PartialUserObjectResponse;
@@ -1839,11 +2324,13 @@ export interface DividerBlockObjectResponse {
   has_children: boolean;
   in_trash: boolean;
 }
+export type BreadcrumbBlockObjectResponseType = "breadcrumb";
+export type BreadcrumbBlockObjectResponseObject = "block";
 export interface BreadcrumbBlockObjectResponse {
-  type: string;
+  type: BreadcrumbBlockObjectResponseType;
   breadcrumb: unknown;
   parent: ParentForBlockBasedObjectResponse;
-  object: string;
+  object: BreadcrumbBlockObjectResponseObject;
   id: string;
   created_time: string;
   created_by: PartialUserObjectResponse;
@@ -1852,14 +2339,16 @@ export interface BreadcrumbBlockObjectResponse {
   has_children: boolean;
   in_trash: boolean;
 }
+export type TableOfContentsBlockObjectResponseType = "table_of_contents";
 export interface TableOfContentsBlockObjectResponseTableOfContents {
   color: ApiColor;
 }
+export type TableOfContentsBlockObjectResponseObject = "block";
 export interface TableOfContentsBlockObjectResponse {
-  type: string;
+  type: TableOfContentsBlockObjectResponseType;
   table_of_contents: TableOfContentsBlockObjectResponseTableOfContents;
   parent: ParentForBlockBasedObjectResponse;
-  object: string;
+  object: TableOfContentsBlockObjectResponseObject;
   id: string;
   created_time: string;
   created_by: PartialUserObjectResponse;
@@ -1868,11 +2357,13 @@ export interface TableOfContentsBlockObjectResponse {
   has_children: boolean;
   in_trash: boolean;
 }
+export type TabBlockObjectResponseType = "tab";
+export type TabBlockObjectResponseObject = "block";
 export interface TabBlockObjectResponse {
-  type: string;
+  type: TabBlockObjectResponseType;
   tab: unknown;
   parent: ParentForBlockBasedObjectResponse;
-  object: string;
+  object: TabBlockObjectResponseObject;
   id: string;
   created_time: string;
   created_by: PartialUserObjectResponse;
@@ -1881,11 +2372,13 @@ export interface TabBlockObjectResponse {
   has_children: boolean;
   in_trash: boolean;
 }
+export type ColumnListBlockObjectResponseType = "column_list";
+export type ColumnListBlockObjectResponseObject = "block";
 export interface ColumnListBlockObjectResponse {
-  type: string;
+  type: ColumnListBlockObjectResponseType;
   column_list: unknown;
   parent: ParentForBlockBasedObjectResponse;
-  object: string;
+  object: ColumnListBlockObjectResponseObject;
   id: string;
   created_time: string;
   created_by: PartialUserObjectResponse;
@@ -1894,15 +2387,17 @@ export interface ColumnListBlockObjectResponse {
   has_children: boolean;
   in_trash: boolean;
 }
+export type ColumnBlockObjectResponseType = "column";
 export interface ColumnResponse {
   /** Ratio between 0 and 1 of the width of this column relative to all columns in the list. If not provided, uses an equal width. */
   width_ratio?: number | undefined;
 }
+export type ColumnBlockObjectResponseObject = "block";
 export interface ColumnBlockObjectResponse {
-  type: string;
+  type: ColumnBlockObjectResponseType;
   column: ColumnResponse;
   parent: ParentForBlockBasedObjectResponse;
-  object: string;
+  object: ColumnBlockObjectResponseObject;
   id: string;
   created_time: string;
   created_by: PartialUserObjectResponse;
@@ -1911,27 +2406,32 @@ export interface ColumnBlockObjectResponse {
   has_children: boolean;
   in_trash: boolean;
 }
+export type LinkToPageBlockObjectResponseType = "link_to_page";
+export type LinkToPageBlockObjectResponseLinkToPageCase0Type = "page_id";
 export interface LinkToPageBlockObjectResponseLinkToPageCase0 {
-  type: string;
+  type: LinkToPageBlockObjectResponseLinkToPageCase0Type;
   page_id: string;
 }
+export type LinkToPageBlockObjectResponseLinkToPageCase1Type = "database_id";
 export interface LinkToPageBlockObjectResponseLinkToPageCase1 {
-  type: string;
+  type: LinkToPageBlockObjectResponseLinkToPageCase1Type;
   database_id: string;
 }
+export type LinkToPageBlockObjectResponseLinkToPageCase2Type = "comment_id";
 export interface LinkToPageBlockObjectResponseLinkToPageCase2 {
-  type: string;
+  type: LinkToPageBlockObjectResponseLinkToPageCase2Type;
   comment_id: string;
 }
 export type LinkToPageBlockObjectResponseLinkToPage =
   | LinkToPageBlockObjectResponseLinkToPageCase0
   | LinkToPageBlockObjectResponseLinkToPageCase1
   | LinkToPageBlockObjectResponseLinkToPageCase2;
+export type LinkToPageBlockObjectResponseObject = "block";
 export interface LinkToPageBlockObjectResponse {
-  type: string;
+  type: LinkToPageBlockObjectResponseType;
   link_to_page: LinkToPageBlockObjectResponseLinkToPage;
   parent: ParentForBlockBasedObjectResponse;
-  object: string;
+  object: LinkToPageBlockObjectResponseObject;
   id: string;
   created_time: string;
   created_by: PartialUserObjectResponse;
@@ -1940,6 +2440,7 @@ export interface LinkToPageBlockObjectResponse {
   has_children: boolean;
   in_trash: boolean;
 }
+export type TableBlockObjectResponseType = "table";
 export interface TableMergedCellResponse {
   row_index: number;
   column_index: number;
@@ -1953,11 +2454,12 @@ export interface ContentWithTableResponse {
   table_width: number;
   merged_cells: ContentWithTableResponseMergedCellsList;
 }
+export type TableBlockObjectResponseObject = "block";
 export interface TableBlockObjectResponse {
-  type: string;
+  type: TableBlockObjectResponseType;
   table: ContentWithTableResponse;
   parent: ParentForBlockBasedObjectResponse;
-  object: string;
+  object: TableBlockObjectResponseObject;
   id: string;
   created_time: string;
   created_by: PartialUserObjectResponse;
@@ -1966,16 +2468,18 @@ export interface TableBlockObjectResponse {
   has_children: boolean;
   in_trash: boolean;
 }
+export type TableRowBlockObjectResponseType = "table_row";
 export type ContentWithTableRowResponseCellsItemList = Array<RichTextItemResponse>;
 export type ContentWithTableRowResponseCellsList = Array<ContentWithTableRowResponseCellsItemList>;
 export interface ContentWithTableRowResponse {
   cells: ContentWithTableRowResponseCellsList;
 }
+export type TableRowBlockObjectResponseObject = "block";
 export interface TableRowBlockObjectResponse {
-  type: string;
+  type: TableRowBlockObjectResponseType;
   table_row: ContentWithTableRowResponse;
   parent: ParentForBlockBasedObjectResponse;
-  object: string;
+  object: TableRowBlockObjectResponseObject;
   id: string;
   created_time: string;
   created_by: PartialUserObjectResponse;
@@ -1984,6 +2488,7 @@ export interface TableRowBlockObjectResponse {
   has_children: boolean;
   in_trash: boolean;
 }
+export type MeetingNotesBlockObjectResponseType = "meeting_notes";
 export type TranscriptionBlockResponseTitleList = Array<RichTextItemResponse>;
 export type ApiTranscriptionStatus =
   | "transcription_not_started"
@@ -2016,11 +2521,12 @@ export interface TranscriptionBlockResponse {
   calendar_event?: TranscriptionCalendarEventResponse | undefined;
   recording?: TranscriptionRecordingResponse | undefined;
 }
+export type MeetingNotesBlockObjectResponseObject = "block";
 export interface MeetingNotesBlockObjectResponse {
-  type: string;
+  type: MeetingNotesBlockObjectResponseType;
   meeting_notes: TranscriptionBlockResponse;
   parent: ParentForBlockBasedObjectResponse;
-  object: string;
+  object: MeetingNotesBlockObjectResponseObject;
   id: string;
   created_time: string;
   created_by: PartialUserObjectResponse;
@@ -2029,6 +2535,7 @@ export interface MeetingNotesBlockObjectResponse {
   has_children: boolean;
   in_trash: boolean;
 }
+export type CustomBlockBlockObjectResponseType = "custom_block";
 export type CustomBlockDataSourceResponsePropertyIdsByKeyMap = {
   [key: string]: string | undefined;
 };
@@ -2043,11 +2550,12 @@ export interface CustomBlockInstanceResponse {
   title: string;
   definition_id?: string | undefined;
 }
+export type CustomBlockBlockObjectResponseObject = "block";
 export interface CustomBlockBlockObjectResponse {
-  type: string;
+  type: CustomBlockBlockObjectResponseType;
   custom_block: CustomBlockInstanceResponse;
   parent: ParentForBlockBasedObjectResponse;
-  object: string;
+  object: CustomBlockBlockObjectResponseObject;
   id: string;
   created_time: string;
   created_by: PartialUserObjectResponse;
@@ -2056,11 +2564,13 @@ export interface CustomBlockBlockObjectResponse {
   has_children: boolean;
   in_trash: boolean;
 }
+export type CustomPageBlockObjectResponseType = "custom_page";
+export type CustomPageBlockObjectResponseObject = "block";
 export interface CustomPageBlockObjectResponse {
-  type: string;
+  type: CustomPageBlockObjectResponseType;
   custom_page: CustomBlockInstanceResponse;
   parent: ParentForBlockBasedObjectResponse;
-  object: string;
+  object: CustomPageBlockObjectResponseObject;
   id: string;
   created_time: string;
   created_by: PartialUserObjectResponse;
@@ -2069,16 +2579,18 @@ export interface CustomPageBlockObjectResponse {
   has_children: boolean;
   in_trash: boolean;
 }
+export type EmbedBlockObjectResponseType = "embed";
 export type MediaContentWithUrlAndCaptionResponseCaptionList = Array<RichTextItemResponse>;
 export interface MediaContentWithUrlAndCaptionResponse {
   url: string;
   caption: MediaContentWithUrlAndCaptionResponseCaptionList;
 }
+export type EmbedBlockObjectResponseObject = "block";
 export interface EmbedBlockObjectResponse {
-  type: string;
+  type: EmbedBlockObjectResponseType;
   embed: MediaContentWithUrlAndCaptionResponse;
   parent: ParentForBlockBasedObjectResponse;
-  object: string;
+  object: EmbedBlockObjectResponseObject;
   id: string;
   created_time: string;
   created_by: PartialUserObjectResponse;
@@ -2087,11 +2599,13 @@ export interface EmbedBlockObjectResponse {
   has_children: boolean;
   in_trash: boolean;
 }
+export type BookmarkBlockObjectResponseType = "bookmark";
+export type BookmarkBlockObjectResponseObject = "block";
 export interface BookmarkBlockObjectResponse {
-  type: string;
+  type: BookmarkBlockObjectResponseType;
   bookmark: MediaContentWithUrlAndCaptionResponse;
   parent: ParentForBlockBasedObjectResponse;
-  object: string;
+  object: BookmarkBlockObjectResponseObject;
   id: string;
   created_time: string;
   created_by: PartialUserObjectResponse;
@@ -2100,27 +2614,31 @@ export interface BookmarkBlockObjectResponse {
   has_children: boolean;
   in_trash: boolean;
 }
+export type ImageBlockObjectResponseType = "image";
+export type ExternalMediaContentWithFileAndCaptionResponseType = "external";
 export type ExternalMediaContentWithFileAndCaptionResponseExternal = ExternalFileRequest;
 export type ExternalMediaContentWithFileAndCaptionResponseCaptionList = Array<RichTextItemResponse>;
 export interface ExternalMediaContentWithFileAndCaptionResponse {
-  type: string;
+  type: ExternalMediaContentWithFileAndCaptionResponseType;
   external: ExternalFileRequest;
   caption: ExternalMediaContentWithFileAndCaptionResponseCaptionList;
 }
+export type FileMediaContentWithFileAndCaptionResponseType = "file";
 export type FileMediaContentWithFileAndCaptionResponseCaptionList = Array<RichTextItemResponse>;
 export interface FileMediaContentWithFileAndCaptionResponse {
-  type: string;
+  type: FileMediaContentWithFileAndCaptionResponseType;
   file: InternalFileResponse;
   caption: FileMediaContentWithFileAndCaptionResponseCaptionList;
 }
 export type MediaContentWithFileAndCaptionResponse =
   | ExternalMediaContentWithFileAndCaptionResponse
   | FileMediaContentWithFileAndCaptionResponse;
+export type ImageBlockObjectResponseObject = "block";
 export interface ImageBlockObjectResponse {
-  type: string;
+  type: ImageBlockObjectResponseType;
   image: MediaContentWithFileAndCaptionResponse;
   parent: ParentForBlockBasedObjectResponse;
-  object: string;
+  object: ImageBlockObjectResponseObject;
   id: string;
   created_time: string;
   created_by: PartialUserObjectResponse;
@@ -2129,11 +2647,13 @@ export interface ImageBlockObjectResponse {
   has_children: boolean;
   in_trash: boolean;
 }
+export type VideoBlockObjectResponseType = "video";
+export type VideoBlockObjectResponseObject = "block";
 export interface VideoBlockObjectResponse {
-  type: string;
+  type: VideoBlockObjectResponseType;
   video: MediaContentWithFileAndCaptionResponse;
   parent: ParentForBlockBasedObjectResponse;
-  object: string;
+  object: VideoBlockObjectResponseObject;
   id: string;
   created_time: string;
   created_by: PartialUserObjectResponse;
@@ -2142,11 +2662,13 @@ export interface VideoBlockObjectResponse {
   has_children: boolean;
   in_trash: boolean;
 }
+export type PdfBlockObjectResponseType = "pdf";
+export type PdfBlockObjectResponseObject = "block";
 export interface PdfBlockObjectResponse {
-  type: string;
+  type: PdfBlockObjectResponseType;
   pdf: MediaContentWithFileAndCaptionResponse;
   parent: ParentForBlockBasedObjectResponse;
-  object: string;
+  object: PdfBlockObjectResponseObject;
   id: string;
   created_time: string;
   created_by: PartialUserObjectResponse;
@@ -2155,18 +2677,21 @@ export interface PdfBlockObjectResponse {
   has_children: boolean;
   in_trash: boolean;
 }
+export type FileBlockObjectResponseType = "file";
+export type ExternalMediaContentWithFileNameAndCaptionResponseType = "external";
 export type ExternalMediaContentWithFileNameAndCaptionResponseExternal = ExternalFileRequest;
 export type ExternalMediaContentWithFileNameAndCaptionResponseCaptionList =
   Array<RichTextItemResponse>;
 export interface ExternalMediaContentWithFileNameAndCaptionResponse {
-  type: string;
+  type: ExternalMediaContentWithFileNameAndCaptionResponseType;
   external: ExternalFileRequest;
   caption: ExternalMediaContentWithFileNameAndCaptionResponseCaptionList;
   name: string;
 }
+export type FileMediaContentWithFileNameAndCaptionResponseType = "file";
 export type FileMediaContentWithFileNameAndCaptionResponseCaptionList = Array<RichTextItemResponse>;
 export interface FileMediaContentWithFileNameAndCaptionResponse {
-  type: string;
+  type: FileMediaContentWithFileNameAndCaptionResponseType;
   file: InternalFileResponse;
   caption: FileMediaContentWithFileNameAndCaptionResponseCaptionList;
   name: string;
@@ -2174,11 +2699,12 @@ export interface FileMediaContentWithFileNameAndCaptionResponse {
 export type MediaContentWithFileNameAndCaptionResponse =
   | ExternalMediaContentWithFileNameAndCaptionResponse
   | FileMediaContentWithFileNameAndCaptionResponse;
+export type FileBlockObjectResponseObject = "block";
 export interface FileBlockObjectResponse {
-  type: string;
+  type: FileBlockObjectResponseType;
   file: MediaContentWithFileNameAndCaptionResponse;
   parent: ParentForBlockBasedObjectResponse;
-  object: string;
+  object: FileBlockObjectResponseObject;
   id: string;
   created_time: string;
   created_by: PartialUserObjectResponse;
@@ -2187,11 +2713,13 @@ export interface FileBlockObjectResponse {
   has_children: boolean;
   in_trash: boolean;
 }
+export type AudioBlockObjectResponseType = "audio";
+export type AudioBlockObjectResponseObject = "block";
 export interface AudioBlockObjectResponse {
-  type: string;
+  type: AudioBlockObjectResponseType;
   audio: MediaContentWithFileAndCaptionResponse;
   parent: ParentForBlockBasedObjectResponse;
-  object: string;
+  object: AudioBlockObjectResponseObject;
   id: string;
   created_time: string;
   created_by: PartialUserObjectResponse;
@@ -2200,12 +2728,14 @@ export interface AudioBlockObjectResponse {
   has_children: boolean;
   in_trash: boolean;
 }
+export type LinkPreviewBlockObjectResponseType = "link_preview";
 export type MediaContentWithUrlResponse = ExternalFileRequest;
+export type LinkPreviewBlockObjectResponseObject = "block";
 export interface LinkPreviewBlockObjectResponse {
-  type: string;
+  type: LinkPreviewBlockObjectResponseType;
   link_preview: ExternalFileRequest;
   parent: ParentForBlockBasedObjectResponse;
-  object: string;
+  object: LinkPreviewBlockObjectResponseObject;
   id: string;
   created_time: string;
   created_by: PartialUserObjectResponse;
@@ -2214,15 +2744,17 @@ export interface LinkPreviewBlockObjectResponse {
   has_children: boolean;
   in_trash: boolean;
 }
+export type UnsupportedBlockObjectResponseType = "unsupported";
 export interface UnsupportedBlockObjectResponseUnsupported {
   /** The underlying block type that is not currently supported by the Public API. Example values include: form, button, drive. */
   block_type: string;
 }
+export type UnsupportedBlockObjectResponseObject = "block";
 export interface UnsupportedBlockObjectResponse {
-  type: string;
+  type: UnsupportedBlockObjectResponseType;
   unsupported: UnsupportedBlockObjectResponseUnsupported;
   parent: ParentForBlockBasedObjectResponse;
-  object: string;
+  object: UnsupportedBlockObjectResponseObject;
   id: string;
   created_time: string;
   created_by: PartialUserObjectResponse;
@@ -2275,9 +2807,9 @@ export type AppendBlockChildrenResponseResultsItem =
   | BlockObjectResponse;
 export type AppendBlockChildrenResponseResultsList = Array<AppendBlockChildrenResponseResultsItem>;
 export interface AppendBlockChildrenResponse {
-  type: string;
+  type: AppendBlockChildrenResponseType;
   block: unknown;
-  object: string;
+  object: AppendBlockChildrenResponseObject;
   next_cursor: string | null;
   has_more: boolean;
   results: AppendBlockChildrenResponseResultsList;
@@ -2297,12 +2829,14 @@ export interface ListBlockChildrenRequest {
   start_cursor?: string | undefined;
   page_size?: number | undefined;
 }
+export type ListBlockChildrenResponseType = "block";
+export type ListBlockChildrenResponseObject = "list";
 export type ListBlockChildrenResponseResultsItem = PartialBlockObjectResponse | BlockObjectResponse;
 export type ListBlockChildrenResponseResultsList = Array<ListBlockChildrenResponseResultsItem>;
 export interface ListBlockChildrenResponse {
-  type: string;
+  type: ListBlockChildrenResponseType;
   block: unknown;
-  object: string;
+  object: ListBlockChildrenResponseObject;
   next_cursor: string | null;
   has_more: boolean;
   results: ListBlockChildrenResponseResultsList;
@@ -2320,14 +2854,16 @@ export interface UpdateEmbedFileUploadRequest {
 export type UpdateBlockRequestBodyCase0Case0Embed =
   | UpdateMediaContentWithUrlAndCaptionRequest
   | UpdateEmbedFileUploadRequest;
+export type UpdateBlockRequestBodyCase0Case0Type = "embed";
 export interface UpdateBlockRequestBodyCase0Case0 {
   embed: UpdateBlockRequestBodyCase0Case0Embed;
-  type?: string | undefined;
+  type?: UpdateBlockRequestBodyCase0Case0Type | (string & {}) | undefined;
   in_trash?: boolean | undefined;
 }
+export type UpdateBlockRequestBodyCase0Case1Type = "bookmark";
 export interface UpdateBlockRequestBodyCase0Case1 {
   bookmark: UpdateMediaContentWithUrlAndCaptionRequest;
-  type?: string | undefined;
+  type?: UpdateBlockRequestBodyCase0Case1Type | (string & {}) | undefined;
   in_trash?: boolean | undefined;
 }
 export type UpdateMediaContentWithFileAndCaptionRequestCaptionList = Array<RichTextItemRequest>;
@@ -2336,19 +2872,22 @@ export interface UpdateMediaContentWithFileAndCaptionRequest {
   external?: ExternalFileRequest | undefined;
   file_upload?: FileUploadIdRequest | undefined;
 }
+export type UpdateBlockRequestBodyCase0Case2Type = "image";
 export interface UpdateBlockRequestBodyCase0Case2 {
   image: UpdateMediaContentWithFileAndCaptionRequest;
-  type?: string | undefined;
+  type?: UpdateBlockRequestBodyCase0Case2Type | (string & {}) | undefined;
   in_trash?: boolean | undefined;
 }
+export type UpdateBlockRequestBodyCase0Case3Type = "video";
 export interface UpdateBlockRequestBodyCase0Case3 {
   video: UpdateMediaContentWithFileAndCaptionRequest;
-  type?: string | undefined;
+  type?: UpdateBlockRequestBodyCase0Case3Type | (string & {}) | undefined;
   in_trash?: boolean | undefined;
 }
+export type UpdateBlockRequestBodyCase0Case4Type = "pdf";
 export interface UpdateBlockRequestBodyCase0Case4 {
   pdf: UpdateMediaContentWithFileAndCaptionRequest;
-  type?: string | undefined;
+  type?: UpdateBlockRequestBodyCase0Case4Type | (string & {}) | undefined;
   in_trash?: boolean | undefined;
 }
 export type UpdateMediaContentWithFileNameAndCaptionRequestCaptionList = Array<RichTextItemRequest>;
@@ -2358,14 +2897,16 @@ export interface UpdateMediaContentWithFileNameAndCaptionRequest {
   file_upload?: FileUploadIdRequest | undefined;
   name?: string | undefined;
 }
+export type UpdateBlockRequestBodyCase0Case5Type = "file";
 export interface UpdateBlockRequestBodyCase0Case5 {
   file: UpdateMediaContentWithFileNameAndCaptionRequest;
-  type?: string | undefined;
+  type?: UpdateBlockRequestBodyCase0Case5Type | (string & {}) | undefined;
   in_trash?: boolean | undefined;
 }
+export type UpdateBlockRequestBodyCase0Case6Type = "audio";
 export interface UpdateBlockRequestBodyCase0Case6 {
   audio: UpdateMediaContentWithFileAndCaptionRequest;
-  type?: string | undefined;
+  type?: UpdateBlockRequestBodyCase0Case6Type | (string & {}) | undefined;
   in_trash?: boolean | undefined;
 }
 export type UpdateBlockRequestBodyCase0Case7CodeRichTextList = Array<RichTextItemRequest>;
@@ -2375,81 +2916,103 @@ export interface UpdateBlockRequestBodyCase0Case7Code {
   language?: LanguageRequest | (string & {}) | undefined;
   caption?: UpdateBlockRequestBodyCase0Case7CodeCaptionList | undefined;
 }
+export type UpdateBlockRequestBodyCase0Case7Type = "code";
 export interface UpdateBlockRequestBodyCase0Case7 {
   code: UpdateBlockRequestBodyCase0Case7Code;
-  type?: string | undefined;
+  type?: UpdateBlockRequestBodyCase0Case7Type | (string & {}) | undefined;
   in_trash?: boolean | undefined;
 }
+export type UpdateBlockRequestBodyCase0Case8Type = "equation";
 export interface UpdateBlockRequestBodyCase0Case8 {
   equation: ContentWithExpressionRequest;
-  type?: string | undefined;
+  type?: UpdateBlockRequestBodyCase0Case8Type | (string & {}) | undefined;
   in_trash?: boolean | undefined;
 }
+export type UpdateBlockRequestBodyCase0Case9Type = "divider";
 export interface UpdateBlockRequestBodyCase0Case9 {
   divider: unknown;
-  type?: string | undefined;
+  type?: UpdateBlockRequestBodyCase0Case9Type | (string & {}) | undefined;
   in_trash?: boolean | undefined;
 }
+export type UpdateBlockRequestBodyCase0Case10Type = "breadcrumb";
 export interface UpdateBlockRequestBodyCase0Case10 {
   breadcrumb: unknown;
-  type?: string | undefined;
+  type?: UpdateBlockRequestBodyCase0Case10Type | (string & {}) | undefined;
   in_trash?: boolean | undefined;
 }
+export type UpdateBlockRequestBodyCase0Case11Type = "tab";
 export interface UpdateBlockRequestBodyCase0Case11 {
   tab: unknown;
-  type?: string | undefined;
+  type?: UpdateBlockRequestBodyCase0Case11Type | (string & {}) | undefined;
   in_trash?: boolean | undefined;
 }
 export type UpdateBlockRequestBodyCase0Case12TableOfContents =
   BlockObjectRequestWithoutChildrenCase12TableOfContents;
+export type UpdateBlockRequestBodyCase0Case12Type = "table_of_contents";
 export interface UpdateBlockRequestBodyCase0Case12 {
   table_of_contents: BlockObjectRequestWithoutChildrenCase12TableOfContents;
-  type?: string | undefined;
+  type?: UpdateBlockRequestBodyCase0Case12Type | (string & {}) | undefined;
   in_trash?: boolean | undefined;
 }
-export type UpdateBlockRequestBodyCase0Case13LinkToPageCase0 =
-  BlockObjectRequestWithoutChildrenCase13LinkToPageCase0;
-export type UpdateBlockRequestBodyCase0Case13LinkToPageCase1 =
-  BlockObjectRequestWithoutChildrenCase13LinkToPageCase1;
-export type UpdateBlockRequestBodyCase0Case13LinkToPageCase2 =
-  BlockObjectRequestWithoutChildrenCase13LinkToPageCase2;
+export type UpdateBlockRequestBodyCase0Case13LinkToPageCase0Type = "page_id";
+export interface UpdateBlockRequestBodyCase0Case13LinkToPageCase0 {
+  page_id: string;
+  type?: UpdateBlockRequestBodyCase0Case13LinkToPageCase0Type | (string & {}) | undefined;
+}
+export type UpdateBlockRequestBodyCase0Case13LinkToPageCase1Type = "database_id";
+export interface UpdateBlockRequestBodyCase0Case13LinkToPageCase1 {
+  database_id: string;
+  type?: UpdateBlockRequestBodyCase0Case13LinkToPageCase1Type | (string & {}) | undefined;
+}
+export type UpdateBlockRequestBodyCase0Case13LinkToPageCase2Type = "comment_id";
+export interface UpdateBlockRequestBodyCase0Case13LinkToPageCase2 {
+  comment_id: string;
+  type?: UpdateBlockRequestBodyCase0Case13LinkToPageCase2Type | (string & {}) | undefined;
+}
 export type UpdateBlockRequestBodyCase0Case13LinkToPage =
-  | BlockObjectRequestWithoutChildrenCase13LinkToPageCase0
-  | BlockObjectRequestWithoutChildrenCase13LinkToPageCase1
-  | BlockObjectRequestWithoutChildrenCase13LinkToPageCase2;
+  | UpdateBlockRequestBodyCase0Case13LinkToPageCase0
+  | UpdateBlockRequestBodyCase0Case13LinkToPageCase1
+  | UpdateBlockRequestBodyCase0Case13LinkToPageCase2;
+export type UpdateBlockRequestBodyCase0Case13Type = "link_to_page";
 export interface UpdateBlockRequestBodyCase0Case13 {
   link_to_page: UpdateBlockRequestBodyCase0Case13LinkToPage;
-  type?: string | undefined;
+  type?: UpdateBlockRequestBodyCase0Case13Type | (string & {}) | undefined;
   in_trash?: boolean | undefined;
 }
+export type UpdateBlockRequestBodyCase0Case14Type = "table_row";
 export interface UpdateBlockRequestBodyCase0Case14 {
   table_row: ContentWithTableRowRequest;
-  type?: string | undefined;
+  type?: UpdateBlockRequestBodyCase0Case14Type | (string & {}) | undefined;
   in_trash?: boolean | undefined;
 }
+export type UpdateBlockRequestBodyCase0Case15Type = "custom_block";
 export interface UpdateBlockRequestBodyCase0Case15 {
   custom_block: CustomBlockConfigurationRequest;
-  type?: string | undefined;
+  type?: UpdateBlockRequestBodyCase0Case15Type | (string & {}) | undefined;
   in_trash?: boolean | undefined;
 }
+export type UpdateBlockRequestBodyCase0Case16Type = "heading_1";
 export interface UpdateBlockRequestBodyCase0Case16 {
   heading_1: HeaderContentWithRichTextAndColorRequest;
-  type?: string | undefined;
+  type?: UpdateBlockRequestBodyCase0Case16Type | (string & {}) | undefined;
   in_trash?: boolean | undefined;
 }
+export type UpdateBlockRequestBodyCase0Case17Type = "heading_2";
 export interface UpdateBlockRequestBodyCase0Case17 {
   heading_2: HeaderContentWithRichTextAndColorRequest;
-  type?: string | undefined;
+  type?: UpdateBlockRequestBodyCase0Case17Type | (string & {}) | undefined;
   in_trash?: boolean | undefined;
 }
+export type UpdateBlockRequestBodyCase0Case18Type = "heading_3";
 export interface UpdateBlockRequestBodyCase0Case18 {
   heading_3: HeaderContentWithRichTextAndColorRequest;
-  type?: string | undefined;
+  type?: UpdateBlockRequestBodyCase0Case18Type | (string & {}) | undefined;
   in_trash?: boolean | undefined;
 }
+export type UpdateBlockRequestBodyCase0Case19Type = "heading_4";
 export interface UpdateBlockRequestBodyCase0Case19 {
   heading_4: HeaderContentWithRichTextAndColorRequest;
-  type?: string | undefined;
+  type?: UpdateBlockRequestBodyCase0Case19Type | (string & {}) | undefined;
   in_trash?: boolean | undefined;
 }
 export type ContentWithRichTextColorAndIconUpdateRequestRichTextList = Array<RichTextItemRequest>;
@@ -2458,24 +3021,28 @@ export interface ContentWithRichTextColorAndIconUpdateRequest {
   icon?: PageIconRequest | undefined;
   color?: ApiColor | (string & {}) | undefined;
 }
+export type UpdateBlockRequestBodyCase0Case20Type = "paragraph";
 export interface UpdateBlockRequestBodyCase0Case20 {
   paragraph: ContentWithRichTextColorAndIconUpdateRequest;
-  type?: string | undefined;
+  type?: UpdateBlockRequestBodyCase0Case20Type | (string & {}) | undefined;
   in_trash?: boolean | undefined;
 }
+export type UpdateBlockRequestBodyCase0Case21Type = "bulleted_list_item";
 export interface UpdateBlockRequestBodyCase0Case21 {
   bulleted_list_item: ContentWithRichTextAndColorRequest;
-  type?: string | undefined;
+  type?: UpdateBlockRequestBodyCase0Case21Type | (string & {}) | undefined;
   in_trash?: boolean | undefined;
 }
+export type UpdateBlockRequestBodyCase0Case22Type = "numbered_list_item";
 export interface UpdateBlockRequestBodyCase0Case22 {
   numbered_list_item: ContentWithRichTextAndColorRequest;
-  type?: string | undefined;
+  type?: UpdateBlockRequestBodyCase0Case22Type | (string & {}) | undefined;
   in_trash?: boolean | undefined;
 }
+export type UpdateBlockRequestBodyCase0Case23Type = "quote";
 export interface UpdateBlockRequestBodyCase0Case23 {
   quote: ContentWithRichTextAndColorRequest;
-  type?: string | undefined;
+  type?: UpdateBlockRequestBodyCase0Case23Type | (string & {}) | undefined;
   in_trash?: boolean | undefined;
 }
 export type UpdateBlockRequestBodyCase0Case24ToDoRichTextList = Array<RichTextItemRequest>;
@@ -2484,19 +3051,22 @@ export interface UpdateBlockRequestBodyCase0Case24ToDo {
   checked?: boolean | undefined;
   color?: ApiColor | (string & {}) | undefined;
 }
+export type UpdateBlockRequestBodyCase0Case24Type = "to_do";
 export interface UpdateBlockRequestBodyCase0Case24 {
   to_do: UpdateBlockRequestBodyCase0Case24ToDo;
-  type?: string | undefined;
+  type?: UpdateBlockRequestBodyCase0Case24Type | (string & {}) | undefined;
   in_trash?: boolean | undefined;
 }
+export type UpdateBlockRequestBodyCase0Case25Type = "toggle";
 export interface UpdateBlockRequestBodyCase0Case25 {
   toggle: ContentWithRichTextAndColorRequest;
-  type?: string | undefined;
+  type?: UpdateBlockRequestBodyCase0Case25Type | (string & {}) | undefined;
   in_trash?: boolean | undefined;
 }
+export type UpdateBlockRequestBodyCase0Case26Type = "template";
 export interface UpdateBlockRequestBodyCase0Case26 {
   template: ContentWithRichTextRequest;
-  type?: string | undefined;
+  type?: UpdateBlockRequestBodyCase0Case26Type | (string & {}) | undefined;
   in_trash?: boolean | undefined;
 }
 export type UpdateBlockRequestBodyCase0Case27CalloutRichTextList = Array<RichTextItemRequest>;
@@ -2505,33 +3075,41 @@ export interface UpdateBlockRequestBodyCase0Case27Callout {
   icon?: PageIconRequest | undefined;
   color?: ApiColor | (string & {}) | undefined;
 }
+export type UpdateBlockRequestBodyCase0Case27Type = "callout";
 export interface UpdateBlockRequestBodyCase0Case27 {
   callout: UpdateBlockRequestBodyCase0Case27Callout;
-  type?: string | undefined;
+  type?: UpdateBlockRequestBodyCase0Case27Type | (string & {}) | undefined;
   in_trash?: boolean | undefined;
 }
-export type UpdateBlockRequestBodyCase0Case28SyncedBlockSyncedFrom =
-  BlockObjectRequestWithoutChildrenCase28SyncedBlockSyncedFrom;
-export type UpdateBlockRequestBodyCase0Case28SyncedBlock =
-  BlockObjectRequestWithoutChildrenCase28SyncedBlock;
+export type UpdateBlockRequestBodyCase0Case28SyncedBlockSyncedFromType = "block_id";
+export interface UpdateBlockRequestBodyCase0Case28SyncedBlockSyncedFrom {
+  block_id: string;
+  type?: UpdateBlockRequestBodyCase0Case28SyncedBlockSyncedFromType | (string & {}) | undefined;
+}
+export interface UpdateBlockRequestBodyCase0Case28SyncedBlock {
+  synced_from: UpdateBlockRequestBodyCase0Case28SyncedBlockSyncedFrom | null;
+}
+export type UpdateBlockRequestBodyCase0Case28Type = "synced_block";
 export interface UpdateBlockRequestBodyCase0Case28 {
-  synced_block: BlockObjectRequestWithoutChildrenCase28SyncedBlock;
-  type?: string | undefined;
+  synced_block: UpdateBlockRequestBodyCase0Case28SyncedBlock;
+  type?: UpdateBlockRequestBodyCase0Case28Type | (string & {}) | undefined;
   in_trash?: boolean | undefined;
 }
 export interface UpdateBlockRequestBodyCase0Case29Table {
   has_column_header?: boolean | undefined;
   has_row_header?: boolean | undefined;
 }
+export type UpdateBlockRequestBodyCase0Case29Type = "table";
 export interface UpdateBlockRequestBodyCase0Case29 {
   table: UpdateBlockRequestBodyCase0Case29Table;
-  type?: string | undefined;
+  type?: UpdateBlockRequestBodyCase0Case29Type | (string & {}) | undefined;
   in_trash?: boolean | undefined;
 }
 export type UpdateBlockRequestBodyCase0Case30Column = ColumnResponse;
+export type UpdateBlockRequestBodyCase0Case30Type = "column";
 export interface UpdateBlockRequestBodyCase0Case30 {
   column: ColumnResponse;
-  type?: string | undefined;
+  type?: UpdateBlockRequestBodyCase0Case30Type | (string & {}) | undefined;
   in_trash?: boolean | undefined;
 }
 export type UpdateBlockRequestBodyCase0 =

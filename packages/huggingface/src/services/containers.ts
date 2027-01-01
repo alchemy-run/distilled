@@ -235,13 +235,15 @@ export interface GetBucketDetailsResponse {
   cdnRegions: GetBucketDetailsResponseCdnRegionsList;
   resourceGroup?: GetBucketDetailsResponseResourceGroup | undefined;
 }
+/** Returns json information about the XET file info */
+export type GetFileMetadataRequestAccept = "application/vnd.xet-fileinfo+json";
 export interface GetFileMetadataRequest {
   namespace: string;
   repo: string;
   path: string;
   noContentDisposition?: string | undefined;
   download?: string | undefined;
-  accept?: string | undefined;
+  accept?: GetFileMetadataRequestAccept | (string & {}) | undefined;
 }
 export interface GetFileMetadataResponse {
   /** The XET hash of the file */
@@ -372,11 +374,13 @@ export interface ListPathsInfoResponseBodyItem {
 }
 export type ListPathsInfoResponseBodyList = Array<ListPathsInfoResponseBodyItem>;
 export type ListPathsInfoResponse = ListPathsInfoResponseBodyList;
+/** The registry's URL, as in its challenge -- placed in the JWT `aud` claim. */
+export type RegistryTokenRequestService = "https://cr.hf.co";
 export type RegistryTokenRequestScopeCase1List = Array<string>;
 /** Docker Distribution scope(s), e.g. `repository:org/img:push,pull`. May be repeated. */
 export type RegistryTokenRequestScope = string | RegistryTokenRequestScopeCase1List;
 export interface RegistryTokenRequest {
-  service: string;
+  service: RegistryTokenRequestService | (string & {});
   scope?: RegistryTokenRequestScope | undefined;
 }
 export interface RegistryTokenResponse {

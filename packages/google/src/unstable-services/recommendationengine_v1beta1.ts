@@ -1276,12 +1276,13 @@ export type PredictProjectsLocationsCatalogsEventStoresPlacementsError =
   | ServiceDisabled
   | GcpOpError;
 /** Makes a recommendation prediction. If using API Key based authentication, the API Key must be registered using the PredictionApiKeyRegistry service. [Learn more](https://cloud.google.com/recommendations-ai/docs/setting-up#register-key). */
-export const predictProjectsLocationsCatalogsEventStoresPlacements: API.OperationMethod<
+export const predictProjectsLocationsCatalogsEventStoresPlacements: API.PaginatedOperationMethod<
   PredictProjectsLocationsCatalogsEventStoresPlacementsRequest,
   GoogleCloudRecommendationengineV1beta1PredictResponse,
   PredictProjectsLocationsCatalogsEventStoresPlacementsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudRecommendationengineV1beta1PredictResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     322,
     __c20,
@@ -1298,7 +1299,8 @@ export const predictProjectsLocationsCatalogsEventStoresPlacements: API.Operatio
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "PredictProjectsLocationsCatalogsEventStoresPlacements",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type PurgeProjectsLocationsCatalogsEventStoresUserEventsError =
   | NotFound

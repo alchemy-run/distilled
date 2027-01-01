@@ -25,6 +25,8 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
+/** Enable or disable one agent, equivalent to `PATCH /v1/agents/:agent_id/status`. */
+export type BatchAgentsRequestOperationsItemCase0Action = "update_status";
 /** The agent ID (a UUID), or `notion_ai` for the personal agent. Endpoint-specific restrictions still apply. */
 export type BatchAgentsRequestOperationsItemCase0AgentId = "notion_ai" | (string & {});
 /** "active" to re-enable an agent disabled through this API, or "disabled" to turn it off. */
@@ -36,12 +38,14 @@ export interface BatchAgentsRequestOperationsItemCase0Fields {
 }
 export interface BatchAgentsRequestOperationsItemCase0 {
   /** Enable or disable one agent, equivalent to `PATCH /v1/agents/:agent_id/status`. */
-  action: string;
+  action: BatchAgentsRequestOperationsItemCase0Action;
   /** The agent ID (a UUID), or `notion_ai` for the personal agent. Endpoint-specific restrictions still apply. */
   agent_id: BatchAgentsRequestOperationsItemCase0AgentId;
   /** The status to apply to this agent. */
   fields: BatchAgentsRequestOperationsItemCase0Fields;
 }
+/** Set or clear one agent's credit limit, equivalent to `PATCH /v1/agents/:agent_id/credit_limit`. Requires a personal access token whose user has full access to the agent. */
+export type BatchAgentsRequestOperationsItemCase1Action = "update_credit_limit";
 /** The agent ID (a UUID), or `notion_ai` for the personal agent. Endpoint-specific restrictions still apply. */
 export type BatchAgentsRequestOperationsItemCase1AgentId = "notion_ai" | (string & {});
 /** The credit limit to apply to this agent. */
@@ -51,17 +55,19 @@ export interface BatchAgentsRequestOperationsItemCase1Fields {
 }
 export interface BatchAgentsRequestOperationsItemCase1 {
   /** Set or clear one agent's credit limit, equivalent to `PATCH /v1/agents/:agent_id/credit_limit`. Requires a personal access token whose user has full access to the agent. */
-  action: string;
+  action: BatchAgentsRequestOperationsItemCase1Action;
   /** The agent ID (a UUID), or `notion_ai` for the personal agent. Endpoint-specific restrictions still apply. */
   agent_id: BatchAgentsRequestOperationsItemCase1AgentId;
   /** The credit limit to apply to this agent. */
   fields: BatchAgentsRequestOperationsItemCase1Fields;
 }
+/** Soft-delete one agent, equivalent to `DELETE /v1/agents/:agent_id`. */
+export type BatchAgentsRequestOperationsItemCase2Action = "delete";
 /** The agent ID (a UUID), or `notion_ai` for the personal agent. Endpoint-specific restrictions still apply. */
 export type BatchAgentsRequestOperationsItemCase2AgentId = "notion_ai" | (string & {});
 export interface BatchAgentsRequestOperationsItemCase2 {
   /** Soft-delete one agent, equivalent to `DELETE /v1/agents/:agent_id`. */
-  action: string;
+  action: BatchAgentsRequestOperationsItemCase2Action;
   /** The agent ID (a UUID), or `notion_ai` for the personal agent. Endpoint-specific restrictions still apply. */
   agent_id: BatchAgentsRequestOperationsItemCase2AgentId;
 }
@@ -76,6 +82,7 @@ export interface BatchAgentsRequest {
   /** The operations to apply, at least one and at most 100. Operations are applied in the order given, and the batch is not atomic: each operation succeeds or fails on its own, and per-operation outcomes are reported in the async task's result. */
   operations: BatchAgentsRequestOperationsList;
 }
+export type BatchAgentsResponseObject = "async_task";
 export type BatchAgentsResponseOperationSurface = "rest" | "mcp";
 export interface BatchAgentsResponseOperation {
   surface: BatchAgentsResponseOperationSurface;
@@ -83,7 +90,7 @@ export interface BatchAgentsResponseOperation {
 }
 export type BatchAgentsResponseStatus = "queued" | "running" | "retrying";
 export interface BatchAgentsResponse {
-  object: string;
+  object: BatchAgentsResponseObject;
   id: string;
   status_url: string;
   created_time: string;
@@ -94,10 +101,12 @@ export interface BatchAgentsResponse {
 export interface DeleteAgentRequest {
   agent_id: string;
 }
+/** Always "deleted": the agent has been soft-deleted (recoverable). */
+export type DeleteAgentResponseStatus = "deleted";
 export interface DeleteAgentResponse {
   agent_id: string;
   /** Always "deleted": the agent has been soft-deleted (recoverable). */
-  status: string;
+  status: DeleteAgentResponseStatus;
   /** ISO 8601 timestamp of when the agent was deleted. */
   deleted_at: string;
 }
@@ -105,6 +114,8 @@ export interface GetAgentRequest {
   agent_id: string;
   verbose?: boolean | undefined;
 }
+/** Always `agent` */
+export type AgentObjectResponseObject = "agent";
 export type AgentObjectResponseId = "notion_ai" | (string & {});
 /** What kind of agent this is: "notion_ai" is the personal agent; "custom_agent" is a standalone agent you chat with; "autofill_custom_agent" fills a database property; "external" runs through an external provider. */
 export type AgentObjectResponseAgentType =
@@ -112,12 +123,16 @@ export type AgentObjectResponseAgentType =
   | "custom_agent"
   | "autofill_custom_agent"
   | "external";
+/** Type of icon. In this case, an emoji. */
+export type EmojiPageIconResponseType = "emoji";
 export interface EmojiPageIconResponse {
   /** Type of icon. In this case, an emoji. */
-  type: string;
+  type: EmojiPageIconResponseType;
   /** The emoji character used as the icon. */
   emoji: string;
 }
+/** Type of icon. In this case, a file. */
+export type FilePageIconResponseType = "file";
 export interface InternalFileResponse {
   /** The URL of the file. */
   url: string;
@@ -126,10 +141,12 @@ export interface InternalFileResponse {
 }
 export interface FilePageIconResponse {
   /** Type of icon. In this case, a file. */
-  type: string;
+  type: FilePageIconResponseType;
   /** The file URL for the icon. */
   file: InternalFileResponse;
 }
+/** Type of icon. In this case, an external URL. */
+export type ExternalPageIconResponseType = "external";
 /** The external URL for the icon. */
 export interface ExternalPageIconResponseExternal {
   /** The URL of the external file or resource. */
@@ -137,10 +154,12 @@ export interface ExternalPageIconResponseExternal {
 }
 export interface ExternalPageIconResponse {
   /** Type of icon. In this case, an external URL. */
-  type: string;
+  type: ExternalPageIconResponseType;
   /** The external URL for the icon. */
   external: ExternalPageIconResponseExternal;
 }
+/** Type of icon. In this case, a custom emoji. */
+export type CustomEmojiPageIconResponseType = "custom_emoji";
 export interface CustomEmojiResponse {
   /** The ID of the custom emoji. */
   id: string;
@@ -151,10 +170,12 @@ export interface CustomEmojiResponse {
 }
 export interface CustomEmojiPageIconResponse {
   /** Type of icon. In this case, a custom emoji. */
-  type: string;
+  type: CustomEmojiPageIconResponseType;
   /** The custom emoji details for the icon. */
   custom_emoji: CustomEmojiResponse;
 }
+/** Type of icon. In this case, a Notion native icon. */
+export type IconPageIconResponseType = "icon";
 /** One of: `gray`, `lightgray`, `brown`, `yellow`, `orange`, `green`, `blue`, `purple`, `pink`, `red` */
 export type NoticonColor =
   | "gray"
@@ -175,7 +196,7 @@ export interface NoticonIconResponse {
 }
 export interface IconPageIconResponse {
   /** Type of icon. In this case, a Notion native icon. */
-  type: string;
+  type: IconPageIconResponseType;
   /** The Notion native icon, specified by name and color. */
   icon: NoticonIconResponse;
 }
@@ -185,6 +206,8 @@ export type PageIconResponse =
   | ExternalPageIconResponse
   | CustomEmojiPageIconResponse
   | IconPageIconResponse;
+/** Type of icon. In this case, a custom agent avatar. */
+export type AgentIconResponseCase1Type = "custom_agent_avatar";
 /** The static and animated URLs for the agent avatar. */
 export interface AgentIconResponseCase1CustomAgentAvatar {
   /** The URL of the static custom agent avatar. */
@@ -194,57 +217,77 @@ export interface AgentIconResponseCase1CustomAgentAvatar {
 }
 export interface AgentIconResponseCase1 {
   /** Type of icon. In this case, a custom agent avatar. */
-  type: string;
+  type: AgentIconResponseCase1Type;
   /** The static and animated URLs for the agent avatar. */
   custom_agent_avatar: AgentIconResponseCase1CustomAgentAvatar;
 }
 export type AgentIconResponse = PageIconResponse | AgentIconResponseCase1;
+/** Always `auto` */
+export type AgentModelResponseCase0Mode = "auto";
 export interface AgentModelResponseCase0 {
   /** Always `auto` */
-  mode: string;
+  mode: AgentModelResponseCase0Mode;
 }
+/** Always `pinned` */
+export type AgentModelResponseCase1Mode = "pinned";
 export interface AgentModelResponseCase1 {
   /** Always `pinned` */
-  mode: string;
+  mode: AgentModelResponseCase1Mode;
   /** The public model this agent maps to (e.g. "claude-sonnet-5"), or null for a pre-release / early-access model. */
   id: string | null;
 }
 export type AgentModelResponse = AgentModelResponseCase0 | AgentModelResponseCase1;
+/** Always `notion` */
+export type AgentConnectionResponseCase0Type = "notion";
+/** Always `page` */
+export type AgentConnectionResponseCase0PermissionsItemTargetCase0Type = "page";
 export interface AgentConnectionResponseCase0PermissionsItemTargetCase0 {
   /** Always `page` */
-  type: string;
+  type: AgentConnectionResponseCase0PermissionsItemTargetCase0Type;
   id: string;
 }
+/** Always `database_property` */
+export type AgentConnectionResponseCase0PermissionsItemTargetCase1Type = "database_property";
 export interface AgentConnectionResponseCase0PermissionsItemTargetCase1 {
   /** Always `database_property` */
-  type: string;
+  type: AgentConnectionResponseCase0PermissionsItemTargetCase1Type;
   data_source_id: string;
   property_id: string;
 }
+/** Always `agent` */
+export type AgentConnectionResponseCase0PermissionsItemTargetCase2Type = "agent";
 export interface AgentConnectionResponseCase0PermissionsItemTargetCase2 {
   /** Always `agent` */
-  type: string;
+  type: AgentConnectionResponseCase0PermissionsItemTargetCase2Type;
   id: string;
 }
+/** Always `workspace` */
+export type AgentConnectionResponseCase0PermissionsItemTargetCase3Type = "workspace";
 export interface AgentConnectionResponseCase0PermissionsItemTargetCase3 {
   /** Always `workspace` */
-  type: string;
+  type: AgentConnectionResponseCase0PermissionsItemTargetCase3Type;
 }
+/** Always `owner_private_pages` */
+export type AgentConnectionResponseCase0PermissionsItemTargetCase4Type = "owner_private_pages";
 export interface AgentConnectionResponseCase0PermissionsItemTargetCase4 {
   /** Always `owner_private_pages` */
-  type: string;
+  type: AgentConnectionResponseCase0PermissionsItemTargetCase4Type;
 }
+/** Always `web_search` */
+export type AgentConnectionResponseCase0PermissionsItemTargetCase5Type = "web_search";
 export type AgentConnectionResponseCase0PermissionsItemTargetCase5AllowedDomainsList =
   Array<string>;
 export interface AgentConnectionResponseCase0PermissionsItemTargetCase5 {
   /** Always `web_search` */
-  type: string;
+  type: AgentConnectionResponseCase0PermissionsItemTargetCase5Type;
   /** Domains web search is restricted to, or null when unrestricted. */
   allowed_domains: AgentConnectionResponseCase0PermissionsItemTargetCase5AllowedDomainsList | null;
 }
+/** Always `notion_help_docs_search` */
+export type AgentConnectionResponseCase0PermissionsItemTargetCase6Type = "notion_help_docs_search";
 export interface AgentConnectionResponseCase0PermissionsItemTargetCase6 {
   /** Always `notion_help_docs_search` */
-  type: string;
+  type: AgentConnectionResponseCase0PermissionsItemTargetCase6Type;
 }
 export type AgentConnectionResponseCase0PermissionsItemTarget =
   | AgentConnectionResponseCase0PermissionsItemTargetCase0
@@ -265,30 +308,45 @@ export type AgentConnectionResponseCase0PermissionsList =
   Array<AgentConnectionResponseCase0PermissionsItem>;
 export interface AgentConnectionResponseCase0 {
   /** Always `notion` */
-  type: string;
+  type: AgentConnectionResponseCase0Type;
   name: string;
   account: unknown | null;
   permissions: AgentConnectionResponseCase0PermissionsList;
 }
+/** Always `slack` */
+export type AgentConnectionResponseCase1Type = "slack";
+/** Always `slack_workspace` */
+export type AgentConnectionResponseCase1AccountCase0Type = "slack_workspace";
 export interface AgentConnectionResponseCase1AccountCase0 {
   /** Always `slack_workspace` */
-  type: string;
+  type: AgentConnectionResponseCase1AccountCase0Type;
   team_id: string;
 }
+/** Always `hidden` */
+export type AgentConnectionResponseCase1AccountCase1 = "hidden";
 /** The linked Slack workspace, null when none is linked, or "hidden" when the caller lacks edit access to the agent. */
-export type AgentConnectionResponseCase1Account = AgentConnectionResponseCase1AccountCase0 | string;
+export type AgentConnectionResponseCase1Account =
+  | AgentConnectionResponseCase1AccountCase0
+  | AgentConnectionResponseCase1AccountCase1;
+/** Always `slack_channel` */
+export type AgentConnectionResponseCase1PermissionsItemTargetCase0Type = "slack_channel";
 export interface AgentConnectionResponseCase1PermissionsItemTargetCase0 {
   /** Always `slack_channel` */
-  type: string;
+  type: AgentConnectionResponseCase1PermissionsItemTargetCase0Type;
   id: string;
 }
+/** Always `slack_all_public_channels` */
+export type AgentConnectionResponseCase1PermissionsItemTargetCase1Type =
+  "slack_all_public_channels";
 export interface AgentConnectionResponseCase1PermissionsItemTargetCase1 {
   /** Always `slack_all_public_channels` */
-  type: string;
+  type: AgentConnectionResponseCase1PermissionsItemTargetCase1Type;
 }
+/** Always `slack_all_channels` */
+export type AgentConnectionResponseCase1PermissionsItemTargetCase2Type = "slack_all_channels";
 export interface AgentConnectionResponseCase1PermissionsItemTargetCase2 {
   /** Always `slack_all_channels` */
-  type: string;
+  type: AgentConnectionResponseCase1PermissionsItemTargetCase2Type;
 }
 export type AgentConnectionResponseCase1PermissionsItemTarget =
   | AgentConnectionResponseCase1PermissionsItemTargetCase0
@@ -305,27 +363,39 @@ export type AgentConnectionResponseCase1PermissionsList =
   Array<AgentConnectionResponseCase1PermissionsItem>;
 export interface AgentConnectionResponseCase1 {
   /** Always `slack` */
-  type: string;
+  type: AgentConnectionResponseCase1Type;
   name: string;
   /** The linked Slack workspace, null when none is linked, or "hidden" when the caller lacks edit access to the agent. */
   account: AgentConnectionResponseCase1Account | null;
   permissions: AgentConnectionResponseCase1PermissionsList;
 }
+/** Always `discord` */
+export type AgentConnectionResponseCase2Type = "discord";
+/** Always `discord_server` */
+export type AgentConnectionResponseCase2AccountCase0Type = "discord_server";
 export interface AgentConnectionResponseCase2AccountCase0 {
   /** Always `discord_server` */
-  type: string;
+  type: AgentConnectionResponseCase2AccountCase0Type;
   id: string;
 }
+/** Always `hidden` */
+export type AgentConnectionResponseCase2AccountCase1 = "hidden";
 /** The linked Discord server, null when none is linked, or "hidden" when the caller lacks edit access to the agent. */
-export type AgentConnectionResponseCase2Account = AgentConnectionResponseCase2AccountCase0 | string;
+export type AgentConnectionResponseCase2Account =
+  | AgentConnectionResponseCase2AccountCase0
+  | AgentConnectionResponseCase2AccountCase1;
+/** Always `discord_channel` */
+export type AgentConnectionResponseCase2PermissionsItemTargetCase0Type = "discord_channel";
 export interface AgentConnectionResponseCase2PermissionsItemTargetCase0 {
   /** Always `discord_channel` */
-  type: string;
+  type: AgentConnectionResponseCase2PermissionsItemTargetCase0Type;
   id: string;
 }
+/** Always `discord_all_channels` */
+export type AgentConnectionResponseCase2PermissionsItemTargetCase1Type = "discord_all_channels";
 export interface AgentConnectionResponseCase2PermissionsItemTargetCase1 {
   /** Always `discord_all_channels` */
-  type: string;
+  type: AgentConnectionResponseCase2PermissionsItemTargetCase1Type;
 }
 export type AgentConnectionResponseCase2PermissionsItemTarget =
   | AgentConnectionResponseCase2PermissionsItemTargetCase0
@@ -341,30 +411,40 @@ export type AgentConnectionResponseCase2PermissionsList =
   Array<AgentConnectionResponseCase2PermissionsItem>;
 export interface AgentConnectionResponseCase2 {
   /** Always `discord` */
-  type: string;
+  type: AgentConnectionResponseCase2Type;
   name: string;
   /** The linked Discord server, null when none is linked, or "hidden" when the caller lacks edit access to the agent. */
   account: AgentConnectionResponseCase2Account | null;
   permissions: AgentConnectionResponseCase2PermissionsList;
 }
+/** Always `mcp_server` */
+export type AgentConnectionResponseCase3Type = "mcp_server";
+/** Always `mcp_server` */
+export type AgentConnectionResponseCase3AccountCase0Type = "mcp_server";
 export interface AgentConnectionResponseCase3AccountCase0 {
   /** Always `mcp_server` */
-  type: string;
+  type: AgentConnectionResponseCase3AccountCase0Type;
   /** The MCP server host (never the full URL, which can carry credentials or private path components). */
   server_host: string;
 }
+/** Always `hidden` */
+export type AgentConnectionResponseCase3AccountCase1 = "hidden";
 /** The MCP server host, null when none is linked, or "hidden" when the caller lacks edit access to the agent. */
-export type AgentConnectionResponseCase3Account = AgentConnectionResponseCase3AccountCase0 | string;
+export type AgentConnectionResponseCase3Account =
+  | AgentConnectionResponseCase3AccountCase0
+  | AgentConnectionResponseCase3AccountCase1;
 export interface AgentConnectionResponseCase3EnabledToolsCase0Item {
   name: string;
   title: string | null;
 }
 export type AgentConnectionResponseCase3EnabledToolsCase0List =
   Array<AgentConnectionResponseCase3EnabledToolsCase0Item>;
+/** Always `hidden` */
+export type AgentConnectionResponseCase3EnabledToolsCase1 = "hidden";
 /** The tools the agent may call, null when all tools are enabled (including any the server adds later), or "hidden" when the caller lacks edit access to the agent. */
 export type AgentConnectionResponseCase3EnabledTools =
   | AgentConnectionResponseCase3EnabledToolsCase0List
-  | string;
+  | AgentConnectionResponseCase3EnabledToolsCase1;
 /** Whether read / write tool calls run without a confirmation step. */
 export interface AgentConnectionResponseCase3RunToolsAutomatically {
   /** Whether read tool calls run without a confirmation step. */
@@ -374,7 +454,7 @@ export interface AgentConnectionResponseCase3RunToolsAutomatically {
 }
 export interface AgentConnectionResponseCase3 {
   /** Always `mcp_server` */
-  type: string;
+  type: AgentConnectionResponseCase3Type;
   name: string;
   /** The MCP server host, null when none is linked, or "hidden" when the caller lacks edit access to the agent. */
   account: AgentConnectionResponseCase3Account | null;
@@ -383,23 +463,38 @@ export interface AgentConnectionResponseCase3 {
   /** Whether read / write tool calls run without a confirmation step. */
   run_tools_automatically: AgentConnectionResponseCase3RunToolsAutomatically;
 }
-export type AgentConnectionResponseCase4AccountCase0 = AgentConnectionResponseCase3AccountCase0;
+/** Always `custom_mcp_server` */
+export type AgentConnectionResponseCase4Type = "custom_mcp_server";
+/** Always `mcp_server` */
+export type AgentConnectionResponseCase4AccountCase0Type = "mcp_server";
+export interface AgentConnectionResponseCase4AccountCase0 {
+  /** Always `mcp_server` */
+  type: AgentConnectionResponseCase4AccountCase0Type;
+  /** The MCP server host (never the full URL, which can carry credentials or private path components). */
+  server_host: string;
+}
+/** Always `hidden` */
+export type AgentConnectionResponseCase4AccountCase1 = "hidden";
 /** The MCP server host, null when none is linked, or "hidden" when the caller lacks edit access to the agent. */
-export type AgentConnectionResponseCase4Account = AgentConnectionResponseCase3AccountCase0 | string;
+export type AgentConnectionResponseCase4Account =
+  | AgentConnectionResponseCase4AccountCase0
+  | AgentConnectionResponseCase4AccountCase1;
 export type AgentConnectionResponseCase4EnabledToolsCase0Item =
   AgentConnectionResponseCase3EnabledToolsCase0Item;
 export type AgentConnectionResponseCase4EnabledToolsCase0List =
   Array<AgentConnectionResponseCase3EnabledToolsCase0Item>;
+/** Always `hidden` */
+export type AgentConnectionResponseCase4EnabledToolsCase1 = "hidden";
 /** The tools the agent may call, null when all tools are enabled (including any the server adds later), or "hidden" when the caller lacks edit access to the agent. */
 export type AgentConnectionResponseCase4EnabledTools =
   | AgentConnectionResponseCase4EnabledToolsCase0List
-  | string;
+  | AgentConnectionResponseCase4EnabledToolsCase1;
 /** Whether read / write tool calls run without a confirmation step. */
 export type AgentConnectionResponseCase4RunToolsAutomatically =
   AgentConnectionResponseCase3RunToolsAutomatically;
 export interface AgentConnectionResponseCase4 {
   /** Always `custom_mcp_server` */
-  type: string;
+  type: AgentConnectionResponseCase4Type;
   name: string;
   /** The MCP server host, null when none is linked, or "hidden" when the caller lacks edit access to the agent. */
   account: AgentConnectionResponseCase4Account | null;
@@ -499,11 +594,15 @@ export type AgentObjectResponsePauseReason =
   | "internal_error"
   | "needs_user_review"
   | "tool_unavailable";
+/** Always `user` */
+export type AgentObjectResponseCreatedByObject = "user";
+/** Always `user` */
+export type AgentObjectResponseCreatedByType = "user";
 export interface AgentObjectResponseCreatedBy {
   /** Always `user` */
-  object: string;
+  object: AgentObjectResponseCreatedByObject;
   /** Always `user` */
-  type: string;
+  type: AgentObjectResponseCreatedByType;
   /** The ID of the user that created this agent. */
   id: string;
 }
@@ -515,29 +614,39 @@ export interface AgentVersionResponse {
   /** The ISO 8601 timestamp when this version was published. */
   published_at: string;
 }
+/** Always `hidden` */
+export type AgentObjectResponseHasUnpublishedChangesCase1 = "hidden";
 /** Whether the draft has edits not yet in the published version, or "hidden" when the caller lacks edit access to the agent. */
-export type AgentObjectResponseHasUnpublishedChanges = boolean | string;
+export type AgentObjectResponseHasUnpublishedChanges =
+  | boolean
+  | AgentObjectResponseHasUnpublishedChangesCase1;
 /** ISO 8601 timestamp of the agent's most recent run, null if it has never run, or "hidden" when the caller lacks edit access to the agent. */
 export type AgentObjectResponseLastRunTime = "hidden" | (string & {});
 /** ISO 8601 timestamp of the agent's most recent run, null if it has never run, or "hidden" when the caller lacks edit access to the agent. */
 export type AgentObjectResponseLastRunAt = "hidden" | (string & {});
+/** Always `hidden` */
+export type AgentObjectResponseCreditLimitCase1 = "hidden";
 /** The per-agent credit limit that applies to this agent, null when uncapped, or "hidden" when the caller lacks full access to the agent. This is the effective limit computed at runtime, folding in both the agent's own limit and any workspace-admin default. */
-export type AgentObjectResponseCreditLimit = number | string;
+export type AgentObjectResponseCreditLimit = number | AgentObjectResponseCreditLimitCase1;
 /** Days of the week the schedule runs (e.g. "monday"). Present for weekly cadences and monthly weekday restrictions. */
 export type AgentTriggerResponseScheduleWeekdaysList = Array<string>;
 /** Days of the month the schedule runs. Present for monthly monthday restrictions. */
 export type AgentTriggerResponseScheduleMonthdaysList = Array<number>;
 /** Week-of-month ordinals for a monthly weekday restriction (e.g. [2, 3] for the 2nd and 3rd occurrence); -1 means the last week. */
 export type AgentTriggerResponseScheduleWeekNumbersList = Array<number>;
+/** Always `date` */
+export type AgentTriggerResponseScheduleEndCase0Type = "date";
 export interface AgentTriggerResponseScheduleEndCase0 {
   /** Always `date` */
-  type: string;
+  type: AgentTriggerResponseScheduleEndCase0Type;
   /** ISO 8601 timestamp when the schedule stops. */
   end_at: string;
 }
+/** Always `count` */
+export type AgentTriggerResponseScheduleEndCase1Type = "count";
 export interface AgentTriggerResponseScheduleEndCase1 {
   /** Always `count` */
-  type: string;
+  type: AgentTriggerResponseScheduleEndCase1Type;
   /** Number of occurrences after which the schedule stops. */
   occurrences: number;
 }
@@ -584,7 +693,7 @@ export interface AgentTriggerResponse {
 export type AgentObjectResponseTriggersList = Array<AgentTriggerResponse>;
 export interface AgentObjectResponse {
   /** Always `agent` */
-  object: string;
+  object: AgentObjectResponseObject;
   id: AgentObjectResponseId;
   /** What kind of agent this is: "notion_ai" is the personal agent; "custom_agent" is a standalone agent you chat with; "autofill_custom_agent" fills a database property; "external" runs through an external provider. */
   agent_type: AgentObjectResponseAgentType;
@@ -627,6 +736,8 @@ export interface GetAgentInsightsRequest {
   start_time?: number | undefined;
   end_time?: number | undefined;
 }
+/** Always `agent_insights` */
+export type GetAgentInsightsResponseObject = "agent_insights";
 export type GetAgentInsightsResponseId = "notion_ai" | (string & {});
 /** One of: `notion_ai`, `custom_agent`, `autofill_custom_agent` */
 export type GetAgentInsightsResponseAgentType =
@@ -661,11 +772,13 @@ export interface GetAgentInsightsResponseCreatedBy {
   /** One of: `user`, `bot` */
   type: GetAgentInsightsResponseCreatedByType;
 }
+/** Always `hidden` */
+export type GetAgentInsightsResponseCreditLimitCase1 = "hidden";
 /** Enforced per-agent credit limit; null when none is configured, and "hidden" when the caller lacks full access to the agent. */
-export type GetAgentInsightsResponseCreditLimit = number | string;
+export type GetAgentInsightsResponseCreditLimit = number | GetAgentInsightsResponseCreditLimitCase1;
 export interface GetAgentInsightsResponse {
   /** Always `agent_insights` */
-  object: string;
+  object: GetAgentInsightsResponseObject;
   id: GetAgentInsightsResponseId;
   name: string;
   /** One of: `notion_ai`, `custom_agent`, `autofill_custom_agent` */
@@ -681,13 +794,15 @@ export interface GetAgentInsightsResponse {
   /** Number of runs recorded for this agent within the window. */
   runs_completed: number;
 }
+export type AgentPropertyFilterCase0Property = "id";
 export interface AgentPropertyFilterCase0Id {
   equals: string;
 }
 export interface AgentPropertyFilterCase0 {
-  property: string;
+  property: AgentPropertyFilterCase0Property;
   id: AgentPropertyFilterCase0Id;
 }
+export type AgentPropertyFilterCase1Property = "agent_type";
 export type AgentPropertyFilterCase1StringEquals =
   | "notion_ai"
   | "custom_agent"
@@ -696,36 +811,41 @@ export interface AgentPropertyFilterCase1String {
   equals: AgentPropertyFilterCase1StringEquals | (string & {});
 }
 export interface AgentPropertyFilterCase1 {
-  property: string;
+  property: AgentPropertyFilterCase1Property;
   string: AgentPropertyFilterCase1String;
 }
+export type AgentPropertyFilterCase2Property = "created_by";
 export interface AgentPropertyFilterCase2People {
   contains: string;
 }
 export interface AgentPropertyFilterCase2 {
-  property: string;
+  property: AgentPropertyFilterCase2Property;
   people: AgentPropertyFilterCase2People;
 }
+export type AgentPropertyFilterCase3Property = "created_time";
 export interface AgentPropertyFilterCase3Date {
   after?: string | undefined;
   before?: string | undefined;
 }
 export interface AgentPropertyFilterCase3 {
-  property: string;
+  property: AgentPropertyFilterCase3Property;
   date: AgentPropertyFilterCase3Date;
 }
+export type AgentPropertyFilterCase4Property = "favorited";
 export interface AgentPropertyFilterCase4Checkbox {
   equals: boolean;
 }
 export interface AgentPropertyFilterCase4 {
-  property: string;
+  property: AgentPropertyFilterCase4Property;
   checkbox: AgentPropertyFilterCase4Checkbox;
 }
+export type AgentPropertyFilterCase5Property = "connections";
 export type AgentPropertyFilterCase5McpServer = AgentPropertyFilterCase2People;
 export interface AgentPropertyFilterCase5 {
-  property: string;
+  property: AgentPropertyFilterCase5Property;
   mcp_server: AgentPropertyFilterCase2People;
 }
+export type AgentPropertyFilterCase6Property = "status";
 export type AgentPropertyFilterCase6StatusInItem = "active" | "disabled" | "deleted";
 export type AgentPropertyFilterCase6StatusInList = Array<
   AgentPropertyFilterCase6StatusInItem | (string & {})
@@ -734,26 +854,32 @@ export interface AgentPropertyFilterCase6Status {
   in: AgentPropertyFilterCase6StatusInList;
 }
 export interface AgentPropertyFilterCase6 {
-  property: string;
+  property: AgentPropertyFilterCase6Property;
   status: AgentPropertyFilterCase6Status;
 }
+export type AgentPropertyFilterCase7Property = "model_mode";
 export type AgentPropertyFilterCase7SelectEquals = "auto" | "pinned";
 export interface AgentPropertyFilterCase7Select {
   equals: AgentPropertyFilterCase7SelectEquals | (string & {});
 }
 export interface AgentPropertyFilterCase7 {
-  property: string;
+  property: AgentPropertyFilterCase7Property;
   select: AgentPropertyFilterCase7Select;
 }
+export type AgentPropertyFilterCase8Property = "agent_version";
 export interface AgentPropertyFilterCase8Number {
   equals: number;
 }
 export interface AgentPropertyFilterCase8 {
-  property: string;
+  property: AgentPropertyFilterCase8Property;
   number: AgentPropertyFilterCase8Number;
 }
+export type AgentPropertyFilterCase9Property = "last_run_at";
 export type AgentPropertyFilterCase9Date = AgentPropertyFilterCase3Date;
-export type AgentPropertyFilterCase9 = AgentPropertyFilterCase3;
+export interface AgentPropertyFilterCase9 {
+  property: AgentPropertyFilterCase9Property;
+  date: AgentPropertyFilterCase3Date;
+}
 export type AgentPropertyFilter =
   | AgentPropertyFilterCase0
   | AgentPropertyFilterCase1
@@ -764,7 +890,7 @@ export type AgentPropertyFilter =
   | AgentPropertyFilterCase6
   | AgentPropertyFilterCase7
   | AgentPropertyFilterCase8
-  | AgentPropertyFilterCase3;
+  | AgentPropertyFilterCase9;
 export type AgentNestedFilterCase0AndList = Array<AgentPropertyFilter>;
 export interface AgentNestedFilterCase0 {
   and: AgentNestedFilterCase0AndList;
@@ -819,6 +945,12 @@ export interface QueryAgentsRequest {
   /** Whether to include soft-deleted agents. Defaults to false. */
   include_deleted?: boolean | undefined;
 }
+/** Always `list` */
+export type QueryAgentsResponseObject = "list";
+/** Always `agent` */
+export type QueryAgentsResponseType = "agent";
+/** Always `agent` */
+export type QueryAgentsResponseResultsItemCase0Object = "agent";
 /** What kind of agent this is: "custom_agent" is a standalone agent you chat with; "autofill_custom_agent" fills a database property. */
 export type QueryAgentsResponseResultsItemCase0AgentType = "custom_agent" | "autofill_custom_agent";
 /** Integrations the agent is connected to (Notion, Slack, Discord, MCP servers, and other connectors), each with an account and per-target permissions. */
@@ -854,13 +986,17 @@ export interface QueryAgentsResponseResultsItemCase0CreatedBy {
 }
 /** ISO 8601 timestamp of the agent's most recent run, null if it has never run, or "hidden" when the caller lacks edit access to the agent. */
 export type QueryAgentsResponseResultsItemCase0LastRunAt = "hidden" | (string & {});
+/** Always `hidden` */
+export type QueryAgentsResponseResultsItemCase0CreditLimitCase1 = "hidden";
 /** The per-agent credit limit that applies to this agent, null when uncapped, or "hidden" when the caller lacks full access to the agent. This is the effective limit computed at runtime, folding in both the agent's own limit and any workspace-admin default. */
-export type QueryAgentsResponseResultsItemCase0CreditLimit = number | string;
+export type QueryAgentsResponseResultsItemCase0CreditLimit =
+  | number
+  | QueryAgentsResponseResultsItemCase0CreditLimitCase1;
 /** The agent's configured triggers, each with a machine type, an enabled flag, and a structured recurrence schedule when applicable. */
 export type QueryAgentsResponseResultsItemCase0TriggersList = Array<AgentTriggerResponse>;
 export interface QueryAgentsResponseResultsItemCase0 {
   /** Always `agent` */
-  object: string;
+  object: QueryAgentsResponseResultsItemCase0Object;
   id: string;
   /** What kind of agent this is: "custom_agent" is a standalone agent you chat with; "autofill_custom_agent" fills a database property. */
   agent_type: QueryAgentsResponseResultsItemCase0AgentType;
@@ -891,15 +1027,23 @@ export interface QueryAgentsResponseResultsItemCase0 {
   /** The agent's inline instructions when verbose=true, or null when its instructions are stored on a page. */
   instructions?: string | null | undefined;
 }
+/** Always `agent` */
+export type QueryAgentsResponseResultsItemCase1Object = "agent";
+/** Always `notion_ai` */
+export type QueryAgentsResponseResultsItemCase1Id = "notion_ai";
+/** Always `notion_ai` */
+export type QueryAgentsResponseResultsItemCase1AgentType = "notion_ai";
 export type QueryAgentsResponseResultsItemCase1ConnectionsList = Array<AgentConnectionResponse>;
+/** Always `active` */
+export type QueryAgentsResponseResultsItemCase1Status = "active";
 export type QueryAgentsResponseResultsItemCase1TriggersList = Array<AgentTriggerResponse>;
 export interface QueryAgentsResponseResultsItemCase1 {
   /** Always `agent` */
-  object: string;
+  object: QueryAgentsResponseResultsItemCase1Object;
   /** Always `notion_ai` */
-  id: string;
+  id: QueryAgentsResponseResultsItemCase1Id;
   /** Always `notion_ai` */
-  agent_type: string;
+  agent_type: QueryAgentsResponseResultsItemCase1AgentType;
   name: string;
   description: unknown | null;
   instructions_page_id: unknown | null;
@@ -907,7 +1051,7 @@ export interface QueryAgentsResponseResultsItemCase1 {
   model: AgentModelResponse;
   connections: QueryAgentsResponseResultsItemCase1ConnectionsList;
   /** Always `active` */
-  status: string;
+  status: QueryAgentsResponseResultsItemCase1Status;
   pause_reason: unknown | null;
   created_by: unknown | null;
   agent_version: unknown | null;
@@ -923,22 +1067,26 @@ export type QueryAgentsResponseResultsItem =
 export type QueryAgentsResponseResultsList = Array<QueryAgentsResponseResultsItem>;
 export interface QueryAgentsResponse {
   /** Always `list` */
-  object: string;
+  object: QueryAgentsResponseObject;
   /** Always `agent` */
-  type: string;
+  type: QueryAgentsResponseType;
   results: QueryAgentsResponseResultsList;
   has_more: boolean;
   next_cursor: string | null;
 }
 /** Enable or disable the agent. Re-enabling works only for an agent an editor disabled, through the API or in agent settings. */
 export type UpdateAgentRequestStatus = "active" | "disabled";
+/** Let Notion select the model for each run. */
+export type UpdateAgentRequestModelCase0Mode = "auto";
 export interface UpdateAgentRequestModelCase0 {
   /** Let Notion select the model for each run. */
-  mode: string;
+  mode: UpdateAgentRequestModelCase0Mode;
 }
+/** Use the selected model for each run after publishing the agent. */
+export type UpdateAgentRequestModelCase1Mode = "pinned";
 export interface UpdateAgentRequestModelCase1 {
   /** Use the selected model for each run after publishing the agent. */
-  mode: string;
+  mode: UpdateAgentRequestModelCase1Mode;
   /** A public model ID, such as `claude-sonnet-5-5`. It must currently be available to the caller in this workspace. */
   id: string;
 }

@@ -11887,12 +11887,13 @@ export type SearchTargetingTypesTargetingOptionsError =
   | Conflict
   | GcpOpError;
 /** Searches for targeting options of a given type based on the given search terms. */
-export const searchTargetingTypesTargetingOptions: API.OperationMethod<
+export const searchTargetingTypesTargetingOptions: API.PaginatedOperationMethod<
   SearchTargetingTypesTargetingOptionsRequest,
   SearchTargetingOptionsResponse,
   SearchTargetingTypesTargetingOptionsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  SearchTargetingOptionsResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2308, __c72, 4) as any as S.Schema<SearchTargetingTypesTargetingOptionsRequest>,
   output: __S(2309, __c72, 5) as any as S.Schema<SearchTargetingOptionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -11901,7 +11902,8 @@ export const searchTargetingTypesTargetingOptions: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchTargetingTypesTargetingOptions",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type UploadAdvertisersAssetsError =
   | NotFound

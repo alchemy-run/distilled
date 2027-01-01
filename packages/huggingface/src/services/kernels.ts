@@ -74,6 +74,7 @@ export interface GetKernelRequest {
   namespace: string;
   repo: string;
 }
+export type GetKernelResponseRepoType = "kernel";
 export type GetKernelResponseGatedCase1 = "auto" | "manual";
 export type GetKernelResponseGated = boolean | GetKernelResponseGatedCase1;
 export interface GetKernelResponseResourceGroup {
@@ -82,6 +83,7 @@ export interface GetKernelResponseResourceGroup {
   name: string;
   numUsers?: number | undefined;
 }
+export type GetKernelResponseAuthorDataCase0Type = "org";
 export type GetKernelResponseAuthorDataCase0Plan = "team" | "enterprise" | "plus" | "academia";
 export interface GetKernelResponseAuthorDataCase0 {
   /** A hex string of 24 characters representing an ObjectId. */
@@ -93,10 +95,12 @@ export interface GetKernelResponseAuthorDataCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetKernelResponseAuthorDataCase0Type;
   plan?: GetKernelResponseAuthorDataCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type GetKernelResponseAuthorDataCase1Type = "user";
+export type GetKernelResponseAuthorDataCase1PrimaryOrgType = "org";
 export type GetKernelResponseAuthorDataCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -112,7 +116,7 @@ export interface GetKernelResponseAuthorDataCase1PrimaryOrg {
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetKernelResponseAuthorDataCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: GetKernelResponseAuthorDataCase1PrimaryOrgPlan | undefined;
@@ -131,7 +135,7 @@ export interface GetKernelResponseAuthorDataCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetKernelResponseAuthorDataCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: GetKernelResponseAuthorDataCase1PrimaryOrg | undefined;
@@ -159,7 +163,7 @@ export interface GetKernelResponse {
   lastModified: string;
   likes: number;
   private: boolean;
-  repoType: string;
+  repoType: GetKernelResponseRepoType;
   sha: string;
   gated: GetKernelResponseGated;
   resourceGroup?: GetKernelResponseResourceGroup | undefined;
@@ -175,9 +179,11 @@ export interface GetKernelRevisionRequest {
   repo: string;
   rev: string;
 }
+export type GetKernelRevisionResponseRepoType = "kernel";
 export type GetKernelRevisionResponseGatedCase1 = "auto" | "manual";
 export type GetKernelRevisionResponseGated = boolean | GetKernelRevisionResponseGatedCase1;
 export type GetKernelRevisionResponseResourceGroup = GetKernelResponseResourceGroup;
+export type GetKernelRevisionResponseAuthorDataCase0Type = "org";
 export type GetKernelRevisionResponseAuthorDataCase0Plan =
   | "team"
   | "enterprise"
@@ -193,10 +199,12 @@ export interface GetKernelRevisionResponseAuthorDataCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetKernelRevisionResponseAuthorDataCase0Type;
   plan?: GetKernelRevisionResponseAuthorDataCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type GetKernelRevisionResponseAuthorDataCase1Type = "user";
+export type GetKernelRevisionResponseAuthorDataCase1PrimaryOrgType = "org";
 export type GetKernelRevisionResponseAuthorDataCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -212,7 +220,7 @@ export interface GetKernelRevisionResponseAuthorDataCase1PrimaryOrg {
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetKernelRevisionResponseAuthorDataCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: GetKernelRevisionResponseAuthorDataCase1PrimaryOrgPlan | undefined;
@@ -231,7 +239,7 @@ export interface GetKernelRevisionResponseAuthorDataCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetKernelRevisionResponseAuthorDataCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: GetKernelRevisionResponseAuthorDataCase1PrimaryOrg | undefined;
@@ -259,7 +267,7 @@ export interface GetKernelRevisionResponse {
   lastModified: string;
   likes: number;
   private: boolean;
-  repoType: string;
+  repoType: GetKernelRevisionResponseRepoType;
   sha: string;
   gated: GetKernelRevisionResponseGated;
   resourceGroup?: GetKernelResponseResourceGroup | undefined;
@@ -376,8 +384,13 @@ export interface ListKernelsRequest {
 }
 /** Kernel card metadata */
 export type ListKernelsResponseBodyItemCardDataMap = { [key: string]: unknown | undefined };
+export type ListKernelsResponseBodyItemGatedCase1 = "auto";
+export type ListKernelsResponseBodyItemGatedCase2 = "manual";
 /** Gated access status */
-export type ListKernelsResponseBodyItemGated = boolean | string;
+export type ListKernelsResponseBodyItemGated =
+  | boolean
+  | ListKernelsResponseBodyItemGatedCase1
+  | ListKernelsResponseBodyItemGatedCase2;
 /** List of files in the kernel */
 export type ListKernelsResponseBodyItemFilesList = Array<string>;
 /** Kernel tags */

@@ -365,6 +365,7 @@ export interface GetPackageCategoryPositionsResponseItemsItem {
 }
 export type GetPackageCategoryPositionsResponseItemsList =
   Array<GetPackageCategoryPositionsResponseItemsItem>;
+export type GetPackageCategoryPositionsResponseCacheControl = "private, no-store";
 export interface GetPackageCategoryPositionsResponse {
   kind: GetPackageCategoryPositionsResponseKind;
   category: string;
@@ -375,7 +376,7 @@ export interface GetPackageCategoryPositionsResponse {
   /** True if the full category browse order was exhausted and verified before filtering to this publisher. The filtered item count is never a category total. */
   complete: boolean;
   items: GetPackageCategoryPositionsResponseItemsList;
-  cacheControl?: string | undefined;
+  cacheControl?: GetPackageCategoryPositionsResponseCacheControl | undefined;
 }
 export interface GetPackageFileRequest {
   /** Package name. Scoped package names must be URL path encoded. */
@@ -820,18 +821,22 @@ export interface GetTemplatesFeedRequest {
   ifNoneMatch?: string | undefined;
   ifModifiedSince?: string | undefined;
 }
+export type ExperimentalTemplateFeedId = "clawhub-official-templates";
+export type ExperimentalTemplateFeedEntryType = "template";
 export type ExperimentalTemplateFeedEntryState =
   | "available"
   | "recommended"
   | "disabled"
   | "blocked"
   | "deprecated";
+export type ExperimentalTemplateFeedEntryPublisherTrust = "official";
 export interface ExperimentalTemplateFeedEntryPublisher {
   id: string;
-  trust: string;
+  trust: ExperimentalTemplateFeedEntryPublisherTrust;
 }
+export type ExperimentalTemplateFeedEntryInstallCandidatesItemSourceRef = "public-clawhub";
 export interface ExperimentalTemplateFeedEntryInstallCandidatesItem {
-  sourceRef: string;
+  sourceRef: ExperimentalTemplateFeedEntryInstallCandidatesItemSourceRef;
   package: string;
   version: string;
   integrity: string;
@@ -842,7 +847,7 @@ export interface ExperimentalTemplateFeedEntryInstall {
   candidates: ExperimentalTemplateFeedEntryInstallCandidatesList;
 }
 export interface ExperimentalTemplateFeedEntry {
-  type: string;
+  type: ExperimentalTemplateFeedEntryType;
   id: string;
   title: string;
   description?: string | undefined;
@@ -854,15 +859,16 @@ export interface ExperimentalTemplateFeedEntry {
   install: ExperimentalTemplateFeedEntryInstall;
 }
 export type ExperimentalTemplateFeedEntriesList = Array<ExperimentalTemplateFeedEntry>;
+export type GetTemplatesFeedV1ResponseCacheControl = "no-store";
 export interface ExperimentalTemplateFeed {
   schemaVersion: number;
-  id: string;
+  id: ExperimentalTemplateFeedId;
   generatedAt: string;
   sequence: number;
   expiresAt: string;
   description?: string | undefined;
   entries: ExperimentalTemplateFeedEntriesList;
-  cacheControl?: string | undefined;
+  cacheControl?: GetTemplatesFeedV1ResponseCacheControl | undefined;
   eTag?: string | undefined;
   lastModified?: string | undefined;
 }
@@ -1014,10 +1020,12 @@ export interface SdkUsageLookupPageItemsItem {
   releaseCreatedAt?: number | null | undefined;
 }
 export type SdkUsageLookupPageItemsList = Array<SdkUsageLookupPageItemsItem>;
+export type SdkUsageLookupPageCountsScope = "page";
 export interface SdkUsageLookupPageCounts {
-  scope: string;
+  scope: SdkUsageLookupPageCountsScope;
   distinctPlugins: number;
 }
+export type SdkUsageCoveragePageScope = "page";
 export interface SdkUsageCoveragePageCounts {
   eligible: number;
   complete: number;
@@ -1036,7 +1044,7 @@ export interface SdkUsageCoveragePageItemsItem {
 }
 export type SdkUsageCoveragePageItemsList = Array<SdkUsageCoveragePageItemsItem>;
 export interface SdkUsageCoveragePage {
-  scope: string;
+  scope: SdkUsageCoveragePageScope;
   counts: SdkUsageCoveragePageCounts;
   unresolvedReferences: number;
   items: SdkUsageCoveragePageItemsList;

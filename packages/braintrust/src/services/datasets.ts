@@ -136,7 +136,11 @@ export type FeedbackResponseSchemaStatus = "success";
 export interface FeedbackResponseSchema {
   status: FeedbackResponseSchemaStatus;
 }
-export interface CreateDatasetFetchRequest {
+export interface DeleteDatasetRequest {
+  /** Dataset id */
+  dataset_id: string;
+}
+export interface FetchDatasetEventsRequest {
   /** Dataset id */
   dataset_id: string;
   limit?: number | null | undefined;
@@ -277,6 +281,22 @@ export interface FetchDatasetEventsResponse {
   /** Pagination cursor Pass this string directly as the `cursor` param to your next fetch request to get the next page of results. Not provided if the returned result set is empty. */
   cursor?: string | null | undefined;
 }
+export interface GetDatasetRequest {
+  /** Dataset id */
+  dataset_id: string;
+}
+export interface GetDatasetEventsRequest {
+  /** Dataset id */
+  dataset_id: string;
+  /** Limit the number of traces fetched Fetch queries may be paginated if the total result size is expected to be large (e.g. project_logs which accumulate over a long time). Note that fetch queries only support pagination in descending time order (from latest to earliest `_xact_id`). Furthermore, later pages may return rows which showed up in earlier pages, except with an earlier `_xact_id`. This happens because pagination occurs over the whole version history of the event log. You will most likely want to exclude any such duplicate, outdated rows (by `id`) from your combined result set. The `limit` parameter controls the number of full traces to return. So you may end up with more individual rows than the specified limit if you are fetching events containing traces. */
+  limit?: number | undefined;
+  /** DEPRECATION NOTICE: The manually-constructed pagination cursor is deprecated in favor of the explicit 'cursor' returned by object fetch requests. Please prefer the 'cursor' argument going forwards. Together, `max_xact_id` and `max_root_span_id` form a pagination cursor Since a paginated fetch query returns results in order from latest to earliest, the cursor for the next page can be found as the row with the minimum (earliest) value of the tuple `(_xact_id, root_span_id)`. See the documentation of `limit` for an overview of paginating fetch queries. */
+  max_xact_id?: string | undefined;
+  /** DEPRECATION NOTICE: The manually-constructed pagination cursor is deprecated in favor of the explicit 'cursor' returned by object fetch requests. Please prefer the 'cursor' argument going forwards. Together, `max_xact_id` and `max_root_span_id` form a pagination cursor Since a paginated fetch query returns results in order from latest to earliest, the cursor for the next page can be found as the row with the minimum (earliest) value of the tuple `(_xact_id, root_span_id)`. See the documentation of `limit` for an overview of paginating fetch queries. */
+  max_root_span_id?: string | undefined;
+  /** Retrieve a snapshot of events from a past time The version id is essentially a filter on the latest event transaction id. You can use the `max_xact_id` returned by a past fetch as the version to reproduce that exact fetch. */
+  version?: string | undefined;
+}
 /** A dictionary with additional data about the test example, model outputs, or just about anything else that's relevant, that you can use to help find and analyze examples later. For example, you could log the `prompt`, example's `id`, or anything else that would be useful to slice/dice later. The values in `metadata` can be any JSON-serializable type, but its keys must be strings */
 export type InsertDatasetEventMetadata = DatasetEventMetadata;
 /** A list of tags to log */
@@ -331,12 +351,12 @@ export interface InsertDatasetEvent {
   span_parents?: InsertDatasetEventSpanParentsList | null | undefined;
 }
 /** A list of dataset events to insert */
-export type CreateDatasetInsertRequestEventsList = Array<InsertDatasetEvent>;
-export interface CreateDatasetInsertRequest {
+export type InsertDatasetEventsRequestEventsList = Array<InsertDatasetEvent>;
+export interface InsertDatasetEventsRequest {
   /** Dataset id */
   dataset_id: string;
   /** A list of dataset events to insert */
-  events: CreateDatasetInsertRequestEventsList;
+  events: InsertDatasetEventsRequestEventsList;
 }
 /** The ids of all rows that were inserted, aligning one-to-one with the rows provided as input */
 export type InsertEventsResponseRowIdsList = Array<string>;
@@ -344,40 +364,10 @@ export interface InsertEventsResponse {
   /** The ids of all rows that were inserted, aligning one-to-one with the rows provided as input */
   row_ids: InsertEventsResponseRowIdsList;
 }
-export interface CreateDatasetRestoreRequest {
-  /** Dataset id */
-  dataset_id: string;
-  /** The dataset version to restore to, such as the `xact_id` of a dataset snapshot */
-  version: string;
-}
-export interface DatasetRestoreResponse {
-  /** Transaction id of the restore, or null if the restore made no changes */
-  xact_id: string | null;
-  /** Number of rows restored to their value at the requested version */
-  rows_restored: number;
-  /** Number of rows created after the requested version that were deleted */
-  rows_deleted: number;
-}
-export interface CreateDatasetRestorePreviewRequest {
-  /** Dataset id */
-  dataset_id: string;
-  /** The dataset version to restore to, such as the `xact_id` of a dataset snapshot */
-  version: string;
-}
-export interface DatasetRestorePreviewResponse {
-  /** Number of rows that would be restored to their value at the requested version */
-  rows_to_restore: number;
-  /** Number of rows created after the requested version that would be deleted */
-  rows_to_delete: number;
-}
-export interface DeleteDatasetRequest {
-  /** Dataset id */
-  dataset_id: string;
-}
 export type IdsCase1List = Array<string>;
 /** Filter search results to a particular set of object IDs. To specify a list of IDs, include the query param multiple times */
 export type Ids = string | IdsCase1List;
-export interface GetDatasetRequest {
+export interface ListDatasetsRequest {
   /** Limit the number of objects to return */
   limit?: number | undefined;
   /** Pagination cursor id. For example, if the final item in the last page you fetched had an id of `foo`, pass `starting_after=foo` to fetch the next page. Note: you may only pass one of `starting_after` and `ending_before` */
@@ -396,28 +386,38 @@ export interface GetDatasetRequest {
   org_name?: string | undefined;
 }
 /** A list of dataset objects */
-export type GetDatasetResponseObjectsList = Array<Dataset>;
-export interface GetDatasetResponse {
+export type ListDatasetsResponseObjectsList = Array<Dataset>;
+export interface ListDatasetsResponse {
   /** A list of dataset objects */
-  objects: GetDatasetResponseObjectsList;
+  objects: ListDatasetsResponseObjectsList;
 }
-export interface GetDatasetByDatasetIdRequest {
+export interface PreviewDatasetRestoreRequest {
   /** Dataset id */
   dataset_id: string;
+  /** The dataset version to restore to, such as the `xact_id` of a dataset snapshot */
+  version: string;
 }
-export interface GetDatasetFetchRequest {
+export interface DatasetRestorePreviewResponse {
+  /** Number of rows that would be restored to their value at the requested version */
+  rows_to_restore: number;
+  /** Number of rows created after the requested version that would be deleted */
+  rows_to_delete: number;
+}
+export interface RestoreDatasetRequest {
   /** Dataset id */
   dataset_id: string;
-  /** Limit the number of traces fetched Fetch queries may be paginated if the total result size is expected to be large (e.g. project_logs which accumulate over a long time). Note that fetch queries only support pagination in descending time order (from latest to earliest `_xact_id`). Furthermore, later pages may return rows which showed up in earlier pages, except with an earlier `_xact_id`. This happens because pagination occurs over the whole version history of the event log. You will most likely want to exclude any such duplicate, outdated rows (by `id`) from your combined result set. The `limit` parameter controls the number of full traces to return. So you may end up with more individual rows than the specified limit if you are fetching events containing traces. */
-  limit?: number | undefined;
-  /** DEPRECATION NOTICE: The manually-constructed pagination cursor is deprecated in favor of the explicit 'cursor' returned by object fetch requests. Please prefer the 'cursor' argument going forwards. Together, `max_xact_id` and `max_root_span_id` form a pagination cursor Since a paginated fetch query returns results in order from latest to earliest, the cursor for the next page can be found as the row with the minimum (earliest) value of the tuple `(_xact_id, root_span_id)`. See the documentation of `limit` for an overview of paginating fetch queries. */
-  max_xact_id?: string | undefined;
-  /** DEPRECATION NOTICE: The manually-constructed pagination cursor is deprecated in favor of the explicit 'cursor' returned by object fetch requests. Please prefer the 'cursor' argument going forwards. Together, `max_xact_id` and `max_root_span_id` form a pagination cursor Since a paginated fetch query returns results in order from latest to earliest, the cursor for the next page can be found as the row with the minimum (earliest) value of the tuple `(_xact_id, root_span_id)`. See the documentation of `limit` for an overview of paginating fetch queries. */
-  max_root_span_id?: string | undefined;
-  /** Retrieve a snapshot of events from a past time The version id is essentially a filter on the latest event transaction id. You can use the `max_xact_id` returned by a past fetch as the version to reproduce that exact fetch. */
-  version?: string | undefined;
+  /** The dataset version to restore to, such as the `xact_id` of a dataset snapshot */
+  version: string;
 }
-export interface GetDatasetSummarizeRequest {
+export interface DatasetRestoreResponse {
+  /** Transaction id of the restore, or null if the restore made no changes */
+  xact_id: string | null;
+  /** Number of rows restored to their value at the requested version */
+  rows_restored: number;
+  /** Number of rows created after the requested version that were deleted */
+  rows_deleted: number;
+}
+export interface SummarizeDatasetRequest {
   /** Dataset id */
   dataset_id: string;
   /** Whether to summarize the data. If false (or omitted), only the metadata will be returned. */
@@ -464,8 +464,8 @@ export const createDataset: API.OperationMethod<
   CreateDatasetError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<CreateDatasetRequest>,
-  output: __S(56, __c7, 0) as any as S.Schema<Dataset>,
+  input: __S(64, __c4, 0) as any as S.Schema<CreateDatasetRequest>,
+  output: __S(112, __c7, 0) as any as S.Schema<Dataset>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -482,8 +482,8 @@ export const createDatasetFeedback: API.OperationMethod<
   CreateDatasetFeedbackError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(66, __c8, 2) as any as S.Schema<CreateDatasetFeedbackRequest>,
-  output: __S(67, __c8, 3) as any as S.Schema<FeedbackResponseSchema>,
+  input: __S(130, __c8, 2) as any as S.Schema<CreateDatasetFeedbackRequest>,
+  output: __S(131, __c8, 3) as any as S.Schema<FeedbackResponseSchema>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -492,24 +492,42 @@ export const createDatasetFeedback: API.OperationMethod<
   span: "CreateDatasetFeedback",
 }));
 
-export type CreateDatasetFetchError = BadRequest | Forbidden | BraintrustOpError;
+export type DeleteDatasetError = BadRequest | Forbidden | BraintrustOpError;
+/** Delete dataset Delete a dataset object by its id */
+export const deleteDataset: API.OperationMethod<
+  DeleteDatasetRequest,
+  Dataset,
+  DeleteDatasetError,
+  BraintrustOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(144, __c9, 0) as any as S.Schema<DeleteDatasetRequest>,
+  output: __S(112, __c7, 0) as any as S.Schema<Dataset>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: BraintrustServiceErrors,
+  protocol: BraintrustProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteDataset",
+}));
+
+export type FetchDatasetEventsError = BadRequest | Forbidden | BraintrustOpError;
 /** Fetch dataset (POST form) Fetch the events in a dataset. Equivalent to the GET form of the same path, but with the parameters in the request body rather than in the URL query. For more complex queries, use the `POST /btql` endpoint. */
-export const createDatasetFetch: API.PaginatedOperationMethod<
-  CreateDatasetFetchRequest,
+export const fetchDatasetEvents: API.PaginatedOperationMethod<
+  FetchDatasetEventsRequest,
   FetchDatasetEventsResponse,
-  CreateDatasetFetchError,
+  FetchDatasetEventsError,
   BraintrustOpContext,
   DatasetEvent
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(72, __c9, 0) as any as S.Schema<CreateDatasetFetchRequest>,
-    output: __S(85, __c10, 5) as any as S.Schema<FetchDatasetEventsResponse>,
+    input: __S(160, __c10, 0) as any as S.Schema<FetchDatasetEventsRequest>,
+    output: __S(184, __c11, 8) as any as S.Schema<FetchDatasetEventsResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: BraintrustServiceErrors,
     protocol: BraintrustProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "CreateDatasetFetch",
+    span: "FetchDatasetEvents",
     pagination: {
       mode: "cursor",
       inputToken: "cursor",
@@ -521,96 +539,78 @@ export const createDatasetFetch: API.PaginatedOperationMethod<
   paginateCursor,
 ) as any;
 
-export type CreateDatasetInsertError = BadRequest | Forbidden | BraintrustOpError;
-/** Insert dataset events Insert a set of events into the dataset */
-export const createDatasetInsert: API.OperationMethod<
-  CreateDatasetInsertRequest,
-  InsertEventsResponse,
-  CreateDatasetInsertError,
-  BraintrustOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(101, __c12, 5) as any as S.Schema<CreateDatasetInsertRequest>,
-  output: __S(102, __c12, 6) as any as S.Schema<InsertEventsResponse>,
-  errors: [BadRequest, Forbidden],
-  serviceErrors: BraintrustServiceErrors,
-  protocol: BraintrustProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "CreateDatasetInsert",
-}));
-
-export type CreateDatasetRestoreError = BadRequest | Forbidden | BraintrustOpError;
-/** Restore dataset Restore a dataset to an earlier version, such as a dataset snapshot. Rows changed since that version are reverted, and rows created since then are deleted. The restore is recorded as a new transaction, so dataset history is preserved. Fails if more than 20,000 rows changed since the requested version. Requires update permission on the dataset. */
-export const createDatasetRestore: API.OperationMethod<
-  CreateDatasetRestoreRequest,
-  DatasetRestoreResponse,
-  CreateDatasetRestoreError,
-  BraintrustOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<CreateDatasetRestoreRequest>,
-  output: __S(105, __c13, 1) as any as S.Schema<DatasetRestoreResponse>,
-  errors: [BadRequest, Forbidden],
-  serviceErrors: BraintrustServiceErrors,
-  protocol: BraintrustProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "CreateDatasetRestore",
-}));
-
-export type CreateDatasetRestorePreviewError = BadRequest | Forbidden | BraintrustOpError;
-/** Preview dataset restore Preview restoring a dataset to an earlier version, such as a dataset snapshot. Returns how many rows a restore would change, without modifying the dataset. Fails if more than 20,000 rows changed since the requested version. Requires read permission on the dataset. */
-export const createDatasetRestorePreview: API.OperationMethod<
-  CreateDatasetRestorePreviewRequest,
-  DatasetRestorePreviewResponse,
-  CreateDatasetRestorePreviewError,
-  BraintrustOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<CreateDatasetRestorePreviewRequest>,
-  output: __S(113, __c14, 1) as any as S.Schema<DatasetRestorePreviewResponse>,
-  errors: [BadRequest, Forbidden],
-  serviceErrors: BraintrustServiceErrors,
-  protocol: BraintrustProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "CreateDatasetRestorePreview",
-}));
-
-export type DeleteDatasetError = BadRequest | Forbidden | BraintrustOpError;
-/** Delete dataset Delete a dataset object by its id */
-export const deleteDataset: API.OperationMethod<
-  DeleteDatasetRequest,
-  Dataset,
-  DeleteDatasetError,
-  BraintrustOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<DeleteDatasetRequest>,
-  output: __S(56, __c7, 0) as any as S.Schema<Dataset>,
-  errors: [BadRequest, Forbidden],
-  serviceErrors: BraintrustServiceErrors,
-  protocol: BraintrustProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "DeleteDataset",
-}));
-
 export type GetDatasetError = BadRequest | Forbidden | BraintrustOpError;
-/** List datasets List out all datasets. The datasets are sorted by creation date, with the most recently-created datasets coming first */
-export const getDataset: API.PaginatedOperationMethod<
+/** Get dataset Get a dataset object by its id */
+export const getDataset: API.OperationMethod<
   GetDatasetRequest,
-  GetDatasetResponse,
+  Dataset,
   GetDatasetError,
+  BraintrustOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(208, __c13, 0) as any as S.Schema<GetDatasetRequest>,
+  output: __S(112, __c7, 0) as any as S.Schema<Dataset>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: BraintrustServiceErrors,
+  protocol: BraintrustProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetDataset",
+}));
+
+export type GetDatasetEventsError = BadRequest | Forbidden | BraintrustOpError;
+/** Fetch dataset (GET form) Fetch the events in a dataset. Equivalent to the POST form of the same path, but with the parameters in the URL query rather than in the request body. For more complex queries, use the `POST /btql` endpoint. */
+export const getDatasetEvents: API.OperationMethod<
+  GetDatasetEventsRequest,
+  FetchDatasetEventsResponse,
+  GetDatasetEventsError,
+  BraintrustOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(224, __c14, 0) as any as S.Schema<GetDatasetEventsRequest>,
+  output: __S(184, __c11, 8) as any as S.Schema<FetchDatasetEventsResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: BraintrustServiceErrors,
+  protocol: BraintrustProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetDatasetEvents",
+}));
+
+export type InsertDatasetEventsError = BadRequest | Forbidden | BraintrustOpError;
+/** Insert dataset events Insert a set of events into the dataset */
+export const insertDatasetEvents: API.OperationMethod<
+  InsertDatasetEventsRequest,
+  InsertEventsResponse,
+  InsertDatasetEventsError,
+  BraintrustOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(245, __c15, 5) as any as S.Schema<InsertDatasetEventsRequest>,
+  output: __S(246, __c15, 6) as any as S.Schema<InsertEventsResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: BraintrustServiceErrors,
+  protocol: BraintrustProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "InsertDatasetEvents",
+}));
+
+export type ListDatasetsError = BadRequest | Forbidden | BraintrustOpError;
+/** List datasets List out all datasets. The datasets are sorted by creation date, with the most recently-created datasets coming first */
+export const listDatasets: API.PaginatedOperationMethod<
+  ListDatasetsRequest,
+  ListDatasetsResponse,
+  ListDatasetsError,
   BraintrustOpContext,
   Dataset
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(128, __c16, 0) as any as S.Schema<GetDatasetRequest>,
-    output: __S(130, __c16, 2) as any as S.Schema<GetDatasetResponse>,
+    input: __S(257, __c16, 1) as any as S.Schema<ListDatasetsRequest>,
+    output: __S(259, __c16, 3) as any as S.Schema<ListDatasetsResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: BraintrustServiceErrors,
     protocol: BraintrustProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "GetDataset",
+    span: "ListDatasets",
     pagination: {
       mode: "keyset",
       inputToken: "starting_after",
@@ -622,58 +622,58 @@ export const getDataset: API.PaginatedOperationMethod<
   paginateKeyset,
 ) as any;
 
-export type GetDatasetByDatasetIdError = BadRequest | Forbidden | BraintrustOpError;
-/** Get dataset Get a dataset object by its id */
-export const getDatasetByDatasetId: API.OperationMethod<
-  GetDatasetByDatasetIdRequest,
-  Dataset,
-  GetDatasetByDatasetIdError,
+export type PreviewDatasetRestoreError = BadRequest | Forbidden | BraintrustOpError;
+/** Preview dataset restore Preview restoring a dataset to an earlier version, such as a dataset snapshot. Returns how many rows a restore would change, without modifying the dataset. Fails if more than 20,000 rows changed since the requested version. Requires read permission on the dataset. */
+export const previewDatasetRestore: API.OperationMethod<
+  PreviewDatasetRestoreRequest,
+  DatasetRestorePreviewResponse,
+  PreviewDatasetRestoreError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<GetDatasetByDatasetIdRequest>,
-  output: __S(56, __c7, 0) as any as S.Schema<Dataset>,
+  input: __S(0, __c0, 0) as any as S.Schema<PreviewDatasetRestoreRequest>,
+  output: __S(1, __c0, 1) as any as S.Schema<DatasetRestorePreviewResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetDatasetByDatasetId",
+  span: "PreviewDatasetRestore",
 }));
 
-export type GetDatasetFetchError = BadRequest | Forbidden | BraintrustOpError;
-/** Fetch dataset (GET form) Fetch the events in a dataset. Equivalent to the POST form of the same path, but with the parameters in the URL query rather than in the request body. For more complex queries, use the `POST /btql` endpoint. */
-export const getDatasetFetch: API.OperationMethod<
-  GetDatasetFetchRequest,
-  FetchDatasetEventsResponse,
-  GetDatasetFetchError,
+export type RestoreDatasetError = BadRequest | Forbidden | BraintrustOpError;
+/** Restore dataset Restore a dataset to an earlier version, such as a dataset snapshot. Rows changed since that version are reverted, and rows created since then are deleted. The restore is recorded as a new transaction, so dataset history is preserved. Fails if more than 20,000 rows changed since the requested version. Requires update permission on the dataset. */
+export const restoreDataset: API.OperationMethod<
+  RestoreDatasetRequest,
+  DatasetRestoreResponse,
+  RestoreDatasetError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<GetDatasetFetchRequest>,
-  output: __S(85, __c10, 5) as any as S.Schema<FetchDatasetEventsResponse>,
+  input: __S(16, __c1, 0) as any as S.Schema<RestoreDatasetRequest>,
+  output: __S(17, __c1, 1) as any as S.Schema<DatasetRestoreResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetDatasetFetch",
+  span: "RestoreDataset",
 }));
 
-export type GetDatasetSummarizeError = BadRequest | Forbidden | BraintrustOpError;
+export type SummarizeDatasetError = BadRequest | Forbidden | BraintrustOpError;
 /** Summarize dataset Return the dataset and project names and URLs. Set `summarize_data=true` to include the total number of records in the dataset; otherwise, only metadata is returned. */
-export const getDatasetSummarize: API.OperationMethod<
-  GetDatasetSummarizeRequest,
+export const summarizeDataset: API.OperationMethod<
+  SummarizeDatasetRequest,
   SummarizeDatasetResponse,
-  GetDatasetSummarizeError,
+  SummarizeDatasetError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<GetDatasetSummarizeRequest>,
-  output: __S(18, __c2, 2) as any as S.Schema<SummarizeDatasetResponse>,
+  input: __S(32, __c2, 0) as any as S.Schema<SummarizeDatasetRequest>,
+  output: __S(34, __c2, 2) as any as S.Schema<SummarizeDatasetResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetDatasetSummarize",
+  span: "SummarizeDataset",
 }));
 
 export type UpdateDatasetError = BadRequest | Forbidden | BraintrustOpError;
@@ -684,8 +684,8 @@ export const updateDataset: API.OperationMethod<
   UpdateDatasetError,
   BraintrustOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<UpdateDatasetRequest>,
-  output: __S(56, __c7, 0) as any as S.Schema<Dataset>,
+  input: __S(48, __c3, 0) as any as S.Schema<UpdateDatasetRequest>,
+  output: __S(112, __c7, 0) as any as S.Schema<Dataset>,
   errors: [BadRequest, Forbidden],
   serviceErrors: BraintrustServiceErrors,
   protocol: BraintrustProtocol,
@@ -701,8 +701,18 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           dataset_id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/dataset/{dataset_id}", code: 200 })),
-      ).annotate({ identifier: "GetDatasetByDatasetIdRequest" });
+          version: S.String,
+        }).pipe(
+          T.Http({ method: "POST", uri: "/v1/dataset/{dataset_id}/restore/preview", code: 200 }),
+        ),
+      ).annotate({ identifier: "PreviewDatasetRestoreRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          rows_to_restore: S.Number,
+          rows_to_delete: S.Number,
+        }),
+      ).annotate({ identifier: "DatasetRestorePreviewResponse" });
   }
 }
 function __c1(j: number): any {
@@ -711,12 +721,17 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           dataset_id: S.String.pipe(T.Label()),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          max_xact_id: S.optional(S.String.pipe(T.Query())),
-          max_root_span_id: S.optional(S.String.pipe(T.Query())),
-          version: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/dataset/{dataset_id}/fetch", code: 200 })),
-      ).annotate({ identifier: "GetDatasetFetchRequest" });
+          version: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/v1/dataset/{dataset_id}/restore", code: 200 })),
+      ).annotate({ identifier: "RestoreDatasetRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          xact_id: S.NullOr(S.String),
+          rows_restored: S.Number,
+          rows_deleted: S.Number,
+        }),
+      ).annotate({ identifier: "DatasetRestoreResponse" });
   }
 }
 function __c2(j: number): any {
@@ -727,7 +742,7 @@ function __c2(j: number): any {
           dataset_id: S.String.pipe(T.Label()),
           summarize_data: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/dataset/{dataset_id}/summarize", code: 200 })),
-      ).annotate({ identifier: "GetDatasetSummarizeRequest" });
+      ).annotate({ identifier: "SummarizeDatasetRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -741,7 +756,7 @@ function __c2(j: number): any {
           dataset_name: S.String,
           project_url: S.String,
           dataset_url: S.String,
-          data_summary: S.optional(S.NullOr(__S(17, __c2, 1))),
+          data_summary: S.optional(S.NullOr(__S(33, __c2, 1))),
         }),
       ).annotate({ identifier: "SummarizeDatasetResponse" });
   }
@@ -754,8 +769,8 @@ function __c3(j: number): any {
           dataset_id: S.String.pipe(T.Label()),
           name: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
-          tags: S.optional(S.NullOr(__S(40, __c5, 0))),
-          metadata: S.optional(S.NullOr(__S(48, __c6, 0))),
+          tags: S.optional(S.NullOr(__S(80, __c5, 0))),
+          metadata: S.optional(S.NullOr(__S(96, __c6, 0))),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/dataset/{dataset_id}", code: 200 })),
       ).annotate({ identifier: "UpdateDatasetRequest" });
   }
@@ -768,8 +783,8 @@ function __c4(j: number): any {
           project_id: S.String,
           name: S.String,
           description: S.optional(S.NullOr(S.String)),
-          tags: S.optional(S.NullOr(__S(40, __c5, 0))),
-          metadata: S.optional(S.NullOr(__S(48, __c6, 0))),
+          tags: S.optional(S.NullOr(__S(80, __c5, 0))),
+          metadata: S.optional(S.NullOr(__S(96, __c6, 0))),
         }).pipe(T.Http({ method: "POST", uri: "/v1/dataset", code: 200 })),
       ).annotate({ identifier: "CreateDatasetRequest" });
   }
@@ -798,8 +813,8 @@ function __c7(j: number): any {
           created: S.optional(S.NullOr(S.String)),
           deleted_at: S.optional(S.NullOr(S.String)),
           user_id: S.optional(S.NullOr(S.String)),
-          tags: S.optional(S.NullOr(__S(40, __c5, 0))),
-          metadata: S.optional(S.NullOr(__S(48, __c6, 0))),
+          tags: S.optional(S.NullOr(__S(80, __c5, 0))),
+          metadata: S.optional(S.NullOr(__S(96, __c6, 0))),
           url_slug: S.String,
         }),
       ).annotate({ identifier: "Dataset" });
@@ -812,18 +827,18 @@ function __c8(j: number): any {
         S.Struct({
           id: S.String,
           comment: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(__S(48, __c6, 0))),
+          metadata: S.optional(S.NullOr(__S(96, __c6, 0))),
           source: S.optional(S.NullOr(S.String)),
-          tags: S.optional(S.NullOr(__S(40, __c5, 0))),
+          tags: S.optional(S.NullOr(__S(80, __c5, 0))),
         }),
       ).annotate({ identifier: "FeedbackDatasetItem" });
     case 1:
-      return S.Array(__S(64, __c8, 0));
+      return S.Array(__S(128, __c8, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           dataset_id: S.String.pipe(T.Label()),
-          feedback: __S(65, __c8, 1),
+          feedback: __S(129, __c8, 1),
         }).pipe(T.Http({ method: "POST", uri: "/v1/dataset/{dataset_id}/feedback", code: 200 })),
       ).annotate({ identifier: "CreateDatasetFeedbackRequest" });
     case 3:
@@ -840,13 +855,8 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           dataset_id: S.String.pipe(T.Label()),
-          limit: S.optional(S.NullOr(S.Number)),
-          cursor: S.optional(S.NullOr(S.String)),
-          max_xact_id: S.optional(S.NullOr(S.String)),
-          max_root_span_id: S.optional(S.NullOr(S.String)),
-          version: S.optional(S.NullOr(S.String)),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/dataset/{dataset_id}/fetch", code: 200 })),
-      ).annotate({ identifier: "CreateDatasetFetchRequest" });
+        }).pipe(T.Http({ method: "DELETE", uri: "/v1/dataset/{dataset_id}", code: 200 })),
+      ).annotate({ identifier: "DeleteDatasetRequest" });
   }
 }
 function __c10(j: number): any {
@@ -854,18 +864,51 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          dataset_id: S.String.pipe(T.Label()),
+          limit: S.optional(S.NullOr(S.Number)),
+          cursor: S.optional(S.NullOr(S.String)),
+          max_xact_id: S.optional(S.NullOr(S.String)),
+          max_root_span_id: S.optional(S.NullOr(S.String)),
+          version: S.optional(S.NullOr(S.String)),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/dataset/{dataset_id}/fetch", code: 200 })),
+      ).annotate({ identifier: "FetchDatasetEventsRequest" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          version: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SavedFunctionIdCase0" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          name: S.String,
+          function_type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SavedFunctionIdCase1" });
+    case 2:
+      return S.Union([__S(176, __c11, 0), __S(177, __c11, 1)]);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           id: S.String,
           label: S.optional(S.String),
           confidence: S.optional(S.NullOr(S.Number)),
-          metadata: S.optional(S.NullOr(__S(48, __c6, 0))),
-          source: S.optional(S.NullOr(S.Unknown)),
+          metadata: S.optional(S.NullOr(__S(96, __c6, 0))),
+          source: S.optional(S.NullOr(__S(178, __c11, 2))),
         }),
       ).annotate({ identifier: "DatasetEventClassificationsValueItem" });
-    case 1:
-      return S.Array(__S(80, __c10, 0));
-    case 2:
-      return S.Record(S.String, __S(81, __c10, 1));
-    case 3:
+    case 4:
+      return S.Array(__S(179, __c11, 3));
+    case 5:
+      return S.Record(S.String, __S(180, __c11, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -876,30 +919,30 @@ function __c10(j: number): any {
           dataset_id: S.String,
           input: S.optional(S.Unknown),
           expected: S.optional(S.Unknown),
-          metadata: S.optional(S.NullOr(__S(88, __c11, 0))),
-          tags: S.optional(S.NullOr(__S(40, __c5, 0))),
+          metadata: S.optional(S.NullOr(__S(192, __c12, 0))),
+          tags: S.optional(S.NullOr(__S(80, __c5, 0))),
           span_id: S.String,
           root_span_id: S.String,
           is_root: S.optional(S.NullOr(S.Boolean)),
-          origin: S.optional(S.NullOr(__S(89, __c11, 1))),
-          comments: S.optional(S.NullOr(__S(90, __c11, 2))),
-          audit_data: S.optional(S.NullOr(__S(90, __c11, 2))),
-          facets: S.optional(S.NullOr(__S(91, __c11, 3))),
-          classifications: S.optional(S.NullOr(__S(82, __c10, 2))),
+          origin: S.optional(S.NullOr(__S(193, __c12, 1))),
+          comments: S.optional(S.NullOr(__S(194, __c12, 2))),
+          audit_data: S.optional(S.NullOr(__S(194, __c12, 2))),
+          facets: S.optional(S.NullOr(__S(195, __c12, 3))),
+          classifications: S.optional(S.NullOr(__S(181, __c11, 5))),
         }),
       ).annotate({ identifier: "DatasetEvent" });
-    case 4:
-      return S.Array(__S(83, __c10, 3));
-    case 5:
+    case 7:
+      return S.Array(__S(182, __c11, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          events: __S(84, __c10, 4),
+          events: __S(183, __c11, 7),
           cursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "FetchDatasetEventsResponse" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -928,74 +971,14 @@ function __c11(j: number): any {
       return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.String));
   }
 }
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(40, __c5, 0));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          path: __S(40, __c5, 0),
-          delete: __S(90, __c11, 2),
-        }),
-      ).annotate({ identifier: "InsertDatasetEventArrayDeleteItem" });
-    case 2:
-      return S.Array(__S(97, __c12, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          input: S.optional(S.Unknown),
-          expected: S.optional(S.Unknown),
-          metadata: S.optional(S.NullOr(__S(88, __c11, 0))),
-          tags: S.optional(S.NullOr(__S(40, __c5, 0))),
-          id: S.optional(S.NullOr(S.String)),
-          created: S.optional(S.NullOr(S.String)),
-          origin: S.optional(S.NullOr(__S(89, __c11, 1))),
-          facets: S.optional(S.NullOr(__S(91, __c11, 3))),
-          _object_delete: S.optional(S.NullOr(S.Boolean)),
-          _is_merge: S.optional(S.NullOr(S.Boolean)),
-          _merge_paths: S.optional(S.NullOr(__S(96, __c12, 0))),
-          _array_delete: S.optional(S.NullOr(__S(98, __c12, 2))),
-          _parent_id: S.optional(S.NullOr(S.String)),
-          span_id: S.optional(S.NullOr(S.String)),
-          root_span_id: S.optional(S.NullOr(S.String)),
-          span_parents: S.optional(S.NullOr(__S(40, __c5, 0))),
-        }),
-      ).annotate({ identifier: "InsertDatasetEvent" });
-    case 4:
-      return S.Array(__S(99, __c12, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          dataset_id: S.String.pipe(T.Label()),
-          events: __S(100, __c12, 4),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/dataset/{dataset_id}/insert", code: 200 })),
-      ).annotate({ identifier: "CreateDatasetInsertRequest" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          row_ids: __S(40, __c5, 0),
-        }),
-      ).annotate({ identifier: "InsertEventsResponse" });
-  }
-}
 function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           dataset_id: S.String.pipe(T.Label()),
-          version: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/v1/dataset/{dataset_id}/restore", code: 200 })),
-      ).annotate({ identifier: "CreateDatasetRestoreRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          xact_id: S.NullOr(S.String),
-          rows_restored: S.Number,
-          rows_deleted: S.Number,
-        }),
-      ).annotate({ identifier: "DatasetRestoreResponse" });
+        }).pipe(T.Http({ method: "GET", uri: "/v1/dataset/{dataset_id}", code: 200 })),
+      ).annotate({ identifier: "GetDatasetRequest" });
   }
 }
 function __c14(j: number): any {
@@ -1004,53 +987,90 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           dataset_id: S.String.pipe(T.Label()),
-          version: S.String,
-        }).pipe(
-          T.Http({ method: "POST", uri: "/v1/dataset/{dataset_id}/restore/preview", code: 200 }),
-        ),
-      ).annotate({ identifier: "CreateDatasetRestorePreviewRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          rows_to_restore: S.Number,
-          rows_to_delete: S.Number,
-        }),
-      ).annotate({ identifier: "DatasetRestorePreviewResponse" });
+          limit: S.optional(S.Number.pipe(T.Query())),
+          max_xact_id: S.optional(S.String.pipe(T.Query())),
+          max_root_span_id: S.optional(S.String.pipe(T.Query())),
+          version: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/dataset/{dataset_id}/fetch", code: 200 })),
+      ).annotate({ identifier: "GetDatasetEventsRequest" });
   }
 }
 function __c15(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(__S(80, __c5, 0));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          path: __S(80, __c5, 0),
+          delete: __S(194, __c12, 2),
+        }),
+      ).annotate({ identifier: "InsertDatasetEventArrayDeleteItem" });
+    case 2:
+      return S.Array(__S(241, __c15, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          input: S.optional(S.Unknown),
+          expected: S.optional(S.Unknown),
+          metadata: S.optional(S.NullOr(__S(192, __c12, 0))),
+          tags: S.optional(S.NullOr(__S(80, __c5, 0))),
+          id: S.optional(S.NullOr(S.String)),
+          created: S.optional(S.NullOr(S.String)),
+          origin: S.optional(S.NullOr(__S(193, __c12, 1))),
+          facets: S.optional(S.NullOr(__S(195, __c12, 3))),
+          _object_delete: S.optional(S.NullOr(S.Boolean)),
+          _is_merge: S.optional(S.NullOr(S.Boolean)),
+          _merge_paths: S.optional(S.NullOr(__S(240, __c15, 0))),
+          _array_delete: S.optional(S.NullOr(__S(242, __c15, 2))),
+          _parent_id: S.optional(S.NullOr(S.String)),
+          span_id: S.optional(S.NullOr(S.String)),
+          root_span_id: S.optional(S.NullOr(S.String)),
+          span_parents: S.optional(S.NullOr(__S(80, __c5, 0))),
+        }),
+      ).annotate({ identifier: "InsertDatasetEvent" });
+    case 4:
+      return S.Array(__S(243, __c15, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           dataset_id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "DELETE", uri: "/v1/dataset/{dataset_id}", code: 200 })),
-      ).annotate({ identifier: "DeleteDatasetRequest" });
+          events: __S(244, __c15, 4),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/dataset/{dataset_id}/insert", code: 200 })),
+      ).annotate({ identifier: "InsertDatasetEventsRequest" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          row_ids: __S(80, __c5, 0),
+        }),
+      ).annotate({ identifier: "InsertEventsResponse" });
   }
 }
 function __c16(j: number): any {
   switch (j) {
     case 0:
+      return S.Union([S.String, __S(80, __c5, 0)]);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           limit: S.optional(S.Number.pipe(T.Query())),
           starting_after: S.optional(S.String.pipe(T.Query())),
           ending_before: S.optional(S.String.pipe(T.Query())),
-          ids: S.optional(S.Unknown.pipe(T.Query())),
+          ids: S.optional(__S(256, __c16, 0).pipe(T.Query())),
           dataset_name: S.optional(S.String.pipe(T.Query())),
           project_name: S.optional(S.String.pipe(T.Query())),
           project_id: S.optional(S.String.pipe(T.Query())),
           org_name: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/dataset", code: 200 })),
-      ).annotate({ identifier: "GetDatasetRequest" });
-    case 1:
-      return S.Array(__S(56, __c7, 0));
+      ).annotate({ identifier: "ListDatasetsRequest" });
     case 2:
+      return S.Array(__S(112, __c7, 0));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          objects: __S(129, __c16, 1),
+          objects: __S(258, __c16, 2),
         }),
-      ).annotate({ identifier: "GetDatasetResponse" });
+      ).annotate({ identifier: "ListDatasetsResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

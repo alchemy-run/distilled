@@ -199,6 +199,8 @@ export type PropertyOperator =
   | "semver_wildcard"
   | "icontains_multi"
   | "not_icontains_multi";
+/** Event properties */
+export type EventPropertyFilterType = "event";
 export type EventPropertyFilterValueCase0Item = string | number | boolean;
 export type EventPropertyFilterValueCase0List = Array<EventPropertyFilterValueCase0Item>;
 export type EventPropertyFilterValue =
@@ -211,9 +213,10 @@ export interface EventPropertyFilter {
   label?: string | null | undefined;
   operator?: PropertyOperator | (string & {}) | null | undefined;
   /** Event properties */
-  type?: string | undefined;
+  type?: EventPropertyFilterType | (string & {}) | undefined;
   value?: EventPropertyFilterValue | null | undefined;
 }
+export type EventMetadataPropertyFilterType = "event_metadata";
 export type EventMetadataPropertyFilterValueCase0Item = string | number | boolean;
 export type EventMetadataPropertyFilterValueCase0List =
   Array<EventMetadataPropertyFilterValueCase0Item>;
@@ -226,9 +229,11 @@ export interface EventMetadataPropertyFilter {
   key?: string | undefined;
   label?: string | null | undefined;
   operator?: PropertyOperator | (string & {}) | undefined;
-  type?: string | undefined;
+  type?: EventMetadataPropertyFilterType | (string & {}) | undefined;
   value?: EventMetadataPropertyFilterValue | null | undefined;
 }
+/** Person properties */
+export type PersonPropertyFilterType = "person";
 export type PersonPropertyFilterValueCase0Item = string | number | boolean;
 export type PersonPropertyFilterValueCase0List = Array<PersonPropertyFilterValueCase0Item>;
 export type PersonPropertyFilterValue =
@@ -241,9 +246,11 @@ export interface PersonPropertyFilter {
   label?: string | null | undefined;
   operator?: PropertyOperator | (string & {}) | undefined;
   /** Person properties */
-  type?: string | undefined;
+  type?: PersonPropertyFilterType | (string & {}) | undefined;
   value?: PersonPropertyFilterValue | null | undefined;
 }
+/** Top-level columns on the persons table (e.g. created_at), not properties JSON */
+export type PersonMetadataPropertyFilterType = "person_metadata";
 export type PersonMetadataPropertyFilterValueCase0Item = string | number | boolean;
 export type PersonMetadataPropertyFilterValueCase0List =
   Array<PersonMetadataPropertyFilterValueCase0Item>;
@@ -257,22 +264,25 @@ export interface PersonMetadataPropertyFilter {
   label?: string | null | undefined;
   operator: PropertyOperator | (string & {});
   /** Top-level columns on the persons table (e.g. created_at), not properties JSON */
-  type?: string | undefined;
+  type?: PersonMetadataPropertyFilterType | (string & {}) | undefined;
   value?: PersonMetadataPropertyFilterValue | null | undefined;
 }
+export type CohortPropertyFilterKey = "id";
+export type CohortPropertyFilterType = "cohort";
 export interface CohortPropertyFilter {
   /** Set by the feature flag API when the cohort is deleted or does not exist. */
   cohort_deleted?: boolean | null | undefined;
   /** Set by the feature flag API when the cohort does not exist, so it cannot be restored. */
   cohort_missing?: boolean | null | undefined;
   cohort_name?: string | null | undefined;
-  key?: string | undefined;
+  key?: CohortPropertyFilterKey | (string & {}) | undefined;
   label?: string | null | undefined;
   operator?: PropertyOperator | (string & {}) | null | undefined;
-  type?: string | undefined;
+  type?: CohortPropertyFilterType | (string & {}) | undefined;
   value?: number | undefined;
 }
 export type GroupPropertyFilterGroupKeyNamesMap = { [key: string]: string | undefined };
+export type GroupPropertyFilterType = "group";
 export type GroupPropertyFilterValueCase0Item = string | number | boolean;
 export type GroupPropertyFilterValueCase0List = Array<GroupPropertyFilterValueCase0Item>;
 export type GroupPropertyFilterValue =
@@ -286,9 +296,10 @@ export interface GroupPropertyFilter {
   key?: string | undefined;
   label?: string | null | undefined;
   operator?: PropertyOperator | (string & {}) | undefined;
-  type?: string | undefined;
+  type?: GroupPropertyFilterType | (string & {}) | undefined;
   value?: GroupPropertyFilterValue | null | undefined;
 }
+export type SessionPropertyFilterType = "session";
 export type SessionPropertyFilterValueCase0Item = string | number | boolean;
 export type SessionPropertyFilterValueCase0List = Array<SessionPropertyFilterValueCase0Item>;
 export type SessionPropertyFilterValue =
@@ -300,10 +311,11 @@ export interface SessionPropertyFilter {
   key?: string | undefined;
   label?: string | null | undefined;
   operator?: PropertyOperator | (string & {}) | undefined;
-  type?: string | undefined;
+  type?: SessionPropertyFilterType | (string & {}) | undefined;
   value?: SessionPropertyFilterValue | null | undefined;
 }
 export type Key10 = "tag_name" | "text" | "href" | "selector";
+export type ElementPropertyFilterType = "element";
 export type ElementPropertyFilterValueCase0Item = string | number | boolean;
 export type ElementPropertyFilterValueCase0List = Array<ElementPropertyFilterValueCase0Item>;
 export type ElementPropertyFilterValue =
@@ -315,9 +327,11 @@ export interface ElementPropertyFilter {
   key?: Key10 | (string & {}) | undefined;
   label?: string | null | undefined;
   operator?: PropertyOperator | (string & {}) | undefined;
-  type?: string | undefined;
+  type?: ElementPropertyFilterType | (string & {}) | undefined;
   value?: ElementPropertyFilterValue | null | undefined;
 }
+/** Event property with "$feature/" prepended */
+export type FeaturePropertyFilterType = "feature";
 export type FeaturePropertyFilterValueCase0Item = string | number | boolean;
 export type FeaturePropertyFilterValueCase0List = Array<FeaturePropertyFilterValueCase0Item>;
 export type FeaturePropertyFilterValue =
@@ -330,9 +344,10 @@ export interface FeaturePropertyFilter {
   label?: string | null | undefined;
   operator?: PropertyOperator | (string & {}) | undefined;
   /** Event property with "$feature/" prepended */
-  type?: string | undefined;
+  type?: FeaturePropertyFilterType | (string & {}) | undefined;
   value?: FeaturePropertyFilterValue | null | undefined;
 }
+export type HogQLPropertyFilterType = "hogql";
 export type HogQLPropertyFilterValueCase0Item = string | number | boolean;
 export type HogQLPropertyFilterValueCase0List = Array<HogQLPropertyFilterValueCase0Item>;
 export type HogQLPropertyFilterValue =
@@ -343,7 +358,7 @@ export type HogQLPropertyFilterValue =
 export interface HogQLPropertyFilter {
   key?: string | undefined;
   label?: string | null | undefined;
-  type?: string | undefined;
+  type?: HogQLPropertyFilterType | (string & {}) | undefined;
   value?: HogQLPropertyFilterValue | null | undefined;
 }
 export type BehavioralPropertyFilterEventFiltersItem =
@@ -356,6 +371,8 @@ export type BehavioralPropertyFilterEventFiltersList =
   Array<BehavioralPropertyFilterEventFiltersItem>;
 export type BehavioralEventSource = "events" | "actions";
 export type TimeUnitType = "day" | "week" | "month" | "year";
+/** Person performed (or didn't perform) an event in a time window. ClickHouse-only -- not evaluable by flags or CDP */
+export type BehavioralPropertyFilterType = "behavioral";
 export type InlineBehavioralType = "performed_event" | "performed_event_multiple";
 export interface BehavioralPropertyFilter {
   /** Extra property filters the matching events must satisfy. Deliberately excludes nested behavioral/cohort filters and groups */
@@ -377,9 +394,10 @@ export interface BehavioralPropertyFilter {
   /** Relative time window size, paired with time_interval */
   time_value?: number | null | undefined;
   /** Person performed (or didn't perform) an event in a time window. ClickHouse-only -- not evaluable by flags or CDP */
-  type?: string | undefined;
+  type?: BehavioralPropertyFilterType | (string & {}) | undefined;
   value: InlineBehavioralType | (string & {});
 }
+export type DataWarehousePersonPropertyFilterType = "data_warehouse_person_property";
 export type DataWarehousePersonPropertyFilterValueCase0Item = string | number | boolean;
 export type DataWarehousePersonPropertyFilterValueCase0List =
   Array<DataWarehousePersonPropertyFilterValueCase0Item>;
@@ -392,7 +410,7 @@ export interface DataWarehousePersonPropertyFilter {
   key?: string | undefined;
   label?: string | null | undefined;
   operator?: PropertyOperator | (string & {}) | undefined;
-  type?: string | undefined;
+  type?: DataWarehousePersonPropertyFilterType | (string & {}) | undefined;
   value?: DataWarehousePersonPropertyFilterValue | null | undefined;
 }
 export type ExperimentApiExposureConfigPropertiesItem =
@@ -439,12 +457,13 @@ export interface ExperimentApiPropertyBreakdown {
   type?: ExperimentApiPropertyBreakdownType | (string & {}) | null | undefined;
 }
 export type GroupTypeIndex = 0 | 1 | 2 | 3 | 4;
+export type ExperimentApiGroupBreakdownType = "group";
 export interface ExperimentApiGroupBreakdown {
   /** Which group type the property belongs to. */
   group_type_index: GroupTypeIndex | (number & {});
   /** Property name to break down by. */
   property: string;
-  type?: string | undefined;
+  type?: ExperimentApiGroupBreakdownType | (string & {}) | undefined;
 }
 export type ExperimentApiBreakdownFilterBreakdownsItem =
   | ExperimentApiPropertyBreakdown
@@ -494,7 +513,9 @@ export type FunnelConversionWindowTimeUnit =
   | "day"
   | "week"
   | "month";
+export type ExperimentApiDataWarehouseSourceKind = "ExperimentDataWarehouseNode";
 export type ExperimentApiDataWarehouseMathType = "total" | "sum" | "avg" | "min" | "max";
+export type DataWarehousePropertyFilterType = "data_warehouse";
 export type DataWarehousePropertyFilterValueCase0Item = string | number | boolean;
 export type DataWarehousePropertyFilterValueCase0List =
   Array<DataWarehousePropertyFilterValueCase0Item>;
@@ -507,7 +528,7 @@ export interface DataWarehousePropertyFilter {
   key?: string | undefined;
   label?: string | null | undefined;
   operator?: PropertyOperator | (string & {}) | undefined;
-  type?: string | undefined;
+  type?: DataWarehousePropertyFilterType | (string & {}) | undefined;
   value?: DataWarehousePropertyFilterValue | null | undefined;
 }
 export type ExperimentApiDataWarehouseSourcePropertiesList = Array<DataWarehousePropertyFilter>;
@@ -516,7 +537,7 @@ export interface ExperimentApiDataWarehouseSource {
   data_warehouse_join_key: string;
   /** Field of the exposure event whose value identifies the user in the table, e.g. 'person_id', 'distinct_id' or 'properties.$user_id'. */
   events_join_key: string;
-  kind?: string | undefined;
+  kind?: ExperimentApiDataWarehouseSourceKind | (string & {}) | undefined;
   /** How to aggregate the rows. 'total' (the default) counts rows and takes no math_property. 'sum', 'avg', 'min' and 'max' need math_property. */
   math?: ExperimentApiDataWarehouseMathType | (string & {}) | null | undefined;
   /** Column (or per-row HogQL expression) to aggregate. Required for 'sum', 'avg', 'min' and 'max', and omitted for 'total'. E.g. 'amount'. */
@@ -541,6 +562,7 @@ export interface ExperimentMetricOutlierHandling {
 }
 export type StepOrderValue = "strict" | "unordered" | "ordered";
 export type ExperimentMetricGoal = "increase" | "decrease";
+export type ExperimentApiMetricKind = "ExperimentMetric";
 export type ExperimentMetricType = "funnel" | "mean" | "ratio" | "retention" | "quantile";
 /** For ratio metrics: numerator source. */
 export type ExperimentApiMetricNumerator =
@@ -609,7 +631,7 @@ export interface ExperimentApiMetric {
   goal?: ExperimentMetricGoal | (string & {}) | null | undefined;
   /** For mean metrics: exclude zero values when computing the winsorization percentile thresholds. */
   ignore_zeros?: boolean | null | undefined;
-  kind?: string | undefined;
+  kind?: ExperimentApiMetricKind | (string & {}) | undefined;
   /** For mean metrics: winsorization lower percentile bound, as a fraction in [0, 1] (e.g. 0.01 for the 1st percentile). Per-user values below this percentile are clamped to it before aggregation. */
   lower_bound_percentile?: number | null | undefined;
   metric_type?: ExperimentMetricType | (string & {}) | undefined;
@@ -1014,12 +1036,15 @@ export interface BreakdownFilter {
   breakdown_type?: BreakdownType | null | undefined;
   breakdowns?: BreakdownFilterBreakdownsList | null | undefined;
 }
+export type ExperimentMeanMetricKind = "ExperimentMetric";
+export type ExperimentMeanMetricMetricType = "mean";
 export type ExperimentMeanMetricResponseMap = { [key: string]: unknown | undefined };
 export type RecordingPropertyFilterKey =
   | "duration"
   | "active_seconds"
   | "inactive_seconds"
   | (string & {});
+export type RecordingPropertyFilterType = "recording";
 export type RecordingPropertyFilterValueCase0Item = string | number | boolean;
 export type RecordingPropertyFilterValueCase0List = Array<RecordingPropertyFilterValueCase0Item>;
 export type RecordingPropertyFilterValue =
@@ -1031,9 +1056,10 @@ export interface RecordingPropertyFilter {
   key?: RecordingPropertyFilterKey | undefined;
   label?: string | null | undefined;
   operator?: PropertyOperator | undefined;
-  type?: string | undefined;
+  type?: RecordingPropertyFilterType | undefined;
   value?: RecordingPropertyFilterValue | null | undefined;
 }
+export type LogEntryPropertyFilterType = "log_entry";
 export type LogEntryPropertyFilterValueCase0Item = string | number | boolean;
 export type LogEntryPropertyFilterValueCase0List = Array<LogEntryPropertyFilterValueCase0Item>;
 export type LogEntryPropertyFilterValue =
@@ -1045,9 +1071,13 @@ export interface LogEntryPropertyFilter {
   key?: string | undefined;
   label?: string | null | undefined;
   operator?: PropertyOperator | undefined;
-  type?: string | undefined;
+  type?: LogEntryPropertyFilterType | undefined;
   value?: LogEntryPropertyFilterValue | null | undefined;
 }
+/** Only flag_evaluates_to operator is allowed for flag dependencies */
+export type FlagPropertyFilterOperator = "flag_evaluates_to";
+/** Feature flag dependency */
+export type FlagPropertyFilterType = "flag";
 /** The value can be true, false, or a variant name */
 export type FlagPropertyFilterValue = boolean | string;
 export interface FlagPropertyFilter {
@@ -1055,15 +1085,17 @@ export interface FlagPropertyFilter {
   key?: string | undefined;
   label?: string | null | undefined;
   /** Only flag_evaluates_to operator is allowed for flag dependencies */
-  operator?: string | undefined;
+  operator?: FlagPropertyFilterOperator | undefined;
   /** Feature flag dependency */
-  type?: string | undefined;
+  type?: FlagPropertyFilterType | undefined;
   /** The value can be true, false, or a variant name */
   value?: FlagPropertyFilterValue | undefined;
 }
+export type EmptyPropertyFilterType = "empty";
 export interface EmptyPropertyFilter {
-  type?: string | undefined;
+  type?: EmptyPropertyFilterType | undefined;
 }
+export type ErrorTrackingIssueFilterType = "error_tracking_issue";
 export type ErrorTrackingIssueFilterValueCase0Item = string | number | boolean;
 export type ErrorTrackingIssueFilterValueCase0List = Array<ErrorTrackingIssueFilterValueCase0Item>;
 export type ErrorTrackingIssueFilterValue =
@@ -1075,7 +1107,7 @@ export interface ErrorTrackingIssueFilter {
   key?: string | undefined;
   label?: string | null | undefined;
   operator?: PropertyOperator | undefined;
-  type?: string | undefined;
+  type?: ErrorTrackingIssueFilterType | undefined;
   value?: ErrorTrackingIssueFilterValue | null | undefined;
 }
 export type LogPropertyFilterType = "log" | "log_attribute" | "log_resource_attribute";
@@ -1089,6 +1121,7 @@ export interface LogPropertyFilter {
   type?: LogPropertyFilterType | undefined;
   value?: LogPropertyFilterValue | null | undefined;
 }
+export type MetricPropertyFilterType = "metric_attribute";
 export type MetricPropertyFilterValueCase0Item = string | number | boolean;
 export type MetricPropertyFilterValueCase0List = Array<MetricPropertyFilterValueCase0Item>;
 export type MetricPropertyFilterValue =
@@ -1100,7 +1133,7 @@ export interface MetricPropertyFilter {
   key: string;
   label?: string | null | undefined;
   operator: PropertyOperator;
-  type?: string | undefined;
+  type?: MetricPropertyFilterType | undefined;
   value?: MetricPropertyFilterValue | null | undefined;
 }
 export type SpanPropertyFilterType = "span" | "span_attribute" | "span_resource_attribute";
@@ -1114,6 +1147,7 @@ export interface SpanPropertyFilter {
   type?: SpanPropertyFilterType | undefined;
   value?: SpanPropertyFilterValue | null | undefined;
 }
+export type RevenueAnalyticsPropertyFilterType = "revenue_analytics";
 export type RevenueAnalyticsPropertyFilterValueCase0Item = string | number | boolean;
 export type RevenueAnalyticsPropertyFilterValueCase0List =
   Array<RevenueAnalyticsPropertyFilterValueCase0Item>;
@@ -1126,9 +1160,11 @@ export interface RevenueAnalyticsPropertyFilter {
   key?: string | undefined;
   label?: string | null | undefined;
   operator?: PropertyOperator | undefined;
-  type?: string | undefined;
+  type?: RevenueAnalyticsPropertyFilterType | undefined;
   value?: RevenueAnalyticsPropertyFilterValue | null | undefined;
 }
+/** Customer analytics account custom property -- the key is the property definition id */
+export type AccountCustomPropertyFilterType = "account_custom_property";
 export type AccountCustomPropertyFilterValueCase0Item = string | number | boolean;
 export type AccountCustomPropertyFilterValueCase0List =
   Array<AccountCustomPropertyFilterValueCase0Item>;
@@ -1142,9 +1178,10 @@ export interface AccountCustomPropertyFilter {
   label?: string | null | undefined;
   operator: PropertyOperator;
   /** Customer analytics account custom property -- the key is the property definition id */
-  type?: string | undefined;
+  type?: AccountCustomPropertyFilterType | undefined;
   value?: AccountCustomPropertyFilterValue | null | undefined;
 }
+export type WorkflowVariablePropertyFilterType = "workflow_variable";
 export type WorkflowVariablePropertyFilterValueCase0Item = string | number | boolean;
 export type WorkflowVariablePropertyFilterValueCase0List =
   Array<WorkflowVariablePropertyFilterValueCase0Item>;
@@ -1157,7 +1194,7 @@ export interface WorkflowVariablePropertyFilter {
   key?: string | undefined;
   label?: string | null | undefined;
   operator?: PropertyOperator | undefined;
-  type?: string | undefined;
+  type?: WorkflowVariablePropertyFilterType | undefined;
   value?: WorkflowVariablePropertyFilterValue | null | undefined;
 }
 export type EventsNodeFixedPropertiesItem =
@@ -1186,6 +1223,7 @@ export type EventsNodeFixedPropertiesItem =
   | WorkflowVariablePropertyFilter
   | BehavioralPropertyFilter;
 export type EventsNodeFixedPropertiesList = Array<EventsNodeFixedPropertiesItem>;
+export type EventsNodeKind = "EventsNode";
 export type BaseMathType =
   | "total"
   | "dau"
@@ -1219,6 +1257,7 @@ export type GroupMathType =
   | "first_time_for_group"
   | "first_matching_event_for_group";
 export type CalendarHeatmapMathType = "total" | "dau";
+export type EventsNodeMathCase7 = "hogql";
 export type EventsNodeMath =
   | BaseMathType
   | FunnelMathType
@@ -1227,7 +1266,7 @@ export type EventsNodeMath =
   | GroupMathType
   | ExperimentMetricMathType
   | CalendarHeatmapMathType
-  | string;
+  | EventsNodeMathCase7;
 export type CurrencyCode =
   | "AED"
   | "AFN"
@@ -1419,7 +1458,7 @@ export interface EventsNode {
   event?: string | null | undefined;
   /** Fixed properties in the query, can't be edited in the interface (e.g. scoping down by person) */
   fixedProperties?: EventsNodeFixedPropertiesList | null | undefined;
-  kind?: string | undefined;
+  kind?: EventsNodeKind | undefined;
   limit?: number | null | undefined;
   math?: EventsNodeMath | null | undefined;
   math_group_type_index?: MathGroupTypeIndex | null | undefined;
@@ -1464,6 +1503,8 @@ export type ActionsNodeFixedPropertiesItem =
   | WorkflowVariablePropertyFilter
   | BehavioralPropertyFilter;
 export type ActionsNodeFixedPropertiesList = Array<ActionsNodeFixedPropertiesItem>;
+export type ActionsNodeKind = "ActionsNode";
+export type ActionsNodeMathCase7 = "hogql";
 export type ActionsNodeMath =
   | BaseMathType
   | FunnelMathType
@@ -1472,7 +1513,7 @@ export type ActionsNodeMath =
   | GroupMathType
   | ExperimentMetricMathType
   | CalendarHeatmapMathType
-  | string;
+  | ActionsNodeMathCase7;
 export type ActionsNodePropertiesItem =
   | EventPropertyFilter
   | PersonPropertyFilter
@@ -1505,7 +1546,7 @@ export interface ActionsNode {
   /** Fixed properties in the query, can't be edited in the interface (e.g. scoping down by person) */
   fixedProperties?: ActionsNodeFixedPropertiesList | null | undefined;
   id: number;
-  kind?: string | undefined;
+  kind?: ActionsNodeKind | undefined;
   math?: ActionsNodeMath | null | undefined;
   math_group_type_index?: MathGroupTypeIndex | null | undefined;
   math_hogql?: string | null | undefined;
@@ -1548,6 +1589,8 @@ export type ExperimentDataWarehouseNodeFixedPropertiesItem =
   | BehavioralPropertyFilter;
 export type ExperimentDataWarehouseNodeFixedPropertiesList =
   Array<ExperimentDataWarehouseNodeFixedPropertiesItem>;
+export type ExperimentDataWarehouseNodeKind = "ExperimentDataWarehouseNode";
+export type ExperimentDataWarehouseNodeMathCase7 = "hogql";
 export type ExperimentDataWarehouseNodeMath =
   | BaseMathType
   | FunnelMathType
@@ -1556,7 +1599,7 @@ export type ExperimentDataWarehouseNodeMath =
   | GroupMathType
   | ExperimentMetricMathType
   | CalendarHeatmapMathType
-  | string;
+  | ExperimentDataWarehouseNodeMathCase7;
 export type ExperimentDataWarehouseNodePropertiesItem =
   | EventPropertyFilter
   | PersonPropertyFilter
@@ -1591,7 +1634,7 @@ export interface ExperimentDataWarehouseNode {
   events_join_key: string;
   /** Fixed properties in the query, can't be edited in the interface (e.g. scoping down by person) */
   fixedProperties?: ExperimentDataWarehouseNodeFixedPropertiesList | null | undefined;
-  kind?: string | undefined;
+  kind?: ExperimentDataWarehouseNodeKind | undefined;
   math?: ExperimentDataWarehouseNodeMath | null | undefined;
   math_group_type_index?: MathGroupTypeIndex | null | undefined;
   math_hogql?: string | null | undefined;
@@ -1609,6 +1652,7 @@ export interface ExperimentDataWarehouseNode {
   /** version of the node, used for schema migrations */
   version?: number | null | undefined;
 }
+export type ExperimentWarehouseNativeNodeKind = "ExperimentWarehouseNativeNode";
 export type ExperimentWarehouseNativeMathType = "total" | "sum";
 export type ExperimentWarehouseNativeNodeResponseMap = { [key: string]: unknown | undefined };
 export interface ExperimentWarehouseNativeUnitBinding {
@@ -1621,7 +1665,7 @@ export interface ExperimentWarehouseNativeNode {
   /** The direct-query source (an ExternalDataSource id) the SQL is written for. */
   connection_id: string;
   custom_name?: string | null | undefined;
-  kind?: string | undefined;
+  kind?: ExperimentWarehouseNativeNodeKind | undefined;
   /** How to aggregate the rows per entity. Defaults to `total` (row count). */
   math?: ExperimentWarehouseNativeMathType | null | undefined;
   /** The numeric column `math` reads. Required when `math` is `sum`. One SQL relation can serve several metrics, each reading a different column. */
@@ -1646,10 +1690,10 @@ export interface ExperimentMeanMetric {
   goal?: ExperimentMetricGoal | null | undefined;
   ignore_zeros?: boolean | null | undefined;
   isSharedMetric?: boolean | null | undefined;
-  kind?: string | undefined;
+  kind?: ExperimentMeanMetricKind | undefined;
   /** Winsorization lower percentile bound, as a fraction in [0, 1] (e.g. 0.01 for the 1st percentile). */
   lower_bound_percentile?: number | null | undefined;
-  metric_type?: string | undefined;
+  metric_type?: ExperimentMeanMetricMetricType | undefined;
   name?: string | null | undefined;
   response?: ExperimentMeanMetricResponseMap | null | undefined;
   sharedMetricId?: number | null | undefined;
@@ -1665,6 +1709,8 @@ export interface ExperimentMeanMetric {
   version?: number | null | undefined;
 }
 export type BreakdownAttributionType = "first_touch" | "last_touch" | "all_events" | "step";
+export type ExperimentFunnelMetricKind = "ExperimentMetric";
+export type ExperimentFunnelMetricMetricType = "funnel";
 export type ExperimentFunnelMetricResponseMap = { [key: string]: unknown | undefined };
 export type ExperimentFunnelMetricSeriesItem =
   | EventsNode
@@ -1683,8 +1729,8 @@ export interface ExperimentFunnelMetric {
   funnel_order_type?: StepOrderValue | null | undefined;
   goal?: ExperimentMetricGoal | null | undefined;
   isSharedMetric?: boolean | null | undefined;
-  kind?: string | undefined;
-  metric_type?: string | undefined;
+  kind?: ExperimentFunnelMetricKind | undefined;
+  metric_type?: ExperimentFunnelMetricMetricType | undefined;
   name?: string | null | undefined;
   response?: ExperimentFunnelMetricResponseMap | null | undefined;
   series: ExperimentFunnelMetricSeriesList;
@@ -1700,6 +1746,8 @@ export type ExperimentRatioMetricDenominator =
   | ActionsNode
   | ExperimentDataWarehouseNode
   | ExperimentWarehouseNativeNode;
+export type ExperimentRatioMetricKind = "ExperimentMetric";
+export type ExperimentRatioMetricMetricType = "ratio";
 export type ExperimentRatioMetricNumerator =
   | EventsNode
   | ActionsNode
@@ -1715,8 +1763,8 @@ export interface ExperimentRatioMetric {
   fingerprint?: string | null | undefined;
   goal?: ExperimentMetricGoal | null | undefined;
   isSharedMetric?: boolean | null | undefined;
-  kind?: string | undefined;
-  metric_type?: string | undefined;
+  kind?: ExperimentRatioMetricKind | undefined;
+  metric_type?: ExperimentRatioMetricMetricType | undefined;
   name?: string | null | undefined;
   numerator: ExperimentRatioMetricNumerator;
   numerator_outlier_handling?: ExperimentMetricOutlierHandling | null | undefined;
@@ -1732,10 +1780,13 @@ export type ExperimentRetentionMetricCompletionEvent =
   | EventsNode
   | ActionsNode
   | ExperimentDataWarehouseNode;
+export type ExperimentRetentionMetricKind = "ExperimentMetric";
+export type ExperimentRetentionMetricMetricType = "retention";
 export type ExperimentRetentionMetricResponseMap = { [key: string]: unknown | undefined };
+export type ExperimentExposureNodeKind = "ExperimentExposureNode";
 export type ExperimentExposureNodeResponseMap = { [key: string]: unknown | undefined };
 export interface ExperimentExposureNode {
-  kind?: string | undefined;
+  kind?: ExperimentExposureNodeKind | undefined;
   response?: ExperimentExposureNodeResponseMap | null | undefined;
   /** version of the node, used for schema migrations */
   version?: number | null | undefined;
@@ -1753,8 +1804,8 @@ export interface ExperimentRetentionMetric {
   fingerprint?: string | null | undefined;
   goal?: ExperimentMetricGoal | null | undefined;
   isSharedMetric?: boolean | null | undefined;
-  kind?: string | undefined;
-  metric_type?: string | undefined;
+  kind?: ExperimentRetentionMetricKind | undefined;
+  metric_type?: ExperimentRetentionMetricMetricType | undefined;
   name?: string | null | undefined;
   response?: ExperimentRetentionMetricResponseMap | null | undefined;
   retention_window_end: number;
@@ -1769,6 +1820,8 @@ export interface ExperimentRetentionMetric {
   /** version of the node, used for schema migrations */
   version?: number | null | undefined;
 }
+export type ExperimentQuantileMetricKind = "ExperimentMetric";
+export type ExperimentQuantileMetricMetricType = "quantile";
 export type ExperimentQuantileMetricResponseMap = { [key: string]: unknown | undefined };
 /** Must set `math_property`, the numeric property to take the quantile of. `math` is ignored. */
 export type ExperimentQuantileMetricSource = EventsNode | ActionsNode;
@@ -1779,8 +1832,8 @@ export interface ExperimentQuantileMetric {
   fingerprint?: string | null | undefined;
   goal?: ExperimentMetricGoal | null | undefined;
   isSharedMetric?: boolean | null | undefined;
-  kind?: string | undefined;
-  metric_type?: string | undefined;
+  kind?: ExperimentQuantileMetricKind | undefined;
+  metric_type?: ExperimentQuantileMetricMetricType | undefined;
   name?: string | null | undefined;
   /** Quantile level, for example 0.9 for p90. */
   quantile: number;

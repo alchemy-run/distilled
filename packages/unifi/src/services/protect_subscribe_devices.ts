@@ -12,6 +12,9 @@ import type * as T from "../traits.ts";
 
 export type { ProtectSubscriptionError, SubscribeDevicesConnection };
 
+export type DeviceAddType = "add";
+/** The model key of the nvr */
+export type NvrModelKey = "nvr";
 /** Feature flags. */
 export interface NvrFeatureFlags {
   /** Whether UniFi OS runs the external Alarm Manager instead of Protect. When false, Protect runs the local Alarm Manager; when true, UniFi OS runs the external Alarm Manager. */
@@ -58,7 +61,7 @@ export interface NvrArmMode {
 }
 export interface Nvr {
   id: string;
-  modelKey: string;
+  modelKey: NvrModelKey;
   name: string | null;
   type: string;
   guid: string | null;
@@ -67,6 +70,8 @@ export interface Nvr {
   doorbellSettings: DoorbellSettings;
   armMode: NvrArmMode;
 }
+/** The model key of the camera */
+export type CameraModelKey = "camera";
 /** Connection state of the device. */
 export type DeviceState = "CONNECTED" | "CONNECTING" | "DISCONNECTED";
 /** The location of the overlay on the screen. */
@@ -189,7 +194,7 @@ export interface SmartDetectSettings {
 }
 export interface Camera {
   id: string;
-  modelKey: string;
+  modelKey: CameraModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -207,6 +212,8 @@ export interface Camera {
   smartDetectSettings: SmartDetectSettings;
   hasPackageCamera: boolean;
 }
+/** The model key of the chime */
+export type ChimeModelKey = "chime";
 /** The list of (doorbell-only) cameras which this chime is paired to. */
 export type ChimeCameraIdsList = Array<string>;
 export interface RingSettings {
@@ -223,7 +230,7 @@ export interface RingSettings {
 export type ChimeRingSettingsList = Array<RingSettings>;
 export interface Chime {
   id: string;
-  modelKey: string;
+  modelKey: ChimeModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -234,10 +241,16 @@ export interface Chime {
   /** List of custom ringtone settings for (doorbell-only) cameras paired to this chime. */
   ringSettings: ChimeRingSettingsList;
 }
+/** The model key of the light */
+export type LightModelKey = "light";
+/** When will floodlight turn on. */
+export type LightMode = "always" | "motion" | "off";
+/** At what time is the lighting mode relevant and acted upon (this has no effect when mode is off). */
+export type EnableAt = "fulltime" | "dark";
 /** Settings for when and how your light gets activated */
 export interface LightModeSettings {
-  mode?: string | undefined;
-  enableAt?: string | undefined;
+  mode?: LightMode | (string & {}) | undefined;
+  enableAt?: EnableAt | (string & {}) | undefined;
 }
 /** Hardware settings for light device. */
 export interface LightDeviceSettings {
@@ -252,7 +265,7 @@ export interface LightDeviceSettings {
 }
 export interface Light {
   id: string;
-  modelKey: string;
+  modelKey: LightModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -268,9 +281,11 @@ export interface Light {
   /** Which camera is configured to be paired to this light. */
   camera: string | null;
 }
+/** The model key of the viewer */
+export type ViewerModelKey = "viewer";
 export interface Viewer {
   id: string;
-  modelKey: string;
+  modelKey: ViewerModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -279,6 +294,8 @@ export interface Viewer {
   liveview: string | null;
   streamLimit: number;
 }
+/** The model key of the speaker */
+export type SpeakerModelKey = "speaker";
 /** Current status of the speaker */
 export type SpeakerStateStatus = "idle" | "streaming" | "playing" | "tts_playing" | "uploading";
 /** Current mode of the speaker */
@@ -294,7 +311,7 @@ export interface SpeakerFeatureFlags {
 }
 export interface Speaker {
   id: string;
-  modelKey: string;
+  modelKey: SpeakerModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -306,11 +323,13 @@ export interface Speaker {
   speakerState: SpeakerState;
   featureFlags: SpeakerFeatureFlags;
 }
+/** The model key of the bridge */
+export type BridgeModelKey = "bridge";
 /** Array of IoT devices mac that bridge is reserving for */
 export type BridgeClients = Array<string>;
 export interface Bridge {
   id: string;
-  modelKey: string;
+  modelKey: BridgeModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -320,6 +339,8 @@ export interface Bridge {
   clients: BridgeClients;
   maxClients: number;
 }
+/** The model key of the sensor */
+export type SensorModelKey = "sensor";
 /** Mounting type of the sensor. */
 export type SensorMountType = "door" | "window" | "garage" | "leak" | "none";
 /** [DEPRECATED] Use wirelessConnectionState.batteryStatus instead. Battery status. */
@@ -458,7 +479,7 @@ export interface WirelessConnectionState {
 }
 export interface Sensor {
   id: string;
-  modelKey: string;
+  modelKey: SensorModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -489,6 +510,8 @@ export interface Sensor {
   isMountedIncorrectly: boolean | null;
   wirelessConnectionState: WirelessConnectionState;
 }
+/** The model key of the siren */
+export type SirenModelKey = "siren";
 /** Status LED settings. */
 export interface SirenLedSettingsExternal {
   isEnabled: boolean;
@@ -503,7 +526,7 @@ export interface SirenStatus {
 export type SirenConnectionType = "ucp4" | "lora";
 export interface Siren {
   id: string;
-  modelKey: string;
+  modelKey: SirenModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -515,6 +538,8 @@ export interface Siren {
   connectionType: SirenConnectionType | (string & {});
   wirelessConnectionState: WirelessConnectionState;
 }
+/** The model key of the fob */
+export type FobModelKey = "fob";
 /** Fob presence/away state. */
 export type FobAwayState = "ONLINE" | "RECENTLY_SEEN" | "NO_RECENT_HEARTBEAT" | "DEVICE_LOST";
 /** Label style applied when this fob is rendered in button selection lists. */
@@ -557,7 +582,7 @@ export interface FobKeypadSettings {
 }
 export interface Fob {
   id: string;
-  modelKey: string;
+  modelKey: FobModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -570,6 +595,8 @@ export interface Fob {
   keypadSettings: FobKeypadSettings;
   wirelessConnectionState: WirelessConnectionState;
 }
+/** The model key of the relay */
+export type RelayModelKey = "relay";
 /** Status LED settings. */
 export type RelayLedSettings = SirenLedSettingsExternal;
 /** The type of device connected to this relay output. */
@@ -607,7 +634,7 @@ export interface RelayInput {
 export type RelayInputs = Array<RelayInput>;
 export interface Relay {
   id: string;
-  modelKey: string;
+  modelKey: RelayModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -618,16 +645,30 @@ export interface Relay {
   inputs: RelayInputs;
   wirelessConnectionState: WirelessConnectionState;
 }
+/** The model key of the aiprocessor */
+export type AiprocessorModelKey = "aiprocessor";
 export interface AiProcessor {
   id: string;
-  modelKey: string;
+  modelKey: AiprocessorModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
   guid: string | null;
   mac: string;
 }
-export type AiPort = AiProcessor;
+/** The model key of the aiport */
+export type AiportModelKey = "aiport";
+export interface AiPort {
+  id: string;
+  modelKey: AiportModelKey;
+  state: DeviceState | (string & {});
+  name: string | null;
+  type: string | null;
+  guid: string | null;
+  mac: string;
+}
+/** The model key of the linkstation */
+export type LinkstationModelKey = "linkstation";
 /** Status LED settings. */
 export type LinkStationLedSettings = SirenLedSettingsExternal;
 export type AlarmHubStatusArmed = "on" | "off";
@@ -763,6 +804,7 @@ export interface AlarmHubStatusOutputValue {
 }
 export type AlarmHubStatusOutputMap = { [key: string]: AlarmHubStatusOutputValue | undefined };
 export type AlarmHubStatusInputValueEnable = "on" | "off";
+export type AlarmHubStatusInputValueType = "no" | "nc";
 export type AlarmHubStatusInputValueStatus = "normal" | "alarm" | "fault" | "short" | "cut";
 export type AlarmHubStatusInputValueInputType =
   | "MOTION"
@@ -775,7 +817,7 @@ export type AlarmHubStatusInputValueTriggerWhenDisarmed = "on" | "off";
 export type AlarmHubStatusInputValueTriggerOnCurrentArmingProfile = "on" | "off";
 export interface AlarmHubStatusInputValue {
   enable: AlarmHubStatusInputValueEnable | (string & {});
-  type: string;
+  type: AlarmHubStatusInputValueType | (string & {});
   eolr: number;
   resistor: number;
   status: AlarmHubStatusInputValueStatus | (string & {});
@@ -980,7 +1022,7 @@ export interface LinkStationThreadState {
 }
 export interface LinkStation {
   id: string;
-  modelKey: string;
+  modelKey: LinkstationModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -1005,15 +1047,16 @@ export type Device =
   | Fob
   | Relay
   | AiProcessor
-  | AiProcessor
+  | AiPort
   | LinkStation;
 export interface DeviceAdd {
-  type: string;
+  type: DeviceAddType;
   item: Device;
 }
+export type DeviceUpdateType = "update";
 export interface NvrPartialWithReference {
   id: string;
-  modelKey: string;
+  modelKey: NvrModelKey;
   name?: string | null | undefined;
   type?: string | undefined;
   guid?: string | null | undefined;
@@ -1024,7 +1067,7 @@ export interface NvrPartialWithReference {
 }
 export interface CameraPartialWithReference {
   id: string;
-  modelKey: string;
+  modelKey: CameraModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1048,7 +1091,7 @@ export type ChimePartialWithReferenceCameraIdsList = Array<string>;
 export type ChimePartialWithReferenceRingSettingsList = Array<RingSettings>;
 export interface ChimePartialWithReference {
   id: string;
-  modelKey: string;
+  modelKey: ChimeModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1061,7 +1104,7 @@ export interface ChimePartialWithReference {
 }
 export interface LightPartialWithReference {
   id: string;
-  modelKey: string;
+  modelKey: LightModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1079,7 +1122,7 @@ export interface LightPartialWithReference {
 }
 export interface ViewerPartialWithReference {
   id: string;
-  modelKey: string;
+  modelKey: ViewerModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1090,7 +1133,7 @@ export interface ViewerPartialWithReference {
 }
 export interface SpeakerPartialWithReference {
   id: string;
-  modelKey: string;
+  modelKey: SpeakerModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1104,7 +1147,7 @@ export interface SpeakerPartialWithReference {
 }
 export interface BridgePartialWithReference {
   id: string;
-  modelKey: string;
+  modelKey: BridgeModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1116,7 +1159,7 @@ export interface BridgePartialWithReference {
 }
 export interface SensorPartialWithReference {
   id: string;
-  modelKey: string;
+  modelKey: SensorModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1149,7 +1192,7 @@ export interface SensorPartialWithReference {
 }
 export interface SirenPartialWithReference {
   id: string;
-  modelKey: string;
+  modelKey: SirenModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1163,7 +1206,7 @@ export interface SirenPartialWithReference {
 }
 export interface FobPartialWithReference {
   id: string;
-  modelKey: string;
+  modelKey: FobModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1178,7 +1221,7 @@ export interface FobPartialWithReference {
 }
 export interface RelayPartialWithReference {
   id: string;
-  modelKey: string;
+  modelKey: RelayModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1191,17 +1234,25 @@ export interface RelayPartialWithReference {
 }
 export interface AiProcessorPartialWithReference {
   id: string;
-  modelKey: string;
+  modelKey: AiprocessorModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
   guid?: string | null | undefined;
   mac?: string | undefined;
 }
-export type AiPortPartialWithReference = AiProcessorPartialWithReference;
+export interface AiPortPartialWithReference {
+  id: string;
+  modelKey: AiportModelKey;
+  state?: DeviceState | (string & {}) | undefined;
+  name?: string | null | undefined;
+  type?: string | null | undefined;
+  guid?: string | null | undefined;
+  mac?: string | undefined;
+}
 export interface LinkStationPartialWithReference {
   id: string;
-  modelKey: string;
+  modelKey: LinkstationModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1226,55 +1277,96 @@ export type DevicePartialWithReference =
   | FobPartialWithReference
   | RelayPartialWithReference
   | AiProcessorPartialWithReference
-  | AiProcessorPartialWithReference
+  | AiPortPartialWithReference
   | LinkStationPartialWithReference;
 export interface DeviceUpdate {
-  type: string;
+  type: DeviceUpdateType;
   item: DevicePartialWithReference;
 }
+export type DeviceRemoveType = "remove";
 export interface NvrReference {
   id: string;
-  modelKey: string;
+  modelKey: NvrModelKey;
 }
-export type CameraReference = NvrReference;
-export type ChimeReference = NvrReference;
-export type LightReference = NvrReference;
-export type ViewerReference = NvrReference;
-export type SpeakerReference = NvrReference;
-export type BridgeReference = NvrReference;
-export type SensorReference = NvrReference;
-export type SirenReference = NvrReference;
-export type FobReference = NvrReference;
-export type RelayReference = NvrReference;
-export type AiProcessorReference = NvrReference;
-export type AiPortReference = NvrReference;
-export type LinkStationReference = NvrReference;
+export interface CameraReference {
+  id: string;
+  modelKey: CameraModelKey;
+}
+export interface ChimeReference {
+  id: string;
+  modelKey: ChimeModelKey;
+}
+export interface LightReference {
+  id: string;
+  modelKey: LightModelKey;
+}
+export interface ViewerReference {
+  id: string;
+  modelKey: ViewerModelKey;
+}
+export interface SpeakerReference {
+  id: string;
+  modelKey: SpeakerModelKey;
+}
+export interface BridgeReference {
+  id: string;
+  modelKey: BridgeModelKey;
+}
+export interface SensorReference {
+  id: string;
+  modelKey: SensorModelKey;
+}
+export interface SirenReference {
+  id: string;
+  modelKey: SirenModelKey;
+}
+export interface FobReference {
+  id: string;
+  modelKey: FobModelKey;
+}
+export interface RelayReference {
+  id: string;
+  modelKey: RelayModelKey;
+}
+export interface AiProcessorReference {
+  id: string;
+  modelKey: AiprocessorModelKey;
+}
+export interface AiPortReference {
+  id: string;
+  modelKey: AiportModelKey;
+}
+export interface LinkStationReference {
+  id: string;
+  modelKey: LinkstationModelKey;
+}
 export type DeviceReference =
   | NvrReference
-  | NvrReference
-  | NvrReference
-  | NvrReference
-  | NvrReference
-  | NvrReference
-  | NvrReference
-  | NvrReference
-  | NvrReference
-  | NvrReference
-  | NvrReference
-  | NvrReference
-  | NvrReference
-  | NvrReference;
+  | CameraReference
+  | ChimeReference
+  | LightReference
+  | ViewerReference
+  | SpeakerReference
+  | BridgeReference
+  | SensorReference
+  | SirenReference
+  | FobReference
+  | RelayReference
+  | AiProcessorReference
+  | AiPortReference
+  | LinkStationReference;
 export interface DeviceRemove {
-  type: string;
+  type: DeviceRemoveType;
   item: DeviceReference;
 }
 /** A device which was created, updated or deleted */
 export type DeviceEventCase0 = DeviceAdd | DeviceUpdate | DeviceRemove;
+export type DevicesAddType = "add";
 export type DeviceBulkCase0IdCase1List = Array<string>;
 export type DeviceBulkCase0Id = string | DeviceBulkCase0IdCase1List;
 export interface DeviceBulkCase0 {
   id: DeviceBulkCase0Id;
-  modelKey: string;
+  modelKey: NvrModelKey;
   name: string | null;
   type: string;
   guid: string | null;
@@ -1287,7 +1379,7 @@ export type DeviceBulkCase1IdCase1List = Array<string>;
 export type DeviceBulkCase1Id = string | DeviceBulkCase1IdCase1List;
 export interface DeviceBulkCase1 {
   id: DeviceBulkCase1Id;
-  modelKey: string;
+  modelKey: CameraModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -1313,7 +1405,7 @@ export type DeviceBulkCase2CameraIdsList = Array<string>;
 export type DeviceBulkCase2RingSettingsList = Array<RingSettings>;
 export interface DeviceBulkCase2 {
   id: DeviceBulkCase2Id;
-  modelKey: string;
+  modelKey: ChimeModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -1328,7 +1420,7 @@ export type DeviceBulkCase3IdCase1List = Array<string>;
 export type DeviceBulkCase3Id = string | DeviceBulkCase3IdCase1List;
 export interface DeviceBulkCase3 {
   id: DeviceBulkCase3Id;
-  modelKey: string;
+  modelKey: LightModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -1348,7 +1440,7 @@ export type DeviceBulkCase4IdCase1List = Array<string>;
 export type DeviceBulkCase4Id = string | DeviceBulkCase4IdCase1List;
 export interface DeviceBulkCase4 {
   id: DeviceBulkCase4Id;
-  modelKey: string;
+  modelKey: ViewerModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -1361,7 +1453,7 @@ export type DeviceBulkCase5IdCase1List = Array<string>;
 export type DeviceBulkCase5Id = string | DeviceBulkCase5IdCase1List;
 export interface DeviceBulkCase5 {
   id: DeviceBulkCase5Id;
-  modelKey: string;
+  modelKey: SpeakerModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -1377,7 +1469,7 @@ export type DeviceBulkCase6IdCase1List = Array<string>;
 export type DeviceBulkCase6Id = string | DeviceBulkCase6IdCase1List;
 export interface DeviceBulkCase6 {
   id: DeviceBulkCase6Id;
-  modelKey: string;
+  modelKey: BridgeModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -1391,7 +1483,7 @@ export type DeviceBulkCase7IdCase1List = Array<string>;
 export type DeviceBulkCase7Id = string | DeviceBulkCase7IdCase1List;
 export interface DeviceBulkCase7 {
   id: DeviceBulkCase7Id;
-  modelKey: string;
+  modelKey: SensorModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -1426,7 +1518,7 @@ export type DeviceBulkCase8IdCase1List = Array<string>;
 export type DeviceBulkCase8Id = string | DeviceBulkCase8IdCase1List;
 export interface DeviceBulkCase8 {
   id: DeviceBulkCase8Id;
-  modelKey: string;
+  modelKey: SirenModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -1442,7 +1534,7 @@ export type DeviceBulkCase9IdCase1List = Array<string>;
 export type DeviceBulkCase9Id = string | DeviceBulkCase9IdCase1List;
 export interface DeviceBulkCase9 {
   id: DeviceBulkCase9Id;
-  modelKey: string;
+  modelKey: FobModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -1459,7 +1551,7 @@ export type DeviceBulkCase10IdCase1List = Array<string>;
 export type DeviceBulkCase10Id = string | DeviceBulkCase10IdCase1List;
 export interface DeviceBulkCase10 {
   id: DeviceBulkCase10Id;
-  modelKey: string;
+  modelKey: RelayModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -1474,7 +1566,7 @@ export type DeviceBulkCase11IdCase1List = Array<string>;
 export type DeviceBulkCase11Id = string | DeviceBulkCase11IdCase1List;
 export interface DeviceBulkCase11 {
   id: DeviceBulkCase11Id;
-  modelKey: string;
+  modelKey: AiprocessorModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -1485,7 +1577,7 @@ export type DeviceBulkCase12IdCase1List = Array<string>;
 export type DeviceBulkCase12Id = string | DeviceBulkCase12IdCase1List;
 export interface DeviceBulkCase12 {
   id: DeviceBulkCase12Id;
-  modelKey: string;
+  modelKey: AiportModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -1496,7 +1588,7 @@ export type DeviceBulkCase13IdCase1List = Array<string>;
 export type DeviceBulkCase13Id = string | DeviceBulkCase13IdCase1List;
 export interface DeviceBulkCase13 {
   id: DeviceBulkCase13Id;
-  modelKey: string;
+  modelKey: LinkstationModelKey;
   state: DeviceState | (string & {});
   name: string | null;
   type: string | null;
@@ -1524,16 +1616,17 @@ export type DeviceBulk =
   | DeviceBulkCase12
   | DeviceBulkCase13;
 export interface DevicesAdd {
-  type: string;
+  type: DevicesAddType;
   item: DeviceBulk;
 }
+export type DevicesBulkUpdateType = "update";
 export type DeviceBulkPartialWithReferenceCase0IdCase1List = Array<string>;
 export type DeviceBulkPartialWithReferenceCase0Id =
   | string
   | DeviceBulkPartialWithReferenceCase0IdCase1List;
 export interface DeviceBulkPartialWithReferenceCase0 {
   id: DeviceBulkPartialWithReferenceCase0Id;
-  modelKey: string;
+  modelKey: NvrModelKey;
   name?: string | null | undefined;
   type?: string | undefined;
   guid?: string | null | undefined;
@@ -1548,7 +1641,7 @@ export type DeviceBulkPartialWithReferenceCase1Id =
   | DeviceBulkPartialWithReferenceCase1IdCase1List;
 export interface DeviceBulkPartialWithReferenceCase1 {
   id: DeviceBulkPartialWithReferenceCase1Id;
-  modelKey: string;
+  modelKey: CameraModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1576,7 +1669,7 @@ export type DeviceBulkPartialWithReferenceCase2CameraIdsList = Array<string>;
 export type DeviceBulkPartialWithReferenceCase2RingSettingsList = Array<RingSettings>;
 export interface DeviceBulkPartialWithReferenceCase2 {
   id: DeviceBulkPartialWithReferenceCase2Id;
-  modelKey: string;
+  modelKey: ChimeModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1593,7 +1686,7 @@ export type DeviceBulkPartialWithReferenceCase3Id =
   | DeviceBulkPartialWithReferenceCase3IdCase1List;
 export interface DeviceBulkPartialWithReferenceCase3 {
   id: DeviceBulkPartialWithReferenceCase3Id;
-  modelKey: string;
+  modelKey: LightModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1615,7 +1708,7 @@ export type DeviceBulkPartialWithReferenceCase4Id =
   | DeviceBulkPartialWithReferenceCase4IdCase1List;
 export interface DeviceBulkPartialWithReferenceCase4 {
   id: DeviceBulkPartialWithReferenceCase4Id;
-  modelKey: string;
+  modelKey: ViewerModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1630,7 +1723,7 @@ export type DeviceBulkPartialWithReferenceCase5Id =
   | DeviceBulkPartialWithReferenceCase5IdCase1List;
 export interface DeviceBulkPartialWithReferenceCase5 {
   id: DeviceBulkPartialWithReferenceCase5Id;
-  modelKey: string;
+  modelKey: SpeakerModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1648,7 +1741,7 @@ export type DeviceBulkPartialWithReferenceCase6Id =
   | DeviceBulkPartialWithReferenceCase6IdCase1List;
 export interface DeviceBulkPartialWithReferenceCase6 {
   id: DeviceBulkPartialWithReferenceCase6Id;
-  modelKey: string;
+  modelKey: BridgeModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1664,7 +1757,7 @@ export type DeviceBulkPartialWithReferenceCase7Id =
   | DeviceBulkPartialWithReferenceCase7IdCase1List;
 export interface DeviceBulkPartialWithReferenceCase7 {
   id: DeviceBulkPartialWithReferenceCase7Id;
-  modelKey: string;
+  modelKey: SensorModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1701,7 +1794,7 @@ export type DeviceBulkPartialWithReferenceCase8Id =
   | DeviceBulkPartialWithReferenceCase8IdCase1List;
 export interface DeviceBulkPartialWithReferenceCase8 {
   id: DeviceBulkPartialWithReferenceCase8Id;
-  modelKey: string;
+  modelKey: SirenModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1719,7 +1812,7 @@ export type DeviceBulkPartialWithReferenceCase9Id =
   | DeviceBulkPartialWithReferenceCase9IdCase1List;
 export interface DeviceBulkPartialWithReferenceCase9 {
   id: DeviceBulkPartialWithReferenceCase9Id;
-  modelKey: string;
+  modelKey: FobModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1738,7 +1831,7 @@ export type DeviceBulkPartialWithReferenceCase10Id =
   | DeviceBulkPartialWithReferenceCase10IdCase1List;
 export interface DeviceBulkPartialWithReferenceCase10 {
   id: DeviceBulkPartialWithReferenceCase10Id;
-  modelKey: string;
+  modelKey: RelayModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1755,7 +1848,7 @@ export type DeviceBulkPartialWithReferenceCase11Id =
   | DeviceBulkPartialWithReferenceCase11IdCase1List;
 export interface DeviceBulkPartialWithReferenceCase11 {
   id: DeviceBulkPartialWithReferenceCase11Id;
-  modelKey: string;
+  modelKey: AiprocessorModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1768,7 +1861,7 @@ export type DeviceBulkPartialWithReferenceCase12Id =
   | DeviceBulkPartialWithReferenceCase12IdCase1List;
 export interface DeviceBulkPartialWithReferenceCase12 {
   id: DeviceBulkPartialWithReferenceCase12Id;
-  modelKey: string;
+  modelKey: AiportModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1781,7 +1874,7 @@ export type DeviceBulkPartialWithReferenceCase13Id =
   | DeviceBulkPartialWithReferenceCase13IdCase1List;
 export interface DeviceBulkPartialWithReferenceCase13 {
   id: DeviceBulkPartialWithReferenceCase13Id;
-  modelKey: string;
+  modelKey: LinkstationModelKey;
   state?: DeviceState | (string & {}) | undefined;
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -1809,92 +1902,93 @@ export type DeviceBulkPartialWithReference =
   | DeviceBulkPartialWithReferenceCase12
   | DeviceBulkPartialWithReferenceCase13;
 export interface DevicesBulkUpdate {
-  type: string;
+  type: DevicesBulkUpdateType;
   item: DeviceBulkPartialWithReference;
 }
+export type DevicesBulkRemoveType = "remove";
 export type DeviceBulkReferenceCase0IdCase1List = Array<string>;
 export type DeviceBulkReferenceCase0Id = string | DeviceBulkReferenceCase0IdCase1List;
 export interface DeviceBulkReferenceCase0 {
   id: DeviceBulkReferenceCase0Id;
-  modelKey: string;
+  modelKey: NvrModelKey;
 }
 export type DeviceBulkReferenceCase1IdCase1List = Array<string>;
 export type DeviceBulkReferenceCase1Id = string | DeviceBulkReferenceCase1IdCase1List;
 export interface DeviceBulkReferenceCase1 {
   id: DeviceBulkReferenceCase1Id;
-  modelKey: string;
+  modelKey: CameraModelKey;
 }
 export type DeviceBulkReferenceCase2IdCase1List = Array<string>;
 export type DeviceBulkReferenceCase2Id = string | DeviceBulkReferenceCase2IdCase1List;
 export interface DeviceBulkReferenceCase2 {
   id: DeviceBulkReferenceCase2Id;
-  modelKey: string;
+  modelKey: ChimeModelKey;
 }
 export type DeviceBulkReferenceCase3IdCase1List = Array<string>;
 export type DeviceBulkReferenceCase3Id = string | DeviceBulkReferenceCase3IdCase1List;
 export interface DeviceBulkReferenceCase3 {
   id: DeviceBulkReferenceCase3Id;
-  modelKey: string;
+  modelKey: LightModelKey;
 }
 export type DeviceBulkReferenceCase4IdCase1List = Array<string>;
 export type DeviceBulkReferenceCase4Id = string | DeviceBulkReferenceCase4IdCase1List;
 export interface DeviceBulkReferenceCase4 {
   id: DeviceBulkReferenceCase4Id;
-  modelKey: string;
+  modelKey: ViewerModelKey;
 }
 export type DeviceBulkReferenceCase5IdCase1List = Array<string>;
 export type DeviceBulkReferenceCase5Id = string | DeviceBulkReferenceCase5IdCase1List;
 export interface DeviceBulkReferenceCase5 {
   id: DeviceBulkReferenceCase5Id;
-  modelKey: string;
+  modelKey: SpeakerModelKey;
 }
 export type DeviceBulkReferenceCase6IdCase1List = Array<string>;
 export type DeviceBulkReferenceCase6Id = string | DeviceBulkReferenceCase6IdCase1List;
 export interface DeviceBulkReferenceCase6 {
   id: DeviceBulkReferenceCase6Id;
-  modelKey: string;
+  modelKey: BridgeModelKey;
 }
 export type DeviceBulkReferenceCase7IdCase1List = Array<string>;
 export type DeviceBulkReferenceCase7Id = string | DeviceBulkReferenceCase7IdCase1List;
 export interface DeviceBulkReferenceCase7 {
   id: DeviceBulkReferenceCase7Id;
-  modelKey: string;
+  modelKey: SensorModelKey;
 }
 export type DeviceBulkReferenceCase8IdCase1List = Array<string>;
 export type DeviceBulkReferenceCase8Id = string | DeviceBulkReferenceCase8IdCase1List;
 export interface DeviceBulkReferenceCase8 {
   id: DeviceBulkReferenceCase8Id;
-  modelKey: string;
+  modelKey: SirenModelKey;
 }
 export type DeviceBulkReferenceCase9IdCase1List = Array<string>;
 export type DeviceBulkReferenceCase9Id = string | DeviceBulkReferenceCase9IdCase1List;
 export interface DeviceBulkReferenceCase9 {
   id: DeviceBulkReferenceCase9Id;
-  modelKey: string;
+  modelKey: FobModelKey;
 }
 export type DeviceBulkReferenceCase10IdCase1List = Array<string>;
 export type DeviceBulkReferenceCase10Id = string | DeviceBulkReferenceCase10IdCase1List;
 export interface DeviceBulkReferenceCase10 {
   id: DeviceBulkReferenceCase10Id;
-  modelKey: string;
+  modelKey: RelayModelKey;
 }
 export type DeviceBulkReferenceCase11IdCase1List = Array<string>;
 export type DeviceBulkReferenceCase11Id = string | DeviceBulkReferenceCase11IdCase1List;
 export interface DeviceBulkReferenceCase11 {
   id: DeviceBulkReferenceCase11Id;
-  modelKey: string;
+  modelKey: AiprocessorModelKey;
 }
 export type DeviceBulkReferenceCase12IdCase1List = Array<string>;
 export type DeviceBulkReferenceCase12Id = string | DeviceBulkReferenceCase12IdCase1List;
 export interface DeviceBulkReferenceCase12 {
   id: DeviceBulkReferenceCase12Id;
-  modelKey: string;
+  modelKey: AiportModelKey;
 }
 export type DeviceBulkReferenceCase13IdCase1List = Array<string>;
 export type DeviceBulkReferenceCase13Id = string | DeviceBulkReferenceCase13IdCase1List;
 export interface DeviceBulkReferenceCase13 {
   id: DeviceBulkReferenceCase13Id;
-  modelKey: string;
+  modelKey: LinkstationModelKey;
 }
 export type DeviceBulkReference =
   | DeviceBulkReferenceCase0
@@ -1912,7 +2006,7 @@ export type DeviceBulkReference =
   | DeviceBulkReferenceCase12
   | DeviceBulkReferenceCase13;
 export interface DevicesBulkRemove {
-  type: string;
+  type: DevicesBulkRemoveType;
   item: DeviceBulkReference;
 }
 /** Devices which were created, updated or deleted */

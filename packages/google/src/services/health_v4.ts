@@ -3014,12 +3014,13 @@ export type DailyRollUpUsersDataTypesDataPointsError =
   | Conflict
   | GcpOpError;
 /** Roll up data points over civil time intervals for supported data types. */
-export const dailyRollUpUsersDataTypesDataPoints: API.OperationMethod<
+export const dailyRollUpUsersDataTypesDataPoints: API.PaginatedOperationMethod<
   DailyRollUpUsersDataTypesDataPointsRequest,
   DailyRollUpDataPointsResponse,
   DailyRollUpUsersDataTypesDataPointsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  DailyRollUpDataPointsResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1346, __c42, 2) as any as S.Schema<DailyRollUpUsersDataTypesDataPointsRequest>,
   output: __S(1351, __c42, 7) as any as S.Schema<DailyRollUpDataPointsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -3028,7 +3029,8 @@ export const dailyRollUpUsersDataTypesDataPoints: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DailyRollUpUsersDataTypesDataPoints",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type DeleteProjectsSubscribersError =
   | NotFound
@@ -3438,12 +3440,13 @@ export type RollUpUsersDataTypesDataPointsError =
   | Conflict
   | GcpOpError;
 /** Roll up data points over physical time intervals for supported data types. */
-export const rollUpUsersDataTypesDataPoints: API.OperationMethod<
+export const rollUpUsersDataTypesDataPoints: API.PaginatedOperationMethod<
   RollUpUsersDataTypesDataPointsRequest,
   RollUpDataPointsResponse,
   RollUpUsersDataTypesDataPointsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  RollUpDataPointsResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(770, __c24, 2) as any as S.Schema<RollUpUsersDataTypesDataPointsRequest>,
   output: __S(773, __c24, 5) as any as S.Schema<RollUpDataPointsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -3452,7 +3455,8 @@ export const rollUpUsersDataTypesDataPoints: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RollUpUsersDataTypesDataPoints",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type UpdateProfileUsersError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
 /** Updates the user's profile details. */

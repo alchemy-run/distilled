@@ -87,7 +87,9 @@ export interface GetUserInfoResponseBodyAuth {
   /** The agent the OAuth token acts as, on behalf of the user */
   agent?: GetUserInfoResponseBodyAuthAgent | undefined;
 }
+export type GetUserInfoResponseBodyType = "user";
 export type GetUserInfoResponseBodyBillingMode = "prepaid" | "postpaid";
+export type GetUserInfoResponseBodyOrgsItemType = "org";
 export type GetUserInfoResponseBodyOrgsItemBillingMode = "prepaid" | "postpaid";
 export type GetUserInfoResponseBodyOrgsItemPlan = "team" | "enterprise" | "plus" | "academia";
 export type GetUserInfoResponseBodyOrgsItemRoleInOrg =
@@ -121,7 +123,7 @@ export interface GetUserInfoResponseBodyOrgsItemResourceGroupsItem {
 export type GetUserInfoResponseBodyOrgsItemResourceGroupsList =
   Array<GetUserInfoResponseBodyOrgsItemResourceGroupsItem>;
 export interface GetUserInfoResponseBodyOrgsItem {
-  type: string;
+  type: GetUserInfoResponseBodyOrgsItemType;
   id: string;
   name: string;
   fullname: string;
@@ -140,7 +142,7 @@ export interface GetUserInfoResponseBodyOrgsItem {
 export type GetUserInfoResponseBodyOrgsList = Array<GetUserInfoResponseBodyOrgsItem>;
 export interface GetUserInfoResponseBody {
   auth: GetUserInfoResponseBodyAuth;
-  type: string;
+  type: GetUserInfoResponseBodyType;
   id: string;
   name: string;
   fullname: string;

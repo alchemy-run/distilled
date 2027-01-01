@@ -361,6 +361,7 @@ export interface ListOrganizationTeamsResponse {
   cursor?: string | undefined;
   teams: ListOrganizationTeamsResponseTeamsList;
 }
+export type PutOrganizationDsyncGroupRequestIfNoneMatch = "*";
 export type PutOrganizationDsyncGroupRequestAssignmentsOrganizationPermissionsItem = "OrgAdmin";
 export type PutOrganizationDsyncGroupRequestAssignmentsOrganizationPermissionsList = Array<
   PutOrganizationDsyncGroupRequestAssignmentsOrganizationPermissionsItem | (string & {})
@@ -412,7 +413,7 @@ export interface PutOrganizationDsyncGroupRequest {
   /** The Team slug to perform the request on behalf of. */
   slug?: string | undefined;
   ifMatch?: string | undefined;
-  ifNoneMatch?: string | undefined;
+  ifNoneMatch?: PutOrganizationDsyncGroupRequestIfNoneMatch | (string & {}) | undefined;
   /** The group's configuration. Empty assignments record an explicit decision to grant the group no access. */
   assignments: PutOrganizationDsyncGroupRequestAssignments;
   /** Save even if the change would leave the root team without an owner or an Organization Admin. */

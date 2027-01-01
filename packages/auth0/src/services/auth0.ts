@@ -19051,14 +19051,20 @@ export interface UpdateUserResponseContent {
   family_name?: string | undefined;
   [key: string]: unknown;
 }
+export type BadRequestSchemaError = "Bad Request";
 /** Bad Request */
 export interface BadRequestSchema {
   message: string;
   statusCode: unknown;
-  error: unknown;
+  error: BadRequestSchemaError;
 }
+export type ForbiddenSchemaError = "Forbidden";
 /** Forbidden */
-export type ForbiddenSchema = BadRequestSchema;
+export interface ForbiddenSchema {
+  message: string;
+  statusCode: unknown;
+  error: ForbiddenSchemaError;
+}
 export type CreateBrandingThemeError =
   | BadRequest
   | Forbidden
@@ -29534,7 +29540,7 @@ function __c118(j: number): any {
         S.Struct({
           message: S.String,
           statusCode: S.Unknown,
-          error: S.Unknown,
+          error: S.String,
         }),
       ).annotate({ identifier: "BadRequestSchema" });
   }

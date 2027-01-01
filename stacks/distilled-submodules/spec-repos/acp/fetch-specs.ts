@@ -1,12 +1,14 @@
 #!/usr/bin/env node
 /**
- * Mirrors the Agent Client Protocol (ACP) schema into ../specs/.
+ * Mirrors the Agent Client Protocol (ACP) schemas into ../specs/: v1, and
+ * v2 under ../specs/v2/.
  *
  * ACP publishes one JSON Schema per protocol version in
  * agentclientprotocol/agent-client-protocol, released under `schema-v1.*`
- * tags. The mirror takes the latest non-prerelease `schema-v1.*` release, so
- * unreleased changes on `main` and the v2 prereleases stay out. Only the 2
- * files the distilled acp generator reads are downloaded, straight from
+ * and `schema-v2.*` tags. The mirror takes the latest release of each, so
+ * unreleased changes on `main` stay out. For v1 that is never a prerelease;
+ * v2 has only prereleases so far. Only the 2 files of each version the
+ * distilled acp generator reads are downloaded, straight from
  * raw.githubusercontent.com; the upstream repository is never cloned.
  *
  * Usage:
@@ -16,16 +18,20 @@
  *   ../specs/schema.json   schema/v1/schema.json: every message and type
  *   ../specs/meta.json     schema/v1/meta.json: the method names
  *   ../specs/release.json  the release tag the two came from
+ *   ../specs/v2/           the same three files, from schema/v2/
+ *
+ * Both versions are fetched and checked first; only then is anything written,
+ * so a failed fetch leaves the mirror as it was.
  */
 
 import { mkdirSync } from "fs";
 import { writeFile } from "fs/promises";
 
 const REPO = "agentclientprotocol/agent-client-protocol";
-const TAG_PREFIX = "schema-v1.";
-const SPECS_DIR = "../specs";
-
-mkdirSync(SPECS_DIR, { recursive: true });
+const VERSIONS = [
+  { version: "v1", dir: "../specs", prerelease: false },
+  { version: "v2", dir: "../specs/v2", prerelease: true },
+];
 
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
 
@@ -45,27 +51,25 @@ async function fetchJson(url: string): Promise<any> {
   return await response.json();
 }
 
-async function latestTag(): Promise<string> {
-  const url = `https://api.github.com/repos/${REPO}/releases?per_page=100`;
-  const releases = (await fetchJson(url)) as Array<{
-    tag_name: string;
-    prerelease: boolean;
-    draft: boolean;
-  }>;
-  const release = releases.find(
-    (r) => r.tag_name.startsWith(TAG_PREFIX) && !r.prerelease && !r.draft,
-  );
-  if (release === undefined) throw new Error(`${url} lists no ${TAG_PREFIX}* release`);
-  return release.tag_name;
+interface Release {
+  readonly tag_name: string;
+  readonly prerelease: boolean;
+  readonly draft: boolean;
 }
 
-async function main() {
-  const tag = await latestTag();
-  const raw = (path: string) => `https://raw.githubusercontent.com/${REPO}/${tag}/${path}`;
+async function fetchVersion(releases: Release[], version: string, prerelease: boolean) {
+  const prefix = `schema-${version}.`;
+  const release = releases.find(
+    (r) => r.tag_name.startsWith(prefix) && (prerelease || !r.prerelease) && !r.draft,
+  );
+  if (release === undefined) throw new Error(`${REPO} lists no ${prefix}* release`);
+  const tag = release.tag_name;
+  const raw = (file: string) =>
+    `https://raw.githubusercontent.com/${REPO}/${tag}/schema/${version}/${file}`;
 
   console.log(`Fetching ${tag}...`);
-  const schema = await fetchJson(raw("schema/v1/schema.json"));
-  const meta = await fetchJson(raw("schema/v1/meta.json"));
+  const schema = await fetchJson(raw("schema.json"));
+  const meta = await fetchJson(raw("meta.json"));
 
   // A gutted response is still JSON; every message def carries `x-method`.
   const methods = Object.values(schema.$defs ?? {}).filter((def: any) => def?.["x-method"]);
@@ -73,10 +77,24 @@ async function main() {
   if (typeof meta.agentMethods !== "object" || typeof meta.clientMethods !== "object") {
     throw new Error(`${tag}: meta.json has no agentMethods/clientMethods`);
   }
+  return { "schema.json": schema, "meta.json": meta, "release.json": { tag } };
+}
 
-  await writeFile(`${SPECS_DIR}/schema.json`, JSON.stringify(schema, null, 2) + "\n");
-  await writeFile(`${SPECS_DIR}/meta.json`, JSON.stringify(meta, null, 2) + "\n");
-  await writeFile(`${SPECS_DIR}/release.json`, JSON.stringify({ tag }, null, 2) + "\n");
+async function main() {
+  const releases: Release[] = await fetchJson(
+    `https://api.github.com/repos/${REPO}/releases?per_page=100`,
+  );
+  const fetched = [];
+  for (const { version, dir, prerelease } of VERSIONS) {
+    fetched.push({ dir, files: await fetchVersion(releases, version, prerelease) });
+  }
+
+  for (const { dir, files } of fetched) {
+    mkdirSync(dir, { recursive: true });
+    for (const [name, content] of Object.entries(files)) {
+      await writeFile(`${dir}/${name}`, JSON.stringify(content, null, 2) + "\n");
+    }
+  }
   console.log("Done!");
 }
 

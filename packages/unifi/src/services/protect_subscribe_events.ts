@@ -13,17 +13,22 @@ import type * as T from "../traits.ts";
 
 export type { ProtectSubscriptionError, SubscribeEventsConnection };
 
+export type EventAddType = "add";
+/** The model key of the event */
+export type EventModelKey = "event";
+export type RingEventType = "ring";
 /** A device ring button has been pressed */
 export interface RingEvent {
   id: string;
-  modelKey: string;
-  type: string;
+  modelKey: EventModelKey;
+  type: RingEventType;
   /** Unix timestamp of the start time of the event. */
   start: number;
   /** Unix timestamp of the end time of the event. */
   end?: number | null | undefined;
   device: string;
 }
+export type SensorExtremeValueEventType = "sensorExtremeValues";
 export type SensorExtremeValueEventMetadataSensorTypeText =
   | "temperature"
   | "light"
@@ -59,8 +64,8 @@ export interface SensorExtremeValueEventMetadata {
 /** The value of a metric measured by a sensor has gone in or out of range */
 export interface SensorExtremeValueEvent {
   id: string;
-  modelKey: string;
-  type: string;
+  modelKey: EventModelKey;
+  type: SensorExtremeValueEventType;
   /** Unix timestamp of the start time of the event. */
   start: number;
   /** Unix timestamp of the end time of the event. */
@@ -68,6 +73,7 @@ export interface SensorExtremeValueEvent {
   device: string;
   metadata: SensorExtremeValueEventMetadata;
 }
+export type SensorWaterLeakEventType = "sensorWaterLeak";
 /** Mounting type of the sensor. */
 export type SensorMountType = "door" | "window" | "garage" | "leak" | "none";
 export interface SensorWaterLeakEventMetadataSensorMountType {
@@ -79,8 +85,8 @@ export interface SensorWaterLeakEventMetadata {
 /** Water leak in the given mount point has started or ended */
 export interface SensorWaterLeakEvent {
   id: string;
-  modelKey: string;
-  type: string;
+  modelKey: EventModelKey;
+  type: SensorWaterLeakEventType;
   /** Unix timestamp of the start time of the event. */
   start: number;
   /** Unix timestamp of the end time of the event. */
@@ -88,8 +94,19 @@ export interface SensorWaterLeakEvent {
   device: string;
   metadata: SensorWaterLeakEventMetadata;
 }
+export type SensorTamperEventType = "sensorTamper";
 /** Sensor tamper has been detected */
-export type SensorTamperEvent = RingEvent;
+export interface SensorTamperEvent {
+  id: string;
+  modelKey: EventModelKey;
+  type: SensorTamperEventType;
+  /** Unix timestamp of the start time of the event. */
+  start: number;
+  /** Unix timestamp of the end time of the event. */
+  end?: number | null | undefined;
+  device: string;
+}
+export type SensorBatteryLowEventType = "sensorBatteryLow";
 /** Decimal value of the available sensor battery percentage */
 export interface SensorBatteryLowEventMetadataSensorBatteryPercentage {
   number: number;
@@ -101,8 +118,8 @@ export interface SensorBatteryLowEventMetadata {
 /** Sensor battery level is getting low */
 export interface SensorBatteryLowEvent {
   id: string;
-  modelKey: string;
-  type: string;
+  modelKey: EventModelKey;
+  type: SensorBatteryLowEventType;
   /** Unix timestamp of the start time of the event. */
   start: number;
   /** Unix timestamp of the end time of the event. */
@@ -110,6 +127,7 @@ export interface SensorBatteryLowEvent {
   device: string;
   metadata: SensorBatteryLowEventMetadata;
 }
+export type SensorAlarmEventType = "sensorAlarm";
 export type SensorAlarmEventMetadataAlarmTypeText =
   | "smoke"
   | "CO"
@@ -129,8 +147,8 @@ export interface SensorAlarmEventMetadata {
 /** Sensor has started or finished enduring an alarming state */
 export interface SensorAlarmEvent {
   id: string;
-  modelKey: string;
-  type: string;
+  modelKey: EventModelKey;
+  type: SensorAlarmEventType;
   /** Unix timestamp of the start time of the event. */
   start: number;
   /** Unix timestamp of the end time of the event. */
@@ -138,16 +156,49 @@ export interface SensorAlarmEvent {
   device: string;
   metadata: SensorAlarmEventMetadata;
 }
+export type SensorVapeEventType = "sensorVape";
 /** Sensor has detected vape */
-export type SensorVapeEvent = RingEvent;
+export interface SensorVapeEvent {
+  id: string;
+  modelKey: EventModelKey;
+  type: SensorVapeEventType;
+  /** Unix timestamp of the start time of the event. */
+  start: number;
+  /** Unix timestamp of the end time of the event. */
+  end?: number | null | undefined;
+  device: string;
+}
+export type SensorOpenEventType = "sensorOpened";
 export type SensorOpenEventMetadataSensorMountType = SensorWaterLeakEventMetadataSensorMountType;
 export type SensorOpenEventMetadata = SensorWaterLeakEventMetadata;
 /** Sensor in a given mount type has entered an open state */
-export type SensorOpenEvent = SensorWaterLeakEvent;
+export interface SensorOpenEvent {
+  id: string;
+  modelKey: EventModelKey;
+  type: SensorOpenEventType;
+  /** Unix timestamp of the start time of the event. */
+  start: number;
+  /** Unix timestamp of the end time of the event. */
+  end?: number | null | undefined;
+  device: string;
+  metadata: SensorWaterLeakEventMetadata;
+}
+export type SensorClosedEventType = "sensorClosed";
 export type SensorClosedEventMetadataSensorMountType = SensorWaterLeakEventMetadataSensorMountType;
 export type SensorClosedEventMetadata = SensorWaterLeakEventMetadata;
 /** Sensor in a given mount type has entered a closed state */
-export type SensorClosedEvent = SensorWaterLeakEvent;
+export interface SensorClosedEvent {
+  id: string;
+  modelKey: EventModelKey;
+  type: SensorClosedEventType;
+  /** Unix timestamp of the start time of the event. */
+  start: number;
+  /** Unix timestamp of the end time of the event. */
+  end?: number | null | undefined;
+  device: string;
+  metadata: SensorWaterLeakEventMetadata;
+}
+export type SensorSmokeTestEventType = "sensorSmokeTest";
 export type SensorSmokeTestEventMetadataSource = "remote" | "local";
 export interface SensorSmokeTestEventMetadata {
   source?: SensorSmokeTestEventMetadataSource | (string & {}) | undefined;
@@ -155,8 +206,8 @@ export interface SensorSmokeTestEventMetadata {
 /** Smoke detector test has been initiated */
 export interface SensorSmokeTestEvent {
   id: string;
-  modelKey: string;
-  type: string;
+  modelKey: EventModelKey;
+  type: SensorSmokeTestEventType;
   /** Unix timestamp of the start time of the event. */
   start: number;
   /** Unix timestamp of the end time of the event. */
@@ -164,18 +215,79 @@ export interface SensorSmokeTestEvent {
   device: string;
   metadata: SensorSmokeTestEventMetadata;
 }
+export type SensorSmokeBatteryLowEventType = "sensorSmokeBatteryLow";
 /** Smoke/CO detector internal battery is low (replacement required) */
-export type SensorSmokeBatteryLowEvent = RingEvent;
+export interface SensorSmokeBatteryLowEvent {
+  id: string;
+  modelKey: EventModelKey;
+  type: SensorSmokeBatteryLowEventType;
+  /** Unix timestamp of the start time of the event. */
+  start: number;
+  /** Unix timestamp of the end time of the event. */
+  end?: number | null | undefined;
+  device: string;
+}
+export type SensorSmokeNeedsCleaningEventType = "sensorSmokeNeedsCleaning";
 /** Smoke sensor requires cleaning */
-export type SensorSmokeNeedsCleaningEvent = RingEvent;
+export interface SensorSmokeNeedsCleaningEvent {
+  id: string;
+  modelKey: EventModelKey;
+  type: SensorSmokeNeedsCleaningEventType;
+  /** Unix timestamp of the start time of the event. */
+  start: number;
+  /** Unix timestamp of the end time of the event. */
+  end?: number | null | undefined;
+  device: string;
+}
+export type SensorSmokeFaultEventType = "sensorSmokeFault";
 /** Smoke sensor fault detected */
-export type SensorSmokeFaultEvent = RingEvent;
+export interface SensorSmokeFaultEvent {
+  id: string;
+  modelKey: EventModelKey;
+  type: SensorSmokeFaultEventType;
+  /** Unix timestamp of the start time of the event. */
+  start: number;
+  /** Unix timestamp of the end time of the event. */
+  end?: number | null | undefined;
+  device: string;
+}
+export type SensorCoFaultEventType = "sensorCoFault";
 /** CO sensor fault detected */
-export type SensorCoFaultEvent = RingEvent;
+export interface SensorCoFaultEvent {
+  id: string;
+  modelKey: EventModelKey;
+  type: SensorCoFaultEventType;
+  /** Unix timestamp of the start time of the event. */
+  start: number;
+  /** Unix timestamp of the end time of the event. */
+  end?: number | null | undefined;
+  device: string;
+}
+export type SensorSmokeEndOfLifeEventType = "sensorSmokeEndOfLife";
 /** Smoke/CO detector has reached end of service life */
-export type SensorSmokeEndOfLifeEvent = RingEvent;
+export interface SensorSmokeEndOfLifeEvent {
+  id: string;
+  modelKey: EventModelKey;
+  type: SensorSmokeEndOfLifeEventType;
+  /** Unix timestamp of the start time of the event. */
+  start: number;
+  /** Unix timestamp of the end time of the event. */
+  end?: number | null | undefined;
+  device: string;
+}
+export type SensorMotionEventType = "sensorMotion";
 /** Sensor has started or finished detecting motion */
-export type SensorMotionEvent = RingEvent;
+export interface SensorMotionEvent {
+  id: string;
+  modelKey: EventModelKey;
+  type: SensorMotionEventType;
+  /** Unix timestamp of the start time of the event. */
+  start: number;
+  /** Unix timestamp of the end time of the event. */
+  end?: number | null | undefined;
+  device: string;
+}
+export type SensorButtonPressedEventType = "sensorButtonPressed";
 export type SensorButtonPressedEventMetadataButtonText =
   | "function"
   | "alarmHubButton"
@@ -199,8 +311,8 @@ export interface SensorButtonPressedEventMetadata {
 /** A sensor button has been pressed */
 export interface SensorButtonPressedEvent {
   id: string;
-  modelKey: string;
-  type: string;
+  modelKey: EventModelKey;
+  type: SensorButtonPressedEventType;
   /** Unix timestamp of the start time of the event. */
   start: number;
   /** Unix timestamp of the end time of the event. */
@@ -208,17 +320,29 @@ export interface SensorButtonPressedEvent {
   device: string;
   metadata: SensorButtonPressedEventMetadata;
 }
+export type LightMotionEventType = "lightMotion";
 /** Floodlight has encountered motion */
 export interface LightMotionEvent {
   id: string;
-  modelKey: string;
-  type: string;
+  modelKey: EventModelKey;
+  type: LightMotionEventType;
   /** Unix timestamp of the start time of the event. */
   start: number;
   device: string;
 }
+export type CameraMotionEventType = "motion";
 /** Camera has started or finished detecting motion */
-export type CameraMotionEvent = RingEvent;
+export interface CameraMotionEvent {
+  id: string;
+  modelKey: EventModelKey;
+  type: CameraMotionEventType;
+  /** Unix timestamp of the start time of the event. */
+  start: number;
+  /** Unix timestamp of the end time of the event. */
+  end?: number | null | undefined;
+  device: string;
+}
+export type CameraSmartDetectAudioEventType = "smartAudioDetect";
 /** A type of smart detection based on the audio feed */
 export type CameraSmartDetectAudioEventSmartDetectTypesItem =
   | "alrmSmoke"
@@ -236,8 +360,8 @@ export type CameraSmartDetectAudioEventSmartDetectTypesList = Array<
 /** Camera has started or finished a smart audio-based detection */
 export interface CameraSmartDetectAudioEvent {
   id: string;
-  modelKey: string;
-  type: string;
+  modelKey: EventModelKey;
+  type: CameraSmartDetectAudioEventType;
   /** Unix timestamp of the start time of the event. */
   start: number;
   /** Unix timestamp of the end time of the event. */
@@ -245,6 +369,7 @@ export interface CameraSmartDetectAudioEvent {
   device: string;
   smartDetectTypes: CameraSmartDetectAudioEventSmartDetectTypesList | null;
 }
+export type CameraSmartDetectZoneEventType = "smartDetectZone";
 /** A type of smart detection based on the video feed */
 export type CameraSmartDetectZoneEventSmartDetectTypesItem =
   | "person"
@@ -259,8 +384,8 @@ export type CameraSmartDetectZoneEventSmartDetectTypesList = Array<
 /** Camera has started or finished a smart video-based zone detection */
 export interface CameraSmartDetectZoneEvent {
   id: string;
-  modelKey: string;
-  type: string;
+  modelKey: EventModelKey;
+  type: CameraSmartDetectZoneEventType;
   /** Unix timestamp of the start time of the event. */
   start: number;
   /** Unix timestamp of the end time of the event. */
@@ -268,6 +393,7 @@ export interface CameraSmartDetectZoneEvent {
   device: string;
   smartDetectTypes: CameraSmartDetectZoneEventSmartDetectTypesList | null;
 }
+export type CameraSmartDetectLineEventType = "smartDetectLine";
 /** A type of smart detection based on the video feed */
 export type CameraSmartDetectLineEventSmartDetectTypesItem =
   | "person"
@@ -282,8 +408,8 @@ export type CameraSmartDetectLineEventSmartDetectTypesList = Array<
 /** Camera has started or finished a smart video-based line detection */
 export interface CameraSmartDetectLineEvent {
   id: string;
-  modelKey: string;
-  type: string;
+  modelKey: EventModelKey;
+  type: CameraSmartDetectLineEventType;
   /** Unix timestamp of the start time of the event. */
   start: number;
   /** Unix timestamp of the end time of the event. */
@@ -291,6 +417,7 @@ export interface CameraSmartDetectLineEvent {
   device: string;
   smartDetectTypes: CameraSmartDetectLineEventSmartDetectTypesList | null;
 }
+export type CameraSmartDetectLoiterEventType = "smartDetectLoiterZone";
 /** A type of smart detection based on the video feed */
 export type CameraSmartDetectLoiterEventSmartDetectTypesItem =
   | "person"
@@ -305,8 +432,8 @@ export type CameraSmartDetectLoiterEventSmartDetectTypesList = Array<
 /** Camera has started or finished a smart video-based loiter detection */
 export interface CameraSmartDetectLoiterEvent {
   id: string;
-  modelKey: string;
-  type: string;
+  modelKey: EventModelKey;
+  type: CameraSmartDetectLoiterEventType;
   /** Unix timestamp of the start time of the event. */
   start: number;
   /** Unix timestamp of the end time of the event. */
@@ -314,6 +441,7 @@ export interface CameraSmartDetectLoiterEvent {
   device: string;
   smartDetectTypes: CameraSmartDetectLoiterEventSmartDetectTypesList | null;
 }
+export type RelayInputChangedEventType = "relayInputChanged";
 export type RelayInputChangedEventMetadataInputStateText = "circuitClosed" | "circuitOpen";
 /** The state of the relay input circuit */
 export interface RelayInputChangedEventMetadataInputState {
@@ -332,8 +460,8 @@ export interface RelayInputChangedEventMetadata {
 /** A relay input has changed state (circuit opened or closed) */
 export interface RelayInputChangedEvent {
   id: string;
-  modelKey: string;
-  type: string;
+  modelKey: EventModelKey;
+  type: RelayInputChangedEventType;
   /** Unix timestamp of the start time of the event. */
   start: number;
   /** Unix timestamp of the end time of the event. */
@@ -341,6 +469,7 @@ export interface RelayInputChangedEvent {
   device: string;
   metadata: RelayInputChangedEventMetadata;
 }
+export type CameraDigitalInputChangedEventType = "cameraDigitalInputChanged";
 export type CameraDigitalInputChangedEventMetadataInputStateText = "circuitClosed" | "circuitOpen";
 /** The state of the relay input circuit */
 export interface CameraDigitalInputChangedEventMetadataInputState {
@@ -364,8 +493,8 @@ export interface CameraDigitalInputChangedEventMetadata {
 /** An ONVIF camera digital input has changed state (circuit opened or closed) */
 export interface CameraDigitalInputChangedEvent {
   id: string;
-  modelKey: string;
-  type: string;
+  modelKey: EventModelKey;
+  type: CameraDigitalInputChangedEventType;
   /** Unix timestamp of the start time of the event. */
   start: number;
   /** Unix timestamp of the end time of the event. */
@@ -373,6 +502,7 @@ export interface CameraDigitalInputChangedEvent {
   device: string;
   metadata: CameraDigitalInputChangedEventMetadata;
 }
+export type AlarmHubMotionEventType = "alarmHubMotion";
 /** The alarm hub input pin channel */
 export type AlarmHubMotionEventMetadataPin = RelayInputChangedEventMetadataInputChannel;
 /** The status of the alarm hub input */
@@ -394,8 +524,8 @@ export interface AlarmHubMotionEventMetadata {
 /** Alarm hub motion input has been triggered */
 export interface AlarmHubMotionEvent {
   id: string;
-  modelKey: string;
-  type: string;
+  modelKey: EventModelKey;
+  type: AlarmHubMotionEventType;
   /** Unix timestamp of the start time of the event. */
   start: number;
   /** Unix timestamp of the end time of the event. */
@@ -403,6 +533,7 @@ export interface AlarmHubMotionEvent {
   device: string;
   metadata?: AlarmHubMotionEventMetadata | undefined;
 }
+export type AlarmHubEntryOpenedEventType = "alarmHubEntryOpened";
 /** The alarm hub input pin channel */
 export type AlarmHubEntryOpenedEventMetadataPin = RelayInputChangedEventMetadataInputChannel;
 /** The status of the alarm hub input */
@@ -413,7 +544,18 @@ export type AlarmHubEntryOpenedEventMetadataDeviceId = RelayInputChangedEventMet
 export type AlarmHubEntryOpenedEventMetadataDeviceName = RelayInputChangedEventMetadataInputChannel;
 export type AlarmHubEntryOpenedEventMetadata = AlarmHubMotionEventMetadata;
 /** Alarm hub entry sensor has opened */
-export type AlarmHubEntryOpenedEvent = AlarmHubMotionEvent;
+export interface AlarmHubEntryOpenedEvent {
+  id: string;
+  modelKey: EventModelKey;
+  type: AlarmHubEntryOpenedEventType;
+  /** Unix timestamp of the start time of the event. */
+  start: number;
+  /** Unix timestamp of the end time of the event. */
+  end?: number | null | undefined;
+  device: string;
+  metadata?: AlarmHubMotionEventMetadata | undefined;
+}
+export type AlarmHubEntryClosedEventType = "alarmHubEntryClosed";
 /** The alarm hub input pin channel */
 export type AlarmHubEntryClosedEventMetadataPin = RelayInputChangedEventMetadataInputChannel;
 /** The status of the alarm hub input */
@@ -424,7 +566,18 @@ export type AlarmHubEntryClosedEventMetadataDeviceId = RelayInputChangedEventMet
 export type AlarmHubEntryClosedEventMetadataDeviceName = RelayInputChangedEventMetadataInputChannel;
 export type AlarmHubEntryClosedEventMetadata = AlarmHubMotionEventMetadata;
 /** Alarm hub entry sensor has closed */
-export type AlarmHubEntryClosedEvent = AlarmHubMotionEvent;
+export interface AlarmHubEntryClosedEvent {
+  id: string;
+  modelKey: EventModelKey;
+  type: AlarmHubEntryClosedEventType;
+  /** Unix timestamp of the start time of the event. */
+  start: number;
+  /** Unix timestamp of the end time of the event. */
+  end?: number | null | undefined;
+  device: string;
+  metadata?: AlarmHubMotionEventMetadata | undefined;
+}
+export type AlarmHubSmokeEventType = "alarmHubSmoke";
 /** The alarm hub input pin channel */
 export type AlarmHubSmokeEventMetadataPin = RelayInputChangedEventMetadataInputChannel;
 /** The status of the alarm hub input */
@@ -460,8 +613,8 @@ export interface AlarmHubSmokeEventMetadata {
 /** Alarm hub smoke detector has been triggered */
 export interface AlarmHubSmokeEvent {
   id: string;
-  modelKey: string;
-  type: string;
+  modelKey: EventModelKey;
+  type: AlarmHubSmokeEventType;
   /** Unix timestamp of the start time of the event. */
   start: number;
   /** Unix timestamp of the end time of the event. */
@@ -469,6 +622,7 @@ export interface AlarmHubSmokeEvent {
   device: string;
   metadata?: AlarmHubSmokeEventMetadata | undefined;
 }
+export type AlarmHubGlassBreakEventType = "alarmHubGlassBreak";
 /** The alarm hub input pin channel */
 export type AlarmHubGlassBreakEventMetadataPin = RelayInputChangedEventMetadataInputChannel;
 /** The status of the alarm hub input */
@@ -504,8 +658,8 @@ export interface AlarmHubGlassBreakEventMetadata {
 /** Alarm hub glass break detector has been triggered */
 export interface AlarmHubGlassBreakEvent {
   id: string;
-  modelKey: string;
-  type: string;
+  modelKey: EventModelKey;
+  type: AlarmHubGlassBreakEventType;
   /** Unix timestamp of the start time of the event. */
   start: number;
   /** Unix timestamp of the end time of the event. */
@@ -513,6 +667,7 @@ export interface AlarmHubGlassBreakEvent {
   device: string;
   metadata?: AlarmHubGlassBreakEventMetadata | undefined;
 }
+export type AlarmHubButtonPressEventType = "alarmHubButtonPress";
 /** The alarm hub input pin channel */
 export type AlarmHubButtonPressEventMetadataPin = RelayInputChangedEventMetadataInputChannel;
 /** The status of the alarm hub input */
@@ -566,8 +721,8 @@ export interface AlarmHubButtonPressEventMetadata {
 /** Alarm hub emergency button has been pressed */
 export interface AlarmHubButtonPressEvent {
   id: string;
-  modelKey: string;
-  type: string;
+  modelKey: EventModelKey;
+  type: AlarmHubButtonPressEventType;
   /** Unix timestamp of the start time of the event. */
   start: number;
   /** Unix timestamp of the end time of the event. */
@@ -575,6 +730,7 @@ export interface AlarmHubButtonPressEvent {
   device: string;
   metadata?: AlarmHubButtonPressEventMetadata | undefined;
 }
+export type AlarmHubTamperEventType = "alarmHubTamper";
 /** The alarm hub input pin channel */
 export type AlarmHubTamperEventMetadataPin = RelayInputChangedEventMetadataInputChannel;
 /** The status of the alarm hub input */
@@ -610,8 +766,8 @@ export interface AlarmHubTamperEventMetadata {
 /** Alarm hub input has been tampered with */
 export interface AlarmHubTamperEvent {
   id: string;
-  modelKey: string;
-  type: string;
+  modelKey: EventModelKey;
+  type: AlarmHubTamperEventType;
   /** Unix timestamp of the start time of the event. */
   start: number;
   /** Unix timestamp of the end time of the event. */
@@ -619,6 +775,7 @@ export interface AlarmHubTamperEvent {
   device: string;
   metadata?: AlarmHubTamperEventMetadata | undefined;
 }
+export type AlarmHubDeviceTamperEventType = "alarmHubDeviceTamper";
 export type AlarmHubDeviceTamperEventMetadataStatusText = "tampered" | "restored";
 /** The physical tamper state of the alarm hub */
 export interface AlarmHubDeviceTamperEventMetadataStatus {
@@ -641,8 +798,8 @@ export interface AlarmHubDeviceTamperEventMetadata {
 /** Alarm hub device tamper status has changed */
 export interface AlarmHubDeviceTamperEvent {
   id: string;
-  modelKey: string;
-  type: string;
+  modelKey: EventModelKey;
+  type: AlarmHubDeviceTamperEventType;
   /** Unix timestamp of the start time of the event. */
   start: number;
   /** Unix timestamp of the end time of the event. */
@@ -650,12 +807,43 @@ export interface AlarmHubDeviceTamperEvent {
   device: string;
   metadata?: AlarmHubDeviceTamperEventMetadata | undefined;
 }
+export type AlarmHubRelaySwitchedEventType = "alarmHubRelaySwitched";
 /** Alarm hub relay output has been switched */
-export type AlarmHubRelaySwitchedEvent = RingEvent;
+export interface AlarmHubRelaySwitchedEvent {
+  id: string;
+  modelKey: EventModelKey;
+  type: AlarmHubRelaySwitchedEventType;
+  /** Unix timestamp of the start time of the event. */
+  start: number;
+  /** Unix timestamp of the end time of the event. */
+  end?: number | null | undefined;
+  device: string;
+}
+export type AlarmHubBatteryLowEventType = "alarmHubBatteryLow";
 /** Alarm hub battery level is low */
-export type AlarmHubBatteryLowEvent = RingEvent;
+export interface AlarmHubBatteryLowEvent {
+  id: string;
+  modelKey: EventModelKey;
+  type: AlarmHubBatteryLowEventType;
+  /** Unix timestamp of the start time of the event. */
+  start: number;
+  /** Unix timestamp of the end time of the event. */
+  end?: number | null | undefined;
+  device: string;
+}
+export type AlarmHubBatteryConnectedEventType = "alarmHubBatteryConnected";
 /** Alarm hub battery has been connected */
-export type AlarmHubBatteryConnectedEvent = RingEvent;
+export interface AlarmHubBatteryConnectedEvent {
+  id: string;
+  modelKey: EventModelKey;
+  type: AlarmHubBatteryConnectedEventType;
+  /** Unix timestamp of the start time of the event. */
+  start: number;
+  /** Unix timestamp of the end time of the event. */
+  end?: number | null | undefined;
+  device: string;
+}
+export type NfcCardScannedEventType = "nfcCardScanned";
 export interface NfcMetadataNfc {
   /** The unique id of the UniFi Identity user. Matches the id field of the corresponding UlpUser. Matches the ucoreUserId field of the corresponding Protect User. Null if the credential was not recognized. */
   ulpId: string | null;
@@ -666,8 +854,8 @@ export interface NfcMetadata {
 /** An NFC card was scanned at a device */
 export interface NfcCardScannedEvent {
   id: string;
-  modelKey: string;
-  type: string;
+  modelKey: EventModelKey;
+  type: NfcCardScannedEventType;
   /** Unix timestamp of the start time of the event. */
   start: number;
   /** Unix timestamp of the end time of the event. */
@@ -675,6 +863,7 @@ export interface NfcCardScannedEvent {
   device: string;
   metadata: NfcMetadata;
 }
+export type FingerprintIdentifiedEventType = "fingerprintIdentified";
 export type FingerprintMetadataFingerprint = NfcMetadataNfc;
 export interface FingerprintMetadata {
   fingerprint: NfcMetadataNfc;
@@ -682,8 +871,8 @@ export interface FingerprintMetadata {
 /** A fingerprint was scanned at a device */
 export interface FingerprintIdentifiedEvent {
   id: string;
-  modelKey: string;
-  type: string;
+  modelKey: EventModelKey;
+  type: FingerprintIdentifiedEventType;
   /** Unix timestamp of the start time of the event. */
   start: number;
   /** Unix timestamp of the end time of the event. */
@@ -695,22 +884,22 @@ export type Event =
   | RingEvent
   | SensorExtremeValueEvent
   | SensorWaterLeakEvent
-  | RingEvent
+  | SensorTamperEvent
   | SensorBatteryLowEvent
   | SensorAlarmEvent
-  | RingEvent
-  | SensorWaterLeakEvent
-  | SensorWaterLeakEvent
+  | SensorVapeEvent
+  | SensorOpenEvent
+  | SensorClosedEvent
   | SensorSmokeTestEvent
-  | RingEvent
-  | RingEvent
-  | RingEvent
-  | RingEvent
-  | RingEvent
-  | RingEvent
+  | SensorSmokeBatteryLowEvent
+  | SensorSmokeNeedsCleaningEvent
+  | SensorSmokeFaultEvent
+  | SensorCoFaultEvent
+  | SensorSmokeEndOfLifeEvent
+  | SensorMotionEvent
   | SensorButtonPressedEvent
   | LightMotionEvent
-  | RingEvent
+  | CameraMotionEvent
   | CameraSmartDetectAudioEvent
   | CameraSmartDetectZoneEvent
   | CameraSmartDetectLineEvent
@@ -718,25 +907,29 @@ export type Event =
   | RelayInputChangedEvent
   | CameraDigitalInputChangedEvent
   | AlarmHubMotionEvent
-  | AlarmHubMotionEvent
-  | AlarmHubMotionEvent
+  | AlarmHubEntryOpenedEvent
+  | AlarmHubEntryClosedEvent
   | AlarmHubSmokeEvent
   | AlarmHubGlassBreakEvent
   | AlarmHubButtonPressEvent
   | AlarmHubTamperEvent
   | AlarmHubDeviceTamperEvent
-  | RingEvent
-  | RingEvent
-  | RingEvent
+  | AlarmHubRelaySwitchedEvent
+  | AlarmHubBatteryLowEvent
+  | AlarmHubBatteryConnectedEvent
   | NfcCardScannedEvent
   | FingerprintIdentifiedEvent;
 export interface EventAdd {
-  type: string;
+  type: EventAddType;
   item: Event;
 }
-export type EventUpdate = EventAdd;
+export type EventUpdateType = "update";
+export interface EventUpdate {
+  type: EventUpdateType;
+  item: Event;
+}
 /** An event that was created or updated */
-export type SubscribeEventsMessage = EventAdd | EventAdd;
+export type SubscribeEventsMessage = EventAdd | EventUpdate;
 const SubscribeEventsMessage = /*@__PURE__*/ S.Unknown as any as S.Schema<SubscribeEventsMessage>;
 
 export interface SubscribeEventsResponse {}

@@ -164,7 +164,6 @@ for (const [name, paths] of models) {
       binaryTypes: true,
       serverStreaming: true,
       streamWhen: [{ stream: true }, { stream_format: "sse" }],
-      constEnums: true,
       // Outside the Agents API a `token` is a piece of a model's text.
       notSecretNouns: name === "agents" ? [] : ["token"],
       successStatuses: ["200", "201", "202", "204"],
