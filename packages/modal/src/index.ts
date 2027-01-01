@@ -19,3 +19,4 @@ export {
   type ModalPublicOpContext,
 } from "./protocol.ts";
 export * as Retry from "./retry.ts";
+export * as TaskExecStdinWriteStream from "./task-exec-stdin-write-stream.ts";

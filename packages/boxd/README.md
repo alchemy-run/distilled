@@ -64,10 +64,38 @@ Boxd.streamLogs({ vmId }).pipe(Stream.runForEach(Effect.log));
 const files = yield* Stream.runCollect(Boxd.fsList({ vmId, path: "/" }));
 ```
 
+## Run a command
+
+`Exec` is a two-way call: you send stdin while you read the output. The call is
+a layer, and what you do on it is an ordinary operation.
+
+```ts
+import * as Exec from "@distilled.cloud/boxd/Exec";
+import * as NodeHttp2 from "@distilled.cloud/core/grpc-transport-node-http2";
+import * as Effect from "effect/Effect";
+import * as Stream from "effect/Stream";
+
+const wordCount = Effect.gen(function* () {
+  yield* Exec.write({ vmId, command: "wc -w" });
+  yield* Exec.write({ stdin: true, data: btoa("hello from distilled") });
+  yield* Exec.end(); // the command reads the end of its stdin
+  return yield* Exec.output().pipe(Stream.runCollect); // the last message has `exitCode`
+}).pipe(Effect.provide(Exec.connect()), Effect.provide(NodeHttp2.layer));
+```
+
+Each item of `output()` is a `Result`: a message, or the `BoxdParseError` of one
+that could not be read. Closing the layer's scope before the command exits kills the command. To resize
+a terminal (`tty: true`), write `{ windowChange: true, cols, rows }`.
+
+`UploadFileStream`, `FsWrite` and `DesktopTunnel` work the same way. The two
+uploads have `finish()`, which returns the server's response, in place of
+`end()` and `output()`.
+
+These calls need HTTP/2, so they run in Node and Bun with the layer above, and
+not yet in a Worker. Every other operation works over plain `fetch`.
+
 Not in this SDK yet:
 
-- The client- and bidi-streaming RPCs: `Exec`, `UploadFileStream`, `FsWrite`
-  and `DesktopTunnel`. Use `uploadFile` for a file that fits in one message.
 - Region routing. A call goes to the base URL. To use a machine in another
   region, set `BOXD_BASE_URL` to that region's endpoint
   (`https://<region>.boxd.sh:9443`).

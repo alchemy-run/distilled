@@ -63,6 +63,12 @@
       "worker": "./src/class-parameters.ts",
       "default": "./lib/class-parameters.js"
     },
+    "./TaskExecStdinWriteStream": {
+      "types": "./lib/task-exec-stdin-write-stream.d.ts",
+      "bun": "./src/task-exec-stdin-write-stream.ts",
+      "worker": "./src/task-exec-stdin-write-stream.ts",
+      "default": "./lib/task-exec-stdin-write-stream.js"
+    },
     "./*": {
       "types": "./lib/services/*.d.ts",
       "bun": "./src/services/*.ts",
@@ -90,7 +96,7 @@
     "effect": "catalog:"
   },
   "distilled": {
-    "generatedAt": "2026-12-31",
+    "generatedAt": "2027-01-01",
     "specUpdatedAt": "2026-12-31"
   }
 }

@@ -14,6 +14,7 @@
 
 import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
+import { messageEmission } from "@distilled.cloud/dev/codegen/messages";
 import { PROTO_PRELUDE, TS_PROTO_PRELUDE } from "@distilled.cloud/dev/codegen/prelude";
 
 const SENSITIVE_TRAIT = "smithy.api#sensitive";
@@ -80,11 +81,37 @@ const spec: SdkSpec = {
       : code,
 };
 
+const CONNECTION_NAMESPACE = "com.modal.connection.";
+
+/** An RPC that streams its request: its connection is in src/connections.ts. */
+const connectionSpec = (model: string): SdkSpec => {
+  const name = model.replace(/(?:^|_)([a-z])/g, (_, letter: string) => letter.toUpperCase());
+  return {
+    ...spec,
+    ...messageEmission({
+      protocol: `${name}Protocol`,
+      connection: `${name}Connection`,
+      commonErrorType: "ModalOpError",
+      eventErrorTypes: { invalid: "ModalParseError", connection: "ModalOpError" },
+      from: "../connections.ts",
+      sourceNote: ".generated-specs (modal_proto → smithy)",
+    }),
+  };
+};
+
+const namespaceOf = (model: { readonly shapes?: Record<string, unknown> }): string =>
+  Object.keys(model.shapes ?? {})[0]!.split("#")[0]!;
+
 runGeneratorCli({
   description: "Generate the Modal Effect SDK from the Smithy models",
   convert: () => import("./convert.ts"),
   root: `${import.meta.dirname}/..`,
   patchesDir: false,
   barrelExportName: camel,
-  spec: () => spec,
+  spec: (model) => {
+    const namespace = namespaceOf(model);
+    return namespace.startsWith(CONNECTION_NAMESPACE)
+      ? connectionSpec(namespace.slice(CONNECTION_NAMESPACE.length))
+      : spec;
+  },
 });

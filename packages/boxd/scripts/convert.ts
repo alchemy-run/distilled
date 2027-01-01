@@ -11,8 +11,9 @@
  * Operations are unary gRPC methods, stamped as
  * `POST /boxd.api.v1.BoxdApi/<Method>` with proto3 JSON field names.
  * Server-streaming RPCs are kept as streaming operations (`{ items }`, one
- * item per message); client- and bidi-streaming RPCs (`Exec`, `UploadFileStream`,
- * `FsWrite`, `DesktopTunnel`) are skipped.
+ * item per message). An RPC that streams its request (`Exec`,
+ * `UploadFileStream`, `FsWrite`, `DesktopTunnel`) becomes a model of its own,
+ * the messages of one connection, with its patches in `patches/<model>/`.
  *
  * boxd's API speaks binary gRPC, and gRPC-Web over HTTP/1.1. The model
  * describes the proto3 JSON shape; `src/descriptors.ts` lets the protocol
@@ -26,6 +27,7 @@ import { finalizeConvert } from "@distilled.cloud/dev/codegen/patches";
 import {
   assertDescriptorsCover,
   convertProtoToSmithy,
+  convertStreamedRpcToSmithy,
   parseProto,
   protoDescriptors,
 } from "@distilled.cloud/dev/codegen/proto";
@@ -63,13 +65,34 @@ console.log(
     `${result.skippedDeprecated} deprecated skipped, ${result.shapeCount} shapes → ${OUT_DIR}`,
 );
 
+const streamed = files[0]!.services
+  .flatMap((service) => service.rpcs)
+  .filter((rpc) => rpc.requestStream && !rpc.deprecated)
+  .map((rpc) => rpc.name);
+for (const rpcName of streamed) {
+  const name = rpcName.replace(/(?<=[a-z])(?=[A-Z])/g, "_").toLowerCase();
+  writeModel(
+    path.join(OUT_DIR, `${name}.json`),
+    convertStreamedRpcToSmithy({
+      files,
+      namespace: `com.boxd.${name}`,
+      protoService: "boxd.api.v1.BoxdApi",
+      rpcName,
+    }),
+  );
+}
+
 /** A string literal the formatter leaves alone (single quotes unless escaping). */
 const quoteForSource = (text: string): string =>
   /['\\\n]/.test(text) ? JSON.stringify(text) : `'${text}'`;
 
 // Binary wire descriptors for the gRPC protocol (src/protocol.ts): the
 // proto3 JSON bodies the services build are transcoded with this table.
-const descriptors = protoDescriptors(files, { collectServerStreams: true, skipDeprecated: true });
+const descriptors = protoDescriptors(files, {
+  collectServerStreams: true,
+  streamedRequests: streamed,
+  skipDeprecated: true,
+});
 assertDescriptorsCover([result.model], descriptors);
 fs.writeFileSync(
   path.join(ROOT, "src", "descriptors.ts"),
@@ -88,7 +111,11 @@ console.log(
   `   descriptors: ${Object.keys(descriptors.messages).length} messages, ${Object.keys(descriptors.methods).length} methods`,
 );
 
-// One model: its patches sit at the root of patches/. boxd names its RPCs
+// The patches of the main model sit at the root of patches/. boxd names its RPCs
 // verb first already (`CreateVm`); the `Fs*` family (`FsList`, `FsStat`)
 // keeps its prefix, as the official SDKs' `fs.list` does.
-await finalizeConvert({ root: ROOT, operationNaming: "as-is" });
+await finalizeConvert({
+  root: ROOT,
+  operationNaming: "as-is",
+  patchesFor: (model) => (model === "boxd" ? "." : model),
+});

@@ -9,17 +9,20 @@
  * `application/grpc-web+proto` frame, which plain `fetch` can send from Node,
  * Bun, a Worker or a browser, as the official SDK's web entry does.
  *
+ * {@link BoxdConnectionProtocol} speaks gRPC over HTTP/2, for the calls that
+ * send while they receive (`Exec`).
+ *
  * Auth is `authorization: Bearer <API key or token>`.
  */
 
 import type { ErrorOf } from "@distilled.cloud/core/protocol";
 import { grpcProtocol } from "@distilled.cloud/core/protocol-grpc";
-import type { RestErrorEnvelope } from "@distilled.cloud/core/protocol-rest";
+import type { RestErrorEnvelope, RestErrorInfo } from "@distilled.cloud/core/protocol-rest";
 import { unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
-import { Credentials } from "./credentials.ts";
+import { type Config, Credentials } from "./credentials.ts";
 import { descriptors } from "./descriptors.ts";
 import { BoxdParseError, type BoxdServiceError, UnknownBoxdError } from "./errors.ts";
 
@@ -43,15 +46,22 @@ const errorEnvelope = (body: unknown): RestErrorEnvelope | undefined => {
   return { code, message };
 };
 
-export const BoxdProtocol = /*@__PURE__*/ grpcProtocol({
+const parseError = ({ body, cause }: { readonly body: unknown; readonly cause: unknown }) =>
+  new BoxdParseError({ body, cause });
+
+const options = {
   descriptors,
-  web: true,
   // The Credentials service holds an effect -- resolving it here (per
   // request, on the calling fiber) picks up context-provided credentials.
   credentials: /*@__PURE__*/ Effect.flatten(Credentials),
-  baseUrl: (creds) => creds.apiBaseUrl,
-  headers: (creds) => ({ authorization: `Bearer ${Redacted.value(creds.token)}` }),
+  baseUrl: (creds: Config) => creds.apiBaseUrl,
+  headers: (creds: Config) => ({ authorization: `Bearer ${Redacted.value(creds.token)}` }),
   errorEnvelope,
-  unknownError: (info) => new UnknownBoxdError(unknownErrorProps(info)),
-  parseError: ({ body, cause }) => new BoxdParseError({ body, cause }),
-});
+  unknownError: (info: RestErrorInfo) => new UnknownBoxdError(unknownErrorProps(info)),
+  parseError,
+};
+
+export const BoxdProtocol = /*@__PURE__*/ grpcProtocol({ ...options, web: true });
+
+/** gRPC over HTTP/2, for a call that sends while it receives; gRPC-Web can't. */
+export const BoxdConnectionProtocol = /*@__PURE__*/ grpcProtocol(options);
