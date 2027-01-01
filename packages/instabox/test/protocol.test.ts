@@ -1,7 +1,9 @@
 import * as API from "@distilled.cloud/core/api";
 import * as Category from "@distilled.cloud/core/category";
+import * as RV from "@distilled.cloud/core/response-validation";
 import * as S from "@distilled.cloud/core/schema";
 import * as T from "@distilled.cloud/core/trait";
+import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as HttpClient from "effect/http/HttpClient";
@@ -9,17 +11,19 @@ import * as HttpClientError from "effect/http/HttpClientError";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
+import * as Schedule from "effect/Schedule";
 import * as Stream from "effect/Stream";
 import { expect, expectTypeOf, test } from "vitest";
 import { fromApiKey, fromSessionAccessToken, type SessionCredentials } from "../src/credentials.ts";
 import { InstaboxServiceErrors } from "../src/errors.ts";
 import {
+  InstaboxBootstrapProtocol,
   InstaboxProtocol,
   InstaboxPublicProtocol,
   InstaboxSessionProtocol,
 } from "../src/protocol.ts";
 import * as Retry from "../src/retry.ts";
-import { execSse } from "../src/traits.ts";
+import { AcknowledgedResponse, execSse, RawResponseRoot } from "../src/traits.ts";
 
 const decoy = "fixture-only-secret";
 const creds = fromApiKey({ apiKey: Redacted.make(decoy) });
@@ -352,4 +356,137 @@ test("a session transport failure must not expose arbitrary native cause text", 
   expect(e).toMatchObject({ _tag: "HttpClientError", reason: { _tag: "TransportError" } });
   expect(String(e)).not.toContain(decoy);
   expect(JSON.stringify(e)).not.toContain(decoy);
+});
+
+const explicitCredentialOperation = API.make(() => ({
+  input: S.Struct({ content: S.String }).pipe(
+    T.Http({ method: "POST", uri: "/v1/explicit-fixture" }),
+  ),
+  output,
+  errors: [],
+  serviceErrors: InstaboxServiceErrors,
+  protocol: InstaboxBootstrapProtocol,
+}));
+
+const acknowledgedOperation = API.make(() => ({
+  input: S.Struct({ ack: S.optional(S.Boolean) }).pipe(
+    T.Http({ method: "POST", uri: "/v1/ack-fixture" }),
+  ),
+  output: S.NullOr(output).pipe(RawResponseRoot(), AcknowledgedResponse()),
+  errors: [],
+  serviceErrors: InstaboxServiceErrors,
+  protocol: InstaboxBootstrapProtocol,
+}));
+
+test("explicit status acknowledgement distinguishes delivery from empty or malformed success", async () => {
+  const c = client(
+    Response.json({ ok: true }),
+    new Response(null, { status: 204 }),
+    new Response(null, { status: 204 }),
+    Response.json({ ok: true }),
+    new Response(null, { status: 200 }),
+    Response.json(null),
+  );
+  const run = <A>(effect: Effect.Effect<A, unknown, HttpClient.HttpClient>) =>
+    Effect.runPromise(effect.pipe(Effect.provide(Layer.mergeAll(c.layer, RV.lenient))));
+  expect(await run(acknowledgedOperation({}))).toEqual({ ok: true });
+  expect(await run(acknowledgedOperation({ ack: true }))).toBeNull();
+  for (const ack of [false, true, false, false]) {
+    expect((await run(Effect.flip(acknowledgedOperation({ ack }))))._tag).toBe(
+      "InstaboxParseError",
+    );
+  }
+  expect(c.seen).toHaveLength(6);
+  expect(c.seen.every(({ key }) => key === undefined)).toBe(true);
+});
+
+test("credentialless primitives have no SDK retry tag and force native strict output", async () => {
+  const c = client(Response.json({ ok: true, extra: decoy }), reply("host_unavailable", true, 503));
+  const run = <A>(effect: Effect.Effect<A, unknown, HttpClient.HttpClient>) =>
+    Effect.runPromise(effect.pipe(Effect.provide(Layer.mergeAll(c.layer, RV.lenient))));
+  const malformed = await run(Effect.flip(explicitCredentialOperation({ content: decoy })));
+  expect(malformed._tag).toBe("InstaboxParseError");
+  expect(JSON.stringify(malformed)).not.toContain(decoy);
+  const failure = await run(
+    Effect.flip(
+      explicitCredentialOperation({ content: decoy }).pipe(
+        Retry.policy({ while: () => true, schedule: Schedule.recurs(2) }),
+      ),
+    ),
+  );
+  expect(failure._tag).toBe("ServiceUnavailable");
+  expect(c.seen).toHaveLength(2);
+  expect(c.seen.every(({ key }) => key === undefined)).toBe(true);
+});
+
+test("native authorization hints are fixed, protected, and left for the caller to act on", async () => {
+  const pending = {
+    error: {
+      code: "authorization_pending",
+      message: decoy,
+      retryAfterSeconds: 3,
+      requestId: decoy,
+    },
+  };
+  const slow = { error: { code: "slow_down", message: decoy, retryAfterSeconds: 7 } };
+  const expired = {
+    error: {
+      code: "expired_token",
+      message: decoy,
+      reason: "key_revoked_unused",
+      retryAfterSeconds: 6,
+    },
+  };
+  const c = client(
+    Response.json(pending, { status: 400, headers: { "retry-after": "9" } }),
+    Response.json(slow, { status: 400, headers: { "retry-after": "not a delay" } }),
+    Response.json(expired, { status: 400 }),
+  );
+  const failures = await Effect.runPromise(
+    Effect.forEach([9, 7, 0], () =>
+      Effect.flip(
+        explicitCredentialOperation({ content: decoy }).pipe(
+          Retry.policy({ while: () => true, schedule: Schedule.recurs(2) }),
+        ),
+      ),
+    ).pipe(Effect.provide(c.layer)),
+  );
+  for (const [i, failure] of failures.entries()) {
+    expect(failure._tag).toBe("InstaboxAuthorizationError");
+    if (failure._tag !== "InstaboxAuthorizationError")
+      throw new Error("Expected authorization outcome");
+    expect(failure.code).toBe(["authorization_pending", "slow_down", "expired_token"][i]);
+    expect(failure.retryAfter === undefined ? 0 : Duration.toSeconds(failure.retryAfter)).toBe(
+      [9, 7, 0][i],
+    );
+    expect(failure.reason).toBe(i === 2 ? "key_revoked_unused" : undefined);
+    expect(Redacted.isRedacted(failure.body)).toBe(true);
+    expect(JSON.stringify(failure)).not.toContain(decoy);
+  }
+  expect(c.seen).toHaveLength(3);
+});
+
+test("explicit credential operations override ambient Fetch cookies and redirects", async () => {
+  let sends = 0;
+  const fetch: typeof globalThis.fetch = async (_url, init) => {
+    sends++;
+    expect(init?.credentials).toBe("omit");
+    expect(init?.redirect).toBe("error");
+    expect(init?.cache).toBe("no-store");
+    expect(new Headers(init?.headers).get("authorization")).toBeNull();
+    expect(new Headers(init?.headers).get("x-api-key")).toBeNull();
+    return Response.json({ ok: true });
+  };
+  await Effect.runPromise(
+    explicitCredentialOperation({ content: decoy }).pipe(
+      Effect.provideService(FetchHttpClient.Fetch, fetch),
+      Effect.provideService(FetchHttpClient.RequestInit, {
+        redirect: "follow",
+        credentials: "include",
+        cache: "no-store",
+      }),
+      Effect.provide(Layer.mergeAll(FetchHttpClient.layer, sessionLayer)),
+    ),
+  );
+  expect(sends).toBe(1);
 });

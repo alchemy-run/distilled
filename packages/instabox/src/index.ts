@@ -25,9 +25,12 @@ export {
   InstaboxProtocol,
   InstaboxSessionProtocol,
   InstaboxPublicProtocol,
+  InstaboxBootstrapProtocol,
   type InstaboxOpContext,
   type InstaboxSessionOpContext,
   type InstaboxPublicOpContext,
+  type InstaboxBootstrapOpContext,
+  type InstaboxBootstrapOpError,
   type InstaboxOpError,
 } from "./protocol.ts";
 export * as Retry from "./retry.ts";

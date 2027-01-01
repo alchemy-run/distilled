@@ -4,15 +4,20 @@ import {
   isRetryableServerStatus,
   RETRYABLE_HTTP_STATUSES,
 } from "@distilled.cloud/core/errors";
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import type { DecodeArgs, ErrorOf, Operation, Protocol } from "@distilled.cloud/core/protocol";
+import { getAnn, InvalidInput, uriTemplate } from "@distilled.cloud/core/protocol-http";
 import {
   restProtocol,
   type RestErrorEnvelope,
   type RestErrorInfo,
   unknownErrorProps,
 } from "@distilled.cloud/core/protocol-rest";
+import { withResponseStatus } from "@distilled.cloud/core/response-status";
+import { strict as strictResponse } from "@distilled.cloud/core/response-validation";
 import { parseRetryAfter, parseRetryAfterForStatus } from "@distilled.cloud/core/retry-after";
-import { withoutCredentials } from "@distilled.cloud/core/send";
+import { send, withoutCredentials } from "@distilled.cloud/core/send";
+import type * as Context from "effect/Context";
+import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as HttpClient from "effect/http/HttpClient";
@@ -30,12 +35,14 @@ import {
   type CredentialsConfig,
 } from "./credentials.ts";
 import {
+  InstaboxAuthorizationError,
   InstaboxParseError,
   InstaboxRequestRejected,
   InstaboxRetryableConflict,
   UnknownInstaboxError,
   type InstaboxServiceError,
 } from "./errors.ts";
+import { acknowledgedResponseSymbol } from "./traits.ts";
 
 const errorFields = (body: unknown) =>
   Predicate.isObject(body) && Predicate.isObject(body.error) ? body.error : undefined;
@@ -120,6 +127,44 @@ const classifySessionError = (info: RestErrorInfo) => {
   return new UnknownInstaboxError(props);
 };
 
+/** Expose only documented authorization outcomes; the raw envelope stays protected. */
+const classifyBootstrapError = (info: RestErrorInfo) => {
+  const fields = errorFields(info.body);
+  const code = fields?.code;
+  if (
+    (info.status === 400 &&
+      (code === "authorization_pending" ||
+        code === "slow_down" ||
+        code === "expired_token" ||
+        code === "access_denied" ||
+        code === "invalid_grant")) ||
+    (info.status === 403 &&
+      (code === "access_denied" || code === "invite_required" || code === "invite_invalid")) ||
+    (info.status === 429 && code === "quota_exceeded")
+  ) {
+    const seconds = fields?.retryAfterSeconds;
+    const retryAfter =
+      code === "authorization_pending" || code === "slow_down" || code === "quota_exceeded"
+        ? (parseRetryAfter(info.headers) ??
+          (typeof seconds === "number" && Number.isSafeInteger(seconds) && seconds > 0
+            ? Duration.seconds(seconds)
+            : undefined))
+        : undefined;
+    return new InstaboxAuthorizationError({
+      status: info.status,
+      code,
+      message: "Instabox authorization request failed",
+      body: Redacted.make(info.body),
+      retryAfter,
+      reason:
+        code === "expired_token" && fields?.reason === "key_revoked_unused"
+          ? "key_revoked_unused"
+          : undefined,
+    });
+  }
+  return classifySessionError(info);
+};
+
 const errorOptions = {
   errorEnvelope,
   errorFieldsAt: "/error",
@@ -188,8 +233,8 @@ const noCookiesInit = /*@__PURE__*/ Effect.map(
   (init) => ({ ...Option.getOrElse(init, () => ({})), credentials: "omit" as const }),
 );
 
-/** A session response cannot redirect a private request body to another route. */
-const sessionHttp = /*@__PURE__*/ Effect.gen(function* () {
+/** A private response cannot redirect a credential or body to another route. */
+const privateHttp = /*@__PURE__*/ Effect.gen(function* () {
   const client = yield* HttpClient.HttpClient;
   const init = yield* noCookiesInit;
   const guarded = client.pipe(
@@ -210,34 +255,138 @@ const sessionHttp = /*@__PURE__*/ Effect.gen(function* () {
   };
 });
 
-const { call: sessionCall, stream: sessionStream } = sessionRest;
-export const InstaboxSessionProtocol = {
-  ...sessionRest,
-  decode: (args: Parameters<typeof sessionRest.decode>[0]) =>
-    sessionRest.decode(args).pipe(Effect.mapError(safeSessionTransport)),
-  ...(sessionCall && {
-    call: (op: Parameters<typeof sessionCall>[0], input: unknown) =>
-      Effect.flatMap(sessionHttp, ({ client, init }) =>
-        sessionCall(op, input).pipe(
-          Effect.provideService(HttpClient.HttpClient, client),
-          Effect.provideService(FetchHttpClient.RequestInit, init),
-          Effect.mapError(safeSessionTransport),
-        ),
-      ),
-  }),
-  ...(sessionStream && {
-    stream: (op: Parameters<typeof sessionStream>[0], input: unknown) =>
-      Stream.unwrap(
-        Effect.map(sessionHttp, ({ client, init }) =>
-          sessionStream(op, input).pipe(
-            Stream.provideService(HttpClient.HttpClient, client),
-            Stream.provideService(FetchHttpClient.RequestInit, init),
-            Stream.mapError(safeSessionTransport),
+const guardedProtocol = <E, R>(base: Protocol<E, R>) => {
+  const { call, stream } = base;
+  return {
+    encode: base.encode,
+    decode: (args: Parameters<typeof base.decode>[0]) =>
+      base.decode(args).pipe(Effect.mapError(safeSessionTransport)),
+    ...(call && {
+      call: (op: Parameters<typeof call>[0], input: unknown) =>
+        Effect.flatMap(privateHttp, ({ client, init }) =>
+          call(op, input).pipe(
+            Effect.provideService(HttpClient.HttpClient, client),
+            Effect.provideService(FetchHttpClient.RequestInit, init),
+            Effect.mapError(safeSessionTransport),
           ),
         ),
+    }),
+    ...(stream && {
+      stream: (op: Parameters<typeof stream>[0], input: unknown) =>
+        Stream.unwrap(
+          Effect.map(privateHttp, ({ client, init }) =>
+            stream(op, input).pipe(
+              Stream.provideService(HttpClient.HttpClient, client),
+              Stream.provideService(FetchHttpClient.RequestInit, init),
+              Stream.mapError(safeSessionTransport),
+            ),
+          ),
+        ),
+    }),
+  };
+};
+
+export const InstaboxSessionProtocol = /*@__PURE__*/ guardedProtocol(sessionRest);
+
+const bootstrapRest = /*@__PURE__*/ restProtocol({
+  ...errorOptions,
+  credentials: /*@__PURE__*/ Effect.flatten(ApiBaseUrl),
+  baseUrl: (base) => base,
+  headers: () => ({}),
+  classifyError: classifyBootstrapError,
+  unknownError: (info) => new UnknownInstaboxError(safeSessionError(info)),
+});
+
+const isAcknowledged = (ast: DecodeArgs["outputAst"]) =>
+  getAnn(ast, acknowledgedResponseSymbol) === true;
+
+const invalidAcknowledgement = (status: number, cause: string) =>
+  withResponseStatus(
+    new InstaboxParseError({ body: Redacted.make(undefined), cause: Redacted.make(cause) }),
+    status,
+  );
+
+/** Validate token-bearing outputs regardless of the caller's usual lenient mode. */
+const decodeBootstrap = (args: DecodeArgs) => {
+  const { response, outputAst } = args;
+  const ack = isAcknowledged(outputAst);
+  if (ack && response.status === 204) {
+    return response.text.pipe(
+      Effect.flatMap((text) =>
+        text === ""
+          ? Effect.succeed(null)
+          : Effect.fail(invalidAcknowledgement(204, "Expected an empty acknowledgement")),
       ),
+      Effect.mapError(safeSessionTransport),
+    );
+  }
+  return bootstrapRest.decode(args).pipe(
+    Effect.provide(strictResponse),
+    Effect.flatMap((value) =>
+      ack && value === null
+        ? Effect.fail(invalidAcknowledgement(response.status, "Expected the delivered key"))
+        : Effect.succeed(value),
+    ),
+    Effect.mapError(safeSessionTransport),
+  );
+};
+
+const callAcknowledged = (op: Operation, input: unknown) => {
+  const ack = Predicate.isObject(input) ? input.ack : undefined;
+  if (ack !== undefined && typeof ack !== "boolean") {
+    return Effect.fail(
+      new InvalidInput({ member: "ack", message: "Expected a boolean acknowledgement" }),
+    );
+  }
+  // The response status and the caller's explicit ack are both required. Use
+  // the native encode/send/decode seam only for this marked response.
+  return Effect.flatMap(privateHttp, ({ client, init }) =>
+    Effect.contextWith((context: Context.Context<HttpClient.HttpClient>) =>
+      bootstrapRest.encode({ input, inputAst: op.inputAst, config: op.config }).pipe(
+        Effect.flatMap((request) => send(context, client, request, true, uriTemplate(op.inputAst))),
+        Effect.flatMap((response) =>
+          response.status >= 200 &&
+          response.status < 300 &&
+          response.status !== (ack === true ? 204 : 200)
+            ? Effect.scoped(Stream.toPull(response.stream)).pipe(
+                Effect.andThen(
+                  Effect.fail(
+                    invalidAcknowledgement(response.status, "Unexpected acknowledgement status"),
+                  ),
+                ),
+              )
+            : decodeBootstrap({
+                response,
+                outputAst: op.outputAst,
+                errors: op.errors,
+                config: op.config,
+              }),
+        ),
+        Effect.mapError(safeSessionTransport),
+      ),
+    ).pipe(
+      Effect.provideService(HttpClient.HttpClient, client),
+      Effect.provideService(FetchHttpClient.RequestInit, init),
+    ),
+  );
+};
+
+const bootstrap = /*@__PURE__*/ guardedProtocol(bootstrapRest);
+const { call: bootstrapCall } = bootstrap;
+export const InstaboxBootstrapProtocol = {
+  ...bootstrap,
+  decode: decodeBootstrap,
+  ...(bootstrapCall && {
+    call: (op: Operation, input: unknown) =>
+      isAcknowledged(op.outputAst)
+        ? callAcknowledged(op, input)
+        : bootstrapCall(op, input).pipe(Effect.provide(strictResponse)),
   }),
 };
+export type InstaboxBootstrapOpError =
+  | InstaboxServiceError
+  | ErrorOf<typeof InstaboxBootstrapProtocol>;
+export type InstaboxBootstrapOpContext = HttpClient.HttpClient;
 
 // Common operations admit either credential. Resolve the calling-fiber
 // snapshot once and provide it to the native REST protocol.

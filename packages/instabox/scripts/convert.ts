@@ -39,7 +39,21 @@ const publicGets = new Set([
   "/v1/stats",
 ]);
 
-type Profile = "common" | "session" | "public";
+// Explicit native sign-in/claim primitives, not a browser login, OAuth
+// client, credential store or refresh layer. These use their operation input
+// only; neither SDK credential is sent.
+const bootstrapPosts = new Set([
+  "/v1/auth/agent",
+  "/v1/auth/agent/token",
+  "/v1/auth/device",
+  "/v1/auth/device/token",
+  "/v1/auth/cli/token",
+  "/v1/auth/refresh",
+]);
+
+const linkGets = new Set(["/v1/machines/{id}/desktop/stream/state", "/v1/tunnels/{ticket}"]);
+
+type Profile = "common" | "session" | "public" | "bootstrap" | "link";
 const profileFor = (
   spec: Spec,
   route: string,
@@ -50,11 +64,15 @@ const profileFor = (
     ? "common"
     : accepts(spec, op, "bearerAuth")
       ? "session"
-      : method === "get" &&
-          publicGets.has(route) &&
-          (op.security ?? spec.security ?? []).length === 0
-        ? "public"
-        : undefined;
+      : (op.security ?? spec.security ?? []).length !== 0
+        ? undefined
+        : method === "get" && publicGets.has(route)
+          ? "public"
+          : method === "post" && bootstrapPosts.has(route)
+            ? "bootstrap"
+            : method === "get" && linkGets.has(route)
+              ? "link"
+              : undefined;
 
 const tagFor = (route: string, op: Record<string, any>) => {
   if (typeof op.tags?.[0] === "string") return op.tags[0];
@@ -125,9 +143,10 @@ await runOpenApiConvert({
           profile === "common"
             ? tagName
             : profile.charAt(0).toUpperCase() + profile.slice(1) + tagName,
-        // Session models have only status-based errors. Use the shared status
-        // classes whose response body can remain opaque/Redacted.
-        ...(profile === "session" && { defaultErrorStatuses: Object.keys(HTTP_STATUS_MAP) }),
+        // These profiles use shared status classes and protected error bodies.
+        ...((profile === "session" || profile === "bootstrap" || profile === "link") && {
+          defaultErrorStatuses: Object.keys(HTTP_STATUS_MAP),
+        }),
       },
     };
   }),

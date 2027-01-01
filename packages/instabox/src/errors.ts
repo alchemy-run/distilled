@@ -33,5 +33,25 @@ export class InstaboxParseError
     cause: S.Unknown,
   }).pipe(Category.withParseError) {}
 
+/** The documented authorization-flow outcome. A caller decides whether and when to poll. */
+export class InstaboxAuthorizationError
+  extends /*@__PURE__*/ S.TaggedError<InstaboxAuthorizationError>()("InstaboxAuthorizationError", {
+    status: S.Number,
+    code: /*@__PURE__*/ S.Literals([
+      "authorization_pending",
+      "slow_down",
+      "expired_token",
+      "access_denied",
+      "invalid_grant",
+      "invite_required",
+      "invite_invalid",
+      "quota_exceeded",
+    ]),
+    message: S.String,
+    body: S.Unknown,
+    retryAfter: /*@__PURE__*/ S.optional(DurationSchema),
+    reason: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Literal("key_revoked_unused")),
+  }) {}
+
 export const InstaboxServiceErrors = API_ERRORS;
 export type InstaboxServiceError = InstanceType<(typeof InstaboxServiceErrors)[number]>;
