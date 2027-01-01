@@ -518,12 +518,6 @@ export interface OpenApiConvertOptions {
    */
   readonly streamWhen?: ReadonlyArray<Readonly<Record<string, string | boolean>>>;
   /**
-   * Read a string `const` as an `enum` of one value, so a union told apart
-   * by it (`type: { const: "response.completed" }`) narrows in TypeScript.
-   * Default false: the member is a plain `string`.
-   */
-  readonly constEnums?: boolean;
-  /**
    * Names for the hosts an OpenAPI 3 operation (or its path item) declares
    * in its own `servers`, keyed by that URL. An operation on a named host
    * carries the name as `smithy.api#http.server` (`T.Http({ server })`), and
@@ -1378,6 +1372,14 @@ const convertSchema = (
     if (real.length === 1) {
       const r = convertSchema(ctx, real[0], hint, depth + 1, dir, reservedId);
       return { target: r.target, nullable: nullable || r.nullable };
+    }
+    // A list of string constants (`oneOf: [{ const: "a" }, { const: "b" }]`) is one enum.
+    if (real.every((b) => typeof deref(ctx, b)?.const === "string")) {
+      const values = [...new Set(real.map((b): string => deref(ctx, b).const))];
+      return {
+        target: emit({ type: "enum", members: stringEnumMembers(values), traits: docTraits }, hint),
+        nullable,
+      };
     }
     // Distinct branches → a union shape. Members are synthesized case names;
     // duplicate targets are deduped.
@@ -2321,9 +2323,7 @@ export const convertOpenApiToSmithy = (
   input: unknown,
   options: OpenApiConvertOptions,
 ): SmithyModel => {
-  const { spec, stats } = unionizeDiscriminators(
-    options.constEnums === true ? constsToEnums(input) : input,
-  );
+  const { spec, stats } = unionizeDiscriminators(constsToEnums(input));
   for (const conflict of stats.conflicts) {
     console.warn(`   ⚠️  ${options.namespace}: discriminator keys disagree for ${conflict}`);
   }

@@ -137,9 +137,10 @@ export interface UpdateCloudServerFirewallRequestRulesItemCase0 {
   ports: string;
   sources: UpdateCloudServerFirewallRequestRulesItemCase0SourcesList;
 }
+export type UpdateCloudServerFirewallRequestRulesItemCase1Protocol = "icmp";
 export type UpdateCloudServerFirewallRequestRulesItemCase1SourcesList = Array<string>;
 export interface UpdateCloudServerFirewallRequestRulesItemCase1 {
-  protocol: string;
+  protocol: UpdateCloudServerFirewallRequestRulesItemCase1Protocol;
   sources: UpdateCloudServerFirewallRequestRulesItemCase1SourcesList;
 }
 export type UpdateCloudServerFirewallRequestRulesItem =

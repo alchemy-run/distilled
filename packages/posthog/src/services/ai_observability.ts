@@ -968,28 +968,33 @@ export interface CreateAiObservabilityTracesNodesParserTestRequest {
   /** The parser recipe to test, as raw YAML in the custom parser DSL. */
   source: string;
 }
+export type TraceMessagesSideKind = "messages";
 export type TraceMessageRoleEnum = "system" | "user" | "assistant" | "tool";
+export type TraceTextPartKind = "text";
 export interface TraceTextPart {
-  kind: string;
+  kind: TraceTextPartKind;
   /** The text of the message, as captured. */
   text: string;
 }
+export type TraceJsonPartKind = "json";
 export type TraceJsonPartValueCase0Map = { [key: string]: unknown | undefined };
 export type TraceJsonPartValueCase1List = Array<unknown>;
 /** The text of the message parsed as JSON, given in place of a text part when the whole text is one JSON object or array and no number in it loses precision in a browser. JSON text inside it is parsed the same way. */
 export type TraceJsonPartValue = TraceJsonPartValueCase0Map | TraceJsonPartValueCase1List;
 export interface TraceJsonPart {
-  kind: string;
+  kind: TraceJsonPartKind;
   /** The text of the message parsed as JSON, given in place of a text part when the whole text is one JSON object or array and no number in it loses precision in a browser. JSON text inside it is parsed the same way. */
   value: TraceJsonPartValue;
 }
+export type TraceThinkingPartKind = "thinking";
 export interface TraceThinkingPart {
-  kind: string;
+  kind: TraceThinkingPartKind;
   /** The model's reasoning text. */
   text: string;
 }
+export type TraceToolCallPartKind = "toolCall";
 export interface TraceToolCallPart {
-  kind: string;
+  kind: TraceToolCallPartKind;
   /** The name of the called tool, or an empty string when the event has none. */
   name: string;
   /** The call's arguments, parsed from JSON text when they parse, with JSON text inside them parsed too. Otherwise the text as captured. */
@@ -997,9 +1002,10 @@ export interface TraceToolCallPart {
   /** The content of the tool message that answers this call, parsed from JSON text when no number loses precision in a browser, with JSON text inside it parsed the same way. Null when no tool message answers the call. */
   result: unknown;
 }
+export type TraceAttachmentPartKind = "attachment";
 export type TraceAttachmentMediaType = "image" | "audio" | "video" | "file";
 export interface TraceAttachmentPart {
-  kind: string;
+  kind: TraceAttachmentPartKind;
   /** The kind of media, which decides how it is shown. */
   mediaType: TraceAttachmentMediaType;
   /** The file name, or the content item's type for an item that is not known media. Null otherwise. */
@@ -1031,12 +1037,13 @@ export interface TraceMessage {
 /** The conversation, normalized from the provider's format by the built-in parsers and the project's custom parsers. */
 export type TraceMessagesSideMessagesList = Array<TraceMessage>;
 export interface TraceMessagesSide {
-  kind: string;
+  kind: TraceMessagesSideKind;
   /** The conversation, normalized from the provider's format by the built-in parsers and the project's custom parsers. */
   messages: TraceMessagesSideMessagesList;
 }
+export type TraceJsonSideKind = "json";
 export interface TraceJsonSide {
-  kind: string;
+  kind: TraceJsonSideKind;
   /** The side's value for a side that is not a conversation, with JSON text in it parsed when no number loses precision in a browser. The value as captured when the side could not be normalized. */
   value: unknown;
 }
@@ -2534,40 +2541,46 @@ export interface TraceFeedbackScore {
 }
 /** Oldest first. */
 export type TraceFeedbackScoresList = Array<TraceFeedbackScore>;
+export type TraceFeedbackTextKind = "text";
 export interface TraceFeedbackText {
-  kind: string;
+  kind: TraceFeedbackTextKind;
   id: string;
   text: string;
   /** The tree node the feedback targets: the step's event uuid, or the trace id for trace-level feedback. */
   nodeId: string;
   timestamp: string;
 }
+export type TraceSurveyResponseKind = "survey";
 export interface TraceSurvey {
   id: string;
   /** Null when the survey no longer exists. */
   name: string | null;
 }
+export type TraceThumbsAnswerKind = "thumbs";
 export interface TraceThumbsAnswer {
-  kind: string;
+  kind: TraceThumbsAnswerKind;
   question: string;
   up: boolean;
 }
+export type TraceRatingAnswerKind = "rating";
 export interface TraceRatingAnswer {
-  kind: string;
+  kind: TraceRatingAnswerKind;
   question: string;
   value: string;
   scale: number | null;
   lowerLabel: string | null;
   upperLabel: string | null;
 }
+export type TraceChoiceAnswerKind = "choice";
 export type TraceChoiceAnswerChoicesList = Array<string>;
 export interface TraceChoiceAnswer {
-  kind: string;
+  kind: TraceChoiceAnswerKind;
   question: string;
   choices: TraceChoiceAnswerChoicesList;
 }
+export type TraceTextAnswerKind = "text";
 export interface TraceTextAnswer {
-  kind: string;
+  kind: TraceTextAnswerKind;
   question: string;
   text: string;
 }
@@ -2579,7 +2592,7 @@ export type TraceSurveyResponseAnswersItem =
 export type TraceSurveyResponseAnswersList = Array<TraceSurveyResponseAnswersItem>;
 export type TraceSurveyResponseUnavailable = "survey_not_found" | "no_questions";
 export interface TraceSurveyResponse {
-  kind: string;
+  kind: TraceSurveyResponseKind;
   id: string;
   /** The tree node the response targets: the trace id, as a survey response covers the whole trace. */
   nodeId: string;
@@ -4051,11 +4064,13 @@ export interface TraceExportError {
   /** Why the file cannot be downloaded yet. */
   detail: string;
 }
+/** A stable code to branch on. */
+export type TraceMetricsRangeTooLongCode = "range_too_long";
 export interface TraceMetricsRangeTooLong {
   /** What went wrong, for a person. */
   detail: string;
   /** A stable code to branch on. */
-  code: string;
+  code: TraceMetricsRangeTooLongCode;
 }
 export type AiObservabilityInstrumentationChecklistRestoreCreateError = PosthogOpError;
 /** Bring a dismissed check back into grading. */

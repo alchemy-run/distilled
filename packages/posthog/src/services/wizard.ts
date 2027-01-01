@@ -252,15 +252,19 @@ export interface WizardInstallStart {
 }
 /** * `local` - local * `cloud` - cloud */
 export type RunEnvironmentEnum = "local" | "cloud";
+/** Selects a folder on the user's machine as the workspace. */
+export type LocalFolderWorkspaceType = "local_folder";
 export interface LocalFolderWorkspace {
   /** Selects a folder on the user's machine as the workspace. */
-  type: string;
+  type: LocalFolderWorkspaceType;
   /** Name of the project in the local folder. */
   project_name: string;
 }
+/** Selects a GitHub repository as the workspace. */
+export type GitRepositoryWorkspaceType = "git_repository";
 export interface GitRepositoryWorkspace {
   /** Selects a GitHub repository as the workspace. */
-  type: string;
+  type: GitRepositoryWorkspaceType;
   /** GitHub repository in owner/name format. */
   repository: string;
 }

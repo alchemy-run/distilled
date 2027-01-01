@@ -273,13 +273,15 @@ export interface GetBucketDetailsResponse {
   cdnRegions: GetBucketDetailsResponseCdnRegionsList;
   resourceGroup?: GetBucketDetailsResponseResourceGroup | undefined;
 }
+/** Returns json information about the XET file info */
+export type GetFileMetadataRequestAccept = "application/vnd.xet-fileinfo+json";
 export interface GetFileMetadataRequest {
   namespace: string;
   repo: string;
   path: string;
   noContentDisposition?: string | undefined;
   download?: string | undefined;
-  accept?: string | undefined;
+  accept?: GetFileMetadataRequestAccept | (string & {}) | undefined;
 }
 export interface GetFileMetadataResponse {
   /** The XET hash of the file */

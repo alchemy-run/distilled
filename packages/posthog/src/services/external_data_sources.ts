@@ -1309,14 +1309,16 @@ export interface SourceFieldInputConfig {
 }
 export type SourceFieldSwitchGroupConfigDefault = string | number | boolean;
 export type SourceFieldSelectConfigConverter = "str_to_int" | "str_to_bool" | "str_to_optional_int";
+export type SourceFieldOauthConfigType = "oauth";
 export interface SourceFieldOauthConfig {
   kind: string;
   label: string;
   name: string;
   required: boolean;
   requiredScopes?: string | null | undefined;
-  type: string;
+  type: SourceFieldOauthConfigType;
 }
+export type SourceFieldOauthAccountSelectConfigType = "oauth-account-select";
 export interface SourceFieldOauthAccountSelectConfig {
   caption?: string | null | undefined;
   /** Keep the field in the config tree (so its value parses and survives job_inputs redaction) without rendering it in the source form. Used for legacy fields that a newer field supersedes. */
@@ -1331,10 +1333,11 @@ export interface SourceFieldOauthAccountSelectConfig {
   name: string;
   placeholder?: string | null | undefined;
   required?: boolean | null | undefined;
-  type: string;
+  type: SourceFieldOauthAccountSelectConfigType;
 }
 /** Names of the sibling fields whose values the account listing needs. The form sends exactly these, and the listing endpoint accepts exactly these. */
 export type SourceFieldCredentialAccountSelectConfigCredentialFieldsList = Array<string>;
+export type SourceFieldCredentialAccountSelectConfigType = "credential-account-select";
 /** Account picker for a source whose credentials are typed into the form, not held by an `Integration` row. Same `IntegrationAccount` shape and same picker as `oauth-account-select`; only where the credentials come from differs. `credentialFields` is the security boundary. The listing endpoint accepts those field names and no others, so the picker cannot be used to push arbitrary connection details into a source's client. */
 export interface SourceFieldCredentialAccountSelectConfig {
   caption?: string | null | undefined;
@@ -1348,27 +1351,31 @@ export interface SourceFieldCredentialAccountSelectConfig {
   name: string;
   placeholder?: string | null | undefined;
   required?: boolean | null | undefined;
-  type: string;
+  type: SourceFieldCredentialAccountSelectConfigType;
 }
+export type SourceFieldFileUploadJsonFormatConfigFormat = ".json";
+export type SourceFieldFileUploadJsonFormatConfigKeysCase0 = "*";
 export type SourceFieldFileUploadJsonFormatConfigKeysCase1List = Array<string>;
 export type SourceFieldFileUploadJsonFormatConfigKeys =
-  | string
+  | SourceFieldFileUploadJsonFormatConfigKeysCase0
   | SourceFieldFileUploadJsonFormatConfigKeysCase1List;
 export interface SourceFieldFileUploadJsonFormatConfig {
-  format?: string | undefined;
+  format?: SourceFieldFileUploadJsonFormatConfigFormat | undefined;
   keys: SourceFieldFileUploadJsonFormatConfigKeys;
 }
+export type SourceFieldFileUploadConfigType = "file-upload";
 export interface SourceFieldFileUploadConfig {
   fileFormat: SourceFieldFileUploadJsonFormatConfig;
   label: string;
   name: string;
   required: boolean;
-  type: string;
+  type: SourceFieldFileUploadConfigType;
 }
+export type SourceFieldSSHTunnelConfigType = "ssh-tunnel";
 export interface SourceFieldSSHTunnelConfig {
   label: string;
   name: string;
-  type: string;
+  type: SourceFieldSSHTunnelConfigType;
 }
 export type SourceFieldSelectConfigOptionFieldsItem =
   | SourceFieldInputConfig
@@ -1387,6 +1394,7 @@ export interface SourceFieldSelectConfigOption {
   value: string;
 }
 export type SourceFieldSelectConfigOptionsList = Array<SourceFieldSelectConfigOption>;
+export type SourceFieldSelectConfigType = "select";
 export interface SourceFieldSelectConfig {
   caption?: string | null | undefined;
   converter?: SourceFieldSelectConfigConverter | null | undefined;
@@ -1397,7 +1405,7 @@ export interface SourceFieldSelectConfig {
   name: string;
   options: SourceFieldSelectConfigOptionsList;
   required: boolean;
-  type: string;
+  type: SourceFieldSelectConfigType;
 }
 export type SourceFieldSwitchGroupConfigFieldsItem =
   | SourceFieldInputConfig
@@ -1409,13 +1417,14 @@ export type SourceFieldSwitchGroupConfigFieldsItem =
   | SourceFieldFileUploadConfig
   | SourceFieldSSHTunnelConfig;
 export type SourceFieldSwitchGroupConfigFieldsList = Array<SourceFieldSwitchGroupConfigFieldsItem>;
+export type SourceFieldSwitchGroupConfigType = "switch-group";
 export interface SourceFieldSwitchGroupConfig {
   caption?: string | null | undefined;
   default: SourceFieldSwitchGroupConfigDefault;
   fields: SourceFieldSwitchGroupConfigFieldsList;
   label: string;
   name: string;
-  type: string;
+  type: SourceFieldSwitchGroupConfigType;
 }
 export type SourceConfigResponseFieldsItem =
   | SourceFieldInputConfig

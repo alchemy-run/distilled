@@ -332,7 +332,6 @@ for (const [file, model] of models) {
       namespace: model.namespace,
       serviceName: pascal(file),
       serviceVersion: revision,
-      constEnums: true,
     },
   );
   for (const name of model.emptyReplies) {

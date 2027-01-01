@@ -1222,9 +1222,10 @@ export interface AddDomainRequest {
 }
 export type DomainClaimState = "pending" | "verified" | "lost";
 export type DomainClaimMethod = "txt" | "operator";
+export type DomainClaimTxtType = "TXT";
 /** The DNS record to publish while the claim is pending (and after a loss, to take the name back). Null once verified. */
 export interface DomainClaimTxt {
-  type?: string | undefined;
+  type?: DomainClaimTxtType | undefined;
   name?: string | undefined;
   value?: string | undefined;
 }
@@ -1929,6 +1930,7 @@ export interface GetR2ObjectResponse {
   contentType?: string | undefined;
 }
 export interface GetWhoamiRequest {}
+export type WhoamiKind = "apikey";
 export type WhoamiKeyPermissionsValueList = Array<string>;
 /** Grants by resource, for example `{"app": ["read", "write"], "secret": ["list", "write"]}`. */
 export type WhoamiKeyPermissionsMap = { [key: string]: WhoamiKeyPermissionsValueList | undefined };
@@ -1949,7 +1951,7 @@ export interface WhoamiCreatedBy {
 }
 /** For a team key. (A different shape comes back for a signed-in browser session; it is not part of this API.) */
 export interface Whoami {
-  kind: string;
+  kind: WhoamiKind;
   /** The team's id. */
   organization: string;
   /** The `<team>` in `<project>.<team>.sproutboat.app`. */
@@ -2600,8 +2602,9 @@ export interface ErrorSqlError {
 }
 export type Error400Body5 = ErrorInvalid | ErrorRefused | ErrorSqlError | Error;
 export type ErrorTxtMissingReason = "txt-missing";
+export type DnsTxtRecordType = "TXT";
 export interface DnsTxtRecord {
-  type: string;
+  type: DnsTxtRecordType;
   name: string;
   value: string;
 }

@@ -249,6 +249,7 @@ export type GetPaperResponseLinkedModelsItemAvailableInferenceProvidersItemTask 
   | "video-to-video"
   | "other"
   | "conversational";
+export type GetPaperResponseLinkedModelsItemAvailableInferenceProvidersItemAdapterType = "lora";
 export interface GetPaperResponseLinkedModelsItemAvailableInferenceProvidersItemFeatures {
   toolCalling?: boolean | undefined;
 }
@@ -257,7 +258,9 @@ export interface GetPaperResponseLinkedModelsItemAvailableInferenceProvidersItem
   modelStatus: GetPaperResponseLinkedModelsItemAvailableInferenceProvidersItemModelStatus;
   providerId: string;
   task: GetPaperResponseLinkedModelsItemAvailableInferenceProvidersItemTask;
-  adapterType?: string | undefined;
+  adapterType?:
+    | GetPaperResponseLinkedModelsItemAvailableInferenceProvidersItemAdapterType
+    | undefined;
   adapterWeightsPath?: string | undefined;
   features?: GetPaperResponseLinkedModelsItemAvailableInferenceProvidersItemFeatures | undefined;
   isCheapestPricingOutput: boolean;
@@ -269,6 +272,7 @@ export interface GetPaperResponseLinkedModelsItemAvailableInferenceProvidersItem
 }
 export type GetPaperResponseLinkedModelsItemAvailableInferenceProvidersList =
   Array<GetPaperResponseLinkedModelsItemAvailableInferenceProvidersItem>;
+export type GetPaperResponseLinkedModelsItemRepoType = "model";
 export type GetPaperResponseLinkedModelsItemGatedCase1 = "auto" | "manual";
 export type GetPaperResponseLinkedModelsItemGated =
   | boolean
@@ -284,6 +288,7 @@ export interface GetPaperResponseLinkedModelsItemAgent {
   name: string;
   avatarUrl: string;
 }
+export type GetPaperResponseLinkedModelsItemAuthorDataCase0Type = "org";
 export type GetPaperResponseLinkedModelsItemAuthorDataCase0Plan =
   | "team"
   | "enterprise"
@@ -299,10 +304,12 @@ export interface GetPaperResponseLinkedModelsItemAuthorDataCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetPaperResponseLinkedModelsItemAuthorDataCase0Type;
   plan?: GetPaperResponseLinkedModelsItemAuthorDataCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type GetPaperResponseLinkedModelsItemAuthorDataCase1Type = "user";
+export type GetPaperResponseLinkedModelsItemAuthorDataCase1PrimaryOrgType = "org";
 export type GetPaperResponseLinkedModelsItemAuthorDataCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -318,7 +325,7 @@ export interface GetPaperResponseLinkedModelsItemAuthorDataCase1PrimaryOrg {
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetPaperResponseLinkedModelsItemAuthorDataCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: GetPaperResponseLinkedModelsItemAuthorDataCase1PrimaryOrgPlan | undefined;
@@ -337,7 +344,7 @@ export interface GetPaperResponseLinkedModelsItemAuthorDataCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetPaperResponseLinkedModelsItemAuthorDataCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: GetPaperResponseLinkedModelsItemAuthorDataCase1PrimaryOrg | undefined;
@@ -356,7 +363,7 @@ export interface GetPaperResponseLinkedModelsItem {
   likes: number;
   pipeline_tag?: string | undefined;
   private: boolean;
-  repoType: string;
+  repoType: GetPaperResponseLinkedModelsItemRepoType;
   gated: GetPaperResponseLinkedModelsItemGated;
   resourceGroup?: GetPaperResponseLinkedModelsItemResourceGroup | undefined;
   /** The agent that created the repository, while the repository remains under the agent's owner */
@@ -424,6 +431,7 @@ export interface GetPaperResponseLinkedDatasetsItemDatasetsServerInfo {
   formats: GetPaperResponseLinkedDatasetsItemDatasetsServerInfoFormatsList;
   modalities: GetPaperResponseLinkedDatasetsItemDatasetsServerInfoModalitiesList;
 }
+export type GetPaperResponseLinkedDatasetsItemRepoType = "dataset";
 export type GetPaperResponseLinkedDatasetsItemGatedCase1 = "auto" | "manual";
 export type GetPaperResponseLinkedDatasetsItemGated =
   | boolean
@@ -439,7 +447,7 @@ export interface GetPaperResponseLinkedDatasetsItem {
   likes: number;
   datasetsServerInfo?: GetPaperResponseLinkedDatasetsItemDatasetsServerInfo | undefined;
   private: boolean;
-  repoType: string;
+  repoType: GetPaperResponseLinkedDatasetsItemRepoType;
   downloads: number;
   gated: GetPaperResponseLinkedDatasetsItemGated;
   lastModified: string;
@@ -472,6 +480,7 @@ export interface GetPaperResponseCommentsItemAuthorCase0OauthApp {
 }
 /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
 export type GetPaperResponseCommentsItemAuthorCase0Agent = GetPaperResponseLinkedModelsItemAgent;
+export type GetPaperResponseCommentsItemAuthorCase0Type = "org";
 export type GetPaperResponseCommentsItemAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -493,7 +502,7 @@ export interface GetPaperResponseCommentsItemAuthorCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetPaperResponseCommentsItemAuthorCase0Type;
   plan?: GetPaperResponseCommentsItemAuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
@@ -503,6 +512,8 @@ export type GetPaperResponseCommentsItemAuthorCase1OauthApp =
   GetPaperResponseCommentsItemAuthorCase0OauthApp;
 /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
 export type GetPaperResponseCommentsItemAuthorCase1Agent = GetPaperResponseLinkedModelsItemAgent;
+export type GetPaperResponseCommentsItemAuthorCase1Type = "user";
+export type GetPaperResponseCommentsItemAuthorCase1PrimaryOrgType = "org";
 export type GetPaperResponseCommentsItemAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -518,7 +529,7 @@ export interface GetPaperResponseCommentsItemAuthorCase1PrimaryOrg {
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetPaperResponseCommentsItemAuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: GetPaperResponseCommentsItemAuthorCase1PrimaryOrgPlan | undefined;
@@ -543,7 +554,7 @@ export interface GetPaperResponseCommentsItemAuthorCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetPaperResponseCommentsItemAuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: GetPaperResponseCommentsItemAuthorCase1PrimaryOrg | undefined;
@@ -551,6 +562,7 @@ export interface GetPaperResponseCommentsItemAuthorCase1 {
 export type GetPaperResponseCommentsItemAuthor =
   | GetPaperResponseCommentsItemAuthorCase0
   | GetPaperResponseCommentsItemAuthorCase1;
+export type GetPaperResponseCommentsItemType = "comment";
 export type GetPaperResponseCommentsItemDataHiddenReason =
   | "Spam"
   | "Abuse"
@@ -558,6 +570,7 @@ export type GetPaperResponseCommentsItemDataHiddenReason =
   | "Resolved"
   | "Off-Topic"
   | "Low Quality";
+export type GetPaperResponseCommentsItemDataLatestAuthorCase0Type = "org";
 export type GetPaperResponseCommentsItemDataLatestAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -573,10 +586,12 @@ export interface GetPaperResponseCommentsItemDataLatestAuthorCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetPaperResponseCommentsItemDataLatestAuthorCase0Type;
   plan?: GetPaperResponseCommentsItemDataLatestAuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type GetPaperResponseCommentsItemDataLatestAuthorCase1Type = "user";
+export type GetPaperResponseCommentsItemDataLatestAuthorCase1PrimaryOrgType = "org";
 export type GetPaperResponseCommentsItemDataLatestAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -592,7 +607,7 @@ export interface GetPaperResponseCommentsItemDataLatestAuthorCase1PrimaryOrg {
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetPaperResponseCommentsItemDataLatestAuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: GetPaperResponseCommentsItemDataLatestAuthorCase1PrimaryOrgPlan | undefined;
@@ -611,7 +626,7 @@ export interface GetPaperResponseCommentsItemDataLatestAuthorCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetPaperResponseCommentsItemDataLatestAuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: GetPaperResponseCommentsItemDataLatestAuthorCase1PrimaryOrg | undefined;
@@ -671,7 +686,7 @@ export interface GetPaperResponseCommentsItem {
   id: string;
   createdAt: string;
   author?: GetPaperResponseCommentsItemAuthor | undefined;
-  type: string;
+  type: GetPaperResponseCommentsItemType;
   data: GetPaperResponseCommentsItemData;
 }
 /** only available when field contains 'comments' */

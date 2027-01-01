@@ -172,7 +172,6 @@ await runOpenApiConvert({
     responseHeaders: ["Location"],
     binaryTypes: true,
     streamWhen: [{ stream: true }],
-    constEnums: true,
     successStatuses: ["200", "201", "202", "204"],
     servers: { "https://openrouter.ai": "origin" },
     unstableOperation: (op) => (op.tags ?? []).some((tag: string) => tag.startsWith("alpha.")),

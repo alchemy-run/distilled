@@ -47,6 +47,7 @@ export interface GetProjectRequest {
   /** The console this call goes to, over the Console layer: `ConsoleLocation.local(host)` or `ConsoleLocation.remote(consoleId)`. Not sent. */
   console?: ConsoleLocation | undefined;
 }
+export type GetProjectResponseDataShapesItemCase0Type = "map";
 export interface GetProjectResponseDataShapesItemCase0PositionItem {
   x: number;
   y: number;
@@ -62,7 +63,7 @@ export interface GetProjectResponseDataShapesItemCase0 {
   planId: string | null;
   createdAt?: string | undefined;
   updatedAt?: string | undefined;
-  type: string;
+  type: GetProjectResponseDataShapesItemCase0Type;
   opacity: number;
   rotation: number;
   position: GetProjectResponseDataShapesItemCase0PositionList;
@@ -73,6 +74,7 @@ export interface GetProjectResponseDataShapesItemCase0 {
   additionalZipUrl?: string | null | undefined;
   additionalBinUrl?: string | null | undefined;
 }
+export type GetProjectResponseDataShapesItemCase1Type = "device";
 export type GetProjectResponseDataShapesItemCase1RackOrderList = Array<number>;
 export interface GetProjectResponseDataShapesItemCase1Meta {
   ip?: string | undefined;
@@ -113,7 +115,7 @@ export interface GetProjectResponseDataShapesItemCase1 {
   planId: string | null;
   createdAt?: string | undefined;
   updatedAt?: string | undefined;
-  type: string;
+  type: GetProjectResponseDataShapesItemCase1Type;
   productId: string;
   title: string;
   rackId: string | null;
@@ -129,6 +131,7 @@ export interface GetProjectResponseDataShapesItemCase1 {
   /** [latitude, longitude] for site maps */
   location?: GetProjectResponseDataShapesItemCase1LocationList | null | undefined;
 }
+export type GetProjectResponseDataShapesItemCase2Type = "scale";
 export type GetProjectResponseDataShapesItemCase2PositionItem =
   GetProjectResponseDataShapesItemCase0PositionItem;
 export type GetProjectResponseDataShapesItemCase2PositionList =
@@ -139,7 +142,7 @@ export interface GetProjectResponseDataShapesItemCase2 {
   planId: string | null;
   createdAt?: string | undefined;
   updatedAt?: string | undefined;
-  type: string;
+  type: GetProjectResponseDataShapesItemCase2Type;
   position: GetProjectResponseDataShapesItemCase2PositionList;
   height: number | null;
   scale: number | null;
@@ -148,6 +151,7 @@ export interface GetProjectResponseDataShapesItemCase2 {
   defaultScale: boolean;
   defaultHeight: boolean;
 }
+export type GetProjectResponseDataShapesItemCase3Type = "wall";
 export type GetProjectResponseDataShapesItemCase3PositionItem =
   GetProjectResponseDataShapesItemCase0PositionItem;
 export type GetProjectResponseDataShapesItemCase3PositionList =
@@ -178,13 +182,14 @@ export interface GetProjectResponseDataShapesItemCase3 {
   planId: string | null;
   createdAt?: string | undefined;
   updatedAt?: string | undefined;
-  type: string;
+  type: GetProjectResponseDataShapesItemCase3Type;
   position: GetProjectResponseDataShapesItemCase3PositionList;
   originalPosition?: GetProjectResponseDataShapesItemCase3OriginalPositionList | null | undefined;
   variant: GetProjectResponseDataShapesItemCase3Variant;
   status: number;
   wallTypeId?: string | null | undefined;
 }
+export type GetProjectResponseDataShapesItemCase4Type = "calibration";
 export type GetProjectResponseDataShapesItemCase4PositionItem =
   GetProjectResponseDataShapesItemCase0PositionItem;
 export type GetProjectResponseDataShapesItemCase4PositionList =
@@ -200,12 +205,13 @@ export interface GetProjectResponseDataShapesItemCase4 {
   planId: string | null;
   createdAt?: string | undefined;
   updatedAt?: string | undefined;
-  type: string;
+  type: GetProjectResponseDataShapesItemCase4Type;
   position: GetProjectResponseDataShapesItemCase4PositionList;
   videoPosition: GetProjectResponseDataShapesItemCase4VideoPositionList;
   deviceId: string;
   status: number;
 }
+export type GetProjectResponseDataShapesItemCase5Type = "attenuationObject";
 export type GetProjectResponseDataShapesItemCase5PositionItem =
   GetProjectResponseDataShapesItemCase0PositionItem;
 export type GetProjectResponseDataShapesItemCase5PositionList =
@@ -230,7 +236,7 @@ export interface GetProjectResponseDataShapesItemCase5 {
   planId: string | null;
   createdAt?: string | undefined;
   updatedAt?: string | undefined;
-  type: string;
+  type: GetProjectResponseDataShapesItemCase5Type;
   position: GetProjectResponseDataShapesItemCase5PositionList;
   variant: GetProjectResponseDataShapesItemCase5Variant;
   status: number;
@@ -389,12 +395,13 @@ export interface ListSwitchesRequest {
   /** The console this call goes to, over the Console layer: `ConsoleLocation.local(host)` or `ConsoleLocation.remote(consoleId)`. Not sent. */
   console?: ConsoleLocation | undefined;
 }
+export type ListSwitchesResponseSwitchesItemType = "switch";
 export type ListSwitchesResponseSwitchesItemStatus = "online" | "offline";
 export interface ListSwitchesResponseSwitchesItem {
   id: string;
   name: string;
   model: string;
-  type: string;
+  type: ListSwitchesResponseSwitchesItemType;
   /** MAC address in colon-separated form (`aa:bb:cc:dd:ee:ff`). */
   mac: string | null;
   /** Device identifier for Hamina import. Uses the MAC address without colons, prefixed with `SN`. */

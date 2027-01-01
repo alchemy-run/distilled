@@ -91,6 +91,7 @@ export interface ArmExternalArmProfileRequest {
 export type ExternalArmProfileAlarmIdsList = Array<string>;
 /** External Alarm Manager profile arm state. Use this when `nvr.featureFlags.useExternalAlarmManager` is true. When it is false, see `nvr.armMode` for Local Alarm Manager profile arm state. */
 export type ExternalArmProfileState = "breached" | "breaching" | "armed" | "disarmed" | "arming";
+export type ExternalArmProfileScheduleSunCase0Type = "intervals";
 export interface ExternalArmProfileScheduleSunCase0EntriesItemStart {
   hour: number;
   minute: number;
@@ -106,17 +107,19 @@ export interface ExternalArmProfileScheduleSunCase0EntriesItem {
 export type ExternalArmProfileScheduleSunCase0EntriesList =
   Array<ExternalArmProfileScheduleSunCase0EntriesItem>;
 export interface ExternalArmProfileScheduleSunCase0 {
-  type: string;
+  type: ExternalArmProfileScheduleSunCase0Type;
   entries: ExternalArmProfileScheduleSunCase0EntriesList;
   [key: string]: unknown;
 }
+export type ExternalArmProfileScheduleSunCase1Type = "all_day";
 export interface ExternalArmProfileScheduleSunCase1 {
-  type: string;
+  type: ExternalArmProfileScheduleSunCase1Type;
   [key: string]: unknown;
 }
 export type ExternalArmProfileScheduleSun =
   | ExternalArmProfileScheduleSunCase0
   | ExternalArmProfileScheduleSunCase1;
+export type ExternalArmProfileScheduleMonCase0Type = "intervals";
 export type ExternalArmProfileScheduleMonCase0EntriesItemStart =
   ExternalArmProfileScheduleSunCase0EntriesItemStart;
 export type ExternalArmProfileScheduleMonCase0EntriesItemEnd =
@@ -126,14 +129,19 @@ export type ExternalArmProfileScheduleMonCase0EntriesItem =
 export type ExternalArmProfileScheduleMonCase0EntriesList =
   Array<ExternalArmProfileScheduleSunCase0EntriesItem>;
 export interface ExternalArmProfileScheduleMonCase0 {
-  type: string;
+  type: ExternalArmProfileScheduleMonCase0Type;
   entries: ExternalArmProfileScheduleMonCase0EntriesList;
   [key: string]: unknown;
 }
-export type ExternalArmProfileScheduleMonCase1 = ExternalArmProfileScheduleSunCase1;
+export type ExternalArmProfileScheduleMonCase1Type = "all_day";
+export interface ExternalArmProfileScheduleMonCase1 {
+  type: ExternalArmProfileScheduleMonCase1Type;
+  [key: string]: unknown;
+}
 export type ExternalArmProfileScheduleMon =
   | ExternalArmProfileScheduleMonCase0
-  | ExternalArmProfileScheduleSunCase1;
+  | ExternalArmProfileScheduleMonCase1;
+export type ExternalArmProfileScheduleTueCase0Type = "intervals";
 export type ExternalArmProfileScheduleTueCase0EntriesItemStart =
   ExternalArmProfileScheduleSunCase0EntriesItemStart;
 export type ExternalArmProfileScheduleTueCase0EntriesItemEnd =
@@ -143,14 +151,19 @@ export type ExternalArmProfileScheduleTueCase0EntriesItem =
 export type ExternalArmProfileScheduleTueCase0EntriesList =
   Array<ExternalArmProfileScheduleSunCase0EntriesItem>;
 export interface ExternalArmProfileScheduleTueCase0 {
-  type: string;
+  type: ExternalArmProfileScheduleTueCase0Type;
   entries: ExternalArmProfileScheduleTueCase0EntriesList;
   [key: string]: unknown;
 }
-export type ExternalArmProfileScheduleTueCase1 = ExternalArmProfileScheduleSunCase1;
+export type ExternalArmProfileScheduleTueCase1Type = "all_day";
+export interface ExternalArmProfileScheduleTueCase1 {
+  type: ExternalArmProfileScheduleTueCase1Type;
+  [key: string]: unknown;
+}
 export type ExternalArmProfileScheduleTue =
   | ExternalArmProfileScheduleTueCase0
-  | ExternalArmProfileScheduleSunCase1;
+  | ExternalArmProfileScheduleTueCase1;
+export type ExternalArmProfileScheduleWedCase0Type = "intervals";
 export type ExternalArmProfileScheduleWedCase0EntriesItemStart =
   ExternalArmProfileScheduleSunCase0EntriesItemStart;
 export type ExternalArmProfileScheduleWedCase0EntriesItemEnd =
@@ -160,14 +173,19 @@ export type ExternalArmProfileScheduleWedCase0EntriesItem =
 export type ExternalArmProfileScheduleWedCase0EntriesList =
   Array<ExternalArmProfileScheduleSunCase0EntriesItem>;
 export interface ExternalArmProfileScheduleWedCase0 {
-  type: string;
+  type: ExternalArmProfileScheduleWedCase0Type;
   entries: ExternalArmProfileScheduleWedCase0EntriesList;
   [key: string]: unknown;
 }
-export type ExternalArmProfileScheduleWedCase1 = ExternalArmProfileScheduleSunCase1;
+export type ExternalArmProfileScheduleWedCase1Type = "all_day";
+export interface ExternalArmProfileScheduleWedCase1 {
+  type: ExternalArmProfileScheduleWedCase1Type;
+  [key: string]: unknown;
+}
 export type ExternalArmProfileScheduleWed =
   | ExternalArmProfileScheduleWedCase0
-  | ExternalArmProfileScheduleSunCase1;
+  | ExternalArmProfileScheduleWedCase1;
+export type ExternalArmProfileScheduleThuCase0Type = "intervals";
 export type ExternalArmProfileScheduleThuCase0EntriesItemStart =
   ExternalArmProfileScheduleSunCase0EntriesItemStart;
 export type ExternalArmProfileScheduleThuCase0EntriesItemEnd =
@@ -177,14 +195,19 @@ export type ExternalArmProfileScheduleThuCase0EntriesItem =
 export type ExternalArmProfileScheduleThuCase0EntriesList =
   Array<ExternalArmProfileScheduleSunCase0EntriesItem>;
 export interface ExternalArmProfileScheduleThuCase0 {
-  type: string;
+  type: ExternalArmProfileScheduleThuCase0Type;
   entries: ExternalArmProfileScheduleThuCase0EntriesList;
   [key: string]: unknown;
 }
-export type ExternalArmProfileScheduleThuCase1 = ExternalArmProfileScheduleSunCase1;
+export type ExternalArmProfileScheduleThuCase1Type = "all_day";
+export interface ExternalArmProfileScheduleThuCase1 {
+  type: ExternalArmProfileScheduleThuCase1Type;
+  [key: string]: unknown;
+}
 export type ExternalArmProfileScheduleThu =
   | ExternalArmProfileScheduleThuCase0
-  | ExternalArmProfileScheduleSunCase1;
+  | ExternalArmProfileScheduleThuCase1;
+export type ExternalArmProfileScheduleFriCase0Type = "intervals";
 export type ExternalArmProfileScheduleFriCase0EntriesItemStart =
   ExternalArmProfileScheduleSunCase0EntriesItemStart;
 export type ExternalArmProfileScheduleFriCase0EntriesItemEnd =
@@ -194,14 +217,19 @@ export type ExternalArmProfileScheduleFriCase0EntriesItem =
 export type ExternalArmProfileScheduleFriCase0EntriesList =
   Array<ExternalArmProfileScheduleSunCase0EntriesItem>;
 export interface ExternalArmProfileScheduleFriCase0 {
-  type: string;
+  type: ExternalArmProfileScheduleFriCase0Type;
   entries: ExternalArmProfileScheduleFriCase0EntriesList;
   [key: string]: unknown;
 }
-export type ExternalArmProfileScheduleFriCase1 = ExternalArmProfileScheduleSunCase1;
+export type ExternalArmProfileScheduleFriCase1Type = "all_day";
+export interface ExternalArmProfileScheduleFriCase1 {
+  type: ExternalArmProfileScheduleFriCase1Type;
+  [key: string]: unknown;
+}
 export type ExternalArmProfileScheduleFri =
   | ExternalArmProfileScheduleFriCase0
-  | ExternalArmProfileScheduleSunCase1;
+  | ExternalArmProfileScheduleFriCase1;
+export type ExternalArmProfileScheduleSatCase0Type = "intervals";
 export type ExternalArmProfileScheduleSatCase0EntriesItemStart =
   ExternalArmProfileScheduleSunCase0EntriesItemStart;
 export type ExternalArmProfileScheduleSatCase0EntriesItemEnd =
@@ -211,14 +239,18 @@ export type ExternalArmProfileScheduleSatCase0EntriesItem =
 export type ExternalArmProfileScheduleSatCase0EntriesList =
   Array<ExternalArmProfileScheduleSunCase0EntriesItem>;
 export interface ExternalArmProfileScheduleSatCase0 {
-  type: string;
+  type: ExternalArmProfileScheduleSatCase0Type;
   entries: ExternalArmProfileScheduleSatCase0EntriesList;
   [key: string]: unknown;
 }
-export type ExternalArmProfileScheduleSatCase1 = ExternalArmProfileScheduleSunCase1;
+export type ExternalArmProfileScheduleSatCase1Type = "all_day";
+export interface ExternalArmProfileScheduleSatCase1 {
+  type: ExternalArmProfileScheduleSatCase1Type;
+  [key: string]: unknown;
+}
 export type ExternalArmProfileScheduleSat =
   | ExternalArmProfileScheduleSatCase0
-  | ExternalArmProfileScheduleSunCase1;
+  | ExternalArmProfileScheduleSatCase1;
 export interface ExternalArmProfileSchedule {
   sun?: ExternalArmProfileScheduleSun | undefined;
   mon?: ExternalArmProfileScheduleMon | undefined;
@@ -307,6 +339,7 @@ export interface TalkbackSession {
   samplingRate: number;
   bitsPerSample: number;
 }
+export type CreateExternalArmProfileRequestScheduleSunCase0Type = "intervals";
 export type CreateExternalArmProfileRequestScheduleSunCase0EntriesItemStart =
   ExternalArmProfileScheduleSunCase0EntriesItemStart;
 export type CreateExternalArmProfileRequestScheduleSunCase0EntriesItemEndCase0 =
@@ -325,14 +358,19 @@ export interface CreateExternalArmProfileRequestScheduleSunCase0EntriesItem {
 export type CreateExternalArmProfileRequestScheduleSunCase0EntriesList =
   Array<CreateExternalArmProfileRequestScheduleSunCase0EntriesItem>;
 export interface CreateExternalArmProfileRequestScheduleSunCase0 {
-  type: string;
+  type: CreateExternalArmProfileRequestScheduleSunCase0Type;
   entries: CreateExternalArmProfileRequestScheduleSunCase0EntriesList;
   [key: string]: unknown;
 }
-export type CreateExternalArmProfileRequestScheduleSunCase1 = ExternalArmProfileScheduleSunCase1;
+export type CreateExternalArmProfileRequestScheduleSunCase1Type = "all_day";
+export interface CreateExternalArmProfileRequestScheduleSunCase1 {
+  type: CreateExternalArmProfileRequestScheduleSunCase1Type;
+  [key: string]: unknown;
+}
 export type CreateExternalArmProfileRequestScheduleSun =
   | CreateExternalArmProfileRequestScheduleSunCase0
-  | ExternalArmProfileScheduleSunCase1;
+  | CreateExternalArmProfileRequestScheduleSunCase1;
+export type CreateExternalArmProfileRequestScheduleMonCase0Type = "intervals";
 export type CreateExternalArmProfileRequestScheduleMonCase0EntriesItemStart =
   ExternalArmProfileScheduleSunCase0EntriesItemStart;
 export type CreateExternalArmProfileRequestScheduleMonCase0EntriesItemEndCase0 =
@@ -351,14 +389,19 @@ export interface CreateExternalArmProfileRequestScheduleMonCase0EntriesItem {
 export type CreateExternalArmProfileRequestScheduleMonCase0EntriesList =
   Array<CreateExternalArmProfileRequestScheduleMonCase0EntriesItem>;
 export interface CreateExternalArmProfileRequestScheduleMonCase0 {
-  type: string;
+  type: CreateExternalArmProfileRequestScheduleMonCase0Type;
   entries: CreateExternalArmProfileRequestScheduleMonCase0EntriesList;
   [key: string]: unknown;
 }
-export type CreateExternalArmProfileRequestScheduleMonCase1 = ExternalArmProfileScheduleSunCase1;
+export type CreateExternalArmProfileRequestScheduleMonCase1Type = "all_day";
+export interface CreateExternalArmProfileRequestScheduleMonCase1 {
+  type: CreateExternalArmProfileRequestScheduleMonCase1Type;
+  [key: string]: unknown;
+}
 export type CreateExternalArmProfileRequestScheduleMon =
   | CreateExternalArmProfileRequestScheduleMonCase0
-  | ExternalArmProfileScheduleSunCase1;
+  | CreateExternalArmProfileRequestScheduleMonCase1;
+export type CreateExternalArmProfileRequestScheduleTueCase0Type = "intervals";
 export type CreateExternalArmProfileRequestScheduleTueCase0EntriesItemStart =
   ExternalArmProfileScheduleSunCase0EntriesItemStart;
 export type CreateExternalArmProfileRequestScheduleTueCase0EntriesItemEndCase0 =
@@ -377,14 +420,19 @@ export interface CreateExternalArmProfileRequestScheduleTueCase0EntriesItem {
 export type CreateExternalArmProfileRequestScheduleTueCase0EntriesList =
   Array<CreateExternalArmProfileRequestScheduleTueCase0EntriesItem>;
 export interface CreateExternalArmProfileRequestScheduleTueCase0 {
-  type: string;
+  type: CreateExternalArmProfileRequestScheduleTueCase0Type;
   entries: CreateExternalArmProfileRequestScheduleTueCase0EntriesList;
   [key: string]: unknown;
 }
-export type CreateExternalArmProfileRequestScheduleTueCase1 = ExternalArmProfileScheduleSunCase1;
+export type CreateExternalArmProfileRequestScheduleTueCase1Type = "all_day";
+export interface CreateExternalArmProfileRequestScheduleTueCase1 {
+  type: CreateExternalArmProfileRequestScheduleTueCase1Type;
+  [key: string]: unknown;
+}
 export type CreateExternalArmProfileRequestScheduleTue =
   | CreateExternalArmProfileRequestScheduleTueCase0
-  | ExternalArmProfileScheduleSunCase1;
+  | CreateExternalArmProfileRequestScheduleTueCase1;
+export type CreateExternalArmProfileRequestScheduleWedCase0Type = "intervals";
 export type CreateExternalArmProfileRequestScheduleWedCase0EntriesItemStart =
   ExternalArmProfileScheduleSunCase0EntriesItemStart;
 export type CreateExternalArmProfileRequestScheduleWedCase0EntriesItemEndCase0 =
@@ -403,14 +451,19 @@ export interface CreateExternalArmProfileRequestScheduleWedCase0EntriesItem {
 export type CreateExternalArmProfileRequestScheduleWedCase0EntriesList =
   Array<CreateExternalArmProfileRequestScheduleWedCase0EntriesItem>;
 export interface CreateExternalArmProfileRequestScheduleWedCase0 {
-  type: string;
+  type: CreateExternalArmProfileRequestScheduleWedCase0Type;
   entries: CreateExternalArmProfileRequestScheduleWedCase0EntriesList;
   [key: string]: unknown;
 }
-export type CreateExternalArmProfileRequestScheduleWedCase1 = ExternalArmProfileScheduleSunCase1;
+export type CreateExternalArmProfileRequestScheduleWedCase1Type = "all_day";
+export interface CreateExternalArmProfileRequestScheduleWedCase1 {
+  type: CreateExternalArmProfileRequestScheduleWedCase1Type;
+  [key: string]: unknown;
+}
 export type CreateExternalArmProfileRequestScheduleWed =
   | CreateExternalArmProfileRequestScheduleWedCase0
-  | ExternalArmProfileScheduleSunCase1;
+  | CreateExternalArmProfileRequestScheduleWedCase1;
+export type CreateExternalArmProfileRequestScheduleThuCase0Type = "intervals";
 export type CreateExternalArmProfileRequestScheduleThuCase0EntriesItemStart =
   ExternalArmProfileScheduleSunCase0EntriesItemStart;
 export type CreateExternalArmProfileRequestScheduleThuCase0EntriesItemEndCase0 =
@@ -429,14 +482,19 @@ export interface CreateExternalArmProfileRequestScheduleThuCase0EntriesItem {
 export type CreateExternalArmProfileRequestScheduleThuCase0EntriesList =
   Array<CreateExternalArmProfileRequestScheduleThuCase0EntriesItem>;
 export interface CreateExternalArmProfileRequestScheduleThuCase0 {
-  type: string;
+  type: CreateExternalArmProfileRequestScheduleThuCase0Type;
   entries: CreateExternalArmProfileRequestScheduleThuCase0EntriesList;
   [key: string]: unknown;
 }
-export type CreateExternalArmProfileRequestScheduleThuCase1 = ExternalArmProfileScheduleSunCase1;
+export type CreateExternalArmProfileRequestScheduleThuCase1Type = "all_day";
+export interface CreateExternalArmProfileRequestScheduleThuCase1 {
+  type: CreateExternalArmProfileRequestScheduleThuCase1Type;
+  [key: string]: unknown;
+}
 export type CreateExternalArmProfileRequestScheduleThu =
   | CreateExternalArmProfileRequestScheduleThuCase0
-  | ExternalArmProfileScheduleSunCase1;
+  | CreateExternalArmProfileRequestScheduleThuCase1;
+export type CreateExternalArmProfileRequestScheduleFriCase0Type = "intervals";
 export type CreateExternalArmProfileRequestScheduleFriCase0EntriesItemStart =
   ExternalArmProfileScheduleSunCase0EntriesItemStart;
 export type CreateExternalArmProfileRequestScheduleFriCase0EntriesItemEndCase0 =
@@ -455,14 +513,19 @@ export interface CreateExternalArmProfileRequestScheduleFriCase0EntriesItem {
 export type CreateExternalArmProfileRequestScheduleFriCase0EntriesList =
   Array<CreateExternalArmProfileRequestScheduleFriCase0EntriesItem>;
 export interface CreateExternalArmProfileRequestScheduleFriCase0 {
-  type: string;
+  type: CreateExternalArmProfileRequestScheduleFriCase0Type;
   entries: CreateExternalArmProfileRequestScheduleFriCase0EntriesList;
   [key: string]: unknown;
 }
-export type CreateExternalArmProfileRequestScheduleFriCase1 = ExternalArmProfileScheduleSunCase1;
+export type CreateExternalArmProfileRequestScheduleFriCase1Type = "all_day";
+export interface CreateExternalArmProfileRequestScheduleFriCase1 {
+  type: CreateExternalArmProfileRequestScheduleFriCase1Type;
+  [key: string]: unknown;
+}
 export type CreateExternalArmProfileRequestScheduleFri =
   | CreateExternalArmProfileRequestScheduleFriCase0
-  | ExternalArmProfileScheduleSunCase1;
+  | CreateExternalArmProfileRequestScheduleFriCase1;
+export type CreateExternalArmProfileRequestScheduleSatCase0Type = "intervals";
 export type CreateExternalArmProfileRequestScheduleSatCase0EntriesItemStart =
   ExternalArmProfileScheduleSunCase0EntriesItemStart;
 export type CreateExternalArmProfileRequestScheduleSatCase0EntriesItemEndCase0 =
@@ -481,14 +544,18 @@ export interface CreateExternalArmProfileRequestScheduleSatCase0EntriesItem {
 export type CreateExternalArmProfileRequestScheduleSatCase0EntriesList =
   Array<CreateExternalArmProfileRequestScheduleSatCase0EntriesItem>;
 export interface CreateExternalArmProfileRequestScheduleSatCase0 {
-  type: string;
+  type: CreateExternalArmProfileRequestScheduleSatCase0Type;
   entries: CreateExternalArmProfileRequestScheduleSatCase0EntriesList;
   [key: string]: unknown;
 }
-export type CreateExternalArmProfileRequestScheduleSatCase1 = ExternalArmProfileScheduleSunCase1;
+export type CreateExternalArmProfileRequestScheduleSatCase1Type = "all_day";
+export interface CreateExternalArmProfileRequestScheduleSatCase1 {
+  type: CreateExternalArmProfileRequestScheduleSatCase1Type;
+  [key: string]: unknown;
+}
 export type CreateExternalArmProfileRequestScheduleSat =
   | CreateExternalArmProfileRequestScheduleSatCase0
-  | ExternalArmProfileScheduleSunCase1;
+  | CreateExternalArmProfileRequestScheduleSatCase1;
 export interface CreateExternalArmProfileRequestSchedule {
   sun?: CreateExternalArmProfileRequestScheduleSun | undefined;
   mon?: CreateExternalArmProfileRequestScheduleMon | undefined;
@@ -511,6 +578,8 @@ export interface CreateExternalArmProfileRequest {
   /** The console this call goes to, over the Console layer: `ConsoleLocation.local(host)` or `ConsoleLocation.remote(consoleId)`. Not sent. */
   console?: ConsoleLocation | undefined;
 }
+/** The model key of the liveview */
+export type LiveviewModelKey = "liveview";
 export type CreateLiveviewRequestSlotsItemCamerasList = Array<string>;
 /** Whether to switch to next camera in slot based on motion events or a strict time interval */
 export type CreateLiveviewRequestSlotsItemCycleMode = "motion" | "time";
@@ -526,7 +595,7 @@ export interface CreateLiveviewRequestSlotsItem {
 export type CreateLiveviewRequestSlotsList = Array<CreateLiveviewRequestSlotsItem>;
 export interface CreateLiveviewRequest {
   id: string;
-  modelKey: string;
+  modelKey: LiveviewModelKey | (string & {});
   /** The name of this live view. */
   name: string;
   /** Whether this live view is the default one for all viewers. */
@@ -556,7 +625,7 @@ export interface LiveviewSlotsItem {
 export type LiveviewSlotsList = Array<LiveviewSlotsItem>;
 export interface Liveview {
   id: string;
-  modelKey: string;
+  modelKey: LiveviewModelKey;
   /** The name of this live view. */
   name: string;
   /** Whether this live view is the default one for all viewers. */
@@ -652,6 +721,8 @@ export interface DisableCameraMicPermanentlyRequest {
   /** The console this call goes to, over the Console layer: `ConsoleLocation.local(host)` or `ConsoleLocation.remote(consoleId)`. Not sent. */
   console?: ConsoleLocation | undefined;
 }
+/** The model key of the camera */
+export type CameraModelKey = "camera";
 /** Connection state of the device. */
 export type DeviceState = "CONNECTED" | "CONNECTING" | "DISCONNECTED";
 /** The location of the overlay on the screen. */
@@ -769,7 +840,7 @@ export interface SmartDetectSettings {
 }
 export interface Camera {
   id: string;
-  modelKey: string;
+  modelKey: CameraModelKey;
   state: DeviceState;
   name: string | null;
   type: string | null;
@@ -803,6 +874,8 @@ export interface GetAlarmHubRequest {
   /** The console this call goes to, over the Console layer: `ConsoleLocation.local(host)` or `ConsoleLocation.remote(consoleId)`. Not sent. */
   console?: ConsoleLocation | undefined;
 }
+/** The model key of the linkstation */
+export type LinkstationModelKey = "linkstation";
 /** Status LED settings. */
 export interface LinkStationLedSettings {
   isEnabled: boolean;
@@ -940,6 +1013,7 @@ export interface AlarmHubStatusOutputValue {
 }
 export type AlarmHubStatusOutputMap = { [key: string]: AlarmHubStatusOutputValue | undefined };
 export type AlarmHubStatusInputValueEnable = "on" | "off";
+export type AlarmHubStatusInputValueType = "no" | "nc";
 export type AlarmHubStatusInputValueStatus = "normal" | "alarm" | "fault" | "short" | "cut";
 export type AlarmHubStatusInputValueInputType =
   | "MOTION"
@@ -952,7 +1026,7 @@ export type AlarmHubStatusInputValueTriggerWhenDisarmed = "on" | "off";
 export type AlarmHubStatusInputValueTriggerOnCurrentArmingProfile = "on" | "off";
 export interface AlarmHubStatusInputValue {
   enable: AlarmHubStatusInputValueEnable;
-  type: string;
+  type: AlarmHubStatusInputValueType;
   eolr: number;
   resistor: number;
   status: AlarmHubStatusInputValueStatus;
@@ -1153,7 +1227,7 @@ export interface LinkStationThreadState {
 }
 export interface LinkStation {
   id: string;
-  modelKey: string;
+  modelKey: LinkstationModelKey;
   state: DeviceState;
   name: string | null;
   type: string | null;
@@ -1171,11 +1245,13 @@ export interface GetBridgeRequest {
   /** The console this call goes to, over the Console layer: `ConsoleLocation.local(host)` or `ConsoleLocation.remote(consoleId)`. Not sent. */
   console?: ConsoleLocation | undefined;
 }
+/** The model key of the bridge */
+export type BridgeModelKey = "bridge";
 /** Array of IoT devices mac that bridge is reserving for */
 export type BridgeClients = Array<string>;
 export interface Bridge {
   id: string;
-  modelKey: string;
+  modelKey: BridgeModelKey;
   state: DeviceState;
   name: string | null;
   type: string | null;
@@ -1227,6 +1303,8 @@ export interface GetChimeRequest {
   /** The console this call goes to, over the Console layer: `ConsoleLocation.local(host)` or `ConsoleLocation.remote(consoleId)`. Not sent. */
   console?: ConsoleLocation | undefined;
 }
+/** The model key of the chime */
+export type ChimeModelKey = "chime";
 /** The list of (doorbell-only) cameras which this chime is paired to. */
 export type ChimeCameraIdsList = Array<string>;
 export interface RingSettings {
@@ -1243,7 +1321,7 @@ export interface RingSettings {
 export type ChimeRingSettingsList = Array<RingSettings>;
 export interface Chime {
   id: string;
-  modelKey: string;
+  modelKey: ChimeModelKey;
   state: DeviceState;
   name: string | null;
   type: string | null;
@@ -1283,6 +1361,8 @@ export interface GetFobRequest {
   /** The console this call goes to, over the Console layer: `ConsoleLocation.local(host)` or `ConsoleLocation.remote(consoleId)`. Not sent. */
   console?: ConsoleLocation | undefined;
 }
+/** The model key of the fob */
+export type FobModelKey = "fob";
 /** Fob presence/away state. */
 export type FobAwayState = "ONLINE" | "RECENTLY_SEEN" | "NO_RECENT_HEARTBEAT" | "DEVICE_LOST";
 /** Label style applied when this fob is rendered in button selection lists. */
@@ -1341,7 +1421,7 @@ export interface WirelessConnectionState {
 }
 export interface Fob {
   id: string;
-  modelKey: string;
+  modelKey: FobModelKey;
   state: DeviceState;
   name: string | null;
   type: string | null;
@@ -1360,10 +1440,16 @@ export interface GetLightRequest {
   /** The console this call goes to, over the Console layer: `ConsoleLocation.local(host)` or `ConsoleLocation.remote(consoleId)`. Not sent. */
   console?: ConsoleLocation | undefined;
 }
+/** The model key of the light */
+export type LightModelKey = "light";
+/** When will floodlight turn on. */
+export type LightMode = "always" | "motion" | "off";
+/** At what time is the lighting mode relevant and acted upon (this has no effect when mode is off). */
+export type EnableAt = "fulltime" | "dark";
 /** Settings for when and how your light gets activated */
 export interface LightModeSettings {
-  mode?: string | undefined;
-  enableAt?: string | undefined;
+  mode?: LightMode | (string & {}) | undefined;
+  enableAt?: EnableAt | (string & {}) | undefined;
 }
 /** Hardware settings for light device. */
 export interface LightDeviceSettings {
@@ -1378,7 +1464,7 @@ export interface LightDeviceSettings {
 }
 export interface Light {
   id: string;
-  modelKey: string;
+  modelKey: LightModelKey;
   state: DeviceState;
   name: string | null;
   type: string | null;
@@ -1417,6 +1503,8 @@ export interface GetNvrRequest {
   /** The console this call goes to, over the Console layer: `ConsoleLocation.local(host)` or `ConsoleLocation.remote(consoleId)`. Not sent. */
   console?: ConsoleLocation | undefined;
 }
+/** The model key of the nvr */
+export type NvrModelKey = "nvr";
 /** Feature flags. */
 export interface NvrFeatureFlags {
   /** Whether UniFi OS runs the external Alarm Manager instead of Protect. When false, Protect runs the local Alarm Manager; when true, UniFi OS runs the external Alarm Manager. */
@@ -1463,7 +1551,7 @@ export interface NvrArmMode {
 }
 export interface Nvr {
   id: string;
-  modelKey: string;
+  modelKey: NvrModelKey;
   name: string | null;
   type: string;
   guid: string | null;
@@ -1478,6 +1566,8 @@ export interface GetRelayRequest {
   /** The console this call goes to, over the Console layer: `ConsoleLocation.local(host)` or `ConsoleLocation.remote(consoleId)`. Not sent. */
   console?: ConsoleLocation | undefined;
 }
+/** The model key of the relay */
+export type RelayModelKey = "relay";
 /** Status LED settings. */
 export type RelayLedSettings = LinkStationLedSettings;
 /** The type of device connected to this relay output. */
@@ -1515,7 +1605,7 @@ export interface RelayInput {
 export type RelayInputs = Array<RelayInput>;
 export interface Relay {
   id: string;
-  modelKey: string;
+  modelKey: RelayModelKey;
   state: DeviceState;
   name: string | null;
   type: string | null;
@@ -1532,6 +1622,8 @@ export interface GetSensorRequest {
   /** The console this call goes to, over the Console layer: `ConsoleLocation.local(host)` or `ConsoleLocation.remote(consoleId)`. Not sent. */
   console?: ConsoleLocation | undefined;
 }
+/** The model key of the sensor */
+export type SensorModelKey = "sensor";
 /** Mounting type of the sensor. */
 export type SensorMountType = "door" | "window" | "garage" | "leak" | "none";
 /** [DEPRECATED] Use wirelessConnectionState.batteryStatus instead. Battery status. */
@@ -1654,7 +1746,7 @@ export interface LeakSettings {
 }
 export interface Sensor {
   id: string;
-  modelKey: string;
+  modelKey: SensorModelKey;
   state: DeviceState;
   name: string | null;
   type: string | null;
@@ -1691,6 +1783,8 @@ export interface GetSirenRequest {
   /** The console this call goes to, over the Console layer: `ConsoleLocation.local(host)` or `ConsoleLocation.remote(consoleId)`. Not sent. */
   console?: ConsoleLocation | undefined;
 }
+/** The model key of the siren */
+export type SirenModelKey = "siren";
 /** Status LED settings. */
 export type SirenLedSettingsExternal = LinkStationLedSettings;
 /** Status of the siren */
@@ -1703,7 +1797,7 @@ export interface SirenStatus {
 export type SirenConnectionType = "ucp4" | "lora";
 export interface Siren {
   id: string;
-  modelKey: string;
+  modelKey: SirenModelKey;
   state: DeviceState;
   name: string | null;
   type: string | null;
@@ -1721,6 +1815,8 @@ export interface GetSpeakerRequest {
   /** The console this call goes to, over the Console layer: `ConsoleLocation.local(host)` or `ConsoleLocation.remote(consoleId)`. Not sent. */
   console?: ConsoleLocation | undefined;
 }
+/** The model key of the speaker */
+export type SpeakerModelKey = "speaker";
 /** Current status of the speaker */
 export type SpeakerStateStatus = "idle" | "streaming" | "playing" | "tts_playing" | "uploading";
 /** Current mode of the speaker */
@@ -1736,7 +1832,7 @@ export interface SpeakerFeatureFlags {
 }
 export interface Speaker {
   id: string;
-  modelKey: string;
+  modelKey: SpeakerModelKey;
   state: DeviceState;
   name: string | null;
   type: string | null;
@@ -1756,6 +1852,8 @@ export interface GetUlpUserRequest {
 }
 /** Active status of ulp user */
 export type UlpUserStatus = "ACTIVE" | "DEACTIVATED";
+/** The model key of the ulpUser */
+export type UlpUserModelKey = "ulpUser";
 export interface UlpUser {
   id: string;
   /** The first name of ulp user */
@@ -1768,7 +1866,7 @@ export interface UlpUser {
   email: string;
   /** Active status of ulp user */
   status: UlpUserStatus;
-  modelKey: string;
+  modelKey: UlpUserModelKey;
 }
 export interface GetUserRequest {
   /** The primary key of user */
@@ -1776,6 +1874,8 @@ export interface GetUserRequest {
   /** The console this call goes to, over the Console layer: `ConsoleLocation.local(host)` or `ConsoleLocation.remote(consoleId)`. Not sent. */
   console?: ConsoleLocation | undefined;
 }
+/** The model key of the user */
+export type UserModelKey = "user";
 export interface User {
   id: string;
   /** The user name (first-name + last-name). */
@@ -1788,7 +1888,7 @@ export interface User {
   email: string | null;
   /** The unique id of the UniFi Identity user. Matches the id field of the corresponding UlpUser. */
   ucoreUserId: string | null;
-  modelKey: string;
+  modelKey: UserModelKey;
 }
 export interface GetViewerRequest {
   /** The primary key of viewer */
@@ -1796,9 +1896,11 @@ export interface GetViewerRequest {
   /** The console this call goes to, over the Console layer: `ConsoleLocation.local(host)` or `ConsoleLocation.remote(consoleId)`. Not sent. */
   console?: ConsoleLocation | undefined;
 }
+/** The model key of the viewer */
+export type ViewerModelKey = "viewer";
 export interface Viewer {
   id: string;
-  modelKey: string;
+  modelKey: ViewerModelKey;
   state: DeviceState;
   name: string | null;
   type: string | null;
@@ -2041,31 +2143,39 @@ export interface UpdateCameraRequestLedSettings {
   welcomeLed?: boolean | undefined;
   floodLed?: boolean | undefined;
 }
+export type LcdMessageCase0Type = "DO_NOT_DISTURB";
 /** Show a pre-defined "do not disturb" message on the doorbell */
 export interface LcdMessageCase0 {
-  type: string;
+  type: LcdMessageCase0Type;
   /** UNIX timestamp when doorbell message should be removed (if not set then `nvr.doorbellSettings.defaultMessageResetTimeoutMs` is used, if set to `null` then interpreted as "forever") */
   resetAt?: number | null | undefined;
 }
+export type LcdMessageCase1Type = "LEAVE_PACKAGE_AT_DOOR";
 /** Show a pre-defined "leave package at door" message on the doorbell */
-export type LcdMessageCase1 = LcdMessageCase0;
+export interface LcdMessageCase1 {
+  type: LcdMessageCase1Type;
+  /** UNIX timestamp when doorbell message should be removed (if not set then `nvr.doorbellSettings.defaultMessageResetTimeoutMs` is used, if set to `null` then interpreted as "forever") */
+  resetAt?: number | null | undefined;
+}
+export type LcdMessageCase2Type = "CUSTOM_MESSAGE";
 /** Show a custom text message on the doorbell */
 export interface LcdMessageCase2 {
-  type: string;
+  type: LcdMessageCase2Type;
   /** UNIX timestamp when doorbell message should be removed (if not set then `nvr.doorbellSettings.defaultMessageResetTimeoutMs` is used, if set to `null` then interpreted as "forever") */
   resetAt?: number | null | undefined;
   /** The custom text message to show on the doorbell */
   text: string;
 }
+export type LcdMessageCase3Type = "IMAGE";
 /** Show a custom image on the doorbell */
 export interface LcdMessageCase3 {
-  type: string;
+  type: LcdMessageCase3Type;
   /** UNIX timestamp when doorbell message should be removed (if not set then `nvr.doorbellSettings.defaultMessageResetTimeoutMs` is used, if set to `null` then interpreted as "forever") */
   resetAt?: number | null | undefined;
   /** The ID of the custom image to show on the doorbell */
   text: string;
 }
-export type LcdMessage = LcdMessageCase0 | LcdMessageCase0 | LcdMessageCase2 | LcdMessageCase3;
+export type LcdMessage = LcdMessageCase0 | LcdMessageCase1 | LcdMessageCase2 | LcdMessageCase3;
 /** Smart detection settings for the camera. */
 export interface UpdateCameraRequestSmartDetectSettings {
   objectTypes?: ObjectTypes | undefined;
@@ -2107,6 +2217,7 @@ export interface UpdateChimeRequest {
   /** The console this call goes to, over the Console layer: `ConsoleLocation.local(host)` or `ConsoleLocation.remote(consoleId)`. Not sent. */
   console?: ConsoleLocation | undefined;
 }
+export type UpdateExternalArmProfileRequestScheduleSunCase0Type = "intervals";
 export type UpdateExternalArmProfileRequestScheduleSunCase0EntriesItemStart =
   ExternalArmProfileScheduleSunCase0EntriesItemStart;
 export type UpdateExternalArmProfileRequestScheduleSunCase0EntriesItemEndCase0 =
@@ -2125,14 +2236,19 @@ export interface UpdateExternalArmProfileRequestScheduleSunCase0EntriesItem {
 export type UpdateExternalArmProfileRequestScheduleSunCase0EntriesList =
   Array<UpdateExternalArmProfileRequestScheduleSunCase0EntriesItem>;
 export interface UpdateExternalArmProfileRequestScheduleSunCase0 {
-  type: string;
+  type: UpdateExternalArmProfileRequestScheduleSunCase0Type;
   entries: UpdateExternalArmProfileRequestScheduleSunCase0EntriesList;
   [key: string]: unknown;
 }
-export type UpdateExternalArmProfileRequestScheduleSunCase1 = ExternalArmProfileScheduleSunCase1;
+export type UpdateExternalArmProfileRequestScheduleSunCase1Type = "all_day";
+export interface UpdateExternalArmProfileRequestScheduleSunCase1 {
+  type: UpdateExternalArmProfileRequestScheduleSunCase1Type;
+  [key: string]: unknown;
+}
 export type UpdateExternalArmProfileRequestScheduleSun =
   | UpdateExternalArmProfileRequestScheduleSunCase0
-  | ExternalArmProfileScheduleSunCase1;
+  | UpdateExternalArmProfileRequestScheduleSunCase1;
+export type UpdateExternalArmProfileRequestScheduleMonCase0Type = "intervals";
 export type UpdateExternalArmProfileRequestScheduleMonCase0EntriesItemStart =
   ExternalArmProfileScheduleSunCase0EntriesItemStart;
 export type UpdateExternalArmProfileRequestScheduleMonCase0EntriesItemEndCase0 =
@@ -2151,14 +2267,19 @@ export interface UpdateExternalArmProfileRequestScheduleMonCase0EntriesItem {
 export type UpdateExternalArmProfileRequestScheduleMonCase0EntriesList =
   Array<UpdateExternalArmProfileRequestScheduleMonCase0EntriesItem>;
 export interface UpdateExternalArmProfileRequestScheduleMonCase0 {
-  type: string;
+  type: UpdateExternalArmProfileRequestScheduleMonCase0Type;
   entries: UpdateExternalArmProfileRequestScheduleMonCase0EntriesList;
   [key: string]: unknown;
 }
-export type UpdateExternalArmProfileRequestScheduleMonCase1 = ExternalArmProfileScheduleSunCase1;
+export type UpdateExternalArmProfileRequestScheduleMonCase1Type = "all_day";
+export interface UpdateExternalArmProfileRequestScheduleMonCase1 {
+  type: UpdateExternalArmProfileRequestScheduleMonCase1Type;
+  [key: string]: unknown;
+}
 export type UpdateExternalArmProfileRequestScheduleMon =
   | UpdateExternalArmProfileRequestScheduleMonCase0
-  | ExternalArmProfileScheduleSunCase1;
+  | UpdateExternalArmProfileRequestScheduleMonCase1;
+export type UpdateExternalArmProfileRequestScheduleTueCase0Type = "intervals";
 export type UpdateExternalArmProfileRequestScheduleTueCase0EntriesItemStart =
   ExternalArmProfileScheduleSunCase0EntriesItemStart;
 export type UpdateExternalArmProfileRequestScheduleTueCase0EntriesItemEndCase0 =
@@ -2177,14 +2298,19 @@ export interface UpdateExternalArmProfileRequestScheduleTueCase0EntriesItem {
 export type UpdateExternalArmProfileRequestScheduleTueCase0EntriesList =
   Array<UpdateExternalArmProfileRequestScheduleTueCase0EntriesItem>;
 export interface UpdateExternalArmProfileRequestScheduleTueCase0 {
-  type: string;
+  type: UpdateExternalArmProfileRequestScheduleTueCase0Type;
   entries: UpdateExternalArmProfileRequestScheduleTueCase0EntriesList;
   [key: string]: unknown;
 }
-export type UpdateExternalArmProfileRequestScheduleTueCase1 = ExternalArmProfileScheduleSunCase1;
+export type UpdateExternalArmProfileRequestScheduleTueCase1Type = "all_day";
+export interface UpdateExternalArmProfileRequestScheduleTueCase1 {
+  type: UpdateExternalArmProfileRequestScheduleTueCase1Type;
+  [key: string]: unknown;
+}
 export type UpdateExternalArmProfileRequestScheduleTue =
   | UpdateExternalArmProfileRequestScheduleTueCase0
-  | ExternalArmProfileScheduleSunCase1;
+  | UpdateExternalArmProfileRequestScheduleTueCase1;
+export type UpdateExternalArmProfileRequestScheduleWedCase0Type = "intervals";
 export type UpdateExternalArmProfileRequestScheduleWedCase0EntriesItemStart =
   ExternalArmProfileScheduleSunCase0EntriesItemStart;
 export type UpdateExternalArmProfileRequestScheduleWedCase0EntriesItemEndCase0 =
@@ -2203,14 +2329,19 @@ export interface UpdateExternalArmProfileRequestScheduleWedCase0EntriesItem {
 export type UpdateExternalArmProfileRequestScheduleWedCase0EntriesList =
   Array<UpdateExternalArmProfileRequestScheduleWedCase0EntriesItem>;
 export interface UpdateExternalArmProfileRequestScheduleWedCase0 {
-  type: string;
+  type: UpdateExternalArmProfileRequestScheduleWedCase0Type;
   entries: UpdateExternalArmProfileRequestScheduleWedCase0EntriesList;
   [key: string]: unknown;
 }
-export type UpdateExternalArmProfileRequestScheduleWedCase1 = ExternalArmProfileScheduleSunCase1;
+export type UpdateExternalArmProfileRequestScheduleWedCase1Type = "all_day";
+export interface UpdateExternalArmProfileRequestScheduleWedCase1 {
+  type: UpdateExternalArmProfileRequestScheduleWedCase1Type;
+  [key: string]: unknown;
+}
 export type UpdateExternalArmProfileRequestScheduleWed =
   | UpdateExternalArmProfileRequestScheduleWedCase0
-  | ExternalArmProfileScheduleSunCase1;
+  | UpdateExternalArmProfileRequestScheduleWedCase1;
+export type UpdateExternalArmProfileRequestScheduleThuCase0Type = "intervals";
 export type UpdateExternalArmProfileRequestScheduleThuCase0EntriesItemStart =
   ExternalArmProfileScheduleSunCase0EntriesItemStart;
 export type UpdateExternalArmProfileRequestScheduleThuCase0EntriesItemEndCase0 =
@@ -2229,14 +2360,19 @@ export interface UpdateExternalArmProfileRequestScheduleThuCase0EntriesItem {
 export type UpdateExternalArmProfileRequestScheduleThuCase0EntriesList =
   Array<UpdateExternalArmProfileRequestScheduleThuCase0EntriesItem>;
 export interface UpdateExternalArmProfileRequestScheduleThuCase0 {
-  type: string;
+  type: UpdateExternalArmProfileRequestScheduleThuCase0Type;
   entries: UpdateExternalArmProfileRequestScheduleThuCase0EntriesList;
   [key: string]: unknown;
 }
-export type UpdateExternalArmProfileRequestScheduleThuCase1 = ExternalArmProfileScheduleSunCase1;
+export type UpdateExternalArmProfileRequestScheduleThuCase1Type = "all_day";
+export interface UpdateExternalArmProfileRequestScheduleThuCase1 {
+  type: UpdateExternalArmProfileRequestScheduleThuCase1Type;
+  [key: string]: unknown;
+}
 export type UpdateExternalArmProfileRequestScheduleThu =
   | UpdateExternalArmProfileRequestScheduleThuCase0
-  | ExternalArmProfileScheduleSunCase1;
+  | UpdateExternalArmProfileRequestScheduleThuCase1;
+export type UpdateExternalArmProfileRequestScheduleFriCase0Type = "intervals";
 export type UpdateExternalArmProfileRequestScheduleFriCase0EntriesItemStart =
   ExternalArmProfileScheduleSunCase0EntriesItemStart;
 export type UpdateExternalArmProfileRequestScheduleFriCase0EntriesItemEndCase0 =
@@ -2255,14 +2391,19 @@ export interface UpdateExternalArmProfileRequestScheduleFriCase0EntriesItem {
 export type UpdateExternalArmProfileRequestScheduleFriCase0EntriesList =
   Array<UpdateExternalArmProfileRequestScheduleFriCase0EntriesItem>;
 export interface UpdateExternalArmProfileRequestScheduleFriCase0 {
-  type: string;
+  type: UpdateExternalArmProfileRequestScheduleFriCase0Type;
   entries: UpdateExternalArmProfileRequestScheduleFriCase0EntriesList;
   [key: string]: unknown;
 }
-export type UpdateExternalArmProfileRequestScheduleFriCase1 = ExternalArmProfileScheduleSunCase1;
+export type UpdateExternalArmProfileRequestScheduleFriCase1Type = "all_day";
+export interface UpdateExternalArmProfileRequestScheduleFriCase1 {
+  type: UpdateExternalArmProfileRequestScheduleFriCase1Type;
+  [key: string]: unknown;
+}
 export type UpdateExternalArmProfileRequestScheduleFri =
   | UpdateExternalArmProfileRequestScheduleFriCase0
-  | ExternalArmProfileScheduleSunCase1;
+  | UpdateExternalArmProfileRequestScheduleFriCase1;
+export type UpdateExternalArmProfileRequestScheduleSatCase0Type = "intervals";
 export type UpdateExternalArmProfileRequestScheduleSatCase0EntriesItemStart =
   ExternalArmProfileScheduleSunCase0EntriesItemStart;
 export type UpdateExternalArmProfileRequestScheduleSatCase0EntriesItemEndCase0 =
@@ -2281,14 +2422,18 @@ export interface UpdateExternalArmProfileRequestScheduleSatCase0EntriesItem {
 export type UpdateExternalArmProfileRequestScheduleSatCase0EntriesList =
   Array<UpdateExternalArmProfileRequestScheduleSatCase0EntriesItem>;
 export interface UpdateExternalArmProfileRequestScheduleSatCase0 {
-  type: string;
+  type: UpdateExternalArmProfileRequestScheduleSatCase0Type;
   entries: UpdateExternalArmProfileRequestScheduleSatCase0EntriesList;
   [key: string]: unknown;
 }
-export type UpdateExternalArmProfileRequestScheduleSatCase1 = ExternalArmProfileScheduleSunCase1;
+export type UpdateExternalArmProfileRequestScheduleSatCase1Type = "all_day";
+export interface UpdateExternalArmProfileRequestScheduleSatCase1 {
+  type: UpdateExternalArmProfileRequestScheduleSatCase1Type;
+  [key: string]: unknown;
+}
 export type UpdateExternalArmProfileRequestScheduleSat =
   | UpdateExternalArmProfileRequestScheduleSatCase0
-  | ExternalArmProfileScheduleSunCase1;
+  | UpdateExternalArmProfileRequestScheduleSatCase1;
 export interface UpdateExternalArmProfileRequestSchedule {
   sun?: UpdateExternalArmProfileRequestScheduleSun | undefined;
   mon?: UpdateExternalArmProfileRequestScheduleMon | undefined;
@@ -2356,7 +2501,7 @@ export type UpdateLiveviewRequestSlotsList = Array<UpdateLiveviewRequestSlotsIte
 export interface UpdateLiveviewRequest {
   /** The primary key of liveview */
   id: string;
-  modelKey: string;
+  modelKey: LiveviewModelKey | (string & {});
   /** The name of this live view. */
   name: string;
   /** Whether this live view is the default one for all viewers. */

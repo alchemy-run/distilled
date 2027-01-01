@@ -55,19 +55,23 @@ export interface CreateMeetingNoteRequestOptions {
   /** Whether to start summary generation after transcription. */
   kickoff_summary?: boolean | undefined;
 }
+/** Always "file_upload". */
+export type CreateMeetingNoteRequestSourceType = "file_upload";
 /** Audio or video source for the meeting note. */
 export interface CreateMeetingNoteRequestSource {
   /** Always "file_upload". */
-  type?: string | undefined;
+  type?: CreateMeetingNoteRequestSourceType | (string & {}) | undefined;
   /** ID of a completed public API file upload. */
   file_upload_id?: string | undefined;
   /** ID of an existing audio, video, or file block. */
   block_id?: string | undefined;
 }
+/** Always "page_id". */
+export type CreateMeetingNoteRequestParentType = "page_id";
 /** Parent page for the new meeting note. */
 export interface CreateMeetingNoteRequestParent {
   /** Always "page_id". */
-  type: string;
+  type: CreateMeetingNoteRequestParentType | (string & {});
   /** Page ID where the meeting note should be created. Required for file_upload sources. */
   page_id: string;
 }
@@ -83,12 +87,18 @@ export interface CreateMeetingNoteRequest {
   /** Parent page for the new meeting note. */
   parent?: CreateMeetingNoteRequestParent | undefined;
 }
+/** Always "block". */
+export type CreateMeetingNoteResponseBodyCase0Object = "block";
 export interface CreateMeetingNoteResponseBodyCase0 {
   /** Always "block". */
-  object: string;
+  object: CreateMeetingNoteResponseBodyCase0Object;
   /** The ID of the meeting note block. */
   id: string;
 }
+/** Always "block". */
+export type MeetingNoteResultResponseObject = "block";
+/** Always "meeting_notes". */
+export type MeetingNoteResultResponseType = "meeting_notes";
 /** One of: `default`, `gray`, `brown`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`, `red`, `default_background`, `gray_background`, `brown_background`, `orange_background`, `yellow_background`, `green_background`, `blue_background`, `purple_background`, `pink_background`, `red_background` */
 export type ApiColor =
   | "default"
@@ -119,6 +129,8 @@ export interface AnnotationResponse {
   code: boolean;
   color: ApiColor;
 }
+/** Always `text` */
+export type RichTextItemResponseType = "text";
 export interface RichTextItemResponseTextLink {
   /** The URL of the link. */
   url: string;
@@ -130,11 +142,19 @@ export interface RichTextItemResponseText {
   /** An object with information about any inline link in this text, if included. */
   link: RichTextItemResponseTextLink | null;
 }
+/** Always `user` */
+export type RichTextItemResponseMentionCase0Type = "user";
+/** Always `user` */
+export type PartialUserObjectResponseObject = "user";
 export interface PartialUserObjectResponse {
   id: string;
   /** Always `user` */
-  object: string;
+  object: PartialUserObjectResponseObject;
 }
+/** The user object type name. */
+export type UserObjectResponseObject = "user";
+/** Indicates this user is a person. */
+export type UserObjectResponseType = "person";
 /** Details about the person, when the `type` of the user is `person`. */
 export interface UserObjectResponsePerson {
   /** The email of the person. */
@@ -142,19 +162,25 @@ export interface UserObjectResponsePerson {
   /** Whether the person's email is verified. */
   email_verified?: boolean | undefined;
 }
+/** Always `user` */
+export type BotInfoResponseOwnerCase0Type = "user";
+/** The user object type name. */
+export type BotInfoResponseOwnerCase0UserCase0Object = "user";
+/** The type of the user. */
+export type BotInfoResponseOwnerCase0UserCase0Type = "person";
 /** The person info of the user. */
 export type BotInfoResponseOwnerCase0UserCase0Person = UserObjectResponsePerson;
 export interface BotInfoResponseOwnerCase0UserCase0 {
   /** The ID of the user. */
   id: string;
   /** The user object type name. */
-  object: string;
+  object: BotInfoResponseOwnerCase0UserCase0Object;
   /** The name of the user. */
   name: string | null;
   /** The avatar URL of the user. */
   avatar_url: string | null;
   /** The type of the user. */
-  type: string;
+  type: BotInfoResponseOwnerCase0UserCase0Type;
   /** The person info of the user. */
   person: UserObjectResponsePerson;
 }
@@ -164,13 +190,15 @@ export type BotInfoResponseOwnerCase0User =
   | PartialUserObjectResponse;
 export interface BotInfoResponseOwnerCase0 {
   /** Always `user` */
-  type: string;
+  type: BotInfoResponseOwnerCase0Type;
   /** Details about the owner of the bot, when the `type` of the owner is `user`. This means the bot is for a integration. */
   user: BotInfoResponseOwnerCase0User;
 }
+/** Always `workspace` */
+export type BotInfoResponseOwnerCase1Type = "workspace";
 export interface BotInfoResponseOwnerCase1 {
   /** Always `workspace` */
-  type: string;
+  type: BotInfoResponseOwnerCase1Type;
   /** Details about the owner of the bot, when the `type` of the owner is `workspace`. This means the bot is for an internal integration. */
   workspace: boolean;
 }
@@ -197,7 +225,7 @@ export interface UserObjectResponse {
   /** The ID of the user. */
   id: string;
   /** The user object type name. */
-  object: string;
+  object: UserObjectResponseObject;
   /** The name of the user. */
   name: string | null;
   /** The avatar URL of the user. */
@@ -205,7 +233,7 @@ export interface UserObjectResponse {
   /** The ID of the Custom Agent this bot acts for. Only present when the user is a Custom Agent's bot. */
   agent_id?: string | undefined;
   /** Indicates this user is a person. */
-  type?: string | undefined;
+  type?: UserObjectResponseType | undefined;
   /** Details about the person, when the `type` of the user is `person`. */
   person?: UserObjectResponsePerson | undefined;
   /** Details about the bot, when the `type` of the user is `bot`. */
@@ -214,10 +242,12 @@ export interface UserObjectResponse {
 export type UserValueResponse = PartialUserObjectResponse | UserObjectResponse;
 export interface RichTextItemResponseMentionCase0 {
   /** Always `user` */
-  type: string;
+  type: RichTextItemResponseMentionCase0Type;
   /** Details of the user mention. */
   user: UserValueResponse;
 }
+/** Always `date` */
+export type RichTextItemResponseMentionCase1Type = "date";
 export interface DateResponse {
   /** The start date of the date object. */
   start: string;
@@ -228,20 +258,24 @@ export interface DateResponse {
 }
 export interface RichTextItemResponseMentionCase1 {
   /** Always `date` */
-  type: string;
+  type: RichTextItemResponseMentionCase1Type;
   /** Details of the date mention. */
   date: DateResponse;
 }
+/** Always `link_preview` */
+export type RichTextItemResponseMentionCase2Type = "link_preview";
 export interface LinkPreviewMentionResponse {
   /** The URL of the link preview mention. */
   url: string;
 }
 export interface RichTextItemResponseMentionCase2 {
   /** Always `link_preview` */
-  type: string;
+  type: RichTextItemResponseMentionCase2Type;
   /** Details of the link preview mention. */
   link_preview: LinkPreviewMentionResponse;
 }
+/** Always `link_mention` */
+export type RichTextItemResponseMentionCase3Type = "link_mention";
 export interface LinkMentionResponse {
   /** The href of the link mention. */
   href: string;
@@ -268,10 +302,12 @@ export interface LinkMentionResponse {
 }
 export interface RichTextItemResponseMentionCase3 {
   /** Always `link_mention` */
-  type: string;
+  type: RichTextItemResponseMentionCase3Type;
   /** Details of the link mention. */
   link_mention: LinkMentionResponse;
 }
+/** Always `page` */
+export type RichTextItemResponseMentionCase4Type = "page";
 /** Details of the page mention. */
 export interface RichTextItemResponseMentionCase4Page {
   /** The ID of the page in the mention. */
@@ -279,10 +315,12 @@ export interface RichTextItemResponseMentionCase4Page {
 }
 export interface RichTextItemResponseMentionCase4 {
   /** Always `page` */
-  type: string;
+  type: RichTextItemResponseMentionCase4Type;
   /** Details of the page mention. */
   page: RichTextItemResponseMentionCase4Page;
 }
+/** Always `database` */
+export type RichTextItemResponseMentionCase5Type = "database";
 /** Details of the database mention. */
 export interface RichTextItemResponseMentionCase5Database {
   /** The ID of the database in the mention. */
@@ -290,33 +328,43 @@ export interface RichTextItemResponseMentionCase5Database {
 }
 export interface RichTextItemResponseMentionCase5 {
   /** Always `database` */
-  type: string;
+  type: RichTextItemResponseMentionCase5Type;
   /** Details of the database mention. */
   database: RichTextItemResponseMentionCase5Database;
 }
+/** Always `template_mention` */
+export type RichTextItemResponseMentionCase6Type = "template_mention";
+/** Always `template_mention_date` */
+export type TemplateMentionDateTemplateMentionResponseType = "template_mention_date";
 /** The date of the template mention. */
 export type TemplateMentionDateTemplateMentionResponseTemplateMentionDate = "today" | "now";
 export interface TemplateMentionDateTemplateMentionResponse {
   /** Always `template_mention_date` */
-  type: string;
+  type: TemplateMentionDateTemplateMentionResponseType;
   /** The date of the template mention. */
   template_mention_date: TemplateMentionDateTemplateMentionResponseTemplateMentionDate;
 }
+/** Always `template_mention_user` */
+export type TemplateMentionUserTemplateMentionResponseType = "template_mention_user";
+/** The user of the template mention. */
+export type TemplateMentionUserTemplateMentionResponseTemplateMentionUser = "me";
 export interface TemplateMentionUserTemplateMentionResponse {
   /** Always `template_mention_user` */
-  type: string;
+  type: TemplateMentionUserTemplateMentionResponseType;
   /** The user of the template mention. */
-  template_mention_user: string;
+  template_mention_user: TemplateMentionUserTemplateMentionResponseTemplateMentionUser;
 }
 export type TemplateMentionResponse =
   | TemplateMentionDateTemplateMentionResponse
   | TemplateMentionUserTemplateMentionResponse;
 export interface RichTextItemResponseMentionCase6 {
   /** Always `template_mention` */
-  type: string;
+  type: RichTextItemResponseMentionCase6Type;
   /** Details of the template mention. */
   template_mention: TemplateMentionResponse;
 }
+/** Always `custom_emoji` */
+export type RichTextItemResponseMentionCase7Type = "custom_emoji";
 export interface CustomEmojiResponse {
   /** The ID of the custom emoji. */
   id: string;
@@ -327,7 +375,7 @@ export interface CustomEmojiResponse {
 }
 export interface RichTextItemResponseMentionCase7 {
   /** Always `custom_emoji` */
-  type: string;
+  type: RichTextItemResponseMentionCase7Type;
   /** Details of the custom emoji mention. */
   custom_emoji: CustomEmojiResponse;
 }
@@ -354,7 +402,7 @@ export interface RichTextItemResponse {
   /** All rich text objects contain an annotations object that sets the styling for the rich text. */
   annotations: AnnotationResponse;
   /** Always `text` */
-  type?: string | undefined;
+  type?: RichTextItemResponseType | undefined;
   /** If a rich text object's type value is `text`, then the corresponding text field contains an object including the text content and any inline link. */
   text?: RichTextItemResponseText | undefined;
   /** Mention objects represent an inline mention of a database, date, link preview mention, page, template mention, or user. A mention is created in the Notion UI when a user types `@` followed by the name of the reference. */
@@ -418,11 +466,11 @@ export interface MeetingNoteResultResponseMeetingNotes {
 }
 export interface MeetingNoteResultResponse {
   /** Always "block". */
-  object: string;
+  object: MeetingNoteResultResponseObject;
   /** The ID of the meeting note block. */
   id: string;
   /** Always "meeting_notes". */
-  type: string;
+  type: MeetingNoteResultResponseType;
   /** Meeting note content fields. */
   meeting_notes: MeetingNoteResultResponseMeetingNotes;
   /** ISO-8601 timestamp when this meeting note was created. */
@@ -442,15 +490,19 @@ export type CreateMeetingNoteResponseBody =
   | CreateMeetingNoteResponseBodyCase0
   | MeetingNoteResultResponse;
 export type CreateMeetingNoteResponse = CreateMeetingNoteResponseBody;
+/** Always `page_id` */
+export type CreateMeetingNotePageRequestParentCase0Type = "page_id";
 export interface CreateMeetingNotePageRequestParentCase0 {
   /** Always `page_id` */
-  type: string;
+  type: CreateMeetingNotePageRequestParentCase0Type;
   /** ID of the parent page. */
   page_id: string;
 }
+/** Always `data_source_id` */
+export type CreateMeetingNotePageRequestParentCase1Type = "data_source_id";
 export interface CreateMeetingNotePageRequestParentCase1 {
   /** Always `data_source_id` */
-  type: string;
+  type: CreateMeetingNotePageRequestParentCase1Type;
   /** ID of the parent data source. */
   data_source_id: string;
 }
@@ -486,9 +538,11 @@ export interface CreateMeetingNotePageRequest {
   /** The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on `2026-03-11` and older. On `2026-12-01`, `v2` is the default and `v1` returns a `400` `validation_error`. */
   markdown_version?: CreateMeetingNotePageRequestMarkdownVersion | (string & {}) | undefined;
 }
+/** Always "meeting_note_page_result". */
+export type CreateMeetingNotePageResponseObject = "meeting_note_page_result";
 export interface CreateMeetingNotePageResponse {
   /** Always "meeting_note_page_result". */
-  object: string;
+  object: CreateMeetingNotePageResponseObject;
   /** The full-page meeting note, as a meeting_notes block. */
   meeting_note: MeetingNoteResultResponse;
   /** Whether the meeting note was created, rather than an existing meeting note for the event returned. */
@@ -513,10 +567,12 @@ export type MeetingNotesPropertyFilterFilterCase0Operator =
   | "string_does_not_contain"
   | "string_starts_with"
   | "string_ends_with";
+/** Always `exact` */
+export type MeetingNotesPropertyFilterFilterCase0ValueType = "exact";
 /** The text to compare against. */
 export interface MeetingNotesPropertyFilterFilterCase0Value {
   /** Always `exact` */
-  type: string;
+  type: MeetingNotesPropertyFilterFilterCase0ValueType | (string & {});
   /** The literal text the operator compares against. */
   value: string;
 }
@@ -530,24 +586,32 @@ export interface MeetingNotesPropertyFilterFilterCase0 {
 export type MeetingNotesPropertyFilterFilterCase1Operator =
   | "person_contains"
   | "person_does_not_contain";
+/** Always `exact` */
+export type MeetingNotesPropertyFilterFilterCase1ValueItemCase0Type = "exact";
+/** Always `notion_user` */
+export type MeetingNotesPropertyFilterFilterCase1ValueItemCase0ValueTable = "notion_user";
 /** Pointer to the Notion user to match. */
 export interface MeetingNotesPropertyFilterFilterCase1ValueItemCase0Value {
   /** Always `notion_user` */
-  table: string;
+  table: MeetingNotesPropertyFilterFilterCase1ValueItemCase0ValueTable | (string & {});
   /** The user's ID, as a UUID or the `user://<uuid>` form returned by user search. */
   id: string;
 }
 export interface MeetingNotesPropertyFilterFilterCase1ValueItemCase0 {
   /** Always `exact` */
-  type: string;
+  type: MeetingNotesPropertyFilterFilterCase1ValueItemCase0Type;
   /** Pointer to the Notion user to match. */
   value: MeetingNotesPropertyFilterFilterCase1ValueItemCase0Value;
 }
+/** Always `relative` */
+export type MeetingNotesPropertyFilterFilterCase1ValueItemCase1Type = "relative";
+/** Always `me` */
+export type MeetingNotesPropertyFilterFilterCase1ValueItemCase1Value = "me";
 export interface MeetingNotesPropertyFilterFilterCase1ValueItemCase1 {
   /** Always `relative` */
-  type: string;
+  type: MeetingNotesPropertyFilterFilterCase1ValueItemCase1Type;
   /** Always `me` */
-  value: string;
+  value: MeetingNotesPropertyFilterFilterCase1ValueItemCase1Value;
 }
 export type MeetingNotesPropertyFilterFilterCase1ValueItem =
   | MeetingNotesPropertyFilterFilterCase1ValueItemCase0
@@ -568,6 +632,8 @@ export type MeetingNotesPropertyFilterFilterCase2Operator =
   | "date_is_after"
   | "date_is_on_or_before"
   | "date_is_on_or_after";
+/** Always `relative` */
+export type MeetingNotesPropertyFilterFilterCase2ValueCase0Type = "relative";
 /** One of: `today`, `tomorrow`, `yesterday`, `one_week_ago`, `one_week_from_now`, `one_month_ago`, `one_month_from_now` */
 export type MeetingNotesPropertyFilterFilterCase2ValueCase0Value =
   | "today"
@@ -579,19 +645,25 @@ export type MeetingNotesPropertyFilterFilterCase2ValueCase0Value =
   | "one_month_from_now";
 export interface MeetingNotesPropertyFilterFilterCase2ValueCase0 {
   /** Always `relative` */
-  type: string;
+  type: MeetingNotesPropertyFilterFilterCase2ValueCase0Type;
   /** One of: `today`, `tomorrow`, `yesterday`, `one_week_ago`, `one_week_from_now`, `one_month_ago`, `one_month_from_now` */
   value: MeetingNotesPropertyFilterFilterCase2ValueCase0Value | (string & {});
 }
+/** Always `exact` */
+export type MeetingNotesPropertyFilterFilterCase2ValueCase1Type = "exact";
+/** Always `date` */
+export type MeetingNotesPropertyFilterFilterCase2ValueCase1ValueCase0Type = "date";
 export interface MeetingNotesPropertyFilterFilterCase2ValueCase1ValueCase0 {
   /** Always `date` */
-  type: string;
+  type: MeetingNotesPropertyFilterFilterCase2ValueCase1ValueCase0Type;
   /** The calendar date as an ISO 8601 date string. */
   start_date: string;
 }
+/** Always `datetime` */
+export type MeetingNotesPropertyFilterFilterCase2ValueCase1ValueCase1Type = "datetime";
 export interface MeetingNotesPropertyFilterFilterCase2ValueCase1ValueCase1 {
   /** Always `datetime` */
-  type: string;
+  type: MeetingNotesPropertyFilterFilterCase2ValueCase1ValueCase1Type;
   /** The calendar date as an ISO 8601 date string. */
   start_date: string;
   /** The time of day in 24-hour HH:MM format. */
@@ -605,7 +677,7 @@ export type MeetingNotesPropertyFilterFilterCase2ValueCase1Value =
   | MeetingNotesPropertyFilterFilterCase2ValueCase1ValueCase1;
 export interface MeetingNotesPropertyFilterFilterCase2ValueCase1 {
   /** Always `exact` */
-  type: string;
+  type: MeetingNotesPropertyFilterFilterCase2ValueCase1Type;
   /** Use the is_empty operator to match an unset date. */
   value: MeetingNotesPropertyFilterFilterCase2ValueCase1Value;
 }
@@ -625,15 +697,19 @@ export interface MeetingNotesPropertyFilterFilterCase2 {
 export type MeetingNotesPropertyFilterFilterCase3Operator =
   | "date_is_within"
   | "date_is_relative_to";
+/** Always `relative` */
+export type MeetingNotesPropertyFilterFilterCase3ValueCase0Type = "relative";
+/** Always `custom` */
+export type MeetingNotesPropertyFilterFilterCase3ValueCase0Value = "custom";
 /** Whether the window runs backwards or forwards from now. */
 export type MeetingNotesPropertyFilterFilterCase3ValueCase0Direction = "past" | "future";
 /** One of: `year`, `month`, `week`, `day` */
 export type MeetingNotesPropertyFilterFilterCase3ValueCase0Unit = "year" | "month" | "week" | "day";
 export interface MeetingNotesPropertyFilterFilterCase3ValueCase0 {
   /** Always `relative` */
-  type: string;
+  type: MeetingNotesPropertyFilterFilterCase3ValueCase0Type;
   /** Always `custom` */
-  value: string;
+  value: MeetingNotesPropertyFilterFilterCase3ValueCase0Value;
   /** Whether the window runs backwards or forwards from now. */
   direction: MeetingNotesPropertyFilterFilterCase3ValueCase0Direction | (string & {});
   /** One of: `year`, `month`, `week`, `day` */
@@ -641,16 +717,22 @@ export interface MeetingNotesPropertyFilterFilterCase3ValueCase0 {
   /** How many units wide the window is. */
   count: number;
 }
+/** Always `relative` */
+export type MeetingNotesPropertyFilterFilterCase3ValueCase1Type = "relative";
+/** Always `surrounding` */
+export type MeetingNotesPropertyFilterFilterCase3ValueCase1Value = "surrounding";
 /** One of: `year`, `month`, `week`, `day` */
 export type MeetingNotesPropertyFilterFilterCase3ValueCase1Unit = "year" | "month" | "week" | "day";
 export interface MeetingNotesPropertyFilterFilterCase3ValueCase1 {
   /** Always `relative` */
-  type: string;
+  type: MeetingNotesPropertyFilterFilterCase3ValueCase1Type;
   /** Always `surrounding` */
-  value: string;
+  value: MeetingNotesPropertyFilterFilterCase3ValueCase1Value;
   /** One of: `year`, `month`, `week`, `day` */
   unit: MeetingNotesPropertyFilterFilterCase3ValueCase1Unit | (string & {});
 }
+/** Always `relative` */
+export type MeetingNotesPropertyFilterFilterCase3ValueCase2Type = "relative";
 /** One of: `this_week`, `the_past_week`, `the_past_month`, `the_past_year`, `the_next_week`, `the_next_month`, `the_next_year` */
 export type MeetingNotesPropertyFilterFilterCase3ValueCase2Value =
   | "this_week"
@@ -662,14 +744,18 @@ export type MeetingNotesPropertyFilterFilterCase3ValueCase2Value =
   | "the_next_year";
 export interface MeetingNotesPropertyFilterFilterCase3ValueCase2 {
   /** Always `relative` */
-  type: string;
+  type: MeetingNotesPropertyFilterFilterCase3ValueCase2Type;
   /** One of: `this_week`, `the_past_week`, `the_past_month`, `the_past_year`, `the_next_week`, `the_next_month`, `the_next_year` */
   value: MeetingNotesPropertyFilterFilterCase3ValueCase2Value | (string & {});
 }
+/** Always `exact` */
+export type MeetingNotesPropertyFilterFilterCase3ValueCase3Type = "exact";
+/** Always `daterange` */
+export type MeetingNotesPropertyFilterFilterCase3ValueCase3ValueType = "daterange";
 /** Use the is_empty operator to match an unset date. */
 export interface MeetingNotesPropertyFilterFilterCase3ValueCase3Value {
   /** Always `daterange` */
-  type: string;
+  type: MeetingNotesPropertyFilterFilterCase3ValueCase3ValueType | (string & {});
   /** Inclusive start of the range as an ISO 8601 date string, if any. */
   start_date?: string | undefined;
   /** Inclusive end of the range as an ISO 8601 date string, if any. */
@@ -677,7 +763,7 @@ export interface MeetingNotesPropertyFilterFilterCase3ValueCase3Value {
 }
 export interface MeetingNotesPropertyFilterFilterCase3ValueCase3 {
   /** Always `exact` */
-  type: string;
+  type: MeetingNotesPropertyFilterFilterCase3ValueCase3Type;
   /** Use the is_empty operator to match an unset date. */
   value: MeetingNotesPropertyFilterFilterCase3ValueCase3Value;
 }
@@ -784,11 +870,13 @@ export interface UpdateMeetingNotePageRequest {
   /** Link even when other meeting notes are linked to the same event. Defaults to false, which returns a 409 listing them instead. */
   allow_other_meeting_notes?: boolean | undefined;
 }
+/** Always "meeting_note_page_result". */
+export type UpdateMeetingNotePageResponseObject = "meeting_note_page_result";
 /** IDs of other meeting notes you can read that are linked to the same event. For a meeting note inside a page, this is the page's ID. Only the first 50 meeting notes found are checked. */
 export type UpdateMeetingNotePageResponseOtherMeetingNoteIdsList = Array<string>;
 export interface UpdateMeetingNotePageResponse {
   /** Always "meeting_note_page_result". */
-  object: string;
+  object: UpdateMeetingNotePageResponseObject;
   /** The full-page meeting note, as a meeting_notes block. */
   meeting_note: MeetingNoteResultResponse;
   /** IDs of other meeting notes you can read that are linked to the same event. For a meeting note inside a page, this is the page's ID. Only the first 50 meeting notes found are checked. */

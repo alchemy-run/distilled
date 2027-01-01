@@ -270,6 +270,7 @@ export type MetabaseLibSchemaActionsRow = {
   [key: string]: MetabaseLibSchemaLiteralLiteral | null | undefined;
 };
 export type MetabaseLibSchemaQueryQpPivotRemappedBreakoutCombinationList = Array<number>;
+export type MetabaseLibSchemaQueryLibType = "mbql/query";
 export type MetabaseLibSchemaQueryPivotRowsList2 = Array<number>;
 /** Options that tweak the behavior of the query processor. */
 export interface MetabaseLibSchemaSettingsSettings {
@@ -285,21 +286,24 @@ export interface MetabaseLibSchemaConstraintsConstraints {
   /** Maximum number of results to allow for a query with no aggregations. If set, this should be LOWER than `:max-results`. */
   max_results_bare_rows?: number | undefined;
 }
+export type MetabaseLibSchemaCacheStrategyCase0Type = "nocache";
 /** What is added to a strategy once it is attached to a query. */
 export interface MetabaseLibSchemaCacheStrategyCase0 {
   avg_execution_ms?: number | undefined;
   invalidated_at?: string | null | undefined;
   name?: string | null | undefined;
-  type: unknown;
+  type: MetabaseLibSchemaCacheStrategyCase0Type;
 }
+export type MetabaseLibSchemaCacheStrategyCase1Type = "ttl";
 /** What is added to a strategy once it is attached to a query. */
 export interface MetabaseLibSchemaCacheStrategyCase1 {
   avg_execution_ms?: number | undefined;
   invalidated_at?: string | null | undefined;
   min_duration_ms: number;
   multiplier: number;
-  type: unknown;
+  type: MetabaseLibSchemaCacheStrategyCase1Type;
 }
+export type MetabaseLibSchemaCacheStrategyCase2Type = "duration";
 export type MetabaseLibSchemaCacheStrategyCase2Unit = "hours" | "minutes" | "seconds" | "days";
 /** What is added to a strategy once it is attached to a query. */
 export interface MetabaseLibSchemaCacheStrategyCase2 {
@@ -307,16 +311,17 @@ export interface MetabaseLibSchemaCacheStrategyCase2 {
   duration: number;
   invalidated_at?: string | null | undefined;
   refresh_automatically?: boolean | null | undefined;
-  type: unknown;
+  type: MetabaseLibSchemaCacheStrategyCase2Type;
   unit: MetabaseLibSchemaCacheStrategyCase2Unit | (string & {});
 }
+export type MetabaseLibSchemaCacheStrategyCase3Type = "schedule";
 /** What is added to a strategy once it is attached to a query. */
 export interface MetabaseLibSchemaCacheStrategyCase3 {
   avg_execution_ms?: number | undefined;
   invalidated_at?: string | null | undefined;
   refresh_automatically?: boolean | null | undefined;
   schedule: string;
-  type: unknown;
+  type: MetabaseLibSchemaCacheStrategyCase3Type;
 }
 /** The caching strategy the results-cache middleware should apply to this query, attached by [[metabase.query-processor.card]]. Any of the strategy types: which ones an instance may configure is `metabase.cache.api`'s business, not the query's. */
 export type MetabaseLibSchemaCacheStrategy =
@@ -324,6 +329,7 @@ export type MetabaseLibSchemaCacheStrategy =
   | MetabaseLibSchemaCacheStrategyCase1
   | MetabaseLibSchemaCacheStrategyCase2
   | MetabaseLibSchemaCacheStrategyCase3;
+export type MetabaseLibSchemaInfoInfoPivotResultMetadataCase0 = "none";
 export type MetabaseLibSchemaMetadataColumnVisibilityType =
   | "retired"
   | "sensitive"
@@ -342,13 +348,16 @@ export type MetabaseLegacyMbqlSchemaReference =
   | MetabaseLegacyMbqlSchemaAggregation
   | MetabaseLegacyMbqlSchemaExpression
   | MetabaseLegacyMbqlSchemaField;
+export type MetabaseLibSchemaMetadataColumnRemappingExternalLibType =
+  "metadata.column.remapping/external";
 /** External remapping (Dimension) for a column. From the [[metabase.warehouse-schema.models.dimension]] with `type = external` associated with a `Field` in the application database. See [[metabase.query-processor.middleware.add-remaps]] for what this means. */
 export interface MetabaseLibSchemaMetadataColumnRemappingExternal {
   field_id: number;
   id: number;
-  lib_type: unknown;
+  lib_type: MetabaseLibSchemaMetadataColumnRemappingExternalLibType | (string & {});
   name: string;
 }
+export type MetabaseLibSchemaMetadataColumnMapLibType = "metadata/column";
 export type MetabaseLibSchemaBinningStrategy = "bin-width" | "default" | "num-bins";
 /** The legacy description of how a column was binned, as [[metabase.lib.metadata.result-metadata]] spells it out for the frontend. */
 export interface MetabaseLibSchemaMetadataColumnBinningInfo {
@@ -442,26 +451,29 @@ export type MetabaseLibSchemaMetadataColumnDataSensitivity =
   | "CORP_IP"
   | "BIZ_CONF"
   | "PUBLIC";
+export type MetabaseLibSchemaBinningBinningCase0Strategy = "default";
 export interface MetabaseLibSchemaBinningBinningCase0 {
   bin_width?: number | undefined;
   max_value?: number | undefined;
   min_value?: number | undefined;
   num_bins?: number | undefined;
-  strategy: unknown;
+  strategy: MetabaseLibSchemaBinningBinningCase0Strategy;
 }
+export type MetabaseLibSchemaBinningBinningCase1Strategy = "bin-width";
 export interface MetabaseLibSchemaBinningBinningCase1 {
   bin_width: number;
   max_value?: number | undefined;
   min_value?: number | undefined;
   num_bins?: number | undefined;
-  strategy: unknown;
+  strategy: MetabaseLibSchemaBinningBinningCase1Strategy;
 }
+export type MetabaseLibSchemaBinningBinningCase2Strategy = "num-bins";
 export interface MetabaseLibSchemaBinningBinningCase2 {
   bin_width?: number | undefined;
   max_value?: number | undefined;
   min_value?: number | undefined;
   num_bins: number;
-  strategy: unknown;
+  strategy: MetabaseLibSchemaBinningBinningCase2Strategy;
 }
 /** Schema for `:binning` options passed to a `:field` clause. */
 export type MetabaseLibSchemaBinningBinning =
@@ -484,13 +496,15 @@ export type MetabaseLibSchemaMetadataColumnHasFieldValues =
   | "search";
 export type MetabaseLibSchemaMetadataColumnRemappingInternalHumanReadableValuesList =
   Array<MetabaseLibSchemaLiteralLiteral | null>;
+export type MetabaseLibSchemaMetadataColumnRemappingInternalLibType =
+  "metadata.column.remapping/internal";
 export type MetabaseLibSchemaMetadataColumnRemappingInternalValuesList =
   Array<MetabaseLibSchemaLiteralLiteral | null>;
 /** Internal remapping (FieldValues) for a column. From [[metabase.warehouse-schema.models.dimension]] with `type = internal` and the [[metabase.warehouse-schema.models.field-values]] associated with a `Field` in the application database. See [[metabase.query-processor.middleware.add-remaps]] for what this means. */
 export interface MetabaseLibSchemaMetadataColumnRemappingInternal {
   human_readable_values: MetabaseLibSchemaMetadataColumnRemappingInternalHumanReadableValuesList;
   id: number;
-  lib_type: unknown;
+  lib_type: MetabaseLibSchemaMetadataColumnRemappingInternalLibType | (string & {});
   name: string;
   values: MetabaseLibSchemaMetadataColumnRemappingInternalValuesList;
 }
@@ -577,7 +591,7 @@ export interface MetabaseLibSchemaMetadataColumnMap {
   lib_source_column_alias?: string | null | undefined;
   database_type?: string | null | undefined;
   lib_temporal_unit?: MetabaseLibSchemaTemporalBucketingUnit | (string & {}) | null | undefined;
-  lib_type?: unknown | undefined;
+  lib_type?: MetabaseLibSchemaMetadataColumnMapLibType | (string & {}) | undefined;
   database_required?: boolean | null | undefined;
   binning_info?: MetabaseLibSchemaMetadataColumnBinningInfo | null | undefined;
   coercion_strategy?: string | null | undefined;
@@ -698,6 +712,7 @@ export interface MetabaseLibSchemaMetadataColumnMap {
   database_is_nullable?: boolean | null | undefined;
   lib_desired_column_alias?: string | null | undefined;
 }
+export type MetabaseLibSchemaMetadataColumnLibType = "metadata/column";
 export type MetabaseLibSchemaMetadataColumnTableId = number | string;
 export type MetabaseLibSchemaMetadataColumnBreakoutPositionsList = Array<number>;
 export type MetabaseLibSchemaMetadataColumnValuesValuesList =
@@ -746,7 +761,7 @@ export interface MetabaseLibSchemaMetadataColumn {
   lib_source_column_alias?: string | null | undefined;
   database_type?: string | null | undefined;
   lib_temporal_unit?: MetabaseLibSchemaTemporalBucketingUnit | (string & {}) | null | undefined;
-  lib_type?: unknown | undefined;
+  lib_type?: MetabaseLibSchemaMetadataColumnLibType | (string & {}) | undefined;
   database_required?: boolean | null | undefined;
   binning_info?: MetabaseLibSchemaMetadataColumnBinningInfo | null | undefined;
   coercion_strategy?: string | null | undefined;
@@ -866,7 +881,7 @@ export interface MetabaseLibSchemaMetadataColumn {
 export type MetabaseLibSchemaInfoInfoPivotResultMetadataCase1List =
   Array<MetabaseLibSchemaMetadataColumn>;
 export type MetabaseLibSchemaInfoInfoPivotResultMetadata =
-  | unknown
+  | MetabaseLibSchemaInfoInfoPivotResultMetadataCase0
   | MetabaseLibSchemaInfoInfoPivotResultMetadataCase1List;
 /** Schema for `info.context`; used for informational purposes to record how a query was executed. */
 export type MetabaseLibSchemaInfoContext =
@@ -907,6 +922,7 @@ export interface MetabaseLibSchemaInfoInfoLensParams {
 }
 export type MetabaseLibSchemaMetadataLibOrLegacyColumnCase0FieldValuesList =
   Array<MetabaseLibSchemaCommonFieldValue | null>;
+export type MetabaseLibSchemaMetadataLibOrLegacyColumnCase0LibType = "metadata/column";
 export type MetabaseLibSchemaMetadataLibOrLegacyColumnCase0TableId = number | string;
 export type MetabaseLibSchemaMetadataLibOrLegacyColumnCase0BreakoutPositionsList = Array<number>;
 export type MetabaseLibSchemaMetadataLibOrLegacyColumnCase0ValuesValuesList =
@@ -959,7 +975,7 @@ export interface MetabaseLibSchemaMetadataLibOrLegacyColumnCase0 {
   lib_source_column_alias?: string | null | undefined;
   database_type?: string | null | undefined;
   lib_temporal_unit?: MetabaseLibSchemaTemporalBucketingUnit | (string & {}) | null | undefined;
-  lib_type?: unknown | undefined;
+  lib_type?: MetabaseLibSchemaMetadataLibOrLegacyColumnCase0LibType | (string & {}) | undefined;
   database_required?: boolean | null | undefined;
   binning_info?: MetabaseLibSchemaMetadataColumnBinningInfo | null | undefined;
   coercion_strategy?: string | null | undefined;
@@ -1110,6 +1126,7 @@ export type MetabaseLegacyMbqlSchemaLegacyColumnMetadataLibTemporalUnit =
   | "week-of-year"
   | "year"
   | "year-of-era";
+export type MetabaseLegacyMbqlSchemaLegacyColumnMetadataLibType = "metadata/column";
 export type MetabaseLegacyMbqlSchemaLegacyColumnMetadataValuesValuesList =
   Array<MetabaseLibSchemaLiteralLiteral | null>;
 export type MetabaseLegacyMbqlSchemaLegacyColumnMetadataValuesHumanReadableValuesList =
@@ -1131,28 +1148,66 @@ export type MetabaseLegacyMbqlSchemaLegacyColumnMetadataNfcPathList = Array<stri
 export type MetabaseLegacyMbqlSchemaLegacyColumnMetadataTarget =
   | number
   | MetabaseLegacyMbqlSchemaLegacyColumnMetadata;
-export type MetabaseLegacyMbqlSchemaLegacyColumnMetadataLibOriginalBinningCase0 =
-  MetabaseLibSchemaBinningBinningCase0;
-export type MetabaseLegacyMbqlSchemaLegacyColumnMetadataLibOriginalBinningCase1 =
-  MetabaseLibSchemaBinningBinningCase1;
-export type MetabaseLegacyMbqlSchemaLegacyColumnMetadataLibOriginalBinningCase2 =
-  MetabaseLibSchemaBinningBinningCase2;
+export type MetabaseLegacyMbqlSchemaLegacyColumnMetadataLibOriginalBinningCase0Strategy = "default";
+export interface MetabaseLegacyMbqlSchemaLegacyColumnMetadataLibOriginalBinningCase0 {
+  bin_width?: number | undefined;
+  max_value?: number | undefined;
+  min_value?: number | undefined;
+  num_bins?: number | undefined;
+  strategy: MetabaseLegacyMbqlSchemaLegacyColumnMetadataLibOriginalBinningCase0Strategy;
+}
+export type MetabaseLegacyMbqlSchemaLegacyColumnMetadataLibOriginalBinningCase1Strategy =
+  "bin-width";
+export interface MetabaseLegacyMbqlSchemaLegacyColumnMetadataLibOriginalBinningCase1 {
+  bin_width: number;
+  max_value?: number | undefined;
+  min_value?: number | undefined;
+  num_bins?: number | undefined;
+  strategy: MetabaseLegacyMbqlSchemaLegacyColumnMetadataLibOriginalBinningCase1Strategy;
+}
+export type MetabaseLegacyMbqlSchemaLegacyColumnMetadataLibOriginalBinningCase2Strategy =
+  "num-bins";
+export interface MetabaseLegacyMbqlSchemaLegacyColumnMetadataLibOriginalBinningCase2 {
+  bin_width?: number | undefined;
+  max_value?: number | undefined;
+  min_value?: number | undefined;
+  num_bins: number;
+  strategy: MetabaseLegacyMbqlSchemaLegacyColumnMetadataLibOriginalBinningCase2Strategy;
+}
 /** Schema for `:binning` options passed to a `:field` clause. */
 export type MetabaseLegacyMbqlSchemaLegacyColumnMetadataLibOriginalBinning =
-  | MetabaseLibSchemaBinningBinningCase0
-  | MetabaseLibSchemaBinningBinningCase1
-  | MetabaseLibSchemaBinningBinningCase2;
-export type MetabaseLegacyMbqlSchemaLegacyColumnMetadataLibBinningCase0 =
-  MetabaseLibSchemaBinningBinningCase0;
-export type MetabaseLegacyMbqlSchemaLegacyColumnMetadataLibBinningCase1 =
-  MetabaseLibSchemaBinningBinningCase1;
-export type MetabaseLegacyMbqlSchemaLegacyColumnMetadataLibBinningCase2 =
-  MetabaseLibSchemaBinningBinningCase2;
+  | MetabaseLegacyMbqlSchemaLegacyColumnMetadataLibOriginalBinningCase0
+  | MetabaseLegacyMbqlSchemaLegacyColumnMetadataLibOriginalBinningCase1
+  | MetabaseLegacyMbqlSchemaLegacyColumnMetadataLibOriginalBinningCase2;
+export type MetabaseLegacyMbqlSchemaLegacyColumnMetadataLibBinningCase0Strategy = "default";
+export interface MetabaseLegacyMbqlSchemaLegacyColumnMetadataLibBinningCase0 {
+  bin_width?: number | undefined;
+  max_value?: number | undefined;
+  min_value?: number | undefined;
+  num_bins?: number | undefined;
+  strategy: MetabaseLegacyMbqlSchemaLegacyColumnMetadataLibBinningCase0Strategy;
+}
+export type MetabaseLegacyMbqlSchemaLegacyColumnMetadataLibBinningCase1Strategy = "bin-width";
+export interface MetabaseLegacyMbqlSchemaLegacyColumnMetadataLibBinningCase1 {
+  bin_width: number;
+  max_value?: number | undefined;
+  min_value?: number | undefined;
+  num_bins?: number | undefined;
+  strategy: MetabaseLegacyMbqlSchemaLegacyColumnMetadataLibBinningCase1Strategy;
+}
+export type MetabaseLegacyMbqlSchemaLegacyColumnMetadataLibBinningCase2Strategy = "num-bins";
+export interface MetabaseLegacyMbqlSchemaLegacyColumnMetadataLibBinningCase2 {
+  bin_width?: number | undefined;
+  max_value?: number | undefined;
+  min_value?: number | undefined;
+  num_bins: number;
+  strategy: MetabaseLegacyMbqlSchemaLegacyColumnMetadataLibBinningCase2Strategy;
+}
 /** Schema for `:binning` options passed to a `:field` clause. */
 export type MetabaseLegacyMbqlSchemaLegacyColumnMetadataLibBinning =
-  | MetabaseLibSchemaBinningBinningCase0
-  | MetabaseLibSchemaBinningBinningCase1
-  | MetabaseLibSchemaBinningBinningCase2;
+  | MetabaseLegacyMbqlSchemaLegacyColumnMetadataLibBinningCase0
+  | MetabaseLegacyMbqlSchemaLegacyColumnMetadataLibBinningCase1
+  | MetabaseLegacyMbqlSchemaLegacyColumnMetadataLibBinningCase2;
 export type MetabaseLegacyMbqlSchemaLegacyColumnMetadataDimensionType = "internal" | "external";
 export type MetabaseLegacyMbqlSchemaLegacyColumnMetadataLibOriginalRefStyleForResultMetadataPurposes =
   | "original-ref-style/id"
@@ -1181,7 +1236,7 @@ export interface MetabaseLegacyMbqlSchemaLegacyColumnMetadata {
     | (string & {})
     | null
     | undefined;
-  lib_type?: unknown | undefined;
+  lib_type?: MetabaseLegacyMbqlSchemaLegacyColumnMetadataLibType | (string & {}) | undefined;
   database_required?: boolean | null | undefined;
   remapped_from_index?: number | null | undefined;
   settings?: unknown | null | undefined;
@@ -1431,6 +1486,7 @@ export type MetabaseLibSchemaQueryPivotMeasuresList = Array<number>;
 export type MetabaseLibSchemaQueryPivotColsList = Array<number>;
 export type MetabaseLibSchemaQueryMapPivotRowsList = Array<number>;
 export type MetabaseLibSchemaQueryMapQpPivotRemappedBreakoutCombinationList = Array<number>;
+export type MetabaseLibSchemaQueryMapLibType = "mbql/query";
 export type MetabaseLibSchemaQueryMapPivotRowsList2 = Array<number>;
 export type MetabaseLibSchemaQueryMapQpPivotRemappedIndexesMap = {
   [key: string]: number | undefined;
@@ -1460,7 +1516,7 @@ export interface MetabaseLibSchemaQueryMap {
     | null
     | undefined;
   qp_non_default_parameterized_?: boolean | undefined;
-  lib_type?: unknown | undefined;
+  lib_type?: MetabaseLibSchemaQueryMapLibType | (string & {}) | undefined;
   pivot_rows_2?: MetabaseLibSchemaQueryMapPivotRowsList2 | null | undefined;
   settings?: MetabaseLibSchemaSettingsSettings | undefined;
   constraints?: MetabaseLibSchemaConstraintsConstraints | undefined;
@@ -1528,7 +1584,7 @@ export interface MetabaseLibSchemaQuery {
     | null
     | undefined;
   qp_non_default_parameterized_?: boolean | undefined;
-  lib_type?: unknown | undefined;
+  lib_type?: MetabaseLibSchemaQueryLibType | (string & {}) | undefined;
   pivot_rows_2?: MetabaseLibSchemaQueryPivotRowsList2 | null | undefined;
   settings?: MetabaseLibSchemaSettingsSettings | undefined;
   constraints?: MetabaseLibSchemaConstraintsConstraints | undefined;
@@ -1817,11 +1873,12 @@ export interface CreateAgentSearchResponse {}
 export type CreateAnalyticsInternalRequestEventsItemLabelsMap = {
   [key: string]: string | undefined;
 };
+export type CreateAnalyticsInternalRequestEventsItemOp = "inc";
 export interface CreateAnalyticsInternalRequestEventsItem {
   amount?: number | null | undefined;
   labels?: CreateAnalyticsInternalRequestEventsItemLabelsMap | null | undefined;
   metric: string;
-  op: unknown;
+  op: CreateAnalyticsInternalRequestEventsItemOp | (string & {});
 }
 export type CreateAnalyticsInternalRequestEventsList =
   Array<CreateAnalyticsInternalRequestEventsItem>;
@@ -1838,12 +1895,13 @@ export interface CreateAnalyticsProxyRequest {
   schema: string;
 }
 export interface CreateAnalyticsProxyResponse {}
+export type CreateCacheInvalidateRequestInclude = "overrides";
 export type CreateCacheInvalidateRequestDatabaseList = Array<number>;
 export type CreateCacheInvalidateRequestDashboardList = Array<number>;
 export type CreateCacheInvalidateRequestQuestionList = Array<number>;
 export interface CreateCacheInvalidateRequest {
   /** All cache configuration overrides should invalidate cache too */
-  include?: unknown | undefined;
+  include?: CreateCacheInvalidateRequestInclude | (string & {}) | undefined;
   /** A list of database ids */
   database?: CreateCacheInvalidateRequestDatabaseList | undefined;
   /** A list of dashboard ids */
@@ -2420,6 +2478,7 @@ export type MetabaseLibBeSchemaInternalQueryScope =
   | MetabaseLibBeSchemaInternalQueryScopeCase4
   | MetabaseLibBeSchemaInternalQueryScopeCase5
   | MetabaseLibBeSchemaInternalQueryScopeCase6;
+export type MetabaseLibBeSchemaInternalQueryType = "internal";
 /** An internal (audit) query: either the QP's own `:fn`/`:args` invocation shape, or the action-descriptor shape stashed on a [[metabase.actions.audit/Base]] row's `:template` for a `:model.row/*` or similar action. */
 export interface MetabaseLibBeSchemaInternalQuery {
   action_id?: number | null | undefined;
@@ -2432,7 +2491,7 @@ export interface MetabaseLibBeSchemaInternalQuery {
   database?: number | null | undefined;
   scope?: MetabaseLibBeSchemaInternalQueryScope | undefined;
   action?: string | undefined;
-  type: unknown;
+  type: MetabaseLibBeSchemaInternalQueryType;
   viz_settings?: unknown | null | undefined;
 }
 /** value must be a valid MBQL query, or an internal audit query. */
@@ -2445,6 +2504,7 @@ export interface CreateDatasetRequest {
 export interface CreateDatasetResponse {}
 export type CreateDatasetNativeRequestPivotRowsList = Array<number>;
 export type CreateDatasetNativeRequestQpPivotRemappedBreakoutCombinationList = Array<number>;
+export type CreateDatasetNativeRequestLibType = "mbql/query";
 export type CreateDatasetNativeRequestPivotRowsList2 = Array<number>;
 export type CreateDatasetNativeRequestQpPivotRemappedIndexesMap = {
   [key: string]: number | undefined;
@@ -2470,7 +2530,7 @@ export interface CreateDatasetNativeRequest {
     | null
     | undefined;
   qp_non_default_parameterized_?: boolean | undefined;
-  lib_type?: unknown | undefined;
+  lib_type?: CreateDatasetNativeRequestLibType | (string & {}) | undefined;
   pivot_rows_2?: CreateDatasetNativeRequestPivotRowsList2 | null | undefined;
   settings?: MetabaseLibSchemaSettingsSettings | undefined;
   constraints?: MetabaseLibSchemaConstraintsConstraints | undefined;
@@ -2536,6 +2596,7 @@ export interface CreateDatasetParameterValueRequest {
 export interface CreateDatasetParameterValueResponse {}
 export type CreateDatasetPivotRequestPivotRowsList = Array<number>;
 export type CreateDatasetPivotRequestQpPivotRemappedBreakoutCombinationList = Array<number>;
+export type CreateDatasetPivotRequestLibType = "mbql/query";
 export type CreateDatasetPivotRequestPivotRowsList2 = Array<number>;
 export type CreateDatasetPivotRequestQpPivotRemappedIndexesMap = {
   [key: string]: number | undefined;
@@ -2561,7 +2622,7 @@ export interface CreateDatasetPivotRequest {
     | null
     | undefined;
   qp_non_default_parameterized_?: boolean | undefined;
-  lib_type?: unknown | undefined;
+  lib_type?: CreateDatasetPivotRequestLibType | (string & {}) | undefined;
   pivot_rows_2?: CreateDatasetPivotRequestPivotRowsList2 | null | undefined;
   settings?: MetabaseLibSchemaSettingsSettings | undefined;
   constraints?: MetabaseLibSchemaConstraintsConstraints | undefined;
@@ -2614,6 +2675,7 @@ export interface CreateDatasetPivotRequest {
 export interface CreateDatasetPivotResponse {}
 export type CreateDatasetQueryMetadataRequestPivotRowsList = Array<number>;
 export type CreateDatasetQueryMetadataRequestQpPivotRemappedBreakoutCombinationList = Array<number>;
+export type CreateDatasetQueryMetadataRequestLibType = "mbql/query";
 export type CreateDatasetQueryMetadataRequestPivotRowsList2 = Array<number>;
 export type CreateDatasetQueryMetadataRequestQpPivotRemappedIndexesMap = {
   [key: string]: number | undefined;
@@ -2640,7 +2702,7 @@ export interface CreateDatasetQueryMetadataRequest {
     | null
     | undefined;
   qp_non_default_parameterized_?: boolean | undefined;
-  lib_type?: unknown | undefined;
+  lib_type?: CreateDatasetQueryMetadataRequestLibType | (string & {}) | undefined;
   pivot_rows_2?: CreateDatasetQueryMetadataRequestPivotRowsList2 | null | undefined;
   settings?: MetabaseLibSchemaSettingsSettings | undefined;
   constraints?: MetabaseLibSchemaConstraintsConstraints | undefined;
@@ -3523,12 +3585,14 @@ export interface CreateEeTransformsPythonTestRunRequest {
   source_tables: CreateEeTransformsPythonTestRunRequestSourceTablesList;
 }
 export interface CreateEeTransformsPythonTestRunResponse {}
+export type MetabaseEnterpriseTransformTestingSchemaExpectationEqualsCase0Format = "sql";
+export type MetabaseEnterpriseTransformTestingSchemaExpectationEqualsCase0Type = "equals";
 /** Test data returned by a SQL query run against the transform's source database. */
 export interface MetabaseEnterpriseTransformTestingSchemaExpectationEqualsCase0 {
-  format: unknown;
+  format: MetabaseEnterpriseTransformTestingSchemaExpectationEqualsCase0Format;
   name: string;
   sql: string;
-  type: unknown;
+  type: MetabaseEnterpriseTransformTestingSchemaExpectationEqualsCase0Type;
 }
 /** A column of inline test data, with the type its cells are cast to. A cast target, which on some engines is not a type name the warehouse ever reports: MySQL takes `SIGNED` and reports `BIGINT`. */
 export interface MetabaseEnterpriseTransformTestingSchemaColumn {
@@ -3537,6 +3601,7 @@ export interface MetabaseEnterpriseTransformTestingSchemaColumn {
 }
 export type MetabaseEnterpriseTransformTestingSchemaExpectationEqualsCase1ColumnsList =
   Array<MetabaseEnterpriseTransformTestingSchemaColumn>;
+export type MetabaseEnterpriseTransformTestingSchemaExpectationEqualsCase1Format = "rows";
 export type MetabaseEnterpriseTransformTestingSchemaRowValue = string | boolean | number;
 /** A row of inline test data, keyed by column name, with `:string` first so request decoding keeps every cell as sent. */
 export type MetabaseEnterpriseTransformTestingSchemaRow = {
@@ -3544,23 +3609,25 @@ export type MetabaseEnterpriseTransformTestingSchemaRow = {
 };
 export type MetabaseEnterpriseTransformTestingSchemaExpectationEqualsCase1RowsList =
   Array<MetabaseEnterpriseTransformTestingSchemaRow>;
+export type MetabaseEnterpriseTransformTestingSchemaExpectationEqualsCase1Type = "equals";
 /** Test data written out in the request: the columns, with the type each is cast to, and the rows. A row's keys are the declared column names, exactly: the query reads each row by those names, so a key that names no column would be dropped and a column a row leaves out would become a null cell, neither of which the author asked for. */
 export interface MetabaseEnterpriseTransformTestingSchemaExpectationEqualsCase1 {
   columns: MetabaseEnterpriseTransformTestingSchemaExpectationEqualsCase1ColumnsList;
-  format: unknown;
+  format: MetabaseEnterpriseTransformTestingSchemaExpectationEqualsCase1Format;
   name: string;
   rows: MetabaseEnterpriseTransformTestingSchemaExpectationEqualsCase1RowsList;
-  type: unknown;
+  type: MetabaseEnterpriseTransformTestingSchemaExpectationEqualsCase1Type;
 }
 /** A check that the transform output holds exactly the declared rows, over exactly the declared columns. */
 export type MetabaseEnterpriseTransformTestingSchemaExpectationEquals =
   | MetabaseEnterpriseTransformTestingSchemaExpectationEqualsCase0
   | MetabaseEnterpriseTransformTestingSchemaExpectationEqualsCase1;
+export type MetabaseEnterpriseTransformTestingSchemaExpectationEmptyType = "empty";
 /** A check that a SQL query over the transform output returns no rows. */
 export interface MetabaseEnterpriseTransformTestingSchemaExpectationEmpty {
   name: string;
   sql: string;
-  type: unknown;
+  type: MetabaseEnterpriseTransformTestingSchemaExpectationEmptyType;
 }
 /** A check on the output of the transform under test. */
 export type MetabaseEnterpriseTransformTestingSchemaExpectation =
@@ -3569,6 +3636,7 @@ export type MetabaseEnterpriseTransformTestingSchemaExpectation =
 /** The checks run against the transform's output. Names must be unique within a test, case-sensitively. */
 export type MetabaseEnterpriseTransformTestingSchemaExpectations =
   Array<MetabaseEnterpriseTransformTestingSchemaExpectation>;
+export type MetabaseEnterpriseTransformTestingSchemaInputCase0Format = "sql";
 /** A table read by the transform under test, by schema and name. */
 export interface MetabaseEnterpriseTransformTestingSchemaTable {
   name: string;
@@ -3576,18 +3644,19 @@ export interface MetabaseEnterpriseTransformTestingSchemaTable {
 }
 /** Test data returned by a SQL query run against the transform's source database. */
 export interface MetabaseEnterpriseTransformTestingSchemaInputCase0 {
-  format: unknown;
+  format: MetabaseEnterpriseTransformTestingSchemaInputCase0Format;
   sql: string;
   table: MetabaseEnterpriseTransformTestingSchemaTable;
 }
 export type MetabaseEnterpriseTransformTestingSchemaInputCase1ColumnsList =
   Array<MetabaseEnterpriseTransformTestingSchemaColumn>;
+export type MetabaseEnterpriseTransformTestingSchemaInputCase1Format = "rows";
 export type MetabaseEnterpriseTransformTestingSchemaInputCase1RowsList =
   Array<MetabaseEnterpriseTransformTestingSchemaRow>;
 /** Test data written out in the request: the columns, with the type each is cast to, and the rows. A row's keys are the declared column names, exactly: the query reads each row by those names, so a key that names no column would be dropped and a column a row leaves out would become a null cell, neither of which the author asked for. */
 export interface MetabaseEnterpriseTransformTestingSchemaInputCase1 {
   columns: MetabaseEnterpriseTransformTestingSchemaInputCase1ColumnsList;
-  format: unknown;
+  format: MetabaseEnterpriseTransformTestingSchemaInputCase1Format;
   rows: MetabaseEnterpriseTransformTestingSchemaInputCase1RowsList;
   table: MetabaseEnterpriseTransformTestingSchemaTable;
 }
@@ -3627,10 +3696,11 @@ export interface CreateEmbedMcpDrillRequest {
   encodedQuery: string;
 }
 export interface CreateEmbedMcpDrillResponse {}
+export type CreateEmbedMcpFeedbackRequestConversationDataSource = "mcp";
 export interface CreateEmbedMcpFeedbackRequestConversationData {
   prompt?: string | null | undefined;
   query?: string | null | undefined;
-  source: unknown;
+  source: CreateEmbedMcpFeedbackRequestConversationDataSource | (string & {});
 }
 export interface CreateEmbedMcpFeedbackRequestFeedback {
   freeform_feedback?: string | null | undefined;
@@ -3719,6 +3789,7 @@ export interface CreateExplorationRequest {
   timeline_ids?: CreateExplorationRequestTimelineIdsList | null | undefined;
 }
 export interface CreateExplorationResponse {}
+export type CreateExplorationExploreFurtherRequestExploreFiltersItemCase0Operator = "=";
 export type CreateExplorationExploreFurtherRequestExploreFiltersItemCase0Value =
   | string
   | number
@@ -3728,9 +3799,10 @@ export interface CreateExplorationExploreFurtherRequestExploreFiltersItemCase0 {
   /** value must be a non-blank string. */
   display_value: string;
   field_ref: MetabaseLibSchemaParameterDimensionTarget;
-  operator: unknown;
+  operator: CreateExplorationExploreFurtherRequestExploreFiltersItemCase0Operator;
   value: CreateExplorationExploreFurtherRequestExploreFiltersItemCase0Value | null;
 }
+export type CreateExplorationExploreFurtherRequestExploreFiltersItemCase1Operator = "between";
 export type CreateExplorationExploreFurtherRequestExploreFiltersItemCase1ValuesList =
   Array<unknown>;
 export interface CreateExplorationExploreFurtherRequestExploreFiltersItemCase1 {
@@ -3738,7 +3810,7 @@ export interface CreateExplorationExploreFurtherRequestExploreFiltersItemCase1 {
   /** value must be a non-blank string. */
   display_value: string;
   field_ref: MetabaseLibSchemaParameterDimensionTarget;
-  operator: unknown;
+  operator: CreateExplorationExploreFurtherRequestExploreFiltersItemCase1Operator;
   values: CreateExplorationExploreFurtherRequestExploreFiltersItemCase1ValuesList;
 }
 export type CreateExplorationExploreFurtherRequestExploreFiltersItem =
@@ -3851,41 +3923,46 @@ export interface MetabaseIndexesSchemaClassicalIndex {
   unique?: boolean | undefined;
 }
 export type MetabaseIndexesSchemaSortkeyColumnsList = Array<MetabaseIndexesSchemaColumn>;
+export type MetabaseIndexesSchemaSortkeyKind = "sortkey";
 export type MetabaseIndexesSchemaSortkeyStyle = "compound" | "interleaved";
 /** Redshift sort key, inline. */
 export interface MetabaseIndexesSchemaSortkey {
   columns: MetabaseIndexesSchemaSortkeyColumnsList;
-  kind: unknown;
+  kind: MetabaseIndexesSchemaSortkeyKind;
   style: MetabaseIndexesSchemaSortkeyStyle | (string & {});
 }
 export type MetabaseIndexesSchemaDistkeyColumnsList = Array<MetabaseIndexesSchemaColumn>;
+export type MetabaseIndexesSchemaDistkeyKind = "distkey";
 export type MetabaseIndexesSchemaDistkeyStyle = "key" | "all" | "even";
 /** Redshift distribution, inline. Only `:key` uses a column (the one DISTKEY column); `:all`/`:even` take none. */
 export interface MetabaseIndexesSchemaDistkey {
   columns?: MetabaseIndexesSchemaDistkeyColumnsList | undefined;
-  kind: unknown;
+  kind: MetabaseIndexesSchemaDistkeyKind;
   style: MetabaseIndexesSchemaDistkeyStyle | (string & {});
 }
 export type MetabaseIndexesSchemaClusteringColumnsList = Array<MetabaseIndexesSchemaColumn>;
+export type MetabaseIndexesSchemaClusteringKind = "clustering";
 /** Snowflake (standalone) / BigQuery (inline) clustering. `:name` is required for the standalone form. */
 export interface MetabaseIndexesSchemaClustering {
   columns: MetabaseIndexesSchemaClusteringColumnsList;
-  kind: unknown;
+  kind: MetabaseIndexesSchemaClusteringKind;
   name?: string | undefined;
 }
 export type MetabaseIndexesSchemaOrderByColumnsList = Array<MetabaseIndexesSchemaColumn>;
+export type MetabaseIndexesSchemaOrderByKind = "order-by";
 /** ClickHouse ORDER BY, inline. */
 export interface MetabaseIndexesSchemaOrderBy {
   columns: MetabaseIndexesSchemaOrderByColumnsList;
-  kind: unknown;
+  kind: MetabaseIndexesSchemaOrderByKind;
 }
 export type MetabaseIndexesSchemaSkipIndexColumnsList = Array<MetabaseIndexesSchemaColumn>;
+export type MetabaseIndexesSchemaSkipIndexKind = "skip-index";
 export type MetabaseIndexesSchemaSkipIndexType = "minmax" | "bloom_filter";
 /** ClickHouse data-skipping index, standalone. Only arg-free types; the parameterized ones need type-args the form can't supply yet. */
 export interface MetabaseIndexesSchemaSkipIndex {
   columns: MetabaseIndexesSchemaSkipIndexColumnsList;
   granularity?: number | undefined;
-  kind: unknown;
+  kind: MetabaseIndexesSchemaSkipIndexKind;
   name: string;
   type: MetabaseIndexesSchemaSkipIndexType | (string & {});
 }
@@ -4009,9 +4086,10 @@ export interface MetabaseMetabotContextContextCodeEditorBuffersItemSelection {
   start: MetabaseMetabotContextContextCodeEditorBuffersItemCursor;
   text: string;
 }
+export type MetabaseMetabotContextContextCodeEditorBuffersItemSourceLanguage = "sql";
 export interface MetabaseMetabotContextContextCodeEditorBuffersItemSource {
   database_id: number | null;
-  language: unknown;
+  language: MetabaseMetabotContextContextCodeEditorBuffersItemSourceLanguage | (string & {});
 }
 export interface MetabaseMetabotContextContextCodeEditorBuffersItem {
   cursor: MetabaseMetabotContextContextCodeEditorBuffersItemCursor;
@@ -4021,10 +4099,12 @@ export interface MetabaseMetabotContextContextCodeEditorBuffersItem {
 }
 export type MetabaseMetabotContextContextCodeEditorBuffersList =
   Array<MetabaseMetabotContextContextCodeEditorBuffersItem>;
+export type MetabaseMetabotContextContextCodeEditorType = "code_editor";
 export interface MetabaseMetabotContextContextCodeEditor {
   buffers: MetabaseMetabotContextContextCodeEditorBuffersList;
-  type: unknown;
+  type: MetabaseMetabotContextContextCodeEditorType | (string & {});
 }
+export type MetabaseLibSchemaTemplateTagTemporalUnitType = "temporal-unit";
 export interface MetabaseLibSchemaTemplateTagTemporalUnit {
   display_name: string;
   id?: string | undefined;
@@ -4032,11 +4112,12 @@ export interface MetabaseLibSchemaTemplateTagTemporalUnit {
   name: string;
   sectionid?: string | undefined;
   required?: boolean | undefined;
-  type: unknown;
+  type: MetabaseLibSchemaTemplateTagTemporalUnitType;
   alias?: string | undefined;
   dimension?: unknown | undefined;
   default?: MetabaseLibSchemaParameterParameterValue | undefined;
 }
+export type MetabaseLibSchemaTemplateTagFieldFilterType = "dimension";
 /** Options appended to the filter clause a Field Filter template tag generates. These get merged into the parameter value the QP builds for the tag, so they are the same options as `:metabase.lib.schema.parameter/parameter.options`. */
 export type MetabaseLibSchemaTemplateTagFieldFilterOptions =
   MetabaseLibSchemaParameterParameterOptions;
@@ -4079,13 +4160,14 @@ export interface MetabaseLibSchemaTemplateTagFieldFilter {
   name: string;
   sectionid?: string | undefined;
   required?: boolean | undefined;
-  type: unknown;
+  type: MetabaseLibSchemaTemplateTagFieldFilterType;
   alias?: string | undefined;
   options?: MetabaseLibSchemaParameterParameterOptions | null | undefined;
   dimension?: unknown | undefined;
   default?: MetabaseLibSchemaParameterParameterValue | undefined;
   widget_type: MetabaseLibSchemaParameterWidgetType | (string & {});
 }
+export type MetabaseLibSchemaTemplateTagSnippetType = "snippet";
 export interface MetabaseLibSchemaTemplateTagSnippet {
   display_name: string;
   snippet_name: string;
@@ -4094,9 +4176,10 @@ export interface MetabaseLibSchemaTemplateTagSnippet {
   name: string;
   database?: number | undefined;
   sectionid?: string | undefined;
-  type: unknown;
+  type: MetabaseLibSchemaTemplateTagSnippetType;
   snippet_id?: number | undefined;
 }
+export type MetabaseLibSchemaTemplateTagSourceQueryType = "card";
 export interface MetabaseLibSchemaTemplateTagSourceQuery {
   display_name: string;
   id?: string | undefined;
@@ -4105,7 +4188,7 @@ export interface MetabaseLibSchemaTemplateTagSourceQuery {
   name: string;
   sectionid?: string | undefined;
   required?: boolean | undefined;
-  type: unknown;
+  type: MetabaseLibSchemaTemplateTagSourceQueryType;
   default?: MetabaseLibSchemaParameterParameterValue | undefined;
 }
 export type MetabaseLibSchemaTemplateTagSourceFilterOp = "<=" | ">" | ">=" | "!=" | "=" | "<";
@@ -4117,6 +4200,7 @@ export interface MetabaseLibSchemaTemplateTagSourceFilter {
 }
 export type MetabaseLibSchemaTemplateTagSourceTableSourceFiltersList =
   Array<MetabaseLibSchemaTemplateTagSourceFilter>;
+export type MetabaseLibSchemaTemplateTagSourceTableType = "table";
 export interface MetabaseLibSchemaTemplateTagSourceTable {
   table_id: number;
   display_name: string;
@@ -4126,7 +4210,7 @@ export interface MetabaseLibSchemaTemplateTagSourceTable {
   sectionid?: string | undefined;
   source_filters?: MetabaseLibSchemaTemplateTagSourceTableSourceFiltersList | undefined;
   required?: boolean | undefined;
-  type: unknown;
+  type: MetabaseLibSchemaTemplateTagSourceTableType;
   emit_alias?: boolean | undefined;
   default?: MetabaseLibSchemaParameterParameterValue | undefined;
 }
@@ -4171,11 +4255,13 @@ export interface MetabaseMetabotContextContextUserIsViewingItemCase0QueryCase1Qu
 }
 export type MetabaseLibSchemaStageNativeMetabaseQueryProcessorUtilAddAliasInfoJoinAliasEscapedMap =
   { [key: string]: string | undefined };
+export type MetabaseLibSchemaStageNativeLibType = "mbql.stage/native";
 export type MetabaseLibSchemaMetadataStageColumnsList = Array<MetabaseLibSchemaMetadataColumn>;
+export type MetabaseLibSchemaMetadataStageLibType = "metadata/results";
 /** Metadata about the columns returned by a particular stage of a MBQL 5 query. For example a single-stage native query like {:database 1 :lib/type :mbql/query :stages [{:lib/type :mbql.stage/mbql :native "SELECT id, name FROM VENUES;"}]} might have stage metadata like {:columns [{:name "id", :base-type :type/Integer} {:name "name", :base-type :type/Text}]} associated with the query's lone stage. At some point in the near future we will hopefully attach this metadata directly to each stage in a query, so a multi-stage query will have `:lib/stage-metadata` for each stage. The main goal is to facilitate things like returning lists of visible or filterable columns for a given stage of a query. This is TBD, see #28717 for a WIP implementation of this idea. This is the same format as the results metadata returned with QP results in `data.results_metadata`. The `:columns` portion of this (`data.results_metadata.columns`) is also saved as `Card.result_metadata` for Saved Questions. Note that queries currently actually come back with both `data.results_metadata` AND `data.cols`; it looks like the Frontend actually *merges* these together -- see `applyMetadataDiff` in `frontend/src/metabase/query_builder/selectors.js` -- but this is ridiculous. Let's try to merge anything missing in `results_metadata` into `cols` going forward so things don't need to be manually merged in the future. */
 export interface MetabaseLibSchemaMetadataStage {
   columns: MetabaseLibSchemaMetadataStageColumnsList;
-  lib_type?: unknown | undefined;
+  lib_type?: MetabaseLibSchemaMetadataStageLibType | (string & {}) | undefined;
 }
 export type MetabaseLibSchemaStageNativeParamsList = Array<MetabaseLibSchemaLiteralParamValue>;
 export type MetabaseLibSchemaStageNativeProjectionsList = Array<string>;
@@ -4201,7 +4287,7 @@ export interface MetabaseLibSchemaStageNative {
   metabase_query_processor_util_add_alias_info_join_alias__escaped?:
     | MetabaseLibSchemaStageNativeMetabaseQueryProcessorUtilAddAliasInfoJoinAliasEscapedMap
     | undefined;
-  lib_type: unknown;
+  lib_type: MetabaseLibSchemaStageNativeLibType;
   lib_stage_metadata?: MetabaseLibSchemaMetadataStage | undefined;
   params?: MetabaseLibSchemaStageNativeParamsList | null | undefined;
   projections?: MetabaseLibSchemaStageNativeProjectionsList | null | undefined;
@@ -4239,6 +4325,7 @@ export interface MetabaseLibSchemaStageNative {
 export type MetabaseLibSchemaStageMbqlMetabaseQueryProcessorUtilAddAliasInfoJoinAliasEscapedMap = {
   [key: string]: string | undefined;
 };
+export type MetabaseLibSchemaStageMbqlLibType = "mbql.stage/mbql";
 export type MetabaseLibSchemaPivotColumnsList = Array<string>;
 export type MetabaseLibSchemaPivotRowsList = Array<string>;
 /** Pivot intent. `:rows` and `:columns` are sequences of UUIDs that reference `:lib/uuid` values on breakouts of the stage that carries this clause. `:show-row-totals` and `:show-column-totals` default to `true` when absent. */
@@ -4485,6 +4572,7 @@ export type MetabaseLibSchemaStageMbqlMetabaseQueryProcessorUtilAddAliasInfoDesi
   { [key: string]: string | undefined };
 export type MetabaseLibSchemaStageMbqlMetabaseQueryProcessorMiddlewareAddImplicitJoinsReusedJoinAliasesList =
   Array<string>;
+export type MetabaseLibSchemaJoinJoinLibType = "mbql/join";
 /** Valid values for the optional `:strategy` key in a join. Note that these are only valid if the current Database supports that specific join type; these match 1:1 with the Database `:features`, e.g. a Database that supports left joins will support the `:left-join` feature. When `:strategy` is not specified, [[default-strategy]] is used. */
 export type MetabaseLibSchemaJoinStrategy = "left-join" | "right-join" | "inner-join" | "full-join";
 export type MetabaseLibSchemaJoinFieldsCase0 = "all" | "none";
@@ -4496,7 +4584,7 @@ export type MetabaseLibSchemaJoinFields =
 export type MetabaseLibSchemaJoinConditions = Array<MetabaseLibSchemaExpressionBoolean>;
 export interface MetabaseLibSchemaJoinJoin {
   fk_join_alias?: string | null | undefined;
-  lib_type?: unknown | undefined;
+  lib_type?: MetabaseLibSchemaJoinJoinLibType | (string & {}) | undefined;
   strategy?: MetabaseLibSchemaJoinStrategy | (string & {}) | undefined;
   fk_field_name?: string | null | undefined;
   metabase_lib_join_replace_alias?: boolean | undefined;
@@ -4535,7 +4623,7 @@ export interface MetabaseLibSchemaStageMbql {
   metabase_query_processor_util_add_alias_info_join_alias__escaped?:
     | MetabaseLibSchemaStageMbqlMetabaseQueryProcessorUtilAddAliasInfoJoinAliasEscapedMap
     | undefined;
-  lib_type: unknown;
+  lib_type: MetabaseLibSchemaStageMbqlLibType;
   lib_stage_metadata?: MetabaseLibSchemaMetadataStage | undefined;
   pivot?: MetabaseLibSchemaPivot | undefined;
   breakout?: MetabaseLibSchemaBreakouts | undefined;
@@ -4611,12 +4699,21 @@ export type MetabaseMetabotContextContextUserIsViewingItemCase0BuffersItemSelect
   MetabaseMetabotContextContextCodeEditorBuffersItemCursor;
 export type MetabaseMetabotContextContextUserIsViewingItemCase0BuffersItemSelection =
   MetabaseMetabotContextContextCodeEditorBuffersItemSelection;
-export type MetabaseMetabotContextContextUserIsViewingItemCase0BuffersItemSource =
-  MetabaseMetabotContextContextCodeEditorBuffersItemSource;
-export type MetabaseMetabotContextContextUserIsViewingItemCase0BuffersItem =
-  MetabaseMetabotContextContextCodeEditorBuffersItem;
+export type MetabaseMetabotContextContextUserIsViewingItemCase0BuffersItemSourceLanguage = "sql";
+export interface MetabaseMetabotContextContextUserIsViewingItemCase0BuffersItemSource {
+  database_id: number | null;
+  language:
+    | MetabaseMetabotContextContextUserIsViewingItemCase0BuffersItemSourceLanguage
+    | (string & {});
+}
+export interface MetabaseMetabotContextContextUserIsViewingItemCase0BuffersItem {
+  cursor: MetabaseMetabotContextContextCodeEditorBuffersItemCursor;
+  id: string;
+  selection?: MetabaseMetabotContextContextCodeEditorBuffersItemSelection | null | undefined;
+  source: MetabaseMetabotContextContextUserIsViewingItemCase0BuffersItemSource;
+}
 export type MetabaseMetabotContextContextUserIsViewingItemCase0BuffersList =
-  Array<MetabaseMetabotContextContextCodeEditorBuffersItem>;
+  Array<MetabaseMetabotContextContextUserIsViewingItemCase0BuffersItem>;
 export type MetabaseMetabotContextContextUserIsViewingItemCase0ChartConfigsItemDataItemColumnsItemType =
   | "boolean"
   | "string"
@@ -4860,12 +4957,21 @@ export type MetabaseMetabotContextContextUserIsViewingItemCase1BuffersItemSelect
   MetabaseMetabotContextContextCodeEditorBuffersItemCursor;
 export type MetabaseMetabotContextContextUserIsViewingItemCase1BuffersItemSelection =
   MetabaseMetabotContextContextCodeEditorBuffersItemSelection;
-export type MetabaseMetabotContextContextUserIsViewingItemCase1BuffersItemSource =
-  MetabaseMetabotContextContextCodeEditorBuffersItemSource;
-export type MetabaseMetabotContextContextUserIsViewingItemCase1BuffersItem =
-  MetabaseMetabotContextContextCodeEditorBuffersItem;
+export type MetabaseMetabotContextContextUserIsViewingItemCase1BuffersItemSourceLanguage = "sql";
+export interface MetabaseMetabotContextContextUserIsViewingItemCase1BuffersItemSource {
+  database_id: number | null;
+  language:
+    | MetabaseMetabotContextContextUserIsViewingItemCase1BuffersItemSourceLanguage
+    | (string & {});
+}
+export interface MetabaseMetabotContextContextUserIsViewingItemCase1BuffersItem {
+  cursor: MetabaseMetabotContextContextCodeEditorBuffersItemCursor;
+  id: string;
+  selection?: MetabaseMetabotContextContextCodeEditorBuffersItemSelection | null | undefined;
+  source: MetabaseMetabotContextContextUserIsViewingItemCase1BuffersItemSource;
+}
 export type MetabaseMetabotContextContextUserIsViewingItemCase1BuffersList =
-  Array<MetabaseMetabotContextContextCodeEditorBuffersItem>;
+  Array<MetabaseMetabotContextContextUserIsViewingItemCase1BuffersItem>;
 export type MetabaseMetabotContextContextUserIsViewingItemCase1ChartConfigsItemDataItemColumnsItemType =
   | "boolean"
   | "string"
@@ -5139,9 +5245,10 @@ export interface CreateMetabotMetabotPromptSuggestionsRegenerateRequest {
   id: number;
 }
 export interface CreateMetabotMetabotPromptSuggestionsRegenerateResponse {}
+export type CreateMetabotSlackEventRequestBodyCase0Type = "url_verification";
 export interface CreateMetabotSlackEventRequestBodyCase0 {
   challenge: string;
-  type: unknown;
+  type: CreateMetabotSlackEventRequestBodyCase0Type;
 }
 export interface CreateMetabotSlackEventRequestBodyCase1EventFilesItem {
   filetype?: string | null | undefined;
@@ -5179,11 +5286,12 @@ export interface CreateMetabotSlackEventRequestBodyCase1Event {
   channel?: string | undefined;
   edited?: CreateMetabotSlackEventRequestBodyCase1EventEdited | undefined;
 }
+export type CreateMetabotSlackEventRequestBodyCase1Type = "event_callback";
 export interface CreateMetabotSlackEventRequestBodyCase1 {
   event: CreateMetabotSlackEventRequestBodyCase1Event;
   event_id?: string | undefined;
   team_id?: string | undefined;
-  type: unknown;
+  type: CreateMetabotSlackEventRequestBodyCase1Type;
 }
 export interface CreateMetabotSlackEventRequestBodyCase2 {
   type: string;
@@ -6427,40 +6535,46 @@ export interface MetabaseTransformsSchemaLookback {
   unit: MetabaseTransformsSchemaLookbackUnit | (string & {});
   value: number;
 }
+export type MetabaseTransformsSchemaCheckpointStrategyType = "checkpoint";
 export interface MetabaseTransformsSchemaCheckpointStrategy {
   checkpoint_filter_field_id?: number | undefined;
   lookback?: MetabaseTransformsSchemaLookback | null | undefined;
-  type: unknown;
+  type: MetabaseTransformsSchemaCheckpointStrategyType | (string & {});
 }
+export type MetabaseTransformsSchemaQuerySourceType = "query";
 /** The `:source` of a query transform: its MBQL 5 query, normalized from legacy MBQL where a client or a serdes export still writes it. */
 export interface MetabaseTransformsSchemaQuerySource {
   query: MetabaseLibSchemaQuery;
   source_incremental_strategy?: MetabaseTransformsSchemaCheckpointStrategy | undefined;
-  type: unknown;
+  type: MetabaseTransformsSchemaQuerySourceType;
 }
 export type MetabaseTransformsSchemaPythonSourceSourceTablesList =
   Array<MetabaseTransformsBaseUtilSourceTableEntry>;
+export type MetabaseTransformsSchemaPythonSourceType = "python";
 /** The `:source` of a Python transform: its script and the tables it reads. */
 export interface MetabaseTransformsSchemaPythonSource {
   body: string;
   source_database?: number | null | undefined;
   source_incremental_strategy?: MetabaseTransformsSchemaCheckpointStrategy | undefined;
   source_tables: MetabaseTransformsSchemaPythonSourceSourceTablesList;
-  type: unknown;
+  type: MetabaseTransformsSchemaPythonSourceType;
 }
 /** The `:source` of a transform, by its `:type`. */
 export type MetabaseTransformsSchemaTransformSource =
   | MetabaseTransformsSchemaQuerySource
   | MetabaseTransformsSchemaPythonSource;
+export type MetabaseTransformsSchemaTableTargetType = "table";
 export interface MetabaseTransformsSchemaTableTarget {
   database?: number | null | undefined;
   name: string;
   schema?: string | null | undefined;
-  type: unknown;
+  type: MetabaseTransformsSchemaTableTargetType;
 }
+export type MetabaseTransformsSchemaAppendConfigType = "append";
 export interface MetabaseTransformsSchemaAppendConfig {
-  type: unknown;
+  type: MetabaseTransformsSchemaAppendConfigType;
 }
+export type MetabaseTransformsSchemaMergeConfigType = "merge";
 /** One column of a merge unique key. Carries a resolved `:field-id` when the target column is known, degrading to a `:name` ref when the target table doesn't exist yet (mirrors `::source-table-entry`). */
 export interface MetabaseTransformsSchemaMergeKeyColumn {
   field_id?: number | null | undefined;
@@ -6470,18 +6584,19 @@ export interface MetabaseTransformsSchemaMergeKeyColumn {
 export type MetabaseTransformsSchemaMergeConfigUniqueKeyList =
   Array<MetabaseTransformsSchemaMergeKeyColumn>;
 export interface MetabaseTransformsSchemaMergeConfig {
-  type: unknown;
+  type: MetabaseTransformsSchemaMergeConfigType;
   unique_key: MetabaseTransformsSchemaMergeConfigUniqueKeyList;
 }
 export type MetabaseTransformsSchemaTargetIncrementalStrategy =
   | MetabaseTransformsSchemaAppendConfig
   | MetabaseTransformsSchemaMergeConfig;
+export type MetabaseTransformsSchemaTableIncrementalTargetType = "table-incremental";
 export interface MetabaseTransformsSchemaTableIncrementalTarget {
   database?: number | null | undefined;
   name: string;
   schema?: string | null | undefined;
   target_incremental_strategy: MetabaseTransformsSchemaTargetIncrementalStrategy;
-  type: unknown;
+  type: MetabaseTransformsSchemaTableIncrementalTargetType;
 }
 export type MetabaseTransformsSchemaTransformTarget =
   | MetabaseTransformsSchemaTableTarget
@@ -6929,7 +7044,8 @@ export type GetAutomagicDashboardRequestEntity =
   | "segment"
   | "table"
   | "transform";
-export type GetAutomagicDashboardRequestShow = unknown | number;
+export type GetAutomagicDashboardRequestShowCase0 = "all";
+export type GetAutomagicDashboardRequestShow = GetAutomagicDashboardRequestShowCase0 | number;
 export interface GetAutomagicDashboardRequest {
   entity: GetAutomagicDashboardRequestEntity | (string & {});
   entity_id_or_query: string;
@@ -9425,15 +9541,17 @@ export interface GetTimelineByIdRequest {
   end?: string | undefined;
 }
 export interface GetTimelineByIdResponse {}
+export type GetTimelineCollectionRequestInclude = "events";
 export interface GetTimelineCollectionRequest {
   /** value must be an integer greater than zero. */
   id: number;
-  include?: unknown | undefined;
+  include?: GetTimelineCollectionRequestInclude | (string & {}) | undefined;
   archived?: boolean | undefined;
 }
 export interface GetTimelineCollectionResponse {}
+export type GetTimelineCollectionRootRequestInclude = "events";
 export interface GetTimelineCollectionRootRequest {
-  include?: unknown | undefined;
+  include?: GetTimelineCollectionRootRequestInclude | (string & {}) | undefined;
   archived?: boolean | undefined;
 }
 export interface GetTimelineCollectionRootResponse {}
@@ -9706,9 +9824,10 @@ export interface PutActionRequest {
   body?: MetabaseActionsSchemaActionUpdateRequest | undefined;
 }
 export interface PutActionResponse {}
+export type MetabaseAgentApiApiDashcardMutationCase0Action = "add";
 export type MetabaseAgentApiApiDashcardMutationCase0DisplaySize = "wide" | "tall" | "full";
 export interface MetabaseAgentApiApiDashcardMutationCase0 {
-  action: unknown;
+  action: MetabaseAgentApiApiDashcardMutationCase0Action;
   /** value must be an integer greater than zero. */
   card_id: number;
   display_size?:
@@ -9718,16 +9837,18 @@ export interface MetabaseAgentApiApiDashcardMutationCase0 {
     | undefined;
   tab_id?: number | null | undefined;
 }
+export type MetabaseAgentApiApiDashcardMutationCase1Action = "add_heading";
 export interface MetabaseAgentApiApiDashcardMutationCase1 {
-  action: unknown;
+  action: MetabaseAgentApiApiDashcardMutationCase1Action;
   display_size?: unknown | null | undefined;
   tab_id?: number | null | undefined;
   /** value must be a non-blank string. */
   text: string;
 }
+export type MetabaseAgentApiApiDashcardMutationCase2Action = "add_text";
 export type MetabaseAgentApiApiDashcardMutationCase2DisplaySize = "wide" | "tall" | "full";
 export interface MetabaseAgentApiApiDashcardMutationCase2 {
-  action: unknown;
+  action: MetabaseAgentApiApiDashcardMutationCase2Action;
   display_size?:
     | MetabaseAgentApiApiDashcardMutationCase2DisplaySize
     | (string & {})
@@ -9737,21 +9858,24 @@ export interface MetabaseAgentApiApiDashcardMutationCase2 {
   /** value must be a non-blank string. */
   text: string;
 }
+export type MetabaseAgentApiApiDashcardMutationCase3Action = "update_text";
 export interface MetabaseAgentApiApiDashcardMutationCase3 {
-  action: unknown;
+  action: MetabaseAgentApiApiDashcardMutationCase3Action;
   /** value must be an integer greater than zero. */
   dashcard_id: number;
   /** value must be a non-blank string. */
   text: string;
 }
+export type MetabaseAgentApiApiDashcardMutationCase4Action = "remove";
 export interface MetabaseAgentApiApiDashcardMutationCase4 {
-  action: unknown;
+  action: MetabaseAgentApiApiDashcardMutationCase4Action;
   /** value must be an integer greater than zero. */
   dashcard_id: number;
 }
+export type MetabaseAgentApiApiDashcardMutationCase5Action = "move";
 export type MetabaseAgentApiApiDashcardMutationCase5Position = "top" | "bottom";
 export interface MetabaseAgentApiApiDashcardMutationCase5 {
-  action: unknown;
+  action: MetabaseAgentApiApiDashcardMutationCase5Action;
   /** value must be an integer greater than zero. */
   dashcard_id: number;
   position: MetabaseAgentApiApiDashcardMutationCase5Position | (string & {});
@@ -9817,33 +9941,37 @@ export interface PutBookmarkOrderingRequest {
 }
 export interface PutBookmarkOrderingResponse {}
 export type PutCacheRequestModel = "root" | "database" | "dashboard" | "question";
+export type MetabaseLibSchemaCacheStrategyNocacheType = "nocache";
 export interface MetabaseLibSchemaCacheStrategyNocache {
   name?: string | null | undefined;
-  type: unknown;
+  type: MetabaseLibSchemaCacheStrategyNocacheType;
 }
+export type MetabaseCacheApiCacheStrategyTtlType = "ttl";
 /** [[::lib.schema/cache-strategy.ttl]] as it may be configured: whole numbers. */
 export interface MetabaseCacheApiCacheStrategyTtl {
   /** value must be an integer greater or equal to than zero. */
   min_duration_ms: number;
   /** value must be an integer greater than zero. */
   multiplier: number;
-  type: unknown;
+  type: MetabaseCacheApiCacheStrategyTtlType;
 }
+export type MetabaseCacheApiCacheStrategyEeDurationType = "duration";
 export type MetabaseCacheApiCacheStrategyEeDurationUnit = "hours" | "minutes" | "seconds" | "days";
 /** [[::lib.schema/cache-strategy.duration]] as it may be configured: a whole number of units. */
 export interface MetabaseCacheApiCacheStrategyEeDuration {
   /** value must be an integer greater than zero. */
   duration: number;
   refresh_automatically?: boolean | null | undefined;
-  type: unknown;
+  type: MetabaseCacheApiCacheStrategyEeDurationType;
   unit: MetabaseCacheApiCacheStrategyEeDurationUnit | (string & {});
 }
+export type MetabaseCacheApiCacheStrategyEeScheduleType = "schedule";
 /** [[::lib.schema/cache-strategy.schedule]] as it may be configured: a valid cron schedule. */
 export interface MetabaseCacheApiCacheStrategyEeSchedule {
   refresh_automatically?: boolean | null | undefined;
   /** value must be a non-blank string. */
   schedule: string;
-  type: unknown;
+  type: MetabaseCacheApiCacheStrategyEeScheduleType;
 }
 /** cache strategy :type must be one of :nocache, :ttl, :duration, :schedule */
 export type MetabaseCacheApiCacheStrategyEe =
@@ -25139,7 +25267,7 @@ function __c37(j: number): any {
         S.Struct({
           prompt: S.optional(S.NullOr(S.String)),
           query: S.optional(S.NullOr(S.String)),
-          source: S.Unknown,
+          source: S.String,
         }),
       ).annotate({ identifier: "CreateEmbedMcpFeedbackRequestConversationData" });
     case 1:
@@ -25549,7 +25677,7 @@ function __c61(j: number): any {
       return S.suspend(() =>
         S.Struct({
           database_id: S.NullOr(S.Number),
-          language: S.Unknown,
+          language: S.String,
         }),
       ).annotate({ identifier: "MetabaseMetabotContextContextCodeEditorBuffersItemSource" });
     case 10:
@@ -25567,7 +25695,7 @@ function __c61(j: number): any {
       return S.suspend(() =>
         S.Struct({
           buffers: __S(1963, __c61, 11),
-          type: S.Unknown,
+          type: S.String,
         }),
       ).annotate({ identifier: "MetabaseMetabotContextContextCodeEditor" });
     case 13:
@@ -26292,7 +26420,7 @@ function __c113(j: number): any {
           amount: S.optional(S.NullOr(S.Number)),
           labels: S.optional(S.NullOr(__S(3648, __c114, 0))),
           metric: S.String,
-          op: S.Unknown,
+          op: S.String,
         }),
       ).annotate({ identifier: "CreateAnalyticsInternalRequestEventsItem" });
     case 1:
@@ -26619,7 +26747,7 @@ function __c138(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          include: S.optional(S.Unknown.pipe(T.Query())),
+          include: S.optional(S.String.pipe(T.Query())),
           database: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           dashboard: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           question: S.optional(__S(160, __c5, 0).pipe(T.Query())),
@@ -26966,7 +27094,7 @@ function __c157(j: number): any {
         S.Struct({
           field_id: S.Number.pipe(T.Body("field-id")),
           id: S.Number,
-          lib_type: S.Unknown.pipe(T.Body("lib/type")),
+          lib_type: S.String.pipe(T.Body("lib/type")),
           name: S.String,
         }),
       ).annotate({ identifier: "MetabaseLibSchemaMetadataColumnRemappingExternal" });
@@ -27065,7 +27193,7 @@ function __c157(j: number): any {
         S.Struct({
           human_readable_values: __S(5043, __c157, 19).pipe(T.Body("human-readable-values")),
           id: S.Number,
-          lib_type: S.Unknown.pipe(T.Body("lib/type")),
+          lib_type: S.String.pipe(T.Body("lib/type")),
           name: S.String,
           values: __S(5043, __c157, 19),
         }),
@@ -27163,7 +27291,7 @@ function __c157(j: number): any {
           ),
           database_type: S.optional(S.NullOr(S.String).pipe(T.Body("database-type"))),
           lib_temporal_unit: S.optional(S.NullOr(S.String).pipe(T.Body("lib/temporal-unit"))),
-          lib_type: S.optional(S.Unknown.pipe(T.Body("lib/type"))),
+          lib_type: S.optional(S.String.pipe(T.Body("lib/type"))),
           database_required: S.optional(S.NullOr(S.Boolean).pipe(T.Body("database-required"))),
           binning_info: S.optional(S.NullOr(__S(5036, __c157, 12)).pipe(T.Body("binning-info"))),
           coercion_strategy: S.optional(S.NullOr(S.String).pipe(T.Body("coercion-strategy"))),
@@ -27376,7 +27504,7 @@ function __c157(j: number): any {
           ),
           remapped_from: S.optional(S.NullOr(S.String)),
           lib_temporal_unit: S.optional(S.NullOr(S.String).pipe(T.Body("lib/temporal-unit"))),
-          lib_type: S.optional(S.Unknown.pipe(T.Body("lib/type"))),
+          lib_type: S.optional(S.String.pipe(T.Body("lib/type"))),
           database_required: S.optional(S.NullOr(S.Boolean)),
           remapped_from_index: S.optional(S.NullOr(S.Number)),
           settings: S.optional(S.NullOr(S.Unknown)),
@@ -27643,7 +27771,7 @@ function __c158(j: number): any {
           qp_non_default_parameterized_: S.optional(
             S.Boolean.pipe(T.Body("qp/non-default-parameterized?")),
           ),
-          lib_type: S.optional(S.Unknown.pipe(T.Body("lib/type"))),
+          lib_type: S.optional(S.String.pipe(T.Body("lib/type"))),
           pivot_rows_2: S.optional(S.NullOr(__S(160, __c5, 0)).pipe(T.Body("pivot_rows"))),
           settings: S.optional(__S(5032, __c157, 8)),
           constraints: S.optional(__S(5033, __c157, 9)),
@@ -27734,7 +27862,7 @@ function __c158(j: number): any {
           qp_non_default_parameterized_: S.optional(
             S.Boolean.pipe(T.Body("qp/non-default-parameterized?")),
           ),
-          lib_type: S.optional(S.Unknown.pipe(T.Body("lib/type"))),
+          lib_type: S.optional(S.String.pipe(T.Body("lib/type"))),
           pivot_rows_2: S.optional(S.NullOr(__S(160, __c5, 0)).pipe(T.Body("pivot_rows"))),
           settings: S.optional(__S(5032, __c157, 8)),
           constraints: S.optional(__S(5033, __c157, 9)),
@@ -32709,7 +32837,7 @@ function __c552(j: number): any {
           qp_non_default_parameterized_: S.optional(
             S.Boolean.pipe(T.Body("qp/non-default-parameterized?")),
           ),
-          lib_type: S.optional(S.Unknown.pipe(T.Body("lib/type"))),
+          lib_type: S.optional(S.String.pipe(T.Body("lib/type"))),
           pivot_rows_2: S.optional(S.NullOr(__S(160, __c5, 0)).pipe(T.Body("pivot_rows"))),
           settings: S.optional(__S(5032, __c157, 8)),
           constraints: S.optional(__S(5033, __c157, 9)),
@@ -33193,7 +33321,7 @@ function __c586(j: number): any {
           qp_non_default_parameterized_: S.optional(
             S.Boolean.pipe(T.Body("qp/non-default-parameterized?")),
           ),
-          lib_type: S.optional(S.Unknown.pipe(T.Body("lib/type"))),
+          lib_type: S.optional(S.String.pipe(T.Body("lib/type"))),
           pivot_rows_2: S.optional(S.NullOr(__S(160, __c5, 0)).pipe(T.Body("pivot_rows"))),
           settings: S.optional(__S(5032, __c157, 8)),
           constraints: S.optional(__S(5033, __c157, 9)),
@@ -33403,7 +33531,7 @@ function __c595(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.Number.pipe(T.Label()),
-          include: S.optional(S.Unknown.pipe(T.Query())),
+          include: S.optional(S.String.pipe(T.Query())),
           archived: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/timeline/collection/{id}", code: 200 })),
       ).annotate({ identifier: "GetTimelineCollectionRequest" });
@@ -33414,7 +33542,7 @@ function __c596(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          include: S.optional(S.Unknown.pipe(T.Query())),
+          include: S.optional(S.String.pipe(T.Query())),
           archived: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/timeline/collection/root", code: 200 })),
       ).annotate({ identifier: "GetTimelineCollectionRootRequest" });
@@ -33441,7 +33569,7 @@ function __c597(j: number): any {
           qp_non_default_parameterized_: S.optional(
             S.Boolean.pipe(T.Body("qp/non-default-parameterized?")),
           ),
-          lib_type: S.optional(S.Unknown.pipe(T.Body("lib/type"))),
+          lib_type: S.optional(S.String.pipe(T.Body("lib/type"))),
           pivot_rows_2: S.optional(S.NullOr(__S(160, __c5, 0)).pipe(T.Body("pivot_rows"))),
           settings: S.optional(__S(5032, __c157, 8)),
           constraints: S.optional(__S(5033, __c157, 9)),
