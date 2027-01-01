@@ -77,6 +77,7 @@ export interface MutationResponse {
   result: unknown;
   logLines: MutationResponseLogLinesList;
   errorData?: unknown | undefined;
+  /** Commit timestamp as a base64-encoded little-endian uint64. After decoding both timestamps, the stream has caught up when endVersion.ts reaches or exceeds this value. */
   ts?: string | null | undefined;
 }
 export interface SendEventRequest {
@@ -87,6 +88,7 @@ export interface SendEventResponse {}
 export interface StateVersion {
   querySet: number;
   identity: number;
+  /** State timestamp as a base64-encoded little-endian uint64. Decode to bigint before comparing. */
   ts: string;
 }
 export type QueryUpdatedType = "QueryUpdated";
@@ -178,7 +180,7 @@ export const sendEvent: (
   input: __S(15, __c0, 15) as any as S.Schema<SendEventRequest>,
 }));
 
-/** Read query results, removals and identity changes together in one stream for the session. */
+/** Read query results, removals and identity changes in one continuous stream per session. Stopping and restarting the stream can lose queued updates. */
 export const transitions: () => Stream.Stream<
   Result.Result<TransitionsRequest, SyncError>,
   SyncError,

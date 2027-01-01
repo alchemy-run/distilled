@@ -270,16 +270,22 @@ produces a failed result and the stream continues. The example stops on
 the first such failure because later updates may depend on the missed one.
 A query that throws produces a normal `QueryFailed` update.
 
-Keep one `Sync.transitions()` stream running for the session. Handle login
-confirmations and query results in that same stream. A single transition
-can contain both. Send `{ type: "Remove", queryId: 0 }` in `modifications`
-to stop one subscription while keeping the others.
+Keep one `Sync.transitions()` stream running for the session. A single
+transition can confirm a login and deliver query results. Stopping after
+the login confirmation and starting a new stream on the same session can
+lose queued updates. To stop just one subscription, send
+`{ type: "Remove", queryId: 0 }` in `modifications`.
 
 The session sends concurrent subscription and login changes in sequence.
 If one change depends on another, await the first before starting the next.
 Arguments and results use Convex's JSON encoding. Use `mutation` and
 `action` for calls with one reply. Check `success` before using `result`.
-A mutation's reply can arrive before its changes reach the stream.
+
+A mutation's reply can arrive before its changes reach the stream. If a
+successful reply includes `ts`, the stream has caught up once
+`endVersion.ts` reaches or exceeds that timestamp. Both fields encode a
+little-endian unsigned 64-bit integer in base64. Decode them to `bigint`
+before comparing them. String comparison can give the wrong order.
 
 Pass the URL directly as above, or use `Sync.connect()` with a
 `Convex.fromDeployment` layer. Either way, the session starts anonymously.
@@ -287,8 +293,11 @@ Before adding a system query, call
 `yield* Sync.authenticate({ tokenType: "Admin", value: adminKey })` with a
 redacted deployment key. Only an admin can pass `impersonating`. For a
 user, pass `{ tokenType: "User", value: jwt }` with a redacted JWT. Call
-`Sync.authenticate` again with a fresh JWT before it expires. Otherwise
-Convex can end the session with `AuthError` on the next query update.
+`Sync.authenticate` again with a fresh JWT before it expires. After expiry,
+the next query update, mutation or action can end the session. The SDK
+reports `AuthError` if it receives Convex's error message. If the socket
+closes first, you may only see `Closed`.
+
 Sign out with `yield* Sync.authenticate({ tokenType: "None" })`.
 
 `Sync.authenticate` returns when it sends the request. Convex confirms

@@ -8,6 +8,7 @@ import * as Socket from "effect/socket/Socket";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 import { describe, expect, test } from "vitest";
+import { fromDeployment } from "../src/credentials.ts";
 import { syncWire } from "../src/sync-protocol.ts";
 import * as Sync from "../src/sync.ts";
 
@@ -40,6 +41,33 @@ describe("Convex sync session", () => {
     expect(await send("ModifyQuerySet", { modifications: [] })).toMatchObject({
       baseVersion: 1,
       newVersion: 2,
+    });
+  });
+  test.each([
+    ["a mismatched starting query set", { querySet: 0 }, {}],
+    ["a mismatched starting identity", { identity: 0 }, {}],
+    ["a query set moving backwards", {}, { querySet: 0 }],
+    ["an identity moving backwards", {}, { identity: 0 }],
+    ["a query set the client never sent", {}, { querySet: 2 }],
+    ["an identity the client never sent", {}, { identity: 2 }],
+  ] as const)("rejects %s", async (_, start, end) => {
+    const wire = syncWire();
+    const current = { ...transition.endVersion, querySet: 1, identity: 1 };
+    const receive = (startVersion: typeof initial, endVersion: typeof initial) =>
+      Effect.runPromise(wire.decode(JSON.stringify({ ...transition, startVersion, endVersion })));
+    await Effect.runPromise(
+      wire.encode({
+        _tag: "Notification",
+        method: "ModifyQuerySet",
+        payload: { modifications: [] },
+      }),
+    );
+    await Effect.runPromise(
+      wire.encode({ _tag: "Notification", method: "Authenticate", payload: { tokenType: "None" } }),
+    );
+    await expect(receive(initial, current)).resolves.toHaveLength(1);
+    await expect(receive({ ...current, ...start }, { ...current, ...end })).rejects.toMatchObject({
+      reason: "InvalidMessage",
     });
   });
   test("reassembles split transitions, then refuses a gap in the stream", async () => {
@@ -94,6 +122,35 @@ const session = <A, E>(peer: Peer, program: Effect.Effect<A, E, Sync.SyncConnect
     Effect.provide(ResponseValidation.strict),
     Effect.provideService(Socket.WebSocketConstructor, () => peer),
   );
+
+test("connect uses the deployment URL and starts anonymously even with a deployment key", async () => {
+  const peer = new Peer();
+  const connections: Array<[string, unknown]> = [];
+  const sent: unknown[] = [];
+  peer.send = (frame) => sent.push(JSON.parse(String(frame)));
+  await Effect.runPromise(
+    Effect.void.pipe(
+      Effect.provide(Sync.connect()),
+      Effect.provide(
+        fromDeployment({ url: "https://test.convex.cloud/", token: Redacted.make("key") }),
+      ),
+      Effect.provideService(Socket.WebSocketConstructor, (url, options) => {
+        connections.push([url, options]);
+        return peer;
+      }),
+    ),
+  );
+  expect(connections).toEqual([["wss://test.convex.cloud/api/1.52.0/sync", undefined]]);
+  expect(sent).toEqual([
+    {
+      type: "Connect",
+      sessionId: expect.any(String),
+      connectionCount: 0,
+      lastCloseReason: null,
+      clientTs: expect.any(Number),
+    },
+  ]);
+});
 
 test.each(["single", "split"])("limits a %s transition by its UTF-8 size", async (kind) => {
   const update = {
