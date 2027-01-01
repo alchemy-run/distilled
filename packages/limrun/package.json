@@ -103,14 +103,13 @@
   },
   "devDependencies": {
     "@distilled.cloud/dev": "workspace:*",
-    "@types/node": "catalog:",
-    "yaml": "catalog:"
+    "@types/node": "catalog:"
   },
   "peerDependencies": {
     "effect": "catalog:"
   },
   "distilled": {
-    "generatedAt": "2026-12-31",
-    "specUpdatedAt": "2026-12-09"
+    "generatedAt": "2027-01-01",
+    "specUpdatedAt": "2027-01-01"
   }
 }

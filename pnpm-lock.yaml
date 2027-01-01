@@ -1814,9 +1814,6 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
-      yaml:
-        specifier: 'catalog:'
-        version: 2.9.1
 
   packages/line:
     dependencies:
