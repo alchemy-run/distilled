@@ -137,7 +137,7 @@ export const action: (
   }),
 );
 
-/** Set the identity for this socket. Use None to clear it. The next transition confirms the identity change. */
+/** Set the identity for this socket. Watch endVersion.identity advance in the transition stream. Renew a user JWT before it expires. Use None to sign out. */
 export const authenticate: (
   input: AuthenticateRequest,
 ) => Effect.Effect<void, SyncError, SyncConnection> = /*@__PURE__*/ Duplex.notify(() => ({
@@ -178,7 +178,7 @@ export const sendEvent: (
   input: __S(15, __c0, 15) as any as S.Schema<SendEventRequest>,
 }));
 
-/** Ordered query results, removals and version changes for this connection. Use one reader per session. */
+/** Read query results, removals and identity changes together in one stream for the session. */
 export const transitions: () => Stream.Stream<
   Result.Result<TransitionsRequest, SyncError>,
   SyncError,

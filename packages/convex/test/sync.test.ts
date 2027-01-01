@@ -1,3 +1,4 @@
+import * as MaxMessageBytes from "@distilled.cloud/core/max-message-bytes";
 import * as ResponseValidation from "@distilled.cloud/core/response-validation";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -93,6 +94,36 @@ const session = <A, E>(peer: Peer, program: Effect.Effect<A, E, Sync.SyncConnect
     Effect.provide(ResponseValidation.strict),
     Effect.provideService(Socket.WebSocketConstructor, () => peer),
   );
+
+test.each(["single", "split"])("limits a %s transition by its UTF-8 size", async (kind) => {
+  const update = {
+    type: "QueryUpdated",
+    queryId: 0,
+    value: "茶".repeat(200),
+    logLines: [],
+    journal: null,
+  };
+  const text = JSON.stringify({ ...transition, modifications: [update] });
+  const bytes = new TextEncoder().encode(text).length;
+  const mid = text.indexOf("茶") + 100;
+  const frames =
+    kind === "single" ? [text] : [chunk(0, text.slice(0, mid)), chunk(1, text.slice(mid))];
+  const read = (limit: number) => {
+    const peer = new Peer();
+    const program = Effect.gen(function* () {
+      for (const data of frames) peer.dispatchEvent(new MessageEvent("message", { data }));
+      return yield* Stream.runCollect(Stream.take(Sync.transitions(), 1));
+    });
+    return Effect.runPromise(
+      session(peer, program).pipe(Effect.provide(MaxMessageBytes.of(limit))),
+    );
+  };
+  await expect(read(bytes)).resolves.toMatchObject([{ success: { modifications: [update] } }]);
+  await expect(read(bytes - 1)).rejects.toMatchObject({
+    reason: "InvalidMessage",
+    message: expect.stringContaining(`${bytes - 1} bytes`),
+  });
+});
 
 test.each([
   ["ModifyQuerySet", Sync.modifyQuerySet({ modifications: [] })],

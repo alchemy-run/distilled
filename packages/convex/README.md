@@ -270,9 +270,11 @@ produces a failed result and the stream continues. The example stops on
 the first such failure because later updates may depend on the missed one.
 A query that throws produces a normal `QueryFailed` update.
 
-Use one reader for the session. Each transition groups query updates,
-failures and removals by query ID. Send `{ type: "Remove", queryId: 0 }`
-in `modifications` to stop one subscription while keeping the others.
+Keep one `Sync.transitions()` stream running for the session. Handle login
+confirmations and query results in that same stream. A single transition
+can contain both. Send `{ type: "Remove", queryId: 0 }` in `modifications`
+to stop one subscription while keeping the others.
+
 The session sends concurrent subscription and login changes in sequence.
 If one change depends on another, await the first before starting the next.
 Arguments and results use Convex's JSON encoding. Use `mutation` and
@@ -284,10 +286,14 @@ Pass the URL directly as above, or use `Sync.connect()` with a
 Before adding a system query, call
 `yield* Sync.authenticate({ tokenType: "Admin", value: adminKey })` with a
 redacted deployment key. Only an admin can pass `impersonating`. For a
-user, pass `{ tokenType: "User", value: jwt }` with a redacted JWT.
+user, pass `{ tokenType: "User", value: jwt }` with a redacted JWT. Call
+`Sync.authenticate` again with a fresh JWT before it expires. Otherwise
+Convex can end the session with `AuthError` on the next query update.
 Sign out with `yield* Sync.authenticate({ tokenType: "None" })`.
-Authentication takes effect on the server asynchronously. An `AuthError`
-includes Convex's message and, when available, the identity version in
+
+`Sync.authenticate` returns when it sends the request. Convex confirms
+the change when `endVersion.identity` advances. An `AuthError` includes
+Convex's message and, when available, the identity version in
 `baseVersion`. If present, `authUpdateAttempted` tells you whether the
 error occurred during a login attempt.
 
@@ -295,9 +301,22 @@ The session buffers up to 1,024 transitions even before the first read.
 Start reading early if you need live updates. If the queue overflows, the
 stream fails with `reason: "Overflow"`. Mutations and actions still work.
 
-To bound memory while reassembling a split transition, the SDK accepts
-up to 65,536 parts and 67,108,864 UTF-16 code units per transition.
-These limits apply only to split messages.
+The SDK limits each incoming message and each reassembled transition to
+100 MiB by default. A transition can have at most 65,536 parts. Exceeding
+either limit ends the session and fails pending calls with
+`reason: "InvalidMessage"`. A pending mutation may already have committed.
+To change the byte limit, add `@distilled.cloud/core` to your dependencies
+and provide `MaxMessageBytes` when opening the session.
+
+```ts
+import * as Sync from "@distilled.cloud/convex/unstable/sync";
+import * as MaxMessageBytes from "@distilled.cloud/core/max-message-bytes";
+import { Layer } from "effect";
+
+const session = Sync.connect({ url: "https://happy-otter-123.convex.cloud" }).pipe(
+  Layer.provide(MaxMessageBytes.of(150 * 1024 * 1024)),
+);
+```
 
 The scope closes the socket. A disconnect or 60 seconds without a message
 (including pings) fails pending calls. Check `SyncError.reason` for

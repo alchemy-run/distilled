@@ -1,4 +1,5 @@
 import * as Duplex from "@distilled.cloud/core/duplex";
+import { DEFAULT_MAX_MESSAGE_BYTES } from "@distilled.cloud/core/max-message-bytes";
 import * as Schema from "@distilled.cloud/core/schema-lite-typed";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -40,14 +41,13 @@ export const SyncProtocol: Duplex.Protocol<SyncConnection, SyncError> = {
   timedOut: (type) => syncError("Timeout", "No Convex reply to " + type),
 };
 
-// Bound memory during reassembly, including the array of tiny or empty parts.
-// These are SDK limits. String length counts UTF-16 code units.
+// Bound the parts array even when the chunks are tiny or empty.
 const maxChunkParts = 65_536;
-const maxChunkedLength = 64 * 1024 * 1024;
+const encoder = /*@__PURE__*/ new TextEncoder();
 
 // The query set and identity advance independently. The server may acknowledge
 // several changes in one transition, so track sent and received versions separately.
-export const syncWire = (): Duplex.Wire<SyncError> => {
+export const syncWire = (limit = DEFAULT_MAX_MESSAGE_BYTES): Duplex.Wire<SyncError> => {
   let querySet = 0;
   let identity = 0;
   let version: StateVersion = { querySet: 0, identity: 0, ts: "AAAAAAAAAAA=" };
@@ -111,11 +111,9 @@ export const syncWire = (): Duplex.Wire<SyncError> => {
             return yield* Effect.fail(
               invalidMessage("Missing or out-of-order Convex transition chunk"),
             );
-          chunks.size += chunk.length;
-          if (chunks.size > maxChunkedLength)
-            return yield* Effect.fail(
-              invalidMessage(`Convex transition exceeds ${maxChunkedLength} UTF-16 code units`),
-            );
+          chunks.size += encoder.encode(chunk).byteLength;
+          if (chunks.size > limit)
+            return yield* Effect.fail(invalidMessage(`Convex transition exceeds ${limit} bytes`));
           chunks.parts.push(chunk);
           if (chunks.parts.length < totalParts) return [];
           const { parts } = chunks;
@@ -169,7 +167,17 @@ export const syncWire = (): Duplex.Wire<SyncError> => {
       }),
   });
   return {
-    decode: json.decode,
+    decode: (frame) => {
+      // A UTF-16 code unit takes at most three UTF-8 bytes. Avoid copying small frames.
+      if (
+        frame.length > limit ||
+        (typeof frame === "string" &&
+          frame.length * 3 > limit &&
+          encoder.encode(frame).byteLength > limit)
+      )
+        return Effect.fail(invalidMessage(`Convex message exceeds ${limit} bytes`));
+      return json.decode(frame);
+    },
     encode: (message) =>
       json.encode(message).pipe(
         Effect.map((frame) => {

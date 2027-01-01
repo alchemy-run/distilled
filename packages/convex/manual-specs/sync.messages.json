@@ -179,7 +179,7 @@
       "name": "Authenticate",
       "type": "Authenticate",
       "kind": "notification",
-      "description": "Set the identity for this socket. Use None to clear it. The next transition confirms the identity change.",
+      "description": "Set the identity for this socket. Watch endVersion.identity advance in the transition stream. Renew a user JWT before it expires. Use None to sign out.",
       "input": {
         "$ref": "#/schemas/AuthenticateRequest"
       }
@@ -311,7 +311,7 @@
       "name": "Transitions",
       "kind": "event",
       "type": "Transition",
-      "description": "Ordered query results, removals and version changes for this connection. Use one reader per session.",
+      "description": "Read query results, removals and identity changes together in one stream for the session.",
       "input": {
         "type": "object",
         "properties": {

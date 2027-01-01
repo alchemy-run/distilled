@@ -2,6 +2,7 @@
 
 import * as Duplex from "@distilled.cloud/core/duplex";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import * as MaxMessageBytes from "@distilled.cloud/core/max-message-bytes";
 import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import { SchemaMismatch, withholdActual } from "@distilled.cloud/core/response-validation";
 import { closeOf, openWebSocket, toWebSocketUrl } from "@distilled.cloud/core/websocket";
@@ -58,6 +59,8 @@ export function connect(options?: { readonly url?: string }) {
           }),
         );
       const baseUrl = yield* checkBaseUrl("Convex deployment url", deploymentUrl);
+      const limit = MaxMessageBytes.resolve(yield* Effect.context<never>(), undefined);
+      if (typeof limit !== "number") return yield* new ConfigError({ message: limit.invalid });
       const url = toWebSocketUrl(baseUrl) + "/api/1.52.0/sync";
       const closed = socketFailure("Closed");
       const socket = yield* openWebSocket(url).pipe(Effect.mapError(socketFailure("OpenFailed")));
@@ -79,7 +82,7 @@ export function connect(options?: { readonly url?: string }) {
       yield* socket.write(hello).pipe(Effect.mapError(closed));
       const connection = yield* Duplex.open<SyncError>({
         events: EVENTS(),
-        wire: syncWire(),
+        wire: syncWire(limit),
         transport: {
           // As in the Convex client, any frame (including Ping) resets the idle timer.
           pull: socket.pull.pipe(
