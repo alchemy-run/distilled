@@ -52,7 +52,6 @@ export interface ChangeStatusResponseNewStatusAuthorCase0OauthApp {
 /** The agent of the author that wrote the event, shown as "<agent>, agent of <author>" */
 export interface ChangeStatusResponseNewStatusAuthorCase0Agent {
   name: string;
-  fullname: string;
   avatarUrl: string;
 }
 export type ChangeStatusResponseNewStatusAuthorCase0Plan =
@@ -5855,7 +5854,6 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          fullname: S.String,
           avatarUrl: S.String,
         }),
       ).annotate({ identifier: "ChangeStatusResponseNewStatusAuthorCase0Agent" });
