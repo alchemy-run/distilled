@@ -13,6 +13,7 @@ import { describe, expect, test } from "vitest";
 import * as Duplex from "../src/duplex.ts";
 import { SensitiveValue } from "../src/protocol-rest.ts";
 import * as ResponseValidation from "../src/response-validation.ts";
+import { SchemaMismatch } from "../src/response-validation.ts";
 import * as S from "../src/schema-lite.ts";
 import * as T from "../src/trait.ts";
 import { applyErrorMatchers } from "../src/trait.ts";
@@ -287,7 +288,7 @@ describe("asks", () => {
         });
         yield* say({ id: 1, method: "fs/read", params: { path: "/a" } });
         expect((yield* next).error).toEqual({ code: -32601, message: "Method not found" });
-        yield* say({ id: 2, method: "session/request_permission", params: { tool: 1 } });
+        yield* say({ id: 2, method: "session/request_permission", params: { tool: 987654 } });
         expect((yield* next).error.code).toBe(-32602);
         yield* say({ id: 3, method: "session/request_permission", params: { tool: "ls" } });
         expect((yield* next).error).toEqual({ code: -32603, message: "Internal error" });
@@ -296,8 +297,13 @@ describe("asks", () => {
       }).pipe(Effect.provide(Logger.layer([logger]))),
     );
     expect(logged).toEqual([
+      [
+        "Refused a session/request_permission request that can't be read",
+        expect.any(SchemaMismatch),
+      ],
       ["The handler of session/request_permission crashed", new Error("secret detail")],
     ]);
+    expect(String((logged[0] as unknown[])[1])).not.toContain("987654");
   });
 
   test("a slow handler holds up nothing else", () =>
@@ -431,8 +437,10 @@ describe("failures are typed", () => {
       }),
     ));
 
-  test("a defect while reading ends the connection", () =>
-    scoped(
+  test("a defect while reading ends the connection, with a warning", async () => {
+    const logged: unknown[] = [];
+    const logger = Logger.make(({ logLevel, message }) => logged.push([logLevel, message]));
+    await scoped(
       Effect.gen(function* () {
         const { on, next, crash, closes } = yield* connectPeer();
         const fiber = yield* Effect.forkChild(Effect.flip(on(newSession({ cwd: "/" }))));
@@ -443,8 +451,12 @@ describe("failures are typed", () => {
         expect(yield* Effect.flip(on(Stream.runDrain(updates())))).toEqual(crashed);
         expect(yield* Effect.flip(on(newSession({ cwd: "/" })))).toEqual(crashed);
         expect(closes()).toBe(1);
-      }),
-    ));
+      }).pipe(Effect.provide(Logger.layer([logger]))),
+    );
+    expect(logged).toEqual([
+      ["Warn", ["Closed the connection: reading a message crashed", new Error("bug")]],
+    ]);
+  });
 
   test("a clean close ends event streams and fails waiting requests", () =>
     scoped(
