@@ -1,0 +1,12 @@
+{
+  "description": "The Keys API serves both Key Vault (`*.vault.azure.net`) and Managed HSM (`*.managedhsm.azure.net`). A Managed HSM only accepts Microsoft Entra ID tokens for the `https://managedhsm.azure.net` audience (Microsoft Learn: \"Azure Managed HSM access control\"). The spec names only the Key Vault audience; keep it for vaults and use the Managed HSM audience for Managed HSM endpoints.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.azure.keyvault_keys#KeyvaultKeys/traits/com.azure.protocols#audienceByHost",
+      "value": {
+        ".managedhsm.azure.net": "https://managedhsm.azure.net/.default"
+      }
+    }
+  ]
+}

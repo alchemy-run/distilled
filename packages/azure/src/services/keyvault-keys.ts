@@ -1218,6 +1218,7 @@ function __c0(j: number): any {
             hostRaw: ["vaultBaseUrl"],
             apiVersion: "2026-04-01",
             audience: "https://vault.azure.net/.default",
+            audienceByHost: { ".managedhsm.azure.net": "https://managedhsm.azure.net/.default" },
           }),
         ),
       ).annotate({ identifier: "GetKeyAttestationRequest" });
@@ -1239,6 +1240,7 @@ function __c1(j: number): any {
             hostRaw: ["vaultBaseUrl"],
             apiVersion: "2026-04-01",
             audience: "https://vault.azure.net/.default",
+            audienceByHost: { ".managedhsm.azure.net": "https://managedhsm.azure.net/.default" },
           }),
         ),
       ).annotate({ identifier: "GetKeyRotationPolicyRequest" });
@@ -1304,6 +1306,7 @@ function __c3(j: number): any {
             apiVersion: "2026-04-01",
             nextLink: "nextLink",
             audience: "https://vault.azure.net/.default",
+            audienceByHost: { ".managedhsm.azure.net": "https://managedhsm.azure.net/.default" },
           }),
         ),
       ).annotate({ identifier: "GetKeysRequest" });
@@ -1350,6 +1353,7 @@ function __c5(j: number): any {
             apiVersion: "2026-04-01",
             nextLink: "nextLink",
             audience: "https://vault.azure.net/.default",
+            audienceByHost: { ".managedhsm.azure.net": "https://managedhsm.azure.net/.default" },
           }),
         ),
       ).annotate({ identifier: "GetKeyVersionsRequest" });
@@ -1371,6 +1375,7 @@ function __c6(j: number): any {
             hostRaw: ["vaultBaseUrl"],
             apiVersion: "2026-04-01",
             audience: "https://vault.azure.net/.default",
+            audienceByHost: { ".managedhsm.azure.net": "https://managedhsm.azure.net/.default" },
           }),
         ),
       ).annotate({ identifier: "GetRandomBytesRequest" });
@@ -1403,6 +1408,7 @@ function __c7(j: number): any {
             hostRaw: ["vaultBaseUrl"],
             apiVersion: "2026-04-01",
             audience: "https://vault.azure.net/.default",
+            audienceByHost: { ".managedhsm.azure.net": "https://managedhsm.azure.net/.default" },
           }),
         ),
       ).annotate({ identifier: "ImportKeyRequest" });
@@ -1424,6 +1430,7 @@ function __c8(j: number): any {
             hostRaw: ["vaultBaseUrl"],
             apiVersion: "2026-04-01",
             audience: "https://vault.azure.net/.default",
+            audienceByHost: { ".managedhsm.azure.net": "https://managedhsm.azure.net/.default" },
           }),
         ),
       ).annotate({ identifier: "PurgeDeletedKeyRequest" });
@@ -1447,6 +1454,7 @@ function __c9(j: number): any {
             hostRaw: ["vaultBaseUrl"],
             apiVersion: "2026-04-01",
             audience: "https://vault.azure.net/.default",
+            audienceByHost: { ".managedhsm.azure.net": "https://managedhsm.azure.net/.default" },
           }),
         ),
       ).annotate({ identifier: "RecoverDeletedKeyRequest" });
@@ -1472,6 +1480,7 @@ function __c10(j: number): any {
             hostRaw: ["vaultBaseUrl"],
             apiVersion: "2026-04-01",
             audience: "https://vault.azure.net/.default",
+            audienceByHost: { ".managedhsm.azure.net": "https://managedhsm.azure.net/.default" },
           }),
         ),
       ).annotate({ identifier: "ReleaseRequest" });
@@ -1493,6 +1502,7 @@ function __c11(j: number): any {
             hostRaw: ["vaultBaseUrl"],
             apiVersion: "2026-04-01",
             audience: "https://vault.azure.net/.default",
+            audienceByHost: { ".managedhsm.azure.net": "https://managedhsm.azure.net/.default" },
           }),
         ),
       ).annotate({ identifier: "RestoreKeyRequest" });
@@ -1514,6 +1524,7 @@ function __c12(j: number): any {
             hostRaw: ["vaultBaseUrl"],
             apiVersion: "2026-04-01",
             audience: "https://vault.azure.net/.default",
+            audienceByHost: { ".managedhsm.azure.net": "https://managedhsm.azure.net/.default" },
           }),
         ),
       ).annotate({ identifier: "BackupKeyRequest" });
@@ -1545,6 +1556,7 @@ function __c14(j: number): any {
             hostRaw: ["vaultBaseUrl"],
             apiVersion: "2026-04-01",
             audience: "https://vault.azure.net/.default",
+            audienceByHost: { ".managedhsm.azure.net": "https://managedhsm.azure.net/.default" },
           }),
         ),
       ).annotate({ identifier: "RotateKeyRequest" });
@@ -1570,6 +1582,7 @@ function __c15(j: number): any {
             hostRaw: ["vaultBaseUrl"],
             apiVersion: "2026-04-01",
             audience: "https://vault.azure.net/.default",
+            audienceByHost: { ".managedhsm.azure.net": "https://managedhsm.azure.net/.default" },
           }),
         ),
       ).annotate({ identifier: "SecureunwrapkeyRequest" });
@@ -1605,6 +1618,7 @@ function __c17(j: number): any {
             hostRaw: ["vaultBaseUrl"],
             apiVersion: "2026-04-01",
             audience: "https://vault.azure.net/.default",
+            audienceByHost: { ".managedhsm.azure.net": "https://managedhsm.azure.net/.default" },
           }),
         ),
       ).annotate({ identifier: "SecurewrapkeyRequest" });
@@ -1629,6 +1643,7 @@ function __c18(j: number): any {
             hostRaw: ["vaultBaseUrl"],
             apiVersion: "2026-04-01",
             audience: "https://vault.azure.net/.default",
+            audienceByHost: { ".managedhsm.azure.net": "https://managedhsm.azure.net/.default" },
           }),
         ),
       ).annotate({ identifier: "SignRequest" });
@@ -1656,6 +1671,7 @@ function __c19(j: number): any {
             hostRaw: ["vaultBaseUrl"],
             apiVersion: "2026-04-01",
             audience: "https://vault.azure.net/.default",
+            audienceByHost: { ".managedhsm.azure.net": "https://managedhsm.azure.net/.default" },
           }),
         ),
       ).annotate({ identifier: "UnwrapKeyRequest" });
@@ -1682,6 +1698,7 @@ function __c20(j: number): any {
             hostRaw: ["vaultBaseUrl"],
             apiVersion: "2026-04-01",
             audience: "https://vault.azure.net/.default",
+            audienceByHost: { ".managedhsm.azure.net": "https://managedhsm.azure.net/.default" },
           }),
         ),
       ).annotate({ identifier: "UpdateKeyRequest" });
@@ -1711,6 +1728,7 @@ function __c21(j: number): any {
             hostRaw: ["vaultBaseUrl"],
             apiVersion: "2026-04-01",
             audience: "https://vault.azure.net/.default",
+            audienceByHost: { ".managedhsm.azure.net": "https://managedhsm.azure.net/.default" },
           }),
         ),
       ).annotate({ identifier: "UpdateKeyRotationPolicyRequest" });
@@ -1736,6 +1754,7 @@ function __c22(j: number): any {
             hostRaw: ["vaultBaseUrl"],
             apiVersion: "2026-04-01",
             audience: "https://vault.azure.net/.default",
+            audienceByHost: { ".managedhsm.azure.net": "https://managedhsm.azure.net/.default" },
           }),
         ),
       ).annotate({ identifier: "VerifyRequest" });
@@ -1769,6 +1788,7 @@ function __c23(j: number): any {
             hostRaw: ["vaultBaseUrl"],
             apiVersion: "2026-04-01",
             audience: "https://vault.azure.net/.default",
+            audienceByHost: { ".managedhsm.azure.net": "https://managedhsm.azure.net/.default" },
           }),
         ),
       ).annotate({ identifier: "WrapKeyRequest" });
@@ -1798,6 +1818,7 @@ function __c24(j: number): any {
             hostRaw: ["vaultBaseUrl"],
             apiVersion: "2026-04-01",
             audience: "https://vault.azure.net/.default",
+            audienceByHost: { ".managedhsm.azure.net": "https://managedhsm.azure.net/.default" },
           }),
         ),
       ).annotate({ identifier: "CreateKeyRequest" });
@@ -1932,6 +1953,7 @@ function __c30(j: number): any {
             hostRaw: ["vaultBaseUrl"],
             apiVersion: "2026-04-01",
             audience: "https://vault.azure.net/.default",
+            audienceByHost: { ".managedhsm.azure.net": "https://managedhsm.azure.net/.default" },
           }),
         ),
       ).annotate({ identifier: "DecryptRequest" });
@@ -1967,6 +1989,7 @@ function __c32(j: number): any {
             hostRaw: ["vaultBaseUrl"],
             apiVersion: "2026-04-01",
             audience: "https://vault.azure.net/.default",
+            audienceByHost: { ".managedhsm.azure.net": "https://managedhsm.azure.net/.default" },
           }),
         ),
       ).annotate({ identifier: "DeleteKeyRequest" });
@@ -2011,6 +2034,7 @@ function __c34(j: number): any {
             hostRaw: ["vaultBaseUrl"],
             apiVersion: "2026-04-01",
             audience: "https://vault.azure.net/.default",
+            audienceByHost: { ".managedhsm.azure.net": "https://managedhsm.azure.net/.default" },
           }),
         ),
       ).annotate({ identifier: "EncryptRequest" });
@@ -2032,6 +2056,7 @@ function __c35(j: number): any {
             hostRaw: ["vaultBaseUrl"],
             apiVersion: "2026-04-01",
             audience: "https://vault.azure.net/.default",
+            audienceByHost: { ".managedhsm.azure.net": "https://managedhsm.azure.net/.default" },
           }),
         ),
       ).annotate({ identifier: "GetDeletedKeyRequest" });
@@ -2055,6 +2080,7 @@ function __c36(j: number): any {
             apiVersion: "2026-04-01",
             nextLink: "nextLink",
             audience: "https://vault.azure.net/.default",
+            audienceByHost: { ".managedhsm.azure.net": "https://managedhsm.azure.net/.default" },
           }),
         ),
       ).annotate({ identifier: "GetDeletedKeysRequest" });
@@ -2098,6 +2124,7 @@ function __c37(j: number): any {
             hostRaw: ["vaultBaseUrl"],
             apiVersion: "2026-04-01",
             audience: "https://vault.azure.net/.default",
+            audienceByHost: { ".managedhsm.azure.net": "https://managedhsm.azure.net/.default" },
           }),
         ),
       ).annotate({ identifier: "GetKeyRequest" });
