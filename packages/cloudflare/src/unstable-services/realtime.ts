@@ -344,7 +344,7 @@ export interface StopReason {
 export type StorageConfigOutputGcsType = "gcs";
 export type RealtimekitStorageConfigAuthMethod = "KEY" | "PASSWORD";
 export interface StorageConfigOutputGcs {
-  type?: StorageConfigOutputGcsType | null | undefined;
+  type: StorageConfigOutputGcsType;
   /** Cloudflare account ID, a 32-character hexadecimal string. Required for `cloudflare` storage. */
   accountId?: string | null | undefined;
   /** Authentication method used for "sftp" type storage medium */
@@ -367,7 +367,7 @@ export interface StorageConfigOutputAws {
   accessKey?: string | null | undefined;
   region: string;
   secret?: Redacted.Redacted<string> | null | undefined;
-  type?: StorageConfigOutputAwsType | null | undefined;
+  type: StorageConfigOutputAwsType;
   /** Cloudflare account ID, a 32-character hexadecimal string. Required for `cloudflare` storage. */
   accountId?: string | null | undefined;
   /** Authentication method used for "sftp" type storage medium */
@@ -387,7 +387,7 @@ export type StorageConfigOutputObjectType = "azure" | "digitalocean";
 export interface StorageConfigOutputObject {
   accessKey?: string | null | undefined;
   region: string;
-  type?: StorageConfigOutputObjectType | null | undefined;
+  type: StorageConfigOutputObjectType;
   /** Cloudflare account ID, a 32-character hexadecimal string. Required for `cloudflare` storage. */
   accountId?: string | null | undefined;
   /** Authentication method used for "sftp" type storage medium */
@@ -412,7 +412,12 @@ export type RealtimekitStorageConfigType =
   | "sftp"
   | "cloudflare";
 export interface StorageConfigOutputKEYOrPASSWORDKEY {
-  authMethod?: StorageConfigOutputKEYOrPASSWORDKEYAuthMethod | null | undefined;
+  authMethod: StorageConfigOutputKEYOrPASSWORDKEYAuthMethod;
+  accessKey: unknown;
+  /** Region of the storage medium. */
+  region?: string | null | undefined;
+  /** Type of storage media. */
+  type?: RealtimekitStorageConfigType | null | undefined;
   /** Cloudflare account ID, a 32-character hexadecimal string. Required for `cloudflare` storage. */
   accountId?: string | null | undefined;
   /** Name of the storage medium's bucket. */
@@ -423,16 +428,17 @@ export interface StorageConfigOutputKEYOrPASSWORDKEY {
   path?: string | null | undefined;
   /** SSH destination server port for SFTP type storage medium */
   port?: number | null | undefined;
-  /** Region of the storage medium. */
-  region?: string | null | undefined;
-  /** Type of storage media. */
-  type?: RealtimekitStorageConfigType | null | undefined;
   /** SSH destination server username for SFTP type storage medium */
   username?: string | null | undefined;
 }
 export type StorageConfigOutputKEYOrPASSWORDAuthMethod = "PASSWORD";
 export interface StorageConfigOutputKEYOrPASSWORD {
-  authMethod?: StorageConfigOutputKEYOrPASSWORDAuthMethod | null | undefined;
+  authMethod: StorageConfigOutputKEYOrPASSWORDAuthMethod;
+  accessKey: unknown;
+  /** Region of the storage medium. */
+  region?: string | null | undefined;
+  /** Type of storage media. */
+  type?: RealtimekitStorageConfigType | null | undefined;
   /** Cloudflare account ID, a 32-character hexadecimal string. Required for `cloudflare` storage. */
   accountId?: string | null | undefined;
   /** Name of the storage medium's bucket. */
@@ -443,10 +449,6 @@ export interface StorageConfigOutputKEYOrPASSWORD {
   path?: string | null | undefined;
   /** SSH destination server port for SFTP type storage medium */
   port?: number | null | undefined;
-  /** Region of the storage medium. */
-  region?: string | null | undefined;
-  /** Type of storage media. */
-  type?: RealtimekitStorageConfigType | null | undefined;
   /** SSH destination server username for SFTP type storage medium */
   username?: string | null | undefined;
 }
@@ -455,7 +457,7 @@ export type StorageConfigKEYOrPASSWORD =
   | StorageConfigOutputKEYOrPASSWORD;
 export type StorageConfigOutputCloudflareType = "cloudflare";
 export interface StorageConfigOutputCloudflare {
-  type?: StorageConfigOutputCloudflareType | null | undefined;
+  type: StorageConfigOutputCloudflareType;
   /** Cloudflare account ID, a 32-character hexadecimal string. Required for `cloudflare` storage. */
   accountId?: string | null | undefined;
   /** Authentication method used for "sftp" type storage medium */
@@ -607,7 +609,7 @@ export interface RealtimekitBucketConfig {
 }
 export type StorageConfigGcsType = "gcs";
 export interface StorageConfigGcs {
-  type?: StorageConfigGcsType | (string & {}) | undefined;
+  type: StorageConfigGcsType;
   /** Access key of the storage medium. Access key is not required for the `gcs` storage media type. Note that this field is not readable by clients, only writeable. */
   accessKey?: string | undefined;
   /** Cloudflare account ID, a 32-character hexadecimal string. Required for `cloudflare` storage. */
@@ -638,7 +640,7 @@ export interface StorageConfigAws {
   accessKey: string;
   region: string;
   secret: Redacted.Redacted<string>;
-  type?: StorageConfigAwsType | (string & {}) | undefined;
+  type: StorageConfigAwsType;
   /** Cloudflare account ID, a 32-character hexadecimal string. Required for `cloudflare` storage. */
   accountId?: string | undefined;
   /** Authentication method used for "sftp" type storage medium */
@@ -662,7 +664,7 @@ export type StorageConfigObjectType = "azure" | "digitalocean";
 export interface StorageConfigObject {
   accessKey: string;
   region: string;
-  type?: StorageConfigObjectType | (string & {}) | undefined;
+  type: StorageConfigObjectType | (string & {});
   /** Cloudflare account ID, a 32-character hexadecimal string. Required for `cloudflare` storage. */
   accountId?: string | undefined;
   /** Authentication method used for "sftp" type storage medium */
@@ -686,9 +688,13 @@ export interface StorageConfigObject {
 }
 export type StorageConfigKEYOrPASSWORDKEYAuthMethod = "KEY";
 export interface StorageConfigKEYOrPASSWORDKEY {
-  authMethod?: StorageConfigKEYOrPASSWORDKEYAuthMethod | (string & {}) | undefined;
+  authMethod: StorageConfigKEYOrPASSWORDKEYAuthMethod;
   /** Access key of the storage medium. Access key is not required for the `gcs` storage media type. Note that this field is not readable by clients, only writeable. */
   accessKey?: string | undefined;
+  /** Region of the storage medium. */
+  region?: string | undefined;
+  /** Type of storage media. */
+  type?: RealtimekitStorageConfigType | (string & {}) | undefined;
   /** Cloudflare account ID, a 32-character hexadecimal string. Required for `cloudflare` storage. */
   accountId?: string | undefined;
   /** Name of the storage medium's bucket. */
@@ -703,20 +709,20 @@ export interface StorageConfigKEYOrPASSWORDKEY {
   port?: number | undefined;
   /** Private key used to login to destination SSH server for SFTP type storage medium, when auth_method used is "KEY" */
   privateKey?: Redacted.Redacted<string> | undefined;
-  /** Region of the storage medium. */
-  region?: string | undefined;
   /** Secret key of the storage medium. Required for `aws` storage. Similar to `access_key`, it is only writeable by clients, not readable. */
   secret?: Redacted.Redacted<string> | undefined;
-  /** Type of storage media. */
-  type?: RealtimekitStorageConfigType | (string & {}) | undefined;
   /** SSH destination server username for SFTP type storage medium */
   username?: string | undefined;
 }
 export type StorageConfigKEYOrPASSWORDAuthMethod = "PASSWORD";
 export interface StorageConfigPASSWORD {
-  authMethod?: StorageConfigKEYOrPASSWORDAuthMethod | (string & {}) | undefined;
+  authMethod: StorageConfigKEYOrPASSWORDAuthMethod;
   /** Access key of the storage medium. Access key is not required for the `gcs` storage media type. Note that this field is not readable by clients, only writeable. */
   accessKey?: string | undefined;
+  /** Region of the storage medium. */
+  region?: string | undefined;
+  /** Type of storage media. */
+  type?: RealtimekitStorageConfigType | (string & {}) | undefined;
   /** Cloudflare account ID, a 32-character hexadecimal string. Required for `cloudflare` storage. */
   accountId?: string | undefined;
   /** Name of the storage medium's bucket. */
@@ -731,19 +737,15 @@ export interface StorageConfigPASSWORD {
   port?: number | undefined;
   /** Private key used to login to destination SSH server for SFTP type storage medium, when auth_method used is "KEY" */
   privateKey?: Redacted.Redacted<string> | undefined;
-  /** Region of the storage medium. */
-  region?: string | undefined;
   /** Secret key of the storage medium. Required for `aws` storage. Similar to `access_key`, it is only writeable by clients, not readable. */
   secret?: Redacted.Redacted<string> | undefined;
-  /** Type of storage media. */
-  type?: RealtimekitStorageConfigType | (string & {}) | undefined;
   /** SSH destination server username for SFTP type storage medium */
   username?: string | undefined;
 }
 export type StorageConfigKEYOrPASSWORD2 = StorageConfigKEYOrPASSWORDKEY | StorageConfigPASSWORD;
 export type StorageConfigCloudflareType = "cloudflare";
 export interface StorageConfigCloudflare {
-  type?: StorageConfigCloudflareType | (string & {}) | undefined;
+  type: StorageConfigCloudflareType;
   /** Access key of the storage medium. Access key is not required for the `gcs` storage media type. Note that this field is not readable by clients, only writeable. */
   accessKey?: string | undefined;
   /** Cloudflare account ID, a 32-character hexadecimal string. Required for `cloudflare` storage. */
@@ -9456,7 +9458,7 @@ function __c81(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.NullOr(S.String)),
+          type: S.String,
           accountId: S.optional(S.NullOr(S.String).pipe(T.Body("account_id"))),
           authMethod: S.optional(S.NullOr(S.String).pipe(T.Body("auth_method"))),
           bucket: S.optional(S.NullOr(S.String)),
@@ -9473,7 +9475,7 @@ function __c81(j: number): any {
           accessKey: S.optional(S.NullOr(S.String).pipe(T.Body("access_key"))),
           region: S.String,
           secret: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
-          type: S.optional(S.NullOr(S.String)),
+          type: S.String,
           accountId: S.optional(S.NullOr(S.String).pipe(T.Body("account_id"))),
           authMethod: S.optional(S.NullOr(S.String).pipe(T.Body("auth_method"))),
           bucket: S.optional(S.NullOr(S.String)),
@@ -9488,7 +9490,7 @@ function __c81(j: number): any {
         S.Struct({
           accessKey: S.optional(S.NullOr(S.String).pipe(T.Body("access_key"))),
           region: S.String,
-          type: S.optional(S.NullOr(S.String)),
+          type: S.String,
           accountId: S.optional(S.NullOr(S.String).pipe(T.Body("account_id"))),
           authMethod: S.optional(S.NullOr(S.String).pipe(T.Body("auth_method"))),
           bucket: S.optional(S.NullOr(S.String)),
@@ -9501,14 +9503,15 @@ function __c81(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          authMethod: S.optional(S.NullOr(S.String).pipe(T.Body("auth_method"))),
+          authMethod: S.String.pipe(T.Body("auth_method")),
+          accessKey: S.Unknown.pipe(T.Body("access_key")),
+          region: S.optional(S.NullOr(S.String)),
+          type: S.optional(S.NullOr(S.String)),
           accountId: S.optional(S.NullOr(S.String).pipe(T.Body("account_id"))),
           bucket: S.optional(S.NullOr(S.String)),
           host: S.optional(S.NullOr(S.String)),
           path: S.optional(S.NullOr(S.String)),
           port: S.optional(S.NullOr(S.Number)),
-          region: S.optional(S.NullOr(S.String)),
-          type: S.optional(S.NullOr(S.String)),
           username: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "StorageConfigOutputKEYOrPASSWORDKEY" });
@@ -10399,7 +10402,7 @@ function __c106(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
+          type: S.String,
           accessKey: S.optional(S.String.pipe(T.Body("access_key"))),
           accountId: S.optional(S.String.pipe(T.Body("account_id"))),
           authMethod: S.optional(S.String.pipe(T.Body("auth_method"))),
@@ -10420,7 +10423,7 @@ function __c106(j: number): any {
           accessKey: S.String.pipe(T.Body("access_key")),
           region: S.String,
           secret: S.String.pipe(T.SensitiveValue({})),
-          type: S.optional(S.String),
+          type: S.String,
           accountId: S.optional(S.String.pipe(T.Body("account_id"))),
           authMethod: S.optional(S.String.pipe(T.Body("auth_method"))),
           bucket: S.optional(S.String),
@@ -10437,7 +10440,7 @@ function __c106(j: number): any {
         S.Struct({
           accessKey: S.String.pipe(T.Body("access_key")),
           region: S.String,
-          type: S.optional(S.String),
+          type: S.String,
           accountId: S.optional(S.String.pipe(T.Body("account_id"))),
           authMethod: S.optional(S.String.pipe(T.Body("auth_method"))),
           bucket: S.optional(S.String),
@@ -10453,8 +10456,10 @@ function __c106(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          authMethod: S.optional(S.String.pipe(T.Body("auth_method"))),
+          authMethod: S.String.pipe(T.Body("auth_method")),
           accessKey: S.optional(S.String.pipe(T.Body("access_key"))),
+          region: S.optional(S.String),
+          type: S.optional(S.String),
           accountId: S.optional(S.String.pipe(T.Body("account_id"))),
           bucket: S.optional(S.String),
           host: S.optional(S.String),
@@ -10462,9 +10467,7 @@ function __c106(j: number): any {
           path: S.optional(S.String),
           port: S.optional(S.Number),
           privateKey: S.optional(S.String.pipe(T.Body("private_key"), T.SensitiveValue({}))),
-          region: S.optional(S.String),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          type: S.optional(S.String),
           username: S.optional(S.String),
         }),
       ).annotate({ identifier: "StorageConfigKEYOrPASSWORDKEY" });

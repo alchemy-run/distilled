@@ -7327,6 +7327,7 @@ export interface CreateOrganizationWorkflowRequestActionFiltersItemConditionsIte
   match:
     | CreateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase2ComparisonCase0Match
     | (string & {});
+  value?: string | undefined;
 }
 export type CreateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase2ComparisonCase1Attribute =
   | "message"
@@ -7393,6 +7394,7 @@ export interface CreateOrganizationWorkflowRequestActionFiltersItemConditionsIte
   match:
     | CreateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase3ComparisonFiltersItemCase0Case0Match
     | (string & {});
+  value?: string | undefined;
 }
 export interface CreateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase3ComparisonFiltersItemCase0Case1 {
   key: string;
@@ -7443,6 +7445,7 @@ export interface CreateOrganizationWorkflowRequestActionFiltersItemConditionsIte
   match:
     | CreateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase3ComparisonFiltersItemCase1Case0Match
     | (string & {});
+  value?: string | undefined;
 }
 export type CreateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase3ComparisonFiltersItemCase1Case1Attribute =
   | "message"
@@ -7530,6 +7533,7 @@ export interface CreateOrganizationWorkflowRequestActionFiltersItemConditionsIte
   match:
     | CreateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase4ComparisonFiltersItemCase0Case0Match
     | (string & {});
+  value?: string | undefined;
 }
 export type CreateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase4ComparisonFiltersItemCase0Case1 =
   CreateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase3ComparisonFiltersItemCase0Case1;
@@ -7577,6 +7581,7 @@ export interface CreateOrganizationWorkflowRequestActionFiltersItemConditionsIte
   match:
     | CreateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase4ComparisonFiltersItemCase1Case0Match
     | (string & {});
+  value?: string | undefined;
 }
 export type CreateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase4ComparisonFiltersItemCase1Case1Attribute =
   | "message"
@@ -7660,6 +7665,7 @@ export interface CreateOrganizationWorkflowRequestActionFiltersItemConditionsIte
   match:
     | CreateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase5ComparisonFiltersItemCase0Case0Match
     | (string & {});
+  value?: string | undefined;
 }
 export type CreateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase5ComparisonFiltersItemCase0Case1 =
   CreateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase3ComparisonFiltersItemCase0Case1;
@@ -7707,6 +7713,7 @@ export interface CreateOrganizationWorkflowRequestActionFiltersItemConditionsIte
   match:
     | CreateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase5ComparisonFiltersItemCase1Case0Match
     | (string & {});
+  value?: string | undefined;
 }
 export type CreateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase5ComparisonFiltersItemCase1Case1Attribute =
   | "message"
@@ -7794,6 +7801,7 @@ export interface CreateOrganizationWorkflowRequestActionFiltersItemConditionsIte
   match:
     | CreateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase6ComparisonFiltersItemCase0Case0Match
     | (string & {});
+  value?: string | undefined;
 }
 export type CreateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase6ComparisonFiltersItemCase0Case1 =
   CreateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase3ComparisonFiltersItemCase0Case1;
@@ -7841,6 +7849,7 @@ export interface CreateOrganizationWorkflowRequestActionFiltersItemConditionsIte
   match:
     | CreateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase6ComparisonFiltersItemCase1Case0Match
     | (string & {});
+  value?: string | undefined;
 }
 export type CreateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase6ComparisonFiltersItemCase1Case1Attribute =
   | "message"
@@ -8112,6 +8121,7 @@ export interface CreateOrganizationWorkflowRequestActionFiltersItemConditionsIte
   match:
     | CreateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase15ComparisonFiltersItemCase0Case0Match
     | (string & {});
+  value?: string | undefined;
 }
 export type CreateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase15ComparisonFiltersItemCase0Case1 =
   CreateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase3ComparisonFiltersItemCase0Case1;
@@ -8159,6 +8169,7 @@ export interface CreateOrganizationWorkflowRequestActionFiltersItemConditionsIte
   match:
     | CreateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase15ComparisonFiltersItemCase1Case0Match
     | (string & {});
+  value?: string | undefined;
 }
 export type CreateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase15ComparisonFiltersItemCase1Case1Attribute =
   | "message"
@@ -8244,6 +8255,7 @@ export interface CreateOrganizationWorkflowRequestActionFiltersItemConditionsIte
   match:
     | CreateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase16ComparisonFiltersItemCase0Case0Match
     | (string & {});
+  value?: string | undefined;
 }
 export type CreateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase16ComparisonFiltersItemCase0Case1 =
   CreateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase3ComparisonFiltersItemCase0Case1;
@@ -8291,6 +8303,7 @@ export interface CreateOrganizationWorkflowRequestActionFiltersItemConditionsIte
   match:
     | CreateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase16ComparisonFiltersItemCase1Case0Match
     | (string & {});
+  value?: string | undefined;
 }
 export type CreateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase16ComparisonFiltersItemCase1Case1Attribute =
   | "message"
@@ -8366,6 +8379,7 @@ export interface CreateOrganizationWorkflowRequestActionFiltersItemConditionsIte
   match:
     | CreateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase17ComparisonCase0Match
     | (string & {});
+  value?: string | undefined;
 }
 export type CreateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase17ComparisonCase1 =
   CreateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase3ComparisonFiltersItemCase0Case1;
@@ -64953,6 +64967,7 @@ export interface UpdateOrganizationWorkflowRequestActionFiltersItemConditionsIte
   match:
     | UpdateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase2ComparisonCase0Match
     | (string & {});
+  value?: string | undefined;
 }
 export type UpdateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase2ComparisonCase1Attribute =
   | "message"
@@ -65019,6 +65034,7 @@ export interface UpdateOrganizationWorkflowRequestActionFiltersItemConditionsIte
   match:
     | UpdateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase3ComparisonFiltersItemCase0Case0Match
     | (string & {});
+  value?: string | undefined;
 }
 export type UpdateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase3ComparisonFiltersItemCase0Case1 =
   CreateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase3ComparisonFiltersItemCase0Case1;
@@ -65066,6 +65082,7 @@ export interface UpdateOrganizationWorkflowRequestActionFiltersItemConditionsIte
   match:
     | UpdateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase3ComparisonFiltersItemCase1Case0Match
     | (string & {});
+  value?: string | undefined;
 }
 export type UpdateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase3ComparisonFiltersItemCase1Case1Attribute =
   | "message"
@@ -65153,6 +65170,7 @@ export interface UpdateOrganizationWorkflowRequestActionFiltersItemConditionsIte
   match:
     | UpdateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase4ComparisonFiltersItemCase0Case0Match
     | (string & {});
+  value?: string | undefined;
 }
 export type UpdateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase4ComparisonFiltersItemCase0Case1 =
   CreateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase3ComparisonFiltersItemCase0Case1;
@@ -65200,6 +65218,7 @@ export interface UpdateOrganizationWorkflowRequestActionFiltersItemConditionsIte
   match:
     | UpdateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase4ComparisonFiltersItemCase1Case0Match
     | (string & {});
+  value?: string | undefined;
 }
 export type UpdateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase4ComparisonFiltersItemCase1Case1Attribute =
   | "message"
@@ -65283,6 +65302,7 @@ export interface UpdateOrganizationWorkflowRequestActionFiltersItemConditionsIte
   match:
     | UpdateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase5ComparisonFiltersItemCase0Case0Match
     | (string & {});
+  value?: string | undefined;
 }
 export type UpdateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase5ComparisonFiltersItemCase0Case1 =
   CreateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase3ComparisonFiltersItemCase0Case1;
@@ -65330,6 +65350,7 @@ export interface UpdateOrganizationWorkflowRequestActionFiltersItemConditionsIte
   match:
     | UpdateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase5ComparisonFiltersItemCase1Case0Match
     | (string & {});
+  value?: string | undefined;
 }
 export type UpdateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase5ComparisonFiltersItemCase1Case1Attribute =
   | "message"
@@ -65417,6 +65438,7 @@ export interface UpdateOrganizationWorkflowRequestActionFiltersItemConditionsIte
   match:
     | UpdateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase6ComparisonFiltersItemCase0Case0Match
     | (string & {});
+  value?: string | undefined;
 }
 export type UpdateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase6ComparisonFiltersItemCase0Case1 =
   CreateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase3ComparisonFiltersItemCase0Case1;
@@ -65464,6 +65486,7 @@ export interface UpdateOrganizationWorkflowRequestActionFiltersItemConditionsIte
   match:
     | UpdateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase6ComparisonFiltersItemCase1Case0Match
     | (string & {});
+  value?: string | undefined;
 }
 export type UpdateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase6ComparisonFiltersItemCase1Case1Attribute =
   | "message"
@@ -65734,6 +65757,7 @@ export interface UpdateOrganizationWorkflowRequestActionFiltersItemConditionsIte
   match:
     | UpdateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase15ComparisonFiltersItemCase0Case0Match
     | (string & {});
+  value?: string | undefined;
 }
 export type UpdateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase15ComparisonFiltersItemCase0Case1 =
   CreateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase3ComparisonFiltersItemCase0Case1;
@@ -65781,6 +65805,7 @@ export interface UpdateOrganizationWorkflowRequestActionFiltersItemConditionsIte
   match:
     | UpdateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase15ComparisonFiltersItemCase1Case0Match
     | (string & {});
+  value?: string | undefined;
 }
 export type UpdateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase15ComparisonFiltersItemCase1Case1Attribute =
   | "message"
@@ -65866,6 +65891,7 @@ export interface UpdateOrganizationWorkflowRequestActionFiltersItemConditionsIte
   match:
     | UpdateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase16ComparisonFiltersItemCase0Case0Match
     | (string & {});
+  value?: string | undefined;
 }
 export type UpdateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase16ComparisonFiltersItemCase0Case1 =
   CreateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase3ComparisonFiltersItemCase0Case1;
@@ -65913,6 +65939,7 @@ export interface UpdateOrganizationWorkflowRequestActionFiltersItemConditionsIte
   match:
     | UpdateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase16ComparisonFiltersItemCase1Case0Match
     | (string & {});
+  value?: string | undefined;
 }
 export type UpdateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase16ComparisonFiltersItemCase1Case1Attribute =
   | "message"
@@ -65988,6 +66015,7 @@ export interface UpdateOrganizationWorkflowRequestActionFiltersItemConditionsIte
   match:
     | UpdateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase17ComparisonCase0Match
     | (string & {});
+  value?: string | undefined;
 }
 export type UpdateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase17ComparisonCase1 =
   CreateOrganizationWorkflowRequestActionFiltersItemConditionsItemCase3ComparisonFiltersItemCase0Case1;

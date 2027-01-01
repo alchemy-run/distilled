@@ -1175,6 +1175,8 @@ export interface CreateSearchMonitorParameters {
 /** Optional key-value metadata. Echoed back in webhook deliveries so you can route updates to systems like Slack. */
 export type CreateUrlMonitorParametersCase0MetadataMap = { [key: string]: string | undefined };
 export type CreateUrlMonitorParametersCase0Type = "url";
+/** Unique pages to check, in response order. Send either url or urls, not both. */
+export type CreateUrlMonitorParametersCase0UrlsList = Array<string>;
 export interface CreateUrlMonitorParametersCase0 {
   /** An optional name for the monitor */
   name?: string | undefined;
@@ -1188,6 +1190,8 @@ export interface CreateUrlMonitorParametersCase0 {
   /** Only report changes that satisfy these instructions. Omit to report any text change. Up to 4096 characters. Changing instructions starts a new baseline. Changing only outputSchema preserves it. */
   instructions?: string | undefined;
   outputSchema?: SearchMonitorOutputSchema | null | undefined;
+  /** Unique pages to check, in response order. Send either url or urls, not both. */
+  urls?: CreateUrlMonitorParametersCase0UrlsList | undefined;
 }
 /** Optional key-value metadata. Echoed back in webhook deliveries so you can route updates to systems like Slack. */
 export type CreateUrlMonitorParametersCase1MetadataMap = { [key: string]: string | undefined };
@@ -1207,6 +1211,8 @@ export interface CreateUrlMonitorParametersCase1 {
   /** Only report changes that satisfy these instructions. Omit to report any text change. Up to 4096 characters. Changing instructions starts a new baseline. Changing only outputSchema preserves it. */
   instructions?: string | undefined;
   outputSchema?: SearchMonitorOutputSchema | null | undefined;
+  /** The HTTP or HTTPS URL to check. */
+  url?: string | undefined;
 }
 export type CreateUrlMonitorParameters =
   | CreateUrlMonitorParametersCase0
@@ -1394,6 +1400,8 @@ export type CreateUrlMonitorResponseCase0Type = "url";
 export type CreateUrlMonitorResponseCase0Status = "active" | "paused" | "disabled";
 /** Caller-provided key-value metadata for your own tracking. */
 export type CreateUrlMonitorResponseCase0MetadataMap = { [key: string]: string | undefined };
+/** Unique pages to check, in response order. Send either url or urls, not both. */
+export type CreateUrlMonitorResponseCase0UrlsList = Array<string>;
 export interface CreateUrlMonitorResponseCase0 {
   /** The unique identifier for the monitor */
   id: string;
@@ -1421,6 +1429,8 @@ export interface CreateUrlMonitorResponseCase0 {
   outputSchema?: SearchMonitorOutputSchemaOutput | null | undefined;
   /** The secret used to verify webhook signatures. This is only returned once at creation time. Store it securely. */
   webhookSecret: Redacted.Redacted<string>;
+  /** Unique pages to check, in response order. Send either url or urls, not both. */
+  urls?: CreateUrlMonitorResponseCase0UrlsList | undefined;
 }
 /** The type of monitor. */
 export type CreateUrlMonitorResponseCase1Type = "url";
@@ -1457,6 +1467,8 @@ export interface CreateUrlMonitorResponseCase1 {
   outputSchema?: SearchMonitorOutputSchemaOutput | null | undefined;
   /** The secret used to verify webhook signatures. This is only returned once at creation time. Store it securely. */
   webhookSecret: Redacted.Redacted<string>;
+  /** The HTTP or HTTPS URL to check. */
+  url?: string | undefined;
 }
 export type CreateUrlMonitorResponse =
   | CreateUrlMonitorResponseCase0
@@ -1745,6 +1757,8 @@ export type UrlMonitorCase0Type = "url";
 export type UrlMonitorCase0Status = "active" | "paused" | "disabled";
 /** Caller-provided key-value metadata for your own tracking. */
 export type UrlMonitorCase0MetadataMap = { [key: string]: string | undefined };
+/** Unique pages to check, in response order. Send either url or urls, not both. */
+export type UrlMonitorCase0UrlsList = Array<string>;
 export interface UrlMonitorCase0 {
   /** The unique identifier for the monitor */
   id: string;
@@ -1770,6 +1784,8 @@ export interface UrlMonitorCase0 {
   /** Only report changes that satisfy these instructions. Omit to report any text change. Up to 4096 characters. Changing instructions starts a new baseline. Changing only outputSchema preserves it. */
   instructions?: string | undefined;
   outputSchema?: SearchMonitorOutputSchemaOutput | null | undefined;
+  /** Unique pages to check, in response order. Send either url or urls, not both. */
+  urls?: UrlMonitorCase0UrlsList | undefined;
 }
 /** The type of monitor. */
 export type UrlMonitorCase1Type = "url";
@@ -1804,6 +1820,8 @@ export interface UrlMonitorCase1 {
   /** Only report changes that satisfy these instructions. Omit to report any text change. Up to 4096 characters. Changing instructions starts a new baseline. Changing only outputSchema preserves it. */
   instructions?: string | undefined;
   outputSchema?: SearchMonitorOutputSchemaOutput | null | undefined;
+  /** The HTTP or HTTPS URL to check. */
+  url?: string | undefined;
 }
 export type UrlMonitor = UrlMonitorCase0 | UrlMonitorCase1;
 export type DeleteMonitorResponseBody = SearchMonitor | UrlMonitor;

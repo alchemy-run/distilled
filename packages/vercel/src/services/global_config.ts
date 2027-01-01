@@ -399,18 +399,30 @@ export interface GlobalConfigTokenMetadata {
 export type PatchEdgeConfigItemsRequestItemsItemCase0Operation = "create";
 export interface PatchEdgeConfigItemsRequestItemsItemCase0 {
   operation: PatchEdgeConfigItemsRequestItemsItemCase0Operation;
+  key: string;
+  value: unknown;
+  description?: string | null | undefined;
 }
 export type PatchEdgeConfigItemsRequestItemsItemCase1Operation = "update" | "upsert";
 export interface PatchEdgeConfigItemsRequestItemsItemCase1 {
   operation: PatchEdgeConfigItemsRequestItemsItemCase1Operation | (string & {});
+  key: string;
+  value: unknown;
+  description?: string | null | undefined;
 }
 export type PatchEdgeConfigItemsRequestItemsItemCase2Operation = "update" | "upsert";
 export interface PatchEdgeConfigItemsRequestItemsItemCase2 {
   operation: PatchEdgeConfigItemsRequestItemsItemCase2Operation | (string & {});
+  key: string;
+  value?: unknown | undefined;
+  description: string | null;
 }
 export type PatchEdgeConfigItemsRequestItemsItemCase3Operation = "delete";
 export interface PatchEdgeConfigItemsRequestItemsItemCase3 {
   operation: PatchEdgeConfigItemsRequestItemsItemCase3Operation;
+  key: string;
+  value?: unknown | undefined;
+  description?: string | null | undefined;
 }
 export type PatchEdgeConfigItemsRequestItemsItem =
   | PatchEdgeConfigItemsRequestItemsItemCase0
@@ -766,8 +778,8 @@ export const patchEdgeConfigItems: API.OperationMethod<
   PatchEdgeConfigItemsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(211, __c13, 3) as any as S.Schema<PatchEdgeConfigItemsRequest>,
-  output: __S(212, __c13, 4) as any as S.Schema<PatchEdgeConfigItemsResponse>,
+  input: __S(213, __c13, 5) as any as S.Schema<PatchEdgeConfigItemsRequest>,
+  output: __S(214, __c13, 6) as any as S.Schema<PatchEdgeConfigItemsResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1161,30 +1173,51 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           operation: S.String,
+          key: S.String,
+          value: S.Unknown,
+          description: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PatchEdgeConfigItemsRequestItemsItemCase0" });
     case 1:
+      return S.suspend(() =>
+        S.Struct({
+          operation: S.String,
+          key: S.String,
+          value: S.optional(S.Unknown),
+          description: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "PatchEdgeConfigItemsRequestItemsItemCase2" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          operation: S.String,
+          key: S.String,
+          value: S.optional(S.Unknown),
+          description: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PatchEdgeConfigItemsRequestItemsItemCase3" });
+    case 3:
       return S.Union([
         __S(208, __c13, 0),
         __S(208, __c13, 0),
-        __S(208, __c13, 0),
-        __S(208, __c13, 0),
+        __S(209, __c13, 1),
+        __S(210, __c13, 2),
       ]);
-    case 2:
-      return S.Array(__S(209, __c13, 1));
-    case 3:
+    case 4:
+      return S.Array(__S(211, __c13, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           edgeConfigId: S.String.pipe(T.Label()),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
           ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
-          items: __S(210, __c13, 2),
+          items: __S(212, __c13, 4),
         }).pipe(
           T.Http({ method: "PATCH", uri: "/v1/global-config/{edgeConfigId}/items", code: 200 }),
         ),
       ).annotate({ identifier: "PatchEdgeConfigItemsRequest" });
-    case 4:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           digest: S.String,

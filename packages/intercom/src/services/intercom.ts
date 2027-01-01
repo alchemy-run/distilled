@@ -1121,13 +1121,31 @@ export interface ConvertConversationToTicketRequest {
   ticket_state_id?: string | undefined;
   attributes?: TicketRequestCustomAttributes | undefined;
 }
+/** The unique identifiers retained after converting or merging. */
+export interface ConvertVisitorRequestUser {
+  /** The unique identifier for the contact which is given by Intercom. */
+  id?: string | undefined;
+  /** A unique identifier for the contact which is given to Intercom, which will be represented as external_id. */
+  user_id?: string | undefined;
+  /** The contact's email, retained by default if one is present. */
+  email?: string | undefined;
+}
+/** The unique identifiers to convert a single Visitor. */
+export interface ConvertVisitorRequestVisitor {
+  /** The unique identifier for the contact which is given by Intercom. */
+  id?: string | undefined;
+  /** A unique identifier for the contact which is given to Intercom. */
+  user_id?: string | undefined;
+  /** The visitor's email. */
+  email?: string | undefined;
+}
 export interface ConvertVisitorRequest {
   /** Represents the role of the Contact model. Accepts `lead` or `user`. */
   type: string;
   /** The unique identifiers retained after converting or merging. */
-  user: unknown;
+  user: ConvertVisitorRequestUser;
   /** The unique identifiers to convert a single Visitor. */
-  visitor: unknown;
+  visitor: ConvertVisitorRequestVisitor;
 }
 export interface ContactAvatar {
   /** The type of object */
@@ -9985,7 +10003,7 @@ export const convertVisitor: API.OperationMethod<
   ConvertVisitorError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6496, __c203, 0) as any as S.Schema<ConvertVisitorRequest>,
+  input: __S(6497, __c203, 1) as any as S.Schema<ConvertVisitorRequest>,
   output: __S(6528, __c204, 0) as any as S.Schema<Contact>,
   errors: [],
   serviceErrors: IntercomServiceErrors,
@@ -18153,9 +18171,17 @@ function __c203(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.optional(S.String),
+          user_id: S.optional(S.String),
+          email: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ConvertVisitorRequestUser" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           type: S.String,
-          user: S.Unknown,
-          visitor: S.Unknown,
+          user: __S(6496, __c203, 0),
+          visitor: __S(6496, __c203, 0),
         }).pipe(T.Http({ method: "POST", uri: "/visitors/convert", code: 200 })),
       ).annotate({ identifier: "ConvertVisitorRequest" });
   }

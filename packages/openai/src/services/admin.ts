@@ -4648,8 +4648,13 @@ export interface UpdateHealthAlertRuleRequest {
   /** Partially update notification settings. Omitted channels and fields retain their current values. An empty object resets both channels to disabled. */
   notifications?: UpdateAlertRuleNotificationsParams | undefined;
 }
+export type ApiKeyCreationAllowanceInputParam = ApiKeyCreationAllowance;
+export interface ApiKeyCreationSettingsInputParam {
+  user_owned_project_keys?: ApiKeyCreationAllowance | undefined;
+  service_account_keys?: ApiKeyCreationAllowance | undefined;
+}
 export interface UpdateOrganizationApiKeySettingsRequest {
-  creation: unknown;
+  creation: ApiKeyCreationSettingsInputParam;
 }
 /** The desired organization data retention type. */
 export type UpdateOrganizationDataRetentionRequestRetentionType =
@@ -8171,7 +8176,7 @@ export const updateOrganizationApiKeySettings: API.OperationMethod<
   UpdateOrganizationApiKeySettingsError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c78, 0) as any as S.Schema<UpdateOrganizationApiKeySettingsRequest>,
+  input: __S(2497, __c78, 1) as any as S.Schema<UpdateOrganizationApiKeySettingsRequest>,
   output: __S(6178, __c193, 2) as any as S.Schema<OrganizationApiKeySettingsResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
@@ -10814,7 +10819,14 @@ function __c78(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          creation: S.Unknown,
+          user_owned_project_keys: S.optional(__S(6176, __c193, 0)),
+          service_account_keys: S.optional(__S(6176, __c193, 0)),
+        }),
+      ).annotate({ identifier: "ApiKeyCreationSettingsInputParam" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          creation: __S(2496, __c78, 0),
         }).pipe(T.Http({ method: "POST", uri: "/organization/api_key_settings", code: 200 })),
       ).annotate({ identifier: "UpdateOrganizationApiKeySettingsRequest" });
   }

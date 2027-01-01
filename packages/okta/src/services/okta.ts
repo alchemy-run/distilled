@@ -2963,43 +2963,77 @@ export interface Group {
   _links?: GroupLinks | undefined;
 }
 /** Status of the OAuth 2.0 client JSON Web Key */
-export type OAuth2ClientJsonWebKeyRsaRequestStatus = "ACTIVE" | "INACTIVE";
+export type OAuth2ClientJsonSigningKeyRequestOAuth2ClientJsonWebKeyRsaRequestStatus =
+  | "ACTIVE"
+  | "INACTIVE";
 /** Cryptographic algorithm family for the certificate's key pair */
-export type OAuth2ClientJsonWebKeyRsaRequestKty = "RSA";
+export type OAuth2ClientJsonSigningKeyRequestOAuth2ClientJsonWebKeyRsaRequestKty = "RSA";
+/** Acceptable use of the JSON Web Key */
+export type OAuth2ClientJsonSigningKeyRequestOAuth2ClientJsonWebKeyRsaRequestUse = "sig";
 /** An RSA signing key */
-export interface OAuth2ClientJsonWebKeyRsaRequest {
+export interface OAuth2ClientJsonSigningKeyRequestOAuth2ClientJsonWebKeyRsaRequest {
   /** Unique identifier of the JSON Web Key in the OAUth 2.0 client's JWKS */
   kid?: string | null | undefined;
   /** Status of the OAuth 2.0 client JSON Web Key */
-  status?: OAuth2ClientJsonWebKeyRsaRequestStatus | (string & {}) | undefined;
+  status?:
+    | OAuth2ClientJsonSigningKeyRequestOAuth2ClientJsonWebKeyRsaRequestStatus
+    | (string & {})
+    | undefined;
   /** RSA key value (exponent) for key binding */
   e?: string | undefined;
   /** Cryptographic algorithm family for the certificate's key pair */
-  kty?: OAuth2ClientJsonWebKeyRsaRequestKty | (string & {}) | undefined;
+  kty?:
+    | OAuth2ClientJsonSigningKeyRequestOAuth2ClientJsonWebKeyRsaRequestKty
+    | (string & {})
+    | undefined;
   /** RSA key value (modulus) for key binding */
   n?: string | undefined;
+  /** Algorithm used in the key */
+  alg?: string | undefined;
+  /** Acceptable use of the JSON Web Key */
+  use?:
+    | OAuth2ClientJsonSigningKeyRequestOAuth2ClientJsonWebKeyRsaRequestUse
+    | (string & {})
+    | undefined;
 }
 /** Status of the OAuth 2.0 client JSON Web Key */
-export type OAuth2ClientJsonWebKeyECRequestStatus = "ACTIVE" | "INACTIVE";
+export type OAuth2ClientJsonSigningKeyRequestOAuth2ClientJsonWebKeyECRequestStatus =
+  | "ACTIVE"
+  | "INACTIVE";
 /** Cryptographic algorithm family for the certificate's key pair */
-export type OAuth2ClientJsonWebKeyECRequestKty = "EC";
+export type OAuth2ClientJsonSigningKeyRequestOAuth2ClientJsonWebKeyECRequestKty = "EC";
+/** Acceptable use of the JSON Web Key */
+export type OAuth2ClientJsonSigningKeyRequestOAuth2ClientJsonWebKeyECRequestUse = "sig";
 /** An EC signing key */
-export interface OAuth2ClientJsonWebKeyECRequest {
+export interface OAuth2ClientJsonSigningKeyRequestOAuth2ClientJsonWebKeyECRequest {
   /** Unique identifier of the JSON Web Key in the OAUth 2.0 client's JWKS */
   kid?: string | null | undefined;
   /** Status of the OAuth 2.0 client JSON Web Key */
-  status?: OAuth2ClientJsonWebKeyECRequestStatus | (string & {}) | undefined;
+  status?:
+    | OAuth2ClientJsonSigningKeyRequestOAuth2ClientJsonWebKeyECRequestStatus
+    | (string & {})
+    | undefined;
   /** Cryptographic algorithm family for the certificate's key pair */
-  kty?: OAuth2ClientJsonWebKeyECRequestKty | (string & {}) | undefined;
+  kty?:
+    | OAuth2ClientJsonSigningKeyRequestOAuth2ClientJsonWebKeyECRequestKty
+    | (string & {})
+    | undefined;
   /** The public x coordinate for the elliptic curve point */
   x?: string | undefined;
   /** The public y coordinate for the elliptic curve point */
   y?: string | undefined;
+  /** Algorithm used in the key */
+  alg?: string | undefined;
+  /** Acceptable use of the JSON Web Key */
+  use?:
+    | OAuth2ClientJsonSigningKeyRequestOAuth2ClientJsonWebKeyECRequestUse
+    | (string & {})
+    | undefined;
 }
 /** A [JSON Web Key (JWK)](https://tools.ietf.org/html/rfc7517) is a JSON representation of a cryptographic key. Okta uses signing keys to verify the signature of a JWT when provided for the `private_key_jwt` client authentication method or for a signed authorize request object. Okta supports both RSA and Elliptic Curve (EC) keys for signing tokens. */
 export type OAuth2ClientJsonSigningKeyRequest =
-  | OAuth2ClientJsonWebKeyRsaRequest
-  | OAuth2ClientJsonWebKeyECRequest;
+  | OAuth2ClientJsonSigningKeyRequestOAuth2ClientJsonWebKeyRsaRequest
+  | OAuth2ClientJsonSigningKeyRequestOAuth2ClientJsonWebKeyECRequest;
 /** Status of the OAuth 2.0 client JSON Web Key */
 export type OAuth2ClientJsonEncryptionKeyRequestStatus = "ACTIVE" | "INACTIVE";
 /** Cryptographic algorithm family for the certificate's key pair */

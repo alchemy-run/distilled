@@ -4267,8 +4267,67 @@ export interface CreateProjectResponse {
   vercelFlags?: CreateProjectResponseVercelFlags | undefined;
   webAnalytics?: CreateProjectResponseWebAnalytics | undefined;
 }
-export type CreateProjectEnvRequestBodyCase1List = Array<unknown>;
-export type CreateProjectEnvRequestBody = unknown | CreateProjectEnvRequestBodyCase1List;
+/** The type of environment variable */
+export type CreateProjectEnvRequestBodyCase0Type = "system" | "encrypted" | "plain" | "sensitive";
+export type CreateProjectEnvRequestBodyCase0TargetItem = "production" | "preview" | "development";
+/** The target environment of the environment variable */
+export type CreateProjectEnvRequestBodyCase0TargetList = Array<
+  CreateProjectEnvRequestBodyCase0TargetItem | (string & {})
+>;
+/** The custom environment IDs associated with the environment variable */
+export type CreateProjectEnvRequestBodyCase0CustomEnvironmentIdsList = Array<string>;
+export interface CreateProjectEnvRequestBodyCase0 {
+  /** The name of the environment variable */
+  key: string;
+  /** The value of the environment variable */
+  value: Redacted.Redacted<string>;
+  /** The type of environment variable */
+  type: CreateProjectEnvRequestBodyCase0Type | (string & {});
+  /** The target environment of the environment variable */
+  target?: CreateProjectEnvRequestBodyCase0TargetList | undefined;
+  /** If defined, the git branch of the environment variable (must have target=preview) */
+  gitBranch?: string | null | undefined;
+  /** A comment to add context on what this environment variable is for */
+  comment?: string | undefined;
+  /** The custom environment IDs associated with the environment variable */
+  customEnvironmentIds?: CreateProjectEnvRequestBodyCase0CustomEnvironmentIdsList | undefined;
+}
+/** The type of environment variable */
+export type CreateProjectEnvRequestBodyCase1ItemType =
+  | "system"
+  | "encrypted"
+  | "plain"
+  | "sensitive";
+export type CreateProjectEnvRequestBodyCase1ItemTargetItem =
+  | "production"
+  | "preview"
+  | "development";
+/** The target environment of the environment variable */
+export type CreateProjectEnvRequestBodyCase1ItemTargetList = Array<
+  CreateProjectEnvRequestBodyCase1ItemTargetItem | (string & {})
+>;
+/** The custom environment IDs associated with the environment variable */
+export type CreateProjectEnvRequestBodyCase1ItemCustomEnvironmentIdsList = Array<string>;
+export interface CreateProjectEnvRequestBodyCase1Item {
+  /** The name of the environment variable */
+  key: string;
+  /** The value of the environment variable */
+  value: Redacted.Redacted<string>;
+  /** The type of environment variable */
+  type: CreateProjectEnvRequestBodyCase1ItemType | (string & {});
+  /** The target environment of the environment variable */
+  target?: CreateProjectEnvRequestBodyCase1ItemTargetList | undefined;
+  /** If defined, the git branch of the environment variable (must have target=preview) */
+  gitBranch?: string | null | undefined;
+  /** A comment to add context on what this environment variable is for */
+  comment?: string | undefined;
+  /** The custom environment IDs associated with the environment variable */
+  customEnvironmentIds?: CreateProjectEnvRequestBodyCase1ItemCustomEnvironmentIdsList | undefined;
+}
+export type CreateProjectEnvRequestBodyCase1List = Array<CreateProjectEnvRequestBodyCase1Item>;
+export type CreateProjectEnvRequestBody =
+  | CreateProjectEnvRequestBodyCase0
+  | CreateProjectEnvRequestBodyCase1List;
 export interface CreateProjectEnvRequest {
   /** The unique project identifier or the project name */
   idOrName: string;
@@ -26242,11 +26301,33 @@ export interface UpdateProjectRequestTrustedIps {
   deploymentType: UpdateProjectRequestTrustedIpsDeploymentType | (string & {});
   addresses: UpdateProjectRequestTrustedIpsAddressesList;
 }
+export type UpdateProjectRequestTrustedSourcesProjectsValueCustomAllowItemToSlugsList =
+  Array<string>;
+export type UpdateProjectRequestTrustedSourcesProjectsValueCustomAllowItemToPreset = "all-custom";
+/** A set of environments, expressed as explicit slugs, a named preset, or both. At least one of `slugs` or `preset` must be set. */
+export interface UpdateProjectRequestTrustedSourcesProjectsValueCustomAllowItemTo {
+  slugs?: UpdateProjectRequestTrustedSourcesProjectsValueCustomAllowItemToSlugsList | undefined;
+  preset?:
+    | UpdateProjectRequestTrustedSourcesProjectsValueCustomAllowItemToPreset
+    | (string & {})
+    | undefined;
+}
+export type UpdateProjectRequestTrustedSourcesProjectsValueCustomAllowItemFromSlugsList =
+  Array<string>;
+export type UpdateProjectRequestTrustedSourcesProjectsValueCustomAllowItemFromPreset = "all-custom";
+/** A set of environments, expressed as explicit slugs, a named preset, or both. At least one of `slugs` or `preset` must be set. */
+export interface UpdateProjectRequestTrustedSourcesProjectsValueCustomAllowItemFrom {
+  slugs?: UpdateProjectRequestTrustedSourcesProjectsValueCustomAllowItemFromSlugsList | undefined;
+  preset?:
+    | UpdateProjectRequestTrustedSourcesProjectsValueCustomAllowItemFromPreset
+    | (string & {})
+    | undefined;
+}
 export interface UpdateProjectRequestTrustedSourcesProjectsValueCustomAllowItem {
   /** A set of environments, expressed as explicit slugs, a named preset, or both. At least one of `slugs` or `preset` must be set. */
-  to: unknown;
+  to: UpdateProjectRequestTrustedSourcesProjectsValueCustomAllowItemTo;
   /** A set of environments, expressed as explicit slugs, a named preset, or both. At least one of `slugs` or `preset` must be set. */
-  from: unknown;
+  from: UpdateProjectRequestTrustedSourcesProjectsValueCustomAllowItemFrom;
 }
 /** Optional overrides for the default same-env-by-slug matching. An empty array denies all access and is only allowed for the current project. */
 export type UpdateProjectRequestTrustedSourcesProjectsValueCustomAllowList =
@@ -26260,6 +26341,16 @@ export interface UpdateProjectRequestTrustedSourcesProjectsValue {
 export type UpdateProjectRequestTrustedSourcesProjectsMap = {
   [key: string]: UpdateProjectRequestTrustedSourcesProjectsValue | undefined;
 };
+export type UpdateProjectRequestTrustedSourcesOidcProvidersValueItemToSlugsList = Array<string>;
+export type UpdateProjectRequestTrustedSourcesOidcProvidersValueItemToPreset = "all-custom";
+/** A set of environments, expressed as explicit slugs, a named preset, or both. At least one of `slugs` or `preset` must be set. */
+export interface UpdateProjectRequestTrustedSourcesOidcProvidersValueItemTo {
+  slugs?: UpdateProjectRequestTrustedSourcesOidcProvidersValueItemToSlugsList | undefined;
+  preset?:
+    | UpdateProjectRequestTrustedSourcesOidcProvidersValueItemToPreset
+    | (string & {})
+    | undefined;
+}
 export type UpdateProjectRequestTrustedSourcesOidcProvidersValueItemClaimsValueList = Array<string>;
 export type UpdateProjectRequestTrustedSourcesOidcProvidersValueItemClaimsMap = {
   [key: string]:
@@ -26270,7 +26361,7 @@ export interface UpdateProjectRequestTrustedSourcesOidcProvidersValueItem {
   /** The label or description of the trusted source */
   label?: string | undefined;
   /** A set of environments, expressed as explicit slugs, a named preset, or both. At least one of `slugs` or `preset` must be set. */
-  to: unknown;
+  to: UpdateProjectRequestTrustedSourcesOidcProvidersValueItemTo;
   claims: UpdateProjectRequestTrustedSourcesOidcProvidersValueItemClaimsMap;
 }
 export type UpdateProjectRequestTrustedSourcesOidcProvidersValueList =
@@ -30229,11 +30320,43 @@ export interface UpdateProjectsByProjectIdRollbackByDeploymentIdUpdateDescriptio
   description?: string | undefined;
 }
 export interface UpdateProjectsByProjectIdRollbackByDeploymentIdUpdateDescriptionResponse {}
-export type UpdateProjectTrustedSourcesRequestTrustedSourcesProjectsValueCustomAllowItem =
-  UpdateProjectRequestTrustedSourcesProjectsValueCustomAllowItem;
+export type UpdateProjectTrustedSourcesRequestTrustedSourcesProjectsValueCustomAllowItemToSlugsList =
+  Array<string>;
+export type UpdateProjectTrustedSourcesRequestTrustedSourcesProjectsValueCustomAllowItemToPreset =
+  "all-custom";
+/** A set of environments, expressed as explicit slugs, a named preset, or both. At least one of `slugs` or `preset` must be set. */
+export interface UpdateProjectTrustedSourcesRequestTrustedSourcesProjectsValueCustomAllowItemTo {
+  slugs?:
+    | UpdateProjectTrustedSourcesRequestTrustedSourcesProjectsValueCustomAllowItemToSlugsList
+    | undefined;
+  preset?:
+    | UpdateProjectTrustedSourcesRequestTrustedSourcesProjectsValueCustomAllowItemToPreset
+    | (string & {})
+    | undefined;
+}
+export type UpdateProjectTrustedSourcesRequestTrustedSourcesProjectsValueCustomAllowItemFromSlugsList =
+  Array<string>;
+export type UpdateProjectTrustedSourcesRequestTrustedSourcesProjectsValueCustomAllowItemFromPreset =
+  "all-custom";
+/** A set of environments, expressed as explicit slugs, a named preset, or both. At least one of `slugs` or `preset` must be set. */
+export interface UpdateProjectTrustedSourcesRequestTrustedSourcesProjectsValueCustomAllowItemFrom {
+  slugs?:
+    | UpdateProjectTrustedSourcesRequestTrustedSourcesProjectsValueCustomAllowItemFromSlugsList
+    | undefined;
+  preset?:
+    | UpdateProjectTrustedSourcesRequestTrustedSourcesProjectsValueCustomAllowItemFromPreset
+    | (string & {})
+    | undefined;
+}
+export interface UpdateProjectTrustedSourcesRequestTrustedSourcesProjectsValueCustomAllowItem {
+  /** A set of environments, expressed as explicit slugs, a named preset, or both. At least one of `slugs` or `preset` must be set. */
+  to: UpdateProjectTrustedSourcesRequestTrustedSourcesProjectsValueCustomAllowItemTo;
+  /** A set of environments, expressed as explicit slugs, a named preset, or both. At least one of `slugs` or `preset` must be set. */
+  from: UpdateProjectTrustedSourcesRequestTrustedSourcesProjectsValueCustomAllowItemFrom;
+}
 /** Optional overrides for the default same-env-by-slug matching. An empty array denies all access and is only allowed for the current project. */
 export type UpdateProjectTrustedSourcesRequestTrustedSourcesProjectsValueCustomAllowList =
-  Array<UpdateProjectRequestTrustedSourcesProjectsValueCustomAllowItem>;
+  Array<UpdateProjectTrustedSourcesRequestTrustedSourcesProjectsValueCustomAllowItem>;
 export interface UpdateProjectTrustedSourcesRequestTrustedSourcesProjectsValue {
   /** The label or description of the trusted source */
   label?: string | undefined;
@@ -30245,6 +30368,20 @@ export interface UpdateProjectTrustedSourcesRequestTrustedSourcesProjectsValue {
 export type UpdateProjectTrustedSourcesRequestTrustedSourcesProjectsMap = {
   [key: string]: UpdateProjectTrustedSourcesRequestTrustedSourcesProjectsValue | undefined;
 };
+export type UpdateProjectTrustedSourcesRequestTrustedSourcesOidcProvidersValueItemToSlugsList =
+  Array<string>;
+export type UpdateProjectTrustedSourcesRequestTrustedSourcesOidcProvidersValueItemToPreset =
+  "all-custom";
+/** A set of environments, expressed as explicit slugs, a named preset, or both. At least one of `slugs` or `preset` must be set. */
+export interface UpdateProjectTrustedSourcesRequestTrustedSourcesOidcProvidersValueItemTo {
+  slugs?:
+    | UpdateProjectTrustedSourcesRequestTrustedSourcesOidcProvidersValueItemToSlugsList
+    | undefined;
+  preset?:
+    | UpdateProjectTrustedSourcesRequestTrustedSourcesOidcProvidersValueItemToPreset
+    | (string & {})
+    | undefined;
+}
 export type UpdateProjectTrustedSourcesRequestTrustedSourcesOidcProvidersValueItemClaimsValueList =
   Array<string>;
 export type UpdateProjectTrustedSourcesRequestTrustedSourcesOidcProvidersValueItemClaimsMap = {
@@ -30256,7 +30393,7 @@ export interface UpdateProjectTrustedSourcesRequestTrustedSourcesOidcProvidersVa
   /** The label or description of the trusted source */
   label?: string | undefined;
   /** A set of environments, expressed as explicit slugs, a named preset, or both. At least one of `slugs` or `preset` must be set. */
-  to: unknown;
+  to: UpdateProjectTrustedSourcesRequestTrustedSourcesOidcProvidersValueItemTo;
   claims: UpdateProjectTrustedSourcesRequestTrustedSourcesOidcProvidersValueItemClaimsMap;
 }
 export type UpdateProjectTrustedSourcesRequestTrustedSourcesOidcProvidersValueList =
@@ -34290,8 +34427,8 @@ export const createProjectEnv: API.OperationMethod<
   CreateProjectEnvError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1, __c0, 1) as any as S.Schema<CreateProjectEnvRequest>,
-  output: __S(9, __c0, 9) as any as S.Schema<CreateProjectEnvResponse>,
+  input: __S(3, __c0, 3) as any as S.Schema<CreateProjectEnvRequest>,
+  output: __S(11, __c0, 11) as any as S.Schema<CreateProjectEnvResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -34902,18 +35039,32 @@ export const verifyProjectDomain: API.OperationMethod<
 function __c0(j: number): any {
   switch (j) {
     case 0:
-      return S.Union([S.Unknown, __S(1280, __c40, 0)]);
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          value: S.String.pipe(T.SensitiveValue({})),
+          type: S.String,
+          target: S.optional(__S(1440, __c45, 0)),
+          gitBranch: S.optional(S.NullOr(S.String)),
+          comment: S.optional(S.String),
+          customEnvironmentIds: S.optional(__S(1248, __c39, 0)),
+        }),
+      ).annotate({ identifier: "CreateProjectEnvRequestBodyCase0" });
     case 1:
+      return S.Array(__S(0, __c0, 0));
+    case 2:
+      return S.Union([__S(0, __c0, 0), __S(1, __c0, 1)]);
+    case 3:
       return S.suspend(() =>
         S.Struct({
           idOrName: S.String.pipe(T.Label()),
           upsert: S.optional(S.String.pipe(T.Query())),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-          body: __S(0, __c0, 0).pipe(T.HttpBody()),
+          body: __S(2, __c0, 2).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "POST", uri: "/v10/projects/{idOrName}/env", code: 200 })),
       ).annotate({ identifier: "CreateProjectEnvRequest" });
-    case 2:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           comment: S.optional(S.String),
@@ -34941,13 +35092,13 @@ function __c0(j: number): any {
           system: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CreateProjectEnvResponseCreatedCase0" });
-    case 3:
-      return S.Array(__S(2, __c0, 2));
-    case 4:
-      return S.Union([__S(2, __c0, 2), __S(3, __c0, 3)]);
     case 5:
-      return S.Union([S.String, __S(1440, __c45, 0)]);
+      return S.Array(__S(4, __c0, 4));
     case 6:
+      return S.Union([__S(4, __c0, 4), __S(5, __c0, 5)]);
+    case 7:
+      return S.Union([S.String, __S(1440, __c45, 0)]);
+    case 8:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
@@ -34960,22 +35111,22 @@ function __c0(j: number): any {
           message: S.String,
           project: S.optional(S.String),
           target: S.optional(__S(1445, __c45, 5)),
-          value: S.optional(__S(5, __c0, 5)),
+          value: S.optional(__S(7, __c0, 7)),
         }),
       ).annotate({ identifier: "CreateProjectEnvResponseFailedItemError" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          error: __S(6, __c0, 6),
-        }),
-      ).annotate({ identifier: "CreateProjectEnvResponseFailedItem" });
-    case 8:
-      return S.Array(__S(7, __c0, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          created: S.optional(__S(4, __c0, 4)),
-          failed: __S(8, __c0, 8),
+          error: __S(8, __c0, 8),
+        }),
+      ).annotate({ identifier: "CreateProjectEnvResponseFailedItem" });
+    case 10:
+      return S.Array(__S(9, __c0, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          created: S.optional(__S(6, __c0, 6)),
+          failed: __S(10, __c0, 10),
         }),
       ).annotate({ identifier: "CreateProjectEnvResponse" });
   }
@@ -36284,7 +36435,7 @@ function __c30(j: number): any {
           sandbox: S.optional(__S(1824, __c57, 0)),
           ssoProtection: S.optional(S.NullOr(__S(1632, __c51, 0))),
           trustedIps: S.optional(S.NullOr(__S(939, __c29, 11))),
-          trustedSources: S.optional(S.NullOr(__S(999, __c31, 7))),
+          trustedSources: S.optional(S.NullOr(__S(1000, __c31, 8))),
           deploymentPolicy: S.optional(__S(955, __c29, 27)),
           optionsAllowlist: S.optional(S.NullOr(__S(1731, __c54, 3))),
           connectConfigurations: S.optional(S.NullOr(__S(957, __c29, 29))),
@@ -36298,39 +36449,48 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          to: S.Unknown,
-          from: S.Unknown,
+          slugs: S.optional(__S(1248, __c39, 0)),
+          preset: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier: "UpdateProjectRequestTrustedSourcesProjectsValueCustomAllowItemTo",
+      });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          to: __S(992, __c31, 0),
+          from: __S(992, __c31, 0),
         }),
       ).annotate({ identifier: "UpdateProjectRequestTrustedSourcesProjectsValueCustomAllowItem" });
-    case 1:
-      return S.Array(__S(992, __c31, 0));
     case 2:
+      return S.Array(__S(993, __c31, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           label: S.optional(S.String),
-          customAllow: S.optional(__S(993, __c31, 1)),
+          customAllow: S.optional(__S(994, __c31, 2)),
         }),
       ).annotate({ identifier: "UpdateProjectRequestTrustedSourcesProjectsValue" });
-    case 3:
-      return S.Record(S.String, __S(994, __c31, 2));
     case 4:
+      return S.Record(S.String, __S(995, __c31, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           label: S.optional(S.String),
-          to: S.Unknown,
+          to: __S(992, __c31, 0),
           claims: __S(1571, __c49, 3),
         }),
       ).annotate({ identifier: "UpdateProjectRequestTrustedSourcesOidcProvidersValueItem" });
-    case 5:
-      return S.Array(__S(996, __c31, 4));
     case 6:
-      return S.Record(S.String, __S(997, __c31, 5));
+      return S.Array(__S(997, __c31, 5));
     case 7:
+      return S.Record(S.String, __S(998, __c31, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
           enableVercelCiSameRepository: S.optional(S.Boolean),
-          projects: S.optional(__S(995, __c31, 3)),
-          oidcProviders: S.optional(__S(998, __c31, 6)),
+          projects: S.optional(__S(996, __c31, 4)),
+          oidcProviders: S.optional(__S(999, __c31, 7)),
         }),
       ).annotate({ identifier: "UpdateProjectRequestTrustedSources" });
   }
@@ -36426,7 +36586,7 @@ function __c35(j: number): any {
           idOrName: S.String.pipe(T.Label()),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-          trustedSources: S.NullOr(__S(999, __c31, 7)),
+          trustedSources: S.NullOr(__S(1000, __c31, 8)),
         }).pipe(
           T.Http({ method: "PATCH", uri: "/v1/projects/{idOrName}/trusted-sources", code: 200 }),
         ),

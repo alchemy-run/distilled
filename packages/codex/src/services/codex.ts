@@ -2200,24 +2200,93 @@ export interface HookErrorInfo {
 }
 export type HooksListEntryErrorsList = Array<HookErrorInfo>;
 export type HookMetadataCase0HandlerType = "command";
+export type HookTrustStatus = "managed" | "untrusted" | "trusted" | "modified";
 export interface HookMetadataCase0 {
   async?: boolean | undefined;
   command: string;
   handlerType: HookMetadataCase0HandlerType;
+  /** Configured `additionalContext` spill threshold. `null` uses 2,500 approximate tokens. Only command hooks support `0` (no spill) or values above 10,000. */
+  additionalContextLimit?: number | null | undefined;
+  currentHash: string;
+  displayOrder: number;
+  enabled: boolean;
+  /** The owning execution environment, if this hook came from its requirements. */
+  environmentId?: string | null | undefined;
+  eventName: HookEventName;
+  isManaged: boolean;
+  key: string;
+  matcher?: string | null | undefined;
+  pluginId?: string | null | undefined;
+  source: HookSource;
+  sourcePath: string;
+  statusMessage?: string | null | undefined;
+  timeoutSec: number;
+  trustStatus: HookTrustStatus;
 }
 export type HookMetadataCase1HandlerType = "mcpTool";
 export interface HookMetadataCase1 {
   handlerType: HookMetadataCase1HandlerType;
   server: string;
   tool: string;
+  /** Configured `additionalContext` spill threshold. `null` uses 2,500 approximate tokens. Only command hooks support `0` (no spill) or values above 10,000. */
+  additionalContextLimit?: number | null | undefined;
+  currentHash: string;
+  displayOrder: number;
+  enabled: boolean;
+  /** The owning execution environment, if this hook came from its requirements. */
+  environmentId?: string | null | undefined;
+  eventName: HookEventName;
+  isManaged: boolean;
+  key: string;
+  matcher?: string | null | undefined;
+  pluginId?: string | null | undefined;
+  source: HookSource;
+  sourcePath: string;
+  statusMessage?: string | null | undefined;
+  timeoutSec: number;
+  trustStatus: HookTrustStatus;
 }
 export type HookMetadataCase2HandlerType = "prompt";
 export interface HookMetadataCase2 {
   handlerType: HookMetadataCase2HandlerType;
+  /** Configured `additionalContext` spill threshold. `null` uses 2,500 approximate tokens. Only command hooks support `0` (no spill) or values above 10,000. */
+  additionalContextLimit?: number | null | undefined;
+  currentHash: string;
+  displayOrder: number;
+  enabled: boolean;
+  /** The owning execution environment, if this hook came from its requirements. */
+  environmentId?: string | null | undefined;
+  eventName: HookEventName;
+  isManaged: boolean;
+  key: string;
+  matcher?: string | null | undefined;
+  pluginId?: string | null | undefined;
+  source: HookSource;
+  sourcePath: string;
+  statusMessage?: string | null | undefined;
+  timeoutSec: number;
+  trustStatus: HookTrustStatus;
 }
 export type HookMetadataCase3HandlerType = "agent";
 export interface HookMetadataCase3 {
   handlerType: HookMetadataCase3HandlerType;
+  /** Configured `additionalContext` spill threshold. `null` uses 2,500 approximate tokens. Only command hooks support `0` (no spill) or values above 10,000. */
+  additionalContextLimit?: number | null | undefined;
+  currentHash: string;
+  displayOrder: number;
+  enabled: boolean;
+  /** The owning execution environment, if this hook came from its requirements. */
+  environmentId?: string | null | undefined;
+  eventName: HookEventName;
+  isManaged: boolean;
+  key: string;
+  matcher?: string | null | undefined;
+  pluginId?: string | null | undefined;
+  source: HookSource;
+  sourcePath: string;
+  statusMessage?: string | null | undefined;
+  timeoutSec: number;
+  trustStatus: HookTrustStatus;
 }
 export type HookMetadata =
   | HookMetadataCase0
@@ -2513,23 +2582,37 @@ export interface UserInputCase0 {
   text_elements?: UserInputCase0TextElementsList | undefined;
   type: UserInputCase0Type;
 }
+export type ImageDetail = "auto" | "low" | "high" | "original";
+export type UserInputCase1Case0Type = "image";
 export interface UserInputCase1Case0 {
   url: string;
+  detail?: ImageDetail | (string & {}) | null | undefined;
+  type: UserInputCase1Case0Type;
 }
+export type UserInputCase1Case1Type = "image";
 export interface UserInputCase1Case1 {
   fileId: string;
+  detail?: ImageDetail | (string & {}) | null | undefined;
+  type: UserInputCase1Case1Type;
 }
 export type UserInputCase1 = UserInputCase1Case0 | UserInputCase1Case1;
-export type ImageDetail = "auto" | "low" | "high" | "original";
 export type UserInputCase2Type = "localImage";
 export interface UserInputCase2 {
   detail?: ImageDetail | (string & {}) | null | undefined;
   path: string;
   type: UserInputCase2Type;
 }
-export type UserInputCase3Case0 = UserInputCase1Case0;
-export type UserInputCase3Case1 = UserInputCase1Case1;
-export type UserInputCase3 = UserInputCase1Case0 | UserInputCase1Case1;
+export type UserInputCase3Case0Type = "audio";
+export interface UserInputCase3Case0 {
+  url: string;
+  type: UserInputCase3Case0Type;
+}
+export type UserInputCase3Case1Type = "audio";
+export interface UserInputCase3Case1 {
+  fileId: string;
+  type: UserInputCase3Case1Type;
+}
+export type UserInputCase3 = UserInputCase3Case0 | UserInputCase3Case1;
 export type UserInputCase4Type = "localAudio";
 export interface UserInputCase4 {
   path: string;
@@ -2562,6 +2645,10 @@ export interface ThreadItemCase0 {
   content: ThreadItemCase0ContentList;
   id: string;
   type: ThreadItemCase0Type;
+  /** Unix timestamp in milliseconds when the item completed, if recorded. */
+  completedAtMs?: number | null | undefined;
+  /** Unix timestamp in milliseconds when the item started, if recorded. */
+  startedAtMs?: number | null | undefined;
 }
 export interface HookPromptFragment {
   hookRunId: string;
@@ -2573,6 +2660,10 @@ export interface ThreadItemCase1 {
   fragments: ThreadItemCase1FragmentsList;
   id: string;
   type: ThreadItemCase1Type;
+  /** Unix timestamp in milliseconds when the item completed, if recorded. */
+  completedAtMs?: number | null | undefined;
+  /** Unix timestamp in milliseconds when the item started, if recorded. */
+  startedAtMs?: number | null | undefined;
 }
 export type AgentMessageDelivery = "async";
 /** Absolute workspace roots in the originating computer's native path format. */
@@ -2693,6 +2784,10 @@ export interface ThreadItemCase2 {
   questions?: ThreadItemCase2QuestionsList | null | undefined;
   text: string;
   type: ThreadItemCase2Type;
+  /** Unix timestamp in milliseconds when the item completed, if recorded. */
+  completedAtMs?: number | null | undefined;
+  /** Unix timestamp in milliseconds when the item started, if recorded. */
+  startedAtMs?: number | null | undefined;
 }
 /** How the sender classifies a tool output for display. This grants no authority. */
 export type FunctionCallOutputKind = "toolResult" | "delegation" | "automation";
@@ -2701,23 +2796,35 @@ export interface FunctionCallOutputContentItemCase0 {
   text: string;
   type: FunctionCallOutputContentItemCase0Type;
 }
+export type FunctionCallOutputContentItemCase1Case0Type = "input_image";
 export interface FunctionCallOutputContentItemCase1Case0 {
   image_url: string;
+  detail?: ImageDetail | (string & {}) | null | undefined;
+  type: FunctionCallOutputContentItemCase1Case0Type;
 }
+export type FunctionCallOutputContentItemCase1Case1Type = "input_image";
 export interface FunctionCallOutputContentItemCase1Case1 {
   file_id: string;
+  detail?: ImageDetail | (string & {}) | null | undefined;
+  type: FunctionCallOutputContentItemCase1Case1Type;
 }
 export type FunctionCallOutputContentItemCase1 =
   | FunctionCallOutputContentItemCase1Case0
   | FunctionCallOutputContentItemCase1Case1;
+export type FunctionCallOutputContentItemCase2Case0Type = "input_audio";
 export interface FunctionCallOutputContentItemCase2Case0 {
   audio_url: string;
+  type: FunctionCallOutputContentItemCase2Case0Type;
 }
-export type FunctionCallOutputContentItemCase2Case1 = FunctionCallOutputContentItemCase1Case1;
+export type FunctionCallOutputContentItemCase2Case1Type = "input_audio";
+export interface FunctionCallOutputContentItemCase2Case1 {
+  file_id: string;
+  type: FunctionCallOutputContentItemCase2Case1Type;
+}
 /** Inline audio data or an uploaded file loaded by the Responses API. */
 export type FunctionCallOutputContentItemCase2 =
   | FunctionCallOutputContentItemCase2Case0
-  | FunctionCallOutputContentItemCase1Case1;
+  | FunctionCallOutputContentItemCase2Case1;
 export type FunctionCallOutputContentItemCase3Type = "encrypted_content";
 export interface FunctionCallOutputContentItemCase3 {
   encrypted_content: string;
@@ -2742,6 +2849,10 @@ export interface ThreadItemCase3 {
   namespace?: string | null | undefined;
   output: FunctionCallOutputBody;
   type: ThreadItemCase3Type;
+  /** Unix timestamp in milliseconds when the item completed, if recorded. */
+  completedAtMs?: number | null | undefined;
+  /** Unix timestamp in milliseconds when the item started, if recorded. */
+  startedAtMs?: number | null | undefined;
 }
 export type ThreadItemCase4Type = "plan";
 /** EXPERIMENTAL - proposed plan item content. The completed plan item is authoritative and may not match the concatenation of `PlanDelta` text. */
@@ -2749,6 +2860,10 @@ export interface ThreadItemCase4 {
   id: string;
   text: string;
   type: ThreadItemCase4Type;
+  /** Unix timestamp in milliseconds when the item completed, if recorded. */
+  completedAtMs?: number | null | undefined;
+  /** Unix timestamp in milliseconds when the item started, if recorded. */
+  startedAtMs?: number | null | undefined;
 }
 export type ThreadItemCase5ContentList = Array<string>;
 export type ThreadItemCase5SummaryList = Array<string>;
@@ -2758,6 +2873,10 @@ export interface ThreadItemCase5 {
   id: string;
   summary?: ThreadItemCase5SummaryList | undefined;
   type: ThreadItemCase5Type;
+  /** Unix timestamp in milliseconds when the item completed, if recorded. */
+  completedAtMs?: number | null | undefined;
+  /** Unix timestamp in milliseconds when the item started, if recorded. */
+  startedAtMs?: number | null | undefined;
 }
 /** A best-effort parsing of the command to understand the action(s) it will perform. This returns a list of CommandAction objects because a single shell command may be composed of many commands piped together. */
 export type ThreadItemCase6CommandActionsList = Array<CommandAction>;
@@ -2791,6 +2910,10 @@ export interface ThreadItemCase6 {
   source?: CommandExecutionSource | (string & {}) | undefined;
   status: CommandExecutionStatus | (string & {});
   type: ThreadItemCase6Type;
+  /** Unix timestamp in milliseconds when the item completed, if recorded. */
+  completedAtMs?: number | null | undefined;
+  /** Unix timestamp in milliseconds when the item started, if recorded. */
+  startedAtMs?: number | null | undefined;
 }
 export type PatchChangeKindCase0Type = "add";
 export interface PatchChangeKindCase0 {
@@ -2819,6 +2942,10 @@ export interface ThreadItemCase7 {
   id: string;
   status: PatchApplyStatus | (string & {});
   type: ThreadItemCase7Type;
+  /** Unix timestamp in milliseconds when the item completed, if recorded. */
+  completedAtMs?: number | null | undefined;
+  /** Unix timestamp in milliseconds when the item started, if recorded. */
+  startedAtMs?: number | null | undefined;
 }
 export interface McpToolCallAppContext {
   actionName?: string | null | undefined;
@@ -2862,6 +2989,10 @@ export interface ThreadItemCase8 {
   status: McpToolCallStatus | (string & {});
   tool: string;
   type: ThreadItemCase8Type;
+  /** Unix timestamp in milliseconds when the item completed, if recorded. */
+  completedAtMs?: number | null | undefined;
+  /** Unix timestamp in milliseconds when the item started, if recorded. */
+  startedAtMs?: number | null | undefined;
 }
 export type ThreadItemCase9ContentItemsList = Array<DynamicToolCallOutputContentItem>;
 export type DynamicToolCallStatus = "inProgress" | "completed" | "failed";
@@ -2877,6 +3008,10 @@ export interface ThreadItemCase9 {
   success?: boolean | null | undefined;
   tool: string;
   type: ThreadItemCase9Type;
+  /** Unix timestamp in milliseconds when the item completed, if recorded. */
+  completedAtMs?: number | null | undefined;
+  /** Unix timestamp in milliseconds when the item started, if recorded. */
+  startedAtMs?: number | null | undefined;
 }
 export type CollabAgentStatus =
   | "pendingInit"
@@ -2926,6 +3061,10 @@ export interface ThreadItemCase10 {
   /** Name of the collab tool that was invoked. */
   tool: CollabAgentTool | (string & {});
   type: ThreadItemCase10Type;
+  /** Unix timestamp in milliseconds when the item completed, if recorded. */
+  completedAtMs?: number | null | undefined;
+  /** Unix timestamp in milliseconds when the item started, if recorded. */
+  startedAtMs?: number | null | undefined;
 }
 export type SubAgentActivityKind = "started" | "interacted" | "interrupted" | "completed";
 export type ThreadItemCase11Type = "subAgentActivity";
@@ -2939,6 +3078,10 @@ export interface ThreadItemCase11 {
   /** Resolved reasoning effort at sub-agent creation, when known. */
   reasoningEffort?: string | null | undefined;
   type: ThreadItemCase11Type;
+  /** Unix timestamp in milliseconds when the item completed, if recorded. */
+  completedAtMs?: number | null | undefined;
+  /** Unix timestamp in milliseconds when the item started, if recorded. */
+  startedAtMs?: number | null | undefined;
 }
 export type WebSearchActionCase0QueriesList = Array<string>;
 export type WebSearchActionCase0Type = "search";
@@ -2977,12 +3120,20 @@ export interface ThreadItemCase12 {
   /** Structured search results returned out-of-band by standalone web search. These stay as opaque JSON at the extension/app-server boundary so new result fields and result types can pass through without a Codex release. */
   results?: ThreadItemCase12ResultsList | null | undefined;
   type: ThreadItemCase12Type;
+  /** Unix timestamp in milliseconds when the item completed, if recorded. */
+  completedAtMs?: number | null | undefined;
+  /** Unix timestamp in milliseconds when the item started, if recorded. */
+  startedAtMs?: number | null | undefined;
 }
 export type ThreadItemCase13Type = "imageView";
 export interface ThreadItemCase13 {
   id: string;
   path: string;
   type: ThreadItemCase13Type;
+  /** Unix timestamp in milliseconds when the item completed, if recorded. */
+  completedAtMs?: number | null | undefined;
+  /** Unix timestamp in milliseconds when the item started, if recorded. */
+  startedAtMs?: number | null | undefined;
 }
 export type ThreadItemCase14Type = "sleep";
 /** Display item emitted by the interruptible `clock.sleep` tool. */
@@ -2990,29 +3141,103 @@ export interface ThreadItemCase14 {
   durationMs: number;
   id: string;
   type: ThreadItemCase14Type;
+  /** Unix timestamp in milliseconds when the item completed, if recorded. */
+  completedAtMs?: number | null | undefined;
+  /** Unix timestamp in milliseconds when the item started, if recorded. */
+  startedAtMs?: number | null | undefined;
 }
-export type ThreadItemCase15Case0 = UserInputCase1Case1;
+export type ImageGenerationFailureType = "usageLimitExceeded";
+export interface ImageGenerationFailure {
+  limitId: string;
+  resetsAt?: number | null | undefined;
+  type: ImageGenerationFailureType | (string & {});
+}
+/** Per-image metadata selected by the backend for the receiving surface. */
+export type ThreadItemCase15Case0ImageMetadataMap = { [key: string]: unknown | undefined };
+/** An image file read for this request, with the path as it appears on the source computer. */
+export interface ImageGenerationInputImage {
+  path: string;
+  /** Lowercase SHA-256 of the file bytes read before image normalization. */
+  sha256: string;
+}
+/** Observed file inputs for a completed generation, absent on older items. */
+export type ThreadItemCase15Case0InputImagesList = Array<ImageGenerationInputImage>;
+export type ThreadItemCase15Case0Type = "imageGeneration";
+export interface ThreadItemCase15Case0 {
+  fileId: string;
+  failure?: ImageGenerationFailure | null | undefined;
+  /** Image generation identifier for the generated image, when provided by the image backend. */
+  generationId?: string | null | undefined;
+  id: string;
+  /** Per-image metadata selected by the backend for the receiving surface. */
+  imageMetadata?: ThreadItemCase15Case0ImageMetadataMap | undefined;
+  /** Observed file inputs for a completed generation, absent on older items. */
+  inputImages?: ThreadItemCase15Case0InputImagesList | undefined;
+  revisedPrompt?: string | null | undefined;
+  savedPath?: string | null | undefined;
+  status: string;
+  transparentBackground?: boolean | null | undefined;
+  type: ThreadItemCase15Case0Type;
+  /** Unix timestamp in milliseconds when the item completed, if recorded. */
+  completedAtMs?: number | null | undefined;
+  /** Unix timestamp in milliseconds when the item started, if recorded. */
+  startedAtMs?: number | null | undefined;
+}
+/** Per-image metadata selected by the backend for the receiving surface. */
+export type ThreadItemCase15Case1ImageMetadataMap = { [key: string]: unknown | undefined };
+/** Observed file inputs for a completed generation, absent on older items. */
+export type ThreadItemCase15Case1InputImagesList = Array<ImageGenerationInputImage>;
+export type ThreadItemCase15Case1Type = "imageGeneration";
 export interface ThreadItemCase15Case1 {
   result: string;
+  failure?: ImageGenerationFailure | null | undefined;
+  /** Image generation identifier for the generated image, when provided by the image backend. */
+  generationId?: string | null | undefined;
+  id: string;
+  /** Per-image metadata selected by the backend for the receiving surface. */
+  imageMetadata?: ThreadItemCase15Case1ImageMetadataMap | undefined;
+  /** Observed file inputs for a completed generation, absent on older items. */
+  inputImages?: ThreadItemCase15Case1InputImagesList | undefined;
+  revisedPrompt?: string | null | undefined;
+  savedPath?: string | null | undefined;
+  status: string;
+  transparentBackground?: boolean | null | undefined;
+  type: ThreadItemCase15Case1Type;
+  /** Unix timestamp in milliseconds when the item completed, if recorded. */
+  completedAtMs?: number | null | undefined;
+  /** Unix timestamp in milliseconds when the item started, if recorded. */
+  startedAtMs?: number | null | undefined;
 }
 /** Either inline generated-image data or its durable attachment-store identity. `File` must remain first so rollouts written during the migration, which contain both an empty `result` and a `fileId`, retain the file reference when deserialized. */
-export type ThreadItemCase15 = UserInputCase1Case1 | ThreadItemCase15Case1;
+export type ThreadItemCase15 = ThreadItemCase15Case0 | ThreadItemCase15Case1;
 export type ThreadItemCase16Type = "enteredReviewMode";
 export interface ThreadItemCase16 {
   id: string;
   review: string;
   type: ThreadItemCase16Type;
+  /** Unix timestamp in milliseconds when the item completed, if recorded. */
+  completedAtMs?: number | null | undefined;
+  /** Unix timestamp in milliseconds when the item started, if recorded. */
+  startedAtMs?: number | null | undefined;
 }
 export type ThreadItemCase17Type = "exitedReviewMode";
 export interface ThreadItemCase17 {
   id: string;
   review: string;
   type: ThreadItemCase17Type;
+  /** Unix timestamp in milliseconds when the item completed, if recorded. */
+  completedAtMs?: number | null | undefined;
+  /** Unix timestamp in milliseconds when the item started, if recorded. */
+  startedAtMs?: number | null | undefined;
 }
 export type ThreadItemCase18Type = "contextCompaction";
 export interface ThreadItemCase18 {
   id: string;
   type: ThreadItemCase18Type;
+  /** Unix timestamp in milliseconds when the item completed, if recorded. */
+  completedAtMs?: number | null | undefined;
+  /** Unix timestamp in milliseconds when the item started, if recorded. */
+  startedAtMs?: number | null | undefined;
 }
 /** A thread item and its recorded lifecycle times. The payload stays flat on the wire. */
 export type ThreadItem =
@@ -3197,7 +3422,7 @@ export interface MarketplaceUpgradeResponse {
   selectedMarketplaces: MarketplaceUpgradeResponseSelectedMarketplacesList;
   upgradedRoots: MarketplaceUpgradeResponseUpgradedRootsList;
 }
-export type McpServerElicitationRequestRequestMode = "form";
+export type McpServerElicitationRequestParamsCase0Mode = "form";
 export type McpElicitationUntitledSingleSelectEnumSchemaEnumList = Array<string>;
 export type McpElicitationStringType = "string";
 export interface McpElicitationUntitledSingleSelectEnumSchema {
@@ -3312,20 +3537,63 @@ export interface McpElicitationSchema {
   required?: McpElicitationSchemaRequiredList | null | undefined;
   type: McpElicitationObjectType | (string & {});
 }
-export interface McpServerElicitationRequestRequest {
+export interface McpServerElicitationRequestParamsCase0 {
+  _meta?: unknown | undefined;
+  message: string;
+  mode: McpServerElicitationRequestParamsCase0Mode;
+  requestedSchema: McpElicitationSchema;
   /** Registration scope, not necessarily the server's execution environment. */
   environmentId?: string | null | undefined;
   serverName: string;
   threadId: string;
   /** Active Codex turn when this elicitation was observed, if app-server could correlate one. This is nullable because MCP models elicitation as a standalone server-to-client request identified by the MCP server request id. It may be triggered during a turn, but turn context is app-server correlation rather than part of the protocol identity of the elicitation itself. */
   turnId?: string | null | undefined;
-  _meta?: unknown | undefined;
-  message?: string | undefined;
-  mode?: McpServerElicitationRequestRequestMode | (string & {}) | undefined;
-  requestedSchema?: McpElicitationSchema | undefined;
-  elicitationId?: string | undefined;
-  url?: string | undefined;
 }
+export type McpServerElicitationRequestParamsCase1Mode = "openai/form";
+export interface McpServerElicitationRequestParamsCase1 {
+  _meta?: unknown | undefined;
+  message: string;
+  mode: McpServerElicitationRequestParamsCase1Mode;
+  requestedSchema: unknown;
+  /** Registration scope, not necessarily the server's execution environment. */
+  environmentId?: string | null | undefined;
+  serverName: string;
+  threadId: string;
+  /** Active Codex turn when this elicitation was observed, if app-server could correlate one. This is nullable because MCP models elicitation as a standalone server-to-client request identified by the MCP server request id. It may be triggered during a turn, but turn context is app-server correlation rather than part of the protocol identity of the elicitation itself. */
+  turnId?: string | null | undefined;
+}
+export type McpServerElicitationRequestParamsCase2Mode = "openaiForm";
+export interface McpServerElicitationRequestParamsCase2 {
+  _meta?: unknown | undefined;
+  message: string;
+  mode: McpServerElicitationRequestParamsCase2Mode;
+  requestedSchema: unknown;
+  /** Registration scope, not necessarily the server's execution environment. */
+  environmentId?: string | null | undefined;
+  serverName: string;
+  threadId: string;
+  /** Active Codex turn when this elicitation was observed, if app-server could correlate one. This is nullable because MCP models elicitation as a standalone server-to-client request identified by the MCP server request id. It may be triggered during a turn, but turn context is app-server correlation rather than part of the protocol identity of the elicitation itself. */
+  turnId?: string | null | undefined;
+}
+export type McpServerElicitationRequestParamsCase3Mode = "url";
+export interface McpServerElicitationRequestParamsCase3 {
+  _meta?: unknown | undefined;
+  elicitationId: string;
+  message: string;
+  mode: McpServerElicitationRequestParamsCase3Mode;
+  url: string;
+  /** Registration scope, not necessarily the server's execution environment. */
+  environmentId?: string | null | undefined;
+  serverName: string;
+  threadId: string;
+  /** Active Codex turn when this elicitation was observed, if app-server could correlate one. This is nullable because MCP models elicitation as a standalone server-to-client request identified by the MCP server request id. It may be triggered during a turn, but turn context is app-server correlation rather than part of the protocol identity of the elicitation itself. */
+  turnId?: string | null | undefined;
+}
+export type McpServerElicitationRequestParams =
+  | McpServerElicitationRequestParamsCase0
+  | McpServerElicitationRequestParamsCase1
+  | McpServerElicitationRequestParamsCase2
+  | McpServerElicitationRequestParamsCase3;
 export type McpServerElicitationAction = "accept" | "decline" | "cancel";
 export interface McpServerElicitationRequestResponse {
   /** Optional client metadata for form-mode action handling. */
@@ -5001,6 +5269,10 @@ export interface ThreadRealtimeItemAddedNotificationsResponse {}
 export type ThreadRealtimeItemCase0Type = "realtimeSessionStarted";
 export interface ThreadRealtimeItemCase0 {
   type: ThreadRealtimeItemCase0Type;
+  id: string;
+  /** Canonical observation time in Unix milliseconds for eligible voice calls. */
+  observedAtMs?: number | null | undefined;
+  realtimeSessionId: string;
 }
 export type ThreadRealtimeTranscriptRole = "user" | "assistant";
 export interface ThreadRealtimeVoiceTranscript {
@@ -5015,12 +5287,20 @@ export type ThreadRealtimeItemCase1Type = "frame";
 export interface ThreadRealtimeItemCase1 {
   channels: ThreadRealtimeFrameChannels;
   type: ThreadRealtimeItemCase1Type;
+  id: string;
+  /** Canonical observation time in Unix milliseconds for eligible voice calls. */
+  observedAtMs?: number | null | undefined;
+  realtimeSessionId: string;
 }
 export type ThreadRealtimeItemCase2Type = "transcriptSegment";
 export interface ThreadRealtimeItemCase2 {
   role: ThreadRealtimeTranscriptRole | (string & {});
   text: string;
   type: ThreadRealtimeItemCase2Type;
+  id: string;
+  /** Canonical observation time in Unix milliseconds for eligible voice calls. */
+  observedAtMs?: number | null | undefined;
+  realtimeSessionId: string;
 }
 export type ThreadRealtimeBemItemPresentationCase0Type = "wholeItem";
 export interface ThreadRealtimeBemItemPresentationCase0 {
@@ -5046,12 +5326,20 @@ export interface ThreadRealtimeItemCase3 {
   presentation: ThreadRealtimeBemItemPresentation;
   turn_id: string;
   type: ThreadRealtimeItemCase3Type;
+  id: string;
+  /** Canonical observation time in Unix milliseconds for eligible voice calls. */
+  observedAtMs?: number | null | undefined;
+  realtimeSessionId: string;
 }
 export type ThreadRealtimeSessionOutcome = "ended" | "failed";
 export type ThreadRealtimeItemCase4Type = "realtimeSessionClosed";
 export interface ThreadRealtimeItemCase4 {
   outcome: ThreadRealtimeSessionOutcome | (string & {});
   type: ThreadRealtimeItemCase4Type;
+  id: string;
+  /** Canonical observation time in Unix milliseconds for eligible voice calls. */
+  observedAtMs?: number | null | undefined;
+  realtimeSessionId: string;
 }
 export type ThreadRealtimeHandoffMode = "start" | "steer";
 export type ThreadRealtimeItemCase5SourceEventIdsList = Array<string>;
@@ -5064,6 +5352,10 @@ export interface ThreadRealtimeItemCase5 {
   source_event_ids: ThreadRealtimeItemCase5SourceEventIdsList;
   turn_id: string;
   type: ThreadRealtimeItemCase5Type;
+  id: string;
+  /** Canonical observation time in Unix milliseconds for eligible voice calls. */
+  observedAtMs?: number | null | undefined;
+  realtimeSessionId: string;
 }
 export type ThreadRealtimeSessionInputReason = "chunk" | "sessionEnd";
 export type ThreadRealtimeItemCase6SourceEventIdsList = Array<string>;
@@ -5074,6 +5366,10 @@ export interface ThreadRealtimeItemCase6 {
   reason: ThreadRealtimeSessionInputReason | (string & {});
   source_event_ids: ThreadRealtimeItemCase6SourceEventIdsList;
   type: ThreadRealtimeItemCase6Type;
+  id: string;
+  /** Canonical observation time in Unix milliseconds for eligible voice calls. */
+  observedAtMs?: number | null | undefined;
+  realtimeSessionId: string;
 }
 /** EXPERIMENTAL - a thread-scoped realtime item in the canonical timeline. */
 export type ThreadRealtimeItem =
@@ -5654,7 +5950,7 @@ export const accountLoginCompletedNotifications: () => Stream.Stream<
 
 export type AccountLoginStartError = CodexOpError;
 export const accountLoginStart: (
-  input?: LoginAccountParams,
+  input: LoginAccountParams,
 ) => Effect.Effect<LoginAccountResponse, AccountLoginStartError, CodexConnection> =
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
@@ -6438,7 +6734,7 @@ export const itemCompletedNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "item/completed",
-  input: __S(405, __c12, 21) as any as S.Schema<ItemCompletedNotificationsRequest>,
+  input: __S(413, __c12, 29) as any as S.Schema<ItemCompletedNotificationsRequest>,
 }));
 
 /** Deprecated legacy apply_patch output stream notification. */
@@ -6459,7 +6755,7 @@ export const itemFileChangePatchUpdatedNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "item/fileChange/patchUpdated",
-  input: __S(406, __c12, 22) as any as S.Schema<ItemFileChangePatchUpdatedNotificationsRequest>,
+  input: __S(414, __c12, 30) as any as S.Schema<ItemFileChangePatchUpdatedNotificationsRequest>,
 }));
 
 export const itemMcpToolCallProgressNotifications: () => Stream.Stream<
@@ -6469,7 +6765,7 @@ export const itemMcpToolCallProgressNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "item/mcpToolCall/progress",
-  input: __S(407, __c12, 23) as any as S.Schema<ItemMcpToolCallProgressNotificationsRequest>,
+  input: __S(415, __c12, 31) as any as S.Schema<ItemMcpToolCallProgressNotificationsRequest>,
 }));
 
 /** EXPERIMENTAL - proposed plan streaming deltas for plan items. */
@@ -6490,7 +6786,7 @@ export const itemReasoningSummaryPartAddedNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "item/reasoning/summaryPartAdded",
-  input: __S(408, __c12, 24) as any as S.Schema<ItemReasoningSummaryPartAddedNotificationsRequest>,
+  input: __S(416, __c13, 0) as any as S.Schema<ItemReasoningSummaryPartAddedNotificationsRequest>,
 }));
 
 export const itemReasoningSummaryTextDeltaNotifications: () => Stream.Stream<
@@ -6500,7 +6796,7 @@ export const itemReasoningSummaryTextDeltaNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "item/reasoning/summaryTextDelta",
-  input: __S(409, __c12, 25) as any as S.Schema<ItemReasoningSummaryTextDeltaNotificationsRequest>,
+  input: __S(417, __c13, 1) as any as S.Schema<ItemReasoningSummaryTextDeltaNotificationsRequest>,
 }));
 
 export const itemReasoningTextDeltaNotifications: () => Stream.Stream<
@@ -6510,7 +6806,7 @@ export const itemReasoningTextDeltaNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "item/reasoning/textDelta",
-  input: __S(410, __c12, 26) as any as S.Schema<ItemReasoningTextDeltaNotificationsRequest>,
+  input: __S(418, __c13, 2) as any as S.Schema<ItemReasoningTextDeltaNotificationsRequest>,
 }));
 
 export const itemStartedNotifications: () => Stream.Stream<
@@ -6520,7 +6816,7 @@ export const itemStartedNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "item/started",
-  input: __S(411, __c12, 27) as any as S.Schema<ItemStartedNotificationsRequest>,
+  input: __S(419, __c13, 3) as any as S.Schema<ItemStartedNotificationsRequest>,
 }));
 
 export type ListThreadTurnsError = CodexOpError;
@@ -6530,8 +6826,8 @@ export const listThreadTurns: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "thread/turns/list",
-    input: __S(412, __c12, 28) as any as S.Schema<ListThreadTurnsRequest>,
-    output: __S(416, __c13, 0) as any as S.Schema<ThreadTurnsListResponse>,
+    input: __S(420, __c13, 4) as any as S.Schema<ListThreadTurnsRequest>,
+    output: __S(424, __c13, 8) as any as S.Schema<ThreadTurnsListResponse>,
     errors: [],
   }));
 
@@ -6542,8 +6838,8 @@ export const marketplaceAdd: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "marketplace/add",
-    input: __S(417, __c13, 1) as any as S.Schema<MarketplaceAddRequest>,
-    output: __S(418, __c13, 2) as any as S.Schema<MarketplaceAddResponse>,
+    input: __S(425, __c13, 9) as any as S.Schema<MarketplaceAddRequest>,
+    output: __S(426, __c13, 10) as any as S.Schema<MarketplaceAddResponse>,
     errors: [],
   }));
 
@@ -6554,8 +6850,8 @@ export const marketplaceRemove: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "marketplace/remove",
-    input: __S(419, __c13, 3) as any as S.Schema<MarketplaceRemoveRequest>,
-    output: __S(420, __c13, 4) as any as S.Schema<MarketplaceRemoveResponse>,
+    input: __S(427, __c13, 11) as any as S.Schema<MarketplaceRemoveRequest>,
+    output: __S(428, __c13, 12) as any as S.Schema<MarketplaceRemoveResponse>,
     errors: [],
   }));
 
@@ -6566,8 +6862,8 @@ export const marketplaceUpgrade: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "marketplace/upgrade",
-    input: __S(421, __c13, 5) as any as S.Schema<MarketplaceUpgradeRequest>,
-    output: __S(424, __c13, 8) as any as S.Schema<MarketplaceUpgradeResponse>,
+    input: __S(429, __c13, 13) as any as S.Schema<MarketplaceUpgradeRequest>,
+    output: __S(432, __c13, 16) as any as S.Schema<MarketplaceUpgradeResponse>,
     errors: [],
   }));
 
@@ -6579,9 +6875,9 @@ export const mcpServerEventStreamNotificationNotifications: () => Stream.Stream<
   protocol: CodexProtocol,
   type: "mcpServer/event/stream/notification",
   input: __S(
-    446,
-    __c13,
-    30,
+    457,
+    __c14,
+    9,
   ) as any as S.Schema<McpServerEventStreamNotificationNotificationsRequest>,
 }));
 
@@ -6592,8 +6888,8 @@ export const mcpServerOauthLogin: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "mcpServer/oauth/login",
-    input: __S(447, __c13, 31) as any as S.Schema<McpServerOauthLoginRequest>,
-    output: __S(448, __c14, 0) as any as S.Schema<McpServerOauthLoginResponse>,
+    input: __S(458, __c14, 10) as any as S.Schema<McpServerOauthLoginRequest>,
+    output: __S(459, __c14, 11) as any as S.Schema<McpServerOauthLoginResponse>,
     errors: [],
   }));
 
@@ -6604,7 +6900,7 @@ export const mcpServerOauthLoginCompletedNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "mcpServer/oauthLogin/completed",
-  input: __S(449, __c14, 1) as any as S.Schema<McpServerOauthLoginCompletedNotificationsRequest>,
+  input: __S(460, __c14, 12) as any as S.Schema<McpServerOauthLoginCompletedNotificationsRequest>,
 }));
 
 export type McpServerResourceReadError = CodexOpError;
@@ -6614,8 +6910,8 @@ export const mcpServerResourceRead: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "mcpServer/resource/read",
-    input: __S(451, __c14, 3) as any as S.Schema<McpServerResourceReadRequest>,
-    output: __S(456, __c14, 8) as any as S.Schema<McpResourceReadResponse>,
+    input: __S(462, __c14, 14) as any as S.Schema<McpServerResourceReadRequest>,
+    output: __S(467, __c14, 19) as any as S.Schema<McpResourceReadResponse>,
     errors: [],
   }));
 
@@ -6626,7 +6922,7 @@ export const mcpServerStartupStatusUpdatedNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "mcpServer/startupStatus/updated",
-  input: __S(457, __c14, 9) as any as S.Schema<McpServerStartupStatusUpdatedNotificationsRequest>,
+  input: __S(468, __c14, 20) as any as S.Schema<McpServerStartupStatusUpdatedNotificationsRequest>,
 }));
 
 export type McpServerStatusListError = CodexOpError;
@@ -6636,8 +6932,8 @@ export const mcpServerStatusList: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "mcpServerStatus/list",
-    input: __S(458, __c14, 10) as any as S.Schema<McpServerStatusListRequest>,
-    output: __S(468, __c14, 20) as any as S.Schema<ListMcpServerStatusResponse>,
+    input: __S(469, __c14, 21) as any as S.Schema<McpServerStatusListRequest>,
+    output: __S(479, __c14, 31) as any as S.Schema<ListMcpServerStatusResponse>,
     errors: [],
   }));
 
@@ -6648,8 +6944,8 @@ export const mcpServerToolCall: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "mcpServer/tool/call",
-    input: __S(469, __c14, 21) as any as S.Schema<McpServerToolCallRequest>,
-    output: __S(470, __c14, 22) as any as S.Schema<McpServerToolCallResponse>,
+    input: __S(480, __c15, 0) as any as S.Schema<McpServerToolCallRequest>,
+    output: __S(481, __c15, 1) as any as S.Schema<McpServerToolCallResponse>,
     errors: [],
   }));
 
@@ -6660,8 +6956,8 @@ export const modelList: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "model/list",
-    input: __S(471, __c14, 23) as any as S.Schema<ModelListRequest>,
-    output: __S(481, __c15, 1) as any as S.Schema<ModelListResponse>,
+    input: __S(482, __c15, 2) as any as S.Schema<ModelListRequest>,
+    output: __S(492, __c15, 12) as any as S.Schema<ModelListResponse>,
     errors: [],
   }));
 
@@ -6673,9 +6969,9 @@ export const modelProviderAuthRecoveryCompletedNotifications: () => Stream.Strea
   protocol: CodexProtocol,
   type: "modelProvider/authRecoveryCompleted",
   input: __S(
-    482,
+    493,
     __c15,
-    2,
+    13,
   ) as any as S.Schema<ModelProviderAuthRecoveryCompletedNotificationsRequest>,
 }));
 
@@ -6687,9 +6983,9 @@ export const modelProviderAuthRecoveryStartedNotifications: () => Stream.Stream<
   protocol: CodexProtocol,
   type: "modelProvider/authRecoveryStarted",
   input: __S(
-    482,
+    493,
     __c15,
-    2,
+    13,
   ) as any as S.Schema<ModelProviderAuthRecoveryStartedNotificationsRequest>,
 }));
 
@@ -6704,7 +7000,7 @@ export const modelProviderCapabilitiesRead: (
   protocol: CodexProtocol,
   type: "modelProvider/capabilities/read",
   input: __S(0, __c0, 0) as any as S.Schema<ModelProviderCapabilitiesReadRequest>,
-  output: __S(483, __c15, 3) as any as S.Schema<ModelProviderCapabilitiesReadResponse>,
+  output: __S(494, __c15, 14) as any as S.Schema<ModelProviderCapabilitiesReadResponse>,
   errors: [],
 }));
 
@@ -6718,8 +7014,8 @@ export const modelProviderConfigWrite: (
 > = /*@__PURE__*/ Duplex.request(() => ({
   protocol: CodexProtocol,
   type: "modelProvider/config/write",
-  input: __S(488, __c15, 8) as any as S.Schema<ModelProviderConfigWriteRequest>,
-  output: __S(498, __c15, 18) as any as S.Schema<ModelProviderConfigWriteResponse>,
+  input: __S(499, __c15, 19) as any as S.Schema<ModelProviderConfigWriteRequest>,
+  output: __S(509, __c15, 29) as any as S.Schema<ModelProviderConfigWriteResponse>,
   errors: [],
 }));
 
@@ -6730,7 +7026,7 @@ export const modelProviderDefaultSet: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "modelProvider/default/set",
-    input: __S(499, __c15, 19) as any as S.Schema<ModelProviderDefaultSetRequest>,
+    input: __S(510, __c15, 30) as any as S.Schema<ModelProviderDefaultSetRequest>,
     output: __S(137, __c4, 9) as any as S.Schema<ConfigWriteResponse>,
     errors: [],
   }));
@@ -6743,7 +7039,7 @@ export const modelProviderList: (
     protocol: CodexProtocol,
     type: "modelProvider/list",
     input: __S(0, __c0, 0) as any as S.Schema<ModelProviderListRequest>,
-    output: __S(501, __c15, 21) as any as S.Schema<ModelProviderListResponse>,
+    output: __S(512, __c16, 0) as any as S.Schema<ModelProviderListResponse>,
     errors: [],
   }));
 
@@ -6754,7 +7050,7 @@ export const modelReroutedNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "model/rerouted",
-  input: __S(502, __c15, 22) as any as S.Schema<ModelReroutedNotificationsRequest>,
+  input: __S(513, __c16, 1) as any as S.Schema<ModelReroutedNotificationsRequest>,
 }));
 
 export const modelSafetyBufferingUpdatedNotifications: () => Stream.Stream<
@@ -6764,7 +7060,7 @@ export const modelSafetyBufferingUpdatedNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "model/safetyBuffering/updated",
-  input: __S(503, __c15, 23) as any as S.Schema<ModelSafetyBufferingUpdatedNotificationsRequest>,
+  input: __S(514, __c16, 2) as any as S.Schema<ModelSafetyBufferingUpdatedNotificationsRequest>,
 }));
 
 export const modelVerificationNotifications: () => Stream.Stream<
@@ -6774,7 +7070,7 @@ export const modelVerificationNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "model/verification",
-  input: __S(504, __c15, 24) as any as S.Schema<ModelVerificationNotificationsRequest>,
+  input: __S(515, __c16, 3) as any as S.Schema<ModelVerificationNotificationsRequest>,
 }));
 
 export type PermissionProfileListError = CodexOpError;
@@ -6784,8 +7080,8 @@ export const permissionProfileList: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "permissionProfile/list",
-    input: __S(505, __c15, 25) as any as S.Schema<PermissionProfileListRequest>,
-    output: __S(508, __c15, 28) as any as S.Schema<PermissionProfileListResponse>,
+    input: __S(516, __c16, 4) as any as S.Schema<PermissionProfileListRequest>,
+    output: __S(519, __c16, 7) as any as S.Schema<PermissionProfileListResponse>,
     errors: [],
   }));
 
@@ -6796,8 +7092,8 @@ export const pluginInstall: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "plugin/install",
-    input: __S(511, __c15, 31) as any as S.Schema<PluginInstallRequest>,
-    output: __S(514, __c16, 2) as any as S.Schema<PluginInstallResponse>,
+    input: __S(522, __c16, 10) as any as S.Schema<PluginInstallRequest>,
+    output: __S(525, __c16, 13) as any as S.Schema<PluginInstallResponse>,
     errors: [],
   }));
 
@@ -6808,8 +7104,8 @@ export const pluginInstalled: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "plugin/installed",
-    input: __S(515, __c16, 3) as any as S.Schema<PluginInstalledRequest>,
-    output: __S(530, __c16, 18) as any as S.Schema<PluginInstalledResponse>,
+    input: __S(526, __c16, 14) as any as S.Schema<PluginInstalledRequest>,
+    output: __S(541, __c16, 29) as any as S.Schema<PluginInstalledResponse>,
     errors: [],
   }));
 
@@ -6820,8 +7116,8 @@ export const pluginList: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "plugin/list",
-    input: __S(531, __c16, 19) as any as S.Schema<PluginListRequest>,
-    output: __S(532, __c16, 20) as any as S.Schema<PluginListResponse>,
+    input: __S(542, __c16, 30) as any as S.Schema<PluginListRequest>,
+    output: __S(543, __c16, 31) as any as S.Schema<PluginListResponse>,
     errors: [],
   }));
 
@@ -6832,8 +7128,8 @@ export const pluginRead: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "plugin/read",
-    input: __S(533, __c16, 21) as any as S.Schema<PluginReadRequest>,
-    output: __S(548, __c17, 4) as any as S.Schema<PluginReadResponse>,
+    input: __S(544, __c17, 0) as any as S.Schema<PluginReadRequest>,
+    output: __S(559, __c17, 15) as any as S.Schema<PluginReadResponse>,
     errors: [],
   }));
 
@@ -6844,8 +7140,8 @@ export const pluginReconcile: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "plugin/reconcile",
-    input: __S(549, __c17, 5) as any as S.Schema<PluginReconcileRequest>,
-    output: __S(552, __c17, 8) as any as S.Schema<PluginReconcileResponse>,
+    input: __S(560, __c17, 16) as any as S.Schema<PluginReconcileRequest>,
+    output: __S(563, __c17, 19) as any as S.Schema<PluginReconcileResponse>,
     errors: [],
   }));
 
@@ -6856,8 +7152,8 @@ export const pluginShareCheckout: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "plugin/share/checkout",
-    input: __S(553, __c17, 9) as any as S.Schema<PluginShareCheckoutRequest>,
-    output: __S(554, __c17, 10) as any as S.Schema<PluginShareCheckoutResponse>,
+    input: __S(564, __c17, 20) as any as S.Schema<PluginShareCheckoutRequest>,
+    output: __S(565, __c17, 21) as any as S.Schema<PluginShareCheckoutResponse>,
     errors: [],
   }));
 
@@ -6868,7 +7164,7 @@ export const pluginShareDelete: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "plugin/share/delete",
-    input: __S(553, __c17, 9) as any as S.Schema<PluginShareDeleteRequest>,
+    input: __S(564, __c17, 20) as any as S.Schema<PluginShareDeleteRequest>,
     output: __S(0, __c0, 0) as any as S.Schema<PluginShareDeleteResponse>,
     errors: [],
   }));
@@ -6881,7 +7177,7 @@ export const pluginShareList: (
     protocol: CodexProtocol,
     type: "plugin/share/list",
     input: __S(0, __c0, 0) as any as S.Schema<PluginShareListRequest>,
-    output: __S(557, __c17, 13) as any as S.Schema<PluginShareListResponse>,
+    output: __S(568, __c17, 24) as any as S.Schema<PluginShareListResponse>,
     errors: [],
   }));
 
@@ -6892,8 +7188,8 @@ export const pluginShareSave: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "plugin/share/save",
-    input: __S(560, __c17, 16) as any as S.Schema<PluginShareSaveRequest>,
-    output: __S(561, __c17, 17) as any as S.Schema<PluginShareSaveResponse>,
+    input: __S(571, __c17, 27) as any as S.Schema<PluginShareSaveRequest>,
+    output: __S(572, __c17, 28) as any as S.Schema<PluginShareSaveResponse>,
     errors: [],
   }));
 
@@ -6907,8 +7203,8 @@ export const pluginShareUpdateTargets: (
 > = /*@__PURE__*/ Duplex.request(() => ({
   protocol: CodexProtocol,
   type: "plugin/share/updateTargets",
-  input: __S(562, __c17, 18) as any as S.Schema<PluginShareUpdateTargetsRequest>,
-  output: __S(563, __c17, 19) as any as S.Schema<PluginShareUpdateTargetsResponse>,
+  input: __S(573, __c17, 29) as any as S.Schema<PluginShareUpdateTargetsRequest>,
+  output: __S(574, __c17, 30) as any as S.Schema<PluginShareUpdateTargetsResponse>,
   errors: [],
 }));
 
@@ -6919,8 +7215,8 @@ export const pluginSkillRead: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "plugin/skill/read",
-    input: __S(564, __c17, 20) as any as S.Schema<PluginSkillReadRequest>,
-    output: __S(565, __c17, 21) as any as S.Schema<PluginSkillReadResponse>,
+    input: __S(575, __c17, 31) as any as S.Schema<PluginSkillReadRequest>,
+    output: __S(576, __c18, 0) as any as S.Schema<PluginSkillReadResponse>,
     errors: [],
   }));
 
@@ -6931,7 +7227,7 @@ export const pluginUninstall: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "plugin/uninstall",
-    input: __S(566, __c17, 22) as any as S.Schema<PluginUninstallRequest>,
+    input: __S(577, __c18, 1) as any as S.Schema<PluginUninstallRequest>,
     output: __S(0, __c0, 0) as any as S.Schema<PluginUninstallResponse>,
     errors: [],
   }));
@@ -6944,7 +7240,7 @@ export const processExitedNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "process/exited",
-  input: __S(567, __c17, 23) as any as S.Schema<ProcessExitedNotificationsRequest>,
+  input: __S(578, __c18, 2) as any as S.Schema<ProcessExitedNotificationsRequest>,
 }));
 
 /** Stream base64-encoded stdout/stderr chunks for a running `process/spawn` session. */
@@ -6955,7 +7251,7 @@ export const processOutputDeltaNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "process/outputDelta",
-  input: __S(568, __c17, 24) as any as S.Schema<ProcessOutputDeltaNotificationsRequest>,
+  input: __S(579, __c18, 3) as any as S.Schema<ProcessOutputDeltaNotificationsRequest>,
 }));
 
 export const projectChangedNotifications: () => Stream.Stream<
@@ -6965,7 +7261,7 @@ export const projectChangedNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "project/changed",
-  input: __S(569, __c17, 25) as any as S.Schema<ProjectChangedNotificationsRequest>,
+  input: __S(580, __c18, 4) as any as S.Schema<ProjectChangedNotificationsRequest>,
 }));
 
 export type ReadWindowsSandboxReadinessError = CodexOpError;
@@ -6990,7 +7286,7 @@ export const remoteControlStatusChangedNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "remoteControl/status/changed",
-  input: __S(570, __c17, 26) as any as S.Schema<RemoteControlStatusChangedNotificationsRequest>,
+  input: __S(581, __c18, 5) as any as S.Schema<RemoteControlStatusChangedNotificationsRequest>,
 }));
 
 export type ReviewStartError = CodexOpError;
@@ -7000,8 +7296,8 @@ export const reviewStart: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "review/start",
-    input: __S(575, __c17, 31) as any as S.Schema<ReviewStartRequest>,
-    output: __S(576, __c18, 0) as any as S.Schema<ReviewStartResponse>,
+    input: __S(586, __c18, 10) as any as S.Schema<ReviewStartRequest>,
+    output: __S(587, __c18, 11) as any as S.Schema<ReviewStartResponse>,
     errors: [],
   }));
 
@@ -7012,7 +7308,7 @@ export const serverRequestResolvedNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "serverRequest/resolved",
-  input: __S(578, __c18, 2) as any as S.Schema<ServerRequestResolvedNotificationsRequest>,
+  input: __S(589, __c18, 13) as any as S.Schema<ServerRequestResolvedNotificationsRequest>,
 }));
 
 export const skillsChangedNotifications: () => Stream.Stream<
@@ -7032,8 +7328,8 @@ export const skillsConfigWrite: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "skills/config/write",
-    input: __S(579, __c18, 3) as any as S.Schema<SkillsConfigWriteRequest>,
-    output: __S(580, __c18, 4) as any as S.Schema<SkillsConfigWriteResponse>,
+    input: __S(590, __c18, 14) as any as S.Schema<SkillsConfigWriteRequest>,
+    output: __S(591, __c18, 15) as any as S.Schema<SkillsConfigWriteResponse>,
     errors: [],
   }));
 
@@ -7044,7 +7340,7 @@ export const skillsExtraRootsSet: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "skills/extraRoots/set",
-    input: __S(581, __c18, 5) as any as S.Schema<SkillsExtraRootsSetRequest>,
+    input: __S(592, __c18, 16) as any as S.Schema<SkillsExtraRootsSetRequest>,
     output: __S(0, __c0, 0) as any as S.Schema<SkillsExtraRootsSetResponse>,
     errors: [],
   }));
@@ -7056,8 +7352,8 @@ export const skillsList: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "skills/list",
-    input: __S(582, __c18, 6) as any as S.Schema<SkillsListRequest>,
-    output: __S(590, __c18, 14) as any as S.Schema<SkillsListResponse>,
+    input: __S(593, __c18, 17) as any as S.Schema<SkillsListRequest>,
+    output: __S(601, __c18, 25) as any as S.Schema<SkillsListResponse>,
     errors: [],
   }));
 
@@ -7071,7 +7367,7 @@ export const threadApproveGuardianDeniedAction: (
 > = /*@__PURE__*/ Duplex.request(() => ({
   protocol: CodexProtocol,
   type: "thread/approveGuardianDeniedAction",
-  input: __S(591, __c18, 15) as any as S.Schema<ThreadApproveGuardianDeniedActionRequest>,
+  input: __S(602, __c18, 26) as any as S.Schema<ThreadApproveGuardianDeniedActionRequest>,
   output: __S(0, __c0, 0) as any as S.Schema<ThreadApproveGuardianDeniedActionResponse>,
   errors: [],
 }));
@@ -7083,7 +7379,7 @@ export const threadArchive: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "thread/archive",
-    input: __S(592, __c18, 16) as any as S.Schema<ThreadArchiveRequest>,
+    input: __S(603, __c18, 27) as any as S.Schema<ThreadArchiveRequest>,
     output: __S(0, __c0, 0) as any as S.Schema<ThreadArchiveResponse>,
     errors: [],
   }));
@@ -7095,7 +7391,7 @@ export const threadArchivedNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "thread/archived",
-  input: __S(592, __c18, 16) as any as S.Schema<ThreadArchivedNotificationsRequest>,
+  input: __S(603, __c18, 27) as any as S.Schema<ThreadArchivedNotificationsRequest>,
 }));
 
 export type ThreadAttachmentAddError = CodexOpError;
@@ -7105,8 +7401,8 @@ export const threadAttachmentAdd: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "thread/attachment/add",
-    input: __S(593, __c18, 17) as any as S.Schema<ThreadAttachmentAddRequest>,
-    output: __S(595, __c18, 19) as any as S.Schema<ThreadAttachmentAddResponse>,
+    input: __S(604, __c18, 28) as any as S.Schema<ThreadAttachmentAddRequest>,
+    output: __S(606, __c18, 30) as any as S.Schema<ThreadAttachmentAddResponse>,
     errors: [],
   }));
 
@@ -7117,8 +7413,8 @@ export const threadAttachmentList: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "thread/attachment/list",
-    input: __S(596, __c18, 20) as any as S.Schema<ThreadAttachmentListRequest>,
-    output: __S(598, __c18, 22) as any as S.Schema<ThreadAttachmentListResponse>,
+    input: __S(607, __c18, 31) as any as S.Schema<ThreadAttachmentListRequest>,
+    output: __S(609, __c19, 1) as any as S.Schema<ThreadAttachmentListResponse>,
     errors: [],
   }));
 
@@ -7132,8 +7428,8 @@ export const threadAttachmentOwnerList: (
 > = /*@__PURE__*/ Duplex.request(() => ({
   protocol: CodexProtocol,
   type: "thread/attachmentOwner/list",
-  input: __S(599, __c18, 23) as any as S.Schema<ThreadAttachmentOwnerListRequest>,
-  output: __S(602, __c18, 26) as any as S.Schema<ThreadAttachmentOwnerListResponse>,
+  input: __S(610, __c19, 2) as any as S.Schema<ThreadAttachmentOwnerListRequest>,
+  output: __S(613, __c19, 5) as any as S.Schema<ThreadAttachmentOwnerListResponse>,
   errors: [],
 }));
 
@@ -7144,7 +7440,7 @@ export const threadAttachmentRemove: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "thread/attachment/remove",
-    input: __S(603, __c18, 27) as any as S.Schema<ThreadAttachmentRemoveRequest>,
+    input: __S(614, __c19, 6) as any as S.Schema<ThreadAttachmentRemoveRequest>,
     output: __S(0, __c0, 0) as any as S.Schema<ThreadAttachmentRemoveResponse>,
     errors: [],
   }));
@@ -7156,7 +7452,7 @@ export const threadAttachmentUpdatedNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "thread/attachment/updated",
-  input: __S(604, __c18, 28) as any as S.Schema<ThreadAttachmentUpdatedNotificationsRequest>,
+  input: __S(615, __c19, 7) as any as S.Schema<ThreadAttachmentUpdatedNotificationsRequest>,
 }));
 
 export const threadClosedNotifications: () => Stream.Stream<
@@ -7166,7 +7462,7 @@ export const threadClosedNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "thread/closed",
-  input: __S(592, __c18, 16) as any as S.Schema<ThreadClosedNotificationsRequest>,
+  input: __S(603, __c18, 27) as any as S.Schema<ThreadClosedNotificationsRequest>,
 }));
 
 /** Deprecated: Use `ContextCompaction` item type instead. */
@@ -7177,7 +7473,7 @@ export const threadCompactedNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "thread/compacted",
-  input: __S(605, __c18, 29) as any as S.Schema<ThreadCompactedNotificationsRequest>,
+  input: __S(616, __c19, 8) as any as S.Schema<ThreadCompactedNotificationsRequest>,
 }));
 
 export type ThreadCompactStartError = CodexOpError;
@@ -7187,7 +7483,7 @@ export const threadCompactStart: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "thread/compact/start",
-    input: __S(592, __c18, 16) as any as S.Schema<ThreadCompactStartRequest>,
+    input: __S(603, __c18, 27) as any as S.Schema<ThreadCompactStartRequest>,
     output: __S(0, __c0, 0) as any as S.Schema<ThreadCompactStartResponse>,
     errors: [],
   }));
@@ -7199,7 +7495,7 @@ export const threadDelete: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "thread/delete",
-    input: __S(592, __c18, 16) as any as S.Schema<ThreadDeleteRequest>,
+    input: __S(603, __c18, 27) as any as S.Schema<ThreadDeleteRequest>,
     output: __S(0, __c0, 0) as any as S.Schema<ThreadDeleteResponse>,
     errors: [],
   }));
@@ -7211,7 +7507,7 @@ export const threadDeletedNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "thread/deleted",
-  input: __S(592, __c18, 16) as any as S.Schema<ThreadDeletedNotificationsRequest>,
+  input: __S(603, __c18, 27) as any as S.Schema<ThreadDeletedNotificationsRequest>,
 }));
 
 export const threadEnvironmentConnectedNotifications: () => Stream.Stream<
@@ -7221,7 +7517,7 @@ export const threadEnvironmentConnectedNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "thread/environment/connected",
-  input: __S(606, __c18, 30) as any as S.Schema<ThreadEnvironmentConnectedNotificationsRequest>,
+  input: __S(617, __c19, 9) as any as S.Schema<ThreadEnvironmentConnectedNotificationsRequest>,
 }));
 
 export const threadEnvironmentDisconnectedNotifications: () => Stream.Stream<
@@ -7231,7 +7527,7 @@ export const threadEnvironmentDisconnectedNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "thread/environment/disconnected",
-  input: __S(606, __c18, 30) as any as S.Schema<ThreadEnvironmentDisconnectedNotificationsRequest>,
+  input: __S(617, __c19, 9) as any as S.Schema<ThreadEnvironmentDisconnectedNotificationsRequest>,
 }));
 
 export type ThreadForkError = CodexOpError;
@@ -7241,8 +7537,8 @@ export const threadFork: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "thread/fork",
-    input: __S(607, __c18, 31) as any as S.Schema<ThreadForkRequest>,
-    output: __S(621, __c19, 13) as any as S.Schema<ThreadForkResponse>,
+    input: __S(618, __c19, 10) as any as S.Schema<ThreadForkRequest>,
+    output: __S(632, __c19, 24) as any as S.Schema<ThreadForkResponse>,
     errors: [],
   }));
 
@@ -7253,8 +7549,8 @@ export const threadGoalClear: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "thread/goal/clear",
-    input: __S(622, __c19, 14) as any as S.Schema<ThreadGoalClearRequest>,
-    output: __S(623, __c19, 15) as any as S.Schema<ThreadGoalClearResponse>,
+    input: __S(633, __c19, 25) as any as S.Schema<ThreadGoalClearRequest>,
+    output: __S(634, __c19, 26) as any as S.Schema<ThreadGoalClearResponse>,
     errors: [],
   }));
 
@@ -7265,7 +7561,7 @@ export const threadGoalClearedNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "thread/goal/cleared",
-  input: __S(592, __c18, 16) as any as S.Schema<ThreadGoalClearedNotificationsRequest>,
+  input: __S(603, __c18, 27) as any as S.Schema<ThreadGoalClearedNotificationsRequest>,
 }));
 
 export type ThreadGoalGetError = CodexOpError;
@@ -7275,8 +7571,8 @@ export const threadGoalGet: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "thread/goal/get",
-    input: __S(592, __c18, 16) as any as S.Schema<ThreadGoalGetRequest>,
-    output: __S(625, __c19, 17) as any as S.Schema<ThreadGoalGetResponse>,
+    input: __S(603, __c18, 27) as any as S.Schema<ThreadGoalGetRequest>,
+    output: __S(636, __c19, 28) as any as S.Schema<ThreadGoalGetResponse>,
     errors: [],
   }));
 
@@ -7287,8 +7583,8 @@ export const threadGoalSet: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "thread/goal/set",
-    input: __S(626, __c19, 18) as any as S.Schema<ThreadGoalSetRequest>,
-    output: __S(627, __c19, 19) as any as S.Schema<ThreadGoalSetResponse>,
+    input: __S(637, __c19, 29) as any as S.Schema<ThreadGoalSetRequest>,
+    output: __S(638, __c19, 30) as any as S.Schema<ThreadGoalSetResponse>,
     errors: [],
   }));
 
@@ -7299,7 +7595,7 @@ export const threadGoalUpdatedNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "thread/goal/updated",
-  input: __S(628, __c19, 20) as any as S.Schema<ThreadGoalUpdatedNotificationsRequest>,
+  input: __S(639, __c19, 31) as any as S.Schema<ThreadGoalUpdatedNotificationsRequest>,
 }));
 
 export type ThreadInjectItemsError = CodexOpError;
@@ -7310,7 +7606,7 @@ export const threadInjectItems: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "thread/inject_items",
-    input: __S(629, __c19, 21) as any as S.Schema<ThreadInjectItemsRequest>,
+    input: __S(640, __c20, 0) as any as S.Schema<ThreadInjectItemsRequest>,
     output: __S(0, __c0, 0) as any as S.Schema<ThreadInjectItemsResponse>,
     errors: [],
   }));
@@ -7322,8 +7618,8 @@ export const threadItemsList: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "thread/items/list",
-    input: __S(632, __c19, 24) as any as S.Schema<ThreadItemsListRequest>,
-    output: __S(635, __c19, 27) as any as S.Schema<ThreadItemsListResponse>,
+    input: __S(643, __c20, 3) as any as S.Schema<ThreadItemsListRequest>,
+    output: __S(646, __c20, 6) as any as S.Schema<ThreadItemsListResponse>,
     errors: [],
   }));
 
@@ -7334,8 +7630,8 @@ export const threadList: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "thread/list",
-    input: __S(636, __c19, 28) as any as S.Schema<ThreadListRequest>,
-    output: __S(638, __c19, 30) as any as S.Schema<ThreadListResponse>,
+    input: __S(647, __c20, 7) as any as S.Schema<ThreadListRequest>,
+    output: __S(649, __c20, 9) as any as S.Schema<ThreadListResponse>,
     errors: [],
   }));
 
@@ -7346,8 +7642,8 @@ export const threadLoadedList: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "thread/loaded/list",
-    input: __S(639, __c19, 31) as any as S.Schema<ThreadLoadedListRequest>,
-    output: __S(640, __c20, 0) as any as S.Schema<ThreadLoadedListResponse>,
+    input: __S(650, __c20, 10) as any as S.Schema<ThreadLoadedListRequest>,
+    output: __S(651, __c20, 11) as any as S.Schema<ThreadLoadedListResponse>,
     errors: [],
   }));
 
@@ -7358,8 +7654,8 @@ export const threadMetadataUpdate: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "thread/metadata/update",
-    input: __S(641, __c20, 1) as any as S.Schema<ThreadMetadataUpdateRequest>,
-    output: __S(642, __c20, 2) as any as S.Schema<ThreadMetadataUpdateResponse>,
+    input: __S(652, __c20, 12) as any as S.Schema<ThreadMetadataUpdateRequest>,
+    output: __S(653, __c20, 13) as any as S.Schema<ThreadMetadataUpdateResponse>,
     errors: [],
   }));
 
@@ -7370,7 +7666,7 @@ export const threadNameSet: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "thread/name/set",
-    input: __S(643, __c20, 3) as any as S.Schema<ThreadNameSetRequest>,
+    input: __S(654, __c20, 14) as any as S.Schema<ThreadNameSetRequest>,
     output: __S(0, __c0, 0) as any as S.Schema<ThreadSetNameResponse>,
     errors: [],
   }));
@@ -7382,7 +7678,7 @@ export const threadNameUpdatedNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "thread/name/updated",
-  input: __S(644, __c20, 4) as any as S.Schema<ThreadNameUpdatedNotificationsRequest>,
+  input: __S(655, __c20, 15) as any as S.Schema<ThreadNameUpdatedNotificationsRequest>,
 }));
 
 export const threadPredictionUpdatedNotifications: () => Stream.Stream<
@@ -7392,7 +7688,7 @@ export const threadPredictionUpdatedNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "thread/prediction/updated",
-  input: __S(647, __c20, 7) as any as S.Schema<ThreadPredictionUpdatedNotificationsRequest>,
+  input: __S(658, __c20, 18) as any as S.Schema<ThreadPredictionUpdatedNotificationsRequest>,
 }));
 
 export const threadProjectUpdatedNotifications: () => Stream.Stream<
@@ -7402,7 +7698,7 @@ export const threadProjectUpdatedNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "thread/project/updated",
-  input: __S(648, __c20, 8) as any as S.Schema<ThreadProjectUpdatedNotificationsRequest>,
+  input: __S(659, __c20, 19) as any as S.Schema<ThreadProjectUpdatedNotificationsRequest>,
 }));
 
 export const threadQueueChangedNotifications: () => Stream.Stream<
@@ -7412,7 +7708,7 @@ export const threadQueueChangedNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "thread/queue/changed",
-  input: __S(592, __c18, 16) as any as S.Schema<ThreadQueueChangedNotificationsRequest>,
+  input: __S(603, __c18, 27) as any as S.Schema<ThreadQueueChangedNotificationsRequest>,
 }));
 
 export type ThreadReadError = CodexOpError;
@@ -7422,8 +7718,8 @@ export const threadRead: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "thread/read",
-    input: __S(649, __c20, 9) as any as S.Schema<ThreadReadRequest>,
-    output: __S(642, __c20, 2) as any as S.Schema<ThreadReadResponse>,
+    input: __S(660, __c20, 20) as any as S.Schema<ThreadReadRequest>,
+    output: __S(653, __c20, 13) as any as S.Schema<ThreadReadResponse>,
     errors: [],
   }));
 
@@ -7434,7 +7730,7 @@ export const threadReadStateChangedNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "thread/readState/changed",
-  input: __S(653, __c20, 13) as any as S.Schema<ThreadReadStateChangedNotificationsRequest>,
+  input: __S(664, __c20, 24) as any as S.Schema<ThreadReadStateChangedNotificationsRequest>,
 }));
 
 export const threadRealtimeClosedNotifications: () => Stream.Stream<
@@ -7444,7 +7740,7 @@ export const threadRealtimeClosedNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "thread/realtime/closed",
-  input: __S(654, __c20, 14) as any as S.Schema<ThreadRealtimeClosedNotificationsRequest>,
+  input: __S(665, __c20, 25) as any as S.Schema<ThreadRealtimeClosedNotificationsRequest>,
 }));
 
 export const threadRealtimeErrorNotifications: () => Stream.Stream<
@@ -7464,7 +7760,7 @@ export const threadRealtimeItemAddedNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "thread/realtime/itemAdded",
-  input: __S(655, __c20, 15) as any as S.Schema<ThreadRealtimeItemAddedNotificationsRequest>,
+  input: __S(666, __c20, 26) as any as S.Schema<ThreadRealtimeItemAddedNotificationsRequest>,
 }));
 
 export const threadRealtimeItemCompletedNotifications: () => Stream.Stream<
@@ -7474,7 +7770,7 @@ export const threadRealtimeItemCompletedNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "thread/realtime/item/completed",
-  input: __S(667, __c20, 27) as any as S.Schema<ThreadRealtimeItemCompletedNotificationsRequest>,
+  input: __S(679, __c21, 7) as any as S.Schema<ThreadRealtimeItemCompletedNotificationsRequest>,
 }));
 
 export const threadRealtimeItemStartedNotifications: () => Stream.Stream<
@@ -7484,7 +7780,7 @@ export const threadRealtimeItemStartedNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "thread/realtime/item/started",
-  input: __S(667, __c20, 27) as any as S.Schema<ThreadRealtimeItemStartedNotificationsRequest>,
+  input: __S(679, __c21, 7) as any as S.Schema<ThreadRealtimeItemStartedNotificationsRequest>,
 }));
 
 export const threadRealtimeItemTranscriptDeltaNotifications: () => Stream.Stream<
@@ -7495,9 +7791,9 @@ export const threadRealtimeItemTranscriptDeltaNotifications: () => Stream.Stream
   protocol: CodexProtocol,
   type: "thread/realtime/item/transcript/delta",
   input: __S(
-    668,
-    __c20,
-    28,
+    680,
+    __c21,
+    8,
   ) as any as S.Schema<ThreadRealtimeItemTranscriptDeltaNotificationsRequest>,
 }));
 
@@ -7508,7 +7804,7 @@ export const threadRealtimeOutputAudioDeltaNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "thread/realtime/outputAudio/delta",
-  input: __S(670, __c20, 30) as any as S.Schema<ThreadRealtimeOutputAudioDeltaNotificationsRequest>,
+  input: __S(682, __c21, 10) as any as S.Schema<ThreadRealtimeOutputAudioDeltaNotificationsRequest>,
 }));
 
 export const threadRealtimeSdpNotifications: () => Stream.Stream<
@@ -7518,7 +7814,7 @@ export const threadRealtimeSdpNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "thread/realtime/sdp",
-  input: __S(671, __c20, 31) as any as S.Schema<ThreadRealtimeSdpNotificationsRequest>,
+  input: __S(683, __c21, 11) as any as S.Schema<ThreadRealtimeSdpNotificationsRequest>,
 }));
 
 export const threadRealtimeStartedNotifications: () => Stream.Stream<
@@ -7528,7 +7824,7 @@ export const threadRealtimeStartedNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "thread/realtime/started",
-  input: __S(672, __c21, 0) as any as S.Schema<ThreadRealtimeStartedNotificationsRequest>,
+  input: __S(684, __c21, 12) as any as S.Schema<ThreadRealtimeStartedNotificationsRequest>,
 }));
 
 export const threadRealtimeTranscriptDeltaNotifications: () => Stream.Stream<
@@ -7538,7 +7834,7 @@ export const threadRealtimeTranscriptDeltaNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "thread/realtime/transcript/delta",
-  input: __S(673, __c21, 1) as any as S.Schema<ThreadRealtimeTranscriptDeltaNotificationsRequest>,
+  input: __S(685, __c21, 13) as any as S.Schema<ThreadRealtimeTranscriptDeltaNotificationsRequest>,
 }));
 
 export const threadRealtimeTranscriptDoneNotifications: () => Stream.Stream<
@@ -7548,7 +7844,7 @@ export const threadRealtimeTranscriptDoneNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "thread/realtime/transcript/done",
-  input: __S(674, __c21, 2) as any as S.Schema<ThreadRealtimeTranscriptDoneNotificationsRequest>,
+  input: __S(686, __c21, 14) as any as S.Schema<ThreadRealtimeTranscriptDoneNotificationsRequest>,
 }));
 
 export type ThreadResumeError = CodexOpError;
@@ -7558,8 +7854,8 @@ export const threadResume: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "thread/resume",
-    input: __S(675, __c21, 3) as any as S.Schema<ThreadResumeRequest>,
-    output: __S(678, __c21, 6) as any as S.Schema<ThreadResumeResponse>,
+    input: __S(687, __c21, 15) as any as S.Schema<ThreadResumeRequest>,
+    output: __S(690, __c21, 18) as any as S.Schema<ThreadResumeResponse>,
     errors: [],
   }));
 
@@ -7570,8 +7866,8 @@ export const threadRevert: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "thread/revert",
-    input: __S(679, __c21, 7) as any as S.Schema<ThreadRevertRequest>,
-    output: __S(680, __c21, 8) as any as S.Schema<ThreadRevertResponse>,
+    input: __S(691, __c21, 19) as any as S.Schema<ThreadRevertRequest>,
+    output: __S(692, __c21, 20) as any as S.Schema<ThreadRevertResponse>,
     errors: [],
   }));
 
@@ -7582,7 +7878,7 @@ export const threadRevertedNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "thread/reverted",
-  input: __S(592, __c18, 16) as any as S.Schema<ThreadRevertedNotificationsRequest>,
+  input: __S(603, __c18, 27) as any as S.Schema<ThreadRevertedNotificationsRequest>,
 }));
 
 export const threadSampleTextDeltaNotifications: () => Stream.Stream<
@@ -7592,7 +7888,7 @@ export const threadSampleTextDeltaNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "thread/sample/textDelta",
-  input: __S(681, __c21, 9) as any as S.Schema<ThreadSampleTextDeltaNotificationsRequest>,
+  input: __S(693, __c21, 21) as any as S.Schema<ThreadSampleTextDeltaNotificationsRequest>,
 }));
 
 export const threadSearchPartialNotifications: () => Stream.Stream<
@@ -7602,7 +7898,7 @@ export const threadSearchPartialNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "thread/search/partial",
-  input: __S(684, __c21, 12) as any as S.Schema<ThreadSearchPartialNotificationsRequest>,
+  input: __S(696, __c21, 24) as any as S.Schema<ThreadSearchPartialNotificationsRequest>,
 }));
 
 export const threadSectionChangedNotifications: () => Stream.Stream<
@@ -7612,7 +7908,7 @@ export const threadSectionChangedNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "thread/section/changed",
-  input: __S(685, __c21, 13) as any as S.Schema<ThreadSectionChangedNotificationsRequest>,
+  input: __S(697, __c21, 25) as any as S.Schema<ThreadSectionChangedNotificationsRequest>,
 }));
 
 export type ThreadSectionCreateError = CodexOpError;
@@ -7622,8 +7918,8 @@ export const threadSectionCreate: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "threadSection/create",
-    input: __S(686, __c21, 14) as any as S.Schema<ThreadSectionCreateRequest>,
-    output: __S(687, __c21, 15) as any as S.Schema<ThreadSectionCreateResponse>,
+    input: __S(698, __c21, 26) as any as S.Schema<ThreadSectionCreateRequest>,
+    output: __S(699, __c21, 27) as any as S.Schema<ThreadSectionCreateResponse>,
     errors: [],
   }));
 
@@ -7634,7 +7930,7 @@ export const threadSectionDelete: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "threadSection/delete",
-    input: __S(688, __c21, 16) as any as S.Schema<ThreadSectionDeleteRequest>,
+    input: __S(700, __c21, 28) as any as S.Schema<ThreadSectionDeleteRequest>,
     output: __S(0, __c0, 0) as any as S.Schema<ThreadSectionDeleteResponse>,
     errors: [],
   }));
@@ -7646,8 +7942,8 @@ export const threadSectionList: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "threadSection/list",
-    input: __S(639, __c19, 31) as any as S.Schema<ThreadSectionListRequest>,
-    output: __S(690, __c21, 18) as any as S.Schema<ThreadSectionListResponse>,
+    input: __S(650, __c20, 10) as any as S.Schema<ThreadSectionListRequest>,
+    output: __S(702, __c21, 30) as any as S.Schema<ThreadSectionListResponse>,
     errors: [],
   }));
 
@@ -7658,7 +7954,7 @@ export const threadSectionMove: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "thread/section/move",
-    input: __S(691, __c21, 19) as any as S.Schema<ThreadSectionMoveRequest>,
+    input: __S(703, __c21, 31) as any as S.Schema<ThreadSectionMoveRequest>,
     output: __S(0, __c0, 0) as any as S.Schema<ThreadSectionMoveResponse>,
     errors: [],
   }));
@@ -7670,8 +7966,8 @@ export const threadSectionUpdate: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "threadSection/update",
-    input: __S(692, __c21, 20) as any as S.Schema<ThreadSectionUpdateRequest>,
-    output: __S(687, __c21, 15) as any as S.Schema<ThreadSectionUpdateResponse>,
+    input: __S(704, __c22, 0) as any as S.Schema<ThreadSectionUpdateRequest>,
+    output: __S(699, __c21, 27) as any as S.Schema<ThreadSectionUpdateResponse>,
     errors: [],
   }));
 
@@ -7682,7 +7978,7 @@ export const threadSettingsUpdatedNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "thread/settings/updated",
-  input: __S(695, __c21, 23) as any as S.Schema<ThreadSettingsUpdatedNotificationsRequest>,
+  input: __S(707, __c22, 3) as any as S.Schema<ThreadSettingsUpdatedNotificationsRequest>,
 }));
 
 export type ThreadShellCommandError = CodexOpError;
@@ -7692,7 +7988,7 @@ export const threadShellCommand: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "thread/shellCommand",
-    input: __S(696, __c21, 24) as any as S.Schema<ThreadShellCommandRequest>,
+    input: __S(708, __c22, 4) as any as S.Schema<ThreadShellCommandRequest>,
     output: __S(0, __c0, 0) as any as S.Schema<ThreadShellCommandResponse>,
     errors: [],
   }));
@@ -7705,8 +8001,8 @@ export const threadStart: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "thread/start",
-    input: __S(697, __c21, 25) as any as S.Schema<ThreadStartRequest>,
-    output: __S(621, __c19, 13) as any as S.Schema<ThreadStartResponse>,
+    input: __S(709, __c22, 5) as any as S.Schema<ThreadStartRequest>,
+    output: __S(632, __c19, 24) as any as S.Schema<ThreadStartResponse>,
     errors: [],
   }));
 
@@ -7717,7 +8013,7 @@ export const threadStartedNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "thread/started",
-  input: __S(642, __c20, 2) as any as S.Schema<ThreadStartedNotificationsRequest>,
+  input: __S(653, __c20, 13) as any as S.Schema<ThreadStartedNotificationsRequest>,
 }));
 
 export const threadStatusChangedNotifications: () => Stream.Stream<
@@ -7727,7 +8023,7 @@ export const threadStatusChangedNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "thread/status/changed",
-  input: __S(698, __c21, 26) as any as S.Schema<ThreadStatusChangedNotificationsRequest>,
+  input: __S(710, __c22, 6) as any as S.Schema<ThreadStatusChangedNotificationsRequest>,
 }));
 
 export const threadTokenUsageUpdatedNotifications: () => Stream.Stream<
@@ -7737,7 +8033,7 @@ export const threadTokenUsageUpdatedNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "thread/tokenUsage/updated",
-  input: __S(701, __c21, 29) as any as S.Schema<ThreadTokenUsageUpdatedNotificationsRequest>,
+  input: __S(713, __c22, 9) as any as S.Schema<ThreadTokenUsageUpdatedNotificationsRequest>,
 }));
 
 export type ThreadUnarchiveError = CodexOpError;
@@ -7747,8 +8043,8 @@ export const threadUnarchive: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "thread/unarchive",
-    input: __S(592, __c18, 16) as any as S.Schema<ThreadUnarchiveRequest>,
-    output: __S(642, __c20, 2) as any as S.Schema<ThreadUnarchiveResponse>,
+    input: __S(603, __c18, 27) as any as S.Schema<ThreadUnarchiveRequest>,
+    output: __S(653, __c20, 13) as any as S.Schema<ThreadUnarchiveResponse>,
     errors: [],
   }));
 
@@ -7759,7 +8055,7 @@ export const threadUnarchivedNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "thread/unarchived",
-  input: __S(592, __c18, 16) as any as S.Schema<ThreadUnarchivedNotificationsRequest>,
+  input: __S(603, __c18, 27) as any as S.Schema<ThreadUnarchivedNotificationsRequest>,
 }));
 
 export type ThreadUnsubscribeError = CodexOpError;
@@ -7769,7 +8065,7 @@ export const threadUnsubscribe: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "thread/unsubscribe",
-    input: __S(592, __c18, 16) as any as S.Schema<ThreadUnsubscribeRequest>,
+    input: __S(603, __c18, 27) as any as S.Schema<ThreadUnsubscribeRequest>,
     output: __S(9, __c0, 9) as any as S.Schema<ThreadUnsubscribeResponse>,
     errors: [],
   }));
@@ -7781,7 +8077,7 @@ export const turnCompletedNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "turn/completed",
-  input: __S(710, __c22, 6) as any as S.Schema<TurnCompletedNotificationsRequest>,
+  input: __S(722, __c22, 18) as any as S.Schema<TurnCompletedNotificationsRequest>,
 }));
 
 export const turnDiffUpdatedNotifications: () => Stream.Stream<
@@ -7791,7 +8087,7 @@ export const turnDiffUpdatedNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "turn/diff/updated",
-  input: __S(711, __c22, 7) as any as S.Schema<TurnDiffUpdatedNotificationsRequest>,
+  input: __S(723, __c22, 19) as any as S.Schema<TurnDiffUpdatedNotificationsRequest>,
 }));
 
 export type TurnInterruptError = CodexOpError;
@@ -7801,7 +8097,7 @@ export const turnInterrupt: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "turn/interrupt",
-    input: __S(605, __c18, 29) as any as S.Schema<TurnInterruptRequest>,
+    input: __S(616, __c19, 8) as any as S.Schema<TurnInterruptRequest>,
     output: __S(0, __c0, 0) as any as S.Schema<TurnInterruptResponse>,
     errors: [],
   }));
@@ -7813,7 +8109,7 @@ export const turnModerationMetadataNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "turn/moderationMetadata",
-  input: __S(712, __c22, 8) as any as S.Schema<TurnModerationMetadataNotificationsRequest>,
+  input: __S(724, __c22, 20) as any as S.Schema<TurnModerationMetadataNotificationsRequest>,
 }));
 
 export const turnPlanUpdatedNotifications: () => Stream.Stream<
@@ -7823,7 +8119,7 @@ export const turnPlanUpdatedNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "turn/plan/updated",
-  input: __S(715, __c22, 11) as any as S.Schema<TurnPlanUpdatedNotificationsRequest>,
+  input: __S(727, __c22, 23) as any as S.Schema<TurnPlanUpdatedNotificationsRequest>,
 }));
 
 export type TurnStartError = CodexOpError;
@@ -7833,8 +8129,8 @@ export const turnStart: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "turn/start",
-    input: __S(717, __c22, 13) as any as S.Schema<TurnStartRequest>,
-    output: __S(718, __c22, 14) as any as S.Schema<TurnStartResponse>,
+    input: __S(729, __c22, 25) as any as S.Schema<TurnStartRequest>,
+    output: __S(730, __c22, 26) as any as S.Schema<TurnStartResponse>,
     errors: [],
   }));
 
@@ -7845,7 +8141,7 @@ export const turnStartedNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "turn/started",
-  input: __S(710, __c22, 6) as any as S.Schema<TurnStartedNotificationsRequest>,
+  input: __S(722, __c22, 18) as any as S.Schema<TurnStartedNotificationsRequest>,
 }));
 
 export type TurnSteerError = CodexOpError;
@@ -7855,8 +8151,8 @@ export const turnSteer: (
   /*@__PURE__*/ Duplex.request(() => ({
     protocol: CodexProtocol,
     type: "turn/steer",
-    input: __S(719, __c22, 15) as any as S.Schema<TurnSteerRequest>,
-    output: __S(720, __c22, 16) as any as S.Schema<TurnSteerResponse>,
+    input: __S(731, __c22, 27) as any as S.Schema<TurnSteerRequest>,
+    output: __S(732, __c22, 28) as any as S.Schema<TurnSteerResponse>,
     errors: [],
   }));
 
@@ -7867,7 +8163,7 @@ export const warningNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "warning",
-  input: __S(721, __c22, 17) as any as S.Schema<WarningNotificationsRequest>,
+  input: __S(733, __c22, 29) as any as S.Schema<WarningNotificationsRequest>,
 }));
 
 export const windowsSandboxSetupCompletedNotifications: () => Stream.Stream<
@@ -7877,7 +8173,7 @@ export const windowsSandboxSetupCompletedNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "windowsSandbox/setupCompleted",
-  input: __S(722, __c22, 18) as any as S.Schema<WindowsSandboxSetupCompletedNotificationsRequest>,
+  input: __S(734, __c22, 30) as any as S.Schema<WindowsSandboxSetupCompletedNotificationsRequest>,
 }));
 
 export type WindowsSandboxSetupStartError = CodexOpError;
@@ -7890,8 +8186,8 @@ export const windowsSandboxSetupStart: (
 > = /*@__PURE__*/ Duplex.request(() => ({
   protocol: CodexProtocol,
   type: "windowsSandbox/setupStart",
-  input: __S(723, __c22, 19) as any as S.Schema<WindowsSandboxSetupStartRequest>,
-  output: __S(724, __c22, 20) as any as S.Schema<WindowsSandboxSetupStartResponse>,
+  input: __S(735, __c22, 31) as any as S.Schema<WindowsSandboxSetupStartRequest>,
+  output: __S(736, __c23, 0) as any as S.Schema<WindowsSandboxSetupStartResponse>,
   errors: [],
 }));
 
@@ -7903,7 +8199,7 @@ export const windowsWorldWritableWarningNotifications: () => Stream.Stream<
 > = /*@__PURE__*/ Duplex.events(() => ({
   protocol: CodexProtocol,
   type: "windows/worldWritableWarning",
-  input: __S(725, __c22, 21) as any as S.Schema<WindowsWorldWritableWarningNotificationsRequest>,
+  input: __S(737, __c23, 1) as any as S.Schema<WindowsWorldWritableWarningNotificationsRequest>,
 }));
 
 /** Every message the peer sends unasked. */
@@ -8027,7 +8323,7 @@ export const EVENTS: () => ReadonlyArray<Duplex.Event> = /*@__PURE__*/ Duplex.me
   },
   {
     type: "item/completed",
-    input: __S(405, __c12, 21) as any as S.Schema<ItemCompletedNotificationsRequest>,
+    input: __S(413, __c12, 29) as any as S.Schema<ItemCompletedNotificationsRequest>,
   },
   {
     type: "item/fileChange/outputDelta",
@@ -8035,11 +8331,11 @@ export const EVENTS: () => ReadonlyArray<Duplex.Event> = /*@__PURE__*/ Duplex.me
   },
   {
     type: "item/fileChange/patchUpdated",
-    input: __S(406, __c12, 22) as any as S.Schema<ItemFileChangePatchUpdatedNotificationsRequest>,
+    input: __S(414, __c12, 30) as any as S.Schema<ItemFileChangePatchUpdatedNotificationsRequest>,
   },
   {
     type: "item/mcpToolCall/progress",
-    input: __S(407, __c12, 23) as any as S.Schema<ItemMcpToolCallProgressNotificationsRequest>,
+    input: __S(415, __c12, 31) as any as S.Schema<ItemMcpToolCallProgressNotificationsRequest>,
   },
   {
     type: "item/plan/delta",
@@ -8047,91 +8343,87 @@ export const EVENTS: () => ReadonlyArray<Duplex.Event> = /*@__PURE__*/ Duplex.me
   },
   {
     type: "item/reasoning/summaryPartAdded",
-    input: __S(
-      408,
-      __c12,
-      24,
-    ) as any as S.Schema<ItemReasoningSummaryPartAddedNotificationsRequest>,
+    input: __S(416, __c13, 0) as any as S.Schema<ItemReasoningSummaryPartAddedNotificationsRequest>,
   },
   {
     type: "item/reasoning/summaryTextDelta",
-    input: __S(
-      409,
-      __c12,
-      25,
-    ) as any as S.Schema<ItemReasoningSummaryTextDeltaNotificationsRequest>,
+    input: __S(417, __c13, 1) as any as S.Schema<ItemReasoningSummaryTextDeltaNotificationsRequest>,
   },
   {
     type: "item/reasoning/textDelta",
-    input: __S(410, __c12, 26) as any as S.Schema<ItemReasoningTextDeltaNotificationsRequest>,
+    input: __S(418, __c13, 2) as any as S.Schema<ItemReasoningTextDeltaNotificationsRequest>,
   },
   {
     type: "item/started",
-    input: __S(411, __c12, 27) as any as S.Schema<ItemStartedNotificationsRequest>,
+    input: __S(419, __c13, 3) as any as S.Schema<ItemStartedNotificationsRequest>,
   },
   {
     type: "mcpServer/event/stream/notification",
     input: __S(
-      446,
-      __c13,
-      30,
+      457,
+      __c14,
+      9,
     ) as any as S.Schema<McpServerEventStreamNotificationNotificationsRequest>,
   },
   {
     type: "mcpServer/oauthLogin/completed",
-    input: __S(449, __c14, 1) as any as S.Schema<McpServerOauthLoginCompletedNotificationsRequest>,
+    input: __S(460, __c14, 12) as any as S.Schema<McpServerOauthLoginCompletedNotificationsRequest>,
   },
   {
     type: "mcpServer/startupStatus/updated",
-    input: __S(457, __c14, 9) as any as S.Schema<McpServerStartupStatusUpdatedNotificationsRequest>,
+    input: __S(
+      468,
+      __c14,
+      20,
+    ) as any as S.Schema<McpServerStartupStatusUpdatedNotificationsRequest>,
   },
   {
     type: "modelProvider/authRecoveryCompleted",
     input: __S(
-      482,
+      493,
       __c15,
-      2,
+      13,
     ) as any as S.Schema<ModelProviderAuthRecoveryCompletedNotificationsRequest>,
   },
   {
     type: "modelProvider/authRecoveryStarted",
     input: __S(
-      482,
+      493,
       __c15,
-      2,
+      13,
     ) as any as S.Schema<ModelProviderAuthRecoveryStartedNotificationsRequest>,
   },
   {
     type: "model/rerouted",
-    input: __S(502, __c15, 22) as any as S.Schema<ModelReroutedNotificationsRequest>,
+    input: __S(513, __c16, 1) as any as S.Schema<ModelReroutedNotificationsRequest>,
   },
   {
     type: "model/safetyBuffering/updated",
-    input: __S(503, __c15, 23) as any as S.Schema<ModelSafetyBufferingUpdatedNotificationsRequest>,
+    input: __S(514, __c16, 2) as any as S.Schema<ModelSafetyBufferingUpdatedNotificationsRequest>,
   },
   {
     type: "model/verification",
-    input: __S(504, __c15, 24) as any as S.Schema<ModelVerificationNotificationsRequest>,
+    input: __S(515, __c16, 3) as any as S.Schema<ModelVerificationNotificationsRequest>,
   },
   {
     type: "process/exited",
-    input: __S(567, __c17, 23) as any as S.Schema<ProcessExitedNotificationsRequest>,
+    input: __S(578, __c18, 2) as any as S.Schema<ProcessExitedNotificationsRequest>,
   },
   {
     type: "process/outputDelta",
-    input: __S(568, __c17, 24) as any as S.Schema<ProcessOutputDeltaNotificationsRequest>,
+    input: __S(579, __c18, 3) as any as S.Schema<ProcessOutputDeltaNotificationsRequest>,
   },
   {
     type: "project/changed",
-    input: __S(569, __c17, 25) as any as S.Schema<ProjectChangedNotificationsRequest>,
+    input: __S(580, __c18, 4) as any as S.Schema<ProjectChangedNotificationsRequest>,
   },
   {
     type: "remoteControl/status/changed",
-    input: __S(570, __c17, 26) as any as S.Schema<RemoteControlStatusChangedNotificationsRequest>,
+    input: __S(581, __c18, 5) as any as S.Schema<RemoteControlStatusChangedNotificationsRequest>,
   },
   {
     type: "serverRequest/resolved",
-    input: __S(578, __c18, 2) as any as S.Schema<ServerRequestResolvedNotificationsRequest>,
+    input: __S(589, __c18, 13) as any as S.Schema<ServerRequestResolvedNotificationsRequest>,
   },
   {
     type: "skills/changed",
@@ -8139,67 +8431,63 @@ export const EVENTS: () => ReadonlyArray<Duplex.Event> = /*@__PURE__*/ Duplex.me
   },
   {
     type: "thread/archived",
-    input: __S(592, __c18, 16) as any as S.Schema<ThreadArchivedNotificationsRequest>,
+    input: __S(603, __c18, 27) as any as S.Schema<ThreadArchivedNotificationsRequest>,
   },
   {
     type: "thread/attachment/updated",
-    input: __S(604, __c18, 28) as any as S.Schema<ThreadAttachmentUpdatedNotificationsRequest>,
+    input: __S(615, __c19, 7) as any as S.Schema<ThreadAttachmentUpdatedNotificationsRequest>,
   },
   {
     type: "thread/closed",
-    input: __S(592, __c18, 16) as any as S.Schema<ThreadClosedNotificationsRequest>,
+    input: __S(603, __c18, 27) as any as S.Schema<ThreadClosedNotificationsRequest>,
   },
   {
     type: "thread/compacted",
-    input: __S(605, __c18, 29) as any as S.Schema<ThreadCompactedNotificationsRequest>,
+    input: __S(616, __c19, 8) as any as S.Schema<ThreadCompactedNotificationsRequest>,
   },
   {
     type: "thread/deleted",
-    input: __S(592, __c18, 16) as any as S.Schema<ThreadDeletedNotificationsRequest>,
+    input: __S(603, __c18, 27) as any as S.Schema<ThreadDeletedNotificationsRequest>,
   },
   {
     type: "thread/environment/connected",
-    input: __S(606, __c18, 30) as any as S.Schema<ThreadEnvironmentConnectedNotificationsRequest>,
+    input: __S(617, __c19, 9) as any as S.Schema<ThreadEnvironmentConnectedNotificationsRequest>,
   },
   {
     type: "thread/environment/disconnected",
-    input: __S(
-      606,
-      __c18,
-      30,
-    ) as any as S.Schema<ThreadEnvironmentDisconnectedNotificationsRequest>,
+    input: __S(617, __c19, 9) as any as S.Schema<ThreadEnvironmentDisconnectedNotificationsRequest>,
   },
   {
     type: "thread/goal/cleared",
-    input: __S(592, __c18, 16) as any as S.Schema<ThreadGoalClearedNotificationsRequest>,
+    input: __S(603, __c18, 27) as any as S.Schema<ThreadGoalClearedNotificationsRequest>,
   },
   {
     type: "thread/goal/updated",
-    input: __S(628, __c19, 20) as any as S.Schema<ThreadGoalUpdatedNotificationsRequest>,
+    input: __S(639, __c19, 31) as any as S.Schema<ThreadGoalUpdatedNotificationsRequest>,
   },
   {
     type: "thread/name/updated",
-    input: __S(644, __c20, 4) as any as S.Schema<ThreadNameUpdatedNotificationsRequest>,
+    input: __S(655, __c20, 15) as any as S.Schema<ThreadNameUpdatedNotificationsRequest>,
   },
   {
     type: "thread/prediction/updated",
-    input: __S(647, __c20, 7) as any as S.Schema<ThreadPredictionUpdatedNotificationsRequest>,
+    input: __S(658, __c20, 18) as any as S.Schema<ThreadPredictionUpdatedNotificationsRequest>,
   },
   {
     type: "thread/project/updated",
-    input: __S(648, __c20, 8) as any as S.Schema<ThreadProjectUpdatedNotificationsRequest>,
+    input: __S(659, __c20, 19) as any as S.Schema<ThreadProjectUpdatedNotificationsRequest>,
   },
   {
     type: "thread/queue/changed",
-    input: __S(592, __c18, 16) as any as S.Schema<ThreadQueueChangedNotificationsRequest>,
+    input: __S(603, __c18, 27) as any as S.Schema<ThreadQueueChangedNotificationsRequest>,
   },
   {
     type: "thread/readState/changed",
-    input: __S(653, __c20, 13) as any as S.Schema<ThreadReadStateChangedNotificationsRequest>,
+    input: __S(664, __c20, 24) as any as S.Schema<ThreadReadStateChangedNotificationsRequest>,
   },
   {
     type: "thread/realtime/closed",
-    input: __S(654, __c20, 14) as any as S.Schema<ThreadRealtimeClosedNotificationsRequest>,
+    input: __S(665, __c20, 25) as any as S.Schema<ThreadRealtimeClosedNotificationsRequest>,
   },
   {
     type: "thread/realtime/error",
@@ -8207,112 +8495,116 @@ export const EVENTS: () => ReadonlyArray<Duplex.Event> = /*@__PURE__*/ Duplex.me
   },
   {
     type: "thread/realtime/itemAdded",
-    input: __S(655, __c20, 15) as any as S.Schema<ThreadRealtimeItemAddedNotificationsRequest>,
+    input: __S(666, __c20, 26) as any as S.Schema<ThreadRealtimeItemAddedNotificationsRequest>,
   },
   {
     type: "thread/realtime/item/completed",
-    input: __S(667, __c20, 27) as any as S.Schema<ThreadRealtimeItemCompletedNotificationsRequest>,
+    input: __S(679, __c21, 7) as any as S.Schema<ThreadRealtimeItemCompletedNotificationsRequest>,
   },
   {
     type: "thread/realtime/item/started",
-    input: __S(667, __c20, 27) as any as S.Schema<ThreadRealtimeItemStartedNotificationsRequest>,
+    input: __S(679, __c21, 7) as any as S.Schema<ThreadRealtimeItemStartedNotificationsRequest>,
   },
   {
     type: "thread/realtime/item/transcript/delta",
     input: __S(
-      668,
-      __c20,
-      28,
+      680,
+      __c21,
+      8,
     ) as any as S.Schema<ThreadRealtimeItemTranscriptDeltaNotificationsRequest>,
   },
   {
     type: "thread/realtime/outputAudio/delta",
     input: __S(
-      670,
-      __c20,
-      30,
+      682,
+      __c21,
+      10,
     ) as any as S.Schema<ThreadRealtimeOutputAudioDeltaNotificationsRequest>,
   },
   {
     type: "thread/realtime/sdp",
-    input: __S(671, __c20, 31) as any as S.Schema<ThreadRealtimeSdpNotificationsRequest>,
+    input: __S(683, __c21, 11) as any as S.Schema<ThreadRealtimeSdpNotificationsRequest>,
   },
   {
     type: "thread/realtime/started",
-    input: __S(672, __c21, 0) as any as S.Schema<ThreadRealtimeStartedNotificationsRequest>,
+    input: __S(684, __c21, 12) as any as S.Schema<ThreadRealtimeStartedNotificationsRequest>,
   },
   {
     type: "thread/realtime/transcript/delta",
-    input: __S(673, __c21, 1) as any as S.Schema<ThreadRealtimeTranscriptDeltaNotificationsRequest>,
+    input: __S(
+      685,
+      __c21,
+      13,
+    ) as any as S.Schema<ThreadRealtimeTranscriptDeltaNotificationsRequest>,
   },
   {
     type: "thread/realtime/transcript/done",
-    input: __S(674, __c21, 2) as any as S.Schema<ThreadRealtimeTranscriptDoneNotificationsRequest>,
+    input: __S(686, __c21, 14) as any as S.Schema<ThreadRealtimeTranscriptDoneNotificationsRequest>,
   },
   {
     type: "thread/reverted",
-    input: __S(592, __c18, 16) as any as S.Schema<ThreadRevertedNotificationsRequest>,
+    input: __S(603, __c18, 27) as any as S.Schema<ThreadRevertedNotificationsRequest>,
   },
   {
     type: "thread/sample/textDelta",
-    input: __S(681, __c21, 9) as any as S.Schema<ThreadSampleTextDeltaNotificationsRequest>,
+    input: __S(693, __c21, 21) as any as S.Schema<ThreadSampleTextDeltaNotificationsRequest>,
   },
   {
     type: "thread/search/partial",
-    input: __S(684, __c21, 12) as any as S.Schema<ThreadSearchPartialNotificationsRequest>,
+    input: __S(696, __c21, 24) as any as S.Schema<ThreadSearchPartialNotificationsRequest>,
   },
   {
     type: "thread/section/changed",
-    input: __S(685, __c21, 13) as any as S.Schema<ThreadSectionChangedNotificationsRequest>,
+    input: __S(697, __c21, 25) as any as S.Schema<ThreadSectionChangedNotificationsRequest>,
   },
   {
     type: "thread/settings/updated",
-    input: __S(695, __c21, 23) as any as S.Schema<ThreadSettingsUpdatedNotificationsRequest>,
+    input: __S(707, __c22, 3) as any as S.Schema<ThreadSettingsUpdatedNotificationsRequest>,
   },
   {
     type: "thread/started",
-    input: __S(642, __c20, 2) as any as S.Schema<ThreadStartedNotificationsRequest>,
+    input: __S(653, __c20, 13) as any as S.Schema<ThreadStartedNotificationsRequest>,
   },
   {
     type: "thread/status/changed",
-    input: __S(698, __c21, 26) as any as S.Schema<ThreadStatusChangedNotificationsRequest>,
+    input: __S(710, __c22, 6) as any as S.Schema<ThreadStatusChangedNotificationsRequest>,
   },
   {
     type: "thread/tokenUsage/updated",
-    input: __S(701, __c21, 29) as any as S.Schema<ThreadTokenUsageUpdatedNotificationsRequest>,
+    input: __S(713, __c22, 9) as any as S.Schema<ThreadTokenUsageUpdatedNotificationsRequest>,
   },
   {
     type: "thread/unarchived",
-    input: __S(592, __c18, 16) as any as S.Schema<ThreadUnarchivedNotificationsRequest>,
+    input: __S(603, __c18, 27) as any as S.Schema<ThreadUnarchivedNotificationsRequest>,
   },
   {
     type: "turn/completed",
-    input: __S(710, __c22, 6) as any as S.Schema<TurnCompletedNotificationsRequest>,
+    input: __S(722, __c22, 18) as any as S.Schema<TurnCompletedNotificationsRequest>,
   },
   {
     type: "turn/diff/updated",
-    input: __S(711, __c22, 7) as any as S.Schema<TurnDiffUpdatedNotificationsRequest>,
+    input: __S(723, __c22, 19) as any as S.Schema<TurnDiffUpdatedNotificationsRequest>,
   },
   {
     type: "turn/moderationMetadata",
-    input: __S(712, __c22, 8) as any as S.Schema<TurnModerationMetadataNotificationsRequest>,
+    input: __S(724, __c22, 20) as any as S.Schema<TurnModerationMetadataNotificationsRequest>,
   },
   {
     type: "turn/plan/updated",
-    input: __S(715, __c22, 11) as any as S.Schema<TurnPlanUpdatedNotificationsRequest>,
+    input: __S(727, __c22, 23) as any as S.Schema<TurnPlanUpdatedNotificationsRequest>,
   },
   {
     type: "turn/started",
-    input: __S(710, __c22, 6) as any as S.Schema<TurnStartedNotificationsRequest>,
+    input: __S(722, __c22, 18) as any as S.Schema<TurnStartedNotificationsRequest>,
   },
-  { type: "warning", input: __S(721, __c22, 17) as any as S.Schema<WarningNotificationsRequest> },
+  { type: "warning", input: __S(733, __c22, 29) as any as S.Schema<WarningNotificationsRequest> },
   {
     type: "windowsSandbox/setupCompleted",
-    input: __S(722, __c22, 18) as any as S.Schema<WindowsSandboxSetupCompletedNotificationsRequest>,
+    input: __S(734, __c22, 30) as any as S.Schema<WindowsSandboxSetupCompletedNotificationsRequest>,
   },
   {
     type: "windows/worldWritableWarning",
-    input: __S(725, __c22, 21) as any as S.Schema<WindowsWorldWritableWarningNotificationsRequest>,
+    input: __S(737, __c23, 1) as any as S.Schema<WindowsWorldWritableWarningNotificationsRequest>,
   },
 ]);
 
@@ -8363,20 +8655,20 @@ export const ASKS: () => ReadonlyArray<Duplex.Ask> = /*@__PURE__*/ Duplex.messag
   {
     key: "onMcpServerElicitationRequest",
     type: "mcpServer/elicitation/request",
-    input: __S(443, __c13, 27) as any as S.Schema<McpServerElicitationRequestRequest>,
-    output: __S(444, __c13, 28) as any as S.Schema<McpServerElicitationRequestResponse>,
+    input: __S(454, __c14, 6) as any as S.Schema<McpServerElicitationRequestParams>,
+    output: __S(455, __c14, 7) as any as S.Schema<McpServerElicitationRequestResponse>,
   },
   {
     key: "onPermissionsRequestApproval",
     type: "item/permissions/requestApproval",
-    input: __S(509, __c15, 29) as any as S.Schema<PermissionsRequestApprovalRequest>,
-    output: __S(510, __c15, 30) as any as S.Schema<PermissionsRequestApprovalResponse>,
+    input: __S(520, __c16, 8) as any as S.Schema<PermissionsRequestApprovalRequest>,
+    output: __S(521, __c16, 9) as any as S.Schema<PermissionsRequestApprovalResponse>,
   },
   {
     key: "onToolRequestUserInput",
     type: "item/tool/requestUserInput",
-    input: __S(706, __c22, 2) as any as S.Schema<ToolRequestUserInputRequest>,
-    output: __S(709, __c22, 5) as any as S.Schema<ToolRequestUserInputResponse>,
+    input: __S(718, __c22, 14) as any as S.Schema<ToolRequestUserInputRequest>,
+    output: __S(721, __c22, 17) as any as S.Schema<ToolRequestUserInputResponse>,
   },
 ]);
 
@@ -8411,7 +8703,7 @@ export interface Handlers<R = never> {
   ) => Effect.Effect<FileChangeRequestApprovalResponse, Duplex.AskRefused, R>;
   /** Request input for an MCP server elicitation. */
   readonly onMcpServerElicitationRequest?: (
-    input: McpServerElicitationRequestRequest,
+    input: McpServerElicitationRequestParams,
   ) => Effect.Effect<McpServerElicitationRequestResponse, Duplex.AskRefused, R>;
   /** Request approval for additional permissions from the user. */
   readonly onPermissionsRequestApproval?: (
@@ -10575,6 +10867,21 @@ function __c9(j: number): any {
           async: S.optional(S.Boolean),
           command: S.String,
           handlerType: S.String,
+          additionalContextLimit: S.optional(S.NullOr(S.Number)),
+          currentHash: S.String,
+          displayOrder: S.Number,
+          enabled: S.Boolean,
+          environmentId: S.optional(S.NullOr(S.String)),
+          eventName: S.String,
+          isManaged: S.Boolean,
+          key: S.String,
+          matcher: S.optional(S.NullOr(S.String)),
+          pluginId: S.optional(S.NullOr(S.String)),
+          source: S.String,
+          sourcePath: S.String,
+          statusMessage: S.optional(S.NullOr(S.String)),
+          timeoutSec: S.Number,
+          trustStatus: S.String,
         }),
       ).annotate({ identifier: "HookMetadataCase0" });
     case 8:
@@ -10583,12 +10890,42 @@ function __c9(j: number): any {
           handlerType: S.String,
           server: S.String,
           tool: S.String,
+          additionalContextLimit: S.optional(S.NullOr(S.Number)),
+          currentHash: S.String,
+          displayOrder: S.Number,
+          enabled: S.Boolean,
+          environmentId: S.optional(S.NullOr(S.String)),
+          eventName: S.String,
+          isManaged: S.Boolean,
+          key: S.String,
+          matcher: S.optional(S.NullOr(S.String)),
+          pluginId: S.optional(S.NullOr(S.String)),
+          source: S.String,
+          sourcePath: S.String,
+          statusMessage: S.optional(S.NullOr(S.String)),
+          timeoutSec: S.Number,
+          trustStatus: S.String,
         }),
       ).annotate({ identifier: "HookMetadataCase1" });
     case 9:
       return S.suspend(() =>
         S.Struct({
           handlerType: S.String,
+          additionalContextLimit: S.optional(S.NullOr(S.Number)),
+          currentHash: S.String,
+          displayOrder: S.Number,
+          enabled: S.Boolean,
+          environmentId: S.optional(S.NullOr(S.String)),
+          eventName: S.String,
+          isManaged: S.Boolean,
+          key: S.String,
+          matcher: S.optional(S.NullOr(S.String)),
+          pluginId: S.optional(S.NullOr(S.String)),
+          source: S.String,
+          sourcePath: S.String,
+          statusMessage: S.optional(S.NullOr(S.String)),
+          timeoutSec: S.Number,
+          trustStatus: S.String,
         }),
       ).annotate({ identifier: "HookMetadataCase2" });
     case 10:
@@ -10882,12 +11219,16 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           url: S.String,
+          detail: S.optional(S.NullOr(S.String)),
+          type: S.String,
         }),
       ).annotate({ identifier: "UserInputCase1Case0" });
     case 16:
       return S.suspend(() =>
         S.Struct({
           fileId: S.String,
+          detail: S.optional(S.NullOr(S.String)),
+          type: S.String,
         }),
       ).annotate({ identifier: "UserInputCase1Case1" });
     case 17:
@@ -10903,50 +11244,70 @@ function __c10(j: number): any {
     case 19:
       return S.suspend(() =>
         S.Struct({
+          url: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "UserInputCase3Case0" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          fileId: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "UserInputCase3Case1" });
+    case 21:
+      return S.Union([__S(339, __c10, 19), __S(340, __c10, 20)]);
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
           name: S.String,
           path: S.String,
           type: S.String,
         }),
       ).annotate({ identifier: "UserInputCase5" });
-    case 20:
+    case 23:
       return S.Union([
         __S(334, __c10, 14),
         __S(337, __c10, 17),
         __S(338, __c10, 18),
-        __S(337, __c10, 17),
+        __S(341, __c10, 21),
         __S(314, __c9, 26),
-        __S(339, __c10, 19),
-        __S(339, __c10, 19),
+        __S(342, __c10, 22),
+        __S(342, __c10, 22),
       ]);
-    case 21:
-      return S.Array(__S(340, __c10, 20));
-    case 22:
+    case 24:
+      return S.Array(__S(343, __c10, 23));
+    case 25:
       return S.suspend(() =>
         S.Struct({
           clientId: S.optional(S.NullOr(S.String)),
-          content: __S(341, __c10, 21),
+          content: __S(344, __c10, 24),
           id: S.String,
           type: S.String,
+          completedAtMs: S.optional(S.NullOr(S.Number)),
+          startedAtMs: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "ThreadItemCase0" });
-    case 23:
+    case 26:
       return S.suspend(() =>
         S.Struct({
           hookRunId: S.String,
           text: S.String,
         }),
       ).annotate({ identifier: "HookPromptFragment" });
-    case 24:
-      return S.Array(__S(343, __c10, 23));
-    case 25:
+    case 27:
+      return S.Array(__S(346, __c10, 26));
+    case 28:
       return S.suspend(() =>
         S.Struct({
-          fragments: __S(344, __c10, 24),
+          fragments: __S(347, __c10, 27),
           id: S.String,
           type: S.String,
+          completedAtMs: S.optional(S.NullOr(S.Number)),
+          startedAtMs: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "ThreadItemCase1" });
-    case 26:
+    case 29:
       return S.suspend(() =>
         S.Struct({
           cwd: S.optional(S.NullOr(S.String)),
@@ -10954,7 +11315,7 @@ function __c10(j: number): any {
           workspaceRoots: __S(64, __c2, 0),
         }),
       ).annotate({ identifier: "MessageFileEnvironment" });
-    case 27:
+    case 30:
       return S.suspend(() =>
         S.Struct({
           lineEnd: S.Number,
@@ -10963,31 +11324,8 @@ function __c10(j: number): any {
           path: S.String,
         }),
       ).annotate({ identifier: "MemoryCitationEntry" });
-    case 28:
-      return S.Array(__S(347, __c10, 27));
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          entries: __S(348, __c10, 28),
-          threadIds: __S(64, __c2, 0),
-        }),
-      ).annotate({ identifier: "MemoryCitation" });
-    case 30:
-      return S.suspend(() =>
-        S.Struct({
-          kind: S.String,
-          subject: S.String,
-        }),
-      ).annotate({ identifier: "AnswerAnnotation" });
     case 31:
-      return S.suspend(() =>
-        S.Struct({
-          annotation: S.optional(S.NullOr(__S(350, __c10, 30))),
-          mode: S.String,
-          trustedContacts: S.String,
-          version: S.Number,
-        }),
-      ).annotate({ identifier: "AgentMessageDisplayCase0" });
+      return S.Array(__S(350, __c10, 30));
   }
 }
 function __c11(j: number): any {
@@ -10995,123 +11333,160 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          entries: __S(351, __c10, 31),
+          threadIds: __S(64, __c2, 0),
+        }),
+      ).annotate({ identifier: "MemoryCitation" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          subject: S.String,
+        }),
+      ).annotate({ identifier: "AnswerAnnotation" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          annotation: S.optional(S.NullOr(__S(353, __c11, 1))),
+          mode: S.String,
+          trustedContacts: S.String,
+          version: S.Number,
+        }),
+      ).annotate({ identifier: "AgentMessageDisplayCase0" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           mode: S.String,
           replacement: __S(2, __c0, 2),
           version: S.Number,
         }),
       ).annotate({ identifier: "AgentMessageDisplayCase1" });
-    case 1:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           kind: S.String,
           protectionType: S.String,
         }),
       ).annotate({ identifier: "BlockReasonCase0" });
-    case 2:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           kind: S.String,
           trustedAccess: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "BlockReasonCase1" });
-    case 3:
-      return S.Union([__S(353, __c11, 1), __S(354, __c11, 2)]);
-    case 4:
+    case 6:
+      return S.Union([__S(356, __c11, 4), __S(357, __c11, 5)]);
+    case 7:
       return S.suspend(() =>
         S.Struct({
           mode: S.String,
-          reason: __S(355, __c11, 3),
+          reason: __S(358, __c11, 6),
           version: S.Number,
         }),
       ).annotate({ identifier: "AgentMessageDisplayCase2" });
-    case 5:
-      return S.Union([__S(351, __c10, 31), __S(352, __c11, 0), __S(356, __c11, 4)]);
-    case 6:
+    case 8:
+      return S.Union([__S(354, __c11, 2), __S(355, __c11, 3), __S(359, __c11, 7)]);
+    case 9:
       return S.Record(S.String, S.Number);
-    case 7:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           inputItemId: S.String,
           labels: __S(64, __c2, 0),
-          scores: __S(358, __c11, 6),
+          scores: __S(361, __c11, 9),
         }),
       ).annotate({ identifier: "PromptWellbeingResult" });
-    case 8:
-      return S.Array(__S(359, __c11, 7));
-    case 9:
+    case 11:
+      return S.Array(__S(362, __c11, 10));
+    case 12:
       return S.suspend(() =>
         S.Struct({
-          display: S.optional(S.NullOr(__S(357, __c11, 5))),
+          display: S.optional(S.NullOr(__S(360, __c11, 8))),
           moderated: S.Boolean,
-          promptWellbeingResults: S.optional(S.NullOr(__S(360, __c11, 8))),
+          promptWellbeingResults: S.optional(S.NullOr(__S(363, __c11, 11))),
         }),
       ).annotate({ identifier: "AgentMessageModeration" });
-    case 10:
+    case 13:
       return S.Union([S.String, S.String, S.String]);
-    case 11:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           options: S.optional(S.NullOr(__S(64, __c2, 0))),
           title: S.String,
         }),
       ).annotate({ identifier: "AsyncUserInputQuestion" });
-    case 12:
-      return S.Array(__S(363, __c11, 11));
-    case 13:
+    case 15:
+      return S.Array(__S(366, __c11, 14));
+    case 16:
       return S.suspend(() =>
         S.Struct({
           delivery: S.optional(S.NullOr(S.String)),
-          fileEnvironment: S.optional(S.NullOr(__S(346, __c10, 26))),
+          fileEnvironment: S.optional(S.NullOr(__S(349, __c10, 29))),
           id: S.String,
-          memoryCitation: S.optional(S.NullOr(__S(349, __c10, 29))),
-          moderation: S.optional(S.NullOr(__S(361, __c11, 9))),
-          phase: S.optional(S.NullOr(__S(362, __c11, 10))),
-          questions: S.optional(S.NullOr(__S(364, __c11, 12))),
+          memoryCitation: S.optional(S.NullOr(__S(352, __c11, 0))),
+          moderation: S.optional(S.NullOr(__S(364, __c11, 12))),
+          phase: S.optional(S.NullOr(__S(365, __c11, 13))),
+          questions: S.optional(S.NullOr(__S(367, __c11, 15))),
           text: S.String,
           type: S.String,
+          completedAtMs: S.optional(S.NullOr(S.Number)),
+          startedAtMs: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "ThreadItemCase2" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          image_url: S.String,
-        }),
-      ).annotate({ identifier: "FunctionCallOutputContentItemCase1Case0" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          file_id: S.String,
-        }),
-      ).annotate({ identifier: "FunctionCallOutputContentItemCase1Case1" });
-    case 16:
-      return S.Union([__S(366, __c11, 14), __S(367, __c11, 15)]);
     case 17:
       return S.suspend(() =>
         S.Struct({
+          image_url: S.String,
+          detail: S.optional(S.NullOr(S.String)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "FunctionCallOutputContentItemCase1Case0" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          file_id: S.String,
+          detail: S.optional(S.NullOr(S.String)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "FunctionCallOutputContentItemCase1Case1" });
+    case 19:
+      return S.Union([__S(369, __c11, 17), __S(370, __c11, 18)]);
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
           audio_url: S.String,
+          type: S.String,
         }),
       ).annotate({ identifier: "FunctionCallOutputContentItemCase2Case0" });
-    case 18:
-      return S.Union([__S(369, __c11, 17), __S(367, __c11, 15)]);
-    case 19:
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          file_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "FunctionCallOutputContentItemCase2Case1" });
+    case 22:
+      return S.Union([__S(372, __c11, 20), __S(373, __c11, 21)]);
+    case 23:
       return S.suspend(() =>
         S.Struct({
           encrypted_content: S.String,
           type: S.String,
         }),
       ).annotate({ identifier: "FunctionCallOutputContentItemCase3" });
-    case 20:
+    case 24:
       return S.Union([
         __S(201, __c6, 9),
-        __S(368, __c11, 16),
-        __S(370, __c11, 18),
         __S(371, __c11, 19),
+        __S(374, __c11, 22),
+        __S(375, __c11, 23),
       ]);
-    case 21:
-      return S.Array(__S(372, __c11, 20));
-    case 22:
-      return S.Union([S.String, __S(373, __c11, 21)]);
-    case 23:
+    case 25:
+      return S.Array(__S(376, __c11, 24));
+    case 26:
+      return S.Union([S.String, __S(377, __c11, 25)]);
+    case 27:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -11119,28 +11494,34 @@ function __c11(j: number): any {
           kind: S.optional(S.NullOr(S.String)),
           name: S.String,
           namespace: S.optional(S.NullOr(S.String)),
-          output: __S(374, __c11, 22),
+          output: __S(378, __c11, 26),
           type: S.String,
+          completedAtMs: S.optional(S.NullOr(S.Number)),
+          startedAtMs: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "ThreadItemCase3" });
-    case 24:
+    case 28:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           text: S.String,
           type: S.String,
+          completedAtMs: S.optional(S.NullOr(S.Number)),
+          startedAtMs: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "ThreadItemCase4" });
-    case 25:
+    case 29:
       return S.suspend(() =>
         S.Struct({
           content: S.optional(__S(64, __c2, 0)),
           id: S.String,
           summary: S.optional(__S(64, __c2, 0)),
           type: S.String,
+          completedAtMs: S.optional(S.NullOr(S.Number)),
+          startedAtMs: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "ThreadItemCase5" });
-    case 26:
+    case 30:
       return S.suspend(() =>
         S.Struct({
           aggregatedOutput: S.optional(S.NullOr(S.String)),
@@ -11156,41 +11537,45 @@ function __c11(j: number): any {
           source: S.optional(S.String),
           status: S.String,
           type: S.String,
+          completedAtMs: S.optional(S.NullOr(S.Number)),
+          startedAtMs: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "ThreadItemCase6" });
-    case 27:
+    case 31:
       return S.suspend(() =>
         S.Struct({
           move_path: S.optional(S.NullOr(S.String)),
           type: S.String,
         }),
       ).annotate({ identifier: "PatchChangeKindCase2" });
-    case 28:
-      return S.Union([__S(13, __c0, 13), __S(13, __c0, 13), __S(379, __c11, 27)]);
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          diff: S.String,
-          kind: __S(380, __c11, 28),
-          path: S.String,
-        }),
-      ).annotate({ identifier: "FileUpdateChange" });
-    case 30:
-      return S.Array(__S(381, __c11, 29));
-    case 31:
-      return S.suspend(() =>
-        S.Struct({
-          changes: __S(382, __c11, 30),
-          id: S.String,
-          status: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "ThreadItemCase7" });
   }
 }
 function __c12(j: number): any {
   switch (j) {
     case 0:
+      return S.Union([__S(13, __c0, 13), __S(13, __c0, 13), __S(383, __c11, 31)]);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          diff: S.String,
+          kind: __S(384, __c12, 0),
+          path: S.String,
+        }),
+      ).annotate({ identifier: "FileUpdateChange" });
+    case 2:
+      return S.Array(__S(385, __c12, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          changes: __S(386, __c12, 2),
+          id: S.String,
+          status: S.String,
+          type: S.String,
+          completedAtMs: S.optional(S.NullOr(S.Number)),
+          startedAtMs: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "ThreadItemCase7" });
+    case 4:
       return S.suspend(() =>
         S.Struct({
           actionName: S.optional(S.NullOr(S.String)),
@@ -11200,14 +11585,14 @@ function __c12(j: number): any {
           resourceUri: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "McpToolCallAppContext" });
-    case 1:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           preferredModelDisplayMode: S.String,
           resourceUri: S.String,
         }),
       ).annotate({ identifier: "McpAppUi" });
-    case 2:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           _meta: S.optional(S.Unknown),
@@ -11215,27 +11600,29 @@ function __c12(j: number): any {
           structuredContent: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "McpToolCallResult" });
-    case 3:
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          appContext: S.optional(S.NullOr(__S(384, __c12, 0))),
+          appContext: S.optional(S.NullOr(__S(388, __c12, 4))),
           arguments: S.Unknown,
           durationMs: S.optional(S.NullOr(S.Number)),
           environmentId: S.optional(S.NullOr(S.String)),
           error: S.optional(S.NullOr(__S(215, __c6, 23))),
           id: S.String,
           mcpAppResourceUri: S.optional(S.NullOr(S.String)),
-          mcpAppUi: S.optional(S.NullOr(__S(385, __c12, 1))),
+          mcpAppUi: S.optional(S.NullOr(__S(389, __c12, 5))),
           pluginId: S.optional(S.NullOr(S.String)),
           readOnlyHint: S.optional(S.NullOr(S.Boolean)),
-          result: S.optional(S.NullOr(__S(386, __c12, 2))),
+          result: S.optional(S.NullOr(__S(390, __c12, 6))),
           server: S.String,
           status: S.String,
           tool: S.String,
           type: S.String,
+          completedAtMs: S.optional(S.NullOr(S.Number)),
+          startedAtMs: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "ThreadItemCase8" });
-    case 4:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           arguments: S.Unknown,
@@ -11247,21 +11634,23 @@ function __c12(j: number): any {
           success: S.optional(S.NullOr(S.Boolean)),
           tool: S.String,
           type: S.String,
+          completedAtMs: S.optional(S.NullOr(S.Number)),
+          startedAtMs: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "ThreadItemCase9" });
-    case 5:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           message: S.optional(S.NullOr(S.String)),
           status: S.String,
         }),
       ).annotate({ identifier: "CollabAgentState" });
-    case 6:
-      return S.Record(S.String, __S(389, __c12, 5));
-    case 7:
+    case 10:
+      return S.Record(S.String, __S(393, __c12, 9));
+    case 11:
       return S.suspend(() =>
         S.Struct({
-          agentsStates: __S(390, __c12, 6),
+          agentsStates: __S(394, __c12, 10),
           id: S.String,
           model: S.optional(S.NullOr(S.String)),
           prompt: S.optional(S.NullOr(S.String)),
@@ -11271,9 +11660,11 @@ function __c12(j: number): any {
           status: S.String,
           tool: S.String,
           type: S.String,
+          completedAtMs: S.optional(S.NullOr(S.Number)),
+          startedAtMs: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "ThreadItemCase10" });
-    case 8:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           agentPath: S.String,
@@ -11283,9 +11674,11 @@ function __c12(j: number): any {
           model: S.optional(S.NullOr(S.String)),
           reasoningEffort: S.optional(S.NullOr(S.String)),
           type: S.String,
+          completedAtMs: S.optional(S.NullOr(S.Number)),
+          startedAtMs: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "ThreadItemCase11" });
-    case 9:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           queries: S.optional(S.NullOr(__S(64, __c2, 0))),
@@ -11293,14 +11686,14 @@ function __c12(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "WebSearchActionCase0" });
-    case 10:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           url: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "WebSearchActionCase1" });
-    case 11:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           pattern: S.optional(S.NullOr(S.String)),
@@ -11308,104 +11701,161 @@ function __c12(j: number): any {
           url: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "WebSearchActionCase2" });
-    case 12:
+    case 16:
       return S.Union([
-        __S(393, __c12, 9),
-        __S(394, __c12, 10),
-        __S(395, __c12, 11),
+        __S(397, __c12, 13),
+        __S(398, __c12, 14),
+        __S(399, __c12, 15),
         __S(13, __c0, 13),
       ]);
-    case 13:
+    case 17:
       return S.suspend(() =>
         S.Struct({
-          action: S.optional(S.NullOr(__S(396, __c12, 12))),
+          action: S.optional(S.NullOr(__S(400, __c12, 16))),
           id: S.String,
           query: S.String,
           results: S.optional(S.NullOr(__S(231, __c7, 7))),
           type: S.String,
+          completedAtMs: S.optional(S.NullOr(S.Number)),
+          startedAtMs: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "ThreadItemCase12" });
-    case 14:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           path: S.String,
           type: S.String,
+          completedAtMs: S.optional(S.NullOr(S.Number)),
+          startedAtMs: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "ThreadItemCase13" });
-    case 15:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           durationMs: S.Number,
           id: S.String,
           type: S.String,
+          completedAtMs: S.optional(S.NullOr(S.Number)),
+          startedAtMs: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "ThreadItemCase14" });
-    case 16:
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          limitId: S.String,
+          resetsAt: S.optional(S.NullOr(S.Number)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ImageGenerationFailure" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          path: S.String,
+          sha256: S.String,
+        }),
+      ).annotate({ identifier: "ImageGenerationInputImage" });
+    case 22:
+      return S.Array(__S(405, __c12, 21));
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          fileId: S.String,
+          failure: S.optional(S.NullOr(__S(404, __c12, 20))),
+          generationId: S.optional(S.NullOr(S.String)),
+          id: S.String,
+          imageMetadata: S.optional(__S(152, __c4, 24)),
+          inputImages: S.optional(__S(406, __c12, 22)),
+          revisedPrompt: S.optional(S.NullOr(S.String)),
+          savedPath: S.optional(S.NullOr(S.String)),
+          status: S.String,
+          transparentBackground: S.optional(S.NullOr(S.Boolean)),
+          type: S.String,
+          completedAtMs: S.optional(S.NullOr(S.Number)),
+          startedAtMs: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "ThreadItemCase15Case0" });
+    case 24:
       return S.suspend(() =>
         S.Struct({
           result: S.String,
+          failure: S.optional(S.NullOr(__S(404, __c12, 20))),
+          generationId: S.optional(S.NullOr(S.String)),
+          id: S.String,
+          imageMetadata: S.optional(__S(152, __c4, 24)),
+          inputImages: S.optional(__S(406, __c12, 22)),
+          revisedPrompt: S.optional(S.NullOr(S.String)),
+          savedPath: S.optional(S.NullOr(S.String)),
+          status: S.String,
+          transparentBackground: S.optional(S.NullOr(S.Boolean)),
+          type: S.String,
+          completedAtMs: S.optional(S.NullOr(S.Number)),
+          startedAtMs: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "ThreadItemCase15Case1" });
-    case 17:
-      return S.Union([__S(336, __c10, 16), __S(400, __c12, 16)]);
-    case 18:
+    case 25:
+      return S.Union([__S(407, __c12, 23), __S(408, __c12, 24)]);
+    case 26:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           review: S.String,
           type: S.String,
+          completedAtMs: S.optional(S.NullOr(S.Number)),
+          startedAtMs: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "ThreadItemCase16" });
-    case 19:
+    case 27:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           type: S.String,
+          completedAtMs: S.optional(S.NullOr(S.Number)),
+          startedAtMs: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "ThreadItemCase18" });
-    case 20:
+    case 28:
       return S.Union([
-        __S(342, __c10, 22),
         __S(345, __c10, 25),
-        __S(365, __c11, 13),
-        __S(375, __c11, 23),
-        __S(376, __c11, 24),
-        __S(377, __c11, 25),
-        __S(378, __c11, 26),
-        __S(383, __c11, 31),
+        __S(348, __c10, 28),
+        __S(368, __c11, 16),
+        __S(379, __c11, 27),
+        __S(380, __c11, 28),
+        __S(381, __c11, 29),
+        __S(382, __c11, 30),
         __S(387, __c12, 3),
-        __S(388, __c12, 4),
         __S(391, __c12, 7),
         __S(392, __c12, 8),
-        __S(397, __c12, 13),
-        __S(398, __c12, 14),
-        __S(399, __c12, 15),
+        __S(395, __c12, 11),
+        __S(396, __c12, 12),
         __S(401, __c12, 17),
         __S(402, __c12, 18),
-        __S(402, __c12, 18),
         __S(403, __c12, 19),
+        __S(409, __c12, 25),
+        __S(410, __c12, 26),
+        __S(410, __c12, 26),
+        __S(411, __c12, 27),
       ]);
-    case 21:
+    case 29:
       return S.suspend(() =>
         S.Struct({
           completedAtMs: S.Number,
           contentTokenCount: S.optional(S.NullOr(S.Number)),
-          item: __S(404, __c12, 20),
+          item: __S(412, __c12, 28),
           threadId: S.String,
           turnId: S.String,
         }),
       ).annotate({ identifier: "ItemCompletedNotificationsRequest" });
-    case 22:
+    case 30:
       return S.suspend(() =>
         S.Struct({
-          changes: __S(382, __c11, 30),
+          changes: __S(386, __c12, 2),
           itemId: S.String,
           threadId: S.String,
           turnId: S.String,
         }),
       ).annotate({ identifier: "ItemFileChangePatchUpdatedNotificationsRequest" });
-    case 23:
+    case 31:
       return S.suspend(() =>
         S.Struct({
           itemId: S.String,
@@ -11414,7 +11864,11 @@ function __c12(j: number): any {
           turnId: S.String,
         }),
       ).annotate({ identifier: "ItemMcpToolCallProgressNotificationsRequest" });
-    case 24:
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           itemId: S.String,
@@ -11423,7 +11877,7 @@ function __c12(j: number): any {
           turnId: S.String,
         }),
       ).annotate({ identifier: "ItemReasoningSummaryPartAddedNotificationsRequest" });
-    case 25:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           delta: S.String,
@@ -11433,7 +11887,7 @@ function __c12(j: number): any {
           turnId: S.String,
         }),
       ).annotate({ identifier: "ItemReasoningSummaryTextDeltaNotificationsRequest" });
-    case 26:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           contentIndex: S.Number,
@@ -11443,28 +11897,28 @@ function __c12(j: number): any {
           turnId: S.String,
         }),
       ).annotate({ identifier: "ItemReasoningTextDeltaNotificationsRequest" });
-    case 27:
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          item: __S(404, __c12, 20),
+          item: __S(412, __c12, 28),
           startedAtMs: S.Number,
           threadId: S.String,
           turnId: S.String,
         }),
       ).annotate({ identifier: "ItemStartedNotificationsRequest" });
-    case 28:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           cursor: S.optional(S.NullOr(S.String)),
-          itemsView: S.optional(S.NullOr(__S(362, __c11, 10))),
+          itemsView: S.optional(S.NullOr(__S(365, __c11, 13))),
           limit: S.optional(S.NullOr(S.Number)),
           sortDirection: S.optional(S.NullOr(S.String)),
           threadId: S.String,
         }),
       ).annotate({ identifier: "ListThreadTurnsRequest" });
-    case 29:
-      return S.Array(__S(404, __c12, 20));
-    case 30:
+    case 5:
+      return S.Array(__S(412, __c12, 28));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           clientTurnId: S.optional(S.NullOr(S.String)),
@@ -11472,29 +11926,25 @@ function __c12(j: number): any {
           durationMs: S.optional(S.NullOr(S.Number)),
           error: S.optional(S.NullOr(__S(217, __c6, 25))),
           id: S.String,
-          items: __S(413, __c12, 29),
-          itemsView: S.optional(__S(362, __c11, 10)),
+          items: __S(421, __c13, 5),
+          itemsView: S.optional(__S(365, __c11, 13)),
           rootTurnId: S.optional(S.NullOr(S.String)),
           startedAt: S.optional(S.NullOr(S.Number)),
           status: S.String,
         }),
       ).annotate({ identifier: "ThreadTurnsListTurn" });
-    case 31:
-      return S.Array(__S(414, __c12, 30));
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
+    case 7:
+      return S.Array(__S(422, __c13, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
           backwardsCursor: S.optional(S.NullOr(S.String)),
-          data: __S(415, __c12, 31),
+          data: __S(423, __c13, 7),
           itemsRevision: S.optional(S.NullOr(S.String)),
           nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ThreadTurnsListResponse" });
-    case 1:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           refName: S.optional(S.NullOr(S.String)),
@@ -11502,7 +11952,7 @@ function __c13(j: number): any {
           sparsePaths: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "MarketplaceAddRequest" });
-    case 2:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           alreadyAdded: S.Boolean,
@@ -11510,43 +11960,43 @@ function __c13(j: number): any {
           marketplaceName: S.String,
         }),
       ).annotate({ identifier: "MarketplaceAddResponse" });
-    case 3:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           marketplaceName: S.String,
         }),
       ).annotate({ identifier: "MarketplaceRemoveRequest" });
-    case 4:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           installedRoot: S.optional(S.NullOr(S.String)),
           marketplaceName: S.String,
         }),
       ).annotate({ identifier: "MarketplaceRemoveResponse" });
-    case 5:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           marketplaceName: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "MarketplaceUpgradeRequest" });
-    case 6:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           marketplaceName: S.String,
           message: S.String,
         }),
       ).annotate({ identifier: "MarketplaceUpgradeErrorInfo" });
-    case 7:
-      return S.Array(__S(422, __c13, 6));
-    case 8:
+    case 15:
+      return S.Array(__S(430, __c13, 14));
+    case 16:
       return S.suspend(() =>
         S.Struct({
-          errors: __S(423, __c13, 7),
+          errors: __S(431, __c13, 15),
           selectedMarketplaces: __S(64, __c2, 0),
           upgradedRoots: __S(64, __c2, 0),
         }),
       ).annotate({ identifier: "MarketplaceUpgradeResponse" });
-    case 9:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           default: S.optional(S.NullOr(S.String)),
@@ -11556,67 +12006,67 @@ function __c13(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "McpElicitationUntitledSingleSelectEnumSchema" });
-    case 10:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           const: S.String,
           title: S.String,
         }),
       ).annotate({ identifier: "McpElicitationConstOption" });
-    case 11:
-      return S.Array(__S(426, __c13, 10));
-    case 12:
+    case 19:
+      return S.Array(__S(434, __c13, 18));
+    case 20:
       return S.suspend(() =>
         S.Struct({
           default: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
-          oneOf: __S(427, __c13, 11),
+          oneOf: __S(435, __c13, 19),
           title: S.optional(S.NullOr(S.String)),
           type: S.String,
         }),
       ).annotate({ identifier: "McpElicitationTitledSingleSelectEnumSchema" });
-    case 13:
-      return S.Union([__S(425, __c13, 9), __S(428, __c13, 12)]);
-    case 14:
+    case 21:
+      return S.Union([__S(433, __c13, 17), __S(436, __c13, 20)]);
+    case 22:
       return S.suspend(() =>
         S.Struct({
           enum: __S(64, __c2, 0),
           type: S.String,
         }),
       ).annotate({ identifier: "McpElicitationUntitledEnumItems" });
-    case 15:
+    case 23:
       return S.suspend(() =>
         S.Struct({
           default: S.optional(S.NullOr(__S(64, __c2, 0))),
           description: S.optional(S.NullOr(S.String)),
-          items: __S(430, __c13, 14),
+          items: __S(438, __c13, 22),
           maxItems: S.optional(S.NullOr(S.Number)),
           minItems: S.optional(S.NullOr(S.Number)),
           title: S.optional(S.NullOr(S.String)),
           type: S.String,
         }),
       ).annotate({ identifier: "McpElicitationUntitledMultiSelectEnumSchema" });
-    case 16:
+    case 24:
       return S.suspend(() =>
         S.Struct({
-          anyOf: __S(427, __c13, 11),
+          anyOf: __S(435, __c13, 19),
         }),
       ).annotate({ identifier: "McpElicitationTitledEnumItems" });
-    case 17:
+    case 25:
       return S.suspend(() =>
         S.Struct({
           default: S.optional(S.NullOr(__S(64, __c2, 0))),
           description: S.optional(S.NullOr(S.String)),
-          items: __S(432, __c13, 16),
+          items: __S(440, __c13, 24),
           maxItems: S.optional(S.NullOr(S.Number)),
           minItems: S.optional(S.NullOr(S.Number)),
           title: S.optional(S.NullOr(S.String)),
           type: S.String,
         }),
       ).annotate({ identifier: "McpElicitationTitledMultiSelectEnumSchema" });
-    case 18:
-      return S.Union([__S(431, __c13, 15), __S(433, __c13, 17)]);
-    case 19:
+    case 26:
+      return S.Union([__S(439, __c13, 23), __S(441, __c13, 25)]);
+    case 27:
       return S.suspend(() =>
         S.Struct({
           default: S.optional(S.NullOr(S.String)),
@@ -11627,9 +12077,9 @@ function __c13(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "McpElicitationLegacyTitledEnumSchema" });
-    case 20:
-      return S.Union([__S(429, __c13, 13), __S(434, __c13, 18), __S(435, __c13, 19)]);
-    case 21:
+    case 28:
+      return S.Union([__S(437, __c13, 21), __S(442, __c13, 26), __S(443, __c13, 27)]);
+    case 29:
       return S.suspend(() =>
         S.Struct({
           default: S.optional(S.NullOr(S.String)),
@@ -11641,7 +12091,7 @@ function __c13(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "McpElicitationStringSchema" });
-    case 22:
+    case 30:
       return S.suspend(() =>
         S.Struct({
           default: S.optional(S.NullOr(S.Number)),
@@ -11652,7 +12102,7 @@ function __c13(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "McpElicitationNumberSchema" });
-    case 23:
+    case 31:
       return S.suspend(() =>
         S.Struct({
           default: S.optional(S.NullOr(S.Boolean)),
@@ -11661,40 +12111,76 @@ function __c13(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "McpElicitationBooleanSchema" });
-    case 24:
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
       return S.Union([
-        __S(436, __c13, 20),
-        __S(437, __c13, 21),
-        __S(438, __c13, 22),
-        __S(439, __c13, 23),
+        __S(444, __c13, 28),
+        __S(445, __c13, 29),
+        __S(446, __c13, 30),
+        __S(447, __c13, 31),
       ]);
-    case 25:
-      return S.Record(S.String, __S(440, __c13, 24));
-    case 26:
+    case 1:
+      return S.Record(S.String, __S(448, __c14, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.NullOr(S.String).pipe(T.Body("$schema"))),
-          properties: __S(441, __c13, 25),
+          properties: __S(449, __c14, 1),
           required: S.optional(S.NullOr(__S(64, __c2, 0))),
           type: S.String,
         }),
       ).annotate({ identifier: "McpElicitationSchema" });
-    case 27:
+    case 3:
       return S.suspend(() =>
         S.Struct({
+          _meta: S.optional(S.Unknown),
+          message: S.String,
+          mode: S.String,
+          requestedSchema: __S(450, __c14, 2),
           environmentId: S.optional(S.NullOr(S.String)),
           serverName: S.String,
           threadId: S.String,
           turnId: S.optional(S.NullOr(S.String)),
-          _meta: S.optional(S.Unknown),
-          message: S.optional(S.String),
-          mode: S.optional(S.String),
-          requestedSchema: S.optional(__S(442, __c13, 26)),
-          elicitationId: S.optional(S.String),
-          url: S.optional(S.String),
         }),
-      ).annotate({ identifier: "McpServerElicitationRequestRequest" });
-    case 28:
+      ).annotate({ identifier: "McpServerElicitationRequestParamsCase0" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          _meta: S.optional(S.Unknown),
+          message: S.String,
+          mode: S.String,
+          requestedSchema: S.Unknown,
+          environmentId: S.optional(S.NullOr(S.String)),
+          serverName: S.String,
+          threadId: S.String,
+          turnId: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "McpServerElicitationRequestParamsCase1" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          _meta: S.optional(S.Unknown),
+          elicitationId: S.String,
+          message: S.String,
+          mode: S.String,
+          url: S.String,
+          environmentId: S.optional(S.NullOr(S.String)),
+          serverName: S.String,
+          threadId: S.String,
+          turnId: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "McpServerElicitationRequestParamsCase3" });
+    case 6:
+      return S.Union([
+        __S(451, __c14, 3),
+        __S(452, __c14, 4),
+        __S(452, __c14, 4),
+        __S(453, __c14, 5),
+      ]);
+    case 7:
       return S.suspend(() =>
         S.Struct({
           _meta: S.optional(S.Unknown),
@@ -11702,21 +12188,21 @@ function __c13(j: number): any {
           content: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "McpServerElicitationRequestResponse" });
-    case 29:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           method: S.String,
           params: S.Unknown,
         }),
       ).annotate({ identifier: "McpServerEventNotification" });
-    case 30:
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          notification: __S(445, __c13, 29),
+          notification: __S(456, __c14, 8),
           subscriptionId: S.String,
         }),
       ).annotate({ identifier: "McpServerEventStreamNotificationNotificationsRequest" });
-    case 31:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           clientRegistration: S.optional(S.NullOr(S.String)),
@@ -11727,18 +12213,14 @@ function __c13(j: number): any {
           timeoutSecs: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "McpServerOauthLoginRequest" });
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           authorizationUrl: S.String,
           loginId: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "McpServerOauthLoginResponse" });
-    case 1:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           error: S.optional(S.NullOr(S.String)),
@@ -11748,14 +12230,14 @@ function __c14(j: number): any {
           threadId: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "McpServerOauthLoginCompletedNotificationsRequest" });
-    case 2:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           connectorId: S.String,
           linkId: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "McpResourceReadTarget" });
-    case 3:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           _meta: S.optional(S.NullOr(__S(152, __c4, 24))),
@@ -11763,12 +12245,12 @@ function __c14(j: number): any {
           environmentId: S.optional(S.NullOr(S.String)),
           originCallId: S.optional(S.NullOr(S.String)),
           server: S.String,
-          target: S.optional(S.NullOr(__S(450, __c14, 2))),
+          target: S.optional(S.NullOr(__S(461, __c14, 13))),
           threadId: S.optional(S.NullOr(S.String)),
           uri: S.String,
         }),
       ).annotate({ identifier: "McpServerResourceReadRequest" });
-    case 4:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           _meta: S.optional(S.Unknown),
@@ -11777,7 +12259,7 @@ function __c14(j: number): any {
           uri: S.String,
         }),
       ).annotate({ identifier: "ResourceContentCase0" });
-    case 5:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           _meta: S.optional(S.Unknown),
@@ -11786,18 +12268,18 @@ function __c14(j: number): any {
           uri: S.String,
         }),
       ).annotate({ identifier: "ResourceContentCase1" });
-    case 6:
-      return S.Union([__S(452, __c14, 4), __S(453, __c14, 5)]);
-    case 7:
-      return S.Array(__S(454, __c14, 6));
-    case 8:
+    case 17:
+      return S.Union([__S(463, __c14, 15), __S(464, __c14, 16)]);
+    case 18:
+      return S.Array(__S(465, __c14, 17));
+    case 19:
       return S.suspend(() =>
         S.Struct({
-          contents: __S(455, __c14, 7),
+          contents: __S(466, __c14, 18),
           originCallId: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "McpResourceReadResponse" });
-    case 9:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           durationMs: S.optional(S.NullOr(S.Number)),
@@ -11809,7 +12291,7 @@ function __c14(j: number): any {
           threadId: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "McpServerStartupStatusUpdatedNotificationsRequest" });
-    case 10:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           connectorId: S.optional(S.NullOr(S.String)),
@@ -11821,7 +12303,7 @@ function __c14(j: number): any {
           threadId: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "McpServerStatusListRequest" });
-    case 11:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           annotations: S.optional(S.Unknown),
@@ -11832,9 +12314,9 @@ function __c14(j: number): any {
           uriTemplate: S.String,
         }),
       ).annotate({ identifier: "ResourceTemplate" });
-    case 12:
-      return S.Array(__S(459, __c14, 11));
-    case 13:
+    case 23:
+      return S.Array(__S(470, __c14, 22));
+    case 24:
       return S.suspend(() =>
         S.Struct({
           _meta: S.optional(S.Unknown),
@@ -11848,9 +12330,9 @@ function __c14(j: number): any {
           uri: S.String,
         }),
       ).annotate({ identifier: "Resource" });
-    case 14:
-      return S.Array(__S(461, __c14, 13));
-    case 15:
+    case 25:
+      return S.Array(__S(472, __c14, 24));
+    case 26:
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.NullOr(S.String)),
@@ -11861,7 +12343,7 @@ function __c14(j: number): any {
           websiteUrl: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "McpServerInfo" });
-    case 16:
+    case 27:
       return S.suspend(() =>
         S.Struct({
           _meta: S.optional(S.Unknown),
@@ -11874,9 +12356,9 @@ function __c14(j: number): any {
           title: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "Tool" });
-    case 17:
-      return S.Record(S.String, __S(464, __c14, 16));
-    case 18:
+    case 28:
+      return S.Record(S.String, __S(475, __c14, 27));
+    case 29:
       return S.suspend(() =>
         S.Struct({
           authStatus: S.String,
@@ -11885,26 +12367,30 @@ function __c14(j: number): any {
           httpUrl: S.optional(S.NullOr(S.String)),
           name: S.String,
           pluginId: S.optional(S.NullOr(S.String)),
-          resourceTemplates: __S(460, __c14, 12),
-          resources: __S(462, __c14, 14),
+          resourceTemplates: __S(471, __c14, 23),
+          resources: __S(473, __c14, 25),
           runtimeStatus: S.optional(S.NullOr(S.String)),
           serverCapabilities: S.optional(S.Unknown),
-          serverInfo: S.optional(S.NullOr(__S(463, __c14, 15))),
+          serverInfo: S.optional(S.NullOr(__S(474, __c14, 26))),
           toolListMeta: S.optional(S.Unknown),
-          tools: __S(465, __c14, 17),
+          tools: __S(476, __c14, 28),
           toolsError: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "McpServerStatus" });
-    case 19:
-      return S.Array(__S(466, __c14, 18));
-    case 20:
+    case 30:
+      return S.Array(__S(477, __c14, 29));
+    case 31:
       return S.suspend(() =>
         S.Struct({
-          data: __S(467, __c14, 19),
+          data: __S(478, __c14, 30),
           nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ListMcpServerStatusResponse" });
-    case 21:
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           _meta: S.optional(S.Unknown),
@@ -11915,7 +12401,7 @@ function __c14(j: number): any {
           tool: S.String,
         }),
       ).annotate({ identifier: "McpServerToolCallRequest" });
-    case 22:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           _meta: S.optional(S.Unknown),
@@ -11924,7 +12410,7 @@ function __c14(j: number): any {
           structuredContent: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "McpServerToolCallResponse" });
-    case 23:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           cursor: S.optional(S.NullOr(S.String)),
@@ -11933,16 +12419,16 @@ function __c14(j: number): any {
           modelProvider: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ModelListRequest" });
-    case 24:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           cyber: __S(164, __c5, 4),
           daybreakAvailability: S.optional(S.String),
         }),
       ).annotate({ identifier: "ModelAccessPrograms" });
-    case 25:
-      return S.Array(__S(362, __c11, 10));
-    case 26:
+    case 4:
+      return S.Array(__S(365, __c11, 13));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           description: S.String,
@@ -11950,18 +12436,18 @@ function __c14(j: number): any {
           name: S.String,
         }),
       ).annotate({ identifier: "ModelServiceTier" });
-    case 27:
-      return S.Array(__S(474, __c14, 26));
-    case 28:
+    case 6:
+      return S.Array(__S(485, __c15, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           description: S.String,
           reasoningEffort: S.String,
         }),
       ).annotate({ identifier: "ReasoningEffortOption" });
-    case 29:
-      return S.Array(__S(476, __c14, 28));
-    case 30:
+    case 8:
+      return S.Array(__S(487, __c15, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
           migrationMarkdown: S.optional(S.NullOr(S.String)),
@@ -11971,44 +12457,40 @@ function __c14(j: number): any {
           upgradeCopy: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ModelUpgradeInfo" });
-    case 31:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           additionalSpeedTiers: S.optional(__S(64, __c2, 0)),
           availabilityNux: S.optional(S.NullOr(__S(215, __c6, 23))),
-          availableAccessPrograms: S.optional(S.NullOr(__S(472, __c14, 24))),
+          availableAccessPrograms: S.optional(S.NullOr(__S(483, __c15, 3))),
           defaultReasoningEffort: S.String,
           defaultServiceTier: S.optional(S.NullOr(S.String)),
           description: S.String,
           displayName: S.String,
           hidden: S.Boolean,
           id: S.String,
-          inputModalities: S.optional(__S(473, __c14, 25)),
+          inputModalities: S.optional(__S(484, __c15, 4)),
           isDefault: S.Boolean,
           model: S.String,
           modelSpecialty: S.optional(S.NullOr(S.String)),
           multiAgentVersion: S.optional(S.NullOr(S.String)),
-          serviceTiers: S.optional(__S(475, __c14, 27)),
-          supportedReasoningEfforts: __S(477, __c14, 29),
+          serviceTiers: S.optional(__S(486, __c15, 6)),
+          supportedReasoningEfforts: __S(488, __c15, 8),
           supportsPersonality: S.optional(S.Boolean),
           upgrade: S.optional(S.NullOr(S.String)),
-          upgradeInfo: S.optional(S.NullOr(__S(478, __c14, 30))),
+          upgradeInfo: S.optional(S.NullOr(__S(489, __c15, 9))),
         }),
       ).annotate({ identifier: "Model" });
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(479, __c14, 31));
-    case 1:
+    case 11:
+      return S.Array(__S(490, __c15, 10));
+    case 12:
       return S.suspend(() =>
         S.Struct({
-          data: __S(480, __c15, 0),
+          data: __S(491, __c15, 11),
           nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ModelListResponse" });
-    case 2:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           message: S.String,
@@ -12017,14 +12499,14 @@ function __c15(j: number): any {
           turnId: S.String,
         }),
       ).annotate({ identifier: "ModelProviderAuthRecoveryCompletedNotificationsRequest" });
-    case 3:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           imageGeneration: S.Boolean,
           webSearch: S.Boolean,
         }),
       ).annotate({ identifier: "ModelProviderCapabilitiesReadResponse" });
-    case 4:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           baseUrl: S.optional(S.NullOr(S.String)),
@@ -12034,7 +12516,7 @@ function __c15(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "ProviderSettingsPatchCase0" });
-    case 5:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           profile: S.optional(S.NullOr(S.String)),
@@ -12043,7 +12525,7 @@ function __c15(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "ProviderSettingsPatchCase1" });
-    case 6:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           credentialFile: S.optional(S.NullOr(S.String)),
@@ -12053,44 +12535,44 @@ function __c15(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "ProviderSettingsPatchCase2" });
-    case 7:
-      return S.Union([__S(484, __c15, 4), __S(485, __c15, 5), __S(486, __c15, 6)]);
-    case 8:
+    case 18:
+      return S.Union([__S(495, __c15, 15), __S(496, __c15, 16), __S(497, __c15, 17)]);
+    case 19:
       return S.suspend(() =>
         S.Struct({
-          settings: __S(487, __c15, 7),
+          settings: __S(498, __c15, 18),
         }),
       ).annotate({ identifier: "ModelProviderConfigWriteRequest" });
-    case 9:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           mode: S.String,
         }),
       ).annotate({ identifier: "GatewayAuthCase0" });
-    case 10:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           envKey: S.String,
           mode: S.String,
         }),
       ).annotate({ identifier: "GatewayAuthCase1" });
-    case 11:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           envKey: S.optional(S.NullOr(S.String)),
           mode: S.String,
         }),
       ).annotate({ identifier: "GatewayAuthCase2" });
-    case 12:
-      return S.Union([__S(489, __c15, 9), __S(490, __c15, 10), __S(491, __c15, 11)]);
-    case 13:
+    case 23:
+      return S.Union([__S(500, __c15, 20), __S(501, __c15, 21), __S(502, __c15, 22)]);
+    case 24:
       return S.suspend(() =>
         S.Struct({
-          auth: __S(492, __c15, 12),
+          auth: __S(503, __c15, 23),
           type: S.String,
         }),
       ).annotate({ identifier: "ProviderSettingsCase1" });
-    case 14:
+    case 25:
       return S.suspend(() =>
         S.Struct({
           profile: S.optional(S.NullOr(S.String)),
@@ -12098,7 +12580,7 @@ function __c15(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "ProviderSettingsCase2" });
-    case 15:
+    case 26:
       return S.suspend(() =>
         S.Struct({
           credentialFile: S.optional(S.NullOr(S.String)),
@@ -12107,46 +12589,50 @@ function __c15(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "ProviderSettingsCase3" });
-    case 16:
+    case 27:
       return S.Union([
         __S(13, __c0, 13),
-        __S(493, __c15, 13),
-        __S(494, __c15, 14),
-        __S(495, __c15, 15),
+        __S(504, __c15, 24),
+        __S(505, __c15, 25),
+        __S(506, __c15, 26),
       ]);
-    case 17:
+    case 28:
       return S.suspend(() =>
         S.Struct({
           baseUrl: S.optional(S.NullOr(S.String)),
           canEdit: S.Boolean,
           id: S.String,
           name: S.String,
-          settings: __S(496, __c15, 16),
+          settings: __S(507, __c15, 27),
         }),
       ).annotate({ identifier: "ModelProviderSummary" });
-    case 18:
+    case 29:
       return S.suspend(() =>
         S.Struct({
-          provider: __S(497, __c15, 17),
+          provider: __S(508, __c15, 28),
         }),
       ).annotate({ identifier: "ModelProviderConfigWriteResponse" });
-    case 19:
+    case 30:
       return S.suspend(() =>
         S.Struct({
           providerId: S.String,
         }),
       ).annotate({ identifier: "ModelProviderDefaultSetRequest" });
-    case 20:
-      return S.Array(__S(497, __c15, 17));
-    case 21:
+    case 31:
+      return S.Array(__S(508, __c15, 28));
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           canChangeDefault: S.Boolean,
-          data: __S(500, __c15, 20),
+          data: __S(511, __c15, 31),
           defaultProviderId: S.String,
         }),
       ).annotate({ identifier: "ModelProviderListResponse" });
-    case 22:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           fromModel: S.String,
@@ -12156,7 +12642,7 @@ function __c15(j: number): any {
           turnId: S.String,
         }),
       ).annotate({ identifier: "ModelReroutedNotificationsRequest" });
-    case 23:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           fasterModel: S.optional(S.NullOr(S.String)),
@@ -12168,7 +12654,7 @@ function __c15(j: number): any {
           useCases: __S(64, __c2, 0),
         }),
       ).annotate({ identifier: "ModelSafetyBufferingUpdatedNotificationsRequest" });
-    case 24:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           threadId: S.String,
@@ -12176,7 +12662,7 @@ function __c15(j: number): any {
           verifications: __S(164, __c5, 4),
         }),
       ).annotate({ identifier: "ModelVerificationNotificationsRequest" });
-    case 25:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           cursor: S.optional(S.NullOr(S.String)),
@@ -12184,7 +12670,7 @@ function __c15(j: number): any {
           limit: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "PermissionProfileListRequest" });
-    case 26:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           allowed: S.Boolean,
@@ -12192,16 +12678,16 @@ function __c15(j: number): any {
           id: S.String,
         }),
       ).annotate({ identifier: "PermissionProfileSummary" });
-    case 27:
-      return S.Array(__S(506, __c15, 26));
-    case 28:
+    case 6:
+      return S.Array(__S(517, __c16, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          data: __S(507, __c15, 27),
+          data: __S(518, __c16, 6),
           nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PermissionProfileListResponse" });
-    case 29:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           cwd: S.String,
@@ -12214,7 +12700,7 @@ function __c15(j: number): any {
           turnId: S.String,
         }),
       ).annotate({ identifier: "PermissionsRequestApprovalRequest" });
-    case 30:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           permissions: __S(324, __c10, 4),
@@ -12222,7 +12708,7 @@ function __c15(j: number): any {
           strictAutoReview: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "PermissionsRequestApprovalResponse" });
-    case 31:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           installAttemptId: S.optional(S.NullOr(S.String)),
@@ -12231,11 +12717,7 @@ function __c15(j: number): any {
           remoteMarketplaceName: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PluginInstallRequest" });
-  }
-}
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           category: S.optional(S.NullOr(S.String)),
@@ -12245,38 +12727,38 @@ function __c16(j: number): any {
           name: S.String,
         }),
       ).annotate({ identifier: "AppSummary" });
-    case 1:
-      return S.Array(__S(512, __c16, 0));
-    case 2:
+    case 12:
+      return S.Array(__S(523, __c16, 11));
+    case 13:
       return S.suspend(() =>
         S.Struct({
-          appsNeedingAuth: __S(513, __c16, 1),
+          appsNeedingAuth: __S(524, __c16, 12),
           authPolicy: S.String,
         }),
       ).annotate({ identifier: "PluginInstallResponse" });
-    case 3:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           cwds: S.optional(S.NullOr(__S(64, __c2, 0))),
           installSuggestionPluginNames: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "PluginInstalledRequest" });
-    case 4:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           marketplacePath: S.String,
           message: S.String,
         }),
       ).annotate({ identifier: "MarketplaceLoadErrorInfo" });
-    case 5:
-      return S.Array(__S(516, __c16, 4));
-    case 6:
+    case 16:
+      return S.Array(__S(527, __c16, 15));
+    case 17:
       return S.suspend(() =>
         S.Struct({
           displayName: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "MarketplaceInterface" });
-    case 7:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           brandColor: S.optional(S.NullOr(S.String)),
@@ -12300,7 +12782,7 @@ function __c16(j: number): any {
           websiteUrl: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PluginInterface" });
-    case 8:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
@@ -12309,9 +12791,9 @@ function __c16(j: number): any {
           role: S.String,
         }),
       ).annotate({ identifier: "PluginSharePrincipal" });
-    case 9:
-      return S.Array(__S(520, __c16, 8));
-    case 10:
+    case 20:
+      return S.Array(__S(531, __c16, 19));
+    case 21:
       return S.suspend(() =>
         S.Struct({
           canPublishToWorkspace: S.optional(S.NullOr(S.Boolean)),
@@ -12320,11 +12802,11 @@ function __c16(j: number): any {
           discoverability: S.optional(S.NullOr(S.String)),
           remotePluginId: S.String,
           remoteVersion: S.optional(S.NullOr(S.String)),
-          sharePrincipals: S.optional(S.NullOr(__S(521, __c16, 9))),
+          sharePrincipals: S.optional(S.NullOr(__S(532, __c16, 20))),
           shareUrl: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PluginShareContext" });
-    case 11:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           path: S.optional(S.NullOr(S.String)),
@@ -12334,7 +12816,7 @@ function __c16(j: number): any {
           url: S.String,
         }),
       ).annotate({ identifier: "PluginSourceCase1" });
-    case 12:
+    case 23:
       return S.suspend(() =>
         S.Struct({
           package: S.String,
@@ -12343,14 +12825,14 @@ function __c16(j: number): any {
           version: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PluginSourceCase2" });
-    case 13:
+    case 24:
       return S.Union([
         __S(314, __c9, 26),
-        __S(523, __c16, 11),
-        __S(524, __c16, 12),
+        __S(534, __c16, 22),
+        __S(535, __c16, 23),
         __S(13, __c0, 13),
       ]);
-    case 14:
+    case 25:
       return S.suspend(() =>
         S.Struct({
           authPolicy: S.String,
@@ -12363,38 +12845,38 @@ function __c16(j: number): any {
           installPolicySource: S.optional(S.NullOr(S.String)),
           installed: S.Boolean,
           installedAt: S.optional(S.NullOr(S.Number)),
-          interface: S.optional(S.NullOr(__S(519, __c16, 7))),
+          interface: S.optional(S.NullOr(__S(530, __c16, 18))),
           keywords: S.optional(__S(64, __c2, 0)),
           localVersion: S.optional(S.NullOr(S.String)),
           mustShowInstallationInterstitial: S.optional(S.NullOr(S.Boolean)),
           name: S.String,
           remotePluginId: S.optional(S.NullOr(S.String)),
-          shareContext: S.optional(S.NullOr(__S(522, __c16, 10))),
-          source: __S(525, __c16, 13),
+          shareContext: S.optional(S.NullOr(__S(533, __c16, 21))),
+          source: __S(536, __c16, 24),
           version: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PluginSummary" });
-    case 15:
-      return S.Array(__S(526, __c16, 14));
-    case 16:
+    case 26:
+      return S.Array(__S(537, __c16, 25));
+    case 27:
       return S.suspend(() =>
         S.Struct({
-          interface: S.optional(S.NullOr(__S(518, __c16, 6))),
+          interface: S.optional(S.NullOr(__S(529, __c16, 17))),
           name: S.String,
           path: S.optional(S.NullOr(S.String)),
-          plugins: __S(527, __c16, 15),
+          plugins: __S(538, __c16, 26),
         }),
       ).annotate({ identifier: "PluginMarketplaceEntry" });
-    case 17:
-      return S.Array(__S(528, __c16, 16));
-    case 18:
+    case 28:
+      return S.Array(__S(539, __c16, 27));
+    case 29:
       return S.suspend(() =>
         S.Struct({
-          marketplaceLoadErrors: S.optional(__S(517, __c16, 5)),
-          marketplaces: __S(529, __c16, 17),
+          marketplaceLoadErrors: S.optional(__S(528, __c16, 16)),
+          marketplaces: __S(540, __c16, 28),
         }),
       ).annotate({ identifier: "PluginInstalledResponse" });
-    case 19:
+    case 30:
       return S.suspend(() =>
         S.Struct({
           cwds: S.optional(S.NullOr(__S(64, __c2, 0))),
@@ -12402,15 +12884,19 @@ function __c16(j: number): any {
           marketplaceKinds: S.optional(S.NullOr(__S(164, __c5, 4))),
         }),
       ).annotate({ identifier: "PluginListRequest" });
-    case 20:
+    case 31:
       return S.suspend(() =>
         S.Struct({
           featuredPluginIds: S.optional(__S(64, __c2, 0)),
-          marketplaceLoadErrors: S.optional(__S(517, __c16, 5)),
-          marketplaces: __S(529, __c16, 17),
+          marketplaceLoadErrors: S.optional(__S(528, __c16, 16)),
+          marketplaces: __S(540, __c16, 28),
         }),
       ).annotate({ identifier: "PluginListResponse" });
-    case 21:
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           marketplacePath: S.optional(S.NullOr(S.String)),
@@ -12418,7 +12904,7 @@ function __c16(j: number): any {
           remoteMarketplaceName: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PluginReadRequest" });
-    case 22:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           canonicalConnectorId: S.optional(S.NullOr(S.String)),
@@ -12432,18 +12918,18 @@ function __c16(j: number): any {
           templateId: S.String,
         }),
       ).annotate({ identifier: "AppTemplateSummary" });
-    case 23:
-      return S.Array(__S(534, __c16, 22));
-    case 24:
+    case 2:
+      return S.Array(__S(545, __c17, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           eventName: S.String,
           key: S.String,
         }),
       ).annotate({ identifier: "PluginHookSummary" });
-    case 25:
-      return S.Array(__S(536, __c16, 24));
-    case 26:
+    case 4:
+      return S.Array(__S(547, __c17, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           brandColor: S.optional(S.NullOr(S.String)),
@@ -12456,18 +12942,18 @@ function __c16(j: number): any {
           shortDescription: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "SkillInterface" });
-    case 27:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           description: S.String,
           enabled: S.Boolean,
-          interface: S.optional(S.NullOr(__S(538, __c16, 26))),
+          interface: S.optional(S.NullOr(__S(549, __c17, 5))),
           name: S.String,
           path: S.optional(S.NullOr(S.String)),
           shortDescription: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "SkillSummary" });
-    case 28:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           days: S.optional(S.NullOr(__S(164, __c5, 4))),
@@ -12475,14 +12961,14 @@ function __c16(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "ScheduledTaskScheduleCase0" });
-    case 29:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           time: S.String,
           type: S.String,
         }),
       ).annotate({ identifier: "ScheduledTaskScheduleCase1" });
-    case 30:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           days: __S(164, __c5, 4),
@@ -12490,60 +12976,56 @@ function __c16(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "ScheduledTaskScheduleCase3" });
-    case 31:
+    case 10:
       return S.Union([
-        __S(540, __c16, 28),
-        __S(541, __c16, 29),
-        __S(541, __c16, 29),
-        __S(542, __c16, 30),
+        __S(551, __c17, 7),
+        __S(552, __c17, 8),
+        __S(552, __c17, 8),
+        __S(553, __c17, 9),
       ]);
-  }
-}
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           key: S.String,
           name: S.String,
           prompt: S.String,
-          schedule: __S(543, __c16, 31),
+          schedule: __S(554, __c17, 10),
         }),
       ).annotate({ identifier: "ScheduledTaskSummary" });
-    case 1:
-      return S.Array(__S(544, __c17, 0));
-    case 2:
-      return S.Array(__S(539, __c16, 27));
-    case 3:
+    case 12:
+      return S.Array(__S(555, __c17, 11));
+    case 13:
+      return S.Array(__S(550, __c17, 6));
+    case 14:
       return S.suspend(() =>
         S.Struct({
-          appTemplates: __S(535, __c16, 23),
-          apps: __S(513, __c16, 1),
+          appTemplates: __S(546, __c17, 2),
+          apps: __S(524, __c16, 12),
           description: S.optional(S.NullOr(S.String)),
-          hooks: __S(537, __c16, 25),
+          hooks: __S(548, __c17, 4),
           marketplaceName: S.String,
           marketplacePath: S.optional(S.NullOr(S.String)),
           mcpServers: __S(64, __c2, 0),
-          onboardingSkill: S.optional(S.NullOr(__S(539, __c16, 27))),
-          scheduledTasks: S.optional(S.NullOr(__S(545, __c17, 1))),
+          onboardingSkill: S.optional(S.NullOr(__S(550, __c17, 6))),
+          scheduledTasks: S.optional(S.NullOr(__S(556, __c17, 12))),
           shareUrl: S.optional(S.NullOr(S.String)),
-          skills: __S(546, __c17, 2),
-          summary: __S(526, __c16, 14),
+          skills: __S(557, __c17, 13),
+          summary: __S(537, __c16, 25),
         }),
       ).annotate({ identifier: "PluginDetail" });
-    case 4:
+    case 15:
       return S.suspend(() =>
         S.Struct({
-          plugin: __S(547, __c17, 3),
+          plugin: __S(558, __c17, 14),
         }),
       ).annotate({ identifier: "PluginReadResponse" });
-    case 5:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           reason: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PluginReconcileRequest" });
-    case 6:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           hasApps: S.Boolean,
@@ -12553,23 +13035,23 @@ function __c17(j: number): any {
           id: S.String,
         }),
       ).annotate({ identifier: "PluginReconcileChangedPlugin" });
-    case 7:
-      return S.Array(__S(550, __c17, 6));
-    case 8:
+    case 18:
+      return S.Array(__S(561, __c17, 17));
+    case 19:
       return S.suspend(() =>
         S.Struct({
-          changedPlugins: __S(551, __c17, 7),
+          changedPlugins: __S(562, __c17, 18),
           failedMaterializationRemotePluginIds: __S(64, __c2, 0),
           failedRemotePluginIds: __S(64, __c2, 0),
         }),
       ).annotate({ identifier: "PluginReconcileResponse" });
-    case 9:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           remotePluginId: S.String,
         }),
       ).annotate({ identifier: "PluginShareCheckoutRequest" });
-    case 10:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           marketplaceName: S.String,
@@ -12581,22 +13063,22 @@ function __c17(j: number): any {
           remoteVersion: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PluginShareCheckoutResponse" });
-    case 11:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           localPluginPath: S.optional(S.NullOr(S.String)),
-          plugin: __S(526, __c16, 14),
+          plugin: __S(537, __c16, 25),
         }),
       ).annotate({ identifier: "PluginShareListItem" });
-    case 12:
-      return S.Array(__S(555, __c17, 11));
-    case 13:
+    case 23:
+      return S.Array(__S(566, __c17, 22));
+    case 24:
       return S.suspend(() =>
         S.Struct({
-          data: __S(556, __c17, 12),
+          data: __S(567, __c17, 23),
         }),
       ).annotate({ identifier: "PluginShareListResponse" });
-    case 14:
+    case 25:
       return S.suspend(() =>
         S.Struct({
           principalId: S.String,
@@ -12604,18 +13086,18 @@ function __c17(j: number): any {
           role: S.String,
         }),
       ).annotate({ identifier: "PluginShareTarget" });
-    case 15:
-      return S.Array(__S(558, __c17, 14));
-    case 16:
+    case 26:
+      return S.Array(__S(569, __c17, 25));
+    case 27:
       return S.suspend(() =>
         S.Struct({
           discoverability: S.optional(S.NullOr(S.String)),
           pluginPath: S.String,
           remotePluginId: S.optional(S.NullOr(S.String)),
-          shareTargets: S.optional(S.NullOr(__S(559, __c17, 15))),
+          shareTargets: S.optional(S.NullOr(__S(570, __c17, 26))),
         }),
       ).annotate({ identifier: "PluginShareSaveRequest" });
-    case 17:
+    case 28:
       return S.suspend(() =>
         S.Struct({
           canPublishToWorkspace: S.optional(S.NullOr(S.Boolean)),
@@ -12623,22 +13105,22 @@ function __c17(j: number): any {
           shareUrl: S.String,
         }),
       ).annotate({ identifier: "PluginShareSaveResponse" });
-    case 18:
+    case 29:
       return S.suspend(() =>
         S.Struct({
           discoverability: S.String,
           remotePluginId: S.String,
-          shareTargets: __S(559, __c17, 15),
+          shareTargets: __S(570, __c17, 26),
         }),
       ).annotate({ identifier: "PluginShareUpdateTargetsRequest" });
-    case 19:
+    case 30:
       return S.suspend(() =>
         S.Struct({
           discoverability: S.String,
-          principals: __S(521, __c16, 9),
+          principals: __S(532, __c16, 20),
         }),
       ).annotate({ identifier: "PluginShareUpdateTargetsResponse" });
-    case 20:
+    case 31:
       return S.suspend(() =>
         S.Struct({
           remoteMarketplaceName: S.String,
@@ -12646,19 +13128,23 @@ function __c17(j: number): any {
           skillName: S.String,
         }),
       ).annotate({ identifier: "PluginSkillReadRequest" });
-    case 21:
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           contents: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PluginSkillReadResponse" });
-    case 22:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           pluginId: S.String,
         }),
       ).annotate({ identifier: "PluginUninstallRequest" });
-    case 23:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           exitCode: S.Number,
@@ -12670,7 +13156,7 @@ function __c17(j: number): any {
           stdoutCapReached: S.Boolean,
         }),
       ).annotate({ identifier: "ProcessExitedNotificationsRequest" });
-    case 24:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           capReached: S.Boolean,
@@ -12679,14 +13165,14 @@ function __c17(j: number): any {
           stream: __S(107, __c3, 11),
         }),
       ).annotate({ identifier: "ProcessOutputDeltaNotificationsRequest" });
-    case 25:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           changeType: S.String,
           projectId: S.String,
         }),
       ).annotate({ identifier: "ProjectChangedNotificationsRequest" });
-    case 26:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           environmentId: S.optional(S.NullOr(S.String)),
@@ -12695,14 +13181,14 @@ function __c17(j: number): any {
           status: S.String,
         }),
       ).annotate({ identifier: "RemoteControlStatusChangedNotificationsRequest" });
-    case 27:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           branch: S.String,
           type: S.String,
         }),
       ).annotate({ identifier: "ReviewTargetCase1" });
-    case 28:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           sha: S.String,
@@ -12710,49 +13196,45 @@ function __c17(j: number): any {
           type: S.String,
         }),
       ).annotate({ identifier: "ReviewTargetCase2" });
-    case 29:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           instructions: S.String,
           type: S.String,
         }),
       ).annotate({ identifier: "ReviewTargetCase3" });
-    case 30:
+    case 9:
       return S.Union([
         __S(13, __c0, 13),
-        __S(571, __c17, 27),
-        __S(572, __c17, 28),
-        __S(573, __c17, 29),
+        __S(582, __c18, 6),
+        __S(583, __c18, 7),
+        __S(584, __c18, 8),
       ]);
-    case 31:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           delivery: S.optional(S.NullOr(S.String)),
-          target: __S(574, __c17, 30),
+          target: __S(585, __c18, 9),
           threadId: S.String,
         }),
       ).annotate({ identifier: "ReviewStartRequest" });
-  }
-}
-function __c18(j: number): any {
-  switch (j) {
-    case 0:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           reviewThreadId: S.String,
-          turn: __S(414, __c12, 30),
+          turn: __S(422, __c13, 6),
         }),
       ).annotate({ identifier: "ReviewStartResponse" });
-    case 1:
+    case 12:
       return S.Union([S.String, S.Number]);
-    case 2:
+    case 13:
       return S.suspend(() =>
         S.Struct({
-          requestId: __S(577, __c18, 1),
+          requestId: __S(588, __c18, 12),
           threadId: S.String,
         }),
       ).annotate({ identifier: "ServerRequestResolvedNotificationsRequest" });
-    case 3:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           enabled: S.Boolean,
@@ -12760,26 +13242,26 @@ function __c18(j: number): any {
           path: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "SkillsConfigWriteRequest" });
-    case 4:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           effectiveEnabled: S.Boolean,
         }),
       ).annotate({ identifier: "SkillsConfigWriteResponse" });
-    case 5:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           extraRoots: __S(64, __c2, 0),
         }),
       ).annotate({ identifier: "SkillsExtraRootsSetRequest" });
-    case 6:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           cwds: S.optional(__S(64, __c2, 0)),
           forceReload: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "SkillsListRequest" });
-    case 7:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           command: S.optional(S.NullOr(S.String)),
@@ -12790,21 +13272,21 @@ function __c18(j: number): any {
           value: S.String,
         }),
       ).annotate({ identifier: "SkillToolDependency" });
-    case 8:
-      return S.Array(__S(583, __c18, 7));
-    case 9:
+    case 19:
+      return S.Array(__S(594, __c18, 18));
+    case 20:
       return S.suspend(() =>
         S.Struct({
-          tools: __S(584, __c18, 8),
+          tools: __S(595, __c18, 19),
         }),
       ).annotate({ identifier: "SkillDependencies" });
-    case 10:
+    case 21:
       return S.suspend(() =>
         S.Struct({
-          dependencies: S.optional(S.NullOr(__S(585, __c18, 9))),
+          dependencies: S.optional(S.NullOr(__S(596, __c18, 20))),
           description: S.String,
           enabled: S.Boolean,
-          interface: S.optional(S.NullOr(__S(538, __c16, 26))),
+          interface: S.optional(S.NullOr(__S(549, __c17, 5))),
           name: S.String,
           path: S.String,
           pluginId: S.optional(S.NullOr(S.String)),
@@ -12812,38 +13294,38 @@ function __c18(j: number): any {
           shortDescription: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "SkillMetadata" });
-    case 11:
-      return S.Array(__S(586, __c18, 10));
-    case 12:
+    case 22:
+      return S.Array(__S(597, __c18, 21));
+    case 23:
       return S.suspend(() =>
         S.Struct({
           cwd: S.String,
           errors: __S(294, __c9, 6),
-          skills: __S(587, __c18, 11),
+          skills: __S(598, __c18, 22),
         }),
       ).annotate({ identifier: "SkillsListEntry" });
-    case 13:
-      return S.Array(__S(588, __c18, 12));
-    case 14:
+    case 24:
+      return S.Array(__S(599, __c18, 23));
+    case 25:
       return S.suspend(() =>
         S.Struct({
-          data: __S(589, __c18, 13),
+          data: __S(600, __c18, 24),
         }),
       ).annotate({ identifier: "SkillsListResponse" });
-    case 15:
+    case 26:
       return S.suspend(() =>
         S.Struct({
           event: S.Unknown,
           threadId: S.String,
         }),
       ).annotate({ identifier: "ThreadApproveGuardianDeniedActionRequest" });
-    case 16:
+    case 27:
       return S.suspend(() =>
         S.Struct({
           threadId: S.String,
         }),
       ).annotate({ identifier: "ThreadArchiveRequest" });
-    case 17:
+    case 28:
       return S.suspend(() =>
         S.Struct({
           attachmentType: S.String,
@@ -12852,7 +13334,7 @@ function __c18(j: number): any {
           threadId: S.String,
         }),
       ).annotate({ identifier: "ThreadAttachmentAddRequest" });
-    case 18:
+    case 29:
       return S.suspend(() =>
         S.Struct({
           attachmentType: S.String,
@@ -12862,14 +13344,14 @@ function __c18(j: number): any {
           payload: S.Unknown,
         }),
       ).annotate({ identifier: "ThreadAttachment" });
-    case 19:
+    case 30:
       return S.suspend(() =>
         S.Struct({
-          attachment: __S(594, __c18, 18),
+          attachment: __S(605, __c18, 29),
           outcome: S.String,
         }),
       ).annotate({ identifier: "ThreadAttachmentAddResponse" });
-    case 20:
+    case 31:
       return S.suspend(() =>
         S.Struct({
           cursor: S.optional(S.NullOr(S.String)),
@@ -12877,16 +13359,20 @@ function __c18(j: number): any {
           threadId: S.String,
         }),
       ).annotate({ identifier: "ThreadAttachmentListRequest" });
-    case 21:
-      return S.Array(__S(594, __c18, 18));
-    case 22:
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(605, __c18, 29));
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(597, __c18, 21),
+          data: __S(608, __c19, 0),
           nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ThreadAttachmentListResponse" });
-    case 23:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           archived: S.optional(S.NullOr(S.Boolean)),
@@ -12896,23 +13382,23 @@ function __c18(j: number): any {
           limit: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "ThreadAttachmentOwnerListRequest" });
-    case 24:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           archived: S.Boolean,
           threadId: S.String,
         }),
       ).annotate({ identifier: "ThreadAttachmentOwner" });
-    case 25:
-      return S.Array(__S(600, __c18, 24));
-    case 26:
+    case 4:
+      return S.Array(__S(611, __c19, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          data: __S(601, __c18, 25),
+          data: __S(612, __c19, 4),
           nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ThreadAttachmentOwnerListResponse" });
-    case 27:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           attachmentType: S.String,
@@ -12920,7 +13406,7 @@ function __c18(j: number): any {
           threadId: S.String,
         }),
       ).annotate({ identifier: "ThreadAttachmentRemoveRequest" });
-    case 28:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           attachmentId: S.String,
@@ -12930,21 +13416,21 @@ function __c18(j: number): any {
           threadId: S.String,
         }),
       ).annotate({ identifier: "ThreadAttachmentUpdatedNotificationsRequest" });
-    case 29:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           threadId: S.String,
           turnId: S.String,
         }),
       ).annotate({ identifier: "ThreadCompactedNotificationsRequest" });
-    case 30:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           environmentId: S.String,
           threadId: S.String,
         }),
       ).annotate({ identifier: "ThreadEnvironmentConnectedNotificationsRequest" });
-    case 31:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           approvalPolicy: S.optional(S.NullOr(__S(142, __c4, 14))),
@@ -12964,11 +13450,7 @@ function __c18(j: number): any {
           threadSource: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ThreadForkRequest" });
-  }
-}
-function __c19(j: number): any {
-  switch (j) {
-    case 0:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           branch: S.optional(S.NullOr(S.String)),
@@ -12976,28 +13458,28 @@ function __c19(j: number): any {
           sha: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "GitInfo" });
-    case 1:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           color: S.optional(S.NullOr(S.String)),
           icon: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ThreadSectionAppearance" });
-    case 2:
+    case 13:
       return S.suspend(() =>
         S.Struct({
-          appearance: S.optional(S.NullOr(__S(609, __c19, 1))),
+          appearance: S.optional(S.NullOr(__S(620, __c19, 12))),
           id: S.String,
           name: S.String,
         }),
       ).annotate({ identifier: "ThreadSection" });
-    case 3:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           custom: S.String,
         }),
       ).annotate({ identifier: "SessionSourceCase1" });
-    case 4:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           agent_nickname: S.optional(S.NullOr(S.String)),
@@ -13007,43 +13489,43 @@ function __c19(j: number): any {
           parent_thread_id: S.String,
         }),
       ).annotate({ identifier: "SubAgentSourceCase1ThreadSpawn" });
-    case 5:
+    case 16:
       return S.suspend(() =>
         S.Struct({
-          thread_spawn: __S(612, __c19, 4),
+          thread_spawn: __S(623, __c19, 15),
         }),
       ).annotate({ identifier: "SubAgentSourceCase1" });
-    case 6:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           other: S.String,
         }),
       ).annotate({ identifier: "SubAgentSourceCase2" });
-    case 7:
-      return S.Union([S.String, __S(613, __c19, 5), __S(614, __c19, 6)]);
-    case 8:
+    case 18:
+      return S.Union([S.String, __S(624, __c19, 16), __S(625, __c19, 17)]);
+    case 19:
       return S.suspend(() =>
         S.Struct({
-          subAgent: __S(615, __c19, 7),
+          subAgent: __S(626, __c19, 18),
         }),
       ).annotate({ identifier: "SessionSourceCase2" });
-    case 9:
-      return S.Union([S.String, __S(611, __c19, 3), __S(616, __c19, 8)]);
-    case 10:
+    case 20:
+      return S.Union([S.String, __S(622, __c19, 14), __S(627, __c19, 19)]);
+    case 21:
       return S.suspend(() =>
         S.Struct({
           activeFlags: __S(164, __c5, 4),
           type: S.String,
         }),
       ).annotate({ identifier: "ThreadStatusCase3" });
-    case 11:
+    case 22:
       return S.Union([
         __S(13, __c0, 13),
         __S(13, __c0, 13),
         __S(13, __c0, 13),
-        __S(618, __c19, 10),
+        __S(629, __c19, 21),
       ]);
-    case 12:
+    case 23:
       return S.suspend(() =>
         S.Struct({
           agentNickname: S.optional(S.NullOr(S.String)),
@@ -13053,7 +13535,7 @@ function __c19(j: number): any {
           cwd: S.String,
           ephemeral: S.Boolean,
           forkedFromId: S.optional(S.NullOr(S.String)),
-          gitInfo: S.optional(S.NullOr(__S(608, __c19, 0))),
+          gitInfo: S.optional(S.NullOr(__S(619, __c19, 11))),
           historyMode: S.optional(S.String),
           id: S.String,
           model: S.optional(S.NullOr(S.String)),
@@ -13066,17 +13548,17 @@ function __c19(j: number): any {
           projectId: S.NullOr(S.String),
           reasoningEffort: S.optional(S.NullOr(S.String)),
           recencyAt: S.optional(S.NullOr(S.Number)),
-          section: S.optional(S.NullOr(__S(610, __c19, 2))),
+          section: S.optional(S.NullOr(__S(621, __c19, 13))),
           sectionEnteredAt: S.optional(S.NullOr(S.Number)),
           sessionId: S.String,
-          source: __S(617, __c19, 9),
-          status: __S(619, __c19, 11),
+          source: __S(628, __c19, 20),
+          status: __S(630, __c19, 22),
           threadSource: S.optional(S.NullOr(S.String)),
-          turns: __S(415, __c12, 31),
+          turns: __S(423, __c13, 7),
           updatedAt: S.Number,
         }),
       ).annotate({ identifier: "Thread" });
-    case 13:
+    case 24:
       return S.suspend(() =>
         S.Struct({
           approvalPolicy: __S(142, __c4, 14),
@@ -13089,23 +13571,23 @@ function __c19(j: number): any {
           reasoningEffort: S.optional(S.NullOr(S.String)),
           sandbox: __S(103, __c3, 7),
           serviceTier: S.optional(S.NullOr(S.String)),
-          thread: __S(620, __c19, 12),
+          thread: __S(631, __c19, 23),
         }),
       ).annotate({ identifier: "ThreadForkResponse" });
-    case 14:
+    case 25:
       return S.suspend(() =>
         S.Struct({
           origin: S.optional(S.NullOr(S.String)),
           threadId: S.String,
         }),
       ).annotate({ identifier: "ThreadGoalClearRequest" });
-    case 15:
+    case 26:
       return S.suspend(() =>
         S.Struct({
           cleared: S.Boolean,
         }),
       ).annotate({ identifier: "ThreadGoalClearResponse" });
-    case 16:
+    case 27:
       return S.suspend(() =>
         S.Struct({
           createdAt: S.Number,
@@ -13118,13 +13600,13 @@ function __c19(j: number): any {
           updatedAt: S.Number,
         }),
       ).annotate({ identifier: "ThreadGoal" });
-    case 17:
+    case 28:
       return S.suspend(() =>
         S.Struct({
-          goal: S.optional(S.NullOr(__S(624, __c19, 16))),
+          goal: S.optional(S.NullOr(__S(635, __c19, 27))),
         }),
       ).annotate({ identifier: "ThreadGoalGetResponse" });
-    case 18:
+    case 29:
       return S.suspend(() =>
         S.Struct({
           objective: S.optional(S.NullOr(S.String)),
@@ -13134,40 +13616,44 @@ function __c19(j: number): any {
           tokenBudget: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "ThreadGoalSetRequest" });
-    case 19:
+    case 30:
       return S.suspend(() =>
         S.Struct({
-          goal: __S(624, __c19, 16),
+          goal: __S(635, __c19, 27),
         }),
       ).annotate({ identifier: "ThreadGoalSetResponse" });
-    case 20:
+    case 31:
       return S.suspend(() =>
         S.Struct({
-          goal: __S(624, __c19, 16),
+          goal: __S(635, __c19, 27),
           threadId: S.String,
           turnId: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ThreadGoalUpdatedNotificationsRequest" });
-    case 21:
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           items: __S(231, __c7, 7),
           threadId: S.String,
         }),
       ).annotate({ identifier: "ThreadInjectItemsRequest" });
-    case 22:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           itemId: S.String,
           type: S.String,
         }),
       ).annotate({ identifier: "ThreadItemsListAnchor" });
-    case 23:
-      return S.Union([S.String, __S(630, __c19, 22)]);
-    case 24:
+    case 2:
+      return S.Union([S.String, __S(641, __c20, 1)]);
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          cursor: S.optional(S.NullOr(__S(631, __c19, 23))),
+          cursor: S.optional(S.NullOr(__S(642, __c20, 2))),
           deferOutput: S.optional(S.NullOr(S.Unknown)),
           limit: S.optional(S.NullOr(S.Number)),
           sortDirection: S.optional(S.NullOr(S.String)),
@@ -13175,26 +13661,26 @@ function __c19(j: number): any {
           turnId: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ThreadItemsListRequest" });
-    case 25:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           completedAtMs: S.optional(S.NullOr(S.Number)),
-          item: __S(404, __c12, 20),
+          item: __S(412, __c12, 28),
           startedAtMs: S.optional(S.NullOr(S.Number)),
           turnId: S.String,
         }),
       ).annotate({ identifier: "ThreadItemEntry" });
-    case 26:
-      return S.Array(__S(633, __c19, 25));
-    case 27:
+    case 5:
+      return S.Array(__S(644, __c20, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           backwardsCursor: S.optional(S.NullOr(S.String)),
-          data: __S(634, __c19, 26),
+          data: __S(645, __c20, 5),
           nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ThreadItemsListResponse" });
-    case 28:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           archived: S.optional(S.NullOr(S.Boolean)),
@@ -13214,183 +13700,204 @@ function __c19(j: number): any {
           useStateDbOnly: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ThreadListRequest" });
-    case 29:
-      return S.Array(__S(620, __c19, 12));
-    case 30:
+    case 8:
+      return S.Array(__S(631, __c19, 23));
+    case 9:
       return S.suspend(() =>
         S.Struct({
           backwardsCursor: S.optional(S.NullOr(S.String)),
-          data: __S(637, __c19, 29),
+          data: __S(648, __c20, 8),
           nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ThreadListResponse" });
-    case 31:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           cursor: S.optional(S.NullOr(S.String)),
           limit: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "ThreadLoadedListRequest" });
-  }
-}
-function __c20(j: number): any {
-  switch (j) {
-    case 0:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           data: __S(64, __c2, 0),
           nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ThreadLoadedListResponse" });
-    case 1:
+    case 12:
       return S.suspend(() =>
         S.Struct({
-          gitInfo: S.optional(S.NullOr(__S(608, __c19, 0))),
+          gitInfo: S.optional(S.NullOr(__S(619, __c19, 11))),
           threadId: S.String,
         }),
       ).annotate({ identifier: "ThreadMetadataUpdateRequest" });
-    case 2:
+    case 13:
       return S.suspend(() =>
         S.Struct({
-          thread: __S(620, __c19, 12),
+          thread: __S(631, __c19, 23),
         }),
       ).annotate({ identifier: "ThreadMetadataUpdateResponse" });
-    case 3:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
           threadId: S.String,
         }),
       ).annotate({ identifier: "ThreadNameSetRequest" });
-    case 4:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           threadId: S.String,
           threadName: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ThreadNameUpdatedNotificationsRequest" });
-    case 5:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           text: S.optional(S.NullOr(S.String)),
           type: S.String,
         }),
       ).annotate({ identifier: "ThreadPredictionResultCase0" });
-    case 6:
-      return S.Union([__S(645, __c20, 5), __S(13, __c0, 13)]);
-    case 7:
+    case 17:
+      return S.Union([__S(656, __c20, 16), __S(13, __c0, 13)]);
+    case 18:
       return S.suspend(() =>
         S.Struct({
-          result: __S(646, __c20, 6),
+          result: __S(657, __c20, 17),
           sourceTurnId: S.String,
           threadId: S.String,
         }),
       ).annotate({ identifier: "ThreadPredictionUpdatedNotificationsRequest" });
-    case 8:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           projectId: S.NullOr(S.String),
           threadId: S.String,
         }),
       ).annotate({ identifier: "ThreadProjectUpdatedNotificationsRequest" });
-    case 9:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           includeTurns: S.optional(S.Boolean),
           threadId: S.String,
         }),
       ).annotate({ identifier: "ThreadReadRequest" });
-    case 10:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           turnId: S.String,
           type: S.String,
         }),
       ).annotate({ identifier: "ThreadUnreadPositionCase1" });
-    case 11:
-      return S.Union([__S(13, __c0, 13), __S(650, __c20, 10)]);
-    case 12:
+    case 22:
+      return S.Union([__S(13, __c0, 13), __S(661, __c20, 21)]);
+    case 23:
       return S.suspend(() =>
         S.Struct({
-          firstUnread: S.optional(S.NullOr(__S(651, __c20, 11))),
+          firstUnread: S.optional(S.NullOr(__S(662, __c20, 22))),
           revision: S.String,
         }),
       ).annotate({ identifier: "ThreadReadState" });
-    case 13:
+    case 24:
       return S.suspend(() =>
         S.Struct({
-          readState: __S(652, __c20, 12),
+          readState: __S(663, __c20, 23),
           threadId: S.String,
         }),
       ).annotate({ identifier: "ThreadReadStateChangedNotificationsRequest" });
-    case 14:
+    case 25:
       return S.suspend(() =>
         S.Struct({
           reason: S.optional(S.NullOr(S.String)),
           threadId: S.String,
         }),
       ).annotate({ identifier: "ThreadRealtimeClosedNotificationsRequest" });
-    case 15:
+    case 26:
       return S.suspend(() =>
         S.Struct({
           item: S.Unknown,
           threadId: S.String,
         }),
       ).annotate({ identifier: "ThreadRealtimeItemAddedNotificationsRequest" });
-    case 16:
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          observedAtMs: S.optional(S.NullOr(S.Number)),
+          realtimeSessionId: S.String,
+        }),
+      ).annotate({ identifier: "ThreadRealtimeItemCase0" });
+    case 28:
       return S.suspend(() =>
         S.Struct({
           role: S.String,
           text: S.String,
         }),
       ).annotate({ identifier: "ThreadRealtimeVoiceTranscript" });
-    case 17:
+    case 29:
       return S.suspend(() =>
         S.Struct({
-          voice_transcript: __S(656, __c20, 16),
+          voice_transcript: __S(668, __c20, 28),
         }),
       ).annotate({ identifier: "ThreadRealtimeFrameChannels" });
-    case 18:
+    case 30:
       return S.suspend(() =>
         S.Struct({
-          channels: __S(657, __c20, 17),
+          channels: __S(669, __c20, 29),
           type: S.String,
+          id: S.String,
+          observedAtMs: S.optional(S.NullOr(S.Number)),
+          realtimeSessionId: S.String,
         }),
       ).annotate({ identifier: "ThreadRealtimeItemCase1" });
-    case 19:
+    case 31:
       return S.suspend(() =>
         S.Struct({
           role: S.String,
           text: S.String,
           type: S.String,
+          id: S.String,
+          observedAtMs: S.optional(S.NullOr(S.Number)),
+          realtimeSessionId: S.String,
         }),
       ).annotate({ identifier: "ThreadRealtimeItemCase2" });
-    case 20:
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           index: S.Number,
           type: S.String,
         }),
       ).annotate({ identifier: "ThreadRealtimeBemItemPresentationCase2" });
-    case 21:
-      return S.Union([__S(13, __c0, 13), __S(13, __c0, 13), __S(660, __c20, 20)]);
-    case 22:
+    case 1:
+      return S.Union([__S(13, __c0, 13), __S(13, __c0, 13), __S(672, __c21, 0)]);
+    case 2:
       return S.suspend(() =>
         S.Struct({
           item_id: S.String,
-          presentation: __S(661, __c20, 21),
+          presentation: __S(673, __c21, 1),
           turn_id: S.String,
           type: S.String,
+          id: S.String,
+          observedAtMs: S.optional(S.NullOr(S.Number)),
+          realtimeSessionId: S.String,
         }),
       ).annotate({ identifier: "ThreadRealtimeItemCase3" });
-    case 23:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           outcome: S.String,
           type: S.String,
+          id: S.String,
+          observedAtMs: S.optional(S.NullOr(S.Number)),
+          realtimeSessionId: S.String,
         }),
       ).annotate({ identifier: "ThreadRealtimeItemCase4" });
-    case 24:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           handoff_id: S.String,
@@ -13400,9 +13907,12 @@ function __c20(j: number): any {
           source_event_ids: __S(64, __c2, 0),
           turn_id: S.String,
           type: S.String,
+          id: S.String,
+          observedAtMs: S.optional(S.NullOr(S.Number)),
+          realtimeSessionId: S.String,
         }),
       ).annotate({ identifier: "ThreadRealtimeItemCase5" });
-    case 25:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           input: S.String,
@@ -13410,26 +13920,29 @@ function __c20(j: number): any {
           reason: S.String,
           source_event_ids: __S(64, __c2, 0),
           type: S.String,
+          id: S.String,
+          observedAtMs: S.optional(S.NullOr(S.Number)),
+          realtimeSessionId: S.String,
         }),
       ).annotate({ identifier: "ThreadRealtimeItemCase6" });
-    case 26:
+    case 6:
       return S.Union([
-        __S(13, __c0, 13),
-        __S(658, __c20, 18),
-        __S(659, __c20, 19),
-        __S(662, __c20, 22),
-        __S(663, __c20, 23),
-        __S(664, __c20, 24),
-        __S(665, __c20, 25),
+        __S(667, __c20, 27),
+        __S(670, __c20, 30),
+        __S(671, __c20, 31),
+        __S(674, __c21, 2),
+        __S(675, __c21, 3),
+        __S(676, __c21, 4),
+        __S(677, __c21, 5),
       ]);
-    case 27:
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          item: __S(666, __c20, 26),
+          item: __S(678, __c21, 6),
           threadId: S.String,
         }),
       ).annotate({ identifier: "ThreadRealtimeItemCompletedNotificationsRequest" });
-    case 28:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           delta: S.String,
@@ -13437,7 +13950,7 @@ function __c20(j: number): any {
           threadId: S.String,
         }),
       ).annotate({ identifier: "ThreadRealtimeItemTranscriptDeltaNotificationsRequest" });
-    case 29:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           data: S.String,
@@ -13447,25 +13960,21 @@ function __c20(j: number): any {
           samplesPerChannel: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "ThreadRealtimeAudioChunk" });
-    case 30:
+    case 10:
       return S.suspend(() =>
         S.Struct({
-          audio: __S(669, __c20, 29),
+          audio: __S(681, __c21, 9),
           threadId: S.String,
         }),
       ).annotate({ identifier: "ThreadRealtimeOutputAudioDeltaNotificationsRequest" });
-    case 31:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           sdp: S.String,
           threadId: S.String,
         }),
       ).annotate({ identifier: "ThreadRealtimeSdpNotificationsRequest" });
-  }
-}
-function __c21(j: number): any {
-  switch (j) {
-    case 0:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           realtimeSessionId: S.optional(S.NullOr(S.String)),
@@ -13473,7 +13982,7 @@ function __c21(j: number): any {
           version: S.String,
         }),
       ).annotate({ identifier: "ThreadRealtimeStartedNotificationsRequest" });
-    case 1:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           delta: S.String,
@@ -13481,7 +13990,7 @@ function __c21(j: number): any {
           threadId: S.String,
         }),
       ).annotate({ identifier: "ThreadRealtimeTranscriptDeltaNotificationsRequest" });
-    case 2:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           role: S.String,
@@ -13489,7 +13998,7 @@ function __c21(j: number): any {
           threadId: S.String,
         }),
       ).annotate({ identifier: "ThreadRealtimeTranscriptDoneNotificationsRequest" });
-    case 3:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           approvalPolicy: S.optional(S.NullOr(__S(142, __c4, 14))),
@@ -13507,7 +14016,7 @@ function __c21(j: number): any {
           threadId: S.String,
         }),
       ).annotate({ identifier: "ThreadResumeRequest" });
-    case 4:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           developer_instructions: S.optional(S.NullOr(S.String)),
@@ -13515,19 +14024,19 @@ function __c21(j: number): any {
           reasoning_effort: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "Settings" });
-    case 5:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           mode: S.String,
-          settings: __S(676, __c21, 4),
+          settings: __S(688, __c21, 16),
         }),
       ).annotate({ identifier: "CollaborationMode" });
-    case 6:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           approvalPolicy: __S(142, __c4, 14),
           approvalsReviewer: S.String,
-          collaborationMode: S.optional(S.NullOr(__S(677, __c21, 5))),
+          collaborationMode: S.optional(S.NullOr(__S(689, __c21, 17))),
           cwd: S.String,
           disabledPluginIds: S.optional(__S(64, __c2, 0)),
           instructionSources: S.optional(__S(64, __c2, 0)),
@@ -13538,84 +14047,84 @@ function __c21(j: number): any {
           reasoningEffort: S.optional(S.NullOr(S.String)),
           sandbox: __S(103, __c3, 7),
           serviceTier: S.optional(S.NullOr(S.String)),
-          thread: __S(620, __c19, 12),
+          thread: __S(631, __c19, 23),
           turnsBackwardsCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ThreadResumeResponse" });
-    case 7:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           beforeTurnId: S.String,
           threadId: S.String,
         }),
       ).annotate({ identifier: "ThreadRevertRequest" });
-    case 8:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           itemsBackwardsCursor: S.optional(S.NullOr(S.String)),
-          thread: __S(620, __c19, 12),
+          thread: __S(631, __c19, 23),
           turnsBackwardsCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ThreadRevertResponse" });
-    case 9:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           delta: S.String,
-          requestId: __S(577, __c18, 1),
+          requestId: __S(588, __c18, 12),
         }),
       ).annotate({ identifier: "ThreadSampleTextDeltaNotificationsRequest" });
-    case 10:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           snippet: S.String,
-          thread: __S(620, __c19, 12),
+          thread: __S(631, __c19, 23),
         }),
       ).annotate({ identifier: "ThreadSearchResult" });
-    case 11:
-      return S.Array(__S(682, __c21, 10));
-    case 12:
+    case 23:
+      return S.Array(__S(694, __c21, 22));
+    case 24:
       return S.suspend(() =>
         S.Struct({
-          data: __S(683, __c21, 11),
-          requestId: __S(577, __c18, 1),
+          data: __S(695, __c21, 23),
+          requestId: __S(588, __c18, 12),
         }),
       ).annotate({ identifier: "ThreadSearchPartialNotificationsRequest" });
-    case 13:
+    case 25:
       return S.suspend(() =>
         S.Struct({
           sectionId: S.NullOr(S.String),
           threadId: S.String,
         }),
       ).annotate({ identifier: "ThreadSectionChangedNotificationsRequest" });
-    case 14:
+    case 26:
       return S.suspend(() =>
         S.Struct({
-          appearance: S.optional(S.NullOr(__S(609, __c19, 1))),
+          appearance: S.optional(S.NullOr(__S(620, __c19, 12))),
           name: S.String,
         }),
       ).annotate({ identifier: "ThreadSectionCreateRequest" });
-    case 15:
+    case 27:
       return S.suspend(() =>
         S.Struct({
-          section: __S(610, __c19, 2),
+          section: __S(621, __c19, 13),
         }),
       ).annotate({ identifier: "ThreadSectionCreateResponse" });
-    case 16:
+    case 28:
       return S.suspend(() =>
         S.Struct({
           sectionId: S.String,
         }),
       ).annotate({ identifier: "ThreadSectionDeleteRequest" });
-    case 17:
-      return S.Array(__S(610, __c19, 2));
-    case 18:
+    case 29:
+      return S.Array(__S(621, __c19, 13));
+    case 30:
       return S.suspend(() =>
         S.Struct({
-          data: __S(689, __c21, 17),
+          data: __S(701, __c21, 29),
           nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ThreadSectionListResponse" });
-    case 19:
+    case 31:
       return S.suspend(() =>
         S.Struct({
           beforeThreadId: S.optional(S.NullOr(S.String)),
@@ -13623,28 +14132,32 @@ function __c21(j: number): any {
           threadId: S.String,
         }),
       ).annotate({ identifier: "ThreadSectionMoveRequest" });
-    case 20:
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
-          appearance: S.optional(S.NullOr(__S(609, __c19, 1))),
+          appearance: S.optional(S.NullOr(__S(620, __c19, 12))),
           name: S.String,
           sectionId: S.String,
         }),
       ).annotate({ identifier: "ThreadSectionUpdateRequest" });
-    case 21:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           extends: S.optional(S.NullOr(S.String)),
           id: S.String,
         }),
       ).annotate({ identifier: "ActivePermissionProfile" });
-    case 22:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          activePermissionProfile: S.optional(S.NullOr(__S(693, __c21, 21))),
+          activePermissionProfile: S.optional(S.NullOr(__S(705, __c22, 1))),
           approvalPolicy: __S(142, __c4, 14),
           approvalsReviewer: S.String,
-          collaborationMode: __S(677, __c21, 5),
+          collaborationMode: __S(689, __c21, 17),
           cwd: S.String,
           disabledPluginIds: S.optional(__S(64, __c2, 0)),
           effort: S.optional(S.NullOr(S.String)),
@@ -13656,14 +14169,14 @@ function __c21(j: number): any {
           summary: S.optional(S.NullOr(__S(107, __c3, 11))),
         }),
       ).annotate({ identifier: "ThreadSettings" });
-    case 23:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           threadId: S.String,
-          threadSettings: __S(694, __c21, 22),
+          threadSettings: __S(706, __c22, 2),
         }),
       ).annotate({ identifier: "ThreadSettingsUpdatedNotificationsRequest" });
-    case 24:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           command: S.String,
@@ -13671,7 +14184,7 @@ function __c21(j: number): any {
           timeoutMs: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "ThreadShellCommandRequest" });
-    case 25:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           approvalPolicy: S.optional(S.NullOr(__S(142, __c4, 14))),
@@ -13691,14 +14204,14 @@ function __c21(j: number): any {
           threadSource: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ThreadStartRequest" });
-    case 26:
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          status: __S(619, __c19, 11),
+          status: __S(630, __c19, 22),
           threadId: S.String,
         }),
       ).annotate({ identifier: "ThreadStatusChangedNotificationsRequest" });
-    case 27:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           cacheWriteInputTokens: S.optional(S.Number),
@@ -13709,81 +14222,77 @@ function __c21(j: number): any {
           totalTokens: S.Number,
         }),
       ).annotate({ identifier: "TokenUsageBreakdown" });
-    case 28:
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          last: __S(699, __c21, 27),
+          last: __S(711, __c22, 7),
           modelContextWindow: S.optional(S.NullOr(S.Number)),
-          total: __S(699, __c21, 27),
+          total: __S(711, __c22, 7),
         }),
       ).annotate({ identifier: "ThreadTokenUsage" });
-    case 29:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           threadId: S.String,
-          tokenUsage: __S(700, __c21, 28),
+          tokenUsage: __S(712, __c22, 8),
           turnId: S.String,
         }),
       ).annotate({ identifier: "ThreadTokenUsageUpdatedNotificationsRequest" });
-    case 30:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           description: S.String,
           label: S.String,
         }),
       ).annotate({ identifier: "ToolRequestUserInputOption" });
-    case 31:
-      return S.Array(__S(702, __c21, 30));
-  }
-}
-function __c22(j: number): any {
-  switch (j) {
-    case 0:
+    case 11:
+      return S.Array(__S(714, __c22, 10));
+    case 12:
       return S.suspend(() =>
         S.Struct({
           header: S.String,
           id: S.String,
           isOther: S.optional(S.Boolean),
           isSecret: S.optional(S.Boolean),
-          options: S.optional(S.NullOr(__S(703, __c21, 31))),
+          options: S.optional(S.NullOr(__S(715, __c22, 11))),
           question: S.String,
         }),
       ).annotate({ identifier: "ToolRequestUserInputQuestion" });
-    case 1:
-      return S.Array(__S(704, __c22, 0));
-    case 2:
+    case 13:
+      return S.Array(__S(716, __c22, 12));
+    case 14:
       return S.suspend(() =>
         S.Struct({
           autoResolutionMs: S.optional(S.NullOr(S.Number)),
           isBlocking: S.Boolean,
           itemId: S.String,
-          questions: __S(705, __c22, 1),
+          questions: __S(717, __c22, 13),
           threadId: S.String,
           turnId: S.String,
         }),
       ).annotate({ identifier: "ToolRequestUserInputRequest" });
-    case 3:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           answers: __S(64, __c2, 0),
         }),
       ).annotate({ identifier: "ToolRequestUserInputAnswer" });
-    case 4:
-      return S.Record(S.String, __S(707, __c22, 3));
-    case 5:
+    case 16:
+      return S.Record(S.String, __S(719, __c22, 15));
+    case 17:
       return S.suspend(() =>
         S.Struct({
-          answers: __S(708, __c22, 4),
+          answers: __S(720, __c22, 16),
         }),
       ).annotate({ identifier: "ToolRequestUserInputResponse" });
-    case 6:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           threadId: S.String,
-          turn: __S(414, __c12, 30),
+          turn: __S(422, __c13, 6),
         }),
       ).annotate({ identifier: "TurnCompletedNotificationsRequest" });
-    case 7:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           diff: S.String,
@@ -13791,7 +14300,7 @@ function __c22(j: number): any {
           turnId: S.String,
         }),
       ).annotate({ identifier: "TurnDiffUpdatedNotificationsRequest" });
-    case 8:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           metadata: S.Unknown,
@@ -13799,35 +14308,35 @@ function __c22(j: number): any {
           turnId: S.String,
         }),
       ).annotate({ identifier: "TurnModerationMetadataNotificationsRequest" });
-    case 9:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           status: S.String,
           step: S.String,
         }),
       ).annotate({ identifier: "TurnPlanStep" });
-    case 10:
-      return S.Array(__S(713, __c22, 9));
-    case 11:
+    case 22:
+      return S.Array(__S(725, __c22, 21));
+    case 23:
       return S.suspend(() =>
         S.Struct({
           explanation: S.optional(S.NullOr(S.String)),
-          plan: __S(714, __c22, 10),
+          plan: __S(726, __c22, 22),
           threadId: S.String,
           turnId: S.String,
         }),
       ).annotate({ identifier: "TurnPlanUpdatedNotificationsRequest" });
-    case 12:
+    case 24:
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.NullOr(S.String)),
           name: S.String,
           namespace: S.optional(S.NullOr(S.String)),
-          output: __S(374, __c11, 22),
+          output: __S(378, __c11, 26),
           retain: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "TurnToolOutput" });
-    case 13:
+    case 25:
       return S.suspend(() =>
         S.Struct({
           approvalPolicy: S.optional(S.NullOr(__S(142, __c4, 14))),
@@ -13836,7 +14345,7 @@ function __c22(j: number): any {
           cwd: S.optional(S.NullOr(S.String)),
           disabledPluginIds: S.optional(S.NullOr(__S(64, __c2, 0))),
           effort: S.optional(S.NullOr(S.String)),
-          input: __S(341, __c10, 21),
+          input: __S(344, __c10, 24),
           model: S.optional(S.NullOr(S.String)),
           outputSchema: S.optional(S.Unknown),
           parentTurnId: S.optional(S.NullOr(S.String)),
@@ -13847,39 +14356,39 @@ function __c22(j: number): any {
           serviceTierForTurn: S.optional(S.NullOr(S.String)),
           summary: S.optional(S.NullOr(__S(107, __c3, 11))),
           threadId: S.String,
-          toolOutput: S.optional(S.NullOr(__S(716, __c22, 12))),
+          toolOutput: S.optional(S.NullOr(__S(728, __c22, 24))),
           turnTrigger: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "TurnStartRequest" });
-    case 14:
+    case 26:
       return S.suspend(() =>
         S.Struct({
-          turn: __S(414, __c12, 30),
+          turn: __S(422, __c13, 6),
         }),
       ).annotate({ identifier: "TurnStartResponse" });
-    case 15:
+    case 27:
       return S.suspend(() =>
         S.Struct({
           clientUserMessageId: S.optional(S.NullOr(S.String)),
           expectedTurnId: S.String,
-          input: __S(341, __c10, 21),
+          input: __S(344, __c10, 24),
           threadId: S.String,
         }),
       ).annotate({ identifier: "TurnSteerRequest" });
-    case 16:
+    case 28:
       return S.suspend(() =>
         S.Struct({
           turnId: S.String,
         }),
       ).annotate({ identifier: "TurnSteerResponse" });
-    case 17:
+    case 29:
       return S.suspend(() =>
         S.Struct({
           message: S.String,
           threadId: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "WarningNotificationsRequest" });
-    case 18:
+    case 30:
       return S.suspend(() =>
         S.Struct({
           error: S.optional(S.NullOr(S.String)),
@@ -13887,20 +14396,24 @@ function __c22(j: number): any {
           success: S.Boolean,
         }),
       ).annotate({ identifier: "WindowsSandboxSetupCompletedNotificationsRequest" });
-    case 19:
+    case 31:
       return S.suspend(() =>
         S.Struct({
           cwd: S.optional(S.NullOr(S.String)),
           mode: S.String,
         }),
       ).annotate({ identifier: "WindowsSandboxSetupStartRequest" });
-    case 20:
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           started: S.Boolean,
         }),
       ).annotate({ identifier: "WindowsSandboxSetupStartResponse" });
-    case 21:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           extraCount: S.Number,
