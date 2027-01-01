@@ -66,6 +66,7 @@
     }
   },
   "distilled": {
-    "generatedAt": "2027-01-01"
+    "generatedAt": "2027-01-01",
+    "specUpdatedAt": "2027-01-01"
   }
 }
