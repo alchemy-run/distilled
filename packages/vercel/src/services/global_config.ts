@@ -490,8 +490,8 @@ export const createEdgeConfig: API.OperationMethod<
   CreateEdgeConfigError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(121, __c15, 1) as any as S.Schema<CreateEdgeConfigRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<CreateEdgeConfigResponse>,
+  input: __S(273, __c17, 1) as any as S.Schema<CreateEdgeConfigRequest>,
+  output: __S(288, __c18, 0) as any as S.Schema<CreateEdgeConfigResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -514,8 +514,8 @@ export const createEdgeConfigToken: API.OperationMethod<
   CreateEdgeConfigTokenError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<CreateEdgeConfigTokenRequest>,
-  output: __S(137, __c17, 1) as any as S.Schema<CreateEdgeConfigTokenResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<CreateEdgeConfigTokenRequest>,
+  output: __S(305, __c19, 1) as any as S.Schema<CreateEdgeConfigTokenResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -532,8 +532,8 @@ export const deleteEdgeConfig: API.OperationMethod<
   DeleteEdgeConfigError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<DeleteEdgeConfigRequest>,
-  output: __S(152, __c19, 0) as any as S.Schema<DeleteEdgeConfigResponse>,
+  input: __S(320, __c20, 0) as any as S.Schema<DeleteEdgeConfigRequest>,
+  output: __S(336, __c21, 0) as any as S.Schema<DeleteEdgeConfigResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -556,8 +556,8 @@ export const deleteEdgeConfigSchema: API.OperationMethod<
   DeleteEdgeConfigSchemaError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<DeleteEdgeConfigSchemaRequest>,
-  output: __S(152, __c19, 0) as any as S.Schema<DeleteEdgeConfigSchemaResponse>,
+  input: __S(352, __c22, 0) as any as S.Schema<DeleteEdgeConfigSchemaRequest>,
+  output: __S(336, __c21, 0) as any as S.Schema<DeleteEdgeConfigSchemaResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -580,8 +580,8 @@ export const deleteEdgeConfigTokens: API.OperationMethod<
   DeleteEdgeConfigTokensError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(169, __c21, 1) as any as S.Schema<DeleteEdgeConfigTokensRequest>,
-  output: __S(152, __c19, 0) as any as S.Schema<DeleteEdgeConfigTokensResponse>,
+  input: __S(369, __c23, 1) as any as S.Schema<DeleteEdgeConfigTokensRequest>,
+  output: __S(336, __c21, 0) as any as S.Schema<DeleteEdgeConfigTokensResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -599,7 +599,7 @@ export const getEdgeConfig: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<GetEdgeConfigRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<GetEdgeConfigResponse>,
+  output: __S(288, __c18, 0) as any as S.Schema<GetEdgeConfigResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -616,8 +616,8 @@ export const getEdgeConfigBackup: API.OperationMethod<
   GetEdgeConfigBackupError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<GetEdgeConfigBackupRequest>,
-  output: __S(9, __c1, 1) as any as S.Schema<GetEdgeConfigBackupResponse>,
+  input: __S(16, __c1, 0) as any as S.Schema<GetEdgeConfigBackupRequest>,
+  output: __S(24, __c1, 8) as any as S.Schema<GetEdgeConfigBackupResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -634,8 +634,8 @@ export const getEdgeConfigBackups: API.OperationMethod<
   GetEdgeConfigBackupsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17, __c2, 1) as any as S.Schema<GetEdgeConfigBackupsRequest>,
-  output: __S(21, __c2, 5) as any as S.Schema<GetEdgeConfigBackupsResponse>,
+  input: __S(64, __c4, 0) as any as S.Schema<GetEdgeConfigBackupsRequest>,
+  output: __S(68, __c4, 4) as any as S.Schema<GetEdgeConfigBackupsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -652,8 +652,8 @@ export const getEdgeConfigItem: API.OperationMethod<
   GetEdgeConfigItemError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<GetEdgeConfigItemRequest>,
-  output: __S(32, __c4, 0) as any as S.Schema<GlobalConfigItem>,
+  input: __S(80, __c5, 0) as any as S.Schema<GetEdgeConfigItemRequest>,
+  output: __S(96, __c6, 0) as any as S.Schema<GlobalConfigItem>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -670,8 +670,8 @@ export const getEdgeConfigItems: API.OperationMethod<
   GetEdgeConfigItemsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<GetEdgeConfigItemsRequest>,
-  output: __S(42, __c5, 2) as any as S.Schema<GetEdgeConfigItemsResponse>,
+  input: __S(112, __c7, 0) as any as S.Schema<GetEdgeConfigItemsRequest>,
+  output: __S(114, __c7, 2) as any as S.Schema<GetEdgeConfigItemsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -688,8 +688,8 @@ export const getEdgeConfigs: API.OperationMethod<
   GetEdgeConfigsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<GetEdgeConfigsRequest>,
-  output: __S(50, __c6, 2) as any as S.Schema<GetEdgeConfigsResponse>,
+  input: __S(128, __c8, 0) as any as S.Schema<GetEdgeConfigsRequest>,
+  output: __S(130, __c8, 2) as any as S.Schema<GetEdgeConfigsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -706,8 +706,8 @@ export const getEdgeConfigSchema: API.OperationMethod<
   GetEdgeConfigSchemaError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<GetEdgeConfigSchemaRequest>,
-  output: __S(64, __c8, 0) as any as S.Schema<GetEdgeConfigSchemaResponse>,
+  input: __S(144, __c9, 0) as any as S.Schema<GetEdgeConfigSchemaRequest>,
+  output: __S(160, __c10, 0) as any as S.Schema<GetEdgeConfigSchemaResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -724,8 +724,8 @@ export const getEdgeConfigTokens: API.OperationMethod<
   GetEdgeConfigTokensError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<GetEdgeConfigTokensRequest>,
-  output: __S(75, __c9, 3) as any as S.Schema<GetEdgeConfigTokensResponse>,
+  input: __S(176, __c11, 0) as any as S.Schema<GetEdgeConfigTokensRequest>,
+  output: __S(179, __c11, 3) as any as S.Schema<GetEdgeConfigTokensResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -742,8 +742,8 @@ export const lookupEdgeConfigToken: API.OperationMethod<
   LookupEdgeConfigTokenError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<LookupEdgeConfigTokenRequest>,
-  output: __S(81, __c10, 1) as any as S.Schema<GlobalConfigTokenMetadata>,
+  input: __S(192, __c12, 0) as any as S.Schema<LookupEdgeConfigTokenRequest>,
+  output: __S(193, __c12, 1) as any as S.Schema<GlobalConfigTokenMetadata>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -766,8 +766,8 @@ export const patchEdgeConfigItems: API.OperationMethod<
   PatchEdgeConfigItemsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(89, __c11, 1) as any as S.Schema<PatchEdgeConfigItemsRequest>,
-  output: __S(90, __c11, 2) as any as S.Schema<PatchEdgeConfigItemsResponse>,
+  input: __S(211, __c13, 3) as any as S.Schema<PatchEdgeConfigItemsRequest>,
+  output: __S(212, __c13, 4) as any as S.Schema<PatchEdgeConfigItemsResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -790,8 +790,8 @@ export const patchEdgeConfigSchema: API.OperationMethod<
   PatchEdgeConfigSchemaError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<PatchEdgeConfigSchemaRequest>,
-  output: __S(64, __c8, 0) as any as S.Schema<PatchEdgeConfigSchemaResponse>,
+  input: __S(224, __c14, 0) as any as S.Schema<PatchEdgeConfigSchemaRequest>,
+  output: __S(160, __c10, 0) as any as S.Schema<PatchEdgeConfigSchemaResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -814,8 +814,8 @@ export const restoreEdgeConfigBackup: API.OperationMethod<
   RestoreEdgeConfigBackupError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<RestoreEdgeConfigBackupRequest>,
-  output: __S(105, __c13, 1) as any as S.Schema<RestoreEdgeConfigBackupResponse>,
+  input: __S(240, __c15, 0) as any as S.Schema<RestoreEdgeConfigBackupRequest>,
+  output: __S(241, __c15, 1) as any as S.Schema<RestoreEdgeConfigBackupResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -838,8 +838,8 @@ export const updateEdgeConfig: API.OperationMethod<
   UpdateEdgeConfigError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<UpdateEdgeConfigRequest>,
-  output: __S(128, __c16, 0) as any as S.Schema<UpdateEdgeConfigResponse>,
+  input: __S(256, __c16, 0) as any as S.Schema<UpdateEdgeConfigRequest>,
+  output: __S(288, __c18, 0) as any as S.Schema<UpdateEdgeConfigResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -879,7 +879,59 @@ function __c1(j: number): any {
         ),
       ).annotate({ identifier: "GetEdgeConfigBackupRequest" });
     case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.Number,
+          description: S.optional(S.String),
+          updatedAt: S.Number,
+          value: S.NullOr(__S(50, __c3, 2)),
+        }),
+      ).annotate({ identifier: "GetEdgeConfigBackupResponseBodyCase0BackupItemsValue" });
+    case 2:
+      return S.Record(S.String, __S(17, __c1, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          digest: S.String,
+          items: __S(18, __c1, 2),
+          slug: S.String,
+          updatedAt: S.Number,
+        }),
+      ).annotate({ identifier: "GetEdgeConfigBackupResponseBodyCase0Backup" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          avatar: S.optional(S.String),
+          email: S.String,
+          id: S.String,
+          name: S.optional(S.String),
+          username: S.String,
+        }),
+      ).annotate({ identifier: "GetEdgeConfigBackupResponseBodyCase0User" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          backup: __S(19, __c1, 3),
+          id: S.String,
+          lastModified: S.Number,
+          metadata: __S(32, __c2, 0),
+          user: S.optional(__S(20, __c1, 4)),
+        }),
+      ).annotate({ identifier: "GetEdgeConfigBackupResponseBodyCase0" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          backup: __S(19, __c1, 3),
+          id: S.String,
+          lastModified: S.Number,
+          metadata: __S(32, __c2, 0),
+          user: __S(20, __c1, 4),
+        }),
+      ).annotate({ identifier: "GetEdgeConfigBackupResponseBodyCase1" });
+    case 7:
+      return S.Union([__S(21, __c1, 5), __S(22, __c1, 6)]);
+    case 8:
+      return S.suspend(() => __S(23, __c1, 7).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetEdgeConfigBackupResponse",
       });
   }
@@ -895,7 +947,24 @@ function __c2(j: number): any {
           updatedBy: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetEdgeConfigBackupResponseBodyCase0Metadata" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(
+        S.String,
+        /*@__PURE__*/ S.suspend(() => __S(50, __c3, 2)),
+      );
     case 1:
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(50, __c3, 2)));
+    case 2:
+      return S.Union([S.String, S.Number, __S(48, __c3, 0), __S(49, __c3, 1), S.Boolean]);
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           edgeConfigId: S.String.pipe(T.Label()),
@@ -908,33 +977,33 @@ function __c2(j: number): any {
           T.Http({ method: "GET", uri: "/v1/global-config/{edgeConfigId}/backups", code: 200 }),
         ),
       ).annotate({ identifier: "GetEdgeConfigBackupsRequest" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(__S(16, __c2, 0)),
+          metadata: S.optional(__S(32, __c2, 0)),
           id: S.String,
           lastModified: S.Number,
         }),
       ).annotate({ identifier: "GetEdgeConfigBackupsResponseBackupsItem" });
+    case 2:
+      return S.Array(__S(65, __c4, 1));
     case 3:
-      return S.Array(__S(18, __c2, 2));
-    case 4:
       return S.suspend(() =>
         S.Struct({
           hasNext: S.Boolean,
           next: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetEdgeConfigBackupsResponsePagination" });
-    case 5:
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          backups: __S(19, __c2, 3),
-          pagination: __S(20, __c2, 4),
+          backups: __S(66, __c4, 2),
+          pagination: __S(67, __c4, 3),
         }),
       ).annotate({ identifier: "GetEdgeConfigBackupsResponse" });
   }
 }
-function __c3(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -953,7 +1022,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "GetEdgeConfigItemRequest" });
   }
 }
-function __c4(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -963,12 +1032,12 @@ function __c4(j: number): any {
           edgeConfigId: S.String,
           key: S.String,
           updatedAt: S.Number,
-          value: S.NullOr(S.Unknown),
+          value: S.NullOr(__S(50, __c3, 2)),
         }),
       ).annotate({ identifier: "GlobalConfigItem" });
   }
 }
-function __c5(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -981,14 +1050,14 @@ function __c5(j: number): any {
         ),
       ).annotate({ identifier: "GetEdgeConfigItemsRequest" });
     case 1:
-      return S.Array(__S(32, __c4, 0));
+      return S.Array(__S(96, __c6, 0));
     case 2:
-      return S.suspend(() => __S(41, __c5, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(113, __c7, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetEdgeConfigItemsResponse",
       });
   }
 }
-function __c6(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -998,14 +1067,14 @@ function __c6(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/global-config", code: 200 })),
       ).annotate({ identifier: "GetEdgeConfigsRequest" });
     case 1:
-      return S.Array(__S(128, __c16, 0));
+      return S.Array(__S(288, __c18, 0));
     case 2:
-      return S.suspend(() => __S(49, __c6, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(129, __c8, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetEdgeConfigsResponse",
       });
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1019,7 +1088,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "GetEdgeConfigSchemaRequest" });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.NullOr(S.Unknown).pipe(T.RawResponseRoot())).annotate({
@@ -1027,7 +1096,7 @@ function __c8(j: number): any {
       });
   }
 }
-function __c9(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1051,14 +1120,14 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "GlobalConfigToken" });
     case 2:
-      return S.Array(__S(73, __c9, 1));
+      return S.Array(__S(177, __c11, 1));
     case 3:
-      return S.suspend(() => __S(74, __c9, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(178, __c11, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetEdgeConfigTokensResponse",
       });
   }
 }
-function __c10(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1086,23 +1155,36 @@ function __c10(j: number): any {
       ).annotate({ identifier: "GlobalConfigTokenMetadata" });
   }
 }
-function __c11(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          operation: S.String,
+        }),
+      ).annotate({ identifier: "PatchEdgeConfigItemsRequestItemsItemCase0" });
     case 1:
+      return S.Union([
+        __S(208, __c13, 0),
+        __S(208, __c13, 0),
+        __S(208, __c13, 0),
+        __S(208, __c13, 0),
+      ]);
+    case 2:
+      return S.Array(__S(209, __c13, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           edgeConfigId: S.String.pipe(T.Label()),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
           ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
-          items: __S(88, __c11, 0),
+          items: __S(210, __c13, 2),
         }).pipe(
           T.Http({ method: "PATCH", uri: "/v1/global-config/{edgeConfigId}/items", code: 200 }),
         ),
       ).annotate({ identifier: "PatchEdgeConfigItemsRequest" });
-    case 2:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           digest: S.String,
@@ -1111,7 +1193,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "PatchEdgeConfigItemsResponse" });
   }
 }
-function __c12(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1127,7 +1209,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "PatchEdgeConfigSchemaRequest" });
   }
 }
-function __c13(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1155,7 +1237,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "RestoreEdgeConfigBackupResponse" });
   }
 }
-function __c14(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1167,7 +1249,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "UpdateEdgeConfigRequest" });
   }
 }
-function __c15(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
@@ -1176,12 +1258,12 @@ function __c15(j: number): any {
         S.Struct({
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-          items: S.optional(__S(120, __c15, 0)),
+          items: S.optional(__S(272, __c17, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/global-config", code: 200 })),
       ).annotate({ identifier: "CreateEdgeConfigRequest" });
   }
 }
-function __c16(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1199,7 +1281,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "CreateEdgeConfigResponse" });
   }
 }
-function __c17(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1221,7 +1303,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "CreateEdgeConfigTokenResponse" });
   }
 }
-function __c18(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1233,13 +1315,13 @@ function __c18(j: number): any {
       ).annotate({ identifier: "DeleteEdgeConfigRequest" });
   }
 }
-function __c19(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteEdgeConfigResponse" });
   }
 }
-function __c20(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1253,7 +1335,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "DeleteEdgeConfigSchemaRequest" });
   }
 }
-function __c21(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -1263,8 +1345,8 @@ function __c21(j: number): any {
           edgeConfigId: S.String.pipe(T.Label()),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-          tokens: S.optional(__S(168, __c21, 0)),
-          ids: S.optional(__S(168, __c21, 0)),
+          tokens: S.optional(__S(368, __c23, 0)),
+          ids: S.optional(__S(368, __c23, 0)),
         }).pipe(
           T.Http({ method: "DELETE", uri: "/v1/global-config/{edgeConfigId}/tokens", code: 200 }),
         ),

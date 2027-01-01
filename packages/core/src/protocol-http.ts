@@ -999,15 +999,16 @@ export const invalidHostLabelConfig = (
  * origin (`https://acme.zendesk.com/`). It picks the host and nothing else:
  * a user, path, query or fragment, a scheme other than `http`/`https`, or a
  * host name that is not DNS labels ({@link isHostLabel}) or an IPv6 literal
- * is refused.
+ * is refused. The refusal quotes the value without its user and password.
  */
 export const originFromConfig = (
   name: string,
   value: string,
   defaultScheme: "https" | "http" = "https",
 ): string | ConfigError => {
+  const withoutLogin = value.replace(/^([a-z][a-z0-9+.-]*:\/\/)?.*[^/]@/is, "$1");
   const refuse = (reason: string) =>
-    new ConfigError({ message: `${name} ${JSON.stringify(String(value))} ${reason}` });
+    new ConfigError({ message: `${name} ${JSON.stringify(String(withoutLogin))} ${reason}` });
   const trimmed = value.replace(/\/+$/, "");
   const candidate = /^[a-z][a-z0-9+.-]*:\/\//i.test(trimmed)
     ? trimmed

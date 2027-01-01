@@ -214,6 +214,7 @@ function toPagePath(raw: string): string | undefined {
   // The index files themselves, and anything still carrying an extension
   // (sitemap.xml, favicon.svg), are not pages.
   if (path === "" || path === "/") return undefined;
+  if (path.split("/").includes("..")) return undefined;
   const lastSegment = path.split("/").pop() ?? "";
   if (lastSegment.includes(".")) return undefined;
   return path;
