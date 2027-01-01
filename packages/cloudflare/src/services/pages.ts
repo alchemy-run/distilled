@@ -2035,7 +2035,7 @@ export interface GetUploadTokenRequest {
   projectName: string;
 }
 export interface GetUploadTokenResponse {
-  /** Short-lived JWT used to authenticate Pages Direct Upload asset operations. */
+  /** Short-lived token used to authenticate Pages Direct Upload asset operations. */
   jwt: Redacted.Redacted<string>;
 }
 /** Deployment environment to return. Valid values are `production` and `preview`. */
@@ -2932,7 +2932,7 @@ export const getPage: API.OperationMethod<
 }));
 
 export type GetUploadTokenError = CloudflareOpError;
-/** Get upload token Get a short-lived JWT for Pages Direct Upload asset operations. Use it to authenticate `POST /pages/assets/check-missing`, `POST /pages/assets/upload`, and `POST /pages/assets/upsert-hashes`. Use the same asset IDs in these requests and in the deployment `manifest`. */
+/** Get upload token Get a short-lived token for Pages Direct Upload asset operations. Use it to authenticate `POST /pages/assets/check-missing`, `POST /pages/assets/upload`, and `POST /pages/assets/upsert-hashes`. Use the same asset IDs in these requests and in the deployment `manifest`. */
 export const getUploadToken: API.OperationMethod<
   GetUploadTokenRequest,
   GetUploadTokenResponse,
