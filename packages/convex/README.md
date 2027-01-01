@@ -273,6 +273,8 @@ A query that throws produces a normal `QueryFailed` update.
 Use one reader for the session. Each transition groups query updates,
 failures and removals by query ID. Send `{ type: "Remove", queryId: 0 }`
 in `modifications` to stop one subscription while keeping the others.
+The session sends concurrent subscription and login changes in sequence.
+If one change depends on another, await the first before starting the next.
 Arguments and results use Convex's JSON encoding. Use `mutation` and
 `action` for calls with one reply. Check `success` before using `result`.
 A mutation's reply can arrive before its changes reach the stream.
@@ -284,10 +286,10 @@ Before adding a system query, call
 redacted deployment key. Only an admin can pass `impersonating`. For a
 user, pass `{ tokenType: "User", value: jwt }` with a redacted JWT.
 Sign out with `yield* Sync.authenticate({ tokenType: "None" })`.
-Authentication takes effect on the server asynchronously. On an
-`AuthError`, Convex reports the identity version in `baseVersion` and
-sets `authUpdateAttempted` to `true` if a new login failed. A value of
-`false` means the error occurred outside a login attempt.
+Authentication takes effect on the server asynchronously. An `AuthError`
+includes Convex's message and, when available, the identity version in
+`baseVersion`. If present, `authUpdateAttempted` tells you whether the
+error occurred during a login attempt.
 
 The session buffers up to 1,024 transitions even before the first read.
 Start reading early if you need live updates. If the queue overflows, the

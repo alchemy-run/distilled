@@ -9,6 +9,7 @@ import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Predicate from "effect/Predicate";
+import * as Scheduler from "effect/Scheduler";
 import type * as Socket from "effect/socket/Socket";
 import { Credentials } from "./credentials.ts";
 import {
@@ -76,7 +77,7 @@ export function connect(options?: { readonly url?: string }) {
           ),
       });
       yield* socket.write(hello).pipe(Effect.mapError(closed));
-      return yield* Duplex.open<SyncError>({
+      const connection = yield* Duplex.open<SyncError>({
         events: EVENTS(),
         wire: syncWire(),
         transport: {
@@ -102,6 +103,17 @@ export function connect(options?: { readonly url?: string }) {
         onClosed: () => syncError("Closed", "Convex sync connection closed"),
         onOverflow: () => syncError("Overflow", "Convex transition reader fell behind"),
       });
+      // Encoding reserves a version. Keep it and the synchronous socket send
+      // in one turn, without blocking cancellation while the socket drains.
+      return {
+        ...connection,
+        notify: (method, payload) =>
+          Effect.provideService(
+            connection.notify(method, payload),
+            Scheduler.PreventSchedulerYield,
+            true,
+          ),
+      } satisfies Duplex.Connection<SyncError>;
     }),
   );
 }

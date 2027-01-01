@@ -2,6 +2,7 @@ import * as ResponseValidation from "@distilled.cloud/core/response-validation";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as Redacted from "effect/Redacted";
+import * as Scheduler from "effect/Scheduler";
 import * as Socket from "effect/socket/Socket";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
@@ -92,6 +93,37 @@ const session = <A, E>(peer: Peer, program: Effect.Effect<A, E, Sync.SyncConnect
     Effect.provide(ResponseValidation.strict),
     Effect.provideService(Socket.WebSocketConstructor, () => peer),
   );
+
+test.each([
+  ["ModifyQuerySet", Sync.modifyQuerySet({ modifications: [] })],
+  ["Authenticate", Sync.authenticate({ tokenType: "None" })],
+] as const)(
+  "%s keeps versions in order during concurrent sends and cancellation",
+  async (type, send) => {
+    const peer = new Peer();
+    const versions: number[] = [];
+    peer.send = (frame) => {
+      const message = JSON.parse(String(frame));
+      if (message.type === type) versions.push(message.baseVersion);
+    };
+    // Exercise switches between fibers without depending on the default scheduling budget.
+    const change = Effect.provideService(send, Scheduler.MaxOpsBeforeYield, 4);
+    const program = Effect.gen(function* () {
+      yield* Effect.all([change, change, change], { concurrency: "unbounded" });
+      expect(versions).toEqual([0, 1, 2]);
+
+      // A cancelled change may already have gone out, but it must never leave a gap.
+      for (let turns = 0; turns < 16; turns++) {
+        const pending = yield* Effect.forkChild(change, { startImmediately: true });
+        for (let i = 0; i < turns; i++) yield* Effect.yieldNow;
+        yield* Fiber.interrupt(pending);
+      }
+      yield* change;
+    });
+    await Effect.runPromise(session(peer, program));
+    expect(versions).toEqual(versions.map((_, index) => index));
+  },
+);
 
 test("strict validation reports malformed updates and keeps reading transitions", async () => {
   const peer = new Peer();
@@ -186,16 +218,18 @@ test("a ping restarts the idle timer and silence fails a pending call", async ()
 });
 
 test.each([
-  ["AuthError", "Bad token", true],
-  ["AuthError", "JWT expired", false],
-  ["FatalError", "Deployment is disabled", undefined],
+  ["AuthError", "Bad token", 0, true],
+  ["AuthError", "JWT expired", null, false],
+  ["AuthError", "Login rejected", 1, null],
+  ["AuthError", "Token missing", undefined, undefined],
+  ["FatalError", "Deployment is disabled", 0, undefined],
 ])(
-  "%s preserves the server message without attaching the request",
-  async (type, message, authUpdateAttempted) => {
+  "%s preserves '%s' without attaching the request",
+  async (type, message, baseVersion, authUpdateAttempted) => {
     const peer = new Peer();
     peer.send = (frame) => {
       if (JSON.parse(String(frame)).type === "Authenticate") {
-        peer.receive({ type, error: message, baseVersion: 0, authUpdateAttempted });
+        peer.receive({ type, error: message, baseVersion, authUpdateAttempted });
       }
     };
     const error = await Effect.runPromise(
@@ -208,8 +242,8 @@ test.each([
       ),
     );
     expect(error).toMatchObject({ _tag: "SyncError", reason: type, message });
-    expect(error.baseVersion).toBe(type === "AuthError" ? 0 : undefined);
-    expect(error.authUpdateAttempted).toBe(authUpdateAttempted);
+    expect(error.baseVersion).toBe(type === "AuthError" ? (baseVersion ?? undefined) : undefined);
+    expect(error.authUpdateAttempted).toBe(authUpdateAttempted ?? undefined);
     expect(JSON.stringify(error)).not.toContain("test-credential");
   },
 );

@@ -79,20 +79,13 @@ export const syncWire = (): Duplex.Wire<SyncError> => {
           if (body.type === "FatalError")
             return yield* Effect.fail(syncError(body.type, body.error));
           const { baseVersion, authUpdateAttempted } = body;
-          if (baseVersion !== undefined && !Number.isSafeInteger(baseVersion))
-            return yield* Effect.fail(
-              invalidMessage("Expected an integer in Convex AuthError.baseVersion"),
-            );
-          if (authUpdateAttempted !== undefined && typeof authUpdateAttempted !== "boolean")
-            return yield* Effect.fail(
-              invalidMessage("Expected a boolean in Convex AuthError.authUpdateAttempted"),
-            );
           return yield* Effect.fail(
             new SyncError({
               reason: body.type,
               message: body.error,
-              baseVersion,
-              authUpdateAttempted,
+              baseVersion: Number.isSafeInteger(baseVersion) ? baseVersion : undefined,
+              authUpdateAttempted:
+                typeof authUpdateAttempted === "boolean" ? authUpdateAttempted : undefined,
             }),
           );
         }
