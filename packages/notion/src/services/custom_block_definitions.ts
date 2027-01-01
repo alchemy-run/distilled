@@ -27,6 +27,8 @@ const TELEMETRY = {
 export interface GetCustomBlockDefinitionRequest {
   id: string;
 }
+/** The type of object, always 'custom_block_definition'. */
+export type CustomBlockDefinitionObjectResponseObject = "custom_block_definition";
 /** Map of manifest property keys to collection property IDs. */
 export type CustomBlockDefinitionObjectResponseBindingsDataSourcesItemPropertyIdsByKeyMap = {
   [key: string]: string | undefined;
@@ -79,7 +81,7 @@ export type CustomBlockDefinitionObjectResponseDataSourcesList =
   Array<CustomBlockDefinitionObjectResponseDataSourcesItem>;
 export interface CustomBlockDefinitionObjectResponse {
   /** The type of object, always 'custom_block_definition'. */
-  object: string;
+  object: CustomBlockDefinitionObjectResponseObject;
   /** UUID of the custom block definition. */
   id: string;
   /** Whether the block may render for viewers outside the workspace, on Notion Sites and public pages. */
@@ -130,9 +132,11 @@ export interface UpdateCustomBlockDefinitionRequest {
   /** Whether the block may render for viewers outside the workspace, on Notion Sites and public pages. Omit to preserve. */
   is_public?: boolean | undefined;
 }
+/** The type of object, always 'custom_block_definition'. */
+export type UpdateCustomBlockDefinitionResponseBodyCase0Object = "custom_block_definition";
 export interface UpdateCustomBlockDefinitionResponseBodyCase0 {
   /** The type of object, always 'custom_block_definition'. */
-  object: string;
+  object: UpdateCustomBlockDefinitionResponseBodyCase0Object;
   /** UUID of the custom block definition. */
   id: string;
 }

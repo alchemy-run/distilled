@@ -872,6 +872,7 @@ export interface SkipSummary {
   /** In the `most` state, the skip reasons that describe the traffic rather than the evaluation, such as `trace_errored`, with the runs skipped for them, which the share leaves out. Only reasons with runs, most runs first. Empty in the `all` state. */
   leftOut: SkipSummaryLeftOutList;
 }
+export type PassRateSummaryKind = "pass_rate";
 export interface PassFailCounts {
   passed: number;
   failed: number;
@@ -886,7 +887,7 @@ export interface ScoreDistribution {
   scale: ScoreScale | null;
 }
 export interface PassRateSummary {
-  kind: string;
+  kind: PassRateSummaryKind;
   passed: number;
   failed: number;
   /** Counts in the previous period, or null when it graded too few to compare. */
@@ -894,12 +895,14 @@ export interface PassRateSummary {
   /** The score of numeric evaluations with a passing rule. */
   score: ScoreDistribution | null;
 }
+export type ScoreSummaryKind = "score";
 export interface ScoreSummary {
-  kind: string;
+  kind: ScoreSummaryKind;
   /** Null when the current period scored nothing. */
   score: ScoreDistribution | null;
   previousMean: number | null;
 }
+export type CategoriesSummaryKind = "categories";
 export interface CategoryCount {
   key: string;
   label: string;
@@ -910,15 +913,16 @@ export interface CategoryCount {
 /** Sorted by count, most frequent first. */
 export type CategoriesSummaryCategoriesList = Array<CategoryCount>;
 export interface CategoriesSummary {
-  kind: string;
+  kind: CategoriesSummaryKind;
   multiple: boolean;
   /** Sorted by count, most frequent first. */
   categories: CategoriesSummaryCategoriesList;
   /** Multiple-selection runs that returned no category. */
   noCategoriesCount: number;
 }
+export type SentimentSummaryKind = "sentiment";
 export interface SentimentSummary {
-  kind: string;
+  kind: SentimentSummaryKind;
   positive: number;
   neutral: number;
   negative: number;

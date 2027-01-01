@@ -66,6 +66,7 @@ export interface AddItemRequest {
   item: AddItemRequestItem;
   note?: string | undefined;
 }
+export type AddItemResponseGatingCase1Case1Mode = "auto";
 export interface AddItemResponseGatingCase1Case1ProfileSharingCase0 {
   username: boolean;
   email: boolean;
@@ -77,10 +78,11 @@ export type AddItemResponseGatingCase1Case1ProfileSharing =
   | AddItemResponseGatingCase1Case1ProfileSharingCase0
   | AddItemResponseGatingCase1Case1ProfileSharingCase0;
 export interface AddItemResponseGatingCase1Case1 {
-  mode: string;
+  mode: AddItemResponseGatingCase1Case1Mode;
   /** What Hugging Face shares with the repo authors when a user requests access. Defaults to the username and email. */
   profileSharing?: AddItemResponseGatingCase1Case1ProfileSharing | undefined;
 }
+export type AddItemResponseGatingCase1Case2Mode = "manual";
 export type AddItemResponseGatingCase1Case2NotificationsMode = "bulk" | "real-time";
 export interface AddItemResponseGatingCase1Case2Notifications {
   mode: AddItemResponseGatingCase1Case2NotificationsMode;
@@ -95,7 +97,7 @@ export type AddItemResponseGatingCase1Case2ProfileSharing =
   | AddItemResponseGatingCase1Case1ProfileSharingCase0
   | AddItemResponseGatingCase1Case1ProfileSharingCase0;
 export interface AddItemResponseGatingCase1Case2 {
-  mode: string;
+  mode: AddItemResponseGatingCase1Case2Mode;
   notifications: AddItemResponseGatingCase1Case2Notifications;
   /** What Hugging Face shares with the repo authors when a user requests access. Defaults to the username and email. */
   profileSharing?: AddItemResponseGatingCase1Case2ProfileSharing | undefined;
@@ -105,6 +107,7 @@ export type AddItemResponseGatingCase1 =
   | AddItemResponseGatingCase1Case1
   | AddItemResponseGatingCase1Case2;
 export type AddItemResponseGating = boolean | AddItemResponseGatingCase1;
+export type AddItemResponseOwnerCase0Type = "org";
 export type AddItemResponseOwnerCase0Plan = "team" | "enterprise" | "plus" | "academia";
 export interface AddItemResponseOwnerCase0 {
   /** A hex string of 24 characters representing an ObjectId. */
@@ -116,10 +119,12 @@ export interface AddItemResponseOwnerCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: AddItemResponseOwnerCase0Type;
   plan?: AddItemResponseOwnerCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type AddItemResponseOwnerCase1Type = "user";
+export type AddItemResponseOwnerCase1PrimaryOrgType = "org";
 export type AddItemResponseOwnerCase1PrimaryOrgPlan = "team" | "enterprise" | "plus" | "academia";
 export type AddItemResponseOwnerCase1PrimaryOrgUserRole =
   | "admin"
@@ -131,7 +136,7 @@ export interface AddItemResponseOwnerCase1PrimaryOrg {
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: AddItemResponseOwnerCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: AddItemResponseOwnerCase1PrimaryOrgPlan | undefined;
@@ -150,7 +155,7 @@ export interface AddItemResponseOwnerCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: AddItemResponseOwnerCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: AddItemResponseOwnerCase1PrimaryOrg | undefined;
@@ -225,6 +230,7 @@ export interface AddItemResponseItemsItemCase0DatasetsServerInfo {
   formats: AddItemResponseItemsItemCase0DatasetsServerInfoFormatsList;
   modalities: AddItemResponseItemsItemCase0DatasetsServerInfoModalitiesList;
 }
+export type AddItemResponseItemsItemCase0RepoType = "dataset";
 export type AddItemResponseItemsItemCase0GatedCase1 = "auto" | "manual";
 export type AddItemResponseItemsItemCase0Gated = boolean | AddItemResponseItemsItemCase0GatedCase1;
 export type AddItemResponseItemsItemCase0ResourceGroup = AddItemResponseResourceGroup;
@@ -233,6 +239,7 @@ export interface AddItemResponseItemsItemCase0Agent {
   name: string;
   avatarUrl: string;
 }
+export type AddItemResponseItemsItemCase0Type = "dataset";
 export interface AddItemResponseItemsItemCase0 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -244,7 +251,7 @@ export interface AddItemResponseItemsItemCase0 {
   likes: number;
   datasetsServerInfo?: AddItemResponseItemsItemCase0DatasetsServerInfo | undefined;
   private: boolean;
-  repoType: string;
+  repoType: AddItemResponseItemsItemCase0RepoType;
   downloads: number;
   gated: AddItemResponseItemsItemCase0Gated;
   lastModified: string;
@@ -254,7 +261,7 @@ export interface AddItemResponseItemsItemCase0 {
   isBenchmark?: boolean | undefined;
   isTraces?: boolean | undefined;
   isEnvironment?: boolean | undefined;
-  type: string;
+  type: AddItemResponseItemsItemCase0Type;
 }
 export type AddItemResponseItemsItemCase1Note = AddItemResponseItemsItemCase0Note;
 export type AddItemResponseItemsItemCase1GalleryList = Array<string>;
@@ -368,6 +375,7 @@ export type AddItemResponseItemsItemCase1AvailableInferenceProvidersItemTask =
   | "video-to-video"
   | "other"
   | "conversational";
+export type AddItemResponseItemsItemCase1AvailableInferenceProvidersItemAdapterType = "lora";
 export interface AddItemResponseItemsItemCase1AvailableInferenceProvidersItemFeatures {
   toolCalling?: boolean | undefined;
 }
@@ -376,7 +384,7 @@ export interface AddItemResponseItemsItemCase1AvailableInferenceProvidersItem {
   modelStatus: AddItemResponseItemsItemCase1AvailableInferenceProvidersItemModelStatus;
   providerId: string;
   task: AddItemResponseItemsItemCase1AvailableInferenceProvidersItemTask;
-  adapterType?: string | undefined;
+  adapterType?: AddItemResponseItemsItemCase1AvailableInferenceProvidersItemAdapterType | undefined;
   adapterWeightsPath?: string | undefined;
   features?: AddItemResponseItemsItemCase1AvailableInferenceProvidersItemFeatures | undefined;
   isCheapestPricingOutput: boolean;
@@ -388,11 +396,13 @@ export interface AddItemResponseItemsItemCase1AvailableInferenceProvidersItem {
 }
 export type AddItemResponseItemsItemCase1AvailableInferenceProvidersList =
   Array<AddItemResponseItemsItemCase1AvailableInferenceProvidersItem>;
+export type AddItemResponseItemsItemCase1RepoType = "model";
 export type AddItemResponseItemsItemCase1GatedCase1 = "auto" | "manual";
 export type AddItemResponseItemsItemCase1Gated = boolean | AddItemResponseItemsItemCase1GatedCase1;
 export type AddItemResponseItemsItemCase1ResourceGroup = AddItemResponseResourceGroup;
 /** The agent that created the repository, while the repository remains under the agent's owner */
 export type AddItemResponseItemsItemCase1Agent = AddItemResponseItemsItemCase0Agent;
+export type AddItemResponseItemsItemCase1AuthorDataCase0Type = "org";
 export type AddItemResponseItemsItemCase1AuthorDataCase0Plan =
   | "team"
   | "enterprise"
@@ -408,10 +418,12 @@ export interface AddItemResponseItemsItemCase1AuthorDataCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: AddItemResponseItemsItemCase1AuthorDataCase0Type;
   plan?: AddItemResponseItemsItemCase1AuthorDataCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type AddItemResponseItemsItemCase1AuthorDataCase1Type = "user";
+export type AddItemResponseItemsItemCase1AuthorDataCase1PrimaryOrgType = "org";
 export type AddItemResponseItemsItemCase1AuthorDataCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -427,7 +439,7 @@ export interface AddItemResponseItemsItemCase1AuthorDataCase1PrimaryOrg {
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: AddItemResponseItemsItemCase1AuthorDataCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: AddItemResponseItemsItemCase1AuthorDataCase1PrimaryOrgPlan | undefined;
@@ -446,7 +458,7 @@ export interface AddItemResponseItemsItemCase1AuthorDataCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: AddItemResponseItemsItemCase1AuthorDataCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: AddItemResponseItemsItemCase1AuthorDataCase1PrimaryOrg | undefined;
@@ -455,6 +467,7 @@ export type AddItemResponseItemsItemCase1AuthorData =
   | AddItemResponseItemsItemCase1AuthorDataCase0
   | AddItemResponseItemsItemCase1AuthorDataCase1;
 export type AddItemResponseItemsItemCase1WidgetOutputUrlsList = Array<string>;
+export type AddItemResponseItemsItemCase1Type = "model";
 export interface AddItemResponseItemsItemCase1 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -469,7 +482,7 @@ export interface AddItemResponseItemsItemCase1 {
   likes: number;
   pipeline_tag?: string | undefined;
   private: boolean;
-  repoType: string;
+  repoType: AddItemResponseItemsItemCase1RepoType;
   gated: AddItemResponseItemsItemCase1Gated;
   resourceGroup?: AddItemResponseResourceGroup | undefined;
   /** The agent that created the repository, while the repository remains under the agent's owner */
@@ -478,10 +491,11 @@ export interface AddItemResponseItemsItemCase1 {
   authorData?: AddItemResponseItemsItemCase1AuthorData | undefined;
   widgetOutputUrls?: AddItemResponseItemsItemCase1WidgetOutputUrlsList | undefined;
   isPreRelease?: boolean | undefined;
-  type: string;
+  type: AddItemResponseItemsItemCase1Type;
 }
 export type AddItemResponseItemsItemCase2Note = AddItemResponseItemsItemCase0Note;
 export type AddItemResponseItemsItemCase2GalleryList = Array<string>;
+export type AddItemResponseItemsItemCase2RepoType = "space";
 export type AddItemResponseItemsItemCase2Sdk = "gradio" | "docker" | "static" | "streamlit";
 export type AddItemResponseItemsItemCase2RuntimeStage =
   | "NO_APP_FILE"
@@ -561,7 +575,10 @@ export interface AddItemResponseItemsItemCase2RuntimeHardware {
   current: AddItemResponseItemsItemCase2RuntimeHardwareCurrent | null;
   requested: AddItemResponseItemsItemCase2RuntimeHardwareRequested | null;
 }
-export type AddItemResponseItemsItemCase2RuntimeReplicasRequested = number | string;
+export type AddItemResponseItemsItemCase2RuntimeReplicasRequestedCase1 = "auto";
+export type AddItemResponseItemsItemCase2RuntimeReplicasRequested =
+  | number
+  | AddItemResponseItemsItemCase2RuntimeReplicasRequestedCase1;
 export interface AddItemResponseItemsItemCase2RuntimeReplicas {
   current?: number | null | undefined;
   requested: AddItemResponseItemsItemCase2RuntimeReplicasRequested;
@@ -598,6 +615,7 @@ export interface AddItemResponseItemsItemCase2Runtime {
   sha?: string | undefined;
   hotReloading?: AddItemResponseItemsItemCase2RuntimeHotReloading | undefined;
 }
+export type AddItemResponseItemsItemCase2OriginRepoAuthorCase0Type = "org";
 export type AddItemResponseItemsItemCase2OriginRepoAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -613,10 +631,12 @@ export interface AddItemResponseItemsItemCase2OriginRepoAuthorCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: AddItemResponseItemsItemCase2OriginRepoAuthorCase0Type;
   plan?: AddItemResponseItemsItemCase2OriginRepoAuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type AddItemResponseItemsItemCase2OriginRepoAuthorCase1Type = "user";
+export type AddItemResponseItemsItemCase2OriginRepoAuthorCase1PrimaryOrgType = "org";
 export type AddItemResponseItemsItemCase2OriginRepoAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -632,7 +652,7 @@ export interface AddItemResponseItemsItemCase2OriginRepoAuthorCase1PrimaryOrg {
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: AddItemResponseItemsItemCase2OriginRepoAuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: AddItemResponseItemsItemCase2OriginRepoAuthorCase1PrimaryOrgPlan | undefined;
@@ -651,7 +671,7 @@ export interface AddItemResponseItemsItemCase2OriginRepoAuthorCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: AddItemResponseItemsItemCase2OriginRepoAuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: AddItemResponseItemsItemCase2OriginRepoAuthorCase1PrimaryOrg | undefined;
@@ -667,6 +687,7 @@ export type AddItemResponseItemsItemCase2ResourceGroup = AddItemResponseResource
 /** The agent that created the repository, while the repository remains under the agent's owner */
 export type AddItemResponseItemsItemCase2Agent = AddItemResponseItemsItemCase0Agent;
 export type AddItemResponseItemsItemCase2TagsList = Array<string>;
+export type AddItemResponseItemsItemCase2AuthorDataCase0Type = "org";
 export type AddItemResponseItemsItemCase2AuthorDataCase0Plan =
   | "team"
   | "enterprise"
@@ -682,10 +703,12 @@ export interface AddItemResponseItemsItemCase2AuthorDataCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: AddItemResponseItemsItemCase2AuthorDataCase0Type;
   plan?: AddItemResponseItemsItemCase2AuthorDataCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type AddItemResponseItemsItemCase2AuthorDataCase1Type = "user";
+export type AddItemResponseItemsItemCase2AuthorDataCase1PrimaryOrgType = "org";
 export type AddItemResponseItemsItemCase2AuthorDataCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -701,7 +724,7 @@ export interface AddItemResponseItemsItemCase2AuthorDataCase1PrimaryOrg {
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: AddItemResponseItemsItemCase2AuthorDataCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: AddItemResponseItemsItemCase2AuthorDataCase1PrimaryOrgPlan | undefined;
@@ -720,7 +743,7 @@ export interface AddItemResponseItemsItemCase2AuthorDataCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: AddItemResponseItemsItemCase2AuthorDataCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: AddItemResponseItemsItemCase2AuthorDataCase1PrimaryOrg | undefined;
@@ -733,6 +756,7 @@ export type AddItemResponseItemsItemCase2Visibility =
   | "private"
   | "protected"
   | "protected-listed";
+export type AddItemResponseItemsItemCase2Type = "space";
 export interface AddItemResponseItemsItemCase2 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -749,7 +773,7 @@ export interface AddItemResponseItemsItemCase2 {
   likes: number;
   pinned: boolean;
   private: boolean;
-  repoType: string;
+  repoType: AddItemResponseItemsItemCase2RepoType;
   title: string;
   sdk?: AddItemResponseItemsItemCase2Sdk | undefined;
   runtime: AddItemResponseItemsItemCase2Runtime;
@@ -767,10 +791,11 @@ export interface AddItemResponseItemsItemCase2 {
   semanticRelevancyScore?: number | undefined;
   featured: boolean;
   visibility: AddItemResponseItemsItemCase2Visibility;
-  type: string;
+  type: AddItemResponseItemsItemCase2Type;
 }
 export type AddItemResponseItemsItemCase3Note = AddItemResponseItemsItemCase0Note;
 export type AddItemResponseItemsItemCase3GalleryList = Array<string>;
+export type AddItemResponseItemsItemCase3Type = "paper";
 export interface AddItemResponseItemsItemCase3 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -782,10 +807,11 @@ export interface AddItemResponseItemsItemCase3 {
   publishedAt: string;
   thumbnailUrl?: string | undefined;
   isUpvotedByUser?: boolean | undefined;
-  type: string;
+  type: AddItemResponseItemsItemCase3Type;
 }
 export type AddItemResponseItemsItemCase4Note = AddItemResponseItemsItemCase0Note;
 export type AddItemResponseItemsItemCase4GalleryList = Array<string>;
+export type AddItemResponseItemsItemCase4OwnerCase0Type = "org";
 export type AddItemResponseItemsItemCase4OwnerCase0Plan =
   | "team"
   | "enterprise"
@@ -801,10 +827,12 @@ export interface AddItemResponseItemsItemCase4OwnerCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: AddItemResponseItemsItemCase4OwnerCase0Type;
   plan?: AddItemResponseItemsItemCase4OwnerCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type AddItemResponseItemsItemCase4OwnerCase1Type = "user";
+export type AddItemResponseItemsItemCase4OwnerCase1PrimaryOrgType = "org";
 export type AddItemResponseItemsItemCase4OwnerCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -820,7 +848,7 @@ export interface AddItemResponseItemsItemCase4OwnerCase1PrimaryOrg {
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: AddItemResponseItemsItemCase4OwnerCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: AddItemResponseItemsItemCase4OwnerCase1PrimaryOrgPlan | undefined;
@@ -839,7 +867,7 @@ export interface AddItemResponseItemsItemCase4OwnerCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: AddItemResponseItemsItemCase4OwnerCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: AddItemResponseItemsItemCase4OwnerCase1PrimaryOrg | undefined;
@@ -854,6 +882,7 @@ export type AddItemResponseItemsItemCase4Theme =
   | "purple"
   | "pink"
   | "indigo";
+export type AddItemResponseItemsItemCase4Type = "collection";
 export interface AddItemResponseItemsItemCase4 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -870,7 +899,7 @@ export interface AddItemResponseItemsItemCase4 {
   shareUrl: string;
   id: string;
   numberItems: number;
-  type: string;
+  type: AddItemResponseItemsItemCase4Type;
 }
 export type AddItemResponseItemsItemCase5Note = AddItemResponseItemsItemCase0Note;
 export type AddItemResponseItemsItemCase5GalleryList = Array<string>;
@@ -889,6 +918,7 @@ export interface AddItemResponseItemsItemCase5CdnRegionsItem {
 export type AddItemResponseItemsItemCase5CdnRegionsList =
   Array<AddItemResponseItemsItemCase5CdnRegionsItem>;
 export type AddItemResponseItemsItemCase5ResourceGroup = AddItemResponseResourceGroup;
+export type AddItemResponseItemsItemCase5Type = "bucket";
 export interface AddItemResponseItemsItemCase5 {
   _id: unknown;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -911,7 +941,7 @@ export interface AddItemResponseItemsItemCase5 {
   disabled?: AddItemResponseItemsItemCase5Disabled | undefined;
   cdnRegions: AddItemResponseItemsItemCase5CdnRegionsList;
   resourceGroup?: AddItemResponseResourceGroup | undefined;
-  type: string;
+  type: AddItemResponseItemsItemCase5Type;
 }
 export type AddItemResponseItemsItem =
   | AddItemResponseItemsItemCase0
@@ -954,6 +984,7 @@ export interface AddItemBySlugRequest {
   item: AddItemBySlugRequestItem;
   note?: string | undefined;
 }
+export type AddItemBySlugResponseGatingCase1Case1Mode = "auto";
 export type AddItemBySlugResponseGatingCase1Case1ProfileSharingCase0 =
   AddItemResponseGatingCase1Case1ProfileSharingCase0;
 export type AddItemBySlugResponseGatingCase1Case1ProfileSharingCase1 =
@@ -963,10 +994,11 @@ export type AddItemBySlugResponseGatingCase1Case1ProfileSharing =
   | AddItemResponseGatingCase1Case1ProfileSharingCase0
   | AddItemResponseGatingCase1Case1ProfileSharingCase0;
 export interface AddItemBySlugResponseGatingCase1Case1 {
-  mode: string;
+  mode: AddItemBySlugResponseGatingCase1Case1Mode;
   /** What Hugging Face shares with the repo authors when a user requests access. Defaults to the username and email. */
   profileSharing?: AddItemBySlugResponseGatingCase1Case1ProfileSharing | undefined;
 }
+export type AddItemBySlugResponseGatingCase1Case2Mode = "manual";
 export type AddItemBySlugResponseGatingCase1Case2NotificationsMode = "bulk" | "real-time";
 export interface AddItemBySlugResponseGatingCase1Case2Notifications {
   mode: AddItemBySlugResponseGatingCase1Case2NotificationsMode;
@@ -981,7 +1013,7 @@ export type AddItemBySlugResponseGatingCase1Case2ProfileSharing =
   | AddItemResponseGatingCase1Case1ProfileSharingCase0
   | AddItemResponseGatingCase1Case1ProfileSharingCase0;
 export interface AddItemBySlugResponseGatingCase1Case2 {
-  mode: string;
+  mode: AddItemBySlugResponseGatingCase1Case2Mode;
   notifications: AddItemBySlugResponseGatingCase1Case2Notifications;
   /** What Hugging Face shares with the repo authors when a user requests access. Defaults to the username and email. */
   profileSharing?: AddItemBySlugResponseGatingCase1Case2ProfileSharing | undefined;
@@ -991,6 +1023,7 @@ export type AddItemBySlugResponseGatingCase1 =
   | AddItemBySlugResponseGatingCase1Case1
   | AddItemBySlugResponseGatingCase1Case2;
 export type AddItemBySlugResponseGating = boolean | AddItemBySlugResponseGatingCase1;
+export type AddItemBySlugResponseOwnerCase0Type = "org";
 export type AddItemBySlugResponseOwnerCase0Plan = "team" | "enterprise" | "plus" | "academia";
 export interface AddItemBySlugResponseOwnerCase0 {
   /** A hex string of 24 characters representing an ObjectId. */
@@ -1002,10 +1035,12 @@ export interface AddItemBySlugResponseOwnerCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: AddItemBySlugResponseOwnerCase0Type;
   plan?: AddItemBySlugResponseOwnerCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type AddItemBySlugResponseOwnerCase1Type = "user";
+export type AddItemBySlugResponseOwnerCase1PrimaryOrgType = "org";
 export type AddItemBySlugResponseOwnerCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -1021,7 +1056,7 @@ export interface AddItemBySlugResponseOwnerCase1PrimaryOrg {
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: AddItemBySlugResponseOwnerCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: AddItemBySlugResponseOwnerCase1PrimaryOrgPlan | undefined;
@@ -1040,7 +1075,7 @@ export interface AddItemBySlugResponseOwnerCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: AddItemBySlugResponseOwnerCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: AddItemBySlugResponseOwnerCase1PrimaryOrg | undefined;
@@ -1109,6 +1144,7 @@ export interface AddItemBySlugResponseItemsItemCase0DatasetsServerInfo {
   formats: AddItemBySlugResponseItemsItemCase0DatasetsServerInfoFormatsList;
   modalities: AddItemBySlugResponseItemsItemCase0DatasetsServerInfoModalitiesList;
 }
+export type AddItemBySlugResponseItemsItemCase0RepoType = "dataset";
 export type AddItemBySlugResponseItemsItemCase0GatedCase1 = "auto" | "manual";
 export type AddItemBySlugResponseItemsItemCase0Gated =
   | boolean
@@ -1116,6 +1152,7 @@ export type AddItemBySlugResponseItemsItemCase0Gated =
 export type AddItemBySlugResponseItemsItemCase0ResourceGroup = AddItemResponseResourceGroup;
 /** The agent that created the repository, while the repository remains under the agent's owner */
 export type AddItemBySlugResponseItemsItemCase0Agent = AddItemResponseItemsItemCase0Agent;
+export type AddItemBySlugResponseItemsItemCase0Type = "dataset";
 export interface AddItemBySlugResponseItemsItemCase0 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -1127,7 +1164,7 @@ export interface AddItemBySlugResponseItemsItemCase0 {
   likes: number;
   datasetsServerInfo?: AddItemBySlugResponseItemsItemCase0DatasetsServerInfo | undefined;
   private: boolean;
-  repoType: string;
+  repoType: AddItemBySlugResponseItemsItemCase0RepoType;
   downloads: number;
   gated: AddItemBySlugResponseItemsItemCase0Gated;
   lastModified: string;
@@ -1137,7 +1174,7 @@ export interface AddItemBySlugResponseItemsItemCase0 {
   isBenchmark?: boolean | undefined;
   isTraces?: boolean | undefined;
   isEnvironment?: boolean | undefined;
-  type: string;
+  type: AddItemBySlugResponseItemsItemCase0Type;
 }
 export type AddItemBySlugResponseItemsItemCase1Note = AddItemResponseItemsItemCase0Note;
 export type AddItemBySlugResponseItemsItemCase1GalleryList = Array<string>;
@@ -1251,6 +1288,7 @@ export type AddItemBySlugResponseItemsItemCase1AvailableInferenceProvidersItemTa
   | "video-to-video"
   | "other"
   | "conversational";
+export type AddItemBySlugResponseItemsItemCase1AvailableInferenceProvidersItemAdapterType = "lora";
 export type AddItemBySlugResponseItemsItemCase1AvailableInferenceProvidersItemFeatures =
   AddItemResponseItemsItemCase1AvailableInferenceProvidersItemFeatures;
 export interface AddItemBySlugResponseItemsItemCase1AvailableInferenceProvidersItem {
@@ -1258,7 +1296,9 @@ export interface AddItemBySlugResponseItemsItemCase1AvailableInferenceProvidersI
   modelStatus: AddItemBySlugResponseItemsItemCase1AvailableInferenceProvidersItemModelStatus;
   providerId: string;
   task: AddItemBySlugResponseItemsItemCase1AvailableInferenceProvidersItemTask;
-  adapterType?: string | undefined;
+  adapterType?:
+    | AddItemBySlugResponseItemsItemCase1AvailableInferenceProvidersItemAdapterType
+    | undefined;
   adapterWeightsPath?: string | undefined;
   features?: AddItemResponseItemsItemCase1AvailableInferenceProvidersItemFeatures | undefined;
   isCheapestPricingOutput: boolean;
@@ -1270,6 +1310,7 @@ export interface AddItemBySlugResponseItemsItemCase1AvailableInferenceProvidersI
 }
 export type AddItemBySlugResponseItemsItemCase1AvailableInferenceProvidersList =
   Array<AddItemBySlugResponseItemsItemCase1AvailableInferenceProvidersItem>;
+export type AddItemBySlugResponseItemsItemCase1RepoType = "model";
 export type AddItemBySlugResponseItemsItemCase1GatedCase1 = "auto" | "manual";
 export type AddItemBySlugResponseItemsItemCase1Gated =
   | boolean
@@ -1277,6 +1318,7 @@ export type AddItemBySlugResponseItemsItemCase1Gated =
 export type AddItemBySlugResponseItemsItemCase1ResourceGroup = AddItemResponseResourceGroup;
 /** The agent that created the repository, while the repository remains under the agent's owner */
 export type AddItemBySlugResponseItemsItemCase1Agent = AddItemResponseItemsItemCase0Agent;
+export type AddItemBySlugResponseItemsItemCase1AuthorDataCase0Type = "org";
 export type AddItemBySlugResponseItemsItemCase1AuthorDataCase0Plan =
   | "team"
   | "enterprise"
@@ -1292,10 +1334,12 @@ export interface AddItemBySlugResponseItemsItemCase1AuthorDataCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: AddItemBySlugResponseItemsItemCase1AuthorDataCase0Type;
   plan?: AddItemBySlugResponseItemsItemCase1AuthorDataCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type AddItemBySlugResponseItemsItemCase1AuthorDataCase1Type = "user";
+export type AddItemBySlugResponseItemsItemCase1AuthorDataCase1PrimaryOrgType = "org";
 export type AddItemBySlugResponseItemsItemCase1AuthorDataCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -1311,7 +1355,7 @@ export interface AddItemBySlugResponseItemsItemCase1AuthorDataCase1PrimaryOrg {
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: AddItemBySlugResponseItemsItemCase1AuthorDataCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: AddItemBySlugResponseItemsItemCase1AuthorDataCase1PrimaryOrgPlan | undefined;
@@ -1330,7 +1374,7 @@ export interface AddItemBySlugResponseItemsItemCase1AuthorDataCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: AddItemBySlugResponseItemsItemCase1AuthorDataCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: AddItemBySlugResponseItemsItemCase1AuthorDataCase1PrimaryOrg | undefined;
@@ -1339,6 +1383,7 @@ export type AddItemBySlugResponseItemsItemCase1AuthorData =
   | AddItemBySlugResponseItemsItemCase1AuthorDataCase0
   | AddItemBySlugResponseItemsItemCase1AuthorDataCase1;
 export type AddItemBySlugResponseItemsItemCase1WidgetOutputUrlsList = Array<string>;
+export type AddItemBySlugResponseItemsItemCase1Type = "model";
 export interface AddItemBySlugResponseItemsItemCase1 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -1353,7 +1398,7 @@ export interface AddItemBySlugResponseItemsItemCase1 {
   likes: number;
   pipeline_tag?: string | undefined;
   private: boolean;
-  repoType: string;
+  repoType: AddItemBySlugResponseItemsItemCase1RepoType;
   gated: AddItemBySlugResponseItemsItemCase1Gated;
   resourceGroup?: AddItemResponseResourceGroup | undefined;
   /** The agent that created the repository, while the repository remains under the agent's owner */
@@ -1362,10 +1407,11 @@ export interface AddItemBySlugResponseItemsItemCase1 {
   authorData?: AddItemBySlugResponseItemsItemCase1AuthorData | undefined;
   widgetOutputUrls?: AddItemBySlugResponseItemsItemCase1WidgetOutputUrlsList | undefined;
   isPreRelease?: boolean | undefined;
-  type: string;
+  type: AddItemBySlugResponseItemsItemCase1Type;
 }
 export type AddItemBySlugResponseItemsItemCase2Note = AddItemResponseItemsItemCase0Note;
 export type AddItemBySlugResponseItemsItemCase2GalleryList = Array<string>;
+export type AddItemBySlugResponseItemsItemCase2RepoType = "space";
 export type AddItemBySlugResponseItemsItemCase2Sdk = "gradio" | "docker" | "static" | "streamlit";
 export type AddItemBySlugResponseItemsItemCase2RuntimeStage =
   | "NO_APP_FILE"
@@ -1445,7 +1491,10 @@ export interface AddItemBySlugResponseItemsItemCase2RuntimeHardware {
   current: AddItemBySlugResponseItemsItemCase2RuntimeHardwareCurrent | null;
   requested: AddItemBySlugResponseItemsItemCase2RuntimeHardwareRequested | null;
 }
-export type AddItemBySlugResponseItemsItemCase2RuntimeReplicasRequested = number | string;
+export type AddItemBySlugResponseItemsItemCase2RuntimeReplicasRequestedCase1 = "auto";
+export type AddItemBySlugResponseItemsItemCase2RuntimeReplicasRequested =
+  | number
+  | AddItemBySlugResponseItemsItemCase2RuntimeReplicasRequestedCase1;
 export interface AddItemBySlugResponseItemsItemCase2RuntimeReplicas {
   current?: number | null | undefined;
   requested: AddItemBySlugResponseItemsItemCase2RuntimeReplicasRequested;
@@ -1482,6 +1531,7 @@ export interface AddItemBySlugResponseItemsItemCase2Runtime {
   sha?: string | undefined;
   hotReloading?: AddItemBySlugResponseItemsItemCase2RuntimeHotReloading | undefined;
 }
+export type AddItemBySlugResponseItemsItemCase2OriginRepoAuthorCase0Type = "org";
 export type AddItemBySlugResponseItemsItemCase2OriginRepoAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -1497,10 +1547,12 @@ export interface AddItemBySlugResponseItemsItemCase2OriginRepoAuthorCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: AddItemBySlugResponseItemsItemCase2OriginRepoAuthorCase0Type;
   plan?: AddItemBySlugResponseItemsItemCase2OriginRepoAuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type AddItemBySlugResponseItemsItemCase2OriginRepoAuthorCase1Type = "user";
+export type AddItemBySlugResponseItemsItemCase2OriginRepoAuthorCase1PrimaryOrgType = "org";
 export type AddItemBySlugResponseItemsItemCase2OriginRepoAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -1516,7 +1568,7 @@ export interface AddItemBySlugResponseItemsItemCase2OriginRepoAuthorCase1Primary
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: AddItemBySlugResponseItemsItemCase2OriginRepoAuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: AddItemBySlugResponseItemsItemCase2OriginRepoAuthorCase1PrimaryOrgPlan | undefined;
@@ -1535,7 +1587,7 @@ export interface AddItemBySlugResponseItemsItemCase2OriginRepoAuthorCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: AddItemBySlugResponseItemsItemCase2OriginRepoAuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: AddItemBySlugResponseItemsItemCase2OriginRepoAuthorCase1PrimaryOrg | undefined;
@@ -1551,6 +1603,7 @@ export type AddItemBySlugResponseItemsItemCase2ResourceGroup = AddItemResponseRe
 /** The agent that created the repository, while the repository remains under the agent's owner */
 export type AddItemBySlugResponseItemsItemCase2Agent = AddItemResponseItemsItemCase0Agent;
 export type AddItemBySlugResponseItemsItemCase2TagsList = Array<string>;
+export type AddItemBySlugResponseItemsItemCase2AuthorDataCase0Type = "org";
 export type AddItemBySlugResponseItemsItemCase2AuthorDataCase0Plan =
   | "team"
   | "enterprise"
@@ -1566,10 +1619,12 @@ export interface AddItemBySlugResponseItemsItemCase2AuthorDataCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: AddItemBySlugResponseItemsItemCase2AuthorDataCase0Type;
   plan?: AddItemBySlugResponseItemsItemCase2AuthorDataCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type AddItemBySlugResponseItemsItemCase2AuthorDataCase1Type = "user";
+export type AddItemBySlugResponseItemsItemCase2AuthorDataCase1PrimaryOrgType = "org";
 export type AddItemBySlugResponseItemsItemCase2AuthorDataCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -1585,7 +1640,7 @@ export interface AddItemBySlugResponseItemsItemCase2AuthorDataCase1PrimaryOrg {
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: AddItemBySlugResponseItemsItemCase2AuthorDataCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: AddItemBySlugResponseItemsItemCase2AuthorDataCase1PrimaryOrgPlan | undefined;
@@ -1604,7 +1659,7 @@ export interface AddItemBySlugResponseItemsItemCase2AuthorDataCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: AddItemBySlugResponseItemsItemCase2AuthorDataCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: AddItemBySlugResponseItemsItemCase2AuthorDataCase1PrimaryOrg | undefined;
@@ -1617,6 +1672,7 @@ export type AddItemBySlugResponseItemsItemCase2Visibility =
   | "private"
   | "protected"
   | "protected-listed";
+export type AddItemBySlugResponseItemsItemCase2Type = "space";
 export interface AddItemBySlugResponseItemsItemCase2 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -1633,7 +1689,7 @@ export interface AddItemBySlugResponseItemsItemCase2 {
   likes: number;
   pinned: boolean;
   private: boolean;
-  repoType: string;
+  repoType: AddItemBySlugResponseItemsItemCase2RepoType;
   title: string;
   sdk?: AddItemBySlugResponseItemsItemCase2Sdk | undefined;
   runtime: AddItemBySlugResponseItemsItemCase2Runtime;
@@ -1651,10 +1707,11 @@ export interface AddItemBySlugResponseItemsItemCase2 {
   semanticRelevancyScore?: number | undefined;
   featured: boolean;
   visibility: AddItemBySlugResponseItemsItemCase2Visibility;
-  type: string;
+  type: AddItemBySlugResponseItemsItemCase2Type;
 }
 export type AddItemBySlugResponseItemsItemCase3Note = AddItemResponseItemsItemCase0Note;
 export type AddItemBySlugResponseItemsItemCase3GalleryList = Array<string>;
+export type AddItemBySlugResponseItemsItemCase3Type = "paper";
 export interface AddItemBySlugResponseItemsItemCase3 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -1666,10 +1723,11 @@ export interface AddItemBySlugResponseItemsItemCase3 {
   publishedAt: string;
   thumbnailUrl?: string | undefined;
   isUpvotedByUser?: boolean | undefined;
-  type: string;
+  type: AddItemBySlugResponseItemsItemCase3Type;
 }
 export type AddItemBySlugResponseItemsItemCase4Note = AddItemResponseItemsItemCase0Note;
 export type AddItemBySlugResponseItemsItemCase4GalleryList = Array<string>;
+export type AddItemBySlugResponseItemsItemCase4OwnerCase0Type = "org";
 export type AddItemBySlugResponseItemsItemCase4OwnerCase0Plan =
   | "team"
   | "enterprise"
@@ -1685,10 +1743,12 @@ export interface AddItemBySlugResponseItemsItemCase4OwnerCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: AddItemBySlugResponseItemsItemCase4OwnerCase0Type;
   plan?: AddItemBySlugResponseItemsItemCase4OwnerCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type AddItemBySlugResponseItemsItemCase4OwnerCase1Type = "user";
+export type AddItemBySlugResponseItemsItemCase4OwnerCase1PrimaryOrgType = "org";
 export type AddItemBySlugResponseItemsItemCase4OwnerCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -1704,7 +1764,7 @@ export interface AddItemBySlugResponseItemsItemCase4OwnerCase1PrimaryOrg {
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: AddItemBySlugResponseItemsItemCase4OwnerCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: AddItemBySlugResponseItemsItemCase4OwnerCase1PrimaryOrgPlan | undefined;
@@ -1723,7 +1783,7 @@ export interface AddItemBySlugResponseItemsItemCase4OwnerCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: AddItemBySlugResponseItemsItemCase4OwnerCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: AddItemBySlugResponseItemsItemCase4OwnerCase1PrimaryOrg | undefined;
@@ -1738,6 +1798,7 @@ export type AddItemBySlugResponseItemsItemCase4Theme =
   | "purple"
   | "pink"
   | "indigo";
+export type AddItemBySlugResponseItemsItemCase4Type = "collection";
 export interface AddItemBySlugResponseItemsItemCase4 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -1754,7 +1815,7 @@ export interface AddItemBySlugResponseItemsItemCase4 {
   shareUrl: string;
   id: string;
   numberItems: number;
-  type: string;
+  type: AddItemBySlugResponseItemsItemCase4Type;
 }
 export type AddItemBySlugResponseItemsItemCase5Note = AddItemResponseItemsItemCase0Note;
 export type AddItemBySlugResponseItemsItemCase5GalleryList = Array<string>;
@@ -1770,6 +1831,7 @@ export interface AddItemBySlugResponseItemsItemCase5CdnRegionsItem {
 export type AddItemBySlugResponseItemsItemCase5CdnRegionsList =
   Array<AddItemBySlugResponseItemsItemCase5CdnRegionsItem>;
 export type AddItemBySlugResponseItemsItemCase5ResourceGroup = AddItemResponseResourceGroup;
+export type AddItemBySlugResponseItemsItemCase5Type = "bucket";
 export interface AddItemBySlugResponseItemsItemCase5 {
   _id: unknown;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -1792,7 +1854,7 @@ export interface AddItemBySlugResponseItemsItemCase5 {
   disabled?: AddItemResponseItemsItemCase5Disabled | undefined;
   cdnRegions: AddItemBySlugResponseItemsItemCase5CdnRegionsList;
   resourceGroup?: AddItemResponseResourceGroup | undefined;
-  type: string;
+  type: AddItemBySlugResponseItemsItemCase5Type;
 }
 export type AddItemBySlugResponseItemsItem =
   | AddItemBySlugResponseItemsItemCase0
@@ -1878,6 +1940,7 @@ export interface CreateCollectionRequest {
   /** Assign the collection to a resource group of the owning organization. Only valid for organization-owned collections. */
   resourceGroupId?: string | undefined;
 }
+export type CreateCollectionResponseGatingCase1Case1Mode = "auto";
 export type CreateCollectionResponseGatingCase1Case1ProfileSharingCase0 =
   AddItemResponseGatingCase1Case1ProfileSharingCase0;
 export type CreateCollectionResponseGatingCase1Case1ProfileSharingCase1 =
@@ -1887,10 +1950,11 @@ export type CreateCollectionResponseGatingCase1Case1ProfileSharing =
   | AddItemResponseGatingCase1Case1ProfileSharingCase0
   | AddItemResponseGatingCase1Case1ProfileSharingCase0;
 export interface CreateCollectionResponseGatingCase1Case1 {
-  mode: string;
+  mode: CreateCollectionResponseGatingCase1Case1Mode;
   /** What Hugging Face shares with the repo authors when a user requests access. Defaults to the username and email. */
   profileSharing?: CreateCollectionResponseGatingCase1Case1ProfileSharing | undefined;
 }
+export type CreateCollectionResponseGatingCase1Case2Mode = "manual";
 export type CreateCollectionResponseGatingCase1Case2NotificationsMode = "bulk" | "real-time";
 export interface CreateCollectionResponseGatingCase1Case2Notifications {
   mode: CreateCollectionResponseGatingCase1Case2NotificationsMode;
@@ -1905,7 +1969,7 @@ export type CreateCollectionResponseGatingCase1Case2ProfileSharing =
   | AddItemResponseGatingCase1Case1ProfileSharingCase0
   | AddItemResponseGatingCase1Case1ProfileSharingCase0;
 export interface CreateCollectionResponseGatingCase1Case2 {
-  mode: string;
+  mode: CreateCollectionResponseGatingCase1Case2Mode;
   notifications: CreateCollectionResponseGatingCase1Case2Notifications;
   /** What Hugging Face shares with the repo authors when a user requests access. Defaults to the username and email. */
   profileSharing?: CreateCollectionResponseGatingCase1Case2ProfileSharing | undefined;
@@ -1915,6 +1979,7 @@ export type CreateCollectionResponseGatingCase1 =
   | CreateCollectionResponseGatingCase1Case1
   | CreateCollectionResponseGatingCase1Case2;
 export type CreateCollectionResponseGating = boolean | CreateCollectionResponseGatingCase1;
+export type CreateCollectionResponseOwnerCase0Type = "org";
 export type CreateCollectionResponseOwnerCase0Plan = "team" | "enterprise" | "plus" | "academia";
 export interface CreateCollectionResponseOwnerCase0 {
   /** A hex string of 24 characters representing an ObjectId. */
@@ -1926,10 +1991,12 @@ export interface CreateCollectionResponseOwnerCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: CreateCollectionResponseOwnerCase0Type;
   plan?: CreateCollectionResponseOwnerCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type CreateCollectionResponseOwnerCase1Type = "user";
+export type CreateCollectionResponseOwnerCase1PrimaryOrgType = "org";
 export type CreateCollectionResponseOwnerCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -1945,7 +2012,7 @@ export interface CreateCollectionResponseOwnerCase1PrimaryOrg {
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: CreateCollectionResponseOwnerCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: CreateCollectionResponseOwnerCase1PrimaryOrgPlan | undefined;
@@ -1964,7 +2031,7 @@ export interface CreateCollectionResponseOwnerCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: CreateCollectionResponseOwnerCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: CreateCollectionResponseOwnerCase1PrimaryOrg | undefined;
@@ -2039,6 +2106,7 @@ export interface CreateCollectionResponseItemsItemCase0DatasetsServerInfo {
   formats: CreateCollectionResponseItemsItemCase0DatasetsServerInfoFormatsList;
   modalities: CreateCollectionResponseItemsItemCase0DatasetsServerInfoModalitiesList;
 }
+export type CreateCollectionResponseItemsItemCase0RepoType = "dataset";
 export type CreateCollectionResponseItemsItemCase0GatedCase1 = "auto" | "manual";
 export type CreateCollectionResponseItemsItemCase0Gated =
   | boolean
@@ -2046,6 +2114,7 @@ export type CreateCollectionResponseItemsItemCase0Gated =
 export type CreateCollectionResponseItemsItemCase0ResourceGroup = AddItemResponseResourceGroup;
 /** The agent that created the repository, while the repository remains under the agent's owner */
 export type CreateCollectionResponseItemsItemCase0Agent = AddItemResponseItemsItemCase0Agent;
+export type CreateCollectionResponseItemsItemCase0Type = "dataset";
 export interface CreateCollectionResponseItemsItemCase0 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -2057,7 +2126,7 @@ export interface CreateCollectionResponseItemsItemCase0 {
   likes: number;
   datasetsServerInfo?: CreateCollectionResponseItemsItemCase0DatasetsServerInfo | undefined;
   private: boolean;
-  repoType: string;
+  repoType: CreateCollectionResponseItemsItemCase0RepoType;
   downloads: number;
   gated: CreateCollectionResponseItemsItemCase0Gated;
   lastModified: string;
@@ -2067,7 +2136,7 @@ export interface CreateCollectionResponseItemsItemCase0 {
   isBenchmark?: boolean | undefined;
   isTraces?: boolean | undefined;
   isEnvironment?: boolean | undefined;
-  type: string;
+  type: CreateCollectionResponseItemsItemCase0Type;
 }
 export type CreateCollectionResponseItemsItemCase1Note = AddItemResponseItemsItemCase0Note;
 export type CreateCollectionResponseItemsItemCase1GalleryList = Array<string>;
@@ -2181,6 +2250,8 @@ export type CreateCollectionResponseItemsItemCase1AvailableInferenceProvidersIte
   | "video-to-video"
   | "other"
   | "conversational";
+export type CreateCollectionResponseItemsItemCase1AvailableInferenceProvidersItemAdapterType =
+  "lora";
 export type CreateCollectionResponseItemsItemCase1AvailableInferenceProvidersItemFeatures =
   AddItemResponseItemsItemCase1AvailableInferenceProvidersItemFeatures;
 export interface CreateCollectionResponseItemsItemCase1AvailableInferenceProvidersItem {
@@ -2188,7 +2259,9 @@ export interface CreateCollectionResponseItemsItemCase1AvailableInferenceProvide
   modelStatus: CreateCollectionResponseItemsItemCase1AvailableInferenceProvidersItemModelStatus;
   providerId: string;
   task: CreateCollectionResponseItemsItemCase1AvailableInferenceProvidersItemTask;
-  adapterType?: string | undefined;
+  adapterType?:
+    | CreateCollectionResponseItemsItemCase1AvailableInferenceProvidersItemAdapterType
+    | undefined;
   adapterWeightsPath?: string | undefined;
   features?: AddItemResponseItemsItemCase1AvailableInferenceProvidersItemFeatures | undefined;
   isCheapestPricingOutput: boolean;
@@ -2200,6 +2273,7 @@ export interface CreateCollectionResponseItemsItemCase1AvailableInferenceProvide
 }
 export type CreateCollectionResponseItemsItemCase1AvailableInferenceProvidersList =
   Array<CreateCollectionResponseItemsItemCase1AvailableInferenceProvidersItem>;
+export type CreateCollectionResponseItemsItemCase1RepoType = "model";
 export type CreateCollectionResponseItemsItemCase1GatedCase1 = "auto" | "manual";
 export type CreateCollectionResponseItemsItemCase1Gated =
   | boolean
@@ -2207,6 +2281,7 @@ export type CreateCollectionResponseItemsItemCase1Gated =
 export type CreateCollectionResponseItemsItemCase1ResourceGroup = AddItemResponseResourceGroup;
 /** The agent that created the repository, while the repository remains under the agent's owner */
 export type CreateCollectionResponseItemsItemCase1Agent = AddItemResponseItemsItemCase0Agent;
+export type CreateCollectionResponseItemsItemCase1AuthorDataCase0Type = "org";
 export type CreateCollectionResponseItemsItemCase1AuthorDataCase0Plan =
   | "team"
   | "enterprise"
@@ -2222,10 +2297,12 @@ export interface CreateCollectionResponseItemsItemCase1AuthorDataCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: CreateCollectionResponseItemsItemCase1AuthorDataCase0Type;
   plan?: CreateCollectionResponseItemsItemCase1AuthorDataCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type CreateCollectionResponseItemsItemCase1AuthorDataCase1Type = "user";
+export type CreateCollectionResponseItemsItemCase1AuthorDataCase1PrimaryOrgType = "org";
 export type CreateCollectionResponseItemsItemCase1AuthorDataCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -2241,7 +2318,7 @@ export interface CreateCollectionResponseItemsItemCase1AuthorDataCase1PrimaryOrg
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: CreateCollectionResponseItemsItemCase1AuthorDataCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: CreateCollectionResponseItemsItemCase1AuthorDataCase1PrimaryOrgPlan | undefined;
@@ -2260,7 +2337,7 @@ export interface CreateCollectionResponseItemsItemCase1AuthorDataCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: CreateCollectionResponseItemsItemCase1AuthorDataCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: CreateCollectionResponseItemsItemCase1AuthorDataCase1PrimaryOrg | undefined;
@@ -2269,6 +2346,7 @@ export type CreateCollectionResponseItemsItemCase1AuthorData =
   | CreateCollectionResponseItemsItemCase1AuthorDataCase0
   | CreateCollectionResponseItemsItemCase1AuthorDataCase1;
 export type CreateCollectionResponseItemsItemCase1WidgetOutputUrlsList = Array<string>;
+export type CreateCollectionResponseItemsItemCase1Type = "model";
 export interface CreateCollectionResponseItemsItemCase1 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -2283,7 +2361,7 @@ export interface CreateCollectionResponseItemsItemCase1 {
   likes: number;
   pipeline_tag?: string | undefined;
   private: boolean;
-  repoType: string;
+  repoType: CreateCollectionResponseItemsItemCase1RepoType;
   gated: CreateCollectionResponseItemsItemCase1Gated;
   resourceGroup?: AddItemResponseResourceGroup | undefined;
   /** The agent that created the repository, while the repository remains under the agent's owner */
@@ -2292,10 +2370,11 @@ export interface CreateCollectionResponseItemsItemCase1 {
   authorData?: CreateCollectionResponseItemsItemCase1AuthorData | undefined;
   widgetOutputUrls?: CreateCollectionResponseItemsItemCase1WidgetOutputUrlsList | undefined;
   isPreRelease?: boolean | undefined;
-  type: string;
+  type: CreateCollectionResponseItemsItemCase1Type;
 }
 export type CreateCollectionResponseItemsItemCase2Note = AddItemResponseItemsItemCase0Note;
 export type CreateCollectionResponseItemsItemCase2GalleryList = Array<string>;
+export type CreateCollectionResponseItemsItemCase2RepoType = "space";
 export type CreateCollectionResponseItemsItemCase2Sdk =
   | "gradio"
   | "docker"
@@ -2379,7 +2458,10 @@ export interface CreateCollectionResponseItemsItemCase2RuntimeHardware {
   current: CreateCollectionResponseItemsItemCase2RuntimeHardwareCurrent | null;
   requested: CreateCollectionResponseItemsItemCase2RuntimeHardwareRequested | null;
 }
-export type CreateCollectionResponseItemsItemCase2RuntimeReplicasRequested = number | string;
+export type CreateCollectionResponseItemsItemCase2RuntimeReplicasRequestedCase1 = "auto";
+export type CreateCollectionResponseItemsItemCase2RuntimeReplicasRequested =
+  | number
+  | CreateCollectionResponseItemsItemCase2RuntimeReplicasRequestedCase1;
 export interface CreateCollectionResponseItemsItemCase2RuntimeReplicas {
   current?: number | null | undefined;
   requested: CreateCollectionResponseItemsItemCase2RuntimeReplicasRequested;
@@ -2416,6 +2498,7 @@ export interface CreateCollectionResponseItemsItemCase2Runtime {
   sha?: string | undefined;
   hotReloading?: CreateCollectionResponseItemsItemCase2RuntimeHotReloading | undefined;
 }
+export type CreateCollectionResponseItemsItemCase2OriginRepoAuthorCase0Type = "org";
 export type CreateCollectionResponseItemsItemCase2OriginRepoAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -2431,10 +2514,12 @@ export interface CreateCollectionResponseItemsItemCase2OriginRepoAuthorCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: CreateCollectionResponseItemsItemCase2OriginRepoAuthorCase0Type;
   plan?: CreateCollectionResponseItemsItemCase2OriginRepoAuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type CreateCollectionResponseItemsItemCase2OriginRepoAuthorCase1Type = "user";
+export type CreateCollectionResponseItemsItemCase2OriginRepoAuthorCase1PrimaryOrgType = "org";
 export type CreateCollectionResponseItemsItemCase2OriginRepoAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -2450,7 +2535,7 @@ export interface CreateCollectionResponseItemsItemCase2OriginRepoAuthorCase1Prim
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: CreateCollectionResponseItemsItemCase2OriginRepoAuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: CreateCollectionResponseItemsItemCase2OriginRepoAuthorCase1PrimaryOrgPlan | undefined;
@@ -2471,7 +2556,7 @@ export interface CreateCollectionResponseItemsItemCase2OriginRepoAuthorCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: CreateCollectionResponseItemsItemCase2OriginRepoAuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: CreateCollectionResponseItemsItemCase2OriginRepoAuthorCase1PrimaryOrg | undefined;
@@ -2487,6 +2572,7 @@ export type CreateCollectionResponseItemsItemCase2ResourceGroup = AddItemRespons
 /** The agent that created the repository, while the repository remains under the agent's owner */
 export type CreateCollectionResponseItemsItemCase2Agent = AddItemResponseItemsItemCase0Agent;
 export type CreateCollectionResponseItemsItemCase2TagsList = Array<string>;
+export type CreateCollectionResponseItemsItemCase2AuthorDataCase0Type = "org";
 export type CreateCollectionResponseItemsItemCase2AuthorDataCase0Plan =
   | "team"
   | "enterprise"
@@ -2502,10 +2588,12 @@ export interface CreateCollectionResponseItemsItemCase2AuthorDataCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: CreateCollectionResponseItemsItemCase2AuthorDataCase0Type;
   plan?: CreateCollectionResponseItemsItemCase2AuthorDataCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type CreateCollectionResponseItemsItemCase2AuthorDataCase1Type = "user";
+export type CreateCollectionResponseItemsItemCase2AuthorDataCase1PrimaryOrgType = "org";
 export type CreateCollectionResponseItemsItemCase2AuthorDataCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -2521,7 +2609,7 @@ export interface CreateCollectionResponseItemsItemCase2AuthorDataCase1PrimaryOrg
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: CreateCollectionResponseItemsItemCase2AuthorDataCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: CreateCollectionResponseItemsItemCase2AuthorDataCase1PrimaryOrgPlan | undefined;
@@ -2540,7 +2628,7 @@ export interface CreateCollectionResponseItemsItemCase2AuthorDataCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: CreateCollectionResponseItemsItemCase2AuthorDataCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: CreateCollectionResponseItemsItemCase2AuthorDataCase1PrimaryOrg | undefined;
@@ -2553,6 +2641,7 @@ export type CreateCollectionResponseItemsItemCase2Visibility =
   | "private"
   | "protected"
   | "protected-listed";
+export type CreateCollectionResponseItemsItemCase2Type = "space";
 export interface CreateCollectionResponseItemsItemCase2 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -2569,7 +2658,7 @@ export interface CreateCollectionResponseItemsItemCase2 {
   likes: number;
   pinned: boolean;
   private: boolean;
-  repoType: string;
+  repoType: CreateCollectionResponseItemsItemCase2RepoType;
   title: string;
   sdk?: CreateCollectionResponseItemsItemCase2Sdk | undefined;
   runtime: CreateCollectionResponseItemsItemCase2Runtime;
@@ -2587,10 +2676,11 @@ export interface CreateCollectionResponseItemsItemCase2 {
   semanticRelevancyScore?: number | undefined;
   featured: boolean;
   visibility: CreateCollectionResponseItemsItemCase2Visibility;
-  type: string;
+  type: CreateCollectionResponseItemsItemCase2Type;
 }
 export type CreateCollectionResponseItemsItemCase3Note = AddItemResponseItemsItemCase0Note;
 export type CreateCollectionResponseItemsItemCase3GalleryList = Array<string>;
+export type CreateCollectionResponseItemsItemCase3Type = "paper";
 export interface CreateCollectionResponseItemsItemCase3 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -2602,10 +2692,11 @@ export interface CreateCollectionResponseItemsItemCase3 {
   publishedAt: string;
   thumbnailUrl?: string | undefined;
   isUpvotedByUser?: boolean | undefined;
-  type: string;
+  type: CreateCollectionResponseItemsItemCase3Type;
 }
 export type CreateCollectionResponseItemsItemCase4Note = AddItemResponseItemsItemCase0Note;
 export type CreateCollectionResponseItemsItemCase4GalleryList = Array<string>;
+export type CreateCollectionResponseItemsItemCase4OwnerCase0Type = "org";
 export type CreateCollectionResponseItemsItemCase4OwnerCase0Plan =
   | "team"
   | "enterprise"
@@ -2621,10 +2712,12 @@ export interface CreateCollectionResponseItemsItemCase4OwnerCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: CreateCollectionResponseItemsItemCase4OwnerCase0Type;
   plan?: CreateCollectionResponseItemsItemCase4OwnerCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type CreateCollectionResponseItemsItemCase4OwnerCase1Type = "user";
+export type CreateCollectionResponseItemsItemCase4OwnerCase1PrimaryOrgType = "org";
 export type CreateCollectionResponseItemsItemCase4OwnerCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -2640,7 +2733,7 @@ export interface CreateCollectionResponseItemsItemCase4OwnerCase1PrimaryOrg {
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: CreateCollectionResponseItemsItemCase4OwnerCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: CreateCollectionResponseItemsItemCase4OwnerCase1PrimaryOrgPlan | undefined;
@@ -2659,7 +2752,7 @@ export interface CreateCollectionResponseItemsItemCase4OwnerCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: CreateCollectionResponseItemsItemCase4OwnerCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: CreateCollectionResponseItemsItemCase4OwnerCase1PrimaryOrg | undefined;
@@ -2674,6 +2767,7 @@ export type CreateCollectionResponseItemsItemCase4Theme =
   | "purple"
   | "pink"
   | "indigo";
+export type CreateCollectionResponseItemsItemCase4Type = "collection";
 export interface CreateCollectionResponseItemsItemCase4 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -2690,7 +2784,7 @@ export interface CreateCollectionResponseItemsItemCase4 {
   shareUrl: string;
   id: string;
   numberItems: number;
-  type: string;
+  type: CreateCollectionResponseItemsItemCase4Type;
 }
 export type CreateCollectionResponseItemsItemCase5Note = AddItemResponseItemsItemCase0Note;
 export type CreateCollectionResponseItemsItemCase5GalleryList = Array<string>;
@@ -2706,6 +2800,7 @@ export interface CreateCollectionResponseItemsItemCase5CdnRegionsItem {
 export type CreateCollectionResponseItemsItemCase5CdnRegionsList =
   Array<CreateCollectionResponseItemsItemCase5CdnRegionsItem>;
 export type CreateCollectionResponseItemsItemCase5ResourceGroup = AddItemResponseResourceGroup;
+export type CreateCollectionResponseItemsItemCase5Type = "bucket";
 export interface CreateCollectionResponseItemsItemCase5 {
   _id: unknown;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -2728,7 +2823,7 @@ export interface CreateCollectionResponseItemsItemCase5 {
   disabled?: AddItemResponseItemsItemCase5Disabled | undefined;
   cdnRegions: CreateCollectionResponseItemsItemCase5CdnRegionsList;
   resourceGroup?: AddItemResponseResourceGroup | undefined;
-  type: string;
+  type: CreateCollectionResponseItemsItemCase5Type;
 }
 export type CreateCollectionResponseItemsItem =
   | CreateCollectionResponseItemsItemCase0
@@ -2782,6 +2877,7 @@ export interface GetCollectionRequest {
   slug: string;
   id: string;
 }
+export type GetCollectionResponseGatingCase1Case1Mode = "auto";
 export type GetCollectionResponseGatingCase1Case1ProfileSharingCase0 =
   AddItemResponseGatingCase1Case1ProfileSharingCase0;
 export type GetCollectionResponseGatingCase1Case1ProfileSharingCase1 =
@@ -2791,10 +2887,11 @@ export type GetCollectionResponseGatingCase1Case1ProfileSharing =
   | AddItemResponseGatingCase1Case1ProfileSharingCase0
   | AddItemResponseGatingCase1Case1ProfileSharingCase0;
 export interface GetCollectionResponseGatingCase1Case1 {
-  mode: string;
+  mode: GetCollectionResponseGatingCase1Case1Mode;
   /** What Hugging Face shares with the repo authors when a user requests access. Defaults to the username and email. */
   profileSharing?: GetCollectionResponseGatingCase1Case1ProfileSharing | undefined;
 }
+export type GetCollectionResponseGatingCase1Case2Mode = "manual";
 export type GetCollectionResponseGatingCase1Case2NotificationsMode = "bulk" | "real-time";
 export interface GetCollectionResponseGatingCase1Case2Notifications {
   mode: GetCollectionResponseGatingCase1Case2NotificationsMode;
@@ -2809,7 +2906,7 @@ export type GetCollectionResponseGatingCase1Case2ProfileSharing =
   | AddItemResponseGatingCase1Case1ProfileSharingCase0
   | AddItemResponseGatingCase1Case1ProfileSharingCase0;
 export interface GetCollectionResponseGatingCase1Case2 {
-  mode: string;
+  mode: GetCollectionResponseGatingCase1Case2Mode;
   notifications: GetCollectionResponseGatingCase1Case2Notifications;
   /** What Hugging Face shares with the repo authors when a user requests access. Defaults to the username and email. */
   profileSharing?: GetCollectionResponseGatingCase1Case2ProfileSharing | undefined;
@@ -2819,6 +2916,7 @@ export type GetCollectionResponseGatingCase1 =
   | GetCollectionResponseGatingCase1Case1
   | GetCollectionResponseGatingCase1Case2;
 export type GetCollectionResponseGating = boolean | GetCollectionResponseGatingCase1;
+export type GetCollectionResponseOwnerCase0Type = "org";
 export type GetCollectionResponseOwnerCase0Plan = "team" | "enterprise" | "plus" | "academia";
 export interface GetCollectionResponseOwnerCase0 {
   /** A hex string of 24 characters representing an ObjectId. */
@@ -2830,10 +2928,12 @@ export interface GetCollectionResponseOwnerCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetCollectionResponseOwnerCase0Type;
   plan?: GetCollectionResponseOwnerCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type GetCollectionResponseOwnerCase1Type = "user";
+export type GetCollectionResponseOwnerCase1PrimaryOrgType = "org";
 export type GetCollectionResponseOwnerCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -2849,7 +2949,7 @@ export interface GetCollectionResponseOwnerCase1PrimaryOrg {
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetCollectionResponseOwnerCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: GetCollectionResponseOwnerCase1PrimaryOrgPlan | undefined;
@@ -2868,7 +2968,7 @@ export interface GetCollectionResponseOwnerCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetCollectionResponseOwnerCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: GetCollectionResponseOwnerCase1PrimaryOrg | undefined;
@@ -2937,6 +3037,7 @@ export interface GetCollectionResponseItemsItemCase0DatasetsServerInfo {
   formats: GetCollectionResponseItemsItemCase0DatasetsServerInfoFormatsList;
   modalities: GetCollectionResponseItemsItemCase0DatasetsServerInfoModalitiesList;
 }
+export type GetCollectionResponseItemsItemCase0RepoType = "dataset";
 export type GetCollectionResponseItemsItemCase0GatedCase1 = "auto" | "manual";
 export type GetCollectionResponseItemsItemCase0Gated =
   | boolean
@@ -2944,6 +3045,7 @@ export type GetCollectionResponseItemsItemCase0Gated =
 export type GetCollectionResponseItemsItemCase0ResourceGroup = AddItemResponseResourceGroup;
 /** The agent that created the repository, while the repository remains under the agent's owner */
 export type GetCollectionResponseItemsItemCase0Agent = AddItemResponseItemsItemCase0Agent;
+export type GetCollectionResponseItemsItemCase0Type = "dataset";
 export interface GetCollectionResponseItemsItemCase0 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -2955,7 +3057,7 @@ export interface GetCollectionResponseItemsItemCase0 {
   likes: number;
   datasetsServerInfo?: GetCollectionResponseItemsItemCase0DatasetsServerInfo | undefined;
   private: boolean;
-  repoType: string;
+  repoType: GetCollectionResponseItemsItemCase0RepoType;
   downloads: number;
   gated: GetCollectionResponseItemsItemCase0Gated;
   lastModified: string;
@@ -2965,7 +3067,7 @@ export interface GetCollectionResponseItemsItemCase0 {
   isBenchmark?: boolean | undefined;
   isTraces?: boolean | undefined;
   isEnvironment?: boolean | undefined;
-  type: string;
+  type: GetCollectionResponseItemsItemCase0Type;
 }
 export type GetCollectionResponseItemsItemCase1Note = AddItemResponseItemsItemCase0Note;
 export type GetCollectionResponseItemsItemCase1GalleryList = Array<string>;
@@ -3079,6 +3181,7 @@ export type GetCollectionResponseItemsItemCase1AvailableInferenceProvidersItemTa
   | "video-to-video"
   | "other"
   | "conversational";
+export type GetCollectionResponseItemsItemCase1AvailableInferenceProvidersItemAdapterType = "lora";
 export type GetCollectionResponseItemsItemCase1AvailableInferenceProvidersItemFeatures =
   AddItemResponseItemsItemCase1AvailableInferenceProvidersItemFeatures;
 export interface GetCollectionResponseItemsItemCase1AvailableInferenceProvidersItem {
@@ -3086,7 +3189,9 @@ export interface GetCollectionResponseItemsItemCase1AvailableInferenceProvidersI
   modelStatus: GetCollectionResponseItemsItemCase1AvailableInferenceProvidersItemModelStatus;
   providerId: string;
   task: GetCollectionResponseItemsItemCase1AvailableInferenceProvidersItemTask;
-  adapterType?: string | undefined;
+  adapterType?:
+    | GetCollectionResponseItemsItemCase1AvailableInferenceProvidersItemAdapterType
+    | undefined;
   adapterWeightsPath?: string | undefined;
   features?: AddItemResponseItemsItemCase1AvailableInferenceProvidersItemFeatures | undefined;
   isCheapestPricingOutput: boolean;
@@ -3098,6 +3203,7 @@ export interface GetCollectionResponseItemsItemCase1AvailableInferenceProvidersI
 }
 export type GetCollectionResponseItemsItemCase1AvailableInferenceProvidersList =
   Array<GetCollectionResponseItemsItemCase1AvailableInferenceProvidersItem>;
+export type GetCollectionResponseItemsItemCase1RepoType = "model";
 export type GetCollectionResponseItemsItemCase1GatedCase1 = "auto" | "manual";
 export type GetCollectionResponseItemsItemCase1Gated =
   | boolean
@@ -3105,6 +3211,7 @@ export type GetCollectionResponseItemsItemCase1Gated =
 export type GetCollectionResponseItemsItemCase1ResourceGroup = AddItemResponseResourceGroup;
 /** The agent that created the repository, while the repository remains under the agent's owner */
 export type GetCollectionResponseItemsItemCase1Agent = AddItemResponseItemsItemCase0Agent;
+export type GetCollectionResponseItemsItemCase1AuthorDataCase0Type = "org";
 export type GetCollectionResponseItemsItemCase1AuthorDataCase0Plan =
   | "team"
   | "enterprise"
@@ -3120,10 +3227,12 @@ export interface GetCollectionResponseItemsItemCase1AuthorDataCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetCollectionResponseItemsItemCase1AuthorDataCase0Type;
   plan?: GetCollectionResponseItemsItemCase1AuthorDataCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type GetCollectionResponseItemsItemCase1AuthorDataCase1Type = "user";
+export type GetCollectionResponseItemsItemCase1AuthorDataCase1PrimaryOrgType = "org";
 export type GetCollectionResponseItemsItemCase1AuthorDataCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -3139,7 +3248,7 @@ export interface GetCollectionResponseItemsItemCase1AuthorDataCase1PrimaryOrg {
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetCollectionResponseItemsItemCase1AuthorDataCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: GetCollectionResponseItemsItemCase1AuthorDataCase1PrimaryOrgPlan | undefined;
@@ -3158,7 +3267,7 @@ export interface GetCollectionResponseItemsItemCase1AuthorDataCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetCollectionResponseItemsItemCase1AuthorDataCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: GetCollectionResponseItemsItemCase1AuthorDataCase1PrimaryOrg | undefined;
@@ -3167,6 +3276,7 @@ export type GetCollectionResponseItemsItemCase1AuthorData =
   | GetCollectionResponseItemsItemCase1AuthorDataCase0
   | GetCollectionResponseItemsItemCase1AuthorDataCase1;
 export type GetCollectionResponseItemsItemCase1WidgetOutputUrlsList = Array<string>;
+export type GetCollectionResponseItemsItemCase1Type = "model";
 export interface GetCollectionResponseItemsItemCase1 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -3181,7 +3291,7 @@ export interface GetCollectionResponseItemsItemCase1 {
   likes: number;
   pipeline_tag?: string | undefined;
   private: boolean;
-  repoType: string;
+  repoType: GetCollectionResponseItemsItemCase1RepoType;
   gated: GetCollectionResponseItemsItemCase1Gated;
   resourceGroup?: AddItemResponseResourceGroup | undefined;
   /** The agent that created the repository, while the repository remains under the agent's owner */
@@ -3190,10 +3300,11 @@ export interface GetCollectionResponseItemsItemCase1 {
   authorData?: GetCollectionResponseItemsItemCase1AuthorData | undefined;
   widgetOutputUrls?: GetCollectionResponseItemsItemCase1WidgetOutputUrlsList | undefined;
   isPreRelease?: boolean | undefined;
-  type: string;
+  type: GetCollectionResponseItemsItemCase1Type;
 }
 export type GetCollectionResponseItemsItemCase2Note = AddItemResponseItemsItemCase0Note;
 export type GetCollectionResponseItemsItemCase2GalleryList = Array<string>;
+export type GetCollectionResponseItemsItemCase2RepoType = "space";
 export type GetCollectionResponseItemsItemCase2Sdk = "gradio" | "docker" | "static" | "streamlit";
 export type GetCollectionResponseItemsItemCase2RuntimeStage =
   | "NO_APP_FILE"
@@ -3273,7 +3384,10 @@ export interface GetCollectionResponseItemsItemCase2RuntimeHardware {
   current: GetCollectionResponseItemsItemCase2RuntimeHardwareCurrent | null;
   requested: GetCollectionResponseItemsItemCase2RuntimeHardwareRequested | null;
 }
-export type GetCollectionResponseItemsItemCase2RuntimeReplicasRequested = number | string;
+export type GetCollectionResponseItemsItemCase2RuntimeReplicasRequestedCase1 = "auto";
+export type GetCollectionResponseItemsItemCase2RuntimeReplicasRequested =
+  | number
+  | GetCollectionResponseItemsItemCase2RuntimeReplicasRequestedCase1;
 export interface GetCollectionResponseItemsItemCase2RuntimeReplicas {
   current?: number | null | undefined;
   requested: GetCollectionResponseItemsItemCase2RuntimeReplicasRequested;
@@ -3310,6 +3424,7 @@ export interface GetCollectionResponseItemsItemCase2Runtime {
   sha?: string | undefined;
   hotReloading?: GetCollectionResponseItemsItemCase2RuntimeHotReloading | undefined;
 }
+export type GetCollectionResponseItemsItemCase2OriginRepoAuthorCase0Type = "org";
 export type GetCollectionResponseItemsItemCase2OriginRepoAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -3325,10 +3440,12 @@ export interface GetCollectionResponseItemsItemCase2OriginRepoAuthorCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetCollectionResponseItemsItemCase2OriginRepoAuthorCase0Type;
   plan?: GetCollectionResponseItemsItemCase2OriginRepoAuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type GetCollectionResponseItemsItemCase2OriginRepoAuthorCase1Type = "user";
+export type GetCollectionResponseItemsItemCase2OriginRepoAuthorCase1PrimaryOrgType = "org";
 export type GetCollectionResponseItemsItemCase2OriginRepoAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -3344,7 +3461,7 @@ export interface GetCollectionResponseItemsItemCase2OriginRepoAuthorCase1Primary
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetCollectionResponseItemsItemCase2OriginRepoAuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: GetCollectionResponseItemsItemCase2OriginRepoAuthorCase1PrimaryOrgPlan | undefined;
@@ -3363,7 +3480,7 @@ export interface GetCollectionResponseItemsItemCase2OriginRepoAuthorCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetCollectionResponseItemsItemCase2OriginRepoAuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: GetCollectionResponseItemsItemCase2OriginRepoAuthorCase1PrimaryOrg | undefined;
@@ -3379,6 +3496,7 @@ export type GetCollectionResponseItemsItemCase2ResourceGroup = AddItemResponseRe
 /** The agent that created the repository, while the repository remains under the agent's owner */
 export type GetCollectionResponseItemsItemCase2Agent = AddItemResponseItemsItemCase0Agent;
 export type GetCollectionResponseItemsItemCase2TagsList = Array<string>;
+export type GetCollectionResponseItemsItemCase2AuthorDataCase0Type = "org";
 export type GetCollectionResponseItemsItemCase2AuthorDataCase0Plan =
   | "team"
   | "enterprise"
@@ -3394,10 +3512,12 @@ export interface GetCollectionResponseItemsItemCase2AuthorDataCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetCollectionResponseItemsItemCase2AuthorDataCase0Type;
   plan?: GetCollectionResponseItemsItemCase2AuthorDataCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type GetCollectionResponseItemsItemCase2AuthorDataCase1Type = "user";
+export type GetCollectionResponseItemsItemCase2AuthorDataCase1PrimaryOrgType = "org";
 export type GetCollectionResponseItemsItemCase2AuthorDataCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -3413,7 +3533,7 @@ export interface GetCollectionResponseItemsItemCase2AuthorDataCase1PrimaryOrg {
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetCollectionResponseItemsItemCase2AuthorDataCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: GetCollectionResponseItemsItemCase2AuthorDataCase1PrimaryOrgPlan | undefined;
@@ -3432,7 +3552,7 @@ export interface GetCollectionResponseItemsItemCase2AuthorDataCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetCollectionResponseItemsItemCase2AuthorDataCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: GetCollectionResponseItemsItemCase2AuthorDataCase1PrimaryOrg | undefined;
@@ -3445,6 +3565,7 @@ export type GetCollectionResponseItemsItemCase2Visibility =
   | "private"
   | "protected"
   | "protected-listed";
+export type GetCollectionResponseItemsItemCase2Type = "space";
 export interface GetCollectionResponseItemsItemCase2 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -3461,7 +3582,7 @@ export interface GetCollectionResponseItemsItemCase2 {
   likes: number;
   pinned: boolean;
   private: boolean;
-  repoType: string;
+  repoType: GetCollectionResponseItemsItemCase2RepoType;
   title: string;
   sdk?: GetCollectionResponseItemsItemCase2Sdk | undefined;
   runtime: GetCollectionResponseItemsItemCase2Runtime;
@@ -3479,10 +3600,11 @@ export interface GetCollectionResponseItemsItemCase2 {
   semanticRelevancyScore?: number | undefined;
   featured: boolean;
   visibility: GetCollectionResponseItemsItemCase2Visibility;
-  type: string;
+  type: GetCollectionResponseItemsItemCase2Type;
 }
 export type GetCollectionResponseItemsItemCase3Note = AddItemResponseItemsItemCase0Note;
 export type GetCollectionResponseItemsItemCase3GalleryList = Array<string>;
+export type GetCollectionResponseItemsItemCase3Type = "paper";
 export interface GetCollectionResponseItemsItemCase3 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -3494,10 +3616,11 @@ export interface GetCollectionResponseItemsItemCase3 {
   publishedAt: string;
   thumbnailUrl?: string | undefined;
   isUpvotedByUser?: boolean | undefined;
-  type: string;
+  type: GetCollectionResponseItemsItemCase3Type;
 }
 export type GetCollectionResponseItemsItemCase4Note = AddItemResponseItemsItemCase0Note;
 export type GetCollectionResponseItemsItemCase4GalleryList = Array<string>;
+export type GetCollectionResponseItemsItemCase4OwnerCase0Type = "org";
 export type GetCollectionResponseItemsItemCase4OwnerCase0Plan =
   | "team"
   | "enterprise"
@@ -3513,10 +3636,12 @@ export interface GetCollectionResponseItemsItemCase4OwnerCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetCollectionResponseItemsItemCase4OwnerCase0Type;
   plan?: GetCollectionResponseItemsItemCase4OwnerCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type GetCollectionResponseItemsItemCase4OwnerCase1Type = "user";
+export type GetCollectionResponseItemsItemCase4OwnerCase1PrimaryOrgType = "org";
 export type GetCollectionResponseItemsItemCase4OwnerCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -3532,7 +3657,7 @@ export interface GetCollectionResponseItemsItemCase4OwnerCase1PrimaryOrg {
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetCollectionResponseItemsItemCase4OwnerCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: GetCollectionResponseItemsItemCase4OwnerCase1PrimaryOrgPlan | undefined;
@@ -3551,7 +3676,7 @@ export interface GetCollectionResponseItemsItemCase4OwnerCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetCollectionResponseItemsItemCase4OwnerCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: GetCollectionResponseItemsItemCase4OwnerCase1PrimaryOrg | undefined;
@@ -3566,6 +3691,7 @@ export type GetCollectionResponseItemsItemCase4Theme =
   | "purple"
   | "pink"
   | "indigo";
+export type GetCollectionResponseItemsItemCase4Type = "collection";
 export interface GetCollectionResponseItemsItemCase4 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -3582,7 +3708,7 @@ export interface GetCollectionResponseItemsItemCase4 {
   shareUrl: string;
   id: string;
   numberItems: number;
-  type: string;
+  type: GetCollectionResponseItemsItemCase4Type;
 }
 export type GetCollectionResponseItemsItemCase5Note = AddItemResponseItemsItemCase0Note;
 export type GetCollectionResponseItemsItemCase5GalleryList = Array<string>;
@@ -3598,6 +3724,7 @@ export interface GetCollectionResponseItemsItemCase5CdnRegionsItem {
 export type GetCollectionResponseItemsItemCase5CdnRegionsList =
   Array<GetCollectionResponseItemsItemCase5CdnRegionsItem>;
 export type GetCollectionResponseItemsItemCase5ResourceGroup = AddItemResponseResourceGroup;
+export type GetCollectionResponseItemsItemCase5Type = "bucket";
 export interface GetCollectionResponseItemsItemCase5 {
   _id: unknown;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -3620,7 +3747,7 @@ export interface GetCollectionResponseItemsItemCase5 {
   disabled?: AddItemResponseItemsItemCase5Disabled | undefined;
   cdnRegions: GetCollectionResponseItemsItemCase5CdnRegionsList;
   resourceGroup?: AddItemResponseResourceGroup | undefined;
-  type: string;
+  type: GetCollectionResponseItemsItemCase5Type;
 }
 export type GetCollectionResponseItemsItem =
   | GetCollectionResponseItemsItemCase0
@@ -3650,6 +3777,7 @@ export interface GetCollectionBySlugRequest {
   namespace: string;
   slug: string;
 }
+export type GetCollectionBySlugResponseGatingCase1Case1Mode = "auto";
 export type GetCollectionBySlugResponseGatingCase1Case1ProfileSharingCase0 =
   AddItemResponseGatingCase1Case1ProfileSharingCase0;
 export type GetCollectionBySlugResponseGatingCase1Case1ProfileSharingCase1 =
@@ -3659,10 +3787,11 @@ export type GetCollectionBySlugResponseGatingCase1Case1ProfileSharing =
   | AddItemResponseGatingCase1Case1ProfileSharingCase0
   | AddItemResponseGatingCase1Case1ProfileSharingCase0;
 export interface GetCollectionBySlugResponseGatingCase1Case1 {
-  mode: string;
+  mode: GetCollectionBySlugResponseGatingCase1Case1Mode;
   /** What Hugging Face shares with the repo authors when a user requests access. Defaults to the username and email. */
   profileSharing?: GetCollectionBySlugResponseGatingCase1Case1ProfileSharing | undefined;
 }
+export type GetCollectionBySlugResponseGatingCase1Case2Mode = "manual";
 export type GetCollectionBySlugResponseGatingCase1Case2NotificationsMode = "bulk" | "real-time";
 export interface GetCollectionBySlugResponseGatingCase1Case2Notifications {
   mode: GetCollectionBySlugResponseGatingCase1Case2NotificationsMode;
@@ -3677,7 +3806,7 @@ export type GetCollectionBySlugResponseGatingCase1Case2ProfileSharing =
   | AddItemResponseGatingCase1Case1ProfileSharingCase0
   | AddItemResponseGatingCase1Case1ProfileSharingCase0;
 export interface GetCollectionBySlugResponseGatingCase1Case2 {
-  mode: string;
+  mode: GetCollectionBySlugResponseGatingCase1Case2Mode;
   notifications: GetCollectionBySlugResponseGatingCase1Case2Notifications;
   /** What Hugging Face shares with the repo authors when a user requests access. Defaults to the username and email. */
   profileSharing?: GetCollectionBySlugResponseGatingCase1Case2ProfileSharing | undefined;
@@ -3687,6 +3816,7 @@ export type GetCollectionBySlugResponseGatingCase1 =
   | GetCollectionBySlugResponseGatingCase1Case1
   | GetCollectionBySlugResponseGatingCase1Case2;
 export type GetCollectionBySlugResponseGating = boolean | GetCollectionBySlugResponseGatingCase1;
+export type GetCollectionBySlugResponseOwnerCase0Type = "org";
 export type GetCollectionBySlugResponseOwnerCase0Plan = "team" | "enterprise" | "plus" | "academia";
 export interface GetCollectionBySlugResponseOwnerCase0 {
   /** A hex string of 24 characters representing an ObjectId. */
@@ -3698,10 +3828,12 @@ export interface GetCollectionBySlugResponseOwnerCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetCollectionBySlugResponseOwnerCase0Type;
   plan?: GetCollectionBySlugResponseOwnerCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type GetCollectionBySlugResponseOwnerCase1Type = "user";
+export type GetCollectionBySlugResponseOwnerCase1PrimaryOrgType = "org";
 export type GetCollectionBySlugResponseOwnerCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -3717,7 +3849,7 @@ export interface GetCollectionBySlugResponseOwnerCase1PrimaryOrg {
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetCollectionBySlugResponseOwnerCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: GetCollectionBySlugResponseOwnerCase1PrimaryOrgPlan | undefined;
@@ -3736,7 +3868,7 @@ export interface GetCollectionBySlugResponseOwnerCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetCollectionBySlugResponseOwnerCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: GetCollectionBySlugResponseOwnerCase1PrimaryOrg | undefined;
@@ -3811,6 +3943,7 @@ export interface GetCollectionBySlugResponseItemsItemCase0DatasetsServerInfo {
   formats: GetCollectionBySlugResponseItemsItemCase0DatasetsServerInfoFormatsList;
   modalities: GetCollectionBySlugResponseItemsItemCase0DatasetsServerInfoModalitiesList;
 }
+export type GetCollectionBySlugResponseItemsItemCase0RepoType = "dataset";
 export type GetCollectionBySlugResponseItemsItemCase0GatedCase1 = "auto" | "manual";
 export type GetCollectionBySlugResponseItemsItemCase0Gated =
   | boolean
@@ -3818,6 +3951,7 @@ export type GetCollectionBySlugResponseItemsItemCase0Gated =
 export type GetCollectionBySlugResponseItemsItemCase0ResourceGroup = AddItemResponseResourceGroup;
 /** The agent that created the repository, while the repository remains under the agent's owner */
 export type GetCollectionBySlugResponseItemsItemCase0Agent = AddItemResponseItemsItemCase0Agent;
+export type GetCollectionBySlugResponseItemsItemCase0Type = "dataset";
 export interface GetCollectionBySlugResponseItemsItemCase0 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -3829,7 +3963,7 @@ export interface GetCollectionBySlugResponseItemsItemCase0 {
   likes: number;
   datasetsServerInfo?: GetCollectionBySlugResponseItemsItemCase0DatasetsServerInfo | undefined;
   private: boolean;
-  repoType: string;
+  repoType: GetCollectionBySlugResponseItemsItemCase0RepoType;
   downloads: number;
   gated: GetCollectionBySlugResponseItemsItemCase0Gated;
   lastModified: string;
@@ -3839,7 +3973,7 @@ export interface GetCollectionBySlugResponseItemsItemCase0 {
   isBenchmark?: boolean | undefined;
   isTraces?: boolean | undefined;
   isEnvironment?: boolean | undefined;
-  type: string;
+  type: GetCollectionBySlugResponseItemsItemCase0Type;
 }
 export type GetCollectionBySlugResponseItemsItemCase1Note = AddItemResponseItemsItemCase0Note;
 export type GetCollectionBySlugResponseItemsItemCase1GalleryList = Array<string>;
@@ -3953,6 +4087,8 @@ export type GetCollectionBySlugResponseItemsItemCase1AvailableInferenceProviders
   | "video-to-video"
   | "other"
   | "conversational";
+export type GetCollectionBySlugResponseItemsItemCase1AvailableInferenceProvidersItemAdapterType =
+  "lora";
 export type GetCollectionBySlugResponseItemsItemCase1AvailableInferenceProvidersItemFeatures =
   AddItemResponseItemsItemCase1AvailableInferenceProvidersItemFeatures;
 export interface GetCollectionBySlugResponseItemsItemCase1AvailableInferenceProvidersItem {
@@ -3960,7 +4096,9 @@ export interface GetCollectionBySlugResponseItemsItemCase1AvailableInferenceProv
   modelStatus: GetCollectionBySlugResponseItemsItemCase1AvailableInferenceProvidersItemModelStatus;
   providerId: string;
   task: GetCollectionBySlugResponseItemsItemCase1AvailableInferenceProvidersItemTask;
-  adapterType?: string | undefined;
+  adapterType?:
+    | GetCollectionBySlugResponseItemsItemCase1AvailableInferenceProvidersItemAdapterType
+    | undefined;
   adapterWeightsPath?: string | undefined;
   features?: AddItemResponseItemsItemCase1AvailableInferenceProvidersItemFeatures | undefined;
   isCheapestPricingOutput: boolean;
@@ -3972,6 +4110,7 @@ export interface GetCollectionBySlugResponseItemsItemCase1AvailableInferenceProv
 }
 export type GetCollectionBySlugResponseItemsItemCase1AvailableInferenceProvidersList =
   Array<GetCollectionBySlugResponseItemsItemCase1AvailableInferenceProvidersItem>;
+export type GetCollectionBySlugResponseItemsItemCase1RepoType = "model";
 export type GetCollectionBySlugResponseItemsItemCase1GatedCase1 = "auto" | "manual";
 export type GetCollectionBySlugResponseItemsItemCase1Gated =
   | boolean
@@ -3979,6 +4118,7 @@ export type GetCollectionBySlugResponseItemsItemCase1Gated =
 export type GetCollectionBySlugResponseItemsItemCase1ResourceGroup = AddItemResponseResourceGroup;
 /** The agent that created the repository, while the repository remains under the agent's owner */
 export type GetCollectionBySlugResponseItemsItemCase1Agent = AddItemResponseItemsItemCase0Agent;
+export type GetCollectionBySlugResponseItemsItemCase1AuthorDataCase0Type = "org";
 export type GetCollectionBySlugResponseItemsItemCase1AuthorDataCase0Plan =
   | "team"
   | "enterprise"
@@ -3994,10 +4134,12 @@ export interface GetCollectionBySlugResponseItemsItemCase1AuthorDataCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetCollectionBySlugResponseItemsItemCase1AuthorDataCase0Type;
   plan?: GetCollectionBySlugResponseItemsItemCase1AuthorDataCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type GetCollectionBySlugResponseItemsItemCase1AuthorDataCase1Type = "user";
+export type GetCollectionBySlugResponseItemsItemCase1AuthorDataCase1PrimaryOrgType = "org";
 export type GetCollectionBySlugResponseItemsItemCase1AuthorDataCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -4013,7 +4155,7 @@ export interface GetCollectionBySlugResponseItemsItemCase1AuthorDataCase1Primary
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetCollectionBySlugResponseItemsItemCase1AuthorDataCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: GetCollectionBySlugResponseItemsItemCase1AuthorDataCase1PrimaryOrgPlan | undefined;
@@ -4032,7 +4174,7 @@ export interface GetCollectionBySlugResponseItemsItemCase1AuthorDataCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetCollectionBySlugResponseItemsItemCase1AuthorDataCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: GetCollectionBySlugResponseItemsItemCase1AuthorDataCase1PrimaryOrg | undefined;
@@ -4041,6 +4183,7 @@ export type GetCollectionBySlugResponseItemsItemCase1AuthorData =
   | GetCollectionBySlugResponseItemsItemCase1AuthorDataCase0
   | GetCollectionBySlugResponseItemsItemCase1AuthorDataCase1;
 export type GetCollectionBySlugResponseItemsItemCase1WidgetOutputUrlsList = Array<string>;
+export type GetCollectionBySlugResponseItemsItemCase1Type = "model";
 export interface GetCollectionBySlugResponseItemsItemCase1 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -4055,7 +4198,7 @@ export interface GetCollectionBySlugResponseItemsItemCase1 {
   likes: number;
   pipeline_tag?: string | undefined;
   private: boolean;
-  repoType: string;
+  repoType: GetCollectionBySlugResponseItemsItemCase1RepoType;
   gated: GetCollectionBySlugResponseItemsItemCase1Gated;
   resourceGroup?: AddItemResponseResourceGroup | undefined;
   /** The agent that created the repository, while the repository remains under the agent's owner */
@@ -4064,10 +4207,11 @@ export interface GetCollectionBySlugResponseItemsItemCase1 {
   authorData?: GetCollectionBySlugResponseItemsItemCase1AuthorData | undefined;
   widgetOutputUrls?: GetCollectionBySlugResponseItemsItemCase1WidgetOutputUrlsList | undefined;
   isPreRelease?: boolean | undefined;
-  type: string;
+  type: GetCollectionBySlugResponseItemsItemCase1Type;
 }
 export type GetCollectionBySlugResponseItemsItemCase2Note = AddItemResponseItemsItemCase0Note;
 export type GetCollectionBySlugResponseItemsItemCase2GalleryList = Array<string>;
+export type GetCollectionBySlugResponseItemsItemCase2RepoType = "space";
 export type GetCollectionBySlugResponseItemsItemCase2Sdk =
   | "gradio"
   | "docker"
@@ -4151,7 +4295,10 @@ export interface GetCollectionBySlugResponseItemsItemCase2RuntimeHardware {
   current: GetCollectionBySlugResponseItemsItemCase2RuntimeHardwareCurrent | null;
   requested: GetCollectionBySlugResponseItemsItemCase2RuntimeHardwareRequested | null;
 }
-export type GetCollectionBySlugResponseItemsItemCase2RuntimeReplicasRequested = number | string;
+export type GetCollectionBySlugResponseItemsItemCase2RuntimeReplicasRequestedCase1 = "auto";
+export type GetCollectionBySlugResponseItemsItemCase2RuntimeReplicasRequested =
+  | number
+  | GetCollectionBySlugResponseItemsItemCase2RuntimeReplicasRequestedCase1;
 export interface GetCollectionBySlugResponseItemsItemCase2RuntimeReplicas {
   current?: number | null | undefined;
   requested: GetCollectionBySlugResponseItemsItemCase2RuntimeReplicasRequested;
@@ -4188,6 +4335,7 @@ export interface GetCollectionBySlugResponseItemsItemCase2Runtime {
   sha?: string | undefined;
   hotReloading?: GetCollectionBySlugResponseItemsItemCase2RuntimeHotReloading | undefined;
 }
+export type GetCollectionBySlugResponseItemsItemCase2OriginRepoAuthorCase0Type = "org";
 export type GetCollectionBySlugResponseItemsItemCase2OriginRepoAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -4203,10 +4351,12 @@ export interface GetCollectionBySlugResponseItemsItemCase2OriginRepoAuthorCase0 
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetCollectionBySlugResponseItemsItemCase2OriginRepoAuthorCase0Type;
   plan?: GetCollectionBySlugResponseItemsItemCase2OriginRepoAuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type GetCollectionBySlugResponseItemsItemCase2OriginRepoAuthorCase1Type = "user";
+export type GetCollectionBySlugResponseItemsItemCase2OriginRepoAuthorCase1PrimaryOrgType = "org";
 export type GetCollectionBySlugResponseItemsItemCase2OriginRepoAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -4222,7 +4372,7 @@ export interface GetCollectionBySlugResponseItemsItemCase2OriginRepoAuthorCase1P
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetCollectionBySlugResponseItemsItemCase2OriginRepoAuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: GetCollectionBySlugResponseItemsItemCase2OriginRepoAuthorCase1PrimaryOrgPlan | undefined;
@@ -4243,7 +4393,7 @@ export interface GetCollectionBySlugResponseItemsItemCase2OriginRepoAuthorCase1 
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetCollectionBySlugResponseItemsItemCase2OriginRepoAuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: GetCollectionBySlugResponseItemsItemCase2OriginRepoAuthorCase1PrimaryOrg | undefined;
@@ -4259,6 +4409,7 @@ export type GetCollectionBySlugResponseItemsItemCase2ResourceGroup = AddItemResp
 /** The agent that created the repository, while the repository remains under the agent's owner */
 export type GetCollectionBySlugResponseItemsItemCase2Agent = AddItemResponseItemsItemCase0Agent;
 export type GetCollectionBySlugResponseItemsItemCase2TagsList = Array<string>;
+export type GetCollectionBySlugResponseItemsItemCase2AuthorDataCase0Type = "org";
 export type GetCollectionBySlugResponseItemsItemCase2AuthorDataCase0Plan =
   | "team"
   | "enterprise"
@@ -4274,10 +4425,12 @@ export interface GetCollectionBySlugResponseItemsItemCase2AuthorDataCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetCollectionBySlugResponseItemsItemCase2AuthorDataCase0Type;
   plan?: GetCollectionBySlugResponseItemsItemCase2AuthorDataCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type GetCollectionBySlugResponseItemsItemCase2AuthorDataCase1Type = "user";
+export type GetCollectionBySlugResponseItemsItemCase2AuthorDataCase1PrimaryOrgType = "org";
 export type GetCollectionBySlugResponseItemsItemCase2AuthorDataCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -4293,7 +4446,7 @@ export interface GetCollectionBySlugResponseItemsItemCase2AuthorDataCase1Primary
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetCollectionBySlugResponseItemsItemCase2AuthorDataCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: GetCollectionBySlugResponseItemsItemCase2AuthorDataCase1PrimaryOrgPlan | undefined;
@@ -4312,7 +4465,7 @@ export interface GetCollectionBySlugResponseItemsItemCase2AuthorDataCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetCollectionBySlugResponseItemsItemCase2AuthorDataCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: GetCollectionBySlugResponseItemsItemCase2AuthorDataCase1PrimaryOrg | undefined;
@@ -4325,6 +4478,7 @@ export type GetCollectionBySlugResponseItemsItemCase2Visibility =
   | "private"
   | "protected"
   | "protected-listed";
+export type GetCollectionBySlugResponseItemsItemCase2Type = "space";
 export interface GetCollectionBySlugResponseItemsItemCase2 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -4341,7 +4495,7 @@ export interface GetCollectionBySlugResponseItemsItemCase2 {
   likes: number;
   pinned: boolean;
   private: boolean;
-  repoType: string;
+  repoType: GetCollectionBySlugResponseItemsItemCase2RepoType;
   title: string;
   sdk?: GetCollectionBySlugResponseItemsItemCase2Sdk | undefined;
   runtime: GetCollectionBySlugResponseItemsItemCase2Runtime;
@@ -4359,10 +4513,11 @@ export interface GetCollectionBySlugResponseItemsItemCase2 {
   semanticRelevancyScore?: number | undefined;
   featured: boolean;
   visibility: GetCollectionBySlugResponseItemsItemCase2Visibility;
-  type: string;
+  type: GetCollectionBySlugResponseItemsItemCase2Type;
 }
 export type GetCollectionBySlugResponseItemsItemCase3Note = AddItemResponseItemsItemCase0Note;
 export type GetCollectionBySlugResponseItemsItemCase3GalleryList = Array<string>;
+export type GetCollectionBySlugResponseItemsItemCase3Type = "paper";
 export interface GetCollectionBySlugResponseItemsItemCase3 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -4374,10 +4529,11 @@ export interface GetCollectionBySlugResponseItemsItemCase3 {
   publishedAt: string;
   thumbnailUrl?: string | undefined;
   isUpvotedByUser?: boolean | undefined;
-  type: string;
+  type: GetCollectionBySlugResponseItemsItemCase3Type;
 }
 export type GetCollectionBySlugResponseItemsItemCase4Note = AddItemResponseItemsItemCase0Note;
 export type GetCollectionBySlugResponseItemsItemCase4GalleryList = Array<string>;
+export type GetCollectionBySlugResponseItemsItemCase4OwnerCase0Type = "org";
 export type GetCollectionBySlugResponseItemsItemCase4OwnerCase0Plan =
   | "team"
   | "enterprise"
@@ -4393,10 +4549,12 @@ export interface GetCollectionBySlugResponseItemsItemCase4OwnerCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetCollectionBySlugResponseItemsItemCase4OwnerCase0Type;
   plan?: GetCollectionBySlugResponseItemsItemCase4OwnerCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type GetCollectionBySlugResponseItemsItemCase4OwnerCase1Type = "user";
+export type GetCollectionBySlugResponseItemsItemCase4OwnerCase1PrimaryOrgType = "org";
 export type GetCollectionBySlugResponseItemsItemCase4OwnerCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -4412,7 +4570,7 @@ export interface GetCollectionBySlugResponseItemsItemCase4OwnerCase1PrimaryOrg {
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetCollectionBySlugResponseItemsItemCase4OwnerCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: GetCollectionBySlugResponseItemsItemCase4OwnerCase1PrimaryOrgPlan | undefined;
@@ -4431,7 +4589,7 @@ export interface GetCollectionBySlugResponseItemsItemCase4OwnerCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetCollectionBySlugResponseItemsItemCase4OwnerCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: GetCollectionBySlugResponseItemsItemCase4OwnerCase1PrimaryOrg | undefined;
@@ -4446,6 +4604,7 @@ export type GetCollectionBySlugResponseItemsItemCase4Theme =
   | "purple"
   | "pink"
   | "indigo";
+export type GetCollectionBySlugResponseItemsItemCase4Type = "collection";
 export interface GetCollectionBySlugResponseItemsItemCase4 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -4462,7 +4621,7 @@ export interface GetCollectionBySlugResponseItemsItemCase4 {
   shareUrl: string;
   id: string;
   numberItems: number;
-  type: string;
+  type: GetCollectionBySlugResponseItemsItemCase4Type;
 }
 export type GetCollectionBySlugResponseItemsItemCase5Note = AddItemResponseItemsItemCase0Note;
 export type GetCollectionBySlugResponseItemsItemCase5GalleryList = Array<string>;
@@ -4479,6 +4638,7 @@ export interface GetCollectionBySlugResponseItemsItemCase5CdnRegionsItem {
 export type GetCollectionBySlugResponseItemsItemCase5CdnRegionsList =
   Array<GetCollectionBySlugResponseItemsItemCase5CdnRegionsItem>;
 export type GetCollectionBySlugResponseItemsItemCase5ResourceGroup = AddItemResponseResourceGroup;
+export type GetCollectionBySlugResponseItemsItemCase5Type = "bucket";
 export interface GetCollectionBySlugResponseItemsItemCase5 {
   _id: unknown;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -4501,7 +4661,7 @@ export interface GetCollectionBySlugResponseItemsItemCase5 {
   disabled?: AddItemResponseItemsItemCase5Disabled | undefined;
   cdnRegions: GetCollectionBySlugResponseItemsItemCase5CdnRegionsList;
   resourceGroup?: AddItemResponseResourceGroup | undefined;
-  type: string;
+  type: GetCollectionBySlugResponseItemsItemCase5Type;
 }
 export type GetCollectionBySlugResponseItemsItem =
   | GetCollectionBySlugResponseItemsItemCase0
@@ -4566,6 +4726,7 @@ export interface GetCollectionsRequest {
   expand?: string | undefined;
   limit?: number | undefined;
 }
+export type GetCollectionsResponseBodyCase0ItemGatingCase1Case1Mode = "auto";
 export type GetCollectionsResponseBodyCase0ItemGatingCase1Case1ProfileSharingCase0 =
   AddItemResponseGatingCase1Case1ProfileSharingCase0;
 export type GetCollectionsResponseBodyCase0ItemGatingCase1Case1ProfileSharingCase1 =
@@ -4575,10 +4736,11 @@ export type GetCollectionsResponseBodyCase0ItemGatingCase1Case1ProfileSharing =
   | AddItemResponseGatingCase1Case1ProfileSharingCase0
   | AddItemResponseGatingCase1Case1ProfileSharingCase0;
 export interface GetCollectionsResponseBodyCase0ItemGatingCase1Case1 {
-  mode: string;
+  mode: GetCollectionsResponseBodyCase0ItemGatingCase1Case1Mode;
   /** What Hugging Face shares with the repo authors when a user requests access. Defaults to the username and email. */
   profileSharing?: GetCollectionsResponseBodyCase0ItemGatingCase1Case1ProfileSharing | undefined;
 }
+export type GetCollectionsResponseBodyCase0ItemGatingCase1Case2Mode = "manual";
 export type GetCollectionsResponseBodyCase0ItemGatingCase1Case2NotificationsMode =
   | "bulk"
   | "real-time";
@@ -4595,7 +4757,7 @@ export type GetCollectionsResponseBodyCase0ItemGatingCase1Case2ProfileSharing =
   | AddItemResponseGatingCase1Case1ProfileSharingCase0
   | AddItemResponseGatingCase1Case1ProfileSharingCase0;
 export interface GetCollectionsResponseBodyCase0ItemGatingCase1Case2 {
-  mode: string;
+  mode: GetCollectionsResponseBodyCase0ItemGatingCase1Case2Mode;
   notifications: GetCollectionsResponseBodyCase0ItemGatingCase1Case2Notifications;
   /** What Hugging Face shares with the repo authors when a user requests access. Defaults to the username and email. */
   profileSharing?: GetCollectionsResponseBodyCase0ItemGatingCase1Case2ProfileSharing | undefined;
@@ -4607,6 +4769,7 @@ export type GetCollectionsResponseBodyCase0ItemGatingCase1 =
 export type GetCollectionsResponseBodyCase0ItemGating =
   | boolean
   | GetCollectionsResponseBodyCase0ItemGatingCase1;
+export type GetCollectionsResponseBodyCase0ItemOwnerCase0Type = "org";
 export type GetCollectionsResponseBodyCase0ItemOwnerCase0Plan =
   | "team"
   | "enterprise"
@@ -4622,10 +4785,12 @@ export interface GetCollectionsResponseBodyCase0ItemOwnerCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetCollectionsResponseBodyCase0ItemOwnerCase0Type;
   plan?: GetCollectionsResponseBodyCase0ItemOwnerCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type GetCollectionsResponseBodyCase0ItemOwnerCase1Type = "user";
+export type GetCollectionsResponseBodyCase0ItemOwnerCase1PrimaryOrgType = "org";
 export type GetCollectionsResponseBodyCase0ItemOwnerCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -4641,7 +4806,7 @@ export interface GetCollectionsResponseBodyCase0ItemOwnerCase1PrimaryOrg {
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetCollectionsResponseBodyCase0ItemOwnerCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: GetCollectionsResponseBodyCase0ItemOwnerCase1PrimaryOrgPlan | undefined;
@@ -4660,7 +4825,7 @@ export interface GetCollectionsResponseBodyCase0ItemOwnerCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetCollectionsResponseBodyCase0ItemOwnerCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: GetCollectionsResponseBodyCase0ItemOwnerCase1PrimaryOrg | undefined;
@@ -4736,6 +4901,7 @@ export interface GetCollectionsResponseBodyCase0ItemItemsItemCase0DatasetsServer
   formats: GetCollectionsResponseBodyCase0ItemItemsItemCase0DatasetsServerInfoFormatsList;
   modalities: GetCollectionsResponseBodyCase0ItemItemsItemCase0DatasetsServerInfoModalitiesList;
 }
+export type GetCollectionsResponseBodyCase0ItemItemsItemCase0RepoType = "dataset";
 export type GetCollectionsResponseBodyCase0ItemItemsItemCase0GatedCase1 = "auto" | "manual";
 export type GetCollectionsResponseBodyCase0ItemItemsItemCase0Gated =
   | boolean
@@ -4745,6 +4911,7 @@ export type GetCollectionsResponseBodyCase0ItemItemsItemCase0ResourceGroup =
 /** The agent that created the repository, while the repository remains under the agent's owner */
 export type GetCollectionsResponseBodyCase0ItemItemsItemCase0Agent =
   AddItemResponseItemsItemCase0Agent;
+export type GetCollectionsResponseBodyCase0ItemItemsItemCase0Type = "dataset";
 export interface GetCollectionsResponseBodyCase0ItemItemsItemCase0 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -4758,7 +4925,7 @@ export interface GetCollectionsResponseBodyCase0ItemItemsItemCase0 {
     | GetCollectionsResponseBodyCase0ItemItemsItemCase0DatasetsServerInfo
     | undefined;
   private: boolean;
-  repoType: string;
+  repoType: GetCollectionsResponseBodyCase0ItemItemsItemCase0RepoType;
   downloads: number;
   gated: GetCollectionsResponseBodyCase0ItemItemsItemCase0Gated;
   lastModified: string;
@@ -4768,7 +4935,7 @@ export interface GetCollectionsResponseBodyCase0ItemItemsItemCase0 {
   isBenchmark?: boolean | undefined;
   isTraces?: boolean | undefined;
   isEnvironment?: boolean | undefined;
-  type: string;
+  type: GetCollectionsResponseBodyCase0ItemItemsItemCase0Type;
 }
 export type GetCollectionsResponseBodyCase0ItemItemsItemCase1Note =
   AddItemResponseItemsItemCase0Note;
@@ -4883,6 +5050,8 @@ export type GetCollectionsResponseBodyCase0ItemItemsItemCase1AvailableInferenceP
   | "video-to-video"
   | "other"
   | "conversational";
+export type GetCollectionsResponseBodyCase0ItemItemsItemCase1AvailableInferenceProvidersItemAdapterType =
+  "lora";
 export type GetCollectionsResponseBodyCase0ItemItemsItemCase1AvailableInferenceProvidersItemFeatures =
   AddItemResponseItemsItemCase1AvailableInferenceProvidersItemFeatures;
 export interface GetCollectionsResponseBodyCase0ItemItemsItemCase1AvailableInferenceProvidersItem {
@@ -4890,7 +5059,9 @@ export interface GetCollectionsResponseBodyCase0ItemItemsItemCase1AvailableInfer
   modelStatus: GetCollectionsResponseBodyCase0ItemItemsItemCase1AvailableInferenceProvidersItemModelStatus;
   providerId: string;
   task: GetCollectionsResponseBodyCase0ItemItemsItemCase1AvailableInferenceProvidersItemTask;
-  adapterType?: string | undefined;
+  adapterType?:
+    | GetCollectionsResponseBodyCase0ItemItemsItemCase1AvailableInferenceProvidersItemAdapterType
+    | undefined;
   adapterWeightsPath?: string | undefined;
   features?: AddItemResponseItemsItemCase1AvailableInferenceProvidersItemFeatures | undefined;
   isCheapestPricingOutput: boolean;
@@ -4902,6 +5073,7 @@ export interface GetCollectionsResponseBodyCase0ItemItemsItemCase1AvailableInfer
 }
 export type GetCollectionsResponseBodyCase0ItemItemsItemCase1AvailableInferenceProvidersList =
   Array<GetCollectionsResponseBodyCase0ItemItemsItemCase1AvailableInferenceProvidersItem>;
+export type GetCollectionsResponseBodyCase0ItemItemsItemCase1RepoType = "model";
 export type GetCollectionsResponseBodyCase0ItemItemsItemCase1GatedCase1 = "auto" | "manual";
 export type GetCollectionsResponseBodyCase0ItemItemsItemCase1Gated =
   | boolean
@@ -4911,6 +5083,7 @@ export type GetCollectionsResponseBodyCase0ItemItemsItemCase1ResourceGroup =
 /** The agent that created the repository, while the repository remains under the agent's owner */
 export type GetCollectionsResponseBodyCase0ItemItemsItemCase1Agent =
   AddItemResponseItemsItemCase0Agent;
+export type GetCollectionsResponseBodyCase0ItemItemsItemCase1AuthorDataCase0Type = "org";
 export type GetCollectionsResponseBodyCase0ItemItemsItemCase1AuthorDataCase0Plan =
   | "team"
   | "enterprise"
@@ -4926,10 +5099,12 @@ export interface GetCollectionsResponseBodyCase0ItemItemsItemCase1AuthorDataCase
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetCollectionsResponseBodyCase0ItemItemsItemCase1AuthorDataCase0Type;
   plan?: GetCollectionsResponseBodyCase0ItemItemsItemCase1AuthorDataCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type GetCollectionsResponseBodyCase0ItemItemsItemCase1AuthorDataCase1Type = "user";
+export type GetCollectionsResponseBodyCase0ItemItemsItemCase1AuthorDataCase1PrimaryOrgType = "org";
 export type GetCollectionsResponseBodyCase0ItemItemsItemCase1AuthorDataCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -4945,7 +5120,7 @@ export interface GetCollectionsResponseBodyCase0ItemItemsItemCase1AuthorDataCase
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetCollectionsResponseBodyCase0ItemItemsItemCase1AuthorDataCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: GetCollectionsResponseBodyCase0ItemItemsItemCase1AuthorDataCase1PrimaryOrgPlan | undefined;
@@ -4966,7 +5141,7 @@ export interface GetCollectionsResponseBodyCase0ItemItemsItemCase1AuthorDataCase
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetCollectionsResponseBodyCase0ItemItemsItemCase1AuthorDataCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?:
@@ -4977,6 +5152,7 @@ export type GetCollectionsResponseBodyCase0ItemItemsItemCase1AuthorData =
   | GetCollectionsResponseBodyCase0ItemItemsItemCase1AuthorDataCase0
   | GetCollectionsResponseBodyCase0ItemItemsItemCase1AuthorDataCase1;
 export type GetCollectionsResponseBodyCase0ItemItemsItemCase1WidgetOutputUrlsList = Array<string>;
+export type GetCollectionsResponseBodyCase0ItemItemsItemCase1Type = "model";
 export interface GetCollectionsResponseBodyCase0ItemItemsItemCase1 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -4991,7 +5167,7 @@ export interface GetCollectionsResponseBodyCase0ItemItemsItemCase1 {
   likes: number;
   pipeline_tag?: string | undefined;
   private: boolean;
-  repoType: string;
+  repoType: GetCollectionsResponseBodyCase0ItemItemsItemCase1RepoType;
   gated: GetCollectionsResponseBodyCase0ItemItemsItemCase1Gated;
   resourceGroup?: AddItemResponseResourceGroup | undefined;
   /** The agent that created the repository, while the repository remains under the agent's owner */
@@ -5002,11 +5178,12 @@ export interface GetCollectionsResponseBodyCase0ItemItemsItemCase1 {
     | GetCollectionsResponseBodyCase0ItemItemsItemCase1WidgetOutputUrlsList
     | undefined;
   isPreRelease?: boolean | undefined;
-  type: string;
+  type: GetCollectionsResponseBodyCase0ItemItemsItemCase1Type;
 }
 export type GetCollectionsResponseBodyCase0ItemItemsItemCase2Note =
   AddItemResponseItemsItemCase0Note;
 export type GetCollectionsResponseBodyCase0ItemItemsItemCase2GalleryList = Array<string>;
+export type GetCollectionsResponseBodyCase0ItemItemsItemCase2RepoType = "space";
 export type GetCollectionsResponseBodyCase0ItemItemsItemCase2Sdk =
   | "gradio"
   | "docker"
@@ -5090,9 +5267,10 @@ export interface GetCollectionsResponseBodyCase0ItemItemsItemCase2RuntimeHardwar
   current: GetCollectionsResponseBodyCase0ItemItemsItemCase2RuntimeHardwareCurrent | null;
   requested: GetCollectionsResponseBodyCase0ItemItemsItemCase2RuntimeHardwareRequested | null;
 }
+export type GetCollectionsResponseBodyCase0ItemItemsItemCase2RuntimeReplicasRequestedCase1 = "auto";
 export type GetCollectionsResponseBodyCase0ItemItemsItemCase2RuntimeReplicasRequested =
   | number
-  | string;
+  | GetCollectionsResponseBodyCase0ItemItemsItemCase2RuntimeReplicasRequestedCase1;
 export interface GetCollectionsResponseBodyCase0ItemItemsItemCase2RuntimeReplicas {
   current?: number | null | undefined;
   requested: GetCollectionsResponseBodyCase0ItemItemsItemCase2RuntimeReplicasRequested;
@@ -5129,6 +5307,7 @@ export interface GetCollectionsResponseBodyCase0ItemItemsItemCase2Runtime {
   sha?: string | undefined;
   hotReloading?: GetCollectionsResponseBodyCase0ItemItemsItemCase2RuntimeHotReloading | undefined;
 }
+export type GetCollectionsResponseBodyCase0ItemItemsItemCase2OriginRepoAuthorCase0Type = "org";
 export type GetCollectionsResponseBodyCase0ItemItemsItemCase2OriginRepoAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -5144,10 +5323,13 @@ export interface GetCollectionsResponseBodyCase0ItemItemsItemCase2OriginRepoAuth
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetCollectionsResponseBodyCase0ItemItemsItemCase2OriginRepoAuthorCase0Type;
   plan?: GetCollectionsResponseBodyCase0ItemItemsItemCase2OriginRepoAuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type GetCollectionsResponseBodyCase0ItemItemsItemCase2OriginRepoAuthorCase1Type = "user";
+export type GetCollectionsResponseBodyCase0ItemItemsItemCase2OriginRepoAuthorCase1PrimaryOrgType =
+  "org";
 export type GetCollectionsResponseBodyCase0ItemItemsItemCase2OriginRepoAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -5163,7 +5345,7 @@ export interface GetCollectionsResponseBodyCase0ItemItemsItemCase2OriginRepoAuth
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetCollectionsResponseBodyCase0ItemItemsItemCase2OriginRepoAuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?:
@@ -5186,7 +5368,7 @@ export interface GetCollectionsResponseBodyCase0ItemItemsItemCase2OriginRepoAuth
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetCollectionsResponseBodyCase0ItemItemsItemCase2OriginRepoAuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?:
@@ -5206,6 +5388,7 @@ export type GetCollectionsResponseBodyCase0ItemItemsItemCase2ResourceGroup =
 export type GetCollectionsResponseBodyCase0ItemItemsItemCase2Agent =
   AddItemResponseItemsItemCase0Agent;
 export type GetCollectionsResponseBodyCase0ItemItemsItemCase2TagsList = Array<string>;
+export type GetCollectionsResponseBodyCase0ItemItemsItemCase2AuthorDataCase0Type = "org";
 export type GetCollectionsResponseBodyCase0ItemItemsItemCase2AuthorDataCase0Plan =
   | "team"
   | "enterprise"
@@ -5221,10 +5404,12 @@ export interface GetCollectionsResponseBodyCase0ItemItemsItemCase2AuthorDataCase
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetCollectionsResponseBodyCase0ItemItemsItemCase2AuthorDataCase0Type;
   plan?: GetCollectionsResponseBodyCase0ItemItemsItemCase2AuthorDataCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type GetCollectionsResponseBodyCase0ItemItemsItemCase2AuthorDataCase1Type = "user";
+export type GetCollectionsResponseBodyCase0ItemItemsItemCase2AuthorDataCase1PrimaryOrgType = "org";
 export type GetCollectionsResponseBodyCase0ItemItemsItemCase2AuthorDataCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -5240,7 +5425,7 @@ export interface GetCollectionsResponseBodyCase0ItemItemsItemCase2AuthorDataCase
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetCollectionsResponseBodyCase0ItemItemsItemCase2AuthorDataCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: GetCollectionsResponseBodyCase0ItemItemsItemCase2AuthorDataCase1PrimaryOrgPlan | undefined;
@@ -5261,7 +5446,7 @@ export interface GetCollectionsResponseBodyCase0ItemItemsItemCase2AuthorDataCase
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetCollectionsResponseBodyCase0ItemItemsItemCase2AuthorDataCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?:
@@ -5276,6 +5461,7 @@ export type GetCollectionsResponseBodyCase0ItemItemsItemCase2Visibility =
   | "private"
   | "protected"
   | "protected-listed";
+export type GetCollectionsResponseBodyCase0ItemItemsItemCase2Type = "space";
 export interface GetCollectionsResponseBodyCase0ItemItemsItemCase2 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -5292,7 +5478,7 @@ export interface GetCollectionsResponseBodyCase0ItemItemsItemCase2 {
   likes: number;
   pinned: boolean;
   private: boolean;
-  repoType: string;
+  repoType: GetCollectionsResponseBodyCase0ItemItemsItemCase2RepoType;
   title: string;
   sdk?: GetCollectionsResponseBodyCase0ItemItemsItemCase2Sdk | undefined;
   runtime: GetCollectionsResponseBodyCase0ItemItemsItemCase2Runtime;
@@ -5310,11 +5496,12 @@ export interface GetCollectionsResponseBodyCase0ItemItemsItemCase2 {
   semanticRelevancyScore?: number | undefined;
   featured: boolean;
   visibility: GetCollectionsResponseBodyCase0ItemItemsItemCase2Visibility;
-  type: string;
+  type: GetCollectionsResponseBodyCase0ItemItemsItemCase2Type;
 }
 export type GetCollectionsResponseBodyCase0ItemItemsItemCase3Note =
   AddItemResponseItemsItemCase0Note;
 export type GetCollectionsResponseBodyCase0ItemItemsItemCase3GalleryList = Array<string>;
+export type GetCollectionsResponseBodyCase0ItemItemsItemCase3Type = "paper";
 export interface GetCollectionsResponseBodyCase0ItemItemsItemCase3 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -5326,11 +5513,12 @@ export interface GetCollectionsResponseBodyCase0ItemItemsItemCase3 {
   publishedAt: string;
   thumbnailUrl?: string | undefined;
   isUpvotedByUser?: boolean | undefined;
-  type: string;
+  type: GetCollectionsResponseBodyCase0ItemItemsItemCase3Type;
 }
 export type GetCollectionsResponseBodyCase0ItemItemsItemCase4Note =
   AddItemResponseItemsItemCase0Note;
 export type GetCollectionsResponseBodyCase0ItemItemsItemCase4GalleryList = Array<string>;
+export type GetCollectionsResponseBodyCase0ItemItemsItemCase4OwnerCase0Type = "org";
 export type GetCollectionsResponseBodyCase0ItemItemsItemCase4OwnerCase0Plan =
   | "team"
   | "enterprise"
@@ -5346,10 +5534,12 @@ export interface GetCollectionsResponseBodyCase0ItemItemsItemCase4OwnerCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetCollectionsResponseBodyCase0ItemItemsItemCase4OwnerCase0Type;
   plan?: GetCollectionsResponseBodyCase0ItemItemsItemCase4OwnerCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type GetCollectionsResponseBodyCase0ItemItemsItemCase4OwnerCase1Type = "user";
+export type GetCollectionsResponseBodyCase0ItemItemsItemCase4OwnerCase1PrimaryOrgType = "org";
 export type GetCollectionsResponseBodyCase0ItemItemsItemCase4OwnerCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -5365,7 +5555,7 @@ export interface GetCollectionsResponseBodyCase0ItemItemsItemCase4OwnerCase1Prim
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: GetCollectionsResponseBodyCase0ItemItemsItemCase4OwnerCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: GetCollectionsResponseBodyCase0ItemItemsItemCase4OwnerCase1PrimaryOrgPlan | undefined;
@@ -5386,7 +5576,7 @@ export interface GetCollectionsResponseBodyCase0ItemItemsItemCase4OwnerCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: GetCollectionsResponseBodyCase0ItemItemsItemCase4OwnerCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: GetCollectionsResponseBodyCase0ItemItemsItemCase4OwnerCase1PrimaryOrg | undefined;
@@ -5401,6 +5591,7 @@ export type GetCollectionsResponseBodyCase0ItemItemsItemCase4Theme =
   | "purple"
   | "pink"
   | "indigo";
+export type GetCollectionsResponseBodyCase0ItemItemsItemCase4Type = "collection";
 export interface GetCollectionsResponseBodyCase0ItemItemsItemCase4 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -5417,7 +5608,7 @@ export interface GetCollectionsResponseBodyCase0ItemItemsItemCase4 {
   shareUrl: string;
   id: string;
   numberItems: number;
-  type: string;
+  type: GetCollectionsResponseBodyCase0ItemItemsItemCase4Type;
 }
 export type GetCollectionsResponseBodyCase0ItemItemsItemCase5Note =
   AddItemResponseItemsItemCase0Note;
@@ -5436,6 +5627,7 @@ export type GetCollectionsResponseBodyCase0ItemItemsItemCase5CdnRegionsList =
   Array<GetCollectionsResponseBodyCase0ItemItemsItemCase5CdnRegionsItem>;
 export type GetCollectionsResponseBodyCase0ItemItemsItemCase5ResourceGroup =
   AddItemResponseResourceGroup;
+export type GetCollectionsResponseBodyCase0ItemItemsItemCase5Type = "bucket";
 export interface GetCollectionsResponseBodyCase0ItemItemsItemCase5 {
   _id: unknown;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -5458,7 +5650,7 @@ export interface GetCollectionsResponseBodyCase0ItemItemsItemCase5 {
   disabled?: AddItemResponseItemsItemCase5Disabled | undefined;
   cdnRegions: GetCollectionsResponseBodyCase0ItemItemsItemCase5CdnRegionsList;
   resourceGroup?: AddItemResponseResourceGroup | undefined;
-  type: string;
+  type: GetCollectionsResponseBodyCase0ItemItemsItemCase5Type;
 }
 export type GetCollectionsResponseBodyCase0ItemItemsItem =
   | GetCollectionsResponseBodyCase0ItemItemsItemCase0
@@ -5531,6 +5723,7 @@ export type UpdateCollectionRequestTheme =
   | "purple"
   | "pink"
   | "indigo";
+export type UpdateCollectionRequestGatingCase1Mode = "auto";
 export type UpdateCollectionRequestGatingCase1ProfileSharingCase0 =
   AddItemResponseGatingCase1Case1ProfileSharingCase0;
 export type UpdateCollectionRequestGatingCase1ProfileSharingCase1 =
@@ -5540,10 +5733,11 @@ export type UpdateCollectionRequestGatingCase1ProfileSharing =
   | AddItemResponseGatingCase1Case1ProfileSharingCase0
   | AddItemResponseGatingCase1Case1ProfileSharingCase0;
 export interface UpdateCollectionRequestGatingCase1 {
-  mode: string;
+  mode: UpdateCollectionRequestGatingCase1Mode;
   /** What Hugging Face shares with the repo authors when a user requests access. Defaults to the username and email. */
   profileSharing?: UpdateCollectionRequestGatingCase1ProfileSharing | undefined;
 }
+export type UpdateCollectionRequestGatingCase2Mode = "manual";
 export type UpdateCollectionRequestGatingCase2NotificationsMode = "bulk" | "real-time";
 export interface UpdateCollectionRequestGatingCase2Notifications {
   mode: UpdateCollectionRequestGatingCase2NotificationsMode | (string & {});
@@ -5558,7 +5752,7 @@ export type UpdateCollectionRequestGatingCase2ProfileSharing =
   | AddItemResponseGatingCase1Case1ProfileSharingCase0
   | AddItemResponseGatingCase1Case1ProfileSharingCase0;
 export interface UpdateCollectionRequestGatingCase2 {
-  mode: string;
+  mode: UpdateCollectionRequestGatingCase2Mode;
   notifications: UpdateCollectionRequestGatingCase2Notifications;
   /** What Hugging Face shares with the repo authors when a user requests access. Defaults to the username and email. */
   profileSharing?: UpdateCollectionRequestGatingCase2ProfileSharing | undefined;
@@ -5578,6 +5772,7 @@ export interface UpdateCollectionRequest {
   description?: string | undefined;
   gating?: UpdateCollectionRequestGating | undefined;
 }
+export type UpdateCollectionResponseDataGatingCase1Case1Mode = "auto";
 export type UpdateCollectionResponseDataGatingCase1Case1ProfileSharingCase0 =
   AddItemResponseGatingCase1Case1ProfileSharingCase0;
 export type UpdateCollectionResponseDataGatingCase1Case1ProfileSharingCase1 =
@@ -5587,10 +5782,11 @@ export type UpdateCollectionResponseDataGatingCase1Case1ProfileSharing =
   | AddItemResponseGatingCase1Case1ProfileSharingCase0
   | AddItemResponseGatingCase1Case1ProfileSharingCase0;
 export interface UpdateCollectionResponseDataGatingCase1Case1 {
-  mode: string;
+  mode: UpdateCollectionResponseDataGatingCase1Case1Mode;
   /** What Hugging Face shares with the repo authors when a user requests access. Defaults to the username and email. */
   profileSharing?: UpdateCollectionResponseDataGatingCase1Case1ProfileSharing | undefined;
 }
+export type UpdateCollectionResponseDataGatingCase1Case2Mode = "manual";
 export type UpdateCollectionResponseDataGatingCase1Case2NotificationsMode = "bulk" | "real-time";
 export interface UpdateCollectionResponseDataGatingCase1Case2Notifications {
   mode: UpdateCollectionResponseDataGatingCase1Case2NotificationsMode;
@@ -5605,7 +5801,7 @@ export type UpdateCollectionResponseDataGatingCase1Case2ProfileSharing =
   | AddItemResponseGatingCase1Case1ProfileSharingCase0
   | AddItemResponseGatingCase1Case1ProfileSharingCase0;
 export interface UpdateCollectionResponseDataGatingCase1Case2 {
-  mode: string;
+  mode: UpdateCollectionResponseDataGatingCase1Case2Mode;
   notifications: UpdateCollectionResponseDataGatingCase1Case2Notifications;
   /** What Hugging Face shares with the repo authors when a user requests access. Defaults to the username and email. */
   profileSharing?: UpdateCollectionResponseDataGatingCase1Case2ProfileSharing | undefined;
@@ -5615,6 +5811,7 @@ export type UpdateCollectionResponseDataGatingCase1 =
   | UpdateCollectionResponseDataGatingCase1Case1
   | UpdateCollectionResponseDataGatingCase1Case2;
 export type UpdateCollectionResponseDataGating = boolean | UpdateCollectionResponseDataGatingCase1;
+export type UpdateCollectionResponseDataOwnerCase0Type = "org";
 export type UpdateCollectionResponseDataOwnerCase0Plan =
   | "team"
   | "enterprise"
@@ -5630,10 +5827,12 @@ export interface UpdateCollectionResponseDataOwnerCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: UpdateCollectionResponseDataOwnerCase0Type;
   plan?: UpdateCollectionResponseDataOwnerCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type UpdateCollectionResponseDataOwnerCase1Type = "user";
+export type UpdateCollectionResponseDataOwnerCase1PrimaryOrgType = "org";
 export type UpdateCollectionResponseDataOwnerCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -5649,7 +5848,7 @@ export interface UpdateCollectionResponseDataOwnerCase1PrimaryOrg {
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: UpdateCollectionResponseDataOwnerCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: UpdateCollectionResponseDataOwnerCase1PrimaryOrgPlan | undefined;
@@ -5668,7 +5867,7 @@ export interface UpdateCollectionResponseDataOwnerCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: UpdateCollectionResponseDataOwnerCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: UpdateCollectionResponseDataOwnerCase1PrimaryOrg | undefined;
@@ -5743,6 +5942,7 @@ export interface UpdateCollectionResponseDataItemsItemCase0DatasetsServerInfo {
   formats: UpdateCollectionResponseDataItemsItemCase0DatasetsServerInfoFormatsList;
   modalities: UpdateCollectionResponseDataItemsItemCase0DatasetsServerInfoModalitiesList;
 }
+export type UpdateCollectionResponseDataItemsItemCase0RepoType = "dataset";
 export type UpdateCollectionResponseDataItemsItemCase0GatedCase1 = "auto" | "manual";
 export type UpdateCollectionResponseDataItemsItemCase0Gated =
   | boolean
@@ -5750,6 +5950,7 @@ export type UpdateCollectionResponseDataItemsItemCase0Gated =
 export type UpdateCollectionResponseDataItemsItemCase0ResourceGroup = AddItemResponseResourceGroup;
 /** The agent that created the repository, while the repository remains under the agent's owner */
 export type UpdateCollectionResponseDataItemsItemCase0Agent = AddItemResponseItemsItemCase0Agent;
+export type UpdateCollectionResponseDataItemsItemCase0Type = "dataset";
 export interface UpdateCollectionResponseDataItemsItemCase0 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -5761,7 +5962,7 @@ export interface UpdateCollectionResponseDataItemsItemCase0 {
   likes: number;
   datasetsServerInfo?: UpdateCollectionResponseDataItemsItemCase0DatasetsServerInfo | undefined;
   private: boolean;
-  repoType: string;
+  repoType: UpdateCollectionResponseDataItemsItemCase0RepoType;
   downloads: number;
   gated: UpdateCollectionResponseDataItemsItemCase0Gated;
   lastModified: string;
@@ -5771,7 +5972,7 @@ export interface UpdateCollectionResponseDataItemsItemCase0 {
   isBenchmark?: boolean | undefined;
   isTraces?: boolean | undefined;
   isEnvironment?: boolean | undefined;
-  type: string;
+  type: UpdateCollectionResponseDataItemsItemCase0Type;
 }
 export type UpdateCollectionResponseDataItemsItemCase1Note = AddItemResponseItemsItemCase0Note;
 export type UpdateCollectionResponseDataItemsItemCase1GalleryList = Array<string>;
@@ -5885,6 +6086,8 @@ export type UpdateCollectionResponseDataItemsItemCase1AvailableInferenceProvider
   | "video-to-video"
   | "other"
   | "conversational";
+export type UpdateCollectionResponseDataItemsItemCase1AvailableInferenceProvidersItemAdapterType =
+  "lora";
 export type UpdateCollectionResponseDataItemsItemCase1AvailableInferenceProvidersItemFeatures =
   AddItemResponseItemsItemCase1AvailableInferenceProvidersItemFeatures;
 export interface UpdateCollectionResponseDataItemsItemCase1AvailableInferenceProvidersItem {
@@ -5892,7 +6095,9 @@ export interface UpdateCollectionResponseDataItemsItemCase1AvailableInferencePro
   modelStatus: UpdateCollectionResponseDataItemsItemCase1AvailableInferenceProvidersItemModelStatus;
   providerId: string;
   task: UpdateCollectionResponseDataItemsItemCase1AvailableInferenceProvidersItemTask;
-  adapterType?: string | undefined;
+  adapterType?:
+    | UpdateCollectionResponseDataItemsItemCase1AvailableInferenceProvidersItemAdapterType
+    | undefined;
   adapterWeightsPath?: string | undefined;
   features?: AddItemResponseItemsItemCase1AvailableInferenceProvidersItemFeatures | undefined;
   isCheapestPricingOutput: boolean;
@@ -5904,6 +6109,7 @@ export interface UpdateCollectionResponseDataItemsItemCase1AvailableInferencePro
 }
 export type UpdateCollectionResponseDataItemsItemCase1AvailableInferenceProvidersList =
   Array<UpdateCollectionResponseDataItemsItemCase1AvailableInferenceProvidersItem>;
+export type UpdateCollectionResponseDataItemsItemCase1RepoType = "model";
 export type UpdateCollectionResponseDataItemsItemCase1GatedCase1 = "auto" | "manual";
 export type UpdateCollectionResponseDataItemsItemCase1Gated =
   | boolean
@@ -5911,6 +6117,7 @@ export type UpdateCollectionResponseDataItemsItemCase1Gated =
 export type UpdateCollectionResponseDataItemsItemCase1ResourceGroup = AddItemResponseResourceGroup;
 /** The agent that created the repository, while the repository remains under the agent's owner */
 export type UpdateCollectionResponseDataItemsItemCase1Agent = AddItemResponseItemsItemCase0Agent;
+export type UpdateCollectionResponseDataItemsItemCase1AuthorDataCase0Type = "org";
 export type UpdateCollectionResponseDataItemsItemCase1AuthorDataCase0Plan =
   | "team"
   | "enterprise"
@@ -5926,10 +6133,12 @@ export interface UpdateCollectionResponseDataItemsItemCase1AuthorDataCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: UpdateCollectionResponseDataItemsItemCase1AuthorDataCase0Type;
   plan?: UpdateCollectionResponseDataItemsItemCase1AuthorDataCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type UpdateCollectionResponseDataItemsItemCase1AuthorDataCase1Type = "user";
+export type UpdateCollectionResponseDataItemsItemCase1AuthorDataCase1PrimaryOrgType = "org";
 export type UpdateCollectionResponseDataItemsItemCase1AuthorDataCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -5945,7 +6154,7 @@ export interface UpdateCollectionResponseDataItemsItemCase1AuthorDataCase1Primar
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: UpdateCollectionResponseDataItemsItemCase1AuthorDataCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: UpdateCollectionResponseDataItemsItemCase1AuthorDataCase1PrimaryOrgPlan | undefined;
@@ -5966,7 +6175,7 @@ export interface UpdateCollectionResponseDataItemsItemCase1AuthorDataCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: UpdateCollectionResponseDataItemsItemCase1AuthorDataCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: UpdateCollectionResponseDataItemsItemCase1AuthorDataCase1PrimaryOrg | undefined;
@@ -5975,6 +6184,7 @@ export type UpdateCollectionResponseDataItemsItemCase1AuthorData =
   | UpdateCollectionResponseDataItemsItemCase1AuthorDataCase0
   | UpdateCollectionResponseDataItemsItemCase1AuthorDataCase1;
 export type UpdateCollectionResponseDataItemsItemCase1WidgetOutputUrlsList = Array<string>;
+export type UpdateCollectionResponseDataItemsItemCase1Type = "model";
 export interface UpdateCollectionResponseDataItemsItemCase1 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -5989,7 +6199,7 @@ export interface UpdateCollectionResponseDataItemsItemCase1 {
   likes: number;
   pipeline_tag?: string | undefined;
   private: boolean;
-  repoType: string;
+  repoType: UpdateCollectionResponseDataItemsItemCase1RepoType;
   gated: UpdateCollectionResponseDataItemsItemCase1Gated;
   resourceGroup?: AddItemResponseResourceGroup | undefined;
   /** The agent that created the repository, while the repository remains under the agent's owner */
@@ -5998,10 +6208,11 @@ export interface UpdateCollectionResponseDataItemsItemCase1 {
   authorData?: UpdateCollectionResponseDataItemsItemCase1AuthorData | undefined;
   widgetOutputUrls?: UpdateCollectionResponseDataItemsItemCase1WidgetOutputUrlsList | undefined;
   isPreRelease?: boolean | undefined;
-  type: string;
+  type: UpdateCollectionResponseDataItemsItemCase1Type;
 }
 export type UpdateCollectionResponseDataItemsItemCase2Note = AddItemResponseItemsItemCase0Note;
 export type UpdateCollectionResponseDataItemsItemCase2GalleryList = Array<string>;
+export type UpdateCollectionResponseDataItemsItemCase2RepoType = "space";
 export type UpdateCollectionResponseDataItemsItemCase2Sdk =
   | "gradio"
   | "docker"
@@ -6085,7 +6296,10 @@ export interface UpdateCollectionResponseDataItemsItemCase2RuntimeHardware {
   current: UpdateCollectionResponseDataItemsItemCase2RuntimeHardwareCurrent | null;
   requested: UpdateCollectionResponseDataItemsItemCase2RuntimeHardwareRequested | null;
 }
-export type UpdateCollectionResponseDataItemsItemCase2RuntimeReplicasRequested = number | string;
+export type UpdateCollectionResponseDataItemsItemCase2RuntimeReplicasRequestedCase1 = "auto";
+export type UpdateCollectionResponseDataItemsItemCase2RuntimeReplicasRequested =
+  | number
+  | UpdateCollectionResponseDataItemsItemCase2RuntimeReplicasRequestedCase1;
 export interface UpdateCollectionResponseDataItemsItemCase2RuntimeReplicas {
   current?: number | null | undefined;
   requested: UpdateCollectionResponseDataItemsItemCase2RuntimeReplicasRequested;
@@ -6122,6 +6336,7 @@ export interface UpdateCollectionResponseDataItemsItemCase2Runtime {
   sha?: string | undefined;
   hotReloading?: UpdateCollectionResponseDataItemsItemCase2RuntimeHotReloading | undefined;
 }
+export type UpdateCollectionResponseDataItemsItemCase2OriginRepoAuthorCase0Type = "org";
 export type UpdateCollectionResponseDataItemsItemCase2OriginRepoAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -6137,10 +6352,12 @@ export interface UpdateCollectionResponseDataItemsItemCase2OriginRepoAuthorCase0
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: UpdateCollectionResponseDataItemsItemCase2OriginRepoAuthorCase0Type;
   plan?: UpdateCollectionResponseDataItemsItemCase2OriginRepoAuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type UpdateCollectionResponseDataItemsItemCase2OriginRepoAuthorCase1Type = "user";
+export type UpdateCollectionResponseDataItemsItemCase2OriginRepoAuthorCase1PrimaryOrgType = "org";
 export type UpdateCollectionResponseDataItemsItemCase2OriginRepoAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -6156,7 +6373,7 @@ export interface UpdateCollectionResponseDataItemsItemCase2OriginRepoAuthorCase1
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: UpdateCollectionResponseDataItemsItemCase2OriginRepoAuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: UpdateCollectionResponseDataItemsItemCase2OriginRepoAuthorCase1PrimaryOrgPlan | undefined;
@@ -6177,7 +6394,7 @@ export interface UpdateCollectionResponseDataItemsItemCase2OriginRepoAuthorCase1
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: UpdateCollectionResponseDataItemsItemCase2OriginRepoAuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?:
@@ -6195,6 +6412,7 @@ export type UpdateCollectionResponseDataItemsItemCase2ResourceGroup = AddItemRes
 /** The agent that created the repository, while the repository remains under the agent's owner */
 export type UpdateCollectionResponseDataItemsItemCase2Agent = AddItemResponseItemsItemCase0Agent;
 export type UpdateCollectionResponseDataItemsItemCase2TagsList = Array<string>;
+export type UpdateCollectionResponseDataItemsItemCase2AuthorDataCase0Type = "org";
 export type UpdateCollectionResponseDataItemsItemCase2AuthorDataCase0Plan =
   | "team"
   | "enterprise"
@@ -6210,10 +6428,12 @@ export interface UpdateCollectionResponseDataItemsItemCase2AuthorDataCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: UpdateCollectionResponseDataItemsItemCase2AuthorDataCase0Type;
   plan?: UpdateCollectionResponseDataItemsItemCase2AuthorDataCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type UpdateCollectionResponseDataItemsItemCase2AuthorDataCase1Type = "user";
+export type UpdateCollectionResponseDataItemsItemCase2AuthorDataCase1PrimaryOrgType = "org";
 export type UpdateCollectionResponseDataItemsItemCase2AuthorDataCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -6229,7 +6449,7 @@ export interface UpdateCollectionResponseDataItemsItemCase2AuthorDataCase1Primar
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: UpdateCollectionResponseDataItemsItemCase2AuthorDataCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: UpdateCollectionResponseDataItemsItemCase2AuthorDataCase1PrimaryOrgPlan | undefined;
@@ -6250,7 +6470,7 @@ export interface UpdateCollectionResponseDataItemsItemCase2AuthorDataCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: UpdateCollectionResponseDataItemsItemCase2AuthorDataCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: UpdateCollectionResponseDataItemsItemCase2AuthorDataCase1PrimaryOrg | undefined;
@@ -6263,6 +6483,7 @@ export type UpdateCollectionResponseDataItemsItemCase2Visibility =
   | "private"
   | "protected"
   | "protected-listed";
+export type UpdateCollectionResponseDataItemsItemCase2Type = "space";
 export interface UpdateCollectionResponseDataItemsItemCase2 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -6279,7 +6500,7 @@ export interface UpdateCollectionResponseDataItemsItemCase2 {
   likes: number;
   pinned: boolean;
   private: boolean;
-  repoType: string;
+  repoType: UpdateCollectionResponseDataItemsItemCase2RepoType;
   title: string;
   sdk?: UpdateCollectionResponseDataItemsItemCase2Sdk | undefined;
   runtime: UpdateCollectionResponseDataItemsItemCase2Runtime;
@@ -6297,10 +6518,11 @@ export interface UpdateCollectionResponseDataItemsItemCase2 {
   semanticRelevancyScore?: number | undefined;
   featured: boolean;
   visibility: UpdateCollectionResponseDataItemsItemCase2Visibility;
-  type: string;
+  type: UpdateCollectionResponseDataItemsItemCase2Type;
 }
 export type UpdateCollectionResponseDataItemsItemCase3Note = AddItemResponseItemsItemCase0Note;
 export type UpdateCollectionResponseDataItemsItemCase3GalleryList = Array<string>;
+export type UpdateCollectionResponseDataItemsItemCase3Type = "paper";
 export interface UpdateCollectionResponseDataItemsItemCase3 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -6312,10 +6534,11 @@ export interface UpdateCollectionResponseDataItemsItemCase3 {
   publishedAt: string;
   thumbnailUrl?: string | undefined;
   isUpvotedByUser?: boolean | undefined;
-  type: string;
+  type: UpdateCollectionResponseDataItemsItemCase3Type;
 }
 export type UpdateCollectionResponseDataItemsItemCase4Note = AddItemResponseItemsItemCase0Note;
 export type UpdateCollectionResponseDataItemsItemCase4GalleryList = Array<string>;
+export type UpdateCollectionResponseDataItemsItemCase4OwnerCase0Type = "org";
 export type UpdateCollectionResponseDataItemsItemCase4OwnerCase0Plan =
   | "team"
   | "enterprise"
@@ -6331,10 +6554,12 @@ export interface UpdateCollectionResponseDataItemsItemCase4OwnerCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: UpdateCollectionResponseDataItemsItemCase4OwnerCase0Type;
   plan?: UpdateCollectionResponseDataItemsItemCase4OwnerCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type UpdateCollectionResponseDataItemsItemCase4OwnerCase1Type = "user";
+export type UpdateCollectionResponseDataItemsItemCase4OwnerCase1PrimaryOrgType = "org";
 export type UpdateCollectionResponseDataItemsItemCase4OwnerCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -6350,7 +6575,7 @@ export interface UpdateCollectionResponseDataItemsItemCase4OwnerCase1PrimaryOrg 
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: UpdateCollectionResponseDataItemsItemCase4OwnerCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: UpdateCollectionResponseDataItemsItemCase4OwnerCase1PrimaryOrgPlan | undefined;
@@ -6369,7 +6594,7 @@ export interface UpdateCollectionResponseDataItemsItemCase4OwnerCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: UpdateCollectionResponseDataItemsItemCase4OwnerCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: UpdateCollectionResponseDataItemsItemCase4OwnerCase1PrimaryOrg | undefined;
@@ -6384,6 +6609,7 @@ export type UpdateCollectionResponseDataItemsItemCase4Theme =
   | "purple"
   | "pink"
   | "indigo";
+export type UpdateCollectionResponseDataItemsItemCase4Type = "collection";
 export interface UpdateCollectionResponseDataItemsItemCase4 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -6400,7 +6626,7 @@ export interface UpdateCollectionResponseDataItemsItemCase4 {
   shareUrl: string;
   id: string;
   numberItems: number;
-  type: string;
+  type: UpdateCollectionResponseDataItemsItemCase4Type;
 }
 export type UpdateCollectionResponseDataItemsItemCase5Note = AddItemResponseItemsItemCase0Note;
 export type UpdateCollectionResponseDataItemsItemCase5GalleryList = Array<string>;
@@ -6417,6 +6643,7 @@ export interface UpdateCollectionResponseDataItemsItemCase5CdnRegionsItem {
 export type UpdateCollectionResponseDataItemsItemCase5CdnRegionsList =
   Array<UpdateCollectionResponseDataItemsItemCase5CdnRegionsItem>;
 export type UpdateCollectionResponseDataItemsItemCase5ResourceGroup = AddItemResponseResourceGroup;
+export type UpdateCollectionResponseDataItemsItemCase5Type = "bucket";
 export interface UpdateCollectionResponseDataItemsItemCase5 {
   _id: unknown;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -6439,7 +6666,7 @@ export interface UpdateCollectionResponseDataItemsItemCase5 {
   disabled?: AddItemResponseItemsItemCase5Disabled | undefined;
   cdnRegions: UpdateCollectionResponseDataItemsItemCase5CdnRegionsList;
   resourceGroup?: AddItemResponseResourceGroup | undefined;
-  type: string;
+  type: UpdateCollectionResponseDataItemsItemCase5Type;
 }
 export type UpdateCollectionResponseDataItemsItem =
   | UpdateCollectionResponseDataItemsItemCase0
@@ -6475,6 +6702,7 @@ export type UpdateCollectionBySlugRequestTheme =
   | "purple"
   | "pink"
   | "indigo";
+export type UpdateCollectionBySlugRequestGatingCase1Mode = "auto";
 export type UpdateCollectionBySlugRequestGatingCase1ProfileSharingCase0 =
   AddItemResponseGatingCase1Case1ProfileSharingCase0;
 export type UpdateCollectionBySlugRequestGatingCase1ProfileSharingCase1 =
@@ -6484,10 +6712,11 @@ export type UpdateCollectionBySlugRequestGatingCase1ProfileSharing =
   | AddItemResponseGatingCase1Case1ProfileSharingCase0
   | AddItemResponseGatingCase1Case1ProfileSharingCase0;
 export interface UpdateCollectionBySlugRequestGatingCase1 {
-  mode: string;
+  mode: UpdateCollectionBySlugRequestGatingCase1Mode;
   /** What Hugging Face shares with the repo authors when a user requests access. Defaults to the username and email. */
   profileSharing?: UpdateCollectionBySlugRequestGatingCase1ProfileSharing | undefined;
 }
+export type UpdateCollectionBySlugRequestGatingCase2Mode = "manual";
 export type UpdateCollectionBySlugRequestGatingCase2NotificationsMode = "bulk" | "real-time";
 export interface UpdateCollectionBySlugRequestGatingCase2Notifications {
   mode: UpdateCollectionBySlugRequestGatingCase2NotificationsMode | (string & {});
@@ -6502,7 +6731,7 @@ export type UpdateCollectionBySlugRequestGatingCase2ProfileSharing =
   | AddItemResponseGatingCase1Case1ProfileSharingCase0
   | AddItemResponseGatingCase1Case1ProfileSharingCase0;
 export interface UpdateCollectionBySlugRequestGatingCase2 {
-  mode: string;
+  mode: UpdateCollectionBySlugRequestGatingCase2Mode;
   notifications: UpdateCollectionBySlugRequestGatingCase2Notifications;
   /** What Hugging Face shares with the repo authors when a user requests access. Defaults to the username and email. */
   profileSharing?: UpdateCollectionBySlugRequestGatingCase2ProfileSharing | undefined;
@@ -6521,6 +6750,7 @@ export interface UpdateCollectionBySlugRequest {
   description?: string | undefined;
   gating?: UpdateCollectionBySlugRequestGating | undefined;
 }
+export type UpdateCollectionBySlugResponseDataGatingCase1Case1Mode = "auto";
 export type UpdateCollectionBySlugResponseDataGatingCase1Case1ProfileSharingCase0 =
   AddItemResponseGatingCase1Case1ProfileSharingCase0;
 export type UpdateCollectionBySlugResponseDataGatingCase1Case1ProfileSharingCase1 =
@@ -6530,10 +6760,11 @@ export type UpdateCollectionBySlugResponseDataGatingCase1Case1ProfileSharing =
   | AddItemResponseGatingCase1Case1ProfileSharingCase0
   | AddItemResponseGatingCase1Case1ProfileSharingCase0;
 export interface UpdateCollectionBySlugResponseDataGatingCase1Case1 {
-  mode: string;
+  mode: UpdateCollectionBySlugResponseDataGatingCase1Case1Mode;
   /** What Hugging Face shares with the repo authors when a user requests access. Defaults to the username and email. */
   profileSharing?: UpdateCollectionBySlugResponseDataGatingCase1Case1ProfileSharing | undefined;
 }
+export type UpdateCollectionBySlugResponseDataGatingCase1Case2Mode = "manual";
 export type UpdateCollectionBySlugResponseDataGatingCase1Case2NotificationsMode =
   | "bulk"
   | "real-time";
@@ -6550,7 +6781,7 @@ export type UpdateCollectionBySlugResponseDataGatingCase1Case2ProfileSharing =
   | AddItemResponseGatingCase1Case1ProfileSharingCase0
   | AddItemResponseGatingCase1Case1ProfileSharingCase0;
 export interface UpdateCollectionBySlugResponseDataGatingCase1Case2 {
-  mode: string;
+  mode: UpdateCollectionBySlugResponseDataGatingCase1Case2Mode;
   notifications: UpdateCollectionBySlugResponseDataGatingCase1Case2Notifications;
   /** What Hugging Face shares with the repo authors when a user requests access. Defaults to the username and email. */
   profileSharing?: UpdateCollectionBySlugResponseDataGatingCase1Case2ProfileSharing | undefined;
@@ -6562,6 +6793,7 @@ export type UpdateCollectionBySlugResponseDataGatingCase1 =
 export type UpdateCollectionBySlugResponseDataGating =
   | boolean
   | UpdateCollectionBySlugResponseDataGatingCase1;
+export type UpdateCollectionBySlugResponseDataOwnerCase0Type = "org";
 export type UpdateCollectionBySlugResponseDataOwnerCase0Plan =
   | "team"
   | "enterprise"
@@ -6577,10 +6809,12 @@ export interface UpdateCollectionBySlugResponseDataOwnerCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: UpdateCollectionBySlugResponseDataOwnerCase0Type;
   plan?: UpdateCollectionBySlugResponseDataOwnerCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type UpdateCollectionBySlugResponseDataOwnerCase1Type = "user";
+export type UpdateCollectionBySlugResponseDataOwnerCase1PrimaryOrgType = "org";
 export type UpdateCollectionBySlugResponseDataOwnerCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -6596,7 +6830,7 @@ export interface UpdateCollectionBySlugResponseDataOwnerCase1PrimaryOrg {
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: UpdateCollectionBySlugResponseDataOwnerCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: UpdateCollectionBySlugResponseDataOwnerCase1PrimaryOrgPlan | undefined;
@@ -6615,7 +6849,7 @@ export interface UpdateCollectionBySlugResponseDataOwnerCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: UpdateCollectionBySlugResponseDataOwnerCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: UpdateCollectionBySlugResponseDataOwnerCase1PrimaryOrg | undefined;
@@ -6691,6 +6925,7 @@ export interface UpdateCollectionBySlugResponseDataItemsItemCase0DatasetsServerI
   formats: UpdateCollectionBySlugResponseDataItemsItemCase0DatasetsServerInfoFormatsList;
   modalities: UpdateCollectionBySlugResponseDataItemsItemCase0DatasetsServerInfoModalitiesList;
 }
+export type UpdateCollectionBySlugResponseDataItemsItemCase0RepoType = "dataset";
 export type UpdateCollectionBySlugResponseDataItemsItemCase0GatedCase1 = "auto" | "manual";
 export type UpdateCollectionBySlugResponseDataItemsItemCase0Gated =
   | boolean
@@ -6700,6 +6935,7 @@ export type UpdateCollectionBySlugResponseDataItemsItemCase0ResourceGroup =
 /** The agent that created the repository, while the repository remains under the agent's owner */
 export type UpdateCollectionBySlugResponseDataItemsItemCase0Agent =
   AddItemResponseItemsItemCase0Agent;
+export type UpdateCollectionBySlugResponseDataItemsItemCase0Type = "dataset";
 export interface UpdateCollectionBySlugResponseDataItemsItemCase0 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -6713,7 +6949,7 @@ export interface UpdateCollectionBySlugResponseDataItemsItemCase0 {
     | UpdateCollectionBySlugResponseDataItemsItemCase0DatasetsServerInfo
     | undefined;
   private: boolean;
-  repoType: string;
+  repoType: UpdateCollectionBySlugResponseDataItemsItemCase0RepoType;
   downloads: number;
   gated: UpdateCollectionBySlugResponseDataItemsItemCase0Gated;
   lastModified: string;
@@ -6723,7 +6959,7 @@ export interface UpdateCollectionBySlugResponseDataItemsItemCase0 {
   isBenchmark?: boolean | undefined;
   isTraces?: boolean | undefined;
   isEnvironment?: boolean | undefined;
-  type: string;
+  type: UpdateCollectionBySlugResponseDataItemsItemCase0Type;
 }
 export type UpdateCollectionBySlugResponseDataItemsItemCase1Note =
   AddItemResponseItemsItemCase0Note;
@@ -6838,6 +7074,8 @@ export type UpdateCollectionBySlugResponseDataItemsItemCase1AvailableInferencePr
   | "video-to-video"
   | "other"
   | "conversational";
+export type UpdateCollectionBySlugResponseDataItemsItemCase1AvailableInferenceProvidersItemAdapterType =
+  "lora";
 export type UpdateCollectionBySlugResponseDataItemsItemCase1AvailableInferenceProvidersItemFeatures =
   AddItemResponseItemsItemCase1AvailableInferenceProvidersItemFeatures;
 export interface UpdateCollectionBySlugResponseDataItemsItemCase1AvailableInferenceProvidersItem {
@@ -6845,7 +7083,9 @@ export interface UpdateCollectionBySlugResponseDataItemsItemCase1AvailableInfere
   modelStatus: UpdateCollectionBySlugResponseDataItemsItemCase1AvailableInferenceProvidersItemModelStatus;
   providerId: string;
   task: UpdateCollectionBySlugResponseDataItemsItemCase1AvailableInferenceProvidersItemTask;
-  adapterType?: string | undefined;
+  adapterType?:
+    | UpdateCollectionBySlugResponseDataItemsItemCase1AvailableInferenceProvidersItemAdapterType
+    | undefined;
   adapterWeightsPath?: string | undefined;
   features?: AddItemResponseItemsItemCase1AvailableInferenceProvidersItemFeatures | undefined;
   isCheapestPricingOutput: boolean;
@@ -6857,6 +7097,7 @@ export interface UpdateCollectionBySlugResponseDataItemsItemCase1AvailableInfere
 }
 export type UpdateCollectionBySlugResponseDataItemsItemCase1AvailableInferenceProvidersList =
   Array<UpdateCollectionBySlugResponseDataItemsItemCase1AvailableInferenceProvidersItem>;
+export type UpdateCollectionBySlugResponseDataItemsItemCase1RepoType = "model";
 export type UpdateCollectionBySlugResponseDataItemsItemCase1GatedCase1 = "auto" | "manual";
 export type UpdateCollectionBySlugResponseDataItemsItemCase1Gated =
   | boolean
@@ -6866,6 +7107,7 @@ export type UpdateCollectionBySlugResponseDataItemsItemCase1ResourceGroup =
 /** The agent that created the repository, while the repository remains under the agent's owner */
 export type UpdateCollectionBySlugResponseDataItemsItemCase1Agent =
   AddItemResponseItemsItemCase0Agent;
+export type UpdateCollectionBySlugResponseDataItemsItemCase1AuthorDataCase0Type = "org";
 export type UpdateCollectionBySlugResponseDataItemsItemCase1AuthorDataCase0Plan =
   | "team"
   | "enterprise"
@@ -6881,10 +7123,12 @@ export interface UpdateCollectionBySlugResponseDataItemsItemCase1AuthorDataCase0
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: UpdateCollectionBySlugResponseDataItemsItemCase1AuthorDataCase0Type;
   plan?: UpdateCollectionBySlugResponseDataItemsItemCase1AuthorDataCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type UpdateCollectionBySlugResponseDataItemsItemCase1AuthorDataCase1Type = "user";
+export type UpdateCollectionBySlugResponseDataItemsItemCase1AuthorDataCase1PrimaryOrgType = "org";
 export type UpdateCollectionBySlugResponseDataItemsItemCase1AuthorDataCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -6900,7 +7144,7 @@ export interface UpdateCollectionBySlugResponseDataItemsItemCase1AuthorDataCase1
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: UpdateCollectionBySlugResponseDataItemsItemCase1AuthorDataCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: UpdateCollectionBySlugResponseDataItemsItemCase1AuthorDataCase1PrimaryOrgPlan | undefined;
@@ -6921,7 +7165,7 @@ export interface UpdateCollectionBySlugResponseDataItemsItemCase1AuthorDataCase1
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: UpdateCollectionBySlugResponseDataItemsItemCase1AuthorDataCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?:
@@ -6932,6 +7176,7 @@ export type UpdateCollectionBySlugResponseDataItemsItemCase1AuthorData =
   | UpdateCollectionBySlugResponseDataItemsItemCase1AuthorDataCase0
   | UpdateCollectionBySlugResponseDataItemsItemCase1AuthorDataCase1;
 export type UpdateCollectionBySlugResponseDataItemsItemCase1WidgetOutputUrlsList = Array<string>;
+export type UpdateCollectionBySlugResponseDataItemsItemCase1Type = "model";
 export interface UpdateCollectionBySlugResponseDataItemsItemCase1 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -6946,7 +7191,7 @@ export interface UpdateCollectionBySlugResponseDataItemsItemCase1 {
   likes: number;
   pipeline_tag?: string | undefined;
   private: boolean;
-  repoType: string;
+  repoType: UpdateCollectionBySlugResponseDataItemsItemCase1RepoType;
   gated: UpdateCollectionBySlugResponseDataItemsItemCase1Gated;
   resourceGroup?: AddItemResponseResourceGroup | undefined;
   /** The agent that created the repository, while the repository remains under the agent's owner */
@@ -6957,11 +7202,12 @@ export interface UpdateCollectionBySlugResponseDataItemsItemCase1 {
     | UpdateCollectionBySlugResponseDataItemsItemCase1WidgetOutputUrlsList
     | undefined;
   isPreRelease?: boolean | undefined;
-  type: string;
+  type: UpdateCollectionBySlugResponseDataItemsItemCase1Type;
 }
 export type UpdateCollectionBySlugResponseDataItemsItemCase2Note =
   AddItemResponseItemsItemCase0Note;
 export type UpdateCollectionBySlugResponseDataItemsItemCase2GalleryList = Array<string>;
+export type UpdateCollectionBySlugResponseDataItemsItemCase2RepoType = "space";
 export type UpdateCollectionBySlugResponseDataItemsItemCase2Sdk =
   | "gradio"
   | "docker"
@@ -7045,9 +7291,10 @@ export interface UpdateCollectionBySlugResponseDataItemsItemCase2RuntimeHardware
   current: UpdateCollectionBySlugResponseDataItemsItemCase2RuntimeHardwareCurrent | null;
   requested: UpdateCollectionBySlugResponseDataItemsItemCase2RuntimeHardwareRequested | null;
 }
+export type UpdateCollectionBySlugResponseDataItemsItemCase2RuntimeReplicasRequestedCase1 = "auto";
 export type UpdateCollectionBySlugResponseDataItemsItemCase2RuntimeReplicasRequested =
   | number
-  | string;
+  | UpdateCollectionBySlugResponseDataItemsItemCase2RuntimeReplicasRequestedCase1;
 export interface UpdateCollectionBySlugResponseDataItemsItemCase2RuntimeReplicas {
   current?: number | null | undefined;
   requested: UpdateCollectionBySlugResponseDataItemsItemCase2RuntimeReplicasRequested;
@@ -7084,6 +7331,7 @@ export interface UpdateCollectionBySlugResponseDataItemsItemCase2Runtime {
   sha?: string | undefined;
   hotReloading?: UpdateCollectionBySlugResponseDataItemsItemCase2RuntimeHotReloading | undefined;
 }
+export type UpdateCollectionBySlugResponseDataItemsItemCase2OriginRepoAuthorCase0Type = "org";
 export type UpdateCollectionBySlugResponseDataItemsItemCase2OriginRepoAuthorCase0Plan =
   | "team"
   | "enterprise"
@@ -7099,10 +7347,13 @@ export interface UpdateCollectionBySlugResponseDataItemsItemCase2OriginRepoAutho
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: UpdateCollectionBySlugResponseDataItemsItemCase2OriginRepoAuthorCase0Type;
   plan?: UpdateCollectionBySlugResponseDataItemsItemCase2OriginRepoAuthorCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type UpdateCollectionBySlugResponseDataItemsItemCase2OriginRepoAuthorCase1Type = "user";
+export type UpdateCollectionBySlugResponseDataItemsItemCase2OriginRepoAuthorCase1PrimaryOrgType =
+  "org";
 export type UpdateCollectionBySlugResponseDataItemsItemCase2OriginRepoAuthorCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -7118,7 +7369,7 @@ export interface UpdateCollectionBySlugResponseDataItemsItemCase2OriginRepoAutho
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: UpdateCollectionBySlugResponseDataItemsItemCase2OriginRepoAuthorCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?:
@@ -7141,7 +7392,7 @@ export interface UpdateCollectionBySlugResponseDataItemsItemCase2OriginRepoAutho
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: UpdateCollectionBySlugResponseDataItemsItemCase2OriginRepoAuthorCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?:
@@ -7161,6 +7412,7 @@ export type UpdateCollectionBySlugResponseDataItemsItemCase2ResourceGroup =
 export type UpdateCollectionBySlugResponseDataItemsItemCase2Agent =
   AddItemResponseItemsItemCase0Agent;
 export type UpdateCollectionBySlugResponseDataItemsItemCase2TagsList = Array<string>;
+export type UpdateCollectionBySlugResponseDataItemsItemCase2AuthorDataCase0Type = "org";
 export type UpdateCollectionBySlugResponseDataItemsItemCase2AuthorDataCase0Plan =
   | "team"
   | "enterprise"
@@ -7176,10 +7428,12 @@ export interface UpdateCollectionBySlugResponseDataItemsItemCase2AuthorDataCase0
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: UpdateCollectionBySlugResponseDataItemsItemCase2AuthorDataCase0Type;
   plan?: UpdateCollectionBySlugResponseDataItemsItemCase2AuthorDataCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type UpdateCollectionBySlugResponseDataItemsItemCase2AuthorDataCase1Type = "user";
+export type UpdateCollectionBySlugResponseDataItemsItemCase2AuthorDataCase1PrimaryOrgType = "org";
 export type UpdateCollectionBySlugResponseDataItemsItemCase2AuthorDataCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -7195,7 +7449,7 @@ export interface UpdateCollectionBySlugResponseDataItemsItemCase2AuthorDataCase1
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: UpdateCollectionBySlugResponseDataItemsItemCase2AuthorDataCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: UpdateCollectionBySlugResponseDataItemsItemCase2AuthorDataCase1PrimaryOrgPlan | undefined;
@@ -7216,7 +7470,7 @@ export interface UpdateCollectionBySlugResponseDataItemsItemCase2AuthorDataCase1
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: UpdateCollectionBySlugResponseDataItemsItemCase2AuthorDataCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?:
@@ -7231,6 +7485,7 @@ export type UpdateCollectionBySlugResponseDataItemsItemCase2Visibility =
   | "private"
   | "protected"
   | "protected-listed";
+export type UpdateCollectionBySlugResponseDataItemsItemCase2Type = "space";
 export interface UpdateCollectionBySlugResponseDataItemsItemCase2 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -7247,7 +7502,7 @@ export interface UpdateCollectionBySlugResponseDataItemsItemCase2 {
   likes: number;
   pinned: boolean;
   private: boolean;
-  repoType: string;
+  repoType: UpdateCollectionBySlugResponseDataItemsItemCase2RepoType;
   title: string;
   sdk?: UpdateCollectionBySlugResponseDataItemsItemCase2Sdk | undefined;
   runtime: UpdateCollectionBySlugResponseDataItemsItemCase2Runtime;
@@ -7265,11 +7520,12 @@ export interface UpdateCollectionBySlugResponseDataItemsItemCase2 {
   semanticRelevancyScore?: number | undefined;
   featured: boolean;
   visibility: UpdateCollectionBySlugResponseDataItemsItemCase2Visibility;
-  type: string;
+  type: UpdateCollectionBySlugResponseDataItemsItemCase2Type;
 }
 export type UpdateCollectionBySlugResponseDataItemsItemCase3Note =
   AddItemResponseItemsItemCase0Note;
 export type UpdateCollectionBySlugResponseDataItemsItemCase3GalleryList = Array<string>;
+export type UpdateCollectionBySlugResponseDataItemsItemCase3Type = "paper";
 export interface UpdateCollectionBySlugResponseDataItemsItemCase3 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -7281,11 +7537,12 @@ export interface UpdateCollectionBySlugResponseDataItemsItemCase3 {
   publishedAt: string;
   thumbnailUrl?: string | undefined;
   isUpvotedByUser?: boolean | undefined;
-  type: string;
+  type: UpdateCollectionBySlugResponseDataItemsItemCase3Type;
 }
 export type UpdateCollectionBySlugResponseDataItemsItemCase4Note =
   AddItemResponseItemsItemCase0Note;
 export type UpdateCollectionBySlugResponseDataItemsItemCase4GalleryList = Array<string>;
+export type UpdateCollectionBySlugResponseDataItemsItemCase4OwnerCase0Type = "org";
 export type UpdateCollectionBySlugResponseDataItemsItemCase4OwnerCase0Plan =
   | "team"
   | "enterprise"
@@ -7301,10 +7558,12 @@ export interface UpdateCollectionBySlugResponseDataItemsItemCase4OwnerCase0 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: UpdateCollectionBySlugResponseDataItemsItemCase4OwnerCase0Type;
   plan?: UpdateCollectionBySlugResponseDataItemsItemCase4OwnerCase0Plan | undefined;
   isUserFollowing?: boolean | undefined;
 }
+export type UpdateCollectionBySlugResponseDataItemsItemCase4OwnerCase1Type = "user";
+export type UpdateCollectionBySlugResponseDataItemsItemCase4OwnerCase1PrimaryOrgType = "org";
 export type UpdateCollectionBySlugResponseDataItemsItemCase4OwnerCase1PrimaryOrgPlan =
   | "team"
   | "enterprise"
@@ -7320,7 +7579,7 @@ export interface UpdateCollectionBySlugResponseDataItemsItemCase4OwnerCase1Prima
   avatarUrl: string;
   fullname: string;
   name: string;
-  type: string;
+  type: UpdateCollectionBySlugResponseDataItemsItemCase4OwnerCase1PrimaryOrgType;
   isHf: boolean;
   isFollowing?: boolean | undefined;
   plan?: UpdateCollectionBySlugResponseDataItemsItemCase4OwnerCase1PrimaryOrgPlan | undefined;
@@ -7341,7 +7600,7 @@ export interface UpdateCollectionBySlugResponseDataItemsItemCase4OwnerCase1 {
   isHfAdmin: boolean;
   isMod: boolean;
   followerCount?: number | undefined;
-  type: string;
+  type: UpdateCollectionBySlugResponseDataItemsItemCase4OwnerCase1Type;
   isPro: boolean;
   isUserFollowing?: boolean | undefined;
   primaryOrg?: UpdateCollectionBySlugResponseDataItemsItemCase4OwnerCase1PrimaryOrg | undefined;
@@ -7356,6 +7615,7 @@ export type UpdateCollectionBySlugResponseDataItemsItemCase4Theme =
   | "purple"
   | "pink"
   | "indigo";
+export type UpdateCollectionBySlugResponseDataItemsItemCase4Type = "collection";
 export interface UpdateCollectionBySlugResponseDataItemsItemCase4 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -7372,7 +7632,7 @@ export interface UpdateCollectionBySlugResponseDataItemsItemCase4 {
   shareUrl: string;
   id: string;
   numberItems: number;
-  type: string;
+  type: UpdateCollectionBySlugResponseDataItemsItemCase4Type;
 }
 export type UpdateCollectionBySlugResponseDataItemsItemCase5Note =
   AddItemResponseItemsItemCase0Note;
@@ -7391,6 +7651,7 @@ export type UpdateCollectionBySlugResponseDataItemsItemCase5CdnRegionsList =
   Array<UpdateCollectionBySlugResponseDataItemsItemCase5CdnRegionsItem>;
 export type UpdateCollectionBySlugResponseDataItemsItemCase5ResourceGroup =
   AddItemResponseResourceGroup;
+export type UpdateCollectionBySlugResponseDataItemsItemCase5Type = "bucket";
 export interface UpdateCollectionBySlugResponseDataItemsItemCase5 {
   _id: unknown;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -7413,7 +7674,7 @@ export interface UpdateCollectionBySlugResponseDataItemsItemCase5 {
   disabled?: AddItemResponseItemsItemCase5Disabled | undefined;
   cdnRegions: UpdateCollectionBySlugResponseDataItemsItemCase5CdnRegionsList;
   resourceGroup?: AddItemResponseResourceGroup | undefined;
-  type: string;
+  type: UpdateCollectionBySlugResponseDataItemsItemCase5Type;
 }
 export type UpdateCollectionBySlugResponseDataItemsItem =
   | UpdateCollectionBySlugResponseDataItemsItemCase0

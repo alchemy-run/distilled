@@ -82,21 +82,29 @@ export class NotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+export type CreateDnsProviderRequestConfigCase0ProviderType = "cloudflare";
 export interface CreateDnsProviderRequestConfigCase0 {
-  providerType: string;
+  providerType: CreateDnsProviderRequestConfigCase0ProviderType;
   apiToken: Redacted.Redacted<string>;
 }
+export type CreateDnsProviderRequestConfigCase1ProviderType = "route53";
 export interface CreateDnsProviderRequestConfigCase1 {
-  providerType: string;
+  providerType: CreateDnsProviderRequestConfigCase1ProviderType;
   accessKeyId: Redacted.Redacted<string>;
   secretAccessKey: Redacted.Redacted<string>;
 }
+export type CreateDnsProviderRequestConfigCase2ProviderType = "porkbun";
 export interface CreateDnsProviderRequestConfigCase2 {
-  providerType: string;
+  providerType: CreateDnsProviderRequestConfigCase2ProviderType;
   apiKey: Redacted.Redacted<string>;
   secretApiKey: Redacted.Redacted<string>;
 }
-export type CreateDnsProviderRequestConfigCase3 = CreateDnsProviderRequestConfigCase0;
+export type CreateDnsProviderRequestConfigCase3ProviderType = "infomaniak";
+export interface CreateDnsProviderRequestConfigCase3 {
+  providerType: CreateDnsProviderRequestConfigCase3ProviderType;
+  apiToken: Redacted.Redacted<string>;
+}
+export type CreateDnsProviderRequestConfigCase4ProviderType = "ovh";
 export type CreateDnsProviderRequestConfigCase4Endpoint =
   | "ovh-eu"
   | "ovh-ca"
@@ -106,7 +114,7 @@ export type CreateDnsProviderRequestConfigCase4Endpoint =
   | "soyoustart-eu"
   | "soyoustart-ca";
 export interface CreateDnsProviderRequestConfigCase4 {
-  providerType: string;
+  providerType: CreateDnsProviderRequestConfigCase4ProviderType;
   endpoint?: CreateDnsProviderRequestConfigCase4Endpoint | (string & {}) | undefined;
   applicationKey: string;
   applicationSecret: Redacted.Redacted<string>;
@@ -117,7 +125,7 @@ export type CreateDnsProviderRequestConfig =
   | CreateDnsProviderRequestConfigCase0
   | CreateDnsProviderRequestConfigCase1
   | CreateDnsProviderRequestConfigCase2
-  | CreateDnsProviderRequestConfigCase0
+  | CreateDnsProviderRequestConfigCase3
   | CreateDnsProviderRequestConfigCase4;
 export interface CreateDnsProviderRequest {
   name: string;
@@ -169,10 +177,29 @@ export interface ListDnsProviderZonesRequest {
   dnsProviderId: string;
 }
 export type ListDnsProviderZonesResponse = unknown;
-export type TestDnsProviderConnectionRequestConfigCase0 = CreateDnsProviderRequestConfigCase0;
-export type TestDnsProviderConnectionRequestConfigCase1 = CreateDnsProviderRequestConfigCase1;
-export type TestDnsProviderConnectionRequestConfigCase2 = CreateDnsProviderRequestConfigCase2;
-export type TestDnsProviderConnectionRequestConfigCase3 = CreateDnsProviderRequestConfigCase0;
+export type TestDnsProviderConnectionRequestConfigCase0ProviderType = "cloudflare";
+export interface TestDnsProviderConnectionRequestConfigCase0 {
+  providerType: TestDnsProviderConnectionRequestConfigCase0ProviderType;
+  apiToken: Redacted.Redacted<string>;
+}
+export type TestDnsProviderConnectionRequestConfigCase1ProviderType = "route53";
+export interface TestDnsProviderConnectionRequestConfigCase1 {
+  providerType: TestDnsProviderConnectionRequestConfigCase1ProviderType;
+  accessKeyId: Redacted.Redacted<string>;
+  secretAccessKey: Redacted.Redacted<string>;
+}
+export type TestDnsProviderConnectionRequestConfigCase2ProviderType = "porkbun";
+export interface TestDnsProviderConnectionRequestConfigCase2 {
+  providerType: TestDnsProviderConnectionRequestConfigCase2ProviderType;
+  apiKey: Redacted.Redacted<string>;
+  secretApiKey: Redacted.Redacted<string>;
+}
+export type TestDnsProviderConnectionRequestConfigCase3ProviderType = "infomaniak";
+export interface TestDnsProviderConnectionRequestConfigCase3 {
+  providerType: TestDnsProviderConnectionRequestConfigCase3ProviderType;
+  apiToken: Redacted.Redacted<string>;
+}
+export type TestDnsProviderConnectionRequestConfigCase4ProviderType = "ovh";
 export type TestDnsProviderConnectionRequestConfigCase4Endpoint =
   | "ovh-eu"
   | "ovh-ca"
@@ -182,7 +209,7 @@ export type TestDnsProviderConnectionRequestConfigCase4Endpoint =
   | "soyoustart-eu"
   | "soyoustart-ca";
 export interface TestDnsProviderConnectionRequestConfigCase4 {
-  providerType: string;
+  providerType: TestDnsProviderConnectionRequestConfigCase4ProviderType;
   endpoint?: TestDnsProviderConnectionRequestConfigCase4Endpoint | (string & {}) | undefined;
   applicationKey: string;
   applicationSecret: Redacted.Redacted<string>;
@@ -190,20 +217,39 @@ export interface TestDnsProviderConnectionRequestConfigCase4 {
   zone?: string | undefined;
 }
 export type TestDnsProviderConnectionRequestConfig =
-  | CreateDnsProviderRequestConfigCase0
-  | CreateDnsProviderRequestConfigCase1
-  | CreateDnsProviderRequestConfigCase2
-  | CreateDnsProviderRequestConfigCase0
+  | TestDnsProviderConnectionRequestConfigCase0
+  | TestDnsProviderConnectionRequestConfigCase1
+  | TestDnsProviderConnectionRequestConfigCase2
+  | TestDnsProviderConnectionRequestConfigCase3
   | TestDnsProviderConnectionRequestConfigCase4;
 export interface TestDnsProviderConnectionRequest {
   dnsProviderId?: string | undefined;
   config?: TestDnsProviderConnectionRequestConfig | undefined;
 }
 export type TestDnsProviderConnectionResponse = unknown;
-export type UpdateDnsProviderRequestConfigCase0 = CreateDnsProviderRequestConfigCase0;
-export type UpdateDnsProviderRequestConfigCase1 = CreateDnsProviderRequestConfigCase1;
-export type UpdateDnsProviderRequestConfigCase2 = CreateDnsProviderRequestConfigCase2;
-export type UpdateDnsProviderRequestConfigCase3 = CreateDnsProviderRequestConfigCase0;
+export type UpdateDnsProviderRequestConfigCase0ProviderType = "cloudflare";
+export interface UpdateDnsProviderRequestConfigCase0 {
+  providerType: UpdateDnsProviderRequestConfigCase0ProviderType;
+  apiToken: Redacted.Redacted<string>;
+}
+export type UpdateDnsProviderRequestConfigCase1ProviderType = "route53";
+export interface UpdateDnsProviderRequestConfigCase1 {
+  providerType: UpdateDnsProviderRequestConfigCase1ProviderType;
+  accessKeyId: Redacted.Redacted<string>;
+  secretAccessKey: Redacted.Redacted<string>;
+}
+export type UpdateDnsProviderRequestConfigCase2ProviderType = "porkbun";
+export interface UpdateDnsProviderRequestConfigCase2 {
+  providerType: UpdateDnsProviderRequestConfigCase2ProviderType;
+  apiKey: Redacted.Redacted<string>;
+  secretApiKey: Redacted.Redacted<string>;
+}
+export type UpdateDnsProviderRequestConfigCase3ProviderType = "infomaniak";
+export interface UpdateDnsProviderRequestConfigCase3 {
+  providerType: UpdateDnsProviderRequestConfigCase3ProviderType;
+  apiToken: Redacted.Redacted<string>;
+}
+export type UpdateDnsProviderRequestConfigCase4ProviderType = "ovh";
 export type UpdateDnsProviderRequestConfigCase4Endpoint =
   | "ovh-eu"
   | "ovh-ca"
@@ -213,7 +259,7 @@ export type UpdateDnsProviderRequestConfigCase4Endpoint =
   | "soyoustart-eu"
   | "soyoustart-ca";
 export interface UpdateDnsProviderRequestConfigCase4 {
-  providerType: string;
+  providerType: UpdateDnsProviderRequestConfigCase4ProviderType;
   endpoint?: UpdateDnsProviderRequestConfigCase4Endpoint | (string & {}) | undefined;
   applicationKey: string;
   applicationSecret: Redacted.Redacted<string>;
@@ -221,10 +267,10 @@ export interface UpdateDnsProviderRequestConfigCase4 {
   zone?: string | undefined;
 }
 export type UpdateDnsProviderRequestConfig =
-  | CreateDnsProviderRequestConfigCase0
-  | CreateDnsProviderRequestConfigCase1
-  | CreateDnsProviderRequestConfigCase2
-  | CreateDnsProviderRequestConfigCase0
+  | UpdateDnsProviderRequestConfigCase0
+  | UpdateDnsProviderRequestConfigCase1
+  | UpdateDnsProviderRequestConfigCase2
+  | UpdateDnsProviderRequestConfigCase3
   | UpdateDnsProviderRequestConfigCase4;
 export interface UpdateDnsProviderRequest {
   dnsProviderId: string;

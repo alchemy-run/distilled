@@ -96,6 +96,7 @@ export interface ListNotificationsRequest {
   mention?: ListNotificationsRequestMention | (string & {}) | undefined;
   lastUpdate?: string | undefined;
 }
+export type ListNotificationsResponseNotificationsItemCase0Type = "paper";
 export interface ListNotificationsResponseNotificationsItemCase0Paper {
   /** A hex string of 24 characters representing an ObjectId. */
   _id: string;
@@ -116,13 +117,14 @@ export interface ListNotificationsResponseNotificationsItemCase0PaperDiscussion 
   paperId: string;
 }
 export interface ListNotificationsResponseNotificationsItemCase0 {
-  type: string;
+  type: ListNotificationsResponseNotificationsItemCase0Type;
   updatedAt: string;
   read: boolean;
   discussionEventId?: string | undefined;
   paper: ListNotificationsResponseNotificationsItemCase0Paper;
   paperDiscussion: ListNotificationsResponseNotificationsItemCase0PaperDiscussion;
 }
+export type ListNotificationsResponseNotificationsItemCase1Type = "repo";
 export type RepoIdType = "dataset" | "model" | "space" | "bucket" | "kernel" | "container";
 export interface RepoId {
   name: string;
@@ -147,13 +149,14 @@ export interface ListNotificationsResponseNotificationsItemCase1Discussion {
   participating: ListNotificationsResponseNotificationsItemCase1DiscussionParticipatingList;
 }
 export interface ListNotificationsResponseNotificationsItemCase1 {
-  type: string;
+  type: ListNotificationsResponseNotificationsItemCase1Type;
   updatedAt: string;
   read: boolean;
   discussionEventId?: string | undefined;
   repo: RepoId;
   discussion: ListNotificationsResponseNotificationsItemCase1Discussion;
 }
+export type ListNotificationsResponseNotificationsItemCase2Type = "post";
 export type ListNotificationsResponseNotificationsItemCase2PostParticipatingItem =
   ListNotificationsResponseNotificationsItemCase0PaperDiscussionParticipatingItem;
 export type ListNotificationsResponseNotificationsItemCase2PostParticipatingList =
@@ -166,12 +169,13 @@ export interface ListNotificationsResponseNotificationsItemCase2Post {
   participating: ListNotificationsResponseNotificationsItemCase2PostParticipatingList;
 }
 export interface ListNotificationsResponseNotificationsItemCase2 {
-  type: string;
+  type: ListNotificationsResponseNotificationsItemCase2Type;
   updatedAt: string;
   read: boolean;
   discussionEventId?: string | undefined;
   post: ListNotificationsResponseNotificationsItemCase2Post;
 }
+export type ListNotificationsResponseNotificationsItemCase3Type = "community_blog";
 export type ListNotificationsResponseNotificationsItemCase3BlogParticipatingItem =
   ListNotificationsResponseNotificationsItemCase0PaperDiscussionParticipatingItem;
 export type ListNotificationsResponseNotificationsItemCase3BlogParticipatingList =
@@ -185,7 +189,7 @@ export interface ListNotificationsResponseNotificationsItemCase3Blog {
   participating: ListNotificationsResponseNotificationsItemCase3BlogParticipatingList;
 }
 export interface ListNotificationsResponseNotificationsItemCase3 {
-  type: string;
+  type: ListNotificationsResponseNotificationsItemCase3Type;
   updatedAt: string;
   read: boolean;
   discussionEventId?: string | undefined;

@@ -379,16 +379,19 @@ export type RequestSessionStateEnum =
   | "ineligible"
   | "skipped"
   | "lost";
+export type ClassifierOutputScannerType = "classifier";
 /** Subset of the scanner's configured tag vocabulary. */
 export type ClassifierOutputTagsList = Array<string>;
 /** Open-text tags emitted by the LLM when the scanner has `allow_freeform_tags=True`; lowercase, deduped. */
 export type ClassifierOutputTagsFreeformList = Array<string>;
+export type TextSegmentKind = "text";
 export interface TextSegment {
-  kind?: string | undefined;
+  kind?: TextSegmentKind | undefined;
   value: string;
 }
+export type ChipSegmentKind = "chip";
 export interface ChipSegment {
-  kind?: string | undefined;
+  kind?: ChipSegmentKind | undefined;
   timestamp_ms: number;
 }
 export type ClassifierOutputReasoningSegmentsItem = TextSegment | ChipSegment;
@@ -397,7 +400,7 @@ export interface ClassifierOutput {
   /** Calibrated confidence, 0.0 to 1.0 with one decimal. Apply the calibration rules from the system prompt. */
   confidence: number;
   key_moment_ms?: number | null | undefined;
-  scanner_type?: string | undefined;
+  scanner_type?: ClassifierOutputScannerType | undefined;
   /** Subset of the scanner's configured tag vocabulary. */
   tags: ClassifierOutputTagsList;
   /** Open-text tags emitted by the LLM when the scanner has `allow_freeform_tags=True`; lowercase, deduped. */
@@ -406,6 +409,7 @@ export interface ClassifierOutput {
   reasoning: string;
   reasoning_segments?: ClassifierOutputReasoningSegmentsList | undefined;
 }
+export type ExperimentOutputScannerType = "experiment";
 export type ExperimentOutputSummarySegmentsItem = TextSegment | ChipSegment;
 export type ExperimentOutputSummarySegmentsList = Array<ExperimentOutputSummarySegmentsItem>;
 export type SummaryChapterKindEnum = "activity" | "idle";
@@ -429,13 +433,14 @@ export interface ExperimentOutput {
   /** Calibrated confidence, 0.0 to 1.0 with one decimal. Apply the calibration rules from the system prompt. */
   confidence: number;
   key_moment_ms?: number | null | undefined;
-  scanner_type?: string | undefined;
+  scanner_type?: ExperimentOutputScannerType | undefined;
   title?: string | undefined;
   summary?: string | undefined;
   summary_segments?: ExperimentOutputSummarySegmentsList | undefined;
   chapters?: ExperimentOutputChaptersList | undefined;
   inactive_periods?: ExperimentOutputInactivePeriodsList | undefined;
 }
+export type MonitorOutputScannerType = "monitor";
 export type MonitorOutputVerdictEnum = "yes" | "no" | "inconclusive";
 export type MonitorOutputReasoningSegmentsItem = TextSegment | ChipSegment;
 export type MonitorOutputReasoningSegmentsList = Array<MonitorOutputReasoningSegmentsItem>;
@@ -444,20 +449,21 @@ export interface MonitorOutput {
   /** Calibrated confidence, 0.0 to 1.0 with one decimal. Apply the calibration rules from the system prompt. */
   confidence: number;
   key_moment_ms?: number | null | undefined;
-  scanner_type?: string | undefined;
+  scanner_type?: MonitorOutputScannerType | undefined;
   /** Did the condition described in the scanner intent occur during the session? `yes` if it did, `no` if it didn't, `inconclusive` only when the session genuinely does not provide enough signal to decide. */
   verdict: MonitorOutputVerdictEnum;
   /** One or more short paragraphs of two to four sentences, separated by a blank line, grounding the verdict in concrete moments from the video and events. */
   reasoning: string;
   reasoning_segments?: MonitorOutputReasoningSegmentsList | undefined;
 }
+export type ScorerOutputScannerType = "scorer";
 export type ScorerOutputReasoningSegmentsItem = TextSegment | ChipSegment;
 export type ScorerOutputReasoningSegmentsList = Array<ScorerOutputReasoningSegmentsItem>;
 export interface ScorerOutput {
   /** Calibrated confidence, 0.0 to 1.0 with one decimal. Apply the calibration rules from the system prompt. */
   confidence: number;
   key_moment_ms?: number | null | undefined;
-  scanner_type?: string | undefined;
+  scanner_type?: ScorerOutputScannerType | undefined;
   /** Numeric score on the configured scale. */
   score: number;
   /** One or more short paragraphs of two to four sentences, separated by a blank line, grounding the score in concrete moments. */
@@ -466,6 +472,7 @@ export interface ScorerOutput {
   /** Echoes `scanner_config.scale.label`; workflow-stamped, not model-generated. */
   label?: string | null | undefined;
 }
+export type SummarizerOutputScannerType = "summarizer";
 export type SummarizerOutputSummarySegmentsItem = TextSegment | ChipSegment;
 export type SummarizerOutputSummarySegmentsList = Array<SummarizerOutputSummarySegmentsItem>;
 export type SummarizerOutputChaptersList = Array<SummaryChapter>;
@@ -475,7 +482,7 @@ export interface SummarizerOutput {
   /** Calibrated confidence, 0.0 to 1.0 with one decimal. Apply the calibration rules from the system prompt. */
   confidence: number;
   key_moment_ms?: number | null | undefined;
-  scanner_type?: string | undefined;
+  scanner_type?: SummarizerOutputScannerType | undefined;
   title?: string | undefined;
   summary?: string | undefined;
   summary_segments?: SummarizerOutputSummarySegmentsList | undefined;

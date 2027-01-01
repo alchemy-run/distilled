@@ -213,6 +213,8 @@ export interface LedgerAccountBalancesItem {
 export type LedgerAccountBalancesList = Array<LedgerAccountBalancesItem>;
 /** The types of ledgers that can be created. */
 export type LedgerTypes = "primary" | "pool";
+/** The typename of this object */
+export type LedgerAccountOwnerCase0Typename = "User";
 /** A user account on Whop. Contains profile information, identity details, and social connections. */
 export interface LedgerAccountOwnerCase0 {
   /** The unique identifier for the user. */
@@ -220,10 +222,12 @@ export interface LedgerAccountOwnerCase0 {
   /** The user's display name shown on their public profile. */
   name: string | null;
   /** The typename of this object */
-  typename: string;
+  typename: LedgerAccountOwnerCase0Typename;
   /** The user's unique username shown on their public profile. */
   username: string;
 }
+/** The typename of this object */
+export type LedgerAccountOwnerCase1Typename = "Company";
 /** A company is a seller on Whop. Companies own products, manage members, and receive payouts. */
 export interface LedgerAccountOwnerCase1 {
   /** The unique identifier for the company. */
@@ -233,7 +237,7 @@ export interface LedgerAccountOwnerCase1 {
   /** The display name of the company shown to customers. */
   title: string;
   /** The typename of this object */
-  typename: string;
+  typename: LedgerAccountOwnerCase1Typename;
 }
 /** The owner of the ledger account. */
 export type LedgerAccountOwner = LedgerAccountOwnerCase0 | LedgerAccountOwnerCase1;

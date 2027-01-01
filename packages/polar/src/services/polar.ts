@@ -333,6 +333,8 @@ export interface BenefitGrantError {
 }
 export type MetadataOutputTypeValue = string | number | number | boolean;
 export type MetadataOutputType = { [key: string]: MetadataOutputTypeValue | undefined };
+/** The type of customer. */
+export type CustomerIndividualType = "individual";
 export type AddressCountry =
   | "AD"
   | "AE"
@@ -608,7 +610,7 @@ export interface CustomerIndividual {
   /** Whether the customer email address is verified. The address is automatically verified when the customer accesses the customer portal using their email address. */
   email_verified: boolean;
   /** The type of customer. */
-  type: string;
+  type: CustomerIndividualType;
   /** The name of the customer. */
   name: string | null;
   /** The name that should appear on the customer's invoices. Falls back to the customer name when not explicitly set. */
@@ -626,6 +628,8 @@ export interface CustomerIndividual {
   first_user_event_at: string | null;
   avatar_url: string | null;
 }
+/** The type of customer. Team customers can have multiple members. */
+export type CustomerTeamType = "team";
 export type CustomerTeamTaxIdList = Array<unknown>;
 /** A team customer in an organization. */
 export interface CustomerTeam {
@@ -643,7 +647,7 @@ export interface CustomerTeam {
   /** Whether the customer email address is verified. The address is automatically verified when the customer accesses the customer portal using their email address. */
   email_verified: boolean;
   /** The type of customer. Team customers can have multiple members. */
-  type: string;
+  type: CustomerTeamType;
   /** The name of the customer. */
   name: string | null;
   /** The name that should appear on the customer's invoices. Falls back to the customer name when not explicitly set. */
@@ -682,6 +686,7 @@ export interface Member {
   /** The role of the member within the customer. */
   role: MemberRole;
 }
+export type BenefitCustomType = "custom";
 export type BenefitVisibility = "draft" | "private" | "public";
 /** Properties for a benefit of type `custom`. */
 export interface BenefitCustomProperties {
@@ -695,7 +700,7 @@ export interface BenefitCustom {
   created_at: string;
   /** Last modification timestamp of the object. */
   modified_at: string | null;
-  type: string;
+  type: BenefitCustomType;
   /** The description of the benefit. */
   description: string;
   /** Whether the benefit is selectable when creating a product. */
@@ -718,6 +723,7 @@ export interface BenefitCustom {
   properties: BenefitCustomProperties;
   visibility_configurable: boolean;
 }
+export type BenefitDiscordType = "discord";
 /** Properties for a benefit of type `discord`. */
 export interface BenefitDiscordProperties {
   /** The ID of the Discord server. */
@@ -735,7 +741,7 @@ export interface BenefitDiscord {
   created_at: string;
   /** Last modification timestamp of the object. */
   modified_at: string | null;
-  type: string;
+  type: BenefitDiscordType;
   /** The description of the benefit. */
   description: string;
   /** Whether the benefit is selectable when creating a product. */
@@ -758,6 +764,7 @@ export interface BenefitDiscord {
   properties: BenefitDiscordProperties;
   visibility_configurable: boolean;
 }
+export type BenefitGitHubRepositoryType = "github_repository";
 /** The permission level to grant. Read more about roles and their permissions on [GitHub documentation](https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization#permissions-for-each-role). */
 export type BenefitGitHubRepositoryPropertiesPermission =
   | "pull"
@@ -782,7 +789,7 @@ export interface BenefitGitHubRepository {
   created_at: string;
   /** Last modification timestamp of the object. */
   modified_at: string | null;
-  type: string;
+  type: BenefitGitHubRepositoryType;
   /** The description of the benefit. */
   description: string;
   /** Whether the benefit is selectable when creating a product. */
@@ -805,6 +812,7 @@ export interface BenefitGitHubRepository {
   properties: BenefitGitHubRepositoryProperties;
   visibility_configurable: boolean;
 }
+export type BenefitDownloadablesType = "downloadables";
 export type BenefitDownloadablesPropertiesArchivedMap = { [key: string]: boolean | undefined };
 export type BenefitDownloadablesPropertiesFilesList = Array<string>;
 export interface BenefitDownloadablesProperties {
@@ -818,7 +826,7 @@ export interface BenefitDownloadables {
   created_at: string;
   /** Last modification timestamp of the object. */
   modified_at: string | null;
-  type: string;
+  type: BenefitDownloadablesType;
   /** The description of the benefit. */
   description: string;
   /** Whether the benefit is selectable when creating a product. */
@@ -841,6 +849,7 @@ export interface BenefitDownloadables {
   properties: BenefitDownloadablesProperties;
   visibility_configurable: boolean;
 }
+export type BenefitLicenseKeysType = "license_keys";
 export type BenefitLicenseKeyExpirationPropertiesTimeframe = "year" | "month" | "day";
 export interface BenefitLicenseKeyExpirationProperties {
   ttl: number;
@@ -863,7 +872,7 @@ export interface BenefitLicenseKeys {
   created_at: string;
   /** Last modification timestamp of the object. */
   modified_at: string | null;
-  type: string;
+  type: BenefitLicenseKeysType;
   /** The description of the benefit. */
   description: string;
   /** Whether the benefit is selectable when creating a product. */
@@ -886,6 +895,7 @@ export interface BenefitLicenseKeys {
   properties: BenefitLicenseKeysProperties;
   visibility_configurable: boolean;
 }
+export type BenefitMeterCreditType = "meter_credit";
 /** Properties for a benefit of type `meter_unit`. */
 export interface BenefitMeterCreditProperties {
   units: number;
@@ -901,7 +911,7 @@ export interface BenefitMeterCredit {
   created_at: string;
   /** Last modification timestamp of the object. */
   modified_at: string | null;
-  type: string;
+  type: BenefitMeterCreditType;
   /** The description of the benefit. */
   description: string;
   /** Whether the benefit is selectable when creating a product. */
@@ -924,6 +934,7 @@ export interface BenefitMeterCredit {
   properties: BenefitMeterCreditProperties;
   visibility_configurable: boolean;
 }
+export type BenefitFeatureFlagType = "feature_flag";
 /** A benefit of type `feature_flag`. Use it to grant feature flags with key-value metadata that can be queried via the API and webhooks. */
 export interface BenefitFeatureFlag {
   /** The ID of the benefit. */
@@ -932,7 +943,7 @@ export interface BenefitFeatureFlag {
   created_at: string;
   /** Last modification timestamp of the object. */
   modified_at: string | null;
-  type: string;
+  type: BenefitFeatureFlagType;
   /** The description of the benefit. */
   description: string;
   /** Whether the benefit is selectable when creating a product. */
@@ -955,6 +966,7 @@ export interface BenefitFeatureFlag {
   properties: unknown;
   visibility_configurable: boolean;
 }
+export type BenefitSlackSharedChannelType = "slack_shared_channel";
 /** Slack user IDs from the merchant workspace to invite to every channel created for this benefit. */
 export type BenefitSlackSharedChannelPropertiesTeamInviteesList = Array<string>;
 export interface BenefitSlackSharedChannelProperties {
@@ -978,7 +990,7 @@ export interface BenefitSlackSharedChannel {
   created_at: string;
   /** Last modification timestamp of the object. */
   modified_at: string | null;
-  type: string;
+  type: BenefitSlackSharedChannelType;
   /** The description of the benefit. */
   description: string;
   /** Whether the benefit is selectable when creating a product. */
@@ -1174,6 +1186,7 @@ export type BenefitCustomCreateMetadataValue = string | number | number | boolea
 export type BenefitCustomCreateMetadataMap = {
   [key: string]: BenefitCustomCreateMetadataValue | undefined;
 };
+export type BenefitCustomCreateType = "custom";
 /** Properties for creating a benefit of type `custom`. */
 export interface BenefitCustomCreateProperties {
   note?: string | null | undefined;
@@ -1184,7 +1197,7 @@ export interface BenefitCustomCreate {
   external_id?: string | undefined;
   /** Key-value object allowing you to store additional information. The key must be a string with a maximum length of **40 characters**. The value must be either: * A string with a maximum length of **500 characters** * An integer * A floating-point number * A boolean You can store up to **50 key-value pairs**. */
   metadata?: BenefitCustomCreateMetadataMap | undefined;
-  type: string;
+  type: BenefitCustomCreateType;
   /** The description of the benefit. Will be displayed on products having this benefit. */
   description: string;
   /** The ID of the organization owning the benefit. **Required unless you use an organization token.** */
@@ -1198,6 +1211,7 @@ export type BenefitDiscordCreateMetadataValue = string | number | number | boole
 export type BenefitDiscordCreateMetadataMap = {
   [key: string]: BenefitDiscordCreateMetadataValue | undefined;
 };
+export type BenefitDiscordCreateType = "discord";
 /** Properties to create a benefit of type `discord`. */
 export type BenefitDiscordCreateProperties = BenefitDiscordProperties;
 export interface BenefitDiscordCreate {
@@ -1205,7 +1219,7 @@ export interface BenefitDiscordCreate {
   external_id?: string | undefined;
   /** Key-value object allowing you to store additional information. The key must be a string with a maximum length of **40 characters**. The value must be either: * A string with a maximum length of **500 characters** * An integer * A floating-point number * A boolean You can store up to **50 key-value pairs**. */
   metadata?: BenefitDiscordCreateMetadataMap | undefined;
-  type: string;
+  type: BenefitDiscordCreateType;
   /** The description of the benefit. Will be displayed on products having this benefit. */
   description: string;
   /** The ID of the organization owning the benefit. **Required unless you use an organization token.** */
@@ -1219,6 +1233,7 @@ export type BenefitGitHubRepositoryCreateMetadataValue = string | number | numbe
 export type BenefitGitHubRepositoryCreateMetadataMap = {
   [key: string]: BenefitGitHubRepositoryCreateMetadataValue | undefined;
 };
+export type BenefitGitHubRepositoryCreateType = "github_repository";
 /** The permission level to grant. Read more about roles and their permissions on [GitHub documentation](https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization#permissions-for-each-role). */
 export type BenefitGitHubRepositoryCreatePropertiesPermission =
   | "pull"
@@ -1240,7 +1255,7 @@ export interface BenefitGitHubRepositoryCreate {
   external_id?: string | undefined;
   /** Key-value object allowing you to store additional information. The key must be a string with a maximum length of **40 characters**. The value must be either: * A string with a maximum length of **500 characters** * An integer * A floating-point number * A boolean You can store up to **50 key-value pairs**. */
   metadata?: BenefitGitHubRepositoryCreateMetadataMap | undefined;
-  type: string;
+  type: BenefitGitHubRepositoryCreateType;
   /** The description of the benefit. Will be displayed on products having this benefit. */
   description: string;
   /** The ID of the organization owning the benefit. **Required unless you use an organization token.** */
@@ -1254,6 +1269,7 @@ export type BenefitDownloadablesCreateMetadataValue = string | number | number |
 export type BenefitDownloadablesCreateMetadataMap = {
   [key: string]: BenefitDownloadablesCreateMetadataValue | undefined;
 };
+export type BenefitDownloadablesCreateType = "downloadables";
 export type BenefitDownloadablesCreatePropertiesArchivedMap = {
   [key: string]: boolean | undefined;
 };
@@ -1267,7 +1283,7 @@ export interface BenefitDownloadablesCreate {
   external_id?: string | undefined;
   /** Key-value object allowing you to store additional information. The key must be a string with a maximum length of **40 characters**. The value must be either: * A string with a maximum length of **500 characters** * An integer * A floating-point number * A boolean You can store up to **50 key-value pairs**. */
   metadata?: BenefitDownloadablesCreateMetadataMap | undefined;
-  type: string;
+  type: BenefitDownloadablesCreateType;
   /** The description of the benefit. Will be displayed on products having this benefit. */
   description: string;
   /** The ID of the organization owning the benefit. **Required unless you use an organization token.** */
@@ -1281,6 +1297,7 @@ export type BenefitLicenseKeysCreateMetadataValue = string | number | number | b
 export type BenefitLicenseKeysCreateMetadataMap = {
   [key: string]: BenefitLicenseKeysCreateMetadataValue | undefined;
 };
+export type BenefitLicenseKeysCreateType = "license_keys";
 export type BenefitLicenseKeyActivationCreateProperties = BenefitLicenseKeyActivationProperties;
 export interface BenefitLicenseKeysCreateProperties {
   prefix?: string | null | undefined;
@@ -1293,7 +1310,7 @@ export interface BenefitLicenseKeysCreate {
   external_id?: string | undefined;
   /** Key-value object allowing you to store additional information. The key must be a string with a maximum length of **40 characters**. The value must be either: * A string with a maximum length of **500 characters** * An integer * A floating-point number * A boolean You can store up to **50 key-value pairs**. */
   metadata?: BenefitLicenseKeysCreateMetadataMap | undefined;
-  type: string;
+  type: BenefitLicenseKeysCreateType;
   /** The description of the benefit. Will be displayed on products having this benefit. */
   description: string;
   /** The ID of the organization owning the benefit. **Required unless you use an organization token.** */
@@ -1307,6 +1324,7 @@ export type BenefitMeterCreditCreateMetadataValue = string | number | number | b
 export type BenefitMeterCreditCreateMetadataMap = {
   [key: string]: BenefitMeterCreditCreateMetadataValue | undefined;
 };
+export type BenefitMeterCreditCreateType = "meter_credit";
 /** Properties for creating a benefit of type `meter_unit`. */
 export type BenefitMeterCreditCreateProperties = BenefitMeterCreditProperties;
 /** Schema to create a benefit of type `meter_unit`. */
@@ -1315,7 +1333,7 @@ export interface BenefitMeterCreditCreate {
   external_id?: string | undefined;
   /** Key-value object allowing you to store additional information. The key must be a string with a maximum length of **40 characters**. The value must be either: * A string with a maximum length of **500 characters** * An integer * A floating-point number * A boolean You can store up to **50 key-value pairs**. */
   metadata?: BenefitMeterCreditCreateMetadataMap | undefined;
-  type: string;
+  type: BenefitMeterCreditCreateType;
   /** The description of the benefit. Will be displayed on products having this benefit. */
   description: string;
   /** The ID of the organization owning the benefit. **Required unless you use an organization token.** */
@@ -1329,13 +1347,14 @@ export type BenefitFeatureFlagCreateMetadataValue = string | number | number | b
 export type BenefitFeatureFlagCreateMetadataMap = {
   [key: string]: BenefitFeatureFlagCreateMetadataValue | undefined;
 };
+export type BenefitFeatureFlagCreateType = "feature_flag";
 /** Schema to create a benefit of type `feature_flag`. */
 export interface BenefitFeatureFlagCreate {
   /** An ID from your own system to reference this resource. It must be unique within the organization for this type of resource. It must start with a letter or digit and contain only letters, digits, `_`, `-`, `.` and `:`. */
   external_id?: string | undefined;
   /** Key-value object allowing you to store additional information. The key must be a string with a maximum length of **40 characters**. The value must be either: * A string with a maximum length of **500 characters** * An integer * A floating-point number * A boolean You can store up to **50 key-value pairs**. */
   metadata?: BenefitFeatureFlagCreateMetadataMap | undefined;
-  type: string;
+  type: BenefitFeatureFlagCreateType;
   /** The description of the benefit. Will be displayed on products having this benefit. */
   description: string;
   /** The ID of the organization owning the benefit. **Required unless you use an organization token.** */
@@ -1349,6 +1368,7 @@ export type BenefitSlackSharedChannelCreateMetadataValue = string | number | num
 export type BenefitSlackSharedChannelCreateMetadataMap = {
   [key: string]: BenefitSlackSharedChannelCreateMetadataValue | undefined;
 };
+export type BenefitSlackSharedChannelCreateType = "slack_shared_channel";
 export type BenefitSlackSharedChannelCreatePropertiesTeamInviteesList = Array<string>;
 export interface BenefitSlackSharedChannelCreateProperties {
   /** Polar Slack integration to use for this benefit. */
@@ -1364,7 +1384,7 @@ export interface BenefitSlackSharedChannelCreate {
   external_id?: string | undefined;
   /** Key-value object allowing you to store additional information. The key must be a string with a maximum length of **40 characters**. The value must be either: * A string with a maximum length of **500 characters** * An integer * A floating-point number * A boolean You can store up to **50 key-value pairs**. */
   metadata?: BenefitSlackSharedChannelCreateMetadataMap | undefined;
-  type: string;
+  type: BenefitSlackSharedChannelCreateType;
   /** The description of the benefit. Will be displayed on products having this benefit. */
   description: string;
   /** The ID of the organization owning the benefit. **Required unless you use an organization token.** */
@@ -1397,6 +1417,7 @@ export interface BenefitsFilesRequest {
   /** Size of a page, defaults to 10. Maximum is 100. */
   limit?: number | undefined;
 }
+export type BenefitDownloadableFileService = "downloadable";
 export interface BenefitDownloadableFile {
   /** The ID of the object. */
   id: string;
@@ -1411,7 +1432,7 @@ export interface BenefitDownloadableFile {
   checksum_sha256_hex: string | null;
   last_modified_at: string | null;
   version: string | null;
-  service: string;
+  service: BenefitDownloadableFileService;
   is_uploaded: boolean;
   created_at: string;
   flagged_malicious_at: string | null;
@@ -1543,6 +1564,7 @@ export type BenefitCustomUpdateMetadataValue = string | number | number | boolea
 export type BenefitCustomUpdateMetadataMap = {
   [key: string]: BenefitCustomUpdateMetadataValue | undefined;
 };
+export type BenefitCustomUpdateType = "custom";
 export interface BenefitCustomUpdate {
   /** An ID from your own system to reference this resource. It must be unique within the organization for this type of resource. It must start with a letter or digit and contain only letters, digits, `_`, `-`, `.` and `:`. */
   external_id?: string | undefined;
@@ -1552,7 +1574,7 @@ export interface BenefitCustomUpdate {
   description?: string | undefined;
   /** The visibility of the benefit in the customer portal. */
   visibility?: BenefitVisibility | (string & {}) | null | undefined;
-  type: string;
+  type: BenefitCustomUpdateType;
   properties?: BenefitCustomProperties | undefined;
 }
 export type BenefitDiscordUpdateMetadataValue = string | number | number | boolean;
@@ -1560,6 +1582,7 @@ export type BenefitDiscordUpdateMetadataValue = string | number | number | boole
 export type BenefitDiscordUpdateMetadataMap = {
   [key: string]: BenefitDiscordUpdateMetadataValue | undefined;
 };
+export type BenefitDiscordUpdateType = "discord";
 export interface BenefitDiscordUpdate {
   /** An ID from your own system to reference this resource. It must be unique within the organization for this type of resource. It must start with a letter or digit and contain only letters, digits, `_`, `-`, `.` and `:`. */
   external_id?: string | undefined;
@@ -1567,7 +1590,7 @@ export interface BenefitDiscordUpdate {
   metadata?: BenefitDiscordUpdateMetadataMap | undefined;
   /** The description of the benefit. Will be displayed on products having this benefit. */
   description?: string | undefined;
-  type: string;
+  type: BenefitDiscordUpdateType;
   properties?: BenefitDiscordProperties | undefined;
 }
 export type BenefitGitHubRepositoryUpdateMetadataValue = string | number | number | boolean;
@@ -1575,6 +1598,7 @@ export type BenefitGitHubRepositoryUpdateMetadataValue = string | number | numbe
 export type BenefitGitHubRepositoryUpdateMetadataMap = {
   [key: string]: BenefitGitHubRepositoryUpdateMetadataValue | undefined;
 };
+export type BenefitGitHubRepositoryUpdateType = "github_repository";
 export interface BenefitGitHubRepositoryUpdate {
   /** An ID from your own system to reference this resource. It must be unique within the organization for this type of resource. It must start with a letter or digit and contain only letters, digits, `_`, `-`, `.` and `:`. */
   external_id?: string | undefined;
@@ -1582,7 +1606,7 @@ export interface BenefitGitHubRepositoryUpdate {
   metadata?: BenefitGitHubRepositoryUpdateMetadataMap | undefined;
   /** The description of the benefit. Will be displayed on products having this benefit. */
   description?: string | undefined;
-  type: string;
+  type: BenefitGitHubRepositoryUpdateType;
   properties?: BenefitGitHubRepositoryCreateProperties | undefined;
 }
 export type BenefitDownloadablesUpdateMetadataValue = string | number | number | boolean;
@@ -1590,6 +1614,7 @@ export type BenefitDownloadablesUpdateMetadataValue = string | number | number |
 export type BenefitDownloadablesUpdateMetadataMap = {
   [key: string]: BenefitDownloadablesUpdateMetadataValue | undefined;
 };
+export type BenefitDownloadablesUpdateType = "downloadables";
 export interface BenefitDownloadablesUpdate {
   /** An ID from your own system to reference this resource. It must be unique within the organization for this type of resource. It must start with a letter or digit and contain only letters, digits, `_`, `-`, `.` and `:`. */
   external_id?: string | undefined;
@@ -1597,7 +1622,7 @@ export interface BenefitDownloadablesUpdate {
   metadata?: BenefitDownloadablesUpdateMetadataMap | undefined;
   /** The description of the benefit. Will be displayed on products having this benefit. */
   description?: string | undefined;
-  type: string;
+  type: BenefitDownloadablesUpdateType;
   properties?: BenefitDownloadablesCreateProperties | undefined;
 }
 export type BenefitLicenseKeysUpdateMetadataValue = string | number | number | boolean;
@@ -1605,6 +1630,7 @@ export type BenefitLicenseKeysUpdateMetadataValue = string | number | number | b
 export type BenefitLicenseKeysUpdateMetadataMap = {
   [key: string]: BenefitLicenseKeysUpdateMetadataValue | undefined;
 };
+export type BenefitLicenseKeysUpdateType = "license_keys";
 export interface BenefitLicenseKeysUpdate {
   /** An ID from your own system to reference this resource. It must be unique within the organization for this type of resource. It must start with a letter or digit and contain only letters, digits, `_`, `-`, `.` and `:`. */
   external_id?: string | undefined;
@@ -1614,7 +1640,7 @@ export interface BenefitLicenseKeysUpdate {
   description?: string | undefined;
   /** The visibility of the benefit in the customer portal. */
   visibility?: BenefitVisibility | (string & {}) | null | undefined;
-  type: string;
+  type: BenefitLicenseKeysUpdateType;
   properties?: BenefitLicenseKeysCreateProperties | undefined;
 }
 export type BenefitMeterCreditUpdateMetadataValue = string | number | number | boolean;
@@ -1622,6 +1648,7 @@ export type BenefitMeterCreditUpdateMetadataValue = string | number | number | b
 export type BenefitMeterCreditUpdateMetadataMap = {
   [key: string]: BenefitMeterCreditUpdateMetadataValue | undefined;
 };
+export type BenefitMeterCreditUpdateType = "meter_credit";
 export interface BenefitMeterCreditUpdate {
   /** An ID from your own system to reference this resource. It must be unique within the organization for this type of resource. It must start with a letter or digit and contain only letters, digits, `_`, `-`, `.` and `:`. */
   external_id?: string | undefined;
@@ -1631,7 +1658,7 @@ export interface BenefitMeterCreditUpdate {
   description?: string | undefined;
   /** The visibility of the benefit in the customer portal. */
   visibility?: BenefitVisibility | (string & {}) | null | undefined;
-  type: string;
+  type: BenefitMeterCreditUpdateType;
   properties?: BenefitMeterCreditProperties | undefined;
 }
 export type BenefitFeatureFlagUpdateMetadataValue = string | number | number | boolean;
@@ -1639,6 +1666,7 @@ export type BenefitFeatureFlagUpdateMetadataValue = string | number | number | b
 export type BenefitFeatureFlagUpdateMetadataMap = {
   [key: string]: BenefitFeatureFlagUpdateMetadataValue | undefined;
 };
+export type BenefitFeatureFlagUpdateType = "feature_flag";
 export interface BenefitFeatureFlagUpdate {
   /** An ID from your own system to reference this resource. It must be unique within the organization for this type of resource. It must start with a letter or digit and contain only letters, digits, `_`, `-`, `.` and `:`. */
   external_id?: string | undefined;
@@ -1648,7 +1676,7 @@ export interface BenefitFeatureFlagUpdate {
   description?: string | undefined;
   /** The visibility of the benefit in the customer portal. */
   visibility?: BenefitVisibility | (string & {}) | null | undefined;
-  type: string;
+  type: BenefitFeatureFlagUpdateType;
   properties?: unknown | undefined;
 }
 export type BenefitSlackSharedChannelUpdateMetadataValue = string | number | number | boolean;
@@ -1656,6 +1684,7 @@ export type BenefitSlackSharedChannelUpdateMetadataValue = string | number | num
 export type BenefitSlackSharedChannelUpdateMetadataMap = {
   [key: string]: BenefitSlackSharedChannelUpdateMetadataValue | undefined;
 };
+export type BenefitSlackSharedChannelUpdateType = "slack_shared_channel";
 export interface BenefitSlackSharedChannelUpdate {
   /** An ID from your own system to reference this resource. It must be unique within the organization for this type of resource. It must start with a letter or digit and contain only letters, digits, `_`, `-`, `.` and `:`. */
   external_id?: string | undefined;
@@ -1663,7 +1692,7 @@ export interface BenefitSlackSharedChannelUpdate {
   metadata?: BenefitSlackSharedChannelUpdateMetadataMap | undefined;
   /** The description of the benefit. Will be displayed on products having this benefit. */
   description?: string | undefined;
-  type: string;
+  type: BenefitSlackSharedChannelUpdateType;
   properties?: BenefitSlackSharedChannelCreateProperties | undefined;
 }
 export type BenefitsUpdateRequestBody =
@@ -1686,6 +1715,8 @@ export type CheckoutLinksCreateRequestMetadataMap = {
   [key: string]: CheckoutLinksCreateRequestMetadataValue | undefined;
 };
 export type TrialInterval = "day" | "week" | "month" | "year";
+/** Payment processor to use. Currently only Stripe is supported. */
+export type CheckoutLinksCreateRequestPaymentProcessor = "stripe";
 /** List of products that will be available to select at checkout. */
 export type CheckoutLinksCreateRequestProductsList = Array<string>;
 export interface CheckoutLinksCreateRequest {
@@ -1698,7 +1729,7 @@ export interface CheckoutLinksCreateRequest {
   /** Whether customers must provide a payment method to start a trial. If `false`, customers can start a trial without entering payment details. If `null`, the product's setting is used. */
   trial_payment_setup_required?: boolean | null | undefined;
   /** Payment processor to use. Currently only Stripe is supported. */
-  payment_processor: string;
+  payment_processor: CheckoutLinksCreateRequestPaymentProcessor | (string & {});
   /** Optional label to distinguish links internally */
   label?: string | null | undefined;
   /** Whether to allow the customer to apply discount codes. If you apply a discount through `discount_id`, it'll still be applied, but the customer won't be able to change it. */
@@ -1722,6 +1753,7 @@ export type PaymentProcessor = "stripe";
 export type ProductVisibility = "draft" | "private" | "public";
 export type RecurringInterval = "day" | "week" | "month" | "year";
 export type ProductPriceSource = "catalog" | "ad_hoc";
+export type ProductPriceFixedAmountType = "fixed";
 export type TaxBehaviorOption = "location" | "inclusive" | "exclusive";
 /** A fixed price for a product. */
 export interface ProductPriceFixed {
@@ -1733,7 +1765,7 @@ export interface ProductPriceFixed {
   id: string;
   /** The source of the price . `catalog` is a predefined price, while `ad_hoc` is a price created dynamically on a Checkout session. */
   source: ProductPriceSource;
-  amount_type: string;
+  amount_type: ProductPriceFixedAmountType;
   /** The currency in which the customer will be charged. */
   price_currency: string;
   /** The tax behavior of the price. If null, it defaults to the organization's default tax behavior. */
@@ -1745,6 +1777,7 @@ export interface ProductPriceFixed {
   /** The price in cents. */
   price_amount: number;
 }
+export type ProductPriceCustomAmountType = "custom";
 /** A pay-what-you-want price for a product. */
 export interface ProductPriceCustom {
   /** Creation timestamp of the object. */
@@ -1755,7 +1788,7 @@ export interface ProductPriceCustom {
   id: string;
   /** The source of the price . `catalog` is a predefined price, while `ad_hoc` is a price created dynamically on a Checkout session. */
   source: ProductPriceSource;
-  amount_type: string;
+  amount_type: ProductPriceCustomAmountType;
   /** The currency in which the customer will be charged. */
   price_currency: string;
   /** The tax behavior of the price. If null, it defaults to the organization's default tax behavior. */
@@ -1771,6 +1804,7 @@ export interface ProductPriceCustom {
   /** The initial amount shown to the customer. */
   preset_amount: number | null;
 }
+export type ProductPriceSeatBasedAmountType = "seat_based";
 export type TierType = "volume" | "graduated";
 /** A per-unit rate up to and including `bound`. Each tier starts where the previous one ended. The first starts at zero. `bound` is None on the last tier if it's unbounded. Rates are in cents and may be fractional. Rates carry no precision bound: this schema reads stored rows, and a bound tightened later would stop them loading. `TierInput` holds the rules new rates must meet. */
 export interface Tier {
@@ -1793,7 +1827,7 @@ export interface ProductPriceSeatBased {
   id: string;
   /** The source of the price . `catalog` is a predefined price, while `ad_hoc` is a price created dynamically on a Checkout session. */
   source: ProductPriceSource;
-  amount_type: string;
+  amount_type: ProductPriceSeatBasedAmountType;
   /** The currency in which the customer will be charged. */
   price_currency: string;
   /** The tax behavior of the price. If null, it defaults to the organization's default tax behavior. */
@@ -1809,6 +1843,7 @@ export interface ProductPriceSeatBased {
   /** The maximum purchasable seat quantity, from the last tier's bound. `null` for unlimited. */
   maximum_units: number | null;
 }
+export type ProductPriceUnitBasedAmountType = "unit_based";
 export type ProductPriceUnitBasedUnitLabelValueMap = { [key: string]: string | undefined };
 export type ProductPriceUnitBasedUnitLabelMap = {
   [key: string]: ProductPriceUnitBasedUnitLabelValueMap | undefined;
@@ -1823,7 +1858,7 @@ export interface ProductPriceUnitBased {
   id: string;
   /** The source of the price . `catalog` is a predefined price, while `ad_hoc` is a price created dynamically on a Checkout session. */
   source: ProductPriceSource;
-  amount_type: string;
+  amount_type: ProductPriceUnitBasedAmountType;
   /** The currency in which the customer will be charged. */
   price_currency: string;
   /** The tax behavior of the price. If null, it defaults to the organization's default tax behavior. */
@@ -1841,6 +1876,7 @@ export interface ProductPriceUnitBased {
   /** The maximum purchasable quantity, from the last tier's bound. `null` for unlimited. */
   maximum_units: number | null;
 }
+export type ProductPriceMeteredUnitAmountType = "metered_unit";
 export type MeterUnit = "scalar" | "token" | "custom";
 /** A meter associated to a metered price. */
 export interface ProductPriceMeter {
@@ -1865,7 +1901,7 @@ export interface ProductPriceMeteredUnit {
   id: string;
   /** The source of the price . `catalog` is a predefined price, while `ad_hoc` is a price created dynamically on a Checkout session. */
   source: ProductPriceSource;
-  amount_type: string;
+  amount_type: ProductPriceMeteredUnitAmountType;
   /** The currency in which the customer will be charged. */
   price_currency: string;
   /** The tax behavior of the price. If null, it defaults to the organization's default tax behavior. */
@@ -1883,6 +1919,7 @@ export interface ProductPriceMeteredUnit {
   /** The price per unit in cents. */
   unit_amount: string;
 }
+export type ProductPriceMeteredTiersAmountType = "metered_tiers";
 /** A metered, usage-based, price for a product, billed from tiers. */
 export interface ProductPriceMeteredTiers {
   /** Creation timestamp of the object. */
@@ -1893,7 +1930,7 @@ export interface ProductPriceMeteredTiers {
   id: string;
   /** The source of the price . `catalog` is a predefined price, while `ad_hoc` is a price created dynamically on a Checkout session. */
   source: ProductPriceSource;
-  amount_type: string;
+  amount_type: ProductPriceMeteredTiersAmountType;
   /** The currency in which the customer will be charged. */
   price_currency: string;
   /** The tax behavior of the price. If null, it defaults to the organization's default tax behavior. */
@@ -1920,6 +1957,7 @@ export type ProductPrice =
   | ProductPriceMeteredTiers;
 /** List of prices for this product. */
 export type CheckoutLinkProductPricesList = Array<ProductPrice>;
+export type BenefitCustomPublicType = "custom";
 export interface BenefitCustomPublic {
   /** The ID of the benefit. */
   id: string;
@@ -1927,7 +1965,7 @@ export interface BenefitCustomPublic {
   created_at: string;
   /** Last modification timestamp of the object. */
   modified_at: string | null;
-  type: string;
+  type: BenefitCustomPublicType;
   /** The description of the benefit. */
   description: string;
   /** Whether the benefit is selectable when creating a product. */
@@ -1939,12 +1977,127 @@ export interface BenefitCustomPublic {
   /** The ID of the organization owning the benefit. */
   organization_id: string;
 }
-export type BenefitDiscordPublic = BenefitCustomPublic;
-export type BenefitGitHubRepositoryPublic = BenefitCustomPublic;
-export type BenefitDownloadablesPublic = BenefitCustomPublic;
-export type BenefitLicenseKeysPublic = BenefitCustomPublic;
-export type BenefitFeatureFlagPublic = BenefitCustomPublic;
-export type BenefitSlackSharedChannelPublic = BenefitCustomPublic;
+export type BenefitDiscordPublicType = "discord";
+export interface BenefitDiscordPublic {
+  /** The ID of the benefit. */
+  id: string;
+  /** Creation timestamp of the object. */
+  created_at: string;
+  /** Last modification timestamp of the object. */
+  modified_at: string | null;
+  type: BenefitDiscordPublicType;
+  /** The description of the benefit. */
+  description: string;
+  /** Whether the benefit is selectable when creating a product. */
+  selectable: boolean;
+  /** Whether the benefit is deletable. */
+  deletable: boolean;
+  /** Whether the benefit is deleted. */
+  is_deleted: boolean;
+  /** The ID of the organization owning the benefit. */
+  organization_id: string;
+}
+export type BenefitGitHubRepositoryPublicType = "github_repository";
+export interface BenefitGitHubRepositoryPublic {
+  /** The ID of the benefit. */
+  id: string;
+  /** Creation timestamp of the object. */
+  created_at: string;
+  /** Last modification timestamp of the object. */
+  modified_at: string | null;
+  type: BenefitGitHubRepositoryPublicType;
+  /** The description of the benefit. */
+  description: string;
+  /** Whether the benefit is selectable when creating a product. */
+  selectable: boolean;
+  /** Whether the benefit is deletable. */
+  deletable: boolean;
+  /** Whether the benefit is deleted. */
+  is_deleted: boolean;
+  /** The ID of the organization owning the benefit. */
+  organization_id: string;
+}
+export type BenefitDownloadablesPublicType = "downloadables";
+export interface BenefitDownloadablesPublic {
+  /** The ID of the benefit. */
+  id: string;
+  /** Creation timestamp of the object. */
+  created_at: string;
+  /** Last modification timestamp of the object. */
+  modified_at: string | null;
+  type: BenefitDownloadablesPublicType;
+  /** The description of the benefit. */
+  description: string;
+  /** Whether the benefit is selectable when creating a product. */
+  selectable: boolean;
+  /** Whether the benefit is deletable. */
+  deletable: boolean;
+  /** Whether the benefit is deleted. */
+  is_deleted: boolean;
+  /** The ID of the organization owning the benefit. */
+  organization_id: string;
+}
+export type BenefitLicenseKeysPublicType = "license_keys";
+export interface BenefitLicenseKeysPublic {
+  /** The ID of the benefit. */
+  id: string;
+  /** Creation timestamp of the object. */
+  created_at: string;
+  /** Last modification timestamp of the object. */
+  modified_at: string | null;
+  type: BenefitLicenseKeysPublicType;
+  /** The description of the benefit. */
+  description: string;
+  /** Whether the benefit is selectable when creating a product. */
+  selectable: boolean;
+  /** Whether the benefit is deletable. */
+  deletable: boolean;
+  /** Whether the benefit is deleted. */
+  is_deleted: boolean;
+  /** The ID of the organization owning the benefit. */
+  organization_id: string;
+}
+export type BenefitFeatureFlagPublicType = "feature_flag";
+export interface BenefitFeatureFlagPublic {
+  /** The ID of the benefit. */
+  id: string;
+  /** Creation timestamp of the object. */
+  created_at: string;
+  /** Last modification timestamp of the object. */
+  modified_at: string | null;
+  type: BenefitFeatureFlagPublicType;
+  /** The description of the benefit. */
+  description: string;
+  /** Whether the benefit is selectable when creating a product. */
+  selectable: boolean;
+  /** Whether the benefit is deletable. */
+  deletable: boolean;
+  /** Whether the benefit is deleted. */
+  is_deleted: boolean;
+  /** The ID of the organization owning the benefit. */
+  organization_id: string;
+}
+export type BenefitSlackSharedChannelPublicType = "slack_shared_channel";
+export interface BenefitSlackSharedChannelPublic {
+  /** The ID of the benefit. */
+  id: string;
+  /** Creation timestamp of the object. */
+  created_at: string;
+  /** Last modification timestamp of the object. */
+  modified_at: string | null;
+  type: BenefitSlackSharedChannelPublicType;
+  /** The description of the benefit. */
+  description: string;
+  /** Whether the benefit is selectable when creating a product. */
+  selectable: boolean;
+  /** Whether the benefit is deletable. */
+  deletable: boolean;
+  /** Whether the benefit is deleted. */
+  is_deleted: boolean;
+  /** The ID of the organization owning the benefit. */
+  organization_id: string;
+}
+export type BenefitMeterCreditPublicType = "meter_credit";
 /** Properties for a benefit of type `meter_credit`. */
 export interface BenefitMeterCreditPublicProperties {
   units: number;
@@ -1958,7 +2111,7 @@ export interface BenefitMeterCreditPublic {
   created_at: string;
   /** Last modification timestamp of the object. */
   modified_at: string | null;
-  type: string;
+  type: BenefitMeterCreditPublicType;
   /** The description of the benefit. */
   description: string;
   /** Whether the benefit is selectable when creating a product. */
@@ -1973,15 +2126,16 @@ export interface BenefitMeterCreditPublic {
 }
 export type BenefitPublic =
   | BenefitCustomPublic
-  | BenefitCustomPublic
-  | BenefitCustomPublic
-  | BenefitCustomPublic
-  | BenefitCustomPublic
-  | BenefitCustomPublic
-  | BenefitCustomPublic
+  | BenefitDiscordPublic
+  | BenefitGitHubRepositoryPublic
+  | BenefitDownloadablesPublic
+  | BenefitLicenseKeysPublic
+  | BenefitFeatureFlagPublic
+  | BenefitSlackSharedChannelPublic
   | BenefitMeterCreditPublic;
 /** List of benefits granted by the product. */
 export type CheckoutLinkProductBenefitsList = Array<BenefitPublic>;
+export type ProductMediaFileReadService = "product_media";
 /** File to be used as a product media file. */
 export interface ProductMediaFileRead {
   /** The ID of the object. */
@@ -1997,7 +2151,7 @@ export interface ProductMediaFileRead {
   checksum_sha256_hex: string | null;
   last_modified_at: string | null;
   version: string | null;
-  service: string;
+  service: ProductMediaFileReadService;
   is_uploaded: boolean;
   created_at: string;
   size_readable: string;
@@ -2693,9 +2847,10 @@ export type PresentmentCurrency =
   | "zmw";
 /** List of product IDs available to select at that checkout. The first one will be selected by default. */
 export type CheckoutProductsCreateProductsList = Array<string>;
+export type ProductPriceFixedCreateAmountType = "fixed";
 /** Schema to create a fixed price. */
 export interface ProductPriceFixedCreate {
-  amount_type: string;
+  amount_type: ProductPriceFixedCreateAmountType;
   /** The currency in which the customer will be charged. */
   price_currency?: PresentmentCurrency | (string & {}) | undefined;
   /** The tax behavior of the price. If not set, it will default to the organization's default tax behavior. */
@@ -2703,9 +2858,10 @@ export interface ProductPriceFixedCreate {
   /** The price in cents. Set to `0` for a free price. Minimum amounts per currency: - USD: 0.5 - AED: 2 - ALL: 50 - AMD: 200 - AOA: 500 - ARS: 750 - AUD: 0.7 - AWG: 1 - AZN: 1 - BAM: 1 - BBD: 2 - BDT: 70 - BIF: 2,000 - BMD: 1 - BND: 1 - BOB: 5 - BRL: 2.5 - BSD: 1 - BWP: 10 - BZD: 2 - CAD: 0.7 - CDF: 2,000 - CHF: 0.5 - CLP: 500 - CNY: 5 - COP: 2,000 - CRC: 300 - CVE: 50 - CZK: 15 - DJF: 100 - DKK: 3.2 - DOP: 40 - DZD: 70 - EGP: 30 - ETB: 80 - EUR: 0.5 - FJD: 2 - FKP: 1 - GBP: 0.4 - GEL: 2 - GNF: 5,000 - GIP: 1 - GMD: 40 - GTQ: 5 - GYD: 200 - HKD: 4 - HNL: 20 - HTG: 70 - HUF: 175 - IDR: 9,000 - ILS: 1.5 - INR: 60 - ISK: 70 - JMD: 80 - JPY: 80 - KES: 70 - KGS: 50 - KHR: 3,000 - KMF: 500 - KRW: 800 - KYD: 1 - KZT: 300 - LAK: 20,000 - LKR: 200 - LRD: 100 - LSL: 10 - MAD: 5 - MDL: 10 - MGA: 3,000 - MKD: 50 - MNT: 2,000 - MOP: 5 - MUR: 50 - MVR: 8 - MXN: 9 - MWK: 1,000 - MYR: 2 - MZN: 50 - NAD: 10 - NGN: 700 - NIO: 20 - NOK: 5 - NPR: 80 - NZD: 0.9 - PAB: 1 - PEN: 2 - PGK: 3 - PHP: 35 - PKR: 200 - PLN: 2 - PYG: 4,000 - QAR: 2 - RON: 2.5 - RSD: 60 - RWF: 1,000 - SAR: 2 - SBD: 4 - SCR: 8 - SEK: 5 - SGD: 0.7 - SHP: 1 - SOS: 500 - SRD: 20 - SZL: 10 - THB: 20 - TJS: 5 - TOP: 2 - TRY: 30 - TTD: 4 - TWD: 20 - TZS: 2,000 - UAH: 30 - UGX: 2,000 - UYU: 20 - UZS: 7,000 - VND: 20,000 - VUV: 100 - WST: 2 - XAF: 500 - XCD: 2 - XCG: 1 - XOF: 500 - XPF: 100 - YER: 200 - ZAR: 9 - ZMW: 10 - Other currencies: 50 minor units */
   price_amount: number;
 }
+export type ProductPriceCustomCreateAmountType = "custom";
 /** Schema to create a pay-what-you-want price. */
 export interface ProductPriceCustomCreate {
-  amount_type: string;
+  amount_type: ProductPriceCustomCreateAmountType;
   /** The currency in which the customer will be charged. */
   price_currency?: PresentmentCurrency | (string & {}) | undefined;
   /** The tax behavior of the price. If not set, it will default to the organization's default tax behavior. */
@@ -2717,6 +2873,7 @@ export interface ProductPriceCustomCreate {
   /** The initial amount shown to the customer. If 0, the customer will see $0 as the default. If set to a value below the minimum price amount for the currency, it will be rejected.Minimum per currency: - USD: 0.5 - AED: 2 - ALL: 50 - AMD: 200 - AOA: 500 - ARS: 750 - AUD: 0.7 - AWG: 1 - AZN: 1 - BAM: 1 - BBD: 2 - BDT: 70 - BIF: 2,000 - BMD: 1 - BND: 1 - BOB: 5 - BRL: 2.5 - BSD: 1 - BWP: 10 - BZD: 2 - CAD: 0.7 - CDF: 2,000 - CHF: 0.5 - CLP: 500 - CNY: 5 - COP: 2,000 - CRC: 300 - CVE: 50 - CZK: 15 - DJF: 100 - DKK: 3.2 - DOP: 40 - DZD: 70 - EGP: 30 - ETB: 80 - EUR: 0.5 - FJD: 2 - FKP: 1 - GBP: 0.4 - GEL: 2 - GNF: 5,000 - GIP: 1 - GMD: 40 - GTQ: 5 - GYD: 200 - HKD: 4 - HNL: 20 - HTG: 70 - HUF: 175 - IDR: 9,000 - ILS: 1.5 - INR: 60 - ISK: 70 - JMD: 80 - JPY: 80 - KES: 70 - KGS: 50 - KHR: 3,000 - KMF: 500 - KRW: 800 - KYD: 1 - KZT: 300 - LAK: 20,000 - LKR: 200 - LRD: 100 - LSL: 10 - MAD: 5 - MDL: 10 - MGA: 3,000 - MKD: 50 - MNT: 2,000 - MOP: 5 - MUR: 50 - MVR: 8 - MXN: 9 - MWK: 1,000 - MYR: 2 - MZN: 50 - NAD: 10 - NGN: 700 - NIO: 20 - NOK: 5 - NPR: 80 - NZD: 0.9 - PAB: 1 - PEN: 2 - PGK: 3 - PHP: 35 - PKR: 200 - PLN: 2 - PYG: 4,000 - QAR: 2 - RON: 2.5 - RSD: 60 - RWF: 1,000 - SAR: 2 - SBD: 4 - SCR: 8 - SEK: 5 - SGD: 0.7 - SHP: 1 - SOS: 500 - SRD: 20 - SZL: 10 - THB: 20 - TJS: 5 - TOP: 2 - TRY: 30 - TTD: 4 - TWD: 20 - TZS: 2,000 - UAH: 30 - UGX: 2,000 - UYU: 20 - UZS: 7,000 - VND: 20,000 - VUV: 100 - WST: 2 - XAF: 500 - XCD: 2 - XCG: 1 - XOF: 500 - XPF: 100 - YER: 200 - ZAR: 9 - ZMW: 10 - Other currencies: 50 minor units */
   preset_amount?: number | null | undefined;
 }
+export type ProductPriceSeatBasedCreateAmountType = "seat_based";
 export type TierInputUnitAmount = number | string;
 /** A tier submitted through the API. Rates stop at the reach of the BigInteger amount columns, with 12 decimal places. */
 export interface TierInput {
@@ -2731,7 +2888,7 @@ export interface TiersInput {
 }
 /** Schema to create a seat-based price with volume-based tiers. */
 export interface ProductPriceSeatBasedCreate {
-  amount_type: string;
+  amount_type: ProductPriceSeatBasedCreateAmountType;
   /** The currency in which the customer will be charged. */
   price_currency?: PresentmentCurrency | (string & {}) | undefined;
   /** The tax behavior of the price. If not set, it will default to the organization's default tax behavior. */
@@ -2741,13 +2898,14 @@ export interface ProductPriceSeatBasedCreate {
   /** The minimum purchasable seat quantity (inclusive). Defaults to 1 when not set. */
   minimum_units?: number | null | undefined;
 }
+export type ProductPriceUnitBasedCreateAmountType = "unit_based";
 export type ProductPriceUnitBasedCreateUnitLabelValueMap = { [key: string]: string | undefined };
 export type ProductPriceUnitBasedCreateUnitLabelMap = {
   [key: string]: ProductPriceUnitBasedCreateUnitLabelValueMap | undefined;
 };
 /** Schema to create a unit-based price: the buyer picks a quantity of units, pays for it up-front. On subscriptions, quantity changes are prorated. */
 export interface ProductPriceUnitBasedCreate {
-  amount_type: string;
+  amount_type: ProductPriceUnitBasedCreateAmountType;
   /** The currency in which the customer will be charged. */
   price_currency?: PresentmentCurrency | (string & {}) | undefined;
   /** The tax behavior of the price. If not set, it will default to the organization's default tax behavior. */
@@ -2759,11 +2917,12 @@ export interface ProductPriceUnitBasedCreate {
   /** Per-locale unit nouns shown at checkout and on invoices. `{"en": {"=1": "device", "other": "devices"}}`. Defaults to "unit"/"units" when unset. */
   unit_label?: ProductPriceUnitBasedCreateUnitLabelMap | null | undefined;
 }
+export type ProductPriceMeteredUnitCreateAmountType = "metered_unit";
 /** The price per unit in cents. Supports up to 12 decimal places. */
 export type ProductPriceMeteredUnitCreateUnitAmount = number | string;
 /** Schema to create a metered price with a fixed unit price. */
 export interface ProductPriceMeteredUnitCreate {
-  amount_type: string;
+  amount_type: ProductPriceMeteredUnitCreateAmountType;
   /** The currency in which the customer will be charged. */
   price_currency?: PresentmentCurrency | (string & {}) | undefined;
   /** The tax behavior of the price. If not set, it will default to the organization's default tax behavior. */
@@ -2775,9 +2934,10 @@ export interface ProductPriceMeteredUnitCreate {
   /** Optional maximum amount in cents that can be charged, regardless of the number of units consumed. */
   cap_amount?: number | null | undefined;
 }
+export type ProductPriceMeteredTiersCreateAmountType = "metered_tiers";
 /** Schema to create a metered price billed from tiers on consumed units. */
 export interface ProductPriceMeteredTiersCreate {
-  amount_type: string;
+  amount_type: ProductPriceMeteredTiersCreateAmountType;
   /** The currency in which the customer will be charged. */
   price_currency?: PresentmentCurrency | (string & {}) | undefined;
   /** The tax behavior of the price. If not set, it will default to the organization's default tax behavior. */
@@ -3087,6 +3247,7 @@ export type CheckoutDiscount =
   | CheckoutDiscountFixedRepeatDuration
   | CheckoutDiscountPercentageOnceForeverDuration
   | CheckoutDiscountPercentageRepeatDuration;
+export type CustomFieldTextType = "text";
 export interface CustomFieldTextProperties {
   form_label?: string | undefined;
   form_help_text?: string | undefined;
@@ -3104,7 +3265,7 @@ export interface CustomFieldText {
   /** The ID of the object. */
   id: string;
   metadata: MetadataOutputType;
-  type: string;
+  type: CustomFieldTextType;
   /** Identifier of the custom field. It'll be used as key when storing the value. */
   slug: string;
   /** Name of the custom field. */
@@ -3117,6 +3278,7 @@ export interface CustomFieldText {
   is_current: boolean;
   properties: CustomFieldTextProperties;
 }
+export type CustomFieldNumberType = "number";
 export interface CustomFieldNumberProperties {
   form_label?: string | undefined;
   form_help_text?: string | undefined;
@@ -3133,7 +3295,7 @@ export interface CustomFieldNumber {
   /** The ID of the object. */
   id: string;
   metadata: MetadataOutputType;
-  type: string;
+  type: CustomFieldNumberType;
   /** Identifier of the custom field. It'll be used as key when storing the value. */
   slug: string;
   /** Name of the custom field. */
@@ -3146,9 +3308,31 @@ export interface CustomFieldNumber {
   is_current: boolean;
   properties: CustomFieldNumberProperties;
 }
+export type CustomFieldDateType = "date";
 export type CustomFieldDateProperties = CustomFieldNumberProperties;
 /** Schema for a custom field of type date. */
-export type CustomFieldDate = CustomFieldNumber;
+export interface CustomFieldDate {
+  /** Creation timestamp of the object. */
+  created_at: string;
+  /** Last modification timestamp of the object. */
+  modified_at: string | null;
+  /** The ID of the object. */
+  id: string;
+  metadata: MetadataOutputType;
+  type: CustomFieldDateType;
+  /** Identifier of the custom field. It'll be used as key when storing the value. */
+  slug: string;
+  /** Name of the custom field. */
+  name: string;
+  /** The ID of the organization owning the custom field. */
+  organization_id: string;
+  /** ID of the catalog that introduced this version of the custom field. None for custom fields not managed by declarative config. */
+  catalog_id: string | null;
+  /** Whether this is the current version of the custom field. */
+  is_current: boolean;
+  properties: CustomFieldNumberProperties;
+}
+export type CustomFieldCheckboxType = "checkbox";
 export interface CustomFieldCheckboxProperties {
   form_label?: string | undefined;
   form_help_text?: string | undefined;
@@ -3163,7 +3347,7 @@ export interface CustomFieldCheckbox {
   /** The ID of the object. */
   id: string;
   metadata: MetadataOutputType;
-  type: string;
+  type: CustomFieldCheckboxType;
   /** Identifier of the custom field. It'll be used as key when storing the value. */
   slug: string;
   /** Name of the custom field. */
@@ -3176,6 +3360,7 @@ export interface CustomFieldCheckbox {
   is_current: boolean;
   properties: CustomFieldCheckboxProperties;
 }
+export type CustomFieldSelectType = "select";
 export interface CustomFieldSelectOption {
   value: string;
   label: string;
@@ -3196,7 +3381,7 @@ export interface CustomFieldSelect {
   /** The ID of the object. */
   id: string;
   metadata: MetadataOutputType;
-  type: string;
+  type: CustomFieldSelectType;
   /** Identifier of the custom field. It'll be used as key when storing the value. */
   slug: string;
   /** Name of the custom field. */
@@ -3212,7 +3397,7 @@ export interface CustomFieldSelect {
 export type CustomField =
   | CustomFieldText
   | CustomFieldNumber
-  | CustomFieldNumber
+  | CustomFieldDate
   | CustomFieldCheckbox
   | CustomFieldSelect;
 /** Schema of a custom field attached to a resource. */
@@ -3574,6 +3759,7 @@ export type CheckoutPublicConfirmedCustomFieldDataValue = string | number | bool
 export type CheckoutPublicConfirmedCustomFieldDataMap = {
   [key: string]: CheckoutPublicConfirmedCustomFieldDataValue | null | undefined;
 };
+export type CheckoutPublicConfirmedStatus = "confirmed";
 export type CheckoutPublicConfirmedPaymentProcessorMetadataMap = {
   [key: string]: string | undefined;
 };
@@ -3590,8 +3776,11 @@ export type CheckoutPublicConfirmedDiscount =
   | CheckoutDiscountPercentageOnceForeverDuration
   | CheckoutDiscountPercentageRepeatDuration;
 export type SubscriptionProrationBehavior = "invoice" | "prorate" | "next_period" | "reset";
+export type CheckoutOrganizationProrationBehaviorCase1 = "auto";
 /** Proration behavior applied when customer updates their subscription from the portal. */
-export type CheckoutOrganizationProrationBehavior = SubscriptionProrationBehavior | string;
+export type CheckoutOrganizationProrationBehavior =
+  | SubscriptionProrationBehavior
+  | CheckoutOrganizationProrationBehaviorCase1;
 export type OrganizationPaymentUnavailableReason = "test_mode" | "denied" | "unavailable";
 export interface CheckoutOrganization {
   /** Creation timestamp of the object. */
@@ -3622,15 +3811,17 @@ export interface CheckoutOrganization {
 export type CheckoutPublicConfirmedAttachedCustomFieldsList = Array<AttachedCustomField>;
 /** Payment method types to offer in the payment form. */
 export type CheckoutPublicConfirmedPaymentMethodTypesList = Array<string>;
+export type UCPCardInstrumentType = "card";
 export interface UCPCardInstrument {
-  type?: string | undefined;
+  type?: UCPCardInstrumentType | undefined;
 }
+export type UCPLinkInstrumentType = "link";
 export interface UCPStripeBusinessProfile {
   /** ID of the Stripe business profile. */
   business_profile: string;
 }
 export interface UCPLinkInstrument {
-  type?: string | undefined;
+  type?: UCPLinkInstrumentType | undefined;
   config: UCPStripeBusinessProfile;
 }
 export type UCPPaymentHandlerAvailableInstrumentsItem = UCPCardInstrument | UCPLinkInstrument;
@@ -3673,7 +3864,7 @@ export interface CheckoutPublicConfirmed {
   custom_field_data?: CheckoutPublicConfirmedCustomFieldDataMap | undefined;
   /** Payment processor used. */
   payment_processor: PaymentProcessor;
-  status: string;
+  status: CheckoutPublicConfirmedStatus;
   /** Client secret used to update and complete the checkout session from the client. */
   client_secret: Redacted.Redacted<string>;
   /** URL where the customer can access the checkout session. */
@@ -3805,6 +3996,10 @@ export type CustomerMetersCreditsRequestBody =
 export interface CustomerMetersCreditsRequest {
   body: CustomerMetersCreditsRequestBody;
 }
+/** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+export type MeterCreditEventSource = "system";
+/** The name of the event. */
+export type MeterCreditEventName = "meter.credited";
 export type MeterCreditedMetadataReason =
   | "benefit"
   | "manual"
@@ -3844,9 +4039,9 @@ export interface MeterCreditEvent {
   /** Human readable label of the event type. */
   label: string;
   /** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
-  source: string;
+  source: MeterCreditEventSource;
   /** The name of the event. */
-  name: string;
+  name: MeterCreditEventName;
   metadata: MeterCreditedMetadata;
 }
 export interface CustomerMetersGetRequest {
@@ -3867,16 +4062,18 @@ export interface Filter {
   conjunction: FilterConjunction | (string & {});
   clauses: FilterClausesList;
 }
+export type CountAggregationFunc = "count";
 export interface CountAggregation {
-  func?: string | undefined;
+  func?: CountAggregationFunc | (string & {}) | undefined;
 }
 export type PropertyAggregationFunc = "sum" | "max" | "min" | "avg";
 export interface PropertyAggregation {
   func: PropertyAggregationFunc | (string & {});
   property: string;
 }
+export type UniqueAggregationFunc = "unique";
 export interface UniqueAggregation {
-  func?: string | undefined;
+  func?: UniqueAggregationFunc | undefined;
   property: string;
 }
 /** The aggregation to apply on the filtered events to calculate the meter. */
@@ -4044,8 +4241,12 @@ export interface CustomerBenefitGrantMember {
   id: string;
   oauth_accounts: CustomerBenefitGrantMemberOauthAccountsMap;
 }
+export type BenefitDiscordSubscriberType = "discord";
+export type BenefitSubscriberOrganizationProrationBehaviorCase1 = "auto";
 /** Proration behavior applied when customer updates their subscription from the portal. */
-export type BenefitSubscriberOrganizationProrationBehavior = SubscriptionProrationBehavior | string;
+export type BenefitSubscriberOrganizationProrationBehavior =
+  | SubscriptionProrationBehavior
+  | BenefitSubscriberOrganizationProrationBehaviorCase1;
 export interface BenefitSubscriberOrganization {
   /** Creation timestamp of the object. */
   created_at: string;
@@ -4078,7 +4279,7 @@ export interface BenefitDiscordSubscriber {
   created_at: string;
   /** Last modification timestamp of the object. */
   modified_at: string | null;
-  type: string;
+  type: BenefitDiscordSubscriberType;
   /** The description of the benefit. */
   description: string;
   /** Whether the benefit is selectable when creating a product. */
@@ -4118,6 +4319,7 @@ export interface CustomerBenefitGrantDiscord {
   benefit: BenefitDiscordSubscriber;
   properties: BenefitGrantDiscordProperties;
 }
+export type BenefitGitHubRepositorySubscriberType = "github_repository";
 /** Properties available to subscribers for a benefit of type `github_repository`. */
 export interface BenefitGitHubRepositorySubscriberProperties {
   /** The owner of the repository. */
@@ -4132,7 +4334,7 @@ export interface BenefitGitHubRepositorySubscriber {
   created_at: string;
   /** Last modification timestamp of the object. */
   modified_at: string | null;
-  type: string;
+  type: BenefitGitHubRepositorySubscriberType;
   /** The description of the benefit. */
   description: string;
   /** Whether the benefit is selectable when creating a product. */
@@ -4172,6 +4374,7 @@ export interface CustomerBenefitGrantGitHubRepository {
   benefit: BenefitGitHubRepositorySubscriber;
   properties: BenefitGrantGitHubRepositoryProperties;
 }
+export type BenefitDownloadablesSubscriberType = "downloadables";
 export type BenefitDownloadablesSubscriberPropertiesActiveFilesList = Array<string>;
 export interface BenefitDownloadablesSubscriberProperties {
   active_files: BenefitDownloadablesSubscriberPropertiesActiveFilesList;
@@ -4183,7 +4386,7 @@ export interface BenefitDownloadablesSubscriber {
   created_at: string;
   /** Last modification timestamp of the object. */
   modified_at: string | null;
-  type: string;
+  type: BenefitDownloadablesSubscriberType;
   /** The description of the benefit. */
   description: string;
   /** Whether the benefit is selectable when creating a product. */
@@ -4222,6 +4425,7 @@ export interface CustomerBenefitGrantDownloadables {
   benefit: BenefitDownloadablesSubscriber;
   properties: BenefitGrantDownloadablesProperties;
 }
+export type BenefitLicenseKeysSubscriberType = "license_keys";
 export type BenefitLicenseKeysSubscriberProperties = BenefitLicenseKeysProperties;
 export interface BenefitLicenseKeysSubscriber {
   /** The ID of the benefit. */
@@ -4230,7 +4434,7 @@ export interface BenefitLicenseKeysSubscriber {
   created_at: string;
   /** Last modification timestamp of the object. */
   modified_at: string | null;
-  type: string;
+  type: BenefitLicenseKeysSubscriberType;
   /** The description of the benefit. */
   description: string;
   /** Whether the benefit is selectable when creating a product. */
@@ -4269,6 +4473,7 @@ export interface CustomerBenefitGrantLicenseKeys {
   benefit: BenefitLicenseKeysSubscriber;
   properties: BenefitGrantLicenseKeysProperties;
 }
+export type BenefitCustomSubscriberType = "custom";
 /** Properties available to subscribers for a benefit of type `custom`. */
 export type BenefitCustomSubscriberProperties = BenefitCustomProperties;
 export interface BenefitCustomSubscriber {
@@ -4278,7 +4483,7 @@ export interface BenefitCustomSubscriber {
   created_at: string;
   /** Last modification timestamp of the object. */
   modified_at: string | null;
-  type: string;
+  type: BenefitCustomSubscriberType;
   /** The description of the benefit. */
   description: string;
   /** Whether the benefit is selectable when creating a product. */
@@ -4317,6 +4522,7 @@ export interface CustomerBenefitGrantCustom {
   benefit: BenefitCustomSubscriber;
   properties: unknown;
 }
+export type BenefitMeterCreditSubscriberType = "meter_credit";
 /** Properties available to subscribers for a benefit of type `meter_unit`. */
 export type BenefitMeterCreditSubscriberProperties = BenefitMeterCreditProperties;
 export interface BenefitMeterCreditSubscriber {
@@ -4326,7 +4532,7 @@ export interface BenefitMeterCreditSubscriber {
   created_at: string;
   /** Last modification timestamp of the object. */
   modified_at: string | null;
-  type: string;
+  type: BenefitMeterCreditSubscriberType;
   /** The description of the benefit. */
   description: string;
   /** Whether the benefit is selectable when creating a product. */
@@ -4370,6 +4576,7 @@ export interface CustomerBenefitGrantMeterCredit {
   benefit: BenefitMeterCreditSubscriber;
   properties: BenefitGrantMeterCreditProperties;
 }
+export type BenefitFeatureFlagSubscriberType = "feature_flag";
 export interface BenefitFeatureFlagSubscriber {
   /** The ID of the benefit. */
   id: string;
@@ -4377,7 +4584,7 @@ export interface BenefitFeatureFlagSubscriber {
   created_at: string;
   /** Last modification timestamp of the object. */
   modified_at: string | null;
-  type: string;
+  type: BenefitFeatureFlagSubscriberType;
   /** The description of the benefit. */
   description: string;
   /** Whether the benefit is selectable when creating a product. */
@@ -4416,7 +4623,28 @@ export interface CustomerBenefitGrantFeatureFlag {
   benefit: BenefitFeatureFlagSubscriber;
   properties: unknown;
 }
-export type BenefitSlackSharedChannelSubscriber = BenefitFeatureFlagSubscriber;
+export type BenefitSlackSharedChannelSubscriberType = "slack_shared_channel";
+export interface BenefitSlackSharedChannelSubscriber {
+  /** The ID of the benefit. */
+  id: string;
+  /** Creation timestamp of the object. */
+  created_at: string;
+  /** Last modification timestamp of the object. */
+  modified_at: string | null;
+  type: BenefitSlackSharedChannelSubscriberType;
+  /** The description of the benefit. */
+  description: string;
+  /** Whether the benefit is selectable when creating a product. */
+  selectable: boolean;
+  /** Whether the benefit is deletable. */
+  deletable: boolean;
+  /** Whether the benefit is deleted. */
+  is_deleted: boolean;
+  /** The ID of the organization owning the benefit. */
+  organization_id: string;
+  organization: BenefitSubscriberOrganization;
+  properties: unknown;
+}
 export interface CustomerBenefitGrantSlackSharedChannel {
   /** When the manual grant was requested, if applicable. */
   manually_granted_at: string | null;
@@ -4439,7 +4667,7 @@ export interface CustomerBenefitGrantSlackSharedChannel {
   is_revoked: boolean;
   error?: BenefitGrantError | null | undefined;
   customer: CustomerPortalCustomer;
-  benefit: BenefitFeatureFlagSubscriber;
+  benefit: BenefitSlackSharedChannelSubscriber;
   properties: BenefitGrantSlackSharedChannelProperties;
 }
 export type CustomerBenefitGrant =
@@ -4523,38 +4751,57 @@ export interface ListResourceCustomerBenefitGrant {
   items: ListResourceCustomerBenefitGrantItemsList;
   pagination: Pagination;
 }
+export type CustomerBenefitGrantDiscordUpdateBenefitType = "discord";
 export interface CustomerBenefitGrantDiscordPropertiesUpdate {
   account_id: string | null;
 }
 export interface CustomerBenefitGrantDiscordUpdate {
-  benefit_type: string;
+  benefit_type: CustomerBenefitGrantDiscordUpdateBenefitType;
   properties: CustomerBenefitGrantDiscordPropertiesUpdate;
 }
+export type CustomerBenefitGrantGitHubRepositoryUpdateBenefitType = "github_repository";
 export type CustomerBenefitGrantGitHubRepositoryPropertiesUpdate =
   CustomerBenefitGrantDiscordPropertiesUpdate;
-export type CustomerBenefitGrantGitHubRepositoryUpdate = CustomerBenefitGrantDiscordUpdate;
-export interface CustomerBenefitGrantDownloadablesUpdate {
-  benefit_type: string;
+export interface CustomerBenefitGrantGitHubRepositoryUpdate {
+  benefit_type: CustomerBenefitGrantGitHubRepositoryUpdateBenefitType;
+  properties: CustomerBenefitGrantDiscordPropertiesUpdate;
 }
-export type CustomerBenefitGrantLicenseKeysUpdate = CustomerBenefitGrantDownloadablesUpdate;
-export type CustomerBenefitGrantCustomUpdate = CustomerBenefitGrantDownloadablesUpdate;
-export type CustomerBenefitGrantMeterCreditUpdate = CustomerBenefitGrantDownloadablesUpdate;
-export type CustomerBenefitGrantFeatureFlagUpdate = CustomerBenefitGrantDownloadablesUpdate;
+export type CustomerBenefitGrantDownloadablesUpdateBenefitType = "downloadables";
+export interface CustomerBenefitGrantDownloadablesUpdate {
+  benefit_type: CustomerBenefitGrantDownloadablesUpdateBenefitType;
+}
+export type CustomerBenefitGrantLicenseKeysUpdateBenefitType = "license_keys";
+export interface CustomerBenefitGrantLicenseKeysUpdate {
+  benefit_type: CustomerBenefitGrantLicenseKeysUpdateBenefitType;
+}
+export type CustomerBenefitGrantCustomUpdateBenefitType = "custom";
+export interface CustomerBenefitGrantCustomUpdate {
+  benefit_type: CustomerBenefitGrantCustomUpdateBenefitType;
+}
+export type CustomerBenefitGrantMeterCreditUpdateBenefitType = "meter_credit";
+export interface CustomerBenefitGrantMeterCreditUpdate {
+  benefit_type: CustomerBenefitGrantMeterCreditUpdateBenefitType;
+}
+export type CustomerBenefitGrantFeatureFlagUpdateBenefitType = "feature_flag";
+export interface CustomerBenefitGrantFeatureFlagUpdate {
+  benefit_type: CustomerBenefitGrantFeatureFlagUpdateBenefitType;
+}
+export type CustomerBenefitGrantSlackSharedChannelUpdateBenefitType = "slack_shared_channel";
 export interface CustomerBenefitGrantSlackSharedChannelPropertiesUpdate {
   invited_email: string;
 }
 export interface CustomerBenefitGrantSlackSharedChannelUpdate {
-  benefit_type: string;
+  benefit_type: CustomerBenefitGrantSlackSharedChannelUpdateBenefitType;
   properties: CustomerBenefitGrantSlackSharedChannelPropertiesUpdate;
 }
 export type CustomerBenefitGrantUpdate =
   | CustomerBenefitGrantDiscordUpdate
-  | CustomerBenefitGrantDiscordUpdate
+  | CustomerBenefitGrantGitHubRepositoryUpdate
   | CustomerBenefitGrantDownloadablesUpdate
-  | CustomerBenefitGrantDownloadablesUpdate
-  | CustomerBenefitGrantDownloadablesUpdate
-  | CustomerBenefitGrantDownloadablesUpdate
-  | CustomerBenefitGrantDownloadablesUpdate
+  | CustomerBenefitGrantLicenseKeysUpdate
+  | CustomerBenefitGrantCustomUpdate
+  | CustomerBenefitGrantMeterCreditUpdate
+  | CustomerBenefitGrantFeatureFlagUpdate
   | CustomerBenefitGrantSlackSharedChannelUpdate;
 export interface CustomerPortalBenefitGrantsUpdateRequest {
   /** The benefit grant ID. */
@@ -4640,6 +4887,8 @@ export interface CustomerPortalCustomersAddPaymentMethodRequest {
   set_default: boolean;
   return_url: string;
 }
+export type CustomerPaymentMethodCreateSucceededResponseStatus = "succeeded";
+export type PaymentMethodCardType = "card";
 export interface PaymentMethodCardMetadata {
   brand: string;
   last4: string;
@@ -4656,9 +4905,10 @@ export interface PaymentMethodCard {
   modified_at: string | null;
   processor: PaymentProcessor;
   customer_id: string;
-  type: string;
+  type: PaymentMethodCardType;
   method_metadata: PaymentMethodCardMetadata;
 }
+export type PaymentMethodKrCardType = "kr_card";
 export interface PaymentMethodKrCardMetadata {
   brand: string | null;
   last4: string | null;
@@ -4672,7 +4922,7 @@ export interface PaymentMethodKrCard {
   modified_at: string | null;
   processor: PaymentProcessor;
   customer_id: string;
-  type: string;
+  type: PaymentMethodKrCardType;
   method_metadata: PaymentMethodKrCardMetadata;
 }
 export interface PaymentMethodGeneric {
@@ -4688,11 +4938,12 @@ export interface PaymentMethodGeneric {
 }
 export type CustomerPaymentMethod = PaymentMethodCard | PaymentMethodKrCard | PaymentMethodGeneric;
 export interface CustomerPaymentMethodCreateSucceededResponse {
-  status: string;
+  status: CustomerPaymentMethodCreateSucceededResponseStatus;
   payment_method: CustomerPaymentMethod;
 }
+export type CustomerPaymentMethodCreateRequiresActionResponseStatus = "requires_action";
 export interface CustomerPaymentMethodCreateRequiresActionResponse {
-  status: string;
+  status: CustomerPaymentMethodCreateRequiresActionResponseStatus;
   client_secret: Redacted.Redacted<string>;
 }
 export type CustomerPaymentMethodCreateResponse =
@@ -4870,6 +5121,7 @@ export interface LicenseKeyMember {
   /** The external ID of the seat member, if set. */
   external_id: string | null;
 }
+export type GrantedLicenseKeyStatus = "granted";
 export type SubscriptionStatus =
   | "incomplete"
   | "incomplete_expired"
@@ -4922,7 +5174,7 @@ export interface GrantedLicenseKey {
   benefit_id: string;
   key: string;
   display_key: string;
-  status: string;
+  status: GrantedLicenseKeyStatus;
   limit_activations: number | null;
   usage: number;
   limit_usage: number | null;
@@ -5090,6 +5342,7 @@ export interface CustomerPortalLicenseKeysValidateRequest {
   /** Key-value object allowing you to set conditions that must match when validating the license key. The key must be a string with a maximum length of **40 characters**. The value must be either: * A string with a maximum length of **500 characters** * An integer * A floating-point number * A boolean You can store up to **50 key-value pairs**. */
   conditions?: CustomerPortalLicenseKeysValidateRequestConditionsMap | undefined;
 }
+export type ValidatedLicenseKeyStatus = "granted";
 export interface ValidatedLicenseKey {
   /** The ID of the object. */
   id: string;
@@ -5108,7 +5361,7 @@ export interface ValidatedLicenseKey {
   benefit_id: string;
   key: string;
   display_key: string;
-  status: string;
+  status: ValidatedLicenseKeyStatus;
   limit_activations: number | null;
   usage: number;
   limit_usage: number | null;
@@ -5187,8 +5440,11 @@ export type CustomerOrderProductPricesList = Array<ProductPrice>;
 export type CustomerOrderProductBenefitsList = Array<BenefitPublic>;
 /** List of medias associated to the product. */
 export type CustomerOrderProductMediasList = Array<ProductMediaFileRead>;
+export type CustomerOrganizationProrationBehaviorCase1 = "auto";
 /** Proration behavior applied when customer updates their subscription from the portal. */
-export type CustomerOrganizationProrationBehavior = SubscriptionProrationBehavior | string;
+export type CustomerOrganizationProrationBehavior =
+  | SubscriptionProrationBehavior
+  | CustomerOrganizationProrationBehaviorCase1;
 export interface CustomerPortalUsageSettings {
   show: boolean;
 }
@@ -5452,10 +5708,11 @@ export interface CustomerPortalOrdersGetRequest {
   /** The order ID. */
   id: string;
 }
+export type PaymentRecoveryOrderType = "payment_recovery_order";
 export type PaymentRecoveryOrderPaymentProcessorMetadataMap = { [key: string]: string | undefined };
 /** Unpaid order details available with a payment recovery token. */
 export interface PaymentRecoveryOrder {
-  type: string;
+  type: PaymentRecoveryOrderType;
   due_amount: number;
   currency: string;
   status: OrderStatus;
@@ -6027,6 +6284,7 @@ export interface MemberOwnerCreate {
   /** The ID of the member in your system. This must be unique within the customer. */
   external_id?: string | null | undefined;
 }
+export type CustomerIndividualCreateType = "individual";
 export interface CustomerIndividualCreate {
   /** Key-value object allowing you to store additional information. The key must be a string with a maximum length of **40 characters**. The value must be either: * A string with a maximum length of **500 characters** * An integer * A floating-point number * A boolean You can store up to **50 key-value pairs**. */
   metadata?: CustomerIndividualCreateMetadataMap | undefined;
@@ -6041,7 +6299,7 @@ export interface CustomerIndividualCreate {
   organization_id?: string | null | undefined;
   /** Optional owner member to create with the customer. If not provided, an owner member will be automatically created using the customer's email and name. */
   owner?: MemberOwnerCreate | null | undefined;
-  type?: string | undefined;
+  type?: CustomerIndividualCreateType | (string & {}) | undefined;
   /** The email address of the customer. This must be unique within the organization. */
   email: string;
 }
@@ -6050,6 +6308,7 @@ export type CustomerTeamCreateMetadataValue = string | number | number | boolean
 export type CustomerTeamCreateMetadataMap = {
   [key: string]: CustomerTeamCreateMetadataValue | undefined;
 };
+export type CustomerTeamCreateType = "team";
 export interface CustomerTeamCreate {
   /** Key-value object allowing you to store additional information. The key must be a string with a maximum length of **40 characters**. The value must be either: * A string with a maximum length of **500 characters** * An integer * A floating-point number * A boolean You can store up to **50 key-value pairs**. */
   metadata?: CustomerTeamCreateMetadataMap | undefined;
@@ -6064,7 +6323,7 @@ export interface CustomerTeamCreate {
   organization_id?: string | null | undefined;
   /** Optional owner member to create with the customer. If not provided, an owner member will be automatically created using the customer's email and name. */
   owner?: MemberOwnerCreate | null | undefined;
-  type: string;
+  type: CustomerTeamCreateType;
   /** The email address of the team customer. Optional for team customers -- if omitted, an owner with an email must be provided. */
   email?: string | null | undefined;
 }
@@ -6186,6 +6445,8 @@ export interface CustomersGetStateRequest {
   /** The customer ID. */
   id: string;
 }
+/** The type of customer. */
+export type CustomerStateIndividualType = "individual";
 export type CustomerStateIndividualTaxIdList = Array<unknown>;
 export type CustomerStateSubscriptionCustomFieldDataValue = string | number | boolean;
 /** Key-value object storing custom field values. */
@@ -6331,7 +6592,7 @@ export interface CustomerStateIndividual {
   /** Whether the customer email address is verified. The address is automatically verified when the customer accesses the customer portal using their email address. */
   email_verified: boolean;
   /** The type of customer. */
-  type: string;
+  type: CustomerStateIndividualType;
   /** The name of the customer. */
   name: string | null;
   /** The name that should appear on the customer's invoices. Falls back to the customer name when not explicitly set. */
@@ -6355,6 +6616,8 @@ export interface CustomerStateIndividual {
   /** The customer's active meters. */
   active_meters: CustomerStateIndividualActiveMetersList;
 }
+/** The type of customer. Team customers can have multiple members. */
+export type CustomerStateTeamType = "team";
 export type CustomerStateTeamTaxIdList = Array<unknown>;
 /** The customer's active subscriptions. */
 export type CustomerStateTeamActiveSubscriptionsList = Array<CustomerStateSubscription>;
@@ -6378,7 +6641,7 @@ export interface CustomerStateTeam {
   /** Whether the customer email address is verified. The address is automatically verified when the customer accesses the customer portal using their email address. */
   email_verified: boolean;
   /** The type of customer. Team customers can have multiple members. */
-  type: string;
+  type: CustomerStateTeamType;
   /** The name of the customer. */
   name: string | null;
   /** The name that should appear on the customer's invoices. Falls back to the customer name when not explicitly set. */
@@ -6453,6 +6716,7 @@ export interface CustomersListPaymentMethodsRequest {
   /** Size of a page, defaults to 10. Maximum is 100. */
   limit?: number | undefined;
 }
+export type CustomerPaymentMethodCardType = "card";
 export interface CustomerPaymentMethodCard {
   /** The ID of the object. */
   id: string;
@@ -6462,11 +6726,12 @@ export interface CustomerPaymentMethodCard {
   modified_at: string | null;
   processor: PaymentProcessor;
   customer_id: string;
-  type: string;
+  type: CustomerPaymentMethodCardType;
   method_metadata: PaymentMethodCardMetadata;
   /** Whether this payment method is the customer's default payment method. */
   is_default: boolean;
 }
+export type CustomerPaymentMethodKrCardType = "kr_card";
 export interface CustomerPaymentMethodKrCard {
   /** The ID of the object. */
   id: string;
@@ -6476,7 +6741,7 @@ export interface CustomerPaymentMethodKrCard {
   modified_at: string | null;
   processor: PaymentProcessor;
   customer_id: string;
-  type: string;
+  type: CustomerPaymentMethodKrCardType;
   method_metadata: PaymentMethodKrCardMetadata;
   /** Whether this payment method is the customer's default payment method. */
   is_default: boolean;
@@ -6661,11 +6926,12 @@ export type CustomFieldCreateTextMetadataValue = string | number | number | bool
 export type CustomFieldCreateTextMetadataMap = {
   [key: string]: CustomFieldCreateTextMetadataValue | undefined;
 };
+export type CustomFieldCreateTextType = "text";
 /** Schema to create a custom field of type text. */
 export interface CustomFieldCreateText {
   /** Key-value object allowing you to store additional information. The key must be a string with a maximum length of **40 characters**. The value must be either: * A string with a maximum length of **500 characters** * An integer * A floating-point number * A boolean You can store up to **50 key-value pairs**. */
   metadata?: CustomFieldCreateTextMetadataMap | undefined;
-  type: string;
+  type: CustomFieldCreateTextType;
   /** Identifier of the custom field. It'll be used as key when storing the value. Must be unique across the organization.It can only contain ASCII letters, numbers and hyphens. */
   slug: string;
   /** Name of the custom field. */
@@ -6679,11 +6945,12 @@ export type CustomFieldCreateNumberMetadataValue = string | number | number | bo
 export type CustomFieldCreateNumberMetadataMap = {
   [key: string]: CustomFieldCreateNumberMetadataValue | undefined;
 };
+export type CustomFieldCreateNumberType = "number";
 /** Schema to create a custom field of type number. */
 export interface CustomFieldCreateNumber {
   /** Key-value object allowing you to store additional information. The key must be a string with a maximum length of **40 characters**. The value must be either: * A string with a maximum length of **500 characters** * An integer * A floating-point number * A boolean You can store up to **50 key-value pairs**. */
   metadata?: CustomFieldCreateNumberMetadataMap | undefined;
-  type: string;
+  type: CustomFieldCreateNumberType;
   /** Identifier of the custom field. It'll be used as key when storing the value. Must be unique across the organization.It can only contain ASCII letters, numbers and hyphens. */
   slug: string;
   /** Name of the custom field. */
@@ -6697,11 +6964,12 @@ export type CustomFieldCreateDateMetadataValue = string | number | number | bool
 export type CustomFieldCreateDateMetadataMap = {
   [key: string]: CustomFieldCreateDateMetadataValue | undefined;
 };
+export type CustomFieldCreateDateType = "date";
 /** Schema to create a custom field of type date. */
 export interface CustomFieldCreateDate {
   /** Key-value object allowing you to store additional information. The key must be a string with a maximum length of **40 characters**. The value must be either: * A string with a maximum length of **500 characters** * An integer * A floating-point number * A boolean You can store up to **50 key-value pairs**. */
   metadata?: CustomFieldCreateDateMetadataMap | undefined;
-  type: string;
+  type: CustomFieldCreateDateType;
   /** Identifier of the custom field. It'll be used as key when storing the value. Must be unique across the organization.It can only contain ASCII letters, numbers and hyphens. */
   slug: string;
   /** Name of the custom field. */
@@ -6715,11 +6983,12 @@ export type CustomFieldCreateCheckboxMetadataValue = string | number | number | 
 export type CustomFieldCreateCheckboxMetadataMap = {
   [key: string]: CustomFieldCreateCheckboxMetadataValue | undefined;
 };
+export type CustomFieldCreateCheckboxType = "checkbox";
 /** Schema to create a custom field of type checkbox. */
 export interface CustomFieldCreateCheckbox {
   /** Key-value object allowing you to store additional information. The key must be a string with a maximum length of **40 characters**. The value must be either: * A string with a maximum length of **500 characters** * An integer * A floating-point number * A boolean You can store up to **50 key-value pairs**. */
   metadata?: CustomFieldCreateCheckboxMetadataMap | undefined;
-  type: string;
+  type: CustomFieldCreateCheckboxType;
   /** Identifier of the custom field. It'll be used as key when storing the value. Must be unique across the organization.It can only contain ASCII letters, numbers and hyphens. */
   slug: string;
   /** Name of the custom field. */
@@ -6733,11 +7002,12 @@ export type CustomFieldCreateSelectMetadataValue = string | number | number | bo
 export type CustomFieldCreateSelectMetadataMap = {
   [key: string]: CustomFieldCreateSelectMetadataValue | undefined;
 };
+export type CustomFieldCreateSelectType = "select";
 /** Schema to create a custom field of type select. */
 export interface CustomFieldCreateSelect {
   /** Key-value object allowing you to store additional information. The key must be a string with a maximum length of **40 characters**. The value must be either: * A string with a maximum length of **500 characters** * An integer * A floating-point number * A boolean You can store up to **50 key-value pairs**. */
   metadata?: CustomFieldCreateSelectMetadataMap | undefined;
-  type: string;
+  type: CustomFieldCreateSelectType;
   /** Identifier of the custom field. It'll be used as key when storing the value. Must be unique across the organization.It can only contain ASCII letters, numbers and hyphens. */
   slug: string;
   /** Name of the custom field. */
@@ -6821,6 +7091,7 @@ export type CustomFieldUpdateTextMetadataValue = string | number | number | bool
 export type CustomFieldUpdateTextMetadataMap = {
   [key: string]: CustomFieldUpdateTextMetadataValue | undefined;
 };
+export type CustomFieldUpdateTextType = "text";
 /** Schema to update a custom field of type text. */
 export interface CustomFieldUpdateText {
   /** Key-value object allowing you to store additional information. The key must be a string with a maximum length of **40 characters**. The value must be either: * A string with a maximum length of **500 characters** * An integer * A floating-point number * A boolean You can store up to **50 key-value pairs**. */
@@ -6829,7 +7100,7 @@ export interface CustomFieldUpdateText {
   name?: string | undefined;
   /** Identifier of the custom field. It'll be used as key when storing the value. Must be unique across the organization.It can only contain ASCII letters, numbers and hyphens. */
   slug?: string | undefined;
-  type: string;
+  type: CustomFieldUpdateTextType;
   properties?: CustomFieldTextProperties | undefined;
 }
 export type CustomFieldUpdateNumberMetadataValue = string | number | number | boolean;
@@ -6837,6 +7108,7 @@ export type CustomFieldUpdateNumberMetadataValue = string | number | number | bo
 export type CustomFieldUpdateNumberMetadataMap = {
   [key: string]: CustomFieldUpdateNumberMetadataValue | undefined;
 };
+export type CustomFieldUpdateNumberType = "number";
 /** Schema to update a custom field of type number. */
 export interface CustomFieldUpdateNumber {
   /** Key-value object allowing you to store additional information. The key must be a string with a maximum length of **40 characters**. The value must be either: * A string with a maximum length of **500 characters** * An integer * A floating-point number * A boolean You can store up to **50 key-value pairs**. */
@@ -6845,7 +7117,7 @@ export interface CustomFieldUpdateNumber {
   name?: string | undefined;
   /** Identifier of the custom field. It'll be used as key when storing the value. Must be unique across the organization.It can only contain ASCII letters, numbers and hyphens. */
   slug?: string | undefined;
-  type: string;
+  type: CustomFieldUpdateNumberType;
   properties?: CustomFieldNumberProperties | undefined;
 }
 export type CustomFieldUpdateDateMetadataValue = string | number | number | boolean;
@@ -6853,6 +7125,7 @@ export type CustomFieldUpdateDateMetadataValue = string | number | number | bool
 export type CustomFieldUpdateDateMetadataMap = {
   [key: string]: CustomFieldUpdateDateMetadataValue | undefined;
 };
+export type CustomFieldUpdateDateType = "date";
 /** Schema to update a custom field of type date. */
 export interface CustomFieldUpdateDate {
   /** Key-value object allowing you to store additional information. The key must be a string with a maximum length of **40 characters**. The value must be either: * A string with a maximum length of **500 characters** * An integer * A floating-point number * A boolean You can store up to **50 key-value pairs**. */
@@ -6861,7 +7134,7 @@ export interface CustomFieldUpdateDate {
   name?: string | undefined;
   /** Identifier of the custom field. It'll be used as key when storing the value. Must be unique across the organization.It can only contain ASCII letters, numbers and hyphens. */
   slug?: string | undefined;
-  type: string;
+  type: CustomFieldUpdateDateType;
   properties?: CustomFieldNumberProperties | undefined;
 }
 export type CustomFieldUpdateCheckboxMetadataValue = string | number | number | boolean;
@@ -6869,6 +7142,7 @@ export type CustomFieldUpdateCheckboxMetadataValue = string | number | number | 
 export type CustomFieldUpdateCheckboxMetadataMap = {
   [key: string]: CustomFieldUpdateCheckboxMetadataValue | undefined;
 };
+export type CustomFieldUpdateCheckboxType = "checkbox";
 /** Schema to update a custom field of type checkbox. */
 export interface CustomFieldUpdateCheckbox {
   /** Key-value object allowing you to store additional information. The key must be a string with a maximum length of **40 characters**. The value must be either: * A string with a maximum length of **500 characters** * An integer * A floating-point number * A boolean You can store up to **50 key-value pairs**. */
@@ -6877,7 +7151,7 @@ export interface CustomFieldUpdateCheckbox {
   name?: string | undefined;
   /** Identifier of the custom field. It'll be used as key when storing the value. Must be unique across the organization.It can only contain ASCII letters, numbers and hyphens. */
   slug?: string | undefined;
-  type: string;
+  type: CustomFieldUpdateCheckboxType;
   properties?: CustomFieldCheckboxProperties | undefined;
 }
 export type CustomFieldUpdateSelectMetadataValue = string | number | number | boolean;
@@ -6885,6 +7159,7 @@ export type CustomFieldUpdateSelectMetadataValue = string | number | number | bo
 export type CustomFieldUpdateSelectMetadataMap = {
   [key: string]: CustomFieldUpdateSelectMetadataValue | undefined;
 };
+export type CustomFieldUpdateSelectType = "select";
 /** Schema to update a custom field of type select. */
 export interface CustomFieldUpdateSelect {
   /** Key-value object allowing you to store additional information. The key must be a string with a maximum length of **40 characters**. The value must be either: * A string with a maximum length of **500 characters** * An integer * A floating-point number * A boolean You can store up to **50 key-value pairs**. */
@@ -6893,7 +7168,7 @@ export interface CustomFieldUpdateSelect {
   name?: string | undefined;
   /** Identifier of the custom field. It'll be used as key when storing the value. Must be unique across the organization.It can only contain ASCII letters, numbers and hyphens. */
   slug?: string | undefined;
-  type: string;
+  type: CustomFieldUpdateSelectType;
   properties?: CustomFieldSelectProperties | undefined;
 }
 export type CustomFieldUpdate =
@@ -6915,6 +7190,7 @@ export type DiscountFixedCreateMetadataMap = {
 };
 /** List of product IDs the discount can be applied to. */
 export type DiscountFixedCreateProductsList = Array<string>;
+export type DiscountFixedCreateType = "fixed";
 /** Map of currency to fixed amount to discount from the total. This allows specifying different discount amounts for different currencies. */
 export type DiscountFixedCreateAmountsMap = { [key: string]: number | undefined };
 /** Schema to create a fixed amount discount. */
@@ -6936,7 +7212,7 @@ export interface DiscountFixedCreate {
   products?: DiscountFixedCreateProductsList | null | undefined;
   /** The ID of the organization owning the discount. **Required unless you use an organization token.** */
   organization_id?: string | null | undefined;
-  type?: string | undefined;
+  type?: DiscountFixedCreateType | (string & {}) | undefined;
   /** For subscriptions, determines if the discount should be applied once on the first invoice, forever, or for a certain number of months determined by `duration_in_months`. */
   duration: DiscountDuration | (string & {});
   /** Number of months the discount should be applied. Required when `duration` is `repeating`. Must be omitted otherwise. For this to work on yearly pricing, you should multiply this by 12. For example, to apply the discount for 2 years, set this to 24. */
@@ -6951,6 +7227,7 @@ export type DiscountPercentageCreateMetadataMap = {
 };
 /** List of product IDs the discount can be applied to. */
 export type DiscountPercentageCreateProductsList = Array<string>;
+export type DiscountPercentageCreateType = "percentage";
 /** Schema to create a percentage discount. */
 export interface DiscountPercentageCreate {
   /** Key-value object allowing you to store additional information. The key must be a string with a maximum length of **40 characters**. The value must be either: * A string with a maximum length of **500 characters** * An integer * A floating-point number * A boolean You can store up to **50 key-value pairs**. */
@@ -6970,7 +7247,7 @@ export interface DiscountPercentageCreate {
   products?: DiscountPercentageCreateProductsList | null | undefined;
   /** The ID of the organization owning the discount. **Required unless you use an organization token.** */
   organization_id?: string | null | undefined;
-  type?: string | undefined;
+  type?: DiscountPercentageCreateType | (string & {}) | undefined;
   /** For subscriptions, determines if the discount should be applied once on the first invoice, forever, or for a certain number of months determined by `duration_in_months`. */
   duration: DiscountDuration | (string & {});
   /** Number of months the discount should be applied. Required when `duration` is `repeating`. Must be omitted otherwise. For this to work on yearly pricing, you should multiply this by 12. For example, to apply the discount for 2 years, set this to 24. */
@@ -7388,6 +7665,10 @@ export interface EventsGetRequest {
   /** The event ID. */
   id: string;
 }
+/** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+export type MeterResetEventSource = "system";
+/** The name of the event. */
+export type MeterResetEventName = "meter.reset";
 export interface MeterResetMetadata {
   meter_id: string;
   to_meter_id?: string | undefined;
@@ -7417,11 +7698,15 @@ export interface MeterResetEvent {
   /** Human readable label of the event type. */
   label: string;
   /** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
-  source: string;
+  source: MeterResetEventSource;
   /** The name of the event. */
-  name: string;
+  name: MeterResetEventName;
   metadata: MeterResetMetadata;
 }
+/** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+export type BenefitGrantedEventSource = "system";
+/** The name of the event. */
+export type BenefitGrantedEventName = "benefit.granted";
 export interface BenefitGrantMetadata {
   benefit_id: string;
   benefit_grant_id: string;
@@ -7453,23 +7738,219 @@ export interface BenefitGrantedEvent {
   /** Human readable label of the event type. */
   label: string;
   /** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
-  source: string;
+  source: BenefitGrantedEventSource;
   /** The name of the event. */
-  name: string;
+  name: BenefitGrantedEventName;
   metadata: BenefitGrantMetadata;
 }
+/** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+export type BenefitCycledEventSource = "system";
+/** The name of the event. */
+export type BenefitCycledEventName = "benefit.cycled";
 /** An event created by Polar when a benefit is cycled. */
-export type BenefitCycledEvent = BenefitGrantedEvent;
+export interface BenefitCycledEvent {
+  /** The ID of the object. */
+  id: string;
+  /** The timestamp of the event. */
+  timestamp: string;
+  /** The ID of the organization owning the event. */
+  organization_id: string;
+  /** ID of the customer in your Polar organization associated with the event. */
+  customer_id: string | null;
+  /** The customer associated with the event. */
+  customer: Customer | null;
+  /** ID of the customer in your system associated with the event. */
+  external_customer_id: string | null;
+  /** ID of the member within the customer's organization who performed the action inside B2B. */
+  member_id?: string | null | undefined;
+  /** ID of the member in your system within the customer's organization who performed the action inside B2B. */
+  external_member_id?: string | null | undefined;
+  /** Number of direct child events linked to this event. */
+  child_count?: number | undefined;
+  /** The ID of the parent event. */
+  parent_id?: string | null | undefined;
+  /** Human readable label of the event type. */
+  label: string;
+  /** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+  source: BenefitCycledEventSource;
+  /** The name of the event. */
+  name: BenefitCycledEventName;
+  metadata: BenefitGrantMetadata;
+}
+/** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+export type BenefitUpdatedEventSource = "system";
+/** The name of the event. */
+export type BenefitUpdatedEventName = "benefit.updated";
 /** An event created by Polar when a benefit is updated. */
-export type BenefitUpdatedEvent = BenefitGrantedEvent;
+export interface BenefitUpdatedEvent {
+  /** The ID of the object. */
+  id: string;
+  /** The timestamp of the event. */
+  timestamp: string;
+  /** The ID of the organization owning the event. */
+  organization_id: string;
+  /** ID of the customer in your Polar organization associated with the event. */
+  customer_id: string | null;
+  /** The customer associated with the event. */
+  customer: Customer | null;
+  /** ID of the customer in your system associated with the event. */
+  external_customer_id: string | null;
+  /** ID of the member within the customer's organization who performed the action inside B2B. */
+  member_id?: string | null | undefined;
+  /** ID of the member in your system within the customer's organization who performed the action inside B2B. */
+  external_member_id?: string | null | undefined;
+  /** Number of direct child events linked to this event. */
+  child_count?: number | undefined;
+  /** The ID of the parent event. */
+  parent_id?: string | null | undefined;
+  /** Human readable label of the event type. */
+  label: string;
+  /** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+  source: BenefitUpdatedEventSource;
+  /** The name of the event. */
+  name: BenefitUpdatedEventName;
+  metadata: BenefitGrantMetadata;
+}
+/** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+export type BenefitRevokedEventSource = "system";
+/** The name of the event. */
+export type BenefitRevokedEventName = "benefit.revoked";
 /** An event created by Polar when a benefit is revoked from a customer. */
-export type BenefitRevokedEvent = BenefitGrantedEvent;
+export interface BenefitRevokedEvent {
+  /** The ID of the object. */
+  id: string;
+  /** The timestamp of the event. */
+  timestamp: string;
+  /** The ID of the organization owning the event. */
+  organization_id: string;
+  /** ID of the customer in your Polar organization associated with the event. */
+  customer_id: string | null;
+  /** The customer associated with the event. */
+  customer: Customer | null;
+  /** ID of the customer in your system associated with the event. */
+  external_customer_id: string | null;
+  /** ID of the member within the customer's organization who performed the action inside B2B. */
+  member_id?: string | null | undefined;
+  /** ID of the member in your system within the customer's organization who performed the action inside B2B. */
+  external_member_id?: string | null | undefined;
+  /** Number of direct child events linked to this event. */
+  child_count?: number | undefined;
+  /** The ID of the parent event. */
+  parent_id?: string | null | undefined;
+  /** Human readable label of the event type. */
+  label: string;
+  /** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+  source: BenefitRevokedEventSource;
+  /** The name of the event. */
+  name: BenefitRevokedEventName;
+  metadata: BenefitGrantMetadata;
+}
+/** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+export type BenefitManuallyGrantedEventSource = "system";
+/** The name of the event. */
+export type BenefitManuallyGrantedEventName = "benefit.manually_granted";
 /** An event created by Polar when a benefit grant is created manually. */
-export type BenefitManuallyGrantedEvent = BenefitGrantedEvent;
+export interface BenefitManuallyGrantedEvent {
+  /** The ID of the object. */
+  id: string;
+  /** The timestamp of the event. */
+  timestamp: string;
+  /** The ID of the organization owning the event. */
+  organization_id: string;
+  /** ID of the customer in your Polar organization associated with the event. */
+  customer_id: string | null;
+  /** The customer associated with the event. */
+  customer: Customer | null;
+  /** ID of the customer in your system associated with the event. */
+  external_customer_id: string | null;
+  /** ID of the member within the customer's organization who performed the action inside B2B. */
+  member_id?: string | null | undefined;
+  /** ID of the member in your system within the customer's organization who performed the action inside B2B. */
+  external_member_id?: string | null | undefined;
+  /** Number of direct child events linked to this event. */
+  child_count?: number | undefined;
+  /** The ID of the parent event. */
+  parent_id?: string | null | undefined;
+  /** Human readable label of the event type. */
+  label: string;
+  /** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+  source: BenefitManuallyGrantedEventSource;
+  /** The name of the event. */
+  name: BenefitManuallyGrantedEventName;
+  metadata: BenefitGrantMetadata;
+}
+/** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+export type BenefitManuallyRevokedEventSource = "system";
+/** The name of the event. */
+export type BenefitManuallyRevokedEventName = "benefit.manually_revoked";
 /** An event created by Polar when a benefit grant is manually revoked. */
-export type BenefitManuallyRevokedEvent = BenefitGrantedEvent;
+export interface BenefitManuallyRevokedEvent {
+  /** The ID of the object. */
+  id: string;
+  /** The timestamp of the event. */
+  timestamp: string;
+  /** The ID of the organization owning the event. */
+  organization_id: string;
+  /** ID of the customer in your Polar organization associated with the event. */
+  customer_id: string | null;
+  /** The customer associated with the event. */
+  customer: Customer | null;
+  /** ID of the customer in your system associated with the event. */
+  external_customer_id: string | null;
+  /** ID of the member within the customer's organization who performed the action inside B2B. */
+  member_id?: string | null | undefined;
+  /** ID of the member in your system within the customer's organization who performed the action inside B2B. */
+  external_member_id?: string | null | undefined;
+  /** Number of direct child events linked to this event. */
+  child_count?: number | undefined;
+  /** The ID of the parent event. */
+  parent_id?: string | null | undefined;
+  /** Human readable label of the event type. */
+  label: string;
+  /** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+  source: BenefitManuallyRevokedEventSource;
+  /** The name of the event. */
+  name: BenefitManuallyRevokedEventName;
+  metadata: BenefitGrantMetadata;
+}
+/** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+export type BenefitUnrevokedEventSource = "system";
+/** The name of the event. */
+export type BenefitUnrevokedEventName = "benefit.unrevoked";
 /** An event created by Polar when a manual revocation is cleared. */
-export type BenefitUnrevokedEvent = BenefitGrantedEvent;
+export interface BenefitUnrevokedEvent {
+  /** The ID of the object. */
+  id: string;
+  /** The timestamp of the event. */
+  timestamp: string;
+  /** The ID of the organization owning the event. */
+  organization_id: string;
+  /** ID of the customer in your Polar organization associated with the event. */
+  customer_id: string | null;
+  /** The customer associated with the event. */
+  customer: Customer | null;
+  /** ID of the customer in your system associated with the event. */
+  external_customer_id: string | null;
+  /** ID of the member within the customer's organization who performed the action inside B2B. */
+  member_id?: string | null | undefined;
+  /** ID of the member in your system within the customer's organization who performed the action inside B2B. */
+  external_member_id?: string | null | undefined;
+  /** Number of direct child events linked to this event. */
+  child_count?: number | undefined;
+  /** The ID of the parent event. */
+  parent_id?: string | null | undefined;
+  /** Human readable label of the event type. */
+  label: string;
+  /** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+  source: BenefitUnrevokedEventSource;
+  /** The name of the event. */
+  name: BenefitUnrevokedEventName;
+  metadata: BenefitGrantMetadata;
+}
+/** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+export type SubscriptionCreatedEventSource = "system";
+/** The name of the event. */
+export type SubscriptionCreatedEventName = "subscription.created";
 export interface SubscriptionCreatedMetadata {
   subscription_id: string;
   product_id: string;
@@ -7504,11 +7985,15 @@ export interface SubscriptionCreatedEvent {
   /** Human readable label of the event type. */
   label: string;
   /** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
-  source: string;
+  source: SubscriptionCreatedEventSource;
   /** The name of the event. */
-  name: string;
+  name: SubscriptionCreatedEventName;
   metadata: SubscriptionCreatedMetadata;
 }
+/** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+export type SubscriptionUpdatedEventSource = "system";
+/** The name of the event. */
+export type SubscriptionUpdatedEventName = "subscription.updated";
 export interface SubscriptionUpdatedMetadata {
   product_id?: string | undefined;
   proration_behavior?: SubscriptionProrationBehavior | undefined;
@@ -7544,11 +8029,15 @@ export interface SubscriptionUpdatedEvent {
   /** Human readable label of the event type. */
   label: string;
   /** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
-  source: string;
+  source: SubscriptionUpdatedEventSource;
   /** The name of the event. */
-  name: string;
+  name: SubscriptionUpdatedEventName;
   metadata: SubscriptionUpdatedMetadata;
 }
+/** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+export type SubscriptionCycledEventSource = "system";
+/** The name of the event. */
+export type SubscriptionCycledEventName = "subscription.cycled";
 export interface SubscriptionCycledMetadata {
   subscription_id: string;
   product_id?: string | undefined;
@@ -7582,11 +8071,15 @@ export interface SubscriptionCycledEvent {
   /** Human readable label of the event type. */
   label: string;
   /** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
-  source: string;
+  source: SubscriptionCycledEventSource;
   /** The name of the event. */
-  name: string;
+  name: SubscriptionCycledEventName;
   metadata: SubscriptionCycledMetadata;
 }
+/** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+export type SubscriptionCanceledEventSource = "system";
+/** The name of the event. */
+export type SubscriptionCanceledEventName = "subscription.canceled";
 export interface SubscriptionCanceledMetadata {
   subscription_id: string;
   product_id?: string | undefined;
@@ -7625,14 +8118,50 @@ export interface SubscriptionCanceledEvent {
   /** Human readable label of the event type. */
   label: string;
   /** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
-  source: string;
+  source: SubscriptionCanceledEventSource;
   /** The name of the event. */
-  name: string;
+  name: SubscriptionCanceledEventName;
   metadata: SubscriptionCanceledMetadata;
 }
+/** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+export type SubscriptionRevokedEventSource = "system";
+/** The name of the event. */
+export type SubscriptionRevokedEventName = "subscription.revoked";
 export type SubscriptionRevokedMetadata = SubscriptionCycledMetadata;
 /** An event created by Polar when a subscription is revoked from a customer. */
-export type SubscriptionRevokedEvent = SubscriptionCycledEvent;
+export interface SubscriptionRevokedEvent {
+  /** The ID of the object. */
+  id: string;
+  /** The timestamp of the event. */
+  timestamp: string;
+  /** The ID of the organization owning the event. */
+  organization_id: string;
+  /** ID of the customer in your Polar organization associated with the event. */
+  customer_id: string | null;
+  /** The customer associated with the event. */
+  customer: Customer | null;
+  /** ID of the customer in your system associated with the event. */
+  external_customer_id: string | null;
+  /** ID of the member within the customer's organization who performed the action inside B2B. */
+  member_id?: string | null | undefined;
+  /** ID of the member in your system within the customer's organization who performed the action inside B2B. */
+  external_member_id?: string | null | undefined;
+  /** Number of direct child events linked to this event. */
+  child_count?: number | undefined;
+  /** The ID of the parent event. */
+  parent_id?: string | null | undefined;
+  /** Human readable label of the event type. */
+  label: string;
+  /** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+  source: SubscriptionRevokedEventSource;
+  /** The name of the event. */
+  name: SubscriptionRevokedEventName;
+  metadata: SubscriptionCycledMetadata;
+}
+/** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+export type SubscriptionPastDueEventSource = "system";
+/** The name of the event. */
+export type SubscriptionPastDueEventName = "subscription.past_due";
 export interface SubscriptionPastDueMetadata {
   subscription_id: string;
   product_id?: string | undefined;
@@ -7667,17 +8196,85 @@ export interface SubscriptionPastDueEvent {
   /** Human readable label of the event type. */
   label: string;
   /** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
-  source: string;
+  source: SubscriptionPastDueEventSource;
   /** The name of the event. */
-  name: string;
+  name: SubscriptionPastDueEventName;
   metadata: SubscriptionPastDueMetadata;
 }
+/** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+export type SubscriptionReactivatedEventSource = "system";
+/** The name of the event. */
+export type SubscriptionReactivatedEventName = "subscription.reactivated";
 export type SubscriptionReactivatedMetadata = SubscriptionCycledMetadata;
 /** An event created by Polar when a past due subscription is recovered. */
-export type SubscriptionReactivatedEvent = SubscriptionCycledEvent;
+export interface SubscriptionReactivatedEvent {
+  /** The ID of the object. */
+  id: string;
+  /** The timestamp of the event. */
+  timestamp: string;
+  /** The ID of the organization owning the event. */
+  organization_id: string;
+  /** ID of the customer in your Polar organization associated with the event. */
+  customer_id: string | null;
+  /** The customer associated with the event. */
+  customer: Customer | null;
+  /** ID of the customer in your system associated with the event. */
+  external_customer_id: string | null;
+  /** ID of the member within the customer's organization who performed the action inside B2B. */
+  member_id?: string | null | undefined;
+  /** ID of the member in your system within the customer's organization who performed the action inside B2B. */
+  external_member_id?: string | null | undefined;
+  /** Number of direct child events linked to this event. */
+  child_count?: number | undefined;
+  /** The ID of the parent event. */
+  parent_id?: string | null | undefined;
+  /** Human readable label of the event type. */
+  label: string;
+  /** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+  source: SubscriptionReactivatedEventSource;
+  /** The name of the event. */
+  name: SubscriptionReactivatedEventName;
+  metadata: SubscriptionCycledMetadata;
+}
+/** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+export type SubscriptionReinstatedEventSource = "system";
+/** The name of the event. */
+export type SubscriptionReinstatedEventName = "subscription.reinstated";
 export type SubscriptionReinstatedMetadata = SubscriptionCycledMetadata;
 /** An event created by Polar when a canceled subscription is reinstated. */
-export type SubscriptionReinstatedEvent = SubscriptionCycledEvent;
+export interface SubscriptionReinstatedEvent {
+  /** The ID of the object. */
+  id: string;
+  /** The timestamp of the event. */
+  timestamp: string;
+  /** The ID of the organization owning the event. */
+  organization_id: string;
+  /** ID of the customer in your Polar organization associated with the event. */
+  customer_id: string | null;
+  /** The customer associated with the event. */
+  customer: Customer | null;
+  /** ID of the customer in your system associated with the event. */
+  external_customer_id: string | null;
+  /** ID of the member within the customer's organization who performed the action inside B2B. */
+  member_id?: string | null | undefined;
+  /** ID of the member in your system within the customer's organization who performed the action inside B2B. */
+  external_member_id?: string | null | undefined;
+  /** Number of direct child events linked to this event. */
+  child_count?: number | undefined;
+  /** The ID of the parent event. */
+  parent_id?: string | null | undefined;
+  /** Human readable label of the event type. */
+  label: string;
+  /** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+  source: SubscriptionReinstatedEventSource;
+  /** The name of the event. */
+  name: SubscriptionReinstatedEventName;
+  metadata: SubscriptionCycledMetadata;
+}
+/** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+export type SubscriptionPausedEventSource = "system";
+/** The name of the event. */
+export type SubscriptionPausedEventName = "subscription.paused";
 export interface SubscriptionPausedMetadata {
   subscription_id: string;
   product_id?: string | undefined;
@@ -7713,14 +8310,50 @@ export interface SubscriptionPausedEvent {
   /** Human readable label of the event type. */
   label: string;
   /** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
-  source: string;
+  source: SubscriptionPausedEventSource;
   /** The name of the event. */
-  name: string;
+  name: SubscriptionPausedEventName;
   metadata: SubscriptionPausedMetadata;
 }
+/** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+export type SubscriptionResumedEventSource = "system";
+/** The name of the event. */
+export type SubscriptionResumedEventName = "subscription.resumed";
 export type SubscriptionResumedMetadata = SubscriptionCycledMetadata;
 /** An event created by Polar when a paused subscription is resumed. */
-export type SubscriptionResumedEvent = SubscriptionCycledEvent;
+export interface SubscriptionResumedEvent {
+  /** The ID of the object. */
+  id: string;
+  /** The timestamp of the event. */
+  timestamp: string;
+  /** The ID of the organization owning the event. */
+  organization_id: string;
+  /** ID of the customer in your Polar organization associated with the event. */
+  customer_id: string | null;
+  /** The customer associated with the event. */
+  customer: Customer | null;
+  /** ID of the customer in your system associated with the event. */
+  external_customer_id: string | null;
+  /** ID of the member within the customer's organization who performed the action inside B2B. */
+  member_id?: string | null | undefined;
+  /** ID of the member in your system within the customer's organization who performed the action inside B2B. */
+  external_member_id?: string | null | undefined;
+  /** Number of direct child events linked to this event. */
+  child_count?: number | undefined;
+  /** The ID of the parent event. */
+  parent_id?: string | null | undefined;
+  /** Human readable label of the event type. */
+  label: string;
+  /** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+  source: SubscriptionResumedEventSource;
+  /** The name of the event. */
+  name: SubscriptionResumedEventName;
+  metadata: SubscriptionCycledMetadata;
+}
+/** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+export type SubscriptionMigratedEventSource = "system";
+/** The name of the event. */
+export type SubscriptionMigratedEventName = "subscription.migrated";
 export interface SubscriptionMigratedMetadata {
   subscription_id: string;
   provider: string;
@@ -7752,11 +8385,15 @@ export interface SubscriptionMigratedEvent {
   /** Human readable label of the event type. */
   label: string;
   /** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
-  source: string;
+  source: SubscriptionMigratedEventSource;
   /** The name of the event. */
-  name: string;
+  name: SubscriptionMigratedEventName;
   metadata: SubscriptionMigratedMetadata;
 }
+/** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+export type SubscriptionUncanceledEventSource = "system";
+/** The name of the event. */
+export type SubscriptionUncanceledEventName = "subscription.uncanceled";
 export interface SubscriptionUncanceledMetadata {
   subscription_id: string;
   product_id: string;
@@ -7790,11 +8427,15 @@ export interface SubscriptionUncanceledEvent {
   /** Human readable label of the event type. */
   label: string;
   /** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
-  source: string;
+  source: SubscriptionUncanceledEventSource;
   /** The name of the event. */
-  name: string;
+  name: SubscriptionUncanceledEventName;
   metadata: SubscriptionUncanceledMetadata;
 }
+/** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+export type SubscriptionProductUpdatedEventSource = "system";
+/** The name of the event. */
+export type SubscriptionProductUpdatedEventName = "subscription.product_updated";
 export interface SubscriptionProductUpdatedMetadata {
   subscription_id: string;
   old_product_id: string;
@@ -7825,11 +8466,15 @@ export interface SubscriptionProductUpdatedEvent {
   /** Human readable label of the event type. */
   label: string;
   /** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
-  source: string;
+  source: SubscriptionProductUpdatedEventSource;
   /** The name of the event. */
-  name: string;
+  name: SubscriptionProductUpdatedEventName;
   metadata: SubscriptionProductUpdatedMetadata;
 }
+/** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+export type SubscriptionSeatsUpdatedEventSource = "system";
+/** The name of the event. */
+export type SubscriptionSeatsUpdatedEventName = "subscription.seats_updated";
 export interface SubscriptionSeatsUpdatedMetadata {
   subscription_id: string;
   old_seats: number;
@@ -7861,11 +8506,15 @@ export interface SubscriptionSeatsUpdatedEvent {
   /** Human readable label of the event type. */
   label: string;
   /** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
-  source: string;
+  source: SubscriptionSeatsUpdatedEventSource;
   /** The name of the event. */
-  name: string;
+  name: SubscriptionSeatsUpdatedEventName;
   metadata: SubscriptionSeatsUpdatedMetadata;
 }
+/** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+export type SubscriptionUnitsUpdatedEventSource = "system";
+/** The name of the event. */
+export type SubscriptionUnitsUpdatedEventName = "subscription.units_updated";
 export interface SubscriptionUnitsUpdatedMetadata {
   subscription_id: string;
   old_units: number;
@@ -7897,11 +8546,15 @@ export interface SubscriptionUnitsUpdatedEvent {
   /** Human readable label of the event type. */
   label: string;
   /** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
-  source: string;
+  source: SubscriptionUnitsUpdatedEventSource;
   /** The name of the event. */
-  name: string;
+  name: SubscriptionUnitsUpdatedEventName;
   metadata: SubscriptionUnitsUpdatedMetadata;
 }
+/** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+export type SubscriptionBillingPeriodUpdatedEventSource = "system";
+/** The name of the event. */
+export type SubscriptionBillingPeriodUpdatedEventName = "subscription.billing_period_updated";
 export interface SubscriptionBillingPeriodUpdatedMetadata {
   subscription_id: string;
   old_period_end: string;
@@ -7932,11 +8585,15 @@ export interface SubscriptionBillingPeriodUpdatedEvent {
   /** Human readable label of the event type. */
   label: string;
   /** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
-  source: string;
+  source: SubscriptionBillingPeriodUpdatedEventSource;
   /** The name of the event. */
-  name: string;
+  name: SubscriptionBillingPeriodUpdatedEventName;
   metadata: SubscriptionBillingPeriodUpdatedMetadata;
 }
+/** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+export type SubscriptionUpdateClearedEventSource = "system";
+/** The name of the event. */
+export type SubscriptionUpdateClearedEventName = "subscription.update_cleared";
 export interface SubscriptionUpdateClearedMetadata {
   subscription_id: string;
 }
@@ -7965,11 +8622,15 @@ export interface SubscriptionUpdateClearedEvent {
   /** Human readable label of the event type. */
   label: string;
   /** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
-  source: string;
+  source: SubscriptionUpdateClearedEventSource;
   /** The name of the event. */
-  name: string;
+  name: SubscriptionUpdateClearedEventName;
   metadata: SubscriptionUpdateClearedMetadata;
 }
+/** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+export type OrderPaidEventSource = "system";
+/** The name of the event. */
+export type OrderPaidEventName = "order.paid";
 export interface OrderPaidMetadata {
   order_id: string;
   product_id?: string | undefined;
@@ -8011,11 +8672,15 @@ export interface OrderPaidEvent {
   /** Human readable label of the event type. */
   label: string;
   /** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
-  source: string;
+  source: OrderPaidEventSource;
   /** The name of the event. */
-  name: string;
+  name: OrderPaidEventName;
   metadata: OrderPaidMetadata;
 }
+/** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+export type OrderRefundedEventSource = "system";
+/** The name of the event. */
+export type OrderRefundedEventName = "order.refunded";
 export interface OrderRefundedMetadata {
   order_id: string;
   refunded_amount: number;
@@ -8046,11 +8711,15 @@ export interface OrderRefundedEvent {
   /** Human readable label of the event type. */
   label: string;
   /** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
-  source: string;
+  source: OrderRefundedEventSource;
   /** The name of the event. */
-  name: string;
+  name: OrderRefundedEventName;
   metadata: OrderRefundedMetadata;
 }
+/** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+export type OrderVoidedEventSource = "system";
+/** The name of the event. */
+export type OrderVoidedEventName = "order.voided";
 export interface OrderVoidedMetadata {
   order_id: string;
   amount: number;
@@ -8081,14 +8750,50 @@ export interface OrderVoidedEvent {
   /** Human readable label of the event type. */
   label: string;
   /** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
-  source: string;
+  source: OrderVoidedEventSource;
   /** The name of the event. */
-  name: string;
+  name: OrderVoidedEventName;
   metadata: OrderVoidedMetadata;
 }
+/** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+export type OrderUnvoidedEventSource = "system";
+/** The name of the event. */
+export type OrderUnvoidedEventName = "order.unvoided";
 export type OrderUnvoidedMetadata = OrderVoidedMetadata;
 /** An event created by Polar when an order is unvoided. */
-export type OrderUnvoidedEvent = OrderVoidedEvent;
+export interface OrderUnvoidedEvent {
+  /** The ID of the object. */
+  id: string;
+  /** The timestamp of the event. */
+  timestamp: string;
+  /** The ID of the organization owning the event. */
+  organization_id: string;
+  /** ID of the customer in your Polar organization associated with the event. */
+  customer_id: string | null;
+  /** The customer associated with the event. */
+  customer: Customer | null;
+  /** ID of the customer in your system associated with the event. */
+  external_customer_id: string | null;
+  /** ID of the member within the customer's organization who performed the action inside B2B. */
+  member_id?: string | null | undefined;
+  /** ID of the member in your system within the customer's organization who performed the action inside B2B. */
+  external_member_id?: string | null | undefined;
+  /** Number of direct child events linked to this event. */
+  child_count?: number | undefined;
+  /** The ID of the parent event. */
+  parent_id?: string | null | undefined;
+  /** Human readable label of the event type. */
+  label: string;
+  /** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+  source: OrderUnvoidedEventSource;
+  /** The name of the event. */
+  name: OrderUnvoidedEventName;
+  metadata: OrderVoidedMetadata;
+}
+/** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+export type CheckoutCreatedEventSource = "system";
+/** The name of the event. */
+export type CheckoutCreatedEventName = "checkout.created";
 export interface CheckoutCreatedMetadata {
   checkout_id: string;
   checkout_status: string;
@@ -8119,11 +8824,15 @@ export interface CheckoutCreatedEvent {
   /** Human readable label of the event type. */
   label: string;
   /** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
-  source: string;
+  source: CheckoutCreatedEventSource;
   /** The name of the event. */
-  name: string;
+  name: CheckoutCreatedEventName;
   metadata: CheckoutCreatedMetadata;
 }
+/** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+export type CustomerCreatedEventSource = "system";
+/** The name of the event. */
+export type CustomerCreatedEventName = "customer.created";
 export interface CustomerCreatedMetadata {
   customer_id: string;
   customer_email: string | null;
@@ -8155,11 +8864,15 @@ export interface CustomerCreatedEvent {
   /** Human readable label of the event type. */
   label: string;
   /** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
-  source: string;
+  source: CustomerCreatedEventSource;
   /** The name of the event. */
-  name: string;
+  name: CustomerCreatedEventName;
   metadata: CustomerCreatedMetadata;
 }
+/** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+export type CustomerUpdatedEventSource = "system";
+/** The name of the event. */
+export type CustomerUpdatedEventName = "customer.updated";
 export interface AddressDict {
   line1?: string | undefined;
   line2?: string | undefined;
@@ -8212,14 +8925,50 @@ export interface CustomerUpdatedEvent {
   /** Human readable label of the event type. */
   label: string;
   /** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
-  source: string;
+  source: CustomerUpdatedEventSource;
   /** The name of the event. */
-  name: string;
+  name: CustomerUpdatedEventName;
   metadata: CustomerUpdatedMetadata;
 }
+/** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+export type CustomerDeletedEventSource = "system";
+/** The name of the event. */
+export type CustomerDeletedEventName = "customer.deleted";
 export type CustomerDeletedMetadata = CustomerCreatedMetadata;
 /** An event created by Polar when a customer is deleted. */
-export type CustomerDeletedEvent = CustomerCreatedEvent;
+export interface CustomerDeletedEvent {
+  /** The ID of the object. */
+  id: string;
+  /** The timestamp of the event. */
+  timestamp: string;
+  /** The ID of the organization owning the event. */
+  organization_id: string;
+  /** ID of the customer in your Polar organization associated with the event. */
+  customer_id: string | null;
+  /** The customer associated with the event. */
+  customer: Customer | null;
+  /** ID of the customer in your system associated with the event. */
+  external_customer_id: string | null;
+  /** ID of the member within the customer's organization who performed the action inside B2B. */
+  member_id?: string | null | undefined;
+  /** ID of the member in your system within the customer's organization who performed the action inside B2B. */
+  external_member_id?: string | null | undefined;
+  /** Number of direct child events linked to this event. */
+  child_count?: number | undefined;
+  /** The ID of the parent event. */
+  parent_id?: string | null | undefined;
+  /** Human readable label of the event type. */
+  label: string;
+  /** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+  source: CustomerDeletedEventSource;
+  /** The name of the event. */
+  name: CustomerDeletedEventName;
+  metadata: CustomerCreatedMetadata;
+}
+/** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+export type BalanceOrderEventSource = "system";
+/** The name of the event. */
+export type BalanceOrderEventName = "balance.order";
 export interface BalanceOrderMetadata {
   transaction_id: string;
   order_id: string;
@@ -8261,11 +9010,15 @@ export interface BalanceOrderEvent {
   /** Human readable label of the event type. */
   label: string;
   /** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
-  source: string;
+  source: BalanceOrderEventSource;
   /** The name of the event. */
-  name: string;
+  name: BalanceOrderEventName;
   metadata: BalanceOrderMetadata;
 }
+/** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+export type BalanceCreditOrderEventSource = "system";
+/** The name of the event. */
+export type BalanceCreditOrderEventName = "balance.credit_order";
 export interface BalanceCreditOrderMetadata {
   order_id: string;
   product_id?: string | undefined;
@@ -8303,11 +9056,15 @@ export interface BalanceCreditOrderEvent {
   /** Human readable label of the event type. */
   label: string;
   /** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
-  source: string;
+  source: BalanceCreditOrderEventSource;
   /** The name of the event. */
-  name: string;
+  name: BalanceCreditOrderEventName;
   metadata: BalanceCreditOrderMetadata;
 }
+/** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+export type BalanceRefundEventSource = "system";
+/** The name of the event. */
+export type BalanceRefundEventName = "balance.refund";
 export interface BalanceRefundMetadata {
   transaction_id: string;
   refund_id: string;
@@ -8351,13 +9108,49 @@ export interface BalanceRefundEvent {
   /** Human readable label of the event type. */
   label: string;
   /** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
-  source: string;
+  source: BalanceRefundEventSource;
   /** The name of the event. */
-  name: string;
+  name: BalanceRefundEventName;
   metadata: BalanceRefundMetadata;
 }
+/** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+export type BalanceRefundReversalEventSource = "system";
+/** The name of the event. */
+export type BalanceRefundReversalEventName = "balance.refund_reversal";
 /** An event created by Polar when a refund is reverted. */
-export type BalanceRefundReversalEvent = BalanceRefundEvent;
+export interface BalanceRefundReversalEvent {
+  /** The ID of the object. */
+  id: string;
+  /** The timestamp of the event. */
+  timestamp: string;
+  /** The ID of the organization owning the event. */
+  organization_id: string;
+  /** ID of the customer in your Polar organization associated with the event. */
+  customer_id: string | null;
+  /** The customer associated with the event. */
+  customer: Customer | null;
+  /** ID of the customer in your system associated with the event. */
+  external_customer_id: string | null;
+  /** ID of the member within the customer's organization who performed the action inside B2B. */
+  member_id?: string | null | undefined;
+  /** ID of the member in your system within the customer's organization who performed the action inside B2B. */
+  external_member_id?: string | null | undefined;
+  /** Number of direct child events linked to this event. */
+  child_count?: number | undefined;
+  /** The ID of the parent event. */
+  parent_id?: string | null | undefined;
+  /** Human readable label of the event type. */
+  label: string;
+  /** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+  source: BalanceRefundReversalEventSource;
+  /** The name of the event. */
+  name: BalanceRefundReversalEventName;
+  metadata: BalanceRefundMetadata;
+}
+/** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+export type BalanceDisputeEventSource = "system";
+/** The name of the event. */
+export type BalanceDisputeEventName = "balance.dispute";
 export interface BalanceDisputeMetadata {
   transaction_id: string;
   dispute_id: string;
@@ -8400,33 +9193,65 @@ export interface BalanceDisputeEvent {
   /** Human readable label of the event type. */
   label: string;
   /** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
-  source: string;
+  source: BalanceDisputeEventSource;
   /** The name of the event. */
-  name: string;
+  name: BalanceDisputeEventName;
   metadata: BalanceDisputeMetadata;
 }
+/** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+export type BalanceDisputeReversalEventSource = "system";
+/** The name of the event. */
+export type BalanceDisputeReversalEventName = "balance.dispute_reversal";
 /** An event created by Polar when a dispute is won and funds are reinstated. */
-export type BalanceDisputeReversalEvent = BalanceDisputeEvent;
+export interface BalanceDisputeReversalEvent {
+  /** The ID of the object. */
+  id: string;
+  /** The timestamp of the event. */
+  timestamp: string;
+  /** The ID of the organization owning the event. */
+  organization_id: string;
+  /** ID of the customer in your Polar organization associated with the event. */
+  customer_id: string | null;
+  /** The customer associated with the event. */
+  customer: Customer | null;
+  /** ID of the customer in your system associated with the event. */
+  external_customer_id: string | null;
+  /** ID of the member within the customer's organization who performed the action inside B2B. */
+  member_id?: string | null | undefined;
+  /** ID of the member in your system within the customer's organization who performed the action inside B2B. */
+  external_member_id?: string | null | undefined;
+  /** Number of direct child events linked to this event. */
+  child_count?: number | undefined;
+  /** The ID of the parent event. */
+  parent_id?: string | null | undefined;
+  /** Human readable label of the event type. */
+  label: string;
+  /** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+  source: BalanceDisputeReversalEventSource;
+  /** The name of the event. */
+  name: BalanceDisputeReversalEventName;
+  metadata: BalanceDisputeMetadata;
+}
 export type SystemEvent =
   | MeterCreditEvent
   | MeterResetEvent
   | BenefitGrantedEvent
-  | BenefitGrantedEvent
-  | BenefitGrantedEvent
-  | BenefitGrantedEvent
-  | BenefitGrantedEvent
-  | BenefitGrantedEvent
-  | BenefitGrantedEvent
+  | BenefitCycledEvent
+  | BenefitUpdatedEvent
+  | BenefitRevokedEvent
+  | BenefitManuallyGrantedEvent
+  | BenefitManuallyRevokedEvent
+  | BenefitUnrevokedEvent
   | SubscriptionCreatedEvent
   | SubscriptionUpdatedEvent
   | SubscriptionCycledEvent
   | SubscriptionCanceledEvent
-  | SubscriptionCycledEvent
+  | SubscriptionRevokedEvent
   | SubscriptionPastDueEvent
-  | SubscriptionCycledEvent
-  | SubscriptionCycledEvent
+  | SubscriptionReactivatedEvent
+  | SubscriptionReinstatedEvent
   | SubscriptionPausedEvent
-  | SubscriptionCycledEvent
+  | SubscriptionResumedEvent
   | SubscriptionMigratedEvent
   | SubscriptionUncanceledEvent
   | SubscriptionProductUpdatedEvent
@@ -8437,17 +9262,19 @@ export type SystemEvent =
   | OrderPaidEvent
   | OrderRefundedEvent
   | OrderVoidedEvent
-  | OrderVoidedEvent
+  | OrderUnvoidedEvent
   | CheckoutCreatedEvent
   | CustomerCreatedEvent
   | CustomerUpdatedEvent
-  | CustomerCreatedEvent
+  | CustomerDeletedEvent
   | BalanceOrderEvent
   | BalanceCreditOrderEvent
   | BalanceRefundEvent
-  | BalanceRefundEvent
+  | BalanceRefundReversalEvent
   | BalanceDisputeEvent
-  | BalanceDisputeEvent;
+  | BalanceDisputeReversalEvent;
+/** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
+export type UserEventSource = "user";
 export interface CostMetadataOutput {
   /** The amount in cents. */
   amount: string;
@@ -8514,7 +9341,7 @@ export interface UserEvent {
   /** The name of the event. */
   name: string;
   /** The source of the event. `system` events are created by Polar. `user` events are the one you create through our ingestion API. */
-  source: string;
+  source: UserEventSource;
   metadata: EventMetadataOutput;
 }
 export type Event = SystemEvent | UserEvent;
@@ -8823,6 +9650,7 @@ export type S3FileCreateMultipartPartsList = Array<S3FileCreatePart>;
 export interface S3FileCreateMultipart {
   parts: S3FileCreateMultipartPartsList;
 }
+export type DownloadableFileCreateService = "downloadable";
 /** Schema to create a file to be associated with the downloadables benefit. */
 export interface DownloadableFileCreate {
   organization_id?: string | null | undefined;
@@ -8831,9 +9659,10 @@ export interface DownloadableFileCreate {
   size: number;
   checksum_sha256_base64?: string | null | undefined;
   upload: S3FileCreateMultipart;
-  service: string;
+  service: DownloadableFileCreateService;
   version?: string | null | undefined;
 }
+export type ProductMediaFileCreateService = "product_media";
 /** Schema to create a file to be used as a product media file. */
 export interface ProductMediaFileCreate {
   organization_id?: string | null | undefined;
@@ -8844,9 +9673,10 @@ export interface ProductMediaFileCreate {
   size: number;
   checksum_sha256_base64?: string | null | undefined;
   upload: S3FileCreateMultipart;
-  service: string;
+  service: ProductMediaFileCreateService;
   version?: string | null | undefined;
 }
+export type OrganizationAvatarFileCreateService = "organization_avatar";
 /** Schema to create a file to be used as an organization avatar. */
 export interface OrganizationAvatarFileCreate {
   organization_id?: string | null | undefined;
@@ -8857,9 +9687,10 @@ export interface OrganizationAvatarFileCreate {
   size: number;
   checksum_sha256_base64?: string | null | undefined;
   upload: S3FileCreateMultipart;
-  service: string;
+  service: OrganizationAvatarFileCreateService;
   version?: string | null | undefined;
 }
+export type SupportCaseAttachmentFileCreateService = "support_case_attachment";
 /** Schema to create a file attached to a support case. */
 export interface SupportCaseAttachmentFileCreate {
   organization_id?: string | null | undefined;
@@ -8870,7 +9701,7 @@ export interface SupportCaseAttachmentFileCreate {
   size: number;
   checksum_sha256_base64?: string | null | undefined;
   upload: S3FileCreateMultipart;
-  service: string;
+  service: SupportCaseAttachmentFileCreateService;
   version?: string | null | undefined;
 }
 export type FileCreate =
@@ -8936,6 +9767,7 @@ export interface FilesListRequest {
   /** Size of a page, defaults to 10. Maximum is 100. */
   limit?: number | undefined;
 }
+export type DownloadableFileReadService = "downloadable";
 /** File to be associated with the downloadables benefit. */
 export interface DownloadableFileRead {
   /** The ID of the object. */
@@ -8951,14 +9783,35 @@ export interface DownloadableFileRead {
   checksum_sha256_hex: string | null;
   last_modified_at: string | null;
   version: string | null;
-  service: string;
+  service: DownloadableFileReadService;
   is_uploaded: boolean;
   created_at: string;
   flagged_malicious_at: string | null;
   size_readable: string;
 }
+export type OrganizationAvatarFileReadService = "organization_avatar";
 /** File to be used as an organization avatar. */
-export type OrganizationAvatarFileRead = ProductMediaFileRead;
+export interface OrganizationAvatarFileRead {
+  /** The ID of the object. */
+  id: string;
+  organization_id: string;
+  name: string;
+  path: string;
+  mime_type: string;
+  size: number;
+  storage_version: string | null;
+  checksum_etag: string | null;
+  checksum_sha256_base64: string | null;
+  checksum_sha256_hex: string | null;
+  last_modified_at: string | null;
+  version: string | null;
+  service: OrganizationAvatarFileReadService;
+  is_uploaded: boolean;
+  created_at: string;
+  size_readable: string;
+  public_url: string;
+}
+export type SupportCaseAttachmentFileReadService = "support_case_attachment";
 /** File attached to a support case (private; fetched via presigned URL). */
 export interface SupportCaseAttachmentFileRead {
   /** The ID of the object. */
@@ -8974,7 +9827,7 @@ export interface SupportCaseAttachmentFileRead {
   checksum_sha256_hex: string | null;
   last_modified_at: string | null;
   version: string | null;
-  service: string;
+  service: SupportCaseAttachmentFileReadService;
   is_uploaded: boolean;
   created_at: string;
   size_readable: string;
@@ -8982,7 +9835,7 @@ export interface SupportCaseAttachmentFileRead {
 export type FileRead =
   | DownloadableFileRead
   | ProductMediaFileRead
-  | ProductMediaFileRead
+  | OrganizationAvatarFileRead
   | SupportCaseAttachmentFileRead;
 export type ListResourceFileReadItemsList = Array<FileRead>;
 export interface ListResourceFileRead {
@@ -11037,6 +11890,7 @@ export interface OAuth2ClientPublic {
   tos_uri: string | null;
   policy_uri: string | null;
 }
+export type AuthorizeResponseUserSubType = "user";
 export interface AuthorizeUser {
   id: string;
   email: string;
@@ -11122,13 +11976,14 @@ export type AuthorizeResponseUserOrganizationsList = Array<AuthorizeOrganization
 export type AuthorizeResponseUserScopeDisplayNamesMap = { [key: string]: string | undefined };
 export interface AuthorizeResponseUser {
   client: OAuth2ClientPublic;
-  sub_type: string;
+  sub_type: AuthorizeResponseUserSubType;
   sub: AuthorizeUser | null;
   scopes: AuthorizeResponseUserScopesList;
   organizations: AuthorizeResponseUserOrganizationsList;
   requires_single_organization?: boolean | undefined;
   scope_display_names?: AuthorizeResponseUserScopeDisplayNamesMap | undefined;
 }
+export type AuthorizeResponseOrganizationSubType = "organization";
 export type AuthorizeResponseOrganizationScopesList = Array<Scope>;
 export type AuthorizeResponseOrganizationOrganizationsList = Array<AuthorizeOrganization>;
 export type AuthorizeResponseOrganizationScopeDisplayNamesMap = {
@@ -11136,7 +11991,7 @@ export type AuthorizeResponseOrganizationScopeDisplayNamesMap = {
 };
 export interface AuthorizeResponseOrganization {
   client: OAuth2ClientPublic;
-  sub_type: string;
+  sub_type: AuthorizeResponseOrganizationSubType;
   sub: AuthorizeOrganization | null;
   scopes: AuthorizeResponseOrganizationScopesList;
   organizations: AuthorizeResponseOrganizationOrganizationsList;
@@ -11156,7 +12011,10 @@ export type Oauth2ClientsOauth2CreateClientRequestGrantTypesItem =
 export type Oauth2ClientsOauth2CreateClientRequestGrantTypesList = Array<
   Oauth2ClientsOauth2CreateClientRequestGrantTypesItem | (string & {})
 >;
-export type Oauth2ClientsOauth2CreateClientRequestResponseTypesList = Array<string>;
+export type Oauth2ClientsOauth2CreateClientRequestResponseTypesItem = "code";
+export type Oauth2ClientsOauth2CreateClientRequestResponseTypesList = Array<
+  Oauth2ClientsOauth2CreateClientRequestResponseTypesItem | (string & {})
+>;
 /** Signing algorithm for ID tokens. Defaults to RS256. */
 export type Oauth2ClientsOauth2CreateClientRequestIdTokenSignedResponseAlg = "RS256" | "ES256";
 export type SubType = "user" | "organization";
@@ -11201,7 +12059,10 @@ export type Oauth2ClientsOauth2UpdateClientRequestGrantTypesItem =
 export type Oauth2ClientsOauth2UpdateClientRequestGrantTypesList = Array<
   Oauth2ClientsOauth2UpdateClientRequestGrantTypesItem | (string & {})
 >;
-export type Oauth2ClientsOauth2UpdateClientRequestResponseTypesList = Array<string>;
+export type Oauth2ClientsOauth2UpdateClientRequestResponseTypesItem = "code";
+export type Oauth2ClientsOauth2UpdateClientRequestResponseTypesList = Array<
+  Oauth2ClientsOauth2UpdateClientRequestResponseTypesItem | (string & {})
+>;
 /** Signing algorithm for ID tokens. Defaults to RS256. */
 export type Oauth2ClientsOauth2UpdateClientRequestIdTokenSignedResponseAlg = "RS256" | "ES256";
 export interface Oauth2ClientsOauth2UpdateClientRequest {
@@ -11249,22 +12110,25 @@ export interface IntrospectTokenResponse {
   exp: number;
   iat: number;
 }
+export type AuthorizationCodeTokenRequestGrantType = "authorization_code";
 export interface AuthorizationCodeTokenRequest {
-  grant_type: string;
+  grant_type: AuthorizationCodeTokenRequestGrantType;
   client_id: string;
   client_secret: Redacted.Redacted<string>;
   code: string;
   redirect_uri: string;
 }
+export type RefreshTokenRequestGrantType = "refresh_token";
 export interface RefreshTokenRequest {
-  grant_type: string;
+  grant_type: RefreshTokenRequestGrantType;
   client_id: string;
   client_secret: Redacted.Redacted<string>;
   refresh_token: Redacted.Redacted<string>;
 }
+export type WebTokenRequestGrantType = "web";
 export type WebTokenRequestSubType = "user" | "organization";
 export interface WebTokenRequest {
-  grant_type: string;
+  grant_type: WebTokenRequestGrantType;
   client_id: string;
   client_secret: Redacted.Redacted<string>;
   session_token: Redacted.Redacted<string>;
@@ -11279,9 +12143,10 @@ export type Oauth2RequestTokenRequestBody =
 export interface Oauth2RequestTokenRequest {
   body: Oauth2RequestTokenRequestBody;
 }
+export type TokenResponseTokenType = "Bearer";
 export interface TokenResponse {
   access_token: Redacted.Redacted<string>;
-  token_type: string;
+  token_type: TokenResponseTokenType;
   expires_in: number;
   refresh_token?: Redacted.Redacted<string> | null | undefined;
   scope: string;
@@ -11921,11 +12786,13 @@ export interface OrganizationEmbedHosts {
   /** Hosts allowed to embed this organization's checkout. An entry is a host and an optional port, without a scheme: HTTPS is always allowed, and HTTP too for local hosts -- `localhost`, any `.localhost` or `.local` name, and loopback or private addresses. `*.example.com` matches any subdomain, but not `example.com` itself. An app origin such as `chrome-extension://abcdef` carries its scheme, having no host to match on. */
   hosts: OrganizationEmbedHostsHostsList;
 }
+export type OrganizationIndividualLegalEntitySchemaType = "individual";
 export interface OrganizationIndividualLegalEntitySchema {
-  type: string;
+  type: OrganizationIndividualLegalEntitySchemaType;
 }
+export type OrganizationCompanyLegalEntitySchemaType = "company";
 export interface OrganizationCompanyLegalEntitySchema {
-  type: string;
+  type: OrganizationCompanyLegalEntitySchemaType;
   registered_name: string;
 }
 export type OrganizationsCreateRequestLegalEntity =
@@ -12211,9 +13078,10 @@ export type OrganizationSubscriptionSettingsInputProrationBehaviorCase0 =
   | "invoice"
   | "prorate"
   | "next_period";
+export type OrganizationSubscriptionSettingsInputProrationBehaviorCase1 = "auto";
 export type OrganizationSubscriptionSettingsInputProrationBehavior =
   | OrganizationSubscriptionSettingsInputProrationBehaviorCase0
-  | string;
+  | OrganizationSubscriptionSettingsInputProrationBehaviorCase1;
 export interface OrganizationSubscriptionSettingsInput {
   allow_multiple_subscriptions: boolean;
   proration_behavior: OrganizationSubscriptionSettingsInputProrationBehavior;
@@ -12265,8 +13133,11 @@ export interface OrganizationsCreateRequest {
   /** Default tax behavior applied on products. */
   default_tax_behavior?: TaxBehaviorOption | (string & {}) | undefined;
 }
+export type OrganizationProrationBehaviorCase1 = "auto";
 /** Proration behavior applied when customer updates their subscription from the portal. */
-export type OrganizationProrationBehavior = SubscriptionProrationBehavior | string;
+export type OrganizationProrationBehavior =
+  | SubscriptionProrationBehavior
+  | OrganizationProrationBehaviorCase1;
 export type OrganizationStatus =
   | "created"
   | "review"
@@ -12309,9 +13180,10 @@ export type OrganizationSubscriptionSettingsOutputProrationBehaviorCase0 =
   | "invoice"
   | "prorate"
   | "next_period";
+export type OrganizationSubscriptionSettingsOutputProrationBehaviorCase1 = "auto";
 export type OrganizationSubscriptionSettingsOutputProrationBehavior =
   | OrganizationSubscriptionSettingsOutputProrationBehaviorCase0
-  | string;
+  | OrganizationSubscriptionSettingsOutputProrationBehaviorCase1;
 export interface OrganizationSubscriptionSettingsOutput {
   allow_multiple_subscriptions: boolean;
   proration_behavior: OrganizationSubscriptionSettingsOutputProrationBehavior;
@@ -13241,6 +14113,8 @@ export interface PaymentsGetRequest {
   id: string;
 }
 export type PaymentStatus = "pending" | "succeeded" | "failed";
+/** The payment method used. */
+export type CardPaymentMethod = "card";
 export type PaymentTrigger =
   | "purchase"
   | "subscription_cycle"
@@ -13277,7 +14151,7 @@ export interface CardPayment {
   /** The payment currency */
   currency: string;
   /** The payment method used. */
-  method: string;
+  method: CardPaymentMethod;
   /** What initiated this payment attempt, e.g. initial purchase, subscription renewal, or an automated dunning retry. */
   trigger: PaymentTrigger | null;
   /** Error code, if the payment was declined. */
@@ -13295,6 +14169,8 @@ export interface CardPayment {
   /** Additional metadata for the card payment method. */
   method_metadata: CardPaymentMetadata;
 }
+/** The payment method used. */
+export type KrCardPaymentMethod = "kr_card";
 /** Additional metadata from the payment processor for internal use. */
 export type KrCardPaymentProcessorMetadataMap = { [key: string]: unknown | undefined };
 /** Additional metadata for a South Korean card payment method. */
@@ -13321,7 +14197,7 @@ export interface KrCardPayment {
   /** The payment currency */
   currency: string;
   /** The payment method used. */
-  method: string;
+  method: KrCardPaymentMethod;
   /** What initiated this payment attempt, e.g. initial purchase, subscription renewal, or an automated dunning retry. */
   trigger: PaymentTrigger | null;
   /** Error code, if the payment was declined. */
@@ -13434,6 +14310,7 @@ export interface ListResourcePayment {
   items: ListResourcePaymentItemsList;
   pagination: Pagination;
 }
+export type PlatformWebhooksCreateEndpointRequestFormat = "raw";
 export type WebhookEventType =
   | "checkout.created"
   | "checkout.updated"
@@ -13488,10 +14365,11 @@ export interface PlatformWebhooksCreateEndpointRequest {
   url: string;
   /** A name for the endpoint. */
   name?: string | null | undefined;
-  format?: string | undefined;
+  format?: PlatformWebhooksCreateEndpointRequestFormat | (string & {}) | undefined;
   /** The events that will trigger the webhook. */
   events: PlatformWebhooksCreateEndpointRequestEventsList;
 }
+export type PlatformWebhookEndpointWithSecretFormat = "raw";
 /** The events that will trigger the webhook. */
 export type PlatformWebhookEndpointWithSecretEventsList = Array<WebhookEventType>;
 export interface PlatformWebhookEndpointWithSecret {
@@ -13509,7 +14387,7 @@ export interface PlatformWebhookEndpointWithSecret {
   name: string | null;
   /** The API version used for event payloads. */
   api_version: string;
-  format: string;
+  format: PlatformWebhookEndpointWithSecretFormat;
   /** The events that will trigger the webhook. */
   events: PlatformWebhookEndpointWithSecretEventsList;
   /** Whether the endpoint receives events. */
@@ -13526,6 +14404,7 @@ export interface PlatformWebhooksGetEndpointRequest {
   /** The webhook endpoint ID. */
   id: string;
 }
+export type PlatformWebhookEndpointFormat = "raw";
 /** The events that will trigger the webhook. */
 export type PlatformWebhookEndpointEventsList = Array<WebhookEventType>;
 export interface PlatformWebhookEndpoint {
@@ -13543,7 +14422,7 @@ export interface PlatformWebhookEndpoint {
   name: string | null;
   /** The API version used for event payloads. */
   api_version: string;
-  format: string;
+  format: PlatformWebhookEndpointFormat;
   /** The events that will trigger the webhook. */
   events: PlatformWebhookEndpointEventsList;
   /** Whether the endpoint receives events. */
@@ -14432,8 +15311,11 @@ export type SubscriptionUpdateBaseMetadataValue = string | number | number | boo
 export type SubscriptionUpdateBaseMetadataMap = {
   [key: string]: SubscriptionUpdateBaseMetadataValue | undefined;
 };
+export type SubscriptionUpdateBaseProrationBehaviorCase1 = "auto";
 /** Determine how to handle the proration billing. If not provided, will use the default organization setting. */
-export type SubscriptionUpdateBaseProrationBehavior = SubscriptionProrationBehavior | string;
+export type SubscriptionUpdateBaseProrationBehavior =
+  | SubscriptionProrationBehavior
+  | SubscriptionUpdateBaseProrationBehaviorCase1;
 /** Set or extend the trial period of the subscription. If set to `now`, the trial will end immediately and the first billing cycle will be charged synchronously. The subscription remains trialing if the payment fails. */
 export type SubscriptionUpdateBaseTrialEnd = "now" | (string & {});
 export interface SubscriptionUpdateBase {
@@ -14450,16 +15332,22 @@ export interface SubscriptionUpdateBase {
   /** Set or extend the trial period of the subscription. If set to `now`, the trial will end immediately and the first billing cycle will be charged synchronously. The subscription remains trialing if the payment fails. */
   trial_end?: SubscriptionUpdateBaseTrialEnd | undefined;
 }
+export type SubscriptionUpdateSeatsProrationBehaviorCase1 = "auto";
 /** Determine how to handle the proration billing. If not provided, will use the default organization setting. */
-export type SubscriptionUpdateSeatsProrationBehavior = SubscriptionProrationBehavior | string;
+export type SubscriptionUpdateSeatsProrationBehavior =
+  | SubscriptionProrationBehavior
+  | SubscriptionUpdateSeatsProrationBehaviorCase1;
 export interface SubscriptionUpdateSeats {
   /** Update the number of seats for this subscription. */
   seats: number;
   /** Determine how to handle the proration billing. If not provided, will use the default organization setting. */
   proration_behavior?: SubscriptionUpdateSeatsProrationBehavior | undefined;
 }
+export type SubscriptionUpdateUnitsProrationBehaviorCase1 = "auto";
 /** Determine how to handle the proration billing. If not provided, will use the default organization setting. */
-export type SubscriptionUpdateUnitsProrationBehavior = SubscriptionProrationBehavior | string;
+export type SubscriptionUpdateUnitsProrationBehavior =
+  | SubscriptionProrationBehavior
+  | SubscriptionUpdateUnitsProrationBehaviorCase1;
 export interface SubscriptionUpdateUnits {
   /** Update the number of units for this subscription. */
   units: number;
@@ -14747,77 +15635,274 @@ export interface WebhooksUpdateWebhookEndpointRequest {
   /** Whether the webhook endpoint is enabled. */
   enabled?: boolean | undefined;
 }
+export type PaymentErrorError = "PaymentError";
 export interface PaymentError {
-  error: string;
+  error: PaymentErrorError;
   detail: string;
 }
-export type SharedPaymentTokenError = PaymentError;
-export type CheckoutPaymentError = PaymentError | PaymentError;
-export type PaymentMethodSetupFailed = PaymentError;
-export type PaymentMethodInUseByActiveSubscription = PaymentError;
-export type RotateNotPermitted = PaymentError;
-export type BadRequest2 = PaymentError;
-export type BenefitGrantAlreadyExists = PaymentError;
-export type AmbiguousExternalBenefitID = PaymentError;
-export type CheckoutLocked = PaymentError;
-export type CustomerMeterCreditExternalIDConflict = PaymentError;
-export type AmbiguousExternalCustomerID = PaymentError;
-export type Error409Body7 = PaymentError | PaymentError;
-export type CustomerMeterCreditNotReversible = PaymentError;
-export type OrderNotEligibleForInvoice = PaymentError;
-export type OrderNotEligibleForRetry = PaymentError;
-export type PaymentAlreadyInProgress = PaymentError;
-export type Error409Body = PaymentError | PaymentError;
-export type PaymentMethodRequired = PaymentError;
-export type SubscriptionNotScheduledToCancel = PaymentError;
-export type Error409Body2 = PaymentError | PaymentError;
-export type DisputeNotOpenError = PaymentError;
-export type AmbiguousExternalMeterID = PaymentError;
-export type OrganizationDomainAlreadyExists = PaymentError;
-export type OrganizationDomainRequiredBySSO = PaymentError;
-export type OrganizationDomainVerifiedElsewhere = PaymentError;
-export type AmbiguousExternalOrganizationID = PaymentError;
-export type SSOEnforcementRequiresConnection = PaymentError;
-export type SSORequiresVerifiedDomain = PaymentError;
-export type Error409Body5 = PaymentError | PaymentError;
-export type Error409Body6 = PaymentError | PaymentError | PaymentError;
-export type AmbiguousExternalProductID = PaymentError;
-export type RefundPaymentAlreadyRefundedByStripe = PaymentError;
-export type AlreadyActiveSubscription = PaymentError;
-export type TrialAlreadyRedeemed = PaymentError;
-export type Error409Body3 = PaymentError | PaymentError;
-export type SubscriptionLocked = PaymentError;
-export type Error409Body4 = PaymentError | PaymentError;
-export type NotPermitted = PaymentError;
-export type AlreadyActiveSubscriptionError = PaymentError;
-export type NotOpenCheckout = PaymentError;
-export type PaymentNotReady = PaymentError;
-export type DiscountRedemptionLimitReached = PaymentError;
+export type SharedPaymentTokenErrorError = "SharedPaymentTokenError";
+export interface SharedPaymentTokenError {
+  error: SharedPaymentTokenErrorError;
+  detail: string;
+}
+export type CheckoutPaymentError = PaymentError | SharedPaymentTokenError;
+export type PaymentMethodSetupFailedError = "PaymentMethodSetupFailed";
+export interface PaymentMethodSetupFailed {
+  error: PaymentMethodSetupFailedError;
+  detail: string;
+}
+export type PaymentMethodInUseByActiveSubscriptionError = "PaymentMethodInUseByActiveSubscription";
+export interface PaymentMethodInUseByActiveSubscription {
+  error: PaymentMethodInUseByActiveSubscriptionError;
+  detail: string;
+}
+export type RotateNotPermittedError = "RotateNotPermitted";
+export interface RotateNotPermitted {
+  error: RotateNotPermittedError;
+  detail: string;
+}
+export type BadRequestError = "BadRequest";
+export interface BadRequest2 {
+  error: BadRequestError;
+  detail: string;
+}
+export type BenefitGrantAlreadyExistsError = "BenefitGrantAlreadyExists";
+export interface BenefitGrantAlreadyExists {
+  error: BenefitGrantAlreadyExistsError;
+  detail: string;
+}
+export type AmbiguousExternalBenefitIDError = "AmbiguousExternalBenefitID";
+export interface AmbiguousExternalBenefitID {
+  error: AmbiguousExternalBenefitIDError;
+  detail: string;
+}
+export type CheckoutLockedError = "CheckoutLocked";
+export interface CheckoutLocked {
+  error: CheckoutLockedError;
+  detail: string;
+}
+export type CustomerMeterCreditExternalIDConflictError = "CustomerMeterCreditExternalIDConflict";
+export interface CustomerMeterCreditExternalIDConflict {
+  error: CustomerMeterCreditExternalIDConflictError;
+  detail: string;
+}
+export type AmbiguousExternalCustomerIDError = "AmbiguousExternalCustomerID";
+export interface AmbiguousExternalCustomerID {
+  error: AmbiguousExternalCustomerIDError;
+  detail: string;
+}
+export type Error409Body7 = CustomerMeterCreditExternalIDConflict | AmbiguousExternalCustomerID;
+export type CustomerMeterCreditNotReversibleError = "CustomerMeterCreditNotReversible";
+export interface CustomerMeterCreditNotReversible {
+  error: CustomerMeterCreditNotReversibleError;
+  detail: string;
+}
+export type OrderNotEligibleForInvoiceError = "OrderNotEligibleForInvoice";
+export interface OrderNotEligibleForInvoice {
+  error: OrderNotEligibleForInvoiceError;
+  detail: string;
+}
+export type OrderNotEligibleForRetryError = "OrderNotEligibleForRetry";
+export interface OrderNotEligibleForRetry {
+  error: OrderNotEligibleForRetryError;
+  detail: string;
+}
+export type PaymentAlreadyInProgressError = "PaymentAlreadyInProgress";
+export interface PaymentAlreadyInProgress {
+  error: PaymentAlreadyInProgressError;
+  detail: string;
+}
+export type Error409Body = OrderNotEligibleForRetry | PaymentAlreadyInProgress;
+export type PaymentMethodRequiredError = "PaymentMethodRequired";
+export interface PaymentMethodRequired {
+  error: PaymentMethodRequiredError;
+  detail: string;
+}
+export type SubscriptionNotScheduledToCancelError = "SubscriptionNotScheduledToCancel";
+export interface SubscriptionNotScheduledToCancel {
+  error: SubscriptionNotScheduledToCancelError;
+  detail: string;
+}
+export type Error409Body2 = PaymentMethodRequired | SubscriptionNotScheduledToCancel;
+export type DisputeNotOpenErrorError = "DisputeNotOpenError";
+export interface DisputeNotOpenError {
+  error: DisputeNotOpenErrorError;
+  detail: string;
+}
+export type AmbiguousExternalMeterIDError = "AmbiguousExternalMeterID";
+export interface AmbiguousExternalMeterID {
+  error: AmbiguousExternalMeterIDError;
+  detail: string;
+}
+export type OrganizationDomainAlreadyExistsError = "OrganizationDomainAlreadyExists";
+export interface OrganizationDomainAlreadyExists {
+  error: OrganizationDomainAlreadyExistsError;
+  detail: string;
+}
+export type OrganizationDomainRequiredBySSOError = "OrganizationDomainRequiredBySSO";
+export interface OrganizationDomainRequiredBySSO {
+  error: OrganizationDomainRequiredBySSOError;
+  detail: string;
+}
+export type OrganizationDomainVerifiedElsewhereError = "OrganizationDomainVerifiedElsewhere";
+export interface OrganizationDomainVerifiedElsewhere {
+  error: OrganizationDomainVerifiedElsewhereError;
+  detail: string;
+}
+export type AmbiguousExternalOrganizationIDError = "AmbiguousExternalOrganizationID";
+export interface AmbiguousExternalOrganizationID {
+  error: AmbiguousExternalOrganizationIDError;
+  detail: string;
+}
+export type SSOEnforcementRequiresConnectionError = "SSOEnforcementRequiresConnection";
+export interface SSOEnforcementRequiresConnection {
+  error: SSOEnforcementRequiresConnectionError;
+  detail: string;
+}
+export type SSORequiresVerifiedDomainError = "SSORequiresVerifiedDomain";
+export interface SSORequiresVerifiedDomain {
+  error: SSORequiresVerifiedDomainError;
+  detail: string;
+}
+export type Error409Body5 = SSOEnforcementRequiresConnection | SSORequiresVerifiedDomain;
+export type Error409Body6 =
+  | SSOEnforcementRequiresConnection
+  | SSORequiresVerifiedDomain
+  | AmbiguousExternalOrganizationID;
+export type AmbiguousExternalProductIDError = "AmbiguousExternalProductID";
+export interface AmbiguousExternalProductID {
+  error: AmbiguousExternalProductIDError;
+  detail: string;
+}
+export type RefundPaymentAlreadyRefundedByStripeError = "RefundPaymentAlreadyRefundedByStripe";
+export interface RefundPaymentAlreadyRefundedByStripe {
+  error: RefundPaymentAlreadyRefundedByStripeError;
+  detail: string;
+}
+export type AlreadyActiveSubscriptionError2 = "AlreadyActiveSubscription";
+export interface AlreadyActiveSubscription {
+  error: AlreadyActiveSubscriptionError2;
+  detail: string;
+}
+export type TrialAlreadyRedeemedError = "TrialAlreadyRedeemed";
+export interface TrialAlreadyRedeemed {
+  error: TrialAlreadyRedeemedError;
+  detail: string;
+}
+export type Error409Body3 = AlreadyActiveSubscription | TrialAlreadyRedeemed;
+export type SubscriptionLockedError = "SubscriptionLocked";
+export interface SubscriptionLocked {
+  error: SubscriptionLockedError;
+  detail: string;
+}
+export type Error409Body4 = SubscriptionLocked | SubscriptionNotScheduledToCancel;
+export type NotPermittedError = "NotPermitted";
+export interface NotPermitted {
+  error: NotPermittedError;
+  detail: string;
+}
+export type AlreadyActiveSubscriptionErrorError = "AlreadyActiveSubscriptionError";
+export interface AlreadyActiveSubscriptionError {
+  error: AlreadyActiveSubscriptionErrorError;
+  detail: string;
+}
+export type NotOpenCheckoutError = "NotOpenCheckout";
+export interface NotOpenCheckout {
+  error: NotOpenCheckoutError;
+  detail: string;
+}
+export type PaymentNotReadyError = "PaymentNotReady";
+export interface PaymentNotReady {
+  error: PaymentNotReadyError;
+  detail: string;
+}
+export type DiscountRedemptionLimitReachedError = "DiscountRedemptionLimitReached";
+export interface DiscountRedemptionLimitReached {
+  error: DiscountRedemptionLimitReachedError;
+  detail: string;
+}
 export type CheckoutForbiddenError =
-  | PaymentError
-  | PaymentError
-  | PaymentError
-  | PaymentError
-  | PaymentError
-  | PaymentError;
-export type CustomerNotReady = PaymentError;
-export type AlreadyCanceledSubscription = PaymentError;
-export type PauseResumeNotAllowed = PaymentError;
-export type UpdateSubscriptionPlanNotAllowed = PaymentError;
-export type UpdateSubscriptionSeatsNotAllowed = PaymentError;
-export type UpdateSubscriptionUnitsNotAllowed = PaymentError;
-export type Error403Body = PaymentError | PaymentError | PaymentError | PaymentError | PaymentError;
-export type HostedPortalUnavailable = PaymentError;
-export type OrganizationNotReadyForPayments = PaymentError;
-export type Error403Body3 = OffSessionChargesNotEnabled | PaymentError;
-export type CannotCreateOrganizationError = PaymentError;
-export type DisputeAutoAcceptNotEnabled = PaymentError;
-export type Error403Body4 = PaymentError | PaymentError;
-export type Error403Body5 = PaymentError | PaymentError;
-export type RefundedAlready = PaymentError;
-export type InactiveSubscription = PaymentError;
-export type Error403Body2 = PaymentError | PaymentError | PaymentError;
-export type ResourceNotFound = PaymentError;
+  | AlreadyActiveSubscriptionError
+  | NotOpenCheckout
+  | NotPermitted
+  | PaymentNotReady
+  | TrialAlreadyRedeemed
+  | DiscountRedemptionLimitReached;
+export type CustomerNotReadyError = "CustomerNotReady";
+export interface CustomerNotReady {
+  error: CustomerNotReadyError;
+  detail: string;
+}
+export type AlreadyCanceledSubscriptionError = "AlreadyCanceledSubscription";
+export interface AlreadyCanceledSubscription {
+  error: AlreadyCanceledSubscriptionError;
+  detail: string;
+}
+export type PauseResumeNotAllowedError = "PauseResumeNotAllowed";
+export interface PauseResumeNotAllowed {
+  error: PauseResumeNotAllowedError;
+  detail: string;
+}
+export type UpdateSubscriptionPlanNotAllowedError = "UpdateSubscriptionPlanNotAllowed";
+export interface UpdateSubscriptionPlanNotAllowed {
+  error: UpdateSubscriptionPlanNotAllowedError;
+  detail: string;
+}
+export type UpdateSubscriptionSeatsNotAllowedError = "UpdateSubscriptionSeatsNotAllowed";
+export interface UpdateSubscriptionSeatsNotAllowed {
+  error: UpdateSubscriptionSeatsNotAllowedError;
+  detail: string;
+}
+export type UpdateSubscriptionUnitsNotAllowedError = "UpdateSubscriptionUnitsNotAllowed";
+export interface UpdateSubscriptionUnitsNotAllowed {
+  error: UpdateSubscriptionUnitsNotAllowedError;
+  detail: string;
+}
+export type Error403Body =
+  | AlreadyCanceledSubscription
+  | PauseResumeNotAllowed
+  | UpdateSubscriptionPlanNotAllowed
+  | UpdateSubscriptionSeatsNotAllowed
+  | UpdateSubscriptionUnitsNotAllowed;
+export type HostedPortalUnavailableError = "HostedPortalUnavailable";
+export interface HostedPortalUnavailable {
+  error: HostedPortalUnavailableError;
+  detail: string;
+}
+export type OrganizationNotReadyForPaymentsError = "OrganizationNotReadyForPayments";
+export interface OrganizationNotReadyForPayments {
+  error: OrganizationNotReadyForPaymentsError;
+  detail: string;
+}
+export type Error403Body3 = OffSessionChargesNotEnabled | OrganizationNotReadyForPayments;
+export type CannotCreateOrganizationErrorError = "CannotCreateOrganizationError";
+export interface CannotCreateOrganizationError {
+  error: CannotCreateOrganizationErrorError;
+  detail: string;
+}
+export type DisputeAutoAcceptNotEnabledError = "DisputeAutoAcceptNotEnabled";
+export interface DisputeAutoAcceptNotEnabled {
+  error: DisputeAutoAcceptNotEnabledError;
+  detail: string;
+}
+export type Error403Body4 = NotPermitted | DisputeAutoAcceptNotEnabled;
+export type Error403Body5 = NotPermitted | DisputeAutoAcceptNotEnabled;
+export type RefundedAlreadyError = "RefundedAlready";
+export interface RefundedAlready {
+  error: RefundedAlreadyError;
+  detail: string;
+}
+export type InactiveSubscriptionError = "InactiveSubscription";
+export interface InactiveSubscription {
+  error: InactiveSubscriptionError;
+  detail: string;
+}
+export type Error403Body2 = AlreadyCanceledSubscription | InactiveSubscription | PaymentNotReady;
+export type ResourceNotFoundError = "ResourceNotFound";
+export interface ResourceNotFound {
+  error: ResourceNotFoundError;
+  detail: string;
+}
 export type ValidationErrorLocItem = string | number;
 export type ValidationErrorLocList = Array<ValidationErrorLocItem>;
 export interface ValidationError {
@@ -14831,7 +15916,11 @@ export type HTTPValidationErrorDetailList = Array<ValidationError>;
 export interface HTTPValidationError {
   detail?: HTTPValidationErrorDetailList | undefined;
 }
-export type MissingInvoiceBillingDetails = PaymentError;
+export type MissingInvoiceBillingDetailsError = "MissingInvoiceBillingDetails";
+export interface MissingInvoiceBillingDetails {
+  error: MissingInvoiceBillingDetailsError;
+  detail: string;
+}
 export type BenefitGrantsCreateError = Conflict | UnprocessableEntity | PolarOpError;
 /** Create Benefit Grant Manually grant a benefit to a customer or one of their members. Use either Polar IDs for every reference or external IDs for every reference. Fulfillment is asynchronous: the returned grant may not yet be granted. Meter-credit benefits cannot be granted manually. **Scopes**: `benefits:write` */
 export const benefitGrantsCreate: API.OperationMethod<
@@ -20579,7 +21668,7 @@ function __c65(j: number): any {
           redirect_uris: __S(1240, __c155, 0),
           token_endpoint_auth_method: S.optional(S.String),
           grant_types: S.optional(__S(32, __c4, 0)),
-          response_types: S.optional(__S(1240, __c155, 0)),
+          response_types: S.optional(__S(32, __c4, 0)),
           id_token_signed_response_alg: S.optional(S.String),
           scope: S.optional(S.String),
           client_name: S.String,
@@ -20674,7 +21763,7 @@ function __c70(j: number): any {
           redirect_uris: __S(1240, __c155, 0),
           token_endpoint_auth_method: S.optional(S.String),
           grant_types: S.optional(__S(32, __c4, 0)),
-          response_types: S.optional(__S(1240, __c155, 0)),
+          response_types: S.optional(__S(32, __c4, 0)),
           id_token_signed_response_alg: S.optional(S.String),
           scope: S.optional(S.String),
           client_name: S.String,
@@ -23577,7 +24666,7 @@ function __c206(j: number): any {
           first_user_event_at: S.NullOr(S.String),
           avatar_url: S.NullOr(S.String),
         }),
-      ).annotate({ identifier: "LicenseKeyCustomer" });
+      ).annotate({ identifier: "CustomerTeam" });
   }
 }
 function __c207(j: number): any {

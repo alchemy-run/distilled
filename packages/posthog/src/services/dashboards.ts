@@ -363,6 +363,7 @@ export interface CreateDashboardsWidgetsBatchRequest {
   /** Widget tiles to add atomically. Supported widget_type values: activity_events_list, canvas_app, conversations_recent_tickets, error_tracking_list, experiment_results, experiments_list, logs_list, metrics_table, notebook_widget, session_replay_list, survey_results. Use dashboard-widget-catalog-list for per-type config_schema documentation. (1-10 per request). */
   widgets: CreateDashboardsWidgetsBatchRequestWidgetsList;
 }
+export type InsightVizNodeKind = "InsightVizNode";
 export type BreakdownFilterBreakdownCase1Item = string | number;
 export type BreakdownFilterBreakdownCase1List = Array<BreakdownFilterBreakdownCase1Item>;
 export type BreakdownFilterBreakdown = string | BreakdownFilterBreakdownCase1List | number;
@@ -460,6 +461,8 @@ export type PropertyOperator =
   | "semver_wildcard"
   | "icontains_multi"
   | "not_icontains_multi";
+/** Event properties */
+export type EventPropertyFilterType = "event";
 export type EventPropertyFilterValueCase0Item = string | number | boolean;
 export type EventPropertyFilterValueCase0List = Array<EventPropertyFilterValueCase0Item>;
 export type EventPropertyFilterValue =
@@ -472,9 +475,11 @@ export interface EventPropertyFilter {
   label?: string | null | undefined;
   operator?: PropertyOperator | null | undefined;
   /** Event properties */
-  type?: string | undefined;
+  type?: EventPropertyFilterType | undefined;
   value?: EventPropertyFilterValue | null | undefined;
 }
+/** Person properties */
+export type PersonPropertyFilterType = "person";
 export type PersonPropertyFilterValueCase0Item = string | number | boolean;
 export type PersonPropertyFilterValueCase0List = Array<PersonPropertyFilterValueCase0Item>;
 export type PersonPropertyFilterValue =
@@ -487,9 +492,10 @@ export interface PersonPropertyFilter {
   label?: string | null | undefined;
   operator?: PropertyOperator | undefined;
   /** Person properties */
-  type?: string | undefined;
+  type?: PersonPropertyFilterType | undefined;
   value?: PersonPropertyFilterValue | null | undefined;
 }
+export type SessionPropertyFilterType = "session";
 export type SessionPropertyFilterValueCase0Item = string | number | boolean;
 export type SessionPropertyFilterValueCase0List = Array<SessionPropertyFilterValueCase0Item>;
 export type SessionPropertyFilterValue =
@@ -501,19 +507,21 @@ export interface SessionPropertyFilter {
   key?: string | undefined;
   label?: string | null | undefined;
   operator?: PropertyOperator | undefined;
-  type?: string | undefined;
+  type?: SessionPropertyFilterType | undefined;
   value?: SessionPropertyFilterValue | null | undefined;
 }
+export type CohortPropertyFilterKey = "id";
+export type CohortPropertyFilterType = "cohort";
 export interface CohortPropertyFilter {
   /** Set by the feature flag API when the cohort is deleted or does not exist. */
   cohort_deleted?: boolean | null | undefined;
   /** Set by the feature flag API when the cohort does not exist, so it cannot be restored. */
   cohort_missing?: boolean | null | undefined;
   cohort_name?: string | null | undefined;
-  key?: string | undefined;
+  key?: CohortPropertyFilterKey | undefined;
   label?: string | null | undefined;
   operator?: PropertyOperator | null | undefined;
-  type?: string | undefined;
+  type?: CohortPropertyFilterType | undefined;
   value?: number | undefined;
 }
 export type ActionConversionGoalPropertiesItem =
@@ -562,6 +570,9 @@ export type IntervalType =
   | "month"
   | "quarter"
   | "year";
+export type TrendsQueryKind = "TrendsQuery";
+/** Top-level columns on the persons table (e.g. created_at), not properties JSON */
+export type PersonMetadataPropertyFilterType = "person_metadata";
 export type PersonMetadataPropertyFilterValueCase0Item = string | number | boolean;
 export type PersonMetadataPropertyFilterValueCase0List =
   Array<PersonMetadataPropertyFilterValueCase0Item>;
@@ -575,10 +586,11 @@ export interface PersonMetadataPropertyFilter {
   label?: string | null | undefined;
   operator: PropertyOperator;
   /** Top-level columns on the persons table (e.g. created_at), not properties JSON */
-  type?: string | undefined;
+  type?: PersonMetadataPropertyFilterType | undefined;
   value?: PersonMetadataPropertyFilterValue | null | undefined;
 }
 export type Key10 = "tag_name" | "text" | "href" | "selector";
+export type ElementPropertyFilterType = "element";
 export type ElementPropertyFilterValueCase0Item = string | number | boolean;
 export type ElementPropertyFilterValueCase0List = Array<ElementPropertyFilterValueCase0Item>;
 export type ElementPropertyFilterValue =
@@ -590,9 +602,10 @@ export interface ElementPropertyFilter {
   key?: Key10 | undefined;
   label?: string | null | undefined;
   operator?: PropertyOperator | undefined;
-  type?: string | undefined;
+  type?: ElementPropertyFilterType | undefined;
   value?: ElementPropertyFilterValue | null | undefined;
 }
+export type EventMetadataPropertyFilterType = "event_metadata";
 export type EventMetadataPropertyFilterValueCase0Item = string | number | boolean;
 export type EventMetadataPropertyFilterValueCase0List =
   Array<EventMetadataPropertyFilterValueCase0Item>;
@@ -605,7 +618,7 @@ export interface EventMetadataPropertyFilter {
   key?: string | undefined;
   label?: string | null | undefined;
   operator?: PropertyOperator | undefined;
-  type?: string | undefined;
+  type?: EventMetadataPropertyFilterType | undefined;
   value?: EventMetadataPropertyFilterValue | null | undefined;
 }
 export type RecordingPropertyFilterKey =
@@ -613,6 +626,7 @@ export type RecordingPropertyFilterKey =
   | "active_seconds"
   | "inactive_seconds"
   | (string & {});
+export type RecordingPropertyFilterType = "recording";
 export type RecordingPropertyFilterValueCase0Item = string | number | boolean;
 export type RecordingPropertyFilterValueCase0List = Array<RecordingPropertyFilterValueCase0Item>;
 export type RecordingPropertyFilterValue =
@@ -624,9 +638,10 @@ export interface RecordingPropertyFilter {
   key?: RecordingPropertyFilterKey | undefined;
   label?: string | null | undefined;
   operator?: PropertyOperator | undefined;
-  type?: string | undefined;
+  type?: RecordingPropertyFilterType | undefined;
   value?: RecordingPropertyFilterValue | null | undefined;
 }
+export type LogEntryPropertyFilterType = "log_entry";
 export type LogEntryPropertyFilterValueCase0Item = string | number | boolean;
 export type LogEntryPropertyFilterValueCase0List = Array<LogEntryPropertyFilterValueCase0Item>;
 export type LogEntryPropertyFilterValue =
@@ -638,10 +653,11 @@ export interface LogEntryPropertyFilter {
   key?: string | undefined;
   label?: string | null | undefined;
   operator?: PropertyOperator | undefined;
-  type?: string | undefined;
+  type?: LogEntryPropertyFilterType | undefined;
   value?: LogEntryPropertyFilterValue | null | undefined;
 }
 export type GroupPropertyFilterGroupKeyNamesMap = { [key: string]: string | undefined };
+export type GroupPropertyFilterType = "group";
 export type GroupPropertyFilterValueCase0Item = string | number | boolean;
 export type GroupPropertyFilterValueCase0List = Array<GroupPropertyFilterValueCase0Item>;
 export type GroupPropertyFilterValue =
@@ -655,9 +671,11 @@ export interface GroupPropertyFilter {
   key?: string | undefined;
   label?: string | null | undefined;
   operator?: PropertyOperator | undefined;
-  type?: string | undefined;
+  type?: GroupPropertyFilterType | undefined;
   value?: GroupPropertyFilterValue | null | undefined;
 }
+/** Event property with "$feature/" prepended */
+export type FeaturePropertyFilterType = "feature";
 export type FeaturePropertyFilterValueCase0Item = string | number | boolean;
 export type FeaturePropertyFilterValueCase0List = Array<FeaturePropertyFilterValueCase0Item>;
 export type FeaturePropertyFilterValue =
@@ -670,9 +688,13 @@ export interface FeaturePropertyFilter {
   label?: string | null | undefined;
   operator?: PropertyOperator | undefined;
   /** Event property with "$feature/" prepended */
-  type?: string | undefined;
+  type?: FeaturePropertyFilterType | undefined;
   value?: FeaturePropertyFilterValue | null | undefined;
 }
+/** Only flag_evaluates_to operator is allowed for flag dependencies */
+export type FlagPropertyFilterOperator = "flag_evaluates_to";
+/** Feature flag dependency */
+export type FlagPropertyFilterType = "flag";
 /** The value can be true, false, or a variant name */
 export type FlagPropertyFilterValue = boolean | string;
 export interface FlagPropertyFilter {
@@ -680,12 +702,13 @@ export interface FlagPropertyFilter {
   key?: string | undefined;
   label?: string | null | undefined;
   /** Only flag_evaluates_to operator is allowed for flag dependencies */
-  operator?: string | undefined;
+  operator?: FlagPropertyFilterOperator | undefined;
   /** Feature flag dependency */
-  type?: string | undefined;
+  type?: FlagPropertyFilterType | undefined;
   /** The value can be true, false, or a variant name */
   value?: FlagPropertyFilterValue | undefined;
 }
+export type HogQLPropertyFilterType = "hogql";
 export type HogQLPropertyFilterValueCase0Item = string | number | boolean;
 export type HogQLPropertyFilterValueCase0List = Array<HogQLPropertyFilterValueCase0Item>;
 export type HogQLPropertyFilterValue =
@@ -696,12 +719,14 @@ export type HogQLPropertyFilterValue =
 export interface HogQLPropertyFilter {
   key?: string | undefined;
   label?: string | null | undefined;
-  type?: string | undefined;
+  type?: HogQLPropertyFilterType | undefined;
   value?: HogQLPropertyFilterValue | null | undefined;
 }
+export type EmptyPropertyFilterType = "empty";
 export interface EmptyPropertyFilter {
-  type?: string | undefined;
+  type?: EmptyPropertyFilterType | undefined;
 }
+export type DataWarehousePropertyFilterType = "data_warehouse";
 export type DataWarehousePropertyFilterValueCase0Item = string | number | boolean;
 export type DataWarehousePropertyFilterValueCase0List =
   Array<DataWarehousePropertyFilterValueCase0Item>;
@@ -714,9 +739,10 @@ export interface DataWarehousePropertyFilter {
   key?: string | undefined;
   label?: string | null | undefined;
   operator?: PropertyOperator | undefined;
-  type?: string | undefined;
+  type?: DataWarehousePropertyFilterType | undefined;
   value?: DataWarehousePropertyFilterValue | null | undefined;
 }
+export type DataWarehousePersonPropertyFilterType = "data_warehouse_person_property";
 export type DataWarehousePersonPropertyFilterValueCase0Item = string | number | boolean;
 export type DataWarehousePersonPropertyFilterValueCase0List =
   Array<DataWarehousePersonPropertyFilterValueCase0Item>;
@@ -729,9 +755,10 @@ export interface DataWarehousePersonPropertyFilter {
   key?: string | undefined;
   label?: string | null | undefined;
   operator?: PropertyOperator | undefined;
-  type?: string | undefined;
+  type?: DataWarehousePersonPropertyFilterType | undefined;
   value?: DataWarehousePersonPropertyFilterValue | null | undefined;
 }
+export type ErrorTrackingIssueFilterType = "error_tracking_issue";
 export type ErrorTrackingIssueFilterValueCase0Item = string | number | boolean;
 export type ErrorTrackingIssueFilterValueCase0List = Array<ErrorTrackingIssueFilterValueCase0Item>;
 export type ErrorTrackingIssueFilterValue =
@@ -743,7 +770,7 @@ export interface ErrorTrackingIssueFilter {
   key?: string | undefined;
   label?: string | null | undefined;
   operator?: PropertyOperator | undefined;
-  type?: string | undefined;
+  type?: ErrorTrackingIssueFilterType | undefined;
   value?: ErrorTrackingIssueFilterValue | null | undefined;
 }
 export type LogPropertyFilterType = "log" | "log_attribute" | "log_resource_attribute";
@@ -757,6 +784,7 @@ export interface LogPropertyFilter {
   type?: LogPropertyFilterType | undefined;
   value?: LogPropertyFilterValue | null | undefined;
 }
+export type MetricPropertyFilterType = "metric_attribute";
 export type MetricPropertyFilterValueCase0Item = string | number | boolean;
 export type MetricPropertyFilterValueCase0List = Array<MetricPropertyFilterValueCase0Item>;
 export type MetricPropertyFilterValue =
@@ -768,7 +796,7 @@ export interface MetricPropertyFilter {
   key: string;
   label?: string | null | undefined;
   operator: PropertyOperator;
-  type?: string | undefined;
+  type?: MetricPropertyFilterType | undefined;
   value?: MetricPropertyFilterValue | null | undefined;
 }
 export type SpanPropertyFilterType = "span" | "span_attribute" | "span_resource_attribute";
@@ -782,6 +810,7 @@ export interface SpanPropertyFilter {
   type?: SpanPropertyFilterType | undefined;
   value?: SpanPropertyFilterValue | null | undefined;
 }
+export type RevenueAnalyticsPropertyFilterType = "revenue_analytics";
 export type RevenueAnalyticsPropertyFilterValueCase0Item = string | number | boolean;
 export type RevenueAnalyticsPropertyFilterValueCase0List =
   Array<RevenueAnalyticsPropertyFilterValueCase0Item>;
@@ -794,9 +823,11 @@ export interface RevenueAnalyticsPropertyFilter {
   key?: string | undefined;
   label?: string | null | undefined;
   operator?: PropertyOperator | undefined;
-  type?: string | undefined;
+  type?: RevenueAnalyticsPropertyFilterType | undefined;
   value?: RevenueAnalyticsPropertyFilterValue | null | undefined;
 }
+/** Customer analytics account custom property -- the key is the property definition id */
+export type AccountCustomPropertyFilterType = "account_custom_property";
 export type AccountCustomPropertyFilterValueCase0Item = string | number | boolean;
 export type AccountCustomPropertyFilterValueCase0List =
   Array<AccountCustomPropertyFilterValueCase0Item>;
@@ -810,9 +841,10 @@ export interface AccountCustomPropertyFilter {
   label?: string | null | undefined;
   operator: PropertyOperator;
   /** Customer analytics account custom property -- the key is the property definition id */
-  type?: string | undefined;
+  type?: AccountCustomPropertyFilterType | undefined;
   value?: AccountCustomPropertyFilterValue | null | undefined;
 }
+export type WorkflowVariablePropertyFilterType = "workflow_variable";
 export type WorkflowVariablePropertyFilterValueCase0Item = string | number | boolean;
 export type WorkflowVariablePropertyFilterValueCase0List =
   Array<WorkflowVariablePropertyFilterValueCase0Item>;
@@ -825,7 +857,7 @@ export interface WorkflowVariablePropertyFilter {
   key?: string | undefined;
   label?: string | null | undefined;
   operator?: PropertyOperator | undefined;
-  type?: string | undefined;
+  type?: WorkflowVariablePropertyFilterType | undefined;
   value?: WorkflowVariablePropertyFilterValue | null | undefined;
 }
 export type BehavioralPropertyFilterEventFiltersItem =
@@ -838,6 +870,8 @@ export type BehavioralPropertyFilterEventFiltersList =
   Array<BehavioralPropertyFilterEventFiltersItem>;
 export type BehavioralEventSource = "events" | "actions";
 export type TimeUnitType = "day" | "week" | "month" | "year";
+/** Person performed (or didn't perform) an event in a time window. ClickHouse-only -- not evaluable by flags or CDP */
+export type BehavioralPropertyFilterType = "behavioral";
 export type InlineBehavioralType = "performed_event" | "performed_event_multiple";
 export interface BehavioralPropertyFilter {
   /** Extra property filters the matching events must satisfy. Deliberately excludes nested behavioral/cohort filters and groups */
@@ -859,7 +893,7 @@ export interface BehavioralPropertyFilter {
   /** Relative time window size, paired with time_interval */
   time_value?: number | null | undefined;
   /** Person performed (or didn't perform) an event in a time window. ClickHouse-only -- not evaluable by flags or CDP */
-  type?: string | undefined;
+  type?: BehavioralPropertyFilterType | undefined;
   value: InlineBehavioralType;
 }
 export type DataWarehouseNodeFixedPropertiesItem =
@@ -888,6 +922,7 @@ export type DataWarehouseNodeFixedPropertiesItem =
   | WorkflowVariablePropertyFilter
   | BehavioralPropertyFilter;
 export type DataWarehouseNodeFixedPropertiesList = Array<DataWarehouseNodeFixedPropertiesItem>;
+export type DataWarehouseNodeKind = "DataWarehouseNode";
 export type BaseMathType =
   | "total"
   | "dau"
@@ -931,6 +966,7 @@ export type ExperimentMetricMathType =
   | "unique_group"
   | "hogql";
 export type CalendarHeatmapMathType = "total" | "dau";
+export type DataWarehouseNodeMathCase7 = "hogql";
 export type DataWarehouseNodeMath =
   | BaseMathType
   | FunnelMathType
@@ -939,7 +975,7 @@ export type DataWarehouseNodeMath =
   | GroupMathType
   | ExperimentMetricMathType
   | CalendarHeatmapMathType
-  | string;
+  | DataWarehouseNodeMathCase7;
 export type MathGroupTypeIndex = 0 | 1 | 2 | 3 | 4;
 export type CurrencyCode =
   | "AED"
@@ -1133,7 +1169,7 @@ export interface DataWarehouseNode {
   fixedProperties?: DataWarehouseNodeFixedPropertiesList | null | undefined;
   id?: string | undefined;
   id_field?: string | undefined;
-  kind?: string | undefined;
+  kind?: DataWarehouseNodeKind | undefined;
   math?: DataWarehouseNodeMath | null | undefined;
   math_group_type_index?: MathGroupTypeIndex | null | undefined;
   math_hogql?: string | null | undefined;
@@ -1550,6 +1586,8 @@ export interface WarehouseSuggestionNote {
   view_name: string;
 }
 export type TrendsQueryResponseWarehouseSuggestionsList = Array<WarehouseSuggestionNote>;
+/** Tells warning kinds apart in the shared `warnings` list */
+export type DataWarehouseSyncWarningType = "warehouse_sync";
 export interface DataWarehouseSyncWarning {
   /** True when the last sync is still within the table's sync interval, so the data is current and the warning only says it will stop updating (a sync paused recently). False or absent when the data is out of date. */
   data_is_current?: boolean | null | undefined;
@@ -1568,23 +1606,27 @@ export interface DataWarehouseSyncWarning {
   /** Name of the warehouse table the warning refers to */
   table_name: string;
   /** Tells warning kinds apart in the shared `warnings` list */
-  type?: string | undefined;
+  type?: DataWarehouseSyncWarningType | undefined;
 }
 /** Resource types the user has access restrictions on, referenced by the query, e.g. ["insight", "dashboard"] */
 export type AccessControlFilterWarningResourcesList = Array<string>;
+/** Tells warning kinds apart in the shared `warnings` list */
+export type AccessControlFilterWarningType = "access_control";
 export interface AccessControlFilterWarning {
   /** Human-readable warning shown to the user */
   message: string;
   /** Resource types the user has access restrictions on, referenced by the query, e.g. ["insight", "dashboard"] */
   resources: AccessControlFilterWarningResourcesList;
   /** Tells warning kinds apart in the shared `warnings` list */
-  type?: string | undefined;
+  type?: AccessControlFilterWarningType | undefined;
 }
+/** Tells warning kinds apart in the shared `warnings` list */
+export type BreakdownNotAppliedWarningType = "breakdown_not_applied";
 export interface BreakdownNotAppliedWarning {
   /** Human-readable warning shown to the user */
   message: string;
   /** Tells warning kinds apart in the shared `warnings` list */
-  type?: string | undefined;
+  type?: BreakdownNotAppliedWarningType | undefined;
 }
 export type TrendsQueryResponseWarningsItem =
   | DataWarehouseSyncWarning
@@ -1645,6 +1687,8 @@ export type EventsNodeFixedPropertiesItem =
   | WorkflowVariablePropertyFilter
   | BehavioralPropertyFilter;
 export type EventsNodeFixedPropertiesList = Array<EventsNodeFixedPropertiesItem>;
+export type EventsNodeKind = "EventsNode";
+export type EventsNodeMathCase7 = "hogql";
 export type EventsNodeMath =
   | BaseMathType
   | FunnelMathType
@@ -1653,7 +1697,7 @@ export type EventsNodeMath =
   | GroupMathType
   | ExperimentMetricMathType
   | CalendarHeatmapMathType
-  | string;
+  | EventsNodeMathCase7;
 export type EventsNodeOrderByList = Array<string>;
 export type EventsNodePropertiesItem =
   | EventPropertyFilter
@@ -1688,7 +1732,7 @@ export interface EventsNode {
   event?: string | null | undefined;
   /** Fixed properties in the query, can't be edited in the interface (e.g. scoping down by person) */
   fixedProperties?: EventsNodeFixedPropertiesList | null | undefined;
-  kind?: string | undefined;
+  kind?: EventsNodeKind | undefined;
   limit?: number | null | undefined;
   math?: EventsNodeMath | null | undefined;
   math_group_type_index?: MathGroupTypeIndex | null | undefined;
@@ -1733,6 +1777,8 @@ export type ActionsNodeFixedPropertiesItem =
   | WorkflowVariablePropertyFilter
   | BehavioralPropertyFilter;
 export type ActionsNodeFixedPropertiesList = Array<ActionsNodeFixedPropertiesItem>;
+export type ActionsNodeKind = "ActionsNode";
+export type ActionsNodeMathCase7 = "hogql";
 export type ActionsNodeMath =
   | BaseMathType
   | FunnelMathType
@@ -1741,7 +1787,7 @@ export type ActionsNodeMath =
   | GroupMathType
   | ExperimentMetricMathType
   | CalendarHeatmapMathType
-  | string;
+  | ActionsNodeMathCase7;
 export type ActionsNodePropertiesItem =
   | EventPropertyFilter
   | PersonPropertyFilter
@@ -1774,7 +1820,7 @@ export interface ActionsNode {
   /** Fixed properties in the query, can't be edited in the interface (e.g. scoping down by person) */
   fixedProperties?: ActionsNodeFixedPropertiesList | null | undefined;
   id?: number | undefined;
-  kind?: string | undefined;
+  kind?: ActionsNodeKind | undefined;
   math?: ActionsNodeMath | null | undefined;
   math_group_type_index?: MathGroupTypeIndex | null | undefined;
   math_hogql?: string | null | undefined;
@@ -1816,6 +1862,8 @@ export type GroupNodeFixedPropertiesItem =
   | WorkflowVariablePropertyFilter
   | BehavioralPropertyFilter;
 export type GroupNodeFixedPropertiesList = Array<GroupNodeFixedPropertiesItem>;
+export type GroupNodeKind = "GroupNode";
+export type GroupNodeMathCase7 = "hogql";
 export type GroupNodeMath =
   | BaseMathType
   | FunnelMathType
@@ -1824,7 +1872,7 @@ export type GroupNodeMath =
   | GroupMathType
   | ExperimentMetricMathType
   | CalendarHeatmapMathType
-  | string;
+  | GroupNodeMathCase7;
 export type GroupNodeNodesItem = EventsNode | ActionsNode | DataWarehouseNode;
 /** Entities to combine in this group */
 export type GroupNodeNodesList = Array<GroupNodeNodesItem>;
@@ -1860,7 +1908,7 @@ export interface GroupNode {
   custom_name?: string | null | undefined;
   /** Fixed properties in the query, can't be edited in the interface (e.g. scoping down by person) */
   fixedProperties?: GroupNodeFixedPropertiesList | null | undefined;
-  kind?: string | undefined;
+  kind?: GroupNodeKind | undefined;
   limit?: number | null | undefined;
   math?: GroupNodeMath | null | undefined;
   math_group_type_index?: MathGroupTypeIndex | null | undefined;
@@ -1966,6 +2014,7 @@ export type TrendsFilterHiddenLegendIndexesList = Array<number>;
 export type LegendPosition = "top" | "bottom" | "left" | "right";
 export type MetricSummary = "total" | "average" | "latest";
 export type ResultCustomizationBy = "value" | "position";
+export type ResultCustomizationByValueAssignmentBy = "value";
 export type DataColorToken =
   | "preset-1"
   | "preset-2"
@@ -1984,7 +2033,7 @@ export type DataColorToken =
   | "preset-15";
 export type YAxisPosition2 = "auto" | "left" | "right";
 export interface ResultCustomizationByValue {
-  assignmentBy?: string | undefined;
+  assignmentBy?: ResultCustomizationByValueAssignmentBy | undefined;
   color?: DataColorToken | null | undefined;
   customColor?: string | null | undefined;
   hidden?: boolean | null | undefined;
@@ -1994,8 +2043,9 @@ export interface ResultCustomizationByValue {
 export type TrendsFilterResultCustomizationsCase0Map = {
   [key: string]: ResultCustomizationByValue | undefined;
 };
+export type ResultCustomizationByPositionAssignmentBy = "position";
 export interface ResultCustomizationByPosition {
-  assignmentBy?: string | undefined;
+  assignmentBy?: ResultCustomizationByPositionAssignmentBy | undefined;
   color?: DataColorToken | null | undefined;
   hidden?: boolean | null | undefined;
   yAxisPosition?: YAxisPosition2 | null | undefined;
@@ -2104,7 +2154,7 @@ export interface TrendsQuery {
   filterTestAccounts?: boolean | null | undefined;
   /** Granularity of the response. Can be one of `hour`, `day`, `week` or `month` */
   interval?: IntervalType | null | undefined;
-  kind?: string | undefined;
+  kind?: TrendsQueryKind | undefined;
   /** Live series for a Marketing cost trend when materialization coverage is incomplete. */
   marketingAnalyticsCostFallback?: MarketingAnalyticsCostFallback | null | undefined;
   /** Modifiers used when performing the query */
@@ -2151,6 +2201,8 @@ export type FunnelExclusionEventsNodeFixedPropertiesItem =
   | BehavioralPropertyFilter;
 export type FunnelExclusionEventsNodeFixedPropertiesList =
   Array<FunnelExclusionEventsNodeFixedPropertiesItem>;
+export type FunnelExclusionEventsNodeKind = "EventsNode";
+export type FunnelExclusionEventsNodeMathCase7 = "hogql";
 export type FunnelExclusionEventsNodeMath =
   | BaseMathType
   | FunnelMathType
@@ -2159,7 +2211,7 @@ export type FunnelExclusionEventsNodeMath =
   | GroupMathType
   | ExperimentMetricMathType
   | CalendarHeatmapMathType
-  | string;
+  | FunnelExclusionEventsNodeMathCase7;
 export type FunnelExclusionEventsNodeOrderByList = Array<string>;
 export type FunnelExclusionEventsNodePropertiesItem =
   | EventPropertyFilter
@@ -2197,7 +2249,7 @@ export interface FunnelExclusionEventsNode {
   fixedProperties?: FunnelExclusionEventsNodeFixedPropertiesList | null | undefined;
   funnelFromStep?: number | undefined;
   funnelToStep?: number | undefined;
-  kind?: string | undefined;
+  kind?: FunnelExclusionEventsNodeKind | undefined;
   limit?: number | null | undefined;
   math?: FunnelExclusionEventsNodeMath | null | undefined;
   math_group_type_index?: MathGroupTypeIndex | null | undefined;
@@ -2243,6 +2295,8 @@ export type FunnelExclusionActionsNodeFixedPropertiesItem =
   | BehavioralPropertyFilter;
 export type FunnelExclusionActionsNodeFixedPropertiesList =
   Array<FunnelExclusionActionsNodeFixedPropertiesItem>;
+export type FunnelExclusionActionsNodeKind = "ActionsNode";
+export type FunnelExclusionActionsNodeMathCase7 = "hogql";
 export type FunnelExclusionActionsNodeMath =
   | BaseMathType
   | FunnelMathType
@@ -2251,7 +2305,7 @@ export type FunnelExclusionActionsNodeMath =
   | GroupMathType
   | ExperimentMetricMathType
   | CalendarHeatmapMathType
-  | string;
+  | FunnelExclusionActionsNodeMathCase7;
 export type FunnelExclusionActionsNodePropertiesItem =
   | EventPropertyFilter
   | PersonPropertyFilter
@@ -2287,7 +2341,7 @@ export interface FunnelExclusionActionsNode {
   funnelFromStep?: number | undefined;
   funnelToStep?: number | undefined;
   id?: number | undefined;
-  kind?: string | undefined;
+  kind?: FunnelExclusionActionsNodeKind | undefined;
   math?: FunnelExclusionActionsNodeMath | null | undefined;
   math_group_type_index?: MathGroupTypeIndex | null | undefined;
   math_hogql?: string | null | undefined;
@@ -2363,6 +2417,7 @@ export interface FunnelsFilter {
   showValuesOnSeries?: boolean | null | undefined;
   useUdf?: boolean | null | undefined;
 }
+export type FunnelsQueryKind = "FunnelsQuery";
 export type FunnelsQueryPropertiesCase0Item =
   | EventPropertyFilter
   | PersonPropertyFilter
@@ -2451,6 +2506,8 @@ export type FunnelsDataWarehouseNodeFixedPropertiesItem =
   | BehavioralPropertyFilter;
 export type FunnelsDataWarehouseNodeFixedPropertiesList =
   Array<FunnelsDataWarehouseNodeFixedPropertiesItem>;
+export type FunnelsDataWarehouseNodeKind = "FunnelsDataWarehouseNode";
+export type FunnelsDataWarehouseNodeMathCase7 = "hogql";
 export type FunnelsDataWarehouseNodeMath =
   | BaseMathType
   | FunnelMathType
@@ -2459,7 +2516,7 @@ export type FunnelsDataWarehouseNodeMath =
   | GroupMathType
   | ExperimentMetricMathType
   | CalendarHeatmapMathType
-  | string;
+  | FunnelsDataWarehouseNodeMathCase7;
 export type FunnelsDataWarehouseNodePropertiesItem =
   | EventPropertyFilter
   | PersonPropertyFilter
@@ -2495,7 +2552,7 @@ export interface FunnelsDataWarehouseNode {
   fixedProperties?: FunnelsDataWarehouseNodeFixedPropertiesList | null | undefined;
   id?: string | undefined;
   id_field?: string | undefined;
-  kind?: string | undefined;
+  kind?: FunnelsDataWarehouseNodeKind | undefined;
   math?: FunnelsDataWarehouseNodeMath | null | undefined;
   math_group_type_index?: MathGroupTypeIndex | null | undefined;
   math_hogql?: string | null | undefined;
@@ -2537,7 +2594,7 @@ export interface FunnelsQuery {
   funnelsFilter?: FunnelsFilter | null | undefined;
   /** Granularity of the response. Can be one of `hour`, `day`, `week` or `month` */
   interval?: IntervalType | null | undefined;
-  kind?: string | undefined;
+  kind?: FunnelsQueryKind | undefined;
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
   /** Property filters for all series */
@@ -2552,6 +2609,7 @@ export interface FunnelsQuery {
   /** version of the node, used for schema migrations */
   version?: number | null | undefined;
 }
+export type RetentionQueryKind = "RetentionQuery";
 export type RetentionQueryPropertiesCase0Item =
   | EventPropertyFilter
   | PersonPropertyFilter
@@ -2737,7 +2795,7 @@ export interface RetentionQuery {
   dateRange?: DateRange | null | undefined;
   /** Exclude internal and test users by applying the respective filters */
   filterTestAccounts?: boolean | null | undefined;
-  kind?: string | undefined;
+  kind?: RetentionQueryKind | undefined;
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
   /** Property filters for all series */
@@ -2761,6 +2819,7 @@ export interface FunnelPathsFilter {
   funnelSource?: FunnelsQuery | undefined;
   funnelStep?: number | null | undefined;
 }
+export type PathsQueryKind = "PathsQuery";
 export type PathsFilterExcludeEventsList = Array<string>;
 export type PathType = "$pageview" | "$screen" | "custom_event" | "hogql";
 export type PathsFilterIncludeEventTypesList = Array<PathType>;
@@ -2872,7 +2931,7 @@ export interface PathsQuery {
   filterTestAccounts?: boolean | null | undefined;
   /** Used for displaying paths in relation to funnel steps. */
   funnelPathsFilter?: FunnelPathsFilter | null | undefined;
-  kind?: string | undefined;
+  kind?: PathsQueryKind | undefined;
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
   /** Properties specific to the paths insight */
@@ -2887,6 +2946,7 @@ export interface PathsQuery {
   /** version of the node, used for schema migrations */
   version?: number | null | undefined;
 }
+export type PathsV2QueryKind = "PathsV2Query";
 export interface PathsV2Item {
   /** Event of the step source this item belongs to. */
   event: string;
@@ -3046,7 +3106,7 @@ export interface PathsV2Query {
   dateRange?: DateRange | null | undefined;
   /** Exclude internal and test users by applying the respective filters */
   filterTestAccounts?: boolean | null | undefined;
-  kind?: string | undefined;
+  kind?: PathsV2QueryKind | undefined;
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
   /** Properties specific to the paths v2 insight */
@@ -3059,6 +3119,7 @@ export interface PathsV2Query {
   /** version of the node, used for schema migrations */
   version?: number | null | undefined;
 }
+export type StickinessQueryKind = "StickinessQuery";
 export type StickinessQueryPropertiesCase0Item =
   | EventPropertyFilter
   | PersonPropertyFilter
@@ -3176,7 +3237,7 @@ export interface StickinessQuery {
   interval?: IntervalType | null | undefined;
   /** How many intervals comprise a period. Only used for cohorts, otherwise default 1. */
   intervalCount?: number | null | undefined;
-  kind?: string | undefined;
+  kind?: StickinessQueryKind | undefined;
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
   /** Property filters for all series */
@@ -3193,6 +3254,7 @@ export interface StickinessQuery {
   /** version of the node, used for schema migrations */
   version?: number | null | undefined;
 }
+export type LifecycleQueryKind = "LifecycleQuery";
 export type LifecycleToggle = "new" | "resurrecting" | "returning" | "dormant";
 export type LifecycleFilterToggledLifecyclesList = Array<LifecycleToggle>;
 export interface LifecycleFilter {
@@ -3299,6 +3361,8 @@ export type LifecycleDataWarehouseNodeFixedPropertiesItem =
   | BehavioralPropertyFilter;
 export type LifecycleDataWarehouseNodeFixedPropertiesList =
   Array<LifecycleDataWarehouseNodeFixedPropertiesItem>;
+export type LifecycleDataWarehouseNodeKind = "LifecycleDataWarehouseNode";
+export type LifecycleDataWarehouseNodeMathCase7 = "hogql";
 export type LifecycleDataWarehouseNodeMath =
   | BaseMathType
   | FunnelMathType
@@ -3307,7 +3371,7 @@ export type LifecycleDataWarehouseNodeMath =
   | GroupMathType
   | ExperimentMetricMathType
   | CalendarHeatmapMathType
-  | string;
+  | LifecycleDataWarehouseNodeMathCase7;
 export type LifecycleDataWarehouseNodePropertiesItem =
   | EventPropertyFilter
   | PersonPropertyFilter
@@ -3343,7 +3407,7 @@ export interface LifecycleDataWarehouseNode {
   /** Fixed properties in the query, can't be edited in the interface (e.g. scoping down by person) */
   fixedProperties?: LifecycleDataWarehouseNodeFixedPropertiesList | null | undefined;
   id?: string | undefined;
-  kind?: string | undefined;
+  kind?: LifecycleDataWarehouseNodeKind | undefined;
   math?: LifecycleDataWarehouseNodeMath | null | undefined;
   math_group_type_index?: MathGroupTypeIndex | null | undefined;
   math_hogql?: string | null | undefined;
@@ -3377,7 +3441,7 @@ export interface LifecycleQuery {
   filterTestAccounts?: boolean | null | undefined;
   /** Granularity of the response. Can be one of `hour`, `day`, `week` or `month` */
   interval?: IntervalType | null | undefined;
-  kind?: string | undefined;
+  kind?: LifecycleQueryKind | undefined;
   /** Properties specific to the lifecycle insight */
   lifecycleFilter?: LifecycleFilter | null | undefined;
   /** Modifiers used when performing the query */
@@ -3430,6 +3494,7 @@ export type WebStatsBreakdown =
   | "Language"
   | "FrustrationMetrics";
 export type WebStatsTableQueryConversionGoal = ActionConversionGoal | CustomEventConversionGoal;
+export type WebStatsTableQueryKind = "WebStatsTableQuery";
 export type WebAnalyticsOrderByFields =
   | "Visitors"
   | "Views"
@@ -3541,7 +3606,7 @@ export interface WebStatsTableQuery {
   includeTrafficMetrics?: boolean | null | undefined;
   /** Interval for date range calculation (affects date_to rounding for hour vs day ranges) */
   interval?: IntervalType | null | undefined;
-  kind?: string | undefined;
+  kind?: WebStatsTableQueryKind | undefined;
   limit?: number | null | undefined;
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
@@ -3562,6 +3627,7 @@ export interface WebStatsTableQuery {
   webQueryModifiers?: WebAnalyticsQueryModifiers | null | undefined;
 }
 export type WebOverviewQueryConversionGoal = ActionConversionGoal | CustomEventConversionGoal;
+export type WebOverviewQueryKind = "WebOverviewQuery";
 export type WebOverviewQueryOrderByItem = WebAnalyticsOrderByFields | WebAnalyticsOrderByDirection;
 export type WebOverviewQueryOrderByList = Array<WebOverviewQueryOrderByItem>;
 export type WebOverviewQueryPropertiesItem =
@@ -3637,7 +3703,7 @@ export interface WebOverviewQuery {
   includeRevenue?: boolean | null | undefined;
   /** Interval for date range calculation (affects date_to rounding for hour vs day ranges) */
   interval?: IntervalType | null | undefined;
-  kind?: string | undefined;
+  kind?: WebOverviewQueryKind | undefined;
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
   orderBy?: WebOverviewQueryOrderByList | null | undefined;
@@ -3685,7 +3751,7 @@ export interface InsightVizNode {
   full?: boolean | null | undefined;
   hidePersonsModal?: boolean | null | undefined;
   hideTooltipOnScroll?: boolean | null | undefined;
-  kind?: string | undefined;
+  kind?: InsightVizNodeKind | undefined;
   showCorrelationTable?: boolean | null | undefined;
   showFilters?: boolean | null | undefined;
   showHeader?: boolean | null | undefined;
@@ -3707,6 +3773,7 @@ export interface DataTableNodeViewPropsContext {
 }
 export type DataTableNodeDefaultColumnsList = Array<string>;
 export type DataTableNodeHiddenColumnsList = Array<string>;
+export type DataTableNodeKind = "DataTableNode";
 export type DataTableNodePinnedColumnsList = Array<string>;
 export type DataTableNodeResponseCase0Map = { [key: string]: unknown | undefined };
 export type ResponseColumnsList = Array<unknown>;
@@ -3793,6 +3860,7 @@ export interface Response1 {
   warnings?: Response1WarningsList | null | undefined;
 }
 export type Response2ColumnsList = Array<unknown>;
+export type Response2Kind = "GroupsQuery";
 export type Response2ResultsItemList = Array<unknown>;
 export type Response2ResultsList = Array<Response2ResultsItemList>;
 export type Response2TimingsList = Array<QueryTiming>;
@@ -3811,7 +3879,7 @@ export interface Response2 {
   hasMore?: boolean | null | undefined;
   /** Generated HogQL query. */
   hogql?: string | undefined;
-  kind?: string | undefined;
+  kind?: Response2Kind | undefined;
   limit?: number | undefined;
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
@@ -4808,6 +4876,7 @@ export interface Response18 {
   warnings?: Response18WarningsList | null | undefined;
 }
 export type Response19ColumnsList = Array<unknown>;
+export type Response19Kind = "AccountsQuery";
 export type Response19MetricsResultsList = Array<number | null>;
 export type Response19ResultsItemList = Array<unknown>;
 export type Response19ResultsList = Array<Response19ResultsItemList>;
@@ -4827,7 +4896,7 @@ export interface Response19 {
   hasMore?: boolean | null | undefined;
   /** Generated HogQL query. */
   hogql: string;
-  kind?: string | undefined;
+  kind?: Response19Kind | undefined;
   limit: number;
   /** When `metrics` is set on the query, the aggregated values in the same order. */
   metricsResults?: Response19MetricsResultsList | null | undefined;
@@ -4863,36 +4932,44 @@ export type AccountsTableAccountField =
   | "billing_id"
   | "sfdc_id"
   | "zendesk_id";
+export type AccountsTableAccountFieldColumnKind = "account_field";
 export interface AccountsTableAccountFieldColumn {
   field: AccountsTableAccountField;
-  kind?: string | undefined;
+  kind?: AccountsTableAccountFieldColumnKind | undefined;
 }
+export type AccountsTableTagsColumnKind = "tags";
 export interface AccountsTableTagsColumn {
-  kind?: string | undefined;
+  kind?: AccountsTableTagsColumnKind | undefined;
 }
-export type AccountsTableNoteCountColumn = AccountsTableTagsColumn;
+export type AccountsTableNoteCountColumnKind = "note_count";
+export interface AccountsTableNoteCountColumn {
+  kind?: AccountsTableNoteCountColumnKind | undefined;
+}
+export type AccountsTableRelationshipColumnKind = "relationship";
 export interface AccountsTableRelationshipColumn {
   /** Team-scoped relationship definition to return for each account. */
   definitionId: string;
-  kind?: string | undefined;
+  kind?: AccountsTableRelationshipColumnKind | undefined;
 }
+export type AccountsTableCustomPropertyColumnKind = "custom_property";
 export interface AccountsTableCustomPropertyColumn {
   /** Team-scoped custom property definition to return for each account. */
   definitionId: string;
-  kind?: string | undefined;
+  kind?: AccountsTableCustomPropertyColumnKind | undefined;
 }
+export type AccountsTableCustomPropertyHistoryColumnKind = "custom_property_history";
 export type WindowDays = 7 | 14 | 30 | 90;
 export interface AccountsTableCustomPropertyHistoryColumn {
   /** Team-scoped numeric custom property definition whose write history should be returned. */
   definitionId: string;
-  kind?: string | undefined;
+  kind?: AccountsTableCustomPropertyHistoryColumnKind | undefined;
   /** Number of days of history to return. The current value is included even when it is older. */
   windowDays: WindowDays;
 }
 export type Response20ColumnsItem =
   | AccountsTableAccountFieldColumn
   | AccountsTableTagsColumn
-  | AccountsTableTagsColumn
+  | AccountsTableNoteCountColumn
   | AccountsTableRelationshipColumn
   | AccountsTableCustomPropertyColumn
   | AccountsTableCustomPropertyHistoryColumn;
@@ -4929,6 +5006,7 @@ export interface AccountsTableCustomPropertyDefinition {
   source?: AccountsTableCustomPropertySource | null | undefined;
 }
 export type Response20CustomPropertyDefinitionsList = Array<AccountsTableCustomPropertyDefinition>;
+export type Response20Kind = "AccountsTableQuery";
 export type Response20MetricsResultsList = Array<number | null>;
 export interface AccountsTableRelationshipDefinition {
   description?: string | null | undefined;
@@ -4997,7 +5075,7 @@ export interface Response20 {
   hasMore: boolean;
   /** Generated HogQL query. */
   hogql?: string | null | undefined;
-  kind?: string | undefined;
+  kind?: Response20Kind | undefined;
   limit: number;
   /** Aggregated values in the same order as the requested metrics. */
   metricsResults?: Response20MetricsResultsList | null | undefined;
@@ -5183,6 +5261,7 @@ export type EventsQueryFixedPropertiesItem =
   | PropertyGroupFilterValue
   | EventsQueryFixedPropertiesItemCase2;
 export type EventsQueryFixedPropertiesList = Array<EventsQueryFixedPropertiesItem>;
+export type EventsQueryKind = "EventsQuery";
 export type EventsQueryOrderByList = Array<string>;
 export type EventsQueryPropertiesItem =
   | EventPropertyFilter
@@ -5258,6 +5337,7 @@ export type InsightActorsQueryBreakdownCase1List = Array<string>;
 export type InsightActorsQueryBreakdown = string | InsightActorsQueryBreakdownCase1List | number;
 export type Compare = "current" | "previous";
 export type InsightActorsQueryDay = string | number;
+export type InsightActorsQueryKind = "InsightActorsQuery";
 export type ActorsQueryResponseColumnsList = Array<unknown>;
 export type ActorsQueryResponseResultsItemList = Array<unknown>;
 export type ActorsQueryResponseResultsList = Array<ActorsQueryResponseResultsItemList>;
@@ -5316,7 +5396,7 @@ export interface InsightActorsQuery {
   includeRecordings?: boolean | null | undefined;
   /** An interval selected out of available intervals in source query. */
   interval?: number | null | undefined;
-  kind?: string | undefined;
+  kind?: InsightActorsQueryKind | undefined;
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
   response?: ActorsQueryResponse | null | undefined;
@@ -5345,7 +5425,7 @@ export interface EventsQuery {
   filterTestAccounts?: boolean | null | undefined;
   /** Fixed properties in the query, can't be edited in the interface (e.g. scoping down by person) */
   fixedProperties?: EventsQueryFixedPropertiesList | null | undefined;
-  kind?: string | undefined;
+  kind?: EventsQueryKind | undefined;
   /** Number of rows to return */
   limit?: number | null | undefined;
   /** Modifiers used when performing the query */
@@ -5395,6 +5475,7 @@ export type PersonsNodeFixedPropertiesItem =
   | WorkflowVariablePropertyFilter
   | BehavioralPropertyFilter;
 export type PersonsNodeFixedPropertiesList = Array<PersonsNodeFixedPropertiesItem>;
+export type PersonsNodeKind = "PersonsNode";
 export type PersonsNodePropertiesItem =
   | EventPropertyFilter
   | PersonPropertyFilter
@@ -5427,7 +5508,7 @@ export interface PersonsNode {
   distinctId?: string | null | undefined;
   /** Fixed properties in the query, can't be edited in the interface (e.g. scoping down by person) */
   fixedProperties?: PersonsNodeFixedPropertiesList | null | undefined;
-  kind?: string | undefined;
+  kind?: PersonsNodeKind | undefined;
   limit?: number | null | undefined;
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
@@ -5447,6 +5528,7 @@ export type ActorsQueryFixedPropertiesItem =
   | HogQLPropertyFilter
   | EmptyPropertyFilter;
 export type ActorsQueryFixedPropertiesList = Array<ActorsQueryFixedPropertiesItem>;
+export type ActorsQueryKind = "ActorsQuery";
 export type ActorsQueryOrderByList = Array<string>;
 export type ActorsQueryPropertiesCase0Item =
   | PersonPropertyFilter
@@ -5467,6 +5549,7 @@ export type FunnelsActorsQueryFunnelStepBreakdown =
   | string
   | number
   | FunnelsActorsQueryFunnelStepBreakdownCase3List;
+export type FunnelsActorsQueryKind = "FunnelsActorsQuery";
 export interface FunnelsActorsQuery {
   /** When the source funnel has compare-to-previous enabled, scopes the actors to a single period. The runner resolves `'previous'` to the shifted date range; `'current'` (or unset) uses the source's own date range. */
   compare?: Compare | null | undefined;
@@ -5478,7 +5561,7 @@ export interface FunnelsActorsQuery {
   /** Used together with `funnelTrendsDropOff` for funnels time conversion date for the persons modal. */
   funnelTrendsEntrancePeriodStart?: string | null | undefined;
   includeRecordings?: boolean | null | undefined;
-  kind?: string | undefined;
+  kind?: FunnelsActorsQueryKind | undefined;
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
   response?: ActorsQueryResponse | null | undefined;
@@ -5487,6 +5570,7 @@ export interface FunnelsActorsQuery {
   /** version of the node, used for schema migrations */
   version?: number | null | undefined;
 }
+export type ExperimentEventExposureConfigKind = "ExperimentEventExposureConfig";
 export type ExperimentEventExposureConfigPropertiesItem =
   | EventPropertyFilter
   | PersonPropertyFilter
@@ -5517,12 +5601,13 @@ export type ExperimentEventExposureConfigPropertiesList =
 export type ExperimentEventExposureConfigResponseMap = { [key: string]: unknown | undefined };
 export interface ExperimentEventExposureConfig {
   event?: string | undefined;
-  kind?: string | undefined;
+  kind?: ExperimentEventExposureConfigKind | undefined;
   properties?: ExperimentEventExposureConfigPropertiesList | undefined;
   response?: ExperimentEventExposureConfigResponseMap | null | undefined;
   /** version of the node, used for schema migrations */
   version?: number | null | undefined;
 }
+export type ExperimentWarehouseNativeExposureConfigKind = "ExperimentWarehouseNativeExposureConfig";
 export type ExperimentWarehouseNativeExposureConfigResponseMap = {
   [key: string]: unknown | undefined;
 };
@@ -5535,7 +5620,7 @@ export interface ExperimentWarehouseNativeUnitBinding {
 export interface ExperimentWarehouseNativeExposureConfig {
   /** The direct-query source (an ExternalDataSource id) the SQL is written for. */
   connection_id: string;
-  kind?: string | undefined;
+  kind?: ExperimentWarehouseNativeExposureConfigKind | undefined;
   /** Read-only SQL in the warehouse's dialect, returning one row per exposure with `entity_id`, `variant` and `timestamp` columns. PostHog keeps the first exposure per entity and applies the experiment's date range and multiple-variant handling. */
   query: string;
   response?: ExperimentWarehouseNativeExposureConfigResponseMap | null | undefined;
@@ -5557,8 +5642,12 @@ export type ExperimentActorsQueryFunnelStepBreakdown =
   | string
   | number
   | ExperimentActorsQueryFunnelStepBreakdownCase3List;
+export type ExperimentActorsQueryKind = "ExperimentActorsQuery";
 export type MultipleVariantHandling = "exclude" | "first_seen";
+export type ExperimentQueryKind = "ExperimentQuery";
 export type ExperimentMetricGoal = "increase" | "decrease";
+export type ExperimentMeanMetricKind = "ExperimentMetric";
+export type ExperimentMeanMetricMetricType = "mean";
 export type ExperimentMeanMetricResponseMap = { [key: string]: unknown | undefined };
 export type ExperimentDataWarehouseNodeFixedPropertiesItem =
   | EventPropertyFilter
@@ -5587,6 +5676,8 @@ export type ExperimentDataWarehouseNodeFixedPropertiesItem =
   | BehavioralPropertyFilter;
 export type ExperimentDataWarehouseNodeFixedPropertiesList =
   Array<ExperimentDataWarehouseNodeFixedPropertiesItem>;
+export type ExperimentDataWarehouseNodeKind = "ExperimentDataWarehouseNode";
+export type ExperimentDataWarehouseNodeMathCase7 = "hogql";
 export type ExperimentDataWarehouseNodeMath =
   | BaseMathType
   | FunnelMathType
@@ -5595,7 +5686,7 @@ export type ExperimentDataWarehouseNodeMath =
   | GroupMathType
   | ExperimentMetricMathType
   | CalendarHeatmapMathType
-  | string;
+  | ExperimentDataWarehouseNodeMathCase7;
 export type ExperimentDataWarehouseNodePropertiesItem =
   | EventPropertyFilter
   | PersonPropertyFilter
@@ -5630,7 +5721,7 @@ export interface ExperimentDataWarehouseNode {
   events_join_key?: string | undefined;
   /** Fixed properties in the query, can't be edited in the interface (e.g. scoping down by person) */
   fixedProperties?: ExperimentDataWarehouseNodeFixedPropertiesList | null | undefined;
-  kind?: string | undefined;
+  kind?: ExperimentDataWarehouseNodeKind | undefined;
   math?: ExperimentDataWarehouseNodeMath | null | undefined;
   math_group_type_index?: MathGroupTypeIndex | null | undefined;
   math_hogql?: string | null | undefined;
@@ -5648,13 +5739,14 @@ export interface ExperimentDataWarehouseNode {
   /** version of the node, used for schema migrations */
   version?: number | null | undefined;
 }
+export type ExperimentWarehouseNativeNodeKind = "ExperimentWarehouseNativeNode";
 export type ExperimentWarehouseNativeMathType = "total" | "sum";
 export type ExperimentWarehouseNativeNodeResponseMap = { [key: string]: unknown | undefined };
 export interface ExperimentWarehouseNativeNode {
   /** The direct-query source (an ExternalDataSource id) the SQL is written for. */
   connection_id: string;
   custom_name?: string | null | undefined;
-  kind?: string | undefined;
+  kind?: ExperimentWarehouseNativeNodeKind | undefined;
   /** How to aggregate the rows per entity. Defaults to `total` (row count). */
   math?: ExperimentWarehouseNativeMathType | null | undefined;
   /** The numeric column `math` reads. Required when `math` is `sum`. One SQL relation can serve several metrics, each reading a different column. */
@@ -5688,10 +5780,10 @@ export interface ExperimentMeanMetric {
   goal?: ExperimentMetricGoal | null | undefined;
   ignore_zeros?: boolean | null | undefined;
   isSharedMetric?: boolean | null | undefined;
-  kind?: string | undefined;
+  kind?: ExperimentMeanMetricKind | undefined;
   /** Winsorization lower percentile bound, as a fraction in [0, 1] (e.g. 0.01 for the 1st percentile). */
   lower_bound_percentile?: number | null | undefined;
-  metric_type?: string | undefined;
+  metric_type?: ExperimentMeanMetricMetricType | undefined;
   name?: string | null | undefined;
   response?: ExperimentMeanMetricResponseMap | null | undefined;
   sharedMetricId?: number | null | undefined;
@@ -5706,6 +5798,8 @@ export interface ExperimentMeanMetric {
   /** version of the node, used for schema migrations */
   version?: number | null | undefined;
 }
+export type ExperimentFunnelMetricKind = "ExperimentMetric";
+export type ExperimentFunnelMetricMetricType = "funnel";
 export type ExperimentFunnelMetricResponseMap = { [key: string]: unknown | undefined };
 export type ExperimentFunnelMetricSeriesItem =
   | EventsNode
@@ -5724,8 +5818,8 @@ export interface ExperimentFunnelMetric {
   funnel_order_type?: StepOrderValue | null | undefined;
   goal?: ExperimentMetricGoal | null | undefined;
   isSharedMetric?: boolean | null | undefined;
-  kind?: string | undefined;
-  metric_type?: string | undefined;
+  kind?: ExperimentFunnelMetricKind | undefined;
+  metric_type?: ExperimentFunnelMetricMetricType | undefined;
   name?: string | null | undefined;
   response?: ExperimentFunnelMetricResponseMap | null | undefined;
   series?: ExperimentFunnelMetricSeriesList | undefined;
@@ -5748,6 +5842,8 @@ export interface ExperimentMetricOutlierHandling {
   /** Winsorization upper percentile bound, as a fraction in [0, 1] (e.g. 0.99 for the 99th percentile). */
   upper_bound_percentile?: number | null | undefined;
 }
+export type ExperimentRatioMetricKind = "ExperimentMetric";
+export type ExperimentRatioMetricMetricType = "ratio";
 export type ExperimentRatioMetricNumerator =
   | EventsNode
   | ActionsNode
@@ -5763,8 +5859,8 @@ export interface ExperimentRatioMetric {
   fingerprint?: string | null | undefined;
   goal?: ExperimentMetricGoal | null | undefined;
   isSharedMetric?: boolean | null | undefined;
-  kind?: string | undefined;
-  metric_type?: string | undefined;
+  kind?: ExperimentRatioMetricKind | undefined;
+  metric_type?: ExperimentRatioMetricMetricType | undefined;
   name?: string | null | undefined;
   numerator?: ExperimentRatioMetricNumerator | undefined;
   numerator_outlier_handling?: ExperimentMetricOutlierHandling | null | undefined;
@@ -5780,10 +5876,13 @@ export type ExperimentRetentionMetricCompletionEvent =
   | EventsNode
   | ActionsNode
   | ExperimentDataWarehouseNode;
+export type ExperimentRetentionMetricKind = "ExperimentMetric";
+export type ExperimentRetentionMetricMetricType = "retention";
 export type ExperimentRetentionMetricResponseMap = { [key: string]: unknown | undefined };
+export type ExperimentExposureNodeKind = "ExperimentExposureNode";
 export type ExperimentExposureNodeResponseMap = { [key: string]: unknown | undefined };
 export interface ExperimentExposureNode {
-  kind?: string | undefined;
+  kind?: ExperimentExposureNodeKind | undefined;
   response?: ExperimentExposureNodeResponseMap | null | undefined;
   /** version of the node, used for schema migrations */
   version?: number | null | undefined;
@@ -5802,8 +5901,8 @@ export interface ExperimentRetentionMetric {
   fingerprint?: string | null | undefined;
   goal?: ExperimentMetricGoal | null | undefined;
   isSharedMetric?: boolean | null | undefined;
-  kind?: string | undefined;
-  metric_type?: string | undefined;
+  kind?: ExperimentRetentionMetricKind | undefined;
+  metric_type?: ExperimentRetentionMetricMetricType | undefined;
   name?: string | null | undefined;
   response?: ExperimentRetentionMetricResponseMap | null | undefined;
   retention_window_end?: number | undefined;
@@ -5818,6 +5917,8 @@ export interface ExperimentRetentionMetric {
   /** version of the node, used for schema migrations */
   version?: number | null | undefined;
 }
+export type ExperimentQuantileMetricKind = "ExperimentMetric";
+export type ExperimentQuantileMetricMetricType = "quantile";
 export type ExperimentQuantileMetricResponseMap = { [key: string]: unknown | undefined };
 /** Must set `math_property`, the numeric property to take the quantile of. `math` is ignored. */
 export type ExperimentQuantileMetricSource = EventsNode | ActionsNode;
@@ -5828,8 +5929,8 @@ export interface ExperimentQuantileMetric {
   fingerprint?: string | null | undefined;
   goal?: ExperimentMetricGoal | null | undefined;
   isSharedMetric?: boolean | null | undefined;
-  kind?: string | undefined;
-  metric_type?: string | undefined;
+  kind?: ExperimentQuantileMetricKind | undefined;
+  metric_type?: ExperimentQuantileMetricMetricType | undefined;
   name?: string | null | undefined;
   /** Quantile level, for example 0.9 for p90. */
   quantile: number;
@@ -5889,6 +5990,7 @@ export type ExperimentBreakdownResultBreakdownValueItem = string | number | numb
 export type ExperimentBreakdownResultBreakdownValueList =
   Array<ExperimentBreakdownResultBreakdownValueItem>;
 export type ExperimentVariantResultFrequentistConfidenceIntervalList = Array<number>;
+export type ExperimentVariantResultFrequentistMethod = "frequentist";
 export type ExperimentVariantResultFrequentistQuantileGridList = Array<number>;
 export type ExperimentVariantResultFrequentistStepCountsList = Array<number>;
 export type ExperimentVariantResultFrequentistStepSessionsItemList = Array<SessionData>;
@@ -5905,7 +6007,7 @@ export interface ExperimentVariantResultFrequentist {
   denominator_sum?: number | null | undefined;
   denominator_sum_squares?: number | null | undefined;
   key?: string | undefined;
-  method?: string | undefined;
+  method?: ExperimentVariantResultFrequentistMethod | undefined;
   number_of_samples?: number | undefined;
   numerator_denominator_sum_product?: number | null | undefined;
   /** The two-sided p-value of the variant's difference from the baseline. With sequential testing, it is the always-valid p-value. */
@@ -5922,6 +6024,7 @@ export interface ExperimentVariantResultFrequentist {
 }
 export type ExperimentBreakdownResultVariantsCase0List = Array<ExperimentVariantResultFrequentist>;
 export type ExperimentVariantResultBayesianCredibleIntervalList = Array<number>;
+export type ExperimentVariantResultBayesianMethod = "bayesian";
 export type ExperimentVariantResultBayesianQuantileGridList = Array<number>;
 export type ExperimentVariantResultBayesianStepCountsList = Array<number>;
 export type ExperimentVariantResultBayesianStepSessionsItemList = Array<SessionData>;
@@ -5940,7 +6043,7 @@ export interface ExperimentVariantResultBayesian {
   denominator_sum?: number | null | undefined;
   denominator_sum_squares?: number | null | undefined;
   key?: string | undefined;
-  method?: string | undefined;
+  method?: ExperimentVariantResultBayesianMethod | undefined;
   number_of_samples?: number | undefined;
   numerator_denominator_sum_product?: number | null | undefined;
   /** For quantile metrics: the quantile, then the lower and upper bound for each reference sample size. */
@@ -5967,6 +6070,7 @@ export interface ExperimentBreakdownResult {
   variants?: ExperimentBreakdownResultVariants | undefined;
 }
 export type ExperimentQueryResponseBreakdownResultsList = Array<ExperimentBreakdownResult>;
+export type ExperimentQueryResponseKind = "ExperimentQuery";
 export type ExperimentWarehouseNativeRowsLeftOutExposedWithoutRowsMap = {
   [key: string]: number | undefined;
 };
@@ -6005,7 +6109,7 @@ export interface ExperimentQueryResponse {
   interval_level?: number | null | undefined;
   /** Whether exposures were served from the precomputation system */
   is_precomputed?: boolean | null | undefined;
-  kind?: string | undefined;
+  kind?: ExperimentQueryResponseKind | undefined;
   /** Rows of the warehouse-native metric query that the run left out, by reason. Set by a warehouse-native run only. */
   rows_left_out?: ExperimentWarehouseNativeRowsLeftOut | null | undefined;
   variant_results?: ExperimentQueryResponseVariantResults | null | undefined;
@@ -6014,7 +6118,7 @@ export interface ExperimentQueryResponse {
 }
 export interface ExperimentQuery {
   experiment_id?: number | null | undefined;
-  kind?: string | undefined;
+  kind?: ExperimentQueryKind | undefined;
   metric?: ExperimentQueryMetric | undefined;
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
@@ -6035,7 +6139,7 @@ export interface ExperimentActorsQuery {
   /** The variant key for filtering actors. For experiments, this filters by feature flag variant (e.g., 'control', 'test'). */
   funnelStepBreakdown?: ExperimentActorsQueryFunnelStepBreakdown | null | undefined;
   includeRecordings?: boolean | null | undefined;
-  kind?: string | undefined;
+  kind?: ExperimentActorsQueryKind | undefined;
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
   /** How to handle users with multiple variant exposures. */
@@ -6047,11 +6151,12 @@ export interface ExperimentActorsQuery {
   version?: number | null | undefined;
 }
 export type StickinessActorsQueryDay = string | number;
+export type StickinessActorsQueryKind = "StickinessActorsQuery";
 export interface StickinessActorsQuery {
   compare?: Compare | null | undefined;
   day?: StickinessActorsQueryDay | null | undefined;
   includeRecordings?: boolean | null | undefined;
-  kind?: string | undefined;
+  kind?: StickinessActorsQueryKind | undefined;
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
   operator?: StickinessOperator | null | undefined;
@@ -6079,10 +6184,11 @@ export interface PathsV2ElementSelector {
   /** The edge's target path item; omit for the target column's "other" row. Edge elements only. */
   target?: PathsV2Item | null | undefined;
 }
+export type PathsV2ActorsQueryKind = "PathsV2ActorsQuery";
 export interface PathsV2ActorsQuery {
   element: PathsV2ElementSelector;
   includeRecordings?: boolean | null | undefined;
-  kind?: string | undefined;
+  kind?: PathsV2ActorsQueryKind | undefined;
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
   response?: ActorsQueryResponse | null | undefined;
@@ -6091,10 +6197,11 @@ export interface PathsV2ActorsQuery {
   /** version of the node, used for schema migrations */
   version?: number | null | undefined;
 }
+export type AccountUsersQueryKind = "AccountUsersQuery";
 export interface AccountUsersQuery {
   /** ID of the account whose users to list. */
   accountId: string;
-  kind?: string | undefined;
+  kind?: AccountUsersQueryKind | undefined;
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
   response?: ActorsQueryResponse | null | undefined;
@@ -6140,6 +6247,7 @@ export interface HogQLFilters {
   interval?: IntervalType | null | undefined;
   properties?: HogQLFiltersPropertiesList | null | undefined;
 }
+export type HogQLQueryKind = "HogQLQuery";
 export type HogQLQueryResponseColumnDescriptionsList = Array<string | null>;
 export type HogQLQueryResponseColumnFormatsList = Array<string | null>;
 export type HogQLQueryResponseColumnsList = Array<unknown>;
@@ -6215,7 +6323,7 @@ export interface HogQLQuery {
   explain?: boolean | null | undefined;
   /** Extra filters applied to query via {filters} or the column-bound {filters(expr AS key, ...)} placeholder */
   filters?: HogQLFilters | null | undefined;
-  kind?: string | undefined;
+  kind?: HogQLQueryKind | undefined;
   /** Rows to return in place of the default row limit, capped at the maximum for the query's context. Ignored when the query sets its own LIMIT, uses UNION, or runs as raw SQL. */
   limit?: number | null | undefined;
   /** The data modeling branch the query reads. Models the branch changes resolve to the branch's SQL, computed live. Only the SQL editor sets it. Insights, dashboards and endpoints read Production. */
@@ -6253,7 +6361,7 @@ export interface ActorsQuery {
   fixedProperties?: ActorsQueryFixedPropertiesList | null | undefined;
   /** Automatically include event distinct IDs for actors from a trends query. Defaults to true. */
   includeEventDistinctIds?: boolean | null | undefined;
-  kind?: string | undefined;
+  kind?: ActorsQueryKind | undefined;
   limit?: number | null | undefined;
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
@@ -6269,10 +6377,12 @@ export interface ActorsQuery {
   /** version of the node, used for schema migrations */
   version?: number | null | undefined;
 }
+export type GroupsQueryKind = "GroupsQuery";
 export type GroupsQueryOrderByList = Array<string>;
 export type GroupsQueryPropertiesItem = GroupPropertyFilter | HogQLPropertyFilter;
 export type GroupsQueryPropertiesList = Array<GroupsQueryPropertiesItem>;
 export type GroupsQueryResponseColumnsList = Array<unknown>;
+export type GroupsQueryResponseKind = "GroupsQuery";
 export type GroupsQueryResponseResultsItemList = Array<unknown>;
 export type GroupsQueryResponseResultsList = Array<GroupsQueryResponseResultsItemList>;
 export type GroupsQueryResponseTimingsList = Array<QueryTiming>;
@@ -6291,7 +6401,7 @@ export interface GroupsQueryResponse {
   hasMore?: boolean | null | undefined;
   /** Generated HogQL query. */
   hogql?: string | undefined;
-  kind?: string | undefined;
+  kind?: GroupsQueryResponseKind | undefined;
   limit?: number | undefined;
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
@@ -6316,7 +6426,7 @@ export interface GroupsQueryResponse {
 export type GroupsQuerySelectList = Array<string>;
 export interface GroupsQuery {
   group_type_index?: number | undefined;
-  kind?: string | undefined;
+  kind?: GroupsQueryKind | undefined;
   limit?: number | null | undefined;
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
@@ -6333,6 +6443,7 @@ export interface GroupsQuery {
 export type WebExternalClicksTableQueryConversionGoal =
   | ActionConversionGoal
   | CustomEventConversionGoal;
+export type WebExternalClicksTableQueryKind = "WebExternalClicksTableQuery";
 export type WebExternalClicksTableQueryOrderByItem =
   | WebAnalyticsOrderByFields
   | WebAnalyticsOrderByDirection;
@@ -6406,7 +6517,7 @@ export interface WebExternalClicksTableQuery {
   includeRevenue?: boolean | null | undefined;
   /** Interval for date range calculation (affects date_to rounding for hour vs day ranges) */
   interval?: IntervalType | null | undefined;
-  kind?: string | undefined;
+  kind?: WebExternalClicksTableQueryKind | undefined;
   limit?: number | null | undefined;
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
@@ -6426,6 +6537,7 @@ export interface WebExternalClicksTableQuery {
 }
 export type WebBotsBreakdown = "Crawler" | "Path";
 export type WebBotsTableQueryConversionGoal = ActionConversionGoal | CustomEventConversionGoal;
+export type WebBotsTableQueryKind = "WebBotsTableQuery";
 export type WebBotsTableQueryOrderByItem = WebAnalyticsOrderByFields | WebAnalyticsOrderByDirection;
 export type WebBotsTableQueryOrderByList = Array<WebBotsTableQueryOrderByItem>;
 export type WebBotsTableQueryPropertiesItem =
@@ -6490,7 +6602,7 @@ export interface WebBotsTableQuery {
   includeRevenue?: boolean | null | undefined;
   /** Interval for date range calculation (affects date_to rounding for hour vs day ranges) */
   interval?: IntervalType | null | undefined;
-  kind?: string | undefined;
+  kind?: WebBotsTableQueryKind | undefined;
   limit?: number | null | undefined;
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
@@ -6508,6 +6620,7 @@ export interface WebBotsTableQuery {
   webQueryModifiers?: WebAnalyticsQueryModifiers | null | undefined;
 }
 export type WebGoalsQueryConversionGoal = ActionConversionGoal | CustomEventConversionGoal;
+export type WebGoalsQueryKind = "WebGoalsQuery";
 export type WebGoalsQueryOrderByItem = WebAnalyticsOrderByFields | WebAnalyticsOrderByDirection;
 export type WebGoalsQueryOrderByList = Array<WebGoalsQueryOrderByItem>;
 export type WebGoalsQueryPropertiesItem =
@@ -6579,7 +6692,7 @@ export interface WebGoalsQuery {
   includeRevenue?: boolean | null | undefined;
   /** Interval for date range calculation (affects date_to rounding for hour vs day ranges) */
   interval?: IntervalType | null | undefined;
-  kind?: string | undefined;
+  kind?: WebGoalsQueryKind | undefined;
   limit?: number | null | undefined;
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
@@ -6599,6 +6712,7 @@ export interface WebGoalsQuery {
   webQueryModifiers?: WebAnalyticsQueryModifiers | null | undefined;
 }
 export type WebVitalsQueryConversionGoal = ActionConversionGoal | CustomEventConversionGoal;
+export type WebVitalsQueryKind = "WebVitalsQuery";
 export type WebVitalsQueryOrderByItem = WebAnalyticsOrderByFields | WebAnalyticsOrderByDirection;
 export type WebVitalsQueryOrderByList = Array<WebVitalsQueryOrderByItem>;
 export type WebVitalsQueryPropertiesItem =
@@ -6630,7 +6744,7 @@ export interface WebVitalsQuery {
   includeRevenue?: boolean | null | undefined;
   /** Interval for date range calculation (affects date_to rounding for hour vs day ranges) */
   interval?: IntervalType | null | undefined;
-  kind?: string | undefined;
+  kind?: WebVitalsQueryKind | undefined;
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
   orderBy?: WebVitalsQueryOrderByList | null | undefined;
@@ -6650,6 +6764,7 @@ export interface WebVitalsQuery {
 export type WebVitalsPathBreakdownQueryConversionGoal =
   | ActionConversionGoal
   | CustomEventConversionGoal;
+export type WebVitalsPathBreakdownQueryKind = "WebVitalsPathBreakdownQuery";
 export type WebVitalsMetric = "INP" | "LCP" | "CLS" | "FCP";
 export type WebVitalsPathBreakdownQueryOrderByItem =
   | WebAnalyticsOrderByFields
@@ -6725,7 +6840,7 @@ export interface WebVitalsPathBreakdownQuery {
   includeRevenue?: boolean | null | undefined;
   /** Interval for date range calculation (affects date_to rounding for hour vs day ranges) */
   interval?: IntervalType | null | undefined;
-  kind?: string | undefined;
+  kind?: WebVitalsPathBreakdownQueryKind | undefined;
   metric?: WebVitalsMetric | undefined;
   /** Drop pages with fewer samples than this in the period, so a page with a handful of slow loads does not outrank a busy page with a real problem. No floor when omitted. */
   minSamples?: number | null | undefined;
@@ -6762,6 +6877,7 @@ export type SessionAttributionGroupBy =
   | "ReferringDomain"
   | "InitialURL";
 export type SessionAttributionExplorerQueryGroupByList = Array<SessionAttributionGroupBy>;
+export type SessionAttributionExplorerQueryKind = "SessionAttributionExplorerQuery";
 export type SessionAttributionExplorerQueryResponseColumnsList = Array<unknown>;
 export type SessionAttributionExplorerQueryResponseTimingsList = Array<QueryTiming>;
 export type SessionAttributionExplorerQueryResponseTypesList = Array<unknown>;
@@ -6812,7 +6928,7 @@ export interface SessionAttributionExplorerQueryResponse {
 export interface SessionAttributionExplorerQuery {
   filters?: Filters | null | undefined;
   groupBy?: SessionAttributionExplorerQueryGroupByList | undefined;
-  kind?: string | undefined;
+  kind?: SessionAttributionExplorerQueryKind | undefined;
   limit?: number | null | undefined;
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
@@ -6878,6 +6994,7 @@ export type SessionsQueryFixedPropertiesItem =
   | PropertyGroupFilterValue
   | SessionsQueryFixedPropertiesItemCase2;
 export type SessionsQueryFixedPropertiesList = Array<SessionsQueryFixedPropertiesItem>;
+export type SessionsQueryKind = "SessionsQuery";
 export type SessionsQueryOrderByList = Array<string>;
 export type SessionsQueryPropertiesItem =
   | EventPropertyFilter
@@ -6966,7 +7083,7 @@ export interface SessionsQuery {
   filterTestAccounts?: boolean | null | undefined;
   /** Fixed properties in the query, can't be edited in the interface (e.g. scoping down by person) */
   fixedProperties?: SessionsQueryFixedPropertiesList | null | undefined;
-  kind?: string | undefined;
+  kind?: SessionsQueryKind | undefined;
   /** Number of rows to return */
   limit?: number | null | undefined;
   /** Modifiers used when performing the query */
@@ -7018,6 +7135,8 @@ export type ConversionGoalFilter1FixedPropertiesItem =
   | BehavioralPropertyFilter;
 export type ConversionGoalFilter1FixedPropertiesList =
   Array<ConversionGoalFilter1FixedPropertiesItem>;
+export type ConversionGoalFilter1Kind = "EventsNode";
+export type ConversionGoalFilter1MathCase7 = "hogql";
 export type ConversionGoalFilter1Math =
   | BaseMathType
   | FunnelMathType
@@ -7026,7 +7145,7 @@ export type ConversionGoalFilter1Math =
   | GroupMathType
   | ExperimentMetricMathType
   | CalendarHeatmapMathType
-  | string;
+  | ConversionGoalFilter1MathCase7;
 export type ConversionGoalFilter1OrderByList = Array<string>;
 export type ConversionGoalFilter1PropertiesItem =
   | EventPropertyFilter
@@ -7071,7 +7190,7 @@ export interface ConversionGoalFilter1 {
   event?: string | null | undefined;
   /** Fixed properties in the query, can't be edited in the interface (e.g. scoping down by person) */
   fixedProperties?: ConversionGoalFilter1FixedPropertiesList | null | undefined;
-  kind?: string | undefined;
+  kind?: ConversionGoalFilter1Kind | undefined;
   limit?: number | null | undefined;
   math?: ConversionGoalFilter1Math | null | undefined;
   math_group_type_index?: MathGroupTypeIndex | null | undefined;
@@ -7120,6 +7239,8 @@ export type ConversionGoalFilter2FixedPropertiesItem =
   | BehavioralPropertyFilter;
 export type ConversionGoalFilter2FixedPropertiesList =
   Array<ConversionGoalFilter2FixedPropertiesItem>;
+export type ConversionGoalFilter2Kind = "ActionsNode";
+export type ConversionGoalFilter2MathCase7 = "hogql";
 export type ConversionGoalFilter2Math =
   | BaseMathType
   | FunnelMathType
@@ -7128,7 +7249,7 @@ export type ConversionGoalFilter2Math =
   | GroupMathType
   | ExperimentMetricMathType
   | CalendarHeatmapMathType
-  | string;
+  | ConversionGoalFilter2MathCase7;
 export type ConversionGoalFilter2PropertiesItem =
   | EventPropertyFilter
   | PersonPropertyFilter
@@ -7171,7 +7292,7 @@ export interface ConversionGoalFilter2 {
   /** Fixed properties in the query, can't be edited in the interface (e.g. scoping down by person) */
   fixedProperties?: ConversionGoalFilter2FixedPropertiesList | null | undefined;
   id?: number | undefined;
-  kind?: string | undefined;
+  kind?: ConversionGoalFilter2Kind | undefined;
   math?: ConversionGoalFilter2Math | null | undefined;
   math_group_type_index?: MathGroupTypeIndex | null | undefined;
   math_hogql?: string | null | undefined;
@@ -7217,6 +7338,8 @@ export type ConversionGoalFilter3FixedPropertiesItem =
   | BehavioralPropertyFilter;
 export type ConversionGoalFilter3FixedPropertiesList =
   Array<ConversionGoalFilter3FixedPropertiesItem>;
+export type ConversionGoalFilter3Kind = "DataWarehouseNode";
+export type ConversionGoalFilter3MathCase7 = "hogql";
 export type ConversionGoalFilter3Math =
   | BaseMathType
   | FunnelMathType
@@ -7225,7 +7348,7 @@ export type ConversionGoalFilter3Math =
   | GroupMathType
   | ExperimentMetricMathType
   | CalendarHeatmapMathType
-  | string;
+  | ConversionGoalFilter3MathCase7;
 export type ConversionGoalFilter3PropertiesItem =
   | EventPropertyFilter
   | PersonPropertyFilter
@@ -7271,7 +7394,7 @@ export interface ConversionGoalFilter3 {
   fixedProperties?: ConversionGoalFilter3FixedPropertiesList | null | undefined;
   id?: string | undefined;
   id_field?: string | undefined;
-  kind?: string | undefined;
+  kind?: ConversionGoalFilter3Kind | undefined;
   math?: ConversionGoalFilter3Math | null | undefined;
   math_group_type_index?: MathGroupTypeIndex | null | undefined;
   math_hogql?: string | null | undefined;
@@ -7314,6 +7437,7 @@ export interface IntegrationFilter {
   /** Selected integration source IDs to filter by (e.g., table IDs or source map IDs) */
   integrationSourceIds?: IntegrationFilterIntegrationSourceIdsList | null | undefined;
 }
+export type MarketingAnalyticsTableQueryKind = "MarketingAnalyticsTableQuery";
 export type MarketingAnalyticsTableQueryOrderByItemItem = "ASC" | "DESC" | (string & {});
 export type MarketingAnalyticsTableQueryOrderByItemList =
   Array<MarketingAnalyticsTableQueryOrderByItemItem>;
@@ -7405,7 +7529,7 @@ export interface MarketingAnalyticsTableQuery {
   integrationFilter?: IntegrationFilter | null | undefined;
   /** Interval for date range calculation (affects date_to rounding for hour vs day ranges) */
   interval?: IntervalType | null | undefined;
-  kind?: string | undefined;
+  kind?: MarketingAnalyticsTableQueryKind | undefined;
   /** Number of rows to return */
   limit?: number | null | undefined;
   /** Modifiers used when performing the query */
@@ -7436,6 +7560,7 @@ export type MarketingAnalyticsAggregatedQueryDraftConversionGoal =
   | ConversionGoalFilter1
   | ConversionGoalFilter2
   | ConversionGoalFilter3;
+export type MarketingAnalyticsAggregatedQueryKind = "MarketingAnalyticsAggregatedQuery";
 export type MarketingAnalyticsAggregatedQueryPropertiesItem =
   | EventPropertyFilter
   | PersonPropertyFilter
@@ -7513,7 +7638,7 @@ export interface MarketingAnalyticsAggregatedQuery {
   integrationFilter?: IntegrationFilter | null | undefined;
   /** Interval for date range calculation (affects date_to rounding for hour vs day ranges) */
   interval?: IntervalType | null | undefined;
-  kind?: string | undefined;
+  kind?: MarketingAnalyticsAggregatedQueryKind | undefined;
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
   properties?: MarketingAnalyticsAggregatedQueryPropertiesList | undefined;
@@ -7544,6 +7669,7 @@ export interface ErrorTrackingIssueTagsFilter {
   /** Keys of tag definitions. Keeps the issues that have none of these tags. */
   hasNot?: ErrorTrackingIssueTagsFilterHasNotList | null | undefined;
 }
+export type ErrorTrackingQueryKind = "ErrorTrackingQuery";
 export type ErrorTrackingOrderBy =
   | "last_seen"
   | "first_seen"
@@ -7632,7 +7758,7 @@ export interface ErrorTrackingQuery {
   issueTag?: ErrorTrackingIssueTagFilter | null | undefined;
   /** Filter by issue tags. Get the keys from the issue tag definitions. The query ignores a key whose tag is off for the project. */
   issueTags?: ErrorTrackingIssueTagsFilter | null | undefined;
-  kind?: string | undefined;
+  kind?: ErrorTrackingQueryKind | undefined;
   limit?: number | null | undefined;
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
@@ -7665,6 +7791,7 @@ export interface ErrorTrackingQuery {
   withLastEvent?: boolean | null | undefined;
 }
 export type ErrorTrackingIssueCorrelationQueryEventsList = Array<string>;
+export type ErrorTrackingIssueCorrelationQueryKind = "ErrorTrackingIssueCorrelationQuery";
 export type ErrorTrackingIssueCorrelationQueryResponseColumnsList = Array<string>;
 export type ErrorTrackingIssueCorrelationQueryResponseResultsList =
   Array<ErrorTrackingCorrelatedIssue>;
@@ -7714,7 +7841,7 @@ export interface ErrorTrackingIssueCorrelationQueryResponse {
 }
 export interface ErrorTrackingIssueCorrelationQuery {
   events?: ErrorTrackingIssueCorrelationQueryEventsList | undefined;
-  kind?: string | undefined;
+  kind?: ErrorTrackingIssueCorrelationQueryKind | undefined;
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
   response?: ErrorTrackingIssueCorrelationQueryResponse | null | undefined;
@@ -7722,6 +7849,7 @@ export interface ErrorTrackingIssueCorrelationQuery {
   /** version of the node, used for schema migrations */
   version?: number | null | undefined;
 }
+export type TracesQueryKind = "TracesQuery";
 export type TracesQueryPropertiesItem =
   | EventPropertyFilter
   | PersonPropertyFilter
@@ -7793,7 +7921,7 @@ export interface TracesQuery {
   groupTypeIndex?: number | null | undefined;
   /** Include stored sentiment evaluation results for returned traces and direct generation events. */
   includeSentiment?: boolean | null | undefined;
-  kind?: string | undefined;
+  kind?: TracesQueryKind | undefined;
   limit?: number | null | undefined;
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
@@ -7811,6 +7939,7 @@ export interface TracesQuery {
   /** version of the node, used for schema migrations */
   version?: number | null | undefined;
 }
+export type TraceQueryKind = "TraceQuery";
 export type TraceQueryPropertiesItem =
   | EventPropertyFilter
   | PersonPropertyFilter
@@ -7882,7 +8011,7 @@ export interface TraceQuery {
   eventsOffset?: number | null | undefined;
   /** Include stored sentiment evaluation results for the trace and its generations. */
   includeSentiment?: boolean | null | undefined;
-  kind?: string | undefined;
+  kind?: TraceQueryKind | undefined;
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
   /** Properties configurable in the interface */
@@ -7893,6 +8022,7 @@ export interface TraceQuery {
   /** version of the node, used for schema migrations */
   version?: number | null | undefined;
 }
+export type SessionQueryKind = "SessionQuery";
 export type SessionQueryResponseColumnsList = Array<string>;
 export type SessionQueryResponseResultsList = Array<LLMTrace>;
 export type SessionQueryResponseTimingsList = Array<QueryTiming>;
@@ -7934,7 +8064,7 @@ export interface SessionQuery {
   dateRange?: DateRange | null | undefined;
   /** Include stored sentiment evaluation results for returned traces and generation events. */
   includeSentiment?: boolean | null | undefined;
-  kind?: string | undefined;
+  kind?: SessionQueryKind | undefined;
   limit?: number | null | undefined;
   /** Modifiers used when performing the query */
   modifiers?: HogQLQueryModifiers | null | undefined;
@@ -7947,6 +8077,7 @@ export interface SessionQuery {
 }
 export type EndpointsUsageBreakdown = "Endpoint" | "MaterializationType" | "ApiKey" | "Status";
 export type EndpointsUsageTableQueryEndpointNamesList = Array<string>;
+export type EndpointsUsageTableQueryKind = "EndpointsUsageTableQuery";
 export type MaterializationType = "materialized" | "inline";
 export type EndpointsUsageOrderByField =
   | "requests"
@@ -8012,7 +8143,7 @@ export interface EndpointsUsageTableQuery {
   dateRange?: DateRange | null | undefined;
   /** Filter to specific endpoints by name */
   endpointNames?: EndpointsUsageTableQueryEndpointNamesList | null | undefined;
-  kind?: string | undefined;
+  kind?: EndpointsUsageTableQueryKind | undefined;
   limit?: number | null | undefined;
   /** Filter by materialization type */
   materializationType?: MaterializationType | null | undefined;
@@ -8026,9 +8157,11 @@ export interface EndpointsUsageTableQuery {
   version?: number | null | undefined;
 }
 export type AccountsQueryAssignedToUserIdsList = Array<number>;
+export type AccountsQueryKind = "AccountsQuery";
 export type AccountsQueryMetricsList = Array<string>;
 export type AccountsQueryOrderByList = Array<string>;
 export type AccountsQueryResponseColumnsList = Array<unknown>;
+export type AccountsQueryResponseKind = "AccountsQuery";
 export type AccountsQueryResponseMetricsResultsList = Array<number | null>;
 export type AccountsQueryResponseResultsItemList = Array<unknown>;
 export type AccountsQueryResponseResultsList = Array<AccountsQueryResponseResultsItemList>;
@@ -8048,7 +8181,7 @@ export interface AccountsQueryResponse {
   hasMore?: boolean | null | undefined;
   /** Generated HogQL query. */
   hogql: string;
-  kind?: string | undefined;
+  kind?: AccountsQueryResponseKind | undefined;
   limit: number;
   /** When `metrics` is set on the query, the aggregated values in the same order. */
   metricsResults?: AccountsQueryResponseMetricsResultsList | null | undefined;
@@ -8088,7 +8221,7 @@ export interface AccountsQuery {
   filterExpression?: string | null | undefined;
   /** Include ignored accounts. Ignored accounts are hidden by default. */
   includeIgnored?: boolean | null | undefined;
-  kind?: string | undefined;
+  kind?: AccountsQueryKind | undefined;
   limit?: number | null | undefined;
   /** Aggregation expressions evaluated against the filtered account set; one value per metric is returned in `metricsResults`. When `metrics` is set without a `select`, the runner skips the regular row fetch and returns only the aggregated values. */
   metrics?: AccountsQueryMetricsList | null | undefined;
@@ -8107,12 +8240,13 @@ export interface AccountsQuery {
 export type AccountsTableQueryColumnsItem =
   | AccountsTableAccountFieldColumn
   | AccountsTableTagsColumn
-  | AccountsTableTagsColumn
+  | AccountsTableNoteCountColumn
   | AccountsTableRelationshipColumn
   | AccountsTableCustomPropertyColumn
   | AccountsTableCustomPropertyHistoryColumn;
 /** Columns to load for each account. Account identity fields are always returned. */
 export type AccountsTableQueryColumnsList = Array<AccountsTableQueryColumnsItem>;
+export type AccountsTableAccountFieldFilterKind = "account_field";
 export type AccountsTableAccountFieldOperator =
   | "exact"
   | "is_not"
@@ -8126,18 +8260,20 @@ export type AccountsTableAccountFieldOperator =
 export type AccountsTableAccountFieldFilterValuesList = Array<string>;
 export interface AccountsTableAccountFieldFilter {
   field: AccountsTableAccountField;
-  kind?: string | undefined;
+  kind?: AccountsTableAccountFieldFilterKind | undefined;
   operator: AccountsTableAccountFieldOperator;
   values?: AccountsTableAccountFieldFilterValuesList | null | undefined;
 }
+export type AccountsTableRelationshipFilterKind = "relationship";
 export type AccountsTableRelationshipOperator = "exact" | "is_not" | "is_set" | "is_not_set";
 export type AccountsTableRelationshipFilterUserIdsList = Array<number>;
 export interface AccountsTableRelationshipFilter {
   definitionId: string;
-  kind?: string | undefined;
+  kind?: AccountsTableRelationshipFilterKind | undefined;
   operator: AccountsTableRelationshipOperator;
   userIds?: AccountsTableRelationshipFilterUserIdsList | null | undefined;
 }
+export type AccountsTableCustomPropertyFilterKind = "custom_property";
 export type AccountsTableCustomPropertyOperator =
   | "exact"
   | "is_not"
@@ -8159,7 +8295,7 @@ export type AccountsTableCustomPropertyFilterValuesList =
   Array<AccountsTableCustomPropertyFilterValuesItem>;
 export interface AccountsTableCustomPropertyFilter {
   definitionId: string;
-  kind?: string | undefined;
+  kind?: AccountsTableCustomPropertyFilterKind | undefined;
   operator: AccountsTableCustomPropertyOperator;
   /** Values interpreted according to the custom property definition's display type. */
   values?: AccountsTableCustomPropertyFilterValuesList | null | undefined;
@@ -8170,71 +8306,88 @@ export type AccountsTableQueryFilterGroupsItemItem =
   | AccountsTableCustomPropertyFilter;
 export type AccountsTableQueryFilterGroupsItemList = Array<AccountsTableQueryFilterGroupsItemItem>;
 export type AccountsTableQueryFilterGroupsList = Array<AccountsTableQueryFilterGroupsItemList>;
+export type AccountsTableSearchFilterKind = "search";
 export interface AccountsTableSearchFilter {
-  kind?: string | undefined;
+  kind?: AccountsTableSearchFilterKind | undefined;
   query: string;
 }
+export type AccountsTableTagsFilterKind = "tags";
 /** Match accounts carrying any of these tag names. */
 export type AccountsTableTagsFilterTagNamesList = Array<string>;
 export interface AccountsTableTagsFilter {
-  kind?: string | undefined;
+  kind?: AccountsTableTagsFilterKind | undefined;
   /** Match accounts carrying any of these tag names. */
   tagNames: AccountsTableTagsFilterTagNamesList;
 }
+export type AccountsTableAssignedToFilterKind = "assigned_to";
 /** Match accounts where any listed user actively holds any relationship. */
 export type AccountsTableAssignedToFilterUserIdsList = Array<number>;
 export interface AccountsTableAssignedToFilter {
-  kind?: string | undefined;
+  kind?: AccountsTableAssignedToFilterKind | undefined;
   /** Match accounts where any listed user actively holds any relationship. */
   userIds: AccountsTableAssignedToFilterUserIdsList;
 }
-export type AccountsTableAssignedFilter = AccountsTableTagsColumn;
-export type AccountsTableUnassignedFilter = AccountsTableTagsColumn;
+export type AccountsTableAssignedFilterKind = "assigned";
+export interface AccountsTableAssignedFilter {
+  kind?: AccountsTableAssignedFilterKind | undefined;
+}
+export type AccountsTableUnassignedFilterKind = "unassigned";
+export interface AccountsTableUnassignedFilter {
+  kind?: AccountsTableUnassignedFilterKind | undefined;
+}
+export type AccountsTableAccountIdFilterKind = "account_id";
 export interface AccountsTableAccountIdFilter {
   accountId: string;
-  kind?: string | undefined;
+  kind?: AccountsTableAccountIdFilterKind | undefined;
 }
 export type AccountsTableQueryFiltersItem =
   | AccountsTableSearchFilter
   | AccountsTableTagsFilter
   | AccountsTableAssignedToFilter
-  | AccountsTableTagsColumn
-  | AccountsTableTagsColumn
+  | AccountsTableAssignedFilter
+  | AccountsTableUnassignedFilter
   | AccountsTableRelationshipFilter
   | AccountsTableAccountIdFilter
   | AccountsTableAccountFieldFilter
   | AccountsTableCustomPropertyFilter;
 export type AccountsTableQueryFiltersList = Array<AccountsTableQueryFiltersItem>;
-export type AccountsTableCountMetric = AccountsTableTagsColumn;
+export type AccountsTableQueryKind = "AccountsTableQuery";
+export type AccountsTableCountMetricKind = "count";
+export interface AccountsTableCountMetric {
+  kind?: AccountsTableCountMetricKind | undefined;
+}
 export type AccountsTableAggregation = "sum" | "avg" | "min" | "max" | "median";
+export type AccountsTableAggregateMetricKind = "aggregate";
 export interface AccountsTableAggregateMetric {
   aggregation: AccountsTableAggregation;
   column: AccountsTableCustomPropertyColumn;
-  kind?: string | undefined;
+  kind?: AccountsTableAggregateMetricKind | undefined;
   scale?: number | null | undefined;
 }
+export type AccountsTableCountThresholdMetricKind = "count_threshold";
 export type AccountsTableThresholdOperator = "gt" | "gte" | "lt" | "lte" | "exact" | "is_not";
 export interface AccountsTableCountThresholdMetric {
   column: AccountsTableCustomPropertyColumn;
-  kind?: string | undefined;
+  kind?: AccountsTableCountThresholdMetricKind | undefined;
   operator: AccountsTableThresholdOperator;
   value: number;
 }
 export type AccountsTableQueryMetricsItem =
-  | AccountsTableTagsColumn
+  | AccountsTableCountMetric
   | AccountsTableAggregateMetric
   | AccountsTableCountThresholdMetric;
 export type AccountsTableQueryMetricsList = Array<AccountsTableQueryMetricsItem>;
 export type AccountsTableQueryResponseColumnsItem =
   | AccountsTableAccountFieldColumn
   | AccountsTableTagsColumn
-  | AccountsTableTagsColumn
+  | AccountsTableNoteCountColumn
   | AccountsTableRelationshipColumn
   | AccountsTableCustomPropertyColumn
   | AccountsTableCustomPropertyHistoryColumn;
 export type AccountsTableQueryResponseColumnsList = Array<AccountsTableQueryResponseColumnsItem>;
 export type AccountsTableQueryResponseCustomPropertyDefinitionsList =
   Array<AccountsTableCustomPropertyDefinition>;
+export type AccountsTableQueryResponseKind = "AccountsTableQuery";
 export type AccountsTableQueryResponseMetricsResultsList = Array<number | null>;
 export type AccountsTableQueryResponseRelationshipDefinitionsList =
   Array<AccountsTableRelationshipDefinition>;
@@ -8259,7 +8412,7 @@ export interface AccountsTableQueryResponse {
   hasMore: boolean;
   /** Generated HogQL query. */
   hogql?: string | null | undefined;
-  kind?: string | undefined;
+  kind?: AccountsTableQueryResponseKind | undefined;
   limit: number;
   /** Aggregated values in the same order as the requested metrics. */
   metricsResults?: AccountsTableQueryResponseMetricsResultsList | null | undefined;
@@ -8293,7 +8446,7 @@ export interface AccountsTableQueryResponse {
 export type AccountsTableSortColumn =
   | AccountsTableAccountFieldColumn
   | AccountsTableTagsColumn
-  | AccountsTableTagsColumn
+  | AccountsTableNoteCountColumn
   | AccountsTableRelationshipColumn
   | AccountsTableCustomPropertyColumn;
 export type AccountsTableSortDirection = "asc" | "desc";
@@ -8315,7 +8468,7 @@ export interface AccountsTableQuery {
   includeChurned?: boolean | null | undefined;
   /** Include ignored accounts. Ignored accounts are hidden by default. */
   includeIgnored?: boolean | null | undefined;
-  kind?: string | undefined;
+  kind?: AccountsTableQueryKind | undefined;
   limit?: number | null | undefined;
   /** Aggregates to evaluate against the filtered account set. A metrics query skips row loading. */
   metrics?: AccountsTableQueryMetricsList | null | undefined;
@@ -8375,7 +8528,7 @@ export interface DataTableNode {
   full?: boolean | null | undefined;
   /** Columns that aren't shown in the table, even if in columns or returned data */
   hiddenColumns?: DataTableNodeHiddenColumnsList | null | undefined;
-  kind?: string | undefined;
+  kind?: DataTableNodeKind | undefined;
   /** Columns that are sticky when scrolling horizontally */
   pinnedColumns?: DataTableNodePinnedColumnsList | null | undefined;
   /** Link properties via the URL (default: false) */
@@ -8597,6 +8750,7 @@ export interface ChartSettings {
   /** Deprecated: use `[left|right]YAxisSettings`. Whether the Y axis should start at zero */
   yAxisAtZero?: boolean | null | undefined;
 }
+export type DataVisualizationNodeKind = "DataVisualizationNode";
 export type TableSettingsColumnsList = Array<ChartAxis>;
 export type ConditionalFormattingRuleBytecodeList = Array<unknown>;
 export type ColorMode = "light" | "dark";
@@ -8620,7 +8774,7 @@ export interface TableSettings {
 export interface DataVisualizationNode {
   chartSettings?: ChartSettings | null | undefined;
   display?: ChartDisplayType | null | undefined;
-  kind?: string | undefined;
+  kind?: DataVisualizationNodeKind | undefined;
   source?: HogQLQuery | undefined;
   tableSettings?: TableSettings | null | undefined;
   /** version of the node, used for schema migrations */
@@ -8637,10 +8791,11 @@ export interface CatalogMetricContext {
 }
 export type BIDateBucket = "minute" | "hour" | "day" | "week" | "month" | "quarter" | "year";
 export type DatePart = "month" | "quarter" | "day_of_week";
+export type BILocalFieldDefinition1Kind = "expression";
 export interface BILocalFieldDefinition1 {
   aggregate: boolean;
   expression: string;
-  kind?: string | undefined;
+  kind?: BILocalFieldDefinition1Kind | undefined;
 }
 export type BICategoryGroupValuesList = Array<string>;
 export interface BICategoryGroup {
@@ -8648,16 +8803,18 @@ export interface BICategoryGroup {
   values: BICategoryGroupValuesList;
 }
 export type BILocalFieldDefinition2GroupsList = Array<BICategoryGroup>;
+export type BILocalFieldDefinition2Kind = "groups";
 export interface BILocalFieldDefinition2 {
   expression: string;
   groups: BILocalFieldDefinition2GroupsList;
-  kind?: string | undefined;
+  kind?: BILocalFieldDefinition2Kind | undefined;
   other: string;
   preserveUngrouped?: boolean | null | undefined;
 }
+export type BILocalFieldDefinition3Kind = "bins";
 export interface BILocalFieldDefinition3 {
   expression: string;
-  kind?: string | undefined;
+  kind?: BILocalFieldDefinition3Kind | undefined;
   origin: number;
   width: number;
 }
@@ -8890,11 +9047,12 @@ export interface BIConfig {
   totals?: BITotals | null | undefined;
   values: BIConfigValuesList;
 }
+export type BIVisualizationNodeKind = "BIVisualizationNode";
 export interface BIVisualizationNode {
   chartSettings?: ChartSettings | null | undefined;
   config: BIConfig;
   display?: ChartDisplayType | null | undefined;
-  kind?: string | undefined;
+  kind?: BIVisualizationNodeKind | undefined;
   source: HogQLQuery;
   tableSettings?: TableSettings | null | undefined;
   /** version of the node, used for schema migrations */

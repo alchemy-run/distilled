@@ -1649,13 +1649,14 @@ export interface V1GetJitAccessConfigResponseBodyCase0 {
   state: V1GetJitAccessConfigResponseBodyCase0State;
   appliedSuccessfully?: boolean | undefined;
 }
+export type V1GetJitAccessConfigResponseBodyCase1State = "unavailable";
 export type V1GetJitAccessConfigResponseBodyCase1UnavailableReason =
   | "platform_unsupported"
   | "postgres_upgrade_required"
   | "ssl_enforcement_required"
   | "temporarily_unavailable";
 export interface V1GetJitAccessConfigResponseBodyCase1 {
-  state: string;
+  state: V1GetJitAccessConfigResponseBodyCase1State;
   unavailableReason: V1GetJitAccessConfigResponseBodyCase1UnavailableReason;
 }
 export type V1GetJitAccessConfigResponseBody =
@@ -3634,13 +3635,14 @@ export interface V1UpdateJitAccessConfigResponseBodyCase0 {
   state: V1UpdateJitAccessConfigResponseBodyCase0State;
   appliedSuccessfully?: boolean | undefined;
 }
+export type V1UpdateJitAccessConfigResponseBodyCase1State = "unavailable";
 export type V1UpdateJitAccessConfigResponseBodyCase1UnavailableReason =
   | "platform_unsupported"
   | "postgres_upgrade_required"
   | "ssl_enforcement_required"
   | "temporarily_unavailable";
 export interface V1UpdateJitAccessConfigResponseBodyCase1 {
-  state: string;
+  state: V1UpdateJitAccessConfigResponseBodyCase1State;
   unavailableReason: V1UpdateJitAccessConfigResponseBodyCase1UnavailableReason;
 }
 export type V1UpdateJitAccessConfigResponseBody =

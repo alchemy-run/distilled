@@ -136,14 +136,16 @@ export type AlertConditionType = "absolute_value" | "relative_increase" | "relat
 export interface AlertCondition {
   type?: AlertConditionType | (string & {}) | undefined;
 }
+export type TrendsAlertConfigType = "TrendsAlertConfig";
 export interface TrendsAlertConfig {
   /** When true, evaluate the current (still incomplete) time interval in addition to completed ones. */
   check_ongoing_interval?: boolean | null | undefined;
   /** Zero-based index of the series in the insight's query to monitor. */
   series_index?: number | undefined;
-  type?: string | undefined;
+  type?: TrendsAlertConfigType | (string & {}) | undefined;
 }
 export type HogQLAlertEvaluation = "last_row" | "first_row" | "any_row";
+export type HogQLAlertConfigType = "HogQLAlertConfig";
 export interface HogQLAlertConfig {
   /** Name of the result column to evaluate. When unset, the single numeric column is used (an error if the result has more than one numeric column). */
   column?: string | null | undefined;
@@ -151,17 +153,19 @@ export interface HogQLAlertConfig {
   evaluation: HogQLAlertEvaluation | (string & {});
   /** Column whose value labels the evaluated row(s) in breach messages: every row in `any_row` mode, or the single evaluated row in `last_row`/`first_row`. When unset, the first non-evaluated column is used, falling back to the row number (any_row) or the value column name (last_row/first_row). */
   label_column?: string | null | undefined;
-  type?: string | undefined;
+  type?: HogQLAlertConfigType | (string & {}) | undefined;
 }
 export type FunnelConversionMetric = "conversion_from_start" | "conversion_from_previous";
+export type FunnelsAlertConfigType = "FunnelsAlertConfig";
 export interface FunnelsAlertConfig {
   /** When true, evaluate the current (still in-progress) period; by default only completed periods are used. */
   check_ongoing_interval?: boolean | null | undefined;
   /** Zero-based step index to evaluate. Null = the last step (overall conversion). */
   funnel_step?: number | null | undefined;
   metric: FunnelConversionMetric | (string & {});
-  type?: string | undefined;
+  type?: FunnelsAlertConfigType | (string & {}) | undefined;
 }
+export type MetricsAlertConfigType = "MetricsAlertConfig";
 /** The selected values. Empty when `all` is true: All stands for every option of the variable. */
 export type MetricsDashboardVariableSelectionValuesList = Array<string>;
 export interface MetricsDashboardVariableSelection {
@@ -175,7 +179,7 @@ export type MetricsAlertConfigVariablesMap = {
 export interface MetricsAlertConfig {
   /** When true, anchor on the trailing (possibly still accumulating) bucket instead of the last complete one. */
   check_ongoing_interval?: boolean | null | undefined;
-  type?: string | undefined;
+  type?: MetricsAlertConfigType | (string & {}) | undefined;
   /** Values for the `$name` variables in the insight's query. */
   variables?: MetricsAlertConfigVariablesMap | null | undefined;
 }
@@ -193,52 +197,67 @@ export interface PreprocessingConfig {
   /** Moving average window size. 0 = no smoothing, >1 = smooth over n points (default: 0) */
   smooth_n?: number | null | undefined;
 }
+export type ZScoreDetectorConfigType = "zscore";
 export interface ZScoreDetectorConfig {
   /** Preprocessing transforms applied before detection */
   preprocessing?: PreprocessingConfig | null | undefined;
   /** Anomaly probability threshold [0-1]. Points above this probability are flagged (default: 0.9) */
   threshold?: number | null | undefined;
-  type?: string | undefined;
+  type?: ZScoreDetectorConfigType | (string & {}) | undefined;
   /** Rolling window size for calculating mean/std (default: 30) */
   window?: number | null | undefined;
 }
+export type MADDetectorConfigType = "mad";
 export interface MADDetectorConfig {
   /** Preprocessing transforms applied before detection */
   preprocessing?: PreprocessingConfig | null | undefined;
   /** Anomaly probability threshold [0-1]. Points above this probability are flagged (default: 0.9) */
   threshold?: number | null | undefined;
-  type?: string | undefined;
+  type?: MADDetectorConfigType | (string & {}) | undefined;
   /** Rolling window size for calculating median/MAD (default: 30) */
   window?: number | null | undefined;
 }
+export type IQRDetectorConfigType = "iqr";
 export interface IQRDetectorConfig {
   /** IQR multiplier for fence calculation (default: 1.5, use 3.0 for far outliers) */
   multiplier?: number | null | undefined;
   /** Preprocessing transforms applied before detection */
   preprocessing?: PreprocessingConfig | null | undefined;
-  type?: string | undefined;
+  type?: IQRDetectorConfigType | (string & {}) | undefined;
   /** Rolling window size for calculating quartiles (default: 30) */
   window?: number | null | undefined;
 }
+export type ThresholdDetectorConfigType = "threshold";
 export interface ThresholdDetectorConfig {
   /** Lower bound - values below this are anomalies */
   lower_bound?: number | null | undefined;
   /** Preprocessing transforms applied before detection */
   preprocessing?: PreprocessingConfig | null | undefined;
-  type?: string | undefined;
+  type?: ThresholdDetectorConfigType | (string & {}) | undefined;
   /** Upper bound - values above this are anomalies */
   upper_bound?: number | null | undefined;
 }
+export type ECODDetectorConfigType = "ecod";
 export interface ECODDetectorConfig {
   /** Preprocessing transforms applied before detection */
   preprocessing?: PreprocessingConfig | null | undefined;
   /** Anomaly probability threshold (default: 0.9) */
   threshold?: number | null | undefined;
-  type?: string | undefined;
+  type?: ECODDetectorConfigType | (string & {}) | undefined;
   /** Rolling window size -- how many historical data points to train on (default: based on calculation interval) */
   window?: number | null | undefined;
 }
-export type COPODDetectorConfig = ECODDetectorConfig;
+export type COPODDetectorConfigType = "copod";
+export interface COPODDetectorConfig {
+  /** Preprocessing transforms applied before detection */
+  preprocessing?: PreprocessingConfig | null | undefined;
+  /** Anomaly probability threshold (default: 0.9) */
+  threshold?: number | null | undefined;
+  type?: COPODDetectorConfigType | (string & {}) | undefined;
+  /** Rolling window size -- how many historical data points to train on (default: based on calculation interval) */
+  window?: number | null | undefined;
+}
+export type IsolationForestDetectorConfigType = "isolation_forest";
 export interface IsolationForestDetectorConfig {
   /** Number of trees in the forest (default: 100) */
   n_estimators?: number | null | undefined;
@@ -246,11 +265,12 @@ export interface IsolationForestDetectorConfig {
   preprocessing?: PreprocessingConfig | null | undefined;
   /** Anomaly probability threshold (default: 0.9) */
   threshold?: number | null | undefined;
-  type?: string | undefined;
+  type?: IsolationForestDetectorConfigType | (string & {}) | undefined;
   /** Rolling window size -- how many historical data points to train on (default: based on calculation interval) */
   window?: number | null | undefined;
 }
 export type Method = "largest" | "mean" | "median";
+export type KNNDetectorConfigType = "knn";
 export interface KNNDetectorConfig {
   /** Distance method: 'largest', 'mean', 'median' (default: 'largest') */
   method?: Method | (string & {}) | null | undefined;
@@ -260,10 +280,11 @@ export interface KNNDetectorConfig {
   preprocessing?: PreprocessingConfig | null | undefined;
   /** Anomaly probability threshold (default: 0.9) */
   threshold?: number | null | undefined;
-  type?: string | undefined;
+  type?: KNNDetectorConfigType | (string & {}) | undefined;
   /** Rolling window size -- how many historical data points to train on (default: based on calculation interval) */
   window?: number | null | undefined;
 }
+export type HBOSDetectorConfigType = "hbos";
 export interface HBOSDetectorConfig {
   /** Number of histogram bins (default: 10) */
   n_bins?: number | null | undefined;
@@ -271,10 +292,11 @@ export interface HBOSDetectorConfig {
   preprocessing?: PreprocessingConfig | null | undefined;
   /** Anomaly probability threshold (default: 0.9) */
   threshold?: number | null | undefined;
-  type?: string | undefined;
+  type?: HBOSDetectorConfigType | (string & {}) | undefined;
   /** Rolling window size -- how many historical data points to train on (default: based on calculation interval) */
   window?: number | null | undefined;
 }
+export type LOFDetectorConfigType = "lof";
 export interface LOFDetectorConfig {
   /** Number of neighbors for LOF (default: 20) */
   n_neighbors?: number | null | undefined;
@@ -282,10 +304,11 @@ export interface LOFDetectorConfig {
   preprocessing?: PreprocessingConfig | null | undefined;
   /** Anomaly probability threshold (default: 0.9) */
   threshold?: number | null | undefined;
-  type?: string | undefined;
+  type?: LOFDetectorConfigType | (string & {}) | undefined;
   /** Rolling window size -- how many historical data points to train on (default: based on calculation interval) */
   window?: number | null | undefined;
 }
+export type OCSVMDetectorConfigType = "ocsvm";
 export interface OCSVMDetectorConfig {
   /** SVM kernel type (default: "rbf") */
   kernel?: string | null | undefined;
@@ -295,41 +318,52 @@ export interface OCSVMDetectorConfig {
   preprocessing?: PreprocessingConfig | null | undefined;
   /** Anomaly probability threshold (default: 0.9) */
   threshold?: number | null | undefined;
-  type?: string | undefined;
+  type?: OCSVMDetectorConfigType | (string & {}) | undefined;
   /** Rolling window size -- how many historical data points to train on (default: based on calculation interval) */
   window?: number | null | undefined;
 }
-export type PCADetectorConfig = ECODDetectorConfig;
+export type PCADetectorConfigType = "pca";
+export interface PCADetectorConfig {
+  /** Preprocessing transforms applied before detection */
+  preprocessing?: PreprocessingConfig | null | undefined;
+  /** Anomaly probability threshold (default: 0.9) */
+  threshold?: number | null | undefined;
+  type?: PCADetectorConfigType | (string & {}) | undefined;
+  /** Rolling window size -- how many historical data points to train on (default: based on calculation interval) */
+  window?: number | null | undefined;
+}
 export type EnsembleDetectorConfigDetectorsItem =
   | ZScoreDetectorConfig
   | MADDetectorConfig
   | IQRDetectorConfig
   | ThresholdDetectorConfig
   | ECODDetectorConfig
-  | ECODDetectorConfig
+  | COPODDetectorConfig
   | IsolationForestDetectorConfig
   | KNNDetectorConfig
   | HBOSDetectorConfig
   | LOFDetectorConfig
   | OCSVMDetectorConfig
-  | ECODDetectorConfig;
+  | PCADetectorConfig;
 /** Sub-detector configurations (minimum 2) */
 export type EnsembleDetectorConfigDetectorsList = Array<EnsembleDetectorConfigDetectorsItem>;
 export type EnsembleOperator = "and" | "or";
+export type EnsembleDetectorConfigType = "ensemble";
 export interface EnsembleDetectorConfig {
   /** Sub-detector configurations (minimum 2) */
   detectors?: EnsembleDetectorConfigDetectorsList | undefined;
   /** How to combine sub-detector results */
   operator?: EnsembleOperator | (string & {}) | undefined;
-  type?: string | undefined;
+  type?: EnsembleDetectorConfigType | (string & {}) | undefined;
 }
 export type LLMDetectorModel = "claude-haiku-5-5" | "gpt-6-luna";
+export type LLMDetectorConfigType = "llm";
 export interface LLMDetectorConfig {
   /** What counts as unusual or interesting for this metric, in your own words. Optional. */
   instructions?: string | null | undefined;
   /** The model that judges each check: claude-haiku-5-5 or gpt-6-luna. Optional. When it is not set, the alert uses claude-haiku-5-5. */
   model?: LLMDetectorModel | (string & {}) | null | undefined;
-  type?: string | undefined;
+  type?: LLMDetectorConfigType | (string & {}) | undefined;
 }
 export interface ForecastSideRule {
   /** The value is at least this far from the expected value, in the series' units */
@@ -339,12 +373,13 @@ export interface ForecastSideRule {
   /** The value is beyond this forecast quantile. Above: 0.55 to 0.95 in steps of 0.05, or 0.99. Below: 0.01, or 0.05 to 0.45 in steps of 0.05. */
   quantile?: number | null | undefined;
 }
+export type ForecastDetectorConfigType = "forecast";
 export interface ForecastDetectorConfig {
   /** Rule for a value higher than expected. Omit to ignore that side. */
   above?: ForecastSideRule | null | undefined;
   /** Rule for a value lower than expected. Omit to ignore that side. */
   below?: ForecastSideRule | null | undefined;
-  type?: string | undefined;
+  type?: ForecastDetectorConfigType | (string & {}) | undefined;
 }
 /** Detector configuration types */
 export type DetectorConfig =
@@ -354,13 +389,13 @@ export type DetectorConfig =
   | IQRDetectorConfig
   | ThresholdDetectorConfig
   | ECODDetectorConfig
-  | ECODDetectorConfig
+  | COPODDetectorConfig
   | IsolationForestDetectorConfig
   | KNNDetectorConfig
   | HBOSDetectorConfig
   | LOFDetectorConfig
   | OCSVMDetectorConfig
-  | ECODDetectorConfig
+  | PCADetectorConfig
   | LLMDetectorConfig
   | ForecastDetectorConfig;
 /** * `real_time` - real_time * `every_15_minutes` - every_15_minutes * `hourly` - hourly * `daily` - daily * `weekly` - weekly * `monthly` - monthly */

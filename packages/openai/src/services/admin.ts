@@ -4145,17 +4145,11 @@ export interface OrganizationWebhookEventTypeListResource {
   /** The webhook event types available to the authenticated organization. */
   data: OrganizationWebhookEventTypeListResourceDataList;
 }
-export type ListPlatformWorkloadIdentityFederationRulesRequestOrderCase0 = "asc";
-export type ListPlatformWorkloadIdentityFederationRulesRequestOrderCase1 = "desc";
-export type ListPlatformWorkloadIdentityFederationRulesRequestOrder =
-  | ListPlatformWorkloadIdentityFederationRulesRequestOrderCase0
-  | (string & {})
-  | ListPlatformWorkloadIdentityFederationRulesRequestOrderCase1
-  | (string & {});
+export type ListPlatformWorkloadIdentityFederationRulesRequestOrder = "asc" | "desc";
 export interface ListPlatformWorkloadIdentityFederationRulesRequest {
   workload_identity_provider_id: string;
   limit?: number | undefined;
-  order?: ListPlatformWorkloadIdentityFederationRulesRequestOrder | undefined;
+  order?: ListPlatformWorkloadIdentityFederationRulesRequestOrder | (string & {}) | undefined;
   after?: string | undefined;
   service_account_id?: string | undefined;
 }
@@ -4168,16 +4162,10 @@ export interface PlatformFederationRuleListResource {
   last_id: string | null;
   has_more: boolean;
 }
-export type ListPlatformWorkloadIdentityProvidersRequestOrderCase0 = "asc";
-export type ListPlatformWorkloadIdentityProvidersRequestOrderCase1 = "desc";
-export type ListPlatformWorkloadIdentityProvidersRequestOrder =
-  | ListPlatformWorkloadIdentityProvidersRequestOrderCase0
-  | (string & {})
-  | ListPlatformWorkloadIdentityProvidersRequestOrderCase1
-  | (string & {});
+export type ListPlatformWorkloadIdentityProvidersRequestOrder = "asc" | "desc";
 export interface ListPlatformWorkloadIdentityProvidersRequest {
   limit?: number | undefined;
-  order?: ListPlatformWorkloadIdentityProvidersRequestOrder | undefined;
+  order?: ListPlatformWorkloadIdentityProvidersRequestOrder | (string & {}) | undefined;
   after?: string | undefined;
 }
 export type PlatformProviderListResourceObject = "list";
@@ -5052,8 +5040,8 @@ export const addGroupUser: API.OperationMethod<
   AddGroupUserError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3776, __c118, 0) as any as S.Schema<AddGroupUserRequest>,
-  output: __S(3777, __c118, 1) as any as S.Schema<GroupUserAssignment>,
+  input: __S(3744, __c117, 0) as any as S.Schema<AddGroupUserRequest>,
+  output: __S(3745, __c117, 1) as any as S.Schema<GroupUserAssignment>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -5070,8 +5058,8 @@ export const addProjectGroup: API.OperationMethod<
   AddProjectGroupError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4192, __c131, 0) as any as S.Schema<AddProjectGroupRequest>,
-  output: __S(4224, __c132, 0) as any as S.Schema<ProjectGroup>,
+  input: __S(4160, __c130, 0) as any as S.Schema<AddProjectGroupRequest>,
+  output: __S(4192, __c131, 0) as any as S.Schema<ProjectGroup>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -5088,8 +5076,8 @@ export const archiveProject: API.OperationMethod<
   ArchiveProjectError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4640, __c145, 0) as any as S.Schema<ArchiveProjectRequest>,
-  output: __S(4673, __c146, 1) as any as S.Schema<Project>,
+  input: __S(4608, __c144, 0) as any as S.Schema<ArchiveProjectRequest>,
+  output: __S(4641, __c145, 1) as any as S.Schema<Project>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -5106,8 +5094,8 @@ export const assignGroupRole: API.OperationMethod<
   AssignGroupRoleError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5024, __c157, 0) as any as S.Schema<AssignGroupRoleRequest>,
-  output: __S(5057, __c158, 1) as any as S.Schema<GroupRoleAssignment>,
+  input: __S(4992, __c156, 0) as any as S.Schema<AssignGroupRoleRequest>,
+  output: __S(5025, __c157, 1) as any as S.Schema<GroupRoleAssignment>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -5124,8 +5112,8 @@ export const assignProjectGroupRole: API.OperationMethod<
   AssignProjectGroupRoleError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5568, __c174, 0) as any as S.Schema<AssignProjectGroupRoleRequest>,
-  output: __S(5057, __c158, 1) as any as S.Schema<GroupRoleAssignment>,
+  input: __S(5536, __c173, 0) as any as S.Schema<AssignProjectGroupRoleRequest>,
+  output: __S(5025, __c157, 1) as any as S.Schema<GroupRoleAssignment>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -5142,8 +5130,8 @@ export const assignProjectUserRole: API.OperationMethod<
   AssignProjectUserRoleError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6048, __c189, 0) as any as S.Schema<AssignProjectUserRoleRequest>,
-  output: __S(6080, __c190, 0) as any as S.Schema<UserRoleAssignment>,
+  input: __S(6016, __c188, 0) as any as S.Schema<AssignProjectUserRoleRequest>,
+  output: __S(6048, __c189, 0) as any as S.Schema<UserRoleAssignment>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -5160,8 +5148,8 @@ export const assignUserRole: API.OperationMethod<
   AssignUserRoleError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6688, __c209, 0) as any as S.Schema<AssignUserRoleRequest>,
-  output: __S(6080, __c190, 0) as any as S.Schema<UserRoleAssignment>,
+  input: __S(6656, __c208, 0) as any as S.Schema<AssignUserRoleRequest>,
+  output: __S(6048, __c189, 0) as any as S.Schema<UserRoleAssignment>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -5178,8 +5166,8 @@ export const createAdminApiKey: API.OperationMethod<
   CreateAdminApiKeyError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7104, __c222, 0) as any as S.Schema<CreateAdminApiKeyRequest>,
-  output: __S(7105, __c222, 1) as any as S.Schema<CreateAdminApiKeyResponse>,
+  input: __S(7072, __c221, 0) as any as S.Schema<CreateAdminApiKeyRequest>,
+  output: __S(7073, __c221, 1) as any as S.Schema<CreateAdminApiKeyResponse>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -5232,8 +5220,8 @@ export const createExternalStorageConfiguration: API.OperationMethod<
   CreateExternalStorageConfigurationError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1221, __c38, 5) as any as S.Schema<CreateExternalStorageConfigurationRequest>,
-  output: __S(1224, __c38, 8) as any as S.Schema<ExternalStorageCreateResource>,
+  input: __S(1189, __c37, 5) as any as S.Schema<CreateExternalStorageConfigurationRequest>,
+  output: __S(1192, __c37, 8) as any as S.Schema<ExternalStorageCreateResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -5250,8 +5238,8 @@ export const createGroup: API.OperationMethod<
   CreateGroupError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c52, 0) as any as S.Schema<CreateGroupRequest>,
-  output: __S(1696, __c53, 0) as any as S.Schema<GroupResponse>,
+  input: __S(1632, __c51, 0) as any as S.Schema<CreateGroupRequest>,
+  output: __S(1664, __c52, 0) as any as S.Schema<GroupResponse>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -5268,8 +5256,8 @@ export const createHealthAlertRule: API.OperationMethod<
   CreateHealthAlertRuleError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c64, 0) as any as S.Schema<CreateHealthAlertRuleRequest>,
-  output: __S(2153, __c67, 9) as any as S.Schema<HealthAlertRuleResource>,
+  input: __S(2016, __c63, 0) as any as S.Schema<CreateHealthAlertRuleRequest>,
+  output: __S(2121, __c66, 9) as any as S.Schema<HealthAlertRuleResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -5286,8 +5274,8 @@ export const createOrganizationSpendAlert: API.OperationMethod<
   CreateOrganizationSpendAlertError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2560, __c80, 0) as any as S.Schema<CreateOrganizationSpendAlertRequest>,
-  output: __S(2624, __c82, 0) as any as S.Schema<OrganizationSpendAlert>,
+  input: __S(2528, __c79, 0) as any as S.Schema<CreateOrganizationSpendAlertRequest>,
+  output: __S(2592, __c81, 0) as any as S.Schema<OrganizationSpendAlert>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -5304,8 +5292,8 @@ export const createOrganizationWebhookEndpoint: API.OperationMethod<
   CreateOrganizationWebhookEndpointError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3008, __c94, 0) as any as S.Schema<CreateOrganizationWebhookEndpointRequest>,
-  output: __S(3040, __c95, 0) as any as S.Schema<OrganizationWebhookEndpointWithSecretResource>,
+  input: __S(2976, __c93, 0) as any as S.Schema<CreateOrganizationWebhookEndpointRequest>,
+  output: __S(3008, __c94, 0) as any as S.Schema<OrganizationWebhookEndpointWithSecretResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -5323,11 +5311,11 @@ export const createPlatformWorkloadIdentityFederationRule: API.OperationMethod<
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3392,
-    __c106,
+    3360,
+    __c105,
     0,
   ) as any as S.Schema<CreatePlatformWorkloadIdentityFederationRuleRequest>,
-  output: __S(3461, __c108, 5) as any as S.Schema<PlatformFederationRule>,
+  output: __S(3429, __c107, 5) as any as S.Schema<PlatformFederationRule>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -5344,8 +5332,8 @@ export const createPlatformWorkloadIdentityProvider: API.OperationMethod<
   CreatePlatformWorkloadIdentityProviderError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3648, __c114, 0) as any as S.Schema<CreatePlatformWorkloadIdentityProviderRequest>,
-  output: __S(3717, __c116, 5) as any as S.Schema<PlatformProvider>,
+  input: __S(3616, __c113, 0) as any as S.Schema<CreatePlatformWorkloadIdentityProviderRequest>,
+  output: __S(3685, __c115, 5) as any as S.Schema<PlatformProvider>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -5362,8 +5350,8 @@ export const createProject: API.OperationMethod<
   CreateProjectError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3744, __c117, 0) as any as S.Schema<CreateProjectRequest>,
-  output: __S(4673, __c146, 1) as any as S.Schema<Project>,
+  input: __S(3712, __c116, 0) as any as S.Schema<CreateProjectRequest>,
+  output: __S(4641, __c145, 1) as any as S.Schema<Project>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -5380,8 +5368,8 @@ export const createProjectHealthAlertRule: API.OperationMethod<
   CreateProjectHealthAlertRuleError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3808, __c119, 0) as any as S.Schema<CreateProjectHealthAlertRuleRequest>,
-  output: __S(2153, __c67, 9) as any as S.Schema<HealthAlertRuleResource>,
+  input: __S(3776, __c118, 0) as any as S.Schema<CreateProjectHealthAlertRuleRequest>,
+  output: __S(2121, __c66, 9) as any as S.Schema<HealthAlertRuleResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -5398,8 +5386,8 @@ export const createProjectRole: API.OperationMethod<
   CreateProjectRoleError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3840, __c120, 0) as any as S.Schema<CreateProjectRoleRequest>,
-  output: __S(5088, __c159, 0) as any as S.Schema<Role>,
+  input: __S(3808, __c119, 0) as any as S.Schema<CreateProjectRoleRequest>,
+  output: __S(5056, __c158, 0) as any as S.Schema<Role>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -5416,8 +5404,8 @@ export const createProjectServiceAccount: API.OperationMethod<
   CreateProjectServiceAccountError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3872, __c121, 0) as any as S.Schema<CreateProjectServiceAccountRequest>,
-  output: __S(3873, __c121, 1) as any as S.Schema<ProjectServiceAccountCreateResponse>,
+  input: __S(3840, __c120, 0) as any as S.Schema<CreateProjectServiceAccountRequest>,
+  output: __S(3841, __c120, 1) as any as S.Schema<ProjectServiceAccountCreateResponse>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -5434,8 +5422,8 @@ export const createProjectSpendAlert: API.OperationMethod<
   CreateProjectSpendAlertError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3904, __c122, 0) as any as S.Schema<CreateProjectSpendAlertRequest>,
-  output: __S(2624, __c82, 0) as any as S.Schema<ProjectSpendAlert>,
+  input: __S(3872, __c121, 0) as any as S.Schema<CreateProjectSpendAlertRequest>,
+  output: __S(2592, __c81, 0) as any as S.Schema<ProjectSpendAlert>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -5452,8 +5440,8 @@ export const createProjectUser: API.OperationMethod<
   CreateProjectUserError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3936, __c123, 0) as any as S.Schema<CreateProjectUserRequest>,
-  output: __S(3968, __c124, 0) as any as S.Schema<ProjectUser>,
+  input: __S(3904, __c122, 0) as any as S.Schema<CreateProjectUserRequest>,
+  output: __S(3936, __c123, 0) as any as S.Schema<ProjectUser>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -5470,8 +5458,8 @@ export const createRole: API.OperationMethod<
   CreateRoleError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4000, __c125, 0) as any as S.Schema<CreateRoleRequest>,
-  output: __S(5088, __c159, 0) as any as S.Schema<Role>,
+  input: __S(3968, __c124, 0) as any as S.Schema<CreateRoleRequest>,
+  output: __S(5056, __c158, 0) as any as S.Schema<Role>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -5488,7 +5476,7 @@ export const deactivateOrganizationCertificates: API.OperationMethod<
   DeactivateOrganizationCertificatesError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4032, __c126, 0) as any as S.Schema<DeactivateOrganizationCertificatesRequest>,
+  input: __S(4000, __c125, 0) as any as S.Schema<DeactivateOrganizationCertificatesRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<OrganizationCertificateDeactivationResponse>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
@@ -5506,7 +5494,7 @@ export const deactivateProjectCertificates: API.OperationMethod<
   DeactivateProjectCertificatesError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4064, __c127, 0) as any as S.Schema<DeactivateProjectCertificatesRequest>,
+  input: __S(4032, __c126, 0) as any as S.Schema<DeactivateProjectCertificatesRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<OrganizationProjectCertificateDeactivationResponse>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
@@ -5524,8 +5512,8 @@ export const deleteAdminApiKey: API.OperationMethod<
   DeleteAdminApiKeyError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4096, __c128, 0) as any as S.Schema<DeleteAdminApiKeyRequest>,
-  output: __S(4128, __c129, 0) as any as S.Schema<DeleteAdminApiKeyResponse>,
+  input: __S(4064, __c127, 0) as any as S.Schema<DeleteAdminApiKeyRequest>,
+  output: __S(4096, __c128, 0) as any as S.Schema<DeleteAdminApiKeyResponse>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -5542,8 +5530,8 @@ export const deleteCertificate: API.OperationMethod<
   DeleteCertificateError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4160, __c130, 0) as any as S.Schema<DeleteCertificateRequest>,
-  output: __S(4161, __c130, 1) as any as S.Schema<DeleteCertificateResponse>,
+  input: __S(4128, __c129, 0) as any as S.Schema<DeleteCertificateRequest>,
+  output: __S(4129, __c129, 1) as any as S.Schema<DeleteCertificateResponse>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -5560,7 +5548,7 @@ export const deleteExternalKey: API.OperationMethod<
   DeleteExternalKeyError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4256, __c133, 0) as any as S.Schema<DeleteExternalKeyRequest>,
+  input: __S(4224, __c132, 0) as any as S.Schema<DeleteExternalKeyRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<ExternalKeyResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
@@ -5578,8 +5566,8 @@ export const deleteExternalStorageConfiguration: API.OperationMethod<
   DeleteExternalStorageConfigurationError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4288, __c134, 0) as any as S.Schema<DeleteExternalStorageConfigurationRequest>,
-  output: __S(4320, __c135, 0) as any as S.Schema<ExternalStorageDeletedResource>,
+  input: __S(4256, __c133, 0) as any as S.Schema<DeleteExternalStorageConfigurationRequest>,
+  output: __S(4288, __c134, 0) as any as S.Schema<ExternalStorageDeletedResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -5596,8 +5584,8 @@ export const deleteGroup: API.OperationMethod<
   DeleteGroupError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4352, __c136, 0) as any as S.Schema<DeleteGroupRequest>,
-  output: __S(4320, __c135, 0) as any as S.Schema<GroupDeletedResource>,
+  input: __S(4320, __c135, 0) as any as S.Schema<DeleteGroupRequest>,
+  output: __S(4288, __c134, 0) as any as S.Schema<GroupDeletedResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -5614,8 +5602,8 @@ export const deleteHealthAlertRule: API.OperationMethod<
   DeleteHealthAlertRuleError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4384, __c137, 0) as any as S.Schema<DeleteHealthAlertRuleRequest>,
-  output: __S(4128, __c129, 0) as any as S.Schema<DeletedHealthAlertRuleResource>,
+  input: __S(4352, __c136, 0) as any as S.Schema<DeleteHealthAlertRuleRequest>,
+  output: __S(4096, __c128, 0) as any as S.Schema<DeletedHealthAlertRuleResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -5632,8 +5620,8 @@ export const deleteInvite: API.OperationMethod<
   DeleteInviteError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4416, __c138, 0) as any as S.Schema<DeleteInviteRequest>,
-  output: __S(4320, __c135, 0) as any as S.Schema<InviteDeleteResponse>,
+  input: __S(4384, __c137, 0) as any as S.Schema<DeleteInviteRequest>,
+  output: __S(4288, __c134, 0) as any as S.Schema<InviteDeleteResponse>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -5650,8 +5638,8 @@ export const deleteOrganizationSpendAlert: API.OperationMethod<
   DeleteOrganizationSpendAlertError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4448, __c139, 0) as any as S.Schema<DeleteOrganizationSpendAlertRequest>,
-  output: __S(4128, __c129, 0) as any as S.Schema<OrganizationSpendAlertDeletedResource>,
+  input: __S(4416, __c138, 0) as any as S.Schema<DeleteOrganizationSpendAlertRequest>,
+  output: __S(4096, __c128, 0) as any as S.Schema<OrganizationSpendAlertDeletedResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -5668,8 +5656,8 @@ export const deleteOrganizationSpendLimit: API.OperationMethod<
   DeleteOrganizationSpendLimitError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4480, __c140, 0) as any as S.Schema<DeleteOrganizationSpendLimitRequest>,
-  output: __S(4512, __c141, 0) as any as S.Schema<OrganizationSpendLimitDeletedResource>,
+  input: __S(4448, __c139, 0) as any as S.Schema<DeleteOrganizationSpendLimitRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<OrganizationSpendLimitDeletedResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -5686,8 +5674,8 @@ export const deleteOrganizationWebhookEndpoint: API.OperationMethod<
   DeleteOrganizationWebhookEndpointError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4544, __c142, 0) as any as S.Schema<DeleteOrganizationWebhookEndpointRequest>,
-  output: __S(4128, __c129, 0) as any as S.Schema<OrganizationDeletedWebhookEndpointResource>,
+  input: __S(4512, __c141, 0) as any as S.Schema<DeleteOrganizationWebhookEndpointRequest>,
+  output: __S(4096, __c128, 0) as any as S.Schema<OrganizationDeletedWebhookEndpointResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -5705,11 +5693,11 @@ export const deletePlatformWorkloadIdentityFederationRule: API.OperationMethod<
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4576,
-    __c143,
+    4544,
+    __c142,
     0,
   ) as any as S.Schema<DeletePlatformWorkloadIdentityFederationRuleRequest>,
-  output: __S(4320, __c135, 0) as any as S.Schema<PlatformFederationRuleDeletedResource>,
+  output: __S(4288, __c134, 0) as any as S.Schema<PlatformFederationRuleDeletedResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -5726,8 +5714,8 @@ export const deletePlatformWorkloadIdentityProvider: API.OperationMethod<
   DeletePlatformWorkloadIdentityProviderError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4608, __c144, 0) as any as S.Schema<DeletePlatformWorkloadIdentityProviderRequest>,
-  output: __S(4320, __c135, 0) as any as S.Schema<PlatformProviderDeletedResource>,
+  input: __S(4576, __c143, 0) as any as S.Schema<DeletePlatformWorkloadIdentityProviderRequest>,
+  output: __S(4288, __c134, 0) as any as S.Schema<PlatformProviderDeletedResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -5744,8 +5732,8 @@ export const deleteProjectApiKey: API.OperationMethod<
   DeleteProjectApiKeyError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4704, __c147, 0) as any as S.Schema<DeleteProjectApiKeyRequest>,
-  output: __S(4320, __c135, 0) as any as S.Schema<ProjectApiKeyDeleteResponse>,
+  input: __S(4672, __c146, 0) as any as S.Schema<DeleteProjectApiKeyRequest>,
+  output: __S(4288, __c134, 0) as any as S.Schema<ProjectApiKeyDeleteResponse>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -5762,8 +5750,8 @@ export const deleteProjectHealthAlertRule: API.OperationMethod<
   DeleteProjectHealthAlertRuleError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4736, __c148, 0) as any as S.Schema<DeleteProjectHealthAlertRuleRequest>,
-  output: __S(4128, __c129, 0) as any as S.Schema<DeletedHealthAlertRuleResource>,
+  input: __S(4704, __c147, 0) as any as S.Schema<DeleteProjectHealthAlertRuleRequest>,
+  output: __S(4096, __c128, 0) as any as S.Schema<DeletedHealthAlertRuleResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -5780,8 +5768,8 @@ export const deleteProjectModelPermissions: API.OperationMethod<
   DeleteProjectModelPermissionsError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4768, __c149, 0) as any as S.Schema<DeleteProjectModelPermissionsRequest>,
-  output: __S(4512, __c141, 0) as any as S.Schema<ProjectModelPermissionsDeleteResponse>,
+  input: __S(4736, __c148, 0) as any as S.Schema<DeleteProjectModelPermissionsRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<ProjectModelPermissionsDeleteResponse>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -5798,8 +5786,8 @@ export const deleteProjectRole: API.OperationMethod<
   DeleteProjectRoleError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4800, __c150, 0) as any as S.Schema<DeleteProjectRoleRequest>,
-  output: __S(4320, __c135, 0) as any as S.Schema<RoleDeletedResource>,
+  input: __S(4768, __c149, 0) as any as S.Schema<DeleteProjectRoleRequest>,
+  output: __S(4288, __c134, 0) as any as S.Schema<RoleDeletedResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -5816,8 +5804,8 @@ export const deleteProjectServiceAccount: API.OperationMethod<
   DeleteProjectServiceAccountError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4832, __c151, 0) as any as S.Schema<DeleteProjectServiceAccountRequest>,
-  output: __S(4320, __c135, 0) as any as S.Schema<ProjectServiceAccountDeleteResponse>,
+  input: __S(4800, __c150, 0) as any as S.Schema<DeleteProjectServiceAccountRequest>,
+  output: __S(4288, __c134, 0) as any as S.Schema<ProjectServiceAccountDeleteResponse>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -5834,8 +5822,8 @@ export const deleteProjectSpendAlert: API.OperationMethod<
   DeleteProjectSpendAlertError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4864, __c152, 0) as any as S.Schema<DeleteProjectSpendAlertRequest>,
-  output: __S(4128, __c129, 0) as any as S.Schema<ProjectSpendAlertDeletedResource>,
+  input: __S(4832, __c151, 0) as any as S.Schema<DeleteProjectSpendAlertRequest>,
+  output: __S(4096, __c128, 0) as any as S.Schema<ProjectSpendAlertDeletedResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -5852,8 +5840,8 @@ export const deleteProjectSpendLimit: API.OperationMethod<
   DeleteProjectSpendLimitError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4896, __c153, 0) as any as S.Schema<DeleteProjectSpendLimitRequest>,
-  output: __S(4512, __c141, 0) as any as S.Schema<ProjectSpendLimitDeletedResource>,
+  input: __S(4864, __c152, 0) as any as S.Schema<DeleteProjectSpendLimitRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<ProjectSpendLimitDeletedResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -5870,8 +5858,8 @@ export const deleteProjectUser: API.OperationMethod<
   DeleteProjectUserError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4928, __c154, 0) as any as S.Schema<DeleteProjectUserRequest>,
-  output: __S(4320, __c135, 0) as any as S.Schema<ProjectUserDeleteResponse>,
+  input: __S(4896, __c153, 0) as any as S.Schema<DeleteProjectUserRequest>,
+  output: __S(4288, __c134, 0) as any as S.Schema<ProjectUserDeleteResponse>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -5888,8 +5876,8 @@ export const deleteRole: API.OperationMethod<
   DeleteRoleError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4960, __c155, 0) as any as S.Schema<DeleteRoleRequest>,
-  output: __S(4320, __c135, 0) as any as S.Schema<RoleDeletedResource>,
+  input: __S(4928, __c154, 0) as any as S.Schema<DeleteRoleRequest>,
+  output: __S(4288, __c134, 0) as any as S.Schema<RoleDeletedResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -5906,8 +5894,8 @@ export const deleteUser: API.OperationMethod<
   DeleteUserError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4992, __c156, 0) as any as S.Schema<DeleteUserRequest>,
-  output: __S(4320, __c135, 0) as any as S.Schema<UserDeleteResponse>,
+  input: __S(4960, __c155, 0) as any as S.Schema<DeleteUserRequest>,
+  output: __S(4288, __c134, 0) as any as S.Schema<UserDeleteResponse>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -5924,8 +5912,8 @@ export const getAdminApiKey: API.OperationMethod<
   GetAdminApiKeyError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5120, __c160, 0) as any as S.Schema<GetAdminApiKeyRequest>,
-  output: __S(5152, __c161, 0) as any as S.Schema<AdminApiKey>,
+  input: __S(5088, __c159, 0) as any as S.Schema<GetAdminApiKeyRequest>,
+  output: __S(5120, __c160, 0) as any as S.Schema<AdminApiKey>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -5944,8 +5932,8 @@ export const getAudioSpeechesUsage: API.PaginatedOperationMethod<
   UsageTimeBucket
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(5184, __c162, 0) as any as S.Schema<GetAudioSpeechesUsageRequest>,
-    output: __S(5231, __c163, 15) as any as S.Schema<UsageResponse>,
+    input: __S(5152, __c161, 0) as any as S.Schema<GetAudioSpeechesUsageRequest>,
+    output: __S(5199, __c162, 15) as any as S.Schema<UsageResponse>,
     errors: [],
     serviceErrors: OpenAIServiceErrors,
     protocol: OpenAIAdminProtocol,
@@ -5973,8 +5961,8 @@ export const getAudioTranscriptionsUsage: API.PaginatedOperationMethod<
   UsageTimeBucket
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(5248, __c164, 0) as any as S.Schema<GetAudioTranscriptionsUsageRequest>,
-    output: __S(5231, __c163, 15) as any as S.Schema<UsageResponse>,
+    input: __S(5216, __c163, 0) as any as S.Schema<GetAudioTranscriptionsUsageRequest>,
+    output: __S(5199, __c162, 15) as any as S.Schema<UsageResponse>,
     errors: [],
     serviceErrors: OpenAIServiceErrors,
     protocol: OpenAIAdminProtocol,
@@ -6000,8 +5988,8 @@ export const getCertificate: API.OperationMethod<
   GetCertificateError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5280, __c165, 0) as any as S.Schema<GetCertificateRequest>,
-  output: __S(5313, __c166, 1) as any as S.Schema<Certificate>,
+  input: __S(5248, __c164, 0) as any as S.Schema<GetCertificateRequest>,
+  output: __S(5281, __c165, 1) as any as S.Schema<Certificate>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -6020,8 +6008,8 @@ export const getCodeInterpreterSessionsUsage: API.PaginatedOperationMethod<
   UsageTimeBucket
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(5344, __c167, 0) as any as S.Schema<GetCodeInterpreterSessionsUsageRequest>,
-    output: __S(5231, __c163, 15) as any as S.Schema<UsageResponse>,
+    input: __S(5312, __c166, 0) as any as S.Schema<GetCodeInterpreterSessionsUsageRequest>,
+    output: __S(5199, __c162, 15) as any as S.Schema<UsageResponse>,
     errors: [],
     serviceErrors: OpenAIServiceErrors,
     protocol: OpenAIAdminProtocol,
@@ -6049,8 +6037,8 @@ export const getCompletionsUsage: API.PaginatedOperationMethod<
   UsageTimeBucket
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(5376, __c168, 0) as any as S.Schema<GetCompletionsUsageRequest>,
-    output: __S(5231, __c163, 15) as any as S.Schema<UsageResponse>,
+    input: __S(5344, __c167, 0) as any as S.Schema<GetCompletionsUsageRequest>,
+    output: __S(5199, __c162, 15) as any as S.Schema<UsageResponse>,
     errors: [],
     serviceErrors: OpenAIServiceErrors,
     protocol: OpenAIAdminProtocol,
@@ -6078,8 +6066,8 @@ export const getCosts: API.PaginatedOperationMethod<
   PublicOrganizationCostBucketModel
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(5408, __c169, 0) as any as S.Schema<GetCostsRequest>,
-    output: __S(5414, __c169, 6) as any as S.Schema<PublicOrganizationCostsResource>,
+    input: __S(5376, __c168, 0) as any as S.Schema<GetCostsRequest>,
+    output: __S(5382, __c168, 6) as any as S.Schema<PublicOrganizationCostsResource>,
     errors: [],
     serviceErrors: OpenAIServiceErrors,
     protocol: OpenAIAdminProtocol,
@@ -6107,8 +6095,8 @@ export const getDecisionsUsage: API.PaginatedOperationMethod<
   DecisionsUsageBucket
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(5472, __c171, 0) as any as S.Schema<GetDecisionsUsageRequest>,
-    output: __S(5477, __c171, 5) as any as S.Schema<PublicDecisionsUsageResponseResource>,
+    input: __S(5440, __c170, 0) as any as S.Schema<GetDecisionsUsageRequest>,
+    output: __S(5445, __c170, 5) as any as S.Schema<PublicDecisionsUsageResponseResource>,
     errors: [],
     serviceErrors: OpenAIServiceErrors,
     protocol: OpenAIAdminProtocol,
@@ -6136,8 +6124,8 @@ export const getEmbeddingsUsage: API.PaginatedOperationMethod<
   UsageTimeBucket
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(5504, __c172, 0) as any as S.Schema<GetEmbeddingsUsageRequest>,
-    output: __S(5231, __c163, 15) as any as S.Schema<UsageResponse>,
+    input: __S(5472, __c171, 0) as any as S.Schema<GetEmbeddingsUsageRequest>,
+    output: __S(5199, __c162, 15) as any as S.Schema<UsageResponse>,
     errors: [],
     serviceErrors: OpenAIServiceErrors,
     protocol: OpenAIAdminProtocol,
@@ -6163,7 +6151,7 @@ export const getExternalKey: API.OperationMethod<
   GetExternalKeyError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5536, __c173, 0) as any as S.Schema<GetExternalKeyRequest>,
+  input: __S(5504, __c172, 0) as any as S.Schema<GetExternalKeyRequest>,
   output: __S(736, __c23, 0) as any as S.Schema<ExternalKeyResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
@@ -6181,8 +6169,8 @@ export const getExternalStorageConfiguration: API.OperationMethod<
   GetExternalStorageConfigurationError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5600, __c175, 0) as any as S.Schema<GetExternalStorageConfigurationRequest>,
-  output: __S(5634, __c176, 2) as any as S.Schema<ExternalStorageResponse>,
+  input: __S(5568, __c174, 0) as any as S.Schema<GetExternalStorageConfigurationRequest>,
+  output: __S(5602, __c175, 2) as any as S.Schema<ExternalStorageResponse>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -6201,8 +6189,8 @@ export const getFileSearchCallsUsage: API.PaginatedOperationMethod<
   UsageTimeBucket
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(5664, __c177, 0) as any as S.Schema<GetFileSearchCallsUsageRequest>,
-    output: __S(5231, __c163, 15) as any as S.Schema<UsageResponse>,
+    input: __S(5632, __c176, 0) as any as S.Schema<GetFileSearchCallsUsageRequest>,
+    output: __S(5199, __c162, 15) as any as S.Schema<UsageResponse>,
     errors: [],
     serviceErrors: OpenAIServiceErrors,
     protocol: OpenAIAdminProtocol,
@@ -6228,8 +6216,8 @@ export const getGroup: API.OperationMethod<
   GetGroupError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5696, __c178, 0) as any as S.Schema<GetGroupRequest>,
-  output: __S(1696, __c53, 0) as any as S.Schema<GroupResponse>,
+  input: __S(5664, __c177, 0) as any as S.Schema<GetGroupRequest>,
+  output: __S(1664, __c52, 0) as any as S.Schema<GroupResponse>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -6246,8 +6234,8 @@ export const getGroupRole: API.OperationMethod<
   GetGroupRoleError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5728, __c179, 0) as any as S.Schema<GetGroupRoleRequest>,
-  output: __S(5762, __c180, 2) as any as S.Schema<AssignedRoleDetails>,
+  input: __S(5696, __c178, 0) as any as S.Schema<GetGroupRoleRequest>,
+  output: __S(5730, __c179, 2) as any as S.Schema<AssignedRoleDetails>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -6264,8 +6252,8 @@ export const getGroupUser: API.OperationMethod<
   GetGroupUserError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5792, __c181, 0) as any as S.Schema<GetGroupUserRequest>,
-  output: __S(5793, __c181, 1) as any as S.Schema<GroupMemberUser>,
+  input: __S(5760, __c180, 0) as any as S.Schema<GetGroupUserRequest>,
+  output: __S(5761, __c180, 1) as any as S.Schema<GroupMemberUser>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -6282,8 +6270,8 @@ export const getHealthAlert: API.OperationMethod<
   GetHealthAlertError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5824, __c182, 0) as any as S.Schema<GetHealthAlertRequest>,
-  output: __S(5863, __c183, 7) as any as S.Schema<HealthAlertResource>,
+  input: __S(5792, __c181, 0) as any as S.Schema<GetHealthAlertRequest>,
+  output: __S(5831, __c182, 7) as any as S.Schema<HealthAlertResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -6300,8 +6288,8 @@ export const getHealthAlertRule: API.OperationMethod<
   GetHealthAlertRuleError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5888, __c184, 0) as any as S.Schema<GetHealthAlertRuleRequest>,
-  output: __S(2153, __c67, 9) as any as S.Schema<HealthAlertRuleResource>,
+  input: __S(5856, __c183, 0) as any as S.Schema<GetHealthAlertRuleRequest>,
+  output: __S(2121, __c66, 9) as any as S.Schema<HealthAlertRuleResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -6320,8 +6308,8 @@ export const getImagesUsage: API.PaginatedOperationMethod<
   UsageTimeBucket
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(5920, __c185, 0) as any as S.Schema<GetImagesUsageRequest>,
-    output: __S(5231, __c163, 15) as any as S.Schema<UsageResponse>,
+    input: __S(5888, __c184, 0) as any as S.Schema<GetImagesUsageRequest>,
+    output: __S(5199, __c162, 15) as any as S.Schema<UsageResponse>,
     errors: [],
     serviceErrors: OpenAIServiceErrors,
     protocol: OpenAIAdminProtocol,
@@ -6347,8 +6335,8 @@ export const getInvite: API.OperationMethod<
   GetInviteError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5952, __c186, 0) as any as S.Schema<GetInviteRequest>,
-  output: __S(5986, __c187, 2) as any as S.Schema<Invite>,
+  input: __S(5920, __c185, 0) as any as S.Schema<GetInviteRequest>,
+  output: __S(5954, __c186, 2) as any as S.Schema<Invite>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -6367,8 +6355,8 @@ export const getModerationsUsage: API.PaginatedOperationMethod<
   UsageTimeBucket
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(6016, __c188, 0) as any as S.Schema<GetModerationsUsageRequest>,
-    output: __S(5231, __c163, 15) as any as S.Schema<UsageResponse>,
+    input: __S(5984, __c187, 0) as any as S.Schema<GetModerationsUsageRequest>,
+    output: __S(5199, __c162, 15) as any as S.Schema<UsageResponse>,
     errors: [],
     serviceErrors: OpenAIServiceErrors,
     protocol: OpenAIAdminProtocol,
@@ -6394,8 +6382,8 @@ export const getOrganizationApiKeyExpiryPolicy: API.OperationMethod<
   GetOrganizationApiKeyExpiryPolicyError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6144, __c192, 0) as any as S.Schema<GetOrganizationApiKeyExpiryPolicyRequest>,
-  output: __S(6145, __c192, 1) as any as S.Schema<OrganizationApiKeyExpiryPolicyResource>,
+  input: __S(6112, __c191, 0) as any as S.Schema<GetOrganizationApiKeyExpiryPolicyRequest>,
+  output: __S(6113, __c191, 1) as any as S.Schema<OrganizationApiKeyExpiryPolicyResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -6412,8 +6400,8 @@ export const getOrganizationApiKeySettings: API.OperationMethod<
   GetOrganizationApiKeySettingsError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6176, __c193, 0) as any as S.Schema<GetOrganizationApiKeySettingsRequest>,
-  output: __S(6210, __c194, 2) as any as S.Schema<OrganizationApiKeySettingsResource>,
+  input: __S(6144, __c192, 0) as any as S.Schema<GetOrganizationApiKeySettingsRequest>,
+  output: __S(6178, __c193, 2) as any as S.Schema<OrganizationApiKeySettingsResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -6430,8 +6418,8 @@ export const getOrganizationDataRetention: API.OperationMethod<
   GetOrganizationDataRetentionError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6240, __c195, 0) as any as S.Schema<GetOrganizationDataRetentionRequest>,
-  output: __S(6272, __c196, 0) as any as S.Schema<OrganizationDataRetention>,
+  input: __S(6208, __c194, 0) as any as S.Schema<GetOrganizationDataRetentionRequest>,
+  output: __S(6240, __c195, 0) as any as S.Schema<OrganizationDataRetention>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -6448,8 +6436,8 @@ export const getOrganizationProfile: API.OperationMethod<
   GetOrganizationProfileError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6304, __c197, 0) as any as S.Schema<GetOrganizationProfileRequest>,
-  output: __S(6336, __c198, 0) as any as S.Schema<TypedOrganizationResource>,
+  input: __S(6272, __c196, 0) as any as S.Schema<GetOrganizationProfileRequest>,
+  output: __S(6304, __c197, 0) as any as S.Schema<TypedOrganizationResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -6466,8 +6454,8 @@ export const getOrganizationServiceTierSettings: API.OperationMethod<
   GetOrganizationServiceTierSettingsError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6368, __c199, 0) as any as S.Schema<GetOrganizationServiceTierSettingsRequest>,
-  output: __S(6400, __c200, 0) as any as S.Schema<OrganizationServiceTierSettingsResource>,
+  input: __S(6336, __c198, 0) as any as S.Schema<GetOrganizationServiceTierSettingsRequest>,
+  output: __S(6368, __c199, 0) as any as S.Schema<OrganizationServiceTierSettingsResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -6484,8 +6472,8 @@ export const getOrganizationSpendAlert: API.OperationMethod<
   GetOrganizationSpendAlertError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6432, __c201, 0) as any as S.Schema<GetOrganizationSpendAlertRequest>,
-  output: __S(2624, __c82, 0) as any as S.Schema<OrganizationSpendAlert>,
+  input: __S(6400, __c200, 0) as any as S.Schema<GetOrganizationSpendAlertRequest>,
+  output: __S(2592, __c81, 0) as any as S.Schema<OrganizationSpendAlert>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -6502,8 +6490,8 @@ export const getOrganizationSpendLimit: API.OperationMethod<
   GetOrganizationSpendLimitError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6464, __c202, 0) as any as S.Schema<GetOrganizationSpendLimitRequest>,
-  output: __S(6496, __c203, 0) as any as S.Schema<OrganizationSpendLimitResource>,
+  input: __S(6432, __c201, 0) as any as S.Schema<GetOrganizationSpendLimitRequest>,
+  output: __S(6464, __c202, 0) as any as S.Schema<OrganizationSpendLimitResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -6520,8 +6508,8 @@ export const getOrganizationTextWatermarkingSettings: API.OperationMethod<
   GetOrganizationTextWatermarkingSettingsError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6528, __c204, 0) as any as S.Schema<GetOrganizationTextWatermarkingSettingsRequest>,
-  output: __S(6560, __c205, 0) as any as S.Schema<OrganizationTextWatermarkingResource>,
+  input: __S(6496, __c203, 0) as any as S.Schema<GetOrganizationTextWatermarkingSettingsRequest>,
+  output: __S(6528, __c204, 0) as any as S.Schema<OrganizationTextWatermarkingResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -6538,8 +6526,8 @@ export const getOrganizationWebhookEndpoint: API.OperationMethod<
   GetOrganizationWebhookEndpointError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6592, __c206, 0) as any as S.Schema<GetOrganizationWebhookEndpointRequest>,
-  output: __S(6624, __c207, 0) as any as S.Schema<OrganizationWebhookEndpointBody>,
+  input: __S(6560, __c205, 0) as any as S.Schema<GetOrganizationWebhookEndpointRequest>,
+  output: __S(6592, __c206, 0) as any as S.Schema<OrganizationWebhookEndpointBody>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -6556,8 +6544,8 @@ export const getPlatformWorkloadIdentityFederationRule: API.OperationMethod<
   GetPlatformWorkloadIdentityFederationRuleError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6656, __c208, 0) as any as S.Schema<GetPlatformWorkloadIdentityFederationRuleRequest>,
-  output: __S(3461, __c108, 5) as any as S.Schema<PlatformFederationRule>,
+  input: __S(6624, __c207, 0) as any as S.Schema<GetPlatformWorkloadIdentityFederationRuleRequest>,
+  output: __S(3429, __c107, 5) as any as S.Schema<PlatformFederationRule>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -6574,8 +6562,8 @@ export const getPlatformWorkloadIdentityProvider: API.OperationMethod<
   GetPlatformWorkloadIdentityProviderError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6720, __c210, 0) as any as S.Schema<GetPlatformWorkloadIdentityProviderRequest>,
-  output: __S(3717, __c116, 5) as any as S.Schema<PlatformProvider>,
+  input: __S(6688, __c209, 0) as any as S.Schema<GetPlatformWorkloadIdentityProviderRequest>,
+  output: __S(3685, __c115, 5) as any as S.Schema<PlatformProvider>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -6592,8 +6580,8 @@ export const getProject: API.OperationMethod<
   GetProjectError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6752, __c211, 0) as any as S.Schema<GetProjectRequest>,
-  output: __S(4673, __c146, 1) as any as S.Schema<Project>,
+  input: __S(6720, __c210, 0) as any as S.Schema<GetProjectRequest>,
+  output: __S(4641, __c145, 1) as any as S.Schema<Project>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -6610,8 +6598,8 @@ export const getProjectApiKey: API.OperationMethod<
   GetProjectApiKeyError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6784, __c212, 0) as any as S.Schema<GetProjectApiKeyRequest>,
-  output: __S(6819, __c213, 3) as any as S.Schema<ProjectApiKey>,
+  input: __S(6752, __c211, 0) as any as S.Schema<GetProjectApiKeyRequest>,
+  output: __S(6787, __c212, 3) as any as S.Schema<ProjectApiKey>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -6628,8 +6616,8 @@ export const getProjectApiKeyExpiryPolicy: API.OperationMethod<
   GetProjectApiKeyExpiryPolicyError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6848, __c214, 0) as any as S.Schema<GetProjectApiKeyExpiryPolicyRequest>,
-  output: __S(6850, __c214, 2) as any as S.Schema<ProjectApiKeyExpiryPolicyResource>,
+  input: __S(6816, __c213, 0) as any as S.Schema<GetProjectApiKeyExpiryPolicyRequest>,
+  output: __S(6818, __c213, 2) as any as S.Schema<ProjectApiKeyExpiryPolicyResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -6646,8 +6634,8 @@ export const getProjectDataRetention: API.OperationMethod<
   GetProjectDataRetentionError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6880, __c215, 0) as any as S.Schema<GetProjectDataRetentionRequest>,
-  output: __S(6272, __c196, 0) as any as S.Schema<ProjectDataRetention>,
+  input: __S(6848, __c214, 0) as any as S.Schema<GetProjectDataRetentionRequest>,
+  output: __S(6240, __c195, 0) as any as S.Schema<ProjectDataRetention>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -6664,8 +6652,8 @@ export const getProjectGroup: API.OperationMethod<
   GetProjectGroupError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6912, __c216, 0) as any as S.Schema<GetProjectGroupRequest>,
-  output: __S(4224, __c132, 0) as any as S.Schema<ProjectGroup>,
+  input: __S(6880, __c215, 0) as any as S.Schema<GetProjectGroupRequest>,
+  output: __S(4192, __c131, 0) as any as S.Schema<ProjectGroup>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -6682,8 +6670,8 @@ export const getProjectGroupRole: API.OperationMethod<
   GetProjectGroupRoleError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6944, __c217, 0) as any as S.Schema<GetProjectGroupRoleRequest>,
-  output: __S(5762, __c180, 2) as any as S.Schema<AssignedRoleDetails>,
+  input: __S(6912, __c216, 0) as any as S.Schema<GetProjectGroupRoleRequest>,
+  output: __S(5730, __c179, 2) as any as S.Schema<AssignedRoleDetails>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -6700,8 +6688,8 @@ export const getProjectHealthAlert: API.OperationMethod<
   GetProjectHealthAlertError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6976, __c218, 0) as any as S.Schema<GetProjectHealthAlertRequest>,
-  output: __S(5863, __c183, 7) as any as S.Schema<HealthAlertResource>,
+  input: __S(6944, __c217, 0) as any as S.Schema<GetProjectHealthAlertRequest>,
+  output: __S(5831, __c182, 7) as any as S.Schema<HealthAlertResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -6718,8 +6706,8 @@ export const getProjectHealthAlertRule: API.OperationMethod<
   GetProjectHealthAlertRuleError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7008, __c219, 0) as any as S.Schema<GetProjectHealthAlertRuleRequest>,
-  output: __S(2153, __c67, 9) as any as S.Schema<HealthAlertRuleResource>,
+  input: __S(6976, __c218, 0) as any as S.Schema<GetProjectHealthAlertRuleRequest>,
+  output: __S(2121, __c66, 9) as any as S.Schema<HealthAlertRuleResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -6736,8 +6724,8 @@ export const getProjectHostedToolPermissions: API.OperationMethod<
   GetProjectHostedToolPermissionsError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7040, __c220, 0) as any as S.Schema<GetProjectHostedToolPermissionsRequest>,
-  output: __S(7072, __c221, 0) as any as S.Schema<ProjectHostedToolPermissions>,
+  input: __S(7008, __c219, 0) as any as S.Schema<GetProjectHostedToolPermissionsRequest>,
+  output: __S(7040, __c220, 0) as any as S.Schema<ProjectHostedToolPermissions>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -6754,8 +6742,8 @@ export const getProjectModelPermissions: API.OperationMethod<
   GetProjectModelPermissionsError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7168, __c224, 0) as any as S.Schema<GetProjectModelPermissionsRequest>,
-  output: __S(7200, __c225, 0) as any as S.Schema<ProjectModelPermissions>,
+  input: __S(7136, __c223, 0) as any as S.Schema<GetProjectModelPermissionsRequest>,
+  output: __S(7168, __c224, 0) as any as S.Schema<ProjectModelPermissions>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -6772,8 +6760,8 @@ export const getProjectRole: API.OperationMethod<
   GetProjectRoleError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7232, __c226, 0) as any as S.Schema<GetProjectRoleRequest>,
-  output: __S(5088, __c159, 0) as any as S.Schema<Role>,
+  input: __S(7200, __c225, 0) as any as S.Schema<GetProjectRoleRequest>,
+  output: __S(5056, __c158, 0) as any as S.Schema<Role>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -6790,8 +6778,8 @@ export const getProjectServiceAccount: API.OperationMethod<
   GetProjectServiceAccountError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7264, __c227, 0) as any as S.Schema<GetProjectServiceAccountRequest>,
-  output: __S(7296, __c228, 0) as any as S.Schema<ProjectServiceAccount>,
+  input: __S(7232, __c226, 0) as any as S.Schema<GetProjectServiceAccountRequest>,
+  output: __S(7264, __c227, 0) as any as S.Schema<ProjectServiceAccount>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -6808,8 +6796,8 @@ export const getProjectServiceTierSettings: API.OperationMethod<
   GetProjectServiceTierSettingsError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7328, __c229, 0) as any as S.Schema<GetProjectServiceTierSettingsRequest>,
-  output: __S(7360, __c230, 0) as any as S.Schema<ProjectServiceTierSettingsResource>,
+  input: __S(7296, __c228, 0) as any as S.Schema<GetProjectServiceTierSettingsRequest>,
+  output: __S(7328, __c229, 0) as any as S.Schema<ProjectServiceTierSettingsResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -6826,8 +6814,8 @@ export const getProjectSpendAlert: API.OperationMethod<
   GetProjectSpendAlertError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7392, __c231, 0) as any as S.Schema<GetProjectSpendAlertRequest>,
-  output: __S(2624, __c82, 0) as any as S.Schema<ProjectSpendAlert>,
+  input: __S(7360, __c230, 0) as any as S.Schema<GetProjectSpendAlertRequest>,
+  output: __S(2592, __c81, 0) as any as S.Schema<ProjectSpendAlert>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -6844,8 +6832,8 @@ export const getProjectSpendLimit: API.OperationMethod<
   GetProjectSpendLimitError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7424, __c232, 0) as any as S.Schema<GetProjectSpendLimitRequest>,
-  output: __S(6496, __c203, 0) as any as S.Schema<ProjectSpendLimitResource>,
+  input: __S(7392, __c231, 0) as any as S.Schema<GetProjectSpendLimitRequest>,
+  output: __S(6464, __c202, 0) as any as S.Schema<ProjectSpendLimitResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -6862,8 +6850,8 @@ export const getProjectTextWatermarkingSettings: API.OperationMethod<
   GetProjectTextWatermarkingSettingsError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7456, __c233, 0) as any as S.Schema<GetProjectTextWatermarkingSettingsRequest>,
-  output: __S(7488, __c234, 0) as any as S.Schema<ProjectTextWatermarkingResource>,
+  input: __S(7424, __c232, 0) as any as S.Schema<GetProjectTextWatermarkingSettingsRequest>,
+  output: __S(7456, __c233, 0) as any as S.Schema<ProjectTextWatermarkingResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -6880,8 +6868,8 @@ export const getProjectUser: API.OperationMethod<
   GetProjectUserError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7520, __c235, 0) as any as S.Schema<GetProjectUserRequest>,
-  output: __S(3968, __c124, 0) as any as S.Schema<ProjectUser>,
+  input: __S(7488, __c234, 0) as any as S.Schema<GetProjectUserRequest>,
+  output: __S(3936, __c123, 0) as any as S.Schema<ProjectUser>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -6898,8 +6886,8 @@ export const getProjectUserRole: API.OperationMethod<
   GetProjectUserRoleError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7552, __c236, 0) as any as S.Schema<GetProjectUserRoleRequest>,
-  output: __S(5762, __c180, 2) as any as S.Schema<AssignedRoleDetails>,
+  input: __S(7520, __c235, 0) as any as S.Schema<GetProjectUserRoleRequest>,
+  output: __S(5730, __c179, 2) as any as S.Schema<AssignedRoleDetails>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -6916,8 +6904,8 @@ export const getRole: API.OperationMethod<
   GetRoleError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7584, __c237, 0) as any as S.Schema<GetRoleRequest>,
-  output: __S(5088, __c159, 0) as any as S.Schema<Role>,
+  input: __S(7552, __c236, 0) as any as S.Schema<GetRoleRequest>,
+  output: __S(5056, __c158, 0) as any as S.Schema<Role>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -6935,7 +6923,7 @@ export const getUser: API.OperationMethod<
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c10, 0) as any as S.Schema<GetUserRequest>,
-  output: __S(6116, __c191, 4) as any as S.Schema<User>,
+  output: __S(6084, __c190, 4) as any as S.Schema<User>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -6953,7 +6941,7 @@ export const getUserRole: API.OperationMethod<
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<GetUserRoleRequest>,
-  output: __S(5762, __c180, 2) as any as S.Schema<AssignedRoleDetails>,
+  output: __S(5730, __c179, 2) as any as S.Schema<AssignedRoleDetails>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -6973,7 +6961,7 @@ export const getVectorStoresUsage: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(384, __c12, 0) as any as S.Schema<GetVectorStoresUsageRequest>,
-    output: __S(5231, __c163, 15) as any as S.Schema<UsageResponse>,
+    output: __S(5199, __c162, 15) as any as S.Schema<UsageResponse>,
     errors: [],
     serviceErrors: OpenAIServiceErrors,
     protocol: OpenAIAdminProtocol,
@@ -7002,7 +6990,7 @@ export const getWebSearchCallsUsage: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(416, __c13, 0) as any as S.Schema<GetWebSearchCallsUsageRequest>,
-    output: __S(5231, __c163, 15) as any as S.Schema<UsageResponse>,
+    output: __S(5199, __c162, 15) as any as S.Schema<UsageResponse>,
     errors: [],
     serviceErrors: OpenAIServiceErrors,
     protocol: OpenAIAdminProtocol,
@@ -7029,7 +7017,7 @@ export const inviteUser: API.OperationMethod<
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(448, __c14, 0) as any as S.Schema<InviteUserRequest>,
-  output: __S(5986, __c187, 2) as any as S.Schema<Invite>,
+  output: __S(5954, __c186, 2) as any as S.Schema<Invite>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -7456,8 +7444,8 @@ export const listPlatformWorkloadIdentityProviders: API.PaginatedOperationMethod
   PlatformProvider
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1184, __c37, 0) as any as S.Schema<ListPlatformWorkloadIdentityProvidersRequest>,
-    output: __S(1186, __c37, 2) as any as S.Schema<PlatformProviderListResource>,
+    input: __S(1152, __c36, 0) as any as S.Schema<ListPlatformWorkloadIdentityProvidersRequest>,
+    output: __S(1154, __c36, 2) as any as S.Schema<PlatformProviderListResource>,
     errors: [],
     serviceErrors: OpenAIServiceErrors,
     protocol: OpenAIAdminProtocol,
@@ -7486,8 +7474,8 @@ export const listProjectApiKeys: API.PaginatedOperationMethod<
   ProjectApiKey
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1280, __c40, 0) as any as S.Schema<ListProjectApiKeysRequest>,
-    output: __S(1282, __c40, 2) as any as S.Schema<ProjectApiKeyListResponse>,
+    input: __S(1248, __c39, 0) as any as S.Schema<ListProjectApiKeysRequest>,
+    output: __S(1250, __c39, 2) as any as S.Schema<ProjectApiKeyListResponse>,
     errors: [],
     serviceErrors: OpenAIServiceErrors,
     protocol: OpenAIAdminProtocol,
@@ -7516,7 +7504,7 @@ export const listProjectCertificates: API.PaginatedOperationMethod<
   OrganizationProjectCertificate
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1312, __c41, 0) as any as S.Schema<ListProjectCertificatesRequest>,
+    input: __S(1280, __c40, 0) as any as S.Schema<ListProjectCertificatesRequest>,
     output: __S(960, __c30, 0) as any as S.Schema<ListProjectCertificatesResponse>,
     errors: [],
     serviceErrors: OpenAIServiceErrors,
@@ -7546,7 +7534,7 @@ export const listProjectGroupRoleAssignments: API.PaginatedOperationMethod<
   AssignedRoleDetails
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1344, __c42, 0) as any as S.Schema<ListProjectGroupRoleAssignmentsRequest>,
+    input: __S(1312, __c41, 0) as any as S.Schema<ListProjectGroupRoleAssignmentsRequest>,
     output: __S(673, __c21, 1) as any as S.Schema<RoleListResource>,
     errors: [],
     serviceErrors: OpenAIServiceErrors,
@@ -7575,8 +7563,8 @@ export const listProjectGroups: API.PaginatedOperationMethod<
   ProjectGroup
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1376, __c43, 0) as any as S.Schema<ListProjectGroupsRequest>,
-    output: __S(1378, __c43, 2) as any as S.Schema<ProjectGroupListResource>,
+    input: __S(1344, __c42, 0) as any as S.Schema<ListProjectGroupsRequest>,
+    output: __S(1346, __c42, 2) as any as S.Schema<ProjectGroupListResource>,
     errors: [],
     serviceErrors: OpenAIServiceErrors,
     protocol: OpenAIAdminProtocol,
@@ -7604,7 +7592,7 @@ export const listProjectHealthAlertRules: API.PaginatedOperationMethod<
   HealthAlertRuleResource
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1408, __c44, 0) as any as S.Schema<ListProjectHealthAlertRulesRequest>,
+    input: __S(1376, __c43, 0) as any as S.Schema<ListProjectHealthAlertRulesRequest>,
     output: __S(865, __c27, 1) as any as S.Schema<HealthAlertRulePageResource>,
     errors: [],
     serviceErrors: OpenAIServiceErrors,
@@ -7633,8 +7621,8 @@ export const listProjectRateLimits: API.PaginatedOperationMethod<
   ProjectRateLimit
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1440, __c45, 0) as any as S.Schema<ListProjectRateLimitsRequest>,
-    output: __S(1442, __c45, 2) as any as S.Schema<ProjectRateLimitListResponse>,
+    input: __S(1408, __c44, 0) as any as S.Schema<ListProjectRateLimitsRequest>,
+    output: __S(1410, __c44, 2) as any as S.Schema<ProjectRateLimitListResponse>,
     errors: [],
     serviceErrors: OpenAIServiceErrors,
     protocol: OpenAIAdminProtocol,
@@ -7663,8 +7651,8 @@ export const listProjectRoles: API.PaginatedOperationMethod<
   Role
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1504, __c47, 0) as any as S.Schema<ListProjectRolesRequest>,
-    output: __S(1537, __c48, 1) as any as S.Schema<PublicRoleListResource>,
+    input: __S(1472, __c46, 0) as any as S.Schema<ListProjectRolesRequest>,
+    output: __S(1505, __c47, 1) as any as S.Schema<PublicRoleListResource>,
     errors: [],
     serviceErrors: OpenAIServiceErrors,
     protocol: OpenAIAdminProtocol,
@@ -7692,8 +7680,8 @@ export const listProjects: API.PaginatedOperationMethod<
   Project
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1568, __c49, 0) as any as S.Schema<ListProjectsRequest>,
-    output: __S(1570, __c49, 2) as any as S.Schema<ProjectListResponse>,
+    input: __S(1536, __c48, 0) as any as S.Schema<ListProjectsRequest>,
+    output: __S(1538, __c48, 2) as any as S.Schema<ProjectListResponse>,
     errors: [],
     serviceErrors: OpenAIServiceErrors,
     protocol: OpenAIAdminProtocol,
@@ -7722,8 +7710,8 @@ export const listProjectServiceAccounts: API.PaginatedOperationMethod<
   ProjectServiceAccount
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1600, __c50, 0) as any as S.Schema<ListProjectServiceAccountsRequest>,
-    output: __S(1602, __c50, 2) as any as S.Schema<ProjectServiceAccountListResponse>,
+    input: __S(1568, __c49, 0) as any as S.Schema<ListProjectServiceAccountsRequest>,
+    output: __S(1570, __c49, 2) as any as S.Schema<ProjectServiceAccountListResponse>,
     errors: [],
     serviceErrors: OpenAIServiceErrors,
     protocol: OpenAIAdminProtocol,
@@ -7752,7 +7740,7 @@ export const listProjectSpendAlerts: API.PaginatedOperationMethod<
   ProjectSpendAlert
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1632, __c51, 0) as any as S.Schema<ListProjectSpendAlertsRequest>,
+    input: __S(1600, __c50, 0) as any as S.Schema<ListProjectSpendAlertsRequest>,
     output: __S(1025, __c32, 1) as any as S.Schema<ProjectSpendAlertListResource>,
     errors: [],
     serviceErrors: OpenAIServiceErrors,
@@ -7782,7 +7770,7 @@ export const listProjectUserRoleAssignments: API.PaginatedOperationMethod<
   AssignedRoleDetails
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1728, __c54, 0) as any as S.Schema<ListProjectUserRoleAssignmentsRequest>,
+    input: __S(1696, __c53, 0) as any as S.Schema<ListProjectUserRoleAssignmentsRequest>,
     output: __S(673, __c21, 1) as any as S.Schema<RoleListResource>,
     errors: [],
     serviceErrors: OpenAIServiceErrors,
@@ -7811,8 +7799,8 @@ export const listProjectUsers: API.PaginatedOperationMethod<
   ProjectUser
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1760, __c55, 0) as any as S.Schema<ListProjectUsersRequest>,
-    output: __S(1762, __c55, 2) as any as S.Schema<ProjectUserListResponse>,
+    input: __S(1728, __c54, 0) as any as S.Schema<ListProjectUsersRequest>,
+    output: __S(1730, __c54, 2) as any as S.Schema<ProjectUserListResponse>,
     errors: [],
     serviceErrors: OpenAIServiceErrors,
     protocol: OpenAIAdminProtocol,
@@ -7841,8 +7829,8 @@ export const listRoles: API.PaginatedOperationMethod<
   Role
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1792, __c56, 0) as any as S.Schema<ListRolesRequest>,
-    output: __S(1537, __c48, 1) as any as S.Schema<PublicRoleListResource>,
+    input: __S(1760, __c55, 0) as any as S.Schema<ListRolesRequest>,
+    output: __S(1505, __c47, 1) as any as S.Schema<PublicRoleListResource>,
     errors: [],
     serviceErrors: OpenAIServiceErrors,
     protocol: OpenAIAdminProtocol,
@@ -7870,7 +7858,7 @@ export const listUserRoleAssignments: API.PaginatedOperationMethod<
   AssignedRoleDetails
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1824, __c57, 0) as any as S.Schema<ListUserRoleAssignmentsRequest>,
+    input: __S(1792, __c56, 0) as any as S.Schema<ListUserRoleAssignmentsRequest>,
     output: __S(673, __c21, 1) as any as S.Schema<RoleListResource>,
     errors: [],
     serviceErrors: OpenAIServiceErrors,
@@ -7899,8 +7887,8 @@ export const listUsers: API.PaginatedOperationMethod<
   User
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1856, __c58, 0) as any as S.Schema<ListUsersRequest>,
-    output: __S(1858, __c58, 2) as any as S.Schema<UserListResponse>,
+    input: __S(1824, __c57, 0) as any as S.Schema<ListUsersRequest>,
+    output: __S(1826, __c57, 2) as any as S.Schema<UserListResponse>,
     errors: [],
     serviceErrors: OpenAIServiceErrors,
     protocol: OpenAIAdminProtocol,
@@ -7927,8 +7915,8 @@ export const modifyCertificate: API.OperationMethod<
   ModifyCertificateError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c59, 0) as any as S.Schema<ModifyCertificateRequest>,
-  output: __S(5313, __c166, 1) as any as S.Schema<Certificate>,
+  input: __S(1856, __c58, 0) as any as S.Schema<ModifyCertificateRequest>,
+  output: __S(5281, __c165, 1) as any as S.Schema<Certificate>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -7945,8 +7933,8 @@ export const modifyProject: API.OperationMethod<
   ModifyProjectError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1921, __c60, 1) as any as S.Schema<ModifyProjectRequest>,
-  output: __S(4673, __c146, 1) as any as S.Schema<Project>,
+  input: __S(1889, __c59, 1) as any as S.Schema<ModifyProjectRequest>,
+  output: __S(4641, __c145, 1) as any as S.Schema<Project>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -7963,8 +7951,8 @@ export const modifyProjectUser: API.OperationMethod<
   ModifyProjectUserError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c61, 0) as any as S.Schema<ModifyProjectUserRequest>,
-  output: __S(3968, __c124, 0) as any as S.Schema<ProjectUser>,
+  input: __S(1920, __c60, 0) as any as S.Schema<ModifyProjectUserRequest>,
+  output: __S(3936, __c123, 0) as any as S.Schema<ProjectUser>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -7981,8 +7969,8 @@ export const modifyUser: API.OperationMethod<
   ModifyUserError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<ModifyUserRequest>,
-  output: __S(6116, __c191, 4) as any as S.Schema<User>,
+  input: __S(1952, __c61, 0) as any as S.Schema<ModifyUserRequest>,
+  output: __S(6084, __c190, 4) as any as S.Schema<User>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -7999,8 +7987,8 @@ export const removeGroupUser: API.OperationMethod<
   RemoveGroupUserError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c63, 0) as any as S.Schema<RemoveGroupUserRequest>,
-  output: __S(4512, __c141, 0) as any as S.Schema<GroupUserDeletedResource>,
+  input: __S(1984, __c62, 0) as any as S.Schema<RemoveGroupUserRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<GroupUserDeletedResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -8017,8 +8005,8 @@ export const removeProjectGroup: API.OperationMethod<
   RemoveProjectGroupError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c69, 0) as any as S.Schema<RemoveProjectGroupRequest>,
-  output: __S(4512, __c141, 0) as any as S.Schema<ProjectGroupDeletedResource>,
+  input: __S(2176, __c68, 0) as any as S.Schema<RemoveProjectGroupRequest>,
+  output: __S(4480, __c140, 0) as any as S.Schema<ProjectGroupDeletedResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -8036,11 +8024,11 @@ export const rotateOrganizationWebhookEndpointSigningSecret: API.OperationMethod
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2240,
-    __c70,
+    2208,
+    __c69,
     0,
   ) as any as S.Schema<RotateOrganizationWebhookEndpointSigningSecretRequest>,
-  output: __S(3040, __c95, 0) as any as S.Schema<OrganizationWebhookEndpointWithSecretResource>,
+  output: __S(3008, __c94, 0) as any as S.Schema<OrganizationWebhookEndpointWithSecretResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -8057,8 +8045,8 @@ export const testOrganizationWebhookEndpoint: API.OperationMethod<
   TestOrganizationWebhookEndpointError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c71, 0) as any as S.Schema<TestOrganizationWebhookEndpointRequest>,
-  output: __S(2273, __c71, 1) as any as S.Schema<OrganizationWebhookEndpointTestResultResource>,
+  input: __S(2240, __c70, 0) as any as S.Schema<TestOrganizationWebhookEndpointRequest>,
+  output: __S(2241, __c70, 1) as any as S.Schema<OrganizationWebhookEndpointTestResultResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -8075,8 +8063,8 @@ export const unassignGroupRole: API.OperationMethod<
   UnassignGroupRoleError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c72, 0) as any as S.Schema<UnassignGroupRoleRequest>,
-  output: __S(2336, __c73, 0) as any as S.Schema<DeletedRoleAssignmentResource>,
+  input: __S(2272, __c71, 0) as any as S.Schema<UnassignGroupRoleRequest>,
+  output: __S(2304, __c72, 0) as any as S.Schema<DeletedRoleAssignmentResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -8093,8 +8081,8 @@ export const unassignProjectGroupRole: API.OperationMethod<
   UnassignProjectGroupRoleError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c74, 0) as any as S.Schema<UnassignProjectGroupRoleRequest>,
-  output: __S(2336, __c73, 0) as any as S.Schema<DeletedRoleAssignmentResource>,
+  input: __S(2336, __c73, 0) as any as S.Schema<UnassignProjectGroupRoleRequest>,
+  output: __S(2304, __c72, 0) as any as S.Schema<DeletedRoleAssignmentResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -8111,8 +8099,8 @@ export const unassignProjectUserRole: API.OperationMethod<
   UnassignProjectUserRoleError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c75, 0) as any as S.Schema<UnassignProjectUserRoleRequest>,
-  output: __S(2336, __c73, 0) as any as S.Schema<DeletedRoleAssignmentResource>,
+  input: __S(2368, __c74, 0) as any as S.Schema<UnassignProjectUserRoleRequest>,
+  output: __S(2304, __c72, 0) as any as S.Schema<DeletedRoleAssignmentResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -8129,8 +8117,8 @@ export const unassignUserRole: API.OperationMethod<
   UnassignUserRoleError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c76, 0) as any as S.Schema<UnassignUserRoleRequest>,
-  output: __S(2336, __c73, 0) as any as S.Schema<DeletedRoleAssignmentResource>,
+  input: __S(2400, __c75, 0) as any as S.Schema<UnassignUserRoleRequest>,
+  output: __S(2304, __c72, 0) as any as S.Schema<DeletedRoleAssignmentResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -8147,8 +8135,8 @@ export const updateGroup: API.OperationMethod<
   UpdateGroupError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c77, 0) as any as S.Schema<UpdateGroupRequest>,
-  output: __S(2465, __c77, 1) as any as S.Schema<GroupResourceWithSuccess>,
+  input: __S(2432, __c76, 0) as any as S.Schema<UpdateGroupRequest>,
+  output: __S(2433, __c76, 1) as any as S.Schema<GroupResourceWithSuccess>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -8165,8 +8153,8 @@ export const updateHealthAlertRule: API.OperationMethod<
   UpdateHealthAlertRuleError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c78, 0) as any as S.Schema<UpdateHealthAlertRuleRequest>,
-  output: __S(2153, __c67, 9) as any as S.Schema<HealthAlertRuleResource>,
+  input: __S(2464, __c77, 0) as any as S.Schema<UpdateHealthAlertRuleRequest>,
+  output: __S(2121, __c66, 9) as any as S.Schema<HealthAlertRuleResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -8183,8 +8171,8 @@ export const updateOrganizationApiKeySettings: API.OperationMethod<
   UpdateOrganizationApiKeySettingsError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2528, __c79, 0) as any as S.Schema<UpdateOrganizationApiKeySettingsRequest>,
-  output: __S(6210, __c194, 2) as any as S.Schema<OrganizationApiKeySettingsResource>,
+  input: __S(2496, __c78, 0) as any as S.Schema<UpdateOrganizationApiKeySettingsRequest>,
+  output: __S(6178, __c193, 2) as any as S.Schema<OrganizationApiKeySettingsResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -8201,8 +8189,8 @@ export const updateOrganizationDataRetention: API.OperationMethod<
   UpdateOrganizationDataRetentionError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c83, 0) as any as S.Schema<UpdateOrganizationDataRetentionRequest>,
-  output: __S(6272, __c196, 0) as any as S.Schema<OrganizationDataRetention>,
+  input: __S(2624, __c82, 0) as any as S.Schema<UpdateOrganizationDataRetentionRequest>,
+  output: __S(6240, __c195, 0) as any as S.Schema<OrganizationDataRetention>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -8219,8 +8207,8 @@ export const updateOrganizationProfile: API.OperationMethod<
   UpdateOrganizationProfileError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2688, __c84, 0) as any as S.Schema<UpdateOrganizationProfileRequest>,
-  output: __S(6336, __c198, 0) as any as S.Schema<TypedOrganizationResource>,
+  input: __S(2656, __c83, 0) as any as S.Schema<UpdateOrganizationProfileRequest>,
+  output: __S(6304, __c197, 0) as any as S.Schema<TypedOrganizationResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -8237,8 +8225,8 @@ export const updateOrganizationServiceTierSettings: API.OperationMethod<
   UpdateOrganizationServiceTierSettingsError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2720, __c85, 0) as any as S.Schema<UpdateOrganizationServiceTierSettingsRequest>,
-  output: __S(6400, __c200, 0) as any as S.Schema<OrganizationServiceTierSettingsResource>,
+  input: __S(2688, __c84, 0) as any as S.Schema<UpdateOrganizationServiceTierSettingsRequest>,
+  output: __S(6368, __c199, 0) as any as S.Schema<OrganizationServiceTierSettingsResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -8255,8 +8243,8 @@ export const updateOrganizationSpendAlert: API.OperationMethod<
   UpdateOrganizationSpendAlertError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2752, __c86, 0) as any as S.Schema<UpdateOrganizationSpendAlertRequest>,
-  output: __S(2624, __c82, 0) as any as S.Schema<OrganizationSpendAlert>,
+  input: __S(2720, __c85, 0) as any as S.Schema<UpdateOrganizationSpendAlertRequest>,
+  output: __S(2592, __c81, 0) as any as S.Schema<OrganizationSpendAlert>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -8273,8 +8261,8 @@ export const updateOrganizationSpendLimit: API.OperationMethod<
   UpdateOrganizationSpendLimitError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c87, 0) as any as S.Schema<UpdateOrganizationSpendLimitRequest>,
-  output: __S(6496, __c203, 0) as any as S.Schema<OrganizationSpendLimitResource>,
+  input: __S(2752, __c86, 0) as any as S.Schema<UpdateOrganizationSpendLimitRequest>,
+  output: __S(6464, __c202, 0) as any as S.Schema<OrganizationSpendLimitResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -8291,8 +8279,8 @@ export const updateOrganizationTextWatermarkingSettings: API.OperationMethod<
   UpdateOrganizationTextWatermarkingSettingsError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2848, __c89, 0) as any as S.Schema<UpdateOrganizationTextWatermarkingSettingsRequest>,
-  output: __S(6560, __c205, 0) as any as S.Schema<OrganizationTextWatermarkingResource>,
+  input: __S(2816, __c88, 0) as any as S.Schema<UpdateOrganizationTextWatermarkingSettingsRequest>,
+  output: __S(6528, __c204, 0) as any as S.Schema<OrganizationTextWatermarkingResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -8309,8 +8297,8 @@ export const updateOrganizationWebhookEndpoint: API.OperationMethod<
   UpdateOrganizationWebhookEndpointError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2880, __c90, 0) as any as S.Schema<UpdateOrganizationWebhookEndpointRequest>,
-  output: __S(6624, __c207, 0) as any as S.Schema<OrganizationWebhookEndpointBody>,
+  input: __S(2848, __c89, 0) as any as S.Schema<UpdateOrganizationWebhookEndpointRequest>,
+  output: __S(6592, __c206, 0) as any as S.Schema<OrganizationWebhookEndpointBody>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -8328,11 +8316,11 @@ export const updatePlatformWorkloadIdentityFederationRule: API.OperationMethod<
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2912,
-    __c91,
+    2880,
+    __c90,
     0,
   ) as any as S.Schema<UpdatePlatformWorkloadIdentityFederationRuleRequest>,
-  output: __S(3461, __c108, 5) as any as S.Schema<PlatformFederationRule>,
+  output: __S(3429, __c107, 5) as any as S.Schema<PlatformFederationRule>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -8349,8 +8337,8 @@ export const updatePlatformWorkloadIdentityProvider: API.OperationMethod<
   UpdatePlatformWorkloadIdentityProviderError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2944, __c92, 0) as any as S.Schema<UpdatePlatformWorkloadIdentityProviderRequest>,
-  output: __S(3717, __c116, 5) as any as S.Schema<PlatformProvider>,
+  input: __S(2912, __c91, 0) as any as S.Schema<UpdatePlatformWorkloadIdentityProviderRequest>,
+  output: __S(3685, __c115, 5) as any as S.Schema<PlatformProvider>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -8367,8 +8355,8 @@ export const updateProjectApiKey: API.OperationMethod<
   UpdateProjectApiKeyError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c93, 0) as any as S.Schema<UpdateProjectApiKeyRequest>,
-  output: __S(6819, __c213, 3) as any as S.Schema<ProjectApiKey>,
+  input: __S(2944, __c92, 0) as any as S.Schema<UpdateProjectApiKeyRequest>,
+  output: __S(6787, __c212, 3) as any as S.Schema<ProjectApiKey>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -8385,8 +8373,8 @@ export const updateProjectDataRetention: API.OperationMethod<
   UpdateProjectDataRetentionError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3072, __c96, 0) as any as S.Schema<UpdateProjectDataRetentionRequest>,
-  output: __S(6272, __c196, 0) as any as S.Schema<ProjectDataRetention>,
+  input: __S(3040, __c95, 0) as any as S.Schema<UpdateProjectDataRetentionRequest>,
+  output: __S(6240, __c195, 0) as any as S.Schema<ProjectDataRetention>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -8403,8 +8391,8 @@ export const updateProjectHealthAlertRule: API.OperationMethod<
   UpdateProjectHealthAlertRuleError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3104, __c97, 0) as any as S.Schema<UpdateProjectHealthAlertRuleRequest>,
-  output: __S(2153, __c67, 9) as any as S.Schema<HealthAlertRuleResource>,
+  input: __S(3072, __c96, 0) as any as S.Schema<UpdateProjectHealthAlertRuleRequest>,
+  output: __S(2121, __c66, 9) as any as S.Schema<HealthAlertRuleResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -8421,8 +8409,8 @@ export const updateProjectHostedToolPermissions: API.OperationMethod<
   UpdateProjectHostedToolPermissionsError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3136, __c98, 0) as any as S.Schema<UpdateProjectHostedToolPermissionsRequest>,
-  output: __S(7072, __c221, 0) as any as S.Schema<ProjectHostedToolPermissions>,
+  input: __S(3104, __c97, 0) as any as S.Schema<UpdateProjectHostedToolPermissionsRequest>,
+  output: __S(7040, __c220, 0) as any as S.Schema<ProjectHostedToolPermissions>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -8439,8 +8427,8 @@ export const updateProjectModelPermissions: API.OperationMethod<
   UpdateProjectModelPermissionsError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3168, __c99, 0) as any as S.Schema<UpdateProjectModelPermissionsRequest>,
-  output: __S(7200, __c225, 0) as any as S.Schema<ProjectModelPermissions>,
+  input: __S(3136, __c98, 0) as any as S.Schema<UpdateProjectModelPermissionsRequest>,
+  output: __S(7168, __c224, 0) as any as S.Schema<ProjectModelPermissions>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -8457,8 +8445,8 @@ export const updateProjectRateLimits: API.OperationMethod<
   UpdateProjectRateLimitsError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3200, __c100, 0) as any as S.Schema<UpdateProjectRateLimitsRequest>,
-  output: __S(1472, __c46, 0) as any as S.Schema<ProjectRateLimit>,
+  input: __S(3168, __c99, 0) as any as S.Schema<UpdateProjectRateLimitsRequest>,
+  output: __S(1440, __c45, 0) as any as S.Schema<ProjectRateLimit>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -8475,8 +8463,8 @@ export const updateProjectRole: API.OperationMethod<
   UpdateProjectRoleError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3232, __c101, 0) as any as S.Schema<UpdateProjectRoleRequest>,
-  output: __S(5088, __c159, 0) as any as S.Schema<Role>,
+  input: __S(3200, __c100, 0) as any as S.Schema<UpdateProjectRoleRequest>,
+  output: __S(5056, __c158, 0) as any as S.Schema<Role>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -8493,8 +8481,8 @@ export const updateProjectServiceAccount: API.OperationMethod<
   UpdateProjectServiceAccountError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3264, __c102, 0) as any as S.Schema<UpdateProjectServiceAccountRequest>,
-  output: __S(7296, __c228, 0) as any as S.Schema<ProjectServiceAccount>,
+  input: __S(3232, __c101, 0) as any as S.Schema<UpdateProjectServiceAccountRequest>,
+  output: __S(7264, __c227, 0) as any as S.Schema<ProjectServiceAccount>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -8511,8 +8499,8 @@ export const updateProjectServiceTierSettings: API.OperationMethod<
   UpdateProjectServiceTierSettingsError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3296, __c103, 0) as any as S.Schema<UpdateProjectServiceTierSettingsRequest>,
-  output: __S(7360, __c230, 0) as any as S.Schema<ProjectServiceTierSettingsResource>,
+  input: __S(3264, __c102, 0) as any as S.Schema<UpdateProjectServiceTierSettingsRequest>,
+  output: __S(7328, __c229, 0) as any as S.Schema<ProjectServiceTierSettingsResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -8529,8 +8517,8 @@ export const updateProjectSpendAlert: API.OperationMethod<
   UpdateProjectSpendAlertError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3328, __c104, 0) as any as S.Schema<UpdateProjectSpendAlertRequest>,
-  output: __S(2624, __c82, 0) as any as S.Schema<ProjectSpendAlert>,
+  input: __S(3296, __c103, 0) as any as S.Schema<UpdateProjectSpendAlertRequest>,
+  output: __S(2592, __c81, 0) as any as S.Schema<ProjectSpendAlert>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -8547,8 +8535,8 @@ export const updateProjectSpendLimit: API.OperationMethod<
   UpdateProjectSpendLimitError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3360, __c105, 0) as any as S.Schema<UpdateProjectSpendLimitRequest>,
-  output: __S(6496, __c203, 0) as any as S.Schema<ProjectSpendLimitResource>,
+  input: __S(3328, __c104, 0) as any as S.Schema<UpdateProjectSpendLimitRequest>,
+  output: __S(6464, __c202, 0) as any as S.Schema<ProjectSpendLimitResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -8565,8 +8553,8 @@ export const updateProjectTextWatermarkingSettings: API.OperationMethod<
   UpdateProjectTextWatermarkingSettingsError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c109, 0) as any as S.Schema<UpdateProjectTextWatermarkingSettingsRequest>,
-  output: __S(7488, __c234, 0) as any as S.Schema<ProjectTextWatermarkingResource>,
+  input: __S(3456, __c108, 0) as any as S.Schema<UpdateProjectTextWatermarkingSettingsRequest>,
+  output: __S(7456, __c233, 0) as any as S.Schema<ProjectTextWatermarkingResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -8583,8 +8571,8 @@ export const updateRole: API.OperationMethod<
   UpdateRoleError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3520, __c110, 0) as any as S.Schema<UpdateRoleRequest>,
-  output: __S(5088, __c159, 0) as any as S.Schema<Role>,
+  input: __S(3488, __c109, 0) as any as S.Schema<UpdateRoleRequest>,
+  output: __S(5056, __c158, 0) as any as S.Schema<Role>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -8601,8 +8589,8 @@ export const uploadCertificate: API.OperationMethod<
   UploadCertificateError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3552, __c111, 0) as any as S.Schema<UploadCertificateRequest>,
-  output: __S(5313, __c166, 1) as any as S.Schema<Certificate>,
+  input: __S(3520, __c110, 0) as any as S.Schema<UploadCertificateRequest>,
+  output: __S(5281, __c165, 1) as any as S.Schema<Certificate>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -8619,8 +8607,8 @@ export const validateExternalKey: API.OperationMethod<
   ValidateExternalKeyError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3584, __c112, 0) as any as S.Schema<ValidateExternalKeyRequest>,
-  output: __S(3585, __c112, 1) as any as S.Schema<ValidateExternalKeyResource>,
+  input: __S(3552, __c111, 0) as any as S.Schema<ValidateExternalKeyRequest>,
+  output: __S(3553, __c111, 1) as any as S.Schema<ValidateExternalKeyResource>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -8637,8 +8625,8 @@ export const validateExternalStorageConfiguration: API.OperationMethod<
   ValidateExternalStorageConfigurationError,
   OpenAIAdminOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3616, __c113, 0) as any as S.Schema<ValidateExternalStorageConfigurationRequest>,
-  output: __S(5634, __c176, 2) as any as S.Schema<ExternalStorageResponse>,
+  input: __S(3584, __c112, 0) as any as S.Schema<ValidateExternalStorageConfigurationRequest>,
+  output: __S(5602, __c175, 2) as any as S.Schema<ExternalStorageResponse>,
   errors: [],
   serviceErrors: OpenAIServiceErrors,
   protocol: OpenAIAdminProtocol,
@@ -8824,7 +8812,7 @@ function __c12(j: number): any {
           end_time: S.optional(S.Number.pipe(T.Query())),
           bucket_width: S.optional(S.String.pipe(T.Query())),
           project_ids: S.optional(__S(96, __c3, 0).pipe(T.Query())),
-          group_by: S.optional(__S(2112, __c66, 0).pipe(T.Query())),
+          group_by: S.optional(__S(2080, __c65, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           page: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/organization/usage/vector_stores", code: 200 })),
@@ -8843,8 +8831,8 @@ function __c13(j: number): any {
           user_ids: S.optional(__S(96, __c3, 0).pipe(T.Query())),
           api_key_ids: S.optional(__S(96, __c3, 0).pipe(T.Query())),
           models: S.optional(__S(96, __c3, 0).pipe(T.Query())),
-          context_levels: S.optional(__S(2112, __c66, 0).pipe(T.Query())),
-          group_by: S.optional(__S(2112, __c66, 0).pipe(T.Query())),
+          context_levels: S.optional(__S(2080, __c65, 0).pipe(T.Query())),
+          group_by: S.optional(__S(2080, __c65, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           page: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/organization/usage/web_search_calls", code: 200 })),
@@ -8858,7 +8846,7 @@ function __c14(j: number): any {
         S.Struct({
           email: S.String,
           role: S.String,
-          projects: S.optional(__S(5985, __c187, 1)),
+          projects: S.optional(__S(5953, __c186, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/organization/invites", code: 200 })),
       ).annotate({ identifier: "InviteUserRequest" });
   }
@@ -8874,7 +8862,7 @@ function __c15(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/organization/admin_api_keys", code: 200 })),
       ).annotate({ identifier: "ListAdminApiKeysRequest" });
     case 1:
-      return S.Array(__S(5152, __c161, 0));
+      return S.Array(__S(5120, __c160, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -8903,7 +8891,7 @@ function __c16(j: number): any {
         S.Struct({
           effective_at: S.optional(__S(512, __c16, 0).pipe(T.Query(), T.QueryParams())),
           project_ids__: S.optional(__S(96, __c3, 0).pipe(T.Query("project_ids[]"))),
-          event_types__: S.optional(__S(2112, __c66, 0).pipe(T.Query("event_types[]"))),
+          event_types__: S.optional(__S(2080, __c65, 0).pipe(T.Query("event_types[]"))),
           actor_ids__: S.optional(__S(96, __c3, 0).pipe(T.Query("actor_ids[]"))),
           actor_emails__: S.optional(__S(96, __c3, 0).pipe(T.Query("actor_emails[]"))),
           resource_ids__: S.optional(__S(96, __c3, 0).pipe(T.Query("resource_ids[]"))),
@@ -9007,11 +8995,11 @@ function __c16(j: number): any {
       ).annotate({ identifier: "AuditLogExternalKeyRegistered" });
     case 15:
       return S.Union([
-        __S(1249, __c39, 1),
-        __S(1250, __c39, 2),
-        __S(1251, __c39, 3),
-        __S(1248, __c39, 0),
-        __S(3424, __c107, 0),
+        __S(1217, __c38, 1),
+        __S(1218, __c38, 2),
+        __S(1219, __c38, 3),
+        __S(1216, __c38, 0),
+        __S(3392, __c106, 0),
       ]);
     case 16:
       return S.suspend(() =>
@@ -9449,7 +9437,7 @@ function __c19(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/organization/external_storage", code: 200 })),
       ).annotate({ identifier: "ListExternalStorageConfigurationsRequest" });
     case 1:
-      return S.Array(__S(5634, __c176, 2));
+      return S.Array(__S(5602, __c175, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -9478,7 +9466,7 @@ function __c20(j: number): any {
 function __c21(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(5762, __c180, 2));
+      return S.Array(__S(5730, __c179, 2));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -9607,7 +9595,7 @@ function __c24(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/organization/groups", code: 200 })),
       ).annotate({ identifier: "ListGroupsRequest" });
     case 1:
-      return S.Array(__S(1696, __c53, 0));
+      return S.Array(__S(1664, __c52, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -9667,7 +9655,7 @@ function __c26(j: number): any {
 function __c27(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2153, __c67, 9));
+      return S.Array(__S(2121, __c66, 9));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -9689,7 +9677,7 @@ function __c28(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/organization/invites", code: 200 })),
       ).annotate({ identifier: "ListInvitesRequest" });
     case 1:
-      return S.Array(__S(5986, __c187, 2));
+      return S.Array(__S(5954, __c186, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -9744,7 +9732,7 @@ function __c31(j: number): any {
 function __c32(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2624, __c82, 0));
+      return S.Array(__S(2592, __c81, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -9768,7 +9756,7 @@ function __c33(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/organization/webhook_endpoints", code: 200 })),
       ).annotate({ identifier: "ListOrganizationWebhookEndpointsRequest" });
     case 1:
-      return S.Array(__S(6624, __c207, 0));
+      return S.Array(__S(6592, __c206, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -9805,7 +9793,7 @@ function __c35(j: number): any {
         S.Struct({
           workload_identity_provider_id: S.String.pipe(T.Label()),
           limit: S.optional(S.Number.pipe(T.Query())),
-          order: S.optional(__S(1152, __c36, 0).pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           service_account_id: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -9817,7 +9805,7 @@ function __c35(j: number): any {
         ),
       ).annotate({ identifier: "ListPlatformWorkloadIdentityFederationRulesRequest" });
     case 1:
-      return S.Array(__S(3461, __c108, 5));
+      return S.Array(__S(3429, __c107, 5));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -9833,28 +9821,22 @@ function __c35(j: number): any {
 function __c36(j: number): any {
   switch (j) {
     case 0:
-      return S.Union([S.String, S.String]);
-  }
-}
-function __c37(j: number): any {
-  switch (j) {
-    case 0:
       return S.suspend(() =>
         S.Struct({
           limit: S.optional(S.Number.pipe(T.Query())),
-          order: S.optional(__S(1152, __c36, 0).pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/organization/workload_identity_providers", code: 200 }),
         ),
       ).annotate({ identifier: "ListPlatformWorkloadIdentityProvidersRequest" });
     case 1:
-      return S.Array(__S(3717, __c116, 5));
+      return S.Array(__S(3685, __c115, 5));
     case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          data: __S(1185, __c37, 1),
+          data: __S(1153, __c36, 1),
           first_id: S.NullOr(S.String),
           last_id: S.NullOr(S.String),
           has_more: S.Boolean,
@@ -9862,7 +9844,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "PlatformProviderListResource" });
   }
 }
-function __c38(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9903,17 +9885,17 @@ function __c38(j: number): any {
       ).annotate({ identifier: "CustomEndpointProviderParams" });
     case 4:
       return S.Union([
+        __S(1184, __c37, 0),
+        __S(1185, __c37, 1),
+        __S(1186, __c37, 2),
         __S(1216, __c38, 0),
-        __S(1217, __c38, 1),
-        __S(1218, __c38, 2),
-        __S(1248, __c39, 0),
-        __S(1219, __c38, 3),
+        __S(1187, __c37, 3),
       ]);
     case 5:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String,
-          provider: __S(1220, __c38, 4),
+          provider: __S(1188, __c37, 4),
         }).pipe(T.Http({ method: "POST", uri: "/organization/external_storage", code: 200 })),
       ).annotate({ identifier: "CreateExternalStorageConfigurationRequest" });
     case 6:
@@ -9927,11 +9909,11 @@ function __c38(j: number): any {
       ).annotate({ identifier: "CreatedCustomEndpointProviderResponse" });
     case 7:
       return S.Union([
-        __S(1249, __c39, 1),
-        __S(1250, __c39, 2),
-        __S(1251, __c39, 3),
-        __S(1248, __c39, 0),
-        __S(1222, __c38, 6),
+        __S(1217, __c38, 1),
+        __S(1218, __c38, 2),
+        __S(1219, __c38, 3),
+        __S(1216, __c38, 0),
+        __S(1190, __c37, 6),
       ]);
     case 8:
       return S.suspend(() =>
@@ -9939,7 +9921,7 @@ function __c38(j: number): any {
           object: S.String,
           id: S.String,
           project_id: S.String,
-          provider: __S(1223, __c38, 7),
+          provider: __S(1191, __c37, 7),
           geography: S.String,
           status: S.String,
           created_at: S.Number,
@@ -9947,7 +9929,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "ExternalStorageCreateResource" });
   }
 }
-function __c39(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9995,7 +9977,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "GcpExternalStorageProviderResponse" });
   }
 }
-function __c40(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10010,12 +9992,12 @@ function __c40(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectApiKeysRequest" });
     case 1:
-      return S.Array(__S(6819, __c213, 3));
+      return S.Array(__S(6787, __c212, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          data: __S(1281, __c40, 1),
+          data: __S(1249, __c39, 1),
           first_id: S.optional(S.NullOr(S.String)),
           last_id: S.optional(S.NullOr(S.String)),
           has_more: S.Boolean,
@@ -10023,7 +10005,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "ProjectApiKeyListResponse" });
   }
 }
-function __c41(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10042,7 +10024,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "ListProjectCertificatesRequest" });
   }
 }
-function __c42(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10062,7 +10044,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "ListProjectGroupRoleAssignmentsRequest" });
   }
 }
-function __c43(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10076,19 +10058,19 @@ function __c43(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectGroupsRequest" });
     case 1:
-      return S.Array(__S(4224, __c132, 0));
+      return S.Array(__S(4192, __c131, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          data: __S(1377, __c43, 1),
+          data: __S(1345, __c42, 1),
           has_more: S.Boolean,
           next: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ProjectGroupListResource" });
   }
 }
-function __c44(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10108,7 +10090,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "ListProjectHealthAlertRulesRequest" });
   }
 }
-function __c45(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10126,12 +10108,12 @@ function __c45(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectRateLimitsRequest" });
     case 1:
-      return S.Array(__S(1472, __c46, 0));
+      return S.Array(__S(1440, __c45, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          data: __S(1441, __c45, 1),
+          data: __S(1409, __c44, 1),
           first_id: S.optional(S.NullOr(S.String)),
           last_id: S.optional(S.NullOr(S.String)),
           has_more: S.Boolean,
@@ -10139,7 +10121,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "ProjectRateLimitListResponse" });
   }
 }
-function __c46(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10157,7 +10139,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "ProjectRateLimit" });
   }
 }
-function __c47(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10170,22 +10152,22 @@ function __c47(j: number): any {
       ).annotate({ identifier: "ListProjectRolesRequest" });
   }
 }
-function __c48(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(5088, __c159, 0));
+      return S.Array(__S(5056, __c158, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          data: __S(1536, __c48, 0),
+          data: __S(1504, __c47, 0),
           has_more: S.Boolean,
           next: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "PublicRoleListResource" });
   }
 }
-function __c49(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10196,12 +10178,12 @@ function __c49(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/organization/projects", code: 200 })),
       ).annotate({ identifier: "ListProjectsRequest" });
     case 1:
-      return S.Array(__S(4673, __c146, 1));
+      return S.Array(__S(4641, __c145, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          data: __S(1569, __c49, 1),
+          data: __S(1537, __c48, 1),
           first_id: S.optional(S.NullOr(S.String)),
           last_id: S.optional(S.NullOr(S.String)),
           has_more: S.Boolean,
@@ -10209,7 +10191,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "ProjectListResponse" });
   }
 }
-function __c50(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10226,12 +10208,12 @@ function __c50(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectServiceAccountsRequest" });
     case 1:
-      return S.Array(__S(7296, __c228, 0));
+      return S.Array(__S(7264, __c227, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          data: __S(1601, __c50, 1),
+          data: __S(1569, __c49, 1),
           first_id: S.optional(S.NullOr(S.String)),
           last_id: S.optional(S.NullOr(S.String)),
           has_more: S.Boolean,
@@ -10239,7 +10221,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "ProjectServiceAccountListResponse" });
   }
 }
-function __c51(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10259,7 +10241,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "ListProjectSpendAlertsRequest" });
   }
 }
-function __c52(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10269,7 +10251,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "CreateGroupRequest" });
   }
 }
-function __c53(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10283,7 +10265,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "GroupResponse" });
   }
 }
-function __c54(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10299,7 +10281,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "ListProjectUserRoleAssignmentsRequest" });
   }
 }
-function __c55(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10312,12 +10294,12 @@ function __c55(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectUsersRequest" });
     case 1:
-      return S.Array(__S(3968, __c124, 0));
+      return S.Array(__S(3936, __c123, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          data: __S(1761, __c55, 1),
+          data: __S(1729, __c54, 1),
           first_id: S.optional(S.NullOr(S.String)),
           last_id: S.optional(S.NullOr(S.String)),
           has_more: S.Boolean,
@@ -10325,7 +10307,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "ProjectUserListResponse" });
   }
 }
-function __c56(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10337,7 +10319,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "ListRolesRequest" });
   }
 }
-function __c57(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10350,7 +10332,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "ListUserRoleAssignmentsRequest" });
   }
 }
-function __c58(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10361,12 +10343,12 @@ function __c58(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/organization/users", code: 200 })),
       ).annotate({ identifier: "ListUsersRequest" });
     case 1:
-      return S.Array(__S(6116, __c191, 4));
+      return S.Array(__S(6084, __c190, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          data: __S(1857, __c58, 1),
+          data: __S(1825, __c57, 1),
           first_id: S.optional(S.NullOr(S.String)),
           last_id: S.optional(S.NullOr(S.String)),
           has_more: S.Boolean,
@@ -10374,7 +10356,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "UserListResponse" });
   }
 }
-function __c59(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10387,7 +10369,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "ModifyCertificateRequest" });
   }
 }
-function __c60(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10399,7 +10381,7 @@ function __c60(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          access_programs: S.optional(__S(1920, __c60, 0)),
+          access_programs: S.optional(__S(1888, __c59, 0)),
           name: S.optional(S.NullOr(S.String)),
           external_key_id: S.optional(S.NullOr(S.String)),
           geography: S.optional(S.NullOr(S.String)),
@@ -10407,7 +10389,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "ModifyProjectRequest" });
   }
 }
-function __c61(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10425,7 +10407,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "ModifyProjectUserRequest" });
   }
 }
-function __c62(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10439,7 +10421,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "ModifyUserRequest" });
   }
 }
-function __c63(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10456,21 +10438,21 @@ function __c63(j: number): any {
       ).annotate({ identifier: "RemoveGroupUserRequest" });
   }
 }
-function __c64(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          condition: __S(2083, __c65, 3),
+          condition: __S(2051, __c64, 3),
           enabled: S.optional(S.NullOr(S.Boolean)),
-          filters: S.optional(S.NullOr(__S(2084, __c65, 4))),
-          notifications: S.optional(S.NullOr(__S(2087, __c65, 7))),
+          filters: S.optional(S.NullOr(__S(2052, __c64, 4))),
+          notifications: S.optional(S.NullOr(__S(2055, __c64, 7))),
         }).pipe(T.Http({ method: "POST", uri: "/organization/health/alert_rules", code: 200 })),
       ).annotate({ identifier: "CreateHealthAlertRuleRequest" });
   }
 }
-function __c65(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10479,7 +10461,7 @@ function __c65(j: number): any {
           threshold: S.Number,
           window_seconds: S.Number,
           status_class: S.optional(S.String),
-          status_codes: S.optional(S.NullOr(__S(2144, __c67, 0))),
+          status_codes: S.optional(S.NullOr(__S(2112, __c66, 0))),
         }),
       ).annotate({ identifier: "ErrorRateConditionParams" });
     case 1:
@@ -10501,17 +10483,17 @@ function __c65(j: number): any {
       ).annotate({ identifier: "ServiceTierFallbackConditionParams" });
     case 3:
       return S.Union([
-        __S(2080, __c65, 0),
-        __S(2145, __c67, 1),
-        __S(2081, __c65, 1),
-        __S(2082, __c65, 2),
+        __S(2048, __c64, 0),
+        __S(2113, __c66, 1),
+        __S(2049, __c64, 1),
+        __S(2050, __c64, 2),
       ]);
     case 4:
       return S.suspend(() =>
         S.Struct({
           project_ids: S.optional(S.NullOr(__S(96, __c3, 0))),
           models: S.optional(S.NullOr(__S(96, __c3, 0))),
-          service_tiers: S.optional(S.NullOr(__S(2112, __c66, 0))),
+          service_tiers: S.optional(S.NullOr(__S(2080, __c65, 0))),
           observability_tags: S.optional(__S(96, __c3, 0)),
         }),
       ).annotate({ identifier: "AlertRuleFiltersParams" });
@@ -10533,19 +10515,19 @@ function __c65(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          webhook: S.optional(__S(2085, __c65, 5)),
-          email: S.optional(__S(2086, __c65, 6)),
+          webhook: S.optional(__S(2053, __c64, 5)),
+          email: S.optional(__S(2054, __c64, 6)),
         }),
       ).annotate({ identifier: "AlertRuleNotificationsParams" });
   }
 }
-function __c66(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c67(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
@@ -10563,7 +10545,7 @@ function __c67(j: number): any {
           threshold: S.Number,
           window_seconds: S.Number,
           status_class: S.String,
-          status_codes: S.NullOr(__S(2144, __c67, 0)),
+          status_codes: S.NullOr(__S(2112, __c66, 0)),
         }),
       ).annotate({ identifier: "ErrorRateCondition" });
     case 3:
@@ -10585,17 +10567,17 @@ function __c67(j: number): any {
       ).annotate({ identifier: "ServiceTierFallbackCondition" });
     case 5:
       return S.Union([
-        __S(2146, __c67, 2),
-        __S(2145, __c67, 1),
-        __S(2147, __c67, 3),
-        __S(2148, __c67, 4),
+        __S(2114, __c66, 2),
+        __S(2113, __c66, 1),
+        __S(2115, __c66, 3),
+        __S(2116, __c66, 4),
       ]);
     case 6:
       return S.suspend(() =>
         S.Struct({
           project_ids: __S(96, __c3, 0),
           models: __S(96, __c3, 0),
-          service_tiers: __S(2112, __c66, 0),
+          service_tiers: __S(2080, __c65, 0),
           observability_tags: __S(96, __c3, 0),
         }),
       ).annotate({ identifier: "AlertRuleFilters" });
@@ -10611,8 +10593,8 @@ function __c67(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          webhook: __S(2176, __c68, 0),
-          email: __S(2151, __c67, 7),
+          webhook: __S(2144, __c67, 0),
+          email: __S(2119, __c66, 7),
         }),
       ).annotate({ identifier: "AlertRuleNotifications" });
     case 9:
@@ -10623,9 +10605,9 @@ function __c67(j: number): any {
           organization_id: S.String,
           name: S.String,
           enabled: S.Boolean,
-          condition: __S(2149, __c67, 5),
-          filters: __S(2150, __c67, 6),
-          notifications: __S(2152, __c67, 8),
+          condition: __S(2117, __c66, 5),
+          filters: __S(2118, __c66, 6),
+          notifications: __S(2120, __c66, 8),
           version: S.Number,
           created_at: S.Number,
           updated_at: S.Number,
@@ -10633,7 +10615,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "HealthAlertRuleResource" });
   }
 }
-function __c68(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10643,7 +10625,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "Webhook" });
   }
 }
-function __c69(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10660,7 +10642,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "RemoveProjectGroupRequest" });
   }
 }
-function __c70(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10677,7 +10659,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "RotateOrganizationWebhookEndpointSigningSecretRequest" });
   }
 }
-function __c71(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10704,7 +10686,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "OrganizationWebhookEndpointTestResultResource" });
   }
 }
-function __c72(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10721,7 +10703,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "UnassignGroupRoleRequest" });
   }
 }
-function __c73(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10732,7 +10714,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "DeletedRoleAssignmentResource" });
   }
 }
-function __c74(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10750,7 +10732,7 @@ function __c74(j: number): any {
       ).annotate({ identifier: "UnassignProjectGroupRoleRequest" });
   }
 }
-function __c75(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10768,7 +10750,7 @@ function __c75(j: number): any {
       ).annotate({ identifier: "UnassignProjectUserRoleRequest" });
   }
 }
-function __c76(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10785,7 +10767,7 @@ function __c76(j: number): any {
       ).annotate({ identifier: "UnassignUserRoleRequest" });
   }
 }
-function __c77(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10805,7 +10787,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "GroupResourceWithSuccess" });
   }
 }
-function __c78(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10814,9 +10796,9 @@ function __c78(j: number): any {
           expected_version: S.Number,
           name: S.optional(S.String),
           enabled: S.optional(S.Boolean),
-          condition: S.optional(__S(2083, __c65, 3)),
-          filters: S.optional(__S(2084, __c65, 4)),
-          notifications: S.optional(__S(2087, __c65, 7)),
+          condition: S.optional(__S(2051, __c64, 3)),
+          filters: S.optional(__S(2052, __c64, 4)),
+          notifications: S.optional(__S(2055, __c64, 7)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -10827,7 +10809,7 @@ function __c78(j: number): any {
       ).annotate({ identifier: "UpdateHealthAlertRuleRequest" });
   }
 }
-function __c79(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10837,7 +10819,7 @@ function __c79(j: number): any {
       ).annotate({ identifier: "UpdateOrganizationApiKeySettingsRequest" });
   }
 }
-function __c80(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10845,12 +10827,12 @@ function __c80(j: number): any {
           threshold_amount: S.Number,
           currency: S.String,
           interval: S.String,
-          notification_channel: __S(2592, __c81, 0),
+          notification_channel: __S(2560, __c80, 0),
         }).pipe(T.Http({ method: "POST", uri: "/organization/spend_alerts", code: 200 })),
       ).annotate({ identifier: "CreateOrganizationSpendAlertRequest" });
   }
 }
-function __c81(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10862,7 +10844,7 @@ function __c81(j: number): any {
       ).annotate({ identifier: "SpendAlertNotificationChannel" });
   }
 }
-function __c82(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10872,12 +10854,12 @@ function __c82(j: number): any {
           threshold_amount: S.Number,
           currency: S.String,
           interval: S.String,
-          notification_channel: __S(2592, __c81, 0),
+          notification_channel: __S(2560, __c80, 0),
         }),
       ).annotate({ identifier: "OrganizationSpendAlert" });
   }
 }
-function __c83(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10887,7 +10869,7 @@ function __c83(j: number): any {
       ).annotate({ identifier: "UpdateOrganizationDataRetentionRequest" });
   }
 }
-function __c84(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10898,17 +10880,17 @@ function __c84(j: number): any {
       ).annotate({ identifier: "UpdateOrganizationProfileRequest" });
   }
 }
-function __c85(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          enabled_tiers: __S(5440, __c170, 0),
+          enabled_tiers: __S(5408, __c169, 0),
         }).pipe(T.Http({ method: "POST", uri: "/organization/service_tier_settings", code: 200 })),
       ).annotate({ identifier: "UpdateOrganizationServiceTierSettingsRequest" });
   }
 }
-function __c86(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10917,14 +10899,14 @@ function __c86(j: number): any {
           threshold_amount: S.Number,
           currency: S.String,
           interval: S.String,
-          notification_channel: __S(2592, __c81, 0),
+          notification_channel: __S(2560, __c80, 0),
         }).pipe(
           T.Http({ method: "POST", uri: "/organization/spend_alerts/{alert_id}", code: 200 }),
         ),
       ).annotate({ identifier: "UpdateOrganizationSpendAlertRequest" });
   }
 }
-function __c87(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10932,12 +10914,12 @@ function __c87(j: number): any {
           threshold_amount: S.Number,
           currency: S.String,
           interval: S.String,
-          notification_channel: S.optional(S.NullOr(__S(2816, __c88, 0))),
+          notification_channel: S.optional(S.NullOr(__S(2784, __c87, 0))),
         }).pipe(T.Http({ method: "POST", uri: "/organization/spend_limit", code: 200 })),
       ).annotate({ identifier: "UpdateOrganizationSpendLimitRequest" });
   }
 }
-function __c88(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10949,7 +10931,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "SpendLimitEmailNotificationChannelParams" });
   }
 }
-function __c89(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10959,7 +10941,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "UpdateOrganizationTextWatermarkingSettingsRequest" });
   }
 }
-function __c90(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10978,7 +10960,7 @@ function __c90(j: number): any {
       ).annotate({ identifier: "UpdateOrganizationWebhookEndpointRequest" });
   }
 }
-function __c91(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10987,8 +10969,8 @@ function __c91(j: number): any {
           workload_identity_federation_rule_id: S.String.pipe(T.Label()),
           name: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
-          attribute_matchers: S.optional(__S(3458, __c108, 2)),
-          permissions: S.optional(__S(3460, __c108, 4)),
+          attribute_matchers: S.optional(__S(3426, __c107, 2)),
+          permissions: S.optional(__S(3428, __c107, 4)),
           enabled: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -11000,7 +10982,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "UpdatePlatformWorkloadIdentityFederationRuleRequest" });
   }
 }
-function __c92(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11009,9 +10991,9 @@ function __c92(j: number): any {
           name: S.optional(S.String),
           issuer: S.optional(S.String),
           audience: S.optional(S.String),
-          verification: S.optional(__S(3714, __c116, 2)),
+          verification: S.optional(__S(3682, __c115, 2)),
           description: S.optional(S.NullOr(S.String)),
-          attribute_transformations: S.optional(__S(3716, __c116, 4)),
+          attribute_transformations: S.optional(__S(3684, __c115, 4)),
           enabled: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -11023,7 +11005,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "UpdatePlatformWorkloadIdentityProviderRequest" });
   }
 }
-function __c93(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11043,7 +11025,7 @@ function __c93(j: number): any {
       ).annotate({ identifier: "UpdateProjectApiKeyRequest" });
   }
 }
-function __c94(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11055,7 +11037,7 @@ function __c94(j: number): any {
       ).annotate({ identifier: "CreateOrganizationWebhookEndpointRequest" });
   }
 }
-function __c95(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11073,7 +11055,7 @@ function __c95(j: number): any {
       ).annotate({ identifier: "OrganizationWebhookEndpointWithSecretResource" });
   }
 }
-function __c96(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11090,7 +11072,7 @@ function __c96(j: number): any {
       ).annotate({ identifier: "UpdateProjectDataRetentionRequest" });
   }
 }
-function __c97(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11100,9 +11082,9 @@ function __c97(j: number): any {
           expected_version: S.Number,
           name: S.optional(S.String),
           enabled: S.optional(S.Boolean),
-          condition: S.optional(__S(2083, __c65, 3)),
-          filters: S.optional(__S(2084, __c65, 4)),
-          notifications: S.optional(__S(2087, __c65, 7)),
+          condition: S.optional(__S(2051, __c64, 3)),
+          filters: S.optional(__S(2052, __c64, 4)),
+          notifications: S.optional(__S(2055, __c64, 7)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -11113,17 +11095,17 @@ function __c97(j: number): any {
       ).annotate({ identifier: "UpdateProjectHealthAlertRuleRequest" });
   }
 }
-function __c98(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          file_search: S.optional(S.NullOr(__S(2176, __c68, 0))),
-          web_search: S.optional(S.NullOr(__S(2176, __c68, 0))),
-          image_generation: S.optional(S.NullOr(__S(2176, __c68, 0))),
-          mcp: S.optional(S.NullOr(__S(2176, __c68, 0))),
-          code_interpreter: S.optional(S.NullOr(__S(2176, __c68, 0))),
+          file_search: S.optional(S.NullOr(__S(2144, __c67, 0))),
+          web_search: S.optional(S.NullOr(__S(2144, __c67, 0))),
+          image_generation: S.optional(S.NullOr(__S(2144, __c67, 0))),
+          mcp: S.optional(S.NullOr(__S(2144, __c67, 0))),
+          code_interpreter: S.optional(S.NullOr(__S(2144, __c67, 0))),
         }).pipe(
           T.Http({
             method: "POST",
@@ -11134,7 +11116,7 @@ function __c98(j: number): any {
       ).annotate({ identifier: "UpdateProjectHostedToolPermissionsRequest" });
   }
 }
-function __c99(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11152,7 +11134,7 @@ function __c99(j: number): any {
       ).annotate({ identifier: "UpdateProjectModelPermissionsRequest" });
   }
 }
-function __c100(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11175,7 +11157,7 @@ function __c100(j: number): any {
       ).annotate({ identifier: "UpdateProjectRateLimitsRequest" });
   }
 }
-function __c101(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11191,7 +11173,7 @@ function __c101(j: number): any {
       ).annotate({ identifier: "UpdateProjectRoleRequest" });
   }
 }
-function __c102(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11210,14 +11192,14 @@ function __c102(j: number): any {
       ).annotate({ identifier: "UpdateProjectServiceAccountRequest" });
   }
 }
-function __c103(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           default: S.optional(S.String),
-          enabled_tiers: S.optional(__S(5440, __c170, 0)),
+          enabled_tiers: S.optional(__S(5408, __c169, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -11228,7 +11210,7 @@ function __c103(j: number): any {
       ).annotate({ identifier: "UpdateProjectServiceTierSettingsRequest" });
   }
 }
-function __c104(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11238,7 +11220,7 @@ function __c104(j: number): any {
           threshold_amount: S.Number,
           currency: S.String,
           interval: S.String,
-          notification_channel: __S(2592, __c81, 0),
+          notification_channel: __S(2560, __c80, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -11249,7 +11231,7 @@ function __c104(j: number): any {
       ).annotate({ identifier: "UpdateProjectSpendAlertRequest" });
   }
 }
-function __c105(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11258,7 +11240,7 @@ function __c105(j: number): any {
           threshold_amount: S.Number,
           currency: S.String,
           interval: S.String,
-          notification_channel: S.optional(S.NullOr(__S(2816, __c88, 0))),
+          notification_channel: S.optional(S.NullOr(__S(2784, __c87, 0))),
         }).pipe(
           T.Http({
             method: "POST",
@@ -11269,7 +11251,7 @@ function __c105(j: number): any {
       ).annotate({ identifier: "UpdateProjectSpendLimitRequest" });
   }
 }
-function __c106(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11279,8 +11261,8 @@ function __c106(j: number): any {
           service_account_id: S.String,
           name: S.optional(S.String),
           description: S.optional(S.String),
-          attribute_matchers: __S(3458, __c108, 2),
-          permissions: S.optional(__S(3460, __c108, 4)),
+          attribute_matchers: __S(3426, __c107, 2),
+          permissions: S.optional(__S(3428, __c107, 4)),
           enabled: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -11292,7 +11274,7 @@ function __c106(j: number): any {
       ).annotate({ identifier: "CreatePlatformWorkloadIdentityFederationRuleRequest" });
   }
 }
-function __c107(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11302,14 +11284,14 @@ function __c107(j: number): any {
       ).annotate({ identifier: "DefaultPermissionsParam" });
   }
 }
-function __c108(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.Union([S.Number, S.Number]);
     case 1:
-      return S.Union([S.String, S.Boolean, __S(3456, __c108, 0)]);
+      return S.Union([S.String, S.Boolean, __S(3424, __c107, 0)]);
     case 2:
-      return S.Record(S.String, __S(3457, __c108, 1));
+      return S.Record(S.String, __S(3425, __c107, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -11318,7 +11300,7 @@ function __c108(j: number): any {
         }),
       ).annotate({ identifier: "RestrictedPermissionsParam" });
     case 4:
-      return S.Union([__S(3424, __c107, 0), __S(3459, __c108, 3)]);
+      return S.Union([__S(3392, __c106, 0), __S(3427, __c107, 3)]);
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -11329,8 +11311,8 @@ function __c108(j: number): any {
           service_account_id: S.String,
           name: S.NullOr(S.String),
           description: S.NullOr(S.String),
-          attribute_matchers: __S(3458, __c108, 2),
-          permissions: __S(3460, __c108, 4),
+          attribute_matchers: __S(3426, __c107, 2),
+          permissions: __S(3428, __c107, 4),
           enabled: S.Boolean,
           created_at: S.Number,
           updated_at: S.Number,
@@ -11338,7 +11320,7 @@ function __c108(j: number): any {
       ).annotate({ identifier: "PlatformFederationRule" });
   }
 }
-function __c109(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11356,7 +11338,7 @@ function __c109(j: number): any {
       ).annotate({ identifier: "UpdateProjectTextWatermarkingSettingsRequest" });
   }
 }
-function __c110(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11369,7 +11351,7 @@ function __c110(j: number): any {
       ).annotate({ identifier: "UpdateRoleRequest" });
   }
 }
-function __c111(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11380,7 +11362,7 @@ function __c111(j: number): any {
       ).annotate({ identifier: "UploadCertificateRequest" });
   }
 }
-function __c112(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11402,7 +11384,7 @@ function __c112(j: number): any {
       ).annotate({ identifier: "ValidateExternalKeyResource" });
   }
 }
-function __c113(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11418,7 +11400,7 @@ function __c113(j: number): any {
       ).annotate({ identifier: "ValidateExternalStorageConfigurationRequest" });
   }
 }
-function __c114(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11427,9 +11409,9 @@ function __c114(j: number): any {
           type: S.String,
           issuer: S.String,
           audience: S.String,
-          verification: S.optional(__S(3714, __c116, 2)),
+          verification: S.optional(__S(3682, __c115, 2)),
           description: S.optional(S.String),
-          attribute_transformations: S.optional(__S(3716, __c116, 4)),
+          attribute_transformations: S.optional(__S(3684, __c115, 4)),
           enabled: S.optional(S.Boolean),
         }).pipe(
           T.Http({ method: "POST", uri: "/organization/workload_identity_providers", code: 200 }),
@@ -11437,13 +11419,13 @@ function __c114(j: number): any {
       ).annotate({ identifier: "CreatePlatformWorkloadIdentityProviderRequest" });
   }
 }
-function __c115(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c116(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11456,11 +11438,11 @@ function __c116(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.String,
-          jwks: __S(3680, __c115, 0),
+          jwks: __S(3648, __c114, 0),
         }),
       ).annotate({ identifier: "UploadedJwksVerificationParam" });
     case 2:
-      return S.Union([__S(3712, __c116, 0), __S(3713, __c116, 1)]);
+      return S.Union([__S(3680, __c115, 0), __S(3681, __c115, 1)]);
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -11469,7 +11451,7 @@ function __c116(j: number): any {
         }),
       ).annotate({ identifier: "TransformationParam" });
     case 4:
-      return S.Array(__S(3715, __c116, 3));
+      return S.Array(__S(3683, __c115, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -11479,9 +11461,9 @@ function __c116(j: number): any {
           name: S.String,
           issuer: S.String,
           audience: S.String,
-          verification: __S(3714, __c116, 2),
+          verification: __S(3682, __c115, 2),
           description: S.NullOr(S.String),
-          attribute_transformations: __S(3716, __c116, 4),
+          attribute_transformations: __S(3684, __c115, 4),
           enabled: S.Boolean,
           created_at: S.Number,
           updated_at: S.Number,
@@ -11489,7 +11471,7 @@ function __c116(j: number): any {
       ).annotate({ identifier: "PlatformProvider" });
   }
 }
-function __c117(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11502,7 +11484,7 @@ function __c117(j: number): any {
       ).annotate({ identifier: "CreateProjectRequest" });
   }
 }
-function __c118(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11523,17 +11505,17 @@ function __c118(j: number): any {
       ).annotate({ identifier: "GroupUserAssignment" });
   }
 }
-function __c119(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           name: S.String,
-          condition: __S(2083, __c65, 3),
+          condition: __S(2051, __c64, 3),
           enabled: S.optional(S.NullOr(S.Boolean)),
-          filters: S.optional(S.NullOr(__S(2084, __c65, 4))),
-          notifications: S.optional(S.NullOr(__S(2087, __c65, 7))),
+          filters: S.optional(S.NullOr(__S(2052, __c64, 4))),
+          notifications: S.optional(S.NullOr(__S(2055, __c64, 7))),
         }).pipe(
           T.Http({
             method: "POST",
@@ -11544,7 +11526,7 @@ function __c119(j: number): any {
       ).annotate({ identifier: "CreateProjectHealthAlertRuleRequest" });
   }
 }
-function __c120(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11557,7 +11539,7 @@ function __c120(j: number): any {
       ).annotate({ identifier: "CreateProjectRoleRequest" });
   }
 }
-function __c121(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11588,7 +11570,7 @@ function __c121(j: number): any {
       ).annotate({ identifier: "ProjectServiceAccountCreateResponse" });
   }
 }
-function __c122(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11597,7 +11579,7 @@ function __c122(j: number): any {
           threshold_amount: S.Number,
           currency: S.String,
           interval: S.String,
-          notification_channel: __S(2592, __c81, 0),
+          notification_channel: __S(2560, __c80, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -11608,7 +11590,7 @@ function __c122(j: number): any {
       ).annotate({ identifier: "CreateProjectSpendAlertRequest" });
   }
 }
-function __c123(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11623,7 +11605,7 @@ function __c123(j: number): any {
       ).annotate({ identifier: "CreateProjectUserRequest" });
   }
 }
-function __c124(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11638,7 +11620,7 @@ function __c124(j: number): any {
       ).annotate({ identifier: "ProjectUser" });
   }
 }
-function __c125(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11650,7 +11632,7 @@ function __c125(j: number): any {
       ).annotate({ identifier: "CreateRoleRequest" });
   }
 }
-function __c126(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11662,7 +11644,7 @@ function __c126(j: number): any {
       ).annotate({ identifier: "DeactivateOrganizationCertificatesRequest" });
   }
 }
-function __c127(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11679,7 +11661,7 @@ function __c127(j: number): any {
       ).annotate({ identifier: "DeactivateProjectCertificatesRequest" });
   }
 }
-function __c128(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11691,7 +11673,7 @@ function __c128(j: number): any {
       ).annotate({ identifier: "DeleteAdminApiKeyRequest" });
   }
 }
-function __c129(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11703,7 +11685,7 @@ function __c129(j: number): any {
       ).annotate({ identifier: "DeleteAdminApiKeyResponse" });
   }
 }
-function __c130(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11726,7 +11708,7 @@ function __c130(j: number): any {
       ).annotate({ identifier: "DeleteCertificateResponse" });
   }
 }
-function __c131(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11740,7 +11722,7 @@ function __c131(j: number): any {
       ).annotate({ identifier: "AddProjectGroupRequest" });
   }
 }
-function __c132(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11755,7 +11737,7 @@ function __c132(j: number): any {
       ).annotate({ identifier: "ProjectGroup" });
   }
 }
-function __c133(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11771,7 +11753,7 @@ function __c133(j: number): any {
       ).annotate({ identifier: "DeleteExternalKeyRequest" });
   }
 }
-function __c134(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11787,7 +11769,7 @@ function __c134(j: number): any {
       ).annotate({ identifier: "DeleteExternalStorageConfigurationRequest" });
   }
 }
-function __c135(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11799,7 +11781,7 @@ function __c135(j: number): any {
       ).annotate({ identifier: "ExternalStorageDeletedResource" });
   }
 }
-function __c136(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11809,7 +11791,7 @@ function __c136(j: number): any {
       ).annotate({ identifier: "DeleteGroupRequest" });
   }
 }
-function __c137(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11826,7 +11808,7 @@ function __c137(j: number): any {
       ).annotate({ identifier: "DeleteHealthAlertRuleRequest" });
   }
 }
-function __c138(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11836,7 +11818,7 @@ function __c138(j: number): any {
       ).annotate({ identifier: "DeleteInviteRequest" });
   }
 }
-function __c139(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11848,7 +11830,7 @@ function __c139(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationSpendAlertRequest" });
   }
 }
-function __c140(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11858,7 +11840,7 @@ function __c140(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationSpendLimitRequest" });
   }
 }
-function __c141(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11869,7 +11851,7 @@ function __c141(j: number): any {
       ).annotate({ identifier: "OrganizationSpendLimitDeletedResource" });
   }
 }
-function __c142(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11885,7 +11867,7 @@ function __c142(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationWebhookEndpointRequest" });
   }
 }
-function __c143(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11902,7 +11884,7 @@ function __c143(j: number): any {
       ).annotate({ identifier: "DeletePlatformWorkloadIdentityFederationRuleRequest" });
   }
 }
-function __c144(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11918,7 +11900,7 @@ function __c144(j: number): any {
       ).annotate({ identifier: "DeletePlatformWorkloadIdentityProviderRequest" });
   }
 }
-function __c145(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11930,7 +11912,7 @@ function __c145(j: number): any {
       ).annotate({ identifier: "ArchiveProjectRequest" });
   }
 }
-function __c146(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11949,12 +11931,12 @@ function __c146(j: number): any {
           status: S.optional(S.NullOr(S.String)),
           external_key_id: S.optional(S.NullOr(S.String)),
           residency: S.optional(S.String),
-          access_programs: S.optional(__S(4672, __c146, 0)),
+          access_programs: S.optional(__S(4640, __c145, 0)),
         }),
       ).annotate({ identifier: "Project" });
   }
 }
-function __c147(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11971,7 +11953,7 @@ function __c147(j: number): any {
       ).annotate({ identifier: "DeleteProjectApiKeyRequest" });
   }
 }
-function __c148(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11989,7 +11971,7 @@ function __c148(j: number): any {
       ).annotate({ identifier: "DeleteProjectHealthAlertRuleRequest" });
   }
 }
-function __c149(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12005,7 +11987,7 @@ function __c149(j: number): any {
       ).annotate({ identifier: "DeleteProjectModelPermissionsRequest" });
   }
 }
-function __c150(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12018,7 +12000,7 @@ function __c150(j: number): any {
       ).annotate({ identifier: "DeleteProjectRoleRequest" });
   }
 }
-function __c151(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12035,7 +12017,7 @@ function __c151(j: number): any {
       ).annotate({ identifier: "DeleteProjectServiceAccountRequest" });
   }
 }
-function __c152(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12052,7 +12034,7 @@ function __c152(j: number): any {
       ).annotate({ identifier: "DeleteProjectSpendAlertRequest" });
   }
 }
-function __c153(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12068,7 +12050,7 @@ function __c153(j: number): any {
       ).annotate({ identifier: "DeleteProjectSpendLimitRequest" });
   }
 }
-function __c154(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12085,7 +12067,7 @@ function __c154(j: number): any {
       ).annotate({ identifier: "DeleteProjectUserRequest" });
   }
 }
-function __c155(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12095,7 +12077,7 @@ function __c155(j: number): any {
       ).annotate({ identifier: "DeleteRoleRequest" });
   }
 }
-function __c156(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12105,7 +12087,7 @@ function __c156(j: number): any {
       ).annotate({ identifier: "DeleteUserRequest" });
   }
 }
-function __c157(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12118,7 +12100,7 @@ function __c157(j: number): any {
       ).annotate({ identifier: "AssignGroupRoleRequest" });
   }
 }
-function __c158(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12134,13 +12116,13 @@ function __c158(j: number): any {
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          group: __S(5056, __c158, 0),
-          role: __S(5088, __c159, 0),
+          group: __S(5024, __c157, 0),
+          role: __S(5056, __c158, 0),
         }),
       ).annotate({ identifier: "GroupRoleAssignment" });
   }
 }
-function __c159(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12156,7 +12138,7 @@ function __c159(j: number): any {
       ).annotate({ identifier: "Role" });
   }
 }
-function __c160(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12166,7 +12148,7 @@ function __c160(j: number): any {
       ).annotate({ identifier: "GetAdminApiKeyRequest" });
   }
 }
-function __c161(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12178,12 +12160,12 @@ function __c161(j: number): any {
           created_at: S.Number,
           expires_at: S.NullOr(S.Number),
           last_used_at: S.optional(S.NullOr(S.Number)),
-          owner: __S(7136, __c223, 0),
+          owner: __S(7104, __c222, 0),
         }),
       ).annotate({ identifier: "AdminApiKey" });
   }
 }
-function __c162(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12195,14 +12177,14 @@ function __c162(j: number): any {
           user_ids: S.optional(__S(96, __c3, 0).pipe(T.Query())),
           api_key_ids: S.optional(__S(96, __c3, 0).pipe(T.Query())),
           models: S.optional(__S(96, __c3, 0).pipe(T.Query())),
-          group_by: S.optional(__S(2112, __c66, 0).pipe(T.Query())),
+          group_by: S.optional(__S(2080, __c65, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           page: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/organization/usage/audio_speeches", code: 200 })),
       ).annotate({ identifier: "GetAudioSpeechesUsageRequest" });
   }
 }
-function __c163(j: number): any {
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12338,7 +12320,7 @@ function __c163(j: number): any {
         S.Struct({
           api_source: S.optional(S.NullOr(S.String)),
           object: S.String,
-          amount: S.optional(__S(5225, __c163, 9)),
+          amount: S.optional(__S(5193, __c162, 9)),
           line_item: S.optional(S.NullOr(S.String)),
           project_id: S.optional(S.NullOr(S.String)),
           user_id: S.optional(S.NullOr(S.String)),
@@ -12349,43 +12331,43 @@ function __c163(j: number): any {
       ).annotate({ identifier: "CostsResult" });
     case 11:
       return S.Union([
-        __S(5216, __c163, 0),
-        __S(5217, __c163, 1),
-        __S(5217, __c163, 1),
-        __S(5218, __c163, 2),
-        __S(5219, __c163, 3),
-        __S(5220, __c163, 4),
-        __S(5221, __c163, 5),
-        __S(5222, __c163, 6),
-        __S(5223, __c163, 7),
-        __S(5224, __c163, 8),
-        __S(5226, __c163, 10),
+        __S(5184, __c162, 0),
+        __S(5185, __c162, 1),
+        __S(5185, __c162, 1),
+        __S(5186, __c162, 2),
+        __S(5187, __c162, 3),
+        __S(5188, __c162, 4),
+        __S(5189, __c162, 5),
+        __S(5190, __c162, 6),
+        __S(5191, __c162, 7),
+        __S(5192, __c162, 8),
+        __S(5194, __c162, 10),
       ]);
     case 12:
-      return S.Array(__S(5227, __c163, 11));
+      return S.Array(__S(5195, __c162, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
           start_time: S.Number,
           end_time: S.Number,
-          results: __S(5228, __c163, 12),
+          results: __S(5196, __c162, 12),
         }),
       ).annotate({ identifier: "UsageTimeBucket" });
     case 14:
-      return S.Array(__S(5229, __c163, 13));
+      return S.Array(__S(5197, __c162, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          data: __S(5230, __c163, 14),
+          data: __S(5198, __c162, 14),
           has_more: S.Boolean,
           next_page: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "UsageResponse" });
   }
 }
-function __c164(j: number): any {
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12397,7 +12379,7 @@ function __c164(j: number): any {
           user_ids: S.optional(__S(96, __c3, 0).pipe(T.Query())),
           api_key_ids: S.optional(__S(96, __c3, 0).pipe(T.Query())),
           models: S.optional(__S(96, __c3, 0).pipe(T.Query())),
-          group_by: S.optional(__S(2112, __c66, 0).pipe(T.Query())),
+          group_by: S.optional(__S(2080, __c65, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           page: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -12406,20 +12388,20 @@ function __c164(j: number): any {
       ).annotate({ identifier: "GetAudioTranscriptionsUsageRequest" });
   }
 }
-function __c165(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           certificate_id: S.String.pipe(T.Label()),
-          include: S.optional(__S(2112, __c66, 0).pipe(T.Query())),
+          include: S.optional(__S(2080, __c65, 0).pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/organization/certificates/{certificate_id}", code: 200 }),
         ),
       ).annotate({ identifier: "GetCertificateRequest" });
   }
 }
-function __c166(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12436,13 +12418,13 @@ function __c166(j: number): any {
           id: S.String,
           name: S.NullOr(S.String),
           created_at: S.Number,
-          certificate_details: __S(5312, __c166, 0),
+          certificate_details: __S(5280, __c165, 0),
           active: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Certificate" });
   }
 }
-function __c167(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12451,7 +12433,7 @@ function __c167(j: number): any {
           end_time: S.optional(S.Number.pipe(T.Query())),
           bucket_width: S.optional(S.String.pipe(T.Query())),
           project_ids: S.optional(__S(96, __c3, 0).pipe(T.Query())),
-          group_by: S.optional(__S(2112, __c66, 0).pipe(T.Query())),
+          group_by: S.optional(__S(2080, __c65, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           page: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -12464,7 +12446,7 @@ function __c167(j: number): any {
       ).annotate({ identifier: "GetCodeInterpreterSessionsUsageRequest" });
   }
 }
-function __c168(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12478,14 +12460,14 @@ function __c168(j: number): any {
           models: S.optional(__S(96, __c3, 0).pipe(T.Query())),
           batch: S.optional(S.Boolean.pipe(T.Query())),
           api_source: S.optional(S.String.pipe(T.Query())),
-          group_by: S.optional(__S(2112, __c66, 0).pipe(T.Query())),
+          group_by: S.optional(__S(2080, __c65, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           page: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/organization/usage/completions", code: 200 })),
       ).annotate({ identifier: "GetCompletionsUsageRequest" });
   }
 }
-function __c169(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12496,8 +12478,8 @@ function __c169(j: number): any {
           project_ids: S.optional(__S(96, __c3, 0).pipe(T.Query())),
           api_key_ids: S.optional(__S(96, __c3, 0).pipe(T.Query())),
           line_items: S.optional(__S(96, __c3, 0).pipe(T.Query())),
-          group_by: S.optional(__S(2112, __c66, 0).pipe(T.Query())),
-          model_families: S.optional(__S(5440, __c170, 0).pipe(T.Query())),
+          group_by: S.optional(__S(2080, __c65, 0).pipe(T.Query())),
+          model_families: S.optional(__S(5408, __c169, 0).pipe(T.Query())),
           api_source: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           page: S.optional(S.String.pipe(T.Query())),
@@ -12516,9 +12498,9 @@ function __c169(j: number): any {
           completion_window: S.optional(S.NullOr(S.String)),
           api_source: S.optional(S.NullOr(S.String)),
           object: S.String,
-          amount: __S(5409, __c169, 1),
+          amount: __S(5377, __c168, 1),
           line_item: S.NullOr(S.String),
-          list_amount: S.optional(S.NullOr(__S(5409, __c169, 1))),
+          list_amount: S.optional(S.NullOr(__S(5377, __c168, 1))),
           model: S.optional(S.NullOr(S.String)),
           token_type: S.optional(S.NullOr(S.String)),
           model_family: S.optional(S.NullOr(S.String)),
@@ -12530,36 +12512,36 @@ function __c169(j: number): any {
         }),
       ).annotate({ identifier: "PublicOrganizationCostResultModel" });
     case 3:
-      return S.Array(__S(5410, __c169, 2));
+      return S.Array(__S(5378, __c168, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
           start_time: S.Number,
           end_time: S.Number,
-          results: __S(5411, __c169, 3),
+          results: __S(5379, __c168, 3),
         }),
       ).annotate({ identifier: "PublicOrganizationCostBucketModel" });
     case 5:
-      return S.Array(__S(5412, __c169, 4));
+      return S.Array(__S(5380, __c168, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          data: __S(5413, __c169, 5),
+          data: __S(5381, __c168, 5),
           has_more: S.Boolean,
           next_page: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "PublicOrganizationCostsResource" });
   }
 }
-function __c170(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
-      return S.Union([S.String, __S(2112, __c66, 0)]);
+      return S.Union([S.String, __S(2080, __c65, 0)]);
   }
 }
-function __c171(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12570,7 +12552,7 @@ function __c171(j: number): any {
           limit: S.optional(S.Number.pipe(T.Query())),
           page: S.optional(S.String.pipe(T.Query())),
           project_ids: S.optional(__S(96, __c3, 0).pipe(T.Query())),
-          group_by: S.optional(__S(2112, __c66, 0).pipe(T.Query())),
+          group_by: S.optional(__S(2080, __c65, 0).pipe(T.Query())),
           user_ids: S.optional(__S(96, __c3, 0).pipe(T.Query())),
           api_key_ids: S.optional(__S(96, __c3, 0).pipe(T.Query())),
           models: S.optional(__S(96, __c3, 0).pipe(T.Query())),
@@ -12608,30 +12590,30 @@ function __c171(j: number): any {
         }),
       ).annotate({ identifier: "DecisionsUsageResult" });
     case 2:
-      return S.Array(__S(5473, __c171, 1));
+      return S.Array(__S(5441, __c170, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
           start_time: S.Number,
           end_time: S.Number,
-          results: __S(5474, __c171, 2),
+          results: __S(5442, __c170, 2),
         }),
       ).annotate({ identifier: "DecisionsUsageBucket" });
     case 4:
-      return S.Array(__S(5475, __c171, 3));
+      return S.Array(__S(5443, __c170, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
           has_more: S.Boolean,
           next_page: S.NullOr(S.String),
-          data: __S(5476, __c171, 4),
+          data: __S(5444, __c170, 4),
         }),
       ).annotate({ identifier: "PublicDecisionsUsageResponseResource" });
   }
 }
-function __c172(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12643,14 +12625,14 @@ function __c172(j: number): any {
           user_ids: S.optional(__S(96, __c3, 0).pipe(T.Query())),
           api_key_ids: S.optional(__S(96, __c3, 0).pipe(T.Query())),
           models: S.optional(__S(96, __c3, 0).pipe(T.Query())),
-          group_by: S.optional(__S(2112, __c66, 0).pipe(T.Query())),
+          group_by: S.optional(__S(2080, __c65, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           page: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/organization/usage/embeddings", code: 200 })),
       ).annotate({ identifier: "GetEmbeddingsUsageRequest" });
   }
 }
-function __c173(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12666,7 +12648,7 @@ function __c173(j: number): any {
       ).annotate({ identifier: "GetExternalKeyRequest" });
   }
 }
-function __c174(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12684,7 +12666,7 @@ function __c174(j: number): any {
       ).annotate({ identifier: "AssignProjectGroupRoleRequest" });
   }
 }
-function __c175(j: number): any {
+function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12700,7 +12682,7 @@ function __c175(j: number): any {
       ).annotate({ identifier: "GetExternalStorageConfigurationRequest" });
   }
 }
-function __c176(j: number): any {
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12712,11 +12694,11 @@ function __c176(j: number): any {
       ).annotate({ identifier: "CustomEndpointProviderResponse" });
     case 1:
       return S.Union([
-        __S(1249, __c39, 1),
-        __S(1250, __c39, 2),
-        __S(1251, __c39, 3),
-        __S(1248, __c39, 0),
-        __S(5632, __c176, 0),
+        __S(1217, __c38, 1),
+        __S(1218, __c38, 2),
+        __S(1219, __c38, 3),
+        __S(1216, __c38, 0),
+        __S(5600, __c175, 0),
       ]);
     case 2:
       return S.suspend(() =>
@@ -12724,7 +12706,7 @@ function __c176(j: number): any {
           object: S.String,
           id: S.String,
           project_id: S.String,
-          provider: __S(5633, __c176, 1),
+          provider: __S(5601, __c175, 1),
           geography: S.String,
           status: S.String,
           created_at: S.Number,
@@ -12732,7 +12714,7 @@ function __c176(j: number): any {
       ).annotate({ identifier: "ExternalStorageResponse" });
   }
 }
-function __c177(j: number): any {
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12744,14 +12726,14 @@ function __c177(j: number): any {
           user_ids: S.optional(__S(96, __c3, 0).pipe(T.Query())),
           api_key_ids: S.optional(__S(96, __c3, 0).pipe(T.Query())),
           vector_store_ids: S.optional(__S(96, __c3, 0).pipe(T.Query())),
-          group_by: S.optional(__S(2112, __c66, 0).pipe(T.Query())),
+          group_by: S.optional(__S(2080, __c65, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           page: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/organization/usage/file_search_calls", code: 200 })),
       ).annotate({ identifier: "GetFileSearchCallsUsageRequest" });
   }
 }
-function __c178(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12761,7 +12743,7 @@ function __c178(j: number): any {
       ).annotate({ identifier: "GetGroupRequest" });
   }
 }
-function __c179(j: number): any {
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12778,7 +12760,7 @@ function __c179(j: number): any {
       ).annotate({ identifier: "GetGroupRoleRequest" });
   }
 }
-function __c180(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12788,7 +12770,7 @@ function __c180(j: number): any {
         }),
       ).annotate({ identifier: "AssignedRoleDetailsAssignmentSourcesItem" });
     case 1:
-      return S.Array(__S(5760, __c180, 0));
+      return S.Array(__S(5728, __c179, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -12801,14 +12783,14 @@ function __c180(j: number): any {
           created_at: S.NullOr(S.Number),
           updated_at: S.NullOr(S.Number),
           created_by: S.NullOr(S.String),
-          created_by_user_obj: S.NullOr(__S(3680, __c115, 0)),
-          metadata: S.NullOr(__S(3680, __c115, 0)),
-          assignment_sources: S.NullOr(__S(5761, __c180, 1)),
+          created_by_user_obj: S.NullOr(__S(3648, __c114, 0)),
+          metadata: S.NullOr(__S(3648, __c114, 0)),
+          assignment_sources: S.NullOr(__S(5729, __c179, 1)),
         }),
       ).annotate({ identifier: "AssignedRoleDetails" });
   }
 }
-function __c181(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12836,7 +12818,7 @@ function __c181(j: number): any {
       ).annotate({ identifier: "GroupMemberUser" });
   }
 }
-function __c182(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12848,7 +12830,7 @@ function __c182(j: number): any {
       ).annotate({ identifier: "GetHealthAlertRequest" });
   }
 }
-function __c183(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12911,10 +12893,10 @@ function __c183(j: number): any {
       ).annotate({ identifier: "ServiceTierFallbackRateMeasurement" });
     case 6:
       return S.Union([
-        __S(5858, __c183, 2),
-        __S(5859, __c183, 3),
-        __S(5860, __c183, 4),
-        __S(5861, __c183, 5),
+        __S(5826, __c182, 2),
+        __S(5827, __c182, 3),
+        __S(5828, __c182, 4),
+        __S(5829, __c182, 5),
       ]);
     case 7:
       return S.suspend(() =>
@@ -12926,14 +12908,14 @@ function __c183(j: number): any {
           alert_rule_id: S.String,
           occurred_at: S.Number,
           group_by: S.optional(__S(96, __c3, 0)),
-          dimensions: __S(5856, __c183, 0),
-          window: __S(5857, __c183, 1),
-          measurement: __S(5862, __c183, 6),
+          dimensions: __S(5824, __c182, 0),
+          window: __S(5825, __c182, 1),
+          measurement: __S(5830, __c182, 6),
         }),
       ).annotate({ identifier: "HealthAlertResource" });
   }
 }
-function __c184(j: number): any {
+function __c183(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12949,7 +12931,7 @@ function __c184(j: number): any {
       ).annotate({ identifier: "GetHealthAlertRuleRequest" });
   }
 }
-function __c185(j: number): any {
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12957,20 +12939,20 @@ function __c185(j: number): any {
           start_time: S.Number.pipe(T.Query()),
           end_time: S.optional(S.Number.pipe(T.Query())),
           bucket_width: S.optional(S.String.pipe(T.Query())),
-          sources: S.optional(__S(2112, __c66, 0).pipe(T.Query())),
-          sizes: S.optional(__S(2112, __c66, 0).pipe(T.Query())),
+          sources: S.optional(__S(2080, __c65, 0).pipe(T.Query())),
+          sizes: S.optional(__S(2080, __c65, 0).pipe(T.Query())),
           project_ids: S.optional(__S(96, __c3, 0).pipe(T.Query())),
           user_ids: S.optional(__S(96, __c3, 0).pipe(T.Query())),
           api_key_ids: S.optional(__S(96, __c3, 0).pipe(T.Query())),
           models: S.optional(__S(96, __c3, 0).pipe(T.Query())),
-          group_by: S.optional(__S(2112, __c66, 0).pipe(T.Query())),
+          group_by: S.optional(__S(2080, __c65, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           page: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/organization/usage/images", code: 200 })),
       ).annotate({ identifier: "GetImagesUsageRequest" });
   }
 }
-function __c186(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12980,7 +12962,7 @@ function __c186(j: number): any {
       ).annotate({ identifier: "GetInviteRequest" });
   }
 }
-function __c187(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -12990,7 +12972,7 @@ function __c187(j: number): any {
         }),
       ).annotate({ identifier: "InviteProjectsItem" });
     case 1:
-      return S.Array(__S(5984, __c187, 0));
+      return S.Array(__S(5952, __c186, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -13002,12 +12984,12 @@ function __c187(j: number): any {
           created_at: S.Number,
           expires_at: S.optional(S.NullOr(S.Number)),
           accepted_at: S.optional(S.NullOr(S.Number)),
-          projects: __S(5985, __c187, 1),
+          projects: __S(5953, __c186, 1),
         }),
       ).annotate({ identifier: "Invite" });
   }
 }
-function __c188(j: number): any {
+function __c187(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13019,14 +13001,14 @@ function __c188(j: number): any {
           user_ids: S.optional(__S(96, __c3, 0).pipe(T.Query())),
           api_key_ids: S.optional(__S(96, __c3, 0).pipe(T.Query())),
           models: S.optional(__S(96, __c3, 0).pipe(T.Query())),
-          group_by: S.optional(__S(2112, __c66, 0).pipe(T.Query())),
+          group_by: S.optional(__S(2080, __c65, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           page: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/organization/usage/moderations", code: 200 })),
       ).annotate({ identifier: "GetModerationsUsageRequest" });
   }
 }
-function __c189(j: number): any {
+function __c188(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13044,19 +13026,19 @@ function __c189(j: number): any {
       ).annotate({ identifier: "AssignProjectUserRoleRequest" });
   }
 }
-function __c190(j: number): any {
+function __c189(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          user: __S(6116, __c191, 4),
-          role: __S(5088, __c159, 0),
+          user: __S(6084, __c190, 4),
+          role: __S(5056, __c158, 0),
         }),
       ).annotate({ identifier: "UserRoleAssignment" });
   }
 }
-function __c191(j: number): any {
+function __c190(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13080,12 +13062,12 @@ function __c191(j: number): any {
         }),
       ).annotate({ identifier: "UserProjectsDataItem" });
     case 2:
-      return S.Array(__S(6113, __c191, 1));
+      return S.Array(__S(6081, __c190, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          data: __S(6114, __c191, 2),
+          data: __S(6082, __c190, 2),
         }),
       ).annotate({ identifier: "UserProjects" });
     case 4:
@@ -13099,19 +13081,19 @@ function __c191(j: number): any {
           added_at: S.Number,
           is_default: S.optional(S.Boolean),
           created: S.optional(S.Number),
-          user: S.optional(__S(6112, __c191, 0)),
+          user: S.optional(__S(6080, __c190, 0)),
           is_service_account: S.optional(S.Boolean),
           is_scale_tier_authorized_purchaser: S.optional(S.NullOr(S.Boolean)),
           is_scim_managed: S.optional(S.Boolean),
           api_key_last_used_at: S.optional(S.NullOr(S.Number)),
           technical_level: S.optional(S.NullOr(S.String)),
           developer_persona: S.optional(S.NullOr(S.String)),
-          projects: S.optional(S.NullOr(__S(6115, __c191, 3))),
+          projects: S.optional(S.NullOr(__S(6083, __c190, 3))),
         }),
       ).annotate({ identifier: "User" });
   }
 }
-function __c192(j: number): any {
+function __c191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13128,7 +13110,7 @@ function __c192(j: number): any {
       ).annotate({ identifier: "OrganizationApiKeyExpiryPolicyResource" });
   }
 }
-function __c193(j: number): any {
+function __c192(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13138,7 +13120,7 @@ function __c193(j: number): any {
       ).annotate({ identifier: "GetOrganizationApiKeySettingsRequest" });
   }
 }
-function __c194(j: number): any {
+function __c193(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13149,20 +13131,20 @@ function __c194(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          user_owned_project_keys: __S(6208, __c194, 0),
-          service_account_keys: __S(6208, __c194, 0),
+          user_owned_project_keys: __S(6176, __c193, 0),
+          service_account_keys: __S(6176, __c193, 0),
         }),
       ).annotate({ identifier: "ApiKeyCreationSettings" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          creation: S.NullOr(__S(6209, __c194, 1)),
+          creation: S.NullOr(__S(6177, __c193, 1)),
         }),
       ).annotate({ identifier: "OrganizationApiKeySettingsResource" });
   }
 }
-function __c195(j: number): any {
+function __c194(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13172,7 +13154,7 @@ function __c195(j: number): any {
       ).annotate({ identifier: "GetOrganizationDataRetentionRequest" });
   }
 }
-function __c196(j: number): any {
+function __c195(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13183,7 +13165,7 @@ function __c196(j: number): any {
       ).annotate({ identifier: "OrganizationDataRetention" });
   }
 }
-function __c197(j: number): any {
+function __c196(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13191,7 +13173,7 @@ function __c197(j: number): any {
       ).annotate({ identifier: "GetOrganizationProfileRequest" });
   }
 }
-function __c198(j: number): any {
+function __c197(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13207,7 +13189,7 @@ function __c198(j: number): any {
       ).annotate({ identifier: "TypedOrganizationResource" });
   }
 }
-function __c199(j: number): any {
+function __c198(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13217,18 +13199,18 @@ function __c199(j: number): any {
       ).annotate({ identifier: "GetOrganizationServiceTierSettingsRequest" });
   }
 }
-function __c200(j: number): any {
+function __c199(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          enabled_tiers: __S(5440, __c170, 0),
+          enabled_tiers: __S(5408, __c169, 0),
         }),
       ).annotate({ identifier: "OrganizationServiceTierSettingsResource" });
   }
 }
-function __c201(j: number): any {
+function __c200(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13238,7 +13220,7 @@ function __c201(j: number): any {
       ).annotate({ identifier: "GetOrganizationSpendAlertRequest" });
   }
 }
-function __c202(j: number): any {
+function __c201(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13246,7 +13228,7 @@ function __c202(j: number): any {
       ).annotate({ identifier: "GetOrganizationSpendLimitRequest" });
   }
 }
-function __c203(j: number): any {
+function __c202(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13256,12 +13238,12 @@ function __c203(j: number): any {
           currency: S.String,
           interval: S.String,
           enforcement: __S(256, __c8, 0),
-          notification_channel: __S(2592, __c81, 0),
+          notification_channel: __S(2560, __c80, 0),
         }),
       ).annotate({ identifier: "OrganizationSpendLimitResource" });
   }
 }
-function __c204(j: number): any {
+function __c203(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13271,7 +13253,7 @@ function __c204(j: number): any {
       ).annotate({ identifier: "GetOrganizationTextWatermarkingSettingsRequest" });
   }
 }
-function __c205(j: number): any {
+function __c204(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13282,7 +13264,7 @@ function __c205(j: number): any {
       ).annotate({ identifier: "OrganizationTextWatermarkingResource" });
   }
 }
-function __c206(j: number): any {
+function __c205(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13298,7 +13280,7 @@ function __c206(j: number): any {
       ).annotate({ identifier: "GetOrganizationWebhookEndpointRequest" });
   }
 }
-function __c207(j: number): any {
+function __c206(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13315,7 +13297,7 @@ function __c207(j: number): any {
       ).annotate({ identifier: "OrganizationWebhookEndpointBody" });
   }
 }
-function __c208(j: number): any {
+function __c207(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13332,7 +13314,7 @@ function __c208(j: number): any {
       ).annotate({ identifier: "GetPlatformWorkloadIdentityFederationRuleRequest" });
   }
 }
-function __c209(j: number): any {
+function __c208(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13343,7 +13325,7 @@ function __c209(j: number): any {
       ).annotate({ identifier: "AssignUserRoleRequest" });
   }
 }
-function __c210(j: number): any {
+function __c209(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13359,7 +13341,7 @@ function __c210(j: number): any {
       ).annotate({ identifier: "GetPlatformWorkloadIdentityProviderRequest" });
   }
 }
-function __c211(j: number): any {
+function __c210(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13369,7 +13351,7 @@ function __c211(j: number): any {
       ).annotate({ identifier: "GetProjectRequest" });
   }
 }
-function __c212(j: number): any {
+function __c211(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13387,7 +13369,7 @@ function __c212(j: number): any {
       ).annotate({ identifier: "GetProjectApiKeyRequest" });
   }
 }
-function __c213(j: number): any {
+function __c212(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13412,8 +13394,8 @@ function __c213(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          user: S.optional(__S(6816, __c213, 0)),
-          service_account: S.optional(__S(6817, __c213, 1)),
+          user: S.optional(__S(6784, __c212, 0)),
+          service_account: S.optional(__S(6785, __c212, 1)),
         }),
       ).annotate({ identifier: "ProjectApiKeyOwner" });
     case 3:
@@ -13430,12 +13412,12 @@ function __c213(j: number): any {
           last_used_at: S.NullOr(S.Number),
           id: S.String,
           owner_project_access: S.String,
-          owner: __S(6818, __c213, 2),
+          owner: __S(6786, __c212, 2),
         }),
       ).annotate({ identifier: "ProjectApiKey" });
   }
 }
-function __c214(j: number): any {
+function __c213(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13461,12 +13443,12 @@ function __c214(j: number): any {
         S.Struct({
           object: S.String,
           max_expiry_seconds: S.NullOr(S.Number),
-          effective_max_expiry_seconds: S.NullOr(__S(6849, __c214, 1)),
+          effective_max_expiry_seconds: S.NullOr(__S(6817, __c213, 1)),
         }),
       ).annotate({ identifier: "ProjectApiKeyExpiryPolicyResource" });
   }
 }
-function __c215(j: number): any {
+function __c214(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13482,7 +13464,7 @@ function __c215(j: number): any {
       ).annotate({ identifier: "GetProjectDataRetentionRequest" });
   }
 }
-function __c216(j: number): any {
+function __c215(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13500,7 +13482,7 @@ function __c216(j: number): any {
       ).annotate({ identifier: "GetProjectGroupRequest" });
   }
 }
-function __c217(j: number): any {
+function __c216(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13518,7 +13500,7 @@ function __c217(j: number): any {
       ).annotate({ identifier: "GetProjectGroupRoleRequest" });
   }
 }
-function __c218(j: number): any {
+function __c217(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13535,7 +13517,7 @@ function __c218(j: number): any {
       ).annotate({ identifier: "GetProjectHealthAlertRequest" });
   }
 }
-function __c219(j: number): any {
+function __c218(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13552,7 +13534,7 @@ function __c219(j: number): any {
       ).annotate({ identifier: "GetProjectHealthAlertRuleRequest" });
   }
 }
-function __c220(j: number): any {
+function __c219(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13568,21 +13550,21 @@ function __c220(j: number): any {
       ).annotate({ identifier: "GetProjectHostedToolPermissionsRequest" });
   }
 }
-function __c221(j: number): any {
+function __c220(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          file_search: __S(2176, __c68, 0),
-          web_search: __S(2176, __c68, 0),
-          image_generation: __S(2176, __c68, 0),
-          mcp: __S(2176, __c68, 0),
-          code_interpreter: __S(2176, __c68, 0),
+          file_search: __S(2144, __c67, 0),
+          web_search: __S(2144, __c67, 0),
+          image_generation: __S(2144, __c67, 0),
+          mcp: __S(2144, __c67, 0),
+          code_interpreter: __S(2144, __c67, 0),
         }),
       ).annotate({ identifier: "ProjectHostedToolPermissions" });
   }
 }
-function __c222(j: number): any {
+function __c221(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13601,13 +13583,13 @@ function __c222(j: number): any {
           created_at: S.Number,
           expires_at: S.NullOr(S.Number),
           last_used_at: S.optional(S.NullOr(S.Number)),
-          owner: __S(7136, __c223, 0),
+          owner: __S(7104, __c222, 0),
           value: S.String.pipe(T.SensitiveValue({})),
         }),
       ).annotate({ identifier: "CreateAdminApiKeyResponse" });
   }
 }
-function __c223(j: number): any {
+function __c222(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13622,7 +13604,7 @@ function __c223(j: number): any {
       ).annotate({ identifier: "CreateAdminApiKeyResponseOwner" });
   }
 }
-function __c224(j: number): any {
+function __c223(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13638,7 +13620,7 @@ function __c224(j: number): any {
       ).annotate({ identifier: "GetProjectModelPermissionsRequest" });
   }
 }
-function __c225(j: number): any {
+function __c224(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13650,7 +13632,7 @@ function __c225(j: number): any {
       ).annotate({ identifier: "ProjectModelPermissions" });
   }
 }
-function __c226(j: number): any {
+function __c225(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13663,7 +13645,7 @@ function __c226(j: number): any {
       ).annotate({ identifier: "GetProjectRoleRequest" });
   }
 }
-function __c227(j: number): any {
+function __c226(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13680,7 +13662,7 @@ function __c227(j: number): any {
       ).annotate({ identifier: "GetProjectServiceAccountRequest" });
   }
 }
-function __c228(j: number): any {
+function __c227(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13694,7 +13676,7 @@ function __c228(j: number): any {
       ).annotate({ identifier: "ProjectServiceAccount" });
   }
 }
-function __c229(j: number): any {
+function __c228(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13710,19 +13692,19 @@ function __c229(j: number): any {
       ).annotate({ identifier: "GetProjectServiceTierSettingsRequest" });
   }
 }
-function __c230(j: number): any {
+function __c229(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
           default: S.String,
-          enabled_tiers: __S(5440, __c170, 0),
+          enabled_tiers: __S(5408, __c169, 0),
         }),
       ).annotate({ identifier: "ProjectServiceTierSettingsResource" });
   }
 }
-function __c231(j: number): any {
+function __c230(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13739,7 +13721,7 @@ function __c231(j: number): any {
       ).annotate({ identifier: "GetProjectSpendAlertRequest" });
   }
 }
-function __c232(j: number): any {
+function __c231(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13755,7 +13737,7 @@ function __c232(j: number): any {
       ).annotate({ identifier: "GetProjectSpendLimitRequest" });
   }
 }
-function __c233(j: number): any {
+function __c232(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13771,7 +13753,7 @@ function __c233(j: number): any {
       ).annotate({ identifier: "GetProjectTextWatermarkingSettingsRequest" });
   }
 }
-function __c234(j: number): any {
+function __c233(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13783,7 +13765,7 @@ function __c234(j: number): any {
       ).annotate({ identifier: "ProjectTextWatermarkingResource" });
   }
 }
-function __c235(j: number): any {
+function __c234(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13800,7 +13782,7 @@ function __c235(j: number): any {
       ).annotate({ identifier: "GetProjectUserRequest" });
   }
 }
-function __c236(j: number): any {
+function __c235(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -13818,7 +13800,7 @@ function __c236(j: number): any {
       ).annotate({ identifier: "GetProjectUserRoleRequest" });
   }
 }
-function __c237(j: number): any {
+function __c236(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
