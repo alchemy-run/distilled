@@ -129,6 +129,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "iceberg" },
   { package: "infisical" },
   { package: "inngest" },
+  { package: "instabox" },
   { package: "intercom" },
   { package: "jira" },
   { package: "kalshi" },
