@@ -1000,12 +1000,13 @@ export type ResolveCustomersPoliciesError =
   | Conflict
   | GcpOpError;
 /** Gets the resolved policy values for a list of policies that match a search query. */
-export const resolveCustomersPolicies: API.OperationMethod<
+export const resolveCustomersPolicies: API.PaginatedOperationMethod<
   ResolveCustomersPoliciesRequest,
   GoogleChromePolicyVersionsV1ResolveResponse,
   ResolveCustomersPoliciesError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleChromePolicyVersionsV1ResolveResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(289, __c9, 1) as any as S.Schema<ResolveCustomersPoliciesRequest>,
   output: __S(292, __c9, 4) as any as S.Schema<GoogleChromePolicyVersionsV1ResolveResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -1014,7 +1015,8 @@ export const resolveCustomersPolicies: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ResolveCustomersPolicies",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type UpdateGroupPriorityOrderingCustomersPoliciesGroupsError =
   | NotFound

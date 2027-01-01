@@ -2484,12 +2484,13 @@ export type SearchProjectsLocationsAgentsError =
   | ServiceDisabled
   | GcpOpError;
 /** Searches Agents in a given project and location. */
-export const searchProjectsLocationsAgents: API.OperationMethod<
+export const searchProjectsLocationsAgents: API.PaginatedOperationMethod<
   SearchProjectsLocationsAgentsRequest,
   SearchAgentsResponse,
   SearchProjectsLocationsAgentsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  SearchAgentsResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(513, __c64, 1) as any as S.Schema<SearchProjectsLocationsAgentsRequest>,
   output: __S(344, __c43, 0) as any as S.Schema<SearchAgentsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ServiceDisabled],
@@ -2498,7 +2499,8 @@ export const searchProjectsLocationsAgents: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchProjectsLocationsAgents",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type SearchProjectsLocationsMcpServersError =
   | NotFound
@@ -2508,12 +2510,13 @@ export type SearchProjectsLocationsMcpServersError =
   | ServiceDisabled
   | GcpOpError;
 /** Searches McpServers in a given project and location. */
-export const searchProjectsLocationsMcpServers: API.OperationMethod<
+export const searchProjectsLocationsMcpServers: API.PaginatedOperationMethod<
   SearchProjectsLocationsMcpServersRequest,
   SearchMcpServersResponse,
   SearchProjectsLocationsMcpServersError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  SearchMcpServersResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(521, __c65, 1) as any as S.Schema<SearchProjectsLocationsMcpServersRequest>,
   output: __S(522, __c65, 2) as any as S.Schema<SearchMcpServersResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, ServiceDisabled],
@@ -2522,7 +2525,8 @@ export const searchProjectsLocationsMcpServers: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchProjectsLocationsMcpServers",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type SearchProjectsLocationsSkillsError = NotFound | Forbidden | GcpOpError;
 /** Custom deep-search method to filter by frontmatter or query SKILL.md text blobs. */

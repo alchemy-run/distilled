@@ -4137,12 +4137,13 @@ export type SearchProjectsLocationsCatalogsPlacementsError =
   | RetailDataUseTermsNotAccepted
   | GcpOpError;
 /** Performs a search. This feature is only available for users who have Retail Search enabled. Enable Retail Search on Cloud Console before using this feature. */
-export const searchProjectsLocationsCatalogsPlacements: API.OperationMethod<
+export const searchProjectsLocationsCatalogsPlacements: API.PaginatedOperationMethod<
   SearchProjectsLocationsCatalogsPlacementsRequest,
   GoogleCloudRetailV2SearchResponse,
   SearchProjectsLocationsCatalogsPlacementsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudRetailV2SearchResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2688, __c84, 0) as any as S.Schema<SearchProjectsLocationsCatalogsPlacementsRequest>,
   output: __S(2752, __c86, 0) as any as S.Schema<GoogleCloudRetailV2SearchResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, RetailDataUseTermsNotAccepted],
@@ -4152,7 +4153,8 @@ export const searchProjectsLocationsCatalogsPlacements: API.OperationMethod<
   telemetry: TELEMETRY,
   span: "SearchProjectsLocationsCatalogsPlacements",
   retryPolicy: { baseMs: 100, capMs: 5000, factor: 1.3 },
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type SearchProjectsLocationsCatalogsServingConfigsError =
   | NotFound
@@ -4162,12 +4164,13 @@ export type SearchProjectsLocationsCatalogsServingConfigsError =
   | RetailDataUseTermsNotAccepted
   | GcpOpError;
 /** Performs a search. This feature is only available for users who have Retail Search enabled. Enable Retail Search on Cloud Console before using this feature. */
-export const searchProjectsLocationsCatalogsServingConfigs: API.OperationMethod<
+export const searchProjectsLocationsCatalogsServingConfigs: API.PaginatedOperationMethod<
   SearchProjectsLocationsCatalogsServingConfigsRequest,
   GoogleCloudRetailV2SearchResponse,
   SearchProjectsLocationsCatalogsServingConfigsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudRetailV2SearchResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     2784,
     __c87,
@@ -4181,7 +4184,8 @@ export const searchProjectsLocationsCatalogsServingConfigs: API.OperationMethod<
   telemetry: TELEMETRY,
   span: "SearchProjectsLocationsCatalogsServingConfigs",
   retryPolicy: { baseMs: 100, capMs: 5000, factor: 1.3 },
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type SetDefaultBranchProjectsLocationsCatalogsError =
   | NotFound

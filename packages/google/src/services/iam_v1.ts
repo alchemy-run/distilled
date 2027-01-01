@@ -5215,12 +5215,13 @@ export type QueryGrantableRolesRolesError =
   | Conflict
   | GcpOpError;
 /** Lists roles that can be granted on a Google Cloud resource. A role is grantable if the IAM policy for the resource can contain bindings to the role. */
-export const queryGrantableRolesRoles: API.OperationMethod<
+export const queryGrantableRolesRoles: API.PaginatedOperationMethod<
   QueryGrantableRolesRolesRequest,
   QueryGrantableRolesResponse,
   QueryGrantableRolesRolesError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  QueryGrantableRolesResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(209, __c26, 1) as any as S.Schema<QueryGrantableRolesRolesRequest>,
   output: __S(1457, __c182, 1) as any as S.Schema<QueryGrantableRolesResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -5230,7 +5231,8 @@ export const queryGrantableRolesRoles: API.OperationMethod<
   telemetry: TELEMETRY,
   span: "QueryGrantableRolesRoles",
   retryPolicy: { maxAttempts: 1 },
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type QueryTestablePermissionsPermissionsError =
   | NotFound
@@ -5239,12 +5241,13 @@ export type QueryTestablePermissionsPermissionsError =
   | Conflict
   | GcpOpError;
 /** Lists every permission that you can test on a resource. A permission is testable if you can check whether a principal has that permission on the resource. */
-export const queryTestablePermissionsPermissions: API.OperationMethod<
+export const queryTestablePermissionsPermissions: API.PaginatedOperationMethod<
   QueryTestablePermissionsPermissionsRequest,
   QueryTestablePermissionsResponse,
   QueryTestablePermissionsPermissionsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  QueryTestablePermissionsResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(217, __c27, 1) as any as S.Schema<QueryTestablePermissionsPermissionsRequest>,
   output: __S(220, __c27, 4) as any as S.Schema<QueryTestablePermissionsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -5253,7 +5256,8 @@ export const queryTestablePermissionsPermissions: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "QueryTestablePermissionsPermissions",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type RemoveAttestationRuleProjectsLocationsWorkloadIdentityPoolsError =
   | NotFound
