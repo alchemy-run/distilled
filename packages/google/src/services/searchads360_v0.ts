@@ -4398,7 +4398,7 @@ export const searchSearchAds360Fields: API.PaginatedOperationMethod<
   GoogleAdsSearchads360V0Services__SearchSearchAds360FieldsResponse,
   SearchSearchAds360FieldsError,
   GcpOpContext,
-  GoogleAdsSearchads360V0Services__SearchSearchAds360FieldsResponse
+  GoogleAdsSearchads360V0Resources__SearchAds360Field
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(385, __c12, 1) as any as S.Schema<SearchSearchAds360FieldsRequest>,
   output: __S(
@@ -4412,7 +4412,7 @@ export const searchSearchAds360Fields: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchSearchAds360Fields",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "results" } as const,
 })) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.

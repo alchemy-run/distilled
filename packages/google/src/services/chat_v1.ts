@@ -4003,7 +4003,7 @@ export const searchSpacesMessages: API.PaginatedOperationMethod<
   SearchMessagesResponse,
   SearchSpacesMessagesError,
   GcpOpContext,
-  SearchMessagesResponse
+  SearchMessageResult
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2913, __c91, 1) as any as S.Schema<SearchSpacesMessagesRequest>,
   output: __S(2916, __c91, 4) as any as S.Schema<SearchMessagesResponse>,
@@ -4013,7 +4013,7 @@ export const searchSpacesMessages: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchSpacesMessages",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "results" } as const,
 })) as any;
 
 export type SetupSpacesError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;

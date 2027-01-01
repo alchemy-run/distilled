@@ -5217,7 +5217,7 @@ export const batchGetReviewsAccountsLocations: API.PaginatedOperationMethod<
   BatchGetReviewsResponse,
   BatchGetReviewsAccountsLocationsError,
   GcpOpContext,
-  BatchGetReviewsResponse
+  LocationReview
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(3553, __c111, 1) as any as S.Schema<BatchGetReviewsAccountsLocationsRequest>,
   output: __S(3556, __c111, 4) as any as S.Schema<BatchGetReviewsResponse>,
@@ -5227,7 +5227,11 @@ export const batchGetReviewsAccountsLocations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "BatchGetReviewsAccountsLocations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "locationReviews",
+  } as const,
 })) as any;
 
 export type ClearAssociationAccountsLocationsError =

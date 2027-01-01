@@ -1090,7 +1090,7 @@ export const listAvailableOrgPolicyConstraintsFolders: API.PaginatedOperationMet
   ListAvailableOrgPolicyConstraintsResponse,
   ListAvailableOrgPolicyConstraintsFoldersError,
   GcpOpContext,
-  ListAvailableOrgPolicyConstraintsResponse
+  Constraint
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(152, __c19, 0) as any as S.Schema<ListAvailableOrgPolicyConstraintsFoldersRequest>,
   output: __S(163, __c20, 3) as any as S.Schema<ListAvailableOrgPolicyConstraintsResponse>,
@@ -1100,7 +1100,11 @@ export const listAvailableOrgPolicyConstraintsFolders: API.PaginatedOperationMet
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAvailableOrgPolicyConstraintsFolders",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "constraints",
+  } as const,
 })) as any;
 
 export type ListAvailableOrgPolicyConstraintsOrganizationsError =
@@ -1115,7 +1119,7 @@ export const listAvailableOrgPolicyConstraintsOrganizations: API.PaginatedOperat
   ListAvailableOrgPolicyConstraintsResponse,
   ListAvailableOrgPolicyConstraintsOrganizationsError,
   GcpOpContext,
-  ListAvailableOrgPolicyConstraintsResponse
+  Constraint
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     176,
@@ -1129,7 +1133,11 @@ export const listAvailableOrgPolicyConstraintsOrganizations: API.PaginatedOperat
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAvailableOrgPolicyConstraintsOrganizations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "constraints",
+  } as const,
 })) as any;
 
 export type ListAvailableOrgPolicyConstraintsProjectsError =
@@ -1144,7 +1152,7 @@ export const listAvailableOrgPolicyConstraintsProjects: API.PaginatedOperationMe
   ListAvailableOrgPolicyConstraintsResponse,
   ListAvailableOrgPolicyConstraintsProjectsError,
   GcpOpContext,
-  ListAvailableOrgPolicyConstraintsResponse
+  Constraint
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(184, __c23, 0) as any as S.Schema<ListAvailableOrgPolicyConstraintsProjectsRequest>,
   output: __S(163, __c20, 3) as any as S.Schema<ListAvailableOrgPolicyConstraintsResponse>,
@@ -1154,7 +1162,11 @@ export const listAvailableOrgPolicyConstraintsProjects: API.PaginatedOperationMe
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAvailableOrgPolicyConstraintsProjects",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "constraints",
+  } as const,
 })) as any;
 
 export type ListLiensError = NotFound | Forbidden | GcpOpError;
@@ -1184,7 +1196,7 @@ export const listOrgPoliciesFolders: API.PaginatedOperationMethod<
   ListOrgPoliciesResponse,
   ListOrgPoliciesFoldersError,
   GcpOpContext,
-  ListOrgPoliciesResponse
+  OrgPolicy
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(200, __c25, 0) as any as S.Schema<ListOrgPoliciesFoldersRequest>,
   output: __S(209, __c26, 1) as any as S.Schema<ListOrgPoliciesResponse>,
@@ -1194,7 +1206,7 @@ export const listOrgPoliciesFolders: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrgPoliciesFolders",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "policies" } as const,
 })) as any;
 
 export type ListOrgPoliciesOrganizationsError =
@@ -1209,7 +1221,7 @@ export const listOrgPoliciesOrganizations: API.PaginatedOperationMethod<
   ListOrgPoliciesResponse,
   ListOrgPoliciesOrganizationsError,
   GcpOpContext,
-  ListOrgPoliciesResponse
+  OrgPolicy
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(216, __c27, 0) as any as S.Schema<ListOrgPoliciesOrganizationsRequest>,
   output: __S(209, __c26, 1) as any as S.Schema<ListOrgPoliciesResponse>,
@@ -1219,7 +1231,7 @@ export const listOrgPoliciesOrganizations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrgPoliciesOrganizations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "policies" } as const,
 })) as any;
 
 export type ListOrgPoliciesProjectsError =
@@ -1234,7 +1246,7 @@ export const listOrgPoliciesProjects: API.PaginatedOperationMethod<
   ListOrgPoliciesResponse,
   ListOrgPoliciesProjectsError,
   GcpOpContext,
-  ListOrgPoliciesResponse
+  OrgPolicy
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(224, __c28, 0) as any as S.Schema<ListOrgPoliciesProjectsRequest>,
   output: __S(209, __c26, 1) as any as S.Schema<ListOrgPoliciesResponse>,
@@ -1244,7 +1256,7 @@ export const listOrgPoliciesProjects: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrgPoliciesProjects",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "policies" } as const,
 })) as any;
 
 export type ListProjectsError = NotFound | Forbidden | GcpOpError;
@@ -1274,7 +1286,7 @@ export const searchOrganizations: API.PaginatedOperationMethod<
   SearchOrganizationsResponse,
   SearchOrganizationsError,
   GcpOpContext,
-  SearchOrganizationsResponse
+  Organization
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(241, __c30, 1) as any as S.Schema<SearchOrganizationsRequest_>,
   output: __S(243, __c30, 3) as any as S.Schema<SearchOrganizationsResponse>,
@@ -1284,7 +1296,11 @@ export const searchOrganizations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchOrganizations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "organizations",
+  } as const,
 })) as any;
 
 export type SetIamPolicyOrganizationsError =

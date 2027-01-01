@@ -5453,7 +5453,7 @@ export const searchResourcesProjectsLocations: API.PaginatedOperationMethod<
   GoogleCloudApihubV1SearchResourcesResponse,
   SearchResourcesProjectsLocationsError,
   GcpOpContext,
-  GoogleCloudApihubV1SearchResourcesResponse
+  GoogleCloudApihubV1SearchResult
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(161, __c5, 1) as any as S.Schema<SearchResourcesProjectsLocationsRequest>,
   output: __S(165, __c5, 5) as any as S.Schema<GoogleCloudApihubV1SearchResourcesResponse>,
@@ -5463,7 +5463,11 @@ export const searchResourcesProjectsLocations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchResourcesProjectsLocations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "searchResults",
+  } as const,
 })) as any;
 
 export type UpdateStyleGuideProjectsLocationsPluginsError =

@@ -5409,7 +5409,7 @@ export const groupFoldersAssets: API.PaginatedOperationMethod<
   GroupAssetsResponse,
   GroupFoldersAssetsError,
   GcpOpContext,
-  GroupAssetsResponse
+  GroupResult
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(5952, __c186, 0) as any as S.Schema<GroupFoldersAssetsRequest>,
   output: __S(6017, __c188, 1) as any as S.Schema<GroupAssetsResponse>,
@@ -5426,7 +5426,11 @@ export const groupFoldersAssets: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GroupFoldersAssets",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "groupByResults",
+  } as const,
 })) as any;
 
 export type GroupFoldersSourcesFindingsError =
@@ -5442,7 +5446,7 @@ export const groupFoldersSourcesFindings: API.PaginatedOperationMethod<
   GroupFindingsResponse,
   GroupFoldersSourcesFindingsError,
   GcpOpContext,
-  GroupFindingsResponse
+  GroupResult
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(6080, __c190, 0) as any as S.Schema<GroupFoldersSourcesFindingsRequest>,
   output: __S(6113, __c191, 1) as any as S.Schema<GroupFindingsResponse>,
@@ -5459,7 +5463,11 @@ export const groupFoldersSourcesFindings: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GroupFoldersSourcesFindings",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "groupByResults",
+  } as const,
 })) as any;
 
 export type GroupOrganizationsAssetsError =
@@ -5475,7 +5483,7 @@ export const groupOrganizationsAssets: API.PaginatedOperationMethod<
   GroupAssetsResponse,
   GroupOrganizationsAssetsError,
   GcpOpContext,
-  GroupAssetsResponse
+  GroupResult
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(6144, __c192, 0) as any as S.Schema<GroupOrganizationsAssetsRequest>,
   output: __S(6017, __c188, 1) as any as S.Schema<GroupAssetsResponse>,
@@ -5492,7 +5500,11 @@ export const groupOrganizationsAssets: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GroupOrganizationsAssets",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "groupByResults",
+  } as const,
 })) as any;
 
 export type GroupOrganizationsSourcesFindingsError =
@@ -5508,7 +5520,7 @@ export const groupOrganizationsSourcesFindings: API.PaginatedOperationMethod<
   GroupFindingsResponse,
   GroupOrganizationsSourcesFindingsError,
   GcpOpContext,
-  GroupFindingsResponse
+  GroupResult
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(6176, __c193, 0) as any as S.Schema<GroupOrganizationsSourcesFindingsRequest>,
   output: __S(6113, __c191, 1) as any as S.Schema<GroupFindingsResponse>,
@@ -5525,7 +5537,11 @@ export const groupOrganizationsSourcesFindings: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GroupOrganizationsSourcesFindings",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "groupByResults",
+  } as const,
 })) as any;
 
 export type GroupProjectsAssetsError =
@@ -5541,7 +5557,7 @@ export const groupProjectsAssets: API.PaginatedOperationMethod<
   GroupAssetsResponse,
   GroupProjectsAssetsError,
   GcpOpContext,
-  GroupAssetsResponse
+  GroupResult
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(6208, __c194, 0) as any as S.Schema<GroupProjectsAssetsRequest>,
   output: __S(6017, __c188, 1) as any as S.Schema<GroupAssetsResponse>,
@@ -5558,7 +5574,11 @@ export const groupProjectsAssets: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GroupProjectsAssets",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "groupByResults",
+  } as const,
 })) as any;
 
 export type GroupProjectsSourcesFindingsError =
@@ -5574,7 +5594,7 @@ export const groupProjectsSourcesFindings: API.PaginatedOperationMethod<
   GroupFindingsResponse,
   GroupProjectsSourcesFindingsError,
   GcpOpContext,
-  GroupFindingsResponse
+  GroupResult
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(6240, __c195, 0) as any as S.Schema<GroupProjectsSourcesFindingsRequest>,
   output: __S(6113, __c191, 1) as any as S.Schema<GroupFindingsResponse>,
@@ -5591,7 +5611,11 @@ export const groupProjectsSourcesFindings: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GroupProjectsSourcesFindings",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "groupByResults",
+  } as const,
 })) as any;
 
 export type ListDescendantFoldersEventThreatDetectionSettingsCustomModulesError =

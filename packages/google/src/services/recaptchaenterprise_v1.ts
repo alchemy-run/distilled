@@ -1917,7 +1917,7 @@ export const searchProjectsRelatedaccountgroupmemberships: API.PaginatedOperatio
   GoogleCloudRecaptchaenterpriseV1SearchRelatedAccountGroupMembershipsResponse,
   SearchProjectsRelatedaccountgroupmembershipsError,
   GcpOpContext,
-  GoogleCloudRecaptchaenterpriseV1SearchRelatedAccountGroupMembershipsResponse
+  GoogleCloudRecaptchaenterpriseV1RelatedAccountGroupMembership
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(673, __c21, 1) as any as S.Schema<SearchProjectsRelatedaccountgroupmembershipsRequest>,
   output: __S(
@@ -1931,7 +1931,11 @@ export const searchProjectsRelatedaccountgroupmemberships: API.PaginatedOperatio
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchProjectsRelatedaccountgroupmemberships",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "relatedAccountGroupMemberships",
+  } as const,
 })) as any;
 
 export type UpdatePolicyProjectsKeysError =

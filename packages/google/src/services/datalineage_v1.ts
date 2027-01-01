@@ -782,7 +782,7 @@ export const batchSearchLinkProcessesProjectsLocations: API.PaginatedOperationMe
   GoogleCloudDatacatalogLineageV1BatchSearchLinkProcessesResponse,
   BatchSearchLinkProcessesProjectsLocationsError,
   GcpOpContext,
-  GoogleCloudDatacatalogLineageV1BatchSearchLinkProcessesResponse
+  GoogleCloudDatacatalogLineageV1ProcessLinks
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(401, __c25, 1) as any as S.Schema<BatchSearchLinkProcessesProjectsLocationsRequest>,
   output: __S(
@@ -796,7 +796,11 @@ export const batchSearchLinkProcessesProjectsLocations: API.PaginatedOperationMe
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "BatchSearchLinkProcessesProjectsLocations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "processLinks",
+  } as const,
 })) as any;
 
 export type CancelProjectsLocationsOperationsError =
@@ -1433,7 +1437,7 @@ export const searchLinksProjectsLocations: API.PaginatedOperationMethod<
   GoogleCloudDatacatalogLineageV1SearchLinksResponse,
   SearchLinksProjectsLocationsError,
   GcpOpContext,
-  GoogleCloudDatacatalogLineageV1SearchLinksResponse
+  GoogleCloudDatacatalogLineageV1Link
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(385, __c24, 1) as any as S.Schema<SearchLinksProjectsLocationsRequest>,
   output: __S(388, __c24, 4) as any as S.Schema<GoogleCloudDatacatalogLineageV1SearchLinksResponse>,
@@ -1443,7 +1447,7 @@ export const searchLinksProjectsLocations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchLinksProjectsLocations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "links" } as const,
 })) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.

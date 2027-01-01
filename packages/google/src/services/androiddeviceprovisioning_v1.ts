@@ -899,7 +899,7 @@ export const findByIdentifierPartnersDevices: API.PaginatedOperationMethod<
   FindDevicesByDeviceIdentifierResponse,
   FindByIdentifierPartnersDevicesError,
   GcpOpContext,
-  FindDevicesByDeviceIdentifierResponse
+  Device
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(5, __c1, 1) as any as S.Schema<FindByIdentifierPartnersDevicesRequest>,
   output: __S(6, __c1, 2) as any as S.Schema<FindDevicesByDeviceIdentifierResponse>,
@@ -909,7 +909,7 @@ export const findByIdentifierPartnersDevices: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "FindByIdentifierPartnersDevices",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "devices" } as const,
 })) as any;
 
 export type FindByOwnerPartnersDevicesError =
@@ -924,7 +924,7 @@ export const findByOwnerPartnersDevices: API.PaginatedOperationMethod<
   FindDevicesByOwnerResponse,
   FindByOwnerPartnersDevicesError,
   GcpOpContext,
-  FindDevicesByOwnerResponse
+  Device
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(18, __c4, 2) as any as S.Schema<FindByOwnerPartnersDevicesRequest>,
   output: __S(19, __c4, 3) as any as S.Schema<FindDevicesByOwnerResponse>,
@@ -934,7 +934,7 @@ export const findByOwnerPartnersDevices: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "FindByOwnerPartnersDevices",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "devices" } as const,
 })) as any;
 
 export type GetCustomersConfigurationsError =

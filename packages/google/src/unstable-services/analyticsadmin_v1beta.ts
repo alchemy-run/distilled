@@ -2734,7 +2734,7 @@ export const searchChangeHistoryEventsAccounts: API.PaginatedOperationMethod<
   GoogleAnalyticsAdminV1betaSearchChangeHistoryEventsResponse,
   SearchChangeHistoryEventsAccountsError,
   GcpOpContext,
-  GoogleAnalyticsAdminV1betaSearchChangeHistoryEventsResponse
+  GoogleAnalyticsAdminV1betaChangeHistoryEvent
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1985, __c62, 1) as any as S.Schema<SearchChangeHistoryEventsAccountsRequest>,
   output: __S(
@@ -2748,7 +2748,11 @@ export const searchChangeHistoryEventsAccounts: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchChangeHistoryEventsAccounts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "changeHistoryEvents",
+  } as const,
 })) as any;
 
 export type UpdateDataRetentionSettingsPropertiesError =

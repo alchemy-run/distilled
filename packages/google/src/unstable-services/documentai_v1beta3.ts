@@ -3254,7 +3254,7 @@ export const listDocumentsProjectsLocationsProcessorsDataset: API.PaginatedOpera
   GoogleCloudDocumentaiV1beta3ListDocumentsResponse,
   ListDocumentsProjectsLocationsProcessorsDatasetError,
   GcpOpContext,
-  GoogleCloudDocumentaiV1beta3ListDocumentsResponse
+  GoogleCloudDocumentaiV1beta3DocumentMetadata
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     1153,
@@ -3268,7 +3268,11 @@ export const listDocumentsProjectsLocationsProcessorsDataset: API.PaginatedOpera
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListDocumentsProjectsLocationsProcessorsDataset",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "documentMetadata",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsError = NotFound | Forbidden | GcpOpError;

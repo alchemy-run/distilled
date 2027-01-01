@@ -8087,7 +8087,7 @@ export const batchComputeOrganizationsSecurityAssessmentResults: API.PaginatedOp
   GoogleCloudApigeeV1BatchComputeSecurityAssessmentResultsResponse,
   BatchComputeOrganizationsSecurityAssessmentResultsError,
   GcpOpContext,
-  GoogleCloudApigeeV1BatchComputeSecurityAssessmentResultsResponse
+  GoogleCloudApigeeV1SecurityAssessmentResult
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     707,
@@ -8105,7 +8105,11 @@ export const batchComputeOrganizationsSecurityAssessmentResults: API.PaginatedOp
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "BatchComputeOrganizationsSecurityAssessmentResults",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "securityAssessmentResults",
+  } as const,
 })) as any;
 
 export type BatchUpdateOrganizationsEnvironmentsSecurityIncidentsError =
@@ -8153,7 +8157,7 @@ export const computeEnvironmentScoresOrganizationsSecurityProfilesEnvironments: 
   GoogleCloudApigeeV1ComputeEnvironmentScoresResponse,
   ComputeEnvironmentScoresOrganizationsSecurityProfilesEnvironmentsError,
   GcpOpContext,
-  GoogleCloudApigeeV1ComputeEnvironmentScoresResponse
+  GoogleCloudApigeeV1Score
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     1699,
@@ -8171,7 +8175,7 @@ export const computeEnvironmentScoresOrganizationsSecurityProfilesEnvironments: 
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ComputeEnvironmentScoresOrganizationsSecurityProfilesEnvironments",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "scores" } as const,
 })) as any;
 
 export type ComputeProjectsLocationsAuthProvidersError = NotFound | Forbidden | GcpOpError;
@@ -15889,7 +15893,7 @@ export const queryTimeSeriesStatsOrganizationsEnvironmentsSecurityStats: API.Pag
   GoogleCloudApigeeV1QueryTimeSeriesStatsResponse,
   QueryTimeSeriesStatsOrganizationsEnvironmentsSecurityStatsError,
   GcpOpContext,
-  GoogleCloudApigeeV1QueryTimeSeriesStatsResponse
+  GoogleCloudApigeeV1QueryTimeSeriesStatsResponseSequence
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     9985,
@@ -15903,7 +15907,7 @@ export const queryTimeSeriesStatsOrganizationsEnvironmentsSecurityStats: API.Pag
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "QueryTimeSeriesStatsOrganizationsEnvironmentsSecurityStats",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "values" } as const,
 })) as any;
 
 export type ReplaceDeveloperAppKeyOrganizationsDevelopersAppsKeysError =

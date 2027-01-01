@@ -2460,7 +2460,7 @@ export const searchProjectsLocationsAgents: API.PaginatedOperationMethod<
   SearchAgentsResponse,
   SearchProjectsLocationsAgentsError,
   GcpOpContext,
-  SearchAgentsResponse
+  Agent
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1089, __c68, 1) as any as S.Schema<SearchProjectsLocationsAgentsRequest>,
   output: __S(640, __c40, 0) as any as S.Schema<SearchAgentsResponse>,
@@ -2470,7 +2470,7 @@ export const searchProjectsLocationsAgents: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchProjectsLocationsAgents",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "agents" } as const,
 })) as any;
 
 export type SearchProjectsLocationsMcpServersError =
@@ -2485,7 +2485,7 @@ export const searchProjectsLocationsMcpServers: API.PaginatedOperationMethod<
   SearchMcpServersResponse,
   SearchProjectsLocationsMcpServersError,
   GcpOpContext,
-  SearchMcpServersResponse
+  McpServer
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1105, __c69, 1) as any as S.Schema<SearchProjectsLocationsMcpServersRequest>,
   output: __S(1106, __c69, 2) as any as S.Schema<SearchMcpServersResponse>,
@@ -2495,7 +2495,11 @@ export const searchProjectsLocationsMcpServers: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchProjectsLocationsMcpServers",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "mcpServers",
+  } as const,
 })) as any;
 
 export type SearchProjectsLocationsSkillsError = NotFound | Forbidden | GcpOpError;

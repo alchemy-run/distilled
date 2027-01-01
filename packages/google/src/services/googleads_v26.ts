@@ -30175,7 +30175,7 @@ export const generateKeywordIdeasCustomers: API.PaginatedOperationMethod<
   GoogleAdsGoogleadsV26Services__GenerateKeywordIdeaResponse,
   GenerateKeywordIdeasCustomersError,
   GcpOpContext,
-  GoogleAdsGoogleadsV26Services__GenerateKeywordIdeaResponse
+  GoogleAdsGoogleadsV26Services__GenerateKeywordIdeaResult
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(4900, __c153, 4) as any as S.Schema<GenerateKeywordIdeasCustomersRequest>,
   output: __S(
@@ -30189,7 +30189,7 @@ export const generateKeywordIdeasCustomers: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GenerateKeywordIdeasCustomers",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "results" } as const,
 })) as any;
 
 export type GeneratePMaxDraftCampaignCustomersSmartCampaignSettingsError =
@@ -33533,7 +33533,7 @@ export const searchCustomersGoogleAds: API.PaginatedOperationMethod<
   GoogleAdsGoogleadsV26Services__SearchGoogleAdsResponse,
   SearchCustomersGoogleAdsError,
   GcpOpContext,
-  GoogleAdsGoogleadsV26Services__SearchGoogleAdsResponse
+  GoogleAdsGoogleadsV26Services__GoogleAdsRow
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2754, __c86, 2) as any as S.Schema<SearchCustomersGoogleAdsRequest>,
   output: __S(
@@ -33547,7 +33547,7 @@ export const searchCustomersGoogleAds: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchCustomersGoogleAds",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "results" } as const,
 })) as any;
 
 export type SearchGoogleAdsFieldsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
@@ -33557,7 +33557,7 @@ export const searchGoogleAdsFields: API.PaginatedOperationMethod<
   GoogleAdsGoogleadsV26Services__SearchGoogleAdsFieldsResponse,
   SearchGoogleAdsFieldsError,
   GcpOpContext,
-  GoogleAdsGoogleadsV26Services__SearchGoogleAdsFieldsResponse
+  GoogleAdsGoogleadsV26Resources__GoogleAdsField
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(3073, __c96, 1) as any as S.Schema<SearchGoogleAdsFieldsRequest>,
   output: __S(
@@ -33571,7 +33571,7 @@ export const searchGoogleAdsFields: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchGoogleAdsFields",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "results" } as const,
 })) as any;
 
 export type SearchStreamCustomersGoogleAdsError =

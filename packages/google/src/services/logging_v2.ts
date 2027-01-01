@@ -6267,7 +6267,7 @@ export const listEntries: API.PaginatedOperationMethod<
   ListLogEntriesResponse,
   ListEntriesError,
   GcpOpContext,
-  ListLogEntriesResponse
+  LogEntry
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1233, __c77, 1) as any as S.Schema<ListEntriesRequest>,
   output: __S(1234, __c77, 2) as any as S.Schema<ListLogEntriesResponse>,
@@ -6277,7 +6277,7 @@ export const listEntries: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListEntries",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "entries" } as const,
 })) as any;
 
 export type ListExclusionsError = NotFound | Forbidden | GcpOpError;

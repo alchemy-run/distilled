@@ -902,7 +902,7 @@ export const findEligiblePartnersPromotions: API.PaginatedOperationMethod<
   FindEligiblePromotionsResponse,
   FindEligiblePartnersPromotionsError,
   GcpOpContext,
-  FindEligiblePromotionsResponse
+  Promotion
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(305, __c19, 1) as any as S.Schema<FindEligiblePartnersPromotionsRequest>,
   output: __S(338, __c21, 2) as any as S.Schema<FindEligiblePromotionsResponse>,
@@ -912,7 +912,11 @@ export const findEligiblePartnersPromotions: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "FindEligiblePartnersPromotions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "promotions",
+  } as const,
 })) as any;
 
 export type GeneratePartnersUserSessionsError =

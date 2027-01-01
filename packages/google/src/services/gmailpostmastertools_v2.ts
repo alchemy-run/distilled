@@ -843,7 +843,7 @@ export const queryDomainsDomainStats: API.PaginatedOperationMethod<
   QueryDomainStatsResponse,
   QueryDomainsDomainStatsError,
   GcpOpContext,
-  QueryDomainStatsResponse
+  DomainStat
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<QueryDomainsDomainStatsRequest>,
   output: __S(336, __c10, 16) as any as S.Schema<QueryDomainStatsResponse>,
@@ -853,7 +853,11 @@ export const queryDomainsDomainStats: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "QueryDomainsDomainStats",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "domainStats",
+  } as const,
 })) as any;
 
 export type VerifyDomainsError =

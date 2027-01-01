@@ -1009,7 +1009,7 @@ export const resolveCustomersPolicies: API.PaginatedOperationMethod<
   GoogleChromePolicyVersionsV1ResolveResponse,
   ResolveCustomersPoliciesError,
   GcpOpContext,
-  GoogleChromePolicyVersionsV1ResolveResponse
+  GoogleChromePolicyVersionsV1ResolvedPolicy
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(289, __c9, 1) as any as S.Schema<ResolveCustomersPoliciesRequest>,
   output: __S(292, __c9, 4) as any as S.Schema<GoogleChromePolicyVersionsV1ResolveResponse>,
@@ -1019,7 +1019,11 @@ export const resolveCustomersPolicies: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ResolveCustomersPolicies",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "resolvedPolicies",
+  } as const,
 })) as any;
 
 export type UpdateGroupPriorityOrderingCustomersPoliciesGroupsError =

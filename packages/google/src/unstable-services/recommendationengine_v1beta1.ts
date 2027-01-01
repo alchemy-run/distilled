@@ -1301,7 +1301,7 @@ export const predictProjectsLocationsCatalogsEventStoresPlacements: API.Paginate
   GoogleCloudRecommendationengineV1beta1PredictResponse,
   PredictProjectsLocationsCatalogsEventStoresPlacementsError,
   GcpOpContext,
-  GoogleCloudRecommendationengineV1beta1PredictResponse
+  GoogleCloudRecommendationengineV1beta1PredictResponsePredictionResult
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     322,
@@ -1319,7 +1319,7 @@ export const predictProjectsLocationsCatalogsEventStoresPlacements: API.Paginate
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "PredictProjectsLocationsCatalogsEventStoresPlacements",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "results" } as const,
 })) as any;
 
 export type PurgeProjectsLocationsCatalogsEventStoresUserEventsError =

@@ -2804,7 +2804,7 @@ export const linkedSourcesProjectsLocationsDocuments: API.PaginatedOperationMeth
   GoogleCloudContentwarehouseV1ListLinkedSourcesResponse,
   LinkedSourcesProjectsLocationsDocumentsError,
   GcpOpContext,
-  GoogleCloudContentwarehouseV1ListLinkedSourcesResponse
+  GoogleCloudContentwarehouseV1DocumentLink
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(577, __c18, 1) as any as S.Schema<LinkedSourcesProjectsLocationsDocumentsRequest>,
   output: __S(
@@ -2819,7 +2819,11 @@ export const linkedSourcesProjectsLocationsDocuments: API.PaginatedOperationMeth
   telemetry: TELEMETRY,
   span: "LinkedSourcesProjectsLocationsDocuments",
   retryPolicy: { maxAttempts: 1 },
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "documentLinks",
+  } as const,
 })) as any;
 
 export type LinkedTargetsProjectsLocationsDocumentsError =

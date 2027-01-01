@@ -2406,7 +2406,7 @@ export const fetchReportResultsAccountsReportJobs: API.PaginatedOperationMethod<
   GoogleCloudChannelV1FetchReportResultsResponse,
   FetchReportResultsAccountsReportJobsError,
   GcpOpContext,
-  GoogleCloudChannelV1FetchReportResultsResponse
+  GoogleCloudChannelV1Row
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(385, __c24, 1) as any as S.Schema<FetchReportResultsAccountsReportJobsRequest>,
   output: __S(391, __c24, 7) as any as S.Schema<GoogleCloudChannelV1FetchReportResultsResponse>,
@@ -2416,7 +2416,7 @@ export const fetchReportResultsAccountsReportJobs: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "FetchReportResultsAccountsReportJobs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "rows" } as const,
 })) as any;
 
 export type GetAccountsChannelPartnerLinksError = NotFound | Forbidden | GcpOpError;
@@ -3060,7 +3060,7 @@ export const listTransferableOffersAccounts: API.PaginatedOperationMethod<
   GoogleCloudChannelV1ListTransferableOffersResponse,
   ListTransferableOffersAccountsError,
   GcpOpContext,
-  GoogleCloudChannelV1ListTransferableOffersResponse
+  GoogleCloudChannelV1TransferableOffer
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1073, __c67, 1) as any as S.Schema<ListTransferableOffersAccountsRequest>,
   output: __S(
@@ -3074,7 +3074,11 @@ export const listTransferableOffersAccounts: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListTransferableOffersAccounts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "transferableOffers",
+  } as const,
 })) as any;
 
 export type ListTransferableSkusAccountsError =
@@ -3089,7 +3093,7 @@ export const listTransferableSkusAccounts: API.PaginatedOperationMethod<
   GoogleCloudChannelV1ListTransferableSkusResponse,
   ListTransferableSkusAccountsError,
   GcpOpContext,
-  GoogleCloudChannelV1ListTransferableSkusResponse
+  GoogleCloudChannelV1TransferableSku
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1089, __c68, 1) as any as S.Schema<ListTransferableSkusAccountsRequest>,
   output: __S(1093, __c68, 5) as any as S.Schema<GoogleCloudChannelV1ListTransferableSkusResponse>,
@@ -3099,7 +3103,11 @@ export const listTransferableSkusAccounts: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListTransferableSkusAccounts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "transferableSkus",
+  } as const,
 })) as any;
 
 export type LookupOfferAccountsCustomersEntitlementsError = NotFound | Forbidden | GcpOpError;

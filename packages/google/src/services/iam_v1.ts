@@ -5280,7 +5280,7 @@ export const queryGrantableRolesRoles: API.PaginatedOperationMethod<
   QueryGrantableRolesResponse,
   QueryGrantableRolesRolesError,
   GcpOpContext,
-  QueryGrantableRolesResponse
+  Role
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(209, __c26, 1) as any as S.Schema<QueryGrantableRolesRolesRequest>,
   output: __S(1457, __c182, 1) as any as S.Schema<QueryGrantableRolesResponse>,
@@ -5291,7 +5291,7 @@ export const queryGrantableRolesRoles: API.PaginatedOperationMethod<
   telemetry: TELEMETRY,
   span: "QueryGrantableRolesRoles",
   retryPolicy: { maxAttempts: 1 },
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "roles" } as const,
 })) as any;
 
 export type QueryTestablePermissionsPermissionsError =
@@ -5306,7 +5306,7 @@ export const queryTestablePermissionsPermissions: API.PaginatedOperationMethod<
   QueryTestablePermissionsResponse,
   QueryTestablePermissionsPermissionsError,
   GcpOpContext,
-  QueryTestablePermissionsResponse
+  Permission
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(217, __c27, 1) as any as S.Schema<QueryTestablePermissionsPermissionsRequest>,
   output: __S(220, __c27, 4) as any as S.Schema<QueryTestablePermissionsResponse>,
@@ -5316,7 +5316,11 @@ export const queryTestablePermissionsPermissions: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "QueryTestablePermissionsPermissions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "permissions",
+  } as const,
 })) as any;
 
 export type RemoveAttestationRuleProjectsLocationsWorkloadIdentityPoolsError =

@@ -23393,7 +23393,7 @@ export const searchSearchAds360Fields: API.PaginatedOperationMethod<
   GoogleAdsSearchads360V23Services__SearchSearchAds360FieldsResponse,
   SearchSearchAds360FieldsError,
   GcpOpContext,
-  GoogleAdsSearchads360V23Services__SearchSearchAds360FieldsResponse
+  GoogleAdsSearchads360V23Resources__SearchAds360Field
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(10529, __c329, 1) as any as S.Schema<SearchSearchAds360FieldsRequest>,
   output: __S(
@@ -23407,7 +23407,7 @@ export const searchSearchAds360Fields: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchSearchAds360Fields",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "results" } as const,
 })) as any;
 
 export type SuggestGeoTargetConstantsError =

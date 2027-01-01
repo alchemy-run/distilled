@@ -4658,7 +4658,7 @@ export const evaluateUserConsentsProjectsLocationsDatasetsConsentStores: API.Pag
   EvaluateUserConsentsResponse,
   EvaluateUserConsentsProjectsLocationsDatasetsConsentStoresError,
   GcpOpContext,
-  EvaluateUserConsentsResponse
+  Result
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     4929,
@@ -4672,7 +4672,7 @@ export const evaluateUserConsentsProjectsLocationsDatasetsConsentStores: API.Pag
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "EvaluateUserConsentsProjectsLocationsDatasetsConsentStores",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "results" } as const,
 })) as any;
 
 export type ExecuteBundleProjectsLocationsDatasetsFhirStoresFhirError =

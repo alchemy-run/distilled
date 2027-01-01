@@ -52967,7 +52967,7 @@ export const exportTensorboardTimeSeriesProjectsLocationsTensorboardsExperiments
   GoogleCloudAiplatformV1beta1ExportTensorboardTimeSeriesDataResponse,
   ExportTensorboardTimeSeriesProjectsLocationsTensorboardsExperimentsRunsTimeSeriesError,
   GcpOpContext,
-  GoogleCloudAiplatformV1beta1ExportTensorboardTimeSeriesDataResponse
+  GoogleCloudAiplatformV1beta1TimeSeriesDataPoint
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     49153,
@@ -52985,7 +52985,11 @@ export const exportTensorboardTimeSeriesProjectsLocationsTensorboardsExperiments
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ExportTensorboardTimeSeriesProjectsLocationsTensorboardsExperimentsRunsTimeSeries",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "timeSeriesDataPoints",
+  } as const,
 })) as any;
 
 export type ExtendedAgentCardProjectsLocationsReasoningEnginesA2aError =
@@ -53241,7 +53245,7 @@ export const fetchExamplesProjectsLocationsExampleStores: API.PaginatedOperation
   GoogleCloudAiplatformV1beta1FetchExamplesResponse,
   FetchExamplesProjectsLocationsExampleStoresError,
   GcpOpContext,
-  GoogleCloudAiplatformV1beta1FetchExamplesResponse
+  GoogleCloudAiplatformV1beta1Example
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     49505,
@@ -53259,7 +53263,7 @@ export const fetchExamplesProjectsLocationsExampleStores: API.PaginatedOperation
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "FetchExamplesProjectsLocationsExampleStores",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "examples" } as const,
 })) as any;
 
 export type FetchFeatureValuesProjectsLocationsFeatureOnlineStoresFeatureViewsError =
@@ -71814,7 +71818,7 @@ export const searchModelDeploymentMonitoringStatsAnomaliesProjectsLocationsModel
   GoogleCloudAiplatformV1beta1SearchModelDeploymentMonitoringStatsAnomaliesResponse,
   SearchModelDeploymentMonitoringStatsAnomaliesProjectsLocationsModelDeploymentMonitoringJobsError,
   GcpOpContext,
-  GoogleCloudAiplatformV1beta1SearchModelDeploymentMonitoringStatsAnomaliesResponse
+  GoogleCloudAiplatformV1beta1ModelMonitoringStatsAnomalies
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     15107,
@@ -71832,7 +71836,11 @@ export const searchModelDeploymentMonitoringStatsAnomaliesProjectsLocationsModel
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchModelDeploymentMonitoringStatsAnomaliesProjectsLocationsModelDeploymentMonitoringJobs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "monitoringStats",
+  } as const,
 })) as any;
 
 export type SearchModelMonitoringAlertsProjectsLocationsModelMonitorsError =
@@ -71847,7 +71855,7 @@ export const searchModelMonitoringAlertsProjectsLocationsModelMonitors: API.Pagi
   GoogleCloudAiplatformV1beta1SearchModelMonitoringAlertsResponse,
   SearchModelMonitoringAlertsProjectsLocationsModelMonitorsError,
   GcpOpContext,
-  GoogleCloudAiplatformV1beta1SearchModelMonitoringAlertsResponse
+  GoogleCloudAiplatformV1beta1ModelMonitoringAlert
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     15137,
@@ -71865,7 +71873,11 @@ export const searchModelMonitoringAlertsProjectsLocationsModelMonitors: API.Pagi
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchModelMonitoringAlertsProjectsLocationsModelMonitors",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "modelMonitoringAlerts",
+  } as const,
 })) as any;
 
 export type SearchModelMonitoringStatsProjectsLocationsModelMonitorsError =
@@ -71880,7 +71892,7 @@ export const searchModelMonitoringStatsProjectsLocationsModelMonitors: API.Pagin
   GoogleCloudAiplatformV1beta1SearchModelMonitoringStatsResponse,
   SearchModelMonitoringStatsProjectsLocationsModelMonitorsError,
   GcpOpContext,
-  GoogleCloudAiplatformV1beta1SearchModelMonitoringStatsResponse
+  GoogleCloudAiplatformV1beta1ModelMonitoringStats
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     15171,
@@ -71898,7 +71910,11 @@ export const searchModelMonitoringStatsProjectsLocationsModelMonitors: API.Pagin
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchModelMonitoringStatsProjectsLocationsModelMonitors",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "monitoringStats",
+  } as const,
 })) as any;
 
 export type SearchNearestEntitiesProjectsLocationsFeatureOnlineStoresFeatureViewsError =
@@ -71968,7 +71984,7 @@ export const searchProjectsLocationsMigratableResources: API.PaginatedOperationM
   GoogleCloudAiplatformV1beta1SearchMigratableResourcesResponse,
   SearchProjectsLocationsMigratableResourcesError,
   GcpOpContext,
-  GoogleCloudAiplatformV1beta1SearchMigratableResourcesResponse
+  GoogleCloudAiplatformV1beta1MigratableResource
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     15265,
@@ -71986,7 +72002,11 @@ export const searchProjectsLocationsMigratableResources: API.PaginatedOperationM
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchProjectsLocationsMigratableResources",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "migratableResources",
+  } as const,
 })) as any;
 
 export type SendEnvironmentIceCandidatesProjectsLocationsAgentsTasksError =

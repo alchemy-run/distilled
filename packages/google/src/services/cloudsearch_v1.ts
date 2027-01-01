@@ -1654,7 +1654,7 @@ export interface SearchByViewUrlDebugDatasourcesItemsRequest extends SearchItems
 export interface SearchItemsByViewUrlResponse {
   /** Token to retrieve the next page of results, or empty if there are no more results in the list. */
   nextPageToken?: string | undefined;
-  items: ItemList;
+  items?: ItemList | undefined;
 }
 /** Options to interpret user query. */
 export interface QueryInterpretationOptions {
@@ -4674,7 +4674,7 @@ function __c45(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          items: __S(1056, __c33, 0),
+          items: S.optional(__S(1056, __c33, 0)),
         }),
       ).annotate({ identifier: "SearchItemsByViewUrlResponse" });
   }

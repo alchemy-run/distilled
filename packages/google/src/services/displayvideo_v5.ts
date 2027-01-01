@@ -14392,7 +14392,7 @@ export const searchTargetingTypesTargetingOptions: API.PaginatedOperationMethod<
   SearchTargetingOptionsResponse,
   SearchTargetingTypesTargetingOptionsError,
   GcpOpContext,
-  SearchTargetingOptionsResponse
+  TargetingOption
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(3460, __c108, 4) as any as S.Schema<SearchTargetingTypesTargetingOptionsRequest>,
   output: __S(3461, __c108, 5) as any as S.Schema<SearchTargetingOptionsResponse>,
@@ -14402,7 +14402,11 @@ export const searchTargetingTypesTargetingOptions: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchTargetingTypesTargetingOptions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "targetingOptions",
+  } as const,
 })) as any;
 
 export type UploadAdvertisersAdAssetsError =
