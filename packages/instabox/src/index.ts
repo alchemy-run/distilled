@@ -1,5 +1,6 @@
 /**
- * Effect-native Instabox API-key SDK.
+ * Effect-native Instabox SDK with explicit API-key or session-token layers
+ * and unauthenticated public discovery.
  *
  * @example
  * ```ts
@@ -20,5 +21,13 @@
 export * from "./credentials.ts";
 export * from "./errors.ts";
 export * as T from "./traits.ts";
-export { InstaboxProtocol, type InstaboxOpContext, type InstaboxOpError } from "./protocol.ts";
+export {
+  InstaboxProtocol,
+  InstaboxSessionProtocol,
+  InstaboxPublicProtocol,
+  type InstaboxOpContext,
+  type InstaboxSessionOpContext,
+  type InstaboxPublicOpContext,
+  type InstaboxOpError,
+} from "./protocol.ts";
 export * as Retry from "./retry.ts";

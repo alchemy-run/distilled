@@ -1,8 +1,9 @@
 #!/usr/bin/env -S node --conditions=bun
-/** Convert the official Instabox API-key surface, grouped by its primary tags. */
+/** Convert the official Instabox API by security profile and primary tag. */
 
 import { readFile } from "node:fs/promises";
 import * as path from "node:path";
+import { HTTP_STATUS_MAP } from "@distilled.cloud/core/errors";
 import { clearModels } from "@distilled.cloud/dev/codegen/models";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
 import { resolveSpecPath } from "@distilled.cloud/dev/codegen/spec-path";
@@ -17,13 +18,43 @@ type Spec = {
 };
 
 // The OpenAPI security array is an OR of requirement objects; keys inside
-// one object are an AND. Only a standalone API-key alternative is supported.
-// Cookie, OAuth and ticket-only routes belong to different credential surfaces.
-const acceptsApiKey = (spec: Spec, op: Record<string, any>) =>
+// one object are an AND. A credential must satisfy an entire alternative.
+const accepts = (spec: Spec, op: Record<string, any>, scheme: string) =>
   (op.security ?? spec.security ?? []).some(
     (requirement: Record<string, unknown>) =>
-      Object.keys(requirement).length === 1 && Object.hasOwn(requirement, "apiKey"),
+      Object.keys(requirement).length === 1 && Object.hasOwn(requirement, scheme),
   );
+
+// The spec's empty security declaration also denotes interactive authorization,
+// credential exchange, callbacks and separately authenticated ticket routes.
+// Only these documented credential-free discovery/status GETs are public here.
+const publicGets = new Set([
+  "/.well-known/oauth-authorization-server",
+  "/.well-known/oauth-protected-resource",
+  "/.well-known/oauth-protected-resource/mcp",
+  "/auth/cli/provider-choice",
+  "/auth/providers",
+  "/v1/openapi.json",
+  "/v1/orca/keys",
+  "/v1/stats",
+]);
+
+type Profile = "common" | "session" | "public";
+const profileFor = (
+  spec: Spec,
+  route: string,
+  method: string,
+  op: Record<string, any>,
+): Profile | undefined =>
+  accepts(spec, op, "apiKey")
+    ? "common"
+    : accepts(spec, op, "bearerAuth")
+      ? "session"
+      : method === "get" &&
+          publicGets.has(route) &&
+          (op.security ?? spec.security ?? []).length === 0
+        ? "public"
+        : undefined;
 
 const tagFor = (route: string, op: Record<string, any>) => {
   if (typeof op.tags?.[0] === "string") return op.tags[0];
@@ -38,7 +69,10 @@ const tagFor = (route: string, op: Record<string, any>) => {
 };
 
 const bucket = (spec: Spec) => {
-  const groups = new Map<string, Record<string, Record<string, any>>>();
+  const groups = new Map<
+    string,
+    { profile: Profile; tag: string; paths: Record<string, Record<string, any>> }
+  >();
   const skipped = { deprecated: 0, auth: 0, upgrade: 0 };
   for (const [route, pathItem] of Object.entries(spec.paths)) {
     for (const method of methods) {
@@ -48,7 +82,8 @@ const bucket = (spec: Spec) => {
         skipped.deprecated++;
         continue;
       }
-      if (!acceptsApiKey(spec, op)) {
+      const profile = profileFor(spec, route, method, op);
+      if (profile === undefined) {
         skipped.auth++;
         continue;
       }
@@ -58,11 +93,14 @@ const bucket = (spec: Spec) => {
         continue;
       }
       const tag = tagFor(route, op);
-      const paths = groups.get(tag) ?? {};
+      // Keep the original API-key modules stable, and put sign-in-only and
+      // credential-free operations behind clearly distinct service subpaths.
+      const name = profile === "common" ? tag : `${profile}_${tag}`;
+      const paths = groups.get(name)?.paths ?? {};
       const item = paths[route] ?? (pathItem.parameters ? { parameters: pathItem.parameters } : {});
       item[method] = op;
       paths[route] = item;
-      groups.set(tag, paths);
+      groups.set(name, { profile, tag, paths });
     }
   }
   return { groups, skipped };
@@ -74,15 +112,25 @@ console.log("Instabox excluded operations:", skipped);
 clearModels(path.join(root, ".generated-specs"));
 await runOpenApiConvert({
   root,
-  specs: [...groups.keys()].sort().map((tag) => ({
-    name: tag,
-    specPath,
-    preprocess: (spec: Spec) => ({ ...spec, paths: bucket(spec).groups.get(tag) }),
-    options: {
-      namespace: `com.instabox.${tag}`,
-      serviceName: tag.charAt(0).toUpperCase() + tag.slice(1),
-    },
-  })),
+  specs: [...groups.keys()].sort().map((name) => {
+    const { profile, tag } = groups.get(name)!;
+    const tagName = tag.charAt(0).toUpperCase() + tag.slice(1);
+    return {
+      name,
+      specPath,
+      preprocess: (spec: Spec) => ({ ...spec, paths: bucket(spec).groups.get(name)?.paths }),
+      options: {
+        namespace: profile === "common" ? `com.instabox.${tag}` : `com.instabox.${profile}.${tag}`,
+        serviceName:
+          profile === "common"
+            ? tagName
+            : profile.charAt(0).toUpperCase() + profile.slice(1) + tagName,
+        // Session models have only status-based errors. Use the shared status
+        // classes whose response body can remain opaque/Redacted.
+        ...(profile === "session" && { defaultErrorStatuses: Object.keys(HTTP_STATUS_MAP) }),
+      },
+    };
+  }),
   options: {
     namespace: "com.instabox",
     serviceName: "Instabox",

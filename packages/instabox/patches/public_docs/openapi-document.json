@@ -1,0 +1,26 @@
+{
+  "description": "The provider documents the response as an OpenAPI JSON object; preserve unknown extension fields.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.public.docs#ResponseObject",
+      "value": {
+        "type": "map",
+        "key": {
+          "target": "smithy.api#String"
+        },
+        "value": {
+          "target": "smithy.api#Document"
+        },
+        "traits": {
+          "smithy.api#documentation": "OpenAPI JSON document."
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.instabox.public.docs#GetOpenAPIResponse/members/body/target",
+      "value": "com.instabox.public.docs#ResponseObject"
+    }
+  ]
+}

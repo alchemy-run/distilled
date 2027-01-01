@@ -1,0 +1,25 @@
+{
+  "description": "Invite codes and private checkout, portal and top-up URLs are capabilities; keep IDs and successful top-up Idempotency-Key semantics unchanged.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.session.orgs#RedeemOrgInviteRequest/members/code/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.session.orgs#CheckoutResponse/members/url/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.session.orgs#PortalResponse/members/url/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.session.orgs#TopUpResponse/members/url/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

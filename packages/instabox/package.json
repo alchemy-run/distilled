@@ -1,7 +1,7 @@
 {
   "name": "@distilled.cloud/instabox",
   "version": "1.0.0-rc.25",
-  "description": "Effect-native Instabox SDK for its API-key automation API.",
+  "description": "Effect-native Instabox SDK for API-key, explicit session-token and public operations.",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",

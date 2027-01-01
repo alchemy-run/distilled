@@ -1,4 +1,9 @@
-import { isRetryableServerStatus, RETRYABLE_HTTP_STATUSES } from "@distilled.cloud/core/errors";
+import {
+  HTTP_STATUS_MAP,
+  InternalServerError,
+  isRetryableServerStatus,
+  RETRYABLE_HTTP_STATUSES,
+} from "@distilled.cloud/core/errors";
 import type { ErrorOf } from "@distilled.cloud/core/protocol";
 import {
   restProtocol,
@@ -6,12 +11,24 @@ import {
   type RestErrorInfo,
   unknownErrorProps,
 } from "@distilled.cloud/core/protocol-rest";
-import { parseRetryAfter } from "@distilled.cloud/core/retry-after";
+import { parseRetryAfter, parseRetryAfterForStatus } from "@distilled.cloud/core/retry-after";
+import { withoutCredentials } from "@distilled.cloud/core/send";
 import * as Effect from "effect/Effect";
-import type * as HttpClient from "effect/http/HttpClient";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
+import * as HttpClient from "effect/http/HttpClient";
+import * as HttpClientError from "effect/http/HttpClientError";
+import * as HttpClientResponse from "effect/http/HttpClientResponse";
+import * as Option from "effect/Option";
 import * as Predicate from "effect/Predicate";
 import * as Redacted from "effect/Redacted";
-import { Credentials } from "./credentials.ts";
+import * as Stream from "effect/Stream";
+import {
+  ApiBaseUrl,
+  Credentials,
+  SessionCredentials,
+  requestHeaders,
+  type CredentialsConfig,
+} from "./credentials.ts";
 import {
   InstaboxParseError,
   InstaboxRequestRejected,
@@ -55,13 +72,13 @@ const safeError = (info: RestErrorInfo) => {
  * arbitrary body: only the documented conditional 409 conflicts are added.
  * The normal status classes and the core retry schedule remain in force.
  */
-const classifyError = (info: RestErrorInfo) => {
+const classifyError = (info: RestErrorInfo, props = safeError) => {
   const fields = errorFields(info.body);
   if (typeof fields?.code !== "string" || typeof fields.message !== "string") return undefined;
   const normallyTransient =
     RETRYABLE_HTTP_STATUSES.has(info.status) || isRetryableServerStatus(info.status);
   if (fields.retryable === false && normallyTransient) {
-    return new InstaboxRequestRejected(safeError(info));
+    return new InstaboxRequestRejected(props(info));
   }
   if (
     fields.retryable === true &&
@@ -69,27 +86,232 @@ const classifyError = (info: RestErrorInfo) => {
     ["operation_conflict", "fork_unavailable", "machine_cooldown"].includes(fields.code)
   ) {
     return new InstaboxRetryableConflict({
-      ...safeError(info),
+      ...props(info),
       retryAfter: parseRetryAfter(info.headers),
     });
   }
   return undefined;
 };
 
-export const InstaboxProtocol = /*@__PURE__*/ restProtocol({
-  credentials: /*@__PURE__*/ Effect.flatten(Credentials),
-  baseUrl: (config) => config.apiBaseUrl,
-  headers: (config) => ({ "X-API-Key": Redacted.value(config.apiKey) }),
+/** Session failures preserve the raw provider envelope only behind Redacted. */
+const safeSessionError = (info: RestErrorInfo): ReturnType<typeof safeError> => ({
+  ...safeError(info),
+  code: undefined,
+  requestId: undefined,
+  operationId: undefined,
+});
+
+const classifySessionError = (info: RestErrorInfo) => {
+  const explicit = classifyError(info, safeSessionError);
+  if (explicit !== undefined) return explicit;
+  const props = safeSessionError(info);
+  const status = HTTP_STATUS_MAP[info.status as keyof typeof HTTP_STATUS_MAP];
+  const response = { message: props.message, body: props.body };
+  const retryAfter = parseRetryAfterForStatus(info.status, info.headers);
+  if (status !== undefined) {
+    return new status({ ...response, ...(retryAfter === undefined ? {} : { retryAfter }) });
+  }
+  if (isRetryableServerStatus(info.status)) {
+    return new InternalServerError({
+      ...response,
+      ...(retryAfter === undefined ? {} : { retryAfter }),
+    });
+  }
+  return new UnknownInstaboxError(props);
+};
+
+const errorOptions = {
   errorEnvelope,
   errorFieldsAt: "/error",
-  classifyError,
-  unknownError: (info) => new UnknownInstaboxError(safeError(info)),
-  parseError: ({ body, cause }) =>
+  parseError: ({ body, cause }: { body: unknown; cause: unknown }) =>
     new InstaboxParseError({
       body: Redacted.make(body),
       cause: Redacted.make(cause),
     }),
+};
+
+const authOptions = {
+  ...errorOptions,
+  baseUrl: (config: CredentialsConfig) => config.apiBaseUrl,
+  headers: requestHeaders,
+};
+
+const keyRest = /*@__PURE__*/ restProtocol({
+  ...authOptions,
+  credentials: /*@__PURE__*/ Effect.flatten(Credentials),
+  classifyError: (info) => classifyError(info),
+  unknownError: (info) => new UnknownInstaboxError(safeError(info)),
 });
 
-export type InstaboxOpError = InstaboxServiceError | ErrorOf<typeof InstaboxProtocol>;
+const sessionRest = /*@__PURE__*/ restProtocol({
+  ...authOptions,
+  credentials: /*@__PURE__*/ Effect.flatten(SessionCredentials),
+  classifyError: classifySessionError,
+  unknownError: (info) => new UnknownInstaboxError(safeSessionError(info)),
+});
+
+const requestReasons = {
+  TransportError: HttpClientError.TransportError,
+  EncodeError: HttpClientError.EncodeError,
+  InvalidUrlError: HttpClientError.InvalidUrlError,
+};
+const responseReasons = {
+  StatusCodeError: HttpClientError.StatusCodeError,
+  DecodeError: HttpClientError.DecodeError,
+  EmptyBodyError: HttpClientError.EmptyBodyError,
+};
+
+const detachedResponse = (response: HttpClientResponse.HttpClientResponse) =>
+  HttpClientResponse.fromWeb(response.request, new Response(null, { status: response.status }));
+
+/** Keep the native reason/category but not private transport diagnostics. */
+const safeSessionTransport = <E>(error: E): E | HttpClientError.HttpClientError => {
+  if (!HttpClientError.isHttpClientError(error)) return error;
+  // Send already projects the operation route. Reuse its request sanitization
+  // for direct protocol use as well, and drop untrusted cause/description.
+  const { reason } = withoutCredentials(error);
+  const request = reason.request;
+  return new HttpClientError.HttpClientError({
+    reason:
+      "response" in reason
+        ? new responseReasons[reason._tag]({
+            request,
+            response: detachedResponse(reason.response),
+          })
+        : new requestReasons[reason._tag]({ request }),
+  });
+};
+
+// Public and explicit session credentials never use ambient browser cookies.
+const noCookiesInit = /*@__PURE__*/ Effect.map(
+  Effect.serviceOption(FetchHttpClient.RequestInit),
+  (init) => ({ ...Option.getOrElse(init, () => ({})), credentials: "omit" as const }),
+);
+
+/** A session response cannot redirect a private request body to another route. */
+const sessionHttp = /*@__PURE__*/ Effect.gen(function* () {
+  const client = yield* HttpClient.HttpClient;
+  const init = yield* noCookiesInit;
+  const guarded = client.pipe(
+    HttpClient.transformResponse(
+      Effect.flatMap((response: HttpClientResponse.HttpClientResponse) => {
+        if (response.status < 300 || response.status >= 400) return Effect.succeed(response);
+        // Release the actual unread body, then refuse the sanitized response.
+        const detached = detachedResponse(response);
+        return Effect.scoped(Stream.toPull(response.stream)).pipe(
+          Effect.andThen(HttpClientResponse.filterStatus(detached, () => false)),
+        );
+      }),
+    ),
+  );
+  return {
+    client: guarded,
+    init: { ...init, redirect: "error" as const },
+  };
+});
+
+const { call: sessionCall, stream: sessionStream } = sessionRest;
+export const InstaboxSessionProtocol = {
+  ...sessionRest,
+  decode: (args: Parameters<typeof sessionRest.decode>[0]) =>
+    sessionRest.decode(args).pipe(Effect.mapError(safeSessionTransport)),
+  ...(sessionCall && {
+    call: (op: Parameters<typeof sessionCall>[0], input: unknown) =>
+      Effect.flatMap(sessionHttp, ({ client, init }) =>
+        sessionCall(op, input).pipe(
+          Effect.provideService(HttpClient.HttpClient, client),
+          Effect.provideService(FetchHttpClient.RequestInit, init),
+          Effect.mapError(safeSessionTransport),
+        ),
+      ),
+  }),
+  ...(sessionStream && {
+    stream: (op: Parameters<typeof sessionStream>[0], input: unknown) =>
+      Stream.unwrap(
+        Effect.map(sessionHttp, ({ client, init }) =>
+          sessionStream(op, input).pipe(
+            Stream.provideService(HttpClient.HttpClient, client),
+            Stream.provideService(FetchHttpClient.RequestInit, init),
+            Stream.mapError(safeSessionTransport),
+          ),
+        ),
+      ),
+  }),
+};
+
+// Common operations admit either credential. Resolve the calling-fiber
+// snapshot once and provide it to the native REST protocol.
+const { call: keyCall, stream: keyStream } = keyRest;
+const { call: commonSessionCall, stream: commonSessionStream } = InstaboxSessionProtocol;
+export const InstaboxProtocol = {
+  ...keyRest,
+  decode: (args: Parameters<typeof keyRest.decode>[0]) =>
+    Effect.flatMap(Effect.flatten(Credentials), (config) =>
+      config._tag === "SessionAccess"
+        ? InstaboxSessionProtocol.decode(args).pipe(
+            Effect.provideService(SessionCredentials, Effect.succeed(config)),
+          )
+        : keyRest.decode(args).pipe(Effect.provideService(Credentials, Effect.succeed(config))),
+    ),
+  ...(keyCall &&
+    commonSessionCall && {
+      call: (op: Parameters<typeof keyCall>[0], input: unknown) =>
+        Effect.flatMap(Effect.flatten(Credentials), (config) =>
+          config._tag === "SessionAccess"
+            ? commonSessionCall(op, input).pipe(
+                Effect.provideService(SessionCredentials, Effect.succeed(config)),
+              )
+            : keyCall(op, input).pipe(Effect.provideService(Credentials, Effect.succeed(config))),
+        ),
+    }),
+  ...(keyStream &&
+    commonSessionStream && {
+      stream: (op: Parameters<typeof keyStream>[0], input: unknown) =>
+        Stream.unwrap(
+          Effect.map(Effect.flatten(Credentials), (config) =>
+            config._tag === "SessionAccess"
+              ? commonSessionStream(op, input).pipe(
+                  Stream.provideService(SessionCredentials, Effect.succeed(config)),
+                )
+              : keyStream(op, input).pipe(
+                  Stream.provideService(Credentials, Effect.succeed(config)),
+                ),
+          ),
+        ),
+    }),
+};
+
+const publicRest = /*@__PURE__*/ restProtocol({
+  ...errorOptions,
+  credentials: /*@__PURE__*/ Effect.flatten(ApiBaseUrl),
+  baseUrl: (base) => base,
+  headers: () => ({}),
+  unknownError: (info) => new UnknownInstaboxError(safeError(info)),
+});
+const { call: publicCall, stream: publicStream } = publicRest;
+export const InstaboxPublicProtocol = {
+  ...publicRest,
+  ...(publicCall && {
+    call: (op: Parameters<typeof publicCall>[0], input: unknown) =>
+      Effect.flatMap(noCookiesInit, (init) =>
+        publicCall(op, input).pipe(Effect.provideService(FetchHttpClient.RequestInit, init)),
+      ),
+  }),
+  ...(publicStream && {
+    stream: (op: Parameters<typeof publicStream>[0], input: unknown) =>
+      Stream.unwrap(
+        Effect.map(noCookiesInit, (init) =>
+          publicStream(op, input).pipe(Stream.provideService(FetchHttpClient.RequestInit, init)),
+        ),
+      ),
+  }),
+};
+
+export type InstaboxOpError =
+  | InstaboxServiceError
+  | ErrorOf<typeof InstaboxProtocol>
+  | ErrorOf<typeof InstaboxSessionProtocol>
+  | ErrorOf<typeof InstaboxPublicProtocol>;
 export type InstaboxOpContext = Credentials | HttpClient.HttpClient;
+export type InstaboxSessionOpContext = SessionCredentials | HttpClient.HttpClient;
+export type InstaboxPublicOpContext = HttpClient.HttpClient;

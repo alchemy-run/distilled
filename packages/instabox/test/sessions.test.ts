@@ -7,7 +7,7 @@ import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 import * as Socket from "effect/socket/Socket";
 import { expect, test } from "vitest";
-import { fromApiKey } from "../src/credentials.ts";
+import { fromApiKey, fromSessionAccessToken } from "../src/credentials.ts";
 import { openTerminal, openVnc, type TerminalRequest } from "../src/sessions.ts";
 
 const key = "fixture-key-never-logged";
@@ -81,6 +81,42 @@ const harness = (...sockets: Fixture[]) => {
 };
 const bytes = new Uint8Array([0, 255, 128, 7]);
 const text = JSON.stringify({ type: "session", session: "main", persistent: true });
+
+test("both scoped connections use the explicit bearer header without an API key", async () => {
+  const sockets = [new Fixture(), new Fixture()];
+  const dials: Array<{ url: string; options: Socket.WebSocketConstructorOptions | undefined }> = [];
+  const layer = Layer.mergeAll(
+    fromSessionAccessToken({ accessToken: Redacted.make(key) }),
+    Layer.succeed(Socket.WebSocketConstructor, (url, options) => {
+      dials.push({ url, options });
+      const socket = sockets[dials.length - 1];
+      if (socket === undefined) throw new Error("Unexpected dial");
+      return socket;
+    }),
+  );
+  await Effect.runPromise(
+    Effect.scoped(
+      Effect.gen(function* () {
+        const terminal = yield* openTerminal({ id: "one/two" });
+        const vnc = yield* openVnc({ id: "one/two" });
+        yield* terminal.close;
+        yield* vnc.write(bytes);
+        expect(sockets[1]!.sent).toEqual([bytes]);
+      }),
+    ).pipe(Effect.provide(layer)),
+  );
+  expect(dials).toEqual([
+    {
+      url: "wss://api.instabox.sh/v1/machines/one%2Ftwo/terminal",
+      options: { protocols: undefined, headers: { Authorization: `Bearer ${key}` } },
+    },
+    {
+      url: "wss://api.instabox.sh/v1/machines/one%2Ftwo/vnc",
+      options: { protocols: undefined, headers: { Authorization: `Bearer ${key}` } },
+    },
+  ]);
+  expect(sockets.map((socket) => socket.closes)).toEqual([[1000], [1000]]);
+});
 
 test("a terminal uses the shared scoped socket, preserves binary and control order", async () => {
   const ws = new Fixture();

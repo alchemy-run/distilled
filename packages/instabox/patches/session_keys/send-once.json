@@ -1,0 +1,26 @@
+{
+  "description": "Creating a new API key returns its secret only once, with no documented Idempotency-Key. Default to one request; callers may explicitly override Retry.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.session.keys#CreateAPIKey/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.session.keys#CreateWorkspaceAPIKey/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.session.keys#CreatePersonalAPIKey/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    }
+  ]
+}

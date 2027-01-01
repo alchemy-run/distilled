@@ -7,8 +7,9 @@ import {
   NULLABLE_TRAIT,
   RAW_RESPONSE_TRAIT,
 } from "@distilled.cloud/dev/codegen/openapi";
+import { JSON_PRELUDE, TS_JSON_PRELUDE } from "@distilled.cloud/dev/codegen/prelude";
 
-const spec: SdkSpec = {
+const spec = {
   nullableTrait: NULLABLE_TRAIT,
   errorMatchersTrait: ERROR_MATCHERS_TRAIT,
   extraBindings: [
@@ -39,11 +40,32 @@ const spec: SdkSpec = {
           ? ["framing: T.execSse"]
           : [],
   },
-};
+} satisfies SdkSpec;
 
 runGeneratorCli({
   description: "Generate the Instabox Effect SDK from the Smithy models",
   convert: () => import("./convert.ts"),
   root: `${import.meta.dirname}/..`,
-  spec: () => spec,
+  spec: (model) => {
+    const namespace = (Object.keys(model.shapes ?? {})[0] ?? "").split("#")[0] ?? "";
+    const profile = namespace.startsWith("com.instabox.session.")
+      ? { protocol: "InstaboxSessionProtocol", contextType: "InstaboxSessionOpContext" }
+      : namespace.startsWith("com.instabox.public.")
+        ? { protocol: "InstaboxPublicProtocol", contextType: "InstaboxPublicOpContext" }
+        : undefined;
+    return profile === undefined
+      ? spec
+      : {
+          ...spec,
+          operationDecl: { ...spec.operationDecl, ...profile },
+          ...(namespace === "com.instabox.session.support" && {
+            // Native multipart body arrays repeat the field name for binary files.
+            prelude: {
+              ...JSON_PRELUDE,
+              Blob: "S.Union([S.instanceOf(Blob), S.instanceOf(Uint8Array), S.instanceOf(ArrayBuffer)])",
+            },
+            tsPrelude: { ...TS_JSON_PRELUDE, Blob: "Blob | Uint8Array | ArrayBuffer" },
+          }),
+        };
+  },
 });

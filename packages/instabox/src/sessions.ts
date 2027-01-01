@@ -1,5 +1,5 @@
 /**
- * Scoped PTY and VNC connections. Both use the caller's API key in the
+ * Scoped PTY and VNC connections. Both use the caller's explicit credentials in the
  * WebSocket handshake and dial exactly once; neither is a REST response.
  */
 
@@ -14,11 +14,10 @@ import {
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Predicate from "effect/Predicate";
-import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 import * as Scope from "effect/Scope";
 import type * as Socket from "effect/socket/Socket";
-import { Credentials } from "./credentials.ts";
+import { Credentials, requestHeaders } from "./credentials.ts";
 
 /** A refused handshake, failed connection or unexpected WebSocket frame. */
 export class InstaboxSocketError
@@ -116,8 +115,8 @@ const connect = (
       Effect.mapError(() => invalid("id", "Invalid Instabox machine path label")),
     );
     const credentials = yield* Effect.flatten(Credentials);
-    const key = yield* Effect.try({
-      try: () => Redacted.value(credentials.apiKey),
+    const headers = yield* Effect.try({
+      try: () => requestHeaders(credentials),
       catch: () =>
         new InstaboxSocketError({ message: "Instabox WebSocket credentials unavailable" }),
     });
@@ -127,7 +126,7 @@ const connect = (
       Scope.fork(parent, "sequential"),
       (child) =>
         Effect.gen(function* () {
-          const socket = yield* openWebSocket(url, { headers: { "X-API-Key": key } }).pipe(
+          const socket = yield* openWebSocket(url, { headers }).pipe(
             Scope.provide(child),
             Effect.mapError(socketError),
           );
@@ -215,7 +214,7 @@ export const openTerminal = (
     };
   });
 
-/** Open the API-key-authenticated binary VNC connection; no RFB implementation. */
+/** Open the authenticated binary VNC connection; no RFB implementation. */
 export const openVnc = (input: VncRequest): Effect.Effect<VncConnection, OpenError, Requirements> =>
   Effect.gen(function* () {
     const request = yield* Schema.decodeUnknownEffect(vncRequest)(input).pipe(
