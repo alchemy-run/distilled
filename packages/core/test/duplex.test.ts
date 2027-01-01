@@ -217,18 +217,23 @@ describe("messages", () => {
       }),
     ));
 
-  test("events that arrive before anyone reads are kept, in order", () =>
+  test("queued events stay in order when a reader stops after one", () =>
     scoped(
       Effect.gen(function* () {
         const { on, say, hangUp } = yield* connectPeer();
         yield* say({ method: "session/update", params: { text: "one" } });
         yield* say({ method: "not/ours", params: {} });
         yield* say({ method: "session/update", params: { text: "two" } });
+        yield* say({ method: "session/update", params: { text: "three" } });
         yield* hangUp;
-        yield* Effect.sleep(20);
-        expect(yield* on(Stream.runCollect(updates()))).toEqual([
+        // Wait for the connection to finish queuing all updates before the first read.
+        yield* on(Stream.runDrain(trees()));
+        expect(yield* on(Stream.runCollect(Stream.take(updates(), 1)))).toEqual([
           Result.succeed({ text: "one" }),
+        ]);
+        expect(yield* on(Stream.runCollect(updates()))).toEqual([
           Result.succeed({ text: "two" }),
+          Result.succeed({ text: "three" }),
         ]);
       }),
     ));

@@ -190,8 +190,8 @@ export interface Connection<E> {
   readonly notify: (type: string, payload: unknown) => Effect.Effect<void, E>;
   /**
    * The peer's messages of one type, from the start of the connection, until
-   * it ends. Each message goes to one reader, so read a type once. A message
-   * that does not match its schema is a failed `Result`, and the stream goes on.
+   * it ends. Use one reader at a time. Stopping leaves unread messages queued.
+   * A message that does not match its schema is a failed `Result`, and the stream goes on.
    */
   readonly events: (type: string) => Stream.Stream<Result.Result<unknown, E>, E>;
   /** The failure for a value that does not match its schema. */
@@ -540,6 +540,7 @@ export const open = <E, R = never>(
       notify: (method, payload) => send({ _tag: "Notification", method, payload }),
       events: (method) => {
         const event = events.get(method);
+        // Stream.fromQueue drains the whole batch even when the reader takes one.
         return event === undefined
           ? Stream.fail(
               onInvalid({
@@ -548,7 +549,7 @@ export const open = <E, R = never>(
                 cause: "not an event of this connection",
               }),
             )
-          : Stream.fromQueue(event.queue);
+          : Stream.fromEffectRepeat(Queue.take(event.queue));
       },
       invalid: onInvalid,
     } satisfies Connection<E>;
