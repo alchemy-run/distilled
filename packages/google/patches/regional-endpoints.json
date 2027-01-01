@@ -1,0 +1,74 @@
+{
+  "description": "Corrections to the regional hosts in the Discovery documents' `endpoints[]`, checked 2027-01-01. `add`: hosts that answer but are not listed. Discovery Engine lists only `us`, but `GET https://discoveryengine.googleapis.com/v1/projects/{project}/locations/eu/collections/default_collection/dataStores` answers 400 `Incorrect API endpoint used. The current endpoint can only serve traffic from \"global\" region, but got \"eu\" region from the API request.`, and the same call on `discoveryengine.eu.rep.googleapis.com` answers 200. `asia-northeast1` and `europe-west2` behave the same (2027-01-01). Docs: https://docs.cloud.google.com/generative-ai-app-builder/docs/locations `remove`: listed hosts that do not answer, so requests stay on the global host; without `locations`, every host of the service. `networkconnectivity.us-central1.rep.googleapis.com` and its other 11 hosts time out, and 24 `saasservicemgmt` hosts, `us-central1` included, have no DNS record, while the global hosts answer 200 for `us-central1`. The other entries have no DNS record.",
+  "add": [
+    {
+      "baseUrl": "https://discoveryengine.googleapis.com/",
+      "endpointUrl": "https://discoveryengine.asia-northeast1.rep.googleapis.com/",
+      "location": "asia-northeast1"
+    },
+    {
+      "baseUrl": "https://discoveryengine.googleapis.com/",
+      "endpointUrl": "https://discoveryengine.eu.rep.googleapis.com/",
+      "location": "eu"
+    },
+    {
+      "baseUrl": "https://discoveryengine.googleapis.com/",
+      "endpointUrl": "https://discoveryengine.europe-west2.rep.googleapis.com/",
+      "location": "europe-west2"
+    }
+  ],
+  "remove": [
+    {
+      "baseUrl": "https://apihub.googleapis.com/",
+      "locations": [
+        "africa-south1",
+        "asia-east2",
+        "asia-northeast2",
+        "asia-northeast3",
+        "asia-southeast2"
+      ]
+    },
+    {
+      "baseUrl": "https://biglake.googleapis.com/",
+      "locations": ["us-central6"]
+    },
+    {
+      "baseUrl": "https://bigquery.googleapis.com/bigquery/v2/",
+      "locations": ["us-central6"]
+    },
+    {
+      "baseUrl": "https://config.googleapis.com/",
+      "locations": ["us"]
+    },
+    {
+      "baseUrl": "https://dataflow.googleapis.com/",
+      "locations": ["us-central6"]
+    },
+    {
+      "baseUrl": "https://datalineage.googleapis.com/",
+      "locations": ["asia-southeast4"]
+    },
+    {
+      "baseUrl": "https://dataplex.googleapis.com/",
+      "locations": ["asia-southeast4"]
+    },
+    {
+      "baseUrl": "https://networkconnectivity.googleapis.com/"
+    },
+    {
+      "baseUrl": "https://osconfig.googleapis.com/",
+      "locations": ["asia-southeast4"]
+    },
+    {
+      "baseUrl": "https://saasservicemgmt.googleapis.com/"
+    },
+    {
+      "baseUrl": "https://sqladmin.googleapis.com/",
+      "locations": ["us-central6"]
+    },
+    {
+      "baseUrl": "https://sts.googleapis.com/",
+      "locations": ["asia-southeast4"]
+    }
+  ]
+}
