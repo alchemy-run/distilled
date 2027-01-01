@@ -18,7 +18,7 @@
  */
 
 import * as Cause from "effect/Cause";
-import type * as Context from "effect/Context";
+import * as Context from "effect/Context";
 import type * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Queue from "effect/Queue";
@@ -29,6 +29,7 @@ import { RpcClientDefect, RpcClientError } from "effect/rpc/RpcClientError";
 import * as RpcGroup from "effect/rpc/RpcGroup";
 import type { FromClientEncoded, FromServerEncoded } from "effect/rpc/RpcMessage";
 import { RequestId } from "effect/rpc/RpcMessage";
+import { ClientAbort } from "effect/rpc/RpcSchema";
 import * as RpcServer from "effect/rpc/RpcServer";
 import * as Schema from "effect/Schema";
 import type * as AST from "effect/SchemaAST";
@@ -78,13 +79,15 @@ export type Handlers<R = never> = Readonly<
 
 export type MessageId = string | number;
 
-/** Our answer to an ask. The last three say why no handler answered it. */
+/** Our answer to an ask. The last four say why no handler answered it. */
 export type Answer =
   | { readonly _tag: "Success"; readonly value: unknown }
   | { readonly _tag: "Failure"; readonly code?: number; readonly message: string }
   | { readonly _tag: "MethodNotFound" }
   | { readonly _tag: "InvalidPayload"; readonly message: string }
-  | { readonly _tag: "HandlerCrashed" };
+  | { readonly _tag: "HandlerCrashed" }
+  /** The peer cancelled it with a {@link IncomingMessage} `Cancel`. */
+  | { readonly _tag: "Cancelled" };
 
 export type OutgoingMessage =
   | {
@@ -112,6 +115,8 @@ export type IncomingMessage<E> =
         | { readonly _tag: "Success"; readonly value: unknown }
         | { readonly _tag: "Failure"; readonly error: unknown };
     }
+  /** The peer no longer waits for our answer to the request `id`: its handler is interrupted. */
+  | { readonly _tag: "Cancel"; readonly id: MessageId }
   /** A frame that can't be read. It may have been any reply, so it fails every waiting request. */
   | { readonly _tag: "Unreadable"; readonly error: E };
 
@@ -120,6 +125,8 @@ export interface Wire<E> {
   readonly encode: (message: OutgoingMessage) => Effect.Effect<Frame, E>;
   /** The messages in a frame, in order. A failure ends the connection. */
   readonly decode: (frame: Frame) => Effect.Effect<ReadonlyArray<IncomingMessage<E>>, E>;
+  /** What tells the peer that the request `id` was interrupted. Without it, the peer is not told. */
+  readonly cancel?: (id: MessageId) => OutgoingMessage;
 }
 
 /** Moves whole frames between the two sides. */
@@ -314,17 +321,25 @@ export const open = <E, R = never>(
       deliverReply = (response) =>
         Effect.forEach([...clientIds], (id) => writeResponse(id, response), { discard: true });
       return Effect.succeed({
-        send: (_clientId: number, message: FromClientEncoded) =>
-          message._tag === "Request"
-            ? Effect.mapError(
+        send: (_clientId: number, message: FromClientEncoded) => {
+          switch (message._tag) {
+            case "Request":
+              return Effect.mapError(
                 send({
                   _tag: "Request",
                   id: message.id,
                   ...(message.payload as { readonly method: string; readonly payload: unknown }),
                 }),
                 carried,
-              )
-            : Effect.void,
+              );
+            case "Interrupt":
+              return wire.cancel === undefined
+                ? Effect.void
+                : Effect.mapError(send(wire.cancel(message.requestId)), carried);
+            default:
+              return Effect.void;
+          }
+        },
         supportsAck: false,
         supportsTransferables: false,
         codecFor: ((schema: Schema.Top) => Schema.toCodecJson(schema)) as never,
@@ -420,9 +435,19 @@ export const open = <E, R = never>(
                 ),
             },
           );
+      const cancellable = (answering: Effect.Effect<Answer, never, R>) =>
+        Rpc.uninterruptible(
+          Effect.catchCauseIf(
+            Effect.interruptible(answering),
+            (cause) => Context.getOrUndefined(Cause.annotations(cause), ClientAbort) === true,
+            () => Effect.succeed<Answer>({ _tag: "Cancelled" }),
+          ),
+        );
       const group = RpcGroup.make(...asks.map((ask) => passThrough(ask.type)));
       const context = yield* group.toHandlers(
-        Object.fromEntries(asks.map((ask) => [ask.type, answer(ask)])) as never,
+        Object.fromEntries(
+          asks.map((ask) => [ask.type, (body: unknown) => cancellable(answer(ask)(body))]),
+        ) as never,
       );
       yield* RpcServer.make(group, {
         disableTracing: true,
@@ -470,6 +495,10 @@ export const open = <E, R = never>(
             : reply(message.id, { _tag: "MethodNotFound" });
         case "Notification":
           return onEvent(message.method, message.payload);
+        case "Cancel":
+          return askTypes.size === 0
+            ? Effect.void
+            : deliverAsk(PEER, { _tag: "Interrupt", requestId: message.id });
         case "Unreadable":
           return deliverReply({ _tag: "ClientProtocolError", error: carried(message.error) });
       }
@@ -639,7 +668,17 @@ const isObject = (value: unknown): value is Record<string, unknown> =>
 const isId = (value: unknown): value is MessageId =>
   typeof value === "string" || typeof value === "number";
 
-const jsonRpcAnswer = (answer: Answer) => {
+/** How a protocol on JSON-RPC cancels a request. JSON-RPC itself has no way to. */
+export interface JsonRpcCancellation {
+  /** The notification that cancels a request, for example `$/cancelRequest`. */
+  readonly method: string;
+  /** The member of its params that names the request. */
+  readonly idParam: string;
+  /** The error code that answers a cancelled request. @default -32800 */
+  readonly code?: number;
+}
+
+const jsonRpcAnswer = (answer: Answer, cancellation: JsonRpcCancellation | undefined) => {
   switch (answer._tag) {
     case "Success":
       return { result: answer.value };
@@ -651,6 +690,8 @@ const jsonRpcAnswer = (answer: Answer) => {
       return { error: { code: -32602, message: `Invalid params: ${answer.message}` } };
     case "HandlerCrashed":
       return { error: { code: -32603, message: "Internal error" } };
+    case "Cancelled":
+      return { error: { code: cancellation?.code ?? -32800, message: "Request cancelled" } };
   }
 };
 
@@ -661,11 +702,18 @@ const jsonRpcAnswer = (answer: Answer) => {
 export const jsonRpc = <E>(options: {
   /** The failure for a frame that is not JSON-RPC, or a message that is not JSON. */
   readonly onUnreadable: (unreadable: { readonly body: unknown; readonly cause: unknown }) => E;
+  /** Cancels requests in both directions. Without it, an interrupted request is only forgotten. */
+  readonly cancellation?: JsonRpcCancellation;
 }): Wire<E> => {
+  const { cancellation } = options;
   const decodeOne = (message: unknown): IncomingMessage<E> => {
     if (isObject(message)) {
       const { id, method } = message;
       if (typeof method === "string") {
+        if (!isId(id) && method === cancellation?.method && isObject(message.params)) {
+          const cancelled = message.params[cancellation.idParam];
+          if (isId(cancelled)) return { _tag: "Cancel", id: cancelled };
+        }
         return isId(id)
           ? { _tag: "Request", id, method, payload: message.params }
           : { _tag: "Notification", method, payload: message.params };
@@ -686,7 +734,7 @@ export const jsonRpc = <E>(options: {
     encode: (message) => {
       const body =
         message._tag === "Answer"
-          ? { id: message.id, ...jsonRpcAnswer(message.answer) }
+          ? { id: message.id, ...jsonRpcAnswer(message.answer, cancellation) }
           : {
               ...(message._tag === "Request" ? { id: message.id } : {}),
               method: message.method,
@@ -709,6 +757,15 @@ export const jsonRpc = <E>(options: {
         }),
       );
     },
+    ...(cancellation === undefined
+      ? {}
+      : {
+          cancel: (id: MessageId): OutgoingMessage => ({
+            _tag: "Notification",
+            method: cancellation.method,
+            payload: { [cancellation.idParam]: id },
+          }),
+        }),
   };
 };
 
