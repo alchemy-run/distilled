@@ -559,8 +559,8 @@ export const claimDomainOwnership: API.OperationMethod<
   ClaimDomainOwnershipError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<ClaimDomainOwnershipRequest>,
-  output: __S(48, __c6, 0) as any as S.Schema<ClaimDomainOwnershipResponse>,
+  input: __S(80, __c5, 0) as any as S.Schema<ClaimDomainOwnershipRequest>,
+  output: __S(96, __c6, 0) as any as S.Schema<ClaimDomainOwnershipResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -583,8 +583,8 @@ export const createOrTransferDomain: API.OperationMethod<
   CreateOrTransferDomainError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<CreateOrTransferDomainRequest>,
-  output: __S(48, __c6, 0) as any as S.Schema<CreateOrTransferDomainResponse>,
+  input: __S(160, __c10, 0) as any as S.Schema<CreateOrTransferDomainRequest>,
+  output: __S(96, __c6, 0) as any as S.Schema<CreateOrTransferDomainResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -601,8 +601,8 @@ export const deleteDomain: API.OperationMethod<
   DeleteDomainError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<DeleteDomainRequest>,
-  output: __S(89, __c11, 1) as any as S.Schema<DeleteDomainResponse>,
+  input: __S(176, __c11, 0) as any as S.Schema<DeleteDomainRequest>,
+  output: __S(177, __c11, 1) as any as S.Schema<DeleteDomainResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -619,8 +619,8 @@ export const getDomain: API.OperationMethod<
   GetDomainError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<GetDomainRequest>,
-  output: __S(98, __c12, 2) as any as S.Schema<GetDomainResponse>,
+  input: __S(192, __c12, 0) as any as S.Schema<GetDomainRequest>,
+  output: __S(194, __c12, 2) as any as S.Schema<GetDomainResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -637,8 +637,8 @@ export const getDomainConfig: API.OperationMethod<
   GetDomainConfigError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<GetDomainConfigRequest>,
-  output: __S(110, __c13, 6) as any as S.Schema<GetDomainConfigResponse>,
+  input: __S(208, __c13, 0) as any as S.Schema<GetDomainConfigRequest>,
+  output: __S(214, __c13, 6) as any as S.Schema<GetDomainConfigResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -673,8 +673,8 @@ export const getDomains: API.OperationMethod<
   GetDomainsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<GetDomainsRequest>,
-  output: __S(18, __c2, 2) as any as S.Schema<GetDomainsResponse>,
+  input: __S(32, __c2, 0) as any as S.Schema<GetDomainsRequest>,
+  output: __S(34, __c2, 2) as any as S.Schema<GetDomainsResponse>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -696,8 +696,8 @@ export const getDomainVerificationRecord: API.OperationMethod<
   GetDomainVerificationRecordError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<GetDomainVerificationRecordRequest>,
-  output: __S(25, __c3, 1) as any as S.Schema<GetDomainVerificationRecordResponse>,
+  input: __S(48, __c3, 0) as any as S.Schema<GetDomainVerificationRecordRequest>,
+  output: __S(49, __c3, 1) as any as S.Schema<GetDomainVerificationRecordResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -714,8 +714,8 @@ export const updateDomain: API.OperationMethod<
   UpdateDomainError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<UpdateDomainRequest>,
-  output: __S(33, __c4, 1) as any as S.Schema<UpdateDomainResponse>,
+  input: __S(67, __c4, 3) as any as S.Schema<UpdateDomainRequest>,
+  output: __S(72, __c4, 8) as any as S.Schema<UpdateDomainResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -772,7 +772,7 @@ function __c0(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          pagination: __S(8, __c1, 0),
+          pagination: __S(16, __c1, 0),
           projectDomains: __S(4, __c0, 4),
         }),
       ).annotate({ identifier: "GetDomainProjectDomainsResponse" });
@@ -803,12 +803,12 @@ function __c2(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v5/domains", code: 200 })),
       ).annotate({ identifier: "GetDomainsRequest" });
     case 1:
-      return S.Array(__S(56, __c7, 0));
+      return S.Array(__S(112, __c7, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          domains: __S(17, __c2, 1),
-          pagination: __S(8, __c1, 0),
+          domains: __S(33, __c2, 1),
+          pagination: __S(16, __c1, 0),
         }),
       ).annotate({ identifier: "GetDomainsResponse" });
   }
@@ -838,14 +838,57 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          op: S.optional(S.String),
+          renew: S.optional(S.Boolean),
+          customNameservers: S.optional(__S(144, __c9, 0)),
+          zone: S.optional(S.Boolean),
+          echMode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UpdateDomainRequestBodyCase0" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          op: S.optional(S.String),
+          destination: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UpdateDomainRequestBodyCase1" });
+    case 2:
+      return S.Union([__S(64, __c4, 0), __S(65, __c4, 1)]);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           domain: S.String.pipe(T.Label()),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-          body: S.Unknown.pipe(T.HttpBody()),
+          body: __S(66, __c4, 2).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "PATCH", uri: "/v3/domains/{domain}", code: 200 })),
       ).annotate({ identifier: "UpdateDomainRequest" });
-    case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          moved: S.Boolean,
+        }),
+      ).annotate({ identifier: "UpdateDomainResponseBodyCase0" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          moved: S.Boolean,
+          token: S.String.pipe(T.SensitiveValue({})),
+        }),
+      ).annotate({ identifier: "UpdateDomainResponseBodyCase1" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          customNameservers: S.optional(__S(144, __c9, 0)),
+          echMode: S.String,
+          renew: S.optional(S.Boolean),
+          zone: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "UpdateDomainResponseBodyCase2" });
+    case 7:
+      return S.Union([__S(68, __c4, 4), __S(69, __c4, 5), __S(70, __c4, 6)]);
+    case 8:
+      return S.suspend(() => __S(71, __c4, 7).pipe(T.RawResponseRoot())).annotate({
         identifier: "UpdateDomainResponse",
       });
   }
@@ -867,7 +910,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          domain: __S(56, __c7, 0),
+          domain: __S(112, __c7, 0),
         }),
       ).annotate({ identifier: "ClaimDomainOwnershipResponse" });
   }
@@ -879,14 +922,14 @@ function __c7(j: number): any {
         S.Struct({
           boughtAt: S.NullOr(S.Number),
           createdAt: S.Number,
-          creator: __S(64, __c8, 0),
-          customNameservers: S.optional(__S(72, __c9, 0)),
+          creator: __S(128, __c8, 0),
+          customNameservers: S.optional(__S(144, __c9, 0)),
           echMode: S.String,
           expiresAt: S.NullOr(S.Number),
           id: S.String,
-          intendedNameservers: __S(72, __c9, 0),
+          intendedNameservers: __S(144, __c9, 0),
           name: S.String,
-          nameservers: __S(72, __c9, 0),
+          nameservers: __S(144, __c9, 0),
           renew: S.optional(S.Boolean),
           serviceType: S.String,
           teamId: S.NullOr(S.String),
@@ -967,14 +1010,14 @@ function __c12(j: number): any {
         S.Struct({
           boughtAt: S.NullOr(S.Number),
           createdAt: S.Number,
-          creator: __S(64, __c8, 0),
-          customNameservers: S.optional(__S(72, __c9, 0)),
+          creator: __S(128, __c8, 0),
+          customNameservers: S.optional(__S(144, __c9, 0)),
           echMode: S.String,
           expiresAt: S.NullOr(S.Number),
           id: S.String,
-          intendedNameservers: __S(72, __c9, 0),
+          intendedNameservers: __S(144, __c9, 0),
           name: S.String,
-          nameservers: __S(72, __c9, 0),
+          nameservers: __S(144, __c9, 0),
           renew: S.optional(S.Boolean),
           serviceType: S.String,
           suffix: S.Boolean,
@@ -988,7 +1031,7 @@ function __c12(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          domain: __S(97, __c12, 1),
+          domain: __S(193, __c12, 1),
         }),
       ).annotate({ identifier: "GetDomainResponse" });
   }
@@ -1015,23 +1058,23 @@ function __c13(j: number): any {
         }),
       ).annotate({ identifier: "GetDomainConfigResponseRecommendedCNAMEItem" });
     case 3:
-      return S.Array(__S(106, __c13, 2));
+      return S.Array(__S(210, __c13, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           rank: S.Number,
-          value: __S(72, __c9, 0),
+          value: __S(144, __c9, 0),
         }),
       ).annotate({ identifier: "GetDomainConfigResponseRecommendedIPv4Item" });
     case 5:
-      return S.Array(__S(108, __c13, 4));
+      return S.Array(__S(212, __c13, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          acceptedChallenges: __S(105, __c13, 1),
+          acceptedChallenges: __S(209, __c13, 1),
           configuredBy: S.NullOr(S.String),
-          recommendedCNAME: __S(107, __c13, 3),
-          recommendedIPv4: __S(109, __c13, 5),
+          recommendedCNAME: __S(211, __c13, 3),
+          recommendedIPv4: __S(213, __c13, 5),
           misconfigured: S.Boolean,
         }),
       ).annotate({ identifier: "GetDomainConfigResponse" });

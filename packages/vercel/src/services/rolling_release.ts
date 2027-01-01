@@ -1277,8 +1277,8 @@ export const approveRollingReleaseStage: API.OperationMethod<
   ApproveRollingReleaseStageError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<ApproveRollingReleaseStageRequest>,
-  output: __S(52, __c6, 4) as any as S.Schema<ApproveRollingReleaseStageResponse>,
+  input: __S(96, __c6, 0) as any as S.Schema<ApproveRollingReleaseStageRequest>,
+  output: __S(128, __c8, 0) as any as S.Schema<ApproveRollingReleaseStageResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1295,8 +1295,8 @@ export const completeRollingRelease: API.OperationMethod<
   CompleteRollingReleaseError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<CompleteRollingReleaseRequest>,
-  output: __S(52, __c6, 4) as any as S.Schema<CompleteRollingReleaseResponse>,
+  input: __S(144, __c9, 0) as any as S.Schema<CompleteRollingReleaseRequest>,
+  output: __S(128, __c8, 0) as any as S.Schema<CompleteRollingReleaseResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1313,8 +1313,8 @@ export const deleteRollingReleaseConfig: API.OperationMethod<
   DeleteRollingReleaseConfigError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<DeleteRollingReleaseConfigRequest>,
-  output: __S(65, __c8, 1) as any as S.Schema<DeleteRollingReleaseConfigResponse>,
+  input: __S(160, __c10, 0) as any as S.Schema<DeleteRollingReleaseConfigRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<DeleteRollingReleaseConfigResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1331,8 +1331,8 @@ export const getRollingRelease: API.OperationMethod<
   GetRollingReleaseError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<GetRollingReleaseRequest>,
-  output: __S(52, __c6, 4) as any as S.Schema<GetRollingReleaseResponse>,
+  input: __S(192, __c12, 0) as any as S.Schema<GetRollingReleaseRequest>,
+  output: __S(128, __c8, 0) as any as S.Schema<GetRollingReleaseResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1349,8 +1349,8 @@ export const getRollingReleaseBillingStatus: API.OperationMethod<
   GetRollingReleaseBillingStatusError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<GetRollingReleaseBillingStatusRequest>,
-  output: __S(81, __c10, 1) as any as S.Schema<GetRollingReleaseBillingStatusResponse>,
+  input: __S(208, __c13, 0) as any as S.Schema<GetRollingReleaseBillingStatusRequest>,
+  output: __S(214, __c13, 6) as any as S.Schema<GetRollingReleaseBillingStatusResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1368,7 +1368,7 @@ export const getRollingReleaseConfig: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<GetRollingReleaseConfigRequest>,
-  output: __S(4, __c0, 4) as any as S.Schema<GetRollingReleaseConfigResponse>,
+  output: __S(2, __c0, 2) as any as S.Schema<GetRollingReleaseConfigResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1385,8 +1385,8 @@ export const getRollingReleaseHealthChecks: API.OperationMethod<
   GetRollingReleaseHealthChecksError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<GetRollingReleaseHealthChecksRequest>,
-  output: __S(12, __c1, 4) as any as S.Schema<GetRollingReleaseHealthChecksResponse>,
+  input: __S(32, __c2, 0) as any as S.Schema<GetRollingReleaseHealthChecksRequest>,
+  output: __S(36, __c2, 4) as any as S.Schema<GetRollingReleaseHealthChecksResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1403,8 +1403,8 @@ export const getRollingReleaseV2: API.OperationMethod<
   GetRollingReleaseV2Error,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<GetRollingReleaseV2Request>,
-  output: __S(17, __c2, 1) as any as S.Schema<GetRollingReleaseV2Response>,
+  input: __S(48, __c3, 0) as any as S.Schema<GetRollingReleaseV2Request>,
+  output: __S(58, __c3, 10) as any as S.Schema<GetRollingReleaseV2Response>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1427,8 +1427,8 @@ export const startRollingRelease: API.OperationMethod<
   StartRollingReleaseError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<StartRollingReleaseRequest>,
-  output: __S(52, __c6, 4) as any as S.Schema<StartRollingReleaseResponse>,
+  input: __S(64, __c4, 0) as any as S.Schema<StartRollingReleaseRequest>,
+  output: __S(128, __c8, 0) as any as S.Schema<StartRollingReleaseResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1445,8 +1445,8 @@ export const updateRollingReleaseConfig: API.OperationMethod<
   UpdateRollingReleaseConfigError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<UpdateRollingReleaseConfigRequest>,
-  output: __S(33, __c4, 1) as any as S.Schema<UpdateRollingReleaseConfigResponse>,
+  input: __S(80, __c5, 0) as any as S.Schema<UpdateRollingReleaseConfigRequest>,
+  output: __S(84, __c5, 4) as any as S.Schema<UpdateRollingReleaseConfigResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1475,31 +1475,35 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          canaryResponseHeader: S.optional(S.Boolean),
+          stages: S.optional(S.NullOr(__S(17, __c1, 1))),
+          target: S.String,
+        }),
+      ).annotate({ identifier: "GetRollingReleaseConfigResponseRollingRelease" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          rollingRelease: S.NullOr(__S(1, __c0, 1)),
+        }),
+      ).annotate({ identifier: "GetRollingReleaseConfigResponse" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           duration: S.optional(S.Number),
           linearShift: S.optional(S.Boolean),
           requireApproval: S.optional(S.Boolean),
           targetPercentage: S.Number,
         }),
       ).annotate({ identifier: "GetRollingReleaseConfigResponseRollingReleaseStagesItem" });
-    case 2:
-      return S.Array(__S(1, __c0, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          canaryResponseHeader: S.optional(S.Boolean),
-          stages: S.optional(S.NullOr(__S(2, __c0, 2))),
-          target: S.String,
-        }),
-      ).annotate({ identifier: "GetRollingReleaseConfigResponseRollingRelease" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          rollingRelease: S.NullOr(__S(3, __c0, 3)),
-        }),
-      ).annotate({ identifier: "GetRollingReleaseConfigResponse" });
+    case 1:
+      return S.Array(__S(16, __c1, 0));
   }
 }
-function __c1(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1537,7 +1541,7 @@ function __c1(j: number): any {
         }),
       ).annotate({ identifier: "GetRollingReleaseHealthChecksResponseHealthChecksItem" });
     case 2:
-      return S.Array(__S(9, __c1, 1));
+      return S.Array(__S(33, __c2, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -1549,13 +1553,13 @@ function __c1(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          healthChecks: __S(10, __c1, 2),
-          pagination: __S(11, __c1, 3),
+          healthChecks: __S(34, __c2, 2),
+          pagination: __S(35, __c2, 3),
         }),
       ).annotate({ identifier: "GetRollingReleaseHealthChecksResponse" });
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1568,12 +1572,81 @@ function __c2(j: number): any {
         ),
       ).annotate({ identifier: "GetRollingReleaseV2Request" });
     case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() =>
+        S.Struct({
+          rollingRelease: S.NullOr(__S(115, __c7, 3)),
+          version: S.String,
+        }),
+      ).annotate({ identifier: "GetRollingReleaseV2ResponseBodyCase0" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          cause: S.String,
+          healthCheckNumber: S.optional(S.Number),
+          stageIndex: S.Number,
+          userId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetRollingReleaseV2ResponseBodyCase1RollingReleaseAbort" });
+    case 3:
+      return S.Array(S.Number);
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          excludePaths: __S(224, __c14, 0),
+          excludeStatusCodes: __S(51, __c3, 3),
+          failureThreshold: S.Number,
+          significanceLevel: S.Number,
+          type: S.String,
+          windowSize: S.Number,
+        }),
+      ).annotate({
+        identifier: "GetRollingReleaseV2ResponseBodyCase1RollingReleaseStagesItemHealthCheck",
+      });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          advancedByHealthCheckNumber: S.optional(S.Number),
+          durationMs: S.Number,
+          finishedAt: S.optional(S.Number),
+          healthCheck: S.NullOr(__S(52, __c3, 4)),
+          startedAt: S.optional(S.Number),
+          targetPercentage: S.Number,
+        }),
+      ).annotate({ identifier: "GetRollingReleaseV2ResponseBodyCase1RollingReleaseStagesItem" });
+    case 6:
+      return S.Array(__S(53, __c3, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          abort: S.optional(__S(50, __c3, 2)),
+          baseDeployment: S.NullOr(__S(113, __c7, 1)),
+          finishedAt: S.optional(S.Number),
+          promotedByHealthCheckNumber: S.optional(S.Number),
+          promotingAt: S.optional(S.Number),
+          releaseId: S.String,
+          stageIndex: S.Number,
+          stages: __S(54, __c3, 6),
+          startedAt: S.Number,
+          status: S.String,
+          targetDeployment: S.NullOr(__S(113, __c7, 1)),
+        }),
+      ).annotate({ identifier: "GetRollingReleaseV2ResponseBodyCase1RollingRelease" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          rollingRelease: S.NullOr(__S(55, __c3, 7)),
+          version: S.String,
+        }),
+      ).annotate({ identifier: "GetRollingReleaseV2ResponseBodyCase1" });
+    case 9:
+      return S.Union([__S(49, __c3, 1), __S(56, __c3, 8)]);
+    case 10:
+      return S.suspend(() => __S(57, __c3, 9).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetRollingReleaseV2Response",
       });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1592,7 +1665,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "StartRollingReleaseRequest" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1609,12 +1682,26 @@ function __c4(j: number): any {
         ),
       ).annotate({ identifier: "UpdateRollingReleaseConfigRequest" });
     case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() =>
+        S.Struct({
+          stages: S.optional(S.NullOr(__S(17, __c1, 1))),
+        }),
+      ).annotate({ identifier: "UpdateRollingReleaseConfigResponseBodyCase1RollingRelease" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          rollingRelease: S.NullOr(__S(81, __c5, 1)),
+        }),
+      ).annotate({ identifier: "UpdateRollingReleaseConfigResponseBodyCase1" });
+    case 3:
+      return S.Union([__S(176, __c11, 0), __S(82, __c5, 2)]);
+    case 4:
+      return S.suspend(() => __S(83, __c5, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "UpdateRollingReleaseConfigResponse",
       });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1634,7 +1721,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "ApproveRollingReleaseStageRequest" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1663,33 +1750,37 @@ function __c6(j: number): any {
         identifier: "ApproveRollingReleaseStageResponseRollingReleaseCanaryDeployment",
       });
     case 2:
-      return S.Array(__S(48, __c6, 0));
+      return S.Array(__S(112, __c7, 0));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          activeStage: S.NullOr(__S(48, __c6, 0)),
+          activeStage: S.NullOr(__S(112, __c7, 0)),
           advancementType: S.String,
-          canaryDeployment: S.NullOr(__S(49, __c6, 1)),
+          canaryDeployment: S.NullOr(__S(113, __c7, 1)),
           currentCanaryPercentage: S.optional(S.Number),
-          currentDeployment: S.NullOr(__S(49, __c6, 1)),
-          nextStage: S.NullOr(__S(48, __c6, 0)),
+          currentDeployment: S.NullOr(__S(113, __c7, 1)),
+          nextStage: S.NullOr(__S(112, __c7, 0)),
           queuedDeploymentId: S.NullOr(S.String),
-          stages: __S(50, __c6, 2),
+          stages: __S(114, __c7, 2),
           startedAt: S.Number,
           state: S.String,
           substate: S.NullOr(S.String),
           updatedAt: S.Number,
         }),
       ).annotate({ identifier: "ApproveRollingReleaseStageResponseRollingRelease" });
-    case 4:
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
-          rollingRelease: S.NullOr(__S(51, __c6, 3)),
+          rollingRelease: S.NullOr(__S(115, __c7, 3)),
         }),
       ).annotate({ identifier: "ApproveRollingReleaseStageResponse" });
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1708,7 +1799,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "CompleteRollingReleaseRequest" });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1724,7 +1815,11 @@ function __c8(j: number): any {
           }),
         ),
       ).annotate({ identifier: "DeleteRollingReleaseConfigRequest" });
-    case 1:
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           rollingRelease: S.NullOr(S.Unknown),
@@ -1732,7 +1827,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "DeleteRollingReleaseConfigResponse" });
   }
 }
-function __c9(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1747,7 +1842,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "GetRollingReleaseRequest" });
   }
 }
-function __c10(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1764,9 +1859,55 @@ function __c10(j: number): any {
         ),
       ).annotate({ identifier: "GetRollingReleaseBillingStatusRequest" });
     case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() =>
+        S.Struct({
+          availableSlots: S.Number,
+          message: S.String,
+          reason: S.String,
+        }),
+      ).annotate({ identifier: "GetRollingReleaseBillingStatusResponseBodyCase0" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          availableSlots: S.String,
+          message: S.String,
+          reason: S.String,
+        }),
+      ).annotate({ identifier: "GetRollingReleaseBillingStatusResponseBodyCase1" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          availableSlots: S.Number,
+          enabledProjects: __S(224, __c14, 0),
+          message: S.String,
+          reason: S.String,
+        }),
+      ).annotate({ identifier: "GetRollingReleaseBillingStatusResponseBodyCase2" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          availableSlots: S.Number,
+          message: S.String,
+          reason: S.String,
+        }),
+      ).annotate({ identifier: "GetRollingReleaseBillingStatusResponseBodyCase3" });
+    case 5:
+      return S.Union([
+        __S(209, __c13, 1),
+        __S(210, __c13, 2),
+        __S(211, __c13, 3),
+        __S(212, __c13, 4),
+      ]);
+    case 6:
+      return S.suspend(() => __S(213, __c13, 5).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetRollingReleaseBillingStatusResponse",
       });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.
