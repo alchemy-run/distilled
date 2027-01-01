@@ -163,6 +163,21 @@ shapes. A refusal has no status, so match it by `code`, `message` or `body`:
   "value": [{ "target": "com.limrun.signaling#AppNotFound" }] }
 ```
 
+**Operation that hands over its connection.** When the server answers `101`
+and then sends and reads plain bytes (Docker's exec and attach), mark the
+operation. It stays as it is, and `src/services/<connection>.ts` gets a layer
+named `name` that opens it, with `output`, `write` and `closeStdin`. `input`
+holds members every connection sends:
+
+```json
+{ "op": "add",
+  "path": "/shapes/com.docker.engine#ExecStart/traits/com.distilled.duplex#upgrade",
+  "value": { "protocol": "tcp", "connection": "Session", "name": "exec", "input": { "Detach": false } } }
+```
+
+The `SdkSpec` needs `upgrade`, which names the function that splits the bytes
+into items (`packages/docker/src/stdcopy.ts`).
+
 **Error that any operation of the SDK can return.** This one is not a
 patch. It is declared on the service: add a class with a matcher to the
 `<Pkg>ServiceErrors` list in `packages/<pkg>/src/errors.ts`, with the

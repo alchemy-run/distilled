@@ -1,0 +1,29 @@
+{
+  "description": "POST /exec/{id}/start and POST /containers/{id}/attach hand over the HTTP connection: after `101 UPGRADED` it carries stdin one way and the output the other, as the spec's own text on ContainerAttach says (\"Hijacking\"). The OpenAPI file describes only an empty 200. Run against Docker Engine 29.10.1: an exec of `cat` echoes what is written to it.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#ExecStart/traits/com.distilled.duplex#upgrade",
+      "value": {
+        "protocol": "tcp",
+        "connection": "Session",
+        "name": "exec",
+        "input": {
+          "Detach": false
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.docker.engine#ContainerAttach/traits/com.distilled.duplex#upgrade",
+      "value": {
+        "protocol": "tcp",
+        "connection": "Session",
+        "name": "attach",
+        "input": {
+          "stream": true
+        }
+      }
+    }
+  ]
+}
