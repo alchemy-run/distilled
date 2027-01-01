@@ -113,6 +113,21 @@ const spec: SdkSpec = {
       : code,
 };
 
+const isArtifactsModel = (model: { readonly shapes: object }): boolean =>
+  Object.keys(model.shapes).some((id) => id.startsWith("com.anthropic.artifacts_mcp#"));
+
+const artifactsSpec: SdkSpec = {
+  ...spec,
+  sourceNote: ".generated-specs (patches/artifacts_mcp)",
+  operationDecl: {
+    contextType: "AnthropicOpContext",
+    commonErrorType: "AnthropicOpError",
+    serviceErrors: "AnthropicServiceErrors",
+    protocol: "ArtifactsProtocol",
+    retry: "Retry.Retry",
+  },
+};
+
 runGeneratorCli({
   description: "Generate the Claude Platform (Anthropic) Effect SDK from the Smithy models",
   convert: () => import("./convert.ts"),
@@ -120,5 +135,5 @@ runGeneratorCli({
   patchesDir: false,
   unstableOutDir: "src/unstable-services",
   barrelExportName: camel,
-  spec: () => spec,
+  spec: (model) => (isArtifactsModel(model) ? artifactsSpec : spec),
 });

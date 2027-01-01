@@ -1,0 +1,20 @@
+{
+  "description": "The AWS API reference documents AuthToken as a credential, a key or a one-time code, and the model does not mark it sensitive.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.glue#SourceControlDetails/members/AuthToken/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.glue#UpdateJobFromSourceControlRequest/members/AuthToken/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.glue#UpdateSourceControlFromJobRequest/members/AuthToken/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

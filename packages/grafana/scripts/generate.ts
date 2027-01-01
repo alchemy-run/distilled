@@ -57,8 +57,24 @@ const mergePatchFields = (model: { shapes: Record<string, any> }): string | void
   return ops ? `added resource fields to ${ops} patch operations` : undefined;
 };
 
-/** Grafana's provider spec for the shared smithy→SDK compiler. */
-const grafanaSpec: SdkSpec = {
+/**
+ * Whether a model is an `/apis` group version: its routes start with `/apis/`.
+ * The legacy model's paths are relative to `/api`.
+ */
+const isApisModel = (model: { shapes: Record<string, any> }): boolean =>
+  Object.values(model.shapes).some(
+    (def) =>
+      def?.type === "operation" &&
+      String(def.traits?.["smithy.api#http"]?.uri).startsWith("/apis/"),
+  );
+
+/**
+ * Grafana's provider spec for the shared smithy→SDK compiler. The `/apis`
+ * modules use `GrafanaApisProtocol`, which fills in the namespace, so only
+ * their operations need `Namespace` and can fail with
+ * `NamespaceLookupFailed`.
+ */
+const grafanaSpec = (apis: boolean): SdkSpec => ({
   nullableTrait: NULLABLE_TRAIT,
   errorMatchersTrait: ERROR_MATCHERS_TRAIT,
 
@@ -102,10 +118,10 @@ const grafanaSpec: SdkSpec = {
   },
 
   operationDecl: {
-    contextType: "GrafanaOpContext",
-    commonErrorType: "GrafanaOpError",
+    contextType: apis ? "GrafanaApisOpContext" : "GrafanaOpContext",
+    commonErrorType: apis ? "GrafanaApisOpError" : "GrafanaOpError",
     serviceErrors: "GrafanaServiceErrors",
-    protocol: "GrafanaProtocol",
+    protocol: apis ? "GrafanaApisProtocol" : "GrafanaProtocol",
     retry: "Retry.Retry",
   },
 
@@ -119,7 +135,7 @@ const grafanaSpec: SdkSpec = {
           `import * as S from "@distilled.cloud/core/schema-lite";\nimport * as Redacted from "effect/Redacted";\n`,
         )
       : code,
-};
+});
 
 runGeneratorCli({
   description: "Generate the Grafana Effect SDK from the Smithy models",
@@ -129,5 +145,5 @@ runGeneratorCli({
   // scripts/convert.ts applies patches/<model>/*.patch.json.
   patchesDir: false,
   transformModel: (model) => mergePatchFields(model),
-  spec: () => grafanaSpec,
+  spec: (model) => grafanaSpec(isApisModel(model)),
 });

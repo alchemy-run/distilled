@@ -245,7 +245,7 @@ export type SpaceDescription = redacted.Redacted<string>;
 export type KMSKey = string;
 export type TagKey = string;
 export type TagValue = string;
-export type Tags = { [key: string]: string | undefined };
+export type Tags = { [key: string]: redacted.Redacted<string> | undefined };
 export type Arn = string;
 export type FeatureEnableParameter = "ENABLED" | "DISABLED" | (string & {});
 export type EmailDomain = redacted.Redacted<string>;
@@ -260,7 +260,7 @@ export interface CreateSpaceInput {
   tier: TierLevel;
   description?: redacted.Redacted<string> | undefined;
   userKMSKey?: string | undefined;
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   roleArn?: string | undefined;
   supportedEmailDomains?: SupportedEmailDomainsParameters | undefined;
 }
@@ -404,7 +404,7 @@ export interface ListTagsForResourceRequest {
   resourceArn: string;
 }
 export interface ListTagsForResourceResponse {
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface RegisterAdminInput {
   spaceId: string;
@@ -422,7 +422,7 @@ export interface SendInvitesInput {
 export interface SendInvitesResponse {}
 export interface TagResourceRequest {
   resourceArn: string;
-  tags: { [key: string]: string | undefined };
+  tags: { [key: string]: redacted.Redacted<string> | undefined };
 }
 export interface TagResourceResponse {}
 export type TagKeyList = string[];
@@ -1189,7 +1189,7 @@ function __c3(j: number): any {
 function __c4(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ SensitiveString.pipe(S.optional));
   }
 }
 function __c5(j: number): any {

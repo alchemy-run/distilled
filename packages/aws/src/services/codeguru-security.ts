@@ -286,10 +286,10 @@ export interface CreateUploadUrlRequest {
 export type S3Url = redacted.Redacted<string>;
 export type HeaderKey = string;
 export type HeaderValue = string;
-export type RequestHeaderMap = { [key: string]: string | undefined };
+export type RequestHeaderMap = { [key: string]: redacted.Redacted<string> | undefined };
 export interface CreateUploadUrlResponse {
   s3Url: redacted.Redacted<string>;
-  requestHeaders: { [key: string]: string | undefined };
+  requestHeaders: { [key: string]: redacted.Redacted<string> | undefined };
   codeArtifactId: string;
 }
 export interface GetAccountConfigurationRequest {}
@@ -512,7 +512,7 @@ export const createUploadUrl: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(272, __c17, 0) as any as S.Schema<CreateUploadUrlRequest>,
-  output: __S(273, __c17, 1) as any as S.Schema<CreateUploadUrlResponse>,
+  output: __S(274, __c17, 2) as any as S.Schema<CreateUploadUrlResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -1297,10 +1297,12 @@ function __c17(j: number): any {
         ),
       ).annotate({ identifier: "CreateUploadUrlRequest" });
     case 1:
+      return S.Record(S.String, /*@__PURE__*/ SensitiveString.pipe(S.optional));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           s3Url: SensitiveString,
-          requestHeaders: __S(256, __c16, 0),
+          requestHeaders: __S(273, __c17, 1),
           codeArtifactId: S.String,
         }),
       ).annotate({ identifier: "CreateUploadUrlResponse" });

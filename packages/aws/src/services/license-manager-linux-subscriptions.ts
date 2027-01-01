@@ -3,6 +3,7 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import * as TxXray from "@distilled.cloud/core/telemetry-xray";
 import type * as HttpClient from "effect/http/HttpClient";
+import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
 import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
@@ -10,6 +11,7 @@ import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
 import type { RegionInput } from "../region.ts";
 import { Retry } from "../retry.ts";
+import { SensitiveString } from "../sensitive.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
@@ -221,14 +223,14 @@ export interface ListRegisteredSubscriptionProvidersResponse {
 export interface ListTagsForResourceRequest {
   resourceArn: string;
 }
-export type Tags = { [key: string]: string | undefined };
+export type Tags = { [key: string]: redacted.Redacted<string> | undefined };
 export interface ListTagsForResourceResponse {
-  tags?: { [key: string]: string | undefined } | undefined;
+  tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface RegisterSubscriptionProviderRequest {
   SubscriptionProviderSource: string;
   SecretArn: string;
-  Tags?: { [key: string]: string | undefined } | undefined;
+  Tags?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface RegisterSubscriptionProviderResponse {
   SubscriptionProviderSource?: string | undefined;
@@ -237,13 +239,13 @@ export interface RegisterSubscriptionProviderResponse {
 }
 export interface TagResourceRequest {
   resourceArn: string;
-  tags: { [key: string]: string | undefined };
+  tags: { [key: string]: redacted.Redacted<string> | undefined };
 }
 export interface TagResourceResponse {}
-export type TagKeyList = string[];
+export type TagKeyList = redacted.Redacted<string>[];
 export interface UntagResourceRequest {
   resourceArn: string;
-  tagKeys: string[];
+  tagKeys: redacted.Redacted<string>[];
 }
 export interface UntagResourceResponse {}
 export interface UpdateServiceSettingsRequest {
@@ -274,8 +276,8 @@ export const deregisterSubscriptionProvider: API.OperationMethod<
   DeregisterSubscriptionProviderError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<DeregisterSubscriptionProviderRequest>,
-  output: __S(24, __c6, 0) as any as S.Schema<DeregisterSubscriptionProviderResponse>,
+  input: __S(24, __c6, 0) as any as S.Schema<DeregisterSubscriptionProviderRequest>,
+  output: __S(28, __c7, 0) as any as S.Schema<DeregisterSubscriptionProviderResponse>,
   errors: [
     InternalServerException,
     ResourceNotFoundException,
@@ -305,8 +307,8 @@ export const getRegisteredSubscriptionProvider: API.OperationMethod<
   GetRegisteredSubscriptionProviderError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<GetRegisteredSubscriptionProviderRequest>,
-  output: __S(32, __c8, 0) as any as S.Schema<GetRegisteredSubscriptionProviderResponse>,
+  input: __S(32, __c8, 0) as any as S.Schema<GetRegisteredSubscriptionProviderRequest>,
+  output: __S(36, __c9, 0) as any as S.Schema<GetRegisteredSubscriptionProviderResponse>,
   errors: [
     InternalServerException,
     ResourceNotFoundException,
@@ -335,8 +337,8 @@ export const getServiceSettings: API.OperationMethod<
   GetServiceSettingsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36, __c9, 0) as any as S.Schema<GetServiceSettingsRequest>,
-  output: __S(45, __c11, 1) as any as S.Schema<GetServiceSettingsResponse>,
+  input: __S(40, __c10, 0) as any as S.Schema<GetServiceSettingsRequest>,
+  output: __S(46, __c11, 2) as any as S.Schema<GetServiceSettingsResponse>,
   errors: [InternalServerException, ThrottlingException, ValidationException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -485,8 +487,8 @@ export const registerSubscriptionProvider: API.OperationMethod<
   RegisterSubscriptionProviderError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c1, 0) as any as S.Schema<RegisterSubscriptionProviderRequest>,
-  output: __S(5, __c1, 1) as any as S.Schema<RegisterSubscriptionProviderResponse>,
+  input: __S(8, __c2, 0) as any as S.Schema<RegisterSubscriptionProviderRequest>,
+  output: __S(9, __c2, 1) as any as S.Schema<RegisterSubscriptionProviderResponse>,
   errors: [InternalServerException, ThrottlingException, ValidationException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -510,8 +512,8 @@ export const tagResource: API.OperationMethod<
   TagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<TagResourceRequest>,
-  output: __S(24, __c6, 0) as any as S.Schema<TagResourceResponse>,
+  input: __S(12, __c3, 0) as any as S.Schema<TagResourceRequest>,
+  output: __S(28, __c7, 0) as any as S.Schema<TagResourceResponse>,
   errors: [InternalServerException, ResourceNotFoundException, ValidationException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -531,8 +533,8 @@ export const untagResource: API.OperationMethod<
   UntagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<UntagResourceRequest>,
-  output: __S(24, __c6, 0) as any as S.Schema<UntagResourceResponse>,
+  input: __S(17, __c4, 1) as any as S.Schema<UntagResourceRequest>,
+  output: __S(28, __c7, 0) as any as S.Schema<UntagResourceResponse>,
   errors: [InternalServerException, ResourceNotFoundException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -556,8 +558,8 @@ export const updateServiceSettings: API.OperationMethod<
   UpdateServiceSettingsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<UpdateServiceSettingsRequest>,
-  output: __S(45, __c11, 1) as any as S.Schema<UpdateServiceSettingsResponse>,
+  input: __S(20, __c5, 0) as any as S.Schema<UpdateServiceSettingsRequest>,
+  output: __S(46, __c11, 2) as any as S.Schema<UpdateServiceSettingsResponse>,
   errors: [InternalServerException, ThrottlingException, ValidationException],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -584,7 +586,7 @@ function __c0(j: number): any {
         ),
       ).annotate({ identifier: "ListTagsForResourceRequest" });
     case 1:
-      return S.suspend(() => S.Struct({ tags: S.optional(__S(40, __c10, 0)) })).annotate({
+      return S.suspend(() => S.Struct({ tags: S.optional(__S(4, __c1, 0)) })).annotate({
         identifier: "ListTagsForResourceResponse",
       });
   }
@@ -592,11 +594,17 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, /*@__PURE__*/ SensitiveString.pipe(S.optional));
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           SubscriptionProviderSource: S.String,
           SecretArn: S.String,
-          Tags: S.optional(__S(40, __c10, 0)),
+          Tags: S.optional(__S(4, __c1, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/subscription/RegisterSubscriptionProvider" }),
@@ -618,13 +626,13 @@ function __c1(j: number): any {
       ).annotate({ identifier: "RegisterSubscriptionProviderResponse" });
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           resourceArn: S.String.pipe(T.HttpLabel("resourceArn")),
-          tags: __S(40, __c10, 0),
+          tags: __S(4, __c1, 0),
         }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/tags/{resourceArn}" }),
@@ -638,13 +646,15 @@ function __c2(j: number): any {
       ).annotate({ identifier: "TagResourceRequest" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(SensitiveString);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           resourceArn: S.String.pipe(T.HttpLabel("resourceArn")),
-          tagKeys: __S(48, __c12, 0).pipe(T.HttpQuery("tagKeys")),
+          tagKeys: __S(16, __c4, 0).pipe(T.HttpQuery("tagKeys")),
         }).pipe(
           T.all(
             T.Http({ method: "DELETE", uri: "/tags/{resourceArn}" }),
@@ -658,7 +668,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "UntagResourceRequest" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -679,7 +689,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "UpdateServiceSettingsRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -696,7 +706,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "DeregisterSubscriptionProviderRequest" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -704,7 +714,7 @@ function __c6(j: number): any {
       });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -721,7 +731,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "GetRegisteredSubscriptionProviderRequest" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -736,7 +746,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "GetRegisteredSubscriptionProviderResponse" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -753,12 +763,6 @@ function __c9(j: number): any {
       ).annotate({ identifier: "GetServiceSettingsRequest" });
   }
 }
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
-  }
-}
 function __c11(j: number): any {
   switch (j) {
     case 0:
@@ -766,12 +770,14 @@ function __c11(j: number): any {
         S.Struct({ SourceRegions: __S(48, __c12, 0), OrganizationIntegration: S.String }),
       ).annotate({ identifier: "LinuxSubscriptionsDiscoverySettings" });
     case 1:
+      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           LinuxSubscriptionsDiscovery: S.optional(S.String),
           LinuxSubscriptionsDiscoverySettings: S.optional(__S(44, __c11, 0)),
           Status: S.optional(S.String),
-          StatusMessage: S.optional(__S(40, __c10, 0)),
+          StatusMessage: S.optional(__S(45, __c11, 1)),
           HomeRegions: S.optional(__S(48, __c12, 0)),
         }),
       ).annotate({ identifier: "GetServiceSettingsResponse" });
@@ -899,7 +905,7 @@ function __c16(j: number): any {
         ),
       ).annotate({ identifier: "ListRegisteredSubscriptionProvidersRequest" });
     case 1:
-      return S.Array(__S(32, __c8, 0));
+      return S.Array(__S(36, __c9, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({

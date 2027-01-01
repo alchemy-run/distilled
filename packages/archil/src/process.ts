@@ -389,6 +389,7 @@ export const exec = Effect.fn(function* (sid: string, command: string, options: 
 
 const UPLOAD_COMMAND = `set -eu
 mkdir -p "$ARCHIL_FILE_PARENT"
+umask 077
 trap 'rm -f "$ARCHIL_FILE_TEMP"' EXIT HUP INT TERM
 : > "$ARCHIL_FILE_TEMP"
 cat > "$ARCHIL_FILE_TEMP"
@@ -396,7 +397,7 @@ chmod "$ARCHIL_FILE_MODE" "$ARCHIL_FILE_TEMP"
 mv -f "$ARCHIL_FILE_TEMP" "$ARCHIL_FILE_TARGET"
 trap - EXIT HUP INT TERM`;
 
-const transferId = () => Math.random().toString(36).slice(2, 12);
+const transferId = () => globalThis.crypto.randomUUID();
 
 const splitPath = (remotePath: string) => {
   const path = remotePath.startsWith("/") ? remotePath : `/${remotePath}`;

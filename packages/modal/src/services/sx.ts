@@ -482,7 +482,7 @@ export interface SxSandboxInfo {
   generation: bigint;
 }
 export interface CommandRouterAccess {
-  jwt: string;
+  jwt: Redacted.Redacted<string>;
   url: string;
 }
 export interface SxSandboxSessionAccess {
@@ -1315,7 +1315,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          jwt: S.String,
+          jwt: S.String.pipe(T.SensitiveValue({})),
           url: S.String,
         }),
       ).annotate({ identifier: "CommandRouterAccess" });

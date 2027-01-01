@@ -1,0 +1,10 @@
+{
+  "description": "POST /app-manifests/{code}/conversions returns the new GitHub App's private key in `pem`, beside `client_secret` and `webhook_secret` (https://docs.github.com/en/rest/apps/apps#create-a-github-app-from-a-manifest: \"you receive a temporary `code` used to retrieve the GitHub App's `id`, `pem` (private key), and `webhook_secret`\"). The spec types it as a plain string, and the shared name rule skips a bare `pem`, which is a certificate or a public key in most APIs.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.github.apps#CreateFromManifestResponse/members/pem/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

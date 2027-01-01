@@ -316,10 +316,11 @@ const refresh = (
         const accessToken = output.accessToken as Partial<typeof output.accessToken> | undefined;
         const expiry = new Date(Date.now() + (output.expiresIn || 900) * 1000);
         // The secret members arrive as Redacted.
+        const accessKeyId = accessToken?.accessKeyId && reveal(accessToken.accessKeyId);
         const secretAccessKey = accessToken?.secretAccessKey && reveal(accessToken.secretAccessKey);
         const sessionToken = accessToken?.sessionToken && reveal(accessToken.sessionToken);
         if (
-          typeof accessToken?.accessKeyId !== "string" ||
+          typeof accessKeyId !== "string" ||
           typeof secretAccessKey !== "string" ||
           typeof sessionToken !== "string" ||
           Number.isNaN(expiry.getTime())
@@ -332,7 +333,7 @@ const refresh = (
           ...token,
           accessToken: {
             ...token.accessToken,
-            accessKeyId: accessToken.accessKeyId,
+            accessKeyId,
             secretAccessKey,
             sessionToken,
             expiresAt: expiry.toISOString(),

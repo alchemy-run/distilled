@@ -20284,7 +20284,7 @@ export interface ImportImageResult {
   UsageOperation?: string | undefined;
 }
 export interface UserData {
-  Data?: string | undefined;
+  Data?: redacted.Redacted<string> | undefined;
 }
 export interface ImportInstanceLaunchSpecification {
   Architecture?: ArchitectureValues | undefined;
@@ -21760,8 +21760,8 @@ export interface ModifyVpnTunnelCertificateResult {
   VpnConnection?: VpnConnection | undefined;
 }
 export interface ModifyVpnTunnelOptionsSpecification {
-  TunnelInsideCidr?: string | undefined;
-  TunnelInsideIpv6Cidr?: string | undefined;
+  TunnelInsideCidr?: redacted.Redacted<string> | undefined;
+  TunnelInsideIpv6Cidr?: redacted.Redacted<string> | undefined;
   PreSharedKey?: redacted.Redacted<string> | undefined;
   Phase1LifetimeSeconds?: number | undefined;
   Phase2LifetimeSeconds?: number | undefined;
@@ -21769,7 +21769,7 @@ export interface ModifyVpnTunnelOptionsSpecification {
   RekeyFuzzPercentage?: number | undefined;
   ReplayWindowSize?: number | undefined;
   DPDTimeoutSeconds?: number | undefined;
-  DPDTimeoutAction?: string | undefined;
+  DPDTimeoutAction?: redacted.Redacted<string> | undefined;
   Phase1EncryptionAlgorithms?: Phase1EncryptionAlgorithmsRequestListValue[] | undefined;
   Phase2EncryptionAlgorithms?: Phase2EncryptionAlgorithmsRequestListValue[] | undefined;
   Phase1IntegrityAlgorithms?: Phase1IntegrityAlgorithmsRequestListValue[] | undefined;
@@ -21777,7 +21777,7 @@ export interface ModifyVpnTunnelOptionsSpecification {
   Phase1DHGroupNumbers?: Phase1DHGroupNumbersRequestListValue[] | undefined;
   Phase2DHGroupNumbers?: Phase2DHGroupNumbersRequestListValue[] | undefined;
   IKEVersions?: IKEVersionsRequestListValue[] | undefined;
-  StartupAction?: string | undefined;
+  StartupAction?: redacted.Redacted<string> | undefined;
   LogOptions?: VpnTunnelLogOptionsSpecification | undefined;
   EnableTunnelLifecycleControl?: boolean | undefined;
   Phase1AdditionalKeyExchanges?: VpnAdditionalKeyExchangeRequest[] | undefined;
@@ -22683,17 +22683,17 @@ export interface ScheduledInstancesLaunchSpecification {
   BlockDeviceMappings?: ScheduledInstancesBlockDeviceMapping[] | undefined;
   EbsOptimized?: boolean | undefined;
   IamInstanceProfile?: ScheduledInstancesIamInstanceProfile | undefined;
-  ImageId?: string | undefined;
-  InstanceType?: string | undefined;
-  KernelId?: string | undefined;
-  KeyName?: string | undefined;
+  ImageId?: redacted.Redacted<string> | undefined;
+  InstanceType?: redacted.Redacted<string> | undefined;
+  KernelId?: redacted.Redacted<string> | undefined;
+  KeyName?: redacted.Redacted<string> | undefined;
   Monitoring?: ScheduledInstancesMonitoring | undefined;
   NetworkInterfaces?: ScheduledInstancesNetworkInterface[] | undefined;
   Placement?: ScheduledInstancesPlacement | undefined;
-  RamdiskId?: string | undefined;
-  SecurityGroupIds?: string[] | undefined;
-  SubnetId?: string | undefined;
-  UserData?: string | undefined;
+  RamdiskId?: redacted.Redacted<string> | undefined;
+  SecurityGroupIds?: Array<redacted.Redacted<string>> | undefined;
+  SubnetId?: redacted.Redacted<string> | undefined;
+  UserData?: redacted.Redacted<string> | undefined;
 }
 export interface RunScheduledInstancesRequest {
   ClientToken?: string | undefined;
@@ -53828,8 +53828,8 @@ function __c42(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          TunnelInsideCidr: S.optional(S.String),
-          TunnelInsideIpv6Cidr: S.optional(S.String),
+          TunnelInsideCidr: S.optional(SensitiveString),
+          TunnelInsideIpv6Cidr: S.optional(SensitiveString),
           PreSharedKey: S.optional(SensitiveString),
           Phase1LifetimeSeconds: S.optional(S.Number),
           Phase2LifetimeSeconds: S.optional(S.Number),
@@ -53837,7 +53837,7 @@ function __c42(j: number): any {
           RekeyFuzzPercentage: S.optional(S.Number),
           ReplayWindowSize: S.optional(S.Number),
           DPDTimeoutSeconds: S.optional(S.Number),
-          DPDTimeoutAction: S.optional(S.String),
+          DPDTimeoutAction: S.optional(SensitiveString),
           Phase1EncryptionAlgorithms: S.optional(__S(17665, __c552, 1)).pipe(
             T.XmlName("Phase1EncryptionAlgorithm"),
           ),
@@ -53857,7 +53857,7 @@ function __c42(j: number): any {
             T.XmlName("Phase2DHGroupNumber"),
           ),
           IKEVersions: S.optional(__S(17677, __c552, 13)).pipe(T.XmlName("IKEVersion")),
-          StartupAction: S.optional(S.String),
+          StartupAction: S.optional(SensitiveString),
           LogOptions: S.optional(__S(17679, __c552, 15)),
           EnableTunnelLifecycleControl: S.optional(S.Boolean),
           Phase1AdditionalKeyExchanges: S.optional(__S(17683, __c552, 19)).pipe(
@@ -55926,17 +55926,19 @@ function __c104(j: number): any {
           ),
           EbsOptimized: S.optional(S.Boolean),
           IamInstanceProfile: S.optional(__S(3331, __c104, 3)),
-          ImageId: S.optional(S.String),
-          InstanceType: S.optional(S.String),
-          KernelId: S.optional(S.String),
-          KeyName: S.optional(S.String),
+          ImageId: S.optional(SensitiveString),
+          InstanceType: S.optional(SensitiveString),
+          KernelId: S.optional(SensitiveString),
+          KeyName: S.optional(SensitiveString),
           Monitoring: S.optional(__S(3332, __c104, 4)),
           NetworkInterfaces: S.optional(__S(3339, __c104, 11)).pipe(T.XmlName("NetworkInterface")),
           Placement: S.optional(__S(3340, __c104, 12)),
-          RamdiskId: S.optional(S.String),
-          SecurityGroupIds: S.optional(__S(3333, __c104, 5)).pipe(T.XmlName("SecurityGroupId")),
-          SubnetId: S.optional(S.String),
-          UserData: S.optional(S.String),
+          RamdiskId: S.optional(SensitiveString),
+          SecurityGroupIds: S.optional(
+            S.Array(SensitiveString.pipe(T.XmlName("SecurityGroupId"))),
+          ).pipe(T.XmlName("SecurityGroupId")),
+          SubnetId: S.optional(SensitiveString),
+          UserData: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "ScheduledInstancesLaunchSpecification" });
     case 14:
@@ -97824,7 +97826,9 @@ function __c1145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ Data: S.optional(S.String).pipe(T.XmlName("data"), T.Ec2QueryName("Data")) }),
+        S.Struct({
+          Data: S.optional(SensitiveString).pipe(T.XmlName("data"), T.Ec2QueryName("Data")),
+        }),
       ).annotate({ identifier: "UserData" });
     case 1:
       return S.suspend(() =>

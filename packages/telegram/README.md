@@ -58,8 +58,8 @@ program.pipe(Effect.provide(Live), Effect.runPromise).then(console.log);
 The Bot API takes the token in the path of every request
 (`https://api.telegram.org/bot<token>/<method>`). The layer refuses a token
 that is not a bot token when it is built, so a token can't change the path.
-When a request fails in transport, the SDK replaces the token in the
-`HttpClientError`'s URL with `<token>`, so the error does not leak it into logs.
+When a request fails in transport, the `HttpClientError`'s URL is the host and
+the method (`https://api.telegram.org/getMe`), without the token.
 
 `Telegram.credentials({ token: Redacted.make("...") })` builds the same layer
 from a value.

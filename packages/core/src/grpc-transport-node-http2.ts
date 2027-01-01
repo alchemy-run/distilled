@@ -32,6 +32,7 @@ import type * as Layer from "effect/Layer";
 import * as Queue from "effect/Queue";
 import * as Stream from "effect/Stream";
 import {
+  checkHeaders,
   isResponseStatus,
   hasNoBody,
   layer as transportLayer,
@@ -136,6 +137,7 @@ const LOW_WATER = HIGH_WATER / 4;
 const make = (socketPath: string | undefined): HttpClient.HttpClient =>
   HttpClient.make((request, url, signal) =>
     Effect.gen(function* () {
+      yield* checkHeaders(request);
       // Fed by the HTTP/2 stream's events from the moment it opens, and read
       // as the response's body in the caller's fiber.
       const chunks = yield* Queue.unbounded<Uint8Array, unknown>();
@@ -174,11 +176,18 @@ const make = (socketPath: string | undefined): HttpClient.HttpClient =>
         for (const [key, value] of Object.entries(request.headers)) {
           if (!CONNECTION_HEADERS.has(key)) headers[key] = value;
         }
-        const stream = entry.session.request({
-          ":method": request.method,
-          ":path": `${url.pathname}${url.search}`,
-          ...headers,
-        });
+        let stream: ReturnType<Session["request"]>;
+        try {
+          stream = entry.session.request({
+            ":method": request.method,
+            ":path": `${url.pathname}${url.search}`,
+            ...headers,
+          });
+        } catch (error) {
+          settle();
+          resume(Effect.fail(transportError(request, error)));
+          return;
+        }
         // The response is dropped unread, its scope closed, or the call interrupted.
         const onAbort = () => stream.close(http2.constants.NGHTTP2_CANCEL);
         if (signal.aborted) onAbort();

@@ -3,13 +3,17 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { GrafanaServiceErrors } from "../errors.ts";
-import { GrafanaProtocol, type GrafanaOpError, type GrafanaOpContext } from "../protocol.ts";
+import {
+  GrafanaApisProtocol,
+  type GrafanaApisOpError,
+  type GrafanaApisOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
 
-export type { GrafanaOpError, GrafanaOpContext };
+export type { GrafanaApisOpError, GrafanaApisOpContext };
 
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
@@ -131,7 +135,7 @@ export interface ShortURLStatus {
 }
 export interface CreateShortURLRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** When present, indicates that modifications should not be persisted. An invalid or unrecognized dryRun directive will result in an error response and no further processing of the request. Valid values are: - All: all dry run stages will be processed */
@@ -159,7 +163,7 @@ export interface ShortURL {
 }
 export interface DeletecollectionShortURLRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -249,7 +253,7 @@ export interface Status {
 }
 export interface DeleteShortURLRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the ShortURL */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -310,7 +314,7 @@ export interface APIResourceList {
 }
 export interface GetShortURLRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the ShortURL */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -318,7 +322,7 @@ export interface GetShortURLRequest {
 }
 export interface GetShortURLGotoRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the ResourceCallOptions */
   name: string;
 }
@@ -327,7 +331,7 @@ export interface GetGotoResponse {
 }
 export interface GetShortURLStatusRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the ShortURL */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -335,7 +339,7 @@ export interface GetShortURLStatusRequest {
 }
 export interface ListShortURLRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -447,7 +451,7 @@ export interface WhereNode {
 }
 export interface ListShortURLSearchV1beta1Request {
   /** workspace */
-  namespace: string;
+  namespace?: string | undefined;
   /** APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources */
   apiVersion?: string | undefined;
   /** Continue is an opaque pagination token from a previous page. */
@@ -512,7 +516,7 @@ export interface SearchResults {
 }
 export interface ReplaceShortURLRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the ShortURL */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -533,7 +537,7 @@ export interface ReplaceShortURLRequest {
 }
 export interface ReplaceShortURLStatusRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the ShortURL */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -560,7 +564,7 @@ export type PatchType =
   | "application/apply-patch+yaml";
 export interface UpdateShortURLRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the ShortURL */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -587,7 +591,7 @@ export interface UpdateShortURLRequest {
 }
 export interface UpdateShortURLStatusRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the ShortURL */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -612,235 +616,235 @@ export interface UpdateShortURLStatusRequest {
   spec?: T.MergePatch<ShortURLSpec> | undefined;
   status?: T.MergePatch<ShortURLStatus> | undefined;
 }
-export type CreateShortURLError = GrafanaOpError;
+export type CreateShortURLError = GrafanaApisOpError;
 /** create a ShortURL */
 export const createShortURL: API.OperationMethod<
   CreateShortURLRequest,
   ShortURL,
   CreateShortURLError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateShortURLRequest>,
   output: __S(105, __c3, 9) as any as S.Schema<ShortURL>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateShortURL",
 }));
 
-export type DeletecollectionShortURLError = GrafanaOpError;
+export type DeletecollectionShortURLError = GrafanaApisOpError;
 /** delete collection of ShortURL */
 export const deletecollectionShortURL: API.OperationMethod<
   DeletecollectionShortURLRequest,
   Status,
   DeletecollectionShortURLError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c4, 0) as any as S.Schema<DeletecollectionShortURLRequest>,
   output: __S(163, __c5, 3) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeletecollectionShortURL",
 }));
 
-export type DeleteShortURLError = GrafanaOpError;
+export type DeleteShortURLError = GrafanaApisOpError;
 /** delete a ShortURL */
 export const deleteShortURL: API.OperationMethod<
   DeleteShortURLRequest,
   Status,
   DeleteShortURLError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c10, 0) as any as S.Schema<DeleteShortURLRequest>,
   output: __S(163, __c5, 3) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteShortURL",
 }));
 
-export type GetAPIResourcesError = GrafanaOpError;
+export type GetAPIResourcesError = GrafanaApisOpError;
 /** Describe the available kubernetes resources */
 export const getAPIResources: API.OperationMethod<
   GetAPIResourcesRequest,
   APIResourceList,
   GetAPIResourcesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<GetAPIResourcesRequest>,
   output: __S(355, __c11, 3) as any as S.Schema<APIResourceList>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetAPIResources",
 }));
 
-export type GetShortURLError = GrafanaOpError;
+export type GetShortURLError = GrafanaApisOpError;
 /** read the specified ShortURL */
 export const getShortURL: API.OperationMethod<
   GetShortURLRequest,
   ShortURL,
   GetShortURLError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<GetShortURLRequest>,
   output: __S(105, __c3, 9) as any as S.Schema<ShortURL>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetShortURL",
 }));
 
-export type GetShortURLGotoError = GrafanaOpError;
+export type GetShortURLGotoError = GrafanaApisOpError;
 /** connect GET requests to goto of ShortURL */
 export const getShortURLGoto: API.OperationMethod<
   GetShortURLGotoRequest,
   GetGotoResponse,
   GetShortURLGotoError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<GetShortURLGotoRequest>,
   output: __S(417, __c13, 1) as any as S.Schema<GetGotoResponse>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetShortURLGoto",
 }));
 
-export type GetShortURLStatusError = GrafanaOpError;
+export type GetShortURLStatusError = GrafanaApisOpError;
 /** read status of the specified ShortURL */
 export const getShortURLStatus: API.OperationMethod<
   GetShortURLStatusRequest,
   ShortURL,
   GetShortURLStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(448, __c14, 0) as any as S.Schema<GetShortURLStatusRequest>,
   output: __S(105, __c3, 9) as any as S.Schema<ShortURL>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetShortURLStatus",
 }));
 
-export type ListShortURLError = GrafanaOpError;
+export type ListShortURLError = GrafanaApisOpError;
 /** list or watch objects of kind ShortURL */
 export const listShortURL: API.OperationMethod<
   ListShortURLRequest,
   ShortURLList,
   ListShortURLError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(480, __c15, 0) as any as S.Schema<ListShortURLRequest>,
   output: __S(482, __c15, 2) as any as S.Schema<ShortURLList>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListShortURL",
 }));
 
-export type ListShortURLSearchV1beta1Error = GrafanaOpError;
+export type ListShortURLSearchV1beta1Error = GrafanaApisOpError;
 /** Search ShortURL resources in a namespace. */
 export const listShortURLSearchV1beta1: API.OperationMethod<
   ListShortURLSearchV1beta1Request,
   SearchResults,
   ListShortURLSearchV1beta1Error,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(524, __c16, 12) as any as S.Schema<ListShortURLSearchV1beta1Request>,
   output: __S(532, __c16, 20) as any as S.Schema<SearchResults>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListShortURLSearchV1beta1",
 }));
 
-export type ReplaceShortURLError = GrafanaOpError;
+export type ReplaceShortURLError = GrafanaApisOpError;
 /** replace the specified ShortURL */
 export const replaceShortURL: API.OperationMethod<
   ReplaceShortURLRequest,
   ShortURL,
   ReplaceShortURLError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(544, __c17, 0) as any as S.Schema<ReplaceShortURLRequest>,
   output: __S(105, __c3, 9) as any as S.Schema<ShortURL>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplaceShortURL",
 }));
 
-export type ReplaceShortURLStatusError = GrafanaOpError;
+export type ReplaceShortURLStatusError = GrafanaApisOpError;
 /** replace status of the specified ShortURL */
 export const replaceShortURLStatus: API.OperationMethod<
   ReplaceShortURLStatusRequest,
   ShortURL,
   ReplaceShortURLStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<ReplaceShortURLStatusRequest>,
   output: __S(105, __c3, 9) as any as S.Schema<ShortURL>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplaceShortURLStatus",
 }));
 
-export type UpdateShortURLError = GrafanaOpError;
+export type UpdateShortURLError = GrafanaApisOpError;
 /** partially update the specified ShortURL */
 export const updateShortURL: API.OperationMethod<
   UpdateShortURLRequest,
   ShortURL,
   UpdateShortURLError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c8, 0) as any as S.Schema<UpdateShortURLRequest>,
   output: __S(105, __c3, 9) as any as S.Schema<ShortURL>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateShortURL",
 }));
 
-export type UpdateShortURLStatusError = GrafanaOpError;
+export type UpdateShortURLStatusError = GrafanaApisOpError;
 /** partially update status of the specified ShortURL */
 export const updateShortURLStatus: API.OperationMethod<
   UpdateShortURLStatusRequest,
   ShortURL,
   UpdateShortURLStatusError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c9, 0) as any as S.Schema<UpdateShortURLStatusRequest>,
   output: __S(105, __c3, 9) as any as S.Schema<ShortURL>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateShortURLStatus",
@@ -852,7 +856,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
           fieldManager: S.optional(S.String.pipe(T.Query())),
@@ -977,7 +981,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -1059,7 +1063,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -1085,7 +1089,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -1114,7 +1118,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -1143,7 +1147,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -1202,7 +1206,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1220,7 +1224,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1243,7 +1247,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -1261,7 +1265,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           fieldSelector: S.optional(S.String.pipe(T.Query())),
@@ -1377,7 +1381,7 @@ function __c16(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           apiVersion: S.optional(S.String),
           continue: S.optional(S.String),
           facetLimit: S.optional(S.Number),
@@ -1451,7 +1455,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),

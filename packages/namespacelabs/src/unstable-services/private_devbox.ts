@@ -528,7 +528,7 @@ export interface ActivateResponseInstanceMetadataSummary {
 export interface ActivateResponse {
   instanceId: string;
   devbox?: DevBox | undefined;
-  privateSshKey: string;
+  privateSshKey: Redacted.Redacted<string>;
   instanceMetadataSummary?: ActivateResponseInstanceMetadataSummary | undefined;
 }
 export interface ConnectBeginDevinOutpostRequest {
@@ -839,7 +839,7 @@ export interface FetchRequest {
 }
 export interface FetchResponse {
   devbox?: DevBox | undefined;
-  privateSshKey: string;
+  privateSshKey: Redacted.Redacted<string>;
   /** Set if `return_activated_instance` is true, and the devbox is currently running. */
   instanceId: string;
 }

@@ -13938,7 +13938,7 @@ export interface DeleteDashboardSecureEmbedRequest {
   /** The ID of the dashboard. */
   dashboard_id: string;
   /** The share token identifying the secure embed. */
-  token: string;
+  token: Redacted.Redacted<string>;
 }
 export interface DeleteDashboardSecureEmbedResponse {}
 export interface DeleteDatabricksIntegrationAccountRequest {
@@ -16521,7 +16521,7 @@ export interface GetDashboardSecureEmbedRequest {
   /** The ID of the dashboard. */
   dashboard_id: string;
   /** The share token identifying the secure embed. */
-  token: string;
+  token: Redacted.Redacted<string>;
 }
 /** Template variables with their configuration. */
 export type SecureEmbedGetResponseAttributesSelectableTemplateVarsList =
@@ -29115,7 +29115,7 @@ export interface UpdateDashboardSecureEmbedRequest {
   /** The ID of the dashboard. */
   dashboard_id: string;
   /** The share token identifying the secure embed. */
-  token: string;
+  token: Redacted.Redacted<string>;
   data: SecureEmbedUpdateRequestData;
 }
 /** Template variables with their configuration. */
@@ -35128,7 +35128,7 @@ export const deleteDashboardSecureEmbed: API.OperationMethod<
   protocol: DatadogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeleteDashboardSecureEmbed",
+  span: { op: "DeleteDashboardSecureEmbed", input: { token: [] } },
 }));
 
 export type DeleteDatabricksIntegrationAccountError =
@@ -37780,7 +37780,7 @@ export const getDashboardSecureEmbed: API.OperationMethod<
   protocol: DatadogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetDashboardSecureEmbed",
+  span: { op: "GetDashboardSecureEmbed", input: { token: [] } },
 }));
 
 export type GetDashboardUsageError = BadRequest | Forbidden | NotFound | DatadogOpError;
@@ -44800,7 +44800,7 @@ export const updateDashboardSecureEmbed: API.OperationMethod<
   protocol: DatadogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "UpdateDashboardSecureEmbed",
+  span: { op: "UpdateDashboardSecureEmbed", input: { token: [] } },
 }));
 
 export type UpdateDatabricksIntegrationAccountError =
@@ -52741,7 +52741,7 @@ function __c218(j: number): any {
       return S.suspend(() =>
         S.Struct({
           dashboard_id: S.String.pipe(T.Label()),
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -56855,7 +56855,7 @@ function __c411(j: number): any {
       return S.suspend(() =>
         S.Struct({
           dashboard_id: S.String.pipe(T.Label()),
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
         }).pipe(
           T.Http({
             method: "GET",
@@ -73564,7 +73564,7 @@ function __c990(j: number): any {
       return S.suspend(() =>
         S.Struct({
           dashboard_id: S.String.pipe(T.Label()),
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
           data: __S(31681, __c990, 1),
         }).pipe(
           T.Http({

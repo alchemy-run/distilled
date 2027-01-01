@@ -1,0 +1,29 @@
+{
+  "description": "The name rule reads `storageKey` as an Azure-style storage account key. In EAS it is the path of an asset in a storage bucket: the schema describes EmbeddedUpdateAssetUploadSpec.storageKey as \"Storage key (`{appId}/{embeddedUpdateId}`). Same key in both upload and destination buckets.\", and callers pass it back as a plain string in AssetQuery.metadata(storageKeys) and AssetQuery.signedUrls(storageKeys).",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/types/Asset/fields/storageKey/sensitive"
+    },
+    {
+      "op": "remove",
+      "path": "/types/AssetMetadataResult/fields/storageKey/sensitive"
+    },
+    {
+      "op": "remove",
+      "path": "/types/AssetSignedUrlResult/fields/storageKey/sensitive"
+    },
+    {
+      "op": "remove",
+      "path": "/types/AverageAssetMetrics/fields/storageKey/sensitive"
+    },
+    {
+      "op": "remove",
+      "path": "/types/EmbeddedUpdateAsset/fields/storageKey/sensitive"
+    },
+    {
+      "op": "remove",
+      "path": "/types/EmbeddedUpdateAssetUploadSpec/fields/storageKey/sensitive"
+    }
+  ]
+}

@@ -3,13 +3,17 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { GrafanaServiceErrors } from "../errors.ts";
-import { GrafanaProtocol, type GrafanaOpError, type GrafanaOpContext } from "../protocol.ts";
+import {
+  GrafanaApisProtocol,
+  type GrafanaApisOpError,
+  type GrafanaApisOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
 
-export type { GrafanaOpError, GrafanaOpContext };
+export type { GrafanaApisOpError, GrafanaApisOpContext };
 
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
@@ -26,7 +30,7 @@ const TELEMETRY = {
 
 export interface AddStarRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Stars */
   name: string;
   /** API group for stared item */
@@ -134,7 +138,7 @@ export interface Stars {
 }
 export interface CreateStarsRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** When present, indicates that modifications should not be persisted. An invalid or unrecognized dryRun directive will result in an error response and no further processing of the request. Valid values are: - All: all dry run stages will be processed */
@@ -153,7 +157,7 @@ export interface CreateStarsRequest {
 }
 export interface DeleteStarsRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Stars */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -270,7 +274,7 @@ export interface APIResourceList {
 }
 export interface GetStarsRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Stars */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -278,7 +282,7 @@ export interface GetStarsRequest {
 }
 export interface ListStarsRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
   pretty?: string | undefined;
   /** The continue option should be set when retrieving more results from the server. Since this value is server defined, clients may only use the continue value from a previous query result with identical query parameters (except for the value of continue) and the server may reject a continue value it does not recognize. If the specified continue value is no longer valid whether due to expiration (generally five to fifteen minutes) or a configuration change on the server, the server will respond with a 410 ResourceExpired error together with a continue token. If the client needs a consistent list, it must restart their list without the continue field. Otherwise, the client may send another list request with the token received with the 410 error, the server will respond with a list starting from the next key, but from the latest snapshot, which is inconsistent from the previous list results - objects that are created, modified, or deleted after the first list request will be included in the response, as long as their keys are after the "next key". This field is not supported when watch is true. Clients may start a watch from the last resourceVersion value returned by the server and not miss any modifications. */
@@ -307,7 +311,7 @@ export interface StarsList {
 }
 export interface RemoveStarRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Stars */
   name: string;
   /** API group for stared item */
@@ -319,7 +323,7 @@ export interface RemoveStarRequest {
 }
 export interface ReplaceStarsRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Stars */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -342,7 +346,7 @@ export interface ReplaceStarsRequest {
 export type PatchType = "application/json-patch+json" | "application/merge-patch+json";
 export interface UpdateStarsRequest {
   /** object name and auth scope, such as for teams and projects */
-  namespace: string;
+  namespace?: string | undefined;
   /** name of the Stars */
   name: string;
   /** If 'true', then the output is pretty printed. Defaults to 'false' unless the user-agent indicates a browser or command-line HTTP tool (curl and wget). */
@@ -367,159 +371,163 @@ export interface UpdateStarsRequest {
   /** Spec is the spec of the Stars */
   spec?: T.MergePatch<StarsSpec> | undefined;
 }
-export type AddStarError = GrafanaOpError;
+export type AddStarError = GrafanaApisOpError;
 /** Add a starred item */
-export const addStar: API.OperationMethod<AddStarRequest, Stars, AddStarError, GrafanaOpContext> =
-  /*@__PURE__*/ API.make(() => ({
-    input: __S(0, __c0, 0) as any as S.Schema<AddStarRequest>,
-    output: __S(41, __c2, 9) as any as S.Schema<Stars>,
-    errors: [],
-    serviceErrors: GrafanaServiceErrors,
-    protocol: GrafanaProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "AddStar",
-  }));
+export const addStar: API.OperationMethod<
+  AddStarRequest,
+  Stars,
+  AddStarError,
+  GrafanaApisOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(0, __c0, 0) as any as S.Schema<AddStarRequest>,
+  output: __S(41, __c2, 9) as any as S.Schema<Stars>,
+  errors: [],
+  serviceErrors: GrafanaServiceErrors,
+  protocol: GrafanaApisProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "AddStar",
+}));
 
-export type CreateStarsError = GrafanaOpError;
+export type CreateStarsError = GrafanaApisOpError;
 /** create Stars */
 export const createStars: API.OperationMethod<
   CreateStarsRequest,
   Stars,
   CreateStarsError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c3, 0) as any as S.Schema<CreateStarsRequest>,
   output: __S(41, __c2, 9) as any as S.Schema<Stars>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateStars",
 }));
 
-export type DeleteStarsError = GrafanaOpError;
+export type DeleteStarsError = GrafanaApisOpError;
 /** delete Stars */
 export const deleteStars: API.OperationMethod<
   DeleteStarsRequest,
   Status,
   DeleteStarsError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c4, 0) as any as S.Schema<DeleteStarsRequest>,
   output: __S(68, __c4, 4) as any as S.Schema<Status>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteStars",
 }));
 
-export type GetAPIResourcesError = GrafanaOpError;
+export type GetAPIResourcesError = GrafanaApisOpError;
 /** Describe the available kubernetes resources */
 export const getAPIResources: API.OperationMethod<
   GetAPIResourcesRequest,
   APIResourceList,
   GetAPIResourcesError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c6, 0) as any as S.Schema<GetAPIResourcesRequest>,
   output: __S(99, __c6, 3) as any as S.Schema<APIResourceList>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetAPIResources",
 }));
 
-export type GetStarsError = GrafanaOpError;
+export type GetStarsError = GrafanaApisOpError;
 /** read the specified Stars */
 export const getStars: API.OperationMethod<
   GetStarsRequest,
   Stars,
   GetStarsError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(112, __c7, 0) as any as S.Schema<GetStarsRequest>,
   output: __S(41, __c2, 9) as any as S.Schema<Stars>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetStars",
 }));
 
-export type ListStarsError = GrafanaOpError;
+export type ListStarsError = GrafanaApisOpError;
 /** list objects of kind Stars */
 export const listStars: API.OperationMethod<
   ListStarsRequest,
   StarsList,
   ListStarsError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c8, 0) as any as S.Schema<ListStarsRequest>,
   output: __S(130, __c8, 2) as any as S.Schema<StarsList>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListStars",
 }));
 
-export type RemoveStarError = GrafanaOpError;
+export type RemoveStarError = GrafanaApisOpError;
 /** Remove a starred item */
 export const removeStar: API.OperationMethod<
   RemoveStarRequest,
   Stars,
   RemoveStarError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(144, __c9, 0) as any as S.Schema<RemoveStarRequest>,
   output: __S(41, __c2, 9) as any as S.Schema<Stars>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RemoveStar",
 }));
 
-export type ReplaceStarsError = GrafanaOpError;
+export type ReplaceStarsError = GrafanaApisOpError;
 /** replace the specified Stars */
 export const replaceStars: API.OperationMethod<
   ReplaceStarsRequest,
   Stars,
   ReplaceStarsError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c10, 0) as any as S.Schema<ReplaceStarsRequest>,
   output: __S(41, __c2, 9) as any as S.Schema<Stars>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplaceStars",
 }));
 
-export type UpdateStarsError = GrafanaOpError;
+export type UpdateStarsError = GrafanaApisOpError;
 /** partially update the specified Stars */
 export const updateStars: API.OperationMethod<
   UpdateStarsRequest,
   Stars,
   UpdateStarsError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(176, __c11, 0) as any as S.Schema<UpdateStarsRequest>,
   output: __S(41, __c2, 9) as any as S.Schema<Stars>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateStars",
@@ -531,7 +539,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           group: S.String.pipe(T.Label()),
           kind: S.String.pipe(T.Label()),
@@ -635,7 +643,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
           fieldManager: S.optional(S.String.pipe(T.Query())),
@@ -659,7 +667,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -765,7 +773,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -783,7 +791,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           pretty: S.optional(S.String.pipe(T.Query())),
           continue: S.optional(S.String.pipe(T.Query())),
           fieldSelector: S.optional(S.String.pipe(T.Query())),
@@ -818,7 +826,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           group: S.String.pipe(T.Label()),
           kind: S.String.pipe(T.Label()),
@@ -838,7 +846,7 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),
@@ -863,7 +871,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           name: S.String.pipe(T.Label()),
           pretty: S.optional(S.String.pipe(T.Query())),
           dryRun: S.optional(S.String.pipe(T.Query())),

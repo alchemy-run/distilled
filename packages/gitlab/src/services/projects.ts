@@ -1978,7 +1978,7 @@ export interface DeleteProjectUploadByFilenameRequest {
   /** ID or URL-encoded path of the project. */
   id: string;
   /** 32-character secret of the upload. */
-  secret: string;
+  secret: Redacted.Redacted<string>;
   /** Filename of the upload. */
   filename: string;
 }
@@ -3554,7 +3554,7 @@ export interface GetProjectUploadByFilenameRequest {
   /** ID or URL-encoded path of the project. */
   id: string;
   /** 32-character secret of the upload. */
-  secret: string;
+  secret: Redacted.Redacted<string>;
   /** Filename of the upload. */
   filename: string;
 }
@@ -5870,7 +5870,7 @@ export const deleteProjectUploadByFilename: API.OperationMethod<
   protocol: GitLabProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeleteProjectUploadByFilename",
+  span: { op: "DeleteProjectUploadByFilename", input: { secret: [] } },
 }));
 
 export type GetApiV4ProjectsIdIssuesIssueIidClosedByError = GitLabOpError;
@@ -6428,7 +6428,7 @@ export const getProjectUploadByFilename: API.OperationMethod<
   protocol: GitLabProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetProjectUploadByFilename",
+  span: { op: "GetProjectUploadByFilename", input: { secret: [] } },
 }));
 
 export type GetProjectUploadsError = GitLabOpError;
@@ -7749,7 +7749,7 @@ function __c39(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          secret: S.String.pipe(T.Label()),
+          secret: S.String.pipe(T.Label(), T.SensitiveValue({})),
           filename: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -9144,7 +9144,7 @@ function __c78(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          secret: S.String.pipe(T.Label()),
+          secret: S.String.pipe(T.Label(), T.SensitiveValue({})),
           filename: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
