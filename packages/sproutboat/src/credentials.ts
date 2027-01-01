@@ -10,6 +10,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -46,10 +47,14 @@ export const BaseUrl = /*@__PURE__*/ Context.Reference<Effect.Effect<string>>("S
   defaultValue: () => Effect.succeed(DEFAULT_BASE_URL),
 });
 
-const withBaseUrl = (config: Config): Layer.Layer<Credentials> =>
-  Layer.mergeAll(
-    Layer.succeed(Credentials, Effect.succeed(config)),
-    Layer.succeed(BaseUrl, Effect.succeed(config.baseUrl)),
+const withBaseUrl = (config: Config): Layer.Layer<Credentials, ConfigError> =>
+  Layer.unwrap(
+    Effect.map(checkBaseUrl("Sproutboat baseUrl", config.baseUrl), (baseUrl) =>
+      Layer.mergeAll(
+        Layer.succeed(Credentials, Effect.succeed({ ...config, baseUrl })),
+        Layer.succeed(BaseUrl, Effect.succeed(baseUrl)),
+      ),
+    ),
   );
 
 /**
@@ -61,10 +66,6 @@ const withBaseUrl = (config: Config): Layer.Layer<Credentials> =>
 export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.unwrap(
   /*@__PURE__*/ Effect.map(
     /*@__PURE__*/ envConfig.pipe(
-      /*@__PURE__*/ Effect.map(({ apiKey, baseUrl }) => ({
-        apiKey,
-        baseUrl: baseUrl.replace(/\/+$/, ""),
-      })),
       /*@__PURE__*/ Effect.mapError(
         () => new ConfigError({ message: "SPROUTBOAT_API_KEY environment variable is required" }),
       ),
@@ -77,8 +78,8 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
 export const fromApiKey = (config: {
   readonly apiKey: Redacted.Redacted<string>;
   readonly baseUrl?: string;
-}): Layer.Layer<Credentials> =>
+}): Layer.Layer<Credentials, ConfigError> =>
   withBaseUrl({
     apiKey: config.apiKey,
-    baseUrl: (config.baseUrl ?? DEFAULT_BASE_URL).replace(/\/+$/, ""),
+    baseUrl: config.baseUrl ?? DEFAULT_BASE_URL,
   });

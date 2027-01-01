@@ -12,6 +12,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { baseUrlFromConfig } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -67,21 +68,16 @@ export class Credentials
  * a usable key, or a base URL that is not an absolute http(s) URL. For a
  * `Credentials` layer of your own, for example one that rotates keys.
  */
-export const check = (config: Config): Effect.Effect<CheckedConfig, ConfigError> =>
-  // `localhost:8080` parses as a URL with the scheme `localhost:`, so the
-  // scheme is checked too.
-  URL.canParse(config.apiBaseUrl) && /^https?:$/.test(new URL(config.apiBaseUrl).protocol)
-    ? Effect.map(signingKey(Redacted.value(config.apiKeySecret)), (key) => ({
-        apiKeyId: config.apiKeyId,
-        signingKey: key,
-        walletSecret: config.walletSecret,
-        apiBaseUrl: config.apiBaseUrl,
-      }))
-    : Effect.fail(
-        new ConfigError({
-          message: `Coinbase apiBaseUrl must be an absolute URL such as ${DEFAULT_API_BASE_URL}; got ${JSON.stringify(String(config.apiBaseUrl))}`,
-        }),
-      );
+export const check = (config: Config): Effect.Effect<CheckedConfig, ConfigError> => {
+  const apiBaseUrl = baseUrlFromConfig("Coinbase apiBaseUrl", config.apiBaseUrl);
+  if (typeof apiBaseUrl !== "string") return Effect.fail(apiBaseUrl);
+  return Effect.map(signingKey(Redacted.value(config.apiKeySecret)), (key) => ({
+    apiKeyId: config.apiKeyId,
+    signingKey: key,
+    walletSecret: config.walletSecret,
+    apiBaseUrl,
+  }));
+};
 
 /**
  * The API origin for operations that send no CDP credentials. The

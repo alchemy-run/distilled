@@ -1,0 +1,15 @@
+{
+  "description": "The CLI sends the provisioning host as the Origin header when querying usage for insights (https://unpkg.com/convex@1.52.0/src/cli/lib/insights.ts, lines 166–175).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#QueryUsageDatabricksRequest/members/origin",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "Origin"
+        }
+      }
+    }
+  ]
+}

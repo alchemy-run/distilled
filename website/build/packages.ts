@@ -82,6 +82,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "namespacelabs",
       "daytona",
       "e2b",
+      "instabox",
       "agent37",
       "steel",
       "browserbase",
@@ -238,6 +239,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "opencode",
       "acp",
       "codex",
+      "rex",
       "executor",
       "radar",
     ],
@@ -263,6 +265,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
 
 /** Extra words the catalogue filter matches on, keyed by `packages/<dir>`. */
 export const SEARCH_HINTS: Record<string, string> = {
+  rex: "superlogical terminal multiplexer sessions tabs panes agents websocket events",
   codex: "openai codex app-server coding agent json-rpc threads turns approvals",
   acp: "agent client protocol json-rpc coding agents editors claude codex gemini zed",
   ticketco: "ticketing events tickets reservations bookings box office season passes",
@@ -401,6 +404,7 @@ export const SEARCH_HINTS: Record<string, string> = {
   namespacelabs: "namespace nsc compute devbox ci runners",
   daytona: "sandboxes dev environments agents code execution computer use",
   e2b: "sandboxes agents code interpreter firecracker",
+  instabox: "sandboxes virtual machines microvm remote development agents",
   agent37: "sandboxes agents instances hermes claude code harness",
   steel: "headless browsers agents scraping captcha",
   browserbase: "headless browsers agents scraping stagehand playwright",

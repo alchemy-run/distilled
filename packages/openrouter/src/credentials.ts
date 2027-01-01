@@ -12,6 +12,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { baseUrlFromConfig } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -59,23 +60,14 @@ export const check = (
   config: ConfigInput,
 ): Effect.Effect<EffectConfig.Checked<Config>, ConfigError> => {
   if (Redacted.value(config.apiKey).trim() === "") return refuse("The OpenRouter API key is empty");
-  const given = config.apiBaseUrl ?? DEFAULT_API_BASE_URL;
-  const url = URL.canParse(given) ? new URL(given) : undefined;
-  if (
-    url === undefined ||
-    (url.protocol !== "https:" && url.protocol !== "http:") ||
-    url.search !== "" ||
-    url.hash !== "" ||
-    url.username !== "" ||
-    url.password !== ""
-  ) {
-    return refuse(
-      "The OpenRouter apiBaseUrl must be an http(s) URL with no user, query or fragment, such as https://openrouter.ai/api/v1",
-    );
-  }
+  const apiBaseUrl = baseUrlFromConfig(
+    "OpenRouter apiBaseUrl",
+    config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
+  );
+  if (typeof apiBaseUrl !== "string") return Effect.fail(apiBaseUrl);
   return Effect.succeed({
     apiKey: config.apiKey,
-    apiBaseUrl: url.href.replace(/\/+$/, ""),
+    apiBaseUrl,
     app: config.app,
   } as EffectConfig.Checked<Config>);
 };

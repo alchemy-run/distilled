@@ -35,6 +35,7 @@
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { baseUrlFromConfig } from "@distilled.cloud/core/protocol-http";
 import { reveal } from "@distilled.cloud/core/redacted";
 import { responseStatusOf } from "@distilled.cloud/core/response-status";
 import { lenient } from "@distilled.cloud/core/response-validation";
@@ -143,7 +144,7 @@ export const resolveToolboxBaseUrl = (toolboxBaseUrl: string, sandboxId: string)
 const invalid = (message: string) => Effect.fail(new ConfigError({ message }));
 
 /**
- * An http(s) URL with a host and no query or fragment, as a base URL: the
+ * An http(s) URL with a host and no user, query or fragment, as a base URL: the
  * trailing `/` removed, any path kept. `{...}` placeholders may appear in the
  * path only, and only when `placeholders` allows them.
  */
@@ -158,25 +159,19 @@ const baseUrl = (
   const authorityEnd = rest.search(/[/?#]/);
   const authority = authorityEnd >= 0 ? rest.slice(0, authorityEnd) : rest;
   const afterAuthority = authorityEnd >= 0 ? rest.slice(authorityEnd) : "";
-  if (/[?#]/.test(afterAuthority)) {
-    return invalid(`${name} must not have a query or fragment: ${trimmed}`);
-  }
   if (/[{}]/.test(authority) || /[{}]/.test(trimmed.slice(0, Math.max(schemeEnd, 0)))) {
-    return invalid(`${name} may hold a {sandboxId} placeholder in its path only: ${trimmed}`);
+    return invalid(`${name} may hold a {sandboxId} placeholder in its path only`);
   }
   if (!placeholders && /[{}]/.test(afterAuthority)) {
-    return invalid(`${name} must not hold a placeholder: ${trimmed}`);
+    return invalid(`${name} must not hold a placeholder`);
   }
   // Parse with the placeholders masked: WHATWG `URL` would encode the braces.
   const masked = trimmed.replace(/\{[^{}/]*\}/g, "placeholder");
   if (/[{}]/.test(masked)) {
-    return invalid(`${name} has an unbalanced placeholder: ${trimmed}`);
+    return invalid(`${name} has an unbalanced placeholder`);
   }
-  if (!URL.canParse(masked)) return invalid(`${name} is not a URL: ${trimmed}`);
-  const url = new URL(masked);
-  if ((url.protocol !== "https:" && url.protocol !== "http:") || url.hostname === "") {
-    return invalid(`${name} must be an http(s) URL with a host: ${trimmed}`);
-  }
+  const checked = baseUrlFromConfig(name, masked);
+  if (typeof checked !== "string") return Effect.fail(checked);
   return Effect.succeed(trimmed.replace(/\/+$/, ""));
 };
 

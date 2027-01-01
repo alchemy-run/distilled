@@ -1,14 +1,20 @@
 {
-  "description": "The token service's access-token response differs from the spec. On 2026-12-03, `POST https://sts.limrun.com/v1/access_tokens` returned `expiresAt`, `id`, `permissions`, `token` and `tokenType`, with no `scopes`; the spec requires `scopes` and has no `tokenType`. The official TypeScript SDK agrees: `withScopes` fills `scopes` from `permissions` because \"the token service no longer returns\" it (typescript-sdk src/resources/access-tokens.ts:47-52).",
+  "description": "Return the access token `createAccessToken` mints. The spec answers `POST /v1/access_tokens` with `AccessToken | FederatedToken`, because the same route also takes the form-encoded workload-identity exchange; the SDK sends the JSON request here, which the spec says returns `AccessToken` (\"JSON requests return AccessToken; form requests return FederatedToken.\"), and the exchange is `exchangeToken` in the `sts` module. On 2026-12-03 the JSON request returned `expiresAt`, `id`, `permissions`, `token` and `tokenType`; the spec leaves out `tokenType` and makes `token` optional.",
   "patches": [
     {
-      "op": "remove",
-      "path": "/shapes/com.limrun#AccessToken/members/scopes/traits/smithy.api#required"
+      "op": "replace",
+      "path": "/shapes/com.limrun#CreateAccessToken/output/target",
+      "value": "com.limrun#AccessToken"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#AccessToken/members/token/traits/smithy.api#required",
+      "value": {}
     },
     {
       "op": "add",
       "path": "/shapes/com.limrun#AccessToken/members/tokenType",
-      "before": "expiresAt",
+      "before": "permissions",
       "value": {
         "target": "smithy.api#String"
       }

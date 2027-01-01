@@ -1,0 +1,15 @@
+{
+  "description": "Convex added aws-ca-central-1 and aws-ap-southeast-2 in convex/convex-backend@785e6f4d46 without changing the spec version. Keep known values for autocomplete and allow new regions. Keep deployment types open for the same reason as in the Management API.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#RegionName/traits/com.distilled.codegen#openEnum",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#DeploymentType/traits/com.distilled.codegen#openEnum",
+      "value": {}
+    }
+  ]
+}

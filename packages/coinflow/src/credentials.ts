@@ -21,6 +21,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -55,8 +56,6 @@ export class Credentials
 const isEnvironment = (value: string): value is Environment =>
   value === "sandbox" || value === "production";
 
-const trimSlash = (url: string): string => url.replace(/\/+$/, "");
-
 const envConfig = /*@__PURE__*/ EffectConfig.all({
   apiKey: /*@__PURE__*/ EffectConfig.Redacted("COINFLOW_API_KEY").pipe(EffectConfig.option),
   env: /*@__PURE__*/ EffectConfig.String("COINFLOW_ENV").pipe(EffectConfig.option),
@@ -87,10 +86,13 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
           new ConfigError({ message: "COINFLOW_ENV must be `sandbox` or `production`" }),
         );
       }
-      return Effect.succeed({
-        apiKey: apiKey.value,
-        apiBaseUrl: trimSlash(Option.getOrElse(apiBaseUrl, () => BASE_URLS[environment])),
-      });
+      return Effect.map(
+        checkBaseUrl(
+          "COINFLOW_API_BASE_URL",
+          Option.getOrElse(apiBaseUrl, () => BASE_URLS[environment]),
+        ),
+        (apiBaseUrl) => ({ apiKey: apiKey.value, apiBaseUrl }),
+      );
     }),
     /*@__PURE__*/ Effect.map((config: Config) => Effect.succeed(config)),
   ),
@@ -102,11 +104,14 @@ export const credentials = (config: {
   readonly environment?: Environment;
   /** Overrides the environment's URL. */
   readonly apiBaseUrl?: string;
-}): Layer.Layer<Credentials> =>
-  Layer.succeed(
+}): Layer.Layer<Credentials, ConfigError> =>
+  Layer.effect(
     Credentials,
-    Effect.succeed({
-      apiKey: config.apiKey,
-      apiBaseUrl: trimSlash(config.apiBaseUrl ?? BASE_URLS[config.environment ?? "sandbox"]),
-    }),
+    Effect.map(
+      checkBaseUrl(
+        "Coinflow apiBaseUrl",
+        config.apiBaseUrl ?? BASE_URLS[config.environment ?? "sandbox"],
+      ),
+      (apiBaseUrl) => Effect.succeed({ apiKey: config.apiKey, apiBaseUrl }),
+    ),
   );

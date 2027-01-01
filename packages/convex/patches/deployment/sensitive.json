@@ -1,5 +1,5 @@
 {
-  "description": "Mark secrets sensitive. Log stream request arguments are safe to mark inside union cases, because the protocol unwraps Redacted anywhere in a request; convert already marks `apiKey`, so this adds `ddApiKey` and `dsn`. Responses are different: union cases decode opaque, so a Redacted type there is false. `hmacSecret` in create responses and configs stays a plain string for callers to wrap. The rotated webhook secret decodes as Redacted.",
+  "description": "Mark secrets sensitive. Log stream request arguments are safe to mark inside union cases, because the protocol unwraps Redacted anywhere in a request; convert already marks `apiKey`, so this adds `ddApiKey` and `dsn`. Responses are different: union cases decode opaque, so a Redacted type there is false. `hmacSecret` in create responses and configs stays a plain string for callers to wrap. The rotated webhook secret decodes as Redacted. The deployment API carries environment values in the changes lists on both writes and in the items list or environmentVariables map on reads. Verified with TelemetryDebug on 2026-12-31 that marking the collections hides these values in logs and preserves the original request and response types.",
   "patches": [
     {
       "op": "add",
@@ -24,6 +24,26 @@
     {
       "op": "add",
       "path": "/shapes/com.convex.deployment#UpdateLogStreamArgsCase3/members/dsn/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.deployment#PatchEnvironmentVariablesRequest/members/changes/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.deployment#UpdateEnvironmentVariablesRequest/members/changes/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.deployment#ListEnvVarsResponse/members/environmentVariables/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.deployment#ListAllEnvVarsResponse/members/items/traits/smithy.api#sensitive",
       "value": {}
     }
   ]

@@ -6,6 +6,7 @@
  * Input:  the models convert.ts converts (in memory)
  * Output: src/services/<service>.ts + index.ts            (stable)
  *         src/unstable-services/<service>.ts + index.ts   (marked smithy.api#unstable)
+ *         src/regional-endpoints.ts                       (regional hosts per service)
  *
  * The smithy→SDK compiler and CLI pipeline live in
  * `@distilled.cloud/dev/codegen`; this script is GCP's provider spec: the
@@ -27,6 +28,7 @@ import { streamsOutput } from "@distilled.cloud/dev/codegen/members";
 import { lowerFirst } from "@distilled.cloud/dev/codegen/naming";
 import { PROTO_PRELUDE, TS_PROTO_PRELUDE } from "@distilled.cloud/dev/codegen/prelude";
 import * as Effect from "effect/Effect";
+import { writeRegionalEndpoints } from "./regional-endpoints.ts";
 
 const ERROR_MATCHERS_TRAIT = "com.gcp.protocols#errorMatchers";
 const SENSITIVE_TRAIT = "smithy.api#sensitive";
@@ -193,5 +195,9 @@ runGeneratorCli({
   transformModel: (model) => flattenStructurePayloads(model),
   unstableOutDir: "src/unstable-services",
   spec: (model) => makeGcpSpec(model.metadata ?? {}),
-  finalize: (dir) => Effect.andThen(formatGenerated(dir), writeGcpAliases(dir)),
+  finalize: (dir) =>
+    formatGenerated(dir).pipe(
+      Effect.andThen(writeGcpAliases(dir)),
+      Effect.andThen(Effect.sync(() => writeRegionalEndpoints(root))),
+    ),
 });

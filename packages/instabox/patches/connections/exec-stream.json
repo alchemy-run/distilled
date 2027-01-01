@@ -1,0 +1,172 @@
+{
+  "description": "Official exec endpoint documents stdout/stderr ExecOutput {data:string}, exit ExecResult, and error ErrorBody events when Accept is text/event-stream. The official SDK disables automatic retry for exec because another attempt runs the command again.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.connections#ExecOutput",
+      "value": {
+        "type": "structure",
+        "members": {
+          "data": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.connections#ExecStdoutEventName",
+      "value": {
+        "type": "enum",
+        "members": {
+          "STDOUT": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "stdout"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.connections#ExecStdoutEvent",
+      "value": {
+        "type": "structure",
+        "members": {
+          "event": {
+            "target": "com.instabox.connections#ExecStdoutEventName",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "data": {
+            "target": "com.instabox.connections#ExecOutput",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "id": {
+            "target": "smithy.api#String"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.connections#ExecStderrEventName",
+      "value": {
+        "type": "enum",
+        "members": {
+          "STDERR": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "stderr"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.connections#ExecStderrEvent",
+      "value": {
+        "type": "structure",
+        "members": {
+          "event": {
+            "target": "com.instabox.connections#ExecStderrEventName",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "data": {
+            "target": "com.instabox.connections#ExecOutput",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "id": {
+            "target": "smithy.api#String"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.connections#ExecExitEventName",
+      "value": {
+        "type": "enum",
+        "members": {
+          "EXIT": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "exit"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.connections#ExecExitEvent",
+      "value": {
+        "type": "structure",
+        "members": {
+          "event": {
+            "target": "com.instabox.connections#ExecExitEventName",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "data": {
+            "target": "com.instabox.connections#ExecResult",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "id": {
+            "target": "smithy.api#String"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.connections#ExecEvent",
+      "value": {
+        "type": "union",
+        "members": {
+          "Stdout": {
+            "target": "com.instabox.connections#ExecStdoutEvent"
+          },
+          "Stderr": {
+            "target": "com.instabox.connections#ExecStderrEvent"
+          },
+          "Exit": {
+            "target": "com.instabox.connections#ExecExitEvent"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.connections#ExecCommand/traits/com.distilled.openapi#streamWhen",
+      "value": {
+        "input": {},
+        "items": "com.instabox.connections#ExecEvent",
+        "mediaType": "text/event-stream",
+        "envelope": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.connections#ExecCommand/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    }
+  ]
+}

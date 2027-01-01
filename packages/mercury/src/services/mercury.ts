@@ -2129,7 +2129,7 @@ export interface CreateReimbursementRequest {
   /** The positive amount spent. */
   amount: number;
   /** Receipt files, in the order to show them: up to 10 `attachmentId` values from createAttachmentUploadUrl. Upload each file first. Omit for no attachments. */
-  attachmentIds?: CreateReimbursementRequestAttachmentIdsList | null | undefined;
+  attachmentIds?: CreateReimbursementRequestAttachmentIdsList | undefined;
   categoryId?: string | null | undefined;
   currency: unknown;
   datePaidFor: unknown;
@@ -12264,7 +12264,7 @@ function __c148(j: number): any {
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
           amount: S.Number,
-          attachmentIds: S.optional(S.NullOr(__S(6816, __c213, 0))),
+          attachmentIds: S.optional(__S(6816, __c213, 0)),
           categoryId: S.optional(S.NullOr(S.String)),
           currency: S.Unknown,
           datePaidFor: S.Unknown,

@@ -1,0 +1,15 @@
+{
+  "description": "download_begin and upload_begin return \"The single-use ticket for the download's data stream\" and \"The single-use ticket for the upload's data stream\" (help.json, block_types com.superlogical.fs, output_schema.ticket). Each is a bearer credential for its data stream until it is used or expires, so it is redacted.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.superlogical.fs#DownloadBeginResponse/members/ticket/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.superlogical.fs#UploadBeginResponse/members/ticket/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

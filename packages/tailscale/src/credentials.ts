@@ -1,5 +1,6 @@
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import { reveal } from "@distilled.cloud/core/redacted";
 import { responseStatusOf } from "@distilled.cloud/core/response-status";
 import { lenient } from "@distilled.cloud/core/response-validation";
@@ -47,13 +48,13 @@ export const fromApiKey = (config: {
    * `DEFAULT_API_BASE_URL`. Unlike `TAILSCALE_BASE_URL`, it is not an origin.
    */
   readonly apiBaseUrl?: string;
-}): Layer.Layer<Credentials> =>
-  Layer.succeed(
+}): Layer.Layer<Credentials, ConfigError> =>
+  Layer.effect(
     Credentials,
-    Effect.succeed({
-      token: config.apiKey,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
-    }),
+    Effect.map(
+      checkBaseUrl("Tailscale apiBaseUrl", config.apiBaseUrl ?? DEFAULT_API_BASE_URL),
+      (apiBaseUrl) => Effect.succeed({ token: config.apiKey, apiBaseUrl }),
+    ),
   );
 
 export interface ClientCredentialsConfig {
@@ -88,9 +89,10 @@ const makeTokenExchangeCredentials = <Input>(options: {
   ) => ReturnType<TokenOperations["createOAuthToken"] | TokenOperations["exchangeOAuthToken"]>;
   readonly onError: (reason: string, status: number | undefined) => TokenRequestFailed;
   readonly timeoutLabel: string;
-}): Effect.Effect<Effect.Effect<Config, TokenRequestFailed>, never, HttpClient.HttpClient> =>
+}): Effect.Effect<Effect.Effect<Config, TokenRequestFailed>, ConfigError, HttpClient.HttpClient> =>
   Effect.gen(function* () {
     const client = yield* HttpClient.HttpClient;
+    const apiBaseUrl = yield* checkBaseUrl("Tailscale apiBaseUrl", options.apiBaseUrl);
     const exchange = Effect.provideService(options.input, HttpClient.HttpClient, client).pipe(
       Effect.flatMap((input) =>
         Effect.suspend(() => {
@@ -100,7 +102,7 @@ const makeTokenExchangeCredentials = <Input>(options: {
                 .call(operations, input)
                 .pipe(
                   Effect.provide(lenient),
-                  Effect.provideService(TokenApiBaseUrl, options.apiBaseUrl),
+                  Effect.provideService(TokenApiBaseUrl, apiBaseUrl),
                   Effect.provideService(HttpClient.HttpClient, client),
                 ),
             ),
@@ -124,7 +126,7 @@ const makeTokenExchangeCredentials = <Input>(options: {
     const mint = Effect.map(exchange, (token): CachedToken => ({
       config: {
         token: token.token,
-        apiBaseUrl: options.apiBaseUrl,
+        apiBaseUrl,
       },
       refreshAt: Date.now() + token.expiresIn * 1000 - TOKEN_REFRESH_WINDOW_MS,
     }));
@@ -145,7 +147,7 @@ const makeTokenExchangeCredentials = <Input>(options: {
  */
 export const makeClientCredentials = (
   config: ClientCredentialsConfig,
-): Effect.Effect<Effect.Effect<Config, TokenRequestFailed>, never, HttpClient.HttpClient> => {
+): Effect.Effect<Effect.Effect<Config, TokenRequestFailed>, ConfigError, HttpClient.HttpClient> => {
   const apiBaseUrl = config.apiBaseUrl ?? DEFAULT_API_BASE_URL;
   return makeTokenExchangeCredentials({
     apiBaseUrl,
@@ -165,7 +167,7 @@ export const makeClientCredentials = (
 
 export const fromClientCredentials = (
   config: ClientCredentialsConfig,
-): Layer.Layer<Credentials, never, HttpClient.HttpClient> =>
+): Layer.Layer<Credentials, ConfigError, HttpClient.HttpClient> =>
   Layer.effect(Credentials, makeClientCredentials(config));
 
 export interface WorkloadIdentityCredentialsConfig {
@@ -203,7 +205,7 @@ const workloadExchangeFailed = (reason: string, status: number | undefined) =>
  */
 export const makeWorkloadIdentityCredentials = (
   config: WorkloadIdentityCredentialsConfig,
-): Effect.Effect<Effect.Effect<Config, TokenRequestFailed>, never, HttpClient.HttpClient> => {
+): Effect.Effect<Effect.Effect<Config, TokenRequestFailed>, ConfigError, HttpClient.HttpClient> => {
   const apiBaseUrl = config.apiBaseUrl ?? DEFAULT_API_BASE_URL;
   return makeTokenExchangeCredentials({
     apiBaseUrl,
@@ -220,7 +222,7 @@ export const makeWorkloadIdentityCredentials = (
 
 export const fromWorkloadIdentity = (
   config: WorkloadIdentityCredentialsConfig,
-): Layer.Layer<Credentials, never, HttpClient.HttpClient> =>
+): Layer.Layer<Credentials, ConfigError, HttpClient.HttpClient> =>
   Layer.effect(Credentials, makeWorkloadIdentityCredentials(config));
 
 /** `TAILSCALE_BASE_URL` is the origin. An explicit API root ending in `/api/v2` is kept. */
@@ -274,6 +276,7 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError, HttpClien
         onNone: () => DEFAULT_API_BASE_URL,
         onSome: apiBaseUrlFromOrigin,
       });
+      yield* checkBaseUrl("TAILSCALE_BASE_URL", apiBaseUrl);
       if (apiKey && (clientId || clientSecret)) {
         return yield* new ConfigError({ message: BOTH_METHODS });
       }

@@ -1,0 +1,36 @@
+{
+  "description": "download_begin and upload_begin return \"A single-use ticket to send in the HELLO message that opens the data connection\" (help.json, block_types com.superlogical.terminal, output_schema.ticket), a bearer credential for the data stream until it is used or expires. program_resume_records returns command, reported_command and env, which help.json describes as \"It can hold a secret, such as a token passed as a flag, so don't log it\", \"It can hold a secret, so don't log it\" and \"A value can hold a secret, so don't log it\". All of them are redacted.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.superlogical.terminal#DownloadBeginResponse/members/ticket/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.superlogical.terminal#UploadBeginResponse/members/ticket/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.superlogical.terminal#ProgramResumeRecordsResponseRecordsItemCommandList/member/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.superlogical.terminal#ProgramResumeRecordsResponseRecordsItemReportedCommandList/member/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.superlogical.terminal#ProgramResumeRecordsResponseRecordsItemEnvList/member/traits",
+      "value": {
+        "smithy.api#sensitive": {}
+      }
+    }
+  ]
+}

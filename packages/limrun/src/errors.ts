@@ -54,7 +54,7 @@ export class LimrunParseError
 
 /**
  * The organization has no active subscription. Declared by the spec's
- * `APIError.reason` enum (limrun-inc/go-sdk `testdata/openapi.yaml`).
+ * `APIError.reason` enum (https://limrun.com/openapi.json).
  */
 export class NoSubscription
   extends /*@__PURE__*/ applyErrorMatchers(
@@ -66,7 +66,7 @@ export class NoSubscription
 
 /**
  * The organization has used all of its minutes. Declared by the spec's
- * `APIError.reason` enum (limrun-inc/go-sdk `testdata/openapi.yaml`).
+ * `APIError.reason` enum (https://limrun.com/openapi.json).
  */
 export class NoRemainingMinutes
   extends /*@__PURE__*/ applyErrorMatchers(
@@ -78,7 +78,7 @@ export class NoRemainingMinutes
 
 /**
  * The organization runs as many instances as it may at once. Declared by the
- * spec's `APIError.reason` enum (limrun-inc/go-sdk `testdata/openapi.yaml`).
+ * spec's `APIError.reason` enum (https://limrun.com/openapi.json).
  */
 export class ConcurrencyLimitReached
   extends /*@__PURE__*/ applyErrorMatchers(

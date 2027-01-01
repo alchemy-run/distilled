@@ -4437,7 +4437,7 @@ export interface GetExecutionsResponseDataItem {
 export type GetExecutionsResponseDataList = Array<GetExecutionsResponseDataItem>;
 export interface GetExecutionsResponse {
   data: GetExecutionsResponseDataList;
-  /** Paginate through executions by setting the cursor parameter to a nextCursor attribute returned by a previous request. Default value fetches the first "page" of the collection. */
+  /** Paginate through executions by setting the cursor parameter to a nextCursor attribute returned by a previous request. Default value fetches the first "page" of the collection. A page can be empty and still have a nextCursor. Continue until nextCursor is null. */
   nextCursor: string | null;
 }
 export interface GetExecutionTagsRequest {

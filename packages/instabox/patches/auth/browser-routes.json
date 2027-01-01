@@ -1,0 +1,20 @@
+{
+  "description": "GET /auth/notice reads the notice cookie a browser sign-in sets. An SDK call has no such cookie.",
+  "patches": [
+    {
+      "op": "test",
+      "path": "/shapes/com.instabox.auth#Auth/operations/1",
+      "value": {
+        "target": "com.instabox.auth#AuthNotice"
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.instabox.auth#Auth/operations/1"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.instabox.auth#AuthNotice"
+    }
+  ]
+}

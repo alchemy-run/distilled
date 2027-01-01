@@ -1,0 +1,15 @@
+{
+  "description": "In cli-management-openapi.json, the two WorkOS GET routes describe team_id as the Convex team ID but omit its schema. Use an integer to match TeamResponse.id and the same routes in the dashboard SDK.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.cli#GetWorkosTeamHealthRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.cli#GetWorkosInvitationEligibleEmailsRequest/members/team_id/target",
+      "value": "smithy.api#Integer"
+    }
+  ]
+}

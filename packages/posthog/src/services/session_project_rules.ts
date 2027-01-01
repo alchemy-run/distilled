@@ -100,7 +100,7 @@ export type CreateSessionProjectRulesEvaluateRequestSessionIdsList = Array<strin
 export interface CreateSessionProjectRulesEvaluateRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
-  /** Project rules as a JSON object: `version` (1), `match_properties` (event property names that conditions may read, at most 20), `display_properties` (property names that rules may show, at most 10) and `rules` (1 to 50). Each rule has an `id` (lowercase letters, digits and `-`), an exact `event` name (a custom event or a retained system event such as `$pageview` or `$autocapture`), a `label` of plain words that replaces the action of the line, an optional `show` list of up to 3 `display_properties`, and an optional `when` condition. A condition is `{all: [...]}` or `{any: [...]}` (up to 3 levels and 20 conditions per rule), `{property, equals}`, `{property, in: [...]}`, `{property, is_set}`, `{path}` or `{path_prefix}` (the path without query or fragment), and for `$autocapture` only `{control_tag}` or `{control_attribute, equals}`. Values are strings, integers or booleans and compare as text. An event that more than one rule matches keeps its generic line. Example: `{"version": 1, "match_properties": ["stage"], "rules": [{"id": "export-requested", "event": "export", "when": {"property": "stage", "equals": "requested"}, "label": "Requested export"}]}`. */
+  /** Project rules as a JSON object: `version` (1), `match_properties` (event property names that conditions may read, at most 20), `display_properties` (property names that rules may show, at most 10) and `rules` (1 to 50). Each rule has an `id` (lowercase letters, digits and `-`), an exact `event` name (a custom event or a retained system event such as `$pageview` or `$autocapture`), a `label` of plain words that replaces the action of the line, an optional `show` list of up to 3 `display_properties`, and an optional `when` condition. A condition is `{all: [...]}` or `{any: [...]}` (up to 3 levels and 20 conditions per rule), `{property, equals}`, `{property, in: [...]}`, `{property, is_set}`, `{path}` or `{path_prefix}` (the path without query or fragment), and for `$autocapture` only `{control_tag}` or `{control_attribute, equals}`. Values are strings, integers or booleans and compare as text. An event that more than one rule matches keeps its generic line. A rule with `"action": "ignore"` and no `label` or `show` hides the custom events it matches from the text, and the lines, gaps and tabs are laid out between the events that stay. Example: `{"version": 1, "match_properties": ["stage"], "rules": [{"id": "export-requested", "event": "export", "when": {"property": "stage", "equals": "requested"}, "label": "Requested export"}]}`. */
   rules?: unknown | undefined;
   /** A saved revision to try instead of `rules`. Pass one of the two. */
   revision?: number | undefined;
@@ -122,12 +122,12 @@ export interface ProjectRulesRenderer {
 export interface ProjectRuleCount {
   /** Rule ID. */
   rule: string;
-  /** Events that the rule renamed. */
+  /** Events that the rule renamed or hid. */
   events: number;
 }
-/** Events that each rule renamed, over all sessions. */
+/** Events that each rule renamed or hid, over all sessions. */
 export type ProjectRulesEvaluationRuleMatchesList = Array<ProjectRuleCount>;
-/** Rules that renamed no event. */
+/** Rules that renamed or hid no event. */
 export type ProjectRulesEvaluationUnusedRulesList = Array<string>;
 /** * `no_rule_matched` - No rule matched * `property_missing` - Property missing * `ambiguous` - Ambiguous */
 export type ProjectRulesFallbackEnum = "no_rule_matched" | "property_missing" | "ambiguous";
@@ -139,24 +139,32 @@ export interface ProjectRulesFallbackCount {
 }
 /** Events that kept the generic line, by reason. */
 export type ProjectRulesEvaluationFallbacksList = Array<ProjectRulesFallbackCount>;
+/** Compared events that each ignore rule hid, over all sessions. Not a limit. */
+export type ProjectRulesEvaluationHiddenList = Array<ProjectRuleCount>;
 export interface ProjectRulesCoverage {
-  /** Every reading cites the same events in the same order. False when a line or event limit cut one. */
+  /** Every reading cites or hides the same events in the same order. False when a line or event limit cut one. Hidden events never make it false. */
   complete: boolean;
-  /** Leading events that every reading cites and that align. */
+  /** Leading events that every reading cites or hides and that align. */
   compared_events: number;
   /** Events that the generic reading cites. */
   generic_events: number;
-  /** Events that the active reading cites, or null when none is active. */
+  /** Events that the active reading cites or hides, or null when none is active. */
   active_events: number | null;
-  /** Events that the proposed reading cites. */
+  /** Events that the proposed reading cites or hides. */
   proposed_events: number;
+  /** Events that the active rules hid, or null when none is active. */
+  active_hidden_events: number | null;
+  /** Events that the proposed rules hid. */
+  proposed_hidden_events: number;
 }
-/** Events that each rule renamed, in rule order. */
+/** Events that each rule renamed or hid, in rule order. */
 export type ProjectRulesComparisonRuleMatchesList = Array<ProjectRuleCount>;
-/** Rules that renamed no event. */
+/** Rules that renamed or hid no event. */
 export type ProjectRulesComparisonUnusedRulesList = Array<string>;
 /** Events that kept the generic line, by reason. */
 export type ProjectRulesComparisonFallbacksList = Array<ProjectRulesFallbackCount>;
+/** Compared events that each ignore rule hid, in rule order. Not a limit. */
+export type ProjectRulesComparisonHiddenList = Array<ProjectRuleCount>;
 /** The events of this segment, in time order, which every reading cites. */
 export type ProjectRulesChangeEventUuidsList = Array<string>;
 export interface ProjectRulesPreviewLine {
@@ -175,6 +183,10 @@ export type ProjectRulesChangeProposedList = Array<ProjectRulesPreviewLine>;
 export type ProjectRulesChangeRulesList = Array<string>;
 /** Why events of this segment that have rules kept the generic line: `no_rule_matched`, `property_missing` (a property that the rules read is missing or hidden from you) or `ambiguous` (more than one rule matched). */
 export type ProjectRulesChangeFallbacksList = Array<ProjectRulesFallbackEnum>;
+/** Events of this segment that the active rules hid, in time order. */
+export type ProjectRulesChangeActiveHiddenList = Array<string>;
+/** Events of this segment that the proposed rules hid, in time order. */
+export type ProjectRulesChangeProposedHiddenList = Array<string>;
 export interface ProjectRulesChange {
   /** The events of this segment, in time order, which every reading cites. */
   event_uuids: ProjectRulesChangeEventUuidsList;
@@ -190,6 +202,10 @@ export interface ProjectRulesChange {
   fallbacks: ProjectRulesChangeFallbacksList;
   /** Whether the proposed lines differ from the generic or active ones. */
   changed: boolean;
+  /** Events of this segment that the active rules hid, in time order. */
+  active_hidden: ProjectRulesChangeActiveHiddenList;
+  /** Events of this segment that the proposed rules hid, in time order. */
+  proposed_hidden: ProjectRulesChangeProposedHiddenList;
 }
 /** Segments that changed or have fallbacks, at most 100. Empty in an evaluation. */
 export type ProjectRulesComparisonChangesList = Array<ProjectRulesChange>;
@@ -204,12 +220,16 @@ export interface ProjectRulesComparison {
   proposed_lines: number;
   /** Aligned segments whose proposed lines differ. */
   changed_segments: number;
-  /** Events that each rule renamed, in rule order. */
+  /** Events that each rule renamed or hid, in rule order. */
   rule_matches: ProjectRulesComparisonRuleMatchesList;
-  /** Rules that renamed no event. */
+  /** Rules that renamed or hid no event. */
   unused_rules: ProjectRulesComparisonUnusedRulesList;
   /** Events that kept the generic line, by reason. */
   fallbacks: ProjectRulesComparisonFallbacksList;
+  /** Compared events that each ignore rule hid, in rule order. Not a limit. */
+  hidden: ProjectRulesComparisonHiddenList;
+  /** The proposed rules hid every event of the session in the range, so the proposed text has no lines. */
+  all_hidden: boolean;
   /** Segments that changed or have fallbacks, at most 100. Empty in an evaluation. */
   changes: ProjectRulesComparisonChangesList;
   /** Whether more segments than `changes` holds exist. */
@@ -248,19 +268,23 @@ export interface ProjectRulesEvaluation {
   generic_lines: number;
   /** Lines of all proposed readings. */
   proposed_lines: number;
-  /** Events that each rule renamed, over all sessions. */
+  /** Events that each rule renamed or hid, over all sessions. */
   rule_matches: ProjectRulesEvaluationRuleMatchesList;
-  /** Rules that renamed no event. */
+  /** Rules that renamed or hid no event. */
   unused_rules: ProjectRulesEvaluationUnusedRulesList;
   /** Events that kept the generic line, by reason. */
   fallbacks: ProjectRulesEvaluationFallbacksList;
+  /** Compared events that each ignore rule hid, over all sessions. Not a limit. */
+  hidden: ProjectRulesEvaluationHiddenList;
+  /** Sessions whose proposed reading hid every event, so it has no lines. */
+  sessions_all_hidden: number;
   /** Counts for each session, in request order. */
   sessions: ProjectRulesEvaluationSessionsList;
 }
 export interface CreateSessionProjectRulesPreviewRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
-  /** Project rules as a JSON object: `version` (1), `match_properties` (event property names that conditions may read, at most 20), `display_properties` (property names that rules may show, at most 10) and `rules` (1 to 50). Each rule has an `id` (lowercase letters, digits and `-`), an exact `event` name (a custom event or a retained system event such as `$pageview` or `$autocapture`), a `label` of plain words that replaces the action of the line, an optional `show` list of up to 3 `display_properties`, and an optional `when` condition. A condition is `{all: [...]}` or `{any: [...]}` (up to 3 levels and 20 conditions per rule), `{property, equals}`, `{property, in: [...]}`, `{property, is_set}`, `{path}` or `{path_prefix}` (the path without query or fragment), and for `$autocapture` only `{control_tag}` or `{control_attribute, equals}`. Values are strings, integers or booleans and compare as text. An event that more than one rule matches keeps its generic line. Example: `{"version": 1, "match_properties": ["stage"], "rules": [{"id": "export-requested", "event": "export", "when": {"property": "stage", "equals": "requested"}, "label": "Requested export"}]}`. */
+  /** Project rules as a JSON object: `version` (1), `match_properties` (event property names that conditions may read, at most 20), `display_properties` (property names that rules may show, at most 10) and `rules` (1 to 50). Each rule has an `id` (lowercase letters, digits and `-`), an exact `event` name (a custom event or a retained system event such as `$pageview` or `$autocapture`), a `label` of plain words that replaces the action of the line, an optional `show` list of up to 3 `display_properties`, and an optional `when` condition. A condition is `{all: [...]}` or `{any: [...]}` (up to 3 levels and 20 conditions per rule), `{property, equals}`, `{property, in: [...]}`, `{property, is_set}`, `{path}` or `{path_prefix}` (the path without query or fragment), and for `$autocapture` only `{control_tag}` or `{control_attribute, equals}`. Values are strings, integers or booleans and compare as text. An event that more than one rule matches keeps its generic line. A rule with `"action": "ignore"` and no `label` or `show` hides the custom events it matches from the text, and the lines, gaps and tabs are laid out between the events that stay. Example: `{"version": 1, "match_properties": ["stage"], "rules": [{"id": "export-requested", "event": "export", "when": {"property": "stage", "equals": "requested"}, "label": "Requested export"}]}`. */
   rules?: unknown | undefined;
   /** A saved revision to try instead of `rules`. Pass one of the two. */
   revision?: number | undefined;
@@ -300,7 +324,7 @@ export interface ProjectRulesPreview {
 export interface CreateSessionProjectRulesRevisionRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
-  /** Project rules as a JSON object: `version` (1), `match_properties` (event property names that conditions may read, at most 20), `display_properties` (property names that rules may show, at most 10) and `rules` (1 to 50). Each rule has an `id` (lowercase letters, digits and `-`), an exact `event` name (a custom event or a retained system event such as `$pageview` or `$autocapture`), a `label` of plain words that replaces the action of the line, an optional `show` list of up to 3 `display_properties`, and an optional `when` condition. A condition is `{all: [...]}` or `{any: [...]}` (up to 3 levels and 20 conditions per rule), `{property, equals}`, `{property, in: [...]}`, `{property, is_set}`, `{path}` or `{path_prefix}` (the path without query or fragment), and for `$autocapture` only `{control_tag}` or `{control_attribute, equals}`. Values are strings, integers or booleans and compare as text. An event that more than one rule matches keeps its generic line. Example: `{"version": 1, "match_properties": ["stage"], "rules": [{"id": "export-requested", "event": "export", "when": {"property": "stage", "equals": "requested"}, "label": "Requested export"}]}`. */
+  /** Project rules as a JSON object: `version` (1), `match_properties` (event property names that conditions may read, at most 20), `display_properties` (property names that rules may show, at most 10) and `rules` (1 to 50). Each rule has an `id` (lowercase letters, digits and `-`), an exact `event` name (a custom event or a retained system event such as `$pageview` or `$autocapture`), a `label` of plain words that replaces the action of the line, an optional `show` list of up to 3 `display_properties`, and an optional `when` condition. A condition is `{all: [...]}` or `{any: [...]}` (up to 3 levels and 20 conditions per rule), `{property, equals}`, `{property, in: [...]}`, `{property, is_set}`, `{path}` or `{path_prefix}` (the path without query or fragment), and for `$autocapture` only `{control_tag}` or `{control_attribute, equals}`. Values are strings, integers or booleans and compare as text. An event that more than one rule matches keeps its generic line. A rule with `"action": "ignore"` and no `label` or `show` hides the custom events it matches from the text, and the lines, gaps and tabs are laid out between the events that stay. Example: `{"version": 1, "match_properties": ["stage"], "rules": [{"id": "export-requested", "event": "export", "when": {"property": "stage", "equals": "requested"}, "label": "Requested export"}]}`. */
   rules: unknown;
   /** The latest revision that the rules build on, from `latest_revision` in the state, or 0 for the first. The save fails with 409 when a newer revision exists, so read the state again and merge. */
   base_revision: number;
@@ -613,6 +637,8 @@ function __c2(j: number): any {
           rule_matches: __S(51, __c3, 3),
           unused_rules: __S(48, __c3, 0),
           fallbacks: __S(53, __c3, 5),
+          hidden: __S(51, __c3, 3),
+          sessions_all_hidden: S.Number,
           sessions: __S(34, __c2, 2),
         }),
       ).annotate({ identifier: "ProjectRulesEvaluation" });
@@ -655,6 +681,8 @@ function __c3(j: number): any {
           generic_events: S.Number,
           active_events: S.NullOr(S.Number),
           proposed_events: S.Number,
+          active_hidden_events: S.NullOr(S.Number),
+          proposed_hidden_events: S.Number,
         }),
       ).annotate({ identifier: "ProjectRulesCoverage" });
     case 7:
@@ -678,6 +706,8 @@ function __c3(j: number): any {
           rules: __S(48, __c3, 0),
           fallbacks: __S(57, __c3, 9),
           changed: S.Boolean,
+          active_hidden: __S(48, __c3, 0),
+          proposed_hidden: __S(48, __c3, 0),
         }),
       ).annotate({ identifier: "ProjectRulesChange" });
     case 11:
@@ -693,6 +723,8 @@ function __c3(j: number): any {
           rule_matches: __S(51, __c3, 3),
           unused_rules: __S(48, __c3, 0),
           fallbacks: __S(53, __c3, 5),
+          hidden: __S(51, __c3, 3),
+          all_hidden: S.Boolean,
           changes: __S(59, __c3, 11),
           changes_truncated: S.Boolean,
         }),

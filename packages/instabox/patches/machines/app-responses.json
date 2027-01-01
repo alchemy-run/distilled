@@ -1,0 +1,71 @@
+{
+  "description": "The official API describes GET app preparation as a status object or null, without a response schema, and POST app/open returns a private preview URL. Model the known root/URL contracts without inventing preparation fields or states.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.machines#MachineAppPreparation",
+      "value": {
+        "type": "map",
+        "key": {
+          "target": "smithy.api#String"
+        },
+        "value": {
+          "target": "smithy.api#Document"
+        },
+        "traits": {
+          "smithy.api#documentation": "App preparation status. Portable releases include the selected services; the published spec does not define the full response schema."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.machines#GetMachineAppResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "body": {
+            "target": "com.instabox.machines#MachineAppPreparation",
+            "traits": {
+              "com.distilled.openapi#rawResponse": {},
+              "com.distilled.openapi#nullable": {},
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.instabox.machines#GetMachineApp/output/target",
+      "value": "com.instabox.machines#GetMachineAppResponse"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.machines#OpenMachineAppResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "url": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {},
+              "smithy.api#documentation": "Private preview URL."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.instabox.machines#OpenMachineApp/output/target",
+      "value": "com.instabox.machines#OpenMachineAppResponse"
+    }
+  ]
+}
