@@ -3,8 +3,8 @@
  * convert — the Rex server's description of its control API → Smithy JSON
  * models in .generated-specs.
  *
- * Rex publishes no schema file. A running server describes itself, and
- * `manual-specs/` holds what the server named in `provenance.json` answered:
+ * Rex publishes no schema file. A running server describes itself, and the
+ * spec mirror holds what the latest stable server answered:
  *
  *   help.json            `GET /api/help`: every method, with JSON Schemas
  *   llms.txt             the API reference, whose "Event Reference" is the only
@@ -24,6 +24,7 @@ import { isDeepStrictEqual } from "node:util";
 import { convertMessagesToSmithy, type MessageSpec } from "@distilled.cloud/dev/codegen/messages";
 import { clearModels, readModel, writeModel } from "@distilled.cloud/dev/codegen/models";
 import { finalizeConvert } from "@distilled.cloud/dev/codegen/patches";
+import { resolveSpecPath } from "@distilled.cloud/dev/codegen/spec-path";
 import { blockEvents, parseControlEvents } from "./events.ts";
 
 const root = path.resolve(import.meta.dirname, "..");
@@ -39,7 +40,8 @@ type Json = Readonly<Record<string, any>>;
 const isObject = (value: unknown): value is Json =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 
-const read = (file: string) => fs.readFileSync(path.join(root, "manual-specs", file), "utf8");
+const read = (file: string) =>
+  fs.readFileSync(resolveSpecPath(root, `specs/spec-mirror-rex/specs/${file}`), "utf8");
 
 const pascal = (name: string): string =>
   name

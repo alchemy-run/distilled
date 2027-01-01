@@ -8,6 +8,7 @@ import type * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 import { describe, expect, test } from "vitest";
 import {
+  API_REVISION,
   connect,
   type ConnectError,
   type EventStreamError,
@@ -53,8 +54,8 @@ const welcome = {
   limits: { max_message_bytes: 1048576 },
   client: { id: "client:0001", reconnect_token: "token-1" },
   features: ["device_policy"],
-  api_revision: 48,
-  api_server_revision: 48,
+  api_revision: API_REVISION,
+  api_server_revision: API_REVISION,
 };
 
 const decodeFrame = Schema.decodeSync(

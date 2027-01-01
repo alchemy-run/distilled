@@ -44,7 +44,9 @@
     "build": "tsrs -b",
     "convert": "node --conditions=bun scripts/convert.ts",
     "generate": "node --conditions=bun scripts/generate.ts",
-    "typecheck": "tsrs -p tsconfig.json"
+    "typecheck": "tsrs -p tsconfig.json",
+    "specs:fetch": "git submodule update --force --init --depth=1 specs/spec-mirror-rex",
+    "specs:update": "git submodule update --remote --force --depth=1 specs/spec-mirror-rex"
   },
   "dependencies": {
     "@distilled.cloud/core": "workspace:*"
@@ -64,6 +66,6 @@
     }
   },
   "distilled": {
-    "generatedAt": "2026-12-31"
+    "generatedAt": "2027-01-01"
   }
 }

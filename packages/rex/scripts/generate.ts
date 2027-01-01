@@ -21,7 +21,7 @@ import { JSON_PRELUDE, TS_JSON_PRELUDE } from "@distilled.cloud/dev/codegen/prel
 const SENSITIVE_TRAIT = "smithy.api#sensitive";
 const OPEN_TAG_TRAIT = "com.superlogical.rex#openTag";
 const SECRET_REPLIES_TRAIT = "com.superlogical.rex#secretReplies";
-const SOURCE_NOTE = ".generated-specs (manual-specs)";
+const SOURCE_NOTE = ".generated-specs (specs/spec-mirror-rex)";
 
 const spec = (model: any): SdkSpec => {
   const service: any = Object.values<any>(model.shapes).find((shape) => shape.type === "service");

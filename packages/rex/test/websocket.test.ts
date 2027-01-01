@@ -13,6 +13,7 @@ import * as Socket from "effect/socket/Socket";
 import * as Stream from "effect/Stream";
 import { afterEach, describe, expect, test } from "vitest";
 import {
+  API_REVISION,
   CONTROL_PATH,
   CONTROL_SUBPROTOCOL,
   Data,
@@ -70,8 +71,8 @@ const serveRex = async (listen: (server: http.Server) => Promise<void>): Promise
             type: "welcome",
             protocol: CONTROL_SUBPROTOCOL,
             limits: { max_message_bytes: LIMIT },
-            api_revision: 48,
-            api_server_revision: 48,
+            api_revision: API_REVISION,
+            api_server_revision: API_REVISION,
           }),
         );
         return;

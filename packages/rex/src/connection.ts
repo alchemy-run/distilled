@@ -75,10 +75,8 @@ export interface ClientInfo {
 
 export interface ConnectOptions {
   readonly client?: ClientInfo;
-  /** The newest API revision to ask for. @default the revision of this SDK */
+  /** The API revision to speak. @default the revision of this SDK */
   readonly apiRevision?: number;
-  /** The oldest API revision to accept. @default `apiRevision` */
-  readonly apiMinRevision?: number;
   /** The `reconnectToken` of an earlier welcome, to be the same client again. */
   readonly reconnectToken?: Redacted.Redacted<string>;
   /** How long to wait for the server's welcome. @default "10 seconds" */
@@ -103,19 +101,10 @@ const isRevision = (value: unknown): value is number =>
   typeof value === "number" && Number.isSafeInteger(value) && value >= 0;
 
 const checkOptions = (options: ConnectOptions): ConfigError | undefined => {
-  const max = options.apiRevision ?? API_REVISION;
-  const min = options.apiMinRevision ?? max;
-  if (!isRevision(max)) {
-    return new ConfigError({ message: `apiRevision must be a whole number, got ${String(max)}` });
-  }
-  if (!isRevision(min)) {
+  const revision = options.apiRevision ?? API_REVISION;
+  if (!isRevision(revision)) {
     return new ConfigError({
-      message: `apiMinRevision must be a whole number, got ${String(min)}`,
-    });
-  }
-  if (min > max) {
-    return new ConfigError({
-      message: `apiMinRevision ${min} is above apiRevision ${max}`,
+      message: `apiRevision must be a whole number, got ${String(revision)}`,
     });
   }
   const buffered = options.maxBufferedEvents ?? DEFAULT_MAX_BUFFERED_EVENTS;
@@ -161,13 +150,13 @@ const encoder = /*@__PURE__*/ new TextEncoder();
 const violation = (message: string, received: unknown): ProtocolViolation =>
   new ProtocolViolation({ reason: "InvalidMessage", message, received });
 
-const helloOf = (options: ConnectOptions, min: number, max: number): string | ConfigError => {
+const helloOf = (options: ConnectOptions, revision: number): string | ConfigError => {
   let hello: string;
   try {
     hello = JSON.stringify({
       type: "hello",
-      api_revision: max,
-      api_min_revision: min,
+      api_revision: revision,
+      api_min_revision: revision,
       ...(options.reconnectToken === undefined
         ? {}
         : { reconnect_token: Redacted.value(options.reconnectToken) }),
@@ -217,8 +206,7 @@ const withoutToken = (message: Record<string, unknown>): Record<string, unknown>
 
 const welcomeOf = (
   message: Record<string, unknown>,
-  min: number,
-  max: number,
+  revision: number,
 ): Welcome | ProtocolViolation => {
   const received = withoutToken(message);
   if (message.type !== "welcome") {
@@ -252,9 +240,9 @@ const welcomeOf = (
   ) {
     return violation("the welcome's API revisions are not whole numbers", received);
   }
-  if (apiRevision < min || apiRevision > max) {
+  if (apiRevision !== revision) {
     return violation(
-      `the server chose API revision ${apiRevision}, outside the ${min} to ${max} this client asked for`,
+      `the server chose API revision ${apiRevision}, not the ${revision} this client asked for`,
       received,
     );
   }
@@ -410,9 +398,8 @@ export const connect = (
   Effect.gen(function* () {
     const misconfigured = checkOptions(options);
     if (misconfigured !== undefined) return yield* misconfigured;
-    const max = options.apiRevision ?? API_REVISION;
-    const min = options.apiMinRevision ?? max;
-    const hello = helloOf(options, min, max);
+    const revision = options.apiRevision ?? API_REVISION;
+    const hello = helloOf(options, revision);
     if (typeof hello !== "string") return yield* hello;
     const incomingLimit = MaxMessageBytes.resolve(yield* Effect.context<never>(), undefined);
     if (typeof incomingLimit !== "number") {
@@ -459,7 +446,7 @@ export const connect = (
     ): Effect.Effect<ReadonlyArray<Duplex.IncomingMessage<RequestError>>, ProtocolViolation> =>
       Effect.suspend(() => {
         if (welcome === undefined) {
-          const greeted = welcomeOf(message, min, max);
+          const greeted = welcomeOf(message, revision);
           if (greeted instanceof ProtocolViolation) return Effect.fail(greeted);
           welcome = greeted;
           Deferred.doneUnsafe(welcomed, Exit.succeed(greeted));

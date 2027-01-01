@@ -17,6 +17,7 @@ import * as Socket from "effect/socket/Socket";
 import * as Stream from "effect/Stream";
 import { describe, expect, test } from "vitest";
 import {
+  API_REVISION,
   check,
   type Config,
   Conflict,
@@ -107,8 +108,8 @@ const welcomeFrame = (overrides: Frame = {}): Frame => ({
   limits: { max_message_bytes: 1048576 },
   client: { id: "client:0001", reconnect_token: "token-1" },
   features: ["device_policy"],
-  api_revision: 48,
-  api_server_revision: 48,
+  api_revision: API_REVISION,
+  api_server_revision: API_REVISION,
   ...overrides,
 });
 
@@ -240,8 +241,8 @@ describe("handshake", () => {
     );
     expect(hello).toEqual({
       type: "hello",
-      api_revision: 48,
-      api_min_revision: 48,
+      api_revision: API_REVISION,
+      api_min_revision: API_REVISION,
       reconnect_token: "token-1",
       client: { kind: "agent", name: "rex-test", version: "0.1.0" },
     });
@@ -252,8 +253,8 @@ describe("handshake", () => {
       maxMessageBytes: 1048576,
       features: ["device_policy"],
       carriers: [],
-      apiRevision: 48,
-      apiServerRevision: 48,
+      apiRevision: API_REVISION,
+      apiServerRevision: API_REVISION,
       apiMinRevision: 30,
     });
     expect(Redacted.isRedacted(welcome.reconnectToken)).toBe(true);
@@ -269,9 +270,9 @@ describe("handshake", () => {
           if (frame.type === "hello") Effect.runSync(self.close);
         });
         const reason =
-          "no common API revision: server speaks 0 to 48, client needs 9000 to 9999; update the server";
+          "no common API revision: server speaks 0 to 48, client needs 9999 to 9999; update the server";
         return yield* Effect.flip(
-          connect(closedWith(clientEnd, 1008, reason), { apiRevision: 9999, apiMinRevision: 9000 }),
+          connect(closedWith(clientEnd, 1008, reason), { apiRevision: 9999 }),
         );
       }),
     );
@@ -279,7 +280,7 @@ describe("handshake", () => {
     expect(failure).toMatchObject({
       closeCode: 1008,
       closeReason:
-        "no common API revision: server speaks 0 to 48, client needs 9000 to 9999; update the server",
+        "no common API revision: server speaks 0 to 48, client needs 9999 to 9999; update the server",
     });
   });
 
@@ -288,7 +289,7 @@ describe("handshake", () => {
       Effect.gen(function* () {
         const [clientEnd, serverEnd] = yield* memoryPair;
         yield* fakeServer(serverEnd, (frame, self) => {
-          if (frame.type === "hello") self.send(welcomeFrame({ api_revision: 40 }));
+          if (frame.type === "hello") self.send(welcomeFrame({ api_revision: API_REVISION - 1 }));
         });
         const outside = yield* Effect.flip(connect(clientEnd));
 
@@ -297,14 +298,12 @@ describe("handshake", () => {
         const silent = yield* Effect.flip(connect(silentClient, { handshakeTimeout: "20 millis" }));
 
         const [unused] = yield* memoryPair;
-        const misconfigured = yield* Effect.flip(
-          connect(unused, { apiRevision: 40, apiMinRevision: 48 }),
-        );
+        const misconfigured = yield* Effect.flip(connect(unused, { apiRevision: -1 }));
         return { outside, silent, misconfigured };
       }),
     );
     expect(result.outside).toBeInstanceOf(ProtocolViolation);
-    expect(result.outside.message).toContain("API revision 40");
+    expect(result.outside.message).toContain(`API revision ${API_REVISION - 1}`);
     expect(result.silent).toBeInstanceOf(RexHandshakeFailed);
     expect(result.misconfigured._tag).toBe("ConfigError");
   });
