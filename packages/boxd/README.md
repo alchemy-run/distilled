@@ -91,8 +91,9 @@ a terminal (`tty: true`), write `{ windowChange: true, cols, rows }`.
 uploads have `finish()`, which returns the server's response, in place of
 `end()` and `output()`.
 
-These calls need HTTP/2, so they run in Node and Bun with the layer above, and
-not yet in a Worker. Every other operation works over plain `fetch`.
+These calls need HTTP/2. In a Worker, provide the layer of
+`@distilled.cloud/core/grpc-transport-cloudflare-http2` in place of `NodeHttp2`.
+Every other operation works over plain `fetch`.
 
 Not in this SDK yet:
 

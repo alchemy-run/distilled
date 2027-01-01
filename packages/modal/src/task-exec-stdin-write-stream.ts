@@ -27,8 +27,8 @@ export * from "./services/task_exec_stdin_write_stream.ts";
 /**
  * One call to the command router at `access`, from
  * `sandboxGetCommandRouterAccess`. It opens with the layer, and closing the
- * layer's scope cancels it. It needs Node or Bun: the HTTP/2 transport for
- * Workers can't send while it receives.
+ * layer's scope cancels it. It picks the HTTP/2 transport of the runtime: Node,
+ * Bun or a Worker.
  */
 export const connect = (
   access: RouterAccess,

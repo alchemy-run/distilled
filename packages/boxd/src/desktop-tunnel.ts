@@ -3,8 +3,9 @@
  * {@link connect} opens the call, as a layer -- hand-written. The operations on
  * it are generated from boxd's `api.proto`.
  *
- * It needs a gRPC transport that sends while it receives
- * (`@distilled.cloud/core/grpc-transport-node-http2`).
+ * It needs a gRPC transport that sends while it receives:
+ * `@distilled.cloud/core/grpc-transport-node-http2` in Node and Bun,
+ * `@distilled.cloud/core/grpc-transport-cloudflare-http2` in a Worker.
  *
  * @example
  * ```ts

@@ -731,7 +731,7 @@ const grpcMethods = <RestError, Requirements, ParseError, StatusError>(
         const client = Context.get(context, GrpcTransport);
         if (options.web || client === undefined || !canSendWhileReceiving(client)) {
           return sdkFailure(
-            "this call sends while it receives, which needs a gRPC transport that can, such as @distilled.cloud/core/grpc-transport-node-http2",
+            "this call sends while it receives, which needs a gRPC transport that can: @distilled.cloud/core/grpc-transport-node-http2, or grpc-transport-cloudflare-http2 in a Worker",
           );
         }
         const ms = deadlineMillis(context);
