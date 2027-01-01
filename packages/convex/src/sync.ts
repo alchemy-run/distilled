@@ -2,6 +2,7 @@
 
 import * as Duplex from "@distilled.cloud/core/duplex";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import { SchemaMismatch, withholdActual } from "@distilled.cloud/core/response-validation";
 import { closeOf, openWebSocket, toWebSocketUrl } from "@distilled.cloud/core/websocket";
 import * as Clock from "effect/Clock";
@@ -49,16 +50,14 @@ export function connect(options?: { readonly url?: string }) {
     SyncConnection,
     Effect.gen(function* () {
       const deploymentUrl = options?.url ?? (yield* Effect.flatten(Credentials)).deploymentUrl;
-      if (
-        !deploymentUrl ||
-        !/^https?:\/\//i.test(deploymentUrl) ||
-        !URL.canParse(deploymentUrl) ||
-        /[?#]/.test(deploymentUrl)
-      )
+      if (!deploymentUrl)
         return yield* Effect.fail(
-          new ConfigError({ message: "Convex sync requires an HTTP or HTTPS deployment URL" }),
+          new ConfigError({
+            message: "Pass a deployment URL to Sync.connect or Convex.fromDeployment",
+          }),
         );
-      const url = toWebSocketUrl(deploymentUrl.replace(/\/+$/, "")) + "/api/1.52.0/sync";
+      const baseUrl = yield* checkBaseUrl("Convex deployment url", deploymentUrl);
+      const url = toWebSocketUrl(baseUrl) + "/api/1.52.0/sync";
       const closed = socketFailure("Closed");
       const socket = yield* openWebSocket(url).pipe(Effect.mapError(socketFailure("OpenFailed")));
       const clientTs = yield* Clock.currentTimeMillis;
