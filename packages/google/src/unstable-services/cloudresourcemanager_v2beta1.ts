@@ -452,7 +452,7 @@ export const listFolders: API.PaginatedOperationMethod<
   ListFoldersResponse,
   ListFoldersError,
   GcpOpContext,
-  ListFoldersResponse
+  Folder
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(120, __c15, 0) as any as S.Schema<ListFoldersRequest>,
   output: __S(129, __c16, 1) as any as S.Schema<ListFoldersResponse>,
@@ -462,7 +462,7 @@ export const listFolders: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListFolders",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "folders" } as const,
 })) as any;
 
 export type MoveFoldersError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;

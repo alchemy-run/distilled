@@ -753,7 +753,7 @@ export const listDocuments: API.PaginatedOperationMethod<
   ListDocumentsResponse,
   ListDocumentsError,
   GcpOpContext,
-  ListDocumentsResponse
+  Document
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(64, __c2, 0) as any as S.Schema<ListDocumentsRequest>,
   output: __S(66, __c2, 2) as any as S.Schema<ListDocumentsResponse>,
@@ -763,7 +763,11 @@ export const listDocuments: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListDocuments",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "documents",
+  } as const,
 })) as any;
 
 export type ListDocumentsReviewsError = NotFound | Forbidden | GcpOpError;
@@ -773,7 +777,7 @@ export const listDocumentsReviews: API.PaginatedOperationMethod<
   ListReviewsResponse,
   ListDocumentsReviewsError,
   GcpOpContext,
-  ListReviewsResponse
+  Review
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(96, __c3, 0) as any as S.Schema<ListDocumentsReviewsRequest>,
   output: __S(98, __c3, 2) as any as S.Schema<ListReviewsResponse>,
@@ -783,7 +787,7 @@ export const listDocumentsReviews: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListDocumentsReviews",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "reviews" } as const,
 })) as any;
 
 export type UploadMediaError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;

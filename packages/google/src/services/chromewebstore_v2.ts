@@ -466,7 +466,7 @@ export const fetchReviewsPublishersItems: API.PaginatedOperationMethod<
   FetchItemReviewsResponse,
   FetchReviewsPublishersItemsError,
   GcpOpContext,
-  FetchItemReviewsResponse
+  Review
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(40, __c5, 0) as any as S.Schema<FetchReviewsPublishersItemsRequest>,
   output: __S(44, __c5, 4) as any as S.Schema<FetchItemReviewsResponse>,
@@ -476,7 +476,7 @@ export const fetchReviewsPublishersItems: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "FetchReviewsPublishersItems",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "reviews" } as const,
 })) as any;
 
 export type FetchStatusPublishersItemsError = NotFound | Forbidden | GcpOpError;
@@ -540,7 +540,7 @@ export const queryMetricsPublishersItems: API.PaginatedOperationMethod<
   QueryItemMetricsResponse,
   QueryMetricsPublishersItemsError,
   GcpOpContext,
-  QueryItemMetricsResponse
+  MetricRow
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(81, __c10, 1) as any as S.Schema<QueryMetricsPublishersItemsRequest>,
   output: __S(87, __c10, 7) as any as S.Schema<QueryItemMetricsResponse>,
@@ -550,7 +550,11 @@ export const queryMetricsPublishersItems: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "QueryMetricsPublishersItems",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "metricRows",
+  } as const,
 })) as any;
 
 export type RollbackPublishersItemsError =

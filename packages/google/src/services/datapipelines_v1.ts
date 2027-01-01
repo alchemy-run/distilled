@@ -540,7 +540,7 @@ export const listProjectsLocationsPipelines: API.PaginatedOperationMethod<
   GoogleCloudDatapipelinesV1ListPipelinesResponse,
   ListProjectsLocationsPipelinesError,
   GcpOpContext,
-  GoogleCloudDatapipelinesV1ListPipelinesResponse
+  GoogleCloudDatapipelinesV1Pipeline
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(112, __c7, 0) as any as S.Schema<ListProjectsLocationsPipelinesRequest>,
   output: __S(114, __c7, 2) as any as S.Schema<GoogleCloudDatapipelinesV1ListPipelinesResponse>,
@@ -550,7 +550,11 @@ export const listProjectsLocationsPipelines: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsPipelines",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "pipelines",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsPipelinesJobsError = NotFound | Forbidden | GcpOpError;
@@ -560,7 +564,7 @@ export const listProjectsLocationsPipelinesJobs: API.PaginatedOperationMethod<
   GoogleCloudDatapipelinesV1ListJobsResponse,
   ListProjectsLocationsPipelinesJobsError,
   GcpOpContext,
-  GoogleCloudDatapipelinesV1ListJobsResponse
+  GoogleCloudDatapipelinesV1Job
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(128, __c8, 0) as any as S.Schema<ListProjectsLocationsPipelinesJobsRequest>,
   output: __S(130, __c8, 2) as any as S.Schema<GoogleCloudDatapipelinesV1ListJobsResponse>,
@@ -570,7 +574,7 @@ export const listProjectsLocationsPipelinesJobs: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsPipelinesJobs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "jobs" } as const,
 })) as any;
 
 export type PatchProjectsLocationsPipelinesError =

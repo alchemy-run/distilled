@@ -3062,7 +3062,7 @@ export type BackupRunList = Array<BackupRun>;
 /** Backup run list results. */
 export interface BackupRunsListResponse {
   /** A list of backup runs in reverse chronological order of the enqueued time. */
-  items: BackupRunList;
+  items?: BackupRunList | undefined;
   /** This is always `sql#backupRunsList`. */
   kind?: string | undefined;
   /** The continuation token, used to page through large result sets. Provide this value in a subsequent request to return the next page of results. */
@@ -3343,7 +3343,7 @@ export interface InstancesListResponse {
   /** This is always `sql#instancesList`. */
   kind?: string | undefined;
   /** List of database instance resources. */
-  items: DatabaseInstanceList;
+  items?: DatabaseInstanceList | undefined;
   /** List of warnings that occurred while handling the request. */
   warnings?: ApiWarningList | undefined;
   /** The continuation token, used to page through large result sets. Provide this value in a subsequent request to return the next page of results. */
@@ -3367,7 +3367,7 @@ export type OperationList = Array<Operation>;
 /** Operations list response. */
 export interface OperationsListResponse {
   /** List of operation resources. */
-  items: OperationList;
+  items?: OperationList | undefined;
   /** The continuation token, used to page through large result sets. Provide this value in a subsequent request to return the next page of results. */
   nextPageToken?: string | undefined;
   /** This is always `sql#operationsList`. */
@@ -5148,7 +5148,7 @@ export const listBlueGreenDeployments: API.PaginatedOperationMethod<
   ListBlueGreenDeploymentsResponse,
   ListBlueGreenDeploymentsError,
   GcpOpContext,
-  ListBlueGreenDeploymentsResponse
+  BlueGreenDeployment
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1792, __c56, 0) as any as S.Schema<ListBlueGreenDeploymentsRequest>,
   output: __S(1794, __c56, 2) as any as S.Schema<ListBlueGreenDeploymentsResponse>,
@@ -5158,7 +5158,11 @@ export const listBlueGreenDeployments: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBlueGreenDeployments",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "blueGreenDeployments",
+  } as const,
 })) as any;
 
 export type ListCustomerManagedCertificatesError = NotFound | Forbidden | GcpOpError;
@@ -8090,7 +8094,7 @@ function __c53(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(1697, __c53, 1),
+          items: S.optional(__S(1697, __c53, 1)),
           kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
         }),
@@ -8348,7 +8352,7 @@ function __c63(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          items: __S(2017, __c63, 1),
+          items: S.optional(__S(2017, __c63, 1)),
           warnings: S.optional(__S(1760, __c55, 0)),
           nextPageToken: S.optional(S.String),
         }),
@@ -8379,7 +8383,7 @@ function __c64(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(2049, __c64, 1),
+          items: S.optional(__S(2049, __c64, 1)),
           nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
         }),

@@ -949,7 +949,7 @@ export const listProjectsAgentPools: API.PaginatedOperationMethod<
   ListAgentPoolsResponse,
   ListProjectsAgentPoolsError,
   GcpOpContext,
-  ListAgentPoolsResponse
+  AgentPool
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(160, __c5, 0) as any as S.Schema<ListProjectsAgentPoolsRequest>,
   output: __S(162, __c5, 2) as any as S.Schema<ListAgentPoolsResponse>,
@@ -960,7 +960,11 @@ export const listProjectsAgentPools: API.PaginatedOperationMethod<
   telemetry: TELEMETRY,
   span: "ListProjectsAgentPools",
   retryPolicy: { maxAttempts: 5, baseMs: 1000, capMs: 60000, factor: 2 },
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "agentPools",
+  } as const,
 })) as any;
 
 export type ListTransferJobsError = NotFound | Forbidden | ServiceDisabled | GcpOpError;
@@ -970,7 +974,7 @@ export const listTransferJobs: API.PaginatedOperationMethod<
   ListTransferJobsResponse,
   ListTransferJobsError,
   GcpOpContext,
-  ListTransferJobsResponse
+  TransferJob
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<ListTransferJobsRequest>,
   output: __S(194, __c6, 2) as any as S.Schema<ListTransferJobsResponse>,
@@ -981,7 +985,11 @@ export const listTransferJobs: API.PaginatedOperationMethod<
   telemetry: TELEMETRY,
   span: "ListTransferJobs",
   retryPolicy: { maxAttempts: 5, baseMs: 1000, capMs: 60000, factor: 2 },
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "transferJobs",
+  } as const,
 })) as any;
 
 export type ListTransferOperationsError = NotFound | Forbidden | ServiceDisabled | GcpOpError;
@@ -991,7 +999,7 @@ export const listTransferOperations: API.PaginatedOperationMethod<
   ListOperationsResponse,
   ListTransferOperationsError,
   GcpOpContext,
-  ListOperationsResponse
+  Operation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<ListTransferOperationsRequest>,
   output: __S(226, __c7, 2) as any as S.Schema<ListOperationsResponse>,
@@ -1001,7 +1009,11 @@ export const listTransferOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListTransferOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type PatchProjectsAgentPoolsError =

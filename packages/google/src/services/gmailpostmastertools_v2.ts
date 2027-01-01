@@ -773,7 +773,7 @@ export const listDomains: API.PaginatedOperationMethod<
   ListDomainsResponse,
   ListDomainsError,
   GcpOpContext,
-  ListDomainsResponse
+  Domain
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(128, __c4, 0) as any as S.Schema<ListDomainsRequest>,
   output: __S(130, __c4, 2) as any as S.Schema<ListDomainsResponse>,
@@ -783,7 +783,7 @@ export const listDomains: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListDomains",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "domains" } as const,
 })) as any;
 
 export type ListDomainsUsersError = NotFound | Forbidden | InsufficientScopes | GcpOpError;
@@ -793,7 +793,7 @@ export const listDomainsUsers: API.PaginatedOperationMethod<
   ListUsersResponse,
   ListDomainsUsersError,
   GcpOpContext,
-  ListUsersResponse
+  User
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(160, __c5, 0) as any as S.Schema<ListDomainsUsersRequest>,
   output: __S(162, __c5, 2) as any as S.Schema<ListUsersResponse>,
@@ -803,7 +803,7 @@ export const listDomainsUsers: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListDomainsUsers",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "users" } as const,
 })) as any;
 
 export type PatchDomainsUsersError =

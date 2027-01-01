@@ -1603,7 +1603,7 @@ export const listAccountsProducts: API.PaginatedOperationMethod<
   ListProductsResponse,
   ListAccountsProductsError,
   GcpOpContext,
-  ListProductsResponse
+  Product
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<ListAccountsProductsRequest>,
   output: __S(226, __c7, 2) as any as S.Schema<ListProductsResponse>,
@@ -1613,7 +1613,7 @@ export const listAccountsProducts: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsProducts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "products" } as const,
 })) as any;
 
 export type PatchAccountsProductInputsError =

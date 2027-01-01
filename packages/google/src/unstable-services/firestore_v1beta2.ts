@@ -432,7 +432,7 @@ export const listProjectsDatabasesCollectionGroupsFields: API.PaginatedOperation
   GoogleFirestoreAdminV1beta2ListFieldsResponse,
   ListProjectsDatabasesCollectionGroupsFieldsError,
   GcpOpContext,
-  GoogleFirestoreAdminV1beta2ListFieldsResponse
+  GoogleFirestoreAdminV1beta2Field
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<ListProjectsDatabasesCollectionGroupsFieldsRequest>,
   output: __S(2, __c0, 2) as any as S.Schema<GoogleFirestoreAdminV1beta2ListFieldsResponse>,
@@ -442,7 +442,7 @@ export const listProjectsDatabasesCollectionGroupsFields: API.PaginatedOperation
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsDatabasesCollectionGroupsFields",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "fields" } as const,
 })) as any;
 
 export type ListProjectsDatabasesCollectionGroupsIndexesError = NotFound | Forbidden | GcpOpError;
@@ -452,7 +452,7 @@ export const listProjectsDatabasesCollectionGroupsIndexes: API.PaginatedOperatio
   GoogleFirestoreAdminV1beta2ListIndexesResponse,
   ListProjectsDatabasesCollectionGroupsIndexesError,
   GcpOpContext,
-  GoogleFirestoreAdminV1beta2ListIndexesResponse
+  GoogleFirestoreAdminV1beta2Index
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(4, __c1, 0) as any as S.Schema<ListProjectsDatabasesCollectionGroupsIndexesRequest>,
   output: __S(5, __c1, 1) as any as S.Schema<GoogleFirestoreAdminV1beta2ListIndexesResponse>,
@@ -462,7 +462,7 @@ export const listProjectsDatabasesCollectionGroupsIndexes: API.PaginatedOperatio
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsDatabasesCollectionGroupsIndexes",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "indexes" } as const,
 })) as any;
 
 export type PatchProjectsDatabasesCollectionGroupsFieldsError =

@@ -1493,7 +1493,7 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   ListLocationsResponse,
   ListProjectsLocationsError,
   GcpOpContext,
-  ListLocationsResponse
+  Location
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(544, __c34, 0) as any as S.Schema<ListProjectsLocationsRequest>,
   output: __S(546, __c34, 2) as any as S.Schema<ListLocationsResponse>,
@@ -1503,7 +1503,11 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "locations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsBackupsError = NotFound | Forbidden | GcpOpError;
@@ -1513,7 +1517,7 @@ export const listProjectsLocationsBackups: API.PaginatedOperationMethod<
   ListBackupsResponse,
   ListProjectsLocationsBackupsError,
   GcpOpContext,
-  ListBackupsResponse
+  Backup
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(560, __c35, 0) as any as S.Schema<ListProjectsLocationsBackupsRequest>,
   output: __S(562, __c35, 2) as any as S.Schema<ListBackupsResponse>,
@@ -1523,7 +1527,7 @@ export const listProjectsLocationsBackups: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsBackups",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "backups" } as const,
 })) as any;
 
 export type ListProjectsLocationsOperationsError = NotFound | Forbidden | GcpOpError;
@@ -1533,7 +1537,7 @@ export const listProjectsLocationsOperations: API.PaginatedOperationMethod<
   ListOperationsResponse,
   ListProjectsLocationsOperationsError,
   GcpOpContext,
-  ListOperationsResponse
+  Operation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(576, __c36, 0) as any as S.Schema<ListProjectsLocationsOperationsRequest>,
   output: __S(578, __c36, 2) as any as S.Schema<ListOperationsResponse>,
@@ -1543,7 +1547,11 @@ export const listProjectsLocationsOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsSecretsError = NotFound | Forbidden | GcpOpError;
@@ -1553,7 +1561,7 @@ export const listProjectsLocationsSecrets: API.PaginatedOperationMethod<
   ListSecretsResponse,
   ListProjectsLocationsSecretsError,
   GcpOpContext,
-  ListSecretsResponse
+  Secret
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(592, __c37, 0) as any as S.Schema<ListProjectsLocationsSecretsRequest>,
   output: __S(609, __c38, 1) as any as S.Schema<ListSecretsResponse>,
@@ -1563,7 +1571,7 @@ export const listProjectsLocationsSecrets: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsSecrets",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "secrets" } as const,
 })) as any;
 
 export type ListProjectsLocationsSecretsVersionsError = NotFound | Forbidden | GcpOpError;
@@ -1573,7 +1581,7 @@ export const listProjectsLocationsSecretsVersions: API.PaginatedOperationMethod<
   ListSecretVersionsResponse,
   ListProjectsLocationsSecretsVersionsError,
   GcpOpContext,
-  ListSecretVersionsResponse
+  SecretVersion
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(624, __c39, 0) as any as S.Schema<ListProjectsLocationsSecretsVersionsRequest>,
   output: __S(641, __c40, 1) as any as S.Schema<ListSecretVersionsResponse>,
@@ -1583,7 +1591,7 @@ export const listProjectsLocationsSecretsVersions: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsSecretsVersions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "versions" } as const,
 })) as any;
 
 export type ListProjectsSecretsError = NotFound | Forbidden | GcpOpError;
@@ -1593,7 +1601,7 @@ export const listProjectsSecrets: API.PaginatedOperationMethod<
   ListSecretsResponse,
   ListProjectsSecretsError,
   GcpOpContext,
-  ListSecretsResponse
+  Secret
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(656, __c41, 0) as any as S.Schema<ListProjectsSecretsRequest>,
   output: __S(609, __c38, 1) as any as S.Schema<ListSecretsResponse>,
@@ -1603,7 +1611,7 @@ export const listProjectsSecrets: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsSecrets",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "secrets" } as const,
 })) as any;
 
 export type ListProjectsSecretsVersionsError = NotFound | Forbidden | GcpOpError;
@@ -1613,7 +1621,7 @@ export const listProjectsSecretsVersions: API.PaginatedOperationMethod<
   ListSecretVersionsResponse,
   ListProjectsSecretsVersionsError,
   GcpOpContext,
-  ListSecretVersionsResponse
+  SecretVersion
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(672, __c42, 0) as any as S.Schema<ListProjectsSecretsVersionsRequest>,
   output: __S(641, __c40, 1) as any as S.Schema<ListSecretVersionsResponse>,
@@ -1623,7 +1631,7 @@ export const listProjectsSecretsVersions: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsSecretsVersions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "versions" } as const,
 })) as any;
 
 export type PatchProjectsLocationsBackupsError =

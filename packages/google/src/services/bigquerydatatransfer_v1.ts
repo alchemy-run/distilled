@@ -1390,7 +1390,7 @@ export const listProjectsDataSources: API.PaginatedOperationMethod<
   ListDataSourcesResponse,
   ListProjectsDataSourcesError,
   GcpOpContext,
-  ListDataSourcesResponse
+  DataSource
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(288, __c18, 0) as any as S.Schema<ListProjectsDataSourcesRequest>,
   output: __S(305, __c19, 1) as any as S.Schema<ListDataSourcesResponse>,
@@ -1400,7 +1400,11 @@ export const listProjectsDataSources: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsDataSources",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "dataSources",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsError = NotFound | Forbidden | GcpOpError;
@@ -1410,7 +1414,7 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   ListLocationsResponse,
   ListProjectsLocationsError,
   GcpOpContext,
-  ListLocationsResponse
+  Location
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(320, __c20, 0) as any as S.Schema<ListProjectsLocationsRequest>,
   output: __S(322, __c20, 2) as any as S.Schema<ListLocationsResponse>,
@@ -1420,7 +1424,11 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "locations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsDataSourcesError = NotFound | Forbidden | GcpOpError;
@@ -1430,7 +1438,7 @@ export const listProjectsLocationsDataSources: API.PaginatedOperationMethod<
   ListDataSourcesResponse,
   ListProjectsLocationsDataSourcesError,
   GcpOpContext,
-  ListDataSourcesResponse
+  DataSource
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(336, __c21, 0) as any as S.Schema<ListProjectsLocationsDataSourcesRequest>,
   output: __S(305, __c19, 1) as any as S.Schema<ListDataSourcesResponse>,
@@ -1440,7 +1448,11 @@ export const listProjectsLocationsDataSources: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsDataSources",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "dataSources",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsTransferConfigsError = NotFound | Forbidden | GcpOpError;
@@ -1450,7 +1462,7 @@ export const listProjectsLocationsTransferConfigs: API.PaginatedOperationMethod<
   ListTransferConfigsResponse,
   ListProjectsLocationsTransferConfigsError,
   GcpOpContext,
-  ListTransferConfigsResponse
+  TransferConfig
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(352, __c22, 0) as any as S.Schema<ListProjectsLocationsTransferConfigsRequest>,
   output: __S(369, __c23, 1) as any as S.Schema<ListTransferConfigsResponse>,
@@ -1460,7 +1472,11 @@ export const listProjectsLocationsTransferConfigs: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsTransferConfigs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "transferConfigs",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsTransferConfigsRunsError = NotFound | Forbidden | GcpOpError;
@@ -1470,7 +1486,7 @@ export const listProjectsLocationsTransferConfigsRuns: API.PaginatedOperationMet
   ListTransferRunsResponse,
   ListProjectsLocationsTransferConfigsRunsError,
   GcpOpContext,
-  ListTransferRunsResponse
+  TransferRun
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(384, __c24, 0) as any as S.Schema<ListProjectsLocationsTransferConfigsRunsRequest>,
   output: __S(416, __c26, 0) as any as S.Schema<ListTransferRunsResponse>,
@@ -1480,7 +1496,11 @@ export const listProjectsLocationsTransferConfigsRuns: API.PaginatedOperationMet
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsTransferConfigsRuns",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "transferRuns",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsTransferConfigsRunsTransferLogsError =
@@ -1493,7 +1513,7 @@ export const listProjectsLocationsTransferConfigsRunsTransferLogs: API.Paginated
   ListTransferLogsResponse,
   ListProjectsLocationsTransferConfigsRunsTransferLogsError,
   GcpOpContext,
-  ListTransferLogsResponse
+  TransferMessage
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     448,
@@ -1507,7 +1527,11 @@ export const listProjectsLocationsTransferConfigsRunsTransferLogs: API.Paginated
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsTransferConfigsRunsTransferLogs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "transferMessages",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsTransferConfigsTransferResourcesError =
@@ -1520,7 +1544,7 @@ export const listProjectsLocationsTransferConfigsTransferResources: API.Paginate
   ListTransferResourcesResponse,
   ListProjectsLocationsTransferConfigsTransferResourcesError,
   GcpOpContext,
-  ListTransferResourcesResponse
+  TransferResource
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     480,
@@ -1534,7 +1558,11 @@ export const listProjectsLocationsTransferConfigsTransferResources: API.Paginate
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsTransferConfigsTransferResources",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "transferResources",
+  } as const,
 })) as any;
 
 export type ListProjectsTransferConfigsError = NotFound | Forbidden | GcpOpError;
@@ -1544,7 +1572,7 @@ export const listProjectsTransferConfigs: API.PaginatedOperationMethod<
   ListTransferConfigsResponse,
   ListProjectsTransferConfigsError,
   GcpOpContext,
-  ListTransferConfigsResponse
+  TransferConfig
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(512, __c32, 0) as any as S.Schema<ListProjectsTransferConfigsRequest>,
   output: __S(369, __c23, 1) as any as S.Schema<ListTransferConfigsResponse>,
@@ -1554,7 +1582,11 @@ export const listProjectsTransferConfigs: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsTransferConfigs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "transferConfigs",
+  } as const,
 })) as any;
 
 export type ListProjectsTransferConfigsRunsError = NotFound | Forbidden | GcpOpError;
@@ -1564,7 +1596,7 @@ export const listProjectsTransferConfigsRuns: API.PaginatedOperationMethod<
   ListTransferRunsResponse,
   ListProjectsTransferConfigsRunsError,
   GcpOpContext,
-  ListTransferRunsResponse
+  TransferRun
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(528, __c33, 0) as any as S.Schema<ListProjectsTransferConfigsRunsRequest>,
   output: __S(416, __c26, 0) as any as S.Schema<ListTransferRunsResponse>,
@@ -1574,7 +1606,11 @@ export const listProjectsTransferConfigsRuns: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsTransferConfigsRuns",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "transferRuns",
+  } as const,
 })) as any;
 
 export type ListProjectsTransferConfigsRunsTransferLogsError = NotFound | Forbidden | GcpOpError;
@@ -1584,7 +1620,7 @@ export const listProjectsTransferConfigsRunsTransferLogs: API.PaginatedOperation
   ListTransferLogsResponse,
   ListProjectsTransferConfigsRunsTransferLogsError,
   GcpOpContext,
-  ListTransferLogsResponse
+  TransferMessage
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(544, __c34, 0) as any as S.Schema<ListProjectsTransferConfigsRunsTransferLogsRequest>,
   output: __S(466, __c29, 2) as any as S.Schema<ListTransferLogsResponse>,
@@ -1594,7 +1630,11 @@ export const listProjectsTransferConfigsRunsTransferLogs: API.PaginatedOperation
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsTransferConfigsRunsTransferLogs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "transferMessages",
+  } as const,
 })) as any;
 
 export type ListProjectsTransferConfigsTransferResourcesError = NotFound | Forbidden | GcpOpError;
@@ -1604,7 +1644,7 @@ export const listProjectsTransferConfigsTransferResources: API.PaginatedOperatio
   ListTransferResourcesResponse,
   ListProjectsTransferConfigsTransferResourcesError,
   GcpOpContext,
-  ListTransferResourcesResponse
+  TransferResource
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(560, __c35, 0) as any as S.Schema<ListProjectsTransferConfigsTransferResourcesRequest>,
   output: __S(497, __c31, 1) as any as S.Schema<ListTransferResourcesResponse>,
@@ -1614,7 +1654,11 @@ export const listProjectsTransferConfigsTransferResources: API.PaginatedOperatio
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsTransferConfigsTransferResources",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "transferResources",
+  } as const,
 })) as any;
 
 export type PatchProjectsLocationsTransferConfigsError =

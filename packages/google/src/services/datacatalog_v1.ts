@@ -816,7 +816,7 @@ export const listProjectsLocationsTaxonomies: API.PaginatedOperationMethod<
   GoogleCloudDatacatalogV1ListTaxonomiesResponse,
   ListProjectsLocationsTaxonomiesError,
   GcpOpContext,
-  GoogleCloudDatacatalogV1ListTaxonomiesResponse
+  GoogleCloudDatacatalogV1Taxonomy
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(40, __c10, 0) as any as S.Schema<ListProjectsLocationsTaxonomiesRequest>,
   output: __S(41, __c10, 1) as any as S.Schema<GoogleCloudDatacatalogV1ListTaxonomiesResponse>,
@@ -826,7 +826,11 @@ export const listProjectsLocationsTaxonomies: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsTaxonomies",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "taxonomies",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsTaxonomiesPolicyTagsError = NotFound | Forbidden | GcpOpError;
@@ -836,7 +840,7 @@ export const listProjectsLocationsTaxonomiesPolicyTags: API.PaginatedOperationMe
   GoogleCloudDatacatalogV1ListPolicyTagsResponse,
   ListProjectsLocationsTaxonomiesPolicyTagsError,
   GcpOpContext,
-  GoogleCloudDatacatalogV1ListPolicyTagsResponse
+  GoogleCloudDatacatalogV1PolicyTag
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(44, __c11, 0) as any as S.Schema<ListProjectsLocationsTaxonomiesPolicyTagsRequest>,
   output: __S(46, __c11, 2) as any as S.Schema<GoogleCloudDatacatalogV1ListPolicyTagsResponse>,
@@ -846,7 +850,11 @@ export const listProjectsLocationsTaxonomiesPolicyTags: API.PaginatedOperationMe
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsTaxonomiesPolicyTags",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "policyTags",
+  } as const,
 })) as any;
 
 export type PatchProjectsLocationsTaxonomiesError =

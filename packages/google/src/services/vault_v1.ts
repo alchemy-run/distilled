@@ -1543,7 +1543,7 @@ export const listMatters: API.PaginatedOperationMethod<
   ListMattersResponse,
   ListMattersError,
   GcpOpContext,
-  ListMattersResponse
+  Matter
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(320, __c20, 0) as any as S.Schema<ListMattersRequest>,
   output: __S(322, __c20, 2) as any as S.Schema<ListMattersResponse>,
@@ -1553,7 +1553,7 @@ export const listMatters: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListMatters",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "matters" } as const,
 })) as any;
 
 export type ListMattersExportsError = NotFound | Forbidden | VaultScopeInsufficient | GcpOpError;
@@ -1563,7 +1563,7 @@ export const listMattersExports: API.PaginatedOperationMethod<
   ListExportsResponse,
   ListMattersExportsError,
   GcpOpContext,
-  ListExportsResponse
+  Export
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(336, __c21, 0) as any as S.Schema<ListMattersExportsRequest>,
   output: __S(338, __c21, 2) as any as S.Schema<ListExportsResponse>,
@@ -1573,7 +1573,7 @@ export const listMattersExports: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListMattersExports",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "exports" } as const,
 })) as any;
 
 export type ListMattersHoldsError = NotFound | Forbidden | VaultScopeInsufficient | GcpOpError;
@@ -1583,7 +1583,7 @@ export const listMattersHolds: API.PaginatedOperationMethod<
   ListHoldsResponse,
   ListMattersHoldsError,
   GcpOpContext,
-  ListHoldsResponse
+  Hold
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(352, __c22, 0) as any as S.Schema<ListMattersHoldsRequest>,
   output: __S(354, __c22, 2) as any as S.Schema<ListHoldsResponse>,
@@ -1593,7 +1593,7 @@ export const listMattersHolds: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListMattersHolds",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "holds" } as const,
 })) as any;
 
 export type ListMattersHoldsAccountsError =
@@ -1629,7 +1629,7 @@ export const listMattersSavedQueries: API.PaginatedOperationMethod<
   ListSavedQueriesResponse,
   ListMattersSavedQueriesError,
   GcpOpContext,
-  ListSavedQueriesResponse
+  SavedQuery
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(384, __c24, 0) as any as S.Schema<ListMattersSavedQueriesRequest>,
   output: __S(386, __c24, 2) as any as S.Schema<ListSavedQueriesResponse>,
@@ -1639,7 +1639,11 @@ export const listMattersSavedQueries: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListMattersSavedQueries",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "savedQueries",
+  } as const,
 })) as any;
 
 export type ListOperationsError = NotFound | Forbidden | GcpOpError;
@@ -1649,7 +1653,7 @@ export const listOperations: API.PaginatedOperationMethod<
   ListOperationsResponse,
   ListOperationsError,
   GcpOpContext,
-  ListOperationsResponse
+  Operation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(400, __c25, 0) as any as S.Schema<ListOperationsRequest>,
   output: __S(402, __c25, 2) as any as S.Schema<ListOperationsResponse>,
@@ -1659,7 +1663,11 @@ export const listOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type RemoveHeldAccountsMattersHoldsError =

@@ -1308,7 +1308,7 @@ export const listAnomalies: API.PaginatedOperationMethod<
   GooglePlayDeveloperReportingV1alpha1ListAnomaliesResponse,
   ListAnomaliesError,
   GcpOpContext,
-  GooglePlayDeveloperReportingV1alpha1ListAnomaliesResponse
+  GooglePlayDeveloperReportingV1alpha1Anomaly
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(40, __c5, 0) as any as S.Schema<ListAnomaliesRequest>,
   output: __S(
@@ -1322,7 +1322,11 @@ export const listAnomalies: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAnomalies",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "anomalies",
+  } as const,
 })) as any;
 
 export type QueryVitalsAnonrssandswapmemoryusageError =
@@ -1587,7 +1591,7 @@ export const searchApps: API.PaginatedOperationMethod<
   GooglePlayDeveloperReportingV1alpha1SearchAccessibleAppsResponse,
   SearchAppsError,
   GcpOpContext,
-  GooglePlayDeveloperReportingV1alpha1SearchAccessibleAppsResponse
+  GooglePlayDeveloperReportingV1alpha1App
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(176, __c22, 0) as any as S.Schema<SearchAppsRequest>,
   output: __S(
@@ -1601,7 +1605,7 @@ export const searchApps: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchApps",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "apps" } as const,
 })) as any;
 
 export type SearchVitalsErrorsIssuesError = NotFound | Forbidden | GcpOpError;
@@ -1611,7 +1615,7 @@ export const searchVitalsErrorsIssues: API.PaginatedOperationMethod<
   GooglePlayDeveloperReportingV1alpha1SearchErrorIssuesResponse,
   SearchVitalsErrorsIssuesError,
   GcpOpContext,
-  GooglePlayDeveloperReportingV1alpha1SearchErrorIssuesResponse
+  GooglePlayDeveloperReportingV1alpha1ErrorIssue
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(184, __c23, 0) as any as S.Schema<SearchVitalsErrorsIssuesRequest>,
   output: __S(
@@ -1625,7 +1629,11 @@ export const searchVitalsErrorsIssues: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchVitalsErrorsIssues",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "errorIssues",
+  } as const,
 })) as any;
 
 export type SearchVitalsErrorsReportsError = NotFound | Forbidden | GcpOpError;
@@ -1635,7 +1643,7 @@ export const searchVitalsErrorsReports: API.PaginatedOperationMethod<
   GooglePlayDeveloperReportingV1alpha1SearchErrorReportsResponse,
   SearchVitalsErrorsReportsError,
   GcpOpContext,
-  GooglePlayDeveloperReportingV1alpha1SearchErrorReportsResponse
+  GooglePlayDeveloperReportingV1alpha1ErrorReport
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(200, __c25, 0) as any as S.Schema<SearchVitalsErrorsReportsRequest>,
   output: __S(
@@ -1649,7 +1657,11 @@ export const searchVitalsErrorsReports: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchVitalsErrorsReports",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "errorReports",
+  } as const,
 })) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.

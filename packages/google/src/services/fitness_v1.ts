@@ -641,7 +641,7 @@ export const getUsersDataSourcesDatasets: API.PaginatedOperationMethod<
   Dataset,
   GetUsersDataSourcesDatasetsError,
   GcpOpContext,
-  Dataset
+  DataPoint
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<GetUsersDataSourcesDatasetsRequest>,
   output: __S(144, __c9, 0) as any as S.Schema<Dataset>,
@@ -651,7 +651,7 @@ export const getUsersDataSourcesDatasets: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetUsersDataSourcesDatasets",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "point" } as const,
 })) as any;
 
 export type ListUsersDataSourcesError = NotFound | Forbidden | GcpOpError;

@@ -861,7 +861,7 @@ export const listFormsResponses: API.PaginatedOperationMethod<
   ListFormResponsesResponse,
   ListFormsResponsesError,
   GcpOpContext,
-  ListFormResponsesResponse
+  FormResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<ListFormsResponsesRequest>,
   output: __S(2, __c0, 2) as any as S.Schema<ListFormResponsesResponse>,
@@ -871,7 +871,11 @@ export const listFormsResponses: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListFormsResponses",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "responses",
+  } as const,
 })) as any;
 
 export type ListFormsWatchesError = NotFound | Forbidden | GcpOpError;

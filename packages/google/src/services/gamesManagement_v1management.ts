@@ -206,7 +206,7 @@ export interface HiddenPlayerList {
   /** Uniquely identifies the type of this resource. Value is always the fixed string `gamesManagement#hiddenPlayerList`. */
   kind?: string | undefined;
   /** The players. */
-  items: HiddenPlayerList_;
+  items?: HiddenPlayerList_ | undefined;
   /** The pagination token for the next page of results. */
   nextPageToken?: string | undefined;
 }
@@ -1088,7 +1088,7 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          items: __S(263, __c16, 7),
+          items: S.optional(__S(263, __c16, 7)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "HiddenPlayerList" });

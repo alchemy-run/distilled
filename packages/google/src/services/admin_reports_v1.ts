@@ -675,7 +675,7 @@ export type ActivityList = Array<Activity>;
 /** JSON template for a collection of activities. */
 export interface Activities {
   /** Each activity record in the response. */
-  items: ActivityList;
+  items?: ActivityList | undefined;
   /** Token for retrieving the follow-on next page of the report. The `nextPageToken` value is used in the request's `pageToken` query string. */
   nextPageToken?: string | undefined;
   /** ETag of the resource. */
@@ -1354,7 +1354,7 @@ function __c5(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          items: __S(173, __c5, 13),
+          items: S.optional(__S(173, __c5, 13)),
           nextPageToken: S.optional(S.String),
           etag: S.optional(S.String),
           kind: S.optional(S.String),

@@ -135,15 +135,16 @@ const makeGcpSpec = (metadata: { baseUrl?: string }): SdkSpec => ({
   },
 
   // Token pagination (pageToken → nextPageToken), decoded by the regular
-  // protocol and traversed by core's default token strategy. Most GCP list
-  // responses use resource-specific array names, so the `items` entry is
-  // often absent — the empty-string fallback (accepted via
-  // syntheticOutputs) keeps those ops paginated with `.items()` degrading
-  // to a page passthrough, exactly like v0.
+  // protocol and traversed by core's default token strategy. convert names
+  // the response's list member; a response with no single list member gets
+  // the empty-string fallback (accepted via syntheticOutputs), and its
+  // `.items()` yields pages. Google's JSON leaves an empty list out, so
+  // the list member stays optional.
   paginationProfiles: {
     token: {
       itemsFallback: "",
       syntheticOutputs: [""],
+      itemsMayBeAbsent: true,
     },
   },
 

@@ -1374,7 +1374,7 @@ export const listAccountsApps: API.PaginatedOperationMethod<
   GoogleChecksAccountV1alphaListAppsResponse,
   ListAccountsAppsError,
   GcpOpContext,
-  GoogleChecksAccountV1alphaListAppsResponse
+  GoogleChecksAccountV1alphaApp
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<ListAccountsAppsRequest>,
   output: __S(226, __c7, 2) as any as S.Schema<GoogleChecksAccountV1alphaListAppsResponse>,
@@ -1384,7 +1384,7 @@ export const listAccountsApps: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsApps",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "apps" } as const,
 })) as any;
 
 export type ListAccountsAppsOperationsError = NotFound | Forbidden | GcpOpError;
@@ -1394,7 +1394,7 @@ export const listAccountsAppsOperations: API.PaginatedOperationMethod<
   ListOperationsResponse,
   ListAccountsAppsOperationsError,
   GcpOpContext,
-  ListOperationsResponse
+  Operation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(256, __c8, 0) as any as S.Schema<ListAccountsAppsOperationsRequest>,
   output: __S(258, __c8, 2) as any as S.Schema<ListOperationsResponse>,
@@ -1404,7 +1404,11 @@ export const listAccountsAppsOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsAppsOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListAccountsAppsReportsError = NotFound | Forbidden | GcpOpError;
@@ -1414,7 +1418,7 @@ export const listAccountsAppsReports: API.PaginatedOperationMethod<
   GoogleChecksReportV1alphaListReportsResponse,
   ListAccountsAppsReportsError,
   GcpOpContext,
-  GoogleChecksReportV1alphaListReportsResponse
+  GoogleChecksReportV1alphaReport
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(288, __c9, 0) as any as S.Schema<ListAccountsAppsReportsRequest>,
   output: __S(290, __c9, 2) as any as S.Schema<GoogleChecksReportV1alphaListReportsResponse>,
@@ -1424,7 +1428,7 @@ export const listAccountsAppsReports: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsAppsReports",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "reports" } as const,
 })) as any;
 
 export type ListAccountsReposScansError = NotFound | Forbidden | GcpOpError;
@@ -1434,7 +1438,7 @@ export const listAccountsReposScans: API.PaginatedOperationMethod<
   GoogleChecksRepoScanV1alphaListRepoScansResponse,
   ListAccountsReposScansError,
   GcpOpContext,
-  GoogleChecksRepoScanV1alphaListRepoScansResponse
+  GoogleChecksRepoScanV1alphaRepoScan
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(320, __c10, 0) as any as S.Schema<ListAccountsReposScansRequest>,
   output: __S(322, __c10, 2) as any as S.Schema<GoogleChecksRepoScanV1alphaListRepoScansResponse>,
@@ -1444,7 +1448,11 @@ export const listAccountsReposScans: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsReposScans",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "repoScans",
+  } as const,
 })) as any;
 
 export type UploadMediaError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;

@@ -1629,7 +1629,7 @@ export const listLabels: API.PaginatedOperationMethod<
   GoogleAppsDriveLabelsV2ListLabelsResponse,
   ListLabelsError,
   GcpOpContext,
-  GoogleAppsDriveLabelsV2ListLabelsResponse
+  GoogleAppsDriveLabelsV2Label
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<ListLabelsRequest>,
   output: __S(354, __c11, 2) as any as S.Schema<GoogleAppsDriveLabelsV2ListLabelsResponse>,
@@ -1639,7 +1639,7 @@ export const listLabels: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListLabels",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "labels" } as const,
 })) as any;
 
 export type ListLabelsLocksError = NotFound | Forbidden | GcpOpError;
@@ -1649,7 +1649,7 @@ export const listLabelsLocks: API.PaginatedOperationMethod<
   GoogleAppsDriveLabelsV2ListLabelLocksResponse,
   ListLabelsLocksError,
   GcpOpContext,
-  GoogleAppsDriveLabelsV2ListLabelLocksResponse
+  GoogleAppsDriveLabelsV2LabelLock
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<ListLabelsLocksRequest>,
   output: __S(419, __c13, 3) as any as S.Schema<GoogleAppsDriveLabelsV2ListLabelLocksResponse>,
@@ -1659,7 +1659,11 @@ export const listLabelsLocks: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListLabelsLocks",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "labelLocks",
+  } as const,
 })) as any;
 
 export type ListLabelsPermissionsError = NotFound | Forbidden | GcpOpError;
@@ -1669,7 +1673,7 @@ export const listLabelsPermissions: API.PaginatedOperationMethod<
   GoogleAppsDriveLabelsV2ListLabelPermissionsResponse,
   ListLabelsPermissionsError,
   GcpOpContext,
-  GoogleAppsDriveLabelsV2ListLabelPermissionsResponse
+  GoogleAppsDriveLabelsV2LabelPermission
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(448, __c14, 0) as any as S.Schema<ListLabelsPermissionsRequest>,
   output: __S(
@@ -1683,7 +1687,11 @@ export const listLabelsPermissions: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListLabelsPermissions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "labelPermissions",
+  } as const,
 })) as any;
 
 export type ListLabelsRevisionsLocksError = NotFound | Forbidden | GcpOpError;
@@ -1693,7 +1701,7 @@ export const listLabelsRevisionsLocks: API.PaginatedOperationMethod<
   GoogleAppsDriveLabelsV2ListLabelLocksResponse,
   ListLabelsRevisionsLocksError,
   GcpOpContext,
-  GoogleAppsDriveLabelsV2ListLabelLocksResponse
+  GoogleAppsDriveLabelsV2LabelLock
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(512, __c16, 0) as any as S.Schema<ListLabelsRevisionsLocksRequest>,
   output: __S(419, __c13, 3) as any as S.Schema<GoogleAppsDriveLabelsV2ListLabelLocksResponse>,
@@ -1703,7 +1711,11 @@ export const listLabelsRevisionsLocks: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListLabelsRevisionsLocks",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "labelLocks",
+  } as const,
 })) as any;
 
 export type ListLabelsRevisionsPermissionsError = NotFound | Forbidden | GcpOpError;
@@ -1713,7 +1725,7 @@ export const listLabelsRevisionsPermissions: API.PaginatedOperationMethod<
   GoogleAppsDriveLabelsV2ListLabelPermissionsResponse,
   ListLabelsRevisionsPermissionsError,
   GcpOpContext,
-  GoogleAppsDriveLabelsV2ListLabelPermissionsResponse
+  GoogleAppsDriveLabelsV2LabelPermission
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(544, __c17, 0) as any as S.Schema<ListLabelsRevisionsPermissionsRequest>,
   output: __S(
@@ -1727,7 +1739,11 @@ export const listLabelsRevisionsPermissions: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListLabelsRevisionsPermissions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "labelPermissions",
+  } as const,
 })) as any;
 
 export type PublishLabelsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;

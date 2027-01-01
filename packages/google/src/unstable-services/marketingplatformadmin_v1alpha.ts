@@ -745,7 +745,7 @@ export const listOrganizations: API.PaginatedOperationMethod<
   ListOrganizationsResponse,
   ListOrganizationsError,
   GcpOpContext,
-  ListOrganizationsResponse
+  Organization
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(56, __c7, 0) as any as S.Schema<ListOrganizationsRequest>,
   output: __S(58, __c7, 2) as any as S.Schema<ListOrganizationsResponse>,
@@ -755,7 +755,11 @@ export const listOrganizations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "organizations",
+  } as const,
 })) as any;
 
 export type ListOrganizationsAdminAccessBindingsError = NotFound | Forbidden | GcpOpError;
@@ -765,7 +769,7 @@ export const listOrganizationsAdminAccessBindings: API.PaginatedOperationMethod<
   ListAdminAccessBindingsResponse,
   ListOrganizationsAdminAccessBindingsError,
   GcpOpContext,
-  ListAdminAccessBindingsResponse
+  AdminAccessBinding
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(64, __c8, 0) as any as S.Schema<ListOrganizationsAdminAccessBindingsRequest>,
   output: __S(66, __c8, 2) as any as S.Schema<ListAdminAccessBindingsResponse>,
@@ -775,7 +779,11 @@ export const listOrganizationsAdminAccessBindings: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsAdminAccessBindings",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "adminAccessBindings",
+  } as const,
 })) as any;
 
 export type ListOrganizationsAnalyticsAccountLinksError = NotFound | Forbidden | GcpOpError;
@@ -785,7 +793,7 @@ export const listOrganizationsAnalyticsAccountLinks: API.PaginatedOperationMetho
   ListAnalyticsAccountLinksResponse,
   ListOrganizationsAnalyticsAccountLinksError,
   GcpOpContext,
-  ListAnalyticsAccountLinksResponse
+  AnalyticsAccountLink
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(72, __c9, 0) as any as S.Schema<ListOrganizationsAnalyticsAccountLinksRequest>,
   output: __S(74, __c9, 2) as any as S.Schema<ListAnalyticsAccountLinksResponse>,
@@ -795,7 +803,11 @@ export const listOrganizationsAnalyticsAccountLinks: API.PaginatedOperationMetho
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsAnalyticsAccountLinks",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "analyticsAccountLinks",
+  } as const,
 })) as any;
 
 export type ListOrganizationsUserGroupsError = NotFound | Forbidden | GcpOpError;
@@ -805,7 +817,7 @@ export const listOrganizationsUserGroups: API.PaginatedOperationMethod<
   ListUserGroupsResponse,
   ListOrganizationsUserGroupsError,
   GcpOpContext,
-  ListUserGroupsResponse
+  UserGroup
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(80, __c10, 0) as any as S.Schema<ListOrganizationsUserGroupsRequest>,
   output: __S(82, __c10, 2) as any as S.Schema<ListUserGroupsResponse>,
@@ -815,7 +827,11 @@ export const listOrganizationsUserGroups: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsUserGroups",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "userGroups",
+  } as const,
 })) as any;
 
 export type ListOrganizationsUserGroupsMembersError = NotFound | Forbidden | GcpOpError;
@@ -825,7 +841,7 @@ export const listOrganizationsUserGroupsMembers: API.PaginatedOperationMethod<
   ListUserGroupMembersResponse,
   ListOrganizationsUserGroupsMembersError,
   GcpOpContext,
-  ListUserGroupMembersResponse
+  UserGroupMember
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(88, __c11, 0) as any as S.Schema<ListOrganizationsUserGroupsMembersRequest>,
   output: __S(90, __c11, 2) as any as S.Schema<ListUserGroupMembersResponse>,
@@ -835,7 +851,11 @@ export const listOrganizationsUserGroupsMembers: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsUserGroupsMembers",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "userGroupMembers",
+  } as const,
 })) as any;
 
 export type PatchOrganizationsAdminAccessBindingsError =

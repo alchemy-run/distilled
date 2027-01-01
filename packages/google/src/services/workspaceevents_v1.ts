@@ -402,7 +402,7 @@ export const listSubscriptions: API.PaginatedOperationMethod<
   ListSubscriptionsResponse,
   ListSubscriptionsError,
   GcpOpContext,
-  ListSubscriptionsResponse
+  Subscription
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(64, __c8, 0) as any as S.Schema<ListSubscriptionsRequest>,
   output: __S(66, __c8, 2) as any as S.Schema<ListSubscriptionsResponse>,
@@ -412,7 +412,11 @@ export const listSubscriptions: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListSubscriptions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "subscriptions",
+  } as const,
 })) as any;
 
 export type PatchSubscriptionsError =

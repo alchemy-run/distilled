@@ -215,7 +215,7 @@ export interface LicenseAssignmentList {
   /** ETag of the resource. */
   etag?: string | undefined;
   /** The LicenseAssignments in this page of results. */
-  items: LicenseAssignmentList_;
+  items?: LicenseAssignmentList_ | undefined;
   /** The token that you must submit in a subsequent request to retrieve additional license results matching your query parameters. The `maxResults` query string is related to the `nextPageToken` since `maxResults` determines how many entries are returned on each next page. */
   nextPageToken?: string | undefined;
 }
@@ -582,7 +582,7 @@ function __c7(j: number): any {
         S.Struct({
           kind: S.optional(S.String),
           etag: S.optional(S.String),
-          items: __S(14, __c7, 0),
+          items: S.optional(__S(14, __c7, 0)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "LicenseAssignmentList" });

@@ -1309,7 +1309,7 @@ export const listFoldersLocationsGlobalPolicyOrchestrators: API.PaginatedOperati
   GoogleCloudOsconfigV2__ListPolicyOrchestratorsResponse,
   ListFoldersLocationsGlobalPolicyOrchestratorsError,
   GcpOpContext,
-  GoogleCloudOsconfigV2__ListPolicyOrchestratorsResponse
+  GoogleCloudOsconfigV2__PolicyOrchestrator
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     416,
@@ -1327,7 +1327,11 @@ export const listFoldersLocationsGlobalPolicyOrchestrators: API.PaginatedOperati
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListFoldersLocationsGlobalPolicyOrchestrators",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "policyOrchestrators",
+  } as const,
 })) as any;
 
 export type ListFoldersLocationsOperationsError =
@@ -1341,7 +1345,7 @@ export const listFoldersLocationsOperations: API.PaginatedOperationMethod<
   ListOperationsResponse,
   ListFoldersLocationsOperationsError,
   GcpOpContext,
-  ListOperationsResponse
+  Operation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(480, __c15, 0) as any as S.Schema<ListFoldersLocationsOperationsRequest>,
   output: __S(513, __c16, 1) as any as S.Schema<ListOperationsResponse>,
@@ -1351,7 +1355,11 @@ export const listFoldersLocationsOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListFoldersLocationsOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListOrganizationsLocationsGlobalPolicyOrchestratorsError =
@@ -1365,7 +1373,7 @@ export const listOrganizationsLocationsGlobalPolicyOrchestrators: API.PaginatedO
   GoogleCloudOsconfigV2__ListPolicyOrchestratorsResponse,
   ListOrganizationsLocationsGlobalPolicyOrchestratorsError,
   GcpOpContext,
-  GoogleCloudOsconfigV2__ListPolicyOrchestratorsResponse
+  GoogleCloudOsconfigV2__PolicyOrchestrator
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     544,
@@ -1383,7 +1391,11 @@ export const listOrganizationsLocationsGlobalPolicyOrchestrators: API.PaginatedO
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsLocationsGlobalPolicyOrchestrators",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "policyOrchestrators",
+  } as const,
 })) as any;
 
 export type ListOrganizationsLocationsOperationsError =
@@ -1397,7 +1409,7 @@ export const listOrganizationsLocationsOperations: API.PaginatedOperationMethod<
   ListOperationsResponse,
   ListOrganizationsLocationsOperationsError,
   GcpOpContext,
-  ListOperationsResponse
+  Operation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(576, __c18, 0) as any as S.Schema<ListOrganizationsLocationsOperationsRequest>,
   output: __S(513, __c16, 1) as any as S.Schema<ListOperationsResponse>,
@@ -1407,7 +1419,11 @@ export const listOrganizationsLocationsOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsLocationsOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsGlobalPolicyOrchestratorsError =
@@ -1421,7 +1437,7 @@ export const listProjectsLocationsGlobalPolicyOrchestrators: API.PaginatedOperat
   GoogleCloudOsconfigV2__ListPolicyOrchestratorsResponse,
   ListProjectsLocationsGlobalPolicyOrchestratorsError,
   GcpOpContext,
-  GoogleCloudOsconfigV2__ListPolicyOrchestratorsResponse
+  GoogleCloudOsconfigV2__PolicyOrchestrator
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     608,
@@ -1439,7 +1455,11 @@ export const listProjectsLocationsGlobalPolicyOrchestrators: API.PaginatedOperat
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsGlobalPolicyOrchestrators",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "policyOrchestrators",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsOperationsError =
@@ -1453,7 +1473,7 @@ export const listProjectsLocationsOperations: API.PaginatedOperationMethod<
   ListOperationsResponse,
   ListProjectsLocationsOperationsError,
   GcpOpContext,
-  ListOperationsResponse
+  Operation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(640, __c20, 0) as any as S.Schema<ListProjectsLocationsOperationsRequest>,
   output: __S(513, __c16, 1) as any as S.Schema<ListOperationsResponse>,
@@ -1463,7 +1483,11 @@ export const listProjectsLocationsOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type PatchFoldersLocationsGlobalPolicyOrchestratorsError =

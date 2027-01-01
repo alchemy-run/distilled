@@ -676,7 +676,7 @@ export const listProjectsLocationsTaxonomies: API.PaginatedOperationMethod<
   GoogleCloudDatacatalogV1beta1ListTaxonomiesResponse,
   ListProjectsLocationsTaxonomiesError,
   GcpOpContext,
-  GoogleCloudDatacatalogV1beta1ListTaxonomiesResponse
+  GoogleCloudDatacatalogV1beta1Taxonomy
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(40, __c5, 0) as any as S.Schema<ListProjectsLocationsTaxonomiesRequest>,
   output: __S(41, __c5, 1) as any as S.Schema<GoogleCloudDatacatalogV1beta1ListTaxonomiesResponse>,
@@ -686,7 +686,11 @@ export const listProjectsLocationsTaxonomies: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsTaxonomies",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "taxonomies",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsTaxonomiesPolicyTagsError = NotFound | Forbidden | GcpOpError;
@@ -696,7 +700,7 @@ export const listProjectsLocationsTaxonomiesPolicyTags: API.PaginatedOperationMe
   GoogleCloudDatacatalogV1beta1ListPolicyTagsResponse,
   ListProjectsLocationsTaxonomiesPolicyTagsError,
   GcpOpContext,
-  GoogleCloudDatacatalogV1beta1ListPolicyTagsResponse
+  GoogleCloudDatacatalogV1beta1PolicyTag
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(48, __c6, 0) as any as S.Schema<ListProjectsLocationsTaxonomiesPolicyTagsRequest>,
   output: __S(50, __c6, 2) as any as S.Schema<GoogleCloudDatacatalogV1beta1ListPolicyTagsResponse>,
@@ -706,7 +710,11 @@ export const listProjectsLocationsTaxonomiesPolicyTags: API.PaginatedOperationMe
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsTaxonomiesPolicyTags",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "policyTags",
+  } as const,
 })) as any;
 
 export type PatchProjectsLocationsTaxonomiesError =

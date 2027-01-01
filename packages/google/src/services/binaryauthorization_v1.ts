@@ -1005,7 +1005,7 @@ export const listProjectsAttestors: API.PaginatedOperationMethod<
   ListAttestorsResponse,
   ListProjectsAttestorsError,
   GcpOpContext,
-  ListAttestorsResponse
+  Attestor
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<ListProjectsAttestorsRequest>,
   output: __S(194, __c6, 2) as any as S.Schema<ListAttestorsResponse>,
@@ -1015,7 +1015,11 @@ export const listProjectsAttestors: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsAttestors",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "attestors",
+  } as const,
 })) as any;
 
 export type ListProjectsPlatformsPoliciesError = NotFound | Forbidden | GcpOpError;
@@ -1025,7 +1029,7 @@ export const listProjectsPlatformsPolicies: API.PaginatedOperationMethod<
   ListPlatformPoliciesResponse,
   ListProjectsPlatformsPoliciesError,
   GcpOpContext,
-  ListPlatformPoliciesResponse
+  PlatformPolicy
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<ListProjectsPlatformsPoliciesRequest>,
   output: __S(226, __c7, 2) as any as S.Schema<ListPlatformPoliciesResponse>,
@@ -1035,7 +1039,11 @@ export const listProjectsPlatformsPolicies: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsPlatformsPolicies",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "platformPolicies",
+  } as const,
 })) as any;
 
 export type ReplacePlatformPolicyProjectsPlatformsPoliciesError =

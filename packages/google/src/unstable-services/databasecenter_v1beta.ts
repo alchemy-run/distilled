@@ -1698,7 +1698,7 @@ export const aggregateFleetV1beta: API.PaginatedOperationMethod<
   AggregateFleetResponse,
   AggregateFleetV1betaError,
   GcpOpContext,
-  AggregateFleetResponse
+  AggregateFleetRow
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(64, __c2, 0) as any as S.Schema<AggregateFleetV1betaRequest>,
   output: __S(69, __c2, 5) as any as S.Schema<AggregateFleetResponse>,
@@ -1708,7 +1708,7 @@ export const aggregateFleetV1beta: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "AggregateFleetV1beta",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "rows" } as const,
 })) as any;
 
 export type AggregateIssueStatsV1betaError =
@@ -1851,7 +1851,7 @@ export const queryProductsV1beta: API.PaginatedOperationMethod<
   QueryProductsResponse,
   QueryProductsV1betaError,
   GcpOpContext,
-  QueryProductsResponse
+  Product
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(32, __c1, 0) as any as S.Schema<QueryProductsV1betaRequest>,
   output: __S(33, __c1, 1) as any as S.Schema<QueryProductsResponse>,
@@ -1861,7 +1861,7 @@ export const queryProductsV1beta: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "QueryProductsV1beta",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "products" } as const,
 })) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.

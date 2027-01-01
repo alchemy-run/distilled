@@ -398,7 +398,7 @@ export const imageSearchClaims: API.PaginatedOperationMethod<
   GoogleFactcheckingFactchecktoolsV1alpha1FactCheckedClaimImageSearchResponse,
   ImageSearchClaimsError,
   GcpOpContext,
-  GoogleFactcheckingFactchecktoolsV1alpha1FactCheckedClaimImageSearchResponse
+  GoogleFactcheckingFactchecktoolsV1alpha1FactCheckedClaimImageSearchResponseResult
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(40, __c5, 0) as any as S.Schema<ImageSearchClaimsRequest>,
   output: __S(
@@ -412,7 +412,7 @@ export const imageSearchClaims: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ImageSearchClaims",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "results" } as const,
 })) as any;
 
 export type ListPagesError = NotFound | Forbidden | GcpOpError;
@@ -422,7 +422,7 @@ export const listPages: API.PaginatedOperationMethod<
   GoogleFactcheckingFactchecktoolsV1alpha1ListClaimReviewMarkupPagesResponse,
   ListPagesError,
   GcpOpContext,
-  GoogleFactcheckingFactchecktoolsV1alpha1ListClaimReviewMarkupPagesResponse
+  GoogleFactcheckingFactchecktoolsV1alpha1ClaimReviewMarkupPage
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(56, __c7, 0) as any as S.Schema<ListPagesRequest>,
   output: __S(
@@ -436,7 +436,11 @@ export const listPages: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPages",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "claimReviewMarkupPages",
+  } as const,
 })) as any;
 
 export type SearchClaimsError = NotFound | Forbidden | GcpOpError;
@@ -446,7 +450,7 @@ export const searchClaims: API.PaginatedOperationMethod<
   GoogleFactcheckingFactchecktoolsV1alpha1FactCheckedClaimSearchResponse,
   SearchClaimsError,
   GcpOpContext,
-  GoogleFactcheckingFactchecktoolsV1alpha1FactCheckedClaimSearchResponse
+  GoogleFactcheckingFactchecktoolsV1alpha1Claim
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(64, __c8, 0) as any as S.Schema<SearchClaimsRequest>,
   output: __S(
@@ -460,7 +464,7 @@ export const searchClaims: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchClaims",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "claims" } as const,
 })) as any;
 
 export type UpdatePagesError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;

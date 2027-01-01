@@ -374,7 +374,7 @@ export const listBillingAccountsBudgets: API.PaginatedOperationMethod<
   GoogleCloudBillingBudgetsV1beta1ListBudgetsResponse,
   ListBillingAccountsBudgetsError,
   GcpOpContext,
-  GoogleCloudBillingBudgetsV1beta1ListBudgetsResponse
+  GoogleCloudBillingBudgetsV1beta1Budget
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(80, __c5, 0) as any as S.Schema<ListBillingAccountsBudgetsRequest>,
   output: __S(82, __c5, 2) as any as S.Schema<GoogleCloudBillingBudgetsV1beta1ListBudgetsResponse>,
@@ -384,7 +384,7 @@ export const listBillingAccountsBudgets: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBillingAccountsBudgets",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "budgets" } as const,
 })) as any;
 
 export type PatchBillingAccountsBudgetsError =

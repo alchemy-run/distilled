@@ -3537,7 +3537,7 @@ export const listCourses: API.PaginatedOperationMethod<
   ListCoursesResponse,
   ListCoursesError,
   GcpOpContext,
-  ListCoursesResponse
+  Course
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1408, __c88, 0) as any as S.Schema<ListCoursesRequest>,
   output: __S(1410, __c88, 2) as any as S.Schema<ListCoursesResponse>,
@@ -3547,7 +3547,7 @@ export const listCourses: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCourses",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "courses" } as const,
 })) as any;
 
 export type ListCoursesAliasesError = NotFound | Forbidden | GcpOpError;
@@ -3557,7 +3557,7 @@ export const listCoursesAliases: API.PaginatedOperationMethod<
   ListCourseAliasesResponse,
   ListCoursesAliasesError,
   GcpOpContext,
-  ListCourseAliasesResponse
+  CourseAlias
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1440, __c90, 0) as any as S.Schema<ListCoursesAliasesRequest>,
   output: __S(1442, __c90, 2) as any as S.Schema<ListCourseAliasesResponse>,
@@ -3567,7 +3567,7 @@ export const listCoursesAliases: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCoursesAliases",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "aliases" } as const,
 })) as any;
 
 export type ListCoursesAnnouncementsError = NotFound | Forbidden | GcpOpError;
@@ -3577,7 +3577,7 @@ export const listCoursesAnnouncements: API.PaginatedOperationMethod<
   ListAnnouncementsResponse,
   ListCoursesAnnouncementsError,
   GcpOpContext,
-  ListAnnouncementsResponse
+  Announcement
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1456, __c91, 0) as any as S.Schema<ListCoursesAnnouncementsRequest>,
   output: __S(1458, __c91, 2) as any as S.Schema<ListAnnouncementsResponse>,
@@ -3587,7 +3587,11 @@ export const listCoursesAnnouncements: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCoursesAnnouncements",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "announcements",
+  } as const,
 })) as any;
 
 export type ListCoursesAnnouncementsAddOnAttachmentsError = NotFound | Forbidden | GcpOpError;
@@ -3597,7 +3601,7 @@ export const listCoursesAnnouncementsAddOnAttachments: API.PaginatedOperationMet
   ListAddOnAttachmentsResponse,
   ListCoursesAnnouncementsAddOnAttachmentsError,
   GcpOpContext,
-  ListAddOnAttachmentsResponse
+  AddOnAttachment
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1472, __c92, 0) as any as S.Schema<ListCoursesAnnouncementsAddOnAttachmentsRequest>,
   output: __S(1489, __c93, 1) as any as S.Schema<ListAddOnAttachmentsResponse>,
@@ -3607,7 +3611,11 @@ export const listCoursesAnnouncementsAddOnAttachments: API.PaginatedOperationMet
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCoursesAnnouncementsAddOnAttachments",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "addOnAttachments",
+  } as const,
 })) as any;
 
 export type ListCoursesCourseWorkError = NotFound | Forbidden | GcpOpError;
@@ -3617,7 +3625,7 @@ export const listCoursesCourseWork: API.PaginatedOperationMethod<
   ListCourseWorkResponse,
   ListCoursesCourseWorkError,
   GcpOpContext,
-  ListCourseWorkResponse
+  CourseWork
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1504, __c94, 0) as any as S.Schema<ListCoursesCourseWorkRequest>,
   output: __S(1506, __c94, 2) as any as S.Schema<ListCourseWorkResponse>,
@@ -3627,7 +3635,11 @@ export const listCoursesCourseWork: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCoursesCourseWork",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "courseWork",
+  } as const,
 })) as any;
 
 export type ListCoursesCourseWorkAddOnAttachmentsError = NotFound | Forbidden | GcpOpError;
@@ -3637,7 +3649,7 @@ export const listCoursesCourseWorkAddOnAttachments: API.PaginatedOperationMethod
   ListAddOnAttachmentsResponse,
   ListCoursesCourseWorkAddOnAttachmentsError,
   GcpOpContext,
-  ListAddOnAttachmentsResponse
+  AddOnAttachment
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1568, __c98, 0) as any as S.Schema<ListCoursesCourseWorkAddOnAttachmentsRequest>,
   output: __S(1489, __c93, 1) as any as S.Schema<ListAddOnAttachmentsResponse>,
@@ -3647,7 +3659,11 @@ export const listCoursesCourseWorkAddOnAttachments: API.PaginatedOperationMethod
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCoursesCourseWorkAddOnAttachments",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "addOnAttachments",
+  } as const,
 })) as any;
 
 export type ListCoursesCourseWorkAddOnAttachmentsStudentSubmissionsError =
@@ -3660,7 +3676,7 @@ export const listCoursesCourseWorkAddOnAttachmentsStudentSubmissions: API.Pagina
   ListAddOnAttachmentStudentSubmissionsResponse,
   ListCoursesCourseWorkAddOnAttachmentsStudentSubmissionsError,
   GcpOpContext,
-  ListAddOnAttachmentStudentSubmissionsResponse
+  AddOnAttachmentStudentSubmission
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     1584,
@@ -3674,7 +3690,11 @@ export const listCoursesCourseWorkAddOnAttachmentsStudentSubmissions: API.Pagina
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCoursesCourseWorkAddOnAttachmentsStudentSubmissions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "addOnAttachmentStudentSubmissions",
+  } as const,
 })) as any;
 
 export type ListCoursesCourseWorkMaterialsError = NotFound | Forbidden | GcpOpError;
@@ -3684,7 +3704,7 @@ export const listCoursesCourseWorkMaterials: API.PaginatedOperationMethod<
   ListCourseWorkMaterialResponse,
   ListCoursesCourseWorkMaterialsError,
   GcpOpContext,
-  ListCourseWorkMaterialResponse
+  CourseWorkMaterial
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1600, __c100, 0) as any as S.Schema<ListCoursesCourseWorkMaterialsRequest>,
   output: __S(1602, __c100, 2) as any as S.Schema<ListCourseWorkMaterialResponse>,
@@ -3694,7 +3714,11 @@ export const listCoursesCourseWorkMaterials: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCoursesCourseWorkMaterials",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "courseWorkMaterial",
+  } as const,
 })) as any;
 
 export type ListCoursesCourseWorkMaterialsAddOnAttachmentsError = NotFound | Forbidden | GcpOpError;
@@ -3704,7 +3728,7 @@ export const listCoursesCourseWorkMaterialsAddOnAttachments: API.PaginatedOperat
   ListAddOnAttachmentsResponse,
   ListCoursesCourseWorkMaterialsAddOnAttachmentsError,
   GcpOpContext,
-  ListAddOnAttachmentsResponse
+  AddOnAttachment
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     1616,
@@ -3718,7 +3742,11 @@ export const listCoursesCourseWorkMaterialsAddOnAttachments: API.PaginatedOperat
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCoursesCourseWorkMaterialsAddOnAttachments",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "addOnAttachments",
+  } as const,
 })) as any;
 
 export type ListCoursesCourseWorkRubricsError = NotFound | Forbidden | GcpOpError;
@@ -3728,7 +3756,7 @@ export const listCoursesCourseWorkRubrics: API.PaginatedOperationMethod<
   ListRubricsResponse,
   ListCoursesCourseWorkRubricsError,
   GcpOpContext,
-  ListRubricsResponse
+  Rubric
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1632, __c102, 0) as any as S.Schema<ListCoursesCourseWorkRubricsRequest>,
   output: __S(1634, __c102, 2) as any as S.Schema<ListRubricsResponse>,
@@ -3738,7 +3766,7 @@ export const listCoursesCourseWorkRubrics: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCoursesCourseWorkRubrics",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "rubrics" } as const,
 })) as any;
 
 export type ListCoursesCourseWorkStudentSubmissionsError = NotFound | Forbidden | GcpOpError;
@@ -3748,7 +3776,7 @@ export const listCoursesCourseWorkStudentSubmissions: API.PaginatedOperationMeth
   ListStudentSubmissionsResponse,
   ListCoursesCourseWorkStudentSubmissionsError,
   GcpOpContext,
-  ListStudentSubmissionsResponse
+  StudentSubmission
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1648, __c103, 0) as any as S.Schema<ListCoursesCourseWorkStudentSubmissionsRequest>,
   output: __S(1650, __c103, 2) as any as S.Schema<ListStudentSubmissionsResponse>,
@@ -3758,7 +3786,11 @@ export const listCoursesCourseWorkStudentSubmissions: API.PaginatedOperationMeth
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCoursesCourseWorkStudentSubmissions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "studentSubmissions",
+  } as const,
 })) as any;
 
 export type ListCoursesPostsAddOnAttachmentsError = NotFound | Forbidden | GcpOpError;
@@ -3768,7 +3800,7 @@ export const listCoursesPostsAddOnAttachments: API.PaginatedOperationMethod<
   ListAddOnAttachmentsResponse,
   ListCoursesPostsAddOnAttachmentsError,
   GcpOpContext,
-  ListAddOnAttachmentsResponse
+  AddOnAttachment
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1664, __c104, 0) as any as S.Schema<ListCoursesPostsAddOnAttachmentsRequest>,
   output: __S(1489, __c93, 1) as any as S.Schema<ListAddOnAttachmentsResponse>,
@@ -3778,7 +3810,11 @@ export const listCoursesPostsAddOnAttachments: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCoursesPostsAddOnAttachments",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "addOnAttachments",
+  } as const,
 })) as any;
 
 export type ListCoursesStudentGroupsError = NotFound | Forbidden | GcpOpError;
@@ -3788,7 +3824,7 @@ export const listCoursesStudentGroups: API.PaginatedOperationMethod<
   ListStudentGroupsResponse,
   ListCoursesStudentGroupsError,
   GcpOpContext,
-  ListStudentGroupsResponse
+  StudentGroup
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1680, __c105, 0) as any as S.Schema<ListCoursesStudentGroupsRequest>,
   output: __S(1682, __c105, 2) as any as S.Schema<ListStudentGroupsResponse>,
@@ -3798,7 +3834,11 @@ export const listCoursesStudentGroups: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCoursesStudentGroups",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "studentGroups",
+  } as const,
 })) as any;
 
 export type ListCoursesStudentGroupsStudentGroupMembersError = NotFound | Forbidden | GcpOpError;
@@ -3808,7 +3848,7 @@ export const listCoursesStudentGroupsStudentGroupMembers: API.PaginatedOperation
   ListStudentGroupMembersResponse,
   ListCoursesStudentGroupsStudentGroupMembersError,
   GcpOpContext,
-  ListStudentGroupMembersResponse
+  StudentGroupMember
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     1696,
@@ -3822,7 +3862,11 @@ export const listCoursesStudentGroupsStudentGroupMembers: API.PaginatedOperation
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCoursesStudentGroupsStudentGroupMembers",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "studentGroupMembers",
+  } as const,
 })) as any;
 
 export type ListCoursesStudentsError = NotFound | Forbidden | GcpOpError;
@@ -3832,7 +3876,7 @@ export const listCoursesStudents: API.PaginatedOperationMethod<
   ListStudentsResponse,
   ListCoursesStudentsError,
   GcpOpContext,
-  ListStudentsResponse
+  Student
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1712, __c107, 0) as any as S.Schema<ListCoursesStudentsRequest>,
   output: __S(1714, __c107, 2) as any as S.Schema<ListStudentsResponse>,
@@ -3842,7 +3886,7 @@ export const listCoursesStudents: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCoursesStudents",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "students" } as const,
 })) as any;
 
 export type ListCoursesTeachersError = NotFound | Forbidden | GcpOpError;
@@ -3852,7 +3896,7 @@ export const listCoursesTeachers: API.PaginatedOperationMethod<
   ListTeachersResponse,
   ListCoursesTeachersError,
   GcpOpContext,
-  ListTeachersResponse
+  Teacher
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1792, __c112, 0) as any as S.Schema<ListCoursesTeachersRequest>,
   output: __S(1794, __c112, 2) as any as S.Schema<ListTeachersResponse>,
@@ -3862,7 +3906,7 @@ export const listCoursesTeachers: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCoursesTeachers",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "teachers" } as const,
 })) as any;
 
 export type ListCoursesTopicsError = NotFound | Forbidden | GcpOpError;
@@ -3872,7 +3916,7 @@ export const listCoursesTopics: API.PaginatedOperationMethod<
   ListTopicResponse,
   ListCoursesTopicsError,
   GcpOpContext,
-  ListTopicResponse
+  Topic
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1808, __c113, 0) as any as S.Schema<ListCoursesTopicsRequest>,
   output: __S(1810, __c113, 2) as any as S.Schema<ListTopicResponse>,
@@ -3882,7 +3926,7 @@ export const listCoursesTopics: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCoursesTopics",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "topic" } as const,
 })) as any;
 
 export type ListInvitationsError = NotFound | Forbidden | GcpOpError;
@@ -3892,7 +3936,7 @@ export const listInvitations: API.PaginatedOperationMethod<
   ListInvitationsResponse,
   ListInvitationsError,
   GcpOpContext,
-  ListInvitationsResponse
+  Invitation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1824, __c114, 0) as any as S.Schema<ListInvitationsRequest>,
   output: __S(1826, __c114, 2) as any as S.Schema<ListInvitationsResponse>,
@@ -3902,7 +3946,11 @@ export const listInvitations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListInvitations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "invitations",
+  } as const,
 })) as any;
 
 export type ListUserProfilesGuardianInvitationsError = NotFound | Forbidden | GcpOpError;
@@ -3912,7 +3960,7 @@ export const listUserProfilesGuardianInvitations: API.PaginatedOperationMethod<
   ListGuardianInvitationsResponse,
   ListUserProfilesGuardianInvitationsError,
   GcpOpContext,
-  ListGuardianInvitationsResponse
+  GuardianInvitation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1840, __c115, 0) as any as S.Schema<ListUserProfilesGuardianInvitationsRequest>,
   output: __S(1842, __c115, 2) as any as S.Schema<ListGuardianInvitationsResponse>,
@@ -3922,7 +3970,11 @@ export const listUserProfilesGuardianInvitations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListUserProfilesGuardianInvitations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "guardianInvitations",
+  } as const,
 })) as any;
 
 export type ListUserProfilesGuardiansError = NotFound | Forbidden | GcpOpError;
@@ -3932,7 +3984,7 @@ export const listUserProfilesGuardians: API.PaginatedOperationMethod<
   ListGuardiansResponse,
   ListUserProfilesGuardiansError,
   GcpOpContext,
-  ListGuardiansResponse
+  Guardian
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1856, __c116, 0) as any as S.Schema<ListUserProfilesGuardiansRequest>,
   output: __S(1858, __c116, 2) as any as S.Schema<ListGuardiansResponse>,
@@ -3942,7 +3994,11 @@ export const listUserProfilesGuardians: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListUserProfilesGuardians",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "guardians",
+  } as const,
 })) as any;
 
 export type ModifyAssigneesCoursesAnnouncementsError =

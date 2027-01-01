@@ -681,7 +681,7 @@ export const listOrganizationsAssets: API.PaginatedOperationMethod<
   ListAssetsResponse,
   ListOrganizationsAssetsError,
   GcpOpContext,
-  ListAssetsResponse
+  ListAssetsResult
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(48, __c6, 0) as any as S.Schema<ListOrganizationsAssetsRequest>,
   output: __S(53, __c6, 5) as any as S.Schema<ListAssetsResponse>,
@@ -691,7 +691,11 @@ export const listOrganizationsAssets: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsAssets",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "listAssetsResults",
+  } as const,
 })) as any;
 
 export type ListOrganizationsOperationsError = NotFound | Forbidden | GcpOpError;
@@ -700,7 +704,7 @@ export const listOrganizationsOperations: API.PaginatedOperationMethod<
   ListOperationsResponse,
   ListOrganizationsOperationsError,
   GcpOpContext,
-  ListOperationsResponse
+  Operation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(56, __c7, 0) as any as S.Schema<ListOrganizationsOperationsRequest>,
   output: __S(58, __c7, 2) as any as S.Schema<ListOperationsResponse>,
@@ -710,7 +714,11 @@ export const listOrganizationsOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListOrganizationsSourcesError = NotFound | Forbidden | GcpOpError;
@@ -719,7 +727,7 @@ export const listOrganizationsSources: API.PaginatedOperationMethod<
   ListSourcesResponse,
   ListOrganizationsSourcesError,
   GcpOpContext,
-  ListSourcesResponse
+  Source
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(64, __c8, 0) as any as S.Schema<ListOrganizationsSourcesRequest>,
   output: __S(66, __c8, 2) as any as S.Schema<ListSourcesResponse>,
@@ -729,7 +737,7 @@ export const listOrganizationsSources: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsSources",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "sources" } as const,
 })) as any;
 
 export type ListOrganizationsSourcesFindingsError = NotFound | Forbidden | GcpOpError;
@@ -738,7 +746,7 @@ export const listOrganizationsSourcesFindings: API.PaginatedOperationMethod<
   ListFindingsResponse,
   ListOrganizationsSourcesFindingsError,
   GcpOpContext,
-  ListFindingsResponse
+  GoogleCloudSecuritycenterV1beta1Finding
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(72, __c9, 0) as any as S.Schema<ListOrganizationsSourcesFindingsRequest>,
   output: __S(74, __c9, 2) as any as S.Schema<ListFindingsResponse>,
@@ -748,7 +756,7 @@ export const listOrganizationsSourcesFindings: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsSourcesFindings",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "findings" } as const,
 })) as any;
 
 export type PatchOrganizationsSourcesError =

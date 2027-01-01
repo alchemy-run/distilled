@@ -2890,7 +2890,7 @@ export const listProjectsNotes: API.PaginatedOperationMethod<
   ListNotesResponse,
   ListProjectsNotesError,
   GcpOpContext,
-  ListNotesResponse
+  Note
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<ListProjectsNotesRequest>,
   output: __S(449, __c14, 1) as any as S.Schema<ListNotesResponse>,
@@ -2900,7 +2900,7 @@ export const listProjectsNotes: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsNotes",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "notes" } as const,
 })) as any;
 
 export type ListProjectsNotesOccurrencesError = NotFound | Forbidden | GcpOpError;
@@ -2910,7 +2910,7 @@ export const listProjectsNotesOccurrences: API.PaginatedOperationMethod<
   ListNoteOccurrencesResponse,
   ListProjectsNotesOccurrencesError,
   GcpOpContext,
-  ListNoteOccurrencesResponse
+  Occurrence
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(480, __c15, 0) as any as S.Schema<ListProjectsNotesOccurrencesRequest>,
   output: __S(544, __c17, 0) as any as S.Schema<ListNoteOccurrencesResponse>,
@@ -2920,7 +2920,11 @@ export const listProjectsNotesOccurrences: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsNotesOccurrences",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "occurrences",
+  } as const,
 })) as any;
 
 export type ListProjectsOccurrencesError = NotFound | Forbidden | GcpOpError;
@@ -2930,7 +2934,7 @@ export const listProjectsOccurrences: API.PaginatedOperationMethod<
   ListOccurrencesResponse,
   ListProjectsOccurrencesError,
   GcpOpContext,
-  ListOccurrencesResponse
+  Occurrence
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(576, __c18, 0) as any as S.Schema<ListProjectsOccurrencesRequest>,
   output: __S(577, __c18, 1) as any as S.Schema<ListOccurrencesResponse>,
@@ -2940,7 +2944,11 @@ export const listProjectsOccurrences: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsOccurrences",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "occurrences",
+  } as const,
 })) as any;
 
 export type ListProjectsScanConfigsError = NotFound | Forbidden | GcpOpError;
@@ -2950,7 +2958,7 @@ export const listProjectsScanConfigs: API.PaginatedOperationMethod<
   ListScanConfigsResponse,
   ListProjectsScanConfigsError,
   GcpOpContext,
-  ListScanConfigsResponse
+  ScanConfig
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(608, __c19, 0) as any as S.Schema<ListProjectsScanConfigsRequest>,
   output: __S(610, __c19, 2) as any as S.Schema<ListScanConfigsResponse>,
@@ -2960,7 +2968,11 @@ export const listProjectsScanConfigs: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsScanConfigs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "scanConfigs",
+  } as const,
 })) as any;
 
 export type ListProvidersNotesError = NotFound | Forbidden | GcpOpError;
@@ -2970,7 +2982,7 @@ export const listProvidersNotes: API.PaginatedOperationMethod<
   ListNotesResponse,
   ListProvidersNotesError,
   GcpOpContext,
-  ListNotesResponse
+  Note
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(640, __c20, 0) as any as S.Schema<ListProvidersNotesRequest>,
   output: __S(449, __c14, 1) as any as S.Schema<ListNotesResponse>,
@@ -2980,7 +2992,7 @@ export const listProvidersNotes: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProvidersNotes",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "notes" } as const,
 })) as any;
 
 export type ListProvidersNotesOccurrencesError = NotFound | Forbidden | GcpOpError;
@@ -2990,7 +3002,7 @@ export const listProvidersNotesOccurrences: API.PaginatedOperationMethod<
   ListNoteOccurrencesResponse,
   ListProvidersNotesOccurrencesError,
   GcpOpContext,
-  ListNoteOccurrencesResponse
+  Occurrence
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(672, __c21, 0) as any as S.Schema<ListProvidersNotesOccurrencesRequest>,
   output: __S(544, __c17, 0) as any as S.Schema<ListNoteOccurrencesResponse>,
@@ -3000,7 +3012,11 @@ export const listProvidersNotesOccurrences: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProvidersNotesOccurrences",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "occurrences",
+  } as const,
 })) as any;
 
 export type PatchProjectsNotesError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;

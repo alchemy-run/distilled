@@ -861,7 +861,7 @@ export const listBillingAccountsServices: API.PaginatedOperationMethod<
   GoogleCloudBillingBillingaccountservicesV1betaListBillingAccountServicesResponse,
   ListBillingAccountsServicesError,
   GcpOpContext,
-  GoogleCloudBillingBillingaccountservicesV1betaListBillingAccountServicesResponse
+  GoogleCloudBillingBillingaccountservicesV1betaBillingAccountService
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<ListBillingAccountsServicesRequest>,
   output: __S(
@@ -875,7 +875,11 @@ export const listBillingAccountsServices: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBillingAccountsServices",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "billingAccountServices",
+  } as const,
 })) as any;
 
 export type ListBillingAccountsSkuGroupsError = NotFound | Forbidden | GcpOpError;
@@ -885,7 +889,7 @@ export const listBillingAccountsSkuGroups: API.PaginatedOperationMethod<
   GoogleCloudBillingBillingaccountskugroupsV1betaListBillingAccountSkuGroupsResponse,
   ListBillingAccountsSkuGroupsError,
   GcpOpContext,
-  GoogleCloudBillingBillingaccountskugroupsV1betaListBillingAccountSkuGroupsResponse
+  GoogleCloudBillingBillingaccountskugroupsV1betaBillingAccountSkuGroup
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(16, __c1, 0) as any as S.Schema<ListBillingAccountsSkuGroupsRequest>,
   output: __S(
@@ -899,7 +903,11 @@ export const listBillingAccountsSkuGroups: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBillingAccountsSkuGroups",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "billingAccountSkuGroups",
+  } as const,
 })) as any;
 
 export type ListBillingAccountsSkuGroupsSkusError = NotFound | Forbidden | GcpOpError;
@@ -909,7 +917,7 @@ export const listBillingAccountsSkuGroupsSkus: API.PaginatedOperationMethod<
   GoogleCloudBillingBillingaccountskugroupskusV1betaListBillingAccountSkuGroupSkusResponse,
   ListBillingAccountsSkuGroupsSkusError,
   GcpOpContext,
-  GoogleCloudBillingBillingaccountskugroupskusV1betaListBillingAccountSkuGroupSkusResponse
+  GoogleCloudBillingBillingaccountskugroupskusV1betaBillingAccountSkuGroupSku
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(32, __c2, 0) as any as S.Schema<ListBillingAccountsSkuGroupsSkusRequest>,
   output: __S(
@@ -923,7 +931,11 @@ export const listBillingAccountsSkuGroupsSkus: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBillingAccountsSkuGroupsSkus",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "billingAccountSkuGroupSkus",
+  } as const,
 })) as any;
 
 export type ListBillingAccountsSkusError = NotFound | Forbidden | GcpOpError;
@@ -933,7 +945,7 @@ export const listBillingAccountsSkus: API.PaginatedOperationMethod<
   GoogleCloudBillingBillingaccountskusV1betaListBillingAccountSkusResponse,
   ListBillingAccountsSkusError,
   GcpOpContext,
-  GoogleCloudBillingBillingaccountskusV1betaListBillingAccountSkusResponse
+  GoogleCloudBillingBillingaccountskusV1betaBillingAccountSku
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(48, __c3, 0) as any as S.Schema<ListBillingAccountsSkusRequest>,
   output: __S(
@@ -947,7 +959,11 @@ export const listBillingAccountsSkus: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBillingAccountsSkus",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "billingAccountSkus",
+  } as const,
 })) as any;
 
 export type ListBillingAccountsSkusPricesError = NotFound | Forbidden | GcpOpError;
@@ -957,7 +973,7 @@ export const listBillingAccountsSkusPrices: API.PaginatedOperationMethod<
   GoogleCloudBillingBillingaccountpricesV1betaListBillingAccountPricesResponse,
   ListBillingAccountsSkusPricesError,
   GcpOpContext,
-  GoogleCloudBillingBillingaccountpricesV1betaListBillingAccountPricesResponse
+  GoogleCloudBillingBillingaccountpricesV1betaBillingAccountPrice
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(64, __c4, 0) as any as S.Schema<ListBillingAccountsSkusPricesRequest>,
   output: __S(
@@ -971,7 +987,11 @@ export const listBillingAccountsSkusPrices: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBillingAccountsSkusPrices",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "billingAccountPrices",
+  } as const,
 })) as any;
 
 export type ListSkuGroupsError = NotFound | Forbidden | GcpOpError;
@@ -981,7 +1001,7 @@ export const listSkuGroups: API.PaginatedOperationMethod<
   GoogleCloudBillingSkugroupsV1betaListSkuGroupsResponse,
   ListSkuGroupsError,
   GcpOpContext,
-  GoogleCloudBillingSkugroupsV1betaListSkuGroupsResponse
+  GoogleCloudBillingSkugroupsV1betaSkuGroup
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(80, __c5, 0) as any as S.Schema<ListSkuGroupsRequest>,
   output: __S(
@@ -995,7 +1015,11 @@ export const listSkuGroups: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListSkuGroups",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "skuGroups",
+  } as const,
 })) as any;
 
 export type ListSkuGroupsSkusError = NotFound | Forbidden | GcpOpError;
@@ -1005,7 +1029,7 @@ export const listSkuGroupsSkus: API.PaginatedOperationMethod<
   GoogleCloudBillingSkugroupskusV1betaListSkuGroupSkusResponse,
   ListSkuGroupsSkusError,
   GcpOpContext,
-  GoogleCloudBillingSkugroupskusV1betaListSkuGroupSkusResponse
+  GoogleCloudBillingSkugroupskusV1betaSkuGroupSku
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(96, __c6, 0) as any as S.Schema<ListSkuGroupsSkusRequest>,
   output: __S(
@@ -1019,7 +1043,11 @@ export const listSkuGroupsSkus: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListSkuGroupsSkus",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "skuGroupSkus",
+  } as const,
 })) as any;
 
 export type ListSkusPricesError = NotFound | Forbidden | GcpOpError;
@@ -1029,7 +1057,7 @@ export const listSkusPrices: API.PaginatedOperationMethod<
   GoogleCloudBillingPricesV1betaListPricesResponse,
   ListSkusPricesError,
   GcpOpContext,
-  GoogleCloudBillingPricesV1betaListPricesResponse
+  GoogleCloudBillingPricesV1betaPrice
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(112, __c7, 0) as any as S.Schema<ListSkusPricesRequest>,
   output: __S(114, __c7, 2) as any as S.Schema<GoogleCloudBillingPricesV1betaListPricesResponse>,
@@ -1039,7 +1067,7 @@ export const listSkusPrices: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListSkusPrices",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "prices" } as const,
 })) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.

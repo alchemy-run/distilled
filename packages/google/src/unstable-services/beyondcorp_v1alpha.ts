@@ -1075,7 +1075,7 @@ export const configuredInsightOrganizationsLocationsInsights: API.PaginatedOpera
   GoogleCloudBeyondcorpSaasplatformInsightsV1alphaConfiguredInsightResponse,
   ConfiguredInsightOrganizationsLocationsInsightsError,
   GcpOpContext,
-  GoogleCloudBeyondcorpSaasplatformInsightsV1alphaConfiguredInsightResponse
+  GoogleCloudBeyondcorpSaasplatformInsightsV1alphaRow
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     576,
@@ -1093,7 +1093,7 @@ export const configuredInsightOrganizationsLocationsInsights: API.PaginatedOpera
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ConfiguredInsightOrganizationsLocationsInsights",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "rows" } as const,
 })) as any;
 
 export type ConfiguredInsightProjectsLocationsInsightsError = NotFound | Forbidden | GcpOpError;
@@ -1103,7 +1103,7 @@ export const configuredInsightProjectsLocationsInsights: API.PaginatedOperationM
   GoogleCloudBeyondcorpSaasplatformInsightsV1alphaConfiguredInsightResponse,
   ConfiguredInsightProjectsLocationsInsightsError,
   GcpOpContext,
-  GoogleCloudBeyondcorpSaasplatformInsightsV1alphaConfiguredInsightResponse
+  GoogleCloudBeyondcorpSaasplatformInsightsV1alphaRow
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(640, __c40, 0) as any as S.Schema<ConfiguredInsightProjectsLocationsInsightsRequest>,
   output: __S(
@@ -1117,7 +1117,7 @@ export const configuredInsightProjectsLocationsInsights: API.PaginatedOperationM
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ConfiguredInsightProjectsLocationsInsights",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "rows" } as const,
 })) as any;
 
 export type CreateProjectsLocationsSecurityGatewaysError =
@@ -1465,7 +1465,7 @@ export const listOrganizationsLocationsInsights: API.PaginatedOperationMethod<
   GoogleCloudBeyondcorpSaasplatformInsightsV1alphaListInsightsResponse,
   ListOrganizationsLocationsInsightsError,
   GcpOpContext,
-  GoogleCloudBeyondcorpSaasplatformInsightsV1alphaListInsightsResponse
+  GoogleCloudBeyondcorpSaasplatformInsightsV1alphaInsight
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(256, __c16, 0) as any as S.Schema<ListOrganizationsLocationsInsightsRequest>,
   output: __S(
@@ -1479,7 +1479,7 @@ export const listOrganizationsLocationsInsights: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsLocationsInsights",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "insights" } as const,
 })) as any;
 
 export type ListOrganizationsLocationsOperationsError = NotFound | Forbidden | GcpOpError;
@@ -1489,7 +1489,7 @@ export const listOrganizationsLocationsOperations: API.PaginatedOperationMethod<
   GoogleLongrunningListOperationsResponse,
   ListOrganizationsLocationsOperationsError,
   GcpOpContext,
-  GoogleLongrunningListOperationsResponse
+  GoogleLongrunningOperation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(288, __c18, 0) as any as S.Schema<ListOrganizationsLocationsOperationsRequest>,
   output: __S(305, __c19, 1) as any as S.Schema<GoogleLongrunningListOperationsResponse>,
@@ -1499,7 +1499,11 @@ export const listOrganizationsLocationsOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsLocationsOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsError = NotFound | Forbidden | GcpOpError;
@@ -1509,7 +1513,7 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   GoogleCloudLocationListLocationsResponse,
   ListProjectsLocationsError,
   GcpOpContext,
-  GoogleCloudLocationListLocationsResponse
+  GoogleCloudLocationLocation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(320, __c20, 0) as any as S.Schema<ListProjectsLocationsRequest>,
   output: __S(322, __c20, 2) as any as S.Schema<GoogleCloudLocationListLocationsResponse>,
@@ -1519,7 +1523,11 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "locations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsInsightsError = NotFound | Forbidden | GcpOpError;
@@ -1529,7 +1537,7 @@ export const listProjectsLocationsInsights: API.PaginatedOperationMethod<
   GoogleCloudBeyondcorpSaasplatformInsightsV1alphaListInsightsResponse,
   ListProjectsLocationsInsightsError,
   GcpOpContext,
-  GoogleCloudBeyondcorpSaasplatformInsightsV1alphaListInsightsResponse
+  GoogleCloudBeyondcorpSaasplatformInsightsV1alphaInsight
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(336, __c21, 0) as any as S.Schema<ListProjectsLocationsInsightsRequest>,
   output: __S(
@@ -1543,7 +1551,7 @@ export const listProjectsLocationsInsights: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsInsights",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "insights" } as const,
 })) as any;
 
 export type ListProjectsLocationsOperationsError = NotFound | Forbidden | GcpOpError;
@@ -1553,7 +1561,7 @@ export const listProjectsLocationsOperations: API.PaginatedOperationMethod<
   GoogleLongrunningListOperationsResponse,
   ListProjectsLocationsOperationsError,
   GcpOpContext,
-  GoogleLongrunningListOperationsResponse
+  GoogleLongrunningOperation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(352, __c22, 0) as any as S.Schema<ListProjectsLocationsOperationsRequest>,
   output: __S(305, __c19, 1) as any as S.Schema<GoogleLongrunningListOperationsResponse>,
@@ -1563,7 +1571,11 @@ export const listProjectsLocationsOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsSecurityGatewaysError = NotFound | Forbidden | GcpOpError;
@@ -1573,7 +1585,7 @@ export const listProjectsLocationsSecurityGateways: API.PaginatedOperationMethod
   GoogleCloudBeyondcorpSecuritygatewaysV1alphaListSecurityGatewaysResponse,
   ListProjectsLocationsSecurityGatewaysError,
   GcpOpContext,
-  GoogleCloudBeyondcorpSecuritygatewaysV1alphaListSecurityGatewaysResponse
+  GoogleCloudBeyondcorpSecuritygatewaysV1alphaSecurityGateway
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(368, __c23, 0) as any as S.Schema<ListProjectsLocationsSecurityGatewaysRequest>,
   output: __S(
@@ -1587,7 +1599,11 @@ export const listProjectsLocationsSecurityGateways: API.PaginatedOperationMethod
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsSecurityGateways",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "securityGateways",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsSecurityGatewaysApplicationsError =
@@ -1600,7 +1616,7 @@ export const listProjectsLocationsSecurityGatewaysApplications: API.PaginatedOpe
   GoogleCloudBeyondcorpSecuritygatewaysV1alphaListApplicationsResponse,
   ListProjectsLocationsSecurityGatewaysApplicationsError,
   GcpOpContext,
-  GoogleCloudBeyondcorpSecuritygatewaysV1alphaListApplicationsResponse
+  GoogleCloudBeyondcorpSecuritygatewaysV1alphaApplication
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     384,
@@ -1618,7 +1634,11 @@ export const listProjectsLocationsSecurityGatewaysApplications: API.PaginatedOpe
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsSecurityGatewaysApplications",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "applications",
+  } as const,
 })) as any;
 
 export type PatchProjectsLocationsSecurityGatewaysError =

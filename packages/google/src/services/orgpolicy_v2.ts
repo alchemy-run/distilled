@@ -844,7 +844,7 @@ export const listFoldersConstraints: API.PaginatedOperationMethod<
   GoogleCloudOrgpolicyV2ListConstraintsResponse,
   ListFoldersConstraintsError,
   GcpOpContext,
-  GoogleCloudOrgpolicyV2ListConstraintsResponse
+  GoogleCloudOrgpolicyV2Constraint
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(144, __c9, 0) as any as S.Schema<ListFoldersConstraintsRequest>,
   output: __S(168, __c10, 8) as any as S.Schema<GoogleCloudOrgpolicyV2ListConstraintsResponse>,
@@ -854,7 +854,11 @@ export const listFoldersConstraints: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListFoldersConstraints",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "constraints",
+  } as const,
 })) as any;
 
 export type ListFoldersPoliciesError = NotFound | Forbidden | GcpOpError;
@@ -864,7 +868,7 @@ export const listFoldersPolicies: API.PaginatedOperationMethod<
   GoogleCloudOrgpolicyV2ListPoliciesResponse,
   ListFoldersPoliciesError,
   GcpOpContext,
-  GoogleCloudOrgpolicyV2ListPoliciesResponse
+  GoogleCloudOrgpolicyV2Policy
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(176, __c11, 0) as any as S.Schema<ListFoldersPoliciesRequest>,
   output: __S(193, __c12, 1) as any as S.Schema<GoogleCloudOrgpolicyV2ListPoliciesResponse>,
@@ -874,7 +878,7 @@ export const listFoldersPolicies: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListFoldersPolicies",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "policies" } as const,
 })) as any;
 
 export type ListOrganizationsConstraintsError = NotFound | Forbidden | GcpOpError;
@@ -884,7 +888,7 @@ export const listOrganizationsConstraints: API.PaginatedOperationMethod<
   GoogleCloudOrgpolicyV2ListConstraintsResponse,
   ListOrganizationsConstraintsError,
   GcpOpContext,
-  GoogleCloudOrgpolicyV2ListConstraintsResponse
+  GoogleCloudOrgpolicyV2Constraint
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(208, __c13, 0) as any as S.Schema<ListOrganizationsConstraintsRequest>,
   output: __S(168, __c10, 8) as any as S.Schema<GoogleCloudOrgpolicyV2ListConstraintsResponse>,
@@ -894,7 +898,11 @@ export const listOrganizationsConstraints: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsConstraints",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "constraints",
+  } as const,
 })) as any;
 
 export type ListOrganizationsCustomConstraintsError = NotFound | Forbidden | GcpOpError;
@@ -904,7 +912,7 @@ export const listOrganizationsCustomConstraints: API.PaginatedOperationMethod<
   GoogleCloudOrgpolicyV2ListCustomConstraintsResponse,
   ListOrganizationsCustomConstraintsError,
   GcpOpContext,
-  GoogleCloudOrgpolicyV2ListCustomConstraintsResponse
+  GoogleCloudOrgpolicyV2CustomConstraint
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(224, __c14, 0) as any as S.Schema<ListOrganizationsCustomConstraintsRequest>,
   output: __S(
@@ -918,7 +926,11 @@ export const listOrganizationsCustomConstraints: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsCustomConstraints",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "customConstraints",
+  } as const,
 })) as any;
 
 export type ListOrganizationsPoliciesError = NotFound | Forbidden | GcpOpError;
@@ -928,7 +940,7 @@ export const listOrganizationsPolicies: API.PaginatedOperationMethod<
   GoogleCloudOrgpolicyV2ListPoliciesResponse,
   ListOrganizationsPoliciesError,
   GcpOpContext,
-  GoogleCloudOrgpolicyV2ListPoliciesResponse
+  GoogleCloudOrgpolicyV2Policy
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(240, __c15, 0) as any as S.Schema<ListOrganizationsPoliciesRequest>,
   output: __S(193, __c12, 1) as any as S.Schema<GoogleCloudOrgpolicyV2ListPoliciesResponse>,
@@ -938,7 +950,7 @@ export const listOrganizationsPolicies: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsPolicies",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "policies" } as const,
 })) as any;
 
 export type ListProjectsConstraintsError = NotFound | Forbidden | GcpOpError;
@@ -948,7 +960,7 @@ export const listProjectsConstraints: API.PaginatedOperationMethod<
   GoogleCloudOrgpolicyV2ListConstraintsResponse,
   ListProjectsConstraintsError,
   GcpOpContext,
-  GoogleCloudOrgpolicyV2ListConstraintsResponse
+  GoogleCloudOrgpolicyV2Constraint
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(256, __c16, 0) as any as S.Schema<ListProjectsConstraintsRequest>,
   output: __S(168, __c10, 8) as any as S.Schema<GoogleCloudOrgpolicyV2ListConstraintsResponse>,
@@ -958,7 +970,11 @@ export const listProjectsConstraints: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsConstraints",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "constraints",
+  } as const,
 })) as any;
 
 export type ListProjectsPoliciesError = NotFound | Forbidden | GcpOpError;
@@ -968,7 +984,7 @@ export const listProjectsPolicies: API.PaginatedOperationMethod<
   GoogleCloudOrgpolicyV2ListPoliciesResponse,
   ListProjectsPoliciesError,
   GcpOpContext,
-  GoogleCloudOrgpolicyV2ListPoliciesResponse
+  GoogleCloudOrgpolicyV2Policy
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(272, __c17, 0) as any as S.Schema<ListProjectsPoliciesRequest>,
   output: __S(193, __c12, 1) as any as S.Schema<GoogleCloudOrgpolicyV2ListPoliciesResponse>,
@@ -978,7 +994,7 @@ export const listProjectsPolicies: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsPolicies",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "policies" } as const,
 })) as any;
 
 export type PatchFoldersPoliciesError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;

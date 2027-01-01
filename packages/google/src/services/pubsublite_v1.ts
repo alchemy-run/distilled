@@ -1010,7 +1010,7 @@ export const listAdminProjectsLocationsOperations: API.PaginatedOperationMethod<
   ListOperationsResponse,
   ListAdminProjectsLocationsOperationsError,
   GcpOpContext,
-  ListOperationsResponse
+  Operation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(128, __c16, 0) as any as S.Schema<ListAdminProjectsLocationsOperationsRequest>,
   output: __S(130, __c16, 2) as any as S.Schema<ListOperationsResponse>,
@@ -1020,7 +1020,11 @@ export const listAdminProjectsLocationsOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAdminProjectsLocationsOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListAdminProjectsLocationsReservationsError = NotFound | Forbidden | GcpOpError;
@@ -1030,7 +1034,7 @@ export const listAdminProjectsLocationsReservations: API.PaginatedOperationMetho
   ListReservationsResponse,
   ListAdminProjectsLocationsReservationsError,
   GcpOpContext,
-  ListReservationsResponse
+  Reservation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(144, __c18, 0) as any as S.Schema<ListAdminProjectsLocationsReservationsRequest>,
   output: __S(146, __c18, 2) as any as S.Schema<ListReservationsResponse>,
@@ -1040,7 +1044,11 @@ export const listAdminProjectsLocationsReservations: API.PaginatedOperationMetho
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAdminProjectsLocationsReservations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "reservations",
+  } as const,
 })) as any;
 
 export type ListAdminProjectsLocationsReservationsTopicsError = NotFound | Forbidden | GcpOpError;
@@ -1050,7 +1058,7 @@ export const listAdminProjectsLocationsReservationsTopics: API.PaginatedOperatio
   ListReservationTopicsResponse,
   ListAdminProjectsLocationsReservationsTopicsError,
   GcpOpContext,
-  ListReservationTopicsResponse
+  string
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(152, __c19, 0) as any as S.Schema<ListAdminProjectsLocationsReservationsTopicsRequest>,
   output: __S(153, __c19, 1) as any as S.Schema<ListReservationTopicsResponse>,
@@ -1060,7 +1068,7 @@ export const listAdminProjectsLocationsReservationsTopics: API.PaginatedOperatio
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAdminProjectsLocationsReservationsTopics",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "topics" } as const,
 })) as any;
 
 export type ListAdminProjectsLocationsSubscriptionsError = NotFound | Forbidden | GcpOpError;
@@ -1070,7 +1078,7 @@ export const listAdminProjectsLocationsSubscriptions: API.PaginatedOperationMeth
   ListSubscriptionsResponse,
   ListAdminProjectsLocationsSubscriptionsError,
   GcpOpContext,
-  ListSubscriptionsResponse
+  Subscription
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(160, __c20, 0) as any as S.Schema<ListAdminProjectsLocationsSubscriptionsRequest>,
   output: __S(162, __c20, 2) as any as S.Schema<ListSubscriptionsResponse>,
@@ -1080,7 +1088,11 @@ export const listAdminProjectsLocationsSubscriptions: API.PaginatedOperationMeth
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAdminProjectsLocationsSubscriptions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "subscriptions",
+  } as const,
 })) as any;
 
 export type ListAdminProjectsLocationsTopicsError = NotFound | Forbidden | GcpOpError;
@@ -1090,7 +1102,7 @@ export const listAdminProjectsLocationsTopics: API.PaginatedOperationMethod<
   ListTopicsResponse,
   ListAdminProjectsLocationsTopicsError,
   GcpOpContext,
-  ListTopicsResponse
+  Topic
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(168, __c21, 0) as any as S.Schema<ListAdminProjectsLocationsTopicsRequest>,
   output: __S(170, __c21, 2) as any as S.Schema<ListTopicsResponse>,
@@ -1100,7 +1112,7 @@ export const listAdminProjectsLocationsTopics: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAdminProjectsLocationsTopics",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "topics" } as const,
 })) as any;
 
 export type ListAdminProjectsLocationsTopicsSubscriptionsError = NotFound | Forbidden | GcpOpError;
@@ -1110,7 +1122,7 @@ export const listAdminProjectsLocationsTopicsSubscriptions: API.PaginatedOperati
   ListTopicSubscriptionsResponse,
   ListAdminProjectsLocationsTopicsSubscriptionsError,
   GcpOpContext,
-  ListTopicSubscriptionsResponse
+  string
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     176,
@@ -1124,7 +1136,11 @@ export const listAdminProjectsLocationsTopicsSubscriptions: API.PaginatedOperati
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAdminProjectsLocationsTopicsSubscriptions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "subscriptions",
+  } as const,
 })) as any;
 
 export type ListCursorProjectsLocationsSubscriptionsCursorsError =
@@ -1137,7 +1153,7 @@ export const listCursorProjectsLocationsSubscriptionsCursors: API.PaginatedOpera
   ListPartitionCursorsResponse,
   ListCursorProjectsLocationsSubscriptionsCursorsError,
   GcpOpContext,
-  ListPartitionCursorsResponse
+  PartitionCursor
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     184,
@@ -1151,7 +1167,11 @@ export const listCursorProjectsLocationsSubscriptionsCursors: API.PaginatedOpera
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCursorProjectsLocationsSubscriptionsCursors",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "partitionCursors",
+  } as const,
 })) as any;
 
 export type PatchAdminProjectsLocationsReservationsError =

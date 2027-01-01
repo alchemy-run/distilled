@@ -1366,7 +1366,7 @@ export interface ListIndexingDatasourcesItemsRequest {
 }
 export type ItemList = Array<Item>;
 export interface ListItemsResponse {
-  items: ItemList;
+  items?: ItemList | undefined;
   /** Token to retrieve the next page of results, or empty if there are no more results in the list. */
   nextPageToken?: string | undefined;
 }
@@ -2608,7 +2608,7 @@ export const listDebugDatasourcesItemsUnmappedids: API.PaginatedOperationMethod<
   ListUnmappedIdentitiesResponse,
   ListDebugDatasourcesItemsUnmappedidsError,
   GcpOpContext,
-  ListUnmappedIdentitiesResponse
+  UnmappedIdentity
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(896, __c28, 0) as any as S.Schema<ListDebugDatasourcesItemsUnmappedidsRequest>,
   output: __S(930, __c29, 2) as any as S.Schema<ListUnmappedIdentitiesResponse>,
@@ -2618,7 +2618,11 @@ export const listDebugDatasourcesItemsUnmappedids: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListDebugDatasourcesItemsUnmappedids",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "unmappedIdentities",
+  } as const,
 })) as any;
 
 export type ListDebugIdentitysourcesUnmappedidsError =
@@ -2632,7 +2636,7 @@ export const listDebugIdentitysourcesUnmappedids: API.PaginatedOperationMethod<
   ListUnmappedIdentitiesResponse,
   ListDebugIdentitysourcesUnmappedidsError,
   GcpOpContext,
-  ListUnmappedIdentitiesResponse
+  UnmappedIdentity
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(960, __c30, 0) as any as S.Schema<ListDebugIdentitysourcesUnmappedidsRequest>,
   output: __S(930, __c29, 2) as any as S.Schema<ListUnmappedIdentitiesResponse>,
@@ -2642,7 +2646,11 @@ export const listDebugIdentitysourcesUnmappedids: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListDebugIdentitysourcesUnmappedids",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "unmappedIdentities",
+  } as const,
 })) as any;
 
 export type ListForunmappedidentityDebugIdentitysourcesItemsError =
@@ -2656,7 +2664,7 @@ export const listForunmappedidentityDebugIdentitysourcesItems: API.PaginatedOper
   ListItemNamesForUnmappedIdentityResponse,
   ListForunmappedidentityDebugIdentitysourcesItemsError,
   GcpOpContext,
-  ListItemNamesForUnmappedIdentityResponse
+  string
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     992,
@@ -2670,7 +2678,11 @@ export const listForunmappedidentityDebugIdentitysourcesItems: API.PaginatedOper
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListForunmappedidentityDebugIdentitysourcesItems",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "itemNames",
+  } as const,
 })) as any;
 
 export type ListIndexingDatasourcesItemsError =
@@ -2704,7 +2716,7 @@ export const listOperationsLro: API.PaginatedOperationMethod<
   ListOperationsResponse,
   ListOperationsLroError,
   GcpOpContext,
-  ListOperationsResponse
+  Operation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1088, __c34, 0) as any as S.Schema<ListOperationsLroRequest>,
   output: __S(1090, __c34, 2) as any as S.Schema<ListOperationsResponse>,
@@ -2714,7 +2726,11 @@ export const listOperationsLro: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOperationsLro",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListQuerySourcesError = NotFound | Forbidden | InsufficientScopes | GcpOpError;
@@ -2724,7 +2740,7 @@ export const listQuerySources: API.PaginatedOperationMethod<
   ListQuerySourcesResponse,
   ListQuerySourcesError,
   GcpOpContext,
-  ListQuerySourcesResponse
+  QuerySource
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1120, __c35, 0) as any as S.Schema<ListQuerySourcesRequest>,
   output: __S(1125, __c35, 5) as any as S.Schema<ListQuerySourcesResponse>,
@@ -2734,7 +2750,7 @@ export const listQuerySources: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListQuerySources",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "sources" } as const,
 })) as any;
 
 export type ListSettingsDatasourcesError = NotFound | Forbidden | InsufficientScopes | GcpOpError;
@@ -2744,7 +2760,7 @@ export const listSettingsDatasources: API.PaginatedOperationMethod<
   ListDataSourceResponse,
   ListSettingsDatasourcesError,
   GcpOpContext,
-  ListDataSourceResponse
+  DataSource
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1152, __c36, 0) as any as S.Schema<ListSettingsDatasourcesRequest>,
   output: __S(1154, __c36, 2) as any as S.Schema<ListDataSourceResponse>,
@@ -2754,7 +2770,7 @@ export const listSettingsDatasources: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListSettingsDatasources",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "sources" } as const,
 })) as any;
 
 export type ListSettingsSearchapplicationsError =
@@ -2768,7 +2784,7 @@ export const listSettingsSearchapplications: API.PaginatedOperationMethod<
   ListSearchApplicationsResponse,
   ListSettingsSearchapplicationsError,
   GcpOpContext,
-  ListSearchApplicationsResponse
+  SearchApplication
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1184, __c37, 0) as any as S.Schema<ListSettingsSearchapplicationsRequest>,
   output: __S(1186, __c37, 2) as any as S.Schema<ListSearchApplicationsResponse>,
@@ -2778,7 +2794,11 @@ export const listSettingsSearchapplications: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListSettingsSearchapplications",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "searchApplications",
+  } as const,
 })) as any;
 
 export type PatchSettingsDatasourcesError =
@@ -4261,7 +4281,7 @@ function __c32(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          items: __S(1056, __c33, 0),
+          items: S.optional(__S(1056, __c33, 0)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListItemsResponse" });

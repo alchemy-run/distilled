@@ -731,7 +731,7 @@ export const listOrganizationsLocationsCustomers: API.PaginatedOperationMethod<
   ListCustomersResponse,
   ListOrganizationsLocationsCustomersError,
   GcpOpContext,
-  ListCustomersResponse
+  Customer
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(16, __c2, 0) as any as S.Schema<ListOrganizationsLocationsCustomersRequest>,
   output: __S(18, __c2, 2) as any as S.Schema<ListCustomersResponse>,
@@ -741,7 +741,11 @@ export const listOrganizationsLocationsCustomers: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsLocationsCustomers",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "customers",
+  } as const,
 })) as any;
 
 export type ListOrganizationsLocationsCustomersWorkloadsError = NotFound | Forbidden | GcpOpError;
@@ -751,7 +755,7 @@ export const listOrganizationsLocationsCustomersWorkloads: API.PaginatedOperatio
   ListWorkloadsResponse,
   ListOrganizationsLocationsCustomersWorkloadsError,
   GcpOpContext,
-  ListWorkloadsResponse
+  Workload
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(24, __c3, 0) as any as S.Schema<ListOrganizationsLocationsCustomersWorkloadsRequest>,
   output: __S(26, __c3, 2) as any as S.Schema<ListWorkloadsResponse>,
@@ -761,7 +765,11 @@ export const listOrganizationsLocationsCustomersWorkloads: API.PaginatedOperatio
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsLocationsCustomersWorkloads",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "workloads",
+  } as const,
 })) as any;
 
 export type ListOrganizationsLocationsCustomersWorkloadsAccessApprovalRequestsError =
@@ -774,7 +782,7 @@ export const listOrganizationsLocationsCustomersWorkloadsAccessApprovalRequests:
   ListAccessApprovalRequestsResponse,
   ListOrganizationsLocationsCustomersWorkloadsAccessApprovalRequestsError,
   GcpOpContext,
-  ListAccessApprovalRequestsResponse
+  AccessApprovalRequest
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     32,
@@ -788,7 +796,11 @@ export const listOrganizationsLocationsCustomersWorkloadsAccessApprovalRequests:
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsLocationsCustomersWorkloadsAccessApprovalRequests",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "accessApprovalRequests",
+  } as const,
 })) as any;
 
 export type ListOrganizationsLocationsCustomersWorkloadsViolationsError =
@@ -801,7 +813,7 @@ export const listOrganizationsLocationsCustomersWorkloadsViolations: API.Paginat
   ListViolationsResponse,
   ListOrganizationsLocationsCustomersWorkloadsViolationsError,
   GcpOpContext,
-  ListViolationsResponse
+  Violation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     40,
@@ -815,7 +827,11 @@ export const listOrganizationsLocationsCustomersWorkloadsViolations: API.Paginat
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsLocationsCustomersWorkloadsViolations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "violations",
+  } as const,
 })) as any;
 
 export type PatchOrganizationsLocationsCustomersError =

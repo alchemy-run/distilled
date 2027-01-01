@@ -144,7 +144,7 @@ export const queryFoldersLocationsActivityTypesActivities: API.PaginatedOperatio
   GoogleCloudPolicyanalyzerV1beta1QueryActivityResponse,
   QueryFoldersLocationsActivityTypesActivitiesError,
   GcpOpContext,
-  GoogleCloudPolicyanalyzerV1beta1QueryActivityResponse
+  GoogleCloudPolicyanalyzerV1beta1Activity
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<QueryFoldersLocationsActivityTypesActivitiesRequest>,
   output: __S(
@@ -158,7 +158,11 @@ export const queryFoldersLocationsActivityTypesActivities: API.PaginatedOperatio
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "QueryFoldersLocationsActivityTypesActivities",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "activities",
+  } as const,
 })) as any;
 
 export type QueryOrganizationsLocationsActivityTypesActivitiesError =
@@ -171,7 +175,7 @@ export const queryOrganizationsLocationsActivityTypesActivities: API.PaginatedOp
   GoogleCloudPolicyanalyzerV1beta1QueryActivityResponse,
   QueryOrganizationsLocationsActivityTypesActivitiesError,
   GcpOpContext,
-  GoogleCloudPolicyanalyzerV1beta1QueryActivityResponse
+  GoogleCloudPolicyanalyzerV1beta1Activity
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     16,
@@ -189,7 +193,11 @@ export const queryOrganizationsLocationsActivityTypesActivities: API.PaginatedOp
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "QueryOrganizationsLocationsActivityTypesActivities",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "activities",
+  } as const,
 })) as any;
 
 export type QueryProjectsLocationsActivityTypesActivitiesError = NotFound | Forbidden | GcpOpError;
@@ -199,7 +207,7 @@ export const queryProjectsLocationsActivityTypesActivities: API.PaginatedOperati
   GoogleCloudPolicyanalyzerV1beta1QueryActivityResponse,
   QueryProjectsLocationsActivityTypesActivitiesError,
   GcpOpContext,
-  GoogleCloudPolicyanalyzerV1beta1QueryActivityResponse
+  GoogleCloudPolicyanalyzerV1beta1Activity
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(24, __c3, 0) as any as S.Schema<QueryProjectsLocationsActivityTypesActivitiesRequest>,
   output: __S(
@@ -213,7 +221,11 @@ export const queryProjectsLocationsActivityTypesActivities: API.PaginatedOperati
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "QueryProjectsLocationsActivityTypesActivities",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "activities",
+  } as const,
 })) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.

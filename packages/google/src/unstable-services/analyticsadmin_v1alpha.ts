@@ -5803,7 +5803,7 @@ export const listAccounts: API.PaginatedOperationMethod<
   GoogleAnalyticsAdminV1alphaListAccountsResponse,
   ListAccountsError,
   GcpOpContext,
-  GoogleAnalyticsAdminV1alphaListAccountsResponse
+  GoogleAnalyticsAdminV1alphaAccount
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(256, __c8, 0) as any as S.Schema<ListAccountsRequest>,
   output: __S(258, __c8, 2) as any as S.Schema<GoogleAnalyticsAdminV1alphaListAccountsResponse>,
@@ -5813,7 +5813,7 @@ export const listAccounts: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccounts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "accounts" } as const,
 })) as any;
 
 export type ListAccountsAccessBindingsError = NotFound | Forbidden | GcpOpError;
@@ -5823,7 +5823,7 @@ export const listAccountsAccessBindings: API.PaginatedOperationMethod<
   GoogleAnalyticsAdminV1alphaListAccessBindingsResponse,
   ListAccountsAccessBindingsError,
   GcpOpContext,
-  GoogleAnalyticsAdminV1alphaListAccessBindingsResponse
+  GoogleAnalyticsAdminV1alphaAccessBinding
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(288, __c9, 0) as any as S.Schema<ListAccountsAccessBindingsRequest>,
   output: __S(
@@ -5837,7 +5837,11 @@ export const listAccountsAccessBindings: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsAccessBindings",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "accessBindings",
+  } as const,
 })) as any;
 
 export type ListAccountSummariesError = NotFound | Forbidden | GcpOpError;
@@ -5847,7 +5851,7 @@ export const listAccountSummaries: API.PaginatedOperationMethod<
   GoogleAnalyticsAdminV1alphaListAccountSummariesResponse,
   ListAccountSummariesError,
   GcpOpContext,
-  GoogleAnalyticsAdminV1alphaListAccountSummariesResponse
+  GoogleAnalyticsAdminV1alphaAccountSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<ListAccountSummariesRequest>,
   output: __S(
@@ -5861,7 +5865,11 @@ export const listAccountSummaries: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountSummaries",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "accountSummaries",
+  } as const,
 })) as any;
 
 export type ListPropertiesError = NotFound | Forbidden | GcpOpError;
@@ -5871,7 +5879,7 @@ export const listProperties: API.PaginatedOperationMethod<
   GoogleAnalyticsAdminV1alphaListPropertiesResponse,
   ListPropertiesError,
   GcpOpContext,
-  GoogleAnalyticsAdminV1alphaListPropertiesResponse
+  GoogleAnalyticsAdminV1alphaProperty
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<ListPropertiesRequest>,
   output: __S(386, __c12, 2) as any as S.Schema<GoogleAnalyticsAdminV1alphaListPropertiesResponse>,
@@ -5881,7 +5889,11 @@ export const listProperties: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProperties",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "properties",
+  } as const,
 })) as any;
 
 export type ListPropertiesAccessBindingsError = NotFound | Forbidden | GcpOpError;
@@ -5891,7 +5903,7 @@ export const listPropertiesAccessBindings: API.PaginatedOperationMethod<
   GoogleAnalyticsAdminV1alphaListAccessBindingsResponse,
   ListPropertiesAccessBindingsError,
   GcpOpContext,
-  GoogleAnalyticsAdminV1alphaListAccessBindingsResponse
+  GoogleAnalyticsAdminV1alphaAccessBinding
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<ListPropertiesAccessBindingsRequest>,
   output: __S(
@@ -5905,7 +5917,11 @@ export const listPropertiesAccessBindings: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPropertiesAccessBindings",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "accessBindings",
+  } as const,
 })) as any;
 
 export type ListPropertiesAdSenseLinksError = NotFound | Forbidden | GcpOpError;
@@ -5915,7 +5931,7 @@ export const listPropertiesAdSenseLinks: API.PaginatedOperationMethod<
   GoogleAnalyticsAdminV1alphaListAdSenseLinksResponse,
   ListPropertiesAdSenseLinksError,
   GcpOpContext,
-  GoogleAnalyticsAdminV1alphaListAdSenseLinksResponse
+  GoogleAnalyticsAdminV1alphaAdSenseLink
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(448, __c14, 0) as any as S.Schema<ListPropertiesAdSenseLinksRequest>,
   output: __S(
@@ -5929,7 +5945,11 @@ export const listPropertiesAdSenseLinks: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPropertiesAdSenseLinks",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "adsenseLinks",
+  } as const,
 })) as any;
 
 export type ListPropertiesAudiencesError = NotFound | Forbidden | GcpOpError;
@@ -5939,7 +5959,7 @@ export const listPropertiesAudiences: API.PaginatedOperationMethod<
   GoogleAnalyticsAdminV1alphaListAudiencesResponse,
   ListPropertiesAudiencesError,
   GcpOpContext,
-  GoogleAnalyticsAdminV1alphaListAudiencesResponse
+  GoogleAnalyticsAdminV1alphaAudience
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(544, __c17, 0) as any as S.Schema<ListPropertiesAudiencesRequest>,
   output: __S(546, __c17, 2) as any as S.Schema<GoogleAnalyticsAdminV1alphaListAudiencesResponse>,
@@ -5949,7 +5969,11 @@ export const listPropertiesAudiences: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPropertiesAudiences",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "audiences",
+  } as const,
 })) as any;
 
 export type ListPropertiesBigQueryLinksError = NotFound | Forbidden | GcpOpError;
@@ -5959,7 +5983,7 @@ export const listPropertiesBigQueryLinks: API.PaginatedOperationMethod<
   GoogleAnalyticsAdminV1alphaListBigQueryLinksResponse,
   ListPropertiesBigQueryLinksError,
   GcpOpContext,
-  GoogleAnalyticsAdminV1alphaListBigQueryLinksResponse
+  GoogleAnalyticsAdminV1alphaBigQueryLink
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(576, __c18, 0) as any as S.Schema<ListPropertiesBigQueryLinksRequest>,
   output: __S(
@@ -5973,7 +5997,11 @@ export const listPropertiesBigQueryLinks: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPropertiesBigQueryLinks",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "bigqueryLinks",
+  } as const,
 })) as any;
 
 export type ListPropertiesCalculatedMetricsError = NotFound | Forbidden | GcpOpError;
@@ -5983,7 +6011,7 @@ export const listPropertiesCalculatedMetrics: API.PaginatedOperationMethod<
   GoogleAnalyticsAdminV1alphaListCalculatedMetricsResponse,
   ListPropertiesCalculatedMetricsError,
   GcpOpContext,
-  GoogleAnalyticsAdminV1alphaListCalculatedMetricsResponse
+  GoogleAnalyticsAdminV1alphaCalculatedMetric
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(608, __c19, 0) as any as S.Schema<ListPropertiesCalculatedMetricsRequest>,
   output: __S(
@@ -5997,7 +6025,11 @@ export const listPropertiesCalculatedMetrics: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPropertiesCalculatedMetrics",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "calculatedMetrics",
+  } as const,
 })) as any;
 
 export type ListPropertiesChannelGroupsError = NotFound | Forbidden | GcpOpError;
@@ -6007,7 +6039,7 @@ export const listPropertiesChannelGroups: API.PaginatedOperationMethod<
   GoogleAnalyticsAdminV1alphaListChannelGroupsResponse,
   ListPropertiesChannelGroupsError,
   GcpOpContext,
-  GoogleAnalyticsAdminV1alphaListChannelGroupsResponse
+  GoogleAnalyticsAdminV1alphaChannelGroup
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(640, __c20, 0) as any as S.Schema<ListPropertiesChannelGroupsRequest>,
   output: __S(
@@ -6021,7 +6053,11 @@ export const listPropertiesChannelGroups: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPropertiesChannelGroups",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "channelGroups",
+  } as const,
 })) as any;
 
 export type ListPropertiesConversionEventsError = NotFound | Forbidden | GcpOpError;
@@ -6031,7 +6067,7 @@ export const listPropertiesConversionEvents: API.PaginatedOperationMethod<
   GoogleAnalyticsAdminV1alphaListConversionEventsResponse,
   ListPropertiesConversionEventsError,
   GcpOpContext,
-  GoogleAnalyticsAdminV1alphaListConversionEventsResponse
+  GoogleAnalyticsAdminV1alphaConversionEvent
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(672, __c21, 0) as any as S.Schema<ListPropertiesConversionEventsRequest>,
   output: __S(
@@ -6045,7 +6081,11 @@ export const listPropertiesConversionEvents: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPropertiesConversionEvents",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "conversionEvents",
+  } as const,
 })) as any;
 
 export type ListPropertiesCustomDimensionsError = NotFound | Forbidden | GcpOpError;
@@ -6055,7 +6095,7 @@ export const listPropertiesCustomDimensions: API.PaginatedOperationMethod<
   GoogleAnalyticsAdminV1alphaListCustomDimensionsResponse,
   ListPropertiesCustomDimensionsError,
   GcpOpContext,
-  GoogleAnalyticsAdminV1alphaListCustomDimensionsResponse
+  GoogleAnalyticsAdminV1alphaCustomDimension
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(704, __c22, 0) as any as S.Schema<ListPropertiesCustomDimensionsRequest>,
   output: __S(
@@ -6069,7 +6109,11 @@ export const listPropertiesCustomDimensions: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPropertiesCustomDimensions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "customDimensions",
+  } as const,
 })) as any;
 
 export type ListPropertiesCustomMetricsError = NotFound | Forbidden | GcpOpError;
@@ -6079,7 +6123,7 @@ export const listPropertiesCustomMetrics: API.PaginatedOperationMethod<
   GoogleAnalyticsAdminV1alphaListCustomMetricsResponse,
   ListPropertiesCustomMetricsError,
   GcpOpContext,
-  GoogleAnalyticsAdminV1alphaListCustomMetricsResponse
+  GoogleAnalyticsAdminV1alphaCustomMetric
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(736, __c23, 0) as any as S.Schema<ListPropertiesCustomMetricsRequest>,
   output: __S(
@@ -6093,7 +6137,11 @@ export const listPropertiesCustomMetrics: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPropertiesCustomMetrics",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "customMetrics",
+  } as const,
 })) as any;
 
 export type ListPropertiesDataStreamsError = NotFound | Forbidden | GcpOpError;
@@ -6103,7 +6151,7 @@ export const listPropertiesDataStreams: API.PaginatedOperationMethod<
   GoogleAnalyticsAdminV1alphaListDataStreamsResponse,
   ListPropertiesDataStreamsError,
   GcpOpContext,
-  GoogleAnalyticsAdminV1alphaListDataStreamsResponse
+  GoogleAnalyticsAdminV1alphaDataStream
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(768, __c24, 0) as any as S.Schema<ListPropertiesDataStreamsRequest>,
   output: __S(770, __c24, 2) as any as S.Schema<GoogleAnalyticsAdminV1alphaListDataStreamsResponse>,
@@ -6113,7 +6161,11 @@ export const listPropertiesDataStreams: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPropertiesDataStreams",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "dataStreams",
+  } as const,
 })) as any;
 
 export type ListPropertiesDataStreamsEventCreateRulesError = NotFound | Forbidden | GcpOpError;
@@ -6123,7 +6175,7 @@ export const listPropertiesDataStreamsEventCreateRules: API.PaginatedOperationMe
   GoogleAnalyticsAdminV1alphaListEventCreateRulesResponse,
   ListPropertiesDataStreamsEventCreateRulesError,
   GcpOpContext,
-  GoogleAnalyticsAdminV1alphaListEventCreateRulesResponse
+  GoogleAnalyticsAdminV1alphaEventCreateRule
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(800, __c25, 0) as any as S.Schema<ListPropertiesDataStreamsEventCreateRulesRequest>,
   output: __S(
@@ -6137,7 +6189,11 @@ export const listPropertiesDataStreamsEventCreateRules: API.PaginatedOperationMe
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPropertiesDataStreamsEventCreateRules",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "eventCreateRules",
+  } as const,
 })) as any;
 
 export type ListPropertiesDataStreamsEventEditRulesError = NotFound | Forbidden | GcpOpError;
@@ -6147,7 +6203,7 @@ export const listPropertiesDataStreamsEventEditRules: API.PaginatedOperationMeth
   GoogleAnalyticsAdminV1alphaListEventEditRulesResponse,
   ListPropertiesDataStreamsEventEditRulesError,
   GcpOpContext,
-  GoogleAnalyticsAdminV1alphaListEventEditRulesResponse
+  GoogleAnalyticsAdminV1alphaEventEditRule
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(832, __c26, 0) as any as S.Schema<ListPropertiesDataStreamsEventEditRulesRequest>,
   output: __S(
@@ -6161,7 +6217,11 @@ export const listPropertiesDataStreamsEventEditRules: API.PaginatedOperationMeth
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPropertiesDataStreamsEventEditRules",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "eventEditRules",
+  } as const,
 })) as any;
 
 export type ListPropertiesDataStreamsMeasurementProtocolSecretsError =
@@ -6174,7 +6234,7 @@ export const listPropertiesDataStreamsMeasurementProtocolSecrets: API.PaginatedO
   GoogleAnalyticsAdminV1alphaListMeasurementProtocolSecretsResponse,
   ListPropertiesDataStreamsMeasurementProtocolSecretsError,
   GcpOpContext,
-  GoogleAnalyticsAdminV1alphaListMeasurementProtocolSecretsResponse
+  GoogleAnalyticsAdminV1alphaMeasurementProtocolSecret
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     896,
@@ -6192,7 +6252,11 @@ export const listPropertiesDataStreamsMeasurementProtocolSecrets: API.PaginatedO
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPropertiesDataStreamsMeasurementProtocolSecrets",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "measurementProtocolSecrets",
+  } as const,
 })) as any;
 
 export type ListPropertiesDataStreamsSKAdNetworkConversionValueSchemaError =
@@ -6205,7 +6269,7 @@ export const listPropertiesDataStreamsSKAdNetworkConversionValueSchema: API.Pagi
   GoogleAnalyticsAdminV1alphaListSKAdNetworkConversionValueSchemasResponse,
   ListPropertiesDataStreamsSKAdNetworkConversionValueSchemaError,
   GcpOpContext,
-  GoogleAnalyticsAdminV1alphaListSKAdNetworkConversionValueSchemasResponse
+  GoogleAnalyticsAdminV1alphaSKAdNetworkConversionValueSchema
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     928,
@@ -6223,7 +6287,11 @@ export const listPropertiesDataStreamsSKAdNetworkConversionValueSchema: API.Pagi
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPropertiesDataStreamsSKAdNetworkConversionValueSchema",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "skadnetworkConversionValueSchemas",
+  } as const,
 })) as any;
 
 export type ListPropertiesDisplayVideo360AdvertiserLinkProposalsError =
@@ -6236,7 +6304,7 @@ export const listPropertiesDisplayVideo360AdvertiserLinkProposals: API.Paginated
   GoogleAnalyticsAdminV1alphaListDisplayVideo360AdvertiserLinkProposalsResponse,
   ListPropertiesDisplayVideo360AdvertiserLinkProposalsError,
   GcpOpContext,
-  GoogleAnalyticsAdminV1alphaListDisplayVideo360AdvertiserLinkProposalsResponse
+  GoogleAnalyticsAdminV1alphaDisplayVideo360AdvertiserLinkProposal
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     960,
@@ -6254,7 +6322,11 @@ export const listPropertiesDisplayVideo360AdvertiserLinkProposals: API.Paginated
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPropertiesDisplayVideo360AdvertiserLinkProposals",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "displayVideo360AdvertiserLinkProposals",
+  } as const,
 })) as any;
 
 export type ListPropertiesDisplayVideo360AdvertiserLinksError = NotFound | Forbidden | GcpOpError;
@@ -6264,7 +6336,7 @@ export const listPropertiesDisplayVideo360AdvertiserLinks: API.PaginatedOperatio
   GoogleAnalyticsAdminV1alphaListDisplayVideo360AdvertiserLinksResponse,
   ListPropertiesDisplayVideo360AdvertiserLinksError,
   GcpOpContext,
-  GoogleAnalyticsAdminV1alphaListDisplayVideo360AdvertiserLinksResponse
+  GoogleAnalyticsAdminV1alphaDisplayVideo360AdvertiserLink
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(992, __c31, 0) as any as S.Schema<ListPropertiesDisplayVideo360AdvertiserLinksRequest>,
   output: __S(
@@ -6278,7 +6350,11 @@ export const listPropertiesDisplayVideo360AdvertiserLinks: API.PaginatedOperatio
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPropertiesDisplayVideo360AdvertiserLinks",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "displayVideo360AdvertiserLinks",
+  } as const,
 })) as any;
 
 export type ListPropertiesExpandedDataSetsError = NotFound | Forbidden | GcpOpError;
@@ -6288,7 +6364,7 @@ export const listPropertiesExpandedDataSets: API.PaginatedOperationMethod<
   GoogleAnalyticsAdminV1alphaListExpandedDataSetsResponse,
   ListPropertiesExpandedDataSetsError,
   GcpOpContext,
-  GoogleAnalyticsAdminV1alphaListExpandedDataSetsResponse
+  GoogleAnalyticsAdminV1alphaExpandedDataSet
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1024, __c32, 0) as any as S.Schema<ListPropertiesExpandedDataSetsRequest>,
   output: __S(
@@ -6302,7 +6378,11 @@ export const listPropertiesExpandedDataSets: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPropertiesExpandedDataSets",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "expandedDataSets",
+  } as const,
 })) as any;
 
 export type ListPropertiesFirebaseLinksError = NotFound | Forbidden | GcpOpError;
@@ -6312,7 +6392,7 @@ export const listPropertiesFirebaseLinks: API.PaginatedOperationMethod<
   GoogleAnalyticsAdminV1alphaListFirebaseLinksResponse,
   ListPropertiesFirebaseLinksError,
   GcpOpContext,
-  GoogleAnalyticsAdminV1alphaListFirebaseLinksResponse
+  GoogleAnalyticsAdminV1alphaFirebaseLink
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1056, __c33, 0) as any as S.Schema<ListPropertiesFirebaseLinksRequest>,
   output: __S(
@@ -6326,7 +6406,11 @@ export const listPropertiesFirebaseLinks: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPropertiesFirebaseLinks",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "firebaseLinks",
+  } as const,
 })) as any;
 
 export type ListPropertiesGoogleAdsLinksError = NotFound | Forbidden | GcpOpError;
@@ -6336,7 +6420,7 @@ export const listPropertiesGoogleAdsLinks: API.PaginatedOperationMethod<
   GoogleAnalyticsAdminV1alphaListGoogleAdsLinksResponse,
   ListPropertiesGoogleAdsLinksError,
   GcpOpContext,
-  GoogleAnalyticsAdminV1alphaListGoogleAdsLinksResponse
+  GoogleAnalyticsAdminV1alphaGoogleAdsLink
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1088, __c34, 0) as any as S.Schema<ListPropertiesGoogleAdsLinksRequest>,
   output: __S(
@@ -6350,7 +6434,11 @@ export const listPropertiesGoogleAdsLinks: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPropertiesGoogleAdsLinks",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "googleAdsLinks",
+  } as const,
 })) as any;
 
 export type ListPropertiesKeyEventsError = NotFound | Forbidden | GcpOpError;
@@ -6360,7 +6448,7 @@ export const listPropertiesKeyEvents: API.PaginatedOperationMethod<
   GoogleAnalyticsAdminV1alphaListKeyEventsResponse,
   ListPropertiesKeyEventsError,
   GcpOpContext,
-  GoogleAnalyticsAdminV1alphaListKeyEventsResponse
+  GoogleAnalyticsAdminV1alphaKeyEvent
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1120, __c35, 0) as any as S.Schema<ListPropertiesKeyEventsRequest>,
   output: __S(1122, __c35, 2) as any as S.Schema<GoogleAnalyticsAdminV1alphaListKeyEventsResponse>,
@@ -6370,7 +6458,11 @@ export const listPropertiesKeyEvents: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPropertiesKeyEvents",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "keyEvents",
+  } as const,
 })) as any;
 
 export type ListPropertiesReportingDataAnnotationsError = NotFound | Forbidden | GcpOpError;
@@ -6380,7 +6472,7 @@ export const listPropertiesReportingDataAnnotations: API.PaginatedOperationMetho
   GoogleAnalyticsAdminV1alphaListReportingDataAnnotationsResponse,
   ListPropertiesReportingDataAnnotationsError,
   GcpOpContext,
-  GoogleAnalyticsAdminV1alphaListReportingDataAnnotationsResponse
+  GoogleAnalyticsAdminV1alphaReportingDataAnnotation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1152, __c36, 0) as any as S.Schema<ListPropertiesReportingDataAnnotationsRequest>,
   output: __S(
@@ -6394,7 +6486,11 @@ export const listPropertiesReportingDataAnnotations: API.PaginatedOperationMetho
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPropertiesReportingDataAnnotations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "reportingDataAnnotations",
+  } as const,
 })) as any;
 
 export type ListPropertiesRollupPropertySourceLinksError = NotFound | Forbidden | GcpOpError;
@@ -6404,7 +6500,7 @@ export const listPropertiesRollupPropertySourceLinks: API.PaginatedOperationMeth
   GoogleAnalyticsAdminV1alphaListRollupPropertySourceLinksResponse,
   ListPropertiesRollupPropertySourceLinksError,
   GcpOpContext,
-  GoogleAnalyticsAdminV1alphaListRollupPropertySourceLinksResponse
+  GoogleAnalyticsAdminV1alphaRollupPropertySourceLink
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1184, __c37, 0) as any as S.Schema<ListPropertiesRollupPropertySourceLinksRequest>,
   output: __S(
@@ -6418,7 +6514,11 @@ export const listPropertiesRollupPropertySourceLinks: API.PaginatedOperationMeth
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPropertiesRollupPropertySourceLinks",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "rollupPropertySourceLinks",
+  } as const,
 })) as any;
 
 export type ListPropertiesSearchAds360LinksError = NotFound | Forbidden | GcpOpError;
@@ -6428,7 +6528,7 @@ export const listPropertiesSearchAds360Links: API.PaginatedOperationMethod<
   GoogleAnalyticsAdminV1alphaListSearchAds360LinksResponse,
   ListPropertiesSearchAds360LinksError,
   GcpOpContext,
-  GoogleAnalyticsAdminV1alphaListSearchAds360LinksResponse
+  GoogleAnalyticsAdminV1alphaSearchAds360Link
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1248, __c39, 0) as any as S.Schema<ListPropertiesSearchAds360LinksRequest>,
   output: __S(
@@ -6442,7 +6542,11 @@ export const listPropertiesSearchAds360Links: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPropertiesSearchAds360Links",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "searchAds360Links",
+  } as const,
 })) as any;
 
 export type ListPropertiesSubpropertyEventFiltersError = NotFound | Forbidden | GcpOpError;
@@ -6452,7 +6556,7 @@ export const listPropertiesSubpropertyEventFilters: API.PaginatedOperationMethod
   GoogleAnalyticsAdminV1alphaListSubpropertyEventFiltersResponse,
   ListPropertiesSubpropertyEventFiltersError,
   GcpOpContext,
-  GoogleAnalyticsAdminV1alphaListSubpropertyEventFiltersResponse
+  GoogleAnalyticsAdminV1alphaSubpropertyEventFilter
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1280, __c40, 0) as any as S.Schema<ListPropertiesSubpropertyEventFiltersRequest>,
   output: __S(
@@ -6466,7 +6570,11 @@ export const listPropertiesSubpropertyEventFilters: API.PaginatedOperationMethod
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPropertiesSubpropertyEventFilters",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "subpropertyEventFilters",
+  } as const,
 })) as any;
 
 export type ListPropertiesSubpropertySyncConfigsError = NotFound | Forbidden | GcpOpError;
@@ -6476,7 +6584,7 @@ export const listPropertiesSubpropertySyncConfigs: API.PaginatedOperationMethod<
   GoogleAnalyticsAdminV1alphaListSubpropertySyncConfigsResponse,
   ListPropertiesSubpropertySyncConfigsError,
   GcpOpContext,
-  GoogleAnalyticsAdminV1alphaListSubpropertySyncConfigsResponse
+  GoogleAnalyticsAdminV1alphaSubpropertySyncConfig
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1312, __c41, 0) as any as S.Schema<ListPropertiesSubpropertySyncConfigsRequest>,
   output: __S(
@@ -6490,7 +6598,11 @@ export const listPropertiesSubpropertySyncConfigs: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPropertiesSubpropertySyncConfigs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "subpropertySyncConfigs",
+  } as const,
 })) as any;
 
 export type PatchAccountsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;

@@ -996,7 +996,7 @@ export const listOrganizationsPublications: API.PaginatedOperationMethod<
   ListPublicationsResponse,
   ListOrganizationsPublicationsError,
   GcpOpContext,
-  ListPublicationsResponse
+  Publication
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(32, __c2, 0) as any as S.Schema<ListOrganizationsPublicationsRequest>,
   output: __S(34, __c2, 2) as any as S.Schema<ListPublicationsResponse>,
@@ -1006,7 +1006,11 @@ export const listOrganizationsPublications: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsPublications",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "publications",
+  } as const,
 })) as any;
 
 export type ListOrganizationsPublicationsCtasError = NotFound | Forbidden | GcpOpError;
@@ -1016,7 +1020,7 @@ export const listOrganizationsPublicationsCtas: API.PaginatedOperationMethod<
   ListCtasResponse,
   ListOrganizationsPublicationsCtasError,
   GcpOpContext,
-  ListCtasResponse
+  Cta
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(48, __c3, 0) as any as S.Schema<ListOrganizationsPublicationsCtasRequest>,
   output: __S(50, __c3, 2) as any as S.Schema<ListCtasResponse>,
@@ -1026,7 +1030,7 @@ export const listOrganizationsPublicationsCtas: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsPublicationsCtas",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "ctas" } as const,
 })) as any;
 
 export type PatchOrganizationsPublicationsError =

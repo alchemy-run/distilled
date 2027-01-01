@@ -475,7 +475,7 @@ export const listSubscriptions: API.PaginatedOperationMethod<
   ListSubscriptionsResponse,
   ListSubscriptionsError,
   GcpOpContext,
-  ListSubscriptionsResponse
+  Subscription
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(4, __c1, 0) as any as S.Schema<ListSubscriptionsRequest>,
   output: __S(6, __c1, 2) as any as S.Schema<ListSubscriptionsResponse>,
@@ -485,7 +485,11 @@ export const listSubscriptions: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListSubscriptions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "subscription",
+  } as const,
 })) as any;
 
 export type ListTopicsError = NotFound | Forbidden | GcpOpError;
@@ -495,7 +499,7 @@ export const listTopics: API.PaginatedOperationMethod<
   ListTopicsResponse,
   ListTopicsError,
   GcpOpContext,
-  ListTopicsResponse
+  Topic
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(8, __c2, 0) as any as S.Schema<ListTopicsRequest>,
   output: __S(10, __c2, 2) as any as S.Schema<ListTopicsResponse>,
@@ -505,7 +509,7 @@ export const listTopics: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListTopics",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "topic" } as const,
 })) as any;
 
 export type ModifyAckDeadlineSubscriptionsError =

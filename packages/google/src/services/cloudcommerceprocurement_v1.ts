@@ -499,7 +499,7 @@ export const listProvidersAccounts: API.PaginatedOperationMethod<
   ListAccountsResponse,
   ListProvidersAccountsError,
   GcpOpContext,
-  ListAccountsResponse
+  Account
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(72, __c18, 0) as any as S.Schema<ListProvidersAccountsRequest>,
   output: __S(74, __c18, 2) as any as S.Schema<ListAccountsResponse>,
@@ -509,7 +509,7 @@ export const listProvidersAccounts: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProvidersAccounts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "accounts" } as const,
 })) as any;
 
 export type ListProvidersEntitlementsError = NotFound | Forbidden | GcpOpError;
@@ -519,7 +519,7 @@ export const listProvidersEntitlements: API.PaginatedOperationMethod<
   ListEntitlementsResponse,
   ListProvidersEntitlementsError,
   GcpOpContext,
-  ListEntitlementsResponse
+  Entitlement
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<ListProvidersEntitlementsRequest>,
   output: __S(2, __c0, 2) as any as S.Schema<ListEntitlementsResponse>,
@@ -529,7 +529,11 @@ export const listProvidersEntitlements: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProvidersEntitlements",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "entitlements",
+  } as const,
 })) as any;
 
 export type PatchProvidersEntitlementsError =

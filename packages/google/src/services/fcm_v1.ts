@@ -575,7 +575,7 @@ export const listProjectsRegistrationsTopicSubscriptions: API.PaginatedOperation
   ListTopicSubscriptionsResponse,
   ListProjectsRegistrationsTopicSubscriptionsError,
   GcpOpContext,
-  ListTopicSubscriptionsResponse
+  TopicSubscription
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(160, __c5, 0) as any as S.Schema<ListProjectsRegistrationsTopicSubscriptionsRequest>,
   output: __S(162, __c5, 2) as any as S.Schema<ListTopicSubscriptionsResponse>,
@@ -585,7 +585,11 @@ export const listProjectsRegistrationsTopicSubscriptions: API.PaginatedOperation
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsRegistrationsTopicSubscriptions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "topicSubscriptions",
+  } as const,
 })) as any;
 
 export type PatchProjectsRegistrationsTopicSubscriptionsError =

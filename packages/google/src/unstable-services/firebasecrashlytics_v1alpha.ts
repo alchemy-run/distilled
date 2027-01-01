@@ -1077,7 +1077,7 @@ export const getProjectsAppsReports: API.PaginatedOperationMethod<
   Report,
   GetProjectsAppsReportsError,
   GcpOpContext,
-  Report
+  ReportGroup
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(96, __c3, 0) as any as S.Schema<GetProjectsAppsReportsRequest>,
   output: __S(165, __c5, 5) as any as S.Schema<Report>,
@@ -1087,7 +1087,7 @@ export const getProjectsAppsReports: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetProjectsAppsReports",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "groups" } as const,
 })) as any;
 
 export type ListProjectsAppsEventsError = NotFound | Forbidden | GcpOpError;
@@ -1097,7 +1097,7 @@ export const listProjectsAppsEvents: API.PaginatedOperationMethod<
   ListEventsResponse,
   ListProjectsAppsEventsError,
   GcpOpContext,
-  ListEventsResponse
+  Event
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<ListProjectsAppsEventsRequest>,
   output: __S(193, __c6, 1) as any as S.Schema<ListEventsResponse>,
@@ -1107,7 +1107,7 @@ export const listProjectsAppsEvents: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsAppsEvents",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "events" } as const,
 })) as any;
 
 export type ListProjectsAppsIssuesNotesError = NotFound | Forbidden | GcpOpError;
@@ -1117,7 +1117,7 @@ export const listProjectsAppsIssuesNotes: API.PaginatedOperationMethod<
   ListNotesResponse,
   ListProjectsAppsIssuesNotesError,
   GcpOpContext,
-  ListNotesResponse
+  Note
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<ListProjectsAppsIssuesNotesRequest>,
   output: __S(226, __c7, 2) as any as S.Schema<ListNotesResponse>,
@@ -1127,7 +1127,7 @@ export const listProjectsAppsIssuesNotes: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsAppsIssuesNotes",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "notes" } as const,
 })) as any;
 
 export type ListProjectsAppsReportsError = NotFound | Forbidden | GcpOpError;

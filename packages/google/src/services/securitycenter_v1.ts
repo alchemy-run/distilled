@@ -5593,7 +5593,7 @@ export const listDescendantFoldersEventThreatDetectionSettingsCustomModules: API
   ListDescendantEventThreatDetectionCustomModulesResponse,
   ListDescendantFoldersEventThreatDetectionSettingsCustomModulesError,
   GcpOpContext,
-  ListDescendantEventThreatDetectionCustomModulesResponse
+  EventThreatDetectionCustomModule
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     6272,
@@ -5611,7 +5611,11 @@ export const listDescendantFoldersEventThreatDetectionSettingsCustomModules: API
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListDescendantFoldersEventThreatDetectionSettingsCustomModules",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "eventThreatDetectionCustomModules",
+  } as const,
 })) as any;
 
 export type ListDescendantFoldersSecurityHealthAnalyticsSettingsCustomModulesError =
@@ -5625,7 +5629,7 @@ export const listDescendantFoldersSecurityHealthAnalyticsSettingsCustomModules: 
   ListDescendantSecurityHealthAnalyticsCustomModulesResponse,
   ListDescendantFoldersSecurityHealthAnalyticsSettingsCustomModulesError,
   GcpOpContext,
-  ListDescendantSecurityHealthAnalyticsCustomModulesResponse
+  GoogleCloudSecuritycenterV1SecurityHealthAnalyticsCustomModule
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     6368,
@@ -5643,7 +5647,11 @@ export const listDescendantFoldersSecurityHealthAnalyticsSettingsCustomModules: 
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListDescendantFoldersSecurityHealthAnalyticsSettingsCustomModules",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "securityHealthAnalyticsCustomModules",
+  } as const,
 })) as any;
 
 export type ListDescendantOrganizationsEventThreatDetectionSettingsCustomModulesError =
@@ -5657,7 +5665,7 @@ export const listDescendantOrganizationsEventThreatDetectionSettingsCustomModule
   ListDescendantEventThreatDetectionCustomModulesResponse,
   ListDescendantOrganizationsEventThreatDetectionSettingsCustomModulesError,
   GcpOpContext,
-  ListDescendantEventThreatDetectionCustomModulesResponse
+  EventThreatDetectionCustomModule
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     6432,
@@ -5675,7 +5683,11 @@ export const listDescendantOrganizationsEventThreatDetectionSettingsCustomModule
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListDescendantOrganizationsEventThreatDetectionSettingsCustomModules",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "eventThreatDetectionCustomModules",
+  } as const,
 })) as any;
 
 export type ListDescendantOrganizationsSecurityHealthAnalyticsSettingsCustomModulesError =
@@ -5689,7 +5701,7 @@ export const listDescendantOrganizationsSecurityHealthAnalyticsSettingsCustomMod
   ListDescendantSecurityHealthAnalyticsCustomModulesResponse,
   ListDescendantOrganizationsSecurityHealthAnalyticsSettingsCustomModulesError,
   GcpOpContext,
-  ListDescendantSecurityHealthAnalyticsCustomModulesResponse
+  GoogleCloudSecuritycenterV1SecurityHealthAnalyticsCustomModule
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     6464,
@@ -5707,7 +5719,11 @@ export const listDescendantOrganizationsSecurityHealthAnalyticsSettingsCustomMod
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListDescendantOrganizationsSecurityHealthAnalyticsSettingsCustomModules",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "securityHealthAnalyticsCustomModules",
+  } as const,
 })) as any;
 
 export type ListDescendantProjectsEventThreatDetectionSettingsCustomModulesError =
@@ -5721,7 +5737,7 @@ export const listDescendantProjectsEventThreatDetectionSettingsCustomModules: AP
   ListDescendantEventThreatDetectionCustomModulesResponse,
   ListDescendantProjectsEventThreatDetectionSettingsCustomModulesError,
   GcpOpContext,
-  ListDescendantEventThreatDetectionCustomModulesResponse
+  EventThreatDetectionCustomModule
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     6496,
@@ -5739,7 +5755,11 @@ export const listDescendantProjectsEventThreatDetectionSettingsCustomModules: AP
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListDescendantProjectsEventThreatDetectionSettingsCustomModules",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "eventThreatDetectionCustomModules",
+  } as const,
 })) as any;
 
 export type ListDescendantProjectsSecurityHealthAnalyticsSettingsCustomModulesError =
@@ -5753,7 +5773,7 @@ export const listDescendantProjectsSecurityHealthAnalyticsSettingsCustomModules:
   ListDescendantSecurityHealthAnalyticsCustomModulesResponse,
   ListDescendantProjectsSecurityHealthAnalyticsSettingsCustomModulesError,
   GcpOpContext,
-  ListDescendantSecurityHealthAnalyticsCustomModulesResponse
+  GoogleCloudSecuritycenterV1SecurityHealthAnalyticsCustomModule
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     6560,
@@ -5771,7 +5791,11 @@ export const listDescendantProjectsSecurityHealthAnalyticsSettingsCustomModules:
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListDescendantProjectsSecurityHealthAnalyticsSettingsCustomModules",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "securityHealthAnalyticsCustomModules",
+  } as const,
 })) as any;
 
 export type ListFoldersAssetsError =
@@ -5785,7 +5809,7 @@ export const listFoldersAssets: API.PaginatedOperationMethod<
   ListAssetsResponse,
   ListFoldersAssetsError,
   GcpOpContext,
-  ListAssetsResponse
+  ListAssetsResult
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(6592, __c206, 0) as any as S.Schema<ListFoldersAssetsRequest>,
   output: __S(6661, __c208, 5) as any as S.Schema<ListAssetsResponse>,
@@ -5795,7 +5819,11 @@ export const listFoldersAssets: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListFoldersAssets",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "listAssetsResults",
+  } as const,
 })) as any;
 
 export type ListFoldersBigQueryExportsError =
@@ -5809,7 +5837,7 @@ export const listFoldersBigQueryExports: API.PaginatedOperationMethod<
   ListBigQueryExportsResponse,
   ListFoldersBigQueryExportsError,
   GcpOpContext,
-  ListBigQueryExportsResponse
+  GoogleCloudSecuritycenterV1BigQueryExport
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(6688, __c209, 0) as any as S.Schema<ListFoldersBigQueryExportsRequest>,
   output: __S(6721, __c210, 1) as any as S.Schema<ListBigQueryExportsResponse>,
@@ -5819,7 +5847,11 @@ export const listFoldersBigQueryExports: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListFoldersBigQueryExports",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "bigQueryExports",
+  } as const,
 })) as any;
 
 export type ListFoldersEventThreatDetectionSettingsCustomModulesError =
@@ -5833,7 +5865,7 @@ export const listFoldersEventThreatDetectionSettingsCustomModules: API.Paginated
   ListEventThreatDetectionCustomModulesResponse,
   ListFoldersEventThreatDetectionSettingsCustomModulesError,
   GcpOpContext,
-  ListEventThreatDetectionCustomModulesResponse
+  EventThreatDetectionCustomModule
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     6752,
@@ -5847,7 +5879,11 @@ export const listFoldersEventThreatDetectionSettingsCustomModules: API.Paginated
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListFoldersEventThreatDetectionSettingsCustomModules",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "eventThreatDetectionCustomModules",
+  } as const,
 })) as any;
 
 export type ListFoldersEventThreatDetectionSettingsEffectiveCustomModulesError =
@@ -5861,7 +5897,7 @@ export const listFoldersEventThreatDetectionSettingsEffectiveCustomModules: API.
   ListEffectiveEventThreatDetectionCustomModulesResponse,
   ListFoldersEventThreatDetectionSettingsEffectiveCustomModulesError,
   GcpOpContext,
-  ListEffectiveEventThreatDetectionCustomModulesResponse
+  EffectiveEventThreatDetectionCustomModule
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     6816,
@@ -5879,7 +5915,11 @@ export const listFoldersEventThreatDetectionSettingsEffectiveCustomModules: API.
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListFoldersEventThreatDetectionSettingsEffectiveCustomModules",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "effectiveEventThreatDetectionCustomModules",
+  } as const,
 })) as any;
 
 export type ListFoldersMuteConfigsError =
@@ -5893,7 +5933,7 @@ export const listFoldersMuteConfigs: API.PaginatedOperationMethod<
   ListMuteConfigsResponse,
   ListFoldersMuteConfigsError,
   GcpOpContext,
-  ListMuteConfigsResponse
+  GoogleCloudSecuritycenterV1MuteConfig
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(6880, __c215, 0) as any as S.Schema<ListFoldersMuteConfigsRequest>,
   output: __S(6913, __c216, 1) as any as S.Schema<ListMuteConfigsResponse>,
@@ -5903,7 +5943,11 @@ export const listFoldersMuteConfigs: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListFoldersMuteConfigs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "muteConfigs",
+  } as const,
 })) as any;
 
 export type ListFoldersNotificationConfigsError =
@@ -5917,7 +5961,7 @@ export const listFoldersNotificationConfigs: API.PaginatedOperationMethod<
   ListNotificationConfigsResponse,
   ListFoldersNotificationConfigsError,
   GcpOpContext,
-  ListNotificationConfigsResponse
+  NotificationConfig
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(6944, __c217, 0) as any as S.Schema<ListFoldersNotificationConfigsRequest>,
   output: __S(6977, __c218, 1) as any as S.Schema<ListNotificationConfigsResponse>,
@@ -5927,7 +5971,11 @@ export const listFoldersNotificationConfigs: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListFoldersNotificationConfigs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "notificationConfigs",
+  } as const,
 })) as any;
 
 export type ListFoldersSecurityHealthAnalyticsSettingsCustomModulesError =
@@ -5941,7 +5989,7 @@ export const listFoldersSecurityHealthAnalyticsSettingsCustomModules: API.Pagina
   ListSecurityHealthAnalyticsCustomModulesResponse,
   ListFoldersSecurityHealthAnalyticsSettingsCustomModulesError,
   GcpOpContext,
-  ListSecurityHealthAnalyticsCustomModulesResponse
+  GoogleCloudSecuritycenterV1SecurityHealthAnalyticsCustomModule
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     7008,
@@ -5955,7 +6003,11 @@ export const listFoldersSecurityHealthAnalyticsSettingsCustomModules: API.Pagina
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListFoldersSecurityHealthAnalyticsSettingsCustomModules",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "securityHealthAnalyticsCustomModules",
+  } as const,
 })) as any;
 
 export type ListFoldersSecurityHealthAnalyticsSettingsEffectiveCustomModulesError =
@@ -5969,7 +6021,7 @@ export const listFoldersSecurityHealthAnalyticsSettingsEffectiveCustomModules: A
   ListEffectiveSecurityHealthAnalyticsCustomModulesResponse,
   ListFoldersSecurityHealthAnalyticsSettingsEffectiveCustomModulesError,
   GcpOpContext,
-  ListEffectiveSecurityHealthAnalyticsCustomModulesResponse
+  GoogleCloudSecuritycenterV1EffectiveSecurityHealthAnalyticsCustomModule
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     7040,
@@ -5987,7 +6039,11 @@ export const listFoldersSecurityHealthAnalyticsSettingsEffectiveCustomModules: A
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListFoldersSecurityHealthAnalyticsSettingsEffectiveCustomModules",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "effectiveSecurityHealthAnalyticsCustomModules",
+  } as const,
 })) as any;
 
 export type ListFoldersSourcesError =
@@ -6001,7 +6057,7 @@ export const listFoldersSources: API.PaginatedOperationMethod<
   ListSourcesResponse,
   ListFoldersSourcesError,
   GcpOpContext,
-  ListSourcesResponse
+  Source
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(7104, __c222, 0) as any as S.Schema<ListFoldersSourcesRequest>,
   output: __S(7137, __c223, 1) as any as S.Schema<ListSourcesResponse>,
@@ -6011,7 +6067,7 @@ export const listFoldersSources: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListFoldersSources",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "sources" } as const,
 })) as any;
 
 export type ListFoldersSourcesFindingsError =
@@ -6025,7 +6081,7 @@ export const listFoldersSourcesFindings: API.PaginatedOperationMethod<
   ListFindingsResponse,
   ListFoldersSourcesFindingsError,
   GcpOpContext,
-  ListFindingsResponse
+  ListFindingsResult
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(64, __c2, 0) as any as S.Schema<ListFoldersSourcesFindingsRequest>,
   output: __S(114, __c3, 18) as any as S.Schema<ListFindingsResponse>,
@@ -6035,7 +6091,11 @@ export const listFoldersSourcesFindings: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListFoldersSourcesFindings",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "listFindingsResults",
+  } as const,
 })) as any;
 
 export type ListOrganizationsAssetsError =
@@ -6049,7 +6109,7 @@ export const listOrganizationsAssets: API.PaginatedOperationMethod<
   ListAssetsResponse,
   ListOrganizationsAssetsError,
   GcpOpContext,
-  ListAssetsResponse
+  ListAssetsResult
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(128, __c4, 0) as any as S.Schema<ListOrganizationsAssetsRequest>,
   output: __S(6661, __c208, 5) as any as S.Schema<ListAssetsResponse>,
@@ -6059,7 +6119,11 @@ export const listOrganizationsAssets: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsAssets",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "listAssetsResults",
+  } as const,
 })) as any;
 
 export type ListOrganizationsAttackPathsError =
@@ -6073,7 +6137,7 @@ export const listOrganizationsAttackPaths: API.PaginatedOperationMethod<
   ListAttackPathsResponse,
   ListOrganizationsAttackPathsError,
   GcpOpContext,
-  ListAttackPathsResponse
+  AttackPath
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(160, __c5, 0) as any as S.Schema<ListOrganizationsAttackPathsRequest>,
   output: __S(202, __c6, 10) as any as S.Schema<ListAttackPathsResponse>,
@@ -6083,7 +6147,11 @@ export const listOrganizationsAttackPaths: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsAttackPaths",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "attackPaths",
+  } as const,
 })) as any;
 
 export type ListOrganizationsBigQueryExportsError =
@@ -6097,7 +6165,7 @@ export const listOrganizationsBigQueryExports: API.PaginatedOperationMethod<
   ListBigQueryExportsResponse,
   ListOrganizationsBigQueryExportsError,
   GcpOpContext,
-  ListBigQueryExportsResponse
+  GoogleCloudSecuritycenterV1BigQueryExport
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<ListOrganizationsBigQueryExportsRequest>,
   output: __S(6721, __c210, 1) as any as S.Schema<ListBigQueryExportsResponse>,
@@ -6107,7 +6175,11 @@ export const listOrganizationsBigQueryExports: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsBigQueryExports",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "bigQueryExports",
+  } as const,
 })) as any;
 
 export type ListOrganizationsEventThreatDetectionSettingsCustomModulesError =
@@ -6121,7 +6193,7 @@ export const listOrganizationsEventThreatDetectionSettingsCustomModules: API.Pag
   ListEventThreatDetectionCustomModulesResponse,
   ListOrganizationsEventThreatDetectionSettingsCustomModulesError,
   GcpOpContext,
-  ListEventThreatDetectionCustomModulesResponse
+  EventThreatDetectionCustomModule
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     256,
@@ -6135,7 +6207,11 @@ export const listOrganizationsEventThreatDetectionSettingsCustomModules: API.Pag
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsEventThreatDetectionSettingsCustomModules",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "eventThreatDetectionCustomModules",
+  } as const,
 })) as any;
 
 export type ListOrganizationsEventThreatDetectionSettingsEffectiveCustomModulesError =
@@ -6149,7 +6225,7 @@ export const listOrganizationsEventThreatDetectionSettingsEffectiveCustomModules
   ListEffectiveEventThreatDetectionCustomModulesResponse,
   ListOrganizationsEventThreatDetectionSettingsEffectiveCustomModulesError,
   GcpOpContext,
-  ListEffectiveEventThreatDetectionCustomModulesResponse
+  EffectiveEventThreatDetectionCustomModule
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     288,
@@ -6167,7 +6243,11 @@ export const listOrganizationsEventThreatDetectionSettingsEffectiveCustomModules
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsEventThreatDetectionSettingsEffectiveCustomModules",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "effectiveEventThreatDetectionCustomModules",
+  } as const,
 })) as any;
 
 export type ListOrganizationsMuteConfigsError =
@@ -6181,7 +6261,7 @@ export const listOrganizationsMuteConfigs: API.PaginatedOperationMethod<
   ListMuteConfigsResponse,
   ListOrganizationsMuteConfigsError,
   GcpOpContext,
-  ListMuteConfigsResponse
+  GoogleCloudSecuritycenterV1MuteConfig
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(320, __c10, 0) as any as S.Schema<ListOrganizationsMuteConfigsRequest>,
   output: __S(6913, __c216, 1) as any as S.Schema<ListMuteConfigsResponse>,
@@ -6191,7 +6271,11 @@ export const listOrganizationsMuteConfigs: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsMuteConfigs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "muteConfigs",
+  } as const,
 })) as any;
 
 export type ListOrganizationsNotificationConfigsError =
@@ -6205,7 +6289,7 @@ export const listOrganizationsNotificationConfigs: API.PaginatedOperationMethod<
   ListNotificationConfigsResponse,
   ListOrganizationsNotificationConfigsError,
   GcpOpContext,
-  ListNotificationConfigsResponse
+  NotificationConfig
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<ListOrganizationsNotificationConfigsRequest>,
   output: __S(6977, __c218, 1) as any as S.Schema<ListNotificationConfigsResponse>,
@@ -6215,7 +6299,11 @@ export const listOrganizationsNotificationConfigs: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsNotificationConfigs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "notificationConfigs",
+  } as const,
 })) as any;
 
 export type ListOrganizationsOperationsError =
@@ -6229,7 +6317,7 @@ export const listOrganizationsOperations: API.PaginatedOperationMethod<
   ListOperationsResponse,
   ListOrganizationsOperationsError,
   GcpOpContext,
-  ListOperationsResponse
+  Operation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<ListOrganizationsOperationsRequest>,
   output: __S(386, __c12, 2) as any as S.Schema<ListOperationsResponse>,
@@ -6239,7 +6327,11 @@ export const listOrganizationsOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListOrganizationsResourceValueConfigsError =
@@ -6253,7 +6345,7 @@ export const listOrganizationsResourceValueConfigs: API.PaginatedOperationMethod
   ListResourceValueConfigsResponse,
   ListOrganizationsResourceValueConfigsError,
   GcpOpContext,
-  ListResourceValueConfigsResponse
+  GoogleCloudSecuritycenterV1ResourceValueConfig
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<ListOrganizationsResourceValueConfigsRequest>,
   output: __S(417, __c13, 1) as any as S.Schema<ListResourceValueConfigsResponse>,
@@ -6263,7 +6355,11 @@ export const listOrganizationsResourceValueConfigs: API.PaginatedOperationMethod
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsResourceValueConfigs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "resourceValueConfigs",
+  } as const,
 })) as any;
 
 export type ListOrganizationsSecurityHealthAnalyticsSettingsCustomModulesError =
@@ -6277,7 +6373,7 @@ export const listOrganizationsSecurityHealthAnalyticsSettingsCustomModules: API.
   ListSecurityHealthAnalyticsCustomModulesResponse,
   ListOrganizationsSecurityHealthAnalyticsSettingsCustomModulesError,
   GcpOpContext,
-  ListSecurityHealthAnalyticsCustomModulesResponse
+  GoogleCloudSecuritycenterV1SecurityHealthAnalyticsCustomModule
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     512,
@@ -6291,7 +6387,11 @@ export const listOrganizationsSecurityHealthAnalyticsSettingsCustomModules: API.
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsSecurityHealthAnalyticsSettingsCustomModules",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "securityHealthAnalyticsCustomModules",
+  } as const,
 })) as any;
 
 export type ListOrganizationsSecurityHealthAnalyticsSettingsEffectiveCustomModulesError =
@@ -6305,7 +6405,7 @@ export const listOrganizationsSecurityHealthAnalyticsSettingsEffectiveCustomModu
   ListEffectiveSecurityHealthAnalyticsCustomModulesResponse,
   ListOrganizationsSecurityHealthAnalyticsSettingsEffectiveCustomModulesError,
   GcpOpContext,
-  ListEffectiveSecurityHealthAnalyticsCustomModulesResponse
+  GoogleCloudSecuritycenterV1EffectiveSecurityHealthAnalyticsCustomModule
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     544,
@@ -6323,7 +6423,11 @@ export const listOrganizationsSecurityHealthAnalyticsSettingsEffectiveCustomModu
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsSecurityHealthAnalyticsSettingsEffectiveCustomModules",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "effectiveSecurityHealthAnalyticsCustomModules",
+  } as const,
 })) as any;
 
 export type ListOrganizationsSimulationsAttackExposureResultsAttackPathsError =
@@ -6337,7 +6441,7 @@ export const listOrganizationsSimulationsAttackExposureResultsAttackPaths: API.P
   ListAttackPathsResponse,
   ListOrganizationsSimulationsAttackExposureResultsAttackPathsError,
   GcpOpContext,
-  ListAttackPathsResponse
+  AttackPath
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     576,
@@ -6351,7 +6455,11 @@ export const listOrganizationsSimulationsAttackExposureResultsAttackPaths: API.P
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsSimulationsAttackExposureResultsAttackPaths",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "attackPaths",
+  } as const,
 })) as any;
 
 export type ListOrganizationsSimulationsAttackExposureResultsValuedResourcesError =
@@ -6365,7 +6473,7 @@ export const listOrganizationsSimulationsAttackExposureResultsValuedResources: A
   ListValuedResourcesResponse,
   ListOrganizationsSimulationsAttackExposureResultsValuedResourcesError,
   GcpOpContext,
-  ListValuedResourcesResponse
+  ValuedResource
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     608,
@@ -6379,7 +6487,11 @@ export const listOrganizationsSimulationsAttackExposureResultsValuedResources: A
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsSimulationsAttackExposureResultsValuedResources",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "valuedResources",
+  } as const,
 })) as any;
 
 export type ListOrganizationsSimulationsAttackPathsError =
@@ -6393,7 +6505,7 @@ export const listOrganizationsSimulationsAttackPaths: API.PaginatedOperationMeth
   ListAttackPathsResponse,
   ListOrganizationsSimulationsAttackPathsError,
   GcpOpContext,
-  ListAttackPathsResponse
+  AttackPath
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(672, __c21, 0) as any as S.Schema<ListOrganizationsSimulationsAttackPathsRequest>,
   output: __S(202, __c6, 10) as any as S.Schema<ListAttackPathsResponse>,
@@ -6403,7 +6515,11 @@ export const listOrganizationsSimulationsAttackPaths: API.PaginatedOperationMeth
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsSimulationsAttackPaths",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "attackPaths",
+  } as const,
 })) as any;
 
 export type ListOrganizationsSimulationsValuedResourcesError =
@@ -6417,7 +6533,7 @@ export const listOrganizationsSimulationsValuedResources: API.PaginatedOperation
   ListValuedResourcesResponse,
   ListOrganizationsSimulationsValuedResourcesError,
   GcpOpContext,
-  ListValuedResourcesResponse
+  ValuedResource
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(704, __c22, 0) as any as S.Schema<ListOrganizationsSimulationsValuedResourcesRequest>,
   output: __S(641, __c20, 1) as any as S.Schema<ListValuedResourcesResponse>,
@@ -6427,7 +6543,11 @@ export const listOrganizationsSimulationsValuedResources: API.PaginatedOperation
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsSimulationsValuedResources",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "valuedResources",
+  } as const,
 })) as any;
 
 export type ListOrganizationsSimulationsValuedResourcesAttackPathsError =
@@ -6441,7 +6561,7 @@ export const listOrganizationsSimulationsValuedResourcesAttackPaths: API.Paginat
   ListAttackPathsResponse,
   ListOrganizationsSimulationsValuedResourcesAttackPathsError,
   GcpOpContext,
-  ListAttackPathsResponse
+  AttackPath
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     736,
@@ -6455,7 +6575,11 @@ export const listOrganizationsSimulationsValuedResourcesAttackPaths: API.Paginat
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsSimulationsValuedResourcesAttackPaths",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "attackPaths",
+  } as const,
 })) as any;
 
 export type ListOrganizationsSourcesError =
@@ -6469,7 +6593,7 @@ export const listOrganizationsSources: API.PaginatedOperationMethod<
   ListSourcesResponse,
   ListOrganizationsSourcesError,
   GcpOpContext,
-  ListSourcesResponse
+  Source
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(768, __c24, 0) as any as S.Schema<ListOrganizationsSourcesRequest>,
   output: __S(7137, __c223, 1) as any as S.Schema<ListSourcesResponse>,
@@ -6479,7 +6603,7 @@ export const listOrganizationsSources: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsSources",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "sources" } as const,
 })) as any;
 
 export type ListOrganizationsSourcesFindingsError =
@@ -6493,7 +6617,7 @@ export const listOrganizationsSourcesFindings: API.PaginatedOperationMethod<
   ListFindingsResponse,
   ListOrganizationsSourcesFindingsError,
   GcpOpContext,
-  ListFindingsResponse
+  ListFindingsResult
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(800, __c25, 0) as any as S.Schema<ListOrganizationsSourcesFindingsRequest>,
   output: __S(114, __c3, 18) as any as S.Schema<ListFindingsResponse>,
@@ -6503,7 +6627,11 @@ export const listOrganizationsSourcesFindings: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsSourcesFindings",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "listFindingsResults",
+  } as const,
 })) as any;
 
 export type ListOrganizationsValuedResourcesError =
@@ -6517,7 +6645,7 @@ export const listOrganizationsValuedResources: API.PaginatedOperationMethod<
   ListValuedResourcesResponse,
   ListOrganizationsValuedResourcesError,
   GcpOpContext,
-  ListValuedResourcesResponse
+  ValuedResource
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(832, __c26, 0) as any as S.Schema<ListOrganizationsValuedResourcesRequest>,
   output: __S(641, __c20, 1) as any as S.Schema<ListValuedResourcesResponse>,
@@ -6527,7 +6655,11 @@ export const listOrganizationsValuedResources: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsValuedResources",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "valuedResources",
+  } as const,
 })) as any;
 
 export type ListProjectsAssetsError =
@@ -6541,7 +6673,7 @@ export const listProjectsAssets: API.PaginatedOperationMethod<
   ListAssetsResponse,
   ListProjectsAssetsError,
   GcpOpContext,
-  ListAssetsResponse
+  ListAssetsResult
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(928, __c29, 0) as any as S.Schema<ListProjectsAssetsRequest>,
   output: __S(6661, __c208, 5) as any as S.Schema<ListAssetsResponse>,
@@ -6551,7 +6683,11 @@ export const listProjectsAssets: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsAssets",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "listAssetsResults",
+  } as const,
 })) as any;
 
 export type ListProjectsBigQueryExportsError =
@@ -6565,7 +6701,7 @@ export const listProjectsBigQueryExports: API.PaginatedOperationMethod<
   ListBigQueryExportsResponse,
   ListProjectsBigQueryExportsError,
   GcpOpContext,
-  ListBigQueryExportsResponse
+  GoogleCloudSecuritycenterV1BigQueryExport
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(960, __c30, 0) as any as S.Schema<ListProjectsBigQueryExportsRequest>,
   output: __S(6721, __c210, 1) as any as S.Schema<ListBigQueryExportsResponse>,
@@ -6575,7 +6711,11 @@ export const listProjectsBigQueryExports: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsBigQueryExports",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "bigQueryExports",
+  } as const,
 })) as any;
 
 export type ListProjectsEventThreatDetectionSettingsCustomModulesError =
@@ -6589,7 +6729,7 @@ export const listProjectsEventThreatDetectionSettingsCustomModules: API.Paginate
   ListEventThreatDetectionCustomModulesResponse,
   ListProjectsEventThreatDetectionSettingsCustomModulesError,
   GcpOpContext,
-  ListEventThreatDetectionCustomModulesResponse
+  EventThreatDetectionCustomModule
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     992,
@@ -6603,7 +6743,11 @@ export const listProjectsEventThreatDetectionSettingsCustomModules: API.Paginate
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsEventThreatDetectionSettingsCustomModules",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "eventThreatDetectionCustomModules",
+  } as const,
 })) as any;
 
 export type ListProjectsEventThreatDetectionSettingsEffectiveCustomModulesError =
@@ -6617,7 +6761,7 @@ export const listProjectsEventThreatDetectionSettingsEffectiveCustomModules: API
   ListEffectiveEventThreatDetectionCustomModulesResponse,
   ListProjectsEventThreatDetectionSettingsEffectiveCustomModulesError,
   GcpOpContext,
-  ListEffectiveEventThreatDetectionCustomModulesResponse
+  EffectiveEventThreatDetectionCustomModule
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     1024,
@@ -6635,7 +6779,11 @@ export const listProjectsEventThreatDetectionSettingsEffectiveCustomModules: API
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsEventThreatDetectionSettingsEffectiveCustomModules",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "effectiveEventThreatDetectionCustomModules",
+  } as const,
 })) as any;
 
 export type ListProjectsMuteConfigsError =
@@ -6649,7 +6797,7 @@ export const listProjectsMuteConfigs: API.PaginatedOperationMethod<
   ListMuteConfigsResponse,
   ListProjectsMuteConfigsError,
   GcpOpContext,
-  ListMuteConfigsResponse
+  GoogleCloudSecuritycenterV1MuteConfig
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1056, __c33, 0) as any as S.Schema<ListProjectsMuteConfigsRequest>,
   output: __S(6913, __c216, 1) as any as S.Schema<ListMuteConfigsResponse>,
@@ -6659,7 +6807,11 @@ export const listProjectsMuteConfigs: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsMuteConfigs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "muteConfigs",
+  } as const,
 })) as any;
 
 export type ListProjectsNotificationConfigsError =
@@ -6673,7 +6825,7 @@ export const listProjectsNotificationConfigs: API.PaginatedOperationMethod<
   ListNotificationConfigsResponse,
   ListProjectsNotificationConfigsError,
   GcpOpContext,
-  ListNotificationConfigsResponse
+  NotificationConfig
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1088, __c34, 0) as any as S.Schema<ListProjectsNotificationConfigsRequest>,
   output: __S(6977, __c218, 1) as any as S.Schema<ListNotificationConfigsResponse>,
@@ -6683,7 +6835,11 @@ export const listProjectsNotificationConfigs: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsNotificationConfigs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "notificationConfigs",
+  } as const,
 })) as any;
 
 export type ListProjectsSecurityHealthAnalyticsSettingsCustomModulesError =
@@ -6697,7 +6853,7 @@ export const listProjectsSecurityHealthAnalyticsSettingsCustomModules: API.Pagin
   ListSecurityHealthAnalyticsCustomModulesResponse,
   ListProjectsSecurityHealthAnalyticsSettingsCustomModulesError,
   GcpOpContext,
-  ListSecurityHealthAnalyticsCustomModulesResponse
+  GoogleCloudSecuritycenterV1SecurityHealthAnalyticsCustomModule
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     1120,
@@ -6711,7 +6867,11 @@ export const listProjectsSecurityHealthAnalyticsSettingsCustomModules: API.Pagin
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsSecurityHealthAnalyticsSettingsCustomModules",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "securityHealthAnalyticsCustomModules",
+  } as const,
 })) as any;
 
 export type ListProjectsSecurityHealthAnalyticsSettingsEffectiveCustomModulesError =
@@ -6725,7 +6885,7 @@ export const listProjectsSecurityHealthAnalyticsSettingsEffectiveCustomModules: 
   ListEffectiveSecurityHealthAnalyticsCustomModulesResponse,
   ListProjectsSecurityHealthAnalyticsSettingsEffectiveCustomModulesError,
   GcpOpContext,
-  ListEffectiveSecurityHealthAnalyticsCustomModulesResponse
+  GoogleCloudSecuritycenterV1EffectiveSecurityHealthAnalyticsCustomModule
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     1152,
@@ -6743,7 +6903,11 @@ export const listProjectsSecurityHealthAnalyticsSettingsEffectiveCustomModules: 
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsSecurityHealthAnalyticsSettingsEffectiveCustomModules",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "effectiveSecurityHealthAnalyticsCustomModules",
+  } as const,
 })) as any;
 
 export type ListProjectsSourcesError =
@@ -6757,7 +6921,7 @@ export const listProjectsSources: API.PaginatedOperationMethod<
   ListSourcesResponse,
   ListProjectsSourcesError,
   GcpOpContext,
-  ListSourcesResponse
+  Source
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1184, __c37, 0) as any as S.Schema<ListProjectsSourcesRequest>,
   output: __S(7137, __c223, 1) as any as S.Schema<ListSourcesResponse>,
@@ -6767,7 +6931,7 @@ export const listProjectsSources: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsSources",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "sources" } as const,
 })) as any;
 
 export type ListProjectsSourcesFindingsError =
@@ -6781,7 +6945,7 @@ export const listProjectsSourcesFindings: API.PaginatedOperationMethod<
   ListFindingsResponse,
   ListProjectsSourcesFindingsError,
   GcpOpContext,
-  ListFindingsResponse
+  ListFindingsResult
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1216, __c38, 0) as any as S.Schema<ListProjectsSourcesFindingsRequest>,
   output: __S(114, __c3, 18) as any as S.Schema<ListFindingsResponse>,
@@ -6791,7 +6955,11 @@ export const listProjectsSourcesFindings: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsSourcesFindings",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "listFindingsResults",
+  } as const,
 })) as any;
 
 export type PatchFoldersBigQueryExportsError =

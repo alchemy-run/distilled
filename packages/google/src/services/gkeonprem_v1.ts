@@ -3473,7 +3473,7 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   ListLocationsResponse,
   ListProjectsLocationsError,
   GcpOpContext,
-  ListLocationsResponse
+  Location
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1184, __c37, 0) as any as S.Schema<ListProjectsLocationsRequest>,
   output: __S(1186, __c37, 2) as any as S.Schema<ListLocationsResponse>,
@@ -3483,7 +3483,11 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "locations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsBareMetalAdminClustersError = NotFound | Forbidden | GcpOpError;
@@ -3493,7 +3497,7 @@ export const listProjectsLocationsBareMetalAdminClusters: API.PaginatedOperation
   ListBareMetalAdminClustersResponse,
   ListProjectsLocationsBareMetalAdminClustersError,
   GcpOpContext,
-  ListBareMetalAdminClustersResponse
+  BareMetalAdminCluster
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1216, __c38, 0) as any as S.Schema<ListProjectsLocationsBareMetalAdminClustersRequest>,
   output: __S(1218, __c38, 2) as any as S.Schema<ListBareMetalAdminClustersResponse>,
@@ -3503,7 +3507,11 @@ export const listProjectsLocationsBareMetalAdminClusters: API.PaginatedOperation
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsBareMetalAdminClusters",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "bareMetalAdminClusters",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsBareMetalAdminClustersOperationsError =
@@ -3516,7 +3524,7 @@ export const listProjectsLocationsBareMetalAdminClustersOperations: API.Paginate
   ListOperationsResponse,
   ListProjectsLocationsBareMetalAdminClustersOperationsError,
   GcpOpContext,
-  ListOperationsResponse
+  Operation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     1248,
@@ -3530,7 +3538,11 @@ export const listProjectsLocationsBareMetalAdminClustersOperations: API.Paginate
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsBareMetalAdminClustersOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsBareMetalClustersError = NotFound | Forbidden | GcpOpError;
@@ -3540,7 +3552,7 @@ export const listProjectsLocationsBareMetalClusters: API.PaginatedOperationMetho
   ListBareMetalClustersResponse,
   ListProjectsLocationsBareMetalClustersError,
   GcpOpContext,
-  ListBareMetalClustersResponse
+  BareMetalCluster
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1312, __c41, 0) as any as S.Schema<ListProjectsLocationsBareMetalClustersRequest>,
   output: __S(1314, __c41, 2) as any as S.Schema<ListBareMetalClustersResponse>,
@@ -3550,7 +3562,11 @@ export const listProjectsLocationsBareMetalClusters: API.PaginatedOperationMetho
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsBareMetalClusters",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "bareMetalClusters",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsBareMetalClustersBareMetalNodePoolsError =
@@ -3563,7 +3579,7 @@ export const listProjectsLocationsBareMetalClustersBareMetalNodePools: API.Pagin
   ListBareMetalNodePoolsResponse,
   ListProjectsLocationsBareMetalClustersBareMetalNodePoolsError,
   GcpOpContext,
-  ListBareMetalNodePoolsResponse
+  BareMetalNodePool
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     1344,
@@ -3577,7 +3593,11 @@ export const listProjectsLocationsBareMetalClustersBareMetalNodePools: API.Pagin
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsBareMetalClustersBareMetalNodePools",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "bareMetalNodePools",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsBareMetalClustersBareMetalNodePoolsOperationsError =
@@ -3590,7 +3610,7 @@ export const listProjectsLocationsBareMetalClustersBareMetalNodePoolsOperations:
   ListOperationsResponse,
   ListProjectsLocationsBareMetalClustersBareMetalNodePoolsOperationsError,
   GcpOpContext,
-  ListOperationsResponse
+  Operation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     1376,
@@ -3604,7 +3624,11 @@ export const listProjectsLocationsBareMetalClustersBareMetalNodePoolsOperations:
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsBareMetalClustersBareMetalNodePoolsOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsBareMetalClustersOperationsError =
@@ -3617,7 +3641,7 @@ export const listProjectsLocationsBareMetalClustersOperations: API.PaginatedOper
   ListOperationsResponse,
   ListProjectsLocationsBareMetalClustersOperationsError,
   GcpOpContext,
-  ListOperationsResponse
+  Operation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     1408,
@@ -3631,7 +3655,11 @@ export const listProjectsLocationsBareMetalClustersOperations: API.PaginatedOper
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsBareMetalClustersOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsOperationsError = NotFound | Forbidden | GcpOpError;
@@ -3641,7 +3669,7 @@ export const listProjectsLocationsOperations: API.PaginatedOperationMethod<
   ListOperationsResponse,
   ListProjectsLocationsOperationsError,
   GcpOpContext,
-  ListOperationsResponse
+  Operation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1504, __c47, 0) as any as S.Schema<ListProjectsLocationsOperationsRequest>,
   output: __S(1281, __c40, 1) as any as S.Schema<ListOperationsResponse>,
@@ -3651,7 +3679,11 @@ export const listProjectsLocationsOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsVmwareAdminClustersError = NotFound | Forbidden | GcpOpError;
@@ -3661,7 +3693,7 @@ export const listProjectsLocationsVmwareAdminClusters: API.PaginatedOperationMet
   ListVmwareAdminClustersResponse,
   ListProjectsLocationsVmwareAdminClustersError,
   GcpOpContext,
-  ListVmwareAdminClustersResponse
+  VmwareAdminCluster
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1536, __c48, 0) as any as S.Schema<ListProjectsLocationsVmwareAdminClustersRequest>,
   output: __S(1538, __c48, 2) as any as S.Schema<ListVmwareAdminClustersResponse>,
@@ -3671,7 +3703,11 @@ export const listProjectsLocationsVmwareAdminClusters: API.PaginatedOperationMet
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsVmwareAdminClusters",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "vmwareAdminClusters",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsVmwareAdminClustersOperationsError =
@@ -3684,7 +3720,7 @@ export const listProjectsLocationsVmwareAdminClustersOperations: API.PaginatedOp
   ListOperationsResponse,
   ListProjectsLocationsVmwareAdminClustersOperationsError,
   GcpOpContext,
-  ListOperationsResponse
+  Operation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     1568,
@@ -3698,7 +3734,11 @@ export const listProjectsLocationsVmwareAdminClustersOperations: API.PaginatedOp
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsVmwareAdminClustersOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsVmwareClustersError = NotFound | Forbidden | GcpOpError;
@@ -3708,7 +3748,7 @@ export const listProjectsLocationsVmwareClusters: API.PaginatedOperationMethod<
   ListVmwareClustersResponse,
   ListProjectsLocationsVmwareClustersError,
   GcpOpContext,
-  ListVmwareClustersResponse
+  VmwareCluster
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1600, __c50, 0) as any as S.Schema<ListProjectsLocationsVmwareClustersRequest>,
   output: __S(1602, __c50, 2) as any as S.Schema<ListVmwareClustersResponse>,
@@ -3718,7 +3758,11 @@ export const listProjectsLocationsVmwareClusters: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsVmwareClusters",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "vmwareClusters",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsVmwareClustersOperationsError = NotFound | Forbidden | GcpOpError;
@@ -3728,7 +3772,7 @@ export const listProjectsLocationsVmwareClustersOperations: API.PaginatedOperati
   ListOperationsResponse,
   ListProjectsLocationsVmwareClustersOperationsError,
   GcpOpContext,
-  ListOperationsResponse
+  Operation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     1632,
@@ -3742,7 +3786,11 @@ export const listProjectsLocationsVmwareClustersOperations: API.PaginatedOperati
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsVmwareClustersOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsVmwareClustersVmwareNodePoolsError =
@@ -3755,7 +3803,7 @@ export const listProjectsLocationsVmwareClustersVmwareNodePools: API.PaginatedOp
   ListVmwareNodePoolsResponse,
   ListProjectsLocationsVmwareClustersVmwareNodePoolsError,
   GcpOpContext,
-  ListVmwareNodePoolsResponse
+  VmwareNodePool
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     1664,
@@ -3769,7 +3817,11 @@ export const listProjectsLocationsVmwareClustersVmwareNodePools: API.PaginatedOp
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsVmwareClustersVmwareNodePools",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "vmwareNodePools",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsVmwareClustersVmwareNodePoolsOperationsError =
@@ -3782,7 +3834,7 @@ export const listProjectsLocationsVmwareClustersVmwareNodePoolsOperations: API.P
   ListOperationsResponse,
   ListProjectsLocationsVmwareClustersVmwareNodePoolsOperationsError,
   GcpOpContext,
-  ListOperationsResponse
+  Operation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     1696,
@@ -3796,7 +3848,11 @@ export const listProjectsLocationsVmwareClustersVmwareNodePoolsOperations: API.P
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsVmwareClustersVmwareNodePoolsOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type PatchProjectsLocationsBareMetalAdminClustersError =

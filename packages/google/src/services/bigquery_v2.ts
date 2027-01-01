@@ -5298,7 +5298,7 @@ export const listDatasets: API.PaginatedOperationMethod<
   DatasetList,
   ListDatasetsError,
   GcpOpContext,
-  DatasetList
+  DatasetListDatasetsItem
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(992, __c31, 0) as any as S.Schema<ListDatasetsRequest>,
   output: __S(995, __c31, 3) as any as S.Schema<DatasetList>,
@@ -5308,7 +5308,7 @@ export const listDatasets: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListDatasets",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "datasets" } as const,
 })) as any;
 
 export type ListJobsError = NotFound | Forbidden | GcpOpError;
@@ -5318,7 +5318,7 @@ export const listJobs: API.PaginatedOperationMethod<
   JobList,
   ListJobsError,
   GcpOpContext,
-  JobList
+  JobListJobsItem
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1024, __c32, 0) as any as S.Schema<ListJobsRequest>,
   output: __S(1027, __c32, 3) as any as S.Schema<JobList>,
@@ -5328,7 +5328,7 @@ export const listJobs: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListJobs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "jobs" } as const,
 })) as any;
 
 export type ListModelsError = NotFound | Forbidden | GcpOpError;
@@ -5338,7 +5338,7 @@ export const listModels: API.PaginatedOperationMethod<
   ListModelsResponse,
   ListModelsError,
   GcpOpContext,
-  ListModelsResponse
+  Model
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1056, __c33, 0) as any as S.Schema<ListModelsRequest>,
   output: __S(1058, __c33, 2) as any as S.Schema<ListModelsResponse>,
@@ -5348,7 +5348,7 @@ export const listModels: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListModels",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "models" } as const,
 })) as any;
 
 export type ListProjectsError = NotFound | Forbidden | GcpOpError;
@@ -5358,7 +5358,7 @@ export const listProjects: API.PaginatedOperationMethod<
   ProjectList,
   ListProjectsError,
   GcpOpContext,
-  ProjectList
+  ProjectListProjectsItem
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1088, __c34, 0) as any as S.Schema<ListProjectsRequest>,
   output: __S(1092, __c34, 4) as any as S.Schema<ProjectList>,
@@ -5368,7 +5368,7 @@ export const listProjects: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjects",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "projects" } as const,
 })) as any;
 
 export type ListRoutinesError = NotFound | Forbidden | GcpOpError;
@@ -5378,7 +5378,7 @@ export const listRoutines: API.PaginatedOperationMethod<
   ListRoutinesResponse,
   ListRoutinesError,
   GcpOpContext,
-  ListRoutinesResponse
+  Routine
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1120, __c35, 0) as any as S.Schema<ListRoutinesRequest>,
   output: __S(1122, __c35, 2) as any as S.Schema<ListRoutinesResponse>,
@@ -5388,7 +5388,7 @@ export const listRoutines: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListRoutines",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "routines" } as const,
 })) as any;
 
 export type ListRowAccessPoliciesError = NotFound | Forbidden | GcpOpError;
@@ -5398,7 +5398,7 @@ export const listRowAccessPolicies: API.PaginatedOperationMethod<
   ListRowAccessPoliciesResponse,
   ListRowAccessPoliciesError,
   GcpOpContext,
-  ListRowAccessPoliciesResponse
+  RowAccessPolicy
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1152, __c36, 0) as any as S.Schema<ListRowAccessPoliciesRequest>,
   output: __S(1154, __c36, 2) as any as S.Schema<ListRowAccessPoliciesResponse>,
@@ -5408,7 +5408,11 @@ export const listRowAccessPolicies: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListRowAccessPolicies",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "rowAccessPolicies",
+  } as const,
 })) as any;
 
 export type ListTabledataError = NotFound | Forbidden | GcpOpError;
@@ -5436,7 +5440,7 @@ export const listTables: API.PaginatedOperationMethod<
   TableList,
   ListTablesError,
   GcpOpContext,
-  TableList
+  TableListTablesItem
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1216, __c38, 0) as any as S.Schema<ListTablesRequest>,
   output: __S(1220, __c38, 4) as any as S.Schema<TableList>,
@@ -5446,7 +5450,7 @@ export const listTables: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListTables",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "tables" } as const,
 })) as any;
 
 export type PatchDatasetsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;

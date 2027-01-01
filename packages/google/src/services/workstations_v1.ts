@@ -1416,7 +1416,7 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   ListLocationsResponse,
   ListProjectsLocationsError,
   GcpOpContext,
-  ListLocationsResponse
+  Location
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<ListProjectsLocationsRequest>,
   output: __S(386, __c12, 2) as any as S.Schema<ListLocationsResponse>,
@@ -1426,7 +1426,11 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "locations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsOperationsError = NotFound | Forbidden | GcpOpError;
@@ -1436,7 +1440,7 @@ export const listProjectsLocationsOperations: API.PaginatedOperationMethod<
   ListOperationsResponse,
   ListProjectsLocationsOperationsError,
   GcpOpContext,
-  ListOperationsResponse
+  Operation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<ListProjectsLocationsOperationsRequest>,
   output: __S(418, __c13, 2) as any as S.Schema<ListOperationsResponse>,
@@ -1446,7 +1450,11 @@ export const listProjectsLocationsOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsWorkstationClustersError = NotFound | Forbidden | GcpOpError;
@@ -1456,7 +1464,7 @@ export const listProjectsLocationsWorkstationClusters: API.PaginatedOperationMet
   ListWorkstationClustersResponse,
   ListProjectsLocationsWorkstationClustersError,
   GcpOpContext,
-  ListWorkstationClustersResponse
+  WorkstationCluster
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(448, __c14, 0) as any as S.Schema<ListProjectsLocationsWorkstationClustersRequest>,
   output: __S(450, __c14, 2) as any as S.Schema<ListWorkstationClustersResponse>,
@@ -1466,7 +1474,11 @@ export const listProjectsLocationsWorkstationClusters: API.PaginatedOperationMet
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsWorkstationClusters",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "workstationClusters",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsWorkstationClustersWorkstationConfigsError =
@@ -1479,7 +1491,7 @@ export const listProjectsLocationsWorkstationClustersWorkstationConfigs: API.Pag
   ListWorkstationConfigsResponse,
   ListProjectsLocationsWorkstationClustersWorkstationConfigsError,
   GcpOpContext,
-  ListWorkstationConfigsResponse
+  WorkstationConfig
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     480,
@@ -1493,7 +1505,11 @@ export const listProjectsLocationsWorkstationClustersWorkstationConfigs: API.Pag
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsWorkstationClustersWorkstationConfigs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "workstationConfigs",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsWorkstationClustersWorkstationConfigsWorkstationsError =
@@ -1506,7 +1522,7 @@ export const listProjectsLocationsWorkstationClustersWorkstationConfigsWorkstati
   ListWorkstationsResponse,
   ListProjectsLocationsWorkstationClustersWorkstationConfigsWorkstationsError,
   GcpOpContext,
-  ListWorkstationsResponse
+  Workstation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     544,
@@ -1520,7 +1536,11 @@ export const listProjectsLocationsWorkstationClustersWorkstationConfigsWorkstati
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsWorkstationClustersWorkstationConfigsWorkstations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "workstations",
+  } as const,
 })) as any;
 
 export type ListUsableProjectsLocationsWorkstationClustersWorkstationConfigsError =
@@ -1533,7 +1553,7 @@ export const listUsableProjectsLocationsWorkstationClustersWorkstationConfigs: A
   ListUsableWorkstationConfigsResponse,
   ListUsableProjectsLocationsWorkstationClustersWorkstationConfigsError,
   GcpOpContext,
-  ListUsableWorkstationConfigsResponse
+  WorkstationConfig
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     608,
@@ -1547,7 +1567,11 @@ export const listUsableProjectsLocationsWorkstationClustersWorkstationConfigs: A
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListUsableProjectsLocationsWorkstationClustersWorkstationConfigs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "workstationConfigs",
+  } as const,
 })) as any;
 
 export type ListUsableProjectsLocationsWorkstationClustersWorkstationConfigsWorkstationsError =
@@ -1560,7 +1584,7 @@ export const listUsableProjectsLocationsWorkstationClustersWorkstationConfigsWor
   ListUsableWorkstationsResponse,
   ListUsableProjectsLocationsWorkstationClustersWorkstationConfigsWorkstationsError,
   GcpOpContext,
-  ListUsableWorkstationsResponse
+  Workstation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     640,
@@ -1574,7 +1598,11 @@ export const listUsableProjectsLocationsWorkstationClustersWorkstationConfigsWor
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListUsableProjectsLocationsWorkstationClustersWorkstationConfigsWorkstations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "workstations",
+  } as const,
 })) as any;
 
 export type PatchProjectsLocationsWorkstationClustersError =

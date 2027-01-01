@@ -364,7 +364,7 @@ export const listLocationsReviews: API.PaginatedOperationMethod<
   ListReviewsResponse,
   ListLocationsReviewsError,
   GcpOpContext,
-  ListReviewsResponse
+  Review
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(20, __c5, 0) as any as S.Schema<ListLocationsReviewsRequest>,
   output: __S(21, __c5, 1) as any as S.Schema<ListReviewsResponse>,
@@ -374,7 +374,7 @@ export const listLocationsReviews: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListLocationsReviews",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "reviews" } as const,
 })) as any;
 
 export type SearchReviewsLocationsError = NotFound | Forbidden | GcpOpError;
@@ -384,7 +384,7 @@ export const searchReviewsLocations: API.PaginatedOperationMethod<
   SearchReviewsResponse,
   SearchReviewsLocationsError,
   GcpOpContext,
-  SearchReviewsResponse
+  Review
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(29, __c7, 1) as any as S.Schema<SearchReviewsLocationsRequest>,
   output: __S(30, __c7, 2) as any as S.Schema<SearchReviewsResponse>,
@@ -394,7 +394,7 @@ export const searchReviewsLocations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchReviewsLocations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "reviews" } as const,
 })) as any;
 
 export type UpdateReplyLocationsReviewsError =

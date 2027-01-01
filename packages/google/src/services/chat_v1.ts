@@ -3263,7 +3263,7 @@ export const findGroupChatsSpaces: API.PaginatedOperationMethod<
   FindGroupChatsResponse,
   FindGroupChatsSpacesError,
   GcpOpContext,
-  FindGroupChatsResponse
+  Space
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(608, __c19, 0) as any as S.Schema<FindGroupChatsSpacesRequest>,
   output: __S(609, __c19, 1) as any as S.Schema<FindGroupChatsResponse>,
@@ -3273,7 +3273,7 @@ export const findGroupChatsSpaces: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "FindGroupChatsSpaces",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "spaces" } as const,
 })) as any;
 
 export type GetCustomEmojisError = NotFound | Forbidden | GcpOpError;
@@ -3477,7 +3477,7 @@ export const listCustomEmojis: API.PaginatedOperationMethod<
   ListCustomEmojisResponse,
   ListCustomEmojisError,
   GcpOpContext,
-  ListCustomEmojisResponse
+  CustomEmoji
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1216, __c38, 0) as any as S.Schema<ListCustomEmojisRequest>,
   output: __S(1218, __c38, 2) as any as S.Schema<ListCustomEmojisResponse>,
@@ -3487,7 +3487,11 @@ export const listCustomEmojis: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCustomEmojis",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "customEmojis",
+  } as const,
 })) as any;
 
 export type ListSpacesError = NotFound | Forbidden | GcpOpError;
@@ -3497,7 +3501,7 @@ export const listSpaces: API.PaginatedOperationMethod<
   ListSpacesResponse,
   ListSpacesError,
   GcpOpContext,
-  ListSpacesResponse
+  Space
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1248, __c39, 0) as any as S.Schema<ListSpacesRequest>,
   output: __S(1249, __c39, 1) as any as S.Schema<ListSpacesResponse>,
@@ -3507,7 +3511,7 @@ export const listSpaces: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListSpaces",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "spaces" } as const,
 })) as any;
 
 export type ListSpacesMembersError = NotFound | Forbidden | GcpOpError;
@@ -3517,7 +3521,7 @@ export const listSpacesMembers: API.PaginatedOperationMethod<
   ListMembershipsResponse,
   ListSpacesMembersError,
   GcpOpContext,
-  ListMembershipsResponse
+  Membership
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1632, __c51, 0) as any as S.Schema<ListSpacesMembersRequest>,
   output: __S(1633, __c51, 1) as any as S.Schema<ListMembershipsResponse>,
@@ -3527,7 +3531,11 @@ export const listSpacesMembers: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListSpacesMembers",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "memberships",
+  } as const,
 })) as any;
 
 export type ListSpacesMessagePinsError = NotFound | Forbidden | GcpOpError;
@@ -3537,7 +3545,7 @@ export const listSpacesMessagePins: API.PaginatedOperationMethod<
   ListMessagePinsResponse,
   ListSpacesMessagePinsError,
   GcpOpContext,
-  ListMessagePinsResponse
+  MessagePin
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1696, __c53, 0) as any as S.Schema<ListSpacesMessagePinsRequest>,
   output: __S(1698, __c53, 2) as any as S.Schema<ListMessagePinsResponse>,
@@ -3547,7 +3555,11 @@ export const listSpacesMessagePins: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListSpacesMessagePins",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "messagePins",
+  } as const,
 })) as any;
 
 export type ListSpacesMessagesError = NotFound | Forbidden | GcpOpError;
@@ -3557,7 +3569,7 @@ export const listSpacesMessages: API.PaginatedOperationMethod<
   ListMessagesResponse,
   ListSpacesMessagesError,
   GcpOpContext,
-  ListMessagesResponse
+  Message
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1728, __c54, 0) as any as S.Schema<ListSpacesMessagesRequest>,
   output: __S(1730, __c54, 2) as any as S.Schema<ListMessagesResponse>,
@@ -3567,7 +3579,7 @@ export const listSpacesMessages: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListSpacesMessages",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "messages" } as const,
 })) as any;
 
 export type ListSpacesMessagesReactionsError = NotFound | Forbidden | GcpOpError;
@@ -3577,7 +3589,7 @@ export const listSpacesMessagesReactions: API.PaginatedOperationMethod<
   ListReactionsResponse,
   ListSpacesMessagesReactionsError,
   GcpOpContext,
-  ListReactionsResponse
+  Reaction
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1760, __c55, 0) as any as S.Schema<ListSpacesMessagesReactionsRequest>,
   output: __S(1762, __c55, 2) as any as S.Schema<ListReactionsResponse>,
@@ -3587,7 +3599,11 @@ export const listSpacesMessagesReactions: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListSpacesMessagesReactions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "reactions",
+  } as const,
 })) as any;
 
 export type ListSpacesSpaceEventsError = NotFound | Forbidden | GcpOpError;
@@ -3597,7 +3613,7 @@ export const listSpacesSpaceEvents: API.PaginatedOperationMethod<
   ListSpaceEventsResponse,
   ListSpacesSpaceEventsError,
   GcpOpContext,
-  ListSpaceEventsResponse
+  SpaceEvent
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1792, __c56, 0) as any as S.Schema<ListSpacesSpaceEventsRequest>,
   output: __S(1794, __c56, 2) as any as S.Schema<ListSpaceEventsResponse>,
@@ -3607,7 +3623,11 @@ export const listSpacesSpaceEvents: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListSpacesSpaceEvents",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "spaceEvents",
+  } as const,
 })) as any;
 
 export type ListSpacesThreadsError = NotFound | Forbidden | GcpOpError;
@@ -3617,7 +3637,7 @@ export const listSpacesThreads: API.PaginatedOperationMethod<
   ListThreadsResponse,
   ListSpacesThreadsError,
   GcpOpContext,
-  ListThreadsResponse
+  Thread
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1824, __c57, 0) as any as S.Schema<ListSpacesThreadsRequest>,
   output: __S(1826, __c57, 2) as any as S.Schema<ListThreadsResponse>,
@@ -3627,7 +3647,7 @@ export const listSpacesThreads: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListSpacesThreads",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "threads" } as const,
 })) as any;
 
 export type ListUsersSectionsError = NotFound | Forbidden | GcpOpError;
@@ -3637,7 +3657,7 @@ export const listUsersSections: API.PaginatedOperationMethod<
   ListSectionsResponse,
   ListUsersSectionsError,
   GcpOpContext,
-  ListSectionsResponse
+  GoogleChatV1Section
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1856, __c58, 0) as any as S.Schema<ListUsersSectionsRequest>,
   output: __S(1858, __c58, 2) as any as S.Schema<ListSectionsResponse>,
@@ -3647,7 +3667,7 @@ export const listUsersSections: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListUsersSections",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "sections" } as const,
 })) as any;
 
 export type ListUsersSectionsItemsError = NotFound | Forbidden | GcpOpError;
@@ -3657,7 +3677,7 @@ export const listUsersSectionsItems: API.PaginatedOperationMethod<
   ListSectionItemsResponse,
   ListUsersSectionsItemsError,
   GcpOpContext,
-  ListSectionItemsResponse
+  SectionItem
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1888, __c59, 0) as any as S.Schema<ListUsersSectionsItemsRequest>,
   output: __S(1890, __c59, 2) as any as S.Schema<ListSectionItemsResponse>,
@@ -3667,7 +3687,11 @@ export const listUsersSectionsItems: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListUsersSectionsItems",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "sectionItems",
+  } as const,
 })) as any;
 
 export type MarkAsActiveUsersAvailabilityError =

@@ -7326,7 +7326,7 @@ export const listOrganizationsDeidentifyTemplates: API.PaginatedOperationMethod<
   GooglePrivacyDlpV2ListDeidentifyTemplatesResponse,
   ListOrganizationsDeidentifyTemplatesError,
   GcpOpContext,
-  GooglePrivacyDlpV2ListDeidentifyTemplatesResponse
+  GooglePrivacyDlpV2DeidentifyTemplate
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(7040, __c220, 0) as any as S.Schema<ListOrganizationsDeidentifyTemplatesRequest>,
   output: __S(
@@ -7340,7 +7340,11 @@ export const listOrganizationsDeidentifyTemplates: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsDeidentifyTemplates",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "deidentifyTemplates",
+  } as const,
 })) as any;
 
 export type ListOrganizationsInspectTemplatesError = NotFound | Forbidden | GcpOpError;
@@ -7350,7 +7354,7 @@ export const listOrganizationsInspectTemplates: API.PaginatedOperationMethod<
   GooglePrivacyDlpV2ListInspectTemplatesResponse,
   ListOrganizationsInspectTemplatesError,
   GcpOpContext,
-  GooglePrivacyDlpV2ListInspectTemplatesResponse
+  GooglePrivacyDlpV2InspectTemplate
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(7104, __c222, 0) as any as S.Schema<ListOrganizationsInspectTemplatesRequest>,
   output: __S(7137, __c223, 1) as any as S.Schema<GooglePrivacyDlpV2ListInspectTemplatesResponse>,
@@ -7360,7 +7364,11 @@ export const listOrganizationsInspectTemplates: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsInspectTemplates",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "inspectTemplates",
+  } as const,
 })) as any;
 
 export type ListOrganizationsLocationsColumnDataProfilesError = NotFound | Forbidden | GcpOpError;
@@ -7370,7 +7378,7 @@ export const listOrganizationsLocationsColumnDataProfiles: API.PaginatedOperatio
   GooglePrivacyDlpV2ListColumnDataProfilesResponse,
   ListOrganizationsLocationsColumnDataProfilesError,
   GcpOpContext,
-  GooglePrivacyDlpV2ListColumnDataProfilesResponse
+  GooglePrivacyDlpV2ColumnDataProfile
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     7168,
@@ -7384,7 +7392,11 @@ export const listOrganizationsLocationsColumnDataProfiles: API.PaginatedOperatio
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsLocationsColumnDataProfiles",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "columnDataProfiles",
+  } as const,
 })) as any;
 
 export type ListOrganizationsLocationsConnectionsError = NotFound | Forbidden | GcpOpError;
@@ -7394,7 +7406,7 @@ export const listOrganizationsLocationsConnections: API.PaginatedOperationMethod
   GooglePrivacyDlpV2ListConnectionsResponse,
   ListOrganizationsLocationsConnectionsError,
   GcpOpContext,
-  GooglePrivacyDlpV2ListConnectionsResponse
+  GooglePrivacyDlpV2Connection
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(7232, __c226, 0) as any as S.Schema<ListOrganizationsLocationsConnectionsRequest>,
   output: __S(7265, __c227, 1) as any as S.Schema<GooglePrivacyDlpV2ListConnectionsResponse>,
@@ -7404,7 +7416,11 @@ export const listOrganizationsLocationsConnections: API.PaginatedOperationMethod
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsLocationsConnections",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "connections",
+  } as const,
 })) as any;
 
 export type ListOrganizationsLocationsDeidentifyTemplatesError = NotFound | Forbidden | GcpOpError;
@@ -7414,7 +7430,7 @@ export const listOrganizationsLocationsDeidentifyTemplates: API.PaginatedOperati
   GooglePrivacyDlpV2ListDeidentifyTemplatesResponse,
   ListOrganizationsLocationsDeidentifyTemplatesError,
   GcpOpContext,
-  GooglePrivacyDlpV2ListDeidentifyTemplatesResponse
+  GooglePrivacyDlpV2DeidentifyTemplate
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     7296,
@@ -7432,7 +7448,11 @@ export const listOrganizationsLocationsDeidentifyTemplates: API.PaginatedOperati
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsLocationsDeidentifyTemplates",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "deidentifyTemplates",
+  } as const,
 })) as any;
 
 export type ListOrganizationsLocationsDiscoveryConfigsError = NotFound | Forbidden | GcpOpError;
@@ -7442,7 +7462,7 @@ export const listOrganizationsLocationsDiscoveryConfigs: API.PaginatedOperationM
   GooglePrivacyDlpV2ListDiscoveryConfigsResponse,
   ListOrganizationsLocationsDiscoveryConfigsError,
   GcpOpContext,
-  GooglePrivacyDlpV2ListDiscoveryConfigsResponse
+  GooglePrivacyDlpV2DiscoveryConfig
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(96, __c3, 0) as any as S.Schema<ListOrganizationsLocationsDiscoveryConfigsRequest>,
   output: __S(129, __c4, 1) as any as S.Schema<GooglePrivacyDlpV2ListDiscoveryConfigsResponse>,
@@ -7452,7 +7472,11 @@ export const listOrganizationsLocationsDiscoveryConfigs: API.PaginatedOperationM
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsLocationsDiscoveryConfigs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "discoveryConfigs",
+  } as const,
 })) as any;
 
 export type ListOrganizationsLocationsDlpJobsError = NotFound | Forbidden | GcpOpError;
@@ -7462,7 +7486,7 @@ export const listOrganizationsLocationsDlpJobs: API.PaginatedOperationMethod<
   GooglePrivacyDlpV2ListDlpJobsResponse,
   ListOrganizationsLocationsDlpJobsError,
   GcpOpContext,
-  GooglePrivacyDlpV2ListDlpJobsResponse
+  GooglePrivacyDlpV2DlpJob
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(160, __c5, 0) as any as S.Schema<ListOrganizationsLocationsDlpJobsRequest>,
   output: __S(193, __c6, 1) as any as S.Schema<GooglePrivacyDlpV2ListDlpJobsResponse>,
@@ -7472,7 +7496,7 @@ export const listOrganizationsLocationsDlpJobs: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsLocationsDlpJobs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "jobs" } as const,
 })) as any;
 
 export type ListOrganizationsLocationsFileStoreDataProfilesError =
@@ -7485,7 +7509,7 @@ export const listOrganizationsLocationsFileStoreDataProfiles: API.PaginatedOpera
   GooglePrivacyDlpV2ListFileStoreDataProfilesResponse,
   ListOrganizationsLocationsFileStoreDataProfilesError,
   GcpOpContext,
-  GooglePrivacyDlpV2ListFileStoreDataProfilesResponse
+  GooglePrivacyDlpV2FileStoreDataProfile
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     224,
@@ -7499,7 +7523,11 @@ export const listOrganizationsLocationsFileStoreDataProfiles: API.PaginatedOpera
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsLocationsFileStoreDataProfiles",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "fileStoreDataProfiles",
+  } as const,
 })) as any;
 
 export type ListOrganizationsLocationsInfoTypesError = NotFound | Forbidden | GcpOpError;
@@ -7527,7 +7555,7 @@ export const listOrganizationsLocationsInspectTemplates: API.PaginatedOperationM
   GooglePrivacyDlpV2ListInspectTemplatesResponse,
   ListOrganizationsLocationsInspectTemplatesError,
   GcpOpContext,
-  GooglePrivacyDlpV2ListInspectTemplatesResponse
+  GooglePrivacyDlpV2InspectTemplate
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(320, __c10, 0) as any as S.Schema<ListOrganizationsLocationsInspectTemplatesRequest>,
   output: __S(7137, __c223, 1) as any as S.Schema<GooglePrivacyDlpV2ListInspectTemplatesResponse>,
@@ -7537,7 +7565,11 @@ export const listOrganizationsLocationsInspectTemplates: API.PaginatedOperationM
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsLocationsInspectTemplates",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "inspectTemplates",
+  } as const,
 })) as any;
 
 export type ListOrganizationsLocationsJobTriggersError = NotFound | Forbidden | GcpOpError;
@@ -7547,7 +7579,7 @@ export const listOrganizationsLocationsJobTriggers: API.PaginatedOperationMethod
   GooglePrivacyDlpV2ListJobTriggersResponse,
   ListOrganizationsLocationsJobTriggersError,
   GcpOpContext,
-  GooglePrivacyDlpV2ListJobTriggersResponse
+  GooglePrivacyDlpV2JobTrigger
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<ListOrganizationsLocationsJobTriggersRequest>,
   output: __S(385, __c12, 1) as any as S.Schema<GooglePrivacyDlpV2ListJobTriggersResponse>,
@@ -7557,7 +7589,11 @@ export const listOrganizationsLocationsJobTriggers: API.PaginatedOperationMethod
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsLocationsJobTriggers",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "jobTriggers",
+  } as const,
 })) as any;
 
 export type ListOrganizationsLocationsProjectDataProfilesError = NotFound | Forbidden | GcpOpError;
@@ -7567,7 +7603,7 @@ export const listOrganizationsLocationsProjectDataProfiles: API.PaginatedOperati
   GooglePrivacyDlpV2ListProjectDataProfilesResponse,
   ListOrganizationsLocationsProjectDataProfilesError,
   GcpOpContext,
-  GooglePrivacyDlpV2ListProjectDataProfilesResponse
+  GooglePrivacyDlpV2ProjectDataProfile
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     416,
@@ -7581,7 +7617,11 @@ export const listOrganizationsLocationsProjectDataProfiles: API.PaginatedOperati
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsLocationsProjectDataProfiles",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "projectDataProfiles",
+  } as const,
 })) as any;
 
 export type ListOrganizationsLocationsStoredInfoTypesError = NotFound | Forbidden | GcpOpError;
@@ -7591,7 +7631,7 @@ export const listOrganizationsLocationsStoredInfoTypes: API.PaginatedOperationMe
   GooglePrivacyDlpV2ListStoredInfoTypesResponse,
   ListOrganizationsLocationsStoredInfoTypesError,
   GcpOpContext,
-  GooglePrivacyDlpV2ListStoredInfoTypesResponse
+  GooglePrivacyDlpV2StoredInfoType
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(480, __c15, 0) as any as S.Schema<ListOrganizationsLocationsStoredInfoTypesRequest>,
   output: __S(513, __c16, 1) as any as S.Schema<GooglePrivacyDlpV2ListStoredInfoTypesResponse>,
@@ -7601,7 +7641,11 @@ export const listOrganizationsLocationsStoredInfoTypes: API.PaginatedOperationMe
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsLocationsStoredInfoTypes",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "storedInfoTypes",
+  } as const,
 })) as any;
 
 export type ListOrganizationsLocationsTableDataProfilesError = NotFound | Forbidden | GcpOpError;
@@ -7611,7 +7655,7 @@ export const listOrganizationsLocationsTableDataProfiles: API.PaginatedOperation
   GooglePrivacyDlpV2ListTableDataProfilesResponse,
   ListOrganizationsLocationsTableDataProfilesError,
   GcpOpContext,
-  GooglePrivacyDlpV2ListTableDataProfilesResponse
+  GooglePrivacyDlpV2TableDataProfile
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(544, __c17, 0) as any as S.Schema<ListOrganizationsLocationsTableDataProfilesRequest>,
   output: __S(577, __c18, 1) as any as S.Schema<GooglePrivacyDlpV2ListTableDataProfilesResponse>,
@@ -7621,7 +7665,11 @@ export const listOrganizationsLocationsTableDataProfiles: API.PaginatedOperation
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsLocationsTableDataProfiles",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "tableDataProfiles",
+  } as const,
 })) as any;
 
 export type ListOrganizationsStoredInfoTypesError = NotFound | Forbidden | GcpOpError;
@@ -7631,7 +7679,7 @@ export const listOrganizationsStoredInfoTypes: API.PaginatedOperationMethod<
   GooglePrivacyDlpV2ListStoredInfoTypesResponse,
   ListOrganizationsStoredInfoTypesError,
   GcpOpContext,
-  GooglePrivacyDlpV2ListStoredInfoTypesResponse
+  GooglePrivacyDlpV2StoredInfoType
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(608, __c19, 0) as any as S.Schema<ListOrganizationsStoredInfoTypesRequest>,
   output: __S(513, __c16, 1) as any as S.Schema<GooglePrivacyDlpV2ListStoredInfoTypesResponse>,
@@ -7641,7 +7689,11 @@ export const listOrganizationsStoredInfoTypes: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsStoredInfoTypes",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "storedInfoTypes",
+  } as const,
 })) as any;
 
 export type ListProjectsDeidentifyTemplatesError = NotFound | Forbidden | GcpOpError;
@@ -7651,7 +7703,7 @@ export const listProjectsDeidentifyTemplates: API.PaginatedOperationMethod<
   GooglePrivacyDlpV2ListDeidentifyTemplatesResponse,
   ListProjectsDeidentifyTemplatesError,
   GcpOpContext,
-  GooglePrivacyDlpV2ListDeidentifyTemplatesResponse
+  GooglePrivacyDlpV2DeidentifyTemplate
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(672, __c21, 0) as any as S.Schema<ListProjectsDeidentifyTemplatesRequest>,
   output: __S(
@@ -7665,7 +7717,11 @@ export const listProjectsDeidentifyTemplates: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsDeidentifyTemplates",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "deidentifyTemplates",
+  } as const,
 })) as any;
 
 export type ListProjectsDlpJobsError = NotFound | Forbidden | GcpOpError;
@@ -7675,7 +7731,7 @@ export const listProjectsDlpJobs: API.PaginatedOperationMethod<
   GooglePrivacyDlpV2ListDlpJobsResponse,
   ListProjectsDlpJobsError,
   GcpOpContext,
-  GooglePrivacyDlpV2ListDlpJobsResponse
+  GooglePrivacyDlpV2DlpJob
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(704, __c22, 0) as any as S.Schema<ListProjectsDlpJobsRequest>,
   output: __S(193, __c6, 1) as any as S.Schema<GooglePrivacyDlpV2ListDlpJobsResponse>,
@@ -7685,7 +7741,7 @@ export const listProjectsDlpJobs: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsDlpJobs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "jobs" } as const,
 })) as any;
 
 export type ListProjectsInspectTemplatesError = NotFound | Forbidden | GcpOpError;
@@ -7695,7 +7751,7 @@ export const listProjectsInspectTemplates: API.PaginatedOperationMethod<
   GooglePrivacyDlpV2ListInspectTemplatesResponse,
   ListProjectsInspectTemplatesError,
   GcpOpContext,
-  GooglePrivacyDlpV2ListInspectTemplatesResponse
+  GooglePrivacyDlpV2InspectTemplate
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(736, __c23, 0) as any as S.Schema<ListProjectsInspectTemplatesRequest>,
   output: __S(7137, __c223, 1) as any as S.Schema<GooglePrivacyDlpV2ListInspectTemplatesResponse>,
@@ -7705,7 +7761,11 @@ export const listProjectsInspectTemplates: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsInspectTemplates",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "inspectTemplates",
+  } as const,
 })) as any;
 
 export type ListProjectsJobTriggersError = NotFound | Forbidden | GcpOpError;
@@ -7715,7 +7775,7 @@ export const listProjectsJobTriggers: API.PaginatedOperationMethod<
   GooglePrivacyDlpV2ListJobTriggersResponse,
   ListProjectsJobTriggersError,
   GcpOpContext,
-  GooglePrivacyDlpV2ListJobTriggersResponse
+  GooglePrivacyDlpV2JobTrigger
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(768, __c24, 0) as any as S.Schema<ListProjectsJobTriggersRequest>,
   output: __S(385, __c12, 1) as any as S.Schema<GooglePrivacyDlpV2ListJobTriggersResponse>,
@@ -7725,7 +7785,11 @@ export const listProjectsJobTriggers: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsJobTriggers",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "jobTriggers",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsColumnDataProfilesError = NotFound | Forbidden | GcpOpError;
@@ -7735,7 +7799,7 @@ export const listProjectsLocationsColumnDataProfiles: API.PaginatedOperationMeth
   GooglePrivacyDlpV2ListColumnDataProfilesResponse,
   ListProjectsLocationsColumnDataProfilesError,
   GcpOpContext,
-  GooglePrivacyDlpV2ListColumnDataProfilesResponse
+  GooglePrivacyDlpV2ColumnDataProfile
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(800, __c25, 0) as any as S.Schema<ListProjectsLocationsColumnDataProfilesRequest>,
   output: __S(7201, __c225, 1) as any as S.Schema<GooglePrivacyDlpV2ListColumnDataProfilesResponse>,
@@ -7745,7 +7809,11 @@ export const listProjectsLocationsColumnDataProfiles: API.PaginatedOperationMeth
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsColumnDataProfiles",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "columnDataProfiles",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsConnectionsError = NotFound | Forbidden | GcpOpError;
@@ -7755,7 +7823,7 @@ export const listProjectsLocationsConnections: API.PaginatedOperationMethod<
   GooglePrivacyDlpV2ListConnectionsResponse,
   ListProjectsLocationsConnectionsError,
   GcpOpContext,
-  GooglePrivacyDlpV2ListConnectionsResponse
+  GooglePrivacyDlpV2Connection
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(832, __c26, 0) as any as S.Schema<ListProjectsLocationsConnectionsRequest>,
   output: __S(7265, __c227, 1) as any as S.Schema<GooglePrivacyDlpV2ListConnectionsResponse>,
@@ -7765,7 +7833,11 @@ export const listProjectsLocationsConnections: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsConnections",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "connections",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsContentPoliciesError = NotFound | Forbidden | GcpOpError;
@@ -7775,7 +7847,7 @@ export const listProjectsLocationsContentPolicies: API.PaginatedOperationMethod<
   GooglePrivacyDlpV2ListContentPoliciesResponse,
   ListProjectsLocationsContentPoliciesError,
   GcpOpContext,
-  GooglePrivacyDlpV2ListContentPoliciesResponse
+  GooglePrivacyDlpV2ContentPolicy
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(864, __c27, 0) as any as S.Schema<ListProjectsLocationsContentPoliciesRequest>,
   output: __S(866, __c27, 2) as any as S.Schema<GooglePrivacyDlpV2ListContentPoliciesResponse>,
@@ -7785,7 +7857,11 @@ export const listProjectsLocationsContentPolicies: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsContentPolicies",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "contentPolicies",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsDeidentifyTemplatesError = NotFound | Forbidden | GcpOpError;
@@ -7795,7 +7871,7 @@ export const listProjectsLocationsDeidentifyTemplates: API.PaginatedOperationMet
   GooglePrivacyDlpV2ListDeidentifyTemplatesResponse,
   ListProjectsLocationsDeidentifyTemplatesError,
   GcpOpContext,
-  GooglePrivacyDlpV2ListDeidentifyTemplatesResponse
+  GooglePrivacyDlpV2DeidentifyTemplate
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(896, __c28, 0) as any as S.Schema<ListProjectsLocationsDeidentifyTemplatesRequest>,
   output: __S(
@@ -7809,7 +7885,11 @@ export const listProjectsLocationsDeidentifyTemplates: API.PaginatedOperationMet
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsDeidentifyTemplates",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "deidentifyTemplates",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsDiscoveryConfigsError = NotFound | Forbidden | GcpOpError;
@@ -7819,7 +7899,7 @@ export const listProjectsLocationsDiscoveryConfigs: API.PaginatedOperationMethod
   GooglePrivacyDlpV2ListDiscoveryConfigsResponse,
   ListProjectsLocationsDiscoveryConfigsError,
   GcpOpContext,
-  GooglePrivacyDlpV2ListDiscoveryConfigsResponse
+  GooglePrivacyDlpV2DiscoveryConfig
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(928, __c29, 0) as any as S.Schema<ListProjectsLocationsDiscoveryConfigsRequest>,
   output: __S(129, __c4, 1) as any as S.Schema<GooglePrivacyDlpV2ListDiscoveryConfigsResponse>,
@@ -7829,7 +7909,11 @@ export const listProjectsLocationsDiscoveryConfigs: API.PaginatedOperationMethod
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsDiscoveryConfigs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "discoveryConfigs",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsDlpJobsError = NotFound | Forbidden | GcpOpError;
@@ -7839,7 +7923,7 @@ export const listProjectsLocationsDlpJobs: API.PaginatedOperationMethod<
   GooglePrivacyDlpV2ListDlpJobsResponse,
   ListProjectsLocationsDlpJobsError,
   GcpOpContext,
-  GooglePrivacyDlpV2ListDlpJobsResponse
+  GooglePrivacyDlpV2DlpJob
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(960, __c30, 0) as any as S.Schema<ListProjectsLocationsDlpJobsRequest>,
   output: __S(193, __c6, 1) as any as S.Schema<GooglePrivacyDlpV2ListDlpJobsResponse>,
@@ -7849,7 +7933,7 @@ export const listProjectsLocationsDlpJobs: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsDlpJobs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "jobs" } as const,
 })) as any;
 
 export type ListProjectsLocationsFileStoreDataProfilesError = NotFound | Forbidden | GcpOpError;
@@ -7859,7 +7943,7 @@ export const listProjectsLocationsFileStoreDataProfiles: API.PaginatedOperationM
   GooglePrivacyDlpV2ListFileStoreDataProfilesResponse,
   ListProjectsLocationsFileStoreDataProfilesError,
   GcpOpContext,
-  GooglePrivacyDlpV2ListFileStoreDataProfilesResponse
+  GooglePrivacyDlpV2FileStoreDataProfile
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1152, __c36, 0) as any as S.Schema<ListProjectsLocationsFileStoreDataProfilesRequest>,
   output: __S(257, __c8, 1) as any as S.Schema<GooglePrivacyDlpV2ListFileStoreDataProfilesResponse>,
@@ -7869,7 +7953,11 @@ export const listProjectsLocationsFileStoreDataProfiles: API.PaginatedOperationM
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsFileStoreDataProfiles",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "fileStoreDataProfiles",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsInfoTypesError = NotFound | Forbidden | GcpOpError;
@@ -7897,7 +7985,7 @@ export const listProjectsLocationsInspectTemplates: API.PaginatedOperationMethod
   GooglePrivacyDlpV2ListInspectTemplatesResponse,
   ListProjectsLocationsInspectTemplatesError,
   GcpOpContext,
-  GooglePrivacyDlpV2ListInspectTemplatesResponse
+  GooglePrivacyDlpV2InspectTemplate
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1216, __c38, 0) as any as S.Schema<ListProjectsLocationsInspectTemplatesRequest>,
   output: __S(7137, __c223, 1) as any as S.Schema<GooglePrivacyDlpV2ListInspectTemplatesResponse>,
@@ -7907,7 +7995,11 @@ export const listProjectsLocationsInspectTemplates: API.PaginatedOperationMethod
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsInspectTemplates",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "inspectTemplates",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsJobTriggersError = NotFound | Forbidden | GcpOpError;
@@ -7917,7 +8009,7 @@ export const listProjectsLocationsJobTriggers: API.PaginatedOperationMethod<
   GooglePrivacyDlpV2ListJobTriggersResponse,
   ListProjectsLocationsJobTriggersError,
   GcpOpContext,
-  GooglePrivacyDlpV2ListJobTriggersResponse
+  GooglePrivacyDlpV2JobTrigger
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1248, __c39, 0) as any as S.Schema<ListProjectsLocationsJobTriggersRequest>,
   output: __S(385, __c12, 1) as any as S.Schema<GooglePrivacyDlpV2ListJobTriggersResponse>,
@@ -7927,7 +8019,11 @@ export const listProjectsLocationsJobTriggers: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsJobTriggers",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "jobTriggers",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsProjectDataProfilesError = NotFound | Forbidden | GcpOpError;
@@ -7937,7 +8033,7 @@ export const listProjectsLocationsProjectDataProfiles: API.PaginatedOperationMet
   GooglePrivacyDlpV2ListProjectDataProfilesResponse,
   ListProjectsLocationsProjectDataProfilesError,
   GcpOpContext,
-  GooglePrivacyDlpV2ListProjectDataProfilesResponse
+  GooglePrivacyDlpV2ProjectDataProfile
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1280, __c40, 0) as any as S.Schema<ListProjectsLocationsProjectDataProfilesRequest>,
   output: __S(449, __c14, 1) as any as S.Schema<GooglePrivacyDlpV2ListProjectDataProfilesResponse>,
@@ -7947,7 +8043,11 @@ export const listProjectsLocationsProjectDataProfiles: API.PaginatedOperationMet
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsProjectDataProfiles",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "projectDataProfiles",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsStoredInfoTypesError = NotFound | Forbidden | GcpOpError;
@@ -7957,7 +8057,7 @@ export const listProjectsLocationsStoredInfoTypes: API.PaginatedOperationMethod<
   GooglePrivacyDlpV2ListStoredInfoTypesResponse,
   ListProjectsLocationsStoredInfoTypesError,
   GcpOpContext,
-  GooglePrivacyDlpV2ListStoredInfoTypesResponse
+  GooglePrivacyDlpV2StoredInfoType
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1312, __c41, 0) as any as S.Schema<ListProjectsLocationsStoredInfoTypesRequest>,
   output: __S(513, __c16, 1) as any as S.Schema<GooglePrivacyDlpV2ListStoredInfoTypesResponse>,
@@ -7967,7 +8067,11 @@ export const listProjectsLocationsStoredInfoTypes: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsStoredInfoTypes",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "storedInfoTypes",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsTableDataProfilesError = NotFound | Forbidden | GcpOpError;
@@ -7977,7 +8081,7 @@ export const listProjectsLocationsTableDataProfiles: API.PaginatedOperationMetho
   GooglePrivacyDlpV2ListTableDataProfilesResponse,
   ListProjectsLocationsTableDataProfilesError,
   GcpOpContext,
-  GooglePrivacyDlpV2ListTableDataProfilesResponse
+  GooglePrivacyDlpV2TableDataProfile
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1344, __c42, 0) as any as S.Schema<ListProjectsLocationsTableDataProfilesRequest>,
   output: __S(577, __c18, 1) as any as S.Schema<GooglePrivacyDlpV2ListTableDataProfilesResponse>,
@@ -7987,7 +8091,11 @@ export const listProjectsLocationsTableDataProfiles: API.PaginatedOperationMetho
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsTableDataProfiles",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "tableDataProfiles",
+  } as const,
 })) as any;
 
 export type ListProjectsStoredInfoTypesError = NotFound | Forbidden | GcpOpError;
@@ -7997,7 +8105,7 @@ export const listProjectsStoredInfoTypes: API.PaginatedOperationMethod<
   GooglePrivacyDlpV2ListStoredInfoTypesResponse,
   ListProjectsStoredInfoTypesError,
   GcpOpContext,
-  GooglePrivacyDlpV2ListStoredInfoTypesResponse
+  GooglePrivacyDlpV2StoredInfoType
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1376, __c43, 0) as any as S.Schema<ListProjectsStoredInfoTypesRequest>,
   output: __S(513, __c16, 1) as any as S.Schema<GooglePrivacyDlpV2ListStoredInfoTypesResponse>,
@@ -8007,7 +8115,11 @@ export const listProjectsStoredInfoTypes: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsStoredInfoTypes",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "storedInfoTypes",
+  } as const,
 })) as any;
 
 export type PatchOrganizationsDeidentifyTemplatesError =
@@ -8585,7 +8697,7 @@ export const searchOrganizationsLocationsConnections: API.PaginatedOperationMeth
   GooglePrivacyDlpV2SearchConnectionsResponse,
   SearchOrganizationsLocationsConnectionsError,
   GcpOpContext,
-  GooglePrivacyDlpV2SearchConnectionsResponse
+  GooglePrivacyDlpV2Connection
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2656, __c83, 0) as any as S.Schema<SearchOrganizationsLocationsConnectionsRequest>,
   output: __S(7265, __c227, 1) as any as S.Schema<GooglePrivacyDlpV2SearchConnectionsResponse>,
@@ -8595,7 +8707,11 @@ export const searchOrganizationsLocationsConnections: API.PaginatedOperationMeth
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchOrganizationsLocationsConnections",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "connections",
+  } as const,
 })) as any;
 
 export type SearchProjectsLocationsConnectionsError = NotFound | Forbidden | GcpOpError;
@@ -8605,7 +8721,7 @@ export const searchProjectsLocationsConnections: API.PaginatedOperationMethod<
   GooglePrivacyDlpV2SearchConnectionsResponse,
   SearchProjectsLocationsConnectionsError,
   GcpOpContext,
-  GooglePrivacyDlpV2SearchConnectionsResponse
+  GooglePrivacyDlpV2Connection
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2688, __c84, 0) as any as S.Schema<SearchProjectsLocationsConnectionsRequest>,
   output: __S(7265, __c227, 1) as any as S.Schema<GooglePrivacyDlpV2SearchConnectionsResponse>,
@@ -8615,7 +8731,11 @@ export const searchProjectsLocationsConnections: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchProjectsLocationsConnections",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "connections",
+  } as const,
 })) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.

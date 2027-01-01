@@ -1605,7 +1605,7 @@ export interface ApprovalList {
   /** The page token for the next page of approvals. This is absent if the end of the approvals list has been reached. If the token is rejected for any reason, it should be discarded, and pagination should be restarted from the first page of results. */
   nextPageToken?: string | undefined;
   /** The list of approvals. If `nextPageToken` is populated, then this list may be incomplete and an additional page of results should be fetched. */
-  items: ApprovalList_;
+  items?: ApprovalList_ | undefined;
   /** This is always drive#approvalList */
   kind?: string | undefined;
 }
@@ -2901,7 +2901,7 @@ export const listAccessproposals: API.PaginatedOperationMethod<
   ListAccessProposalsResponse,
   ListAccessproposalsError,
   GcpOpContext,
-  ListAccessProposalsResponse
+  AccessProposal
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(704, __c44, 0) as any as S.Schema<ListAccessproposalsRequest>,
   output: __S(706, __c44, 2) as any as S.Schema<ListAccessProposalsResponse>,
@@ -2911,7 +2911,11 @@ export const listAccessproposals: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccessproposals",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "accessProposals",
+  } as const,
 })) as any;
 
 export type ListApprovalsError = NotFound | Forbidden | GcpOpError;
@@ -2955,7 +2959,7 @@ export const listChanges: API.PaginatedOperationMethod<
   ChangeList,
   ListChangesError,
   GcpOpContext,
-  ChangeList
+  Change
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(752, __c47, 0) as any as S.Schema<ListChangesRequest>,
   output: __S(755, __c47, 3) as any as S.Schema<ChangeList>,
@@ -2965,7 +2969,7 @@ export const listChanges: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListChanges",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "changes" } as const,
 })) as any;
 
 export type ListCommentsError = NotFound | Forbidden | GcpOpError;
@@ -2975,7 +2979,7 @@ export const listComments: API.PaginatedOperationMethod<
   CommentList,
   ListCommentsError,
   GcpOpContext,
-  CommentList
+  Comment
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(768, __c48, 0) as any as S.Schema<ListCommentsRequest>,
   output: __S(770, __c48, 2) as any as S.Schema<CommentList>,
@@ -2985,7 +2989,7 @@ export const listComments: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListComments",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "comments" } as const,
 })) as any;
 
 export type ListDrivesError = NotFound | Forbidden | GcpOpError;
@@ -2995,7 +2999,7 @@ export const listDrives: API.PaginatedOperationMethod<
   DriveList,
   ListDrivesError,
   GcpOpContext,
-  DriveList
+  Drive
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(784, __c49, 0) as any as S.Schema<ListDrivesRequest>,
   output: __S(786, __c49, 2) as any as S.Schema<DriveList>,
@@ -3005,7 +3009,7 @@ export const listDrives: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListDrives",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "drives" } as const,
 })) as any;
 
 export type ListFilesError = NotFound | Forbidden | GcpOpError;
@@ -3015,7 +3019,7 @@ export const listFiles: API.PaginatedOperationMethod<
   FileList,
   ListFilesError,
   GcpOpContext,
-  FileList
+  File
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(800, __c50, 0) as any as S.Schema<ListFilesRequest>,
   output: __S(802, __c50, 2) as any as S.Schema<FileList>,
@@ -3025,7 +3029,7 @@ export const listFiles: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListFiles",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "files" } as const,
 })) as any;
 
 export type ListLabelsFilesError = NotFound | Forbidden | GcpOpError;
@@ -3035,7 +3039,7 @@ export const listLabelsFiles: API.PaginatedOperationMethod<
   LabelList,
   ListLabelsFilesError,
   GcpOpContext,
-  LabelList
+  Label
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(832, __c52, 0) as any as S.Schema<ListLabelsFilesRequest>,
   output: __S(833, __c52, 1) as any as S.Schema<LabelList>,
@@ -3045,7 +3049,7 @@ export const listLabelsFiles: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListLabelsFiles",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "labels" } as const,
 })) as any;
 
 export type ListPermissionsError = NotFound | Forbidden | GcpOpError;
@@ -3055,7 +3059,7 @@ export const listPermissions: API.PaginatedOperationMethod<
   PermissionList,
   ListPermissionsError,
   GcpOpContext,
-  PermissionList
+  Permission
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(848, __c53, 0) as any as S.Schema<ListPermissionsRequest>,
   output: __S(849, __c53, 1) as any as S.Schema<PermissionList>,
@@ -3065,7 +3069,11 @@ export const listPermissions: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPermissions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "permissions",
+  } as const,
 })) as any;
 
 export type ListRepliesError = NotFound | Forbidden | GcpOpError;
@@ -3075,7 +3083,7 @@ export const listReplies: API.PaginatedOperationMethod<
   ReplyList,
   ListRepliesError,
   GcpOpContext,
-  ReplyList
+  Reply
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(864, __c54, 0) as any as S.Schema<ListRepliesRequest>,
   output: __S(865, __c54, 1) as any as S.Schema<ReplyList>,
@@ -3085,7 +3093,7 @@ export const listReplies: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListReplies",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "replies" } as const,
 })) as any;
 
 export type ListRevisionsError = NotFound | Forbidden | GcpOpError;
@@ -3095,7 +3103,7 @@ export const listRevisions: API.PaginatedOperationMethod<
   RevisionList,
   ListRevisionsError,
   GcpOpContext,
-  RevisionList
+  Revision
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(880, __c55, 0) as any as S.Schema<ListRevisionsRequest>,
   output: __S(882, __c55, 2) as any as S.Schema<RevisionList>,
@@ -3105,7 +3113,11 @@ export const listRevisions: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListRevisions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "revisions",
+  } as const,
 })) as any;
 
 export type ListTeamdrivesError = NotFound | Forbidden | GcpOpError;
@@ -3115,7 +3127,7 @@ export const listTeamdrives: API.PaginatedOperationMethod<
   TeamDriveList,
   ListTeamdrivesError,
   GcpOpContext,
-  TeamDriveList
+  TeamDrive
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(896, __c56, 0) as any as S.Schema<ListTeamdrivesRequest>,
   output: __S(898, __c56, 2) as any as S.Schema<TeamDriveList>,
@@ -3125,7 +3137,11 @@ export const listTeamdrives: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListTeamdrives",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "teamDrives",
+  } as const,
 })) as any;
 
 export type ModifyLabelsFilesError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
@@ -4446,7 +4462,7 @@ function __c45(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          items: __S(721, __c45, 1),
+          items: S.optional(__S(721, __c45, 1)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "ApprovalList" });

@@ -44,7 +44,8 @@
  *     message, and a `streamWhen` trait with the message as `items`, so
  *     `.stream()` emits each one as it arrives.
  *   • pagination → `smithy.api#paginated { inputToken: "pageToken",
- *     outputToken: "nextPageToken", items?: "items" }` (token profile).
+ *     outputToken: "nextPageToken", items?: <the list member> }` (token
+ *     profile).
  *   • method-keyed default 4xx errors as error shapes
  *     (`smithy.api#error` + `smithy.api#httpError` + matcher trait):
  *     GET/HEAD → NotFound, Forbidden; mutations add BadRequest, Conflict.
@@ -111,6 +112,28 @@ interface PropertySchema {
   format?: string;
   required?: string[];
 }
+
+/**
+ * The member of a list response that holds the page's resources. Older APIs
+ * call it `items`; AIP-158 names it after the resource (`secrets`,
+ * `services`), next to `nextPageToken`. The one array of objects wins,
+ * else the one array of any type (`permissions.list`'s string names).
+ * `unreachable` (the locations that did not answer) is never the list. A
+ * response with two candidate lists (`jobs` and `failedLocation`) has none,
+ * and `.items()` yields its pages.
+ */
+const listItemsField = (properties: Record<string, PropertySchema>): string | undefined => {
+  if (properties.items !== undefined) return "items";
+  const arrays = Object.entries(properties).filter(
+    ([name, p]) => p.type === "array" && name !== "unreachable",
+  );
+  const objects = arrays.filter(
+    ([, p]) => p.items?.$ref !== undefined || p.items?.type === "object",
+  );
+  if (objects.length === 1) return objects[0]![0];
+  if (objects.length === 0 && arrays.length === 1) return arrays[0]![0];
+  return undefined;
+};
 
 interface ParameterSchema {
   format?: string;
@@ -741,8 +764,8 @@ const convertDoc = (
     shapes[inputId] = { type: "structure", members: inputMembers };
 
     // Pagination (v0 rules: a pageToken-ish input param + a literal
-    // `nextPageToken` response property; `items` only when literally
-    // present). The generator validates the trait against the emitted
+    // `nextPageToken` response property; `items` is the response's list
+    // member, see listItemsField). The generator validates the trait against the emitted
     // members and degrades to a plain op when it can't work.
     const hasPageTokenParam =
       opParams.some(([name]) => name === "pageToken") ||
@@ -752,7 +775,7 @@ const convertDoc = (
     const responseSchema = op.responseRef ? doc.schemas?.[op.responseRef] : undefined;
     const isPaginated =
       hasPageTokenParam && responseSchema?.properties?.nextPageToken !== undefined;
-    const hasItemsField = responseSchema?.properties?.items !== undefined;
+    const itemsField = listItemsField(responseSchema?.properties ?? {});
 
     // Errors: method-keyed defaults (patches may add more via the
     // RFC-6902 chain in patches/<resource>/).
@@ -779,7 +802,7 @@ const convertDoc = (
       opTraits["smithy.api#paginated"] = {
         inputToken: "pageToken",
         outputToken: "nextPageToken",
-        ...(hasItemsField ? { items: "items" } : {}),
+        ...(itemsField !== undefined ? { items: itemsField } : {}),
       };
     }
 

@@ -1178,7 +1178,7 @@ export const listProjectsAppsReleases: API.PaginatedOperationMethod<
   GoogleFirebaseAppdistroV1ListReleasesResponse,
   ListProjectsAppsReleasesError,
   GcpOpContext,
-  GoogleFirebaseAppdistroV1ListReleasesResponse
+  GoogleFirebaseAppdistroV1Release
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(240, __c15, 0) as any as S.Schema<ListProjectsAppsReleasesRequest>,
   output: __S(242, __c15, 2) as any as S.Schema<GoogleFirebaseAppdistroV1ListReleasesResponse>,
@@ -1188,7 +1188,7 @@ export const listProjectsAppsReleases: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsAppsReleases",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "releases" } as const,
 })) as any;
 
 export type ListProjectsAppsReleasesFeedbackReportsError =
@@ -1202,7 +1202,7 @@ export const listProjectsAppsReleasesFeedbackReports: API.PaginatedOperationMeth
   GoogleFirebaseAppdistroV1ListFeedbackReportsResponse,
   ListProjectsAppsReleasesFeedbackReportsError,
   GcpOpContext,
-  GoogleFirebaseAppdistroV1ListFeedbackReportsResponse
+  GoogleFirebaseAppdistroV1FeedbackReport
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(256, __c16, 0) as any as S.Schema<ListProjectsAppsReleasesFeedbackReportsRequest>,
   output: __S(
@@ -1216,7 +1216,11 @@ export const listProjectsAppsReleasesFeedbackReports: API.PaginatedOperationMeth
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsAppsReleasesFeedbackReports",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "feedbackReports",
+  } as const,
 })) as any;
 
 export type ListProjectsAppsReleasesOperationsError =
@@ -1230,7 +1234,7 @@ export const listProjectsAppsReleasesOperations: API.PaginatedOperationMethod<
   GoogleLongrunningListOperationsResponse,
   ListProjectsAppsReleasesOperationsError,
   GcpOpContext,
-  GoogleLongrunningListOperationsResponse
+  GoogleLongrunningOperation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(272, __c17, 0) as any as S.Schema<ListProjectsAppsReleasesOperationsRequest>,
   output: __S(274, __c17, 2) as any as S.Schema<GoogleLongrunningListOperationsResponse>,
@@ -1240,7 +1244,11 @@ export const listProjectsAppsReleasesOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsAppsReleasesOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListProjectsGroupsError = NotFound | Forbidden | ServiceDisabled | GcpOpError;
@@ -1250,7 +1258,7 @@ export const listProjectsGroups: API.PaginatedOperationMethod<
   GoogleFirebaseAppdistroV1ListGroupsResponse,
   ListProjectsGroupsError,
   GcpOpContext,
-  GoogleFirebaseAppdistroV1ListGroupsResponse
+  GoogleFirebaseAppdistroV1Group
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(288, __c18, 0) as any as S.Schema<ListProjectsGroupsRequest>,
   output: __S(290, __c18, 2) as any as S.Schema<GoogleFirebaseAppdistroV1ListGroupsResponse>,
@@ -1260,7 +1268,7 @@ export const listProjectsGroups: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsGroups",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "groups" } as const,
 })) as any;
 
 export type ListProjectsTestersError = NotFound | Forbidden | ServiceDisabled | GcpOpError;
@@ -1270,7 +1278,7 @@ export const listProjectsTesters: API.PaginatedOperationMethod<
   GoogleFirebaseAppdistroV1ListTestersResponse,
   ListProjectsTestersError,
   GcpOpContext,
-  GoogleFirebaseAppdistroV1ListTestersResponse
+  GoogleFirebaseAppdistroV1Tester
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(304, __c19, 0) as any as S.Schema<ListProjectsTestersRequest>,
   output: __S(305, __c19, 1) as any as S.Schema<GoogleFirebaseAppdistroV1ListTestersResponse>,
@@ -1280,7 +1288,7 @@ export const listProjectsTesters: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsTesters",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "testers" } as const,
 })) as any;
 
 export type PatchProjectsAppsReleasesError =

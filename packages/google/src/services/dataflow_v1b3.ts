@@ -3817,7 +3817,7 @@ export const getExecutionDetailsProjectsLocationsJobs: API.PaginatedOperationMet
   JobExecutionDetails,
   GetExecutionDetailsProjectsLocationsJobsError,
   GcpOpContext,
-  JobExecutionDetails
+  StageSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<GetExecutionDetailsProjectsLocationsJobsRequest>,
   output: __S(424, __c13, 8) as any as S.Schema<JobExecutionDetails>,
@@ -3827,7 +3827,7 @@ export const getExecutionDetailsProjectsLocationsJobs: API.PaginatedOperationMet
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetExecutionDetailsProjectsLocationsJobs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "stages" } as const,
 })) as any;
 
 export type GetExecutionDetailsProjectsLocationsJobsStagesError = NotFound | Forbidden | GcpOpError;
@@ -3837,7 +3837,7 @@ export const getExecutionDetailsProjectsLocationsJobsStages: API.PaginatedOperat
   StageExecutionDetails,
   GetExecutionDetailsProjectsLocationsJobsStagesError,
   GcpOpContext,
-  StageExecutionDetails
+  WorkerDetails
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     512,
@@ -3851,7 +3851,7 @@ export const getExecutionDetailsProjectsLocationsJobsStages: API.PaginatedOperat
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetExecutionDetailsProjectsLocationsJobsStages",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "workers" } as const,
 })) as any;
 
 export type GetFoldersLocationsConfigStoreSettingsError = NotFound | Forbidden | GcpOpError;
@@ -4201,7 +4201,7 @@ export const listFoldersLocationsConfigStoreSettings: API.PaginatedOperationMeth
   ListConfigStoreSettingsResponse,
   ListFoldersLocationsConfigStoreSettingsError,
   GcpOpContext,
-  ListConfigStoreSettingsResponse
+  ConfigStoreSetting
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1440, __c45, 0) as any as S.Schema<ListFoldersLocationsConfigStoreSettingsRequest>,
   output: __S(1472, __c46, 0) as any as S.Schema<ListConfigStoreSettingsResponse>,
@@ -4211,7 +4211,11 @@ export const listFoldersLocationsConfigStoreSettings: API.PaginatedOperationMeth
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListFoldersLocationsConfigStoreSettings",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "configStoreSettings",
+  } as const,
 })) as any;
 
 export type ListOrganizationsLocationsConfigStoreSettingsError = NotFound | Forbidden | GcpOpError;
@@ -4221,7 +4225,7 @@ export const listOrganizationsLocationsConfigStoreSettings: API.PaginatedOperati
   ListConfigStoreSettingsResponse,
   ListOrganizationsLocationsConfigStoreSettingsError,
   GcpOpContext,
-  ListConfigStoreSettingsResponse
+  ConfigStoreSetting
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     1536,
@@ -4235,7 +4239,11 @@ export const listOrganizationsLocationsConfigStoreSettings: API.PaginatedOperati
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsLocationsConfigStoreSettings",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "configStoreSettings",
+  } as const,
 })) as any;
 
 export type ListProjectsJobsError = NotFound | Forbidden | GcpOpError;
@@ -4285,7 +4293,7 @@ export const listProjectsLocationsConfigStoreSettings: API.PaginatedOperationMet
   ListConfigStoreSettingsResponse,
   ListProjectsLocationsConfigStoreSettingsError,
   GcpOpContext,
-  ListConfigStoreSettingsResponse
+  ConfigStoreSetting
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1920, __c60, 0) as any as S.Schema<ListProjectsLocationsConfigStoreSettingsRequest>,
   output: __S(1472, __c46, 0) as any as S.Schema<ListConfigStoreSettingsResponse>,
@@ -4295,7 +4303,11 @@ export const listProjectsLocationsConfigStoreSettings: API.PaginatedOperationMet
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsConfigStoreSettings",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "configStoreSettings",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsJobsError = NotFound | Forbidden | GcpOpError;

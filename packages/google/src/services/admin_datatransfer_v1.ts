@@ -293,7 +293,7 @@ export const listApplications: API.PaginatedOperationMethod<
   ApplicationsListResponse,
   ListApplicationsError,
   GcpOpContext,
-  ApplicationsListResponse
+  Application
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(24, __c6, 0) as any as S.Schema<ListApplicationsRequest>,
   output: __S(26, __c6, 2) as any as S.Schema<ApplicationsListResponse>,
@@ -303,7 +303,11 @@ export const listApplications: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListApplications",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "applications",
+  } as const,
 })) as any;
 
 export type ListTransfersError = NotFound | Forbidden | GcpOpError;
@@ -313,7 +317,7 @@ export const listTransfers: API.PaginatedOperationMethod<
   DataTransfersListResponse,
   ListTransfersError,
   GcpOpContext,
-  DataTransfersListResponse
+  DataTransfer
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(28, __c7, 0) as any as S.Schema<ListTransfersRequest>,
   output: __S(30, __c7, 2) as any as S.Schema<DataTransfersListResponse>,
@@ -323,7 +327,11 @@ export const listTransfers: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListTransfers",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "dataTransfers",
+  } as const,
 })) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.

@@ -1472,7 +1472,7 @@ export const listDocumentsProjectsDatabasesDocuments: API.PaginatedOperationMeth
   ListDocumentsResponse,
   ListDocumentsProjectsDatabasesDocumentsError,
   GcpOpContext,
-  ListDocumentsResponse
+  Document
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(160, __c10, 0) as any as S.Schema<ListDocumentsProjectsDatabasesDocumentsRequest>,
   output: __S(176, __c11, 0) as any as S.Schema<ListDocumentsResponse>,
@@ -1482,7 +1482,11 @@ export const listDocumentsProjectsDatabasesDocuments: API.PaginatedOperationMeth
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListDocumentsProjectsDatabasesDocuments",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "documents",
+  } as const,
 })) as any;
 
 export type ListenProjectsDatabasesDocumentsError =
@@ -1515,7 +1519,7 @@ export const listProjectsDatabasesDocuments: API.PaginatedOperationMethod<
   ListDocumentsResponse,
   ListProjectsDatabasesDocumentsError,
   GcpOpContext,
-  ListDocumentsResponse
+  Document
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(224, __c14, 0) as any as S.Schema<ListProjectsDatabasesDocumentsRequest>,
   output: __S(176, __c11, 0) as any as S.Schema<ListDocumentsResponse>,
@@ -1525,7 +1529,11 @@ export const listProjectsDatabasesDocuments: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsDatabasesDocuments",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "documents",
+  } as const,
 })) as any;
 
 export type ListProjectsDatabasesIndexesError = NotFound | Forbidden | GcpOpError;
@@ -1535,7 +1543,7 @@ export const listProjectsDatabasesIndexes: API.PaginatedOperationMethod<
   GoogleFirestoreAdminV1beta1ListIndexesResponse,
   ListProjectsDatabasesIndexesError,
   GcpOpContext,
-  GoogleFirestoreAdminV1beta1ListIndexesResponse
+  GoogleFirestoreAdminV1beta1Index
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(240, __c15, 0) as any as S.Schema<ListProjectsDatabasesIndexesRequest>,
   output: __S(242, __c15, 2) as any as S.Schema<GoogleFirestoreAdminV1beta1ListIndexesResponse>,
@@ -1545,7 +1553,7 @@ export const listProjectsDatabasesIndexes: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsDatabasesIndexes",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "indexes" } as const,
 })) as any;
 
 export type PartitionQueryProjectsDatabasesDocumentsError =

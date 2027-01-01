@@ -1152,7 +1152,7 @@ export const listAvailableProjects: API.PaginatedOperationMethod<
   ListAvailableProjectsResponse,
   ListAvailableProjectsError,
   GcpOpContext,
-  ListAvailableProjectsResponse
+  ProjectInfo
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(144, __c18, 0) as any as S.Schema<ListAvailableProjectsRequest>,
   output: __S(147, __c18, 3) as any as S.Schema<ListAvailableProjectsResponse>,
@@ -1162,7 +1162,11 @@ export const listAvailableProjects: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAvailableProjects",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "projectInfo",
+  } as const,
 })) as any;
 
 export type ListProjectsError = NotFound | Forbidden | GcpOpError;
@@ -1172,7 +1176,7 @@ export const listProjects: API.PaginatedOperationMethod<
   ListFirebaseProjectsResponse,
   ListProjectsError,
   GcpOpContext,
-  ListFirebaseProjectsResponse
+  FirebaseProject
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(152, __c19, 0) as any as S.Schema<ListProjectsRequest>,
   output: __S(154, __c19, 2) as any as S.Schema<ListFirebaseProjectsResponse>,
@@ -1182,7 +1186,7 @@ export const listProjects: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjects",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "results" } as const,
 })) as any;
 
 export type ListProjectsAndroidAppsError = NotFound | Forbidden | GcpOpError;
@@ -1192,7 +1196,7 @@ export const listProjectsAndroidApps: API.PaginatedOperationMethod<
   ListAndroidAppsResponse,
   ListProjectsAndroidAppsError,
   GcpOpContext,
-  ListAndroidAppsResponse
+  AndroidApp
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(160, __c20, 0) as any as S.Schema<ListProjectsAndroidAppsRequest>,
   output: __S(162, __c20, 2) as any as S.Schema<ListAndroidAppsResponse>,
@@ -1202,7 +1206,7 @@ export const listProjectsAndroidApps: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsAndroidApps",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "apps" } as const,
 })) as any;
 
 export type ListProjectsAndroidAppsShaError = NotFound | Forbidden | GcpOpError;
@@ -1230,7 +1234,7 @@ export const listProjectsAvailableLocations: API.PaginatedOperationMethod<
   ListAvailableLocationsResponse,
   ListProjectsAvailableLocationsError,
   GcpOpContext,
-  ListAvailableLocationsResponse
+  Location
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(176, __c22, 0) as any as S.Schema<ListProjectsAvailableLocationsRequest>,
   output: __S(180, __c22, 4) as any as S.Schema<ListAvailableLocationsResponse>,
@@ -1240,7 +1244,11 @@ export const listProjectsAvailableLocations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsAvailableLocations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "locations",
+  } as const,
 })) as any;
 
 export type ListProjectsIosAppsError = NotFound | Forbidden | GcpOpError;
@@ -1250,7 +1258,7 @@ export const listProjectsIosApps: API.PaginatedOperationMethod<
   ListIosAppsResponse,
   ListProjectsIosAppsError,
   GcpOpContext,
-  ListIosAppsResponse
+  IosApp
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(184, __c23, 0) as any as S.Schema<ListProjectsIosAppsRequest>,
   output: __S(186, __c23, 2) as any as S.Schema<ListIosAppsResponse>,
@@ -1260,7 +1268,7 @@ export const listProjectsIosApps: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsIosApps",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "apps" } as const,
 })) as any;
 
 export type ListProjectsWebAppsError = NotFound | Forbidden | GcpOpError;
@@ -1270,7 +1278,7 @@ export const listProjectsWebApps: API.PaginatedOperationMethod<
   ListWebAppsResponse,
   ListProjectsWebAppsError,
   GcpOpContext,
-  ListWebAppsResponse
+  WebApp
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(192, __c24, 0) as any as S.Schema<ListProjectsWebAppsRequest>,
   output: __S(194, __c24, 2) as any as S.Schema<ListWebAppsResponse>,
@@ -1280,7 +1288,7 @@ export const listProjectsWebApps: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsWebApps",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "apps" } as const,
 })) as any;
 
 export type PatchProjectsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
@@ -1451,7 +1459,7 @@ export const searchAppsProjects: API.PaginatedOperationMethod<
   SearchFirebaseAppsResponse,
   SearchAppsProjectsError,
   GcpOpContext,
-  SearchFirebaseAppsResponse
+  FirebaseAppInfo
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(264, __c33, 0) as any as S.Schema<SearchAppsProjectsRequest>,
   output: __S(267, __c33, 3) as any as S.Schema<SearchFirebaseAppsResponse>,
@@ -1461,7 +1469,7 @@ export const searchAppsProjects: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchAppsProjects",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "apps" } as const,
 })) as any;
 
 export type UndeleteProjectsAndroidAppsError =

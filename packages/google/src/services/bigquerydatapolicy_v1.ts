@@ -405,7 +405,7 @@ export const listProjectsLocationsDataPolicies: API.PaginatedOperationMethod<
   ListDataPoliciesResponse,
   ListProjectsLocationsDataPoliciesError,
   GcpOpContext,
-  ListDataPoliciesResponse
+  DataPolicy
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(80, __c10, 0) as any as S.Schema<ListProjectsLocationsDataPoliciesRequest>,
   output: __S(82, __c10, 2) as any as S.Schema<ListDataPoliciesResponse>,
@@ -415,7 +415,11 @@ export const listProjectsLocationsDataPolicies: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsDataPolicies",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "dataPolicies",
+  } as const,
 })) as any;
 
 export type PatchProjectsLocationsDataPoliciesError =

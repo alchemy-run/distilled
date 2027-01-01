@@ -6562,7 +6562,7 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   ListLocationsResponse,
   ListProjectsLocationsError,
   GcpOpContext,
-  ListLocationsResponse
+  Location
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2784, __c87, 0) as any as S.Schema<ListProjectsLocationsRequest>,
   output: __S(2786, __c87, 2) as any as S.Schema<ListLocationsResponse>,
@@ -6572,7 +6572,11 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "locations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsAutonomousDatabaseBackupsError =
@@ -6586,7 +6590,7 @@ export const listProjectsLocationsAutonomousDatabaseBackups: API.PaginatedOperat
   ListAutonomousDatabaseBackupsResponse,
   ListProjectsLocationsAutonomousDatabaseBackupsError,
   GcpOpContext,
-  ListAutonomousDatabaseBackupsResponse
+  AutonomousDatabaseBackup
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     2912,
@@ -6600,7 +6604,11 @@ export const listProjectsLocationsAutonomousDatabaseBackups: API.PaginatedOperat
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsAutonomousDatabaseBackups",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "autonomousDatabaseBackups",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsAutonomousDatabaseCharacterSetsError =
@@ -6614,7 +6622,7 @@ export const listProjectsLocationsAutonomousDatabaseCharacterSets: API.Paginated
   ListAutonomousDatabaseCharacterSetsResponse,
   ListProjectsLocationsAutonomousDatabaseCharacterSetsError,
   GcpOpContext,
-  ListAutonomousDatabaseCharacterSetsResponse
+  AutonomousDatabaseCharacterSet
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     2944,
@@ -6628,7 +6636,11 @@ export const listProjectsLocationsAutonomousDatabaseCharacterSets: API.Paginated
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsAutonomousDatabaseCharacterSets",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "autonomousDatabaseCharacterSets",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsAutonomousDatabasesError =
@@ -6642,7 +6654,7 @@ export const listProjectsLocationsAutonomousDatabases: API.PaginatedOperationMet
   ListAutonomousDatabasesResponse,
   ListProjectsLocationsAutonomousDatabasesError,
   GcpOpContext,
-  ListAutonomousDatabasesResponse
+  AutonomousDatabase
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2976, __c93, 0) as any as S.Schema<ListProjectsLocationsAutonomousDatabasesRequest>,
   output: __S(2978, __c93, 2) as any as S.Schema<ListAutonomousDatabasesResponse>,
@@ -6652,7 +6664,11 @@ export const listProjectsLocationsAutonomousDatabases: API.PaginatedOperationMet
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsAutonomousDatabases",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "autonomousDatabases",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsAutonomousDbVersionsError =
@@ -6666,7 +6682,7 @@ export const listProjectsLocationsAutonomousDbVersions: API.PaginatedOperationMe
   ListAutonomousDbVersionsResponse,
   ListProjectsLocationsAutonomousDbVersionsError,
   GcpOpContext,
-  ListAutonomousDbVersionsResponse
+  AutonomousDbVersion
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(3008, __c94, 0) as any as S.Schema<ListProjectsLocationsAutonomousDbVersionsRequest>,
   output: __S(3011, __c94, 3) as any as S.Schema<ListAutonomousDbVersionsResponse>,
@@ -6676,7 +6692,11 @@ export const listProjectsLocationsAutonomousDbVersions: API.PaginatedOperationMe
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsAutonomousDbVersions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "autonomousDbVersions",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsCloudExadataInfrastructuresError =
@@ -6690,7 +6710,7 @@ export const listProjectsLocationsCloudExadataInfrastructures: API.PaginatedOper
   ListCloudExadataInfrastructuresResponse,
   ListProjectsLocationsCloudExadataInfrastructuresError,
   GcpOpContext,
-  ListCloudExadataInfrastructuresResponse
+  CloudExadataInfrastructure
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     3040,
@@ -6704,7 +6724,11 @@ export const listProjectsLocationsCloudExadataInfrastructures: API.PaginatedOper
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsCloudExadataInfrastructures",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "cloudExadataInfrastructures",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsCloudExadataInfrastructuresDbServersError =
@@ -6718,7 +6742,7 @@ export const listProjectsLocationsCloudExadataInfrastructuresDbServers: API.Pagi
   ListDbServersResponse,
   ListProjectsLocationsCloudExadataInfrastructuresDbServersError,
   GcpOpContext,
-  ListDbServersResponse
+  DbServer
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     3072,
@@ -6732,7 +6756,11 @@ export const listProjectsLocationsCloudExadataInfrastructuresDbServers: API.Pagi
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsCloudExadataInfrastructuresDbServers",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "dbServers",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsCloudVmClustersError =
@@ -6746,7 +6774,7 @@ export const listProjectsLocationsCloudVmClusters: API.PaginatedOperationMethod<
   ListCloudVmClustersResponse,
   ListProjectsLocationsCloudVmClustersError,
   GcpOpContext,
-  ListCloudVmClustersResponse
+  CloudVmCluster
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(3104, __c97, 0) as any as S.Schema<ListProjectsLocationsCloudVmClustersRequest>,
   output: __S(3106, __c97, 2) as any as S.Schema<ListCloudVmClustersResponse>,
@@ -6756,7 +6784,11 @@ export const listProjectsLocationsCloudVmClusters: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsCloudVmClusters",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "cloudVmClusters",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsCloudVmClustersDbNodesError =
@@ -6770,7 +6802,7 @@ export const listProjectsLocationsCloudVmClustersDbNodes: API.PaginatedOperation
   ListDbNodesResponse,
   ListProjectsLocationsCloudVmClustersDbNodesError,
   GcpOpContext,
-  ListDbNodesResponse
+  DbNode
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(3136, __c98, 0) as any as S.Schema<ListProjectsLocationsCloudVmClustersDbNodesRequest>,
   output: __S(3171, __c99, 3) as any as S.Schema<ListDbNodesResponse>,
@@ -6780,7 +6812,7 @@ export const listProjectsLocationsCloudVmClustersDbNodes: API.PaginatedOperation
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsCloudVmClustersDbNodes",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "dbNodes" } as const,
 })) as any;
 
 export type ListProjectsLocationsDatabaseCharacterSetsError =
@@ -6794,7 +6826,7 @@ export const listProjectsLocationsDatabaseCharacterSets: API.PaginatedOperationM
   ListDatabaseCharacterSetsResponse,
   ListProjectsLocationsDatabaseCharacterSetsError,
   GcpOpContext,
-  ListDatabaseCharacterSetsResponse
+  DatabaseCharacterSet
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(3200, __c100, 0) as any as S.Schema<ListProjectsLocationsDatabaseCharacterSetsRequest>,
   output: __S(3203, __c100, 3) as any as S.Schema<ListDatabaseCharacterSetsResponse>,
@@ -6804,7 +6836,11 @@ export const listProjectsLocationsDatabaseCharacterSets: API.PaginatedOperationM
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsDatabaseCharacterSets",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "databaseCharacterSets",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsDatabaseConnectionsError = NotFound | Forbidden | GcpOpError;
@@ -6814,7 +6850,7 @@ export const listProjectsLocationsDatabaseConnections: API.PaginatedOperationMet
   ListDatabaseConnectionsResponse,
   ListProjectsLocationsDatabaseConnectionsError,
   GcpOpContext,
-  ListDatabaseConnectionsResponse
+  DatabaseConnection
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(3232, __c101, 0) as any as S.Schema<ListProjectsLocationsDatabaseConnectionsRequest>,
   output: __S(3234, __c101, 2) as any as S.Schema<ListDatabaseConnectionsResponse>,
@@ -6824,7 +6860,11 @@ export const listProjectsLocationsDatabaseConnections: API.PaginatedOperationMet
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsDatabaseConnections",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "databaseConnections",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsDatabasesError =
@@ -6838,7 +6878,7 @@ export const listProjectsLocationsDatabases: API.PaginatedOperationMethod<
   ListDatabasesResponse,
   ListProjectsLocationsDatabasesError,
   GcpOpContext,
-  ListDatabasesResponse
+  Database
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(3424, __c107, 0) as any as S.Schema<ListProjectsLocationsDatabasesRequest>,
   output: __S(3426, __c107, 2) as any as S.Schema<ListDatabasesResponse>,
@@ -6848,7 +6888,11 @@ export const listProjectsLocationsDatabases: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsDatabases",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "databases",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsDbSystemComputePerformancesError =
@@ -6861,7 +6905,7 @@ export const listProjectsLocationsDbSystemComputePerformances: API.PaginatedOper
   ListDbSystemComputePerformancesResponse,
   ListProjectsLocationsDbSystemComputePerformancesError,
   GcpOpContext,
-  ListDbSystemComputePerformancesResponse
+  DbSystemComputePerformance
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     3456,
@@ -6875,7 +6919,11 @@ export const listProjectsLocationsDbSystemComputePerformances: API.PaginatedOper
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsDbSystemComputePerformances",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "dbSystemComputePerformances",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsDbSystemInitialStorageSizesError =
@@ -6889,7 +6937,7 @@ export const listProjectsLocationsDbSystemInitialStorageSizes: API.PaginatedOper
   ListDbSystemInitialStorageSizesResponse,
   ListProjectsLocationsDbSystemInitialStorageSizesError,
   GcpOpContext,
-  ListDbSystemInitialStorageSizesResponse
+  DbSystemInitialStorageSize
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     3488,
@@ -6903,7 +6951,11 @@ export const listProjectsLocationsDbSystemInitialStorageSizes: API.PaginatedOper
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsDbSystemInitialStorageSizes",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "dbSystemInitialStorageSizes",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsDbSystemsError =
@@ -6917,7 +6969,7 @@ export const listProjectsLocationsDbSystems: API.PaginatedOperationMethod<
   ListDbSystemsResponse,
   ListProjectsLocationsDbSystemsError,
   GcpOpContext,
-  ListDbSystemsResponse
+  DbSystem
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(3520, __c110, 0) as any as S.Schema<ListProjectsLocationsDbSystemsRequest>,
   output: __S(3522, __c110, 2) as any as S.Schema<ListDbSystemsResponse>,
@@ -6927,7 +6979,11 @@ export const listProjectsLocationsDbSystems: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsDbSystems",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "dbSystems",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsDbSystemShapesError =
@@ -6941,7 +6997,7 @@ export const listProjectsLocationsDbSystemShapes: API.PaginatedOperationMethod<
   ListDbSystemShapesResponse,
   ListProjectsLocationsDbSystemShapesError,
   GcpOpContext,
-  ListDbSystemShapesResponse
+  DbSystemShape
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(3552, __c111, 0) as any as S.Schema<ListProjectsLocationsDbSystemShapesRequest>,
   output: __S(3555, __c111, 3) as any as S.Schema<ListDbSystemShapesResponse>,
@@ -6951,7 +7007,11 @@ export const listProjectsLocationsDbSystemShapes: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsDbSystemShapes",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "dbSystemShapes",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsDbVersionsError =
@@ -6965,7 +7025,7 @@ export const listProjectsLocationsDbVersions: API.PaginatedOperationMethod<
   ListDbVersionsResponse,
   ListProjectsLocationsDbVersionsError,
   GcpOpContext,
-  ListDbVersionsResponse
+  DbVersion
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(3584, __c112, 0) as any as S.Schema<ListProjectsLocationsDbVersionsRequest>,
   output: __S(3588, __c112, 4) as any as S.Schema<ListDbVersionsResponse>,
@@ -6975,7 +7035,11 @@ export const listProjectsLocationsDbVersions: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsDbVersions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "dbVersions",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsEntitlementsError =
@@ -6989,7 +7053,7 @@ export const listProjectsLocationsEntitlements: API.PaginatedOperationMethod<
   ListEntitlementsResponse,
   ListProjectsLocationsEntitlementsError,
   GcpOpContext,
-  ListEntitlementsResponse
+  Entitlement
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(3616, __c113, 0) as any as S.Schema<ListProjectsLocationsEntitlementsRequest>,
   output: __S(3620, __c113, 4) as any as S.Schema<ListEntitlementsResponse>,
@@ -6999,7 +7063,11 @@ export const listProjectsLocationsEntitlements: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsEntitlements",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "entitlements",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsExadbVmClustersError =
@@ -7013,7 +7081,7 @@ export const listProjectsLocationsExadbVmClusters: API.PaginatedOperationMethod<
   ListExadbVmClustersResponse,
   ListProjectsLocationsExadbVmClustersError,
   GcpOpContext,
-  ListExadbVmClustersResponse
+  ExadbVmCluster
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(3648, __c114, 0) as any as S.Schema<ListProjectsLocationsExadbVmClustersRequest>,
   output: __S(3650, __c114, 2) as any as S.Schema<ListExadbVmClustersResponse>,
@@ -7023,7 +7091,11 @@ export const listProjectsLocationsExadbVmClusters: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsExadbVmClusters",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "exadbVmClusters",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsExadbVmClustersDbNodesError =
@@ -7037,7 +7109,7 @@ export const listProjectsLocationsExadbVmClustersDbNodes: API.PaginatedOperation
   ListDbNodesResponse,
   ListProjectsLocationsExadbVmClustersDbNodesError,
   GcpOpContext,
-  ListDbNodesResponse
+  DbNode
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     3680,
@@ -7051,7 +7123,7 @@ export const listProjectsLocationsExadbVmClustersDbNodes: API.PaginatedOperation
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsExadbVmClustersDbNodes",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "dbNodes" } as const,
 })) as any;
 
 export type ListProjectsLocationsExascaleDbStorageVaultsError =
@@ -7065,7 +7137,7 @@ export const listProjectsLocationsExascaleDbStorageVaults: API.PaginatedOperatio
   ListExascaleDbStorageVaultsResponse,
   ListProjectsLocationsExascaleDbStorageVaultsError,
   GcpOpContext,
-  ListExascaleDbStorageVaultsResponse
+  ExascaleDbStorageVault
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     3712,
@@ -7079,7 +7151,11 @@ export const listProjectsLocationsExascaleDbStorageVaults: API.PaginatedOperatio
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsExascaleDbStorageVaults",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "exascaleDbStorageVaults",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsFlexComponentsError = NotFound | Forbidden | GcpOpError;
@@ -7089,7 +7165,7 @@ export const listProjectsLocationsFlexComponents: API.PaginatedOperationMethod<
   ListFlexComponentsResponse,
   ListProjectsLocationsFlexComponentsError,
   GcpOpContext,
-  ListFlexComponentsResponse
+  FlexComponent
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(3840, __c120, 0) as any as S.Schema<ListProjectsLocationsFlexComponentsRequest>,
   output: __S(3844, __c120, 4) as any as S.Schema<ListFlexComponentsResponse>,
@@ -7099,7 +7175,11 @@ export const listProjectsLocationsFlexComponents: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsFlexComponents",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "flexComponents",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsGiVersionsError =
@@ -7113,7 +7193,7 @@ export const listProjectsLocationsGiVersions: API.PaginatedOperationMethod<
   ListGiVersionsResponse,
   ListProjectsLocationsGiVersionsError,
   GcpOpContext,
-  ListGiVersionsResponse
+  GiVersion
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(3872, __c121, 0) as any as S.Schema<ListProjectsLocationsGiVersionsRequest>,
   output: __S(3875, __c121, 3) as any as S.Schema<ListGiVersionsResponse>,
@@ -7123,7 +7203,11 @@ export const listProjectsLocationsGiVersions: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsGiVersions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "giVersions",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsGiVersionsMinorVersionsError =
@@ -7137,7 +7221,7 @@ export const listProjectsLocationsGiVersionsMinorVersions: API.PaginatedOperatio
   ListMinorVersionsResponse,
   ListProjectsLocationsGiVersionsMinorVersionsError,
   GcpOpContext,
-  ListMinorVersionsResponse
+  MinorVersion
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     3904,
@@ -7151,7 +7235,11 @@ export const listProjectsLocationsGiVersionsMinorVersions: API.PaginatedOperatio
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsGiVersionsMinorVersions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "minorVersions",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsGoldengateConnectionAssignmentsError =
@@ -7165,7 +7253,7 @@ export const listProjectsLocationsGoldengateConnectionAssignments: API.Paginated
   ListGoldengateConnectionAssignmentsResponse,
   ListProjectsLocationsGoldengateConnectionAssignmentsError,
   GcpOpContext,
-  ListGoldengateConnectionAssignmentsResponse
+  GoldengateConnectionAssignment
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     3936,
@@ -7179,7 +7267,11 @@ export const listProjectsLocationsGoldengateConnectionAssignments: API.Paginated
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsGoldengateConnectionAssignments",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "goldengateConnectionAssignments",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsGoldengateConnectionsError =
@@ -7193,7 +7285,7 @@ export const listProjectsLocationsGoldengateConnections: API.PaginatedOperationM
   ListGoldengateConnectionsResponse,
   ListProjectsLocationsGoldengateConnectionsError,
   GcpOpContext,
-  ListGoldengateConnectionsResponse
+  GoldengateConnection
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(3968, __c124, 0) as any as S.Schema<ListProjectsLocationsGoldengateConnectionsRequest>,
   output: __S(3970, __c124, 2) as any as S.Schema<ListGoldengateConnectionsResponse>,
@@ -7203,7 +7295,11 @@ export const listProjectsLocationsGoldengateConnections: API.PaginatedOperationM
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsGoldengateConnections",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "goldengateConnections",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsGoldengateConnectionTypesError =
@@ -7217,7 +7313,7 @@ export const listProjectsLocationsGoldengateConnectionTypes: API.PaginatedOperat
   ListGoldengateConnectionTypesResponse,
   ListProjectsLocationsGoldengateConnectionTypesError,
   GcpOpContext,
-  ListGoldengateConnectionTypesResponse
+  GoldengateConnectionType
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     4000,
@@ -7231,7 +7327,11 @@ export const listProjectsLocationsGoldengateConnectionTypes: API.PaginatedOperat
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsGoldengateConnectionTypes",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "goldengateConnectionTypes",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsGoldengateDeploymentEnvironmentsError =
@@ -7245,7 +7345,7 @@ export const listProjectsLocationsGoldengateDeploymentEnvironments: API.Paginate
   ListGoldengateDeploymentEnvironmentsResponse,
   ListProjectsLocationsGoldengateDeploymentEnvironmentsError,
   GcpOpContext,
-  ListGoldengateDeploymentEnvironmentsResponse
+  GoldengateDeploymentEnvironment
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     4032,
@@ -7259,7 +7359,11 @@ export const listProjectsLocationsGoldengateDeploymentEnvironments: API.Paginate
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsGoldengateDeploymentEnvironments",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "goldengateDeploymentEnvironments",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsGoldengateDeploymentsError =
@@ -7273,7 +7377,7 @@ export const listProjectsLocationsGoldengateDeployments: API.PaginatedOperationM
   ListGoldengateDeploymentsResponse,
   ListProjectsLocationsGoldengateDeploymentsError,
   GcpOpContext,
-  ListGoldengateDeploymentsResponse
+  GoldengateDeployment
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(4064, __c127, 0) as any as S.Schema<ListProjectsLocationsGoldengateDeploymentsRequest>,
   output: __S(4066, __c127, 2) as any as S.Schema<ListGoldengateDeploymentsResponse>,
@@ -7283,7 +7387,11 @@ export const listProjectsLocationsGoldengateDeployments: API.PaginatedOperationM
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsGoldengateDeployments",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "goldengateDeployments",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsGoldengateDeploymentTypesError =
@@ -7297,7 +7405,7 @@ export const listProjectsLocationsGoldengateDeploymentTypes: API.PaginatedOperat
   ListGoldengateDeploymentTypesResponse,
   ListProjectsLocationsGoldengateDeploymentTypesError,
   GcpOpContext,
-  ListGoldengateDeploymentTypesResponse
+  GoldengateDeploymentType
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     4096,
@@ -7311,7 +7419,11 @@ export const listProjectsLocationsGoldengateDeploymentTypes: API.PaginatedOperat
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsGoldengateDeploymentTypes",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "goldengateDeploymentTypes",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsGoldengateDeploymentVersionsError =
@@ -7325,7 +7437,7 @@ export const listProjectsLocationsGoldengateDeploymentVersions: API.PaginatedOpe
   ListGoldengateDeploymentVersionsResponse,
   ListProjectsLocationsGoldengateDeploymentVersionsError,
   GcpOpContext,
-  ListGoldengateDeploymentVersionsResponse
+  GoldengateDeploymentVersion
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     4128,
@@ -7339,7 +7451,11 @@ export const listProjectsLocationsGoldengateDeploymentVersions: API.PaginatedOpe
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsGoldengateDeploymentVersions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "goldengateDeploymentVersions",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsOdbNetworksError =
@@ -7353,7 +7469,7 @@ export const listProjectsLocationsOdbNetworks: API.PaginatedOperationMethod<
   ListOdbNetworksResponse,
   ListProjectsLocationsOdbNetworksError,
   GcpOpContext,
-  ListOdbNetworksResponse
+  OdbNetwork
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(4288, __c134, 0) as any as S.Schema<ListProjectsLocationsOdbNetworksRequest>,
   output: __S(4290, __c134, 2) as any as S.Schema<ListOdbNetworksResponse>,
@@ -7363,7 +7479,11 @@ export const listProjectsLocationsOdbNetworks: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsOdbNetworks",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "odbNetworks",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsOdbNetworksOdbDnsZonesError = NotFound | Forbidden | GcpOpError;
@@ -7373,7 +7493,7 @@ export const listProjectsLocationsOdbNetworksOdbDnsZones: API.PaginatedOperation
   ListOdbDnsZonesResponse,
   ListProjectsLocationsOdbNetworksOdbDnsZonesError,
   GcpOpContext,
-  ListOdbDnsZonesResponse
+  OdbDnsZone
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     4320,
@@ -7387,7 +7507,11 @@ export const listProjectsLocationsOdbNetworksOdbDnsZones: API.PaginatedOperation
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsOdbNetworksOdbDnsZones",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "odbDnsZones",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsOdbNetworksOdbSubnetsError =
@@ -7401,7 +7525,7 @@ export const listProjectsLocationsOdbNetworksOdbSubnets: API.PaginatedOperationM
   ListOdbSubnetsResponse,
   ListProjectsLocationsOdbNetworksOdbSubnetsError,
   GcpOpContext,
-  ListOdbSubnetsResponse
+  OdbSubnet
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(4352, __c136, 0) as any as S.Schema<ListProjectsLocationsOdbNetworksOdbSubnetsRequest>,
   output: __S(4354, __c136, 2) as any as S.Schema<ListOdbSubnetsResponse>,
@@ -7411,7 +7535,11 @@ export const listProjectsLocationsOdbNetworksOdbSubnets: API.PaginatedOperationM
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsOdbNetworksOdbSubnets",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "odbSubnets",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsOperationsError =
@@ -7425,7 +7553,7 @@ export const listProjectsLocationsOperations: API.PaginatedOperationMethod<
   ListOperationsResponse,
   ListProjectsLocationsOperationsError,
   GcpOpContext,
-  ListOperationsResponse
+  Operation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(4384, __c137, 0) as any as S.Schema<ListProjectsLocationsOperationsRequest>,
   output: __S(4386, __c137, 2) as any as S.Schema<ListOperationsResponse>,
@@ -7435,7 +7563,11 @@ export const listProjectsLocationsOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsPluggableDatabasesError =
@@ -7449,7 +7581,7 @@ export const listProjectsLocationsPluggableDatabases: API.PaginatedOperationMeth
   ListPluggableDatabasesResponse,
   ListProjectsLocationsPluggableDatabasesError,
   GcpOpContext,
-  ListPluggableDatabasesResponse
+  PluggableDatabase
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(4416, __c138, 0) as any as S.Schema<ListProjectsLocationsPluggableDatabasesRequest>,
   output: __S(4418, __c138, 2) as any as S.Schema<ListPluggableDatabasesResponse>,
@@ -7459,7 +7591,11 @@ export const listProjectsLocationsPluggableDatabases: API.PaginatedOperationMeth
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsPluggableDatabases",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "pluggableDatabases",
+  } as const,
 })) as any;
 
 export type PatchProjectsLocationsAutonomousDatabasesError =

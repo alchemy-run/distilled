@@ -30530,7 +30530,7 @@ export const listAsyncErrorsCustomersCampaignDrafts: API.PaginatedOperationMetho
   GoogleAdsGoogleadsV26Services__ListCampaignDraftAsyncErrorsResponse,
   ListAsyncErrorsCustomersCampaignDraftsError,
   GcpOpContext,
-  GoogleAdsGoogleadsV26Services__ListCampaignDraftAsyncErrorsResponse
+  GoogleRpc__Status
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(11104, __c347, 0) as any as S.Schema<ListAsyncErrorsCustomersCampaignDraftsRequest>,
   output: __S(
@@ -30544,7 +30544,7 @@ export const listAsyncErrorsCustomersCampaignDrafts: API.PaginatedOperationMetho
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAsyncErrorsCustomersCampaignDrafts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "errors" } as const,
 })) as any;
 
 export type ListBenchmarksAvailableDatesV26Error =
@@ -30684,7 +30684,7 @@ export const listCustomersOperations: API.PaginatedOperationMethod<
   GoogleLongrunning__ListOperationsResponse,
   ListCustomersOperationsError,
   GcpOpContext,
-  GoogleLongrunning__ListOperationsResponse
+  GoogleLongrunning__Operation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(11520, __c360, 0) as any as S.Schema<ListCustomersOperationsRequest>,
   output: __S(11522, __c360, 2) as any as S.Schema<GoogleLongrunning__ListOperationsResponse>,
@@ -30694,7 +30694,11 @@ export const listCustomersOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCustomersOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListCustomersPaymentsAccountsError = NotFound | Forbidden | GcpOpError;
@@ -30726,7 +30730,7 @@ export const listExperimentAsyncErrorsCustomersExperiments: API.PaginatedOperati
   GoogleAdsGoogleadsV26Services__ListExperimentAsyncErrorsResponse,
   ListExperimentAsyncErrorsCustomersExperimentsError,
   GcpOpContext,
-  GoogleAdsGoogleadsV26Services__ListExperimentAsyncErrorsResponse
+  GoogleRpc__Status
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     11584,
@@ -30744,7 +30748,7 @@ export const listExperimentAsyncErrorsCustomersExperiments: API.PaginatedOperati
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListExperimentAsyncErrorsCustomersExperiments",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "errors" } as const,
 })) as any;
 
 export type ListInsightsEligibleDatesAudienceInsightsError =
@@ -30889,7 +30893,7 @@ export const listResultsCustomersBatchJobs: API.PaginatedOperationMethod<
   GoogleAdsGoogleadsV26Services__ListBatchJobResultsResponse,
   ListResultsCustomersBatchJobsError,
   GcpOpContext,
-  GoogleAdsGoogleadsV26Services__ListBatchJobResultsResponse
+  GoogleAdsGoogleadsV26Services__BatchJobResult
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(11808, __c369, 0) as any as S.Schema<ListResultsCustomersBatchJobsRequest>,
   output: __S(
@@ -30903,7 +30907,7 @@ export const listResultsCustomersBatchJobs: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListResultsCustomersBatchJobs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "results" } as const,
 })) as any;
 
 export type MoveManagerLinkCustomersCustomerManagerLinksError =

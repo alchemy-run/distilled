@@ -224,7 +224,7 @@ export const listProjectsTraces: API.PaginatedOperationMethod<
   ListTracesResponse,
   ListProjectsTracesError,
   GcpOpContext,
-  ListTracesResponse
+  Trace
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(8, __c2, 0) as any as S.Schema<ListProjectsTracesRequest>,
   output: __S(9, __c2, 1) as any as S.Schema<ListTracesResponse>,
@@ -235,7 +235,7 @@ export const listProjectsTraces: API.PaginatedOperationMethod<
   telemetry: TELEMETRY,
   span: "ListProjectsTraces",
   retryPolicy: { baseMs: 100, capMs: 1000, factor: 1.2 },
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "traces" } as const,
 })) as any;
 
 export type PatchTracesProjectsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;

@@ -3220,7 +3220,7 @@ export interface ActivityListResponse {
   /** General pagination information. */
   pageInfo?: PageInfo | undefined;
   /** A list of activities that match the request criteria. */
-  items: ActivityList;
+  items?: ActivityList | undefined;
   tokenPagination?: TestItemTestItemSnippet | undefined;
 }
 export interface ListCaptionsRequest {
@@ -3545,7 +3545,7 @@ export interface ChannelListResponse {
   /** Etag of this resource. */
   etag?: string | undefined;
   /** A list of channels that match the request criteria. */
-  items: ChannelList;
+  items?: ChannelList | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string "youtube#channelListResponse". */
   kind?: string | undefined;
   /** Identifies the visitor. */
@@ -3610,7 +3610,7 @@ export interface CommentListResponse {
   /** The token that can be used as the value of the `pageToken` parameter to retrieve the next page in the result set. */
   nextPageToken?: string | undefined;
   /** A list of comments that match the request criteria. */
-  items: CommentList;
+  items?: CommentList | undefined;
   eventId?: string | undefined;
   /** Etag of this resource. */
   etag?: string | undefined;
@@ -3668,7 +3668,7 @@ export interface CommentThreadListResponse {
   /** Etag of this resource. */
   etag?: string | undefined;
   /** A list of comment threads that match the request criteria. */
-  items: CommentThreadList;
+  items?: CommentThreadList | undefined;
   /** The token that can be used as the value of the `pageToken` parameter to retrieve the next page in the result set. */
   nextPageToken?: string | undefined;
 }
@@ -3787,7 +3787,7 @@ export interface LiveBroadcastListResponse {
   /** Identifies what kind of resource this is. Value: the fixed string `"youtube#liveBroadcastListResponse"`. */
   kind?: string | undefined;
   /** A list of broadcasts that match the request criteria. */
-  items: LiveBroadcastList;
+  items?: LiveBroadcastList | undefined;
   tokenPagination?: TestItemTestItemSnippet | undefined;
   /** Etag of this resource. */
   etag?: string | undefined;
@@ -3834,7 +3834,7 @@ export interface LiveChatMessageListResponse {
   /** Output only. Identifies what kind of resource this is. Value: the fixed string `"youtube#liveChatMessageListResponse"`. */
   kind?: string | undefined;
   /** A list of messages. Each item is a `liveChatMessage` resource. */
-  items: LiveChatMessageList;
+  items?: LiveChatMessageList | undefined;
   /** Output only. Etag of this resource. */
   etag?: string | undefined;
   /** The token to pass as the `pageToken` parameter to retrieve the next page of messages, or to reopen `liveChatMessages.streamList` after the server closes the stream or your client disconnects. */
@@ -3865,7 +3865,7 @@ export interface LiveChatModeratorListResponse {
   /** The token that can be used as the value of the pageToken parameter to retrieve the previous page in the result set. */
   prevPageToken?: string | undefined;
   /** A list of moderators that match the request criteria. */
-  items: LiveChatModeratorList;
+  items?: LiveChatModeratorList | undefined;
   tokenPagination?: TestItemTestItemSnippet | undefined;
   /** The visitorId identifies the visitor. */
   visitorId?: string | undefined;
@@ -3896,7 +3896,7 @@ export type LiveStreamList = Array<LiveStream>;
 export interface LiveStreamListResponse {
   tokenPagination?: TestItemTestItemSnippet | undefined;
   /** A list of live streams that match the request criteria. */
-  items: LiveStreamList;
+  items?: LiveStreamList | undefined;
   /** The token that can be used as the value of the pageToken parameter to retrieve the next page in the result set. */
   nextPageToken?: string | undefined;
   /** The token that can be used as the value of the pageToken parameter to retrieve the previous page in the result set. */
@@ -3989,7 +3989,7 @@ export interface MemberListResponse {
   pageInfo?: PageInfo | undefined;
   tokenPagination?: TestItemTestItemSnippet | undefined;
   /** A list of members that match the request criteria. */
-  items: MemberList;
+  items?: MemberList | undefined;
 }
 export interface ListMembershipsLevelsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -4052,7 +4052,7 @@ export interface PlaylistImageListResponse {
   /** The token that can be used as the value of the `pageToken` parameter to retrieve the previous page in the result set. */
   prevPageToken?: string | undefined;
   /** A list of playlist images that match the request criteria. */
-  items: PlaylistImageList;
+  items?: PlaylistImageList | undefined;
   /** The token that can be used as the value of the `pageToken` parameter to retrieve the next page in the result set. */
   nextPageToken?: string | undefined;
   /** Identifies what kind of resource this is. Value: the fixed string `"youtube#playlistImageListResponse"`. */
@@ -4093,7 +4093,7 @@ export interface PlaylistItemListResponse {
   /** Serialized EventId of the request which produced this response. */
   eventId?: string | undefined;
   /** A list of playlist items that match the request criteria. */
-  items: PlaylistItemList;
+  items?: PlaylistItemList | undefined;
   tokenPagination?: TestItemTestItemSnippet | undefined;
   /** General pagination information. */
   pageInfo?: PageInfo | undefined;
@@ -4134,7 +4134,7 @@ export interface PlaylistListResponse {
   /** Identifies the visitor. */
   visitorId?: string | undefined;
   /** A list of playlists that match the request criteria. */
-  items: PlaylistList;
+  items?: PlaylistList | undefined;
   /** Encapsulates paging information for the result set. */
   pageInfo?: PageInfo | undefined;
   /** Serialized EventId of the request which produced this response. */
@@ -4293,7 +4293,7 @@ export interface SearchListResponse {
   /** Identifies what kind of resource this is. Value: the fixed string "youtube#searchListResponse". */
   kind?: string | undefined;
   /** A list of search results that match the search criteria. */
-  items: SearchResultList;
+  items?: SearchResultList | undefined;
 }
 export type ListSubscriptionsOrderEnum =
   | "subscriptionOrderUnspecified"
@@ -4346,7 +4346,7 @@ export interface SubscriptionListResponse {
   /** Identifies what kind of resource this is. Value: the fixed string `"youtube#SubscriptionListResponse"`. */
   kind?: string | undefined;
   /** A list of subscriptions that match the request criteria. */
-  items: SubscriptionList;
+  items?: SubscriptionList | undefined;
 }
 export interface ListSuperChatEventsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -4407,7 +4407,7 @@ export interface SuperChatEventListResponse {
   /** The `pageInfo` object encapsulates paging information for the result set. `totalResults` counts at most the 50 most recent matching events, and both `totalResults` and `resultsPerPage` include removed events and events from blocked users that are omitted from `items`. */
   pageInfo?: PageInfo | undefined;
   /** A list of Super Chat and Super Sticker purchases that match the request criteria. */
-  items: SuperChatEventList;
+  items?: SuperChatEventList | undefined;
 }
 export type ListThirdPartyLinksTypeEnum =
   | "linkUnspecified"
@@ -4574,7 +4574,7 @@ export interface VideoListResponse {
   /** The token that can be used as the value of `pageToken` to retrieve the next page in the result set. */
   nextPageToken?: string | undefined;
   /** A list of videos that match the request criteria. */
-  items: VideoList;
+  items?: VideoList | undefined;
   /** Serialized EventId of the request which produced this response. */
   eventId?: string | undefined;
   /** General pagination information. */
@@ -8443,7 +8443,7 @@ function __c53(j: number): any {
           etag: S.optional(S.String),
           kind: S.optional(S.String),
           pageInfo: S.optional(__S(1728, __c54, 0)),
-          items: __S(1706, __c53, 10),
+          items: S.optional(__S(1706, __c53, 10)),
           tokenPagination: S.optional(__S(2496, __c78, 0)),
         }),
       ).annotate({ identifier: "ActivityListResponse" });
@@ -8525,7 +8525,7 @@ function __c56(j: number): any {
       return S.suspend(() =>
         S.Struct({
           etag: S.optional(S.String),
-          items: __S(1793, __c56, 1),
+          items: S.optional(__S(1793, __c56, 1)),
           kind: S.optional(S.String),
           visitorId: S.optional(S.String),
           nextPageToken: S.optional(S.String),
@@ -8793,7 +8793,7 @@ function __c59(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          items: __S(736, __c23, 0),
+          items: S.optional(__S(736, __c23, 0)),
           eventId: S.optional(S.String),
           etag: S.optional(S.String),
           visitorId: S.optional(S.String),
@@ -8840,7 +8840,7 @@ function __c60(j: number): any {
           pageInfo: S.optional(__S(1728, __c54, 0)),
           kind: S.optional(S.String),
           etag: S.optional(S.String),
-          items: __S(1921, __c60, 1),
+          items: S.optional(__S(1921, __c60, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "CommentThreadListResponse" });
@@ -9147,7 +9147,7 @@ function __c66(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          items: __S(2113, __c66, 1),
+          items: S.optional(__S(2113, __c66, 1)),
           tokenPagination: S.optional(__S(2496, __c78, 0)),
           etag: S.optional(S.String),
           pageInfo: S.optional(__S(1728, __c54, 0)),
@@ -9195,7 +9195,7 @@ function __c68(j: number): any {
           tokenPagination: S.optional(__S(2496, __c78, 0)),
           pollingIntervalMillis: S.optional(S.Number),
           kind: S.optional(S.String),
-          items: __S(2176, __c68, 0),
+          items: S.optional(__S(2176, __c68, 0)),
           etag: S.optional(S.String),
           nextPageToken: S.optional(S.String),
           activePollItem: S.optional(__S(1010, __c31, 18)),
@@ -9230,7 +9230,7 @@ function __c69(j: number): any {
           eventId: S.optional(S.String),
           etag: S.optional(S.String),
           prevPageToken: S.optional(S.String),
-          items: __S(2209, __c69, 1),
+          items: S.optional(__S(2209, __c69, 1)),
           tokenPagination: S.optional(__S(2496, __c78, 0)),
           visitorId: S.optional(S.String),
           nextPageToken: S.optional(S.String),
@@ -9266,7 +9266,7 @@ function __c70(j: number): any {
       return S.suspend(() =>
         S.Struct({
           tokenPagination: S.optional(__S(2496, __c78, 0)),
-          items: __S(2241, __c70, 1),
+          items: S.optional(__S(2241, __c70, 1)),
           nextPageToken: S.optional(S.String),
           prevPageToken: S.optional(S.String),
           pageInfo: S.optional(__S(1728, __c54, 0)),
@@ -9353,7 +9353,7 @@ function __c71(j: number): any {
           kind: S.optional(S.String),
           pageInfo: S.optional(__S(1728, __c54, 0)),
           tokenPagination: S.optional(__S(2496, __c78, 0)),
-          items: __S(2279, __c71, 7),
+          items: S.optional(__S(2279, __c71, 7)),
         }),
       ).annotate({ identifier: "MemberListResponse" });
   }
@@ -9435,7 +9435,7 @@ function __c73(j: number): any {
       return S.suspend(() =>
         S.Struct({
           prevPageToken: S.optional(S.String),
-          items: __S(2337, __c73, 1),
+          items: S.optional(__S(2337, __c73, 1)),
           nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
           pageInfo: S.optional(__S(1728, __c54, 0)),
@@ -9475,7 +9475,7 @@ function __c74(j: number): any {
           visitorId: S.optional(S.String),
           etag: S.optional(S.String),
           eventId: S.optional(S.String),
-          items: __S(2369, __c74, 1),
+          items: S.optional(__S(2369, __c74, 1)),
           tokenPagination: S.optional(__S(2496, __c78, 0)),
           pageInfo: S.optional(__S(1728, __c54, 0)),
         }),
@@ -9516,7 +9516,7 @@ function __c75(j: number): any {
           kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
           visitorId: S.optional(S.String),
-          items: __S(2401, __c75, 1),
+          items: S.optional(__S(2401, __c75, 1)),
           pageInfo: S.optional(__S(1728, __c54, 0)),
           eventId: S.optional(S.String),
         }),
@@ -9603,7 +9603,7 @@ function __c76(j: number): any {
           etag: S.optional(S.String),
           eventId: S.optional(S.String),
           kind: S.optional(S.String),
-          items: __S(2435, __c76, 3),
+          items: S.optional(__S(2435, __c76, 3)),
         }),
       ).annotate({ identifier: "SearchListResponse" });
   }
@@ -9672,7 +9672,7 @@ function __c79(j: number): any {
           visitorId: S.optional(S.String),
           etag: S.optional(S.String),
           kind: S.optional(S.String),
-          items: __S(2529, __c79, 1),
+          items: S.optional(__S(2529, __c79, 1)),
         }),
       ).annotate({ identifier: "SubscriptionListResponse" });
   }
@@ -9731,7 +9731,7 @@ function __c80(j: number): any {
           kind: S.optional(S.String),
           etag: S.optional(S.String),
           pageInfo: S.optional(__S(1728, __c54, 0)),
-          items: __S(2563, __c80, 3),
+          items: S.optional(__S(2563, __c80, 3)),
         }),
       ).annotate({ identifier: "SuperChatEventListResponse" });
   }
@@ -9911,7 +9911,7 @@ function __c84(j: number): any {
           prevPageToken: S.optional(S.String),
           tokenPagination: S.optional(__S(2496, __c78, 0)),
           nextPageToken: S.optional(S.String),
-          items: __S(2689, __c84, 1),
+          items: S.optional(__S(2689, __c84, 1)),
           eventId: S.optional(S.String),
           pageInfo: S.optional(__S(1728, __c54, 0)),
           visitorId: S.optional(S.String),
