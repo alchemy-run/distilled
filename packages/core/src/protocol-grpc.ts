@@ -36,6 +36,9 @@
  * the operation (see `API.makeStreaming`) returns a stream that emits each
  * message as it arrives, and stopping the stream cancels the call.
  *
+ * A method whose request is a stream is a two-way connection: `duplex-grpc`
+ * opens one over {@link GrpcProtocol.exchange}.
+ *
  * {@link Deadline} bounds calls in its scope: it is sent as `grpc-timeout`
  * and enforced here, and a call that runs past it fails with
  * `DEADLINE_EXCEEDED` (code 4).
@@ -44,6 +47,7 @@
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
+import * as HttpBody from "effect/http/HttpBody";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientError from "effect/http/HttpClientError";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
@@ -51,7 +55,7 @@ import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Stream from "effect/Stream";
 import { fromBase64Url } from "./base64.ts";
 import { GRPC_HTTP_STATUS, GRPC_STATUS_NAMES } from "./grpc-status.ts";
-import { GrpcTransport, hasTrailers, trailersOf } from "./grpc-transport.ts";
+import { canSendWhileReceiving, GrpcTransport, hasTrailers, trailersOf } from "./grpc-transport.ts";
 import * as MaxMessageBytes from "./max-message-bytes.ts";
 import {
   concatBytes,
@@ -286,6 +290,23 @@ interface GrpcOptions<ParseError, StatusError> {
   readonly parseError: (info: RestParseErrorInfo) => ParseError;
 }
 
+/** A call that sends messages while it receives them. */
+export interface GrpcExchange<E, R> {
+  readonly request: HttpClientRequest.HttpClientRequest;
+  /** The bytes of each message the server sends. Running it starts the call; stopping it cancels. */
+  readonly reply: Stream.Stream<Uint8Array, E, R>;
+}
+
+/** A {@link Protocol} that can also hold a call open in both directions. */
+export interface GrpcProtocol<E, R> extends Protocol<E, R> {
+  readonly descriptors: ProtoDescriptors;
+  /** A call whose request is `body`, gRPC frames, sent as they are produced. */
+  readonly exchange: (
+    operation: Pick<Operation, "inputAst" | "outputAst" | "errors" | "config">,
+    body: Stream.Stream<Uint8Array>,
+  ) => Effect.Effect<GrpcExchange<DeclaredError | E, R>, E, R>;
+}
+
 /**
  * The gRPC methods over the REST protocol `rest`. See the module
  * documentation for the wire behavior.
@@ -293,7 +314,7 @@ interface GrpcOptions<ParseError, StatusError> {
 const grpcMethods = <RestError, Requirements, ParseError, StatusError>(
   rest: Protocol<RestError, Requirements>,
   options: GrpcOptions<ParseError, StatusError>,
-): Protocol<RestError | ParseError | StatusError | GrpcProtocolError, Requirements> => {
+): GrpcProtocol<RestError | ParseError | StatusError | GrpcProtocolError, Requirements> => {
   /** What building the request fails with. */
   type EncodeError = RestError | InvalidInput | SdkError;
   /** Everything a call fails with. */
@@ -703,18 +724,64 @@ const grpcMethods = <RestError, Requirements, ParseError, StatusError>(
           );
         }),
       ),
+    descriptors: d,
+    exchange: (operation, body) =>
+      Effect.withFiber((fiber) => {
+        const context = fiber.context as Context.Context<any>;
+        const client = Context.get(context, GrpcTransport);
+        if (options.web || client === undefined || !canSendWhileReceiving(client)) {
+          return sdkFailure(
+            "this call sends while it receives, which needs a gRPC transport that can: @distilled.cloud/core/grpc-transport-node-http2, or grpc-transport-cloudflare-http2 in a Worker",
+          );
+        }
+        const ms = deadlineMillis(context);
+        const opening = encode({ ...operation, input: {} });
+        return Effect.flatMap(limitOf(context, undefined), (limit) =>
+          Effect.map(opening, (empty) => {
+            const request = HttpClientRequest.setBody(
+              ms === undefined
+                ? empty
+                : HttpClientRequest.setHeader(empty, "grpc-timeout", grpcTimeout(ms)),
+              HttpBody.stream(body, "application/grpc"),
+            );
+            const reply = Stream.unwrap(
+              Effect.map(
+                Send.send(context, client, request, undefined, methodPath(request.url)),
+                (response) => streamReply(operation, response, limit, Effect.succeed),
+              ),
+            );
+            return {
+              request,
+              reply:
+                ms === undefined
+                  ? reply
+                  : Stream.interruptWhen(
+                      reply,
+                      Effect.flatMap(Effect.sleep(ms), () => deadlineExceeded(operation, "")),
+                    ),
+            };
+          }),
+        );
+      }),
   };
 
-  /** Each message of a server stream, decoded as it arrives. */
-  function streamReply(
+  /** Each message of a server stream as it arrives, decoded unless `raw` takes its bytes. */
+  function streamReply<A = unknown>(
     args: DecodeArgs,
     response: HttpClientResponse.HttpClientResponse,
     limit: number,
-  ): Stream.Stream<unknown, Failure, Requirements> {
+    raw?: (payload: Uint8Array) => Effect.Effect<A>,
+  ): Stream.Stream<A, Failure, Requirements> {
     const headers = response.headers as Headers;
     const request = response.request;
     const failed = notGrpc(args, response);
-    if (failed) return Stream.fromEffect(failed);
+    if (failed) {
+      return Stream.fromEffect(
+        raw === undefined
+          ? (failed as Effect.Effect<A, Failure, Requirements>)
+          : Effect.andThen(failed, sdkFailure("the reply is not gRPC")),
+      );
+    }
     const method = methodOf(request.url);
     if (!method) return Stream.fromEffect(sdkFailure(`no gRPC descriptor for ${request.url}`));
     const [, responseType] = method;
@@ -743,7 +810,7 @@ const grpcMethods = <RestError, Requirements, ParseError, StatusError>(
           } catch (cause) {
             return frameFailure(args, response, cause);
           }
-          return Effect.forEach(frames, item);
+          return Effect.forEach(frames, raw ?? item);
         }),
       ),
     );
@@ -753,7 +820,11 @@ const grpcMethods = <RestError, Requirements, ParseError, StatusError>(
         reader.rest !== 0 ? badFrame(args, response, "truncated gRPC frame") : Effect.void,
       ),
     );
-    return Stream.concat(messages, Stream.drain(Stream.fromEffect(end)));
+    return Stream.concat(messages, Stream.drain(Stream.fromEffect(end))) as Stream.Stream<
+      A,
+      Failure,
+      Requirements
+    >;
   }
 };
 
@@ -788,7 +859,7 @@ export const grpcProtocol = <
     ParseError,
     StatusError
   >,
-): Protocol<
+): GrpcProtocol<
   | CredentialsError
   | RouteError
   | ClassifiedError

@@ -12,7 +12,9 @@ protobufs in [modal-labs/modal-client](https://github.com/modal-labs/modal-clien
 
 Those two files are mirrored (not the whole client repo). Convert maps each
 unary RPC to `POST /<package>.<Service>/<Method>` with proto3 JSON field
-names. Streaming RPCs are skipped.
+names. A server-streaming RPC returns a stream. `TaskExecStdinWriteStream`, which
+streams stdin to a sandbox command, is a connection: see
+`@distilled.cloud/modal/TaskExecStdinWriteStream`.
 
 Modal's production control plane speaks binary gRPC; this SDK describes the
 JSON encoding of that surface. Direct use of the gRPC API is unsupported by

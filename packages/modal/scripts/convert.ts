@@ -11,7 +11,8 @@
  * Operations are unary gRPC methods, stamped as
  * `POST /<package>.<Service>/<Method>` with proto3 JSON field names.
  * Server-streaming RPCs are kept as streaming operations (`{ items }`, one
- * item per message); client- and bidi-streaming RPCs are skipped.
+ * item per message). `TaskExecStdinWriteStream`, the one RPC that streams
+ * its request, becomes a model of its own, the messages of one connection.
  *
  * Modal's control plane only speaks binary gRPC (it answers JSON with 415).
  * The model describes the proto3 JSON shape; `src/descriptors.ts` (written
@@ -25,6 +26,7 @@ import { finalizeConvert } from "@distilled.cloud/dev/codegen/patches";
 import {
   assertDescriptorsCover,
   convertProtoToSmithy,
+  convertStreamedRpcToSmithy,
   parseProto,
   protoDescriptors,
   rpcGroupName,
@@ -147,6 +149,24 @@ console.log(
     `) → ${OUT_DIR}`,
 );
 
+const streamed: string[] = [];
+for (const service of files.flatMap((file) => file.services)) {
+  for (const rpc of service.rpcs) {
+    if (!rpc.requestStream || rpc.deprecated) continue;
+    const name = rpc.name.replace(/(?<=[a-z])(?=[A-Z])/g, "_").toLowerCase();
+    writeModel(
+      path.join(OUT_DIR, `${name}.json`),
+      convertStreamedRpcToSmithy({
+        files,
+        namespace: `com.modal.connection.${name}`,
+        protoService: service.fullName,
+        rpcName: rpc.name,
+      }),
+    );
+    streamed.push(rpc.name);
+  }
+}
+
 /** A string literal the formatter leaves alone (single quotes unless escaping). */
 const quoteForSource = (text: string): string =>
   /['\\\n]/.test(text) ? JSON.stringify(text) : `'${text}'`;
@@ -154,7 +174,11 @@ const quoteForSource = (text: string): string =>
 // Binary wire descriptors for the gRPC protocol (src/protocol.ts): Modal's
 // API only speaks binary gRPC, so the proto3 JSON bodies the services build
 // are transcoded with this table.
-const descriptors = protoDescriptors(files, { collectServerStreams: true, skipDeprecated: true });
+const descriptors = protoDescriptors(files, {
+  collectServerStreams: true,
+  streamedRequests: streamed,
+  skipDeprecated: true,
+});
 assertDescriptorsCover(models, descriptors);
 fs.writeFileSync(
   path.join(ROOT, "src", "descriptors.ts"),

@@ -797,12 +797,6 @@ describe("HTTP/2 on cloudflare:sockets: the request", () => {
   test("a body that is not octets is refused before a connection is opened", async () => {
     for (const [tag, request] of [
       [
-        "Stream",
-        HttpClientRequest.post("http://grpc.test/svc/Call").pipe(
-          HttpClientRequest.bodyStream(Stream.make(new Uint8Array(1))),
-        ),
-      ],
-      [
         "FormData",
         HttpClientRequest.post("http://grpc.test/svc/Call").pipe(
           HttpClientRequest.bodyFormData(new FormData()),

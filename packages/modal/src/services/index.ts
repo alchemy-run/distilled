@@ -34,6 +34,7 @@ export * as snapshot from "./snapshot.ts";
 export * as spindle from "./spindle.ts";
 export * as sx from "./sx.ts";
 export * as taskCommandRouter from "./task_command_router.ts";
+export * as taskExecStdinWriteStream from "./task_exec_stdin_write_stream.ts";
 export * as task from "./task.ts";
 export * as template from "./template.ts";
 export * as token from "./token.ts";

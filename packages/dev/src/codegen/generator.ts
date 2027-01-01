@@ -41,6 +41,7 @@ import {
   streamsSseEvents,
   streamsOutput,
 } from "./members.ts";
+import { MESSAGE_TRAIT } from "./message-trait.ts";
 import {
   camel as _camel,
   identifierOrThrow,
@@ -1065,6 +1066,14 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
     selected.map((op) => op.def.__input),
     shapeDeps,
   );
+  // An event is its operation's input, but the peer sends it.
+  const sentReachable = reachableFrom(
+    shapes,
+    selected
+      .filter((op) => op.def.traits?.[MESSAGE_TRAIT]?.kind !== "event")
+      .map((op) => op.def.__input),
+    shapeDeps,
+  );
   const isOpenAlias = (id: string): boolean => OPEN_ENUM_TRAIT in (shapes[id]?.traits ?? {});
   // Discriminant enums: single-value enums required by a union-arm
   // structure (e.g. the worker binding `type: "ai"` literals). These stay
@@ -1166,7 +1175,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
               ownerId !== undefined &&
               opInputIds.has(ownerId)
             )) ||
-          (DEFAULT_TRAIT in traits && ownerId !== undefined && !requestReachable.has(ownerId)),
+          (DEFAULT_TRAIT in traits && ownerId !== undefined && !sentReachable.has(ownerId)),
         binding,
         decodingDefault:
           proto3Json &&

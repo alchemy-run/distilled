@@ -62,6 +62,22 @@ export const GrpcTransport = /*@__PURE__*/ Context.Reference<HttpClient.HttpClie
 export const layer = (client: HttpClient.HttpClient): Layer.Layer<never> =>
   Layer.succeed(GrpcTransport, client);
 
+const duplexClients = /*@__PURE__*/ new WeakSet<HttpClient.HttpClient>();
+
+/**
+ * Marks a client that writes a `Stream` request body while it reads the
+ * response, which a two-way call needs (see `./duplex-grpc.ts`). `fetch`
+ * can't, and it would wait forever for the end of the body.
+ */
+export const sendsWhileReceiving = (client: HttpClient.HttpClient): HttpClient.HttpClient => {
+  duplexClients.add(client);
+  return client;
+};
+
+/** Whether {@link sendsWhileReceiving} marked `client`. */
+export const canSendWhileReceiving = (client: HttpClient.HttpClient | undefined): boolean =>
+  client !== undefined && duplexClients.has(client);
+
 /** Header and trailer names are lowercase; values as received. */
 export type Trailers = Readonly<Record<string, string>>;
 

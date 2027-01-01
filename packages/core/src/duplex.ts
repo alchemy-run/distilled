@@ -43,6 +43,8 @@ import * as Lite from "./schema-lite-typed.ts";
 import { holdsSensitive, redactParsed, wrapSensitive } from "./sensitive.ts";
 import { closeOf, type Frame } from "./websocket.ts";
 
+export type { Frame };
+
 //#region Messages
 
 type SchemaLike = { readonly ast: AST.AST };
@@ -217,8 +219,12 @@ export interface OpenOptions<E, R> {
   readonly onInvalid: (invalid: InvalidMessage) => E;
   /** The failure for a request on a connection that closed cleanly. */
   readonly onClosed: () => E;
-  /** The failure of an event stream whose reader fell {@link eventBuffer} messages behind. */
-  readonly onOverflow: (type: string) => E;
+  /**
+   * The failure of an event stream whose reader fell {@link eventBuffer}
+   * messages behind. Without it the connection reads nothing more until the
+   * reader catches up, which also holds back replies and other events.
+   */
+  readonly onOverflow?: (type: string) => E;
   /** Messages of one type held until they are read. @default 1024 */
   readonly eventBuffer?: number;
   /** Ends the connection when an event stream overflows. @default false: only that stream fails */
@@ -467,7 +473,9 @@ export const open = <E, R = never>(
       if (event === undefined) return Effect.void;
       return Effect.result(decode(event.input, method, payload, onInvalid)).pipe(
         Effect.flatMap((item): Effect.Effect<unknown, E> => {
-          if (!Queue.isFullUnsafe(event.queue)) return Queue.offer(event.queue, item);
+          if (options.onOverflow === undefined || !Queue.isFullUnsafe(event.queue)) {
+            return Queue.offer(event.queue, item);
+          }
           const error = options.onOverflow(method);
           return options.closeOnOverflow === true
             ? Effect.fail(error)
