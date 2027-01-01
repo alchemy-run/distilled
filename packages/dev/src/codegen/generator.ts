@@ -1394,6 +1394,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
         outputNames: outNames,
         itemsFallback: profile.itemsFallback,
         syntheticOutputs: new Set(profile.syntheticOutputs ?? []),
+        operation: op.id,
       });
       if (ok) {
         const strategy = profile.strategy ?? "paginateWithDefaults";

@@ -156,6 +156,43 @@ describe("cursor pagination", () => {
       }),
     ));
 
+  test("extraTokens travel with the main cursor, which may repeat while they move on", () =>
+    Effect.runPromise(
+      Effect.gen(function* () {
+        type In = { table: string; nextPk?: string; nextRk?: string };
+        type Out = { value: number[]; pk?: string; rk?: string };
+        const pages: Out[] = [
+          { value: [1], pk: "p1", rk: "r2" },
+          { value: [2], pk: "p1", rk: "r3" },
+          { value: [3], pk: "p2" },
+          { value: [4] },
+        ];
+        const requests: In[] = [];
+        const stream = paginateCursor(
+          (input: In) =>
+            Effect.sync(() => {
+              requests.push(input);
+              return pages[requests.length - 1]!;
+            }),
+          { table: "t" } as In,
+          {
+            mode: "cursor",
+            inputToken: "nextPk",
+            outputToken: "pk",
+            extraTokens: { nextRk: "rk" },
+          },
+        );
+        const items = yield* collect(extractItems<Out, number, never, never>(stream, "value"));
+        expect(Array.from(items)).toEqual([1, 2, 3, 4]);
+        expect(requests).toEqual([
+          { table: "t" },
+          { table: "t", nextPk: "p1", nextRk: "r2" },
+          { table: "t", nextPk: "p1", nextRk: "r3" },
+          { table: "t", nextPk: "p2" },
+        ]);
+      }),
+    ));
+
   test("cursor history is isolated across repeated and concurrent stream runs", () =>
     Effect.runPromise(
       Effect.gen(function* () {
