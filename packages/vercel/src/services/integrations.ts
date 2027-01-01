@@ -4060,8 +4060,8 @@ export const connectIntegrationResourceToProject: API.OperationMethod<
   ConnectIntegrationResourceToProjectError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<ConnectIntegrationResourceToProjectRequest>,
-  output: __S(288, __c9, 0) as any as S.Schema<ConnectIntegrationResourceToProjectResponse>,
+  input: __S(256, __c8, 0) as any as S.Schema<ConnectIntegrationResourceToProjectRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<ConnectIntegrationResourceToProjectResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -4084,8 +4084,8 @@ export const createIntegrationStoreDirect: API.OperationMethod<
   CreateIntegrationStoreDirectError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(322, __c10, 2) as any as S.Schema<CreateIntegrationStoreDirectRequest>,
-  output: __S(359, __c11, 7) as any as S.Schema<CreateIntegrationStoreDirectResponse>,
+  input: __S(355, __c11, 3) as any as S.Schema<CreateIntegrationStoreDirectRequest>,
+  output: __S(393, __c12, 9) as any as S.Schema<CreateIntegrationStoreDirectResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -4102,8 +4102,8 @@ export const deleteConfiguration: API.OperationMethod<
   DeleteConfigurationError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<DeleteConfigurationRequest>,
-  output: __S(288, __c9, 0) as any as S.Schema<DeleteConfigurationResponse>,
+  input: __S(544, __c17, 0) as any as S.Schema<DeleteConfigurationRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<DeleteConfigurationResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -4120,8 +4120,8 @@ export const getBillingPlans: API.OperationMethod<
   GetBillingPlansError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<GetBillingPlansRequest>,
-  output: __S(482, __c15, 2) as any as S.Schema<GetBillingPlansResponse>,
+  input: __S(576, __c18, 0) as any as S.Schema<GetBillingPlansRequest>,
+  output: __S(578, __c18, 2) as any as S.Schema<GetBillingPlansResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -4138,8 +4138,8 @@ export const getConfiguration: API.OperationMethod<
   GetConfigurationError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<GetConfigurationRequest>,
-  output: __S(513, __c16, 1) as any as S.Schema<GetConfigurationResponse>,
+  input: __S(608, __c19, 0) as any as S.Schema<GetConfigurationRequest>,
+  output: __S(612, __c19, 4) as any as S.Schema<GetConfigurationResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -4157,7 +4157,7 @@ export const getConfigurationProducts: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<GetConfigurationProductsRequest>,
-  output: __S(13, __c0, 13) as any as S.Schema<GetConfigurationProductsResponse>,
+  output: __S(11, __c0, 11) as any as S.Schema<GetConfigurationProductsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -4175,7 +4175,7 @@ export const getConfigurations: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c2, 0) as any as S.Schema<GetConfigurationsRequest>,
-  output: __S(65, __c2, 1) as any as S.Schema<GetConfigurationsResponse>,
+  output: __S(71, __c2, 7) as any as S.Schema<GetConfigurationsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -4215,8 +4215,8 @@ export const mintIntegrationResourceToken: API.OperationMethod<
   MintIntegrationResourceTokenError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<MintIntegrationResourceTokenRequest>,
-  output: __S(129, __c4, 1) as any as S.Schema<MintIntegrationResourceTokenResponse>,
+  input: __S(160, __c5, 0) as any as S.Schema<MintIntegrationResourceTokenRequest>,
+  output: __S(161, __c5, 1) as any as S.Schema<MintIntegrationResourceTokenResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -4233,8 +4233,8 @@ export const resolveConfiguration: API.OperationMethod<
   ResolveConfigurationError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<ResolveConfigurationRequest>,
-  output: __S(161, __c5, 1) as any as S.Schema<ResolveConfigurationResponse>,
+  input: __S(192, __c6, 0) as any as S.Schema<ResolveConfigurationRequest>,
+  output: __S(193, __c6, 1) as any as S.Schema<ResolveConfigurationResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -4251,8 +4251,8 @@ export const searchRepo: API.OperationMethod<
   SearchRepoError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<SearchRepoRequest>,
-  output: __S(193, __c6, 1) as any as S.Schema<SearchRepoResponse>,
+  input: __S(224, __c7, 0) as any as S.Schema<SearchRepoRequest>,
+  output: __S(240, __c7, 16) as any as S.Schema<SearchRepoResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -4289,23 +4289,12 @@ function __c0(j: number): any {
         }),
       ).annotate({ identifier: "GetConfigurationProductsResponseIntegration" });
     case 3:
-      return S.Record(S.String, S.Unknown);
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          properties: __S(3, __c0, 3),
-          required: S.optional(__S(384, __c12, 0)),
-          type: S.String,
-          ui_order: S.optional(__S(384, __c12, 0).pipe(T.Body("ui:order"))),
-        }),
-      ).annotate({ identifier: "GetConfigurationProductsResponseProductsItemMetadataSchema" });
-    case 5:
       return S.suspend(() =>
         S.Struct({
           status: S.String,
         }),
       ).annotate({ identifier: "GetConfigurationProductsResponseProductsItemProtocolsAi" });
-    case 6:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           status: S.String,
@@ -4314,7 +4303,7 @@ function __c0(j: number): any {
       ).annotate({
         identifier: "GetConfigurationProductsResponseProductsItemProtocolsAuthentication",
       });
-    case 7:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           status: S.String,
@@ -4323,7 +4312,7 @@ function __c0(j: number): any {
       ).annotate({
         identifier: "GetConfigurationProductsResponseProductsItemProtocolsExperimentation",
       });
-    case 8:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           status: S.String,
@@ -4332,49 +4321,49 @@ function __c0(j: number): any {
           format: S.String,
         }),
       ).annotate({ identifier: "GetConfigurationProductsResponseProductsItemProtocolsLogDrain" });
-    case 9:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           status: S.String,
-          repl: S.optional(__S(385, __c12, 1)),
+          repl: S.optional(__S(439, __c13, 23)),
         }),
       ).annotate({ identifier: "GetConfigurationProductsResponseProductsItemProtocolsStorage" });
-    case 10:
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          ai: S.optional(__S(5, __c0, 5)),
-          authentication: S.optional(__S(6, __c0, 6)),
-          checks: S.optional(__S(5, __c0, 5)),
-          experimentation: S.optional(__S(7, __c0, 7)),
-          logDrain: S.optional(__S(8, __c0, 8)),
-          messaging: S.optional(__S(5, __c0, 5)),
-          observability: S.optional(__S(5, __c0, 5)),
-          other: S.optional(__S(5, __c0, 5)),
-          storage: S.optional(__S(9, __c0, 9)),
-          traceDrain: S.optional(__S(8, __c0, 8)),
-          video: S.optional(__S(5, __c0, 5)),
-          workflow: S.optional(__S(5, __c0, 5)),
+          ai: S.optional(__S(3, __c0, 3)),
+          authentication: S.optional(__S(4, __c0, 4)),
+          checks: S.optional(__S(3, __c0, 3)),
+          experimentation: S.optional(__S(5, __c0, 5)),
+          logDrain: S.optional(__S(6, __c0, 6)),
+          messaging: S.optional(__S(3, __c0, 3)),
+          observability: S.optional(__S(3, __c0, 3)),
+          other: S.optional(__S(3, __c0, 3)),
+          storage: S.optional(__S(7, __c0, 7)),
+          traceDrain: S.optional(__S(6, __c0, 6)),
+          video: S.optional(__S(3, __c0, 3)),
+          workflow: S.optional(__S(3, __c0, 3)),
         }),
       ).annotate({ identifier: "GetConfigurationProductsResponseProductsItemProtocols" });
-    case 11:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          metadataSchema: __S(4, __c0, 4),
+          metadataSchema: __S(438, __c13, 22),
           name: S.String,
           primaryProtocol: S.optional(S.String),
-          protocols: __S(10, __c0, 10),
+          protocols: __S(8, __c0, 8),
           slug: S.String,
         }),
       ).annotate({ identifier: "GetConfigurationProductsResponseProductsItem" });
-    case 12:
-      return S.Array(__S(11, __c0, 11));
-    case 13:
+    case 10:
+      return S.Array(__S(9, __c0, 9));
+    case 11:
       return S.suspend(() =>
         S.Struct({
           configuration: __S(1, __c0, 1),
           integration: __S(2, __c0, 2),
-          products: __S(12, __c0, 12),
+          products: __S(10, __c0, 10),
         }),
       ).annotate({ identifier: "GetConfigurationProductsResponse" });
   }
@@ -4398,7 +4387,79 @@ function __c2(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/integrations/configurations", code: 200 })),
       ).annotate({ identifier: "GetConfigurationsRequest" });
     case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() =>
+        S.Struct({
+          acceptedPoliciesInheritedFromInstallationId: S.optional(S.String),
+          completedAt: S.optional(S.Number),
+          createdAt: S.optional(S.Number),
+          customerDeleteRequestedAt: S.optional(S.NullOr(S.Number)),
+          deletedAt: S.optional(S.NullOr(S.Number)),
+          deleteRequestedAt: S.optional(S.NullOr(S.Number)),
+          disabledAt: S.optional(S.Number),
+          disabledReason: S.optional(S.String),
+          externalId: S.optional(S.String),
+          id: S.optional(S.String),
+          installationType: S.optional(S.String),
+          integrationId: S.optional(S.String),
+          ownerId: S.optional(S.String),
+          projects: S.optional(__S(512, __c16, 0)),
+          scopes: S.optional(__S(512, __c16, 0)),
+          slug: S.optional(S.String),
+          source: S.optional(S.String),
+          status: S.optional(S.String),
+          teamId: S.optional(S.NullOr(S.String)),
+          type: S.optional(S.String),
+          updatedAt: S.optional(S.Number),
+          userId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GetConfigurationsResponseBodyCase0Item" });
+    case 2:
+      return S.Array(__S(65, __c2, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          assignedBetaLabelAt: S.optional(S.Number),
+          flags: S.optional(__S(512, __c16, 0)),
+          icon: S.String,
+          isLegacy: S.Boolean,
+          name: S.String,
+          tagIds: S.optional(__S(288, __c9, 0)),
+        }),
+      ).annotate({ identifier: "GetConfigurationsResponseBodyCase1ItemIntegration" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          acceptedPoliciesInheritedFromInstallationId: S.optional(S.String),
+          completedAt: S.optional(S.Number),
+          createdAt: S.Number,
+          customerDeleteRequestedAt: S.optional(S.NullOr(S.Number)),
+          deletedAt: S.optional(S.NullOr(S.Number)),
+          deleteRequestedAt: S.optional(S.NullOr(S.Number)),
+          disabledAt: S.optional(S.Number),
+          disabledReason: S.optional(S.String),
+          externalId: S.optional(S.String),
+          id: S.String,
+          installationType: S.optional(S.String),
+          integration: __S(67, __c2, 3),
+          integrationId: S.String,
+          ownerId: S.String,
+          projects: S.optional(__S(512, __c16, 0)),
+          scopes: __S(512, __c16, 0),
+          slug: S.String,
+          source: S.optional(S.String),
+          status: S.optional(S.String),
+          teamId: S.optional(S.NullOr(S.String)),
+          type: S.String,
+          updatedAt: S.Number,
+          userId: S.String,
+        }),
+      ).annotate({ identifier: "GetConfigurationsResponseBodyCase1Item" });
+    case 5:
+      return S.Array(__S(68, __c2, 4));
+    case 6:
+      return S.Union([__S(66, __c2, 2), __S(69, __c2, 5)]);
+    case 7:
+      return S.suspend(() => __S(70, __c2, 6).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetConfigurationsResponse",
       });
   }
@@ -4417,13 +4478,13 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           canCreateApp: S.optional(S.Boolean),
-          role: S.optional(S.Unknown),
+          role: S.optional(__S(128, __c4, 0)),
         }),
       ).annotate({ identifier: "GitNamespacesResponseBodyItemViewer" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.Unknown,
+          id: __S(128, __c4, 0),
           installationId: S.optional(S.Number),
           isAccessRestricted: S.optional(S.Boolean),
           name: S.optional(S.String),
@@ -4443,6 +4504,12 @@ function __c3(j: number): any {
   }
 }
 function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([S.String, S.Number]);
+  }
+}
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4467,7 +4534,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "MintIntegrationResourceTokenResponse" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4486,13 +4553,13 @@ function __c5(j: number): any {
       ).annotate({ identifier: "ResolveConfigurationResponse" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           query: S.optional(S.String.pipe(T.Query())),
-          namespaceId: S.optional(S.Unknown.pipe(T.Query())),
+          namespaceId: S.optional(__S(128, __c4, 0).pipe(T.Query())),
           provider: S.optional(S.String.pipe(T.Query())),
           installationId: S.optional(S.String.pipe(T.Query())),
           host: S.optional(S.String.pipe(T.Query())),
@@ -4501,12 +4568,126 @@ function __c6(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/integrations/search-repo", code: 200 })),
       ).annotate({ identifier: "SearchRepoRequest" });
     case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() =>
+        S.Struct({
+          code: S.String,
+          message: S.String,
+        }),
+      ).annotate({ identifier: "SearchRepoResponseBodyCase1Error" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          error: __S(225, __c7, 1),
+        }),
+      ).annotate({ identifier: "SearchRepoResponseBodyCase1" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          namespaceId: S.NullOr(S.String),
+          provider: S.String,
+        }),
+      ).annotate({ identifier: "SearchRepoResponseBodyCase2GitAccount" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "SearchRepoResponseBodyCase2ReposItemOwner" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          defaultBranch: S.String,
+          id: S.String,
+          name: S.String,
+          namespace: S.String,
+          owner: __S(228, __c7, 4),
+          ownerType: S.String,
+          private: S.Boolean,
+          provider: S.String,
+          slug: S.String,
+          updatedAt: S.Number,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "SearchRepoResponseBodyCase2ReposItem" });
+    case 6:
+      return S.Array(__S(229, __c7, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          gitAccount: __S(227, __c7, 3),
+          repos: __S(230, __c7, 6),
+        }),
+      ).annotate({ identifier: "SearchRepoResponseBodyCase2" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          namespaceId: S.NullOr(S.String),
+          provider: S.String,
+        }),
+      ).annotate({ identifier: "SearchRepoResponseBodyCase4GitAccount" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          gitAccount: __S(232, __c7, 8),
+          repos: __S(230, __c7, 6),
+        }),
+      ).annotate({ identifier: "SearchRepoResponseBodyCase4" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          namespaceId: S.NullOr(__S(128, __c4, 0)),
+          provider: S.String,
+        }),
+      ).annotate({ identifier: "SearchRepoResponseBodyCase5GitAccount" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          id: __S(128, __c4, 0),
+          name: S.String,
+        }),
+      ).annotate({ identifier: "SearchRepoResponseBodyCase5ReposItemOwner" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          defaultBranch: S.String,
+          id: __S(128, __c4, 0),
+          name: S.String,
+          namespace: S.String,
+          owner: __S(235, __c7, 11),
+          ownerType: S.String,
+          private: S.Boolean,
+          provider: S.String,
+          slug: S.String,
+          updatedAt: S.Number,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "SearchRepoResponseBodyCase5ReposItem" });
+    case 13:
+      return S.Array(__S(236, __c7, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          gitAccount: __S(234, __c7, 10),
+          repos: __S(237, __c7, 13),
+        }),
+      ).annotate({ identifier: "SearchRepoResponseBodyCase5" });
+    case 15:
+      return S.Union([
+        S.Unknown,
+        __S(226, __c7, 2),
+        __S(231, __c7, 7),
+        __S(226, __c7, 2),
+        __S(233, __c7, 9),
+        __S(238, __c7, 14),
+      ]);
+    case 16:
+      return S.suspend(() => __S(239, __c7, 15).pipe(T.RawResponseRoot())).annotate({
         identifier: "SearchRepoResponse",
       });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4517,7 +4698,7 @@ function __c7(j: number): any {
           slug: S.optional(S.String.pipe(T.Query())),
           projectId: S.String,
           envVarPrefix: S.optional(S.NullOr(S.String)),
-          envVarEnvironments: S.optional(__S(256, __c8, 0)),
+          envVarEnvironments: S.optional(__S(288, __c9, 0)),
           makeEnvVarsSensitive: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -4529,13 +4710,13 @@ function __c7(j: number): any {
       ).annotate({ identifier: "ConnectIntegrationResourceToProjectRequest" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -4543,13 +4724,15 @@ function __c9(j: number): any {
       });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.Unknown);
+      return S.Union([S.String, S.Number, S.Boolean, __S(512, __c16, 0), __S(416, __c13, 0)]);
     case 1:
-      return S.Record(S.String, S.Unknown);
+      return S.Record(S.String, __S(352, __c11, 0));
     case 2:
+      return S.Record(S.String, S.Unknown);
+    case 3:
       return S.suspend(() =>
         S.Struct({
           teamId: S.optional(S.String.pipe(T.Query())),
@@ -4557,9 +4740,9 @@ function __c10(j: number): any {
           name: S.String,
           integrationConfigurationId: S.String,
           integrationProductIdOrSlug: S.Unknown,
-          metadata: S.optional(__S(320, __c10, 0)),
+          metadata: S.optional(__S(353, __c11, 1)),
           externalId: S.optional(S.String),
-          protocolSettings: S.optional(__S(321, __c10, 1)),
+          protocolSettings: S.optional(__S(354, __c11, 2)),
           source: S.optional(S.String),
           billingPlanId: S.optional(S.String),
           paymentMethodId: S.optional(S.String),
@@ -4568,47 +4751,49 @@ function __c10(j: number): any {
           T.Http({ method: "POST", uri: "/v1/storage/stores/integration/direct", code: 200 }),
         ),
       ).annotate({ identifier: "CreateIntegrationStoreDirectRequest" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          owners: S.optional(__S(384, __c12, 0)),
-          providers: S.Unknown,
-          repos: S.optional(__S(384, __c12, 0)),
-        }),
-      ).annotate({ identifier: "CreateIntegrationStoreDirectResponseStoreProjectFilterGit" });
     case 4:
-      return S.suspend(() =>
-        S.Struct({
-          git: S.optional(__S(323, __c10, 3)),
-        }),
-      ).annotate({ identifier: "CreateIntegrationStoreDirectResponseStoreProjectFilter" });
+      return S.Union([__S(288, __c9, 0), S.String]);
     case 5:
       return S.suspend(() =>
         S.Struct({
-          environments: __S(384, __c12, 0),
+          owners: S.optional(__S(512, __c16, 0)),
+          providers: __S(356, __c11, 4),
+          repos: S.optional(__S(512, __c16, 0)),
+        }),
+      ).annotate({ identifier: "CreateIntegrationStoreDirectResponseStoreProjectFilterGit" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          git: S.optional(__S(357, __c11, 5)),
+        }),
+      ).annotate({ identifier: "CreateIntegrationStoreDirectResponseStoreProjectFilter" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          environments: __S(512, __c16, 0),
           slug: S.String,
         }),
       ).annotate({
         identifier:
           "CreateIntegrationStoreDirectResponseStoreProjectsMetadataItemDeploymentsActionsItem",
       });
-    case 6:
-      return S.Array(__S(325, __c10, 5));
-    case 7:
+    case 8:
+      return S.Array(__S(359, __c11, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          actions: __S(326, __c10, 6),
+          actions: __S(360, __c11, 8),
           required: S.Boolean,
         }),
       ).annotate({
         identifier: "CreateIntegrationStoreDirectResponseStoreProjectsMetadataItemDeployments",
       });
-    case 8:
+    case 10:
       return S.suspend(() =>
         S.Struct({
-          deployments: S.optional(__S(327, __c10, 7)),
-          environments: __S(384, __c12, 0),
-          environmentVariables: __S(384, __c12, 0),
+          deployments: S.optional(__S(361, __c11, 9)),
+          environments: __S(512, __c16, 0),
+          environmentVariables: __S(512, __c16, 0),
           envVarPrefix: S.NullOr(S.String),
           framework: S.optional(S.NullOr(S.String)),
           id: S.String,
@@ -4619,50 +4804,54 @@ function __c10(j: number): any {
           secretsOutdated: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CreateIntegrationStoreDirectResponseStoreProjectsMetadataItem" });
-    case 9:
-      return S.Array(__S(328, __c10, 8));
-    case 10:
-      return S.Array(__S(256, __c8, 0));
     case 11:
+      return S.Array(__S(362, __c11, 10));
+    case 12:
+      return S.Array(__S(288, __c9, 0));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          customRotationWarning: S.optional(S.String),
+          maxDelayHours: S.Number,
+        }),
+      ).annotate({
+        identifier: "CreateIntegrationStoreDirectResponseStoreCapabilitiesSecretRotationCase0",
+      });
+    case 14:
+      return S.Union([__S(365, __c11, 13), S.Boolean]);
+    case 15:
       return S.suspend(() =>
         S.Struct({
           agentTools: S.optional(S.Boolean),
           autoSensitive: S.optional(S.Boolean),
-          availableCredentialTypes: S.optional(__S(256, __c8, 0)),
+          availableCredentialTypes: S.optional(__S(288, __c9, 0)),
           billable: S.optional(S.Boolean),
-          credentialTypesTransitions: S.optional(__S(330, __c10, 10)),
+          credentialTypesTransitions: S.optional(__S(364, __c11, 12)),
           mcp: S.optional(S.Boolean),
           mcpReadonly: S.optional(S.Boolean),
           projects: S.optional(S.Boolean),
-          secretRotation: S.optional(S.Unknown),
+          secretRotation: S.optional(__S(366, __c11, 14)),
           secretsSync: S.optional(S.Boolean),
           sso: S.optional(S.Boolean),
           transferable: S.optional(S.Boolean),
           v0: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CreateIntegrationStoreDirectResponseStoreCapabilities" });
-    case 12:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           completedAt: S.optional(S.Number),
           requestedAt: S.Number,
-          to: __S(256, __c8, 0),
+          to: __S(288, __c9, 0),
         }),
       ).annotate({
         identifier: "CreateIntegrationStoreDirectResponseStoreCredentialTypesTransition",
       });
-    case 13:
-      return S.Record(S.String, S.Unknown);
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          href: S.optional(S.String),
-          level: S.String,
-          message: S.optional(S.String),
-          title: S.String,
-        }),
-      ).annotate({ identifier: "CreateIntegrationStoreDirectResponseStoreNotification" });
-    case 15:
+    case 17:
+      return S.Union([S.String, S.Number, __S(512, __c16, 0), __S(416, __c13, 0), S.Boolean]);
+    case 18:
+      return S.Record(S.String, __S(369, __c11, 17));
+    case 19:
       return S.suspend(() =>
         S.Struct({
           agentTools: S.optional(S.Boolean),
@@ -4677,7 +4866,7 @@ function __c10(j: number): any {
           nativeImportResource: S.optional(S.Boolean),
           projects: S.optional(S.Boolean),
           sandbox: S.optional(S.Boolean),
-          secretRotation: S.optional(S.Unknown),
+          secretRotation: S.optional(__S(366, __c11, 14)),
           secretsSync: S.optional(S.Boolean),
           sso: S.optional(S.Boolean),
           transferable: S.optional(S.Boolean),
@@ -4685,18 +4874,7 @@ function __c10(j: number): any {
           v0Flavors: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CreateIntegrationStoreDirectResponseStoreProductCapabilities" });
-    case 16:
-      return S.Record(S.String, S.Unknown);
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          properties: __S(336, __c10, 16),
-          required: S.optional(__S(384, __c12, 0)),
-          type: S.String,
-          ui_order: S.optional(__S(384, __c12, 0).pipe(T.Body("ui:order"))),
-        }),
-      ).annotate({ identifier: "CreateIntegrationStoreDirectResponseStoreProductMetadataSchema" });
-    case 18:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           href: S.String,
@@ -4705,9 +4883,9 @@ function __c10(j: number): any {
       ).annotate({
         identifier: "CreateIntegrationStoreDirectResponseStoreProductResourceLinksItem",
       });
-    case 19:
-      return S.Array(__S(338, __c10, 18));
-    case 20:
+    case 21:
+      return S.Array(__S(372, __c11, 20));
+    case 22:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
@@ -4716,39 +4894,39 @@ function __c10(j: number): any {
         identifier:
           "CreateIntegrationStoreDirectResponseStoreProductGuidesItemStepsItemActionsItem",
       });
-    case 21:
-      return S.Array(__S(340, __c10, 20));
-    case 22:
+    case 23:
+      return S.Array(__S(374, __c11, 22));
+    case 24:
       return S.suspend(() =>
         S.Struct({
-          actions: S.optional(__S(341, __c10, 21)),
+          actions: S.optional(__S(375, __c11, 23)),
           content: S.String,
           title: S.String,
         }),
       ).annotate({
         identifier: "CreateIntegrationStoreDirectResponseStoreProductGuidesItemStepsItem",
       });
-    case 23:
-      return S.Array(__S(342, __c10, 22));
-    case 24:
+    case 25:
+      return S.Array(__S(376, __c11, 24));
+    case 26:
       return S.suspend(() =>
         S.Struct({
-          credentialTypes: S.optional(__S(330, __c10, 10)),
+          credentialTypes: S.optional(__S(364, __c11, 12)),
           framework: S.String,
-          steps: __S(343, __c10, 23),
+          steps: __S(377, __c11, 25),
           title: S.String,
         }),
       ).annotate({ identifier: "CreateIntegrationStoreDirectResponseStoreProductGuidesItem" });
-    case 25:
-      return S.Array(__S(344, __c10, 24));
-    case 26:
+    case 27:
+      return S.Array(__S(378, __c11, 26));
+    case 28:
       return S.suspend(() =>
         S.Struct({
           billable: S.optional(S.Boolean),
           checks: S.optional(S.Boolean),
           connectedImportResource: S.optional(S.Boolean),
           connectedProvisioning: S.optional(S.Boolean),
-          credentialTypesCreate: S.optional(__S(330, __c10, 10)),
+          credentialTypesCreate: S.optional(__S(364, __c11, 12)),
           flexCommitEligible: S.optional(S.Boolean),
           importResource: S.optional(S.Boolean),
           maxAllowedTeams: S.optional(S.Number),
@@ -4759,7 +4937,7 @@ function __c10(j: number): any {
           nativeImportResource: S.optional(S.Boolean),
           provisioning: S.optional(S.Boolean),
           requiresBrowserInstall: S.optional(S.Boolean),
-          secretRotation: S.optional(S.Unknown),
+          secretRotation: S.optional(__S(366, __c11, 14)),
           sso: S.optional(S.Boolean),
           templateCloneOnly: S.optional(S.Boolean),
           transferable: S.optional(S.Boolean),
@@ -4769,7 +4947,7 @@ function __c10(j: number): any {
       ).annotate({
         identifier: "CreateIntegrationStoreDirectResponseStoreProductIntegrationCapabilities",
       });
-    case 27:
+    case 29:
       return S.suspend(() =>
         S.Struct({
           beta: S.Boolean,
@@ -4777,47 +4955,51 @@ function __c10(j: number): any {
       ).annotate({
         identifier: "CreateIntegrationStoreDirectResponseStoreProductIntegrationOidcResourceTokens",
       });
-    case 28:
+    case 30:
       return S.suspend(() =>
         S.Struct({
-          capabilities: S.optional(__S(346, __c10, 26)),
-          flags: S.optional(__S(384, __c12, 0)),
+          capabilities: S.optional(__S(380, __c11, 28)),
+          flags: S.optional(__S(512, __c16, 0)),
           icon: S.String,
           id: S.String,
           name: S.String,
-          oidcResourceTokens: S.optional(__S(347, __c10, 27)),
+          oidcResourceTokens: S.optional(__S(381, __c11, 29)),
           slug: S.String,
           supportsInstallationBillingPlans: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "CreateIntegrationStoreDirectResponseStoreProductIntegration" });
-    case 29:
+    case 31:
       return S.suspend(() =>
         S.Struct({
-          agentSkills: S.optional(__S(384, __c12, 0)),
-          capabilities: S.optional(__S(335, __c10, 15)),
+          agentSkills: S.optional(__S(512, __c16, 0)),
+          capabilities: S.optional(__S(371, __c11, 19)),
           disableResourceRenaming: S.optional(S.Boolean),
           iconUrl: S.optional(S.String),
           id: S.optional(S.String),
-          metadataSchema: S.optional(__S(337, __c10, 17)),
+          metadataSchema: S.optional(__S(438, __c13, 22)),
           name: S.optional(S.String),
-          projectConnectionScopes: S.optional(__S(256, __c8, 0)),
-          resourceLinks: S.optional(__S(339, __c10, 19)),
+          projectConnectionScopes: S.optional(__S(288, __c9, 0)),
+          resourceLinks: S.optional(__S(373, __c11, 21)),
           resourceTitle: S.optional(S.String),
           shortDescription: S.optional(S.String),
           showSSOLinkOnProjectConnection: S.optional(S.Boolean),
           slug: S.optional(S.String),
-          tags: S.optional(__S(256, __c8, 0)),
-          repl: S.optional(__S(385, __c12, 1)),
-          guides: S.optional(__S(345, __c10, 25)),
-          aliases: S.optional(__S(384, __c12, 0)),
-          integration: __S(348, __c10, 28),
+          tags: S.optional(__S(288, __c9, 0)),
+          repl: S.optional(__S(439, __c13, 23)),
+          guides: S.optional(__S(379, __c11, 27)),
+          aliases: S.optional(__S(512, __c16, 0)),
+          integration: __S(382, __c11, 30),
           integrationConfigurationId: S.String,
           logDrainStatus: S.optional(S.String),
           primaryProtocol: S.optional(S.String),
-          supportedProtocols: __S(256, __c8, 0),
+          supportedProtocols: __S(288, __c9, 0),
         }),
       ).annotate({ identifier: "CreateIntegrationStoreDirectResponseStoreProduct" });
-    case 30:
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           target: S.String,
@@ -4827,21 +5009,17 @@ function __c10(j: number): any {
         identifier:
           "CreateIntegrationStoreDirectResponseStoreProtocolSettingsAuthenticationAppUrlsItem",
       });
-    case 31:
-      return S.Array(__S(350, __c10, 30));
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
+    case 1:
+      return S.Array(__S(384, __c12, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          appUrls: S.optional(__S(351, __c10, 31)),
+          appUrls: S.optional(__S(385, __c12, 1)),
         }),
       ).annotate({
         identifier: "CreateIntegrationStoreDirectResponseStoreProtocolSettingsAuthentication",
       });
-    case 1:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           edgeConfigId: S.optional(S.String),
@@ -4853,21 +5031,21 @@ function __c11(j: number): any {
       ).annotate({
         identifier: "CreateIntegrationStoreDirectResponseStoreProtocolSettingsExperimentation",
       });
-    case 2:
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          authentication: S.optional(__S(352, __c11, 0)),
-          experimentation: S.optional(__S(353, __c11, 1)),
+          authentication: S.optional(__S(386, __c12, 2)),
+          experimentation: S.optional(__S(387, __c12, 3)),
         }),
       ).annotate({ identifier: "CreateIntegrationStoreDirectResponseStoreProtocolSettings" });
-    case 3:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           defaultRole: S.optional(S.String),
-          roles: S.optional(__S(384, __c12, 0)),
+          roles: S.optional(__S(512, __c16, 0)),
         }),
       ).annotate({ identifier: "CreateIntegrationStoreDirectResponseStoreResourceTokenMetadata" });
-    case 4:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           frameworkPublishable: S.optional(S.Boolean),
@@ -4877,52 +5055,362 @@ function __c11(j: number): any {
           tokenSetKey: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateIntegrationStoreDirectResponseStoreSecretsItem" });
-    case 5:
-      return S.Array(__S(356, __c11, 4));
-    case 6:
+    case 7:
+      return S.Array(__S(390, __c12, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          projectFilter: S.optional(__S(324, __c10, 4)),
-          projectsMetadata: __S(329, __c10, 9),
+          projectFilter: S.optional(__S(358, __c11, 6)),
+          projectsMetadata: __S(363, __c11, 11),
           status: S.NullOr(S.String),
           totalConnectedProjects: S.optional(S.Number),
           usageQuotaExceeded: S.Boolean,
-          billingPlan: S.optional(__S(420, __c13, 4)),
-          capabilities: S.optional(__S(331, __c10, 11)),
-          credentialTypes: S.optional(__S(256, __c8, 0)),
-          credentialTypesTransition: S.optional(__S(332, __c10, 12)),
+          billingPlan: S.optional(__S(452, __c14, 4)),
+          capabilities: S.optional(__S(367, __c11, 15)),
+          credentialTypes: S.optional(__S(288, __c9, 0)),
+          credentialTypesTransition: S.optional(__S(368, __c11, 16)),
           directPartnerConsoleUrl: S.optional(S.String),
           externalResourceId: S.String,
           externalResourceStatus: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(__S(333, __c10, 13)),
-          notification: S.optional(__S(334, __c10, 14)),
+          metadata: S.optional(__S(370, __c11, 18)),
+          notification: S.optional(__S(480, __c15, 0)),
           ownership: S.optional(S.String),
           parentId: S.optional(S.String),
-          product: __S(349, __c10, 29),
-          protocolSettings: S.optional(__S(354, __c11, 2)),
-          resourceTokenMetadata: S.optional(__S(355, __c11, 3)),
+          product: __S(383, __c11, 31),
+          protocolSettings: S.optional(__S(388, __c12, 4)),
+          resourceTokenMetadata: S.optional(__S(389, __c12, 5)),
           secretRotationCompletedAt: S.optional(S.Number),
           secretRotationRequestedAt: S.optional(S.Number),
           secretRotationRequestedBy: S.optional(S.String),
           secretRotationRequestedReason: S.optional(S.String),
-          secrets: __S(357, __c11, 5),
+          secrets: __S(391, __c12, 7),
           secretsAppliedAt: S.optional(S.Number),
-          targets: S.optional(__S(256, __c8, 0)),
+          targets: S.optional(__S(288, __c9, 0)),
         }),
       ).annotate({ identifier: "CreateIntegrationStoreDirectResponseStore" });
-    case 7:
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          store: S.NullOr(__S(358, __c11, 6)),
+          store: S.NullOr(__S(392, __c12, 8)),
         }),
       ).annotate({ identifier: "CreateIntegrationStoreDirectResponse" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.Array(S.Number);
     case 1:
+      return S.suspend(() =>
+        S.Struct({
+          expr: S.String,
+        }),
+      ).annotate({
+        identifier:
+          "CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueCase0UiDescriptionCase1",
+      });
+    case 2:
+      return S.Union([S.String, __S(417, __c13, 1)]);
+    case 3:
+      return S.Union([__S(417, __c13, 1), S.Boolean, S.String]);
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          default: S.optional(S.String),
+          description: S.optional(S.String),
+          enum: S.optional(__S(512, __c16, 0)),
+          maxLength: S.optional(S.Number),
+          minLength: S.optional(S.Number),
+          pattern: S.optional(S.String),
+          type: S.String,
+          ui_control: S.String.pipe(T.Body("ui:control")),
+          ui_description: S.optional(__S(418, __c13, 2).pipe(T.Body("ui:description"))),
+          ui_disabled: S.optional(__S(419, __c13, 3).pipe(T.Body("ui:disabled"))),
+          ui_formatted_value: S.optional(__S(417, __c13, 1).pipe(T.Body("ui:formatted-value"))),
+          ui_hidden: S.optional(__S(419, __c13, 3).pipe(T.Body("ui:hidden"))),
+          ui_label: S.optional(S.String.pipe(T.Body("ui:label"))),
+          ui_paid_only: S.optional(S.Boolean.pipe(T.Body("ui:paid-only"))),
+          ui_placeholder: S.optional(S.String.pipe(T.Body("ui:placeholder"))),
+          ui_read_only: S.optional(__S(419, __c13, 3).pipe(T.Body("ui:read-only"))),
+        }),
+      ).annotate({
+        identifier:
+          "CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueCase0",
+      });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          default: S.optional(S.Number),
+          description: S.optional(S.String),
+          exclusiveMaximum: S.optional(S.Number),
+          exclusiveMinimum: S.optional(S.Number),
+          maximum: S.optional(S.Number),
+          minimum: S.optional(S.Number),
+          type: S.String,
+          ui_control: S.String.pipe(T.Body("ui:control")),
+          ui_description: S.optional(__S(418, __c13, 2).pipe(T.Body("ui:description"))),
+          ui_disabled: S.optional(__S(419, __c13, 3).pipe(T.Body("ui:disabled"))),
+          ui_formatted_value: S.optional(__S(417, __c13, 1).pipe(T.Body("ui:formatted-value"))),
+          ui_hidden: S.optional(__S(419, __c13, 3).pipe(T.Body("ui:hidden"))),
+          ui_label: S.optional(S.String.pipe(T.Body("ui:label"))),
+          ui_paid_only: S.optional(S.Boolean.pipe(T.Body("ui:paid-only"))),
+          ui_placeholder: S.optional(S.String.pipe(T.Body("ui:placeholder"))),
+          ui_read_only: S.optional(__S(419, __c13, 3).pipe(T.Body("ui:read-only"))),
+        }),
+      ).annotate({
+        identifier:
+          "CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueCase1",
+      });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          default: S.optional(S.Boolean),
+          description: S.optional(S.String),
+          type: S.String,
+          ui_control: S.String.pipe(T.Body("ui:control")),
+          ui_description: S.optional(__S(418, __c13, 2).pipe(T.Body("ui:description"))),
+          ui_disabled: S.optional(__S(419, __c13, 3).pipe(T.Body("ui:disabled"))),
+          ui_formatted_value: S.optional(__S(417, __c13, 1).pipe(T.Body("ui:formatted-value"))),
+          ui_hidden: S.optional(__S(419, __c13, 3).pipe(T.Body("ui:hidden"))),
+          ui_label: S.optional(S.String.pipe(T.Body("ui:label"))),
+          ui_paid_only: S.optional(S.Boolean.pipe(T.Body("ui:paid-only"))),
+          ui_read_only: S.optional(__S(419, __c13, 3).pipe(T.Body("ui:read-only"))),
+        }),
+      ).annotate({
+        identifier:
+          "CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueCase2",
+      });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          default: S.optional(S.Number),
+          description: S.optional(S.String),
+          exclusiveMaximum: S.optional(S.Number),
+          exclusiveMinimum: S.optional(S.Number),
+          maximum: S.optional(S.Number),
+          minimum: S.optional(S.Number),
+          type: S.String,
+        }),
+      ).annotate({
+        identifier:
+          "CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueCase3Items",
+      });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          default: S.optional(__S(416, __c13, 0)),
+          description: S.optional(S.String),
+          items: __S(423, __c13, 7),
+          maxItems: S.optional(S.Number),
+          minItems: S.optional(S.Number),
+          type: S.String,
+          ui_control: S.String.pipe(T.Body("ui:control")),
+          ui_description: S.optional(__S(418, __c13, 2).pipe(T.Body("ui:description"))),
+          ui_disabled: S.optional(__S(419, __c13, 3).pipe(T.Body("ui:disabled"))),
+          ui_formatted_value: S.optional(__S(417, __c13, 1).pipe(T.Body("ui:formatted-value"))),
+          ui_hidden: S.optional(__S(419, __c13, 3).pipe(T.Body("ui:hidden"))),
+          ui_label: S.optional(S.String.pipe(T.Body("ui:label"))),
+          ui_paid_only: S.optional(S.Boolean.pipe(T.Body("ui:paid-only"))),
+          ui_read_only: S.optional(__S(419, __c13, 3).pipe(T.Body("ui:read-only"))),
+          ui_steps: __S(416, __c13, 0).pipe(T.Body("ui:steps")),
+        }),
+      ).annotate({
+        identifier:
+          "CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueCase3",
+      });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.String),
+          disabled: S.optional(__S(419, __c13, 3)),
+          hidden: S.optional(__S(419, __c13, 3)),
+          label: S.String,
+          value: S.String,
+        }),
+      ).annotate({
+        identifier:
+          "CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueCase4UiOptionsItem",
+      });
+    case 10:
+      return S.Array(__S(425, __c13, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          default: S.optional(S.String),
+          description: S.optional(S.String),
+          enum: S.optional(__S(512, __c16, 0)),
+          maxLength: S.optional(S.Number),
+          minLength: S.optional(S.Number),
+          pattern: S.optional(S.String),
+          type: S.String,
+          ui_control: S.String.pipe(T.Body("ui:control")),
+          ui_description: S.optional(__S(418, __c13, 2).pipe(T.Body("ui:description"))),
+          ui_disabled: S.optional(__S(419, __c13, 3).pipe(T.Body("ui:disabled"))),
+          ui_formatted_value: S.optional(__S(417, __c13, 1).pipe(T.Body("ui:formatted-value"))),
+          ui_hidden: S.optional(__S(419, __c13, 3).pipe(T.Body("ui:hidden"))),
+          ui_label: S.optional(S.String.pipe(T.Body("ui:label"))),
+          ui_options: __S(426, __c13, 10).pipe(T.Body("ui:options")),
+          ui_paid_only: S.optional(S.Boolean.pipe(T.Body("ui:paid-only"))),
+          ui_placeholder: S.optional(S.String.pipe(T.Body("ui:placeholder"))),
+          ui_read_only: S.optional(__S(419, __c13, 3).pipe(T.Body("ui:read-only"))),
+        }),
+      ).annotate({
+        identifier:
+          "CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueCase4",
+      });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          default: S.optional(S.String),
+          description: S.optional(S.String),
+          enum: S.optional(__S(512, __c16, 0)),
+          maxLength: S.optional(S.Number),
+          minLength: S.optional(S.Number),
+          pattern: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({
+        identifier:
+          "CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueCase6Items",
+      });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          default: S.optional(__S(512, __c16, 0)),
+          description: S.optional(S.String),
+          example: S.optional(__S(512, __c16, 0)),
+          items: __S(428, __c13, 12),
+          maxItems: S.optional(S.Number),
+          minItems: S.optional(S.Number),
+          type: S.String,
+          ui_control: S.String.pipe(T.Body("ui:control")),
+          ui_description: S.optional(__S(418, __c13, 2).pipe(T.Body("ui:description"))),
+          ui_disabled: S.optional(__S(419, __c13, 3).pipe(T.Body("ui:disabled"))),
+          ui_formatted_value: S.optional(__S(417, __c13, 1).pipe(T.Body("ui:formatted-value"))),
+          ui_hidden: S.optional(__S(419, __c13, 3).pipe(T.Body("ui:hidden"))),
+          ui_label: S.optional(S.String.pipe(T.Body("ui:label"))),
+          ui_options: __S(426, __c13, 10).pipe(T.Body("ui:options")),
+          ui_paid_only: S.optional(S.Boolean.pipe(T.Body("ui:paid-only"))),
+          ui_placeholder: S.optional(S.String.pipe(T.Body("ui:placeholder"))),
+          ui_read_only: S.optional(__S(419, __c13, 3).pipe(T.Body("ui:read-only"))),
+        }),
+      ).annotate({
+        identifier:
+          "CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueCase6",
+      });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.String),
+          disabled: S.optional(__S(419, __c13, 3)),
+          hidden: S.optional(__S(419, __c13, 3)),
+          value: S.String,
+        }),
+      ).annotate({
+        identifier:
+          "CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueCase7UiOptionsItemCase2",
+      });
+    case 15:
+      return S.Union([__S(425, __c13, 9), S.String, __S(430, __c13, 14)]);
+    case 16:
+      return S.Array(__S(431, __c13, 15));
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          default: S.optional(S.String),
+          description: S.optional(S.String),
+          enum: S.optional(__S(512, __c16, 0)),
+          maxLength: S.optional(S.Number),
+          minLength: S.optional(S.Number),
+          pattern: S.optional(S.String),
+          type: S.String,
+          ui_control: S.String.pipe(T.Body("ui:control")),
+          ui_description: S.optional(__S(418, __c13, 2).pipe(T.Body("ui:description"))),
+          ui_disabled: S.optional(__S(419, __c13, 3).pipe(T.Body("ui:disabled"))),
+          ui_formatted_value: S.optional(__S(417, __c13, 1).pipe(T.Body("ui:formatted-value"))),
+          ui_hidden: S.optional(__S(419, __c13, 3).pipe(T.Body("ui:hidden"))),
+          ui_label: S.optional(S.String.pipe(T.Body("ui:label"))),
+          ui_options: __S(432, __c13, 16).pipe(T.Body("ui:options")),
+          ui_paid_only: S.optional(S.Boolean.pipe(T.Body("ui:paid-only"))),
+          ui_placeholder: S.optional(S.String.pipe(T.Body("ui:placeholder"))),
+          ui_read_only: S.optional(__S(419, __c13, 3).pipe(T.Body("ui:read-only"))),
+        }),
+      ).annotate({
+        identifier:
+          "CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueCase7",
+      });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          default: S.optional(__S(512, __c16, 0)),
+          description: S.optional(S.String),
+          example: S.optional(__S(512, __c16, 0)),
+          items: __S(428, __c13, 12),
+          maxItems: S.optional(S.Number),
+          minItems: S.optional(S.Number),
+          type: S.String,
+          ui_control: S.String.pipe(T.Body("ui:control")),
+          ui_description: S.optional(__S(418, __c13, 2).pipe(T.Body("ui:description"))),
+          ui_disabled: S.optional(__S(419, __c13, 3).pipe(T.Body("ui:disabled"))),
+          ui_formatted_value: S.optional(__S(417, __c13, 1).pipe(T.Body("ui:formatted-value"))),
+          ui_hidden: S.optional(__S(419, __c13, 3).pipe(T.Body("ui:hidden"))),
+          ui_label: S.optional(S.String.pipe(T.Body("ui:label"))),
+          ui_options: __S(432, __c13, 16).pipe(T.Body("ui:options")),
+          ui_paid_only: S.optional(S.Boolean.pipe(T.Body("ui:paid-only"))),
+          ui_placeholder: S.optional(S.String.pipe(T.Body("ui:placeholder"))),
+          ui_read_only: S.optional(__S(419, __c13, 3).pipe(T.Body("ui:read-only"))),
+        }),
+      ).annotate({
+        identifier:
+          "CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueCase8",
+      });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.String),
+          git_providers: S.optional(__S(288, __c9, 0).pipe(T.Body("git:providers"))),
+          type: S.String,
+          ui_control: S.String.pipe(T.Body("ui:control")),
+          ui_description: S.optional(__S(418, __c13, 2).pipe(T.Body("ui:description"))),
+          ui_disabled: S.optional(__S(419, __c13, 3).pipe(T.Body("ui:disabled"))),
+          ui_formatted_value: S.optional(__S(417, __c13, 1).pipe(T.Body("ui:formatted-value"))),
+          ui_hidden: S.optional(__S(419, __c13, 3).pipe(T.Body("ui:hidden"))),
+          ui_label: S.optional(S.String.pipe(T.Body("ui:label"))),
+          ui_paid_only: S.optional(S.Boolean.pipe(T.Body("ui:paid-only"))),
+          ui_placeholder: S.optional(S.String.pipe(T.Body("ui:placeholder"))),
+          ui_read_only: S.optional(__S(419, __c13, 3).pipe(T.Body("ui:read-only"))),
+        }),
+      ).annotate({
+        identifier:
+          "CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueCase11",
+      });
+    case 20:
+      return S.Union([
+        __S(420, __c13, 4),
+        __S(421, __c13, 5),
+        __S(422, __c13, 6),
+        __S(424, __c13, 8),
+        __S(427, __c13, 11),
+        __S(427, __c13, 11),
+        __S(429, __c13, 13),
+        __S(433, __c13, 17),
+        __S(434, __c13, 18),
+        __S(433, __c13, 17),
+        __S(420, __c13, 4),
+        __S(435, __c13, 19),
+      ]);
+    case 21:
+      return S.Record(S.String, __S(436, __c13, 20));
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          properties: __S(437, __c13, 21),
+          required: S.optional(__S(512, __c16, 0)),
+          type: S.String,
+          ui_order: S.optional(__S(512, __c16, 0).pipe(T.Body("ui:order"))),
+        }),
+      ).annotate({ identifier: "CreateIntegrationStoreDirectResponseStoreProductMetadataSchema" });
+    case 23:
       return S.suspend(() =>
         S.Struct({
           enabled: S.Boolean,
@@ -4932,7 +5420,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "CreateIntegrationStoreDirectResponseStoreProductRepl" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4942,7 +5430,7 @@ function __c13(j: number): any {
         }),
       ).annotate({ identifier: "CreateIntegrationStoreDirectResponseStoreBillingPlanDetailsItem" });
     case 1:
-      return S.Array(__S(416, __c13, 0));
+      return S.Array(__S(448, __c14, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -4951,17 +5439,17 @@ function __c13(j: number): any {
         }),
       ).annotate({ identifier: "CreateIntegrationStoreDirectResponseStoreBillingPlanQuoteItem" });
     case 3:
-      return S.Array(__S(418, __c13, 2));
+      return S.Array(__S(450, __c14, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           cost: S.optional(S.String),
           description: S.String,
-          details: S.optional(__S(417, __c13, 1)),
+          details: S.optional(__S(449, __c14, 1)),
           disabled: S.optional(S.Boolean),
           disabledReason: S.optional(S.String),
           effectiveDate: S.optional(S.String),
-          highlightedDetails: S.optional(__S(417, __c13, 1)),
+          highlightedDetails: S.optional(__S(449, __c14, 1)),
           id: S.String,
           initialCharge: S.optional(S.String),
           maximumAmount: S.optional(S.String),
@@ -4970,14 +5458,33 @@ function __c13(j: number): any {
           name: S.String,
           paymentMethodRequired: S.Boolean,
           preauthorizationAmount: S.optional(S.Number),
-          quote: S.optional(__S(419, __c13, 3)),
+          quote: S.optional(__S(451, __c14, 3)),
           scope: S.String,
           type: S.String,
         }),
       ).annotate({ identifier: "CreateIntegrationStoreDirectResponseStoreBillingPlan" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          href: S.optional(S.String),
+          level: S.String,
+          message: S.optional(S.String),
+          title: S.String,
+        }),
+      ).annotate({ identifier: "CreateIntegrationStoreDirectResponseStoreNotification" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4991,7 +5498,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "DeleteConfigurationRequest" });
   }
 }
-function __c15(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5012,16 +5519,16 @@ function __c15(j: number): any {
         ),
       ).annotate({ identifier: "GetBillingPlansRequest" });
     case 1:
-      return S.Array(__S(420, __c13, 4));
+      return S.Array(__S(452, __c14, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          plans: __S(481, __c15, 1),
+          plans: __S(577, __c18, 1),
         }),
       ).annotate({ identifier: "GetBillingPlansResponse" });
   }
 }
-function __c16(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5032,7 +5539,66 @@ function __c16(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/integrations/configuration/{id}", code: 200 })),
       ).annotate({ identifier: "GetConfigurationRequest" });
     case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() =>
+        S.Struct({
+          acceptedPoliciesInheritedFromInstallationId: S.optional(S.String),
+          canConfigureOpenTelemetry: S.optional(S.Boolean),
+          completedAt: S.optional(S.Number),
+          createdAt: S.Number,
+          customerDeleteRequestedAt: S.optional(S.NullOr(S.Number)),
+          deletedAt: S.optional(S.NullOr(S.Number)),
+          deleteRequestedAt: S.optional(S.NullOr(S.Number)),
+          disabledAt: S.optional(S.Number),
+          disabledReason: S.optional(S.String),
+          externalId: S.optional(S.String),
+          id: S.String,
+          installationType: S.optional(S.String),
+          integrationId: S.String,
+          notification: __S(480, __c15, 0),
+          ownerId: S.String,
+          projects: S.optional(__S(512, __c16, 0)),
+          projectSelection: S.String,
+          scopes: __S(512, __c16, 0),
+          slug: S.String,
+          source: S.optional(S.String),
+          status: S.optional(S.String),
+          teamId: S.optional(S.NullOr(S.String)),
+          type: S.String,
+          updatedAt: S.Number,
+          userId: S.String,
+        }),
+      ).annotate({ identifier: "GetConfigurationResponseBodyCase0" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          acceptedPoliciesInheritedFromInstallationId: S.optional(S.String),
+          completedAt: S.optional(S.Number),
+          createdAt: S.Number,
+          customerDeleteRequestedAt: S.optional(S.NullOr(S.Number)),
+          deletedAt: S.optional(S.NullOr(S.Number)),
+          deleteRequestedAt: S.optional(S.NullOr(S.Number)),
+          disabledAt: S.optional(S.Number),
+          disabledReason: S.optional(S.String),
+          externalId: S.optional(S.String),
+          id: S.String,
+          installationType: S.optional(S.String),
+          integrationId: S.String,
+          ownerId: S.String,
+          projects: S.optional(__S(512, __c16, 0)),
+          scopes: __S(512, __c16, 0),
+          slug: S.String,
+          source: S.optional(S.String),
+          status: S.optional(S.String),
+          teamId: S.optional(S.NullOr(S.String)),
+          type: S.String,
+          updatedAt: S.Number,
+          userId: S.String,
+        }),
+      ).annotate({ identifier: "GetConfigurationResponseBodyCase1" });
+    case 3:
+      return S.Union([__S(609, __c19, 1), __S(610, __c19, 2)]);
+    case 4:
+      return S.suspend(() => __S(611, __c19, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetConfigurationResponse",
       });
   }

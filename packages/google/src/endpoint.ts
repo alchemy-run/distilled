@@ -6,6 +6,7 @@
 
 import * as Config from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { baseUrlFromConfig } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -20,16 +21,11 @@ export class Endpoint
   extends /*@__PURE__*/ Context.Service<Endpoint, Option.Option<URL>>()("GCP::Endpoint") {}
 
 const parse = (endpoint: string): Effect.Effect<URL, ConfigError> => {
-  const url = URL.canParse(endpoint) ? new URL(endpoint) : undefined;
-  // `localhost:8085` parses as a URL with the scheme `localhost:`, so the
-  // scheme is checked too.
-  return url !== undefined && /^https?:$/.test(url.protocol)
-    ? Effect.succeed(url)
-    : Effect.fail(
-        new ConfigError({
-          message: `GCP endpoint override must be an absolute http(s) URL (e.g. http://localhost:8085), got ${JSON.stringify(String(endpoint))}`,
-        }),
-      );
+  const url = baseUrlFromConfig("GCP endpoint override", endpoint);
+  return typeof url === "string"
+    ? // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `baseUrlFromConfig` built this from a URL it parsed, so it parses again
+      Effect.succeed(new URL(url))
+    : Effect.fail(url);
 };
 
 /** `GOOGLE_API_ENDPOINT`; resolves `undefined` when unset. */

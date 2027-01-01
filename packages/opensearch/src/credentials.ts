@@ -26,6 +26,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -72,38 +73,42 @@ export class Credentials
     Effect.Effect<Config, SigV4CredentialsFailed>
   >()("OpenSearchCredentials") {}
 
-const layerOf = (config: Effect.Effect<Config, SigV4CredentialsFailed>): Layer.Layer<Credentials> =>
-  Layer.succeed(Credentials, config);
+const layerOf = (
+  givenEndpoint: string,
+  auth: Effect.Effect<Auth, SigV4CredentialsFailed>,
+): Layer.Layer<Credentials, ConfigError> =>
+  Layer.effect(
+    Credentials,
+    Effect.map(checkBaseUrl("OpenSearch endpoint", givenEndpoint), (endpoint) =>
+      Effect.map(auth, (auth) => ({ endpoint, auth })),
+    ),
+  );
 
 /** A cluster without authentication (no security plugin). */
-export const fromEndpoint = (config?: { readonly endpoint?: string }): Layer.Layer<Credentials> =>
-  layerOf(
-    Effect.succeed({ endpoint: config?.endpoint ?? DEFAULT_ENDPOINT, auth: { type: "none" } }),
-  );
+export const fromEndpoint = (config?: {
+  readonly endpoint?: string;
+}): Layer.Layer<Credentials, ConfigError> =>
+  layerOf(config?.endpoint ?? DEFAULT_ENDPOINT, Effect.succeed({ type: "none" }));
 
 /** HTTP basic auth with a security plugin user. */
 export const fromBasicAuth = (config: {
   readonly endpoint?: string;
   readonly username: string;
   readonly password: Redacted.Redacted<string>;
-}): Layer.Layer<Credentials> =>
+}): Layer.Layer<Credentials, ConfigError> =>
   layerOf(
-    Effect.succeed({
-      endpoint: config.endpoint ?? DEFAULT_ENDPOINT,
-      auth: { type: "basic", username: config.username, password: config.password },
-    }),
+    config.endpoint ?? DEFAULT_ENDPOINT,
+    Effect.succeed({ type: "basic", username: config.username, password: config.password }),
   );
 
 /** `Authorization: Bearer <token>`, for the security plugin's JWT authentication. */
 export const fromBearerToken = (config: {
   readonly endpoint?: string;
   readonly token: Redacted.Redacted<string>;
-}): Layer.Layer<Credentials> =>
+}): Layer.Layer<Credentials, ConfigError> =>
   layerOf(
-    Effect.succeed({
-      endpoint: config.endpoint ?? DEFAULT_ENDPOINT,
-      auth: { type: "bearer", token: config.token },
-    }),
+    config.endpoint ?? DEFAULT_ENDPOINT,
+    Effect.succeed({ type: "bearer", token: config.token }),
   );
 
 /**
@@ -118,7 +123,7 @@ export const fromSigV4 = (config: {
   readonly region: string;
   readonly service?: "es" | "aoss";
   readonly credentials: AwsCredentials | Effect.Effect<AwsCredentials, unknown>;
-}): Layer.Layer<Credentials> => {
+}): Layer.Layer<Credentials, ConfigError> => {
   const credentials = Effect.isEffect(config.credentials)
     ? Effect.mapError(
         config.credentials,
@@ -130,14 +135,12 @@ export const fromSigV4 = (config: {
       )
     : Effect.succeed(config.credentials);
   return layerOf(
+    config.endpoint,
     Effect.map(credentials, (keys) => ({
-      endpoint: config.endpoint,
-      auth: {
-        type: "sigv4",
-        service: config.service ?? "es",
-        region: config.region,
-        credentials: keys,
-      },
+      type: "sigv4",
+      service: config.service ?? "es",
+      region: config.region,
+      credentials: keys,
     })),
   );
 };
@@ -146,7 +149,10 @@ const optional = (name: string) => EffectConfig.option(EffectConfig.String(name)
 const optionalRedacted = (name: string) => EffectConfig.option(EffectConfig.Redacted(name));
 
 const fromEnv: Effect.Effect<Config, ConfigError> = /*@__PURE__*/ Effect.gen(function* () {
-  const endpoint = Option.getOrElse(yield* optional("OPENSEARCH_URL"), () => DEFAULT_ENDPOINT);
+  const endpoint = yield* checkBaseUrl(
+    "OPENSEARCH_URL",
+    Option.getOrElse(yield* optional("OPENSEARCH_URL"), () => DEFAULT_ENDPOINT),
+  );
 
   const awsService = Option.getOrUndefined(yield* optional("OPENSEARCH_AWS_SERVICE"));
   if (awsService !== undefined) {

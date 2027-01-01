@@ -10,6 +10,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -50,13 +51,18 @@ export class Credentials
     "LinearCredentials",
   ) {}
 
+const checked = (config: Config): Effect.Effect<Effect.Effect<Config>, ConfigError> =>
+  Effect.map(checkBaseUrl("Linear apiBaseUrl", config.apiBaseUrl), (apiBaseUrl) =>
+    Effect.succeed({ ...config, apiBaseUrl }),
+  );
+
 /** Build {@link Credentials} from an explicit token. */
 export const CredentialsFromToken = (config: {
   readonly token: Redacted.Redacted<string>;
   /** Defaults to `"apiKey"` (the bare `Authorization` header). */
   readonly tokenKind?: TokenKind | undefined;
   readonly apiBaseUrl?: string | undefined;
-}): Layer.Layer<Credentials> => Layer.succeed(Credentials, Effect.succeed(toConfig(config)));
+}): Layer.Layer<Credentials, ConfigError> => Layer.effect(Credentials, checked(toConfig(config)));
 
 const envConfig = /*@__PURE__*/ EffectConfig.all({
   apiKey: /*@__PURE__*/ EffectConfig.option(/*@__PURE__*/ EffectConfig.String("LINEAR_API_KEY")),
@@ -86,7 +92,7 @@ const MISSING_TOKEN = "LINEAR_API_KEY (or LINEAR_ACCESS_TOKEN) environment varia
  */
 export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.effect(
   Credentials,
-  /*@__PURE__*/ Effect.map(
+  /*@__PURE__*/ Effect.flatMap(
     /*@__PURE__*/ Effect.gen(function* () {
       const config = yield* envConfig.pipe(
         Effect.mapError(() => new ConfigError({ message: MISSING_TOKEN })),
@@ -107,6 +113,6 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
         apiBaseUrl: config.apiBaseUrl,
       } satisfies Config;
     }),
-    (config) => Effect.succeed(config),
+    checked,
   ),
 );

@@ -245,16 +245,7 @@ export type GetRefundsResponse = GetRefundsResponseBodyList;
 export interface GetRefundsViaPaymentIdRequest {
   paymentId: string;
 }
-export type Blockchain =
-  | "solana"
-  | "eth"
-  | "polygon"
-  | "base"
-  | "user"
-  | "arbitrum"
-  | "stellar"
-  | "monad"
-  | "tempo";
+export type Blockchain = "solana" | "eth" | "polygon" | "base" | "user" | "arbitrum" | "tempo";
 export type AvailabilityStatus = "Functional" | "Blocked" | "Override";
 export type AvailabilitySource = "duplicate_identity";
 export interface IAvailability {
@@ -571,8 +562,6 @@ export interface IMerchantStringSettlementAddresses {
   base?: string | undefined;
   user?: string | undefined;
   arbitrum?: string | undefined;
-  stellar?: string | undefined;
-  monad?: string | undefined;
   tempo?: string | undefined;
   isvAttestation?: SettlementWalletIsvAttestation | undefined;
   directVendor?: DirectVendorSettlement | undefined;
@@ -1742,8 +1731,6 @@ export interface PartialRecordBlockchainBoolean {
   base?: boolean | undefined;
   user?: boolean | undefined;
   arbitrum?: boolean | undefined;
-  stellar?: boolean | undefined;
-  monad?: boolean | undefined;
   tempo?: boolean | undefined;
 }
 export interface IMerchantStringWithdrawFeePayment {
@@ -1761,6 +1748,7 @@ export type CardNameMatchResult =
   | "not_supported";
 /** ANI/MAV results that block push to card. Unset blocks only NoMatch; Match never blocks. */
 export type IMerchantStringAniBlockedResultsList = Array<CardNameMatchResult>;
+export type IMerchantStringAniCheckoutBlockedResultsList = Array<CardNameMatchResult>;
 export type PayoutProviderOption = "aptpay" | "coinfx" | "checkbook" | "BRAID" | "brale" | "mock";
 export type IMerchantStringBankPayoutProviderList = Array<PayoutProviderOption>;
 export type IbanPayoutProvider = "merge" | "mock" | "ivy" | "conduit";
@@ -1939,7 +1927,14 @@ export interface PartialRecordCurrencyNumber {
   SSP?: number | undefined;
   VES?: number | undefined;
 }
-export type CardPayoutProvider = "aptpay" | "checkbook" | "shift4" | "citcon" | "crb" | "MOCK";
+export type CardPayoutProvider =
+  | "aptpay"
+  | "checkbook"
+  | "shift4"
+  | "citcon"
+  | "crb"
+  | "worldpay"
+  | "MOCK";
 export type IMerchantStringP2cPayoutProvidersList = Array<CardPayoutProvider>;
 export type PartialRecordCardPayoutProviderCardTypeArrayAptpayList = Array<CardType>;
 export type PartialRecordCardPayoutProviderCardTypeArrayCheckbookList = Array<CardType>;
@@ -2317,6 +2312,8 @@ export interface IMerchantString {
   requireAniCheck: boolean;
   /** ANI/MAV results that block push to card. Unset blocks only NoMatch; Match never blocks. */
   aniBlockedResults?: IMerchantStringAniBlockedResultsList | undefined;
+  requireCheckoutAniCheck?: boolean | undefined;
+  aniCheckoutBlockedResults?: IMerchantStringAniCheckoutBlockedResultsList | undefined;
   /** Opts AptPay push to card into credit cards; other providers stay debit-only. */
   allowCreditForPushToCard?: boolean | undefined;
   bankPayoutProvider?: IMerchantStringBankPayoutProviderList | undefined;
@@ -3033,6 +3030,12 @@ export interface SessionInfo {
   userAgent: string;
   endUserIp: string;
 }
+export type CardValidationProvider = "shift4" | "evervault";
+export interface ICardValidation {
+  result: CardNameMatchResult;
+  provider?: CardValidationProvider | undefined;
+  checkedAt: string;
+}
 export type NameMatchFailedCheck = "fullName" | "firstName" | "lastName";
 export type PanType = "DPAN" | "PAN" | "NetworkToken";
 /** How the Smart BIN node treated the processor order for a payment's first attempt. Same vocabulary as the `arm` column on `smart_bin_first_attempts`. `randomized` = training shuffle; `preserveOrder` = cost order kept (holdout, no issuer, fail-open, or a ranking that separated nothing); `reordered` = the ranking produced tiers and the cascade follows them. */
@@ -3557,6 +3560,7 @@ export type CardPaymentStatus =
   | "CHARGEBACK_WON"
   | "VOIDED";
 export interface IPaymentStringCardInfo {
+  cardValidation?: ICardValidation | undefined;
   nameMatchFailedCheck?: NameMatchFailedCheck | undefined;
   individualNameMatchThreshold?: number | undefined;
   nameMatchLastNameScore?: number | undefined;
@@ -3569,6 +3573,7 @@ export interface IPaymentStringCardInfo {
   smartBinReordered?: SmartBinArm | undefined;
   normalizedIssuer?: string | null | undefined;
   storedTransactionType?: StoredCardTransactionType | undefined;
+  nameCheckSaveSlow?: boolean | undefined;
   /** The decline came from Coinflow before the charge reached the card network. */
   declinedBeforeNetwork?: boolean | undefined;
   /** Mastercard merchant advice code returned with a decline. */
@@ -3947,7 +3952,6 @@ export type BlockchainETH = "eth";
 export type BlockchainPOLYGON = "polygon";
 export type BlockchainBASE = "base";
 export type BlockchainARBITRUM = "arbitrum";
-export type BlockchainMONAD = "monad";
 export type BlockchainTEMPO = "tempo";
 export type OperationalBlockchain =
   | BlockchainSOLANA
@@ -3955,7 +3959,6 @@ export type OperationalBlockchain =
   | BlockchainPOLYGON
   | BlockchainBASE
   | BlockchainARBITRUM
-  | BlockchainMONAD
   | BlockchainTEMPO;
 export type SettlementType = "Credits" | "USDC";
 export interface ISubscriptionPlanString {
@@ -4283,8 +4286,6 @@ export interface IMerchantMongooseTypesObjectIdSettlementAddresses {
   base?: string | undefined;
   user?: string | undefined;
   arbitrum?: string | undefined;
-  stellar?: string | undefined;
-  monad?: string | undefined;
   tempo?: string | undefined;
   isvAttestation?: SettlementWalletIsvAttestation | undefined;
   directVendor?: DirectVendorSettlement | undefined;
@@ -4329,6 +4330,8 @@ export type IMerchantMongooseTypesObjectIdBillingEmailsList = Array<string>;
 export type IMerchantMongooseTypesObjectIdWithdrawFeePayment = IMerchantStringWithdrawFeePayment;
 /** ANI/MAV results that block push to card. Unset blocks only NoMatch; Match never blocks. */
 export type IMerchantMongooseTypesObjectIdAniBlockedResultsList = Array<CardNameMatchResult>;
+export type IMerchantMongooseTypesObjectIdAniCheckoutBlockedResultsList =
+  Array<CardNameMatchResult>;
 export type IMerchantMongooseTypesObjectIdBankPayoutProviderList = Array<PayoutProviderOption>;
 export type IMerchantMongooseTypesObjectIdIbanPayoutProvidersList = Array<IbanPayoutProvider>;
 export type IMerchantMongooseTypesObjectIdSwiftPayoutProvidersList = Array<SwiftPayoutProvider>;
@@ -4438,6 +4441,10 @@ export interface IMerchantMongooseTypesObjectId {
   requireAniCheck: boolean;
   /** ANI/MAV results that block push to card. Unset blocks only NoMatch; Match never blocks. */
   aniBlockedResults?: IMerchantMongooseTypesObjectIdAniBlockedResultsList | undefined;
+  requireCheckoutAniCheck?: boolean | undefined;
+  aniCheckoutBlockedResults?:
+    | IMerchantMongooseTypesObjectIdAniCheckoutBlockedResultsList
+    | undefined;
   /** Opts AptPay push to card into credit cards; other providers stay debit-only. */
   allowCreditForPushToCard?: boolean | undefined;
   bankPayoutProvider?: IMerchantMongooseTypesObjectIdBankPayoutProviderList | undefined;
@@ -4633,6 +4640,7 @@ export type IPaymentMongooseTypesObjectIdMerchant = string | IMerchantMongooseTy
 export type IPaymentMongooseTypesObjectIdCardInfoProcessorModifiersList =
   Array<ProcessorModifierKind>;
 export interface IPaymentMongooseTypesObjectIdCardInfo {
+  cardValidation?: ICardValidation | undefined;
   nameMatchFailedCheck?: NameMatchFailedCheck | undefined;
   individualNameMatchThreshold?: number | undefined;
   nameMatchLastNameScore?: number | undefined;
@@ -4645,6 +4653,7 @@ export interface IPaymentMongooseTypesObjectIdCardInfo {
   smartBinReordered?: SmartBinArm | undefined;
   normalizedIssuer?: string | null | undefined;
   storedTransactionType?: StoredCardTransactionType | undefined;
+  nameCheckSaveSlow?: boolean | undefined;
   /** The decline came from Coinflow before the charge reached the card network. */
   declinedBeforeNetwork?: boolean | undefined;
   /** Mastercard merchant advice code returned with a decline. */

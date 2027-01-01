@@ -24,6 +24,7 @@ import { toBase64 } from "@distilled.cloud/core/base64";
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { baseUrlFromConfig } from "@distilled.cloud/core/protocol-http";
 import { reveal } from "@distilled.cloud/core/redacted";
 import { responseStatusOf } from "@distilled.cloud/core/response-status";
 import { lenient } from "@distilled.cloud/core/response-validation";
@@ -78,25 +79,18 @@ export const invalidNamespace = (namespace: string): string | undefined =>
     ? undefined
     : `Verified namespace must be a path such as /companies/<id>, got ${JSON.stringify(String(namespace))}`;
 
-const invalidBaseUrl = (baseUrl: string): string | undefined => {
-  const url = URL.parse(baseUrl);
-  return url !== null && (url.protocol === "https:" || url.protocol === "http:")
-    ? undefined
-    : `Verified base URL must be an http(s) URL, got ${JSON.stringify(String(baseUrl))}`;
-};
-
 /**
  * Check `config`: fails with `ConfigError` for a base URL that is not
  * http(s) or a namespace that is not a path. For a `Credentials` layer of
  * your own, for example one that rotates tokens.
  */
 export const check = (config: Config): Effect.Effect<Checked<Config>, ConfigError> => {
-  const invalid =
-    invalidBaseUrl(config.baseUrl) ??
-    (config.namespace === undefined ? undefined : invalidNamespace(config.namespace));
+  const baseUrl = baseUrlFromConfig("Verified base URL", config.baseUrl);
+  if (typeof baseUrl !== "string") return Effect.fail(baseUrl);
+  const invalid = config.namespace === undefined ? undefined : invalidNamespace(config.namespace);
   // The one place that says a Config is checked.
   return invalid === undefined
-    ? Effect.succeed({ ...config, baseUrl: config.baseUrl.replace(/\/+$/, "") } as Checked<Config>)
+    ? Effect.succeed({ ...config, baseUrl } as Checked<Config>)
     : Effect.fail(new ConfigError({ message: invalid }));
 };
 

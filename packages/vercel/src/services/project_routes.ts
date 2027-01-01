@@ -856,7 +856,7 @@ export interface GenerateRouteResponse {
 }
 export type GetRoutesRequestFilter = "rewrite" | "redirect" | "set_status" | "transform";
 export type GetRoutesRequestDiffCase1 = "only";
-export type GetRoutesRequestDiff = boolean | GetRoutesRequestDiffCase1;
+export type GetRoutesRequestDiff = boolean | GetRoutesRequestDiffCase1 | (string & {});
 export interface GetRoutesRequest {
   projectId: string;
   versionId?: string | undefined;
@@ -1836,7 +1836,7 @@ export const addRoute: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(97, __c3, 1) as any as S.Schema<AddRouteRequest>,
-  output: __S(103, __c3, 7) as any as S.Schema<AddRouteResponse>,
+  output: __S(98, __c3, 2) as any as S.Schema<AddRouteResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1853,8 +1853,8 @@ export const deleteRoutes: API.OperationMethod<
   DeleteRoutesError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<DeleteRoutesRequest>,
-  output: __S(257, __c8, 1) as any as S.Schema<DeleteRoutesResponse>,
+  input: __S(288, __c9, 0) as any as S.Schema<DeleteRoutesRequest>,
+  output: __S(289, __c9, 1) as any as S.Schema<DeleteRoutesResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1871,8 +1871,8 @@ export const editRoute: API.OperationMethod<
   EditRouteError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<EditRouteRequest>,
-  output: __S(294, __c9, 6) as any as S.Schema<EditRouteResponse>,
+  input: __S(320, __c10, 0) as any as S.Schema<EditRouteRequest>,
+  output: __S(321, __c10, 1) as any as S.Schema<EditRouteResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1889,8 +1889,8 @@ export const generateRoute: API.OperationMethod<
   GenerateRouteError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(328, __c10, 8) as any as S.Schema<GenerateRouteRequest>,
-  output: __S(337, __c10, 17) as any as S.Schema<GenerateRouteResponse>,
+  input: __S(360, __c11, 8) as any as S.Schema<GenerateRouteRequest>,
+  output: __S(369, __c11, 17) as any as S.Schema<GenerateRouteResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1907,8 +1907,8 @@ export const getRoutes: API.OperationMethod<
   GetRoutesError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<GetRoutesRequest>,
-  output: __S(353, __c11, 1) as any as S.Schema<GetRoutesResponse>,
+  input: __S(385, __c12, 1) as any as S.Schema<GetRoutesRequest>,
+  output: __S(392, __c12, 8) as any as S.Schema<GetRoutesResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1925,8 +1925,8 @@ export const getRouteVersions: API.OperationMethod<
   GetRouteVersionsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<GetRouteVersionsRequest>,
-  output: __S(386, __c12, 2) as any as S.Schema<GetRouteVersionsResponse>,
+  input: __S(416, __c13, 0) as any as S.Schema<GetRouteVersionsRequest>,
+  output: __S(418, __c13, 2) as any as S.Schema<GetRouteVersionsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -2044,58 +2044,9 @@ function __c3(j: number): any {
         }).pipe(T.Http({ method: "POST", uri: "/v1/projects/{projectId}/routes", code: 200 })),
       ).annotate({ identifier: "AddRouteRequest" });
     case 2:
-      return S.Array(S.Unknown);
-    case 3:
-      return S.Array(S.Unknown);
-    case 4:
-      return S.Array(S.Unknown);
-    case 5:
       return S.suspend(() =>
         S.Struct({
-          caseSensitive: S.optional(S.Boolean),
-          check: S.optional(S.Boolean),
-          continue: S.optional(S.Boolean),
-          dest: S.optional(S.String),
-          destination: S.optional(S.Unknown),
-          env: S.optional(__S(128, __c4, 0)),
-          has: S.optional(__S(98, __c3, 2)),
-          headers: S.optional(__S(193, __c6, 1)),
-          important: S.optional(S.Boolean),
-          locale: S.optional(__S(194, __c6, 2)),
-          methods: S.optional(__S(128, __c4, 0)),
-          middleware: S.optional(S.Number),
-          middlewarePath: S.optional(S.String),
-          middlewareRawSrc: S.optional(__S(128, __c4, 0)),
-          missing: S.optional(__S(99, __c3, 3)),
-          mitigate: S.optional(__S(195, __c6, 3)),
-          override: S.optional(S.Boolean),
-          respectOriginCacheControl: S.optional(S.Boolean),
-          source: S.optional(S.String),
-          src: S.String,
-          status: S.optional(S.Number),
-          statusCode: S.optional(S.Number),
-          transforms: S.optional(__S(100, __c3, 4)),
-        }),
-      ).annotate({ identifier: "AddRouteResponseRouteRoute" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.optional(S.String),
-          enabled: S.optional(S.Boolean),
-          id: S.String,
-          name: S.String,
-          rawDest: S.optional(S.String),
-          rawSrc: S.optional(S.String),
-          route: __S(101, __c3, 5),
-          routeType: S.optional(S.String),
-          srcSyntax: S.optional(S.String),
-          staged: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "AddRouteResponseRoute" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          route: __S(102, __c3, 6),
+          route: __S(277, __c8, 21),
           version: __S(160, __c5, 0),
         }),
       ).annotate({ identifier: "AddRouteResponse" });
@@ -2136,21 +2087,6 @@ function __c6(j: number): any {
           route: __S(228, __c7, 4),
         }),
       ).annotate({ identifier: "AddRouteRequestRoute" });
-    case 1:
-      return S.Record(S.String, S.String);
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          cookie: S.optional(S.String),
-          redirect: S.optional(__S(193, __c6, 1)),
-        }),
-      ).annotate({ identifier: "AddRouteResponseRouteRouteLocale" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.String,
-        }),
-      ).annotate({ identifier: "AddRouteResponseRouteRouteMitigate" });
   }
 }
 function __c7(j: number): any {
@@ -2198,6 +2134,166 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          path: S.optional(S.String),
+          service: S.String,
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AddRouteResponseRouteRouteDestinationCase1" });
+    case 1:
+      return S.Union([S.String, __S(256, __c8, 0)]);
+    case 2:
+      return S.Union([S.String, S.Number]);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          eq: S.optional(__S(258, __c8, 2)),
+          gt: S.optional(S.Number),
+          gte: S.optional(S.Number),
+          inc: S.optional(__S(128, __c4, 0)),
+          lt: S.optional(S.Number),
+          lte: S.optional(S.Number),
+          neq: S.optional(S.String),
+          ninc: S.optional(__S(128, __c4, 0)),
+          pre: S.optional(S.String),
+          re: S.optional(S.String),
+          suf: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AddRouteResponseRouteRouteHasItemCase0ValueCase1" });
+    case 4:
+      return S.Union([S.String, __S(259, __c8, 3)]);
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          value: __S(260, __c8, 4),
+        }),
+      ).annotate({ identifier: "AddRouteResponseRouteRouteHasItemCase0" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          type: S.String,
+          value: S.optional(__S(260, __c8, 4)),
+        }),
+      ).annotate({ identifier: "AddRouteResponseRouteRouteHasItemCase1" });
+    case 7:
+      return S.Union([__S(261, __c8, 5), __S(262, __c8, 6)]);
+    case 8:
+      return S.Array(__S(263, __c8, 7));
+    case 9:
+      return S.Record(S.String, S.String);
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          cookie: S.optional(S.String),
+          redirect: S.optional(__S(265, __c8, 9)),
+        }),
+      ).annotate({ identifier: "AddRouteResponseRouteRouteLocale" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+        }),
+      ).annotate({ identifier: "AddRouteResponseRouteRouteMitigate" });
+    case 12:
+      return S.Union([S.String, __S(128, __c4, 0)]);
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          eq: S.optional(__S(258, __c8, 2)),
+          gt: S.optional(S.Number),
+          gte: S.optional(S.Number),
+          inc: S.optional(__S(128, __c4, 0)),
+          lt: S.optional(S.Number),
+          lte: S.optional(S.Number),
+          neq: S.optional(S.String),
+          ninc: S.optional(__S(128, __c4, 0)),
+          pre: S.optional(S.String),
+          suf: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AddRouteResponseRouteRouteTransformsItemCase0TargetKeyCase1" });
+    case 14:
+      return S.Union([S.String, __S(269, __c8, 13)]);
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          key: __S(270, __c8, 14),
+        }),
+      ).annotate({ identifier: "AddRouteResponseRouteRouteTransformsItemCase0Target" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          args: S.optional(__S(268, __c8, 12)),
+          env: S.optional(__S(128, __c4, 0)),
+          op: S.String,
+          target: __S(271, __c8, 15),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "AddRouteResponseRouteRouteTransformsItemCase0" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          args: S.String,
+          env: S.optional(__S(128, __c4, 0)),
+          fallback: S.optional(S.Boolean),
+          op: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "AddRouteResponseRouteRouteTransformsItemCase1" });
+    case 18:
+      return S.Union([__S(272, __c8, 16), __S(273, __c8, 17)]);
+    case 19:
+      return S.Array(__S(274, __c8, 18));
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          caseSensitive: S.optional(S.Boolean),
+          check: S.optional(S.Boolean),
+          continue: S.optional(S.Boolean),
+          dest: S.optional(S.String),
+          destination: S.optional(__S(257, __c8, 1)),
+          env: S.optional(__S(128, __c4, 0)),
+          has: S.optional(__S(264, __c8, 8)),
+          headers: S.optional(__S(265, __c8, 9)),
+          important: S.optional(S.Boolean),
+          locale: S.optional(__S(266, __c8, 10)),
+          methods: S.optional(__S(128, __c4, 0)),
+          middleware: S.optional(S.Number),
+          middlewarePath: S.optional(S.String),
+          middlewareRawSrc: S.optional(__S(128, __c4, 0)),
+          missing: S.optional(__S(264, __c8, 8)),
+          mitigate: S.optional(__S(267, __c8, 11)),
+          override: S.optional(S.Boolean),
+          respectOriginCacheControl: S.optional(S.Boolean),
+          source: S.optional(S.String),
+          src: S.String,
+          status: S.optional(S.Number),
+          statusCode: S.optional(S.Number),
+          transforms: S.optional(__S(275, __c8, 19)),
+        }),
+      ).annotate({ identifier: "AddRouteResponseRouteRoute" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          id: S.String,
+          name: S.String,
+          rawDest: S.optional(S.String),
+          rawSrc: S.optional(S.String),
+          route: __S(276, __c8, 20),
+          routeType: S.optional(S.String),
+          srcSyntax: S.optional(S.String),
+          staged: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "AddRouteResponseRoute" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           projectId: S.String.pipe(T.Label()),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
@@ -2213,7 +2309,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "DeleteRoutesResponse" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2229,64 +2325,15 @@ function __c9(j: number): any {
         ),
       ).annotate({ identifier: "EditRouteRequest" });
     case 1:
-      return S.Array(S.Unknown);
-    case 2:
-      return S.Array(S.Unknown);
-    case 3:
-      return S.Array(S.Unknown);
-    case 4:
       return S.suspend(() =>
         S.Struct({
-          caseSensitive: S.optional(S.Boolean),
-          check: S.optional(S.Boolean),
-          continue: S.optional(S.Boolean),
-          dest: S.optional(S.String),
-          destination: S.optional(S.Unknown),
-          env: S.optional(__S(128, __c4, 0)),
-          has: S.optional(__S(289, __c9, 1)),
-          headers: S.optional(__S(193, __c6, 1)),
-          important: S.optional(S.Boolean),
-          locale: S.optional(__S(194, __c6, 2)),
-          methods: S.optional(__S(128, __c4, 0)),
-          middleware: S.optional(S.Number),
-          middlewarePath: S.optional(S.String),
-          middlewareRawSrc: S.optional(__S(128, __c4, 0)),
-          missing: S.optional(__S(290, __c9, 2)),
-          mitigate: S.optional(__S(195, __c6, 3)),
-          override: S.optional(S.Boolean),
-          respectOriginCacheControl: S.optional(S.Boolean),
-          source: S.optional(S.String),
-          src: S.String,
-          status: S.optional(S.Number),
-          statusCode: S.optional(S.Number),
-          transforms: S.optional(__S(291, __c9, 3)),
-        }),
-      ).annotate({ identifier: "EditRouteResponseRouteRoute" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.optional(S.String),
-          enabled: S.optional(S.Boolean),
-          id: S.String,
-          name: S.String,
-          rawDest: S.optional(S.String),
-          rawSrc: S.optional(S.String),
-          route: __S(292, __c9, 4),
-          routeType: S.optional(S.String),
-          srcSyntax: S.optional(S.String),
-          staged: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "EditRouteResponseRoute" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          route: S.optional(__S(293, __c9, 5)),
+          route: S.optional(__S(277, __c8, 21)),
           version: __S(160, __c5, 0),
         }),
       ).annotate({ identifier: "EditRouteResponse" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2306,7 +2353,7 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "GenerateRouteRequestCurrentRouteConditionsItem" });
     case 2:
-      return S.Array(__S(321, __c10, 1));
+      return S.Array(__S(353, __c11, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -2316,7 +2363,7 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "GenerateRouteRequestCurrentRouteActionsItemHeadersItem" });
     case 4:
-      return S.Array(__S(323, __c10, 3));
+      return S.Array(__S(355, __c11, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -2324,20 +2371,20 @@ function __c10(j: number): any {
           subType: S.optional(S.String),
           dest: S.optional(S.String),
           status: S.optional(S.Number),
-          headers: S.optional(__S(324, __c10, 4)),
+          headers: S.optional(__S(356, __c11, 4)),
         }),
       ).annotate({ identifier: "GenerateRouteRequestCurrentRouteActionsItem" });
     case 6:
-      return S.Array(__S(325, __c10, 5));
+      return S.Array(__S(357, __c11, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           description: S.optional(S.String),
-          pathCondition: __S(320, __c10, 0),
+          pathCondition: __S(352, __c11, 0),
           caseSensitive: S.optional(S.Boolean),
-          conditions: S.optional(__S(322, __c10, 2)),
-          actions: __S(326, __c10, 6),
+          conditions: S.optional(__S(354, __c11, 2)),
+          actions: __S(358, __c11, 6),
         }),
       ).annotate({ identifier: "GenerateRouteRequestCurrentRoute" });
     case 8:
@@ -2347,7 +2394,7 @@ function __c10(j: number): any {
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
           prompt: S.String,
-          currentRoute: S.optional(__S(327, __c10, 7)),
+          currentRoute: S.optional(__S(359, __c11, 7)),
         }).pipe(
           T.Http({ method: "POST", uri: "/v1/projects/{projectId}/routes/generate", code: 200 }),
         ),
@@ -2361,19 +2408,19 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "GenerateRouteResponseRouteActionsItemHeadersItem" });
     case 10:
-      return S.Array(__S(329, __c10, 9));
+      return S.Array(__S(361, __c11, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
           dest: S.optional(S.String),
-          headers: S.optional(__S(330, __c10, 10)),
+          headers: S.optional(__S(362, __c11, 10)),
           status: S.optional(S.Number),
           subType: S.optional(S.String),
           type: S.String,
         }),
       ).annotate({ identifier: "GenerateRouteResponseRouteActionsItem" });
     case 12:
-      return S.Array(__S(331, __c10, 11));
+      return S.Array(__S(363, __c11, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
@@ -2385,7 +2432,7 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "GenerateRouteResponseRouteConditionsItem" });
     case 14:
-      return S.Array(__S(333, __c10, 13));
+      return S.Array(__S(365, __c11, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
@@ -2396,44 +2443,80 @@ function __c10(j: number): any {
     case 16:
       return S.suspend(() =>
         S.Struct({
-          actions: __S(332, __c10, 12),
+          actions: __S(364, __c11, 12),
           caseSensitive: S.optional(S.Boolean),
-          conditions: S.optional(__S(334, __c10, 14)),
+          conditions: S.optional(__S(366, __c11, 14)),
           description: S.String,
           name: S.String,
-          pathCondition: __S(335, __c10, 15),
+          pathCondition: __S(367, __c11, 15),
         }),
       ).annotate({ identifier: "GenerateRouteResponseRoute" });
     case 17:
       return S.suspend(() =>
         S.Struct({
           error: S.optional(S.String),
-          route: S.optional(__S(336, __c10, 16)),
+          route: S.optional(__S(368, __c11, 16)),
         }),
       ).annotate({ identifier: "GenerateRouteResponse" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
+      return S.Union([S.Boolean, S.String]);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           projectId: S.String.pipe(T.Label()),
           versionId: S.optional(S.String.pipe(T.Query())),
           q: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          diff: S.optional(S.Unknown.pipe(T.Query())),
+          diff: S.optional(__S(384, __c12, 0).pipe(T.Query())),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/projects/{projectId}/routes", code: 200 })),
       ).annotate({ identifier: "GetRoutesRequest" });
-    case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+    case 2:
+      return S.Array(__S(277, __c8, 21));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          diffCount: S.Number,
+          routes: __S(386, __c12, 2),
+          version: __S(160, __c5, 0),
+        }),
+      ).annotate({ identifier: "GetRoutesResponseBodyCase1" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          routes: __S(386, __c12, 2),
+          version: __S(160, __c5, 0),
+        }),
+      ).annotate({ identifier: "GetRoutesResponseBodyCase2" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          currentRoutes: S.Number,
+          maxRoutes: S.Number,
+        }),
+      ).annotate({ identifier: "GetRoutesResponseBodyCase3Limit" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          limit: __S(389, __c12, 5),
+          routes: __S(386, __c12, 2),
+          version: __S(160, __c5, 0),
+        }),
+      ).annotate({ identifier: "GetRoutesResponseBodyCase3" });
+    case 7:
+      return S.Union([S.Unknown, __S(387, __c12, 3), __S(388, __c12, 4), __S(390, __c12, 6)]);
+    case 8:
+      return S.suspend(() => __S(391, __c12, 7).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetRoutesResponse",
       });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2450,7 +2533,7 @@ function __c12(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          versions: __S(385, __c12, 1),
+          versions: __S(417, __c13, 1),
         }),
       ).annotate({ identifier: "GetRouteVersionsResponse" });
   }

@@ -1,0 +1,63 @@
+{
+  "description": "Name the 404 of a missing Gradle snapshot, which the spec declares as a plain Not Found. Observed on 2026-12-04: `GET` and `DELETE /v1/organizations/{organizationId}/gradle_snapshots/{key}` for a missing key answered 404 `{\"message\":\"no Gradle snapshot under this key\"}`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#GradleSnapshotNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The organization has no Gradle snapshot under this key.",
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "message": {
+                "includes": "no Gradle snapshot under this key"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.limrun#GetOrganizationGradleSnapshot/errors",
+      "value": [
+        {
+          "target": "com.limrun#GradleSnapshotNotFound"
+        },
+        {
+          "target": "com.limrun#BadRequest"
+        },
+        {
+          "target": "com.limrun#Forbidden"
+        }
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.limrun#DeleteOrganizationGradleSnapshot/errors",
+      "value": [
+        {
+          "target": "com.limrun#GradleSnapshotNotFound"
+        },
+        {
+          "target": "com.limrun#BadRequest"
+        },
+        {
+          "target": "com.limrun#Forbidden"
+        },
+        {
+          "target": "com.limrun#Conflict"
+        }
+      ]
+    }
+  ]
+}

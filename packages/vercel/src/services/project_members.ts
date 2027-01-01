@@ -196,7 +196,7 @@ export const addProjectMember: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<AddProjectMemberRequest>,
-  output: __S(2, __c1, 0) as any as S.Schema<AddProjectMemberResponse>,
+  output: __S(8, __c1, 0) as any as S.Schema<AddProjectMemberResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -213,8 +213,8 @@ export const getProjectMembers: API.OperationMethod<
   GetProjectMembersError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c2, 0) as any as S.Schema<GetProjectMembersRequest>,
-  output: __S(5, __c2, 1) as any as S.Schema<GetProjectMembersResponse>,
+  input: __S(16, __c2, 0) as any as S.Schema<GetProjectMembersRequest>,
+  output: __S(22, __c2, 6) as any as S.Schema<GetProjectMembersResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -231,8 +231,8 @@ export const removeProjectMember: API.OperationMethod<
   RemoveProjectMemberError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6, __c3, 0) as any as S.Schema<RemoveProjectMemberRequest>,
-  output: __S(2, __c1, 0) as any as S.Schema<RemoveProjectMemberResponse>,
+  input: __S(24, __c3, 0) as any as S.Schema<RemoveProjectMemberRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<RemoveProjectMemberResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -283,7 +283,41 @@ function __c2(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/projects/{idOrName}/members", code: 200 })),
       ).annotate({ identifier: "GetProjectMembersRequest" });
     case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() =>
+        S.Struct({
+          avatar: S.optional(S.String),
+          computedProjectRole: S.String,
+          createdAt: S.Number,
+          email: S.String,
+          name: S.optional(S.String),
+          role: S.String,
+          teamRole: S.String,
+          uid: S.String,
+          username: S.String,
+        }),
+      ).annotate({ identifier: "GetProjectMembersResponseBodyCase1MembersItem" });
+    case 2:
+      return S.Array(__S(17, __c2, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.Number,
+          hasNext: S.Boolean,
+          next: S.NullOr(S.Number),
+          prev: S.NullOr(S.Number),
+        }),
+      ).annotate({ identifier: "GetProjectMembersResponseBodyCase1Pagination" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          members: __S(18, __c2, 2),
+          pagination: __S(19, __c2, 3),
+        }),
+      ).annotate({ identifier: "GetProjectMembersResponseBodyCase1" });
+    case 5:
+      return S.Union([S.Unknown, __S(20, __c2, 4)]);
+    case 6:
+      return S.suspend(() => __S(21, __c2, 5).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetProjectMembersResponse",
       });
   }

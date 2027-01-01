@@ -47,10 +47,7 @@ const datadogSpec: SdkSpec = {
   // Unions surface as TS type unions over an opaque schema — the REST
   // protocol passes union content through verbatim (wire names ARE the TS
   // names for Datadog), so no runtime case discrimination is needed.
-  union: ({ name, caseTargets, tsRef }) => [
-    `export type ${name} = ${caseTargets.map(tsRef).join(" | ") || "unknown"};`,
-    `export const ${name} = S.Unknown as any as S.Schema<${name}>;\n`,
-  ],
+  unionStyle: "untagged",
 
   paginationProfiles: {
     cursor: {

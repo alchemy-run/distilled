@@ -602,7 +602,7 @@ describe("data-plane protocol details", () => {
               check({
                 token: () => Effect.succeed(Redacted.make("arm-token")),
                 subscriptionId,
-                apiBaseUrl: "",
+                apiBaseUrl: "https://management.azure.com",
               }),
               (checked) =>
                 Effect.sync(() => {

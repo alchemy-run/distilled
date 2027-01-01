@@ -3,12 +3,11 @@
  * convert — the Limrun API's OpenAPI description → a Smithy JSON model in
  * .generated-specs.
  *
- * Limrun publishes no canonical OpenAPI document. Its public description is
- * the endpoint contract the official Go SDK keeps at
- * `testdata/openapi.yaml` (OpenAPI 3.0, YAML), mirrored verbatim at
- * `specs/spec-mirror-limrun/specs/openapi.yaml`. Its operations carry no
- * operationIds or tags, so the whole API is one model and one service
- * module, re-exported at the package root (`Limrun.listIosInstances`).
+ * Limrun publishes its OpenAPI 3.0 description at
+ * https://limrun.com/openapi.json, mirrored verbatim at
+ * `specs/spec-mirror-limrun/specs/openapi.json`. The whole API is one model
+ * and one service module, re-exported at the package root
+ * (`Limrun.listIosInstances`).
  *
  * Header parameters are on because instance updates require `If-Match`,
  * and the `ETag` response header is surfaced on instance gets so a caller
@@ -22,9 +21,9 @@
  * patches in `patches/macos/`.
  *
  * The token service's workload-identity exchange
- * (`manual-specs/sts.openapi.json`) is also undescribed upstream; it shares
- * `POST /v1/access_tokens` with the JSON access-token request, so it cannot
- * live in the mirrored model.
+ * (`manual-specs/sts.openapi.json`) shares `POST /v1/access_tokens` with the
+ * JSON access-token request, which the mirrored model keeps, and it takes no
+ * API key, so it is its own model.
  *
  * The messages of a macOS instance's signaling and tunnel WebSockets are
  * listed in `manual-specs/<name>.messages.json` and become a model each, with
@@ -37,7 +36,6 @@ import { convertMessagesToSmithy } from "@distilled.cloud/dev/codegen/messages";
 import { writeModel } from "@distilled.cloud/dev/codegen/models";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
 import { finalizeConvert } from "@distilled.cloud/dev/codegen/patches";
-import { parse as parseYaml } from "yaml";
 
 const root = path.resolve(import.meta.dirname, "..");
 
@@ -46,7 +44,7 @@ await runOpenApiConvert({
   specs: [
     {
       name: "limrun",
-      specPath: "specs/spec-mirror-limrun/specs/openapi.yaml",
+      specPath: "specs/spec-mirror-limrun/specs/openapi.json",
     },
     {
       name: "macos",
@@ -74,26 +72,70 @@ await runOpenApiConvert({
       },
     },
   ],
-  parse: (text) => parseYaml(text),
   options: {
     namespace: "com.limrun",
     serviceName: "Limrun",
     headerParams: true,
     responseHeaders: ["ETag"],
-    // Irregular names, keyed by `METHOD path`; the rest are verbNoun. Names
-    // follow the official TypeScript SDK's methods where the path reads
-    // otherwise (`assets.getOrCreate` is a PUT upsert by name,
-    // `accessTokens.revoke`, `analytics.getInstances`).
+    // Keyed by `METHOD path`. The spec's ids carry a `V1` suffix on some
+    // routes, `Organization` on every organization route, and `IOS`/`MacOS`;
+    // these leave the three out.
     operationNames: {
-      "PUT /v1/assets": "putAsset",
+      "DELETE /v1/access_tokens": "revokeCurrentAccessToken",
       "DELETE /v1/access_tokens/{tokenId}": "revokeAccessToken",
       "GET /v1/analytics/instances": "getInstanceAnalytics",
+      "GET /v1/whoami": "getWhoAmI",
+      "PUT /v1/assets": "putAsset",
+      "POST /v1/assets/{assetId}/multipart/abort": "abortAssetMultipartUpload",
+      "POST /v1/assets/{assetId}/multipart/complete": "completeAssetMultipartUpload",
+      "GET /v1/android_instances": "listAndroidInstances",
+      "POST /v1/android_instances": "createAndroidInstance",
+      "GET /v1/android_instances/{id}": "getAndroidInstance",
+      "PATCH /v1/android_instances/{id}": "updateAndroidInstance",
+      "DELETE /v1/android_instances/{id}": "deleteAndroidInstance",
+      "GET /v1/ios_instances": "listIosInstances",
+      "POST /v1/ios_instances": "createIosInstance",
+      "GET /v1/ios_instances/{id}": "getIosInstance",
+      "PATCH /v1/ios_instances/{id}": "updateIosInstance",
+      "DELETE /v1/ios_instances/{id}": "deleteIosInstance",
+      "GET /v1/ios_instances/{id}/session_artifacts": "listIosInstanceSessionArtifacts",
+      "GET /v1/ios_instances/{id}/snapshot": "getIosInstanceSnapshot",
+      "POST /v1/ios_instances/{id}/device_state/ready": "completeIosInstanceDeviceStatePreparation",
+      "GET /v1/macos_instances": "listMacosInstances",
+      "POST /v1/macos_instances": "createMacosInstance",
+      "GET /v1/macos_instances/{id}": "getMacosInstance",
+      "PATCH /v1/macos_instances/{id}": "updateMacosInstance",
+      "DELETE /v1/macos_instances/{id}": "deleteMacosInstance",
+      "GET /v1/macos_instances/{id}/session_artifacts": "listMacosInstanceSessionArtifacts",
+      "GET /v1/macos_instances/{id}/snapshot": "getMacosInstanceSnapshot",
+      "PUT /v1/gradle_instances/{id}/snapshot": "putGradleInstanceSnapshot",
+      "PUT /v1/xcode_instances/{id}/cache": "putXcodeInstanceCache",
+      "GET /v1/xcode_instances/{id}/bazel_build_logs": "listXcodeInstanceBazelBuildLogs",
+      "GET /v1/organizations/{organizationId}/gradle_snapshots": "listGradleSnapshots",
+      "GET /v1/organizations/{organizationId}/gradle_snapshots/{key}": "getGradleSnapshot",
+      "DELETE /v1/organizations/{organizationId}/gradle_snapshots/{key}": "deleteGradleSnapshot",
       "GET /v1/organizations/{organizationId}/ios_snapshots": "listIosSnapshots",
       "GET /v1/organizations/{organizationId}/ios_snapshots/{key}": "getIosSnapshot",
       "DELETE /v1/organizations/{organizationId}/ios_snapshots/{key}": "deleteIosSnapshot",
       "GET /v1/organizations/{organizationId}/xcode_snapshots": "listXcodeSnapshots",
       "GET /v1/organizations/{organizationId}/xcode_snapshots/{key}": "getXcodeSnapshot",
       "DELETE /v1/organizations/{organizationId}/xcode_snapshots/{key}": "deleteXcodeSnapshot",
+      "GET /v1/organizations/{organizationId}/secrets": "listSecrets",
+      "GET /v1/organizations/{organizationId}/secrets/{secretId}": "getSecret",
+      "DELETE /v1/organizations/{organizationId}/secrets/{secretId}": "deleteSecret",
+      "GET /v1/organizations/{organizationId}/node_pools": "listNodePools",
+      "POST /v1/organizations/{organizationId}/node_pools": "createNodePool",
+      "PATCH /v1/organizations/{organizationId}/node_pools/{id}": "updateNodePool",
+      "DELETE /v1/organizations/{organizationId}/node_pools/{id}": "deleteNodePool",
+      "GET /v1/organizations/{organizationId}/proxies": "listProxies",
+      "POST /v1/organizations/{organizationId}/proxies": "createProxy",
+      "PATCH /v1/organizations/{organizationId}/proxies/{id}": "updateProxy",
+      "DELETE /v1/organizations/{organizationId}/proxies/{id}": "deleteProxy",
+      "GET /v1/organizations/{organizationId}/tunnels": "listTunnels",
+      "POST /v1/organizations/{organizationId}/tunnels": "createTunnel",
+      "PATCH /v1/organizations/{organizationId}/tunnels/{id}": "updateTunnel",
+      "DELETE /v1/organizations/{organizationId}/tunnels/{id}": "deleteTunnel",
+      "POST /v1/organizations/{organizationId}/tunnels/{id}/token": "rotateTunnelToken",
     },
   },
 });

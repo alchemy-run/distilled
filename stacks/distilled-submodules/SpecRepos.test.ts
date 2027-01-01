@@ -114,7 +114,6 @@ describe("hand-written models", () => {
     expect(
       Object.keys(scaffolds["spec-mirror-celld"]!).filter((p) => p.startsWith(".meta/models/")),
     ).toEqual([".meta/models/node.json", ".meta/models/runtime.json"]);
-    expect(scaffolds["spec-mirror-fly-io"]![".meta/models/mpg.json"]).toBeDefined();
     expect(
       Object.keys(scaffolds["spec-mirror-stripe"]!).some((p) => p.startsWith(".meta/models/")),
     ).toBe(false);

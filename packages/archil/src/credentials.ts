@@ -16,6 +16,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -63,7 +64,7 @@ const resolveBaseUrl = (
   region: Region | undefined,
   apiBaseUrl: string | undefined,
 ): Effect.Effect<string, ConfigError> => {
-  if (apiBaseUrl) return Effect.succeed(apiBaseUrl);
+  if (apiBaseUrl) return checkBaseUrl("Archil apiBaseUrl", apiBaseUrl);
   const url = controlPlaneUrl(region ?? DEFAULT_REGION);
   return url
     ? Effect.succeed(url)

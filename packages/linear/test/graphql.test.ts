@@ -249,7 +249,9 @@ describe("Linear Query SDK", () => {
     const live = (tokenKind: TokenKind) =>
       GraphQLLive.pipe(
         Layer.provideMerge(http),
-        Layer.provideMerge(CredentialsFromToken({ token: Redacted.make("k"), tokenKind })),
+        Layer.provideMerge(
+          Layer.orDie(CredentialsFromToken({ token: Redacted.make("k"), tokenKind })),
+        ),
       );
 
     const apiKey = await failure(getTeam("t1"), live("apiKey"));
@@ -277,7 +279,7 @@ describe("Linear Query SDK", () => {
       GraphQLLive.pipe(
         Layer.provideMerge(http),
         Layer.provideMerge(
-          CredentialsFromToken({ token: Redacted.make("k"), tokenKind: "apiKey" }),
+          Layer.orDie(CredentialsFromToken({ token: Redacted.make("k"), tokenKind: "apiKey" })),
         ),
       ),
     );

@@ -74,7 +74,7 @@ const spec: SdkSpec = {
   // `mode: "cursor"` on snapshot lists.
   paginationProfileFor: (trait) => (trait.mode === "keyset" ? "keyset" : "cursor"),
 
-  sourceNote: ".generated-specs (specs/spec-mirror-limrun/specs/openapi.yaml)",
+  sourceNote: ".generated-specs (specs/spec-mirror-limrun/specs/openapi.json)",
 
   operationDecl: {
     contextType: "LimrunOpContext",

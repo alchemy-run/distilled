@@ -33,7 +33,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
-import { encodeLabel } from "@distilled.cloud/core/protocol-http";
+import { checkBaseUrl, encodeLabel } from "@distilled.cloud/core/protocol-http";
 import * as Send from "@distilled.cloud/core/send";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Clock from "effect/Clock";
@@ -308,12 +308,17 @@ const tokenEndpoint = (
   tenantId: string,
 ): Effect.Effect<string, ConfigError> =>
   encodeLabel("tenantId", tenantId).pipe(
-    Effect.map((tenant) => `${authorityHost.replace(/\/+$/, "")}/${tenant}/oauth2/v2.0/token`),
     Effect.mapError(
       () =>
         new ConfigError({
           message: `The configured tenantId ${JSON.stringify(String(tenantId))} cannot be a URL path segment`,
         }),
+    ),
+    Effect.flatMap((tenant) =>
+      Effect.map(
+        checkBaseUrl("Azure authorityHost", authorityHost),
+        (authority) => `${authority}/${tenant}/oauth2/v2.0/token`,
+      ),
     ),
   );
 

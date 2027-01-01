@@ -186,9 +186,9 @@ const wire = (cursor: number): Duplex.Wire<ProcessError> => {
     onUnreadable: ({ body }) =>
       new ProcessError({
         message:
-          typeof body === "string"
-            ? `Invalid process event frame: ${body.slice(0, 200)}`
-            : "Process message can't be sent",
+          body === undefined
+            ? "Process message can't be sent"
+            : `Invalid process event frame: ${String(Redacted.value(body)).slice(0, 200)}`,
       }),
     write: (message) => {
       if (message._tag === "Request") waiting = message.id;

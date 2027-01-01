@@ -217,7 +217,8 @@ export type BetaClearThinking20251015KeepCase1 = "all";
 /** Number of most recent assistant turns to keep thinking blocks for. Older turns will have their thinking blocks removed. */
 export type BetaClearThinking20251015Keep =
   | BetaClearThinking20251015KeepCase0
-  | BetaClearThinking20251015KeepCase1;
+  | BetaClearThinking20251015KeepCase1
+  | (string & {});
 export type BetaClearThinking20251015Type = "clear_thinking_20251015";
 export interface BetaClearThinking20251015 {
   /** Number of most recent assistant turns to keep thinking blocks for. Older turns will have their thinking blocks removed. */
@@ -2291,7 +2292,9 @@ export interface BetaFallbackCreditTokenParam {
   token: Redacted.Redacted<string>;
 }
 /** The `fallback_credit_token` from a prior refusal's `stop_details`. When a preceding request was refused and returned a `fallback_credit_token`, pass that code here on the retry to have the retry's cache-creation tokens for the prefix that was warm on the refused model billed at the cache-read rate. Must be redeemed by the same organization and workspace, with the same request body (optionally extended by one appended `assistant` message whose content is the partial text -- with any trailing whitespace stripped from the final text block -- and paired server-tool blocks streamed before the refusal; the appended-assistant form is not available for requests with `output_format` set or forced `tool_choice`), on an eligible fallback model, on the same platform, and within 5 minutes of the refusal; a mismatch is a 400. A token minted mid-server-tool-loop whose partial content was continuable may only be redeemed with the appended-assistant form -- if an exact-body retry is rejected with a 400 saying the token must be redeemed by continuing the partial response, retry with the appended-assistant form instead. When the appended-assistant form is used on a model that otherwise disallows assistant-turn prefill, this token also authorizes that one prefill. */
-export type CreateMessageRequestFallbackCreditToken = string | BetaFallbackCreditTokenParam;
+export type CreateMessageRequestFallbackCreditToken =
+  | Redacted.Redacted<string>
+  | BetaFallbackCreditTokenParam;
 export type BetaFallbackConfigV2Thinking =
   | BetaThinkingConfigEnabled
   | BetaThinkingConfigDisabled
@@ -2315,7 +2318,8 @@ export type CreateMessageRequestFallbacksCase1 = "default";
 /** Opt-in server-side retry on one or more substitute models when the requested model declines for policy reasons. Tried in order: if the first entry also declines, the second is tried, and so on. Some models don't support fallbacks; on those models, a list of fallback models returns a 400 error. See [Server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#server-side-fallback). The string "default" requests the requested model's server-defined default fallback configuration. On a model that doesn't support fallbacks, the request runs on the requested model alone, so a declined request stays declined. */
 export type CreateMessageRequestFallbacks =
   | CreateMessageRequestFallbacksCase0List
-  | CreateMessageRequestFallbacksCase1;
+  | CreateMessageRequestFallbacksCase1
+  | (string & {});
 /** MCP servers to be utilized in this request */
 export type CreateMessageRequestMcpServersList = Array<BetaRequestMCPServerURLDefinition>;
 export interface BetaMetadata {
@@ -3663,13 +3667,16 @@ export type BetaCreateMessageParamsMessagesList = Array<BetaInputMessageUnion>;
 /** Container identifier for reuse across requests. */
 export type BetaCreateMessageParamsContainer = BetaContainerParams | string;
 /** The `fallback_credit_token` from a prior refusal's `stop_details`. When a preceding request was refused and returned a `fallback_credit_token`, pass that code here on the retry to have the retry's cache-creation tokens for the prefix that was warm on the refused model billed at the cache-read rate. Must be redeemed by the same organization and workspace, with the same request body (optionally extended by one appended `assistant` message whose content is the partial text -- with any trailing whitespace stripped from the final text block -- and paired server-tool blocks streamed before the refusal; the appended-assistant form is not available for requests with `output_format` set or forced `tool_choice`), on an eligible fallback model, on the same platform, and within 5 minutes of the refusal; a mismatch is a 400. A token minted mid-server-tool-loop whose partial content was continuable may only be redeemed with the appended-assistant form -- if an exact-body retry is rejected with a 400 saying the token must be redeemed by continuing the partial response, retry with the appended-assistant form instead. When the appended-assistant form is used on a model that otherwise disallows assistant-turn prefill, this token also authorizes that one prefill. */
-export type BetaCreateMessageParamsFallbackCreditToken = string | BetaFallbackCreditTokenParam;
+export type BetaCreateMessageParamsFallbackCreditToken =
+  | Redacted.Redacted<string>
+  | BetaFallbackCreditTokenParam;
 export type BetaCreateMessageParamsFallbacksCase0List = Array<BetaFallbackConfigV2>;
 export type BetaCreateMessageParamsFallbacksCase1 = "default";
 /** Opt-in server-side retry on one or more substitute models when the requested model declines for policy reasons. Tried in order: if the first entry also declines, the second is tried, and so on. Some models don't support fallbacks; on those models, a list of fallback models returns a 400 error. See [Server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#server-side-fallback). The string "default" requests the requested model's server-defined default fallback configuration. On a model that doesn't support fallbacks, the request runs on the requested model alone, so a declined request stays declined. */
 export type BetaCreateMessageParamsFallbacks =
   | BetaCreateMessageParamsFallbacksCase0List
-  | BetaCreateMessageParamsFallbacksCase1;
+  | BetaCreateMessageParamsFallbacksCase1
+  | (string & {});
 /** MCP servers to be utilized in this request */
 export type BetaCreateMessageParamsMcpServersList = Array<BetaRequestMCPServerURLDefinition>;
 /** Determines whether to use priority capacity (if available) or standard capacity for this request. Anthropic offers different levels of service for your API requests. See [service-tiers](https://platform.claude.com/docs/en/api/service-tiers) for details. */
@@ -3855,8 +3862,8 @@ export const countMessageTokens: API.OperationMethod<
   CountMessageTokensError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(97, __c3, 1) as any as S.Schema<CountMessageTokensRequest>,
-  output: __S(99, __c3, 3) as any as S.Schema<BetaCountMessageTokensResponse>,
+  input: __S(96, __c3, 0) as any as S.Schema<CountMessageTokensRequest>,
+  output: __S(98, __c3, 2) as any as S.Schema<BetaCountMessageTokensResponse>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -3874,14 +3881,14 @@ export const createMessage: API.StreamableOperationMethod<
   AnthropicOpContext,
   BetaMessageStreamEvent
 > = /*@__PURE__*/ API.makeStreamable(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<CreateMessageRequest>,
-  output: __S(176, __c5, 16) as any as S.Schema<BetaMessage>,
+  input: __S(320, __c10, 0) as any as S.Schema<CreateMessageRequest>,
+  output: __S(415, __c12, 31) as any as S.Schema<BetaMessage>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
   retry: Retry.Retry,
   framing: T.sse,
-  items: S.Unknown,
+  items: __S(430, __c13, 14),
   streamInput: { stream: true },
   telemetry: TELEMETRY,
   span: "CreateMessage",
@@ -3895,7 +3902,7 @@ export const createMessageBatch: API.OperationMethod<
   CreateMessageBatchError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(227, __c7, 3) as any as S.Schema<CreateMessageBatchRequest>,
+  input: __S(483, __c15, 3) as any as S.Schema<CreateMessageBatchRequest>,
   output: __S(65, __c2, 1) as any as S.Schema<BetaMessageBatch>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
@@ -3913,8 +3920,8 @@ export const deleteMessageBatch: API.OperationMethod<
   DeleteMessageBatchError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<DeleteMessageBatchRequest>,
-  output: __S(257, __c8, 1) as any as S.Schema<BetaDeleteMessageBatchResponse>,
+  input: __S(512, __c16, 0) as any as S.Schema<DeleteMessageBatchRequest>,
+  output: __S(513, __c16, 1) as any as S.Schema<BetaDeleteMessageBatchResponse>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -3931,7 +3938,7 @@ export const getMessageBatch: API.OperationMethod<
   GetMessageBatchError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<GetMessageBatchRequest>,
+  input: __S(544, __c17, 0) as any as S.Schema<GetMessageBatchRequest>,
   output: __S(65, __c2, 1) as any as S.Schema<BetaMessageBatch>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
@@ -3949,8 +3956,8 @@ export const getMessageBatchResults: API.OperationMethod<
   GetMessageBatchResultsError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<GetMessageBatchResultsRequest>,
-  output: __S(321, __c10, 1) as any as S.Schema<GetMessageBatchResultsResponse>,
+  input: __S(576, __c18, 0) as any as S.Schema<GetMessageBatchResultsRequest>,
+  output: __S(577, __c18, 1) as any as S.Schema<GetMessageBatchResultsResponse>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -3969,8 +3976,8 @@ export const listMessageBatches: API.PaginatedOperationMethod<
   BetaMessageBatch
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(352, __c11, 0) as any as S.Schema<ListMessageBatchesRequest>,
-    output: __S(354, __c11, 2) as any as S.Schema<BetaListResponseMessageBatch>,
+    input: __S(608, __c19, 0) as any as S.Schema<ListMessageBatchesRequest>,
+    output: __S(610, __c19, 2) as any as S.Schema<BetaListResponseMessageBatch>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -4047,8 +4054,6 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
-    case 1:
       return S.suspend(() =>
         S.Struct({
           anthropicBeta: S.optional(__S(32, __c1, 0).pipe(T.Header("anthropic-beta"))),
@@ -4058,30 +4063,30 @@ function __c3(j: number): any {
           billing_policy: S.optional(S.NullOr(__S(128, __c4, 0))),
           cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
           compaction: S.optional(S.NullOr(__S(130, __c4, 2))),
-          context_management: S.optional(S.NullOr(__S(133, __c4, 5))),
-          mcp_servers: S.optional(__S(136, __c4, 8)),
-          messages: __S(138, __c4, 10),
+          context_management: S.optional(S.NullOr(__S(143, __c4, 15))),
+          mcp_servers: S.optional(__S(146, __c4, 18)),
+          messages: __S(283, __c8, 27),
           model: S.String,
-          output_config: S.optional(__S(141, __c4, 13)),
-          output_format: S.optional(S.NullOr(__S(139, __c4, 11))),
-          resumption: S.optional(S.NullOr(S.Unknown)),
+          output_config: S.optional(__S(286, __c8, 30)),
+          output_format: S.optional(S.NullOr(__S(284, __c8, 28))),
+          resumption: S.optional(S.NullOr(__S(288, __c9, 0))),
           speed: S.optional(S.NullOr(S.String)),
-          system: S.optional(S.Unknown),
-          thinking: S.optional(S.Unknown),
-          tool_choice: S.optional(S.Unknown),
-          tools: S.optional(__S(96, __c3, 0)),
+          system: S.optional(__S(289, __c9, 1)),
+          thinking: S.optional(__S(293, __c9, 5)),
+          tool_choice: S.optional(__S(296, __c9, 8)),
+          tools: S.optional(__S(297, __c9, 9)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/messages/count_tokens", code: 200 })),
       ).annotate({ identifier: "CountMessageTokensRequest" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           original_input_tokens: S.Number,
         }),
       ).annotate({ identifier: "BetaContextManagementResponse" });
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          context_management: S.NullOr(__S(98, __c3, 2)),
+          context_management: S.NullOr(__S(97, __c3, 1)),
           input_tokens: S.Number,
         }),
       ).annotate({ identifier: "BetaCountMessageTokensResponse" });
@@ -4111,61 +4116,188 @@ function __c4(j: number): any {
         }),
       ).annotate({ identifier: "BetaSummarizeCompaction" });
     case 3:
-      return S.Array(S.String);
-    case 4:
-      return S.Array(S.Unknown);
-    case 5:
       return S.suspend(() =>
         S.Struct({
-          edits: S.optional(__S(132, __c4, 4)),
+          type: S.String,
+          value: S.Number,
+        }),
+      ).annotate({ identifier: "BetaInputTokensClearAtLeast" });
+    case 4:
+      return S.Array(S.String);
+    case 5:
+      return S.Union([S.Boolean, __S(132, __c4, 4)]);
+    case 6:
+      return S.Union([__S(131, __c4, 3), __S(131, __c4, 3)]);
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          clear_at_least: S.optional(S.NullOr(__S(131, __c4, 3))),
+          clear_tool_inputs: S.optional(S.NullOr(__S(133, __c4, 5))),
+          exclude_tools: S.optional(S.NullOr(__S(132, __c4, 4))),
+          keep: S.optional(__S(131, __c4, 3)),
+          trigger: S.optional(__S(134, __c4, 6)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaClearToolUses20250919" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaAllThinkingTurns" });
+    case 9:
+      return S.Union([__S(131, __c4, 3), __S(136, __c4, 8)]);
+    case 10:
+      return S.Union([__S(137, __c4, 9), S.String]);
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          keep: S.optional(__S(138, __c4, 10)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaClearThinking20251015" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          instructions: S.optional(S.NullOr(S.String)),
+          pause_after_compaction: S.optional(S.Boolean),
+          trigger: S.optional(S.NullOr(__S(131, __c4, 3))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaCompact20260112" });
+    case 13:
+      return S.Union([__S(135, __c4, 7), __S(139, __c4, 11), __S(140, __c4, 12)]);
+    case 14:
+      return S.Array(__S(141, __c4, 13));
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          edits: S.optional(__S(142, __c4, 14)),
         }),
       ).annotate({ identifier: "BetaContextManagementConfig" });
-    case 6:
+    case 16:
       return S.suspend(() =>
         S.Struct({
-          allowed_tools: S.optional(S.NullOr(__S(131, __c4, 3))),
+          allowed_tools: S.optional(S.NullOr(__S(132, __c4, 4))),
           enabled: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "BetaRequestMCPServerToolConfiguration" });
-    case 7:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           authorization_token: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           name: S.String,
-          tool_configuration: S.optional(S.NullOr(__S(134, __c4, 6))),
+          tool_configuration: S.optional(S.NullOr(__S(144, __c4, 16))),
           type: S.String,
           url: S.String,
         }),
       ).annotate({ identifier: "BetaRequestMCPServerURLDefinition" });
-    case 8:
-      return S.Array(__S(135, __c4, 7));
-    case 9:
-      return S.Record(S.String, S.Unknown);
-    case 10:
-      return S.Array(S.Unknown);
-    case 11:
+    case 18:
+      return S.Array(__S(145, __c4, 17));
+    case 19:
       return S.suspend(() =>
         S.Struct({
-          schema: __S(137, __c4, 9),
+          cited_text: S.String,
+          document_index: S.Number,
+          document_title: S.NullOr(S.String),
+          end_char_index: S.Number,
+          start_char_index: S.Number,
           type: S.String,
         }),
-      ).annotate({ identifier: "BetaJsonOutputFormat" });
-    case 12:
+      ).annotate({ identifier: "BetaRequestCharLocationCitation" });
+    case 20:
       return S.suspend(() =>
         S.Struct({
-          remaining: S.optional(S.NullOr(S.Number)),
-          total: S.Number,
+          cited_text: S.String,
+          document_index: S.Number,
+          document_title: S.NullOr(S.String),
+          end_page_number: S.Number,
+          start_page_number: S.Number,
           type: S.String,
         }),
-      ).annotate({ identifier: "BetaTokenTaskBudget" });
-    case 13:
+      ).annotate({ identifier: "BetaRequestPageLocationCitation" });
+    case 21:
       return S.suspend(() =>
         S.Struct({
-          effort: S.optional(S.NullOr(S.String)),
-          format: S.optional(S.NullOr(__S(139, __c4, 11))),
-          task_budget: S.optional(S.NullOr(__S(140, __c4, 12))),
+          cited_text: S.String,
+          document_index: S.Number,
+          document_title: S.NullOr(S.String),
+          end_block_index: S.Number,
+          start_block_index: S.Number,
+          type: S.String,
         }),
-      ).annotate({ identifier: "BetaOutputConfig" });
+      ).annotate({ identifier: "BetaRequestContentBlockLocationCitation" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          cited_text: S.String,
+          encrypted_index: S.String,
+          title: S.NullOr(S.String),
+          type: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestWebSearchResultLocationCitation" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          cited_text: S.String,
+          end_block_index: S.Number,
+          search_result_index: S.Number,
+          source: S.String,
+          start_block_index: S.Number,
+          title: S.NullOr(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestSearchResultLocationCitation" });
+    case 24:
+      return S.Union([
+        __S(147, __c4, 19),
+        __S(148, __c4, 20),
+        __S(149, __c4, 21),
+        __S(150, __c4, 22),
+        __S(151, __c4, 23),
+      ]);
+    case 25:
+      return S.Array(__S(152, __c4, 24));
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          citations: S.optional(S.NullOr(__S(153, __c4, 25))),
+          text: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestTextBlock" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.String,
+          media_type: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaBase64ImageSource" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "BetaURLImageSource" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          file_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaFileImageSource" });
+    case 30:
+      return S.Union([__S(155, __c4, 27), __S(156, __c4, 28), __S(157, __c4, 29)]);
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          oversized_image: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BetaRequestImageTransformations" });
   }
 }
 function __c5(j: number): any {
@@ -4173,105 +4305,1796 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          source: __S(158, __c4, 30),
+          transformations: S.optional(S.NullOr(__S(159, __c4, 31))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestImageBlock" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "BetaRequestCitationsConfig" });
+    case 2:
+      return S.Union([__S(154, __c4, 26), __S(160, __c5, 0)]);
+    case 3:
+      return S.Array(__S(162, __c5, 2));
+    case 4:
+      return S.Union([S.String, __S(163, __c5, 3)]);
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          content: __S(164, __c5, 4),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaContentBlockSource" });
+    case 6:
+      return S.Union([
+        __S(155, __c4, 27),
+        __S(155, __c4, 27),
+        __S(165, __c5, 5),
+        __S(156, __c4, 28),
+        __S(157, __c4, 29),
+      ]);
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          citations: S.optional(S.NullOr(__S(161, __c5, 1))),
+          context: S.optional(S.NullOr(S.String)),
+          source: __S(166, __c5, 6),
+          title: S.optional(S.NullOr(S.String)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestDocumentBlock" });
+    case 8:
+      return S.Array(__S(154, __c4, 26));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          citations: S.optional(__S(161, __c5, 1)),
+          content: __S(168, __c5, 8),
+          source: S.String,
+          title: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestSearchResultBlock" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          signature: S.String,
+          thinking: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestThinkingBlock" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestRedactedThinkingBlock" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          tool_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaServerToolCaller" });
+    case 13:
+      return S.Union([__S(136, __c4, 8), __S(172, __c5, 12), __S(172, __c5, 12)]);
+    case 14:
+      return S.Record(S.String, S.Unknown);
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          caller: S.optional(__S(173, __c5, 13)),
+          id: S.String,
+          input: __S(174, __c5, 14),
+          name: S.String,
+          toolset_name: S.optional(S.NullOr(S.String)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestToolUseBlock" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          tool_name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestToolReferenceBlock" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          tab_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaBrowserStateChangeTabOpened" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          download_id: S.String,
+          type: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "BetaBrowserStateChangeDownloadStarted" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          download_id: S.String,
+          path: S.optional(S.NullOr(S.String)),
+          size_bytes: S.optional(S.NullOr(S.Number)),
+          type: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "BetaBrowserStateChangeDownloadCompleted" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          download_id: S.String,
+          error: S.optional(S.NullOr(S.String)),
+          type: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "BetaBrowserStateChangeDownloadFailed" });
+    case 21:
+      return S.Union([
+        __S(177, __c5, 17),
+        __S(178, __c5, 18),
+        __S(179, __c5, 19),
+        __S(180, __c5, 20),
+      ]);
+    case 22:
+      return S.Array(__S(181, __c5, 21));
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          active: S.optional(S.Boolean),
+          tab_id: S.String,
+          title: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "BetaBrowserStateTabEntry" });
+    case 24:
+      return S.Array(__S(183, __c5, 23));
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          state_changes: S.optional(S.NullOr(__S(182, __c5, 22))),
+          tabs: __S(184, __c5, 24),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestBrowserStateBlock" });
+    case 26:
+      return S.Union([
+        __S(154, __c4, 26),
+        __S(160, __c5, 0),
+        __S(169, __c5, 9),
+        __S(167, __c5, 7),
+        __S(176, __c5, 16),
+        __S(185, __c5, 25),
+      ]);
+    case 27:
+      return S.Array(__S(186, __c5, 26));
+    case 28:
+      return S.Union([S.String, __S(187, __c5, 27)]);
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          content: S.optional(__S(188, __c5, 28)),
+          is_error: S.optional(S.Boolean),
+          status: S.optional(S.String),
+          tool_use_id: S.String,
+          toolset_name: S.optional(S.NullOr(S.String)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestToolResultBlock" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          caller: S.optional(__S(173, __c5, 13)),
+          id: S.String,
+          input: __S(174, __c5, 14),
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestServerToolUseBlock" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          encrypted_content: S.String,
+          page_age: S.optional(S.NullOr(S.String)),
+          title: S.String,
+          type: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestWebSearchResultBlock" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(191, __c5, 31));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          error_code: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestWebSearchToolResultError" });
+    case 2:
+      return S.Union([__S(192, __c6, 0), __S(193, __c6, 1)]);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          caller: S.optional(__S(173, __c5, 13)),
+          content: __S(194, __c6, 2),
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestWebSearchToolResultBlock" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          content: __S(167, __c5, 7),
+          retrieved_at: S.optional(S.NullOr(S.String)),
+          type: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestWebFetchResultBlock" });
+    case 5:
+      return S.Union([__S(193, __c6, 1), __S(196, __c6, 4)]);
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          caller: S.optional(__S(173, __c5, 13)),
+          content: __S(197, __c6, 5),
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestWebFetchToolResultBlock" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          stop_reason: S.optional(S.NullOr(S.String)),
+          text: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestAdvisorResultBlock" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          encrypted_content: S.String,
+          stop_reason: S.optional(S.NullOr(S.String)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestAdvisorRedactedResultBlock" });
+    case 9:
+      return S.Union([__S(193, __c6, 1), __S(199, __c6, 7), __S(200, __c6, 8)]);
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          content: __S(201, __c6, 9),
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestAdvisorToolResultBlock" });
+    case 11:
+      return S.Array(__S(157, __c4, 29));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          content: __S(203, __c6, 11),
+          return_code: S.Number,
+          stderr: S.String,
+          stdout: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestCodeExecutionResultBlock" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          content: __S(203, __c6, 11),
+          encrypted_stdout: S.String,
+          return_code: S.Number,
+          stderr: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestEncryptedCodeExecutionResultBlock" });
+    case 14:
+      return S.Union([__S(193, __c6, 1), __S(204, __c6, 12), __S(205, __c6, 13)]);
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          content: __S(206, __c6, 14),
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestCodeExecutionToolResultBlock" });
+    case 16:
+      return S.Union([__S(193, __c6, 1), __S(204, __c6, 12)]);
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          content: __S(208, __c6, 16),
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestBashCodeExecutionToolResultBlock" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          error_code: S.String,
+          error_message: S.optional(S.NullOr(S.String)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestTextEditorCodeExecutionToolResultError" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          content: S.String,
+          file_type: S.String,
+          num_lines: S.optional(S.NullOr(S.Number)),
+          start_line: S.optional(S.NullOr(S.Number)),
+          total_lines: S.optional(S.NullOr(S.Number)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestTextEditorCodeExecutionViewResultBlock" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          is_file_update: S.Boolean,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestTextEditorCodeExecutionCreateResultBlock" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          lines: S.optional(S.NullOr(__S(132, __c4, 4))),
+          new_lines: S.optional(S.NullOr(S.Number)),
+          new_start: S.optional(S.NullOr(S.Number)),
+          old_lines: S.optional(S.NullOr(S.Number)),
+          old_start: S.optional(S.NullOr(S.Number)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestTextEditorCodeExecutionStrReplaceResultBlock" });
+    case 22:
+      return S.Union([
+        __S(210, __c6, 18),
+        __S(211, __c6, 19),
+        __S(212, __c6, 20),
+        __S(213, __c6, 21),
+      ]);
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          content: __S(214, __c6, 22),
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestTextEditorCodeExecutionToolResultBlock" });
+    case 24:
+      return S.Array(__S(176, __c5, 16));
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          tool_references: __S(216, __c6, 24),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestToolSearchToolSearchResultBlock" });
+    case 26:
+      return S.Union([__S(210, __c6, 18), __S(217, __c6, 25)]);
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          content: __S(218, __c6, 26),
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestToolSearchToolResultBlock" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          id: S.String,
+          input: __S(174, __c5, 14),
+          name: S.String,
+          server_name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestMCPToolUseBlock" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          source: __S(155, __c4, 27),
+          transformations: S.optional(S.NullOr(__S(159, __c4, 31))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestMCPImageBlock" });
+    case 30:
+      return S.Union([__S(154, __c4, 26), __S(221, __c6, 29)]);
+    case 31:
+      return S.Array(__S(222, __c6, 30));
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([S.String, __S(223, __c6, 31)]);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          content: S.optional(__S(224, __c7, 0)),
+          is_error: S.optional(S.Boolean),
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestMCPToolResultBlock" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          file_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestContainerUploadBlock" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaToolChangeToolReference" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          server_name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaToolChangeMCPToolReference" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          server_name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaToolChangeMCPToolsetReference" });
+    case 6:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            properties: S.optional(S.NullOr(__S(174, __c5, 14))),
+            required: S.optional(S.NullOr(__S(132, __c4, 4))),
+            type: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "BetaInputSchema" });
+    case 7:
+      return S.Array(__S(174, __c5, 14));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.String),
+          name: S.String,
+          input_schema: __S(230, __c7, 6),
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          strict: S.optional(S.Boolean),
+          eager_input_streaming: S.optional(S.NullOr(S.Boolean)),
+          allowed_callers: S.optional(__S(32, __c1, 0)),
+          defer_loading: S.optional(S.Boolean),
+          input_examples: S.optional(__S(231, __c7, 7)),
+        }),
+      ).annotate({ identifier: "BetaTool" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          allowed_callers: S.optional(__S(32, __c1, 0)),
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          defer_loading: S.optional(S.Boolean),
+          input_examples: S.optional(__S(231, __c7, 7)),
+          name: S.String,
+          strict: S.optional(S.Boolean),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaBashTool20241022" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          allowed_callers: S.optional(__S(32, __c1, 0)),
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          defer_loading: S.optional(S.Boolean),
+          name: S.String,
+          strict: S.optional(S.Boolean),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaCodeExecutionTool20250522" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          defer_loading: S.optional(S.NullOr(S.Boolean)),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "BetaBrowserCloseTabConfig" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          close_tab: S.optional(S.NullOr(__S(235, __c7, 11))),
+          double_click: S.optional(S.NullOr(__S(235, __c7, 11))),
+          file_upload: S.optional(S.NullOr(__S(235, __c7, 11))),
+          find: S.optional(S.NullOr(__S(235, __c7, 11))),
+          form_input: S.optional(S.NullOr(__S(235, __c7, 11))),
+          get_page_text: S.optional(S.NullOr(__S(235, __c7, 11))),
+          hold_key: S.optional(S.NullOr(__S(235, __c7, 11))),
+          hover: S.optional(S.NullOr(__S(235, __c7, 11))),
+          javascript_exec: S.optional(S.NullOr(__S(235, __c7, 11))),
+          key: S.optional(S.NullOr(__S(235, __c7, 11))),
+          left_click: S.optional(S.NullOr(__S(235, __c7, 11))),
+          left_click_drag: S.optional(S.NullOr(__S(235, __c7, 11))),
+          left_mouse_down: S.optional(S.NullOr(__S(235, __c7, 11))),
+          left_mouse_up: S.optional(S.NullOr(__S(235, __c7, 11))),
+          list_tabs: S.optional(S.NullOr(__S(235, __c7, 11))),
+          middle_click: S.optional(S.NullOr(__S(235, __c7, 11))),
+          mouse_move: S.optional(S.NullOr(__S(235, __c7, 11))),
+          navigate: S.optional(S.NullOr(__S(235, __c7, 11))),
+          new_tab: S.optional(S.NullOr(__S(235, __c7, 11))),
+          read_console: S.optional(S.NullOr(__S(235, __c7, 11))),
+          read_network: S.optional(S.NullOr(__S(235, __c7, 11))),
+          read_page: S.optional(S.NullOr(__S(235, __c7, 11))),
+          right_click: S.optional(S.NullOr(__S(235, __c7, 11))),
+          screenshot: S.optional(S.NullOr(__S(235, __c7, 11))),
+          scroll: S.optional(S.NullOr(__S(235, __c7, 11))),
+          scroll_to: S.optional(S.NullOr(__S(235, __c7, 11))),
+          switch_tab: S.optional(S.NullOr(__S(235, __c7, 11))),
+          triple_click: S.optional(S.NullOr(__S(235, __c7, 11))),
+          type: S.optional(S.NullOr(__S(235, __c7, 11))),
+          wait: S.optional(S.NullOr(__S(235, __c7, 11))),
+          zoom: S.optional(S.NullOr(__S(235, __c7, 11))),
+        }),
+      ).annotate({ identifier: "BetaBrowserToolsetConfigs" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          configs: S.optional(S.NullOr(__S(236, __c7, 12))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaBrowserToolset20260801" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          allowed_callers: S.optional(__S(32, __c1, 0)),
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          defer_loading: S.optional(S.Boolean),
+          display_height_px: S.Number,
+          display_number: S.optional(S.NullOr(S.Number)),
+          display_width_px: S.Number,
+          input_examples: S.optional(__S(231, __c7, 7)),
+          name: S.String,
+          strict: S.optional(S.Boolean),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaComputerUseTool20241022" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          allowed_callers: S.optional(__S(32, __c1, 0)),
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          defer_loading: S.optional(S.Boolean),
+          display_height_px: S.Number,
+          display_number: S.optional(S.NullOr(S.Number)),
+          display_width_px: S.Number,
+          enable_zoom: S.optional(S.Boolean),
+          input_examples: S.optional(__S(231, __c7, 7)),
+          name: S.String,
+          strict: S.optional(S.Boolean),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaComputerUseTool20251124" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          cursor_position: S.optional(S.NullOr(__S(235, __c7, 11))),
+          double_click: S.optional(S.NullOr(__S(235, __c7, 11))),
+          hold_key: S.optional(S.NullOr(__S(235, __c7, 11))),
+          key: S.optional(S.NullOr(__S(235, __c7, 11))),
+          left_click: S.optional(S.NullOr(__S(235, __c7, 11))),
+          left_click_drag: S.optional(S.NullOr(__S(235, __c7, 11))),
+          left_mouse_down: S.optional(S.NullOr(__S(235, __c7, 11))),
+          left_mouse_up: S.optional(S.NullOr(__S(235, __c7, 11))),
+          middle_click: S.optional(S.NullOr(__S(235, __c7, 11))),
+          mouse_move: S.optional(S.NullOr(__S(235, __c7, 11))),
+          right_click: S.optional(S.NullOr(__S(235, __c7, 11))),
+          screenshot: S.optional(S.NullOr(__S(235, __c7, 11))),
+          scroll: S.optional(S.NullOr(__S(235, __c7, 11))),
+          triple_click: S.optional(S.NullOr(__S(235, __c7, 11))),
+          type: S.optional(S.NullOr(__S(235, __c7, 11))),
+          wait: S.optional(S.NullOr(__S(235, __c7, 11))),
+          zoom: S.optional(S.NullOr(__S(235, __c7, 11))),
+        }),
+      ).annotate({ identifier: "BetaComputerToolsetConfigs" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          configs: S.optional(S.NullOr(__S(240, __c7, 16))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaComputerToolset20260801" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          allowed_callers: S.optional(__S(32, __c1, 0)),
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          defer_loading: S.optional(S.Boolean),
+          input_examples: S.optional(__S(231, __c7, 7)),
+          max_characters: S.optional(S.NullOr(S.Number)),
+          name: S.String,
+          strict: S.optional(S.Boolean),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaTextEditor20250728" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          city: S.optional(S.NullOr(S.String)),
+          country: S.optional(S.NullOr(S.String)),
+          region: S.optional(S.NullOr(S.String)),
+          timezone: S.optional(S.NullOr(S.String)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaUserLocation" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          allowed_callers: S.optional(__S(32, __c1, 0)),
+          allowed_domains: S.optional(S.NullOr(__S(132, __c4, 4))),
+          blocked_domains: S.optional(S.NullOr(__S(132, __c4, 4))),
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          defer_loading: S.optional(S.Boolean),
+          max_uses: S.optional(S.NullOr(S.Number)),
+          name: S.String,
+          strict: S.optional(S.Boolean),
+          type: S.String,
+          user_location: S.optional(S.NullOr(__S(243, __c7, 19))),
+        }),
+      ).annotate({ identifier: "BetaWebSearchTool20250305" });
+    case 21:
+      return S.Array(__S(227, __c7, 3));
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          tools: __S(245, __c7, 21),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaWebFetchUrlSourceOnly" });
+    case 23:
+      return S.Union([
+        __S(136, __c4, 8),
+        __S(136, __c4, 8),
+        __S(246, __c7, 22),
+        __S(246, __c7, 22),
+      ]);
+    case 24:
+      return S.Union([__S(136, __c4, 8), __S(136, __c4, 8)]);
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          client_tool_results: S.optional(__S(247, __c7, 23)),
+          server_tool_results: S.optional(__S(247, __c7, 23)),
+          user_input: S.optional(__S(248, __c7, 24)),
+        }),
+      ).annotate({ identifier: "BetaWebFetchUrlSources" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          allowed_callers: S.optional(__S(32, __c1, 0)),
+          allowed_domains: S.optional(S.NullOr(__S(132, __c4, 4))),
+          blocked_domains: S.optional(S.NullOr(__S(132, __c4, 4))),
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          citations: S.optional(S.NullOr(__S(161, __c5, 1))),
+          defer_loading: S.optional(S.Boolean),
+          max_content_tokens: S.optional(S.NullOr(S.Number)),
+          max_uses: S.optional(S.NullOr(S.Number)),
+          name: S.String,
+          strict: S.optional(S.Boolean),
+          type: S.String,
+          url_sources: S.optional(S.NullOr(__S(249, __c7, 25))),
+        }),
+      ).annotate({ identifier: "BetaWebFetchTool20250910" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          allowed_callers: S.optional(__S(32, __c1, 0)),
+          allowed_domains: S.optional(S.NullOr(__S(132, __c4, 4))),
+          blocked_domains: S.optional(S.NullOr(__S(132, __c4, 4))),
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          citations: S.optional(S.NullOr(__S(161, __c5, 1))),
+          defer_loading: S.optional(S.Boolean),
+          max_content_tokens: S.optional(S.NullOr(S.Number)),
+          max_uses: S.optional(S.NullOr(S.Number)),
+          name: S.String,
+          strict: S.optional(S.Boolean),
+          type: S.String,
+          url_sources: S.optional(S.NullOr(__S(249, __c7, 25))),
+          use_cache: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "BetaWebFetchTool20260309" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          allowed_callers: S.optional(__S(32, __c1, 0)),
+          allowed_domains: S.optional(S.NullOr(__S(132, __c4, 4))),
+          blocked_domains: S.optional(S.NullOr(__S(132, __c4, 4))),
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          defer_loading: S.optional(S.Boolean),
+          max_uses: S.optional(S.NullOr(S.Number)),
+          name: S.String,
+          response_inclusion: S.optional(S.String),
+          strict: S.optional(S.Boolean),
+          type: S.String,
+          user_location: S.optional(S.NullOr(__S(243, __c7, 19))),
+        }),
+      ).annotate({ identifier: "BetaWebSearchTool20260318" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          allowed_callers: S.optional(__S(32, __c1, 0)),
+          allowed_domains: S.optional(S.NullOr(__S(132, __c4, 4))),
+          blocked_domains: S.optional(S.NullOr(__S(132, __c4, 4))),
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          citations: S.optional(S.NullOr(__S(161, __c5, 1))),
+          defer_loading: S.optional(S.Boolean),
+          max_content_tokens: S.optional(S.NullOr(S.Number)),
+          max_uses: S.optional(S.NullOr(S.Number)),
+          name: S.String,
+          response_inclusion: S.optional(S.String),
+          strict: S.optional(S.Boolean),
+          type: S.String,
+          url_sources: S.optional(S.NullOr(__S(249, __c7, 25))),
+          use_cache: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "BetaWebFetchTool20260318" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          allowed_callers: S.optional(__S(32, __c1, 0)),
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          caching: S.optional(S.NullOr(__S(129, __c4, 1))),
+          defer_loading: S.optional(S.Boolean),
+          max_tokens: S.optional(S.NullOr(S.Number)),
+          max_uses: S.optional(S.NullOr(S.Number)),
+          model: S.String,
+          name: S.String,
+          strict: S.optional(S.Boolean),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaAdvisorTool20260301" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          defer_loading: S.optional(S.Boolean),
+          enabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "BetaMCPToolConfig" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, __S(255, __c7, 31));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.NullOr(S.String)),
+          input_schema: __S(174, __c5, 14),
+          name: S.String,
+        }),
+      ).annotate({ identifier: "BetaMCPTool" });
+    case 2:
+      return S.Array(__S(257, __c8, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          configs: S.optional(S.NullOr(__S(256, __c8, 0))),
+          default_config: S.optional(__S(255, __c7, 31)),
+          mcp_server_name: S.String,
+          tools: S.optional(S.NullOr(__S(258, __c8, 2))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaMCPToolset" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          max_wait_seconds: S.optional(S.Number),
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaWaitTool20261101" });
+    case 5:
+      return S.Union([
+        __S(232, __c7, 8),
+        __S(233, __c7, 9),
+        __S(233, __c7, 9),
+        __S(234, __c7, 10),
+        __S(234, __c7, 10),
+        __S(234, __c7, 10),
+        __S(234, __c7, 10),
+        __S(237, __c7, 13),
+        __S(238, __c7, 14),
+        __S(233, __c7, 9),
+        __S(238, __c7, 14),
+        __S(233, __c7, 9),
+        __S(239, __c7, 15),
+        __S(241, __c7, 17),
+        __S(233, __c7, 9),
+        __S(233, __c7, 9),
+        __S(242, __c7, 18),
+        __S(244, __c7, 20),
+        __S(250, __c7, 26),
+        __S(244, __c7, 20),
+        __S(250, __c7, 26),
+        __S(251, __c7, 27),
+        __S(252, __c7, 28),
+        __S(253, __c7, 29),
+        __S(254, __c7, 30),
+        __S(234, __c7, 10),
+        __S(234, __c7, 10),
+        __S(259, __c8, 3),
+        __S(260, __c8, 4),
+      ]);
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          definition: __S(261, __c8, 5),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaToolChangeToolDefinition" });
+    case 7:
+      return S.Union([__S(227, __c7, 3), __S(228, __c7, 4), __S(229, __c7, 5), __S(262, __c8, 6)]);
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          tool: __S(263, __c8, 7),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestToolAdditionBlock" });
+    case 9:
+      return S.Union([__S(227, __c7, 3), __S(228, __c7, 4), __S(229, __c7, 5)]);
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          tool: __S(265, __c8, 9),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestToolRemovalBlock" });
+    case 11:
+      return S.Union([__S(264, __c8, 8), __S(266, __c8, 10)]);
+    case 12:
+      return S.Array(__S(267, __c8, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
+          content: S.optional(S.NullOr(S.String)),
+          encrypted_content: S.optional(S.NullOr(S.String)),
+          signature: S.optional(S.NullOr(S.String)),
+          tool_changes: S.optional(S.NullOr(__S(268, __c8, 12))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestCompactionBlock" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          mcp_server_name: S.String,
+          tools: __S(258, __c8, 2),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestMCPToolListingBlock" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          model: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestFallbackHopInfo" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          from: __S(271, __c8, 15),
+          to: __S(271, __c8, 15),
+          trigger: S.optional(S.Unknown),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRequestFallbackBlock" });
+    case 17:
+      return S.Union([
+        __S(154, __c4, 26),
+        __S(160, __c5, 0),
+        __S(167, __c5, 7),
+        __S(169, __c5, 9),
+        __S(170, __c5, 10),
+        __S(171, __c5, 11),
+        __S(175, __c5, 15),
+        __S(189, __c5, 29),
+        __S(190, __c5, 30),
+        __S(195, __c6, 3),
+        __S(198, __c6, 6),
+        __S(202, __c6, 10),
+        __S(207, __c6, 15),
+        __S(209, __c6, 17),
+        __S(215, __c6, 23),
+        __S(219, __c6, 27),
+        __S(220, __c6, 28),
+        __S(225, __c7, 1),
+        __S(226, __c7, 2),
+        __S(269, __c8, 13),
+        __S(264, __c8, 8),
+        __S(266, __c8, 10),
+        __S(270, __c8, 14),
+        __S(272, __c8, 16),
+      ]);
+    case 18:
+      return S.Array(__S(273, __c8, 17));
+    case 19:
+      return S.Union([S.String, __S(274, __c8, 18)]);
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          content: __S(275, __c8, 19),
+          role: S.String,
+        }),
+      ).annotate({ identifier: "BetaUserInputMessage" });
+    case 21:
+      return S.Union([__S(154, __c4, 26), __S(264, __c8, 8), __S(266, __c8, 10)]);
+    case 22:
+      return S.Array(__S(277, __c8, 21));
+    case 23:
+      return S.Union([S.String, __S(278, __c8, 22)]);
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          effort: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "BetaSystemMessageOutputConfig" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          clear_at: S.optional(S.NullOr(S.String)),
+          content: S.optional(__S(279, __c8, 23)),
+          output_config: S.optional(S.NullOr(__S(280, __c8, 24))),
+          role: S.String,
+        }),
+      ).annotate({ identifier: "BetaSystemInputMessage" });
+    case 26:
+      return S.Union([__S(276, __c8, 20), __S(276, __c8, 20), __S(281, __c8, 25)]);
+    case 27:
+      return S.Array(__S(282, __c8, 26));
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          schema: __S(174, __c5, 14),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaJsonOutputFormat" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          remaining: S.optional(S.NullOr(S.Number)),
+          total: S.Number,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaTokenTaskBudget" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          effort: S.optional(S.NullOr(S.String)),
+          format: S.optional(S.NullOr(__S(284, __c8, 28))),
+          task_budget: S.optional(S.NullOr(__S(285, __c8, 29))),
+        }),
+      ).annotate({ identifier: "BetaOutputConfig" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          token: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResumptionEnabled" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([__S(287, __c8, 31), __S(136, __c4, 8)]);
+    case 1:
+      return S.Union([S.String, __S(168, __c5, 8)]);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          prefix_mismatch_behavior: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "BetaThinkingBlockBinding" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          block_binding: S.optional(S.NullOr(__S(290, __c9, 2))),
+          budget_tokens: S.Number,
+          display: S.optional(S.NullOr(S.String)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaThinkingConfigEnabled" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          block_binding: S.optional(S.NullOr(__S(290, __c9, 2))),
+          display: S.optional(S.NullOr(S.String)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaThinkingConfigAdaptive" });
+    case 5:
+      return S.Union([__S(291, __c9, 3), __S(136, __c4, 8), __S(136, __c4, 8), __S(292, __c9, 4)]);
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          disable_parallel_tool_use: S.optional(S.Boolean),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaToolChoiceAuto" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          disable_parallel_tool_use: S.optional(S.Boolean),
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaToolChoiceTool" });
+    case 8:
+      return S.Union([__S(294, __c9, 6), __S(294, __c9, 6), __S(295, __c9, 7), __S(136, __c4, 8)]);
+    case 9:
+      return S.Array(__S(261, __c8, 5));
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           anthropicBeta: S.optional(__S(32, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
           anthropicUserProfileId: S.optional(S.String.pipe(T.Header("anthropic-user-profile-id"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
           model: S.String,
-          messages: __S(138, __c4, 10),
+          messages: __S(283, __c8, 27),
           billing_policy: S.optional(S.NullOr(__S(128, __c4, 0))),
           cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
           compaction: S.optional(S.NullOr(__S(130, __c4, 2))),
-          container: S.optional(S.NullOr(S.Unknown)),
-          context_management: S.optional(S.NullOr(__S(133, __c4, 5))),
-          diagnostics: S.optional(S.NullOr(__S(192, __c6, 0))),
-          fallback_credit_token: S.optional(S.NullOr(S.Unknown)),
-          fallbacks: S.optional(S.NullOr(S.Unknown)),
+          container: S.optional(S.NullOr(__S(451, __c14, 3))),
+          context_management: S.optional(S.NullOr(__S(143, __c4, 15))),
+          diagnostics: S.optional(S.NullOr(__S(452, __c14, 4))),
+          fallback_credit_token: S.optional(S.NullOr(__S(454, __c14, 6))),
+          fallbacks: S.optional(S.NullOr(__S(457, __c14, 9))),
           inference_geo: S.optional(S.NullOr(S.String)),
           max_tokens: S.Number,
-          mcp_servers: S.optional(__S(136, __c4, 8)),
-          metadata: S.optional(__S(193, __c6, 1)),
-          output_config: S.optional(__S(141, __c4, 13)),
-          output_format: S.optional(S.NullOr(__S(139, __c4, 11))),
-          resumption: S.optional(S.NullOr(S.Unknown)),
+          mcp_servers: S.optional(__S(146, __c4, 18)),
+          metadata: S.optional(__S(458, __c14, 10)),
+          output_config: S.optional(__S(286, __c8, 30)),
+          output_format: S.optional(S.NullOr(__S(284, __c8, 28))),
+          resumption: S.optional(S.NullOr(__S(288, __c9, 0))),
           server_timeout_minutes: S.optional(S.NullOr(S.Number)),
           service_tier: S.optional(S.String),
           speed: S.optional(S.NullOr(S.String)),
-          stop_sequences: S.optional(__S(131, __c4, 3)),
+          stop_sequences: S.optional(__S(132, __c4, 4)),
           stream: S.optional(S.Boolean),
-          system: S.optional(S.Unknown),
-          thinking: S.optional(S.Unknown),
-          thread: S.optional(S.NullOr(S.Unknown)),
-          tool_choice: S.optional(S.Unknown),
-          tools: S.optional(__S(194, __c6, 2)),
+          system: S.optional(__S(289, __c9, 1)),
+          thinking: S.optional(__S(293, __c9, 5)),
+          thread: S.optional(S.NullOr(__S(460, __c14, 12))),
+          tool_choice: S.optional(__S(296, __c9, 8)),
+          tools: S.optional(__S(297, __c9, 9)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/messages", code: 200 })),
       ).annotate({ identifier: "CreateMessageRequest" });
     case 1:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          cited_text: S.String,
+          document_index: S.Number,
+          document_title: S.NullOr(S.String),
+          end_char_index: S.Number,
+          file_id: S.NullOr(S.String),
+          start_char_index: S.Number,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseCharLocationCitation" });
     case 2:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          cited_text: S.String,
+          document_index: S.Number,
+          document_title: S.NullOr(S.String),
+          end_page_number: S.Number,
+          file_id: S.NullOr(S.String),
+          start_page_number: S.Number,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponsePageLocationCitation" });
     case 3:
+      return S.suspend(() =>
+        S.Struct({
+          cited_text: S.String,
+          document_index: S.Number,
+          document_title: S.NullOr(S.String),
+          end_block_index: S.Number,
+          file_id: S.NullOr(S.String),
+          start_block_index: S.Number,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseContentBlockLocationCitation" });
+    case 4:
+      return S.Union([
+        __S(321, __c10, 1),
+        __S(322, __c10, 2),
+        __S(323, __c10, 3),
+        __S(150, __c4, 22),
+        __S(151, __c4, 23),
+      ]);
+    case 5:
+      return S.Array(__S(324, __c10, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          citations: S.NullOr(__S(325, __c10, 5)),
+          text: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseTextBlock" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          caller: S.optional(__S(173, __c5, 13)),
+          id: S.String,
+          input: __S(174, __c5, 14),
+          name: S.String,
+          toolset_name: S.optional(S.NullOr(S.String)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseToolUseBlock" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          caller: S.optional(__S(173, __c5, 13)),
+          id: S.String,
+          input: __S(174, __c5, 14),
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseServerToolUseBlock" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          encrypted_content: S.String,
+          page_age: S.NullOr(S.String),
+          title: S.String,
+          type: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseWebSearchResultBlock" });
+    case 10:
+      return S.Array(__S(329, __c10, 9));
+    case 11:
+      return S.Union([__S(193, __c6, 1), __S(330, __c10, 10)]);
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          caller: S.optional(__S(173, __c5, 13)),
+          content: __S(331, __c10, 11),
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseWebSearchToolResultBlock" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+        }),
+      ).annotate({ identifier: "BetaResponseCitationsConfig" });
+    case 14:
+      return S.Union([__S(155, __c4, 27), __S(155, __c4, 27)]);
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          citations: S.NullOr(__S(333, __c10, 13)),
+          source: __S(334, __c10, 14),
+          title: S.NullOr(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseDocumentBlock" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          content: __S(335, __c10, 15),
+          retrieved_at: S.NullOr(S.String),
+          type: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseWebFetchResultBlock" });
+    case 17:
+      return S.Union([__S(193, __c6, 1), __S(336, __c10, 16)]);
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          caller: S.optional(__S(173, __c5, 13)),
+          content: __S(337, __c10, 17),
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseWebFetchToolResultBlock" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          stop_reason: S.NullOr(S.String),
+          text: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseAdvisorResultBlock" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          encrypted_content: S.String,
+          stop_reason: S.NullOr(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseAdvisorRedactedResultBlock" });
+    case 21:
+      return S.Union([__S(193, __c6, 1), __S(339, __c10, 19), __S(340, __c10, 20)]);
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          content: __S(341, __c10, 21),
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseAdvisorToolResultBlock" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          content: __S(206, __c6, 14),
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseCodeExecutionToolResultBlock" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          content: __S(208, __c6, 16),
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseBashCodeExecutionToolResultBlock" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          error_code: S.String,
+          error_message: S.NullOr(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseTextEditorCodeExecutionToolResultError" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          content: S.String,
+          file_type: S.String,
+          num_lines: S.NullOr(S.Number),
+          start_line: S.NullOr(S.Number),
+          total_lines: S.NullOr(S.Number),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseTextEditorCodeExecutionViewResultBlock" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          lines: S.NullOr(__S(132, __c4, 4)),
+          new_lines: S.NullOr(S.Number),
+          new_start: S.NullOr(S.Number),
+          old_lines: S.NullOr(S.Number),
+          old_start: S.NullOr(S.Number),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseTextEditorCodeExecutionStrReplaceResultBlock" });
+    case 28:
+      return S.Union([
+        __S(345, __c10, 25),
+        __S(346, __c10, 26),
+        __S(212, __c6, 20),
+        __S(347, __c10, 27),
+      ]);
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          content: __S(348, __c10, 28),
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseTextEditorCodeExecutionToolResultBlock" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          tool_name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseToolReferenceBlock" });
+    case 31:
+      return S.Array(__S(350, __c10, 30));
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          tool_references: __S(351, __c10, 31),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseToolSearchToolSearchResultBlock" });
+    case 1:
+      return S.Union([__S(345, __c10, 25), __S(352, __c11, 0)]);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          content: __S(353, __c11, 1),
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseToolSearchToolResultBlock" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          input: __S(174, __c5, 14),
+          name: S.String,
+          server_name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseMCPToolUseBlock" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          source: __S(155, __c4, 27),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseMCPImageBlock" });
+    case 5:
+      return S.Union([__S(326, __c10, 6), __S(356, __c11, 4)]);
+    case 6:
+      return S.Array(__S(357, __c11, 5));
+    case 7:
+      return S.Union([S.String, __S(358, __c11, 6)]);
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          content: __S(359, __c11, 7),
+          is_error: S.Boolean,
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseMCPToolResultBlock" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.String),
+          name: S.String,
+          input_schema: __S(230, __c7, 6),
+          strict: S.optional(S.Boolean),
+          eager_input_streaming: S.optional(S.NullOr(S.Boolean)),
+          allowed_callers: S.optional(__S(32, __c1, 0)),
+          defer_loading: S.optional(S.Boolean),
+          input_examples: S.optional(__S(231, __c7, 7)),
+        }),
+      ).annotate({ identifier: "BetaResponseTool" });
+    case 10:
+      return S.Union([
+        __S(361, __c11, 9),
+        __S(233, __c7, 9),
+        __S(233, __c7, 9),
+        __S(234, __c7, 10),
+        __S(234, __c7, 10),
+        __S(234, __c7, 10),
+        __S(234, __c7, 10),
+        __S(237, __c7, 13),
+        __S(238, __c7, 14),
+        __S(233, __c7, 9),
+        __S(238, __c7, 14),
+        __S(233, __c7, 9),
+        __S(239, __c7, 15),
+        __S(241, __c7, 17),
+        __S(233, __c7, 9),
+        __S(233, __c7, 9),
+        __S(242, __c7, 18),
+        __S(244, __c7, 20),
+        __S(250, __c7, 26),
+        __S(244, __c7, 20),
+        __S(250, __c7, 26),
+        __S(251, __c7, 27),
+        __S(252, __c7, 28),
+        __S(253, __c7, 29),
+        __S(254, __c7, 30),
+        __S(234, __c7, 10),
+        __S(234, __c7, 10),
+        __S(259, __c8, 3),
+        __S(260, __c8, 4),
+      ]);
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          definition: __S(362, __c11, 10),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseToolChangeToolDefinition" });
+    case 12:
+      return S.Union([
+        __S(227, __c7, 3),
+        __S(228, __c7, 4),
+        __S(229, __c7, 5),
+        __S(363, __c11, 11),
+      ]);
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          tool: __S(364, __c11, 12),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseToolAdditionBlock" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          tool: __S(265, __c8, 9),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseToolRemovalBlock" });
+    case 15:
+      return S.Union([__S(365, __c11, 13), __S(366, __c11, 14)]);
+    case 16:
+      return S.Array(__S(367, __c11, 15));
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          content: S.NullOr(S.String),
+          encrypted_content: S.NullOr(S.String),
+          signature: S.optional(S.NullOr(S.String)),
+          tool_changes: S.optional(S.NullOr(__S(368, __c11, 16))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseCompactionBlock" });
+    case 18:
+      return S.Union([S.String, S.String, S.String, S.String, S.String, S.String]);
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          category: S.NullOr(__S(370, __c11, 18)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaFallbackRefusalTrigger" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          from: __S(271, __c8, 15),
+          to: __S(271, __c8, 15),
+          trigger: __S(371, __c11, 19),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseFallbackBlock" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.String),
+          input_schema: __S(174, __c5, 14),
+          name: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseMCPTool" });
+    case 22:
+      return S.Array(__S(373, __c11, 21));
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          mcp_server_name: S.String,
+          tools: __S(374, __c11, 22),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseMCPToolListingBlock" });
+    case 24:
+      return S.Union([
+        __S(326, __c10, 6),
+        __S(170, __c5, 10),
+        __S(171, __c5, 11),
+        __S(327, __c10, 7),
+        __S(328, __c10, 8),
+        __S(332, __c10, 12),
+        __S(338, __c10, 18),
+        __S(342, __c10, 22),
+        __S(343, __c10, 23),
+        __S(344, __c10, 24),
+        __S(349, __c10, 29),
+        __S(354, __c11, 2),
+        __S(355, __c11, 3),
+        __S(360, __c11, 8),
+        __S(157, __c4, 29),
+        __S(369, __c11, 17),
+        __S(372, __c11, 20),
+        __S(375, __c11, 23),
+      ]);
+    case 25:
+      return S.Array(__S(376, __c11, 24));
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          thinking: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaIncompleteThinkingBlock" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          caller: S.optional(__S(173, __c5, 13)),
+          name: S.String,
+          partial_json: S.String,
+          tool_use_id: S.String,
+          toolset_name: S.NullOr(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaIncompleteToolUseBlock" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          caller: S.optional(__S(173, __c5, 13)),
+          name: S.String,
+          partial_json: S.String,
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaIncompleteServerToolUseBlock" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          partial_json: S.String,
+          server_name: S.String,
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaIncompleteMCPToolUseBlock" });
+    case 30:
+      return S.Union([
+        __S(326, __c10, 6),
+        __S(378, __c11, 26),
+        __S(379, __c11, 27),
+        __S(380, __c11, 28),
+        __S(381, __c11, 29),
+      ]);
+    case 31:
+      return S.Array(__S(382, __c11, 30));
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          token: S.String.pipe(T.SensitiveValue({})),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResumptionAvailableOnOtherModel" });
+    case 1:
+      return S.Union([__S(384, __c12, 0), __S(136, __c4, 8)]);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          category: S.NullOr(__S(370, __c11, 18)),
+          explanation: S.NullOr(S.String),
+          fallback_credit_token: S.NullOr(S.String).pipe(T.SensitiveValue({})),
+          fallback_has_prefill_claim: S.NullOr(S.Boolean),
+          recommended_model: S.NullOr(S.String),
+          resumption: S.NullOr(__S(385, __c12, 1)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaRefusalStopDetails" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          resumption: __S(385, __c12, 1),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaPauseStopDetails" });
+    case 4:
+      return S.Union([
+        __S(386, __c12, 2),
+        __S(387, __c12, 3),
+        __S(387, __c12, 3),
+        __S(387, __c12, 3),
+        __S(136, __c4, 8),
+        __S(136, __c4, 8),
+        __S(136, __c4, 8),
+        __S(136, __c4, 8),
+        __S(136, __c4, 8),
+        __S(136, __c4, 8),
+      ]);
+    case 5:
       return S.suspend(() =>
         S.Struct({
           ephemeral_1h_input_tokens: S.Number,
           ephemeral_5m_input_tokens: S.Number,
         }),
       ).annotate({ identifier: "BetaCacheCreation" });
-    case 4:
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          status: S.Unknown,
+          reason: S.String,
+          remove_to_redeem: S.optional(S.NullOr(__S(132, __c4, 4))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaFallbackCreditNotApplied" });
+    case 7:
+      return S.Union([__S(136, __c4, 8), __S(390, __c12, 6)]);
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          status: __S(391, __c12, 7),
         }),
       ).annotate({ identifier: "BetaFallbackCreditUsage" });
-    case 5:
-      return S.Array(S.Unknown);
-    case 6:
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          cache_creation: S.NullOr(__S(389, __c12, 5)),
+          cache_creation_input_tokens: S.Number,
+          cache_read_input_tokens: S.Number,
+          input_tokens: S.Number,
+          model: S.NullOr(S.String),
+          output_tokens: S.Number,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaMessageIterationUsage" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          cache_creation: S.NullOr(__S(389, __c12, 5)),
+          cache_creation_input_tokens: S.Number,
+          cache_read_input_tokens: S.Number,
+          input_tokens: S.Number,
+          output_tokens: S.Number,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaCompactionIterationUsage" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          cache_creation: S.NullOr(__S(389, __c12, 5)),
+          cache_creation_input_tokens: S.Number,
+          cache_read_input_tokens: S.Number,
+          input_tokens: S.Number,
+          model: S.String,
+          output_tokens: S.Number,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaAdvisorMessageIterationUsage" });
+    case 12:
+      return S.Union([
+        __S(393, __c12, 9),
+        __S(394, __c12, 10),
+        __S(395, __c12, 11),
+        __S(395, __c12, 11),
+      ]);
+    case 13:
+      return S.Array(__S(396, __c12, 12));
+    case 14:
       return S.suspend(() =>
         S.Struct({
           thinking_tokens: S.Number,
         }),
       ).annotate({ identifier: "BetaOutputTokensDetails" });
-    case 7:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           web_fetch_requests: S.Number,
           web_search_requests: S.Number,
         }),
       ).annotate({ identifier: "BetaServerToolUsage" });
-    case 8:
+    case 16:
       return S.suspend(() =>
         S.Struct({
-          cache_creation: S.NullOr(__S(163, __c5, 3)),
+          cache_creation: S.NullOr(__S(389, __c12, 5)),
           cache_creation_input_tokens: S.NullOr(S.Number),
           cache_read_input_tokens: S.NullOr(S.Number),
-          fallback_credit: S.NullOr(__S(164, __c5, 4)),
+          fallback_credit: S.NullOr(__S(392, __c12, 8)),
           inference_geo: S.NullOr(S.String),
           input_tokens: S.Number,
-          iterations: S.NullOr(__S(165, __c5, 5)),
+          iterations: S.NullOr(__S(397, __c12, 13)),
           output_tokens: S.Number,
-          output_tokens_details: S.NullOr(__S(166, __c5, 6)),
-          server_tool_use: S.NullOr(__S(167, __c5, 7)),
+          output_tokens_details: S.NullOr(__S(398, __c12, 14)),
+          server_tool_use: S.NullOr(__S(399, __c12, 15)),
           service_tier: S.NullOr(S.String),
           speed: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "BetaUsage" });
-    case 9:
-      return S.Array(S.Unknown);
-    case 10:
+    case 17:
       return S.suspend(() =>
         S.Struct({
-          cache_miss_reason: S.NullOr(S.Unknown),
+          path: S.String,
+          reason: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaThinkingDroppedInputTransformation" });
+    case 18:
+      return S.Union([__S(401, __c12, 17), __S(401, __c12, 17)]);
+    case 19:
+      return S.Array(__S(402, __c12, 18));
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          cache_missed_input_tokens: S.Number,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaCacheMissModelChanged" });
+    case 21:
+      return S.Union([
+        __S(404, __c12, 20),
+        __S(404, __c12, 20),
+        __S(404, __c12, 20),
+        __S(404, __c12, 20),
+        __S(136, __c4, 8),
+        __S(136, __c4, 8),
+      ]);
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          cache_miss_reason: S.NullOr(__S(405, __c12, 21)),
         }),
       ).annotate({ identifier: "BetaDiagnostics" });
-    case 11:
-      return S.Array(S.Unknown);
-    case 12:
+    case 23:
       return S.suspend(() =>
         S.Struct({
-          applied_edits: __S(171, __c5, 11),
+          cleared_input_tokens: S.Number,
+          cleared_tool_uses: S.Number,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseClearToolUses20250919Edit" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          cleared_input_tokens: S.Number,
+          cleared_thinking_turns: S.Number,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaResponseClearThinking20251015Edit" });
+    case 25:
+      return S.Union([__S(407, __c12, 23), __S(408, __c12, 24)]);
+    case 26:
+      return S.Array(__S(409, __c12, 25));
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          applied_edits: __S(410, __c12, 26),
         }),
       ).annotate({ identifier: "BetaResponseContextManagement" });
-    case 13:
+    case 28:
       return S.suspend(() =>
         S.Struct({
           skill_id: S.String,
@@ -4279,98 +6102,283 @@ function __c5(j: number): any {
           version: S.String,
         }),
       ).annotate({ identifier: "BetaContainerSkill" });
-    case 14:
-      return S.Array(__S(173, __c5, 13));
-    case 15:
+    case 29:
+      return S.Array(__S(412, __c12, 28));
+    case 30:
       return S.suspend(() =>
         S.Struct({
           expires_at: S.String,
           id: S.String,
-          skills: S.NullOr(__S(174, __c5, 14)),
+          skills: S.NullOr(__S(413, __c12, 29)),
         }),
       ).annotate({ identifier: "BetaContainer" });
-    case 16:
+    case 31:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           type: S.String,
           role: S.String,
-          content: __S(161, __c5, 1),
-          incomplete_content: S.optional(__S(162, __c5, 2)),
+          content: __S(377, __c11, 25),
+          incomplete_content: S.optional(__S(383, __c11, 31)),
           model: S.String,
           stop_reason: S.NullOr(S.String),
           stop_sequence: S.NullOr(S.String),
-          stop_details: S.NullOr(S.Unknown),
-          usage: __S(168, __c5, 8),
-          input_transformations: S.optional(S.NullOr(__S(169, __c5, 9))),
-          diagnostics: S.NullOr(__S(170, __c5, 10)),
-          context_management: S.NullOr(__S(172, __c5, 12)),
-          container: S.NullOr(__S(175, __c5, 15)),
+          stop_details: S.NullOr(__S(388, __c12, 4)),
+          usage: __S(400, __c12, 16),
+          input_transformations: S.optional(S.NullOr(__S(403, __c12, 19))),
+          diagnostics: S.NullOr(__S(406, __c12, 22)),
+          context_management: S.NullOr(__S(411, __c12, 27)),
+          container: S.NullOr(__S(414, __c12, 30)),
         }),
       ).annotate({ identifier: "BetaMessage" });
   }
 }
-function __c6(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          message: __S(415, __c12, 31),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaMessageStartEvent" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          container: S.NullOr(__S(414, __c12, 30)),
+          stop_details: S.NullOr(__S(388, __c12, 4)),
+          stop_reason: S.NullOr(S.String),
+          stop_sequence: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "BetaMessageDelta" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          cache_creation_input_tokens: S.NullOr(S.Number),
+          cache_read_input_tokens: S.NullOr(S.Number),
+          fallback_credit: S.NullOr(__S(392, __c12, 8)),
+          input_tokens: S.NullOr(S.Number),
+          iterations: S.NullOr(__S(397, __c12, 13)),
+          output_tokens: S.Number,
+          output_tokens_details: S.NullOr(__S(398, __c12, 14)),
+          server_tool_use: S.NullOr(__S(399, __c12, 15)),
+        }),
+      ).annotate({ identifier: "BetaMessageDeltaUsage" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          context_management: S.NullOr(__S(411, __c12, 27)),
+          delta: __S(417, __c13, 1),
+          input_transformations: S.optional(S.NullOr(__S(403, __c12, 19))),
+          type: S.String,
+          usage: __S(418, __c13, 2),
+        }),
+      ).annotate({ identifier: "BetaMessageDeltaEvent" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          content_block: __S(376, __c11, 24),
+          index: S.Number,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaContentBlockStartEvent" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          text: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaTextContentBlockDelta" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          partial_json: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaInputJsonContentBlockDelta" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          citation: __S(324, __c10, 4),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaCitationsDelta" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          estimated_tokens: S.NullOr(S.Number),
+          thinking: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaThinkingContentBlockDelta" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          signature: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaSignatureContentBlockDelta" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          content: S.NullOr(S.String),
+          encrypted_content: S.NullOr(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaCompactionContentBlockDelta" });
+    case 11:
+      return S.Union([
+        __S(421, __c13, 5),
+        __S(422, __c13, 6),
+        __S(423, __c13, 7),
+        __S(424, __c13, 8),
+        __S(425, __c13, 9),
+        __S(426, __c13, 10),
+      ]);
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          delta: __S(427, __c13, 11),
+          index: S.Number,
+          replayed: S.optional(S.Boolean),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaContentBlockDeltaEvent" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          incomplete: S.optional(S.Boolean),
+          index: S.Number,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaContentBlockStopEvent" });
+    case 14:
+      return S.Union([
+        __S(416, __c13, 0),
+        __S(419, __c13, 3),
+        __S(136, __c4, 8),
+        __S(420, __c13, 4),
+        __S(428, __c13, 12),
+        __S(429, __c13, 13),
+      ]);
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          skill_id: S.String,
+          type: S.String,
+          version: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BetaSkillParams" });
+    case 1:
+      return S.Array(__S(448, __c14, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.String)),
+          skills: S.optional(S.NullOr(__S(449, __c14, 1))),
+        }),
+      ).annotate({ identifier: "BetaContainerParams" });
+    case 3:
+      return S.Union([__S(450, __c14, 2), S.String]);
+    case 4:
       return S.suspend(() =>
         S.Struct({
           previous_message_id: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BetaDiagnosticsParam" });
-    case 1:
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          mode: S.optional(S.String),
+          token: S.String.pipe(T.SensitiveValue({})),
+        }),
+      ).annotate({ identifier: "BetaFallbackCreditTokenParam" });
+    case 6:
+      return S.Union([
+        /*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.SensitiveValue({})),
+        __S(453, __c14, 5),
+      ]);
+    case 7:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            max_tokens: S.optional(S.NullOr(S.Number)),
+            model: S.String,
+            output_config: S.optional(S.NullOr(__S(286, __c8, 30))),
+            speed: S.optional(S.NullOr(S.String)),
+            thinking: S.optional(S.NullOr(__S(293, __c9, 5))),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "BetaFallbackConfigV2" });
+    case 8:
+      return S.Array(__S(455, __c14, 7));
+    case 9:
+      return S.Union([__S(456, __c14, 8), S.String]);
+    case 10:
       return S.suspend(() =>
         S.Struct({
           user_id: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BetaMetadata" });
-    case 2:
-      return S.Array(S.Unknown);
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          previous_message_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaThreadContinueParams" });
+    case 12:
+      return S.Union([__S(136, __c4, 8), __S(459, __c14, 11)]);
   }
 }
-function __c7(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           model: S.String,
-          messages: __S(138, __c4, 10),
+          messages: __S(283, __c8, 27),
           billing_policy: S.optional(S.NullOr(__S(128, __c4, 0))),
           cache_control: S.optional(S.NullOr(__S(129, __c4, 1))),
           compaction: S.optional(S.NullOr(__S(130, __c4, 2))),
-          container: S.optional(S.NullOr(S.Unknown)),
-          context_management: S.optional(S.NullOr(__S(133, __c4, 5))),
-          diagnostics: S.optional(S.NullOr(__S(192, __c6, 0))),
-          fallback_credit_token: S.optional(S.NullOr(S.Unknown)),
-          fallbacks: S.optional(S.NullOr(S.Unknown)),
+          container: S.optional(S.NullOr(__S(451, __c14, 3))),
+          context_management: S.optional(S.NullOr(__S(143, __c4, 15))),
+          diagnostics: S.optional(S.NullOr(__S(452, __c14, 4))),
+          fallback_credit_token: S.optional(S.NullOr(__S(454, __c14, 6))),
+          fallbacks: S.optional(S.NullOr(__S(457, __c14, 9))),
           inference_geo: S.optional(S.NullOr(S.String)),
           max_tokens: S.Number,
-          mcp_servers: S.optional(__S(136, __c4, 8)),
-          metadata: S.optional(__S(193, __c6, 1)),
-          output_config: S.optional(__S(141, __c4, 13)),
-          output_format: S.optional(S.NullOr(__S(139, __c4, 11))),
-          resumption: S.optional(S.NullOr(S.Unknown)),
+          mcp_servers: S.optional(__S(146, __c4, 18)),
+          metadata: S.optional(__S(458, __c14, 10)),
+          output_config: S.optional(__S(286, __c8, 30)),
+          output_format: S.optional(S.NullOr(__S(284, __c8, 28))),
+          resumption: S.optional(S.NullOr(__S(288, __c9, 0))),
           server_timeout_minutes: S.optional(S.NullOr(S.Number)),
           service_tier: S.optional(S.String),
           speed: S.optional(S.NullOr(S.String)),
-          stop_sequences: S.optional(__S(131, __c4, 3)),
+          stop_sequences: S.optional(__S(132, __c4, 4)),
           stream: S.optional(S.Boolean),
-          system: S.optional(S.Unknown),
-          thinking: S.optional(S.Unknown),
-          thread: S.optional(S.NullOr(S.Unknown)),
-          tool_choice: S.optional(S.Unknown),
-          tools: S.optional(__S(194, __c6, 2)),
+          system: S.optional(__S(289, __c9, 1)),
+          thinking: S.optional(__S(293, __c9, 5)),
+          thread: S.optional(S.NullOr(__S(460, __c14, 12))),
+          tool_choice: S.optional(__S(296, __c9, 8)),
+          tools: S.optional(__S(297, __c9, 9)),
         }),
       ).annotate({ identifier: "BetaCreateMessageParams" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           custom_id: S.String,
-          params: __S(224, __c7, 0),
+          params: __S(480, __c15, 0),
         }),
       ).annotate({ identifier: "BetaMessageBatchIndividualRequestParams" });
     case 2:
-      return S.Array(__S(225, __c7, 1));
+      return S.Array(__S(481, __c15, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -4378,12 +6386,12 @@ function __c7(j: number): any {
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
           anthropicUserProfileId: S.optional(S.String.pipe(T.Header("anthropic-user-profile-id"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
-          requests: __S(226, __c7, 2),
+          requests: __S(482, __c15, 2),
         }).pipe(T.Http({ method: "POST", uri: "/v1/messages/batches", code: 200 })),
       ).annotate({ identifier: "CreateMessageBatchRequest" });
   }
 }
-function __c8(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4406,7 +6414,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "BetaDeleteMessageBatchResponse" });
   }
 }
-function __c9(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4421,7 +6429,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "GetMessageBatchRequest" });
   }
 }
-function __c10(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4447,7 +6455,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "GetMessageBatchResultsResponse" });
   }
 }
-function __c11(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4465,7 +6473,7 @@ function __c11(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(353, __c11, 1),
+          data: __S(609, __c19, 1),
           first_id: S.NullOr(S.String),
           has_more: S.Boolean,
           last_id: S.NullOr(S.String),

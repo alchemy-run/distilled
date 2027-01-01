@@ -1,0 +1,16 @@
+{
+  "description": "The official downloadMachineFile description explicitly promises an exact Content-Length; keep the wire header alongside the streamed bytes.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.machines#DownloadMachineFileResponse/members/contentLength",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "Content-Length",
+          "smithy.api#documentation": "Exact byte length of the returned body, as a decimal header."
+        }
+      }
+    }
+  ]
+}
