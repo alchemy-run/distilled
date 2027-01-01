@@ -322,7 +322,7 @@ export const createUserProfile: API.OperationMethod<
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateUserProfileRequest>,
-  output: __S(25, __c1, 9) as any as S.Schema<UserProfile>,
+  output: __S(27, __c1, 11) as any as S.Schema<UserProfile>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -376,7 +376,7 @@ export const getUserProfile: API.OperationMethod<
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(80, __c5, 0) as any as S.Schema<GetUserProfileRequest>,
-  output: __S(25, __c1, 9) as any as S.Schema<UserProfile>,
+  output: __S(27, __c1, 11) as any as S.Schema<UserProfile>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -423,7 +423,7 @@ export const updateUserProfile: API.OperationMethod<
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(112, __c7, 0) as any as S.Schema<UpdateUserProfileRequest>,
-  output: __S(25, __c1, 9) as any as S.Schema<UserProfile>,
+  output: __S(27, __c1, 11) as any as S.Schema<UserProfile>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -465,45 +465,58 @@ function __c1(j: number): any {
         }),
       ).annotate({ identifier: "UserProfileExternalUserDetails" });
     case 2:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          reason: S.String,
+          action: S.NullOr(S.String),
+          opened_at: S.String,
+          expires_at: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "UserProfileEnforcementActionRestriction" });
     case 3:
+      return S.Union([__S(18, __c1, 2), __S(18, __c1, 2)]);
+    case 4:
+      return S.Array(__S(19, __c1, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           status: S.String,
         }),
       ).annotate({ identifier: "UserProfileCyberTier" });
-    case 4:
-      return S.Record(S.String, __S(19, __c1, 3));
-    case 5:
+    case 6:
+      return S.Record(S.String, __S(21, __c1, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           data_retention: S.Boolean,
           human_review: S.Boolean,
         }),
       ).annotate({ identifier: "UserProfileCyberRequirements" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          status: S.String,
-          tiers: __S(20, __c1, 4),
-          requirements: S.NullOr(__S(21, __c1, 5)),
-        }),
-      ).annotate({ identifier: "UserProfileCyberProgram" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          status: S.String,
-          features: __S(20, __c1, 4),
-        }),
-      ).annotate({ identifier: "UserProfileEfsProgram" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          cyber: S.NullOr(__S(22, __c1, 6)),
-          efs: S.NullOr(__S(23, __c1, 7)),
+          status: S.String,
+          tiers: __S(22, __c1, 6),
+          requirements: S.NullOr(__S(23, __c1, 7)),
+        }),
+      ).annotate({ identifier: "UserProfileCyberProgram" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          status: S.String,
+          features: __S(22, __c1, 6),
+        }),
+      ).annotate({ identifier: "UserProfileEfsProgram" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          cyber: S.NullOr(__S(24, __c1, 8)),
+          efs: S.NullOr(__S(25, __c1, 9)),
         }),
       ).annotate({ identifier: "UserProfilePrograms" });
-    case 9:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -512,8 +525,8 @@ function __c1(j: number): any {
           access_type: S.String,
           external_user_details: __S(17, __c1, 1),
           enforcement_status: S.String,
-          enforcement_actions: __S(18, __c1, 2),
-          programs: __S(24, __c1, 8),
+          enforcement_actions: __S(20, __c1, 4),
+          programs: __S(26, __c1, 10),
           created_at: S.String,
           metadata: __S(16, __c1, 0),
           updated_at: S.String,
@@ -621,7 +634,7 @@ function __c6(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/user_profiles", code: 200 })),
       ).annotate({ identifier: "ListUserProfilesRequest" });
     case 2:
-      return S.Array(__S(25, __c1, 9));
+      return S.Array(__S(27, __c1, 11));
     case 3:
       return S.suspend(() =>
         S.Struct({

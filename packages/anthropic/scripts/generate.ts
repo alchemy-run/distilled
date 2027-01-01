@@ -69,10 +69,7 @@ const spec: SdkSpec = {
   // The spec's `oneOf`s (content blocks, tools, events) are discriminated
   // by a `type` member whose wire name is the TS name, so the TS type is
   // the case union and the schema stays opaque.
-  union: ({ name, caseTargets, tsRef }) => [
-    `export type ${name} = ${caseTargets.map(tsRef).join(" | ") || "unknown"};`,
-    `export const ${name} = /*@__PURE__*/ S.Unknown as any as S.Schema<${name}>;\n`,
-  ],
+  unionStyle: "untagged",
 
   // Two pagination profiles, stamped in scripts/convert.ts (see
   // `paginationFor` there): `after_id` → `last_id` while `has_more` (relay),

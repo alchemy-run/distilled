@@ -975,7 +975,7 @@ export const archiveDeployment: API.OperationMethod<
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<ArchiveDeploymentRequest>,
-  output: __S(23, __c2, 7) as any as S.Schema<BetaManagedAgentsDeployment>,
+  output: __S(100, __c3, 4) as any as S.Schema<BetaManagedAgentsDeployment>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -992,8 +992,8 @@ export const createDeployment: API.OperationMethod<
   CreateDeploymentError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<CreateDeploymentRequest>,
-  output: __S(23, __c2, 7) as any as S.Schema<BetaManagedAgentsDeployment>,
+  input: __S(128, __c4, 0) as any as S.Schema<CreateDeploymentRequest>,
+  output: __S(100, __c3, 4) as any as S.Schema<BetaManagedAgentsDeployment>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -1010,8 +1010,8 @@ export const getDeployment: API.OperationMethod<
   GetDeploymentError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<GetDeploymentRequest>,
-  output: __S(23, __c2, 7) as any as S.Schema<BetaManagedAgentsDeployment>,
+  input: __S(192, __c6, 0) as any as S.Schema<GetDeploymentRequest>,
+  output: __S(100, __c3, 4) as any as S.Schema<BetaManagedAgentsDeployment>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -1030,8 +1030,8 @@ export const listDeployments: API.PaginatedOperationMethod<
   BetaManagedAgentsDeployment
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(48, __c6, 0) as any as S.Schema<ListDeploymentsRequest>,
-    output: __S(50, __c6, 2) as any as S.Schema<BetaManagedAgentsListDeploymentsData>,
+    input: __S(224, __c7, 0) as any as S.Schema<ListDeploymentsRequest>,
+    output: __S(226, __c7, 2) as any as S.Schema<BetaManagedAgentsListDeploymentsData>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -1057,8 +1057,8 @@ export const pauseDeployment: API.OperationMethod<
   PauseDeploymentError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<PauseDeploymentRequest>,
-  output: __S(23, __c2, 7) as any as S.Schema<BetaManagedAgentsDeployment>,
+  input: __S(256, __c8, 0) as any as S.Schema<PauseDeploymentRequest>,
+  output: __S(100, __c3, 4) as any as S.Schema<BetaManagedAgentsDeployment>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -1075,8 +1075,8 @@ export const runDeploymentNow: API.OperationMethod<
   RunDeploymentNowError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<RunDeploymentNowRequest>,
-  output: __S(65, __c8, 1) as any as S.Schema<BetaManagedAgentsDeploymentRun>,
+  input: __S(288, __c9, 0) as any as S.Schema<RunDeploymentNowRequest>,
+  output: __S(293, __c9, 5) as any as S.Schema<BetaManagedAgentsDeploymentRun>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -1093,8 +1093,8 @@ export const unpauseDeployment: API.OperationMethod<
   UnpauseDeploymentError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<UnpauseDeploymentRequest>,
-  output: __S(23, __c2, 7) as any as S.Schema<BetaManagedAgentsDeployment>,
+  input: __S(320, __c10, 0) as any as S.Schema<UnpauseDeploymentRequest>,
+  output: __S(100, __c3, 4) as any as S.Schema<BetaManagedAgentsDeployment>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -1111,8 +1111,8 @@ export const updateDeployment: API.OperationMethod<
   UpdateDeploymentError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(81, __c10, 1) as any as S.Schema<UpdateDeploymentRequest>,
-  output: __S(23, __c2, 7) as any as S.Schema<BetaManagedAgentsDeployment>,
+  input: __S(353, __c11, 1) as any as S.Schema<UpdateDeploymentRequest>,
+  output: __S(100, __c3, 4) as any as S.Schema<BetaManagedAgentsDeployment>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -1129,7 +1129,7 @@ function __c0(j: number): any {
         S.Struct({
           deployment_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(
           T.Http({ method: "POST", uri: "/v1/deployments/{deployment_id}/archive", code: 200 }),
@@ -1149,6 +1149,12 @@ function __c1(j: number): any {
           version: S.Number,
         }),
       ).annotate({ identifier: "BetaManagedAgentsAgentReference" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsRedactedBlock" });
   }
 }
 function __c2(j: number): any {
@@ -1156,53 +1162,226 @@ function __c2(j: number): any {
     case 0:
       return S.Array(S.String);
     case 1:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          text: S.String,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsTextBlock" });
     case 2:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          media_type: S.String,
+          data: S.String,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsBase64ImageSource" });
     case 3:
-      return S.Record(S.String, S.String);
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsURLImageSource" });
     case 4:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          file_id: S.String,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsFileImageSource" });
+    case 5:
+      return S.Union([__S(66, __c2, 2), __S(67, __c2, 3), __S(68, __c2, 4)]);
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          source: __S(69, __c2, 5),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsImageBlock" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          media_type: S.String,
+          data: S.String,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsPlainTextDocumentSource" });
+    case 8:
+      return S.Union([__S(66, __c2, 2), __S(71, __c2, 7), __S(67, __c2, 3), __S(68, __c2, 4)]);
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          source: __S(72, __c2, 8),
+          title: S.optional(S.NullOr(S.String)),
+          context: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsDocumentBlock" });
+    case 10:
+      return S.Union([__S(65, __c2, 1), __S(70, __c2, 6), __S(73, __c2, 9), __S(34, __c1, 2)]);
+    case 11:
+      return S.Array(__S(74, __c2, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          content: __S(75, __c2, 11),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsDeploymentUserMessageEvent" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          content: S.String,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsTextRubric" });
+    case 14:
+      return S.Union([__S(68, __c2, 4), __S(77, __c2, 13)]);
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          description: S.String,
+          rubric: __S(78, __c2, 14),
+          max_iterations: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsDeploymentUserDefineOutcomeEvent" });
+    case 16:
+      return S.Array(__S(65, __c2, 1));
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          content: __S(80, __c2, 16),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsDeploymentSystemMessageEvent" });
+    case 18:
+      return S.Union([__S(76, __c2, 12), __S(79, __c2, 15), __S(81, __c2, 17)]);
+    case 19:
+      return S.Array(__S(82, __c2, 18));
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsBranchCheckout" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          sha: S.String,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsCommitCheckout" });
+    case 22:
+      return S.Union([__S(84, __c2, 20), __S(85, __c2, 21)]);
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          url: S.String,
+          mount_path: S.optional(S.NullOr(S.String)),
+          checkout: S.optional(S.NullOr(__S(86, __c2, 22))),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsGitHubRepositoryResourceConfig" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          file_id: S.String,
+          mount_path: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsFileResourceConfig" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          memory_store_id: S.String,
+          access: S.optional(S.NullOr(S.String)),
+          instructions: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsMemoryStoreResourceConfig" });
+    case 26:
+      return S.Union([__S(87, __c2, 23), __S(88, __c2, 24), __S(89, __c2, 25)]);
+    case 27:
+      return S.Array(__S(90, __c2, 26));
+    case 28:
+      return S.Record(S.String, S.String);
+    case 29:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           expression: S.String,
           timezone: S.String,
           last_run_at: S.optional(S.NullOr(S.String)),
-          upcoming_runs_at: S.optional(__S(16, __c2, 0)),
+          upcoming_runs_at: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "BetaManagedAgentsCronSchedule" });
-    case 5:
+    case 30:
+      return S.Union([
+        __S(34, __c1, 2),
+        __S(34, __c1, 2),
+        __S(34, __c1, 2),
+        __S(34, __c1, 2),
+        __S(34, __c1, 2),
+        __S(34, __c1, 2),
+        __S(34, __c1, 2),
+        __S(34, __c1, 2),
+        __S(34, __c1, 2),
+        __S(34, __c1, 2),
+        __S(34, __c1, 2),
+        __S(34, __c1, 2),
+        __S(34, __c1, 2),
+        __S(34, __c1, 2),
+      ]);
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          error: __S(94, __c2, 30),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsErrorDeploymentPausedReason" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([__S(34, __c1, 2), __S(95, __c2, 31)]);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           currency: S.String,
           amount: S.String,
         }),
       ).annotate({ identifier: "BetaMonetaryAmount" });
-    case 6:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
-          max_list_cost: __S(21, __c2, 5),
+          max_list_cost: __S(97, __c3, 1),
         }),
       ).annotate({ identifier: "BetaManagedAgentsBudgetLimit" });
-    case 7:
+    case 3:
+      return S.Union([__S(34, __c1, 2), __S(34, __c1, 2)]);
+    case 4:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           id: S.String,
           name: S.String,
           description: S.NullOr(S.String),
-          agent: __S(9, __c1, 1),
+          agent: __S(33, __c1, 1),
           environment_id: S.String,
-          vault_ids: __S(16, __c2, 0),
-          initial_events: __S(17, __c2, 1),
-          resources: __S(18, __c2, 2),
-          metadata: __S(19, __c2, 3),
-          schedule: S.NullOr(__S(20, __c2, 4)),
+          vault_ids: __S(64, __c2, 0),
+          initial_events: __S(83, __c2, 19),
+          resources: __S(91, __c2, 27),
+          metadata: __S(92, __c2, 28),
+          schedule: S.NullOr(__S(93, __c2, 29)),
           status: S.String,
-          paused_reason: S.NullOr(S.Unknown),
-          budget: S.optional(S.NullOr(__S(22, __c2, 6))),
-          async_tools: S.Unknown,
+          paused_reason: S.NullOr(__S(96, __c3, 0)),
+          budget: S.optional(S.NullOr(__S(98, __c3, 2))),
+          async_tools: __S(99, __c3, 3),
           created_at: S.String,
           updated_at: S.String,
           archived_at: S.NullOr(S.String),
@@ -1210,36 +1389,56 @@ function __c2(j: number): any {
       ).annotate({ identifier: "BetaManagedAgentsDeployment" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
           name: S.String,
           description: S.optional(S.NullOr(S.String)),
-          agent: S.Unknown,
+          agent: __S(161, __c5, 1),
           environment_id: S.String,
-          vault_ids: S.optional(__S(16, __c2, 0)),
-          initial_events: __S(32, __c4, 0),
-          resources: S.optional(__S(33, __c4, 1)),
-          metadata: S.optional(__S(19, __c2, 3)),
-          schedule: S.optional(S.NullOr(__S(34, __c4, 2))),
-          budget: S.optional(S.NullOr(__S(22, __c2, 6))),
-          async_tools: S.optional(S.Unknown),
+          vault_ids: S.optional(__S(64, __c2, 0)),
+          initial_events: __S(83, __c2, 19),
+          resources: S.optional(__S(164, __c5, 4)),
+          metadata: S.optional(__S(92, __c2, 28)),
+          schedule: S.optional(S.NullOr(__S(165, __c5, 5))),
+          budget: S.optional(S.NullOr(__S(98, __c3, 2))),
+          async_tools: S.optional(__S(99, __c3, 3)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/deployments", code: 200 })),
       ).annotate({ identifier: "CreateDeploymentRequest" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          version: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsAgentParams" });
     case 1:
-      return S.Array(S.Unknown);
+      return S.Union([S.String, __S(160, __c5, 0)]);
     case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          url: S.String,
+          authorization_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          mount_path: S.optional(S.NullOr(S.String)),
+          checkout: S.optional(S.NullOr(__S(86, __c2, 22))),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsGitHubRepositoryResourceParams" });
+    case 3:
+      return S.Union([__S(162, __c5, 2), __S(88, __c2, 24), __S(89, __c2, 25)]);
+    case 4:
+      return S.Array(__S(163, __c5, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
@@ -1249,20 +1448,20 @@ function __c4(j: number): any {
       ).annotate({ identifier: "BetaManagedAgentsCronScheduleParams" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           deployment_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(T.Http({ method: "GET", uri: "/v1/deployments/{deployment_id}", code: 200 })),
       ).annotate({ identifier: "GetDeploymentRequest" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1275,34 +1474,19 @@ function __c6(j: number): any {
           created_at_lte_: S.optional(S.String.pipe(T.Query("created_at[lte]"))),
           include_archived: S.optional(S.Boolean.pipe(T.Query())),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(T.Http({ method: "GET", uri: "/v1/deployments", code: 200 })),
       ).annotate({ identifier: "ListDeploymentsRequest" });
     case 1:
-      return S.Array(__S(23, __c2, 7));
+      return S.Array(__S(100, __c3, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(49, __c6, 1),
+          data: __S(225, __c7, 1),
           next_page: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BetaManagedAgentsListDeploymentsData" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          deployment_id: S.String.pipe(T.Label()),
-          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
-          anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/v1/deployments/{deployment_id}/pause", code: 200 }),
-        ),
-      ).annotate({ identifier: "PauseDeploymentRequest" });
   }
 }
 function __c8(j: number): any {
@@ -1312,23 +1496,12 @@ function __c8(j: number): any {
         S.Struct({
           deployment_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/deployments/{deployment_id}/run", code: 200 })),
-      ).annotate({ identifier: "RunDeploymentNowRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          id: S.String,
-          deployment_id: S.String,
-          trigger_context: S.Unknown,
-          session_id: S.NullOr(S.String),
-          error: S.NullOr(S.Unknown),
-          agent: __S(9, __c1, 1),
-          created_at: S.String,
-        }),
-      ).annotate({ identifier: "BetaManagedAgentsDeploymentRun" });
+        }).pipe(
+          T.Http({ method: "POST", uri: "/v1/deployments/{deployment_id}/pause", code: 200 }),
+        ),
+      ).annotate({ identifier: "PauseDeploymentRequest" });
   }
 }
 function __c9(j: number): any {
@@ -1338,7 +1511,68 @@ function __c9(j: number): any {
         S.Struct({
           deployment_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/deployments/{deployment_id}/run", code: 200 })),
+      ).annotate({ identifier: "RunDeploymentNowRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          scheduled_at: S.String,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsScheduleTriggerContext" });
+    case 2:
+      return S.Union([__S(289, __c9, 1), __S(34, __c1, 2)]);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          message: S.String,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsEnvironmentArchivedRunError" });
+    case 4:
+      return S.Union([
+        __S(291, __c9, 3),
+        __S(291, __c9, 3),
+        __S(291, __c9, 3),
+        __S(291, __c9, 3),
+        __S(291, __c9, 3),
+        __S(291, __c9, 3),
+        __S(291, __c9, 3),
+        __S(291, __c9, 3),
+        __S(291, __c9, 3),
+        __S(291, __c9, 3),
+        __S(291, __c9, 3),
+        __S(291, __c9, 3),
+        __S(291, __c9, 3),
+        __S(291, __c9, 3),
+        __S(291, __c9, 3),
+        __S(291, __c9, 3),
+      ]);
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          deployment_id: S.String,
+          trigger_context: __S(290, __c9, 2),
+          session_id: S.NullOr(S.String),
+          error: S.NullOr(__S(292, __c9, 4)),
+          agent: __S(33, __c1, 1),
+          created_at: S.String,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsDeploymentRun" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          deployment_id: S.String.pipe(T.Label()),
+          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
+          anthropicBeta: S.optional(__S(32, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(
           T.Http({ method: "POST", uri: "/v1/deployments/{deployment_id}/unpause", code: 200 }),
@@ -1346,7 +1580,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "UnpauseDeploymentRequest" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.String));
@@ -1355,19 +1589,19 @@ function __c10(j: number): any {
         S.Struct({
           deployment_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
           name: S.optional(S.String),
           description: S.optional(S.NullOr(S.String)),
-          agent: S.optional(S.Unknown),
+          agent: S.optional(__S(161, __c5, 1)),
           environment_id: S.optional(S.String),
-          vault_ids: S.optional(S.NullOr(__S(16, __c2, 0))),
-          initial_events: S.optional(__S(32, __c4, 0)),
-          resources: S.optional(S.NullOr(__S(33, __c4, 1))),
-          metadata: S.optional(S.NullOr(__S(80, __c10, 0))),
-          schedule: S.optional(S.NullOr(__S(34, __c4, 2))),
-          budget: S.optional(S.NullOr(__S(22, __c2, 6))),
-          async_tools: S.optional(S.Unknown),
+          vault_ids: S.optional(S.NullOr(__S(64, __c2, 0))),
+          initial_events: S.optional(__S(83, __c2, 19)),
+          resources: S.optional(S.NullOr(__S(164, __c5, 4))),
+          metadata: S.optional(S.NullOr(__S(352, __c11, 0))),
+          schedule: S.optional(S.NullOr(__S(165, __c5, 5))),
+          budget: S.optional(S.NullOr(__S(98, __c3, 2))),
+          async_tools: S.optional(__S(99, __c3, 3)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/deployments/{deployment_id}", code: 200 })),
       ).annotate({ identifier: "UpdateDeploymentRequest" });
   }

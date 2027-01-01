@@ -2459,7 +2459,7 @@ export const cancelMessageBatch: API.OperationMethod<
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CancelMessageBatchRequest>,
-  output: __S(17, __c1, 1) as any as S.Schema<MessageBatch>,
+  output: __S(33, __c1, 1) as any as S.Schema<MessageBatch>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -2476,8 +2476,8 @@ export const countMessageTokens: API.OperationMethod<
   CountMessageTokensError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(33, __c2, 1) as any as S.Schema<CountMessageTokensRequest>,
-  output: __S(34, __c2, 2) as any as S.Schema<CountMessageTokensResponse>,
+  input: __S(64, __c2, 0) as any as S.Schema<CountMessageTokensRequest>,
+  output: __S(65, __c2, 1) as any as S.Schema<CountMessageTokensResponse>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -2495,14 +2495,14 @@ export const createMessage: API.StreamableOperationMethod<
   AnthropicOpContext,
   MessageStreamEvent
 > = /*@__PURE__*/ API.makeStreamable(() => ({
-  input: __S(65, __c4, 1) as any as S.Schema<CreateMessageRequest>,
-  output: __S(76, __c4, 12) as any as S.Schema<Message>,
+  input: __S(224, __c7, 0) as any as S.Schema<CreateMessageRequest>,
+  output: __S(269, __c8, 13) as any as S.Schema<Message>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
   retry: Retry.Retry,
   framing: T.sse,
-  items: S.Unknown,
+  items: __S(283, __c8, 27),
   streamInput: { stream: true },
   telemetry: TELEMETRY,
   span: "CreateMessage",
@@ -2516,8 +2516,8 @@ export const createMessageBatch: API.OperationMethod<
   CreateMessageBatchError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(100, __c6, 4) as any as S.Schema<CreateMessageBatchRequest>,
-  output: __S(17, __c1, 1) as any as S.Schema<MessageBatch>,
+  input: __S(323, __c10, 3) as any as S.Schema<CreateMessageBatchRequest>,
+  output: __S(33, __c1, 1) as any as S.Schema<MessageBatch>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -2534,8 +2534,8 @@ export const deleteMessageBatch: API.OperationMethod<
   DeleteMessageBatchError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<DeleteMessageBatchRequest>,
-  output: __S(113, __c7, 1) as any as S.Schema<DeleteMessageBatchResponse>,
+  input: __S(352, __c11, 0) as any as S.Schema<DeleteMessageBatchRequest>,
+  output: __S(353, __c11, 1) as any as S.Schema<DeleteMessageBatchResponse>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -2552,8 +2552,8 @@ export const getMessageBatch: API.OperationMethod<
   GetMessageBatchError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<GetMessageBatchRequest>,
-  output: __S(17, __c1, 1) as any as S.Schema<MessageBatch>,
+  input: __S(384, __c12, 0) as any as S.Schema<GetMessageBatchRequest>,
+  output: __S(33, __c1, 1) as any as S.Schema<MessageBatch>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -2570,8 +2570,8 @@ export const getMessageBatchResults: API.OperationMethod<
   GetMessageBatchResultsError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<GetMessageBatchResultsRequest>,
-  output: __S(145, __c9, 1) as any as S.Schema<GetMessageBatchResultsResponse>,
+  input: __S(416, __c13, 0) as any as S.Schema<GetMessageBatchResultsRequest>,
+  output: __S(417, __c13, 1) as any as S.Schema<GetMessageBatchResultsResponse>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -2590,8 +2590,8 @@ export const listMessageBatches: API.PaginatedOperationMethod<
   MessageBatch
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(160, __c10, 0) as any as S.Schema<ListMessageBatchesRequest>,
-    output: __S(162, __c10, 2) as any as S.Schema<ListResponseMessageBatch>,
+    input: __S(448, __c14, 0) as any as S.Schema<ListMessageBatchesRequest>,
+    output: __S(450, __c14, 2) as any as S.Schema<ListResponseMessageBatch>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -2651,7 +2651,7 @@ function __c1(j: number): any {
           expires_at: S.String,
           id: S.String,
           processing_status: S.String,
-          request_counts: __S(16, __c1, 0),
+          request_counts: __S(32, __c1, 0),
           results_url: S.NullOr(S.String),
           type: S.String,
         }),
@@ -2661,25 +2661,23 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
-    case 1:
       return S.suspend(() =>
         S.Struct({
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
           anthropicUserProfileId: S.optional(S.String.pipe(T.Header("anthropic-user-profile-id"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
-          cache_control: S.optional(S.NullOr(__S(48, __c3, 0))),
-          messages: __S(50, __c3, 2),
+          cache_control: S.optional(S.NullOr(__S(96, __c3, 0))),
+          messages: __S(176, __c5, 16),
           model: S.String,
-          output_config: S.optional(__S(52, __c3, 4)),
+          output_config: S.optional(__S(178, __c5, 18)),
           speed: S.optional(S.NullOr(S.String)),
-          system: S.optional(S.Unknown),
-          thinking: S.optional(S.Unknown),
-          tool_choice: S.optional(S.Unknown),
-          tools: S.optional(__S(32, __c2, 0)),
+          system: S.optional(__S(173, __c5, 13)),
+          thinking: S.optional(__S(181, __c5, 21)),
+          tool_choice: S.optional(__S(184, __c5, 24)),
+          tools: S.optional(__S(211, __c6, 19)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/messages/count_tokens", code: 200 })),
       ).annotate({ identifier: "CountMessageTokensRequest" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           input_tokens: S.Number,
@@ -2697,139 +2695,441 @@ function __c3(j: number): any {
         }),
       ).annotate({ identifier: "CacheControlEphemeral" });
     case 1:
-      return S.Record(S.String, S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          cited_text: S.String,
+          document_index: S.Number,
+          document_title: S.NullOr(S.String),
+          end_char_index: S.Number,
+          start_char_index: S.Number,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "RequestCharLocationCitation" });
     case 2:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          cited_text: S.String,
+          document_index: S.Number,
+          document_title: S.NullOr(S.String),
+          end_page_number: S.Number,
+          start_page_number: S.Number,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "RequestPageLocationCitation" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          schema: __S(49, __c3, 1),
+          cited_text: S.String,
+          document_index: S.Number,
+          document_title: S.NullOr(S.String),
+          end_block_index: S.Number,
+          start_block_index: S.Number,
           type: S.String,
         }),
-      ).annotate({ identifier: "JsonOutputFormat" });
+      ).annotate({ identifier: "RequestContentBlockLocationCitation" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          effort: S.optional(S.NullOr(S.String)),
-          format: S.optional(S.NullOr(__S(51, __c3, 3))),
+          cited_text: S.String,
+          encrypted_index: S.String,
+          title: S.NullOr(S.String),
+          type: S.String,
+          url: S.String,
         }),
-      ).annotate({ identifier: "OutputConfig" });
+      ).annotate({ identifier: "RequestWebSearchResultLocationCitation" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          cited_text: S.String,
+          end_block_index: S.Number,
+          search_result_index: S.Number,
+          source: S.String,
+          start_block_index: S.Number,
+          title: S.NullOr(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "RequestSearchResultLocationCitation" });
+    case 6:
+      return S.Union([
+        __S(97, __c3, 1),
+        __S(98, __c3, 2),
+        __S(99, __c3, 3),
+        __S(100, __c3, 4),
+        __S(101, __c3, 5),
+      ]);
+    case 7:
+      return S.Array(__S(102, __c3, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(96, __c3, 0))),
+          citations: S.optional(S.NullOr(__S(103, __c3, 7))),
+          text: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "RequestTextBlock" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.String,
+          media_type: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "Base64ImageSource" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "URLImageSource" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          file_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "FileImageSource" });
+    case 12:
+      return S.Union([__S(105, __c3, 9), __S(106, __c3, 10), __S(107, __c3, 11)]);
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          oversized_image: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RequestImageTransformations" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(96, __c3, 0))),
+          source: __S(108, __c3, 12),
+          transformations: S.optional(S.NullOr(__S(109, __c3, 13))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "RequestImageBlock" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "RequestCitationsConfig" });
+    case 16:
+      return S.Union([__S(104, __c3, 8), __S(110, __c3, 14)]);
+    case 17:
+      return S.Array(__S(112, __c3, 16));
+    case 18:
+      return S.Union([S.String, __S(113, __c3, 17)]);
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          content: __S(114, __c3, 18),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ContentBlockSource" });
+    case 20:
+      return S.Union([
+        __S(105, __c3, 9),
+        __S(105, __c3, 9),
+        __S(115, __c3, 19),
+        __S(106, __c3, 10),
+        __S(107, __c3, 11),
+      ]);
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(96, __c3, 0))),
+          citations: S.optional(S.NullOr(__S(111, __c3, 15))),
+          context: S.optional(S.NullOr(S.String)),
+          source: __S(116, __c3, 20),
+          title: S.optional(S.NullOr(S.String)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "RequestDocumentBlock" });
+    case 22:
+      return S.Array(__S(104, __c3, 8));
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(96, __c3, 0))),
+          citations: S.optional(__S(111, __c3, 15)),
+          content: __S(118, __c3, 22),
+          source: S.String,
+          title: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "RequestSearchResultBlock" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          signature: S.String,
+          thinking: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "RequestThinkingBlock" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "RequestRedactedThinkingBlock" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+        }),
+      ).annotate({ identifier: "DirectCaller" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          tool_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ServerToolCaller" });
+    case 28:
+      return S.Union([__S(122, __c3, 26), __S(123, __c3, 27), __S(123, __c3, 27)]);
+    case 29:
+      return S.Record(S.String, S.Unknown);
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(96, __c3, 0))),
+          caller: S.optional(__S(124, __c3, 28)),
+          id: S.String,
+          input: __S(125, __c3, 29),
+          name: S.String,
+          toolset_name: S.optional(S.NullOr(S.String)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "RequestToolUseBlock" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(96, __c3, 0))),
+          tool_name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "RequestToolReferenceBlock" });
   }
 }
 function __c4(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          tab_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BrowserStateChangeTabOpened" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicUserProfileId: S.optional(S.String.pipe(T.Header("anthropic-user-profile-id"))),
-          anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
-          model: S.String,
-          messages: __S(50, __c3, 2),
-          cache_control: S.optional(S.NullOr(__S(48, __c3, 0))),
-          container: S.optional(S.NullOr(S.Unknown)),
-          diagnostics: S.optional(S.NullOr(__S(81, __c5, 1))),
-          inference_geo: S.optional(S.NullOr(S.String)),
-          max_tokens: S.Number,
-          metadata: S.optional(__S(82, __c5, 2)),
-          output_config: S.optional(__S(52, __c3, 4)),
-          service_tier: S.optional(S.String),
-          speed: S.optional(S.NullOr(S.String)),
-          stop_sequences: S.optional(__S(80, __c5, 0)),
-          stream: S.optional(S.Boolean),
-          system: S.optional(S.Unknown),
-          thinking: S.optional(S.Unknown),
-          tool_choice: S.optional(S.Unknown),
-          tools: S.optional(__S(64, __c4, 0)),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/messages", code: 200 })),
-      ).annotate({ identifier: "CreateMessageRequest" });
+          download_id: S.String,
+          type: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "BrowserStateChangeDownloadStarted" });
     case 2:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          download_id: S.String,
+          path: S.optional(S.NullOr(S.String)),
+          size_bytes: S.optional(S.NullOr(S.Number)),
+          type: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "BrowserStateChangeDownloadCompleted" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          category: S.NullOr(S.Unknown),
-          explanation: S.NullOr(S.String),
+          download_id: S.String,
+          error: S.optional(S.NullOr(S.String)),
           type: S.String,
+          url: S.String,
         }),
-      ).annotate({ identifier: "RefusalStopDetails" });
+      ).annotate({ identifier: "BrowserStateChangeDownloadFailed" });
     case 4:
-      return S.suspend(() =>
-        S.Struct({
-          ephemeral_1h_input_tokens: S.Number,
-          ephemeral_5m_input_tokens: S.Number,
-        }),
-      ).annotate({ identifier: "CacheCreation" });
+      return S.Union([__S(128, __c4, 0), __S(129, __c4, 1), __S(130, __c4, 2), __S(131, __c4, 3)]);
     case 5:
-      return S.suspend(() =>
-        S.Struct({
-          thinking_tokens: S.Number,
-        }),
-      ).annotate({ identifier: "OutputTokensDetails" });
+      return S.Array(__S(132, __c4, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          web_fetch_requests: S.Number,
-          web_search_requests: S.Number,
+          active: S.optional(S.Boolean),
+          tab_id: S.String,
+          title: S.String,
+          url: S.String,
         }),
-      ).annotate({ identifier: "ServerToolUsage" });
+      ).annotate({ identifier: "BrowserStateTabEntry" });
     case 7:
-      return S.suspend(() =>
-        S.Struct({
-          cache_creation: S.NullOr(__S(68, __c4, 4)),
-          cache_creation_input_tokens: S.NullOr(S.Number),
-          cache_read_input_tokens: S.NullOr(S.Number),
-          inference_geo: S.NullOr(S.String),
-          input_tokens: S.Number,
-          output_tokens: S.Number,
-          output_tokens_details: S.NullOr(__S(69, __c4, 5)),
-          server_tool_use: S.NullOr(__S(70, __c4, 6)),
-          service_tier: S.NullOr(S.String),
-          speed: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "Usage" });
+      return S.Array(__S(134, __c4, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          cache_miss_reason: S.NullOr(S.Unknown),
-        }),
-      ).annotate({ identifier: "Diagnostics" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          skill_id: S.String,
+          cache_control: S.optional(S.NullOr(__S(96, __c3, 0))),
+          state_changes: S.optional(S.NullOr(__S(133, __c4, 5))),
+          tabs: __S(135, __c4, 7),
           type: S.String,
-          version: S.String,
         }),
-      ).annotate({ identifier: "ContainerSkill" });
+      ).annotate({ identifier: "RequestBrowserStateBlock" });
+    case 9:
+      return S.Union([
+        __S(104, __c3, 8),
+        __S(110, __c3, 14),
+        __S(119, __c3, 23),
+        __S(117, __c3, 21),
+        __S(127, __c3, 31),
+        __S(136, __c4, 8),
+      ]);
     case 10:
-      return S.Array(__S(73, __c4, 9));
+      return S.Array(__S(137, __c4, 9));
     case 11:
-      return S.suspend(() =>
-        S.Struct({
-          expires_at: S.String,
-          id: S.String,
-          skills: S.NullOr(__S(74, __c4, 10)),
-        }),
-      ).annotate({ identifier: "Container" });
+      return S.Union([S.String, __S(138, __c4, 10)]);
     case 12:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
+          cache_control: S.optional(S.NullOr(__S(96, __c3, 0))),
+          content: S.optional(__S(139, __c4, 11)),
+          is_error: S.optional(S.Boolean),
+          status: S.optional(S.String),
+          tool_use_id: S.String,
+          toolset_name: S.optional(S.NullOr(S.String)),
           type: S.String,
-          role: S.String,
-          content: __S(66, __c4, 2),
-          model: S.String,
-          stop_reason: S.NullOr(S.String),
-          stop_sequence: S.NullOr(S.String),
-          stop_details: S.NullOr(__S(67, __c4, 3)),
-          usage: __S(71, __c4, 7),
-          diagnostics: S.NullOr(__S(72, __c4, 8)),
-          container: S.NullOr(__S(75, __c4, 11)),
         }),
-      ).annotate({ identifier: "Message" });
+      ).annotate({ identifier: "RequestToolResultBlock" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(96, __c3, 0))),
+          caller: S.optional(__S(124, __c3, 28)),
+          id: S.String,
+          input: __S(125, __c3, 29),
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "RequestServerToolUseBlock" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          encrypted_content: S.String,
+          page_age: S.optional(S.NullOr(S.String)),
+          title: S.String,
+          type: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "RequestWebSearchResultBlock" });
+    case 15:
+      return S.Array(__S(142, __c4, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          error_code: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "RequestWebSearchToolResultError" });
+    case 17:
+      return S.Union([__S(143, __c4, 15), __S(144, __c4, 16)]);
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(96, __c3, 0))),
+          caller: S.optional(__S(124, __c3, 28)),
+          content: __S(145, __c4, 17),
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "RequestWebSearchToolResultBlock" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          content: __S(117, __c3, 21),
+          retrieved_at: S.optional(S.NullOr(S.String)),
+          type: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "RequestWebFetchResultBlock" });
+    case 20:
+      return S.Union([__S(144, __c4, 16), __S(147, __c4, 19)]);
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(96, __c3, 0))),
+          caller: S.optional(__S(124, __c3, 28)),
+          content: __S(148, __c4, 20),
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "RequestWebFetchToolResultBlock" });
+    case 22:
+      return S.Array(__S(107, __c3, 11));
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          content: __S(150, __c4, 22),
+          return_code: S.Number,
+          stderr: S.String,
+          stdout: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "RequestCodeExecutionResultBlock" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          content: __S(150, __c4, 22),
+          encrypted_stdout: S.String,
+          return_code: S.Number,
+          stderr: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "RequestEncryptedCodeExecutionResultBlock" });
+    case 25:
+      return S.Union([__S(144, __c4, 16), __S(151, __c4, 23), __S(152, __c4, 24)]);
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(96, __c3, 0))),
+          content: __S(153, __c4, 25),
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "RequestCodeExecutionToolResultBlock" });
+    case 27:
+      return S.Union([__S(144, __c4, 16), __S(151, __c4, 23)]);
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(96, __c3, 0))),
+          content: __S(155, __c4, 27),
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "RequestBashCodeExecutionToolResultBlock" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          error_code: S.String,
+          error_message: S.optional(S.NullOr(S.String)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "RequestTextEditorCodeExecutionToolResultError" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          content: S.String,
+          file_type: S.String,
+          num_lines: S.optional(S.NullOr(S.Number)),
+          start_line: S.optional(S.NullOr(S.Number)),
+          total_lines: S.optional(S.NullOr(S.Number)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "RequestTextEditorCodeExecutionViewResultBlock" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          is_file_update: S.Boolean,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "RequestTextEditorCodeExecutionCreateResultBlock" });
   }
 }
 function __c5(j: number): any {
@@ -2839,10 +3139,987 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          lines: S.optional(S.NullOr(__S(160, __c5, 0))),
+          new_lines: S.optional(S.NullOr(S.Number)),
+          new_start: S.optional(S.NullOr(S.Number)),
+          old_lines: S.optional(S.NullOr(S.Number)),
+          old_start: S.optional(S.NullOr(S.Number)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "RequestTextEditorCodeExecutionStrReplaceResultBlock" });
+    case 2:
+      return S.Union([
+        __S(157, __c4, 29),
+        __S(158, __c4, 30),
+        __S(159, __c4, 31),
+        __S(161, __c5, 1),
+      ]);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(96, __c3, 0))),
+          content: __S(162, __c5, 2),
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "RequestTextEditorCodeExecutionToolResultBlock" });
+    case 4:
+      return S.Array(__S(127, __c3, 31));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          tool_references: __S(164, __c5, 4),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "RequestToolSearchToolSearchResultBlock" });
+    case 6:
+      return S.Union([__S(157, __c4, 29), __S(165, __c5, 5)]);
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(96, __c3, 0))),
+          content: __S(166, __c5, 6),
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "RequestToolSearchToolResultBlock" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(96, __c3, 0))),
+          file_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "RequestContainerUploadBlock" });
+    case 9:
+      return S.Union([
+        __S(104, __c3, 8),
+        __S(110, __c3, 14),
+        __S(117, __c3, 21),
+        __S(119, __c3, 23),
+        __S(120, __c3, 24),
+        __S(121, __c3, 25),
+        __S(126, __c3, 30),
+        __S(140, __c4, 12),
+        __S(141, __c4, 13),
+        __S(146, __c4, 18),
+        __S(149, __c4, 21),
+        __S(154, __c4, 26),
+        __S(156, __c4, 28),
+        __S(163, __c5, 3),
+        __S(167, __c5, 7),
+        __S(168, __c5, 8),
+      ]);
+    case 10:
+      return S.Array(__S(169, __c5, 9));
+    case 11:
+      return S.Union([S.String, __S(170, __c5, 10)]);
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          content: __S(171, __c5, 11),
+          role: S.String,
+        }),
+      ).annotate({ identifier: "UserInputMessage" });
+    case 13:
+      return S.Union([S.String, __S(118, __c3, 22)]);
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          content: __S(173, __c5, 13),
+          role: S.String,
+        }),
+      ).annotate({ identifier: "SystemInputMessage" });
+    case 15:
+      return S.Union([__S(172, __c5, 12), __S(172, __c5, 12), __S(174, __c5, 14)]);
+    case 16:
+      return S.Array(__S(175, __c5, 15));
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          schema: __S(125, __c3, 29),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "JsonOutputFormat" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          effort: S.optional(S.NullOr(S.String)),
+          format: S.optional(S.NullOr(__S(177, __c5, 17))),
+        }),
+      ).annotate({ identifier: "OutputConfig" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          budget_tokens: S.Number,
+          display: S.optional(S.NullOr(S.String)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ThinkingConfigEnabled" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          display: S.optional(S.NullOr(S.String)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ThinkingConfigAdaptive" });
+    case 21:
+      return S.Union([
+        __S(179, __c5, 19),
+        __S(122, __c3, 26),
+        __S(122, __c3, 26),
+        __S(180, __c5, 20),
+      ]);
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          disable_parallel_tool_use: S.optional(S.Boolean),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ToolChoiceAuto" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          disable_parallel_tool_use: S.optional(S.Boolean),
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ToolChoiceTool" });
+    case 24:
+      return S.Union([
+        __S(182, __c5, 22),
+        __S(182, __c5, 22),
+        __S(183, __c5, 23),
+        __S(122, __c3, 26),
+      ]);
+    case 25:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            properties: S.optional(S.NullOr(__S(125, __c3, 29))),
+            required: S.optional(S.NullOr(__S(160, __c5, 0))),
+            type: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "InputSchema" });
+    case 26:
+      return S.Array(S.String);
+    case 27:
+      return S.Array(__S(125, __c3, 29));
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.String),
+          name: S.String,
+          input_schema: __S(185, __c5, 25),
+          cache_control: S.optional(S.NullOr(__S(96, __c3, 0))),
+          strict: S.optional(S.Boolean),
+          eager_input_streaming: S.optional(S.NullOr(S.Boolean)),
+          allowed_callers: S.optional(__S(186, __c5, 26)),
+          defer_loading: S.optional(S.Boolean),
+          input_examples: S.optional(__S(187, __c5, 27)),
+        }),
+      ).annotate({ identifier: "Tool" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          allowed_callers: S.optional(__S(186, __c5, 26)),
+          cache_control: S.optional(S.NullOr(__S(96, __c3, 0))),
+          defer_loading: S.optional(S.Boolean),
+          input_examples: S.optional(__S(187, __c5, 27)),
+          name: S.String,
+          strict: S.optional(S.Boolean),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BashTool20250124" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          allowed_callers: S.optional(__S(186, __c5, 26)),
+          cache_control: S.optional(S.NullOr(__S(96, __c3, 0))),
+          defer_loading: S.optional(S.Boolean),
+          name: S.String,
+          strict: S.optional(S.Boolean),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CodeExecutionTool20250522" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          defer_loading: S.optional(S.NullOr(S.Boolean)),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "BrowserCloseTabConfig" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          close_tab: S.optional(S.NullOr(__S(191, __c5, 31))),
+          double_click: S.optional(S.NullOr(__S(191, __c5, 31))),
+          file_upload: S.optional(S.NullOr(__S(191, __c5, 31))),
+          find: S.optional(S.NullOr(__S(191, __c5, 31))),
+          form_input: S.optional(S.NullOr(__S(191, __c5, 31))),
+          get_page_text: S.optional(S.NullOr(__S(191, __c5, 31))),
+          hold_key: S.optional(S.NullOr(__S(191, __c5, 31))),
+          hover: S.optional(S.NullOr(__S(191, __c5, 31))),
+          javascript_exec: S.optional(S.NullOr(__S(191, __c5, 31))),
+          key: S.optional(S.NullOr(__S(191, __c5, 31))),
+          left_click: S.optional(S.NullOr(__S(191, __c5, 31))),
+          left_click_drag: S.optional(S.NullOr(__S(191, __c5, 31))),
+          left_mouse_down: S.optional(S.NullOr(__S(191, __c5, 31))),
+          left_mouse_up: S.optional(S.NullOr(__S(191, __c5, 31))),
+          list_tabs: S.optional(S.NullOr(__S(191, __c5, 31))),
+          middle_click: S.optional(S.NullOr(__S(191, __c5, 31))),
+          mouse_move: S.optional(S.NullOr(__S(191, __c5, 31))),
+          navigate: S.optional(S.NullOr(__S(191, __c5, 31))),
+          new_tab: S.optional(S.NullOr(__S(191, __c5, 31))),
+          read_console: S.optional(S.NullOr(__S(191, __c5, 31))),
+          read_network: S.optional(S.NullOr(__S(191, __c5, 31))),
+          read_page: S.optional(S.NullOr(__S(191, __c5, 31))),
+          right_click: S.optional(S.NullOr(__S(191, __c5, 31))),
+          screenshot: S.optional(S.NullOr(__S(191, __c5, 31))),
+          scroll: S.optional(S.NullOr(__S(191, __c5, 31))),
+          scroll_to: S.optional(S.NullOr(__S(191, __c5, 31))),
+          switch_tab: S.optional(S.NullOr(__S(191, __c5, 31))),
+          triple_click: S.optional(S.NullOr(__S(191, __c5, 31))),
+          type: S.optional(S.NullOr(__S(191, __c5, 31))),
+          wait: S.optional(S.NullOr(__S(191, __c5, 31))),
+          zoom: S.optional(S.NullOr(__S(191, __c5, 31))),
+        }),
+      ).annotate({ identifier: "BrowserToolsetConfigs" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(96, __c3, 0))),
+          configs: S.optional(S.NullOr(__S(192, __c6, 0))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BrowserToolset20260801" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          cursor_position: S.optional(S.NullOr(__S(191, __c5, 31))),
+          double_click: S.optional(S.NullOr(__S(191, __c5, 31))),
+          hold_key: S.optional(S.NullOr(__S(191, __c5, 31))),
+          key: S.optional(S.NullOr(__S(191, __c5, 31))),
+          left_click: S.optional(S.NullOr(__S(191, __c5, 31))),
+          left_click_drag: S.optional(S.NullOr(__S(191, __c5, 31))),
+          left_mouse_down: S.optional(S.NullOr(__S(191, __c5, 31))),
+          left_mouse_up: S.optional(S.NullOr(__S(191, __c5, 31))),
+          middle_click: S.optional(S.NullOr(__S(191, __c5, 31))),
+          mouse_move: S.optional(S.NullOr(__S(191, __c5, 31))),
+          right_click: S.optional(S.NullOr(__S(191, __c5, 31))),
+          screenshot: S.optional(S.NullOr(__S(191, __c5, 31))),
+          scroll: S.optional(S.NullOr(__S(191, __c5, 31))),
+          triple_click: S.optional(S.NullOr(__S(191, __c5, 31))),
+          type: S.optional(S.NullOr(__S(191, __c5, 31))),
+          wait: S.optional(S.NullOr(__S(191, __c5, 31))),
+          zoom: S.optional(S.NullOr(__S(191, __c5, 31))),
+        }),
+      ).annotate({ identifier: "ComputerToolsetConfigs" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(96, __c3, 0))),
+          configs: S.optional(S.NullOr(__S(194, __c6, 2))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ComputerToolset20260801" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          allowed_callers: S.optional(__S(186, __c5, 26)),
+          cache_control: S.optional(S.NullOr(__S(96, __c3, 0))),
+          defer_loading: S.optional(S.Boolean),
+          input_examples: S.optional(__S(187, __c5, 27)),
+          max_characters: S.optional(S.NullOr(S.Number)),
+          name: S.String,
+          strict: S.optional(S.Boolean),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "TextEditor20250728" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          city: S.optional(S.NullOr(S.String)),
+          country: S.optional(S.NullOr(S.String)),
+          region: S.optional(S.NullOr(S.String)),
+          timezone: S.optional(S.NullOr(S.String)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "UserLocation" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          allowed_callers: S.optional(__S(186, __c5, 26)),
+          allowed_domains: S.optional(S.NullOr(__S(160, __c5, 0))),
+          blocked_domains: S.optional(S.NullOr(__S(160, __c5, 0))),
+          cache_control: S.optional(S.NullOr(__S(96, __c3, 0))),
+          defer_loading: S.optional(S.Boolean),
+          max_uses: S.optional(S.NullOr(S.Number)),
+          name: S.String,
+          strict: S.optional(S.Boolean),
+          type: S.String,
+          user_location: S.optional(S.NullOr(__S(197, __c6, 5))),
+        }),
+      ).annotate({ identifier: "WebSearchTool20250305" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "WebFetchUrlSourceToolReference" });
+    case 8:
+      return S.Array(__S(199, __c6, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          tools: __S(200, __c6, 8),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "WebFetchUrlSourceOnly" });
+    case 10:
+      return S.Union([
+        __S(122, __c3, 26),
+        __S(122, __c3, 26),
+        __S(201, __c6, 9),
+        __S(201, __c6, 9),
+      ]);
+    case 11:
+      return S.Union([__S(122, __c3, 26), __S(122, __c3, 26)]);
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          client_tool_results: S.optional(__S(202, __c6, 10)),
+          server_tool_results: S.optional(__S(202, __c6, 10)),
+          user_input: S.optional(__S(203, __c6, 11)),
+        }),
+      ).annotate({ identifier: "WebFetchUrlSources" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          allowed_callers: S.optional(__S(186, __c5, 26)),
+          allowed_domains: S.optional(S.NullOr(__S(160, __c5, 0))),
+          blocked_domains: S.optional(S.NullOr(__S(160, __c5, 0))),
+          cache_control: S.optional(S.NullOr(__S(96, __c3, 0))),
+          citations: S.optional(S.NullOr(__S(111, __c3, 15))),
+          defer_loading: S.optional(S.Boolean),
+          max_content_tokens: S.optional(S.NullOr(S.Number)),
+          max_uses: S.optional(S.NullOr(S.Number)),
+          name: S.String,
+          strict: S.optional(S.Boolean),
+          type: S.String,
+          url_sources: S.optional(S.NullOr(__S(204, __c6, 12))),
+        }),
+      ).annotate({ identifier: "WebFetchTool20250910" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          allowed_callers: S.optional(__S(186, __c5, 26)),
+          allowed_domains: S.optional(S.NullOr(__S(160, __c5, 0))),
+          blocked_domains: S.optional(S.NullOr(__S(160, __c5, 0))),
+          cache_control: S.optional(S.NullOr(__S(96, __c3, 0))),
+          citations: S.optional(S.NullOr(__S(111, __c3, 15))),
+          defer_loading: S.optional(S.Boolean),
+          max_content_tokens: S.optional(S.NullOr(S.Number)),
+          max_uses: S.optional(S.NullOr(S.Number)),
+          name: S.String,
+          strict: S.optional(S.Boolean),
+          type: S.String,
+          url_sources: S.optional(S.NullOr(__S(204, __c6, 12))),
+          use_cache: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "WebFetchTool20260309" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          allowed_callers: S.optional(__S(186, __c5, 26)),
+          allowed_domains: S.optional(S.NullOr(__S(160, __c5, 0))),
+          blocked_domains: S.optional(S.NullOr(__S(160, __c5, 0))),
+          cache_control: S.optional(S.NullOr(__S(96, __c3, 0))),
+          defer_loading: S.optional(S.Boolean),
+          max_uses: S.optional(S.NullOr(S.Number)),
+          name: S.String,
+          response_inclusion: S.optional(S.String),
+          strict: S.optional(S.Boolean),
+          type: S.String,
+          user_location: S.optional(S.NullOr(__S(197, __c6, 5))),
+        }),
+      ).annotate({ identifier: "WebSearchTool20260318" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          allowed_callers: S.optional(__S(186, __c5, 26)),
+          allowed_domains: S.optional(S.NullOr(__S(160, __c5, 0))),
+          blocked_domains: S.optional(S.NullOr(__S(160, __c5, 0))),
+          cache_control: S.optional(S.NullOr(__S(96, __c3, 0))),
+          citations: S.optional(S.NullOr(__S(111, __c3, 15))),
+          defer_loading: S.optional(S.Boolean),
+          max_content_tokens: S.optional(S.NullOr(S.Number)),
+          max_uses: S.optional(S.NullOr(S.Number)),
+          name: S.String,
+          response_inclusion: S.optional(S.String),
+          strict: S.optional(S.Boolean),
+          type: S.String,
+          url_sources: S.optional(S.NullOr(__S(204, __c6, 12))),
+          use_cache: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "WebFetchTool20260318" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          cache_control: S.optional(S.NullOr(__S(96, __c3, 0))),
+          max_wait_seconds: S.optional(S.Number),
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "WaitTool20261101" });
+    case 18:
+      return S.Union([
+        __S(188, __c5, 28),
+        __S(189, __c5, 29),
+        __S(190, __c5, 30),
+        __S(190, __c5, 30),
+        __S(190, __c5, 30),
+        __S(190, __c5, 30),
+        __S(193, __c6, 1),
+        __S(189, __c5, 29),
+        __S(195, __c6, 3),
+        __S(189, __c5, 29),
+        __S(189, __c5, 29),
+        __S(196, __c6, 4),
+        __S(198, __c6, 6),
+        __S(205, __c6, 13),
+        __S(198, __c6, 6),
+        __S(205, __c6, 13),
+        __S(206, __c6, 14),
+        __S(207, __c6, 15),
+        __S(208, __c6, 16),
+        __S(190, __c5, 30),
+        __S(190, __c5, 30),
+        __S(209, __c6, 17),
+      ]);
+    case 19:
+      return S.Array(__S(210, __c6, 18));
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
+          anthropicUserProfileId: S.optional(S.String.pipe(T.Header("anthropic-user-profile-id"))),
+          anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
+          model: S.String,
+          messages: __S(176, __c5, 16),
+          cache_control: S.optional(S.NullOr(__S(96, __c3, 0))),
+          container: S.optional(S.NullOr(__S(291, __c9, 3))),
+          diagnostics: S.optional(S.NullOr(__S(292, __c9, 4))),
+          inference_geo: S.optional(S.NullOr(S.String)),
+          max_tokens: S.Number,
+          metadata: S.optional(__S(293, __c9, 5)),
+          output_config: S.optional(__S(178, __c5, 18)),
+          service_tier: S.optional(S.String),
+          speed: S.optional(S.NullOr(S.String)),
+          stop_sequences: S.optional(__S(160, __c5, 0)),
+          stream: S.optional(S.Boolean),
+          system: S.optional(__S(173, __c5, 13)),
+          thinking: S.optional(__S(181, __c5, 21)),
+          tool_choice: S.optional(__S(184, __c5, 24)),
+          tools: S.optional(__S(211, __c6, 19)),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/messages", code: 200 })),
+      ).annotate({ identifier: "CreateMessageRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          cited_text: S.String,
+          document_index: S.Number,
+          document_title: S.NullOr(S.String),
+          end_char_index: S.Number,
+          file_id: S.NullOr(S.String),
+          start_char_index: S.Number,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ResponseCharLocationCitation" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          cited_text: S.String,
+          document_index: S.Number,
+          document_title: S.NullOr(S.String),
+          end_page_number: S.Number,
+          file_id: S.NullOr(S.String),
+          start_page_number: S.Number,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ResponsePageLocationCitation" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          cited_text: S.String,
+          document_index: S.Number,
+          document_title: S.NullOr(S.String),
+          end_block_index: S.Number,
+          file_id: S.NullOr(S.String),
+          start_block_index: S.Number,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ResponseContentBlockLocationCitation" });
+    case 4:
+      return S.Union([
+        __S(225, __c7, 1),
+        __S(226, __c7, 2),
+        __S(227, __c7, 3),
+        __S(100, __c3, 4),
+        __S(101, __c3, 5),
+      ]);
+    case 5:
+      return S.Array(__S(228, __c7, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          citations: S.NullOr(__S(229, __c7, 5)),
+          text: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ResponseTextBlock" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          caller: __S(124, __c3, 28),
+          id: S.String,
+          input: __S(125, __c3, 29),
+          name: S.String,
+          toolset_name: S.optional(S.NullOr(S.String)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ResponseToolUseBlock" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          caller: __S(124, __c3, 28),
+          id: S.String,
+          input: __S(125, __c3, 29),
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ResponseServerToolUseBlock" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          encrypted_content: S.String,
+          page_age: S.NullOr(S.String),
+          title: S.String,
+          type: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "ResponseWebSearchResultBlock" });
+    case 10:
+      return S.Array(__S(233, __c7, 9));
+    case 11:
+      return S.Union([__S(144, __c4, 16), __S(234, __c7, 10)]);
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          caller: __S(124, __c3, 28),
+          content: __S(235, __c7, 11),
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ResponseWebSearchToolResultBlock" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+        }),
+      ).annotate({ identifier: "ResponseCitationsConfig" });
+    case 14:
+      return S.Union([__S(105, __c3, 9), __S(105, __c3, 9)]);
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          citations: S.NullOr(__S(237, __c7, 13)),
+          source: __S(238, __c7, 14),
+          title: S.NullOr(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ResponseDocumentBlock" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          content: __S(239, __c7, 15),
+          retrieved_at: S.NullOr(S.String),
+          type: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "ResponseWebFetchResultBlock" });
+    case 17:
+      return S.Union([__S(144, __c4, 16), __S(240, __c7, 16)]);
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          caller: __S(124, __c3, 28),
+          content: __S(241, __c7, 17),
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ResponseWebFetchToolResultBlock" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          content: __S(153, __c4, 25),
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ResponseCodeExecutionToolResultBlock" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          content: __S(155, __c4, 27),
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ResponseBashCodeExecutionToolResultBlock" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          error_code: S.String,
+          error_message: S.NullOr(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ResponseTextEditorCodeExecutionToolResultError" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          content: S.String,
+          file_type: S.String,
+          num_lines: S.NullOr(S.Number),
+          start_line: S.NullOr(S.Number),
+          total_lines: S.NullOr(S.Number),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ResponseTextEditorCodeExecutionViewResultBlock" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          lines: S.NullOr(__S(160, __c5, 0)),
+          new_lines: S.NullOr(S.Number),
+          new_start: S.NullOr(S.Number),
+          old_lines: S.NullOr(S.Number),
+          old_start: S.NullOr(S.Number),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ResponseTextEditorCodeExecutionStrReplaceResultBlock" });
+    case 24:
+      return S.Union([
+        __S(245, __c7, 21),
+        __S(246, __c7, 22),
+        __S(159, __c4, 31),
+        __S(247, __c7, 23),
+      ]);
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          content: __S(248, __c7, 24),
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ResponseTextEditorCodeExecutionToolResultBlock" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          tool_name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ResponseToolReferenceBlock" });
+    case 27:
+      return S.Array(__S(250, __c7, 26));
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          tool_references: __S(251, __c7, 27),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ResponseToolSearchToolSearchResultBlock" });
+    case 29:
+      return S.Union([__S(245, __c7, 21), __S(252, __c7, 28)]);
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          content: __S(253, __c7, 29),
+          tool_use_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ResponseToolSearchToolResultBlock" });
+    case 31:
+      return S.Union([
+        __S(230, __c7, 6),
+        __S(120, __c3, 24),
+        __S(121, __c3, 25),
+        __S(231, __c7, 7),
+        __S(232, __c7, 8),
+        __S(236, __c7, 12),
+        __S(242, __c7, 18),
+        __S(243, __c7, 19),
+        __S(244, __c7, 20),
+        __S(249, __c7, 25),
+        __S(254, __c7, 30),
+        __S(107, __c3, 11),
+      ]);
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(255, __c7, 31));
+    case 1:
+      return S.Union([S.String, S.String, S.String, S.String, S.String, S.String]);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          category: S.NullOr(__S(257, __c8, 1)),
+          explanation: S.NullOr(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "RefusalStopDetails" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          ephemeral_1h_input_tokens: S.Number,
+          ephemeral_5m_input_tokens: S.Number,
+        }),
+      ).annotate({ identifier: "CacheCreation" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          thinking_tokens: S.Number,
+        }),
+      ).annotate({ identifier: "OutputTokensDetails" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          web_fetch_requests: S.Number,
+          web_search_requests: S.Number,
+        }),
+      ).annotate({ identifier: "ServerToolUsage" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          cache_creation: S.NullOr(__S(259, __c8, 3)),
+          cache_creation_input_tokens: S.NullOr(S.Number),
+          cache_read_input_tokens: S.NullOr(S.Number),
+          inference_geo: S.NullOr(S.String),
+          input_tokens: S.Number,
+          output_tokens: S.Number,
+          output_tokens_details: S.NullOr(__S(260, __c8, 4)),
+          server_tool_use: S.NullOr(__S(261, __c8, 5)),
+          service_tier: S.NullOr(S.String),
+          speed: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "Usage" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          cache_missed_input_tokens: S.Number,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CacheMissModelChanged" });
+    case 8:
+      return S.Union([
+        __S(263, __c8, 7),
+        __S(263, __c8, 7),
+        __S(263, __c8, 7),
+        __S(263, __c8, 7),
+        __S(122, __c3, 26),
+        __S(122, __c3, 26),
+      ]);
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          cache_miss_reason: S.NullOr(__S(264, __c8, 8)),
+        }),
+      ).annotate({ identifier: "Diagnostics" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          skill_id: S.String,
+          type: S.String,
+          version: S.String,
+        }),
+      ).annotate({ identifier: "ContainerSkill" });
+    case 11:
+      return S.Array(__S(266, __c8, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          expires_at: S.String,
+          id: S.String,
+          skills: S.NullOr(__S(267, __c8, 11)),
+        }),
+      ).annotate({ identifier: "Container" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          type: S.String,
+          role: S.String,
+          content: __S(256, __c8, 0),
+          model: S.String,
+          stop_reason: S.NullOr(S.String),
+          stop_sequence: S.NullOr(S.String),
+          stop_details: S.NullOr(__S(258, __c8, 2)),
+          usage: __S(262, __c8, 6),
+          diagnostics: S.NullOr(__S(265, __c8, 9)),
+          container: S.NullOr(__S(268, __c8, 12)),
+        }),
+      ).annotate({ identifier: "Message" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          message: __S(269, __c8, 13),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "MessageStartEvent" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          container: S.NullOr(__S(268, __c8, 12)),
+          stop_details: S.NullOr(__S(258, __c8, 2)),
+          stop_reason: S.NullOr(S.String),
+          stop_sequence: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "MessageDelta" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          cache_creation_input_tokens: S.NullOr(S.Number),
+          cache_read_input_tokens: S.NullOr(S.Number),
+          input_tokens: S.NullOr(S.Number),
+          output_tokens: S.Number,
+          output_tokens_details: S.NullOr(__S(260, __c8, 4)),
+          server_tool_use: S.NullOr(__S(261, __c8, 5)),
+        }),
+      ).annotate({ identifier: "MessageDeltaUsage" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          delta: __S(271, __c8, 15),
+          type: S.String,
+          usage: __S(272, __c8, 16),
+        }),
+      ).annotate({ identifier: "MessageDeltaEvent" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          content_block: __S(255, __c7, 31),
+          index: S.Number,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ContentBlockStartEvent" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          text: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "TextContentBlockDelta" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          partial_json: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "InputJsonContentBlockDelta" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          citation: __S(228, __c7, 4),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CitationsDelta" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          thinking: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ThinkingContentBlockDelta" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          signature: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "SignatureContentBlockDelta" });
+    case 24:
+      return S.Union([
+        __S(275, __c8, 19),
+        __S(276, __c8, 20),
+        __S(277, __c8, 21),
+        __S(278, __c8, 22),
+        __S(279, __c8, 23),
+      ]);
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          delta: __S(280, __c8, 24),
+          index: S.Number,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ContentBlockDeltaEvent" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          index: S.Number,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ContentBlockStopEvent" });
+    case 27:
+      return S.Union([
+        __S(270, __c8, 14),
+        __S(273, __c8, 17),
+        __S(122, __c3, 26),
+        __S(274, __c8, 18),
+        __S(281, __c8, 25),
+        __S(282, __c8, 26),
+      ]);
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          skill_id: S.String,
+          type: S.String,
+          version: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SkillParams" });
+    case 1:
+      return S.Array(__S(288, __c9, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.String)),
+          skills: S.optional(S.NullOr(__S(289, __c9, 1))),
+        }),
+      ).annotate({ identifier: "ContainerParams" });
+    case 3:
+      return S.Union([__S(290, __c9, 2), S.String]);
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
           previous_message_id: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "DiagnosticsParam" });
-    case 2:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           user_id: S.optional(S.NullOr(S.String)),
@@ -2850,53 +4127,51 @@ function __c5(j: number): any {
       ).annotate({ identifier: "Metadata" });
   }
 }
-function __c6(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
-    case 1:
       return S.suspend(() =>
         S.Struct({
           model: S.String,
-          messages: __S(50, __c3, 2),
-          cache_control: S.optional(S.NullOr(__S(48, __c3, 0))),
-          container: S.optional(S.NullOr(S.Unknown)),
-          diagnostics: S.optional(S.NullOr(__S(81, __c5, 1))),
+          messages: __S(176, __c5, 16),
+          cache_control: S.optional(S.NullOr(__S(96, __c3, 0))),
+          container: S.optional(S.NullOr(__S(291, __c9, 3))),
+          diagnostics: S.optional(S.NullOr(__S(292, __c9, 4))),
           inference_geo: S.optional(S.NullOr(S.String)),
           max_tokens: S.Number,
-          metadata: S.optional(__S(82, __c5, 2)),
-          output_config: S.optional(__S(52, __c3, 4)),
+          metadata: S.optional(__S(293, __c9, 5)),
+          output_config: S.optional(__S(178, __c5, 18)),
           service_tier: S.optional(S.String),
           speed: S.optional(S.NullOr(S.String)),
-          stop_sequences: S.optional(__S(80, __c5, 0)),
+          stop_sequences: S.optional(__S(160, __c5, 0)),
           stream: S.optional(S.Boolean),
-          system: S.optional(S.Unknown),
-          thinking: S.optional(S.Unknown),
-          tool_choice: S.optional(S.Unknown),
-          tools: S.optional(__S(96, __c6, 0)),
+          system: S.optional(__S(173, __c5, 13)),
+          thinking: S.optional(__S(181, __c5, 21)),
+          tool_choice: S.optional(__S(184, __c5, 24)),
+          tools: S.optional(__S(211, __c6, 19)),
         }),
       ).annotate({ identifier: "CreateMessageParams" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           custom_id: S.String,
-          params: __S(97, __c6, 1),
+          params: __S(320, __c10, 0),
         }),
       ).annotate({ identifier: "MessageBatchIndividualRequestParams" });
+    case 2:
+      return S.Array(__S(321, __c10, 1));
     case 3:
-      return S.Array(__S(98, __c6, 2));
-    case 4:
       return S.suspend(() =>
         S.Struct({
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
           anthropicUserProfileId: S.optional(S.String.pipe(T.Header("anthropic-user-profile-id"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
-          requests: __S(99, __c6, 3),
+          requests: __S(322, __c10, 2),
         }).pipe(T.Http({ method: "POST", uri: "/v1/messages/batches", code: 200 })),
       ).annotate({ identifier: "CreateMessageBatchRequest" });
   }
 }
-function __c7(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2918,7 +4193,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "DeleteMessageBatchResponse" });
   }
 }
-function __c8(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2932,7 +4207,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "GetMessageBatchRequest" });
   }
 }
-function __c9(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2957,7 +4232,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "GetMessageBatchResultsResponse" });
   }
 }
-function __c10(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2970,11 +4245,11 @@ function __c10(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/messages/batches", code: 200 })),
       ).annotate({ identifier: "ListMessageBatchesRequest" });
     case 1:
-      return S.Array(__S(17, __c1, 1));
+      return S.Array(__S(33, __c1, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(161, __c10, 1),
+          data: __S(449, __c14, 1),
           first_id: S.NullOr(S.String),
           has_more: S.Boolean,
           last_id: S.NullOr(S.String),
