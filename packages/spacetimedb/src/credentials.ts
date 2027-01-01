@@ -10,6 +10,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -33,17 +34,21 @@ export const ApiBaseUrl = /*@__PURE__*/ Context.Reference<Effect.Effect<string>>
   { defaultValue: () => Effect.succeed(DEFAULT_API_BASE_URL) },
 );
 
-const layer = (config: Config): Layer.Layer<Credentials> =>
-  Layer.mergeAll(
-    Layer.succeed(Credentials, Effect.succeed(config)),
-    Layer.succeed(ApiBaseUrl, Effect.succeed(config.apiBaseUrl)),
+const layer = (config: Config): Layer.Layer<Credentials, ConfigError> =>
+  Layer.unwrap(
+    Effect.map(checkBaseUrl("SpacetimeDB apiBaseUrl", config.apiBaseUrl), (apiBaseUrl) =>
+      Layer.mergeAll(
+        Layer.succeed(Credentials, Effect.succeed({ ...config, apiBaseUrl })),
+        Layer.succeed(ApiBaseUrl, Effect.succeed(apiBaseUrl)),
+      ),
+    ),
   );
 
 /** Layer from a redacted token + optional base URL. */
 export const fromApiKey = (config: {
   readonly apiKey: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
-}): Layer.Layer<Credentials> =>
+}): Layer.Layer<Credentials, ConfigError> =>
   layer({
     apiKey: config.apiKey,
     apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
@@ -52,7 +57,7 @@ export const fromApiKey = (config: {
 /** Anonymous requests (no Authorization header). */
 export const fromAnonymous = (config?: {
   readonly apiBaseUrl?: string;
-}): Layer.Layer<Credentials> =>
+}): Layer.Layer<Credentials, ConfigError> =>
   fromApiKey({ apiKey: Redacted.make(""), apiBaseUrl: config?.apiBaseUrl });
 
 /**

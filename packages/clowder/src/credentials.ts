@@ -15,6 +15,7 @@
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { baseUrlFromConfig } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -37,15 +38,10 @@ export class Credentials
  * and drops its trailing slashes. For a `Credentials` layer of your own.
  */
 export const check = (config: Config): Effect.Effect<Checked<Config>, ConfigError> => {
-  const url = config.url.replace(/\/+$/, "");
-  const protocol = URL.canParse(url) ? new URL(url).protocol : undefined;
-
-  if (protocol !== "https:" && protocol !== "http:") {
-    return Effect.fail(
-      new ConfigError({ message: "The Clowder URL must be an http(s) URL", key: "CLOWDER_URL" }),
-    );
+  const url = baseUrlFromConfig("Clowder URL", config.url);
+  if (typeof url !== "string") {
+    return Effect.fail(new ConfigError({ message: url.message, key: "CLOWDER_URL" }));
   }
-
   // The one place that says a Config is checked.
   return Effect.succeed({ apiKey: config.apiKey, url } as Checked<Config>);
 };

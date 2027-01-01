@@ -20,6 +20,7 @@
 import { toBase64 } from "@distilled.cloud/core/base64";
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -41,8 +42,6 @@ export class Credentials
     "BitbucketCredentials",
   ) {}
 
-const stripTrailingSlash = (url: string): string => url.replace(/\/+$/, "");
-
 const basic = (email: string, apiToken: Redacted.Redacted<string>): Redacted.Redacted<string> =>
   Redacted.make(`Basic ${toBase64(`${email}:${Redacted.value(apiToken)}`)}`);
 
@@ -53,7 +52,11 @@ const bearer = (accessToken: Redacted.Redacted<string>): Redacted.Redacted<strin
 const layer = (config: Effect.Effect<Config, ConfigError>): Layer.Layer<Credentials, ConfigError> =>
   Layer.effect(
     Credentials,
-    Effect.map(config, (resolved) => Effect.succeed(resolved)),
+    Effect.flatMap(config, (resolved) =>
+      Effect.map(checkBaseUrl("Bitbucket baseUrl", resolved.baseUrl), (baseUrl) =>
+        Effect.succeed({ ...resolved, baseUrl }),
+      ),
+    ),
   );
 
 /**
@@ -70,7 +73,7 @@ export const fromApiToken = (config: {
       ? Effect.fail(new ConfigError({ message: "Bitbucket API token credentials need an email" }))
       : Effect.succeed({
           authorization: basic(config.email, config.apiToken),
-          baseUrl: stripTrailingSlash(config.baseUrl ?? DEFAULT_BASE_URL),
+          baseUrl: config.baseUrl ?? DEFAULT_BASE_URL,
         }),
   );
 
@@ -85,7 +88,7 @@ export const fromAccessToken = (config: {
   layer(
     Effect.succeed({
       authorization: bearer(config.accessToken),
-      baseUrl: stripTrailingSlash(config.baseUrl ?? DEFAULT_BASE_URL),
+      baseUrl: config.baseUrl ?? DEFAULT_BASE_URL,
     }),
   );
 
@@ -117,7 +120,7 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
         () => new ConfigError({ message: "Bitbucket credentials could not be read" }),
       ),
     );
-    const baseUrl = stripTrailingSlash(env.baseUrl);
+    const { baseUrl } = env;
     if (env.accessToken !== undefined) {
       return { authorization: bearer(env.accessToken), baseUrl };
     }

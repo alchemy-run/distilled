@@ -14555,6 +14555,8 @@ export interface CreateMaintenanceRequestDataInput {
   relationships?: CreateMaintenanceRequestDataRelationships | undefined;
   type: PatchMaintenanceRequestDataType | (string & {});
 }
+/** The supported metadata for a maintenance request. */
+export type MaintenanceRequestMeta = DegradationRequestMeta;
 export interface CreateMaintenanceRequest {
   /** The ID of the status page. */
   page_id: string;
@@ -14563,6 +14565,8 @@ export interface CreateMaintenanceRequest {
   /** Comma-separated list of resources to include. Supported values: created_by_user, last_modified_by_user, status_page. */
   include?: string | undefined;
   data?: CreateMaintenanceRequestDataInput | undefined;
+  /** The supported metadata for creating a maintenance. */
+  meta?: DegradationRequestMeta | undefined;
 }
 /** The IDs of the components affected by a maintenance created from this template. */
 export type CreateMaintenanceTemplateRequestDataAttributesComponentIdsList = Array<string>;
@@ -56043,6 +56047,8 @@ export interface UpdateMaintenanceRequest {
   /** Comma-separated list of resources to include. Supported values: created_by_user, last_modified_by_user, status_page. */
   include?: string | undefined;
   data?: PatchMaintenanceRequestDataInput | undefined;
+  /** The supported metadata for updating a maintenance. */
+  meta?: DegradationRequestMeta | undefined;
 }
 /** The IDs of the components affected by a maintenance created from this template. */
 export type PatchMaintenanceTemplateRequestDataAttributesComponentIdsList = Array<string>;
@@ -90149,6 +90155,7 @@ function __c252(j: number): any {
           notify_subscribers: S.optional(S.Boolean.pipe(T.Query())),
           include: S.optional(S.String.pipe(T.Query())),
           data: S.optional(__S(8065, __c252, 1)),
+          meta: S.optional(__S(3424, __c107, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -97057,6 +97064,7 @@ function __c500(j: number): any {
           notify_subscribers: S.optional(S.Boolean.pipe(T.Query())),
           include: S.optional(S.String.pipe(T.Query())),
           data: S.optional(__S(16001, __c500, 1)),
+          meta: S.optional(__S(3424, __c107, 0)),
         }).pipe(
           T.Http({ method: "POST", uri: "/api/v2/statuspages/{page_id}/maintenances", code: 200 }),
         ),

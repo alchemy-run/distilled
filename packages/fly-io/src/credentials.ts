@@ -19,6 +19,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -68,10 +69,14 @@ export const ApiBaseUrl = /*@__PURE__*/ Context.Reference<Effect.Effect<string>>
   { defaultValue: () => Effect.succeed(DEFAULT_API_BASE_URL) },
 );
 
-const layerOf = (config: Config): Layer.Layer<Credentials> =>
-  Layer.mergeAll(
-    Layer.succeed(Credentials, Effect.succeed(config)),
-    Layer.succeed(ApiBaseUrl, Effect.succeed(config.apiBaseUrl)),
+const layerOf = (config: Config): Layer.Layer<Credentials, ConfigError> =>
+  Layer.unwrap(
+    Effect.map(checkBaseUrl("Fly.io apiBaseUrl", config.apiBaseUrl), (apiBaseUrl) =>
+      Layer.mergeAll(
+        Layer.succeed(Credentials, Effect.succeed({ ...config, apiBaseUrl })),
+        Layer.succeed(ApiBaseUrl, Effect.succeed(apiBaseUrl)),
+      ),
+    ),
   );
 
 const envConfig = /*@__PURE__*/ EffectConfig.all({
@@ -109,7 +114,7 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
 export const credentials = (config: {
   readonly apiKey: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
-}): Layer.Layer<Credentials> =>
+}): Layer.Layer<Credentials, ConfigError> =>
   layerOf({
     apiKey: config.apiKey,
     apiBaseUrl: normalizeApiBaseUrl(config.apiBaseUrl),

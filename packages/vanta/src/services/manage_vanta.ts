@@ -5115,11 +5115,20 @@ export interface VendorAlertSettingsItem {
   /** Alert severities to include. ANY includes all severities. */
   severitySetting: VendorAlertSeveritySetting;
 }
-/** Effective organization-wide settings, including defaults for missing categories. */
+/** Effective organization-wide settings, including defaults for missing categories. Fourth-party security incidents are in `fourthPartySecurityIncidents`, not in this list. */
 export type VendorAlertSettingsResponseItemsList = Array<VendorAlertSettingsItem>;
+/** Effective settings for security incidents at the companies your vendors depend on. To change them, send the same field when you update the settings. `riskLevelSetting` is the inherent risk of the vendors that depend on the fourth party. One vendor at a matching level is enough. ANY includes unscored vendors. `severitySetting` is the severity of the incident, and ANY includes LOW, MEDIUM, HIGH and CRITICAL. An incident with UNSPECIFIED severity doesn't create an alert. Null if fourth-party incidents aren't available for your organization. */
+export interface VendorAlertSettingsResponseFourthPartySecurityIncidents {
+  severitySetting: VendorAlertSeveritySetting;
+  riskLevelSetting: VendorAlertRiskLevelSetting;
+  /** Whether alerts for fourth-party security incidents are enabled. */
+  isEnabled: boolean;
+}
 export interface VendorAlertSettingsResponse {
-  /** Effective organization-wide settings, including defaults for missing categories. */
+  /** Effective organization-wide settings, including defaults for missing categories. Fourth-party security incidents are in `fourthPartySecurityIncidents`, not in this list. */
   items: VendorAlertSettingsResponseItemsList;
+  /** Effective settings for security incidents at the companies your vendors depend on. To change them, send the same field when you update the settings. `riskLevelSetting` is the inherent risk of the vendors that depend on the fourth party. One vendor at a matching level is enough. ANY includes unscored vendors. `severitySetting` is the severity of the incident, and ANY includes LOW, MEDIUM, HIGH and CRITICAL. An incident with UNSPECIFIED severity doesn't create an alert. Null if fourth-party incidents aren't available for your organization. */
+  fourthPartySecurityIncidents: VendorAlertSettingsResponseFourthPartySecurityIncidents | null;
 }
 export interface GetVendorAssessmentTypeRequest {
   assessmentTypeId: string;
@@ -8791,11 +8800,19 @@ export interface VendorAlertSettingsChange {
   riskLevelSetting?: VendorAlertRiskLevelSetting | (string & {}) | undefined;
   severitySetting?: VendorAlertSeveritySetting | (string & {}) | undefined;
 }
-/** Partial updates, with each category appearing at most once. Omitted fields remain unchanged. */
+/** Partial updates, with each category appearing at most once. Omitted fields remain unchanged. Required if you don't send `fourthPartySecurityIncidents`. */
 export type UpdateVendorAlertSettingsRequestChangesList = Array<VendorAlertSettingsChange>;
+/** Partial update of the settings for fourth-party security incidents. Omitted fields remain unchanged. Required if you don't send `changes`. Accepted only if fourth-party incidents are available for your organization. */
+export interface FourthPartySecurityIncidentsChange {
+  /** Whether alerts for fourth-party security incidents are enabled. */
+  isEnabled?: boolean | undefined;
+  riskLevelSetting?: VendorAlertRiskLevelSetting | (string & {}) | undefined;
+  severitySetting?: VendorAlertSeveritySetting | (string & {}) | undefined;
+}
 export interface UpdateVendorAlertSettingsRequest {
-  /** Partial updates, with each category appearing at most once. Omitted fields remain unchanged. */
-  changes: UpdateVendorAlertSettingsRequestChangesList;
+  /** Partial updates, with each category appearing at most once. Omitted fields remain unchanged. Required if you don't send `fourthPartySecurityIncidents`. */
+  changes?: UpdateVendorAlertSettingsRequestChangesList | undefined;
+  fourthPartySecurityIncidents?: FourthPartySecurityIncidentsChange | undefined;
 }
 export interface UpdateVendorCategoryRequest {
   categoryId: string;
@@ -11677,7 +11694,7 @@ export const getVendorAlert: API.OperationMethod<
 }));
 
 export type GetVendorAlertSettingsError = VantaOpError;
-/** Get vendor alert settings Retrieves the alert settings in effect for your organization, one set for each alert category, including security incidents. Categories and settings you haven't configured use their defaults. Requires continuous monitoring. */
+/** Get vendor alert settings Retrieves the alert settings in effect for your organization, one set for each alert category. Fourth-party security incidents are in `fourthPartySecurityIncidents`, which is null if they aren't available for your organization. Categories and settings you haven't configured use their defaults. Requires continuous monitoring. */
 export const getVendorAlertSettings: API.OperationMethod<
   GetVendorAlertSettingsRequest,
   VendorAlertSettingsResponse,
@@ -11685,7 +11702,7 @@ export const getVendorAlertSettings: API.OperationMethod<
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1392, __c87, 0) as any as S.Schema<GetVendorAlertSettingsRequest>,
-  output: __S(1410, __c88, 2) as any as S.Schema<VendorAlertSettingsResponse>,
+  output: __S(1411, __c88, 3) as any as S.Schema<VendorAlertSettingsResponse>,
   errors: [],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
@@ -14693,17 +14710,17 @@ export const updateVendorAlerts: API.OperationMethod<
   span: "UpdateVendorAlerts",
 }));
 
-export type UpdateVendorAlertSettingsError = VantaOpError;
-/** Update vendor alert settings Changes alert settings for your organization. Categories and fields you leave out keep their current values, and no setting can be set to null. The response returns the complete updated settings. If someone else updates the settings between your read and your save, your update can overwrite theirs. Requires continuous monitoring. */
+export type UpdateVendorAlertSettingsError = UnprocessableEntity | VantaOpError;
+/** Update vendor alert settings Changes alert settings for your organization. Send `changes`, `fourthPartySecurityIncidents`, or both. Categories and fields you leave out keep their current values. Don't send null for a setting. The response returns the complete updated settings. If two updates run at the same time, one can overwrite the other. Requires continuous monitoring. */
 export const updateVendorAlertSettings: API.OperationMethod<
   UpdateVendorAlertSettingsRequest,
   VendorAlertSettingsResponse,
   UpdateVendorAlertSettingsError,
   VantaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4802, __c300, 2) as any as S.Schema<UpdateVendorAlertSettingsRequest>,
-  output: __S(1410, __c88, 2) as any as S.Schema<VendorAlertSettingsResponse>,
-  errors: [],
+  input: __S(4803, __c300, 3) as any as S.Schema<UpdateVendorAlertSettingsRequest>,
+  output: __S(1411, __c88, 3) as any as S.Schema<VendorAlertSettingsResponse>,
+  errors: [UnprocessableEntity],
   serviceErrors: VantaServiceErrors,
   protocol: VantaProtocol,
   retry: Retry.Retry,
@@ -16848,7 +16865,16 @@ function __c88(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          severitySetting: S.String,
+          riskLevelSetting: S.String,
+          isEnabled: S.Boolean,
+        }),
+      ).annotate({ identifier: "VendorAlertSettingsResponseFourthPartySecurityIncidents" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           items: __S(1409, __c88, 1),
+          fourthPartySecurityIncidents: S.NullOr(__S(1410, __c88, 2)),
         }),
       ).annotate({ identifier: "VendorAlertSettingsResponse" });
   }
@@ -21909,7 +21935,16 @@ function __c300(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          changes: __S(4801, __c300, 1),
+          isEnabled: S.optional(S.Boolean),
+          riskLevelSetting: S.optional(S.String),
+          severitySetting: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FourthPartySecurityIncidentsChange" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          changes: S.optional(__S(4801, __c300, 1)),
+          fourthPartySecurityIncidents: S.optional(__S(4802, __c300, 2)),
         }).pipe(T.Http({ method: "PATCH", uri: "/vendor-alert-settings", code: 200 })),
       ).annotate({ identifier: "UpdateVendorAlertSettingsRequest" });
   }

@@ -28,6 +28,7 @@
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { baseUrlFromConfig } from "@distilled.cloud/core/protocol-http";
 import { reveal } from "@distilled.cloud/core/redacted";
 import { responseStatusOf } from "@distilled.cloud/core/response-status";
 import { lenient } from "@distilled.cloud/core/response-validation";
@@ -106,8 +107,6 @@ const REFRESH_BEFORE_EXPIRY_S = 300;
 /** Never keep a token for less than this, whatever `expires_in` says. */
 const MIN_KEEP_S = 30;
 
-const BASE_URL = /^https?:\/\/[^/?#]+(\/[^?#]*)?$/;
-
 const blank = (secret: Redacted.Redacted<string>): boolean => Redacted.value(secret).trim() === "";
 
 /**
@@ -119,15 +118,9 @@ const blank = (secret: Redacted.Redacted<string>): boolean => Redacted.value(sec
 export const check = (config: Config): Effect.Effect<Checked<Config>, ConfigError> => {
   const hosts: Record<string, string> = {};
   for (const key of ["apiBaseUrl", "contentBaseUrl", "notifyBaseUrl"] as const) {
-    const url = config[key];
-    if (!BASE_URL.test(url)) {
-      return Effect.fail(
-        new ConfigError({
-          message: `The Dropbox ${key} must be an http(s) URL with no query, got "${url}"`,
-        }),
-      );
-    }
-    hosts[key] = url.replace(/\/+$/, "");
+    const url = baseUrlFromConfig(`Dropbox ${key}`, config[key]);
+    if (typeof url !== "string") return Effect.fail(url);
+    hosts[key] = url;
   }
   if ("accessToken" in config) {
     if (blank(config.accessToken)) {

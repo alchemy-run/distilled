@@ -1,5 +1,5 @@
 {
-  "description": "Mark the bearer URLs the spec leaves plain. `signedStreamUrl` on Android and iOS instances carries the instance token in its fragment (docs.limrun.com/reference/instances#status-fields: \"a console viewer link with the token in the fragment\"). Asset `signedUploadUrl`, `signedDownloadUrl`, `signedIconUrl` and `signedIconUploadUrl` are pre-signed storage URLs that grant access to the object without other credentials (docs.limrun.com/platform/asset-storage: \"Time-limited URLs\"). Instance `token`/`streamToken` and the access token's `token` are already marked by the converter.",
+  "description": "Mark the bearer URLs the spec leaves plain. `signedStreamUrl` on Android and iOS instances carries the instance token in its fragment (docs.limrun.com/reference/instances#status-fields: \"a console viewer link with the token in the fragment\"). Asset `signedUploadUrl`, `signedDownloadUrl`, `signedIconUrl` and `signedIconUploadUrl` are pre-signed storage URLs that grant access to the object without other credentials (docs.limrun.com/platform/asset-storage: \"Time-limited URLs\"). Each `multipartUpload.parts[].url` of `putAsset` is the same kind of URL for one part of a multipart upload. Instance `token`/`streamToken` and the access token's `token` are already marked by the converter.",
   "patches": [
     {
       "op": "add",
@@ -31,10 +31,8 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.limrun#Asset/members/signedIconUrl/traits",
-      "value": {
-        "smithy.api#sensitive": {}
-      }
+      "path": "/shapes/com.limrun#Asset/members/signedIconUrl/traits/smithy.api#sensitive",
+      "value": {}
     },
     {
       "op": "add",
@@ -44,6 +42,11 @@
     {
       "op": "add",
       "path": "/shapes/com.limrun#AssetPutResult/members/signedDownloadUrl/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#AssetMultipartUploadPartsItem/members/url/traits/smithy.api#sensitive",
       "value": {}
     },
     {

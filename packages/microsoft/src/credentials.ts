@@ -25,7 +25,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
-import { encodeLabel } from "@distilled.cloud/core/protocol-http";
+import { baseUrlFromConfig, checkBaseUrl, encodeLabel } from "@distilled.cloud/core/protocol-http";
 import { responseStatusOf } from "@distilled.cloud/core/response-status";
 import { lenient } from "@distilled.cloud/core/response-validation";
 import { loadModule } from "@distilled.cloud/core/sdk-error";
@@ -79,13 +79,13 @@ export class Credentials
 export const fromBearerToken = (config: {
   readonly bearerToken: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
-}): Layer.Layer<Credentials> =>
-  Layer.succeed(
+}): Layer.Layer<Credentials, ConfigError> =>
+  Layer.effect(
     Credentials,
-    Effect.succeed({
-      bearerToken: config.bearerToken,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
-    }),
+    Effect.map(
+      checkBaseUrl("Microsoft Graph apiBaseUrl", config.apiBaseUrl ?? DEFAULT_API_BASE_URL),
+      (apiBaseUrl) => Effect.succeed({ bearerToken: config.bearerToken, apiBaseUrl }),
+    ),
   );
 
 export interface ClientSecretConfig {
@@ -112,8 +112,16 @@ export interface ClientSecretConfig {
 const clientSecretCredentials = (
   config: ClientSecretConfig,
 ): Effect.Effect<Effect.Effect<Config, CredentialsError, HttpClient.HttpClient>, ConfigError> => {
-  const apiBaseUrl = config.apiBaseUrl ?? DEFAULT_API_BASE_URL;
-  const authority = (config.authorityHost ?? DEFAULT_AUTHORITY_HOST).replace(/\/+$/, "");
+  const apiBaseUrl = baseUrlFromConfig(
+    "Microsoft Graph apiBaseUrl",
+    config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
+  );
+  if (typeof apiBaseUrl !== "string") return Effect.fail(apiBaseUrl);
+  const authority = baseUrlFromConfig(
+    "Microsoft Graph authorityHost",
+    config.authorityHost ?? DEFAULT_AUTHORITY_HOST,
+  );
+  if (typeof authority !== "string") return Effect.fail(authority);
   const notASegment = `The configured tenantId ${JSON.stringify(String(config.tenantId))} cannot be a URL path segment`;
   const tenant = encodeLabel("tenantId", config.tenantId);
 
@@ -231,7 +239,8 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
         ),
       );
       if (Option.isSome(env.bearerToken)) {
-        return Effect.succeed({ bearerToken: env.bearerToken.value, apiBaseUrl: env.apiBaseUrl });
+        const apiBaseUrl = yield* checkBaseUrl("MICROSOFT_GRAPH_API_BASE_URL", env.apiBaseUrl);
+        return Effect.succeed({ bearerToken: env.bearerToken.value, apiBaseUrl });
       }
       if (
         Option.isNone(env.tenantId) ||

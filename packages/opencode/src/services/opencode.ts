@@ -390,6 +390,8 @@ export interface ConnectPtyRequest {
 export type ConnectPtyResponse = boolean;
 export interface ConnectServerRequest {
   code: string;
+  /** Optional display name to store on the paired client device. */
+  name?: string | undefined;
 }
 export interface PairingSession {
   token: Redacted.Redacted<string>;
@@ -1101,7 +1103,11 @@ export interface McpRemoteConfigEncoded {
   protocol?: McpProtocol | undefined;
   pool?: boolean | undefined;
 }
-export type ConfigInfoEncodedMcpServersValue = McpLocalConfigEncoded | McpRemoteConfigEncoded;
+export type ConfigInfoEncodedMcpServersValueCase2 = ConfigInfoEncodedLspCase1ValueCase0;
+export type ConfigInfoEncodedMcpServersValue =
+  | McpLocalConfigEncoded
+  | McpRemoteConfigEncoded
+  | ConfigInfoEncodedLspCase1ValueCase0;
 export type ConfigInfoEncodedMcpServersMap = {
   [key: string]: ConfigInfoEncodedMcpServersValue | undefined;
 };
@@ -1385,6 +1391,12 @@ export type ConfigInfoEncodedIdentitiesValue =
 export type ConfigInfoEncodedIdentitiesMap = {
   [key: string]: ConfigInfoEncodedIdentitiesValue | undefined;
 };
+export type ConfigInfoEncodedExperimentalFullCodemodeCase1Map = {
+  [key: string]: boolean | undefined;
+};
+export type ConfigInfoEncodedExperimentalFullCodemode =
+  | boolean
+  | ConfigInfoEncodedExperimentalFullCodemodeCase1Map;
 export type ConfigInfoEncodedExperimentalVideoGenerateCase1ModelCase1 = ConfigInfoEncodedModelCase1;
 export type ConfigInfoEncodedExperimentalVideoGenerateCase1Model =
   | string
@@ -1407,9 +1419,9 @@ export type ConfigInfoEncodedExperimentalImageGenerate =
   | boolean
   | ConfigInfoEncodedExperimentalImageGenerateCase1;
 export type ConfigInfoEncodedExperimentalLocationIdleTimeout = string | boolean;
-export type ConfigInfoEncodedExperimentalMachineRelaysCase0List = Array<string>;
-export type ConfigInfoEncodedExperimentalMachineRelays =
-  | ConfigInfoEncodedExperimentalMachineRelaysCase0List
+export type ConfigInfoEncodedExperimentalDeviceRelaysCase0List = Array<string>;
+export type ConfigInfoEncodedExperimentalDeviceRelays =
+  | ConfigInfoEncodedExperimentalDeviceRelaysCase0List
   | boolean;
 export type ConfigInfoEncodedExperimentalPoliciesItemAction =
   | "provider.use"
@@ -1443,27 +1455,26 @@ export interface ConfigInfoEncodedExperimental {
   console_watches?: boolean | undefined;
   model_promotions?: boolean | undefined;
   model_speeds?: boolean | undefined;
-  full_codemode?: boolean | undefined;
   codemode_repl?: boolean | undefined;
   codemode_agents?: boolean | undefined;
-  machines?: boolean | undefined;
+  devices?: boolean | undefined;
   home_memory?: boolean | undefined;
   project_overlay?: boolean | undefined;
   sqlite_fts?: boolean | undefined;
   portkey?: boolean | undefined;
   bifrost?: boolean | undefined;
-  browser_stream_tunnel?: boolean | undefined;
   rich_media?: boolean | undefined;
   mcp_apps?: boolean | undefined;
   sidebar_multi_select?: boolean | undefined;
   side_threads?: boolean | undefined;
   remote_gui_plugins?: boolean | undefined;
+  full_codemode?: ConfigInfoEncodedExperimentalFullCodemode | undefined;
   video_generate?: ConfigInfoEncodedExperimentalVideoGenerate | undefined;
   part_rows?: boolean | undefined;
   image_generate?: ConfigInfoEncodedExperimentalImageGenerate | undefined;
   subagent_depth?: number | undefined;
   location_idle_timeout?: ConfigInfoEncodedExperimentalLocationIdleTimeout | undefined;
-  machine_relays?: ConfigInfoEncodedExperimentalMachineRelays | undefined;
+  device_relays?: ConfigInfoEncodedExperimentalDeviceRelays | undefined;
   policies?: ConfigInfoEncodedExperimentalPoliciesList | undefined;
 }
 export interface ConfigInfoEncoded {
@@ -2841,6 +2852,8 @@ export interface PtyConnectTokenRequest {
   ptyID: string;
   /** Location to run the request in, sent as location[directory]. Omit to use the server's default location. */
   location?: CancelIntegrationCommandRequestLocation | undefined;
+  /** Must be 1; requests without it are refused. */
+  xOpencodeTicket?: string | undefined;
 }
 export interface PtyTicketConnectToken {
   ticket: string;
@@ -2928,9 +2941,17 @@ export type ServerInfoUrlsList = Array<string>;
 export interface ServerInfoPaths {
   tmp: string;
 }
+export type ServerInfoCapabilitiesDevicesRelaysList = Array<string>;
+export interface ServerInfoCapabilitiesDevices {
+  management?: boolean | null | undefined;
+  p2pPairing?: boolean | null | undefined;
+  relays?: ServerInfoCapabilitiesDevicesRelaysList | null | undefined;
+}
 export interface ServerInfoCapabilities {
   persistentPty?: boolean | null | undefined;
+  devices?: ServerInfoCapabilitiesDevices | null | undefined;
 }
+export type ServerInfoRelaysList = Array<string>;
 export interface ServerInfo {
   version: string;
   pid: number;
@@ -2938,11 +2959,14 @@ export interface ServerInfo {
   urls: ServerInfoUrlsList;
   paths: ServerInfoPaths;
   capabilities?: ServerInfoCapabilities | null | undefined;
+  relays?: ServerInfoRelaysList | null | undefined;
 }
 export interface ServerPairRequest {}
 export interface PairingCode {
   code: string;
   expires_in: number;
+  id?: string | null | undefined;
+  words?: boolean | null | undefined;
 }
 export interface SessionActiveRequest {}
 export interface SessionActiveResponse {
@@ -4654,7 +4678,6 @@ export interface JobImage {
   progress?: JobProgress | undefined;
   path: string;
   model: string;
-  callID?: string | undefined;
 }
 export type JobVideoKind = "video";
 export interface JobVideo {
@@ -4666,7 +4689,6 @@ export interface JobVideo {
   time: ShellInfoTime;
   progress?: JobProgress | undefined;
   path: string;
-  callID?: string | undefined;
 }
 export type JobCodeModeKind = "codemode";
 export interface JobCodeMode {
@@ -5932,7 +5954,7 @@ export const connectPty: API.OperationMethod<
 }));
 
 export type ConnectServerError = BadRequest | Forbidden | OpencodeOpError;
-/** Redeem pairing code Redeem a pairing code. Browsers receive a session cookie and a redirect to the web app; requests that accept JSON receive a session token to use as the password. */
+/** Redeem pairing code Redeem a pairing code. Browsers receive a redirect to the web app with the pairing token in the #pair= URL fragment; requests that accept JSON receive a token to use as the password. */
 export const connectServer: API.OperationMethod<
   ConnectServerRequest,
   PairingSession,
@@ -7218,7 +7240,7 @@ export const serverInfo2: API.OperationMethod<
   OpencodeOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4704, __c147, 0) as any as S.Schema<ServerInfo2Request>,
-  output: __S(4707, __c147, 3) as any as S.Schema<ServerInfo>,
+  output: __S(4708, __c147, 4) as any as S.Schema<ServerInfo>,
   errors: [BadRequest],
   serviceErrors: OpencodeServiceErrors,
   protocol: OpencodeProtocol,
@@ -8428,6 +8450,7 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           code: S.String.pipe(T.Label()),
+          name: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/auth/connect/{code}", code: 200 })),
       ).annotate({ identifier: "ConnectServerRequest" });
     case 1:
@@ -10417,6 +10440,7 @@ function __c134(j: number): any {
         S.Struct({
           ptyID: S.String.pipe(T.Label()),
           location: S.optional(__S(3104, __c97, 0).pipe(T.Query(), T.DeepObject())),
+          xOpencodeTicket: S.optional(S.String.pipe(T.Header("x-opencode-ticket"))),
         }).pipe(T.Http({ method: "POST", uri: "/api/pty/{ptyID}/connect-token", code: 200 })),
       ).annotate({ identifier: "PtyConnectTokenRequest" });
     case 1:
@@ -10611,10 +10635,19 @@ function __c147(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          management: S.optional(S.NullOr(S.Boolean)),
+          p2pPairing: S.optional(S.NullOr(S.Boolean)),
+          relays: S.optional(S.NullOr(__S(1216, __c38, 0))),
+        }),
+      ).annotate({ identifier: "ServerInfoCapabilitiesDevices" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           persistentPty: S.optional(S.NullOr(S.Boolean)),
+          devices: S.optional(S.NullOr(__S(4706, __c147, 2))),
         }),
       ).annotate({ identifier: "ServerInfoCapabilities" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           version: S.String,
@@ -10622,7 +10655,8 @@ function __c147(j: number): any {
           hostname: S.optional(S.NullOr(S.String)),
           urls: __S(1216, __c38, 0),
           paths: __S(4705, __c147, 1),
-          capabilities: S.optional(S.NullOr(__S(4706, __c147, 2))),
+          capabilities: S.optional(S.NullOr(__S(4707, __c147, 3))),
+          relays: S.optional(S.NullOr(__S(1216, __c38, 0))),
         }),
       ).annotate({ identifier: "ServerInfo" });
   }
@@ -10680,6 +10714,8 @@ function __c150(j: number): any {
         S.Struct({
           code: S.String,
           expires_in: S.Number,
+          id: S.optional(S.NullOr(S.String)),
+          words: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "PairingCode" });
   }

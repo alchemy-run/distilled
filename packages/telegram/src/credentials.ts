@@ -19,6 +19,7 @@
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { baseUrlFromConfig } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -55,17 +56,12 @@ export const check = (config: Config): Effect.Effect<Checked<Config>, ConfigErro
       }),
     );
   }
-  if (!/^https?:\/\/[^/?#]+(\/[^?#]*)?$/.test(config.apiBaseUrl)) {
-    return Effect.fail(
-      new ConfigError({
-        message: `The Telegram API base URL must be an http(s) URL with no query, got "${config.apiBaseUrl}"`,
-      }),
-    );
-  }
+  const apiBaseUrl = baseUrlFromConfig("Telegram API base URL", config.apiBaseUrl);
+  if (typeof apiBaseUrl !== "string") return Effect.fail(apiBaseUrl);
   // The one place that says a Config is checked.
   return Effect.succeed({
     token: config.token,
-    apiBaseUrl: config.apiBaseUrl.replace(/\/+$/, ""),
+    apiBaseUrl,
   } as Checked<Config>);
 };
 

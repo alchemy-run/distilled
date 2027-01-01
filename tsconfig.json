@@ -402,6 +402,13 @@
       "path": "./packages/revenuecat/tsconfig.scripts.json"
     },
     {
+      "path": "./packages/rex/tsconfig.json"
+    },
+    { "path": "./packages/rex/tsconfig.test.json" },
+    {
+      "path": "./packages/rex/tsconfig.scripts.json"
+    },
+    {
       "path": "./packages/surrealdb/tsconfig.json"
     },
     {

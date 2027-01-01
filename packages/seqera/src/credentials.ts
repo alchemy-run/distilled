@@ -19,6 +19,7 @@
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { baseUrlFromConfig } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -46,19 +47,11 @@ export class Credentials
  * empty. For a `Credentials` layer of your own.
  */
 export const check = (config: Config): Effect.Effect<Checked<Config>, ConfigError> => {
-  const refuse = (message: string) => Effect.fail(new ConfigError({ message }));
   if (Redacted.value(config.accessToken).trim() === "") {
-    return refuse("The Seqera access token must not be empty");
+    return Effect.fail(new ConfigError({ message: "The Seqera access token must not be empty" }));
   }
-  const apiBaseUrl = config.apiBaseUrl.trim().replace(/\/+$/, "");
-  if (!URL.canParse(apiBaseUrl)) return refuse("The Seqera API endpoint is not a URL");
-  const url = new URL(apiBaseUrl);
-  if (url.protocol !== "https:" && url.protocol !== "http:") {
-    return refuse("The Seqera API endpoint must use https:// or http://");
-  }
-  if (url.username || url.password || /[?#]/.test(apiBaseUrl)) {
-    return refuse("The Seqera API endpoint must have no user, query or fragment");
-  }
+  const apiBaseUrl = baseUrlFromConfig("Seqera API endpoint", config.apiBaseUrl);
+  if (typeof apiBaseUrl !== "string") return Effect.fail(apiBaseUrl);
   // The one place that says a Config is checked.
   return Effect.succeed({ accessToken: config.accessToken, apiBaseUrl } as Checked<Config>);
 };
