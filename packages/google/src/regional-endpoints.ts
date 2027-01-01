@@ -1592,6 +1592,26 @@ export const REGIONAL_ENDPOINTS: Readonly<
   ],
   "https://dialogflow.googleapis.com/": [
     { template: "https://dialogflow.{location}.rep.googleapis.com/", locations: ["us"] },
+    {
+      template: "https://{location}-dialogflow.googleapis.com/",
+      locations: [
+        "asia-northeast1",
+        "asia-south1",
+        "asia-southeast1",
+        "asia-southeast2",
+        "australia-southeast1",
+        "eu",
+        "europe-west1",
+        "europe-west2",
+        "europe-west3",
+        "europe-west4",
+        "europe-west6",
+        "northamerica-northeast1",
+        "us-central1",
+        "us-east1",
+        "us-west1",
+      ],
+    },
   ],
   "https://discoveryengine.googleapis.com/": [
     {

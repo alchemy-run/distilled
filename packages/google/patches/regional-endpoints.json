@@ -1,5 +1,5 @@
 {
-  "description": "Corrections to the regional hosts in the Discovery documents' `endpoints[]`, checked 2027-01-01. `add`: hosts that answer but are not listed. Discovery Engine lists only `us`, but `GET https://discoveryengine.googleapis.com/v1/projects/{project}/locations/eu/collections/default_collection/dataStores` answers 400 `Incorrect API endpoint used. The current endpoint can only serve traffic from \"global\" region, but got \"eu\" region from the API request.`, and the same call on `discoveryengine.eu.rep.googleapis.com` answers 200. `asia-northeast1` and `europe-west2` behave the same (2027-01-01). Docs: https://docs.cloud.google.com/generative-ai-app-builder/docs/locations `remove`: listed hosts that do not answer, so requests stay on the global host; without `locations`, every host of the service. `networkconnectivity.us-central1.rep.googleapis.com` and its other 11 hosts time out, and 24 `saasservicemgmt` hosts, `us-central1` included, have no DNS record, while the global hosts answer 200 for `us-central1`. The other entries have no DNS record.",
+  "description": "Corrections to the regional hosts in the Discovery documents' `endpoints[]`, checked 2027-01-01. `add`: hosts that answer but are not listed. Discovery Engine lists only `us`, but `GET https://discoveryengine.googleapis.com/v1/projects/{project}/locations/eu/collections/default_collection/dataStores` answers 400 `Incorrect API endpoint used. The current endpoint can only serve traffic from \"global\" region, but got \"eu\" region from the API request.`, and the same call on `discoveryengine.eu.rep.googleapis.com` answers 200. `asia-northeast1` and `europe-west2` behave the same (2027-01-01). Docs: https://docs.cloud.google.com/generative-ai-app-builder/docs/locations Dialogflow lists only `us`, but `GET https://dialogflow.googleapis.com/v3/projects/{project}/locations/us-central1/agents` answers 400 `Please refer to https://cloud.google.com/dialogflow/cx/docs/concept/region#avail [...] to find the correct endpoint to access resources located in 'us-central1'.`, and the same call on `us-central1-dialogflow.googleapis.com` answers 200; the other 14 regions behave the same. Docs: https://docs.cloud.google.com/dialogflow/cx/docs/concept/region `remove`: listed hosts that do not answer, so requests stay on the global host; without `locations`, every host of the service. `networkconnectivity.us-central1.rep.googleapis.com` and its other 11 hosts time out, and 24 `saasservicemgmt` hosts, `us-central1` included, have no DNS record, while the global hosts answer 200 for `us-central1`. The other entries have no DNS record.",
   "add": [
     {
       "baseUrl": "https://discoveryengine.googleapis.com/",
@@ -15,6 +15,81 @@
       "baseUrl": "https://discoveryengine.googleapis.com/",
       "endpointUrl": "https://discoveryengine.europe-west2.rep.googleapis.com/",
       "location": "europe-west2"
+    },
+    {
+      "baseUrl": "https://dialogflow.googleapis.com/",
+      "endpointUrl": "https://asia-northeast1-dialogflow.googleapis.com/",
+      "location": "asia-northeast1"
+    },
+    {
+      "baseUrl": "https://dialogflow.googleapis.com/",
+      "endpointUrl": "https://asia-south1-dialogflow.googleapis.com/",
+      "location": "asia-south1"
+    },
+    {
+      "baseUrl": "https://dialogflow.googleapis.com/",
+      "endpointUrl": "https://asia-southeast1-dialogflow.googleapis.com/",
+      "location": "asia-southeast1"
+    },
+    {
+      "baseUrl": "https://dialogflow.googleapis.com/",
+      "endpointUrl": "https://asia-southeast2-dialogflow.googleapis.com/",
+      "location": "asia-southeast2"
+    },
+    {
+      "baseUrl": "https://dialogflow.googleapis.com/",
+      "endpointUrl": "https://australia-southeast1-dialogflow.googleapis.com/",
+      "location": "australia-southeast1"
+    },
+    {
+      "baseUrl": "https://dialogflow.googleapis.com/",
+      "endpointUrl": "https://eu-dialogflow.googleapis.com/",
+      "location": "eu"
+    },
+    {
+      "baseUrl": "https://dialogflow.googleapis.com/",
+      "endpointUrl": "https://europe-west1-dialogflow.googleapis.com/",
+      "location": "europe-west1"
+    },
+    {
+      "baseUrl": "https://dialogflow.googleapis.com/",
+      "endpointUrl": "https://europe-west2-dialogflow.googleapis.com/",
+      "location": "europe-west2"
+    },
+    {
+      "baseUrl": "https://dialogflow.googleapis.com/",
+      "endpointUrl": "https://europe-west3-dialogflow.googleapis.com/",
+      "location": "europe-west3"
+    },
+    {
+      "baseUrl": "https://dialogflow.googleapis.com/",
+      "endpointUrl": "https://europe-west4-dialogflow.googleapis.com/",
+      "location": "europe-west4"
+    },
+    {
+      "baseUrl": "https://dialogflow.googleapis.com/",
+      "endpointUrl": "https://europe-west6-dialogflow.googleapis.com/",
+      "location": "europe-west6"
+    },
+    {
+      "baseUrl": "https://dialogflow.googleapis.com/",
+      "endpointUrl": "https://northamerica-northeast1-dialogflow.googleapis.com/",
+      "location": "northamerica-northeast1"
+    },
+    {
+      "baseUrl": "https://dialogflow.googleapis.com/",
+      "endpointUrl": "https://us-central1-dialogflow.googleapis.com/",
+      "location": "us-central1"
+    },
+    {
+      "baseUrl": "https://dialogflow.googleapis.com/",
+      "endpointUrl": "https://us-east1-dialogflow.googleapis.com/",
+      "location": "us-east1"
+    },
+    {
+      "baseUrl": "https://dialogflow.googleapis.com/",
+      "endpointUrl": "https://us-west1-dialogflow.googleapis.com/",
+      "location": "us-west1"
     }
   ],
   "remove": [
