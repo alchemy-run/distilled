@@ -1,6 +1,5 @@
 /**
- * Effect-native Instabox SDK with explicit API-key or session-token layers
- * and unauthenticated public discovery.
+ * Effect-native Instabox SDK: cloud sandboxes for code and AI agents.
  *
  * @example
  * ```ts
@@ -12,14 +11,8 @@
  *
  * const program = Effect.gen(function* () {
  *   const machine = yield* Machines.getMachine({ id: "my-sandbox" });
- *   const command = machine.runtime.ready
- *     ? yield* Connections.execCommand({
- *         id: machine.id,
- *         argv: ["printf", "%s\n", "Hello from Instabox"],
- *         timeoutSeconds: 10,
- *       })
- *     : null;
- *   return { state: machine.state, resources: machine.spec, command };
+ *   const result = yield* Connections.execCommand({ id: machine.id, cmd: "uname -a" });
+ *   return result.stdout;
  * });
  *
  * const Live = Layer.mergeAll(FetchHttpClient.layer, Instabox.CredentialsFromEnv);
@@ -31,14 +24,9 @@ export * from "./errors.ts";
 export * as T from "./traits.ts";
 export {
   InstaboxProtocol,
-  InstaboxSessionProtocol,
   InstaboxPublicProtocol,
-  InstaboxBootstrapProtocol,
   type InstaboxOpContext,
-  type InstaboxSessionOpContext,
-  type InstaboxPublicOpContext,
-  type InstaboxBootstrapOpContext,
-  type InstaboxBootstrapOpError,
   type InstaboxOpError,
+  type InstaboxPublicOpContext,
 } from "./protocol.ts";
 export * as Retry from "./retry.ts";

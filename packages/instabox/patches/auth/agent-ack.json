@@ -1,0 +1,21 @@
+{
+  "description": "`204` answers `ack: true`, with no body, so no member of the delivered key is there. The spec types only the 200.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.instabox.auth#AgentClaimed/members/apiKey/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.instabox.auth#AgentClaimed/members/key/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.instabox.auth#AgentClaimed/members/login/traits/smithy.api#required"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.instabox.auth#AgentClaimed/members/userId/traits/smithy.api#required"
+    }
+  ]
+}

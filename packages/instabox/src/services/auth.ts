@@ -5,7 +5,13 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { InstaboxServiceErrors } from "../errors.ts";
-import { InstaboxProtocol, type InstaboxOpError, type InstaboxOpContext } from "../protocol.ts";
+import {
+  InstaboxProtocol,
+  InstaboxPublicProtocol,
+  type InstaboxPublicOpContext,
+  type InstaboxOpError,
+  type InstaboxOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -24,6 +30,99 @@ const TELEMETRY = {
   service: "Auth",
   propagate: "w3c",
 } as const;
+
+/** The person declined, or the account is gone or disabled. */
+export class AccessDenied
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<AccessDenied>()("AccessDenied", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError),
+    [
+      { status: 400, body: { "/error/code": "access_denied" } },
+      { status: 403, body: { "/error/code": "access_denied" } },
+    ],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: ErrorBody | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** The person has not decided yet. Poll again after `body.error.retryAfterSeconds`, or the flow's `interval`. */
+export class AuthorizationPending
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<AuthorizationPending>()("AuthorizationPending", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError),
+    [{ status: 400, body: { "/error/code": "authorization_pending" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: ErrorBody | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class BadRequest
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<BadRequest>()("BadRequest", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError),
+    [{ status: 400 }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: ErrorBody | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class Conflict
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<Conflict>()("Conflict", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withConflictError),
+    [{ status: 409 }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** The code ran out, or the registration is over. Start again. */
+export class ExpiredToken
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<ExpiredToken>()("ExpiredToken", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError),
+    [{ status: 400, body: { "/error/code": "expired_token" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: ErrorBody | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -44,6 +143,140 @@ export class Forbidden
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+export class NotFound
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<NotFound>()("NotFound", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withNotFoundError),
+    [{ status: 404 }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: ErrorBody | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** Polled too fast. Wait `body.error.retryAfterSeconds`, or add 5 seconds to the interval. */
+export class SlowDown
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<SlowDown>()("SlowDown", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError),
+    [{ status: 400, body: { "/error/code": "slow_down" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: ErrorBody | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export interface AcceptTermsRequest {
+  /** The dashboard's version of the rules it showed. */
+  version: string;
+}
+export interface AcceptTermsResponse {}
+export interface AuthProvidersRequest {}
+export type AuthProvidersResponseProvidersItem = "github" | "google" | "workos";
+export type AuthProvidersResponseProvidersList = Array<AuthProvidersResponseProvidersItem>;
+export interface AuthProvidersResponse {
+  providers?: AuthProvidersResponseProvidersList | undefined;
+}
+export interface CheckCardRequest {}
+export interface CardCheck {
+  /** The account needs no card; no page. */
+  cleared?: boolean | undefined;
+  /** The Stripe page that saves and confirms a card (3D Secure). */
+  url?: Redacted.Redacted<string> | undefined;
+}
+export type ClaimAgentRequestDecision = "approve" | "deny";
+export type APIKeyScope =
+  | "machines:read"
+  | "machines:write"
+  | "machines:delete"
+  | "images:read"
+  | "images:write"
+  | "images:delete";
+/** Grants only these of the scopes the agent asked for: a non-empty subset of them (a scope it did not ask for is `400`). */
+export type ClaimAgentRequestScopesList = Array<APIKeyScope | (string & {})>;
+export interface ClaimAgentRequest {
+  /** The user code the agent printed (`XXXX-XXXX`). */
+  code: Redacted.Redacted<string>;
+  decision: ClaimAgentRequestDecision | (string & {});
+  /** Shortens the requested expiry; a finite request cannot be lengthened or made `0` (never), which is `400`. */
+  expiresInDays?: number | undefined;
+  /** Grants only these of the scopes the agent asked for: a non-empty subset of them (a scope it did not ask for is `400`). */
+  scopes?: ClaimAgentRequestScopesList | undefined;
+  /** Optional: must be the session's account. */
+  userId?: number | undefined;
+}
+/** The scopes approved. */
+export type AgentClaimResultScopesList = Array<APIKeyScope>;
+/** `claimed`: the agent's next poll gets its key. */
+export type AgentClaimResultState = "claimed" | "denied";
+export interface AgentClaimResult {
+  /** The key life approved; 0: never. */
+  expiresInDays?: number | undefined;
+  name: string;
+  /** The scopes approved. */
+  scopes?: AgentClaimResultScopesList | undefined;
+  /** `claimed`: the agent's next poll gets its key. */
+  state: AgentClaimResultState;
+}
+export interface CliProviderChoiceRequest {}
+export interface CliProviderChoiceResponse {}
+export interface ExchangeCLICodeRequest {
+  /** One-time code (`ibc_...`) from the redirect URI. */
+  code: Redacted.Redacted<string>;
+  codeVerifier: Redacted.Redacted<string>;
+  /** The exact `redirect_uri` sent to `/auth/cli/start`. */
+  redirectUri: string;
+}
+/** In a device sign-in's reply only: the provider of a second instabox account with the same email. The sign-in took the account of the provider the browser used (provider); this one is reached with instabox login --provider. Absent when there is none. */
+export type TokensOtherAccount = "github" | "google";
+/** How the person signed in. In a device sign-in's reply only. */
+export type TokensProvider = "github" | "google" | "email";
+export interface Tokens {
+  accessExpiresAt: string;
+  accessToken: Redacted.Redacted<string>;
+  /** In a device sign-in's reply only: the provider of a second instabox account with the same email. The sign-in took the account of the provider the browser used (provider); this one is reached with instabox login --provider. Absent when there is none. */
+  otherAccount?: TokensOtherAccount | undefined;
+  /** How the person signed in. In a device sign-in's reply only. */
+  provider?: TokensProvider | undefined;
+  refreshExpiresAt: string;
+  refreshToken: Redacted.Redacted<string>;
+}
+export interface GetCLIAuthorizationRequestRequest {
+  /** Signed request from the dashboard redirect returned by `/auth/cli/start`. */
+  request: Redacted.Redacted<string>;
+}
+export interface GetCLIAuthorizationRequestResponse {
+  expiresAt: string;
+  redirectUri: string;
+}
+export interface GetDiscordLinkRequest {}
+export interface DiscordLink {
+  /** The Discord user ID. */
+  discordId: string;
+  linkedAt: string;
+  /** The Discord username when it was linked. */
+  username: string;
+}
+export interface DiscordStatus {
+  /** This server links Discord accounts. */
+  configured: boolean;
+  /** The linked Discord account; null when none is linked. */
+  link: DiscordLink | null;
+}
 export interface GetMeRequest {}
 /** A sandbox's size. */
 export interface MachineSpec {
@@ -194,6 +427,143 @@ export interface Me {
   /** The dashboard offers this account its "My 2026" card on the Machines page: the vCPU hours by day and sandboxes created since October 1 in the selected workspace. On for the accounts the server's `yearCard` names. Absent: hidden. */
   yearCard?: boolean | undefined;
 }
+export interface LogoutRequest {}
+export interface LogoutResponse {}
+export interface PollAgentTokenRequest {
+  /** Acknowledge the delivered key once it is stored; the server erases its sealed copy and later polls answer `expired_token`. */
+  ack?: boolean | undefined;
+  claimToken: Redacted.Redacted<string>;
+}
+/** `APIKeyScope`s, or a workspace key's `workspace:admin`. */
+export type APIKeyScopesList = Array<string>;
+export interface APIKey {
+  createdAt: string;
+  /** The key's maker. */
+  createdBy?: number | undefined;
+  /** The maker's login. */
+  createdByLogin?: string | undefined;
+  expiresAt: string | null;
+  /** `key_...` a personal org's, `wkey_...` a workspace's. */
+  id: string;
+  /** Updated at most once a minute. */
+  lastUsedAt: string | null;
+  name: string;
+  /** The key's org. */
+  orgId?: string | undefined;
+  /** Present and true on a member's own key of a workspace, which acts as its maker. */
+  personal?: boolean | undefined;
+  /** First 8 characters after `ibk_`, for recognizing the key. */
+  prefix: string;
+  /** `APIKeyScope`s, or a workspace key's `workspace:admin`. */
+  scopes: APIKeyScopesList;
+}
+export interface AgentClaimed {
+  apiKey?: APIKey | undefined;
+  /** The secret, shown only in this reply and to polls repeated within the 10-minute delivery window. */
+  key?: Redacted.Redacted<string> | undefined;
+  /** That account's login. */
+  login?: string | undefined;
+  /** The account the key belongs to. */
+  userId?: number | undefined;
+}
+/** The provider the person must have signed in with: a sign-in that used another one is refused (`access_denied`) and issues no tokens. Omit for any. */
+export type PollDeviceTokenRequestProvider = "github" | "google" | "email";
+export interface PollDeviceTokenRequest {
+  deviceCode: Redacted.Redacted<string>;
+  /** The provider the person must have signed in with: a sign-in that used another one is refused (`access_denied`) and issues no tokens. Omit for any. */
+  provider?: PollDeviceTokenRequestProvider | (string & {}) | undefined;
+  /** The client shows the server's refusal and can be run again naming a provider. With it, a person who has two accounts under one email and named no provider is refused (`access_denied`) with how to choose, where the server has that turned on; without it they sign in to the account of the browser's session. */
+  providerChoice?: boolean | undefined;
+}
+export interface PreviewAgentClaimRequest {
+  code: Redacted.Redacted<string>;
+}
+export type AgentClaimPreviewScopesList = Array<APIKeyScope>;
+export interface AgentClaimPreview {
+  /** Where the agent registered from. */
+  clientIp: string;
+  createdAt: string;
+  /** Who the agent expects to claim, if it said. */
+  email?: string | undefined;
+  /** Until when the code can be claimed. */
+  expiresAt: string;
+  /** The key life asked for; 0: never expires. */
+  expiresInDays: number;
+  name: string;
+  scopes: AgentClaimPreviewScopesList;
+}
+export interface RedeemInviteRequest {
+  /** An invite code (`K7R2QX`; older `482913` and `ibi_...` codes work too); spaces around it, spaces or dashes inside a 6-character code (`K7R 2QX`) and case do not matter. */
+  code: Redacted.Redacted<string>;
+}
+export interface Activation {
+  activated: boolean;
+  /** When the account was activated. */
+  activatedAt: string | null;
+  /** The account is an administrator now (an admin code grants the role). */
+  admin: boolean;
+}
+export interface RefreshTokensRequest {
+  refreshToken: Redacted.Redacted<string>;
+}
+/** Default `machines:read machines:write machines:delete images:read`. The person may approve fewer. */
+export type RegisterAgentRequestScopesList = Array<APIKeyScope | (string & {})>;
+export interface RegisterAgentRequest {
+  /** Who is expected to claim, shown to them as a hint. Nothing is sent to it. */
+  email?: string | undefined;
+  /** The key's requested life in days, 1-365. 0 or absent: a key that does not expire. The person may shorten it. */
+  expiresInDays?: number | undefined;
+  /** The key's name, shown to the person who claims and on the API keys page (default `agent`). */
+  name?: string | undefined;
+  /** Default `machines:read machines:write machines:delete images:read`. The person may approve fewer. */
+  scopes?: RegisterAgentRequestScopesList | undefined;
+}
+/** The scopes asked for, after the default. */
+export type AgentRegistrationScopesList = Array<APIKeyScope>;
+export interface AgentRegistration {
+  /** `ibg_...`, the agent's secret for `POST /v1/auth/agent/token`. Shown to no one. */
+  claimToken: Redacted.Redacted<string>;
+  expiresAt: string;
+  /** Seconds the code can be claimed for. */
+  expiresIn: number;
+  /** Seconds between polls. */
+  interval: number;
+  /** The key's name, after the default. */
+  name: string;
+  /** The scopes asked for, after the default. */
+  scopes: AgentRegistrationScopesList;
+  /** What the person enters on the claim page, `XXXX-XXXX`. */
+  userCode: Redacted.Redacted<string>;
+  /** The dashboard's claim page. */
+  verificationUri: string;
+  /** The claim page with the code filled in. Show the code anyway. */
+  verificationUriComplete: Redacted.Redacted<string>;
+}
+/** Optional. Absent or `github`: the server's default device sign-in. `workos`: WorkOS's, wherever WorkOS is configured (docs/workos.md), else `400`. `google`: WorkOS's where WorkOS is the default, else `400` (its dark launch admits administrators only). Servers before it ignore the field, so a client asking for `google` or `workos` checks the reply's `provider` is `workos` before showing the code. */
+export type StartDeviceLoginRequestProvider = "github" | "google" | "workos";
+export interface StartDeviceLoginRequest {
+  /** An invite code (`K7R2QX`; older `482913` and `ibi_...` codes work too) for an account that is not activated yet; spaces around it, spaces or dashes inside a 6-character code and case do not matter. */
+  invite?: Redacted.Redacted<string> | undefined;
+  /** Optional. Absent or `github`: the server's default device sign-in. `workos`: WorkOS's, wherever WorkOS is configured (docs/workos.md), else `400`. `google`: WorkOS's where WorkOS is the default, else `400` (its dark launch admits administrators only). Servers before it ignore the field, so a client asking for `google` or `workos` checks the reply's `provider` is `workos` before showing the code. */
+  provider?: StartDeviceLoginRequestProvider | (string & {}) | undefined;
+}
+/** The device sign-in the flow uses: `github` (GitHub's device flow) or `workos` (WorkOS CLI Auth, GitHub or Google). Absent from servers before it. */
+export type DeviceStartProvider = "github" | "workos";
+export interface DeviceStart {
+  deviceCode: Redacted.Redacted<string>;
+  /** Seconds until the codes expire. */
+  expiresIn: number;
+  /** Seconds between polls. */
+  interval: number;
+  /** The device sign-in the flow uses: `github` (GitHub's device flow) or `workos` (WorkOS CLI Auth, GitHub or Google). Absent from servers before it. */
+  provider?: DeviceStartProvider | undefined;
+  userCode: Redacted.Redacted<string>;
+  verificationUri: string;
+  /** `verificationUri` with the user code filled in, when the device sign-in offers one (WorkOS's does, GitHub's does not). Clients open it and still show the code to compare. */
+  verificationUriComplete?: Redacted.Redacted<string> | undefined;
+}
+export interface UnlinkDiscordRequest {}
+export interface UnlinkDiscordResponse {}
 /** Machine-readable code. HTTP status per code is fixed. */
 export type ErrorCode =
   | "unauthenticated"
@@ -330,12 +700,157 @@ export interface Error {
 export interface ErrorBody {
   error: Error;
 }
+export type AcceptTermsError = BadRequest | Forbidden | InstaboxOpError;
+/** Record that the signed-in user agreed to a version of the rules of the road. Sign-in sessions only. The dashboard shows the Terms of Service's acceptable-use rules to an account whose `termsVersion` (`GET /v1/me`) is not the version it shows, and sends that version here when the user agrees. Idempotent by nature; no Idempotency-Key. Browser sessions need Origin and X-Instabox-CSRF. */
+export const acceptTerms: API.OperationMethod<
+  AcceptTermsRequest,
+  AcceptTermsResponse,
+  AcceptTermsError,
+  InstaboxOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(288, __c18, 0) as any as S.Schema<AcceptTermsRequest>,
+  output: __S(304, __c19, 0) as any as S.Schema<AcceptTermsResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: InstaboxServiceErrors,
+  protocol: InstaboxProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "AcceptTerms",
+}));
+
+export type AuthProvidersError = InstaboxOpError;
+/** List configured sign-in providers. */
+export const authProviders: API.OperationMethod<
+  AuthProvidersRequest,
+  AuthProvidersResponse,
+  AuthProvidersError,
+  InstaboxPublicOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(320, __c20, 0) as any as S.Schema<AuthProvidersRequest>,
+  output: __S(321, __c20, 1) as any as S.Schema<AuthProvidersResponse>,
+  errors: [],
+  serviceErrors: InstaboxServiceErrors,
+  protocol: InstaboxPublicProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "AuthProviders",
+}));
+
+export type CheckCardError = Forbidden | InstaboxOpError;
+/** Open the page that adds a card, for a new account the free plan's card gate holds back. Sign-in sessions only (an API key or OAuth token is refused). For a new account (`Me.cardRequired`) whose free workspaces may not create sandboxes or run CI until it adds a card. Answers the URL of a Stripe page that saves a card without charging it and asks the bank to confirm it with 3D Secure. The card clears the account once Stripe reports it saved, its 3D Secure result is `authenticated`, it is not an Apple Pay or Google Pay card, and no other account cleared with the same card; otherwise it is removed again and the account still needs one. An account that needs no card, or that a card already saved on a workspace it owns clears, answers `cleared: true` and no URL. No Idempotency-Key. Browser sessions need Origin and X-Instabox-CSRF. */
+export const checkCard: API.OperationMethod<
+  CheckCardRequest,
+  CardCheck,
+  CheckCardError,
+  InstaboxOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(16, __c1, 0) as any as S.Schema<CheckCardRequest>,
+  output: __S(17, __c1, 1) as any as S.Schema<CardCheck>,
+  errors: [Forbidden],
+  serviceErrors: InstaboxServiceErrors,
+  protocol: InstaboxProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CheckCard",
+}));
+
+export type ClaimAgentError = BadRequest | Forbidden | NotFound | Conflict | InstaboxOpError;
+/** Approve or deny an agent registration as the signed-in person. Requires a sign-in session past the invite gate (an API key gets `403 permission_denied`; the dashboard's cookie needs its `X-Instabox-CSRF` token and a trusted Origin). `decision` is `approve` or `deny`. `scopes` and `expiresInDays`, when sent, reduce what the agent asked for: a non-empty subset of its scopes and a life no longer than it requested (a finite one cannot become `0`); anything broader, or a scope outside `APIKeyScope`, is `400`. Approval records the decision; the key itself is made by the agent's next poll, so an agent that never comes back gets no key. The agent then has at least an hour to collect it. An account that already holds 20 active keys gets `429 quota_exceeded`. `userId`, when sent, must be the session's account (`409 operation_conflict` otherwise). A code no agent is waiting with is `404 not_found` and counts against the claim limiter (see `GET`). */
+export const claimAgent: API.OperationMethod<
+  ClaimAgentRequest,
+  AgentClaimResult,
+  ClaimAgentError,
+  InstaboxOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(32, __c2, 0) as any as S.Schema<ClaimAgentRequest>,
+  output: __S(33, __c2, 1) as any as S.Schema<AgentClaimResult>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: InstaboxServiceErrors,
+  protocol: InstaboxProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ClaimAgent",
+}));
+
+export type CliProviderChoiceError = NotFound | InstaboxOpError;
+/** Whether a loopback sign-in that names a provider goes through that provider only. A capability probe for native clients (`instabox login --provider github|google`). 204 when `GET /auth/cli/start?provider=github|google` goes through that provider's own sign-in, not the general page, and refuses a sign-in made with another method (config key `loginProviderChoice`, with WorkOS as the default sign-in; docs/workos.md). 404 when it does not, as from a server from before the probe: a client then uses the device flow. `provider` on its `POST /v1/auth/device/token` makes the server refuse a sign-in made with another method whatever this answers; `npx instabox` sends it only after a 204. */
+export const cliProviderChoice: API.OperationMethod<
+  CliProviderChoiceRequest,
+  CliProviderChoiceResponse,
+  CliProviderChoiceError,
+  InstaboxPublicOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(48, __c3, 0) as any as S.Schema<CliProviderChoiceRequest>,
+  output: __S(304, __c19, 0) as any as S.Schema<CliProviderChoiceResponse>,
+  errors: [NotFound],
+  serviceErrors: InstaboxServiceErrors,
+  protocol: InstaboxPublicProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CliProviderChoice",
+}));
+
+export type ExchangeCLICodeError = BadRequest | Forbidden | InstaboxOpError;
+/** Exchange a native client sign-in code for tokens. Second half of the loopback sign-in (RFC 8252, see `GET /auth/cli/start`). `code` is the one-time code delivered to the client's redirect URI (valid 60 seconds, single use), `codeVerifier` the PKCE verifier (43-128 characters `[A-Za-z0-9-._~]`) whose S256 hash was sent as `code_challenge`, and `redirectUri` exactly the `redirect_uri` sent to `/auth/cli/start`. Issues tokens like the device flow. Any mismatch, expiry or reuse returns `400 invalid_grant` and burns the code; presenting an already exchanged code also revokes the tokens issued from it. */
+export const exchangeCLICode: API.OperationMethod<
+  ExchangeCLICodeRequest,
+  Tokens,
+  ExchangeCLICodeError,
+  InstaboxPublicOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(64, __c4, 0) as any as S.Schema<ExchangeCLICodeRequest>,
+  output: __S(80, __c5, 0) as any as S.Schema<Tokens>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: InstaboxServiceErrors,
+  protocol: InstaboxPublicProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ExchangeCLICode",
+  retryPolicy: { maxAttempts: 1 },
+}));
+
+export type GetCLIAuthorizationRequestError = BadRequest | Forbidden | InstaboxOpError;
+/** Validate a pending CLI sign-in request for account confirmation. Requires a sign-in session. Returns the validated loopback destination and expiry without issuing a code. Requests expire after 10 minutes. */
+export const getCLIAuthorizationRequest: API.OperationMethod<
+  GetCLIAuthorizationRequestRequest,
+  GetCLIAuthorizationRequestResponse,
+  GetCLIAuthorizationRequestError,
+  InstaboxOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(96, __c6, 0) as any as S.Schema<GetCLIAuthorizationRequestRequest>,
+  output: __S(97, __c6, 1) as any as S.Schema<GetCLIAuthorizationRequestResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: InstaboxServiceErrors,
+  protocol: InstaboxProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetCLIAuthorizationRequest",
+}));
+
+export type GetDiscordLinkError = Forbidden | InstaboxOpError;
+/** The Discord account linked to the signed-in account. Sign-in sessions only. `configured` says whether this server links Discord accounts. A browser links one by opening `/auth/discord/link`, which authorizes the Discord account at Discord (scope `identify`) and returns to the dashboard with `?discord=<result>`. Support uses the link to find the account of a Discord user (docs/discord.md). */
+export const getDiscordLink: API.OperationMethod<
+  GetDiscordLinkRequest,
+  DiscordStatus,
+  GetDiscordLinkError,
+  InstaboxOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(112, __c7, 0) as any as S.Schema<GetDiscordLinkRequest>,
+  output: __S(114, __c7, 2) as any as S.Schema<DiscordStatus>,
+  errors: [Forbidden],
+  serviceErrors: InstaboxServiceErrors,
+  protocol: InstaboxProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetDiscordLink",
+}));
+
 export type GetMeError = Forbidden | InstaboxOpError;
 /** The signed-in user and the sandbox size they get. "API keys: any key." Not behind the invite gate: `inviteRequired` and `activated` tell a client whether the account must redeem an invite code (`POST /v1/invites/redeem`) before the other routes answer. */
 export const getMe: API.OperationMethod<GetMeRequest, Me, GetMeError, InstaboxOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(16, __c1, 0) as any as S.Schema<GetMeRequest>,
-    output: __S(26, __c1, 10) as any as S.Schema<Me>,
+    input: __S(128, __c8, 0) as any as S.Schema<GetMeRequest>,
+    output: __S(138, __c8, 10) as any as S.Schema<Me>,
     errors: [Forbidden],
     serviceErrors: InstaboxServiceErrors,
     protocol: InstaboxProtocol,
@@ -343,6 +858,183 @@ export const getMe: API.OperationMethod<GetMeRequest, Me, GetMeError, InstaboxOp
     telemetry: TELEMETRY,
     span: "GetMe",
   }));
+
+export type LogoutError = InstaboxOpError;
+/** Revoke the presented access token and its refresh token. With the session cookie, revokes the browser session and clears the cookie. A browser signed in through WorkOS also gets its WorkOS session's logout URL (200): the dashboard sends the browser there to end the session on WorkOS's domain, and WorkOS returns it to the dashboard. Everything else, the CLI included, gets 204. */
+export const logout: API.OperationMethod<
+  LogoutRequest,
+  LogoutResponse,
+  LogoutError,
+  InstaboxOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(144, __c9, 0) as any as S.Schema<LogoutRequest>,
+  output: __S(304, __c19, 0) as any as S.Schema<LogoutResponse>,
+  errors: [],
+  serviceErrors: InstaboxServiceErrors,
+  protocol: InstaboxProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "Logout",
+}));
+
+export type PollAgentTokenError =
+  | AuthorizationPending
+  | SlowDown
+  | ExpiredToken
+  | AccessDenied
+  | BadRequest
+  | Forbidden
+  | InstaboxOpError;
+/** Poll for the API key of an agent registration. Like the device flow's poll: `400 authorization_pending` until the person decides, `slow_down` when polled faster than `interval` (the server added 5 seconds to its interval; double yours to catch up from any gap), `expired_token` once the code ran out or the registration is over (register again), `access_denied` when the person refused or their account is gone since. `authorization_pending` and `slow_down` carry `retryAfterSeconds` (and `Retry-After`), the interval the server now expects: 5 seconds for the first 10 minutes of a registration, then 30, then 60 after an hour; poll no faster. Once the person approved, the poll makes the API key, in the person's personal org, with the scopes and expiry they approved, and returns it with its secret. The registration is then delivered for 10 minutes: a poll with the same `claimToken` returns the same key again (an answer lost on the way, or a key the agent could not store, is recovered by polling again). It ends on the key's first authenticated use on any route, on `{"claimToken", "ack": true}` (send it once the key is stored; `204`, and again `204` if repeated), or at the window's end, when a key neither used nor acknowledged is revoked and the poll answers `expired_token` with `reason: key_revoked_unused`. The server keeps the secret only sealed (AES-GCM) for that window. An `ack` before a key was delivered is `400 bad_request`. A person whose account already holds 20 active keys gets the agent `429 quota_exceeded` until they revoke one (retryable). An unknown `claimToken` is `400 bad_request`. */
+export const pollAgentToken: API.OperationMethod<
+  PollAgentTokenRequest,
+  AgentClaimed,
+  PollAgentTokenError,
+  InstaboxPublicOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(160, __c10, 0) as any as S.Schema<PollAgentTokenRequest>,
+  output: __S(162, __c10, 2) as any as S.Schema<AgentClaimed>,
+  errors: [AuthorizationPending, SlowDown, ExpiredToken, AccessDenied, BadRequest, Forbidden],
+  serviceErrors: InstaboxServiceErrors,
+  protocol: InstaboxPublicProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PollAgentToken",
+}));
+
+export type PollDeviceTokenError =
+  | AuthorizationPending
+  | SlowDown
+  | ExpiredToken
+  | AccessDenied
+  | BadRequest
+  | Forbidden
+  | InstaboxOpError;
+/** Poll for the tokens of a device login. Returns `400` with code `authorization_pending` until the user approves, `slow_down` if polled too fast (add 5 seconds to the interval), `expired_token` once the device code expired and `access_denied` if the user declined. New users are registered automatically. A disabled user gets `403 access_denied`. With the invite gate on, an account that is not activated yet gets `403 invite_required` when the flow started without an invite code and `403 invite_invalid` when the code is unknown, expired, revoked or used up (the account exists afterwards, unactivated; the dashboard can still activate it). Too many invalid invite codes from this address or account in the past hour (see `POST /v1/invites/redeem`) is `429 quota_exceeded` (retryable later; the code is not looked at). After a 403 or 429 the device code is spent: start again. */
+export const pollDeviceToken: API.OperationMethod<
+  PollDeviceTokenRequest,
+  Tokens,
+  PollDeviceTokenError,
+  InstaboxPublicOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(176, __c11, 0) as any as S.Schema<PollDeviceTokenRequest>,
+  output: __S(80, __c5, 0) as any as S.Schema<Tokens>,
+  errors: [AuthorizationPending, SlowDown, ExpiredToken, AccessDenied, BadRequest, Forbidden],
+  serviceErrors: InstaboxServiceErrors,
+  protocol: InstaboxPublicProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PollDeviceToken",
+}));
+
+export type PreviewAgentClaimError = BadRequest | Forbidden | NotFound | InstaboxOpError;
+/** What an agent registration asks for, by its user code, for the signed-in person to check before approving. Requires a sign-in session past the invite gate. `code` is the user code the agent printed (`XXXX-XXXX`; spaces, dashes and case do not matter). A code no agent is waiting with is `404 not_found` and counts against the claim limiter: 10 unknown codes per hour per client address or account, counted across every control host, and further claims are `429 quota_exceeded` with `retryAfterSeconds`. */
+export const previewAgentClaim: API.OperationMethod<
+  PreviewAgentClaimRequest,
+  AgentClaimPreview,
+  PreviewAgentClaimError,
+  InstaboxOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(192, __c12, 0) as any as S.Schema<PreviewAgentClaimRequest>,
+  output: __S(193, __c12, 1) as any as S.Schema<AgentClaimPreview>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: InstaboxServiceErrors,
+  protocol: InstaboxProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PreviewAgentClaim",
+}));
+
+export type RedeemInviteError = BadRequest | Forbidden | InstaboxOpError;
+/** Activate the signed-in account with an invite code. Open to accounts that have not passed the invite gate yet (like `GET /v1/me` and logout). Codes are 6 uppercase letters and digits (`K7R2QX`); older 6-digit codes (`482913`) and codes from before 2026-10-13 (`ibi_` + 20 base32 characters) keep working. The code is matched after trimming, dropping spaces and dashes inside a 6-character code (`k7r 2qx`) and uppercasing it, and lowercasing an `ibi_` code. A user code activates the account for good; an admin code activates it and grants the administrator role, also to an account that is activated already. An account the code can do nothing for (activated, for a user code; an admin, for an admin code) gets its state back and consumes nothing. After 10 invalid codes in an hour from one account or one client address (an IPv6 address counts by its /64; invalid codes at a sign-in's start count too), every code is refused with `429 quota_exceeded` (retryable, saying nothing about the code) until the hour passes. With Better Auth configured the redemption runs through the identity service's invites plugin (`POST /invite/redeem`); either way it is `redeem_invite_code()` in the database. Idempotent by nature; no Idempotency-Key. Browser sessions need Origin and X-Instabox-CSRF. */
+export const redeemInvite: API.OperationMethod<
+  RedeemInviteRequest,
+  Activation,
+  RedeemInviteError,
+  InstaboxOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(208, __c13, 0) as any as S.Schema<RedeemInviteRequest>,
+  output: __S(209, __c13, 1) as any as S.Schema<Activation>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: InstaboxServiceErrors,
+  protocol: InstaboxProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RedeemInvite",
+}));
+
+export type RefreshTokensError = BadRequest | Forbidden | InstaboxOpError;
+/** Exchange a refresh token for new tokens. The refresh token rotates; the old one stops working. Store the new pair. */
+export const refreshTokens: API.OperationMethod<
+  RefreshTokensRequest,
+  Tokens,
+  RefreshTokensError,
+  InstaboxPublicOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(224, __c14, 0) as any as S.Schema<RefreshTokensRequest>,
+  output: __S(80, __c5, 0) as any as S.Schema<Tokens>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: InstaboxServiceErrors,
+  protocol: InstaboxPublicProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RefreshTokens",
+  retryPolicy: { maxAttempts: 1 },
+}));
+
+export type RegisterAgentError = BadRequest | Forbidden | InstaboxOpError;
+/** Register an agent that has no browser and no person at the keyboard (docs/agent-auth.md). The body is optional. The reply holds a `claimToken` (`ibg_...`), the agent's secret for polling, and a `userCode` (`XXXX-XXXX`) with the dashboard's claim page (`verificationUri`; `verificationUriComplete` has the code filled in). The agent shows the person the page and the code and polls `POST /v1/auth/agent/token` every `interval` seconds. The person opens the page on any device, signs in or signs up with GitHub or Google, checks what the agent asked for and approves; the agent's next poll collects an API key of the person's personal org. Nothing exists before the claim: no account, no key, no session. `name` is the key's name (at most 64 bytes, default `agent`), `email` a hint for the person who should claim (nothing is sent to it), `scopes` the `APIKeyScope`s asked for (default `machines:read machines:write machines:delete images:read`) and `expiresInDays` the key's life (0: never). The person may approve fewer scopes or a shorter life. A code can be claimed for 24 hours (`expiresIn`, `expiresAt`). At most 20 registrations per client network per hour, counted across every control host (`429 quota_exceeded` with `retryAfterSeconds`); a server without a dashboard (`publicUrl`) answers `503`. */
+export const registerAgent: API.OperationMethod<
+  RegisterAgentRequest,
+  AgentRegistration,
+  RegisterAgentError,
+  InstaboxPublicOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(240, __c15, 0) as any as S.Schema<RegisterAgentRequest>,
+  output: __S(241, __c15, 1) as any as S.Schema<AgentRegistration>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: InstaboxServiceErrors,
+  protocol: InstaboxPublicProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RegisterAgent",
+}));
+
+export type StartDeviceLoginError = BadRequest | InstaboxOpError;
+/** Start a device login (WorkOS CLI Auth when WorkOS is the default, docs/workos.md, else the GitHub device flow, through instabox). The body is optional. New users are registered automatically. With the invite gate on (docs/invites.md), an account that is not activated yet must send `invite`: the code is kept with the flow and redeemed by the poll that completes the sign-in (`instabox login --invite-code`). */
+export const startDeviceLogin: API.OperationMethod<
+  StartDeviceLoginRequest,
+  DeviceStart,
+  StartDeviceLoginError,
+  InstaboxPublicOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(256, __c16, 0) as any as S.Schema<StartDeviceLoginRequest>,
+  output: __S(257, __c16, 1) as any as S.Schema<DeviceStart>,
+  errors: [BadRequest],
+  serviceErrors: InstaboxServiceErrors,
+  protocol: InstaboxPublicProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "StartDeviceLogin",
+}));
+
+export type UnlinkDiscordError = Forbidden | NotFound | InstaboxOpError;
+/** Unlink the signed-in account's Discord account. Sign-in sessions only. Browser sessions need Origin and X-Instabox-CSRF. No Idempotency-Key: a second call answers `404`. */
+export const unlinkDiscord: API.OperationMethod<
+  UnlinkDiscordRequest,
+  UnlinkDiscordResponse,
+  UnlinkDiscordError,
+  InstaboxOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(272, __c17, 0) as any as S.Schema<UnlinkDiscordRequest>,
+  output: __S(304, __c19, 0) as any as S.Schema<UnlinkDiscordResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: InstaboxServiceErrors,
+  protocol: InstaboxProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UnlinkDiscord",
+}));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
@@ -380,6 +1072,119 @@ function __c1(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "POST", uri: "/v1/me/card-check", code: 200 })),
+      ).annotate({ identifier: "CheckCardRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          cleared: S.optional(S.Boolean),
+          url: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "CardCheck" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.String.pipe(T.SensitiveValue({})),
+          decision: S.String,
+          expiresInDays: S.optional(S.Number),
+          scopes: S.optional(__S(336, __c21, 0)),
+          userId: S.optional(S.Number),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/auth/agent/claim", code: 200 })),
+      ).annotate({ identifier: "ClaimAgentRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          expiresInDays: S.optional(S.Number),
+          name: S.String,
+          scopes: S.optional(__S(336, __c21, 0)),
+          state: S.String,
+        }),
+      ).annotate({ identifier: "AgentClaimResult" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/auth/cli/provider-choice", code: 200 })),
+      ).annotate({ identifier: "CliProviderChoiceRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.String.pipe(T.SensitiveValue({})),
+          codeVerifier: S.String.pipe(T.SensitiveValue({})),
+          redirectUri: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/v1/auth/cli/token", code: 200 })),
+      ).annotate({ identifier: "ExchangeCLICodeRequest" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accessExpiresAt: S.String,
+          accessToken: S.String.pipe(T.SensitiveValue({})),
+          otherAccount: S.optional(S.String),
+          provider: S.optional(S.String),
+          refreshExpiresAt: S.String,
+          refreshToken: S.String.pipe(T.SensitiveValue({})),
+        }),
+      ).annotate({ identifier: "Tokens" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          request: S.String.pipe(T.Query(), T.SensitiveValue({})),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/auth/cli/request", code: 200 })),
+      ).annotate({ identifier: "GetCLIAuthorizationRequestRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          expiresAt: S.String,
+          redirectUri: S.String,
+        }),
+      ).annotate({ identifier: "GetCLIAuthorizationRequestResponse" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/me/discord", code: 200 })),
+      ).annotate({ identifier: "GetDiscordLinkRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          discordId: S.String,
+          linkedAt: S.String,
+          username: S.String,
+        }),
+      ).annotate({ identifier: "DiscordLink" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          configured: S.Boolean,
+          link: S.NullOr(__S(113, __c7, 1)),
+        }),
+      ).annotate({ identifier: "DiscordStatus" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/me", code: 200 })),
       ).annotate({ identifier: "GetMeRequest" });
     case 1:
@@ -394,7 +1199,7 @@ function __c1(j: number): any {
         }),
       ).annotate({ identifier: "MachineSpec" });
     case 2:
-      return S.Array(__S(17, __c1, 1));
+      return S.Array(__S(129, __c8, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -426,7 +1231,7 @@ function __c1(j: number): any {
         }),
       ).annotate({ identifier: "PlanOffer" });
     case 7:
-      return S.Array(__S(22, __c1, 6));
+      return S.Array(__S(134, __c8, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -435,18 +1240,18 @@ function __c1(j: number): any {
         }),
       ).annotate({ identifier: "MeWaitlist" });
     case 9:
-      return S.Array(__S(21, __c1, 5));
+      return S.Array(__S(133, __c8, 5));
     case 10:
       return S.suspend(() =>
         S.Struct({
           activated: S.optional(S.Boolean),
           admin: S.optional(S.Boolean),
           adminUrl: S.optional(S.String),
-          allowedSpecs: S.optional(__S(18, __c1, 2)),
+          allowedSpecs: S.optional(__S(130, __c8, 2)),
           alwaysOnAllowed: S.optional(S.Boolean),
           avatarUrl: S.optional(S.String),
           billingEnabled: S.optional(S.Boolean),
-          cardRefused: S.optional(__S(19, __c1, 3)),
+          cardRefused: S.optional(__S(131, __c8, 3)),
           cardRequired: S.optional(S.Boolean),
           csrfToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           directSecretRefs: S.optional(S.Boolean),
@@ -457,7 +1262,7 @@ function __c1(j: number): any {
           exportOnly: S.optional(S.Boolean),
           fixedAutoSuspendSeconds: S.optional(S.Number),
           freeRunStartMinutes: S.optional(S.Number),
-          idleChoicesSeconds: S.optional(__S(20, __c1, 4)),
+          idleChoicesSeconds: S.optional(__S(132, __c8, 4)),
           inviteRequired: S.optional(S.Boolean),
           liveResize: S.optional(S.String),
           login: S.String,
@@ -468,19 +1273,219 @@ function __c1(j: number): any {
           name: S.optional(S.String),
           networkPolicy: S.optional(S.Boolean),
           oauthPublishing: S.optional(S.Boolean),
-          org: S.optional(__S(21, __c1, 5)),
+          org: S.optional(__S(133, __c8, 5)),
           orgId: S.optional(S.String),
           paidActivation: S.optional(S.Boolean),
-          plans: S.optional(__S(23, __c1, 7)),
+          plans: S.optional(__S(135, __c8, 7)),
           resizeRestart: S.optional(S.Boolean),
           termsVersion: S.optional(S.String),
           userId: S.Number,
-          waitlist: S.optional(__S(24, __c1, 8)),
+          waitlist: S.optional(__S(136, __c8, 8)),
           webhooksEnabled: S.optional(S.Boolean),
-          workspaces: S.optional(__S(25, __c1, 9)),
+          workspaces: S.optional(__S(137, __c8, 9)),
           yearCard: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Me" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "POST", uri: "/v1/auth/logout", code: 204 })),
+      ).annotate({ identifier: "LogoutRequest" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ack: S.optional(S.Boolean),
+          claimToken: S.String.pipe(T.SensitiveValue({})),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/auth/agent/token", code: 200 })),
+      ).annotate({ identifier: "PollAgentTokenRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.String,
+          createdBy: S.optional(S.Number),
+          createdByLogin: S.optional(S.String),
+          expiresAt: S.NullOr(S.String),
+          id: S.String,
+          lastUsedAt: S.NullOr(S.String),
+          name: S.String,
+          orgId: S.optional(S.String),
+          personal: S.optional(S.Boolean),
+          prefix: S.String,
+          scopes: __S(0, __c0, 0),
+        }),
+      ).annotate({ identifier: "APIKey" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          apiKey: S.optional(__S(161, __c10, 1)),
+          key: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          login: S.optional(S.String),
+          userId: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "AgentClaimed" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          deviceCode: S.String.pipe(T.SensitiveValue({})),
+          provider: S.optional(S.String),
+          providerChoice: S.optional(S.Boolean),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/auth/device/token", code: 200 })),
+      ).annotate({ identifier: "PollDeviceTokenRequest" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.String.pipe(T.Query(), T.SensitiveValue({})),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/auth/agent/claim", code: 200 })),
+      ).annotate({ identifier: "PreviewAgentClaimRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          clientIp: S.String,
+          createdAt: S.String,
+          email: S.optional(S.String),
+          expiresAt: S.String,
+          expiresInDays: S.Number,
+          name: S.String,
+          scopes: __S(336, __c21, 0),
+        }),
+      ).annotate({ identifier: "AgentClaimPreview" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.String.pipe(T.SensitiveValue({})),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/invites/redeem", code: 200 })),
+      ).annotate({ identifier: "RedeemInviteRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          activated: S.Boolean,
+          activatedAt: S.NullOr(S.String),
+          admin: S.Boolean,
+        }),
+      ).annotate({ identifier: "Activation" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          refreshToken: S.String.pipe(T.SensitiveValue({})),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/auth/refresh", code: 200 })),
+      ).annotate({ identifier: "RefreshTokensRequest" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          email: S.optional(S.String),
+          expiresInDays: S.optional(S.Number),
+          name: S.optional(S.String),
+          scopes: S.optional(__S(336, __c21, 0)),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/auth/agent", code: 200 })),
+      ).annotate({ identifier: "RegisterAgentRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          claimToken: S.String.pipe(T.SensitiveValue({})),
+          expiresAt: S.String,
+          expiresIn: S.Number,
+          interval: S.Number,
+          name: S.String,
+          scopes: __S(336, __c21, 0),
+          userCode: S.String.pipe(T.SensitiveValue({})),
+          verificationUri: S.String,
+          verificationUriComplete: S.String.pipe(T.SensitiveValue({})),
+        }),
+      ).annotate({ identifier: "AgentRegistration" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          invite: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          provider: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/auth/device", code: 200 })),
+      ).annotate({ identifier: "StartDeviceLoginRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          deviceCode: S.String.pipe(T.SensitiveValue({})),
+          expiresIn: S.Number,
+          interval: S.Number,
+          provider: S.optional(S.String),
+          userCode: S.String.pipe(T.SensitiveValue({})),
+          verificationUri: S.String,
+          verificationUriComplete: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "DeviceStart" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "DELETE", uri: "/v1/me/discord", code: 200 })),
+      ).annotate({ identifier: "UnlinkDiscordRequest" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          version: S.String,
+        }).pipe(T.Http({ method: "PUT", uri: "/v1/me/terms", code: 200 })),
+      ).annotate({ identifier: "AcceptTermsRequest" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "AcceptTermsResponse" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/auth/providers", code: 200 })),
+      ).annotate({ identifier: "AuthProvidersRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          providers: S.optional(__S(336, __c21, 0)),
+        }),
+      ).annotate({ identifier: "AuthProvidersResponse" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

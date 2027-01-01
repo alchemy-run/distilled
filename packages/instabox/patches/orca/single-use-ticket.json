@@ -1,0 +1,22 @@
+{
+  "description": "The tunnel endpoint is single-use and the JWS authorizes the connection. The server public key and machine ID are not secret. Create one connection ticket per socket without default replay.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.orca#OrcaConnection/members/assertion/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.orca#OrcaConnection/members/endpoint/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.orca#CreateOrcaConnection/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    }
+  ]
+}

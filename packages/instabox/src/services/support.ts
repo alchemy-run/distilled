@@ -21,6 +21,7 @@ const TELEMETRY = {
   ],
   prefix: "Instabox",
   service: "Support",
+  labels: "instabox",
   propagate: "w3c",
 } as const;
 
@@ -35,6 +36,25 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: ErrorBody | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class Conflict
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<Conflict>()("Conflict", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withConflictError),
+    [{ status: 409 }],
   )
 {
   declare readonly code: number;
@@ -62,6 +82,47 @@ export class Forbidden
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+export class NotFound
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<NotFound>()("NotFound", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withNotFoundError),
+    [{ status: 404 }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: ErrorBody | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export interface CloseSupportTicketRequest {
+  id: string;
+}
+export interface CloseSupportTicketResponse {}
+export interface GetSupportTicketRequest {
+  id: string;
+}
+/** Support response object. The server's inner fields are not fully specified. */
+export type ResponseObject = { [key: string]: unknown | undefined };
+export type GetSupportTicketResponse = ResponseObject;
+export interface ListSupportTicketsRequest {
+  offset?: number | undefined;
+}
+export type ListSupportTicketsResponse = ResponseObject;
+export type ReplySupportTicketFiles = Array<Blob | Uint8Array | ArrayBuffer>;
+export interface ReplySupportTicketRequest {
+  id: string;
+  body: string;
+  /** Optional binary attachments (up to five files, 5 MB total), each appended under the files field. */
+  files?: ReplySupportTicketFiles | undefined;
+}
+export type ReplySupportTicketResponse = ResponseObject;
 export type SendFeedbackRequestComponent =
   | "cli"
   | "api"
@@ -234,6 +295,84 @@ export interface Error {
 export interface ErrorBody {
   error: Error;
 }
+export type CloseSupportTicketError = Forbidden | NotFound | InstaboxOpError;
+/** Close one of the account's tickets. Sign-in sessions only. Browser sessions need Origin and X-Instabox-CSRF. */
+export const closeSupportTicket: API.OperationMethod<
+  CloseSupportTicketRequest,
+  CloseSupportTicketResponse,
+  CloseSupportTicketError,
+  InstaboxOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(4, __c1, 0) as any as S.Schema<CloseSupportTicketRequest>,
+  output: __S(5, __c1, 1) as any as S.Schema<CloseSupportTicketResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: InstaboxServiceErrors,
+  protocol: InstaboxProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CloseSupportTicket",
+}));
+
+export type GetSupportTicketError = Forbidden | NotFound | InstaboxOpError;
+/** One of the account's tickets and its messages. Sign-in sessions only. `404` for a ticket that is not the account's. */
+export const getSupportTicket: API.OperationMethod<
+  GetSupportTicketRequest,
+  GetSupportTicketResponse,
+  GetSupportTicketError,
+  InstaboxOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(8, __c2, 0) as any as S.Schema<GetSupportTicketRequest>,
+  output: __S(13, __c3, 1) as any as S.Schema<GetSupportTicketResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: InstaboxServiceErrors,
+  protocol: InstaboxProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetSupportTicket",
+}));
+
+export type ListSupportTicketsError = Forbidden | InstaboxOpError;
+/** The signed-in account's support tickets, newest activity first. Sign-in sessions only. Every ticket the account opened (`instabox feedback`, or a post in the InstaBox Discord by the Discord account it linked), 50 at a time from `offset`. The support service answers; this server says who is asking. */
+export const listSupportTickets: API.OperationMethod<
+  ListSupportTicketsRequest,
+  ListSupportTicketsResponse,
+  ListSupportTicketsError,
+  InstaboxOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(16, __c4, 0) as any as S.Schema<ListSupportTicketsRequest>,
+  output: __S(13, __c3, 1) as any as S.Schema<ListSupportTicketsResponse>,
+  errors: [Forbidden],
+  serviceErrors: InstaboxServiceErrors,
+  protocol: InstaboxProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListSupportTickets",
+}));
+
+export type ReplySupportTicketError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | InstaboxOpError;
+/** Answer one of the account's open tickets. Sign-in sessions only. Browser sessions need Origin and X-Instabox-CSRF. `409` once the ticket is resolved or closed; `429` past 20 replies an hour. As multipart/form-data, the reply carries up to five `files` of any type, 5MB in all; `413` past that. */
+export const replySupportTicket: API.OperationMethod<
+  ReplySupportTicketRequest,
+  ReplySupportTicketResponse,
+  ReplySupportTicketError,
+  InstaboxOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(21, __c5, 1) as any as S.Schema<ReplySupportTicketRequest>,
+  output: __S(13, __c3, 1) as any as S.Schema<ReplySupportTicketResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: InstaboxServiceErrors,
+  protocol: InstaboxProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ReplySupportTicket",
+  retryPolicy: { maxAttempts: 1 },
+}));
+
 export type SendFeedbackError = BadRequest | Forbidden | InstaboxOpError;
 /** File an `instabox feedback` report, which opens the account's support ticket. A session or a personal API key may file one; a workspace key may not (`permission_denied`). The account must be activated (`invite_required` otherwise). An account that owns a machine an abuse check has locked files none while the lock holds (`permission_denied` with `reason` `abuse_action`; the message names the address a review is requested from, and a ticket reply is refused the same way). The report goes to the support service with the account that filed it; the team's replies to the ticket it opens are read with `GET /v1/support/tickets/{id}` (docs/support.md). No Idempotency-Key. */
 export const sendFeedback: API.OperationMethod<
@@ -242,8 +381,8 @@ export const sendFeedback: API.OperationMethod<
   SendFeedbackError,
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c1, 0) as any as S.Schema<SendFeedbackRequest>,
-  output: __S(6, __c1, 2) as any as S.Schema<FeedbackResult>,
+  input: __S(24, __c6, 0) as any as S.Schema<SendFeedbackRequest>,
+  output: __S(26, __c6, 2) as any as S.Schema<FeedbackResult>,
   errors: [BadRequest, Forbidden],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
@@ -289,6 +428,75 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/support/tickets/{id}/close", code: 200 })),
+      ).annotate({ identifier: "CloseSupportTicketRequest" });
+    case 1:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "CloseSupportTicketResponse" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/support/tickets/{id}", code: 200 })),
+      ).annotate({ identifier: "GetSupportTicketRequest" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Unknown);
+    case 1:
+      return S.suspend(() => __S(12, __c3, 0).pipe(T.RawResponseRoot())).annotate({
+        identifier: "GetSupportTicketResponse",
+      });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          offset: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/support/tickets", code: 200 })),
+      ).annotate({ identifier: "ListSupportTicketsRequest" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(
+        /*@__PURE__*/ S.Union([
+          /*@__PURE__*/ S.instanceOf(Blob),
+          /*@__PURE__*/ S.instanceOf(Uint8Array),
+          /*@__PURE__*/ S.instanceOf(ArrayBuffer),
+        ]),
+      );
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          body: S.String,
+          files: S.optional(__S(20, __c5, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/support/tickets/{id}/messages",
+            code: 200,
+            contentType: "multipart",
+          }),
+        ),
+      ).annotate({ identifier: "ReplySupportTicketRequest" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           area: S.optional(S.String),
           client_version: S.optional(S.String),
           command: S.optional(S.String),
@@ -317,7 +525,7 @@ function __c1(j: number): any {
         S.Struct({
           id: S.String,
           status: S.String,
-          ticket: S.optional(__S(5, __c1, 1)),
+          ticket: S.optional(__S(25, __c6, 1)),
         }),
       ).annotate({ identifier: "FeedbackResult" });
   }

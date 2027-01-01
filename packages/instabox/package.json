@@ -1,7 +1,7 @@
 {
   "name": "@distilled.cloud/instabox",
   "version": "1.0.0-rc.25",
-  "description": "Effect-native Instabox SDK for API-key, session-token, public and explicit credential bootstrap operations.",
+  "description": "Effect-native Instabox SDK for cloud sandboxes.",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
@@ -52,11 +52,11 @@
       "worker": "./src/retry.ts",
       "default": "./lib/retry.js"
     },
-    "./Sessions": {
-      "types": "./lib/sessions.d.ts",
-      "bun": "./src/sessions.ts",
-      "worker": "./src/sessions.ts",
-      "default": "./lib/sessions.js"
+    "./Sockets": {
+      "types": "./lib/sockets.d.ts",
+      "bun": "./src/sockets.ts",
+      "worker": "./src/sockets.ts",
+      "default": "./lib/sockets.js"
     },
     "./Traits": {
       "types": "./lib/traits.d.ts",

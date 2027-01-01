@@ -1,0 +1,35 @@
+{
+  "description": "GitHub and Stripe call these two routes with their own signatures. No client calls them.",
+  "patches": [
+    {
+      "op": "test",
+      "path": "/shapes/com.instabox.orgs#Orgs/operations/35",
+      "value": {
+        "target": "com.instabox.orgs#StripeWebhook"
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.instabox.orgs#Orgs/operations/35"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.instabox.orgs#StripeWebhook"
+    },
+    {
+      "op": "test",
+      "path": "/shapes/com.instabox.orgs#Orgs/operations/0",
+      "value": {
+        "target": "com.instabox.orgs#GithubWebhook"
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.instabox.orgs#Orgs/operations/0"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.instabox.orgs#GithubWebhook"
+    }
+  ]
+}

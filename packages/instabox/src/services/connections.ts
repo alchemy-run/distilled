@@ -644,7 +644,7 @@ export const execCommand: API.StreamableOperationMethod<
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
   retry: Retry.Retry,
-  framing: T.execSse,
+  framing: T.sse,
   items: __S(95, __c11, 7),
   streamInput: {},
   telemetry: TELEMETRY,

@@ -102,210 +102,9 @@ export class NotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** The role the invitee joins with (default member). */
-export type CreateOrgInviteRequestRole = "admin" | "member";
-export interface CreateOrgInviteRequest {
+export interface CancelOrgSubscriptionRequest {
   /** Org ID (org_...). */
   id: string;
-  /** Whom to invite; only an account with this email can join with it. */
-  email: string;
-  /** The role the invitee joins with (default member). */
-  role?: CreateOrgInviteRequestRole | (string & {}) | undefined;
-}
-export type OrgInviteRole = "admin" | "member";
-export interface OrgInvite {
-  createdAt: string;
-  createdBy: number;
-  /** Where the invite was emailed, lowercased. Absent: a code with no recipient. */
-  email?: string | undefined;
-  expiresAt: string;
-  id: string;
-  orgId: string;
-  redeemedAt?: string | undefined;
-  redeemedBy?: number | undefined;
-  revokedAt?: string | undefined;
-  role: OrgInviteRole;
-}
-export interface GetGitHubJobRequest {
-  /** Org ID (org_...). */
-  id: string;
-  /** GitHub's job ID. */
-  job: number;
-}
-/** How instabox learned the job completed: webhook (GitHub's completed event), runner_gone (GitHub removed its runner and answered the job ended), runner_gone_timeout (GitHub removed its runner but still had the job running after instabox waited 5 minutes; the box was deleted anyway), github_api (GitHub's job API answered the job ended: a runner-pool job, or one whose completed event never came because its box is gone or GitHub refuses instabox its runner) or access_lost (GitHub refused instabox the job for 5 minutes, as after its repository is removed from the instabox GitHub App or the App is suspended or uninstalled; instabox ended it without GitHub's result and deleted its box). Left out before it completes and for jobs completed before it was recorded. */
-export type GitHubJobCompletionSource =
-  | "webhook"
-  | "runner_gone"
-  | "runner_gone_timeout"
-  | "github_api"
-  | "access_lost";
-/** The job's runs-on labels. */
-export type GitHubJobLabelsList = Array<string>;
-/** The size label among them: instabox-macos for a macOS job (runs-on: instabox-macos), instabox-macos-large for a large one (runs-on: instabox-macos-large), where the workspace runs them. */
-export type GitHubJobSize =
-  | "instabox-small"
-  | "instabox-medium"
-  | "instabox-large"
-  | "instabox-xlarge"
-  | "instabox-2xlarge"
-  | "instabox-macos"
-  | "instabox-macos-large";
-export type GitHubJobState =
-  | "waiting"
-  | "starting"
-  | "started"
-  | "completed"
-  | "refused"
-  | "failed";
-export interface GitHubJob {
-  /** The GitHub login that triggered its run; left out for a job recorded before it was. */
-  actor?: string | undefined;
-  /** Its run's head branch; left out for a job recorded before it was. */
-  branch?: string | undefined;
-  /** Its run's head commit SHA; left out for a job recorded before it was. */
-  commit?: string | undefined;
-  completedAt?: string | undefined;
-  /** How instabox learned the job completed: webhook (GitHub's completed event), runner_gone (GitHub removed its runner and answered the job ended), runner_gone_timeout (GitHub removed its runner but still had the job running after instabox waited 5 minutes; the box was deleted anyway), github_api (GitHub's job API answered the job ended: a runner-pool job, or one whose completed event never came because its box is gone or GitHub refuses instabox its runner) or access_lost (GitHub refused instabox the job for 5 minutes, as after its repository is removed from the instabox GitHub App or the App is suspended or uninstalled; instabox ended it without GitHub's result and deleted its box). Left out before it completes and for jobs completed before it was recorded. */
-  completionSource?: GitHubJobCompletionSource | undefined;
-  /** GitHub's conclusion once completed: success, failure, cancelled... */
-  conclusion?: string | undefined;
-  /** When GitHub queued it. */
-  createdAt: string;
-  /** The GitHub workflow job ID. */
-  id: number;
-  job?: string | undefined;
-  /** The job's runs-on labels. */
-  labels: GitHubJobLabelsList;
-  /** The CI box the job runs or ran on: its own, one handed to it while it waited, or, when GitHub ran it on another runner (ranOn), that runner's box. Omitted while it has none, or when that runner's box is not known. */
-  machineId?: string | undefined;
-  /** The runner GitHub ran the job on. */
-  ranOn?: string | undefined;
-  /** When instabox first had a runner ready for the job (its CI box's runner registered and started, or the pool runner that ran it; never before createdAt). Splits the wait: box ready (instabox's) up to it, pickup (GitHub's) from it to startedAt. Left out when not known: a job recorded before it was, or one GitHub ran on another job's box before its own runner was ready. */
-  readyAt?: string | undefined;
-  /** Why the job waits, was refused or failed. */
-  reason?: string | undefined;
-  /** owner/name */
-  repo: string;
-  /** The size label among them: instabox-macos for a macOS job (runs-on: instabox-macos), instabox-macos-large for a large one (runs-on: instabox-macos-large), where the workspace runs them. */
-  size?: GitHubJobSize | undefined;
-  /** The snapshot (name or ID, lower-case) its `SIZE-snapshot-<snapshot>` label (e.g. `instabox-medium-snapshot-acme-warm`) starts its box from instead of the stock `ci` template: a ready snapshot of a `ci` machine in the org the App install is linked to, else the job is refused, as is one of a public repository or of one that runs workflows of pull requests from forks. Absent: none. */
-  snapshot?: string | undefined;
-  /** When a runner took it; the wait is from createdAt. */
-  startedAt?: string | undefined;
-  state: GitHubJobState;
-  /** What a job no runner has taken yet waits on, when reason gives no wait of its own: `no runner yet: ...` while instabox starts a box or pool runner for it, or `runner ready, waiting for GitHub to assign it` once a runner that can take it is up (GitHub hands the job over; after 10 minutes without it instabox replaces the box). Absent otherwise. */
-  wait?: string | undefined;
-  workflow?: string | undefined;
-}
-export interface GitHubJobDetail {
-  /** When its own CI box was created. Absent: no box yet, or GitHub ran the job on another job's box. */
-  boxCreatedAt?: string | undefined;
-  /** When that box first ran. */
-  boxRunningAt?: string | undefined;
-  /** Its run's branch, from GitHub. */
-  branch?: string | undefined;
-  /** Its run's commit SHA, from GitHub. */
-  commit?: string | undefined;
-  /** The first step that failed, from GitHub. */
-  failedStep?: string | undefined;
-  job: GitHubJob;
-  memMiB?: number | undefined;
-  /** The machine of its size. */
-  vcpus?: number | undefined;
-}
-export interface GetGitHubJobStatsRequest {
-  /** Org ID (org_...). */
-  id: string;
-  /** The IANA time zone days are counted in, such as America/Los_Angeles. */
-  tz?: string | undefined;
-  /** Only jobs queued at or after this time (RFC 3339); needs step. */
-  from?: string | undefined;
-  /** Only jobs queued before this time (RFC 3339); after from, and needs step. */
-  to?: string | undefined;
-  /** Count the jobs in buckets of this many seconds from from (needed) to to or now, at most 1000 buckets; perDay is then empty. A day (86400) counts the days of tz from from's midnight, each a day also when the clocks change. Needed with from or to: without it the days are the last 7. */
-  step?: number | undefined;
-}
-export interface GitHubJobBucket {
-  failed: number;
-  other: number;
-  passed: number;
-  /** When the step starts. */
-  start: string;
-}
-/** With step: every step from from, oldest first. */
-export type GitHubJobStatsBucketsList = Array<GitHubJobBucket>;
-export type GitHubSizeWaitSize =
-  | "instabox-small"
-  | "instabox-medium"
-  | "instabox-large"
-  | "instabox-xlarge"
-  | "instabox-2xlarge";
-export interface GitHubSizeWait {
-  jobs: number;
-  /** Seconds; absent when none of its jobs was taken. */
-  p50?: number | undefined;
-  p90?: number | undefined;
-  size: GitHubSizeWaitSize;
-}
-/** Each size with jobs, small to large. */
-export type GitHubJobStatsBySizeList = Array<GitHubSizeWait>;
-export interface GitHubJobDay {
-  date: string;
-  /** Ran to its end on a CI box with conclusion `failure` or `timed_out`. */
-  failed: number;
-  /** Did not run (refused, failed to start, cancelled first), ended otherwise (`cancelled`, `skipped`) or not done yet. */
-  other: number;
-  passed: number;
-}
-/** Every day, oldest first. */
-export type GitHubJobStatsPerDayList = Array<GitHubJobDay>;
-/** Seconds from a runner taking the job to its end. Absent when no job ended. */
-export interface GitHubJobRun {
-  p50: number;
-  p90: number;
-}
-/** A part of the wait in seconds. Absent when no job of the range has a readyAt. */
-export type GitHubJobWaitPart = GitHubJobRun;
-/** Seconds from queued to a runner taking the job. Absent when no job was taken. */
-export interface GitHubJobWait {
-  /** Median until the box ran. */
-  boot?: number | undefined;
-  /** Median until GitHub gave the box's runner the job. */
-  handover?: number | undefined;
-  p50: number;
-  p90: number;
-  /** Pickup: from a runner ready to the runner taking the job (GitHub's part), over the same jobs. */
-  pickup?: GitHubJobRun | undefined;
-  /** Box ready: from queued to a runner ready for the job (instabox's part), over the jobs with a readyAt. */
-  ready?: GitHubJobRun | undefined;
-  /** Median until the CI box was created (plan limits, capacity), over jobs that ran on their own box. */
-  slot?: number | undefined;
-}
-export interface GitHubJobStats {
-  /** With step: every step from from, oldest first. */
-  buckets?: GitHubJobStatsBucketsList | undefined;
-  /** Each size with jobs, small to large. */
-  bySize: GitHubJobStatsBySizeList;
-  /** How many days, today included. */
-  days: number;
-  /** Jobs queued. */
-  jobs: number;
-  /** Of those, jobs with conclusion `success`. */
-  passed: number;
-  /** Every day, oldest first. */
-  perDay: GitHubJobStatsPerDayList;
-  /** Jobs that ran to their end on a CI box, whatever their conclusion. */
-  ran: number;
-  run?: GitHubJobRun | undefined;
-  /** The step asked for, in seconds. */
-  step?: number | undefined;
-  wait?: GitHubJobWait | undefined;
-}
-export interface GetOrgRequest {
-  /** Org ID (org_...). */
-  id: string;
-  /** A billing month, YYYY-MM, from the month the org was created through this one (this month when absent). */
-  period?: string | undefined;
 }
 /** A sandbox's size. */
 export interface MachineSpec {
@@ -641,6 +440,243 @@ export interface Org {
   tier: OrgTier;
   usage?: OrgUsage | undefined;
 }
+export type ChangeOrgPlanRequestTier = "pro" | "builder" | "team";
+export interface ChangeOrgPlanRequest {
+  /** Org ID (org_...). */
+  id: string;
+  tier: ChangeOrgPlanRequestTier | (string & {});
+}
+/** The tier to subscribe to; absent: a disabled workspace's own, or on a free workspace a card to save. */
+export type CheckoutOrgRequestTier = "pro" | "builder" | "team";
+export interface CheckoutOrgRequest {
+  /** Org ID (org_...). */
+  id: string;
+  /** The tier to subscribe to; absent: a disabled workspace's own, or on a free workspace a card to save. */
+  tier?: CheckoutOrgRequestTier | (string & {}) | undefined;
+}
+export interface CheckoutResponse {
+  /** The org; absent when the Checkout buys a new workspace. */
+  org?: Org | undefined;
+  /** The Stripe Checkout URL to send the user to; empty when the org is on the plan already (its credits covered the rest of the month, or the card on file paid). */
+  url: Redacted.Redacted<string>;
+}
+export type CreateOrgRequestTier = "pro" | "builder" | "team";
+export interface CreateOrgRequest {
+  name: string;
+  tier: CreateOrgRequestTier | (string & {});
+}
+/** The role the invitee joins with (default member). */
+export type CreateOrgInviteRequestRole = "admin" | "member";
+export interface CreateOrgInviteRequest {
+  /** Org ID (org_...). */
+  id: string;
+  /** Whom to invite; only an account with this email can join with it. */
+  email: string;
+  /** The role the invitee joins with (default member). */
+  role?: CreateOrgInviteRequestRole | (string & {}) | undefined;
+}
+export type OrgInviteRole = "admin" | "member";
+export interface OrgInvite {
+  createdAt: string;
+  createdBy: number;
+  /** Where the invite was emailed, lowercased. Absent: a code with no recipient. */
+  email?: string | undefined;
+  expiresAt: string;
+  id: string;
+  orgId: string;
+  redeemedAt?: string | undefined;
+  redeemedBy?: number | undefined;
+  revokedAt?: string | undefined;
+  role: OrgInviteRole;
+}
+export interface DeleteOrgRequest {
+  /** Org ID (org_...). */
+  id: string;
+  /** The workspace's name, exactly: the confirmation. */
+  name: string;
+}
+export interface DeleteOrgResponse {}
+export interface GetGitHubJobRequest {
+  /** Org ID (org_...). */
+  id: string;
+  /** GitHub's job ID. */
+  job: number;
+}
+/** How instabox learned the job completed: webhook (GitHub's completed event), runner_gone (GitHub removed its runner and answered the job ended), runner_gone_timeout (GitHub removed its runner but still had the job running after instabox waited 5 minutes; the box was deleted anyway), github_api (GitHub's job API answered the job ended: a runner-pool job, or one whose completed event never came because its box is gone or GitHub refuses instabox its runner) or access_lost (GitHub refused instabox the job for 5 minutes, as after its repository is removed from the instabox GitHub App or the App is suspended or uninstalled; instabox ended it without GitHub's result and deleted its box). Left out before it completes and for jobs completed before it was recorded. */
+export type GitHubJobCompletionSource =
+  | "webhook"
+  | "runner_gone"
+  | "runner_gone_timeout"
+  | "github_api"
+  | "access_lost";
+/** The job's runs-on labels. */
+export type GitHubJobLabelsList = Array<string>;
+/** The size label among them: instabox-macos for a macOS job (runs-on: instabox-macos), instabox-macos-large for a large one (runs-on: instabox-macos-large), where the workspace runs them. */
+export type GitHubJobSize =
+  | "instabox-small"
+  | "instabox-medium"
+  | "instabox-large"
+  | "instabox-xlarge"
+  | "instabox-2xlarge"
+  | "instabox-macos"
+  | "instabox-macos-large";
+export type GitHubJobState =
+  | "waiting"
+  | "starting"
+  | "started"
+  | "completed"
+  | "refused"
+  | "failed";
+export interface GitHubJob {
+  /** The GitHub login that triggered its run; left out for a job recorded before it was. */
+  actor?: string | undefined;
+  /** Its run's head branch; left out for a job recorded before it was. */
+  branch?: string | undefined;
+  /** Its run's head commit SHA; left out for a job recorded before it was. */
+  commit?: string | undefined;
+  completedAt?: string | undefined;
+  /** How instabox learned the job completed: webhook (GitHub's completed event), runner_gone (GitHub removed its runner and answered the job ended), runner_gone_timeout (GitHub removed its runner but still had the job running after instabox waited 5 minutes; the box was deleted anyway), github_api (GitHub's job API answered the job ended: a runner-pool job, or one whose completed event never came because its box is gone or GitHub refuses instabox its runner) or access_lost (GitHub refused instabox the job for 5 minutes, as after its repository is removed from the instabox GitHub App or the App is suspended or uninstalled; instabox ended it without GitHub's result and deleted its box). Left out before it completes and for jobs completed before it was recorded. */
+  completionSource?: GitHubJobCompletionSource | undefined;
+  /** GitHub's conclusion once completed: success, failure, cancelled... */
+  conclusion?: string | undefined;
+  /** When GitHub queued it. */
+  createdAt: string;
+  /** The GitHub workflow job ID. */
+  id: number;
+  job?: string | undefined;
+  /** The job's runs-on labels. */
+  labels: GitHubJobLabelsList;
+  /** The CI box the job runs or ran on: its own, one handed to it while it waited, or, when GitHub ran it on another runner (ranOn), that runner's box. Omitted while it has none, or when that runner's box is not known. */
+  machineId?: string | undefined;
+  /** The runner GitHub ran the job on. */
+  ranOn?: string | undefined;
+  /** When instabox first had a runner ready for the job (its CI box's runner registered and started, or the pool runner that ran it; never before createdAt). Splits the wait: box ready (instabox's) up to it, pickup (GitHub's) from it to startedAt. Left out when not known: a job recorded before it was, or one GitHub ran on another job's box before its own runner was ready. */
+  readyAt?: string | undefined;
+  /** Why the job waits, was refused or failed. */
+  reason?: string | undefined;
+  /** owner/name */
+  repo: string;
+  /** The size label among them: instabox-macos for a macOS job (runs-on: instabox-macos), instabox-macos-large for a large one (runs-on: instabox-macos-large), where the workspace runs them. */
+  size?: GitHubJobSize | undefined;
+  /** The snapshot (name or ID, lower-case) its `SIZE-snapshot-<snapshot>` label (e.g. `instabox-medium-snapshot-acme-warm`) starts its box from instead of the stock `ci` template: a ready snapshot of a `ci` machine in the org the App install is linked to, else the job is refused, as is one of a public repository or of one that runs workflows of pull requests from forks. Absent: none. */
+  snapshot?: string | undefined;
+  /** When a runner took it; the wait is from createdAt. */
+  startedAt?: string | undefined;
+  state: GitHubJobState;
+  /** What a job no runner has taken yet waits on, when reason gives no wait of its own: `no runner yet: ...` while instabox starts a box or pool runner for it, or `runner ready, waiting for GitHub to assign it` once a runner that can take it is up (GitHub hands the job over; after 10 minutes without it instabox replaces the box). Absent otherwise. */
+  wait?: string | undefined;
+  workflow?: string | undefined;
+}
+export interface GitHubJobDetail {
+  /** When its own CI box was created. Absent: no box yet, or GitHub ran the job on another job's box. */
+  boxCreatedAt?: string | undefined;
+  /** When that box first ran. */
+  boxRunningAt?: string | undefined;
+  /** Its run's branch, from GitHub. */
+  branch?: string | undefined;
+  /** Its run's commit SHA, from GitHub. */
+  commit?: string | undefined;
+  /** The first step that failed, from GitHub. */
+  failedStep?: string | undefined;
+  job: GitHubJob;
+  memMiB?: number | undefined;
+  /** The machine of its size. */
+  vcpus?: number | undefined;
+}
+export interface GetGitHubJobStatsRequest {
+  /** Org ID (org_...). */
+  id: string;
+  /** The IANA time zone days are counted in, such as America/Los_Angeles. */
+  tz?: string | undefined;
+  /** Only jobs queued at or after this time (RFC 3339); needs step. */
+  from?: string | undefined;
+  /** Only jobs queued before this time (RFC 3339); after from, and needs step. */
+  to?: string | undefined;
+  /** Count the jobs in buckets of this many seconds from from (needed) to to or now, at most 1000 buckets; perDay is then empty. A day (86400) counts the days of tz from from's midnight, each a day also when the clocks change. Needed with from or to: without it the days are the last 7. */
+  step?: number | undefined;
+}
+export interface GitHubJobBucket {
+  failed: number;
+  other: number;
+  passed: number;
+  /** When the step starts. */
+  start: string;
+}
+/** With step: every step from from, oldest first. */
+export type GitHubJobStatsBucketsList = Array<GitHubJobBucket>;
+export type GitHubSizeWaitSize =
+  | "instabox-small"
+  | "instabox-medium"
+  | "instabox-large"
+  | "instabox-xlarge"
+  | "instabox-2xlarge";
+export interface GitHubSizeWait {
+  jobs: number;
+  /** Seconds; absent when none of its jobs was taken. */
+  p50?: number | undefined;
+  p90?: number | undefined;
+  size: GitHubSizeWaitSize;
+}
+/** Each size with jobs, small to large. */
+export type GitHubJobStatsBySizeList = Array<GitHubSizeWait>;
+export interface GitHubJobDay {
+  date: string;
+  /** Ran to its end on a CI box with conclusion `failure` or `timed_out`. */
+  failed: number;
+  /** Did not run (refused, failed to start, cancelled first), ended otherwise (`cancelled`, `skipped`) or not done yet. */
+  other: number;
+  passed: number;
+}
+/** Every day, oldest first. */
+export type GitHubJobStatsPerDayList = Array<GitHubJobDay>;
+/** Seconds from a runner taking the job to its end. Absent when no job ended. */
+export interface GitHubJobRun {
+  p50: number;
+  p90: number;
+}
+/** A part of the wait in seconds. Absent when no job of the range has a readyAt. */
+export type GitHubJobWaitPart = GitHubJobRun;
+/** Seconds from queued to a runner taking the job. Absent when no job was taken. */
+export interface GitHubJobWait {
+  /** Median until the box ran. */
+  boot?: number | undefined;
+  /** Median until GitHub gave the box's runner the job. */
+  handover?: number | undefined;
+  p50: number;
+  p90: number;
+  /** Pickup: from a runner ready to the runner taking the job (GitHub's part), over the same jobs. */
+  pickup?: GitHubJobRun | undefined;
+  /** Box ready: from queued to a runner ready for the job (instabox's part), over the jobs with a readyAt. */
+  ready?: GitHubJobRun | undefined;
+  /** Median until the CI box was created (plan limits, capacity), over jobs that ran on their own box. */
+  slot?: number | undefined;
+}
+export interface GitHubJobStats {
+  /** With step: every step from from, oldest first. */
+  buckets?: GitHubJobStatsBucketsList | undefined;
+  /** Each size with jobs, small to large. */
+  bySize: GitHubJobStatsBySizeList;
+  /** How many days, today included. */
+  days: number;
+  /** Jobs queued. */
+  jobs: number;
+  /** Of those, jobs with conclusion `success`. */
+  passed: number;
+  /** Every day, oldest first. */
+  perDay: GitHubJobStatsPerDayList;
+  /** Jobs that ran to their end on a CI box, whatever their conclusion. */
+  ran: number;
+  run?: GitHubJobRun | undefined;
+  /** The step asked for, in seconds. */
+  step?: number | undefined;
+  wait?: GitHubJobWait | undefined;
+}
+export interface GetOrgRequest {
+  /** Org ID (org_...). */
+  id: string;
+  /** A billing month, YYYY-MM, from the month the org was created through this one (this month when absent). */
+  period?: string | undefined;
+}
 export interface GetOrgInviteCodeRequest {
   /** Org ID (org_...). */
   id: string;
@@ -667,6 +703,38 @@ export interface OrgInviteCode {
   state: OrgInviteCodeState;
   /** How many people joined with any of the workspace's codes. */
   useCount: number;
+}
+export interface GetOrgTopUpOptionsRequest {
+  /** Org ID (org_...). */
+  id: string;
+}
+export interface TopUpOptionsCard {
+  brand: string;
+  last4: string;
+}
+export interface TopUpOptions {
+  card?: TopUpOptionsCard | undefined;
+  creditsUSD: number;
+  maxUSD: number;
+  minUSD: number;
+}
+export interface ListGitHubInstallationsRequest {
+  /** Org ID (org_...). */
+  id: string;
+}
+export interface GitHubInstallation {
+  /** The GitHub user or organization login the App is installed on. */
+  account: string;
+  createdAt: string;
+  /** GitHub's installation ID. */
+  id: number;
+  orgId: string;
+  /** Suspended on GitHub; its jobs start no boxes. */
+  suspended: boolean;
+}
+export type GitHubInstallationListInstallationsList = Array<GitHubInstallation>;
+export interface GitHubInstallationList {
+  installations: GitHubInstallationListInstallationsList;
 }
 export type ListGitHubJobsRequestState =
   | "all"
@@ -739,6 +807,33 @@ export interface GitHubJobList {
   /** Installs unlinked from the org when the member who linked them left it; their jobs start nothing until an owner or admin links them again. */
   unlinked: GitHubJobListUnlinkedList;
 }
+export interface ListMachineGroupsRequest {
+  /** Org ID (org_...). */
+  id: string;
+}
+export interface MachineGroup {
+  /** Client-generated group ID unique within the workspace. */
+  id: string;
+  /** Unique within the workspace ignoring case. All, All machines and Ungrouped are reserved. */
+  name: string;
+}
+export type MachineGroupsGroupsList = Array<MachineGroup>;
+export type MachineGroupSettingsColor = "" | "blue" | "green" | "amber" | "purple" | "rose";
+export interface MachineGroupSettings {
+  color?: MachineGroupSettingsColor | (string & {}) | undefined;
+  /** Group ID. Omit for an ungrouped machine. */
+  groupId?: string | undefined;
+  labels?: string | undefined;
+}
+/** Settings by machine ID. Absent machines have default settings. */
+export type MachineGroupsMachinesMap = { [key: string]: MachineGroupSettings | undefined };
+export interface MachineGroups {
+  groups: MachineGroupsGroupsList;
+  /** Settings by machine ID. Absent machines have default settings. */
+  machines: MachineGroupsMachinesMap;
+  /** Opaque version for the next edit. */
+  version: string;
+}
 export interface ListOrgInvitesRequest {
   /** Org ID (org_...). */
   id: string;
@@ -770,6 +865,120 @@ export type OrgListOrgsList = Array<Org>;
 export interface OrgList {
   orgs: OrgListOrgsList;
 }
+export interface MovePersonalPlanRequest {
+  /** Workspace ID (org_...) to move into. */
+  id: string;
+  /** Report what would happen; change nothing. */
+  dryRun?: boolean | undefined;
+}
+export type MovedPersonalPlanApiKeysList = Array<string>;
+/** Credit grant IDs moved, balance and expiry unchanged. */
+export type MovedPersonalPlanCreditsList = Array<string>;
+export type MovedPersonalPlanKeptApiKeysList = Array<string>;
+/** Sandbox IDs moved. */
+export type MovedPersonalPlanMachinesList = Array<string>;
+/** Moved free sandboxes that became paid. */
+export type MovedPersonalPlanMadePaidList = Array<string>;
+/** What pays the moved plan. */
+export type MovedPersonalPlanMovedFunding = "stripe" | "credits";
+/** Running sandboxes paused for the move and resumed after it. */
+export type MovedPersonalPlanPausedList = Array<string>;
+export type MovedPersonalPlanSecretsList = Array<string>;
+export type MovedPersonalPlanSnapshotsList = Array<string>;
+export interface MovedPersonalPlan {
+  apiKeys: MovedPersonalPlanApiKeysList;
+  /** The credits do not cover feeUsd: the workspace is bought in Checkout first, and nothing moves. */
+  checkoutNeeded?: boolean | undefined;
+  /** Off a dry run with checkoutNeeded: the Checkout buying the workspace. */
+  checkoutUrl?: string | undefined;
+  /** Into a new workspace (`POST /v1/orgs/move-personal`): it was made; `into` is its ID, the ID the personal org had. */
+  created?: boolean | undefined;
+  /** The new grant holding the rest, expiring a year after the move (not set on a dry run). */
+  creditId?: string | undefined;
+  /** Credit grant IDs moved, balance and expiry unchanged. */
+  credits: MovedPersonalPlanCreditsList;
+  dryRun: boolean;
+  /** The personal plan that ended; absent: none was active. */
+  endedTier?: string | undefined;
+  /** Of it, the share of grants that expired since the fee was drawn: not carried, since a move never extends a grant's life (estimated on a dry run too). */
+  expiredUsd: number;
+  /** The new workspace's first fee, drawn from the moved credits. */
+  feeUsd?: number | undefined;
+  /** The personal org. After a move into a new workspace: the caller's new, empty personal org (the one before is `into`). */
+  from: string;
+  into: string;
+  keptApiKeys: MovedPersonalPlanKeptApiKeysList;
+  /** Sandbox IDs moved. */
+  machines: MovedPersonalPlanMachinesList;
+  /** Moved free sandboxes that became paid. */
+  madePaid: MovedPersonalPlanMadePaidList;
+  movedAt: string;
+  /** What pays the moved plan. */
+  movedFunding?: MovedPersonalPlanMovedFunding | undefined;
+  /** The personal plan moved into the workspace with its subscription, card and renewal date (a workspace without a plan of its own); nothing was charged for it, and endedTier is absent. unusedUsd is then the rest of this month's allowance, moved into the workspace's month. */
+  movedTier?: string | undefined;
+  /** With movedTier: the personal usage so far beyond this month's allowance, billed at the move (credits first, then the card). */
+  overageUsd?: number | undefined;
+  /** Running sandboxes paused for the move and resumed after it. */
+  paused: MovedPersonalPlanPausedList;
+  /** Of it, what went back into the grants that paid the fee (estimated on a dry run). */
+  returnedUsd: number;
+  secrets: MovedPersonalPlanSecretsList;
+  snapshots: MovedPersonalPlanSnapshotsList;
+  /** The new workspace's plan. */
+  tier?: string | undefined;
+  /** Unused share of this month's personal fee, carried as workspace credit. */
+  unusedUsd: number;
+}
+/** Optional: the personal plan's tier, which the workspace keeps. Another tier is refused. */
+export type MovePersonalToNewRequestTier = "pro" | "builder" | "team";
+export interface MovePersonalToNewRequest {
+  /** Report what would happen; change nothing. */
+  dryRun?: boolean | undefined;
+  /** The new workspace's name. */
+  name: string;
+  /** Optional: the personal plan's tier, which the workspace keeps. Another tier is refused. */
+  tier?: MovePersonalToNewRequestTier | (string & {}) | undefined;
+}
+export interface OrgBillingPortalRequest {
+  /** Org ID (org_...). */
+  id: string;
+}
+export interface PortalResponse {
+  /** The Stripe customer portal URL to send the user to. */
+  url: Redacted.Redacted<string>;
+}
+export type PreviewOrgPlanChangeRequestTier = "pro" | "builder" | "team";
+export interface PreviewOrgPlanChangeRequest {
+  /** Org ID (org_...). */
+  id: string;
+  /** The plan to move to. */
+  tier: PreviewOrgPlanChangeRequestTier | (string & {});
+}
+export type ChangePlanPreviewFrom = "pro" | "builder" | "team";
+export type ChangePlanPreviewTier = "pro" | "builder" | "team";
+export interface ChangePlanPreview {
+  /** A new subscription that Stripe's Checkout page takes (no card on file, too few credits): dueNowUSD is the server's math, creditsUSD what the credits take off. */
+  checkout?: boolean | undefined;
+  /** The share of dueNowUSD the org's credits pay; the card pays the rest. */
+  creditsUSD: number;
+  /** What the change charges now for the rest of the month; 0 for a downgrade. */
+  dueNowUSD: number;
+  /** When the change takes effect: now for an upgrade, the end of the billing period for a downgrade. */
+  effectiveAt?: string | undefined;
+  /** Stripe could not preview the charge: dueNowUSD is the server's own math, before tax. */
+  estimate?: boolean | undefined;
+  from: ChangePlanPreviewFrom;
+  /** dueNowUSD includes a minimum charge for the rest of the month rather than the smaller prorated difference; the full amount counts toward the month's included usage allowance. */
+  minimumApplied?: boolean | undefined;
+  /** The percentage of the monthly fee difference that set the minimum (e.g. 25 for 25%), when minimumApplied is true. */
+  minimumPercent?: number | undefined;
+  tier: ChangePlanPreviewTier;
+  upgrade: boolean;
+}
+export interface RedeemOrgInviteRequest {
+  code: Redacted.Redacted<string>;
+}
 export interface RegenerateOrgInviteCodeRequest {
   /** Org ID (org_...). */
   id: string;
@@ -787,16 +996,93 @@ export interface ResendOrgInviteRequest {
   /** Invite ID (oi_...). */
   inviteId: string;
 }
+export interface ResumeOrgSubscriptionRequest {
+  /** Org ID (org_...). */
+  id: string;
+}
 export interface RevokeOrgInviteRequest {
   /** Org ID (org_...). */
   id: string;
   /** Invite ID (oi_...). */
   inviteId: string;
 }
+export type SubscribeOrgWithCreditsRequestTier = "pro" | "builder" | "team";
+export interface SubscribeOrgWithCreditsRequest {
+  /** Org ID (org_...). */
+  id: string;
+  tier: SubscribeOrgWithCreditsRequestTier | (string & {});
+}
+export interface TopUpOrgRequest {
+  /** Org ID (org_...). */
+  id: string;
+  /** Makes a retried request return the same top-up. */
+  idempotencyKey?: string | undefined;
+  /** The credits, whole USD, before tax. */
+  amountUSD: number;
+  /** Pay with another card in Stripe Checkout instead of the card on file. */
+  newCard?: boolean | undefined;
+}
+export type TopUpMethod = "card" | "checkout";
+export type TopUpStatus = "pending" | "paid" | "failed" | "expired";
+export interface TopUp {
+  amountUSD: number;
+  createdAt: string;
+  /** The credit grant a paid top-up became. */
+  creditId?: string | undefined;
+  id: string;
+  method: TopUpMethod;
+  paidAt?: string | undefined;
+  status: TopUpStatus;
+  taxUSD?: number | undefined;
+  totalUSD?: number | undefined;
+}
+export interface TopUpResponse {
+  creditsUSD: number;
+  topUp: TopUp;
+  /** The Stripe Checkout page (newCard). */
+  url?: Redacted.Redacted<string> | undefined;
+}
+export interface UnlinkGitHubInstallationRequest {
+  /** Org ID (org_...). */
+  id: string;
+  /** GitHub's installation ID (the `id` of an install in the list above). */
+  installationId: number;
+}
+export interface UnlinkGitHubInstallationResponse {}
+/** Replace the settings of just these machine IDs. An empty settings object resets that machine. */
+export type UpdateMachineGroupsRequestMachinesMap = {
+  [key: string]: MachineGroupSettings | undefined;
+};
+export interface UpdateMachineGroupsRequest {
+  /** Org ID (org_...). */
+  id: string;
+  /** Delete this group. Mutually exclusive with group. */
+  deleteGroupId?: string | undefined;
+  group?: MachineGroup | undefined;
+  /** Replace the settings of just these machine IDs. An empty settings object resets that machine. */
+  machines?: UpdateMachineGroupsRequestMachinesMap | undefined;
+  version: string;
+}
 export interface UpdateOrgRequest {
   /** Org ID (org_...). */
   id: string;
   name: string;
+}
+/** What a create past the plan's included starts does: `fail` (refused, the default) or `pay` (charged, once an owner or admin turns it on). */
+export type UpdateOrgBillingRequestExtraStarts = "pay" | "fail";
+export interface UpdateOrgBillingRequest {
+  /** Org ID (org_...). */
+  id: string;
+  /** What a create past the plan's included starts does: `fail` (refused, the default) or `pay` (charged, once an owner or admin turns it on). */
+  extraStarts?: UpdateOrgBillingRequestExtraStarts | (string & {}) | undefined;
+  /** The daily spending limit on extra starts, in dollars (above 0, to the cent); -1 clears it. Past it a create that would be a paid extra start is refused until 00:00 UTC. */
+  extraStartsDailyCapUSD?: number | undefined;
+  /** Whether to email when usage goes beyond what the month includes. */
+  overageAlert?: boolean | undefined;
+  /** The cap on this month's usage beyond the allowance; 0: nothing beyond it; -1: no cap. */
+  spendCapUSD?: number | undefined;
+  /** The usage alert's share of what the month includes; 0: off. */
+  usageAlertPercent?: number | undefined;
 }
 export type UpdateOrgMemberRequestRole = "admin" | "member";
 export interface UpdateOrgMemberRequest {
@@ -943,6 +1229,78 @@ export interface Error {
 export interface ErrorBody {
   error: Error;
 }
+export type CancelOrgSubscriptionError = Forbidden | NotFound | Conflict | InstaboxOpError;
+/** End the org's subscription at the end of the current period. The owner and admins; signed-in sessions only. The plan stays until `billing.periodEnd`. Then a personal org returns to the free tier (members removed; sandboxes over the free tier's count or size suspended), any other org becomes unusable (`disabledAt`) and its sandboxes and snapshots are deleted 30 days later unless it subscribes again. */
+export const cancelOrgSubscription: API.OperationMethod<
+  CancelOrgSubscriptionRequest,
+  Org,
+  CancelOrgSubscriptionError,
+  InstaboxOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1088, __c34, 0) as any as S.Schema<CancelOrgSubscriptionRequest>,
+  output: __S(1138, __c35, 18) as any as S.Schema<Org>,
+  errors: [Forbidden, NotFound, Conflict],
+  serviceErrors: InstaboxServiceErrors,
+  protocol: InstaboxProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CancelOrgSubscription",
+}));
+
+export type ChangeOrgPlanError = BadRequest | Forbidden | NotFound | Conflict | InstaboxOpError;
+/** Move a subscribed org between the paid plans. The owner and admins; signed-in sessions only. Up (`pro` to `team`): at once, charging the prorated difference for the rest of the month, which also grows the month's allowance; if that charge does not succeed the plan is unchanged (`402 payment_failed`). Down: at the next renewal (`billing.scheduledTier` until then); asking for the current plan again takes a scheduled downgrade back. To leave the paid plans, cancel the subscription. */
+export const changeOrgPlan: API.OperationMethod<
+  ChangeOrgPlanRequest,
+  Org,
+  ChangeOrgPlanError,
+  InstaboxOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1152, __c36, 0) as any as S.Schema<ChangeOrgPlanRequest>,
+  output: __S(1138, __c35, 18) as any as S.Schema<Org>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: InstaboxServiceErrors,
+  protocol: InstaboxProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ChangeOrgPlan",
+}));
+
+export type CheckoutOrgError = BadRequest | Forbidden | NotFound | Conflict | InstaboxOpError;
+/** Put an org on a paid plan, its credits first and a card for the rest. The owner and admins; signed-in sessions only. A free org upgrading to `pro` or `team` (it keeps its sandboxes and members), or an org whose plan ended (`tier` absent: its own). A free workspace with no `tier` saves a card instead: a Checkout Session in setup mode, nothing charged; a free personal org with no `tier` is `400`. A paid personal org still takes no members. The org's credits pay first (docs/pricing.md, "Credits"): when they cover the rest of this month the org is on the plan at once with no card (`url` empty); with a card on file a Stripe subscription starts at once, the credits applied to its first invoice (`url` empty); otherwise a Checkout Session whose first invoice a coupon discounts by the credits (`url` to open). An org on a plan paid from its credits adds a card with no `tier`: a Checkout Session charging nothing now (`400` with another tier). `409` when the org has a card subscription (change its plan instead); an active subscription stays `409` even with unpaid invoices. `402` when a plan on hold for a failed payment (`past_due`) has unpaid invoices: paying them on the billing portal restores the plan, and no new subscription is needed. `402` also when an org with no live subscription still has unpaid invoices: they are paid before it subscribes again. Without server.json `stripe`, `503`. */
+export const checkoutOrg: API.OperationMethod<
+  CheckoutOrgRequest,
+  CheckoutResponse,
+  CheckoutOrgError,
+  InstaboxOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1184, __c37, 0) as any as S.Schema<CheckoutOrgRequest>,
+  output: __S(1216, __c38, 0) as any as S.Schema<CheckoutResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: InstaboxServiceErrors,
+  protocol: InstaboxProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CheckoutOrg",
+}));
+
+export type CreateOrgError = BadRequest | Forbidden | InstaboxOpError;
+/** Buy a workspace through Stripe Checkout. Signed-in sessions only. Starts a Checkout Session for a workspace named `name` on `tier`, `pro` or `team` (a new workspace is never on `free`: `400`): it pays the plan, billed on the 1st of each month (UTC), the first charge prorated (docs/pricing.md). Nothing is made until it completes: the workspace then exists with you as its owner (`GET /v1/orgs`), and `org.create` is written to the audit log. A newer purchase expires an earlier open one. `429 quota_exceeded` when you are in as many workspaces as your account allows (made or joined). Without server.json `stripe`, `503`. An account the invite gate holds back may call it too (docs/invites.md, "Paying instead of a code"): once the plan takes effect the account is activated, with `user.activate` in the audit log. From a region the server blocks, such an account gets `403 permission_denied`. */
+export const createOrg: API.OperationMethod<
+  CreateOrgRequest,
+  CheckoutResponse,
+  CreateOrgError,
+  InstaboxOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1248, __c39, 0) as any as S.Schema<CreateOrgRequest>,
+  output: __S(1216, __c38, 0) as any as S.Schema<CheckoutResponse>,
+  errors: [BadRequest, Forbidden],
+  serviceErrors: InstaboxServiceErrors,
+  protocol: InstaboxProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateOrg",
+}));
+
 export type CreateOrgInviteError = BadRequest | Forbidden | NotFound | Conflict | InstaboxOpError;
 /** Email an invite to join the org. The owner and admins. Emails `email` a link that joins the org (`/invitations/accept`); only an account with that email can redeem it, and it expires in 7 days. A personal org takes no members (`400 bad_request`). A member with that email, or an open invite for it, is `409 operation_conflict` (resend that invite). One account emails at most 100 invites a day (`429 quota_exceeded`). The server without email configured is `503`; an email that could not be sent is `502`, and no invite is left behind. Writes `org.invite.create` to the audit log. The workspace's own API key: `workspace:admin`. */
 export const createOrgInvite: API.OperationMethod<
@@ -951,14 +1309,32 @@ export const createOrgInvite: API.OperationMethod<
   CreateOrgInviteError,
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<CreateOrgInviteRequest>,
-  output: __S(416, __c13, 0) as any as S.Schema<OrgInvite>,
+  input: __S(1280, __c40, 0) as any as S.Schema<CreateOrgInviteRequest>,
+  output: __S(1312, __c41, 0) as any as S.Schema<OrgInvite>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateOrgInvite",
+}));
+
+export type DeleteOrgError = BadRequest | Forbidden | NotFound | Conflict | InstaboxOpError;
+/** Delete a workspace. The owner, naming it; signed-in sessions only. What the workspace owes is paid first, with its card on file: its open invoices, then, once its plan has ended at once (the rest of the month is not refunded), the final invoice for its usage beyond the allowance. A charge that does not succeed refuses the deletion (`402 payment_failed`, naming the invoices to pay on the billing portal); if it was the final invoice, the workspace stays disabled (`disabledAt`) until it is paid and deleted again, or its data is deleted 30 days later. Then every member is removed, its SSH grants and secrets revoked, and its sandboxes and snapshots deleted within minutes. Credits left are not refunded. A personal org is not deleted (`400`); an enterprise workspace is deleted by support (`409`). Writes `org.delete` to the audit log. */
+export const deleteOrg: API.OperationMethod<
+  DeleteOrgRequest,
+  DeleteOrgResponse,
+  DeleteOrgError,
+  InstaboxOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1344, __c42, 0) as any as S.Schema<DeleteOrgRequest>,
+  output: __S(1376, __c43, 0) as any as S.Schema<DeleteOrgResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: InstaboxServiceErrors,
+  protocol: InstaboxProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteOrg",
 }));
 
 export type GetGitHubJobError = Forbidden | NotFound | InstaboxOpError;
@@ -969,8 +1345,8 @@ export const getGitHubJob: API.OperationMethod<
   GetGitHubJobError,
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<GetGitHubJobRequest>,
-  output: __S(449, __c14, 1) as any as S.Schema<GitHubJobDetail>,
+  input: __S(64, __c2, 0) as any as S.Schema<GetGitHubJobRequest>,
+  output: __S(65, __c2, 1) as any as S.Schema<GitHubJobDetail>,
   errors: [Forbidden, NotFound],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
@@ -987,8 +1363,8 @@ export const getGitHubJobStats: API.OperationMethod<
   GetGitHubJobStatsError,
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<GetGitHubJobStatsRequest>,
-  output: __S(521, __c16, 9) as any as S.Schema<GitHubJobStats>,
+  input: __S(128, __c4, 0) as any as S.Schema<GetGitHubJobStatsRequest>,
+  output: __S(137, __c4, 9) as any as S.Schema<GitHubJobStats>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
@@ -1001,8 +1377,8 @@ export type GetOrgError = BadRequest | NotFound | InstaboxOpError;
 /** An org you belong to, with its limits and this month's usage. `usage` is the org's usage this calendar month (UTC) as the hourly rating priced it at the server's prices: running time by sandbox size, the allocated disk of each paid sandbox and egress beyond the plan's free egress, up to `usage.ratedUntil`; `usage.costUSD` is the month's cost in USD, `usage.creditsUSD` the credit balance. `GET /v1/usage` reports the same as `cost`. With `period`, `usage` is that earlier month instead, as rated (allowance, cost by dimension, threshold charges and credits; no counts of now, no spend cap or start quota). API keys: any scope. */
 export const getOrg: API.OperationMethod<GetOrgRequest, Org, GetOrgError, InstaboxOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(544, __c17, 0) as any as S.Schema<GetOrgRequest>,
-    output: __S(594, __c18, 18) as any as S.Schema<Org>,
+    input: __S(160, __c5, 0) as any as S.Schema<GetOrgRequest>,
+    output: __S(1138, __c35, 18) as any as S.Schema<Org>,
     errors: [BadRequest, NotFound],
     serviceErrors: InstaboxServiceErrors,
     protocol: InstaboxProtocol,
@@ -1019,14 +1395,50 @@ export const getOrgInviteCode: API.OperationMethod<
   GetOrgInviteCodeError,
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<GetOrgInviteCodeRequest>,
-  output: __S(642, __c20, 2) as any as S.Schema<OrgInviteCode>,
+  input: __S(192, __c6, 0) as any as S.Schema<GetOrgInviteCodeRequest>,
+  output: __S(226, __c7, 2) as any as S.Schema<OrgInviteCode>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetOrgInviteCode",
+}));
+
+export type GetOrgTopUpOptionsError = Forbidden | NotFound | Conflict | InstaboxOpError;
+/** What a top-up of the org allows, and the card on file it charges. The owner and admins; signed-in sessions only. */
+export const getOrgTopUpOptions: API.OperationMethod<
+  GetOrgTopUpOptionsRequest,
+  TopUpOptions,
+  GetOrgTopUpOptionsError,
+  InstaboxOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(256, __c8, 0) as any as S.Schema<GetOrgTopUpOptionsRequest>,
+  output: __S(258, __c8, 2) as any as S.Schema<TopUpOptions>,
+  errors: [Forbidden, NotFound, Conflict],
+  serviceErrors: InstaboxServiceErrors,
+  protocol: InstaboxProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetOrgTopUpOptions",
+}));
+
+export type ListGitHubInstallationsError = Forbidden | NotFound | InstaboxOpError;
+/** The instabox GitHub App installs linked to an org. The owner and admins; signed-in sessions only. */
+export const listGitHubInstallations: API.OperationMethod<
+  ListGitHubInstallationsRequest,
+  GitHubInstallationList,
+  ListGitHubInstallationsError,
+  InstaboxOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(288, __c9, 0) as any as S.Schema<ListGitHubInstallationsRequest>,
+  output: __S(291, __c9, 3) as any as S.Schema<GitHubInstallationList>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: InstaboxServiceErrors,
+  protocol: InstaboxProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListGitHubInstallations",
 }));
 
 export type ListGitHubJobsError = Forbidden | NotFound | InstaboxOpError;
@@ -1037,14 +1449,32 @@ export const listGitHubJobs: API.OperationMethod<
   ListGitHubJobsError,
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<ListGitHubJobsRequest>,
-  output: __S(678, __c21, 6) as any as S.Schema<GitHubJobList>,
+  input: __S(320, __c10, 0) as any as S.Schema<ListGitHubJobsRequest>,
+  output: __S(326, __c10, 6) as any as S.Schema<GitHubJobList>,
   errors: [Forbidden, NotFound],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListGitHubJobs",
+}));
+
+export type ListMachineGroupsError = Forbidden | NotFound | InstaboxOpError;
+/** List the workspace's machine groups and dashboard settings. All members can see the groups, including empty ones. Signed-in sessions only. */
+export const listMachineGroups: API.OperationMethod<
+  ListMachineGroupsRequest,
+  MachineGroups,
+  ListMachineGroupsError,
+  InstaboxOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(352, __c11, 0) as any as S.Schema<ListMachineGroupsRequest>,
+  output: __S(388, __c12, 4) as any as S.Schema<MachineGroups>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: InstaboxServiceErrors,
+  protocol: InstaboxProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListMachineGroups",
 }));
 
 export type ListOrgInvitesError = BadRequest | Forbidden | NotFound | InstaboxOpError;
@@ -1055,8 +1485,8 @@ export const listOrgInvites: API.OperationMethod<
   ListOrgInvitesError,
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c2, 0) as any as S.Schema<ListOrgInvitesRequest>,
-  output: __S(66, __c2, 2) as any as S.Schema<OrgInviteList>,
+  input: __S(416, __c13, 0) as any as S.Schema<ListOrgInvitesRequest>,
+  output: __S(418, __c13, 2) as any as S.Schema<OrgInviteList>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
@@ -1073,8 +1503,8 @@ export const listOrgMembers: API.OperationMethod<
   ListOrgMembersError,
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c3, 0) as any as S.Schema<ListOrgMembersRequest>,
-  output: __S(99, __c3, 3) as any as S.Schema<OrgMemberList>,
+  input: __S(448, __c14, 0) as any as S.Schema<ListOrgMembersRequest>,
+  output: __S(451, __c14, 3) as any as S.Schema<OrgMemberList>,
   errors: [Forbidden, NotFound],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
@@ -1091,14 +1521,109 @@ export const listOrgs: API.OperationMethod<
   ListOrgsError,
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<ListOrgsRequest>,
-  output: __S(130, __c4, 2) as any as S.Schema<OrgList>,
+  input: __S(480, __c15, 0) as any as S.Schema<ListOrgsRequest>,
+  output: __S(482, __c15, 2) as any as S.Schema<OrgList>,
   errors: [],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrgs",
+}));
+
+export type MovePersonalPlanError = BadRequest | Forbidden | NotFound | Conflict | InstaboxOpError;
+/** Move your personal plan, sandboxes and credits into a workspace you own. The owner of workspace `{id}` moves their personal org into it without stopping anything. Running sandboxes are paused, moved and resumed (memory and processes kept); snapshots, Secrets (resealed) and API keys move as with `POST /v1/admin/orgs/{id}/move`. Every unexpired credit grant with money left moves with its balance and expiry; spent and expired grants stay. An active personal plan ends today, without a card refund: the unused share of this month's fee (the allowance less the usage so far) is carried as workspace credit, back into the grants it was drawn from for a plan paid with credits (`returnedUsd`; nothing to a grant that expired since, `expiredUsd`), otherwise as a new grant expiring a year later (`creditId`). The personal org returns to Free. Into a workspace without an active plan of its own (none, or one that ended owing nothing), an active personal plan moves instead of ending: its subscription (Stripe subscription and customer, or credits funding), tier, scheduled change, periods and renewal date become the workspace's, and the subscription's and customer's `instabox_org_id` metadata names the workspace; nothing is canceled, charged, refunded or prorated (`movedTier`). What is left of this month's allowance after the personal usage so far moves to the workspace's month (`unusedUsd`); personal usage so far beyond the allowance is billed at the move, credits first (`overageUsd`). Refused (409) into a workspace with an unpaid invoice, a settlement or checkout pending, or a plan an admin set without a subscription. Stripe refusing the metadata rolls the move back (502, nothing moved). A personal org without an active plan moves only into a workspace with a paid plan of its own (402 otherwise). Admins only until the server sets `movePersonalForAll` (`Me.movePersonal`). Refused (409) while the personal plan has an unpaid invoice or an incomplete first payment, a personal checkout is open, a sandbox has an operation in flight or does not pause in time, or for any reason the admin move refuses. `dryRun` reports what would happen. Writes `org.move_out`, `org.move_in` and `org.move_personal_plan` to the audit log. */
+export const movePersonalPlan: API.OperationMethod<
+  MovePersonalPlanRequest,
+  MovedPersonalPlan,
+  MovePersonalPlanError,
+  InstaboxOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(512, __c16, 0) as any as S.Schema<MovePersonalPlanRequest>,
+  output: __S(544, __c17, 0) as any as S.Schema<MovedPersonalPlan>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: InstaboxServiceErrors,
+  protocol: InstaboxProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "MovePersonalPlan",
+}));
+
+export type MovePersonalToNewError = BadRequest | Forbidden | NotFound | Conflict | InstaboxOpError;
+/** Move your personal plan, sandboxes and credits into a new workspace. The caller's personal org becomes a new workspace named `name`, in place, with the caller as owner: the org keeps its ID (`into`), and with it its sandboxes, snapshots, Secrets, API keys, credits, plan and billing records, so nothing moves and nothing is paused (`paused` is empty; a running sandbox keeps running). The caller gets a new, empty personal org on the Free plan (`from`). Only a personal org on an active paid plan can: the plan stays the org's as it is (`movedTier`; `tier` may only name that plan's tier), its credit grants too, and nothing is charged. Without one the reply is 402 `subscription_required`: subscribe the personal org first. It happens in one step or not at all: a failure changes nothing, and there is nothing to finish. `feeUsd`, `checkoutNeeded` and `checkoutUrl` are never set. Every account may call it: `movePersonalForAll` and `Me.movePersonal` gate only the move into an existing workspace. Writes `org.personal_to_workspace` (on the workspace) and `org.create` (on the new personal org) to the audit log. */
+export const movePersonalToNew: API.OperationMethod<
+  MovePersonalToNewRequest,
+  MovedPersonalPlan,
+  MovePersonalToNewError,
+  InstaboxOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(576, __c18, 0) as any as S.Schema<MovePersonalToNewRequest>,
+  output: __S(544, __c17, 0) as any as S.Schema<MovedPersonalPlan>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: InstaboxServiceErrors,
+  protocol: InstaboxProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "MovePersonalToNew",
+}));
+
+export type OrgBillingPortalError = Forbidden | NotFound | Conflict | InstaboxOpError;
+/** Open the Stripe customer portal (invoices, the card). The owner and admins; signed-in sessions only. A workspace whose plan moved from its owner's personal account is billed to that person's own Stripe customer: only that person opens its portal, and its admins get 403. While the plan is paused for an unpaid invoice, the URL is that invoice's Stripe payment page instead (paying it resumes the plan), and 409 while no unpaid invoice can be paid online yet. */
+export const orgBillingPortal: API.OperationMethod<
+  OrgBillingPortalRequest,
+  PortalResponse,
+  OrgBillingPortalError,
+  InstaboxOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(608, __c19, 0) as any as S.Schema<OrgBillingPortalRequest>,
+  output: __S(609, __c19, 1) as any as S.Schema<PortalResponse>,
+  errors: [Forbidden, NotFound, Conflict],
+  serviceErrors: InstaboxServiceErrors,
+  protocol: InstaboxProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "OrgBillingPortal",
+}));
+
+export type PreviewOrgPlanChangeError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | InstaboxOpError;
+/** What moving a subscribed org to another paid plan would charge now. The owner and admins; signed-in sessions only. For the confirmation before `POST /v1/orgs/{id}/billing/plan`; it changes nothing. Up: the charge for the rest of the month (Stripe's own preview of the update, tax included) and the share the org's credits pay; when Stripe cannot preview it, the server's own prorated math with `estimate` set. Down: nothing now, and the date it takes effect. An org on the free plan (or a stopped workspace) gets what subscribing (`POST /v1/orgs/{id}/billing/checkout`) would charge now: with the card on file, Stripe's preview of the first invoice after the credits; without one, paid from the credits when they cover it, else `checkout` (Stripe's Checkout page takes it). */
+export const previewOrgPlanChange: API.OperationMethod<
+  PreviewOrgPlanChangeRequest,
+  ChangePlanPreview,
+  PreviewOrgPlanChangeError,
+  InstaboxOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(640, __c20, 0) as any as S.Schema<PreviewOrgPlanChangeRequest>,
+  output: __S(641, __c20, 1) as any as S.Schema<ChangePlanPreview>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: InstaboxServiceErrors,
+  protocol: InstaboxProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PreviewOrgPlanChange",
+}));
+
+export type RedeemOrgInviteError = BadRequest | Forbidden | Conflict | InstaboxOpError;
+/** Join an org with an invite code. Signed-in sessions only. An unknown, used, revoked or expired code is `400 bad_request`; an invite emailed to another address than the account's is `403 invite_email_mismatch`; already being a member is `409 operation_conflict` (the code stays unused). Open to an account the invite gate holds: an emailed invite activates it (within the per-network activation limit, `429 quota_exceeded`, and the region block, `403 permission_denied`), while a code with no recipient needs the account activated (`403 invite_required`). Writes `org.invite.redeem` to the audit log. */
+export const redeemOrgInvite: API.OperationMethod<
+  RedeemOrgInviteRequest,
+  Org,
+  RedeemOrgInviteError,
+  InstaboxOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(672, __c21, 0) as any as S.Schema<RedeemOrgInviteRequest>,
+  output: __S(1138, __c35, 18) as any as S.Schema<Org>,
+  errors: [BadRequest, Forbidden, Conflict],
+  serviceErrors: InstaboxServiceErrors,
+  protocol: InstaboxProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RedeemOrgInvite",
 }));
 
 export type RegenerateOrgInviteCodeError =
@@ -1114,8 +1639,8 @@ export const regenerateOrgInviteCode: API.OperationMethod<
   RegenerateOrgInviteCodeError,
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<RegenerateOrgInviteCodeRequest>,
-  output: __S(642, __c20, 2) as any as S.Schema<OrgInviteCode>,
+  input: __S(704, __c22, 0) as any as S.Schema<RegenerateOrgInviteCodeRequest>,
+  output: __S(226, __c7, 2) as any as S.Schema<OrgInviteCode>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
@@ -1132,8 +1657,8 @@ export const removeOrgMember: API.OperationMethod<
   RemoveOrgMemberError,
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<RemoveOrgMemberRequest>,
-  output: __S(224, __c7, 0) as any as S.Schema<RemoveOrgMemberResponse>,
+  input: __S(736, __c23, 0) as any as S.Schema<RemoveOrgMemberRequest>,
+  output: __S(1376, __c43, 0) as any as S.Schema<RemoveOrgMemberResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
@@ -1150,14 +1675,32 @@ export const resendOrgInvite: API.OperationMethod<
   ResendOrgInviteError,
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<ResendOrgInviteRequest>,
-  output: __S(416, __c13, 0) as any as S.Schema<OrgInvite>,
+  input: __S(768, __c24, 0) as any as S.Schema<ResendOrgInviteRequest>,
+  output: __S(1312, __c41, 0) as any as S.Schema<OrgInvite>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ResendOrgInvite",
+}));
+
+export type ResumeOrgSubscriptionError = Forbidden | NotFound | Conflict | InstaboxOpError;
+/** Take back a cancellation before the period ends. The owner and admins; signed-in sessions only. */
+export const resumeOrgSubscription: API.OperationMethod<
+  ResumeOrgSubscriptionRequest,
+  Org,
+  ResumeOrgSubscriptionError,
+  InstaboxOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(800, __c25, 0) as any as S.Schema<ResumeOrgSubscriptionRequest>,
+  output: __S(1138, __c35, 18) as any as S.Schema<Org>,
+  errors: [Forbidden, NotFound, Conflict],
+  serviceErrors: InstaboxServiceErrors,
+  protocol: InstaboxProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ResumeOrgSubscription",
 }));
 
 export type RevokeOrgInviteError = BadRequest | Forbidden | NotFound | InstaboxOpError;
@@ -1168,14 +1711,96 @@ export const revokeOrgInvite: API.OperationMethod<
   RevokeOrgInviteError,
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<RevokeOrgInviteRequest>,
-  output: __S(416, __c13, 0) as any as S.Schema<OrgInvite>,
+  input: __S(832, __c26, 0) as any as S.Schema<RevokeOrgInviteRequest>,
+  output: __S(1312, __c41, 0) as any as S.Schema<OrgInvite>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RevokeOrgInvite",
+}));
+
+export type SubscribeOrgWithCreditsError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | InstaboxOpError;
+/** Put an org on a paid plan paid from its credits. The owner and admins; signed-in sessions only. Credits an admin granted (docs/pricing.md, "Credits") pay the plan: the rest of this month now (prorated to the second, like Stripe), then each month on the 1st, after last month's usage beyond the allowance; when they no longer cover the fee the plan ends (a personal org returns to Free, any other becomes unusable). Needs no Stripe. `402 credit_exhausted` when the credits do not cover the rest of this month; `409` with a subscription already; `402 payment_failed` with an unpaid invoice. Writes `org.credits.subscribe` to the audit log. */
+export const subscribeOrgWithCredits: API.OperationMethod<
+  SubscribeOrgWithCreditsRequest,
+  Org,
+  SubscribeOrgWithCreditsError,
+  InstaboxOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(864, __c27, 0) as any as S.Schema<SubscribeOrgWithCreditsRequest>,
+  output: __S(1138, __c35, 18) as any as S.Schema<Org>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: InstaboxServiceErrors,
+  protocol: InstaboxProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SubscribeOrgWithCredits",
+}));
+
+export type TopUpOrgError = BadRequest | Forbidden | NotFound | Conflict | InstaboxOpError;
+/** Buy credits for an org on Pro, Builder or Team. The owner and admins; signed-in sessions only. Whole dollars from 25 to 10000 of credits (docs/pricing.md, "Top-ups"), tax added at the purchase; the credits are the amount before tax, never expire and are never refunded. Credits are used first for usage past the plan; when they are used up, usage goes on the card as usual. With the card on file the charge is made at once (`402 payment_failed` when it is declined or the bank asks to confirm it, its `reason`: nothing is added); with `newCard` the response's `url` is a Stripe Checkout page and the credits are added once Stripe confirms the payment. An `Idempotency-Key` header makes a retry return the same top-up. Writes `org.credits.topup` to the audit log. */
+export const topUpOrg: API.OperationMethod<
+  TopUpOrgRequest,
+  TopUpResponse,
+  TopUpOrgError,
+  InstaboxOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(896, __c28, 0) as any as S.Schema<TopUpOrgRequest>,
+  output: __S(898, __c28, 2) as any as S.Schema<TopUpResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: InstaboxServiceErrors,
+  protocol: InstaboxProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "TopUpOrg",
+}));
+
+export type UnlinkGitHubInstallationError = BadRequest | Forbidden | NotFound | InstaboxOpError;
+/** Unlink an install of the GitHub App from an org; its jobs then start no boxes. The App stays installed on GitHub, so Connect GitHub can link it again, here or in another workspace. The owner and admins; signed-in sessions only. */
+export const unlinkGitHubInstallation: API.OperationMethod<
+  UnlinkGitHubInstallationRequest,
+  UnlinkGitHubInstallationResponse,
+  UnlinkGitHubInstallationError,
+  InstaboxOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(928, __c29, 0) as any as S.Schema<UnlinkGitHubInstallationRequest>,
+  output: __S(1376, __c43, 0) as any as S.Schema<UnlinkGitHubInstallationResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: InstaboxServiceErrors,
+  protocol: InstaboxProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UnlinkGitHubInstallation",
+}));
+
+export type UpdateMachineGroupsError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | InstaboxOpError;
+/** Edit a group or organize machines in one workspace. All members of an active workspace can edit its groups using a signed-in session. Send the version you read. All changes succeed or fail together, except that a machine deleted since you read the list is skipped. Deleting a group unassigns its machines and keeps their labels and colors. Group changes leave the machines' lifecycle and API metadata alone. */
+export const updateMachineGroups: API.OperationMethod<
+  UpdateMachineGroupsRequest,
+  MachineGroups,
+  UpdateMachineGroupsError,
+  InstaboxOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(960, __c30, 0) as any as S.Schema<UpdateMachineGroupsRequest>,
+  output: __S(388, __c12, 4) as any as S.Schema<MachineGroups>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: InstaboxServiceErrors,
+  protocol: InstaboxProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateMachineGroups",
 }));
 
 export type UpdateOrgError = BadRequest | Forbidden | NotFound | InstaboxOpError;
@@ -1186,14 +1811,32 @@ export const updateOrg: API.OperationMethod<
   UpdateOrgError,
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<UpdateOrgRequest>,
-  output: __S(594, __c18, 18) as any as S.Schema<Org>,
+  input: __S(992, __c31, 0) as any as S.Schema<UpdateOrgRequest>,
+  output: __S(1138, __c35, 18) as any as S.Schema<Org>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateOrg",
+}));
+
+export type UpdateOrgBillingError = BadRequest | Forbidden | NotFound | InstaboxOpError;
+/** Set a paid org's spend cap, usage alerts or extra starts. The owner and admins; signed-in sessions only. `spendCapUSD` caps this month's usage beyond the org's allowance: once reached, the org's sandboxes are stopped (`trigger: spend_cap`) and cannot run until next month (UTC), a higher cap or no cap (`402 spend_limit_reached`). 0 allows nothing beyond the allowance; -1 clears the cap. `extraStarts` is what a create past the plan's included starts does: `fail` (it is refused, the default) or `pay` (it is charged as an extra start, once an owner or admin turns it on); while the plan's start quota is a preview, only an instabox admin may set it (`403` otherwise). A free org has its monthly credit instead (`400`). `extraStartsDailyCapUSD` is the daily spending limit on extra starts (above 0; -1 clears it). Writes `org.spend_cap`, `org.extra_starts` and `org.extra_starts_daily_cap` to the audit log. */
+export const updateOrgBilling: API.OperationMethod<
+  UpdateOrgBillingRequest,
+  Org,
+  UpdateOrgBillingError,
+  InstaboxOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1024, __c32, 0) as any as S.Schema<UpdateOrgBillingRequest>,
+  output: __S(1138, __c35, 18) as any as S.Schema<Org>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: InstaboxServiceErrors,
+  protocol: InstaboxProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateOrgBilling",
 }));
 
 export type UpdateOrgMemberError = BadRequest | Forbidden | NotFound | Conflict | InstaboxOpError;
@@ -1204,8 +1847,8 @@ export const updateOrgMember: API.OperationMethod<
   UpdateOrgMemberError,
   InstaboxOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<UpdateOrgMemberRequest>,
-  output: __S(224, __c7, 0) as any as S.Schema<UpdateOrgMemberResponse>,
+  input: __S(1056, __c33, 0) as any as S.Schema<UpdateOrgMemberRequest>,
+  output: __S(1376, __c43, 0) as any as S.Schema<UpdateOrgMemberResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: InstaboxServiceErrors,
   protocol: InstaboxProtocol,
@@ -1256,173 +1899,6 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/orgs/{id}/invites", code: 200 })),
-      ).annotate({ identifier: "ListOrgInvitesRequest" });
-    case 1:
-      return S.Array(__S(416, __c13, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          invites: __S(65, __c2, 1),
-        }),
-      ).annotate({ identifier: "OrgInviteList" });
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/orgs/{id}/members", code: 200 })),
-      ).annotate({ identifier: "ListOrgMembersRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          createdAt: S.String,
-          email: S.optional(S.String),
-          login: S.String,
-          role: S.String,
-          userId: S.Number,
-        }),
-      ).annotate({ identifier: "OrgMember" });
-    case 2:
-      return S.Array(__S(97, __c3, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          members: __S(98, __c3, 2),
-        }),
-      ).annotate({ identifier: "OrgMemberList" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/orgs", code: 200 })),
-      ).annotate({ identifier: "ListOrgsRequest" });
-    case 1:
-      return S.Array(__S(594, __c18, 18));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          orgs: __S(129, __c4, 1),
-        }),
-      ).annotate({ identifier: "OrgList" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/orgs/{id}/invite-code/regenerate", code: 200 })),
-      ).annotate({ identifier: "RegenerateOrgInviteCodeRequest" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          userId: S.Number.pipe(T.Label()),
-        }).pipe(T.Http({ method: "DELETE", uri: "/v1/orgs/{id}/members/{userId}", code: 200 })),
-      ).annotate({ identifier: "RemoveOrgMemberRequest" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "RemoveOrgMemberResponse" });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          inviteId: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/v1/orgs/{id}/invites/{inviteId}/resend", code: 200 }),
-        ),
-      ).annotate({ identifier: "ResendOrgInviteRequest" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          inviteId: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "DELETE", uri: "/v1/orgs/{id}/invites/{inviteId}", code: 200 })),
-      ).annotate({ identifier: "RevokeOrgInviteRequest" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          name: S.String,
-        }).pipe(T.Http({ method: "PATCH", uri: "/v1/orgs/{id}", code: 200 })),
-      ).annotate({ identifier: "UpdateOrgRequest" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          userId: S.Number.pipe(T.Label()),
-          role: S.String,
-        }).pipe(T.Http({ method: "PATCH", uri: "/v1/orgs/{id}/members/{userId}", code: 200 })),
-      ).annotate({ identifier: "UpdateOrgMemberRequest" });
-  }
-}
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          email: S.String,
-          role: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/orgs/{id}/invites", code: 200 })),
-      ).annotate({ identifier: "CreateOrgInviteRequest" });
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          createdAt: S.String,
-          createdBy: S.Number,
-          email: S.optional(S.String),
-          expiresAt: S.String,
-          id: S.String,
-          orgId: S.String,
-          redeemedAt: S.optional(S.String),
-          redeemedBy: S.optional(S.Number),
-          revokedAt: S.optional(S.String),
-          role: S.String,
-        }),
-      ).annotate({ identifier: "OrgInvite" });
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
           job: S.Number.pipe(T.Label()),
         }).pipe(T.Http({ method: "GET", uri: "/v1/orgs/{id}/github/jobs/{job}", code: 200 })),
       ).annotate({ identifier: "GetGitHubJobRequest" });
@@ -1434,14 +1910,14 @@ function __c14(j: number): any {
           branch: S.optional(S.String),
           commit: S.optional(S.String),
           failedStep: S.optional(S.String),
-          job: __S(480, __c15, 0),
+          job: __S(96, __c3, 0),
           memMiB: S.optional(S.Number),
           vcpus: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GitHubJobDetail" });
   }
 }
-function __c15(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1471,7 +1947,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "GitHubJob" });
   }
 }
-function __c16(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1493,7 +1969,7 @@ function __c16(j: number): any {
         }),
       ).annotate({ identifier: "GitHubJobBucket" });
     case 2:
-      return S.Array(__S(513, __c16, 1));
+      return S.Array(__S(129, __c4, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -1504,7 +1980,7 @@ function __c16(j: number): any {
         }),
       ).annotate({ identifier: "GitHubSizeWait" });
     case 4:
-      return S.Array(__S(515, __c16, 3));
+      return S.Array(__S(131, __c4, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -1515,7 +1991,7 @@ function __c16(j: number): any {
         }),
       ).annotate({ identifier: "GitHubJobDay" });
     case 6:
-      return S.Array(__S(517, __c16, 5));
+      return S.Array(__S(133, __c4, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -1530,29 +2006,29 @@ function __c16(j: number): any {
           handover: S.optional(S.Number),
           p50: S.Number,
           p90: S.Number,
-          pickup: S.optional(__S(519, __c16, 7)),
-          ready: S.optional(__S(519, __c16, 7)),
+          pickup: S.optional(__S(135, __c4, 7)),
+          ready: S.optional(__S(135, __c4, 7)),
           slot: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GitHubJobWait" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          buckets: S.optional(__S(514, __c16, 2)),
-          bySize: __S(516, __c16, 4),
+          buckets: S.optional(__S(130, __c4, 2)),
+          bySize: __S(132, __c4, 4),
           days: S.Number,
           jobs: S.Number,
           passed: S.Number,
-          perDay: __S(518, __c16, 6),
+          perDay: __S(134, __c4, 6),
           ran: S.Number,
-          run: S.optional(__S(519, __c16, 7)),
+          run: S.optional(__S(135, __c4, 7)),
           step: S.optional(S.Number),
-          wait: S.optional(__S(520, __c16, 8)),
+          wait: S.optional(__S(136, __c4, 8)),
         }),
       ).annotate({ identifier: "GitHubJobStats" });
   }
 }
-function __c17(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1563,7 +2039,555 @@ function __c17(j: number): any {
       ).annotate({ identifier: "GetOrgRequest" });
   }
 }
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/orgs/{id}/invite-code", code: 200 })),
+      ).annotate({ identifier: "GetOrgInviteCodeRequest" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          email: S.optional(S.String),
+          login: S.String,
+          redeemedAt: S.String,
+        }),
+      ).annotate({ identifier: "OrgInviteRedeemer" });
+    case 1:
+      return S.Array(__S(224, __c7, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.String.pipe(T.SensitiveValue({})),
+          createdAt: S.String,
+          maxUses: S.Number,
+          redeemers: __S(225, __c7, 1),
+          state: S.String,
+          useCount: S.Number,
+        }),
+      ).annotate({ identifier: "OrgInviteCode" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/orgs/{id}/billing/topup", code: 200 })),
+      ).annotate({ identifier: "GetOrgTopUpOptionsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          brand: S.String,
+          last4: S.String,
+        }),
+      ).annotate({ identifier: "TopUpOptionsCard" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          card: S.optional(__S(257, __c8, 1)),
+          creditsUSD: S.Number,
+          maxUSD: S.Number,
+          minUSD: S.Number,
+        }),
+      ).annotate({ identifier: "TopUpOptions" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/orgs/{id}/github/installations", code: 200 })),
+      ).annotate({ identifier: "ListGitHubInstallationsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          account: S.String,
+          createdAt: S.String,
+          id: S.Number,
+          orgId: S.String,
+          suspended: S.Boolean,
+        }),
+      ).annotate({ identifier: "GitHubInstallation" });
+    case 2:
+      return S.Array(__S(289, __c9, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          installations: __S(290, __c9, 2),
+        }),
+      ).annotate({ identifier: "GitHubInstallationList" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          state: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          from: S.optional(S.String.pipe(T.Query())),
+          to: S.optional(S.String.pipe(T.Query())),
+          offset: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/orgs/{id}/github/jobs", code: 200 })),
+      ).annotate({ identifier: "ListGitHubJobsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          all: S.Number,
+          failed: S.Number,
+          refused: S.Number,
+          running: S.Number,
+          succeeded: S.Number,
+          waiting: S.Number,
+        }),
+      ).annotate({ identifier: "GitHubJobCounts" });
+    case 2:
+      return S.Array(__S(96, __c3, 0));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          queued: S.Boolean,
+          ran: S.Boolean,
+          running: S.Number,
+          waiting: S.Number,
+        }),
+      ).annotate({ identifier: "GitHubJobSetup" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          account: S.String,
+          id: S.Number,
+          reason: S.String,
+          unlinkedAt: S.String,
+        }),
+      ).annotate({ identifier: "GitHubUnlinkedInstallation" });
+    case 5:
+      return S.Array(__S(324, __c10, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          counts: __S(321, __c10, 1),
+          hasMore: S.Boolean,
+          installUrl: S.optional(S.String),
+          jobs: __S(322, __c10, 2),
+          linked: S.Boolean,
+          macosJobs: S.optional(S.Boolean),
+          setup: __S(323, __c10, 3),
+          unlinked: __S(325, __c10, 5),
+        }),
+      ).annotate({ identifier: "GitHubJobList" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/orgs/{id}/machine-groups", code: 200 })),
+      ).annotate({ identifier: "ListMachineGroupsRequest" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "MachineGroup" });
+    case 1:
+      return S.Array(__S(384, __c12, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          color: S.optional(S.String),
+          groupId: S.optional(S.String),
+          labels: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MachineGroupSettings" });
+    case 3:
+      return S.Record(S.String, __S(386, __c12, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          groups: __S(385, __c12, 1),
+          machines: __S(387, __c12, 3),
+          version: S.String,
+        }),
+      ).annotate({ identifier: "MachineGroups" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/orgs/{id}/invites", code: 200 })),
+      ).annotate({ identifier: "ListOrgInvitesRequest" });
+    case 1:
+      return S.Array(__S(1312, __c41, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          invites: __S(417, __c13, 1),
+        }),
+      ).annotate({ identifier: "OrgInviteList" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/orgs/{id}/members", code: 200 })),
+      ).annotate({ identifier: "ListOrgMembersRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.String,
+          email: S.optional(S.String),
+          login: S.String,
+          role: S.String,
+          userId: S.Number,
+        }),
+      ).annotate({ identifier: "OrgMember" });
+    case 2:
+      return S.Array(__S(449, __c14, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          members: __S(450, __c14, 2),
+        }),
+      ).annotate({ identifier: "OrgMemberList" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/orgs", code: 200 })),
+      ).annotate({ identifier: "ListOrgsRequest" });
+    case 1:
+      return S.Array(__S(1138, __c35, 18));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          orgs: __S(481, __c15, 1),
+        }),
+      ).annotate({ identifier: "OrgList" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          dryRun: S.optional(S.Boolean),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/orgs/{id}/billing/move-personal", code: 200 })),
+      ).annotate({ identifier: "MovePersonalPlanRequest" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          apiKeys: __S(0, __c0, 0),
+          checkoutNeeded: S.optional(S.Boolean),
+          checkoutUrl: S.optional(S.String),
+          created: S.optional(S.Boolean),
+          creditId: S.optional(S.String),
+          credits: __S(0, __c0, 0),
+          dryRun: S.Boolean,
+          endedTier: S.optional(S.String),
+          expiredUsd: S.Number,
+          feeUsd: S.optional(S.Number),
+          from: S.String,
+          into: S.String,
+          keptApiKeys: __S(0, __c0, 0),
+          machines: __S(0, __c0, 0),
+          madePaid: __S(0, __c0, 0),
+          movedAt: S.String,
+          movedFunding: S.optional(S.String),
+          movedTier: S.optional(S.String),
+          overageUsd: S.optional(S.Number),
+          paused: __S(0, __c0, 0),
+          returnedUsd: S.Number,
+          secrets: __S(0, __c0, 0),
+          snapshots: __S(0, __c0, 0),
+          tier: S.optional(S.String),
+          unusedUsd: S.Number,
+        }),
+      ).annotate({ identifier: "MovedPersonalPlan" });
+  }
+}
 function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          dryRun: S.optional(S.Boolean),
+          name: S.String,
+          tier: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/orgs/move-personal", code: 200 })),
+      ).annotate({ identifier: "MovePersonalToNewRequest" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/orgs/{id}/billing/portal", code: 200 })),
+      ).annotate({ identifier: "OrgBillingPortalRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          url: S.String.pipe(T.SensitiveValue({})),
+        }),
+      ).annotate({ identifier: "PortalResponse" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          tier: S.String.pipe(T.Query()),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/orgs/{id}/billing/change-preview", code: 200 })),
+      ).annotate({ identifier: "PreviewOrgPlanChangeRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          checkout: S.optional(S.Boolean),
+          creditsUSD: S.Number,
+          dueNowUSD: S.Number,
+          effectiveAt: S.optional(S.String),
+          estimate: S.optional(S.Boolean),
+          from: S.String,
+          minimumApplied: S.optional(S.Boolean),
+          minimumPercent: S.optional(S.Number),
+          tier: S.String,
+          upgrade: S.Boolean,
+        }),
+      ).annotate({ identifier: "ChangePlanPreview" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.String.pipe(T.SensitiveValue({})),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/org-invites/redeem", code: 200 })),
+      ).annotate({ identifier: "RedeemOrgInviteRequest" });
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/orgs/{id}/invite-code/regenerate", code: 200 })),
+      ).annotate({ identifier: "RegenerateOrgInviteCodeRequest" });
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          userId: S.Number.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/v1/orgs/{id}/members/{userId}", code: 200 })),
+      ).annotate({ identifier: "RemoveOrgMemberRequest" });
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          inviteId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/v1/orgs/{id}/invites/{inviteId}/resend", code: 200 }),
+        ),
+      ).annotate({ identifier: "ResendOrgInviteRequest" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/v1/orgs/{id}/billing/subscription/resume", code: 200 }),
+        ),
+      ).annotate({ identifier: "ResumeOrgSubscriptionRequest" });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          inviteId: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/v1/orgs/{id}/invites/{inviteId}", code: 200 })),
+      ).annotate({ identifier: "RevokeOrgInviteRequest" });
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          tier: S.String,
+        }).pipe(
+          T.Http({ method: "POST", uri: "/v1/orgs/{id}/billing/credits/subscribe", code: 200 }),
+        ),
+      ).annotate({ identifier: "SubscribeOrgWithCreditsRequest" });
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+          amountUSD: S.Number,
+          newCard: S.optional(S.Boolean),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/orgs/{id}/billing/topup", code: 200 })),
+      ).annotate({ identifier: "TopUpOrgRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          amountUSD: S.Number,
+          createdAt: S.String,
+          creditId: S.optional(S.String),
+          id: S.String,
+          method: S.String,
+          paidAt: S.optional(S.String),
+          status: S.String,
+          taxUSD: S.optional(S.Number),
+          totalUSD: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "TopUp" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          creditsUSD: S.Number,
+          topUp: __S(897, __c28, 1),
+          url: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "TopUpResponse" });
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          installationId: S.Number.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/v1/orgs/{id}/github/installations/{installationId}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UnlinkGitHubInstallationRequest" });
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          deleteGroupId: S.optional(S.String),
+          group: S.optional(__S(384, __c12, 0)),
+          machines: S.optional(__S(387, __c12, 3)),
+          version: S.String,
+        }).pipe(T.Http({ method: "PATCH", uri: "/v1/orgs/{id}/machine-groups", code: 200 })),
+      ).annotate({ identifier: "UpdateMachineGroupsRequest" });
+  }
+}
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          name: S.String,
+        }).pipe(T.Http({ method: "PATCH", uri: "/v1/orgs/{id}", code: 200 })),
+      ).annotate({ identifier: "UpdateOrgRequest" });
+  }
+}
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          extraStarts: S.optional(S.String),
+          extraStartsDailyCapUSD: S.optional(S.Number),
+          overageAlert: S.optional(S.Boolean),
+          spendCapUSD: S.optional(S.Number),
+          usageAlertPercent: S.optional(S.Number),
+        }).pipe(T.Http({ method: "PATCH", uri: "/v1/orgs/{id}/billing", code: 200 })),
+      ).annotate({ identifier: "UpdateOrgBillingRequest" });
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          userId: S.Number.pipe(T.Label()),
+          role: S.String,
+        }).pipe(T.Http({ method: "PATCH", uri: "/v1/orgs/{id}/members/{userId}", code: 200 })),
+      ).annotate({ identifier: "UpdateOrgMemberRequest" });
+  }
+}
+function __c34(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/v1/orgs/{id}/billing/subscription", code: 200 })),
+      ).annotate({ identifier: "CancelOrgSubscriptionRequest" });
+  }
+}
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1577,7 +2601,7 @@ function __c18(j: number): any {
         }),
       ).annotate({ identifier: "MachineSpec" });
     case 1:
-      return S.Array(__S(576, __c18, 0));
+      return S.Array(__S(1120, __c35, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1594,7 +2618,7 @@ function __c18(j: number): any {
           funding: S.optional(S.String),
           graceUntil: S.optional(S.String),
           pastDueSince: S.optional(S.String),
-          paymentGrace: S.optional(__S(578, __c18, 2)),
+          paymentGrace: S.optional(__S(1122, __c35, 2)),
           periodEnd: S.optional(S.String),
           periodStart: S.optional(S.String),
           scheduledTier: S.optional(S.String),
@@ -1639,7 +2663,7 @@ function __c18(j: number): any {
         }),
       ).annotate({ identifier: "OrgCreditGrant" });
     case 6:
-      return S.Array(__S(581, __c18, 5));
+      return S.Array(__S(1125, __c35, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -1651,7 +2675,7 @@ function __c18(j: number): any {
         }),
       ).annotate({ identifier: "OrgGPUUsage" });
     case 8:
-      return S.Array(__S(583, __c18, 7));
+      return S.Array(__S(1127, __c35, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -1662,7 +2686,7 @@ function __c18(j: number): any {
         }),
       ).annotate({ identifier: "OrgMacOSUsage" });
     case 10:
-      return S.Array(__S(585, __c18, 9));
+      return S.Array(__S(1129, __c35, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
@@ -1680,7 +2704,7 @@ function __c18(j: number): any {
         }),
       ).annotate({ identifier: "StartQuotaDay" });
     case 13:
-      return S.Array(__S(588, __c18, 12));
+      return S.Array(__S(1132, __c35, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
@@ -1694,11 +2718,11 @@ function __c18(j: number): any {
         }),
       ).annotate({ identifier: "StartQuotaWindow" });
     case 15:
-      return S.Array(__S(590, __c18, 14));
+      return S.Array(__S(1134, __c35, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
-          days: S.optional(__S(589, __c18, 13)),
+          days: S.optional(__S(1133, __c35, 13)),
           enforced: S.optional(S.Boolean),
           extraDay: S.Number,
           extraDayCapUSD: S.optional(S.Number),
@@ -1710,7 +2734,7 @@ function __c18(j: number): any {
           nextStartUSD: S.NullOr(S.Number),
           startsMonth: S.optional(S.Number),
           unlimited: S.optional(S.Boolean),
-          windows: __S(591, __c18, 15),
+          windows: __S(1135, __c35, 15),
         }),
       ).annotate({ identifier: "StartQuota" });
     case 17:
@@ -1723,7 +2747,7 @@ function __c18(j: number): any {
           cappedCreditsUSD: S.optional(S.Number),
           chargedUSD: S.optional(S.Number),
           costUSD: S.Number,
-          creditGrants: S.optional(__S(582, __c18, 6)),
+          creditGrants: S.optional(__S(1126, __c35, 6)),
           creditRemainingUSD: S.Number,
           creditsExpireAt: S.optional(S.String),
           creditsUSD: S.Number,
@@ -1735,11 +2759,11 @@ function __c18(j: number): any {
           freeDiskGiBPerSandbox: S.optional(S.Number),
           freeMachines: S.Number,
           freeSandboxHours: S.Number,
-          gpu: S.optional(__S(584, __c18, 8)),
+          gpu: S.optional(__S(1128, __c35, 8)),
           gpuUSD: S.optional(S.Number),
           includedDiskGiB: S.optional(S.Number),
           machines: S.Number,
-          macos: S.optional(__S(586, __c18, 10)),
+          macos: S.optional(__S(1130, __c35, 10)),
           macosUSD: S.optional(S.Number),
           memGiBHours: S.Number,
           memUSD: S.Number,
@@ -1751,8 +2775,8 @@ function __c18(j: number): any {
           running: S.Number,
           runtimeUSD: S.Number,
           snapshots: S.Number,
-          spendLimit: S.optional(__S(587, __c18, 11)),
-          starts: S.optional(__S(592, __c18, 16)),
+          spendLimit: S.optional(__S(1131, __c35, 11)),
+          starts: S.optional(__S(1136, __c35, 16)),
           storageComputedAt: S.NullOr(S.String),
           storageGiBHours: S.Number,
           storageUSD: S.Number,
@@ -1767,120 +2791,116 @@ function __c18(j: number): any {
     case 18:
       return S.suspend(() =>
         S.Struct({
-          allowedSpecs: S.optional(__S(577, __c18, 1)),
-          billing: S.optional(__S(579, __c18, 3)),
+          allowedSpecs: S.optional(__S(1121, __c35, 1)),
+          billing: S.optional(__S(1123, __c35, 3)),
           cardMissingAt: S.optional(S.String),
           cardRequired: S.optional(S.Boolean),
           createdAt: S.String,
           disabledAt: S.optional(S.String),
           id: S.String,
           kind: S.String,
-          limits: S.optional(__S(580, __c18, 4)),
+          limits: S.optional(__S(1124, __c35, 4)),
           name: S.String,
           personal: S.Boolean,
           purgeAt: S.optional(S.String),
           role: S.optional(S.String),
           templatesPage: S.optional(S.Boolean),
           tier: S.String,
-          usage: S.optional(__S(593, __c18, 17)),
+          usage: S.optional(__S(1137, __c35, 17)),
         }),
       ).annotate({ identifier: "Org" });
   }
 }
-function __c19(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/orgs/{id}/invite-code", code: 200 })),
-      ).annotate({ identifier: "GetOrgInviteCodeRequest" });
+          tier: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/v1/orgs/{id}/billing/plan", code: 200 })),
+      ).annotate({ identifier: "ChangeOrgPlanRequest" });
   }
 }
-function __c20(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          email: S.optional(S.String),
-          login: S.String,
-          redeemedAt: S.String,
-        }),
-      ).annotate({ identifier: "OrgInviteRedeemer" });
-    case 1:
-      return S.Array(__S(640, __c20, 0));
-    case 2:
+          id: S.String.pipe(T.Label()),
+          tier: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/orgs/{id}/billing/checkout", code: 200 })),
+      ).annotate({ identifier: "CheckoutOrgRequest" });
+  }
+}
+function __c38(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
-          code: S.String.pipe(T.SensitiveValue({})),
+          org: S.optional(__S(1138, __c35, 18)),
+          url: S.String.pipe(T.SensitiveValue({})),
+        }),
+      ).annotate({ identifier: "CheckoutResponse" });
+  }
+}
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          tier: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/v1/orgs", code: 200 })),
+      ).annotate({ identifier: "CreateOrgRequest" });
+  }
+}
+function __c40(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          email: S.String,
+          role: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/orgs/{id}/invites", code: 200 })),
+      ).annotate({ identifier: "CreateOrgInviteRequest" });
+  }
+}
+function __c41(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           createdAt: S.String,
-          maxUses: S.Number,
-          redeemers: __S(641, __c20, 1),
-          state: S.String,
-          useCount: S.Number,
+          createdBy: S.Number,
+          email: S.optional(S.String),
+          expiresAt: S.String,
+          id: S.String,
+          orgId: S.String,
+          redeemedAt: S.optional(S.String),
+          redeemedBy: S.optional(S.Number),
+          revokedAt: S.optional(S.String),
+          role: S.String,
         }),
-      ).annotate({ identifier: "OrgInviteCode" });
+      ).annotate({ identifier: "OrgInvite" });
   }
 }
-function __c21(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          state: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          from: S.optional(S.String.pipe(T.Query())),
-          to: S.optional(S.String.pipe(T.Query())),
-          offset: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/orgs/{id}/github/jobs", code: 200 })),
-      ).annotate({ identifier: "ListGitHubJobsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          all: S.Number,
-          failed: S.Number,
-          refused: S.Number,
-          running: S.Number,
-          succeeded: S.Number,
-          waiting: S.Number,
-        }),
-      ).annotate({ identifier: "GitHubJobCounts" });
-    case 2:
-      return S.Array(__S(480, __c15, 0));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          queued: S.Boolean,
-          ran: S.Boolean,
-          running: S.Number,
-          waiting: S.Number,
-        }),
-      ).annotate({ identifier: "GitHubJobSetup" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          account: S.String,
-          id: S.Number,
-          reason: S.String,
-          unlinkedAt: S.String,
-        }),
-      ).annotate({ identifier: "GitHubUnlinkedInstallation" });
-    case 5:
-      return S.Array(__S(676, __c21, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          counts: __S(673, __c21, 1),
-          hasMore: S.Boolean,
-          installUrl: S.optional(S.String),
-          jobs: __S(674, __c21, 2),
-          linked: S.Boolean,
-          macosJobs: S.optional(S.Boolean),
-          setup: __S(675, __c21, 3),
-          unlinked: __S(677, __c21, 5),
-        }),
-      ).annotate({ identifier: "GitHubJobList" });
+          name: S.String,
+        }).pipe(T.Http({ method: "DELETE", uri: "/v1/orgs/{id}", code: 200 })),
+      ).annotate({ identifier: "DeleteOrgRequest" });
+  }
+}
+function __c43(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteOrgResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

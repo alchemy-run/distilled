@@ -1,5 +1,5 @@
 {
-  "description": "The official desktop watch SSE response describes status Desktop and stale {message} data; end is a named terminating event without a documented payload. Emit only status/stale items and consume end by name in the provider's native SSE framing.",
+  "description": "The desktop watch answers Server-Sent Events: `status` with a Desktop, `stale` with `{message}`, and `end`, which the SSE framing ignores (src/traits.ts).",
   "patches": [
     {
       "op": "add",
@@ -149,11 +149,6 @@
         "mediaType": "text/event-stream",
         "envelope": true
       }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.instabox.machines#WatchMachineDesktop/traits/com.instabox.sse#stopEvent",
-      "value": "end"
     }
   ]
 }
