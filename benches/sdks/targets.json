@@ -909,29 +909,6 @@
       "protocol": "FlyIoProtocol",
       "primary": true
     },
-    "FlyApiProtocol": {
-      "pkg": "fly-io",
-      "protocol": "FlyApiProtocol",
-      "imports": {
-        "Credentials": "pkg:credentials",
-        "Op": "pkg:services/mpg"
-      },
-      "auth": "Credentials.CredentialsFromEnv",
-      "call": "Op.listUsers({\"id\":\"bench\"})",
-      "label": "mpg.listUsers",
-      "env": {
-        "FLY_API_HOSTNAME": "https://bench.example.com",
-        "FLY_API_TOKEN": "bench-secret",
-        "FLY_IO_API_KEY": "bench-secret"
-      },
-      "response": {
-        "status": 200,
-        "headers": {
-          "content-type": "application/json"
-        },
-        "body": "{}"
-      }
-    },
     "SpritesProtocol": {
       "pkg": "fly-io",
       "protocol": "SpritesProtocol",
