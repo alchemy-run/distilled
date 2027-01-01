@@ -9,7 +9,7 @@
  * fallback for older distilled consumers. Optional `FLY_API_HOSTNAME`
  * overrides the Machines API host (default `https://api.machines.dev`).
  *
- * Managed REST (MPG) and GraphQL add-ons (Tigris, Redis) reuse this token.
+ * GraphQL add-ons (Tigris, Redis) reuse this token.
  *
  * Sprites has its own service, {@link SpritesCredentials}: the Sprites API
  * rejects a Fly token, and the SDK never mints a Sprites token from one.
@@ -32,7 +32,7 @@ import * as Redacted from "effect/Redacted";
  */
 export const DEFAULT_API_BASE_URL = "https://api.machines.dev";
 
-/** UI-EX REST + GraphQL host (MPG, Tigris, Redis). Not overridable via an invented env var. */
+/** GraphQL host (Tigris, Redis). Not overridable via an invented env var. */
 export const DEFAULT_FLY_API_BASE_URL = "https://api.fly.io";
 
 /** Sprites REST root. Auth is the {@link SpritesCredentials} token as a bearer. */
