@@ -43,6 +43,8 @@ export interface ValidatePaginatedOptions {
   readonly itemsFallback?: string;
   /** Output names accepted even when not modeled (e.g. `"resultInfo"`). */
   readonly syntheticOutputs?: ReadonlySet<string>;
+  /** Operation id, named in the error for a bad trait. */
+  readonly operation?: string;
 }
 
 export interface ValidatedPagination {
@@ -102,6 +104,14 @@ export const assertPaginationFields = (
   trait: Partial<PaginatedTrait>,
 ): void => {
   const missing = fields.filter((f) => typeof trait[f] !== "string" || trait[f] === "");
+  const cursor =
+    strategy === "paginateCursor" ||
+    (strategy === "paginateWithDefaults" && trait.mode === "cursor");
+  if (trait.extraTokens !== undefined && !cursor) {
+    throw new Error(
+      `${operation}: extraTokens in smithy.api#paginated works only in cursor mode, not ${strategy}. Patch the operation's trait.`,
+    );
+  }
   if (missing.length > 0) {
     throw new Error(
       `${operation}: ${strategy} needs ${missing.join(", ")} in smithy.api#paginated ` +
@@ -122,6 +132,12 @@ export const validatePaginated = (o: ValidatePaginatedOptions): ValidatedPaginat
     o.trait.mode === "single" ||
     // A dotted token (`pagination.createdBefore`) lives in a nested input member.
     (typeof o.trait.inputToken === "string" && o.inputNames.has(o.trait.inputToken.split(".")[0]!));
+  const missingExtra = Object.keys(o.trait.extraTokens ?? {}).filter((m) => !o.inputNames.has(m));
+  if (missingExtra.length > 0) {
+    throw new Error(
+      `${o.operation ?? "operation"}: extraTokens in smithy.api#paginated names ${missingExtra.join(", ")}, which the input lacks. Patch the operation's trait.`,
+    );
+  }
   const itemsOk = o.outputNames.has(itemsRoot) || (o.syntheticOutputs?.has(itemsRoot) ?? false);
   return { ok: tokenOk && itemsOk, itemsRoot };
 };
