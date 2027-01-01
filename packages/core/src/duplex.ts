@@ -22,6 +22,7 @@ import type * as Context from "effect/Context";
 import type * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Queue from "effect/Queue";
+import * as Redacted from "effect/Redacted";
 import * as Result from "effect/Result";
 import * as Rpc from "effect/rpc/Rpc";
 import * as RpcClient from "effect/rpc/RpcClient";
@@ -39,7 +40,7 @@ import { unwrapRedactedDeep } from "./plain-values.ts";
 import { mapKeys, matchTypedError } from "./protocol-http.ts";
 import { checkResponse, SchemaMismatch, withholdActual } from "./response-validation.ts";
 import * as Lite from "./schema-lite-typed.ts";
-import { wrapSensitive } from "./sensitive.ts";
+import { holdsSensitive, redactParsed, wrapSensitive } from "./sensitive.ts";
 import { closeOf, type Frame } from "./websocket.ts";
 
 //#region Messages
@@ -199,6 +200,7 @@ export interface Connection<E> {
 
 export interface InvalidMessage {
   readonly type: string;
+  /** The message, its sensitive values `Redacted`. */
   readonly body: unknown;
   readonly cause: unknown;
 }
@@ -256,9 +258,20 @@ const decode = <E>(
           const cause = checkResponse(fiber.context as Context.Context<any>, schema.ast, value);
           return cause === undefined
             ? Effect.succeed(wrapSensitive(schema.ast, value))
-            : Effect.fail(onInvalid({ type, body, cause }));
+            : Effect.fail(
+                onInvalid(
+                  holdsSensitive(schema.ast)
+                    ? { type, body: redactParsed(schema.ast, value), cause: withholdActual(cause) }
+                    : { type, body, cause },
+                ),
+              );
         },
-        catch: (cause) => onInvalid({ type, body, cause }),
+        catch: (cause) =>
+          onInvalid({
+            type,
+            body: holdsSensitive(schema.ast) ? Redacted.make(body) : body,
+            cause,
+          }),
       }),
     ),
   );
@@ -651,6 +664,15 @@ export const events = (config: () => OperationConfig<any, any>): any => {
 
 //#endregion
 
+/** A message no schema describes, so all of it may be secret. */
+export interface UnreadableMessage {
+  readonly body: Redacted.Redacted<unknown> | undefined;
+  readonly cause: unknown;
+}
+
+/** Stands in for the error of `JSON.parse`, which quotes the text it refuses. */
+const NOT_JSON = "not valid JSON";
+
 //#region JSON-RPC
 
 const isObject = (value: unknown): value is Record<string, unknown> =>
@@ -680,7 +702,7 @@ const jsonRpcAnswer = (answer: Answer) => {
  */
 export const jsonRpc = <E>(options: {
   /** The failure for a frame that is not JSON-RPC, or a message that is not JSON. */
-  readonly onUnreadable: (unreadable: { readonly body: unknown; readonly cause: unknown }) => E;
+  readonly onUnreadable: (unreadable: UnreadableMessage) => E;
 }): Wire<E> => {
   const decodeOne = (message: unknown): IncomingMessage<E> => {
     if (isObject(message)) {
@@ -699,7 +721,10 @@ export const jsonRpc = <E>(options: {
     }
     return {
       _tag: "Unreadable",
-      error: options.onUnreadable({ body: message, cause: "not a JSON-RPC message" }),
+      error: options.onUnreadable({
+        body: Redacted.make(message),
+        cause: "not a JSON-RPC message",
+      }),
     };
   };
   return {
@@ -714,15 +739,18 @@ export const jsonRpc = <E>(options: {
             };
       return Effect.try({
         try: () => JSON.stringify({ jsonrpc: "2.0", ...body }),
-        catch: (cause) => options.onUnreadable({ body, cause }),
+        catch: (cause) => options.onUnreadable({ body: Redacted.make(body), cause }),
       });
     },
     decode: (frame) => {
       const text = typeof frame === "string" ? frame : new TextDecoder().decode(frame);
       return Effect.try({ try: () => JSON.parse(text) as unknown, catch: (cause) => cause }).pipe(
         Effect.match({
-          onFailure: (cause): ReadonlyArray<IncomingMessage<E>> => [
-            { _tag: "Unreadable", error: options.onUnreadable({ body: text, cause }) },
+          onFailure: (): ReadonlyArray<IncomingMessage<E>> => [
+            {
+              _tag: "Unreadable",
+              error: options.onUnreadable({ body: Redacted.make(text), cause: NOT_JSON }),
+            },
           ],
           onSuccess: (json) =>
             Array.isArray(json) && json.length > 0 ? json.map(decodeOne) : [decodeOne(json)],
@@ -751,7 +779,7 @@ export interface TypedJsonOptions<E> {
   /** A frame that can't be read fails the waiting requests only. @default false: it ends the connection */
   readonly surviveUnreadable?: boolean;
   /** The failure for a frame that is not a JSON object with a `type`, or a message that is not JSON. */
-  readonly onUnreadable: (unreadable: { readonly body: unknown; readonly cause: unknown }) => E;
+  readonly onUnreadable: (unreadable: UnreadableMessage) => E;
 }
 
 /** JSON objects named by their `type`, one in each text frame. */
@@ -785,8 +813,8 @@ export const typedJson = <E>(options: TypedJsonOptions<E>): Wire<E> => {
         return options.readBinary(frame);
       }
       const text = typeof frame === "string" ? frame : decoder.decode(frame);
-      const unreadable = (cause: unknown) => {
-        const error = onUnreadable({ body: text, cause });
+      const unreadable = (cause: string) => {
+        const error = onUnreadable({ body: Redacted.make(text), cause });
         return options.surviveUnreadable === true
           ? Effect.succeed<ReadonlyArray<IncomingMessage<E>>>([{ _tag: "Unreadable", error }])
           : Effect.fail(error);
@@ -794,7 +822,7 @@ export const typedJson = <E>(options: TypedJsonOptions<E>): Wire<E> => {
       return Effect.matchEffect(
         Effect.try({ try: () => JSON.parse(text) as unknown, catch: (cause) => cause }),
         {
-          onFailure: unreadable,
+          onFailure: () => unreadable(NOT_JSON),
           onSuccess: (json) =>
             isObject(json) && typeof json.type === "string"
               ? options.read(json as TypedMessage)
