@@ -72,9 +72,21 @@ export interface Finding {
   version: string;
   website_revision?: string | undefined;
 }
+export interface OAuthEvidence {
+  authenticated: boolean;
+  continuity: boolean;
+  discovery: string;
+  publisher: boolean;
+}
+export interface OAuthPreview {
+  evidence: OAuthEvidence;
+  listingKey: string;
+  repeated: boolean;
+}
 export interface SweepDecision {
   evidence: Finding;
   id: number;
+  oauthPreview?: OAuthPreview | undefined;
   observed: boolean;
   reason: string;
   recommendation: string;
@@ -2613,7 +2625,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           decision: __S(66, __c2, 2),
-          finding: __S(67, __c2, 3),
+          finding: __S(69, __c2, 5),
         }),
       ).annotate({ identifier: "ApprovalAction" });
     case 1:
@@ -2667,8 +2679,26 @@ function __c2(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
+          authenticated: S.Boolean,
+          continuity: S.Boolean,
+          discovery: S.String,
+          publisher: S.Boolean,
+        }),
+      ).annotate({ identifier: "OAuthEvidence" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          evidence: __S(67, __c2, 3),
+          listingKey: S.String,
+          repeated: S.Boolean,
+        }),
+      ).annotate({ identifier: "OAuthPreview" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
           evidence: __S(96, __c3, 0),
           id: S.Number,
+          oauthPreview: S.optional(__S(68, __c2, 4)),
           observed: S.Boolean,
           reason: S.String,
           recommendation: S.String,
@@ -3234,7 +3264,7 @@ function __c38(j: number): any {
     case 14:
       return S.Array(__S(1229, __c38, 13));
     case 15:
-      return S.Array(__S(67, __c2, 3));
+      return S.Array(__S(69, __c2, 5));
     case 16:
       return S.suspend(() =>
         S.Struct({
