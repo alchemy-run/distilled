@@ -1518,7 +1518,7 @@ export const listProjectsTenants: API.PaginatedOperationMethod<
   ListTenantsResponse,
   ListProjectsTenantsError,
   GcpOpContext,
-  ListTenantsResponse
+  Tenant
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<ListProjectsTenantsRequest>,
   output: __S(386, __c12, 2) as any as S.Schema<ListTenantsResponse>,
@@ -1528,7 +1528,7 @@ export const listProjectsTenants: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsTenants",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "tenants" } as const,
 })) as any;
 
 export type ListProjectsTenantsCompaniesError =
@@ -1542,7 +1542,7 @@ export const listProjectsTenantsCompanies: API.PaginatedOperationMethod<
   ListCompaniesResponse,
   ListProjectsTenantsCompaniesError,
   GcpOpContext,
-  ListCompaniesResponse
+  Company
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<ListProjectsTenantsCompaniesRequest>,
   output: __S(418, __c13, 2) as any as S.Schema<ListCompaniesResponse>,
@@ -1552,7 +1552,11 @@ export const listProjectsTenantsCompanies: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsTenantsCompanies",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "companies",
+  } as const,
 })) as any;
 
 export type ListProjectsTenantsJobsError =
@@ -1566,7 +1570,7 @@ export const listProjectsTenantsJobs: API.PaginatedOperationMethod<
   ListJobsResponse,
   ListProjectsTenantsJobsError,
   GcpOpContext,
-  ListJobsResponse
+  Job
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(448, __c14, 0) as any as S.Schema<ListProjectsTenantsJobsRequest>,
   output: __S(449, __c14, 1) as any as S.Schema<ListJobsResponse>,
@@ -1576,7 +1580,7 @@ export const listProjectsTenantsJobs: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsTenantsJobs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "jobs" } as const,
 })) as any;
 
 export type PatchProjectsTenantsError =
@@ -1661,12 +1665,13 @@ export type SearchForAlertProjectsTenantsJobsError =
   | Conflict
   | GcpOpError;
 /** Searches for jobs using the provided SearchJobsRequest. This API call is intended for the use case of targeting passive job seekers (for example, job seekers who have signed up to receive email alerts about potential job opportunities), it has different algorithmic adjustments that are designed to specifically target passive job seekers. This call constrains the visibility of jobs present in the database, and only returns jobs the caller has permission to search against. */
-export const searchForAlertProjectsTenantsJobs: API.OperationMethod<
+export const searchForAlertProjectsTenantsJobs: API.PaginatedOperationMethod<
   SearchForAlertProjectsTenantsJobsRequest,
   SearchJobsResponse,
   SearchForAlertProjectsTenantsJobsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  SearchJobsResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(576, __c18, 0) as any as S.Schema<SearchForAlertProjectsTenantsJobsRequest>,
   output: __S(628, __c19, 20) as any as S.Schema<SearchJobsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -1675,7 +1680,8 @@ export const searchForAlertProjectsTenantsJobs: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchForAlertProjectsTenantsJobs",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type SearchProjectsTenantsJobsError =
   | NotFound
@@ -1684,12 +1690,13 @@ export type SearchProjectsTenantsJobsError =
   | Conflict
   | GcpOpError;
 /** Searches for jobs using the provided SearchJobsRequest. This call constrains the visibility of jobs present in the database, and only returns jobs that the caller has permission to search against. */
-export const searchProjectsTenantsJobs: API.OperationMethod<
+export const searchProjectsTenantsJobs: API.PaginatedOperationMethod<
   SearchProjectsTenantsJobsRequest,
   SearchJobsResponse,
   SearchProjectsTenantsJobsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  SearchJobsResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(640, __c20, 0) as any as S.Schema<SearchProjectsTenantsJobsRequest>,
   output: __S(628, __c19, 20) as any as S.Schema<SearchJobsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -1699,7 +1706,8 @@ export const searchProjectsTenantsJobs: API.OperationMethod<
   telemetry: TELEMETRY,
   span: "SearchProjectsTenantsJobs",
   retryPolicy: { maxAttempts: 1 },
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {

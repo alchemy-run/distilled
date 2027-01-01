@@ -1056,12 +1056,13 @@ export interface SearchResponse {
 }
 export type SearchAccountsReportsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
 /** Retrieves a report defined by a search query. The response might contain fewer rows than specified by `page_size`. Rely on `next_page_token` to determine if there are more rows to be requested. Executing this method requires the Performance and insights (`PERFORMANCE_REPORTING`) or admin (`ADMIN`) access right. For more information, see [Get started](https://developers.google.com/merchant/api/guides/reports/get-started), [Use Merchant Center Query Language](https://developers.google.com/merchant/api/guides/reports/query-language), and [Paginate query results](https://developers.google.com/merchant/api/guides/reports/paging). */
-export const searchAccountsReports: API.OperationMethod<
+export const searchAccountsReports: API.PaginatedOperationMethod<
   SearchAccountsReportsRequest,
   SearchResponse,
   SearchAccountsReportsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  ReportRow
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1, __c0, 1) as any as S.Schema<SearchAccountsReportsRequest>,
   output: __S(33, __c1, 1) as any as S.Schema<SearchResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -1070,7 +1071,8 @@ export const searchAccountsReports: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchAccountsReports",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "results" } as const,
+})) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {

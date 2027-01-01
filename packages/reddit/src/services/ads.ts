@@ -520,6 +520,8 @@ export interface CampaignPlanningForecastResponseData {
 export interface CampaignPlanningForecastResponse {
   data: CampaignPlanningForecastResponseData;
 }
+/** The ad type. */
+export type ComponentsSchemaAdCreateStandardInputType = "UNSPECIFIED";
 /** The ad's status set by the ad account. Can differ from `effective_status` depending on context, such as pending billing information. */
 export type ConfiguredStatus2 = "ACTIVE" | "ARCHIVED" | "DELETED" | "PAUSED";
 export interface ComponentsSchemaQueryParameter {
@@ -589,7 +591,7 @@ export interface ComponentsSchemaShoppingCreative {
 }
 export interface ComponentsSchemaAdCreateStandardInput {
   /** The ad type. */
-  type?: string | undefined;
+  type?: ComponentsSchemaAdCreateStandardInputType | (string & {}) | undefined;
   ad_group_id: string;
   name: string;
   configured_status: ConfiguredStatus2 | (string & {});
@@ -606,6 +608,9 @@ export interface ComponentsSchemaAdCreateStandardInput {
   shopping_creative?: ComponentsSchemaShoppingCreative | null | undefined;
   [key: string]: unknown;
 }
+/** The ad type used for a Reddit Max creative template. */
+export type ComponentsSchemaAdCreateDynamicCreativeTemplateInputType =
+  "DYNAMIC_CREATIVE_AD_TEMPLATE";
 /** The non-negative numeric version of the asset. */
 export type ComponentsSchemaRmaxAssetIdVersion = string | number;
 /** A creative asset ID with an optional numeric version. */
@@ -621,6 +626,8 @@ export type ComponentsSchemaAdCreateDynamicCreativeTemplateInputAssetIdentifiers
 /** Optional image asset identifiers used as video thumbnails. */
 export type ComponentsSchemaAdCreateDynamicCreativeTemplateInputThumbnailAssetIdentifiersList =
   Array<ComponentsSchemaRmaxAssetId>;
+/** The type of destination. */
+export type ComponentsSchemaPostCreativesDestinationsUrlType = "URL";
 /** A URL to navigate the user to. */
 export interface ComponentsSchemaPostCreativesDestinationsUrl {
   /** The URL to navigate users to on click. */
@@ -628,7 +635,7 @@ export interface ComponentsSchemaPostCreativesDestinationsUrl {
   /** Shows instead of the destination URL. Must match the destination URL domain. */
   display_url?: string | null | undefined;
   /** The type of destination. */
-  type: string;
+  type: ComponentsSchemaPostCreativesDestinationsUrlType | (string & {});
   [key: string]: unknown;
 }
 /** Whether this ad may show user-generated content. */
@@ -645,7 +652,7 @@ export interface ComponentsSchemaPostCreativesEnhancements {
 /** Create a dynamic creative template ad in an automated Reddit Max ad group. Reddit uses the supplied creative assets and destination to generate ads for delivery. Materialization state and errors are returned by the service. See the [Max campaign setup guide](/docs/v3/guides/programs/campaign/max-campaign-setup) for the complete creation workflow. */
 export interface ComponentsSchemaAdCreateDynamicCreativeTemplateInput {
   /** The ad type used for a Reddit Max creative template. */
-  type: string;
+  type: ComponentsSchemaAdCreateDynamicCreativeTemplateInputType;
   /** The ID of the parent automated Reddit Max ad group. */
   ad_group_id: string;
   name: string;
@@ -1224,8 +1231,11 @@ export type ComponentsSchemaTargetingInputPlatformsItem =
 export type ComponentsSchemaTargetingInputPlatformsList = Array<
   ComponentsSchemaTargetingInputPlatformsItem | (string & {})
 >;
+export type ComponentsSchemaTargetingInputSuppressionEventTypesItem = "ALL_FEATURES";
 /** The suppression event types. */
-export type ComponentsSchemaTargetingInputSuppressionEventTypesList = Array<string>;
+export type ComponentsSchemaTargetingInputSuppressionEventTypesList = Array<
+  ComponentsSchemaTargetingInputSuppressionEventTypesItem | (string & {})
+>;
 export type ComponentsSchemaTargetingInputViewModesItem =
   | "ALL"
   | "CARD"
@@ -1341,6 +1351,8 @@ export interface ComponentsSchemaAdGroupCreateManualInput {
   shopping_type?: ShoppingType | (string & {}) | null | undefined;
   skadnetwork_metadata?: ComponentsSchemaSkadnetworkMetadata | null | undefined;
 }
+/** The `AUTOMATED` type identifies an ad group in a Reddit Max campaign. */
+export type ComponentsSchemaAdGroupCreateAutomatedInputType = "AUTOMATED";
 export type ComponentsSchemaTargetingRmaxInputCarriersItem =
   | "ATT_WIRELESS_US"
   | "SPRINT_US"
@@ -1458,8 +1470,11 @@ export type ComponentsSchemaTargetingRmaxInputPlatformsItem =
 export type ComponentsSchemaTargetingRmaxInputPlatformsList = Array<
   ComponentsSchemaTargetingRmaxInputPlatformsItem | (string & {})
 >;
+export type ComponentsSchemaTargetingRmaxInputSuppressionEventTypesItem = "ALL_FEATURES";
 /** The suppression event types. */
-export type ComponentsSchemaTargetingRmaxInputSuppressionEventTypesList = Array<string>;
+export type ComponentsSchemaTargetingRmaxInputSuppressionEventTypesList = Array<
+  ComponentsSchemaTargetingRmaxInputSuppressionEventTypesItem | (string & {})
+>;
 export type ComponentsSchemaTargetingRmaxInputViewModesItem =
   | "ALL"
   | "CARD"
@@ -1521,7 +1536,7 @@ export interface ComponentsSchemaTargetingRmaxInput {
 /** Create an automated ad group in a Reddit Max campaign. The parent campaign controls bidding, delivery pacing, priority, and frequency caps. Creative inputs belong on the dynamic creative template ad rather than the ad group. See the [Max campaign setup guide](/docs/v3/guides/programs/campaign/max-campaign-setup) for the complete creation workflow. */
 export interface ComponentsSchemaAdGroupCreateAutomatedInput {
   /** The `AUTOMATED` type identifies an ad group in a Reddit Max campaign. */
-  type: string;
+  type: ComponentsSchemaAdGroupCreateAutomatedInputType;
   /** The ID of the parent automated Reddit Max campaign. */
   campaign_id: string;
   name: string;
@@ -1673,8 +1688,10 @@ export type ComponentsSchemaTargetingPlatformsItem =
   | "SHREDTOP";
 /** The platforms to show the advertisement on. At least 1 mobile type must be targeted for `APP_INSTALLS` campaigns. */
 export type ComponentsSchemaTargetingPlatformsList = Array<ComponentsSchemaTargetingPlatformsItem>;
+export type ComponentsSchemaTargetingSuppressionEventTypesItem = "ALL_FEATURES";
 /** The suppression event types. */
-export type ComponentsSchemaTargetingSuppressionEventTypesList = Array<string>;
+export type ComponentsSchemaTargetingSuppressionEventTypesList =
+  Array<ComponentsSchemaTargetingSuppressionEventTypesItem>;
 export type ComponentsSchemaTargetingViewModesItem =
   | "ALL"
   | "CARD"
@@ -1826,6 +1843,8 @@ export interface ComponentsSchemaCampaignCreateManualInput {
   invoice_label?: string | null | undefined;
   conversion_pixel_id?: string | undefined;
 }
+/** The `AUTOMATED` type identifies a Reddit Max campaign. */
+export type ComponentsSchemaCampaignCreateAutomatedType = "AUTOMATED";
 /** The objective for the Reddit Max campaign. */
 export type ComponentsSchemaCampaignCreateAutomatedObjective =
   | "APP_INSTALLS"
@@ -1843,7 +1862,7 @@ export type ComponentsSchemaCampaignCreateAutomatedSpecialAdCategoriesList = Arr
 /** Create an automated Reddit Max campaign. Reddit Max campaigns always use campaign budget optimization, uniform delivery, and auction priority. See the [Max campaign setup guide](/docs/v3/guides/programs/campaign/max-campaign-setup) for the complete creation workflow. **Conditional requirements:** - `end_time` is required when `goal_type` is `LIFETIME_SPEND`. - Optimization, bid type, app, attribution, and Pixel requirements depend on the selected objective and the ad account's measurement configuration. The service validates these conditional requirements and returns a `400` response when they are not met. */
 export interface ComponentsSchemaCampaignCreateAutomated {
   /** The `AUTOMATED` type identifies a Reddit Max campaign. */
-  type: string;
+  type: ComponentsSchemaCampaignCreateAutomatedType;
   /** The campaign name. */
   name: string;
   configured_status: ConfiguredStatus3 | (string & {});
@@ -2071,11 +2090,15 @@ export interface ComponentsSchemaProductCatalog {
 export interface CreateCatalogResponse {
   data: ComponentsSchemaProductCatalog;
 }
+/** The type of the asset. */
+export type ComponentsSchemaAssetLibraryNewImageAssetType = "IMAGE";
+/** The type of field to retrieve the media from. */
+export type ComponentsSchemaPostCreativeAssetsMediaCreativeAssetTypesMediaUrlType = "URL";
 export interface ComponentsSchemaPostCreativeAssetsMediaCreativeAssetTypesMediaUrl {
   /** The media's URL. During creation, this will be used to download the media before being set to the Reddit-hosted media URL. */
   url: string;
   /** The type of field to retrieve the media from. */
-  type: string;
+  type: ComponentsSchemaPostCreativeAssetsMediaCreativeAssetTypesMediaUrlType | (string & {});
   [key: string]: unknown;
 }
 /** An image asset to be saved in asset library. */
@@ -2085,10 +2108,12 @@ export interface ComponentsSchemaAssetLibraryNewImageAsset {
   /** The asset name. */
   name: string;
   /** The type of the asset. */
-  type: string;
+  type: ComponentsSchemaAssetLibraryNewImageAssetType;
   media: ComponentsSchemaPostCreativeAssetsMediaCreativeAssetTypesMediaUrl;
   [key: string]: unknown;
 }
+/** The type of the asset. */
+export type ComponentsSchemaAssetLibraryNewVideoAssetType = "VIDEO";
 /** A video asset to be saved in asset library. */
 export interface ComponentsSchemaAssetLibraryNewVideoAsset {
   /** Client reference ID for the asset. This is returned in the response along with the asset or failure status. */
@@ -2096,21 +2121,25 @@ export interface ComponentsSchemaAssetLibraryNewVideoAsset {
   /** The asset name. */
   name: string;
   /** The type of the asset. */
-  type: string;
+  type: ComponentsSchemaAssetLibraryNewVideoAssetType;
   media: ComponentsSchemaPostCreativeAssetsMediaCreativeAssetTypesMediaUrl;
   poster: ComponentsSchemaPostCreativeAssetsMediaCreativeAssetTypesMediaUrl;
   [key: string]: unknown;
 }
+/** The type of the asset. */
+export type ComponentsSchemaAssetLibraryNewHeadlineAssetType = "HEADLINE";
 /** A headline asset to be saved in asset library. */
 export interface ComponentsSchemaAssetLibraryNewHeadlineAsset {
   /** The type of the asset. */
-  type: string;
+  type: ComponentsSchemaAssetLibraryNewHeadlineAssetType;
   /** The headline text. */
   text: string;
   /** A caller-defined identifier used to correlate the asset upload with its result. */
   reference_id?: string | undefined;
   [key: string]: unknown;
 }
+/** The type of the asset. */
+export type ComponentsSchemaAssetLibraryNewCtaAssetType = "CTA";
 /** The call to action text. */
 export type ComponentsEnumsNonNullCallToAction =
   | "Apply Now"
@@ -2140,7 +2169,7 @@ export type ComponentsEnumsNonNullCallToAction =
 /** A Call to Action asset to be saved in asset library. */
 export interface ComponentsSchemaAssetLibraryNewCtaAsset {
   /** The type of the asset. */
-  type: string;
+  type: ComponentsSchemaAssetLibraryNewCtaAssetType;
   call_to_action: ComponentsEnumsNonNullCallToAction | (string & {});
   /** A caller-defined identifier used to correlate the asset upload with its result. */
   reference_id?: string | undefined;
@@ -2170,6 +2199,8 @@ export type CreateCreativeAssetUploadsResponseDataList =
 export interface CreateCreativeAssetUploadsResponse {
   data: CreateCreativeAssetUploadsResponseDataList;
 }
+/** The custom audience type, which must be `CUSTOMER_LIST`. */
+export type ComponentsSchemaCustomerListCustomAudienceInputType = "CUSTOMER_LIST";
 /** The audience's external source. */
 export type ComponentsSchemaCustomerListConfigOrigin =
   | "UNSPECIFIED"
@@ -2191,9 +2222,11 @@ export interface ComponentsSchemaCustomerListConfig {
 export interface ComponentsSchemaCustomerListCustomAudienceInput {
   name: string;
   /** The custom audience type, which must be `CUSTOMER_LIST`. */
-  type: string;
+  type: ComponentsSchemaCustomerListCustomAudienceInputType;
   customer_list_config?: ComponentsSchemaCustomerListConfig | undefined;
 }
+/** Type of the custom audience. For website retargeting audiences, this API uses the value `PIXEL_RETARGETING`. */
+export type ComponentsSchemaPixelRetargetingCustomAudienceCreateType = "PIXEL_RETARGETING";
 /** The [conversion event type](https://business.reddithelp.com/s/article/supported-conversion-events). */
 export type StandardTrackingType =
   | "PAGE_VISIT"
@@ -2227,9 +2260,12 @@ export interface ComponentsSchemaPixelAudienceConfigCreate {
 export interface ComponentsSchemaPixelRetargetingCustomAudienceCreate {
   name: string;
   /** Type of the custom audience. For website retargeting audiences, this API uses the value `PIXEL_RETARGETING`. */
-  type: string;
+  type: ComponentsSchemaPixelRetargetingCustomAudienceCreateType;
   pixel_audience_config: ComponentsSchemaPixelAudienceConfigCreate;
 }
+/** Type of the custom audience. For engagement retargeting audiences, this value is always ENGAGEMENT_RETARGETING. */
+export type ComponentsSchemaEngagementRetargetingCustomAudienceCreateType =
+  "ENGAGEMENT_RETARGETING";
 export type ComponentsEnumsEngagementTrackingTypes =
   | "IMPRESSIONS"
   | "CLICKS"
@@ -2255,7 +2291,7 @@ export interface ComponentsSchemaEngagementAudienceConfigCreate {
 }
 export interface ComponentsSchemaEngagementRetargetingCustomAudienceCreate {
   /** Type of the custom audience. For engagement retargeting audiences, this value is always ENGAGEMENT_RETARGETING. */
-  type: string;
+  type: ComponentsSchemaEngagementRetargetingCustomAudienceCreateType;
   name: string;
   engagement_audience_config: ComponentsSchemaEngagementAudienceConfigCreate;
 }
@@ -2279,6 +2315,8 @@ export type Status =
   | "DELETED"
   | "NOT_ENOUGH_MATCHES_ERROR"
   | "INVALID_DATA_SOURCE";
+/** The custom audience type, which must be `CUSTOMER_LIST`. */
+export type ComponentsSchemaCustomerListCustomAudienceType = "CUSTOMER_LIST";
 /** The audience's data provider. */
 export type ComponentsSchemaThirdPartyDataCostPartner = "LIVE_RAMP" | "BOMBORA";
 /** The data's pricing model. */
@@ -2497,10 +2535,12 @@ export interface ComponentsSchemaCustomerListCustomAudience {
   size_range_upper?: number | undefined;
   size_range_lower?: number | undefined;
   /** The custom audience type, which must be `CUSTOMER_LIST`. */
-  type: string;
+  type: ComponentsSchemaCustomerListCustomAudienceType;
   customer_list_config?: ComponentsSchemaCustomerListConfig | undefined;
   cost?: ComponentsSchemaThirdPartyDataCost | undefined;
 }
+/** Type of the custom audience. For website retargeting audiences, this API uses the value `PIXEL_RETARGETING`. */
+export type ComponentsSchemaPixelRetargetingCustomAudienceType = "PIXEL_RETARGETING";
 export type ComponentsSchemaPixelAudienceConfigTargetingsItem =
   | "PAGE_VISIT"
   | "VIEW_CONTENT"
@@ -2541,9 +2581,11 @@ export interface ComponentsSchemaPixelRetargetingCustomAudience {
   size_range_upper?: number | undefined;
   size_range_lower?: number | undefined;
   /** Type of the custom audience. For website retargeting audiences, this API uses the value `PIXEL_RETARGETING`. */
-  type: string;
+  type: ComponentsSchemaPixelRetargetingCustomAudienceType;
   pixel_audience_config: ComponentsSchemaPixelAudienceConfig;
 }
+/** Type of the custom audience. For engagement retargeting audiences, this value is always ENGAGEMENT_RETARGETING. */
+export type ComponentsSchemaEngagementRetargetingCustomAudienceType = "ENGAGEMENT_RETARGETING";
 export type ComponentsSchemaEngagementAudienceConfigTrackingTypesItem =
   | "IMPRESSIONS"
   | "CLICKS"
@@ -2578,7 +2620,7 @@ export interface ComponentsSchemaEngagementRetargetingCustomAudience {
   size_range_upper?: number | undefined;
   size_range_lower?: number | undefined;
   /** Type of the custom audience. For engagement retargeting audiences, this value is always ENGAGEMENT_RETARGETING. */
-  type: string;
+  type: ComponentsSchemaEngagementRetargetingCustomAudienceType;
   engagement_audience_config: ComponentsSchemaEngagementAudienceConfig;
 }
 export type ComponentsSchemaCustomAudience =
@@ -2632,11 +2674,13 @@ export interface CreateGeneratedPostersJobRequest {
   /** Input for poster generation jobs. */
   data: ComponentsSchemaPosterJobSourceUrlInput;
 }
+/** Initial job status after create. */
+export type CreateGeneratedPostersJobResponseDataStatus = "PROCESSING";
 export interface CreateGeneratedPostersJobResponseData {
   /** The generated posters job ID. Use this value to poll for status and results. */
   id: string;
   /** Initial job status after create. */
-  status: string;
+  status: CreateGeneratedPostersJobResponseDataStatus;
 }
 export interface CreateGeneratedPostersJobResponse {
   data: CreateGeneratedPostersJobResponseData;
@@ -3758,6 +3802,8 @@ export interface ComponentsSchemaProductSet {
 export interface CreateProductSetResponse {
   data: ComponentsSchemaProductSet;
 }
+/** The saved audience type. */
+export type CreateSavedAudienceRequestDataType = "REDDIT_AUDIENCE";
 export type Carriers2Item =
   | "ATT_WIRELESS_US"
   | "SPRINT_US"
@@ -3851,8 +3897,9 @@ export type Geolocations2Input = Array<string>;
 export type Interests2 = Array<string>;
 /** The keywords to target. */
 export type Keywords2 = Array<string>;
+export type SuppressionEventTypesItem = "ALL_FEATURES";
 /** The suppression event types. */
-export type SuppressionEventTypes = Array<string>;
+export type SuppressionEventTypes = Array<SuppressionEventTypesItem | (string & {})>;
 export type ViewModesItem = "ALL" | "CARD" | "CLASSIC" | "COMPACT" | "IMMERSIVE";
 /** The layouts the ad can be placed in. */
 export type ViewModes = Array<ViewModesItem | (string & {})>;
@@ -3882,7 +3929,7 @@ export interface Targeting2Input {
 export interface CreateSavedAudienceRequestData {
   name: string;
   /** The saved audience type. */
-  type: string;
+  type: CreateSavedAudienceRequestDataType | (string & {});
   targeting: Targeting2Input;
 }
 export interface CreateSavedAudienceRequest {
@@ -3957,6 +4004,8 @@ export interface ComponentsSchemaSavedAudience {
 export interface CreateSavedAudienceResponse {
   data?: ComponentsSchemaSavedAudience | undefined;
 }
+/** The creative type. */
+export type ComponentsSchemaPostCreativesImageCreativeType = "IMAGE";
 /** The text format. */
 export type ComponentsEnumsTextFormat = "PLAIN_TEXT" | "RICH_TEXT_JSON";
 /** The call to action text. */
@@ -3985,6 +4034,8 @@ export type ComponentsEnumsCallToAction =
   | "Visit Store"
   | "Donate Now"
   | "Remind Me";
+/** The type of destination. */
+export type ComponentsSchemaPostCreativesCallToActionDestinationsUrlType = "URL";
 export interface ComponentsSchemaPostCreativesCallToActionDestinationsUrl {
   call_to_action?: ComponentsEnumsCallToAction | (string & {}) | null | undefined;
   /** The URL to navigate users to on click. */
@@ -3992,7 +4043,7 @@ export interface ComponentsSchemaPostCreativesCallToActionDestinationsUrl {
   /** Shows instead of the destination URL. Must match the destination URL domain. */
   display_url?: string | null | undefined;
   /** The type of destination. */
-  type: string;
+  type: ComponentsSchemaPostCreativesCallToActionDestinationsUrlType | (string & {});
   [key: string]: unknown;
 }
 /** The top-left corner of the crop. */
@@ -4038,17 +4089,19 @@ export type ComponentsSchemaPostCreativeAssetsImageCreativeAssetCrop =
   ComponentsSchemaPostCreativesImageCreativeThumbnailCrop;
 export type ComponentsSchemaPostCreativeAssetsImageCreativeAsset =
   ComponentsSchemaPostCreativesImageCreativeThumbnail;
+/** The event type. Use `REMINDER` for reminder ads. */
+export type ComponentsSchemaPostCreativesEventType = "REMINDER";
 /** Use this object to associate a scheduled event with an image or video creative. */
 export interface ComponentsSchemaPostCreativesEvent {
   /** The event type. Use `REMINDER` for reminder ads. */
-  type: string;
+  type: ComponentsSchemaPostCreativesEventType | (string & {});
   /** The scheduled start time for the event in UTC. */
   start_time: string;
 }
 /** An [image](https://business.reddithelp.com/s/article/image-ad-specifications) creative. */
 export interface ComponentsSchemaPostCreativesImageCreative {
   /** The creative type. */
-  type: string;
+  type: ComponentsSchemaPostCreativesImageCreativeType;
   /** The post's text content. Omit or set to `null` to create a post without a body. */
   body?: string | null | undefined;
   /** The format of `body`. For a non-null `body`, an omitted or `null` format defaults to `PLAIN_TEXT`. Responses use `PLAIN_TEXT` for the stored post body. */
@@ -4063,6 +4116,8 @@ export interface ComponentsSchemaPostCreativesImageCreative {
   event?: ComponentsSchemaPostCreativesEvent | undefined;
   enhancements?: ComponentsSchemaPostCreativesEnhancements | undefined;
 }
+/** The creative type. */
+export type ComponentsSchemaPostCreativesTextCreativeType = "TEXT";
 /** The top-left corner of the crop. */
 export type ComponentsSchemaPostCreativesTextCreativeThumbnailCropTopLeftCoordinates =
   ComponentsSchemaPostCreativesImageCreativeThumbnailCropTopLeftCoordinates;
@@ -4077,7 +4132,7 @@ export type ComponentsSchemaPostCreativesTextCreativeThumbnail =
 /** A [text](https://business.reddithelp.com/s/article/free-form-ad-specifications) creative. */
 export interface ComponentsSchemaPostCreativesTextCreative {
   /** The creative type. */
-  type: string;
+  type: ComponentsSchemaPostCreativesTextCreativeType;
   /** The text post's content. */
   body: string;
   text_format: ComponentsEnumsTextFormat | (string & {});
@@ -4088,6 +4143,8 @@ export interface ComponentsSchemaPostCreativesTextCreative {
   supplementary_text?: string | undefined;
   enhancements?: ComponentsSchemaPostCreativesEnhancements | undefined;
 }
+/** The creative type. */
+export type ComponentsSchemaPostCreativesVideoCreativeType = "VIDEO";
 export interface ComponentsSchemaPostCreativeAssetsVideoCreativeAsset {
   media?: ComponentsSchemaPostCreativeAssetsMediaCreativeAssetTypesMediaUrl | undefined;
   /** Whether to convert the video to a GIF. */
@@ -4099,7 +4156,7 @@ export interface ComponentsSchemaPostCreativeAssetsVideoCreativeAsset {
 /** A [video](https://business.reddithelp.com/s/article/video-ad-specifications) creative. */
 export interface ComponentsSchemaPostCreativesVideoCreative {
   /** The creative type. */
-  type: string;
+  type: ComponentsSchemaPostCreativesVideoCreativeType;
   /** The post's text content. Omit or set to `null` to create a post without a body. */
   body?: string | null | undefined;
   /** The format of `body`. For a non-null `body`, an omitted or `null` format defaults to `PLAIN_TEXT`. Responses use `PLAIN_TEXT` for the stored post body. */
@@ -4115,6 +4172,8 @@ export interface ComponentsSchemaPostCreativesVideoCreative {
   event?: ComponentsSchemaPostCreativesEvent | undefined;
   enhancements?: ComponentsSchemaPostCreativesEnhancements | undefined;
 }
+/** The creative type. */
+export type ComponentsSchemaPostCreativesCarouselCreativeType = "CAROUSEL";
 /** A carousel creative element. */
 export interface ComponentsSchemaPostCreativesCarouselElementCreative {
   /** The image's caption. */
@@ -4139,7 +4198,7 @@ export type ComponentsSchemaPostCreativesCarouselCreativeThumbnail =
 /** A [carousel](https://business.reddithelp.com/s/article/carousel-ad-specifications) creative. */
 export interface ComponentsSchemaPostCreativesCarouselCreative {
   /** The creative type. */
-  type: string;
+  type: ComponentsSchemaPostCreativesCarouselCreativeType;
   /** The post's text content. Omit or set to `null` to create a post without a body. */
   body?: string | null | undefined;
   /** The format of `body`. For a non-null `body`, an omitted or `null` format defaults to `PLAIN_TEXT`. Responses use `PLAIN_TEXT` for the stored post body. */
@@ -4152,21 +4211,35 @@ export interface ComponentsSchemaPostCreativesCarouselCreative {
   /** The supplementary text for the post. Used commonly as disclaimer text. **This is only available for select advertisers.** [Reach out](https://www.business.reddit.com/speak-with-a-reddit-ads-expert) for more details. > **Tip:** Limit to 100 characters for optimal display. */
   supplementary_text?: string | null | undefined;
 }
-export type ComponentsSchemaPostCreativesCallToActionDestinationsUrlPromotedPost =
-  ComponentsSchemaPostCreativesCallToActionDestinationsUrl;
+/** The creative type. */
+export type ComponentsSchemaPostCreativesPromotedPostCreativeType = "PROMOTED_POST";
+/** The creative type. */
+export type ComponentsSchemaPostCreativesPromotedCommunityPostType = "PROMOTED_COMMUNITY_POST";
+/** The type of destination. */
+export type ComponentsSchemaPostCreativesCallToActionDestinationsUrlPromotedPostType = "URL";
+export interface ComponentsSchemaPostCreativesCallToActionDestinationsUrlPromotedPost {
+  call_to_action?: ComponentsEnumsCallToAction | (string & {}) | null | undefined;
+  /** The URL to navigate users to on click. */
+  url: string;
+  /** Shows instead of the destination URL. Must match the destination URL domain. */
+  display_url?: string | null | undefined;
+  /** The type of destination. */
+  type: ComponentsSchemaPostCreativesCallToActionDestinationsUrlPromotedPostType | (string & {});
+  [key: string]: unknown;
+}
 /** A promoted community post creative. Enabling comments is unavailable for this creative type. **Voting and comments are turned off only when the post is viewed through the ad. Promoting the post does not change voting or comments on the original organic post.** Profile posts can't be promoted with the API. Learn how to [promote a profile post](https://business.reddithelp.com/s/article/Promote-Your-Post#promote-a-post). */
 export interface ComponentsSchemaPostCreativesPromotedCommunityPost {
   /** The creative type. */
-  type: string;
+  type: ComponentsSchemaPostCreativesPromotedCommunityPostType | (string & {});
   /** The ID of the post to promote. > **Important:** Only SFW posts in public communities can be promoted. */
   post_id: string;
-  destination?: ComponentsSchemaPostCreativesCallToActionDestinationsUrl | undefined;
+  destination?: ComponentsSchemaPostCreativesCallToActionDestinationsUrlPromotedPost | undefined;
   [key: string]: unknown;
 }
 /** A promoted post creative. */
 export interface ComponentsSchemaPostCreativesPromotedPostCreative {
   /** The creative type. */
-  type: string;
+  type: ComponentsSchemaPostCreativesPromotedPostCreativeType;
   /** The headline of the post. This value won't be used for ads--they will use the original post's title instead. */
   headline: string;
   /** The promoted post type. */
@@ -4799,6 +4872,8 @@ export interface GetCreativeAssetRequest {
   /** The creative asset ID. */
   creative_asset_id: string;
 }
+/** The creative asset type. */
+export type ComponentsSchemaAssetLibraryStoredImageAssetType = "IMAGE";
 /** The asset status */
 export type ComponentsEnumsAssetStatus =
   | "DELETED"
@@ -4841,7 +4916,7 @@ export interface ComponentsSchemaAssetLibraryStoredImageAsset {
   /** The asset's name. */
   name?: string | undefined;
   /** The creative asset type. */
-  type: string;
+  type: ComponentsSchemaAssetLibraryStoredImageAssetType;
   /** The asset's status. */
   status?: ComponentsEnumsAssetStatus | undefined;
   /** The asset's source. */
@@ -4850,6 +4925,8 @@ export interface ComponentsSchemaAssetLibraryStoredImageAsset {
   errors?: ComponentsSchemaAssetLibraryStoredImageAssetErrorsList | undefined;
   media?: ComponentsSchemaAssetLibraryMediaInfo | undefined;
 }
+/** The creative asset type. */
+export type ComponentsSchemaAssetLibraryStoredVideoAssetType = "VIDEO";
 /** Validation or processing errors currently associated with the creative asset, if available. */
 export type ComponentsSchemaAssetLibraryStoredVideoAssetErrorsList =
   Array<ComponentsSchemaCreativeAssetError>;
@@ -4860,7 +4937,7 @@ export interface ComponentsSchemaAssetLibraryStoredVideoAsset {
   /** The asset's name. */
   name?: string | undefined;
   /** The creative asset type. */
-  type: string;
+  type: ComponentsSchemaAssetLibraryStoredVideoAssetType;
   /** The asset's status. */
   status?: ComponentsEnumsAssetStatus | undefined;
   /** The asset's source. */
@@ -4870,6 +4947,8 @@ export interface ComponentsSchemaAssetLibraryStoredVideoAsset {
   media?: ComponentsSchemaAssetLibraryMediaInfo | undefined;
   poster?: ComponentsSchemaAssetLibraryMediaInfo | undefined;
 }
+/** The creative asset type. */
+export type ComponentsSchemaAssetLibraryStoredHeadlineAssetType = "HEADLINE";
 /** Validation or processing errors currently associated with the creative asset, if available. */
 export type ComponentsSchemaAssetLibraryStoredHeadlineAssetErrorsList =
   Array<ComponentsSchemaCreativeAssetError>;
@@ -4880,7 +4959,7 @@ export interface ComponentsSchemaAssetLibraryStoredHeadlineAsset {
   /** The asset's name. */
   name?: string | undefined;
   /** The creative asset type. */
-  type: string;
+  type: ComponentsSchemaAssetLibraryStoredHeadlineAssetType;
   /** The asset's status. */
   status?: ComponentsEnumsAssetStatus | undefined;
   /** The asset's source. */
@@ -4890,6 +4969,8 @@ export interface ComponentsSchemaAssetLibraryStoredHeadlineAsset {
   /** The headline's text. */
   text?: string | undefined;
 }
+/** The creative asset type. */
+export type ComponentsSchemaAssetLibraryStoredCtaAssetType = "CTA";
 /** Validation or processing errors currently associated with the creative asset, if available. */
 export type ComponentsSchemaAssetLibraryStoredCtaAssetErrorsList =
   Array<ComponentsSchemaCreativeAssetError>;
@@ -4900,7 +4981,7 @@ export interface ComponentsSchemaAssetLibraryStoredCtaAsset {
   /** The asset's name. */
   name?: string | undefined;
   /** The creative asset type. */
-  type: string;
+  type: ComponentsSchemaAssetLibraryStoredCtaAssetType;
   /** The asset's status. */
   status?: ComponentsEnumsAssetStatus | undefined;
   /** The asset's source. */
@@ -4922,12 +5003,14 @@ export interface GetCreativeAssetUploadRequest {
   /** The creative asset upload ID. */
   id: string;
 }
+/** The upload processing status. */
+export type ComponentsSchemaProcessingCreativeAssetUploadStatus = "PROCESSING_MEDIA";
 /** A creative asset upload that is still processing media. */
 export interface ComponentsSchemaProcessingCreativeAssetUpload {
   /** The upload ID supplied when the upload was created. */
   id: string;
   /** The upload processing status. */
-  status: string;
+  status: ComponentsSchemaProcessingCreativeAssetUploadStatus;
 }
 /** The upload processing status. */
 export type ComponentsSchemaFinishedCreativeAssetUploadStatus = "ACTIVE" | "INVALID_MEDIA";
@@ -5024,13 +5107,17 @@ export interface GetGeneratedPostersJobRequest {
   /** The poster generation job ID returned by create. */
   id: string;
 }
+/** The job is still processing. */
+export type ComponentsSchemaGeneratedPostersJobProcessingStatus = "PROCESSING";
 /** A poster generation job that is still running. */
 export interface ComponentsSchemaGeneratedPostersJobProcessing {
   /** The generated posters job ID. Treat this as an unscoped capability token; possession grants poll access. */
   id: string;
   /** The job is still processing. */
-  status: string;
+  status: ComponentsSchemaGeneratedPostersJobProcessingStatus;
 }
+/** The job completed successfully. */
+export type ComponentsSchemaGeneratedPostersJobSuccessStatus = "SUCCESS";
 /** A generated still image extracted from the source video. */
 export interface ComponentsSchemaGeneratedPoster {
   /** The generated poster's URL. */
@@ -5044,10 +5131,12 @@ export interface ComponentsSchemaGeneratedPostersJobSuccess {
   /** The generated posters job ID. */
   id: string;
   /** The job completed successfully. */
-  status: string;
+  status: ComponentsSchemaGeneratedPostersJobSuccessStatus;
   /** Generated poster outputs. */
   posters: ComponentsSchemaGeneratedPostersJobSuccessPostersList;
 }
+/** The job failed. */
+export type ComponentsSchemaGeneratedPostersJobFailedStatus = "FAILED";
 /** Machine-readable failure category for a terminal poster generation job. Use this value to decide whether to verify the source URL, submit a different video, or retry the same source. See the [video specifications](https://business.reddithelp.com/s/article/video-ad-specifications). */
 export type ComponentsSchemaGeneratedPostersJobErrorCode =
   | "VIDEO_DOWNLOAD_FAILED"
@@ -5066,7 +5155,7 @@ export interface ComponentsSchemaGeneratedPostersJobFailed {
   /** The generated posters job ID. */
   id: string;
   /** The job failed. */
-  status: string;
+  status: ComponentsSchemaGeneratedPostersJobFailedStatus;
   error: ComponentsSchemaGeneratedPostersJobError;
 }
 /** Poster generation job state selected by `status`. */
@@ -12066,7 +12155,7 @@ function __c27(j: number): any {
             geolocations: S.optional(__S(2016, __c63, 0)),
             interests: S.optional(__S(2016, __c63, 0)),
             keywords: S.optional(__S(2016, __c63, 0)),
-            suppression_event_types: S.optional(__S(2016, __c63, 0)),
+            suppression_event_types: S.optional(__S(2048, __c64, 0)),
             view_modes: S.optional(__S(2048, __c64, 0)),
             languages: S.optional(S.NullOr(__S(2048, __c64, 0))),
           }),
@@ -16005,7 +16094,7 @@ function __c140(j: number): any {
           keywords: S.optional(__S(2016, __c63, 0)),
           locations: S.optional(__S(2048, __c64, 0)),
           platforms: S.optional(__S(2048, __c64, 0)),
-          suppression_event_types: S.optional(__S(2016, __c63, 0)),
+          suppression_event_types: S.optional(__S(2048, __c64, 0)),
           view_modes: S.optional(__S(2048, __c64, 0)),
           languages: S.optional(S.NullOr(__S(2048, __c64, 0))),
         }),

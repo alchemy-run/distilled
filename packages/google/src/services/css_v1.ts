@@ -730,7 +730,7 @@ export const listAccountsCssProducts: API.PaginatedOperationMethod<
   ListCssProductsResponse,
   ListAccountsCssProductsError,
   GcpOpContext,
-  ListCssProductsResponse
+  CssProduct
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<ListAccountsCssProductsRequest>,
   output: __S(2, __c0, 2) as any as S.Schema<ListCssProductsResponse>,
@@ -740,7 +740,11 @@ export const listAccountsCssProducts: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsCssProducts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "cssProducts",
+  } as const,
 })) as any;
 
 export type ListAccountsLabelsError = NotFound | Forbidden | GcpOpError;
@@ -750,7 +754,7 @@ export const listAccountsLabels: API.PaginatedOperationMethod<
   ListAccountLabelsResponse,
   ListAccountsLabelsError,
   GcpOpContext,
-  ListAccountLabelsResponse
+  AccountLabel
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(16, __c1, 0) as any as S.Schema<ListAccountsLabelsRequest>,
   output: __S(18, __c1, 2) as any as S.Schema<ListAccountLabelsResponse>,
@@ -760,7 +764,11 @@ export const listAccountsLabels: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsLabels",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "accountLabels",
+  } as const,
 })) as any;
 
 export type ListAccountsQuotasError = NotFound | Forbidden | GcpOpError;
@@ -770,7 +778,7 @@ export const listAccountsQuotas: API.PaginatedOperationMethod<
   ListQuotaGroupsResponse,
   ListAccountsQuotasError,
   GcpOpContext,
-  ListQuotaGroupsResponse
+  QuotaGroup
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(32, __c2, 0) as any as S.Schema<ListAccountsQuotasRequest>,
   output: __S(37, __c2, 5) as any as S.Schema<ListQuotaGroupsResponse>,
@@ -780,7 +788,11 @@ export const listAccountsQuotas: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsQuotas",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "quotaGroups",
+  } as const,
 })) as any;
 
 export type ListChildAccountsAccountsError = NotFound | Forbidden | GcpOpError;
@@ -790,7 +802,7 @@ export const listChildAccountsAccounts: API.PaginatedOperationMethod<
   ListChildAccountsResponse,
   ListChildAccountsAccountsError,
   GcpOpContext,
-  ListChildAccountsResponse
+  Account
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(48, __c3, 0) as any as S.Schema<ListChildAccountsAccountsRequest>,
   output: __S(50, __c3, 2) as any as S.Schema<ListChildAccountsResponse>,
@@ -800,7 +812,7 @@ export const listChildAccountsAccounts: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListChildAccountsAccounts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "accounts" } as const,
 })) as any;
 
 export type PatchAccountsCssProductInputsError =

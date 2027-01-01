@@ -748,7 +748,7 @@ export const listAccountsLanguagesProductCertifications: API.PaginatedOperationM
   ListProductCertificationsResponse,
   ListAccountsLanguagesProductCertificationsError,
   GcpOpContext,
-  ListProductCertificationsResponse
+  ProductCertification
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<ListAccountsLanguagesProductCertificationsRequest>,
   output: __S(386, __c12, 2) as any as S.Schema<ListProductCertificationsResponse>,
@@ -758,7 +758,11 @@ export const listAccountsLanguagesProductCertifications: API.PaginatedOperationM
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsLanguagesProductCertifications",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "productCertifications",
+  } as const,
 })) as any;
 
 export type ListAccountsProductsError = NotFound | Forbidden | GcpOpError;
@@ -768,7 +772,7 @@ export const listAccountsProducts: API.PaginatedOperationMethod<
   ListProductsResponse,
   ListAccountsProductsError,
   GcpOpContext,
-  ListProductsResponse
+  Product
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<ListAccountsProductsRequest>,
   output: __S(418, __c13, 2) as any as S.Schema<ListProductsResponse>,
@@ -778,7 +782,7 @@ export const listAccountsProducts: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsProducts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "products" } as const,
 })) as any;
 
 export type PatchAccountsLanguagesProductCertificationsError =

@@ -1712,7 +1712,7 @@ export const listProjectsAlerts: API.PaginatedOperationMethod<
   ListAlertsResponse,
   ListProjectsAlertsError,
   GcpOpContext,
-  ListAlertsResponse
+  Alert
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(256, __c8, 0) as any as S.Schema<ListProjectsAlertsRequest>,
   output: __S(258, __c8, 2) as any as S.Schema<ListAlertsResponse>,
@@ -1722,7 +1722,7 @@ export const listProjectsAlerts: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsAlerts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "alerts" } as const,
 })) as any;
 
 export type ListProjectsConfigurationsError = NotFound | Forbidden | GcpOpError;
@@ -1732,7 +1732,7 @@ export const listProjectsConfigurations: API.PaginatedOperationMethod<
   ListConfigurationsResponse,
   ListProjectsConfigurationsError,
   GcpOpContext,
-  ListConfigurationsResponse
+  Configuration
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(288, __c9, 0) as any as S.Schema<ListProjectsConfigurationsRequest>,
   output: __S(290, __c9, 2) as any as S.Schema<ListConfigurationsResponse>,
@@ -1742,7 +1742,11 @@ export const listProjectsConfigurations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsConfigurations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "configurations",
+  } as const,
 })) as any;
 
 export type ListProjectsConfigurationsRevisionsError = NotFound | Forbidden | GcpOpError;
@@ -1752,7 +1756,7 @@ export const listProjectsConfigurationsRevisions: API.PaginatedOperationMethod<
   ListConfigurationRevisionsResponse,
   ListProjectsConfigurationsRevisionsError,
   GcpOpContext,
-  ListConfigurationRevisionsResponse
+  ConfigurationRevision
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(320, __c10, 0) as any as S.Schema<ListProjectsConfigurationsRevisionsRequest>,
   output: __S(323, __c10, 3) as any as S.Schema<ListConfigurationRevisionsResponse>,
@@ -1762,7 +1766,11 @@ export const listProjectsConfigurationsRevisions: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsConfigurationsRevisions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "revisions",
+  } as const,
 })) as any;
 
 export type ListProjectsFindingsError = NotFound | Forbidden | GcpOpError;
@@ -1772,7 +1780,7 @@ export const listProjectsFindings: API.PaginatedOperationMethod<
   ListFindingsResponse,
   ListProjectsFindingsError,
   GcpOpContext,
-  ListFindingsResponse
+  Finding
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<ListProjectsFindingsRequest>,
   output: __S(353, __c11, 1) as any as S.Schema<ListFindingsResponse>,
@@ -1782,7 +1790,7 @@ export const listProjectsFindings: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsFindings",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "findings" } as const,
 })) as any;
 
 export type NotActionableProjectsAlertsError =
@@ -1851,7 +1859,7 @@ export const searchProjectsFindings: API.PaginatedOperationMethod<
   SearchFindingsResponse,
   SearchProjectsFindingsError,
   GcpOpContext,
-  SearchFindingsResponse
+  Finding
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(512, __c16, 0) as any as S.Schema<SearchProjectsFindingsRequest>,
   output: __S(513, __c16, 1) as any as S.Schema<SearchFindingsResponse>,
@@ -1861,7 +1869,7 @@ export const searchProjectsFindings: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchProjectsFindings",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "findings" } as const,
 })) as any;
 
 export type TrackExternallyProjectsAlertsError =

@@ -38,6 +38,14 @@ export class UnknownDockerError
     UnknownErrorFields,
   ) {}
 
+/** Docker answered 200 and then reported that the build, load, pull or push failed. */
+export class DockerProgressError
+  extends /*@__PURE__*/ Schema.TaggedError<DockerProgressError>()("DockerProgressError", {
+    status: Schema.Number,
+    code: Schema.optional(Schema.Number),
+    message: Schema.String,
+  }) {}
+
 /** Schema parse error wrapper. */
 export class DockerParseError
   extends /*@__PURE__*/ Schema.TaggedError<DockerParseError>()("DockerParseError", {

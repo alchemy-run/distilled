@@ -467,7 +467,7 @@ export const listLocationsVerifications: API.PaginatedOperationMethod<
   ListVerificationsResponse,
   ListLocationsVerificationsError,
   GcpOpContext,
-  ListVerificationsResponse
+  Verification
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(56, __c7, 0) as any as S.Schema<ListLocationsVerificationsRequest>,
   output: __S(58, __c7, 2) as any as S.Schema<ListVerificationsResponse>,
@@ -477,7 +477,11 @@ export const listLocationsVerifications: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListLocationsVerifications",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "verifications",
+  } as const,
 })) as any;
 
 export type VerifyLocationsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;

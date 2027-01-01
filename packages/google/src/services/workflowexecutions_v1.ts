@@ -645,7 +645,7 @@ export const listProjectsLocationsWorkflowsExecutions: API.PaginatedOperationMet
   ListExecutionsResponse,
   ListProjectsLocationsWorkflowsExecutionsError,
   GcpOpContext,
-  ListExecutionsResponse
+  Execution
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<ListProjectsLocationsWorkflowsExecutionsRequest>,
   output: __S(2, __c0, 2) as any as S.Schema<ListExecutionsResponse>,
@@ -655,7 +655,11 @@ export const listProjectsLocationsWorkflowsExecutions: API.PaginatedOperationMet
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsWorkflowsExecutions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "executions",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsWorkflowsExecutionsCallbacksError =
@@ -668,7 +672,7 @@ export const listProjectsLocationsWorkflowsExecutionsCallbacks: API.PaginatedOpe
   ListCallbacksResponse,
   ListProjectsLocationsWorkflowsExecutionsCallbacksError,
   GcpOpContext,
-  ListCallbacksResponse
+  Callback
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     16,
@@ -682,7 +686,11 @@ export const listProjectsLocationsWorkflowsExecutionsCallbacks: API.PaginatedOpe
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsWorkflowsExecutionsCallbacks",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "callbacks",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsWorkflowsExecutionsStepEntriesError =
@@ -695,7 +703,7 @@ export const listProjectsLocationsWorkflowsExecutionsStepEntries: API.PaginatedO
   ListStepEntriesResponse,
   ListProjectsLocationsWorkflowsExecutionsStepEntriesError,
   GcpOpContext,
-  ListStepEntriesResponse
+  StepEntry
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     32,
@@ -709,7 +717,11 @@ export const listProjectsLocationsWorkflowsExecutionsStepEntries: API.PaginatedO
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsWorkflowsExecutionsStepEntries",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "stepEntries",
+  } as const,
 })) as any;
 
 export type TriggerPubsubExecutionProjectsLocationsWorkflowsError =

@@ -4120,7 +4120,7 @@ export const countChromeAppRequestsCustomersApps: API.PaginatedOperationMethod<
   GoogleChromeManagementV1CountChromeAppRequestsResponse,
   CountChromeAppRequestsCustomersAppsError,
   GcpOpContext,
-  GoogleChromeManagementV1CountChromeAppRequestsResponse
+  GoogleChromeManagementV1ChromeAppRequest
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(3072, __c96, 0) as any as S.Schema<CountChromeAppRequestsCustomersAppsRequest>,
   output: __S(
@@ -4134,7 +4134,11 @@ export const countChromeAppRequestsCustomersApps: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CountChromeAppRequestsCustomersApps",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "requestedApps",
+  } as const,
 })) as any;
 
 export type CountChromeBrowsersNeedingAttentionCustomersReportsError =
@@ -4294,7 +4298,7 @@ export const countChromeProfileVersionsCustomersReports: API.PaginatedOperationM
   GoogleChromeManagementV1CountChromeProfileVersionsResponse,
   CountChromeProfileVersionsCustomersReportsError,
   GcpOpContext,
-  GoogleChromeManagementV1CountChromeProfileVersionsResponse
+  GoogleChromeManagementV1BrowserVersion
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<CountChromeProfileVersionsCustomersReportsRequest>,
   output: __S(
@@ -4308,7 +4312,11 @@ export const countChromeProfileVersionsCustomersReports: API.PaginatedOperationM
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CountChromeProfileVersionsCustomersReports",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "profileBrowserVersions",
+  } as const,
 })) as any;
 
 export type CountChromeVersionsCustomersReportsError =
@@ -4322,7 +4330,7 @@ export const countChromeVersionsCustomersReports: API.PaginatedOperationMethod<
   GoogleChromeManagementV1CountChromeVersionsResponse,
   CountChromeVersionsCustomersReportsError,
   GcpOpContext,
-  GoogleChromeManagementV1CountChromeVersionsResponse
+  GoogleChromeManagementV1BrowserVersion
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(256, __c8, 0) as any as S.Schema<CountChromeVersionsCustomersReportsRequest>,
   output: __S(257, __c8, 1) as any as S.Schema<GoogleChromeManagementV1CountChromeVersionsResponse>,
@@ -4332,7 +4340,11 @@ export const countChromeVersionsCustomersReports: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CountChromeVersionsCustomersReports",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "browserVersions",
+  } as const,
 })) as any;
 
 export type CountDevicesPerBootTypeCustomersReportsError =
@@ -4402,7 +4414,7 @@ export const countInstalledAppsCustomersReports: API.PaginatedOperationMethod<
   GoogleChromeManagementV1CountInstalledAppsResponse,
   CountInstalledAppsCustomersReportsError,
   GcpOpContext,
-  GoogleChromeManagementV1CountInstalledAppsResponse
+  GoogleChromeManagementV1InstalledApp
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<CountInstalledAppsCustomersReportsRequest>,
   output: __S(355, __c11, 3) as any as S.Schema<GoogleChromeManagementV1CountInstalledAppsResponse>,
@@ -4412,7 +4424,11 @@ export const countInstalledAppsCustomersReports: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CountInstalledAppsCustomersReports",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "installedApps",
+  } as const,
 })) as any;
 
 export type CountPrintJobsByPrinterCustomersReportsError =
@@ -4426,7 +4442,7 @@ export const countPrintJobsByPrinterCustomersReports: API.PaginatedOperationMeth
   GoogleChromeManagementV1CountPrintJobsByPrinterResponse,
   CountPrintJobsByPrinterCustomersReportsError,
   GcpOpContext,
-  GoogleChromeManagementV1CountPrintJobsByPrinterResponse
+  GoogleChromeManagementV1PrinterReport
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(448, __c14, 0) as any as S.Schema<CountPrintJobsByPrinterCustomersReportsRequest>,
   output: __S(
@@ -4440,7 +4456,11 @@ export const countPrintJobsByPrinterCustomersReports: API.PaginatedOperationMeth
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CountPrintJobsByPrinterCustomersReports",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "printerReports",
+  } as const,
 })) as any;
 
 export type CountPrintJobsByUserCustomersReportsError =
@@ -4454,7 +4474,7 @@ export const countPrintJobsByUserCustomersReports: API.PaginatedOperationMethod<
   GoogleChromeManagementV1CountPrintJobsByUserResponse,
   CountPrintJobsByUserCustomersReportsError,
   GcpOpContext,
-  GoogleChromeManagementV1CountPrintJobsByUserResponse
+  GoogleChromeManagementV1UserPrintReport
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(480, __c15, 0) as any as S.Schema<CountPrintJobsByUserCustomersReportsRequest>,
   output: __S(
@@ -4468,7 +4488,11 @@ export const countPrintJobsByUserCustomersReports: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CountPrintJobsByUserCustomersReports",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "userPrintReports",
+  } as const,
 })) as any;
 
 export type CreateCustomersConnectorConfigsError =
@@ -4760,7 +4784,7 @@ export const enumeratePrintJobsCustomersReports: API.PaginatedOperationMethod<
   GoogleChromeManagementV1EnumeratePrintJobsResponse,
   EnumeratePrintJobsCustomersReportsError,
   GcpOpContext,
-  GoogleChromeManagementV1EnumeratePrintJobsResponse
+  GoogleChromeManagementV1PrintJob
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1056, __c33, 0) as any as S.Schema<EnumeratePrintJobsCustomersReportsRequest>,
   output: __S(
@@ -4774,7 +4798,11 @@ export const enumeratePrintJobsCustomersReports: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "EnumeratePrintJobsCustomersReports",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "printJobs",
+  } as const,
 })) as any;
 
 export type FetchDevicesRequestingExtensionCustomersAppsError =
@@ -4788,7 +4816,7 @@ export const fetchDevicesRequestingExtensionCustomersApps: API.PaginatedOperatio
   GoogleChromeManagementV1FetchDevicesRequestingExtensionResponse,
   FetchDevicesRequestingExtensionCustomersAppsError,
   GcpOpContext,
-  GoogleChromeManagementV1FetchDevicesRequestingExtensionResponse
+  GoogleChromeManagementV1DeviceRequestingExtensionDetails
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     1088,
@@ -4806,7 +4834,11 @@ export const fetchDevicesRequestingExtensionCustomersApps: API.PaginatedOperatio
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "FetchDevicesRequestingExtensionCustomersApps",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "deviceDetails",
+  } as const,
 })) as any;
 
 export type FetchUsersRequestingExtensionCustomersAppsError =
@@ -4820,7 +4852,7 @@ export const fetchUsersRequestingExtensionCustomersApps: API.PaginatedOperationM
   GoogleChromeManagementV1FetchUsersRequestingExtensionResponse,
   FetchUsersRequestingExtensionCustomersAppsError,
   GcpOpContext,
-  GoogleChromeManagementV1FetchUsersRequestingExtensionResponse
+  GoogleChromeManagementV1UserRequestingExtensionDetails
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1120, __c35, 0) as any as S.Schema<FetchUsersRequestingExtensionCustomersAppsRequest>,
   output: __S(
@@ -4834,7 +4866,11 @@ export const fetchUsersRequestingExtensionCustomersApps: API.PaginatedOperationM
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "FetchUsersRequestingExtensionCustomersApps",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "userDetails",
+  } as const,
 })) as any;
 
 export type FindInstalledAppDevicesCustomersReportsError =
@@ -4848,7 +4884,7 @@ export const findInstalledAppDevicesCustomersReports: API.PaginatedOperationMeth
   GoogleChromeManagementV1FindInstalledAppDevicesResponse,
   FindInstalledAppDevicesCustomersReportsError,
   GcpOpContext,
-  GoogleChromeManagementV1FindInstalledAppDevicesResponse
+  GoogleChromeManagementV1Device
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1152, __c36, 0) as any as S.Schema<FindInstalledAppDevicesCustomersReportsRequest>,
   output: __S(
@@ -4862,7 +4898,7 @@ export const findInstalledAppDevicesCustomersReports: API.PaginatedOperationMeth
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "FindInstalledAppDevicesCustomersReports",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "devices" } as const,
 })) as any;
 
 export type FindInstalledAppProfilesCustomersReportsError =
@@ -4876,7 +4912,7 @@ export const findInstalledAppProfilesCustomersReports: API.PaginatedOperationMet
   GoogleChromeManagementV1FindInstalledAppProfilesResponse,
   FindInstalledAppProfilesCustomersReportsError,
   GcpOpContext,
-  GoogleChromeManagementV1FindInstalledAppProfilesResponse
+  GoogleChromeManagementV1ProfileAppInstallInstance
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1184, __c37, 0) as any as S.Schema<FindInstalledAppProfilesCustomersReportsRequest>,
   output: __S(
@@ -4890,7 +4926,7 @@ export const findInstalledAppProfilesCustomersReports: API.PaginatedOperationMet
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "FindInstalledAppProfilesCustomersReports",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "profiles" } as const,
 })) as any;
 
 export type FindSaasUsageBrowsersCustomersReportsError = NotFound | Forbidden | GcpOpError;
@@ -4900,7 +4936,7 @@ export const findSaasUsageBrowsersCustomersReports: API.PaginatedOperationMethod
   GoogleChromeManagementV1FindSaasUsageBrowsersResponse,
   FindSaasUsageBrowsersCustomersReportsError,
   GcpOpContext,
-  GoogleChromeManagementV1FindSaasUsageBrowsersResponse
+  GoogleChromeManagementV1SaasUsageBrowser
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1216, __c38, 0) as any as S.Schema<FindSaasUsageBrowsersCustomersReportsRequest>,
   output: __S(
@@ -4914,7 +4950,11 @@ export const findSaasUsageBrowsersCustomersReports: API.PaginatedOperationMethod
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "FindSaasUsageBrowsersCustomersReports",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "saasUsageBrowsers",
+  } as const,
 })) as any;
 
 export type FindSaasUsageCustomersReportsError = NotFound | Forbidden | GcpOpError;
@@ -4924,7 +4964,7 @@ export const findSaasUsageCustomersReports: API.PaginatedOperationMethod<
   GoogleChromeManagementV1FindSaasUsageReportsResponse,
   FindSaasUsageCustomersReportsError,
   GcpOpContext,
-  GoogleChromeManagementV1FindSaasUsageReportsResponse
+  GoogleChromeManagementV1SaasUsageReport
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1248, __c39, 0) as any as S.Schema<FindSaasUsageCustomersReportsRequest>,
   output: __S(
@@ -4938,7 +4978,11 @@ export const findSaasUsageCustomersReports: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "FindSaasUsageCustomersReports",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "saasReports",
+  } as const,
 })) as any;
 
 export type FindSaasUsageProfilesCustomersReportsError = NotFound | Forbidden | GcpOpError;
@@ -4948,7 +4992,7 @@ export const findSaasUsageProfilesCustomersReports: API.PaginatedOperationMethod
   GoogleChromeManagementV1FindSaasUsageProfilesResponse,
   FindSaasUsageProfilesCustomersReportsError,
   GcpOpContext,
-  GoogleChromeManagementV1FindSaasUsageProfilesResponse
+  GoogleChromeManagementV1SaasUsageProfileReport
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1280, __c40, 0) as any as S.Schema<FindSaasUsageProfilesCustomersReportsRequest>,
   output: __S(
@@ -4962,7 +5006,11 @@ export const findSaasUsageProfilesCustomersReports: API.PaginatedOperationMethod
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "FindSaasUsageProfilesCustomersReports",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "profileReports",
+  } as const,
 })) as any;
 
 export type GetCustomersAppsAndroidError = NotFound | Forbidden | InsufficientScopes | GcpOpError;
@@ -5250,7 +5298,7 @@ export const listCustomersChromeBrowsers: API.PaginatedOperationMethod<
   GoogleChromeManagementVersionsV1ListChromeBrowsersResponse,
   ListCustomersChromeBrowsersError,
   GcpOpContext,
-  GoogleChromeManagementVersionsV1ListChromeBrowsersResponse
+  GoogleChromeManagementVersionsV1ChromeBrowser
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2176, __c68, 0) as any as S.Schema<ListCustomersChromeBrowsersRequest>,
   output: __S(
@@ -5264,7 +5312,11 @@ export const listCustomersChromeBrowsers: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCustomersChromeBrowsers",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "chromeBrowsers",
+  } as const,
 })) as any;
 
 export type ListCustomersConnectorConfigsError =
@@ -5278,7 +5330,7 @@ export const listCustomersConnectorConfigs: API.PaginatedOperationMethod<
   GoogleChromeManagementVersionsV1ListConnectorConfigsResponse,
   ListCustomersConnectorConfigsError,
   GcpOpContext,
-  GoogleChromeManagementVersionsV1ListConnectorConfigsResponse
+  GoogleChromeManagementVersionsV1ConnectorConfig
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2208, __c69, 0) as any as S.Schema<ListCustomersConnectorConfigsRequest>,
   output: __S(
@@ -5292,7 +5344,11 @@ export const listCustomersConnectorConfigs: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCustomersConnectorConfigs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "connectorConfigs",
+  } as const,
 })) as any;
 
 export type ListCustomersEnrollmentTokensError = NotFound | Forbidden | GcpOpError;
@@ -5302,7 +5358,7 @@ export const listCustomersEnrollmentTokens: API.PaginatedOperationMethod<
   GoogleChromeManagementVersionsV1ListEnrollmentTokensResponse,
   ListCustomersEnrollmentTokensError,
   GcpOpContext,
-  GoogleChromeManagementVersionsV1ListEnrollmentTokensResponse
+  GoogleChromeManagementVersionsV1EnrollmentToken
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2240, __c70, 0) as any as S.Schema<ListCustomersEnrollmentTokensRequest>,
   output: __S(
@@ -5316,7 +5372,11 @@ export const listCustomersEnrollmentTokens: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCustomersEnrollmentTokens",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "enrollmentTokens",
+  } as const,
 })) as any;
 
 export type ListCustomersProfilesError = NotFound | Forbidden | InsufficientScopes | GcpOpError;
@@ -5326,7 +5386,7 @@ export const listCustomersProfiles: API.PaginatedOperationMethod<
   GoogleChromeManagementVersionsV1ListChromeBrowserProfilesResponse,
   ListCustomersProfilesError,
   GcpOpContext,
-  GoogleChromeManagementVersionsV1ListChromeBrowserProfilesResponse
+  GoogleChromeManagementVersionsV1ChromeBrowserProfile
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2272, __c71, 0) as any as S.Schema<ListCustomersProfilesRequest>,
   output: __S(
@@ -5340,7 +5400,11 @@ export const listCustomersProfiles: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCustomersProfiles",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "chromeBrowserProfiles",
+  } as const,
 })) as any;
 
 export type ListCustomersProfilesCommandsError =
@@ -5354,7 +5418,7 @@ export const listCustomersProfilesCommands: API.PaginatedOperationMethod<
   GoogleChromeManagementVersionsV1ListChromeBrowserProfileCommandsResponse,
   ListCustomersProfilesCommandsError,
   GcpOpContext,
-  GoogleChromeManagementVersionsV1ListChromeBrowserProfileCommandsResponse
+  GoogleChromeManagementVersionsV1ChromeBrowserProfileCommand
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2304, __c72, 0) as any as S.Schema<ListCustomersProfilesCommandsRequest>,
   output: __S(
@@ -5368,7 +5432,11 @@ export const listCustomersProfilesCommands: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCustomersProfilesCommands",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "chromeBrowserProfileCommands",
+  } as const,
 })) as any;
 
 export type ListCustomersTelemetryDevicesError =
@@ -5382,7 +5450,7 @@ export const listCustomersTelemetryDevices: API.PaginatedOperationMethod<
   GoogleChromeManagementV1ListTelemetryDevicesResponse,
   ListCustomersTelemetryDevicesError,
   GcpOpContext,
-  GoogleChromeManagementV1ListTelemetryDevicesResponse
+  GoogleChromeManagementV1TelemetryDevice
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2336, __c73, 0) as any as S.Schema<ListCustomersTelemetryDevicesRequest>,
   output: __S(
@@ -5396,7 +5464,7 @@ export const listCustomersTelemetryDevices: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCustomersTelemetryDevices",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "devices" } as const,
 })) as any;
 
 export type ListCustomersTelemetryEventsError =
@@ -5410,7 +5478,7 @@ export const listCustomersTelemetryEvents: API.PaginatedOperationMethod<
   GoogleChromeManagementV1ListTelemetryEventsResponse,
   ListCustomersTelemetryEventsError,
   GcpOpContext,
-  GoogleChromeManagementV1ListTelemetryEventsResponse
+  GoogleChromeManagementV1TelemetryEvent
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2432, __c76, 0) as any as S.Schema<ListCustomersTelemetryEventsRequest>,
   output: __S(
@@ -5424,7 +5492,11 @@ export const listCustomersTelemetryEvents: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCustomersTelemetryEvents",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "telemetryEvents",
+  } as const,
 })) as any;
 
 export type ListCustomersTelemetryNotificationConfigsError =
@@ -5438,7 +5510,7 @@ export const listCustomersTelemetryNotificationConfigs: API.PaginatedOperationMe
   GoogleChromeManagementV1ListTelemetryNotificationConfigsResponse,
   ListCustomersTelemetryNotificationConfigsError,
   GcpOpContext,
-  GoogleChromeManagementV1ListTelemetryNotificationConfigsResponse
+  GoogleChromeManagementV1TelemetryNotificationConfig
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2464, __c77, 0) as any as S.Schema<ListCustomersTelemetryNotificationConfigsRequest>,
   output: __S(
@@ -5452,7 +5524,11 @@ export const listCustomersTelemetryNotificationConfigs: API.PaginatedOperationMe
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCustomersTelemetryNotificationConfigs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "telemetryNotificationConfigs",
+  } as const,
 })) as any;
 
 export type ListCustomersTelemetryUsersError =
@@ -5466,7 +5542,7 @@ export const listCustomersTelemetryUsers: API.PaginatedOperationMethod<
   GoogleChromeManagementV1ListTelemetryUsersResponse,
   ListCustomersTelemetryUsersError,
   GcpOpContext,
-  GoogleChromeManagementV1ListTelemetryUsersResponse
+  GoogleChromeManagementV1TelemetryUser
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2496, __c78, 0) as any as S.Schema<ListCustomersTelemetryUsersRequest>,
   output: __S(
@@ -5480,7 +5556,11 @@ export const listCustomersTelemetryUsers: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCustomersTelemetryUsers",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "telemetryUsers",
+  } as const,
 })) as any;
 
 export type ListOperationsError = NotFound | Forbidden | InsufficientScopes | GcpOpError;
@@ -5490,7 +5570,7 @@ export const listOperations: API.PaginatedOperationMethod<
   GoogleLongrunningListOperationsResponse,
   ListOperationsError,
   GcpOpContext,
-  GoogleLongrunningListOperationsResponse
+  GoogleLongrunningOperation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2528, __c79, 0) as any as S.Schema<ListOperationsRequest>,
   output: __S(2530, __c79, 2) as any as S.Schema<GoogleLongrunningListOperationsResponse>,
@@ -5500,7 +5580,11 @@ export const listOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type MoveCustomersChromeBrowsersError =
@@ -5616,7 +5700,7 @@ export const queryContentTransfersBreakdownsCustomersEnterpriseSecurityInsights:
   GoogleChromeManagementVersionsV1QueryContentTransfersBreakdownsResponse,
   QueryContentTransfersBreakdownsCustomersEnterpriseSecurityInsightsError,
   GcpOpContext,
-  GoogleChromeManagementVersionsV1QueryContentTransfersBreakdownsResponse
+  GoogleChromeManagementVersionsV1ContentTransfersBreakdown
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     2688,
@@ -5634,7 +5718,11 @@ export const queryContentTransfersBreakdownsCustomersEnterpriseSecurityInsights:
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "QueryContentTransfersBreakdownsCustomersEnterpriseSecurityInsights",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "contentTransfersBreakdowns",
+  } as const,
 })) as any;
 
 export type QueryContentTransfersCustomersEnterpriseSecurityInsightsError =
@@ -5678,7 +5766,7 @@ export const queryUrlVisitsBreakdownsCustomersEnterpriseSecurityInsights: API.Pa
   GoogleChromeManagementVersionsV1QueryUrlVisitsBreakdownsResponse,
   QueryUrlVisitsBreakdownsCustomersEnterpriseSecurityInsightsError,
   GcpOpContext,
-  GoogleChromeManagementVersionsV1QueryUrlVisitsBreakdownsResponse
+  GoogleChromeManagementVersionsV1UrlVisitsBreakdown
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     2816,
@@ -5696,7 +5784,11 @@ export const queryUrlVisitsBreakdownsCustomersEnterpriseSecurityInsights: API.Pa
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "QueryUrlVisitsBreakdownsCustomersEnterpriseSecurityInsights",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "urlVisitsBreakdowns",
+  } as const,
 })) as any;
 
 export type QueryUrlVisitsCustomersEnterpriseSecurityInsightsError =

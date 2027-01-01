@@ -246,7 +246,7 @@ export const listProjectsTraceSinks: API.PaginatedOperationMethod<
   ListTraceSinksResponse,
   ListProjectsTraceSinksError,
   GcpOpContext,
-  ListTraceSinksResponse
+  TraceSink
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(16, __c4, 0) as any as S.Schema<ListProjectsTraceSinksRequest>,
   output: __S(18, __c4, 2) as any as S.Schema<ListTraceSinksResponse>,
@@ -256,7 +256,7 @@ export const listProjectsTraceSinks: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsTraceSinks",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "sinks" } as const,
 })) as any;
 
 export type PatchProjectsTraceSinksError =

@@ -694,7 +694,7 @@ export const listServicesConsumerQuotaMetrics: API.PaginatedOperationMethod<
   V1Beta1ListConsumerQuotaMetricsResponse,
   ListServicesConsumerQuotaMetricsError,
   GcpOpContext,
-  V1Beta1ListConsumerQuotaMetricsResponse
+  V1Beta1ConsumerQuotaMetric
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(40, __c5, 0) as any as S.Schema<ListServicesConsumerQuotaMetricsRequest>,
   output: __S(42, __c5, 2) as any as S.Schema<V1Beta1ListConsumerQuotaMetricsResponse>,
@@ -704,7 +704,7 @@ export const listServicesConsumerQuotaMetrics: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListServicesConsumerQuotaMetrics",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "metrics" } as const,
 })) as any;
 
 export type ListServicesConsumerQuotaMetricsLimitsProducerOverridesError =
@@ -717,7 +717,7 @@ export const listServicesConsumerQuotaMetricsLimitsProducerOverrides: API.Pagina
   V1Beta1ListProducerOverridesResponse,
   ListServicesConsumerQuotaMetricsLimitsProducerOverridesError,
   GcpOpContext,
-  V1Beta1ListProducerOverridesResponse
+  V1Beta1QuotaOverride
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     48,
@@ -731,7 +731,11 @@ export const listServicesConsumerQuotaMetricsLimitsProducerOverrides: API.Pagina
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListServicesConsumerQuotaMetricsLimitsProducerOverrides",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "overrides",
+  } as const,
 })) as any;
 
 export type ListServicesConsumerQuotaMetricsLimitsProducerQuotaPoliciesError =
@@ -744,7 +748,7 @@ export const listServicesConsumerQuotaMetricsLimitsProducerQuotaPolicies: API.Pa
   V1Beta1ListProducerQuotaPoliciesResponse,
   ListServicesConsumerQuotaMetricsLimitsProducerQuotaPoliciesError,
   GcpOpContext,
-  V1Beta1ListProducerQuotaPoliciesResponse
+  V1Beta1ProducerQuotaPolicy
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     56,
@@ -758,7 +762,11 @@ export const listServicesConsumerQuotaMetricsLimitsProducerQuotaPolicies: API.Pa
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListServicesConsumerQuotaMetricsLimitsProducerQuotaPolicies",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "producerQuotaPolicies",
+  } as const,
 })) as any;
 
 export type PatchServicesConsumerQuotaMetricsLimitsProducerOverridesError =

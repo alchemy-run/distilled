@@ -1661,7 +1661,7 @@ export const listIpOverridesProjectsKeys: API.PaginatedOperationMethod<
   GoogleCloudRecaptchaenterpriseV1ListIpOverridesResponse,
   ListIpOverridesProjectsKeysError,
   GcpOpContext,
-  GoogleCloudRecaptchaenterpriseV1ListIpOverridesResponse
+  GoogleCloudRecaptchaenterpriseV1IpOverrideData
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(320, __c10, 0) as any as S.Schema<ListIpOverridesProjectsKeysRequest>,
   output: __S(
@@ -1675,7 +1675,11 @@ export const listIpOverridesProjectsKeys: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListIpOverridesProjectsKeys",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "ipOverrides",
+  } as const,
 })) as any;
 
 export type ListProjectsFirewallpoliciesError =
@@ -1689,7 +1693,7 @@ export const listProjectsFirewallpolicies: API.PaginatedOperationMethod<
   GoogleCloudRecaptchaenterpriseV1ListFirewallPoliciesResponse,
   ListProjectsFirewallpoliciesError,
   GcpOpContext,
-  GoogleCloudRecaptchaenterpriseV1ListFirewallPoliciesResponse
+  GoogleCloudRecaptchaenterpriseV1FirewallPolicy
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<ListProjectsFirewallpoliciesRequest>,
   output: __S(
@@ -1703,7 +1707,11 @@ export const listProjectsFirewallpolicies: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsFirewallpolicies",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "firewallPolicies",
+  } as const,
 })) as any;
 
 export type ListProjectsKeysError = NotFound | Forbidden | GcpOpError;
@@ -1713,7 +1721,7 @@ export const listProjectsKeys: API.PaginatedOperationMethod<
   GoogleCloudRecaptchaenterpriseV1ListKeysResponse,
   ListProjectsKeysError,
   GcpOpContext,
-  GoogleCloudRecaptchaenterpriseV1ListKeysResponse
+  GoogleCloudRecaptchaenterpriseV1Key
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<ListProjectsKeysRequest>,
   output: __S(386, __c12, 2) as any as S.Schema<GoogleCloudRecaptchaenterpriseV1ListKeysResponse>,
@@ -1723,7 +1731,7 @@ export const listProjectsKeys: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsKeys",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "keys" } as const,
 })) as any;
 
 export type ListProjectsRelatedaccountgroupsError = NotFound | Forbidden | GcpOpError;
@@ -1733,7 +1741,7 @@ export const listProjectsRelatedaccountgroups: API.PaginatedOperationMethod<
   GoogleCloudRecaptchaenterpriseV1ListRelatedAccountGroupsResponse,
   ListProjectsRelatedaccountgroupsError,
   GcpOpContext,
-  GoogleCloudRecaptchaenterpriseV1ListRelatedAccountGroupsResponse
+  GoogleCloudRecaptchaenterpriseV1RelatedAccountGroup
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<ListProjectsRelatedaccountgroupsRequest>,
   output: __S(
@@ -1747,7 +1755,11 @@ export const listProjectsRelatedaccountgroups: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsRelatedaccountgroups",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "relatedAccountGroups",
+  } as const,
 })) as any;
 
 export type ListProjectsRelatedaccountgroupsMembershipsError = NotFound | Forbidden | GcpOpError;
@@ -1757,7 +1769,7 @@ export const listProjectsRelatedaccountgroupsMemberships: API.PaginatedOperation
   GoogleCloudRecaptchaenterpriseV1ListRelatedAccountGroupMembershipsResponse,
   ListProjectsRelatedaccountgroupsMembershipsError,
   GcpOpContext,
-  GoogleCloudRecaptchaenterpriseV1ListRelatedAccountGroupMembershipsResponse
+  GoogleCloudRecaptchaenterpriseV1RelatedAccountGroupMembership
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(448, __c14, 0) as any as S.Schema<ListProjectsRelatedaccountgroupsMembershipsRequest>,
   output: __S(
@@ -1771,7 +1783,11 @@ export const listProjectsRelatedaccountgroupsMemberships: API.PaginatedOperation
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsRelatedaccountgroupsMemberships",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "relatedAccountGroupMemberships",
+  } as const,
 })) as any;
 
 export type MigrateProjectsKeysError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
@@ -1896,12 +1912,13 @@ export type SearchProjectsRelatedaccountgroupmembershipsError =
   | Conflict
   | GcpOpError;
 /** Search group memberships related to a given account. */
-export const searchProjectsRelatedaccountgroupmemberships: API.OperationMethod<
+export const searchProjectsRelatedaccountgroupmemberships: API.PaginatedOperationMethod<
   SearchProjectsRelatedaccountgroupmembershipsRequest,
   GoogleCloudRecaptchaenterpriseV1SearchRelatedAccountGroupMembershipsResponse,
   SearchProjectsRelatedaccountgroupmembershipsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudRecaptchaenterpriseV1RelatedAccountGroupMembership
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(673, __c21, 1) as any as S.Schema<SearchProjectsRelatedaccountgroupmembershipsRequest>,
   output: __S(
     674,
@@ -1914,7 +1931,12 @@ export const searchProjectsRelatedaccountgroupmemberships: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchProjectsRelatedaccountgroupmemberships",
-}));
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "relatedAccountGroupMemberships",
+  } as const,
+})) as any;
 
 export type UpdatePolicyProjectsKeysError =
   | NotFound

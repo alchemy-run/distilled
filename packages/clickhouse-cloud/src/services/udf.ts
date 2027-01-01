@@ -69,6 +69,8 @@ export interface UdfArgument {
 export type ExecutableUdfCreateRequestArgumentsList = Array<UdfArgument>;
 /** Sandbox isolation level. */
 export type ExecutableUdfCreateRequestSandboxType = "basic" | "netenable";
+/** Executable UDF type. */
+export type UdfCreateRequestCase0Type = "executable";
 export interface ExecutableUdfCreateRequest {
   /** Identifier of the uploaded source archive. */
   uploadId: string;
@@ -95,7 +97,7 @@ export interface ExecutableUdfCreateRequest {
   /** Sandbox isolation level. */
   sandboxType?: ExecutableUdfCreateRequestSandboxType | (string & {}) | undefined;
   /** Executable UDF type. */
-  type: string;
+  type: UdfCreateRequestCase0Type;
   /** Always null -- an executable UDF has no command pool. */
   poolSize?: unknown | null | undefined;
   /** Maximum command execution time in seconds. */
@@ -109,6 +111,8 @@ export type ExecutablePoolUdfCreateRequestRuntime = "python3.11" | "native";
 export type ExecutablePoolUdfCreateRequestArgumentsList = Array<UdfArgument>;
 /** Sandbox isolation level. */
 export type ExecutablePoolUdfCreateRequestSandboxType = "basic" | "netenable";
+/** Executable UDF type. */
+export type UdfCreateRequestCase1Type = "executable_pool";
 export interface ExecutablePoolUdfCreateRequest {
   /** Identifier of the uploaded source archive. */
   uploadId: string;
@@ -135,7 +139,7 @@ export interface ExecutablePoolUdfCreateRequest {
   /** Sandbox isolation level. */
   sandboxType?: ExecutablePoolUdfCreateRequestSandboxType | (string & {}) | undefined;
   /** Executable UDF type. */
-  type: string;
+  type: UdfCreateRequestCase1Type;
   /** Command pool size. */
   poolSize?: number | undefined;
   /** Maximum command execution time in seconds. */
@@ -224,6 +228,8 @@ export type ExecutableUdfVersionCreateRequestRuntime = "python3.11" | "native";
 export type ExecutableUdfVersionCreateRequestArgumentsList = Array<UdfArgument>;
 /** Sandbox isolation level. */
 export type ExecutableUdfVersionCreateRequestSandboxType = "basic" | "netenable";
+/** Executable UDF type. */
+export type UdfVersionCreateRequestCase0Type = "executable";
 export interface ExecutableUdfVersionCreateRequest {
   /** Identifier of the uploaded source archive. */
   uploadId: string;
@@ -250,7 +256,7 @@ export interface ExecutableUdfVersionCreateRequest {
   /** Sandbox isolation level. */
   sandboxType?: ExecutableUdfVersionCreateRequestSandboxType | (string & {}) | undefined;
   /** Executable UDF type. */
-  type: string;
+  type: UdfVersionCreateRequestCase0Type;
   /** Always null -- an executable UDF has no command pool. */
   poolSize?: unknown | null | undefined;
   /** Maximum command execution time in seconds. */
@@ -262,6 +268,8 @@ export type ExecutablePoolUdfVersionCreateRequestRuntime = "python3.11" | "nativ
 export type ExecutablePoolUdfVersionCreateRequestArgumentsList = Array<UdfArgument>;
 /** Sandbox isolation level. */
 export type ExecutablePoolUdfVersionCreateRequestSandboxType = "basic" | "netenable";
+/** Executable UDF type. */
+export type UdfVersionCreateRequestCase1Type = "executable_pool";
 export interface ExecutablePoolUdfVersionCreateRequest {
   /** Identifier of the uploaded source archive. */
   uploadId: string;
@@ -288,7 +296,7 @@ export interface ExecutablePoolUdfVersionCreateRequest {
   /** Sandbox isolation level. */
   sandboxType?: ExecutablePoolUdfVersionCreateRequestSandboxType | (string & {}) | undefined;
   /** Executable UDF type. */
-  type: string;
+  type: UdfVersionCreateRequestCase1Type;
   /** Command pool size. */
   poolSize?: number | undefined;
   /** Maximum command execution time in seconds. */

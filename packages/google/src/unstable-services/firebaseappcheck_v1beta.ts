@@ -1912,7 +1912,7 @@ export const listProjectsAppsDebugTokens: API.PaginatedOperationMethod<
   GoogleFirebaseAppcheckV1betaListDebugTokensResponse,
   ListProjectsAppsDebugTokensError,
   GcpOpContext,
-  GoogleFirebaseAppcheckV1betaListDebugTokensResponse
+  GoogleFirebaseAppcheckV1betaDebugToken
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(384, __c48, 0) as any as S.Schema<ListProjectsAppsDebugTokensRequest>,
   output: __S(
@@ -1926,7 +1926,11 @@ export const listProjectsAppsDebugTokens: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsAppsDebugTokens",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "debugTokens",
+  } as const,
 })) as any;
 
 export type ListProjectsServicesError = NotFound | Forbidden | GcpOpError;
@@ -1936,7 +1940,7 @@ export const listProjectsServices: API.PaginatedOperationMethod<
   GoogleFirebaseAppcheckV1betaListServicesResponse,
   ListProjectsServicesError,
   GcpOpContext,
-  GoogleFirebaseAppcheckV1betaListServicesResponse
+  GoogleFirebaseAppcheckV1betaService
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(392, __c49, 0) as any as S.Schema<ListProjectsServicesRequest>,
   output: __S(393, __c49, 1) as any as S.Schema<GoogleFirebaseAppcheckV1betaListServicesResponse>,
@@ -1946,7 +1950,7 @@ export const listProjectsServices: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsServices",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "services" } as const,
 })) as any;
 
 export type ListProjectsServicesAutomationsError = NotFound | Forbidden | GcpOpError;
@@ -1956,7 +1960,7 @@ export const listProjectsServicesAutomations: API.PaginatedOperationMethod<
   GoogleFirebaseAppcheckV1betaListAutomationsResponse,
   ListProjectsServicesAutomationsError,
   GcpOpContext,
-  GoogleFirebaseAppcheckV1betaListAutomationsResponse
+  GoogleFirebaseAppcheckV1betaAutomation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(400, __c50, 0) as any as S.Schema<ListProjectsServicesAutomationsRequest>,
   output: __S(
@@ -1970,7 +1974,11 @@ export const listProjectsServicesAutomations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsServicesAutomations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "automations",
+  } as const,
 })) as any;
 
 export type ListProjectsServicesResourcePoliciesError = NotFound | Forbidden | GcpOpError;
@@ -1980,7 +1988,7 @@ export const listProjectsServicesResourcePolicies: API.PaginatedOperationMethod<
   GoogleFirebaseAppcheckV1betaListResourcePoliciesResponse,
   ListProjectsServicesResourcePoliciesError,
   GcpOpContext,
-  GoogleFirebaseAppcheckV1betaListResourcePoliciesResponse
+  GoogleFirebaseAppcheckV1betaResourcePolicy
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(416, __c52, 0) as any as S.Schema<ListProjectsServicesResourcePoliciesRequest>,
   output: __S(
@@ -1994,7 +2002,11 @@ export const listProjectsServicesResourcePolicies: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsServicesResourcePolicies",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "resourcePolicies",
+  } as const,
 })) as any;
 
 export type ListProjectsServicesResourcePoliciesAutomationsError =
@@ -2007,7 +2019,7 @@ export const listProjectsServicesResourcePoliciesAutomations: API.PaginatedOpera
   GoogleFirebaseAppcheckV1betaListAutomationsResponse,
   ListProjectsServicesResourcePoliciesAutomationsError,
   GcpOpContext,
-  GoogleFirebaseAppcheckV1betaListAutomationsResponse
+  GoogleFirebaseAppcheckV1betaAutomation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     424,
@@ -2025,7 +2037,11 @@ export const listProjectsServicesResourcePoliciesAutomations: API.PaginatedOpera
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsServicesResourcePoliciesAutomations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "automations",
+  } as const,
 })) as any;
 
 export type MintAppCheckTokenProjectsAppsError =

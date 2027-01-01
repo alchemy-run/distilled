@@ -1913,7 +1913,7 @@ export const listCustomers: API.PaginatedOperationMethod<
   SasPortalListCustomersResponse,
   ListCustomersError,
   GcpOpContext,
-  SasPortalListCustomersResponse
+  SasPortalCustomer
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(608, __c38, 0) as any as S.Schema<ListCustomersRequest>,
   output: __S(609, __c38, 1) as any as S.Schema<SasPortalListCustomersResponse>,
@@ -1923,7 +1923,11 @@ export const listCustomers: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCustomers",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "customers",
+  } as const,
 })) as any;
 
 export type ListCustomersDeploymentsError = NotFound | Forbidden | GcpOpError;
@@ -1933,7 +1937,7 @@ export const listCustomersDeployments: API.PaginatedOperationMethod<
   SasPortalListDeploymentsResponse,
   ListCustomersDeploymentsError,
   GcpOpContext,
-  SasPortalListDeploymentsResponse
+  SasPortalDeployment
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(640, __c40, 0) as any as S.Schema<ListCustomersDeploymentsRequest>,
   output: __S(657, __c41, 1) as any as S.Schema<SasPortalListDeploymentsResponse>,
@@ -1943,7 +1947,11 @@ export const listCustomersDeployments: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCustomersDeployments",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "deployments",
+  } as const,
 })) as any;
 
 export type ListCustomersDeploymentsDevicesError = NotFound | Forbidden | GcpOpError;
@@ -1953,7 +1961,7 @@ export const listCustomersDeploymentsDevices: API.PaginatedOperationMethod<
   SasPortalListDevicesResponse,
   ListCustomersDeploymentsDevicesError,
   GcpOpContext,
-  SasPortalListDevicesResponse
+  SasPortalDevice
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(672, __c42, 0) as any as S.Schema<ListCustomersDeploymentsDevicesRequest>,
   output: __S(689, __c43, 1) as any as S.Schema<SasPortalListDevicesResponse>,
@@ -1963,7 +1971,7 @@ export const listCustomersDeploymentsDevices: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCustomersDeploymentsDevices",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "devices" } as const,
 })) as any;
 
 export type ListCustomersDevicesError = NotFound | Forbidden | GcpOpError;
@@ -1973,7 +1981,7 @@ export const listCustomersDevices: API.PaginatedOperationMethod<
   SasPortalListDevicesResponse,
   ListCustomersDevicesError,
   GcpOpContext,
-  SasPortalListDevicesResponse
+  SasPortalDevice
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(704, __c44, 0) as any as S.Schema<ListCustomersDevicesRequest>,
   output: __S(689, __c43, 1) as any as S.Schema<SasPortalListDevicesResponse>,
@@ -1983,7 +1991,7 @@ export const listCustomersDevices: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCustomersDevices",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "devices" } as const,
 })) as any;
 
 export type ListCustomersNodesError = NotFound | Forbidden | GcpOpError;
@@ -1993,7 +2001,7 @@ export const listCustomersNodes: API.PaginatedOperationMethod<
   SasPortalListNodesResponse,
   ListCustomersNodesError,
   GcpOpContext,
-  SasPortalListNodesResponse
+  SasPortalNode
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(720, __c45, 0) as any as S.Schema<ListCustomersNodesRequest>,
   output: __S(736, __c46, 0) as any as S.Schema<SasPortalListNodesResponse>,
@@ -2003,7 +2011,7 @@ export const listCustomersNodes: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCustomersNodes",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "nodes" } as const,
 })) as any;
 
 export type ListCustomersNodesDeploymentsError = NotFound | Forbidden | GcpOpError;
@@ -2013,7 +2021,7 @@ export const listCustomersNodesDeployments: API.PaginatedOperationMethod<
   SasPortalListDeploymentsResponse,
   ListCustomersNodesDeploymentsError,
   GcpOpContext,
-  SasPortalListDeploymentsResponse
+  SasPortalDeployment
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(752, __c47, 0) as any as S.Schema<ListCustomersNodesDeploymentsRequest>,
   output: __S(657, __c41, 1) as any as S.Schema<SasPortalListDeploymentsResponse>,
@@ -2023,7 +2031,11 @@ export const listCustomersNodesDeployments: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCustomersNodesDeployments",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "deployments",
+  } as const,
 })) as any;
 
 export type ListCustomersNodesDevicesError = NotFound | Forbidden | GcpOpError;
@@ -2033,7 +2045,7 @@ export const listCustomersNodesDevices: API.PaginatedOperationMethod<
   SasPortalListDevicesResponse,
   ListCustomersNodesDevicesError,
   GcpOpContext,
-  SasPortalListDevicesResponse
+  SasPortalDevice
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(768, __c48, 0) as any as S.Schema<ListCustomersNodesDevicesRequest>,
   output: __S(689, __c43, 1) as any as S.Schema<SasPortalListDevicesResponse>,
@@ -2043,7 +2055,7 @@ export const listCustomersNodesDevices: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCustomersNodesDevices",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "devices" } as const,
 })) as any;
 
 export type ListCustomersNodesNodesError = NotFound | Forbidden | GcpOpError;
@@ -2053,7 +2065,7 @@ export const listCustomersNodesNodes: API.PaginatedOperationMethod<
   SasPortalListNodesResponse,
   ListCustomersNodesNodesError,
   GcpOpContext,
-  SasPortalListNodesResponse
+  SasPortalNode
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(784, __c49, 0) as any as S.Schema<ListCustomersNodesNodesRequest>,
   output: __S(736, __c46, 0) as any as S.Schema<SasPortalListNodesResponse>,
@@ -2063,7 +2075,7 @@ export const listCustomersNodesNodes: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCustomersNodesNodes",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "nodes" } as const,
 })) as any;
 
 export type ListGcpProjectDeploymentsCustomersError = NotFound | Forbidden | GcpOpError;
@@ -2109,7 +2121,7 @@ export const listNodesDeployments: API.PaginatedOperationMethod<
   SasPortalListDeploymentsResponse,
   ListNodesDeploymentsError,
   GcpOpContext,
-  SasPortalListDeploymentsResponse
+  SasPortalDeployment
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(864, __c54, 0) as any as S.Schema<ListNodesDeploymentsRequest>,
   output: __S(657, __c41, 1) as any as S.Schema<SasPortalListDeploymentsResponse>,
@@ -2119,7 +2131,11 @@ export const listNodesDeployments: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListNodesDeployments",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "deployments",
+  } as const,
 })) as any;
 
 export type ListNodesDeploymentsDevicesError = NotFound | Forbidden | GcpOpError;
@@ -2129,7 +2145,7 @@ export const listNodesDeploymentsDevices: API.PaginatedOperationMethod<
   SasPortalListDevicesResponse,
   ListNodesDeploymentsDevicesError,
   GcpOpContext,
-  SasPortalListDevicesResponse
+  SasPortalDevice
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(880, __c55, 0) as any as S.Schema<ListNodesDeploymentsDevicesRequest>,
   output: __S(689, __c43, 1) as any as S.Schema<SasPortalListDevicesResponse>,
@@ -2139,7 +2155,7 @@ export const listNodesDeploymentsDevices: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListNodesDeploymentsDevices",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "devices" } as const,
 })) as any;
 
 export type ListNodesDevicesError = NotFound | Forbidden | GcpOpError;
@@ -2149,7 +2165,7 @@ export const listNodesDevices: API.PaginatedOperationMethod<
   SasPortalListDevicesResponse,
   ListNodesDevicesError,
   GcpOpContext,
-  SasPortalListDevicesResponse
+  SasPortalDevice
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(896, __c56, 0) as any as S.Schema<ListNodesDevicesRequest>,
   output: __S(689, __c43, 1) as any as S.Schema<SasPortalListDevicesResponse>,
@@ -2159,7 +2175,7 @@ export const listNodesDevices: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListNodesDevices",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "devices" } as const,
 })) as any;
 
 export type ListNodesNodesError = NotFound | Forbidden | GcpOpError;
@@ -2169,7 +2185,7 @@ export const listNodesNodes: API.PaginatedOperationMethod<
   SasPortalListNodesResponse,
   ListNodesNodesError,
   GcpOpContext,
-  SasPortalListNodesResponse
+  SasPortalNode
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(912, __c57, 0) as any as S.Schema<ListNodesNodesRequest>,
   output: __S(736, __c46, 0) as any as S.Schema<SasPortalListNodesResponse>,
@@ -2179,7 +2195,7 @@ export const listNodesNodes: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListNodesNodes",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "nodes" } as const,
 })) as any;
 
 export type ListNodesNodesDeploymentsError = NotFound | Forbidden | GcpOpError;
@@ -2189,7 +2205,7 @@ export const listNodesNodesDeployments: API.PaginatedOperationMethod<
   SasPortalListDeploymentsResponse,
   ListNodesNodesDeploymentsError,
   GcpOpContext,
-  SasPortalListDeploymentsResponse
+  SasPortalDeployment
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(928, __c58, 0) as any as S.Schema<ListNodesNodesDeploymentsRequest>,
   output: __S(657, __c41, 1) as any as S.Schema<SasPortalListDeploymentsResponse>,
@@ -2199,7 +2215,11 @@ export const listNodesNodesDeployments: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListNodesNodesDeployments",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "deployments",
+  } as const,
 })) as any;
 
 export type ListNodesNodesDevicesError = NotFound | Forbidden | GcpOpError;
@@ -2209,7 +2229,7 @@ export const listNodesNodesDevices: API.PaginatedOperationMethod<
   SasPortalListDevicesResponse,
   ListNodesNodesDevicesError,
   GcpOpContext,
-  SasPortalListDevicesResponse
+  SasPortalDevice
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(944, __c59, 0) as any as S.Schema<ListNodesNodesDevicesRequest>,
   output: __S(689, __c43, 1) as any as S.Schema<SasPortalListDevicesResponse>,
@@ -2219,7 +2239,7 @@ export const listNodesNodesDevices: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListNodesNodesDevices",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "devices" } as const,
 })) as any;
 
 export type ListNodesNodesNodesError = NotFound | Forbidden | GcpOpError;
@@ -2229,7 +2249,7 @@ export const listNodesNodesNodes: API.PaginatedOperationMethod<
   SasPortalListNodesResponse,
   ListNodesNodesNodesError,
   GcpOpContext,
-  SasPortalListNodesResponse
+  SasPortalNode
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(960, __c60, 0) as any as S.Schema<ListNodesNodesNodesRequest>,
   output: __S(736, __c46, 0) as any as S.Schema<SasPortalListNodesResponse>,
@@ -2239,7 +2259,7 @@ export const listNodesNodesNodes: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListNodesNodesNodes",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "nodes" } as const,
 })) as any;
 
 export type MigrateOrganizationCustomersError =

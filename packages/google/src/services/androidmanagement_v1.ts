@@ -3915,7 +3915,7 @@ export const listEnterprises: API.PaginatedOperationMethod<
   ListEnterprisesResponse,
   ListEnterprisesError,
   GcpOpContext,
-  ListEnterprisesResponse
+  Enterprise
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(928, __c29, 0) as any as S.Schema<ListEnterprisesRequest>,
   output: __S(930, __c29, 2) as any as S.Schema<ListEnterprisesResponse>,
@@ -3925,7 +3925,11 @@ export const listEnterprises: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListEnterprises",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "enterprises",
+  } as const,
 })) as any;
 
 export type ListEnterprisesDevicesError = NotFound | Forbidden | InsufficientScopes | GcpOpError;
@@ -3935,7 +3939,7 @@ export const listEnterprisesDevices: API.PaginatedOperationMethod<
   ListDevicesResponse,
   ListEnterprisesDevicesError,
   GcpOpContext,
-  ListDevicesResponse
+  Device
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(960, __c30, 0) as any as S.Schema<ListEnterprisesDevicesRequest>,
   output: __S(962, __c30, 2) as any as S.Schema<ListDevicesResponse>,
@@ -3945,7 +3949,7 @@ export const listEnterprisesDevices: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListEnterprisesDevices",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "devices" } as const,
 })) as any;
 
 export type ListEnterprisesDevicesOperationsError =
@@ -3959,7 +3963,7 @@ export const listEnterprisesDevicesOperations: API.PaginatedOperationMethod<
   ListOperationsResponse,
   ListEnterprisesDevicesOperationsError,
   GcpOpContext,
-  ListOperationsResponse
+  Operation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(992, __c31, 0) as any as S.Schema<ListEnterprisesDevicesOperationsRequest>,
   output: __S(994, __c31, 2) as any as S.Schema<ListOperationsResponse>,
@@ -3969,7 +3973,11 @@ export const listEnterprisesDevicesOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListEnterprisesDevicesOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListEnterprisesEnrollmentTokensError =
@@ -3983,7 +3991,7 @@ export const listEnterprisesEnrollmentTokens: API.PaginatedOperationMethod<
   ListEnrollmentTokensResponse,
   ListEnterprisesEnrollmentTokensError,
   GcpOpContext,
-  ListEnrollmentTokensResponse
+  EnrollmentToken
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1024, __c32, 0) as any as S.Schema<ListEnterprisesEnrollmentTokensRequest>,
   output: __S(1026, __c32, 2) as any as S.Schema<ListEnrollmentTokensResponse>,
@@ -3993,7 +4001,11 @@ export const listEnterprisesEnrollmentTokens: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListEnterprisesEnrollmentTokens",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "enrollmentTokens",
+  } as const,
 })) as any;
 
 export type ListEnterprisesMigrationTokensError =
@@ -4007,7 +4019,7 @@ export const listEnterprisesMigrationTokens: API.PaginatedOperationMethod<
   ListMigrationTokensResponse,
   ListEnterprisesMigrationTokensError,
   GcpOpContext,
-  ListMigrationTokensResponse
+  MigrationToken
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1056, __c33, 0) as any as S.Schema<ListEnterprisesMigrationTokensRequest>,
   output: __S(1058, __c33, 2) as any as S.Schema<ListMigrationTokensResponse>,
@@ -4017,7 +4029,11 @@ export const listEnterprisesMigrationTokens: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListEnterprisesMigrationTokens",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "migrationTokens",
+  } as const,
 })) as any;
 
 export type ListEnterprisesPoliciesError = NotFound | Forbidden | InsufficientScopes | GcpOpError;
@@ -4027,7 +4043,7 @@ export const listEnterprisesPolicies: API.PaginatedOperationMethod<
   ListPoliciesResponse,
   ListEnterprisesPoliciesError,
   GcpOpContext,
-  ListPoliciesResponse
+  Policy
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1088, __c34, 0) as any as S.Schema<ListEnterprisesPoliciesRequest>,
   output: __S(1090, __c34, 2) as any as S.Schema<ListPoliciesResponse>,
@@ -4037,7 +4053,7 @@ export const listEnterprisesPolicies: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListEnterprisesPolicies",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "policies" } as const,
 })) as any;
 
 export type ListEnterprisesWebAppsError = NotFound | Forbidden | InsufficientScopes | GcpOpError;
@@ -4047,7 +4063,7 @@ export const listEnterprisesWebApps: API.PaginatedOperationMethod<
   ListWebAppsResponse,
   ListEnterprisesWebAppsError,
   GcpOpContext,
-  ListWebAppsResponse
+  WebApp
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1120, __c35, 0) as any as S.Schema<ListEnterprisesWebAppsRequest>,
   output: __S(1122, __c35, 2) as any as S.Schema<ListWebAppsResponse>,
@@ -4057,7 +4073,7 @@ export const listEnterprisesWebApps: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListEnterprisesWebApps",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "webApps" } as const,
 })) as any;
 
 export type ModifyPolicyApplicationsEnterprisesPoliciesError =

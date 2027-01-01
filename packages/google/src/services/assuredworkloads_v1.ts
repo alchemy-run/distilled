@@ -927,7 +927,7 @@ export const analyzeWorkloadMoveOrganizationsLocationsWorkloads: API.PaginatedOp
   GoogleCloudAssuredworkloadsV1AnalyzeWorkloadMoveResponse,
   AnalyzeWorkloadMoveOrganizationsLocationsWorkloadsError,
   GcpOpContext,
-  GoogleCloudAssuredworkloadsV1AnalyzeWorkloadMoveResponse
+  GoogleCloudAssuredworkloadsV1AssetMoveAnalysis
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     224,
@@ -945,7 +945,11 @@ export const analyzeWorkloadMoveOrganizationsLocationsWorkloads: API.PaginatedOp
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "AnalyzeWorkloadMoveOrganizationsLocationsWorkloads",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "assetMoveAnalyses",
+  } as const,
 })) as any;
 
 export type ApplyOrganizationsLocationsWorkloadsUpdatesError =
@@ -1140,7 +1144,7 @@ export const listOrganizationsLocationsOperations: API.PaginatedOperationMethod<
   GoogleLongrunningListOperationsResponse,
   ListOrganizationsLocationsOperationsError,
   GcpOpContext,
-  GoogleLongrunningListOperationsResponse
+  GoogleLongrunningOperation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(80, __c5, 0) as any as S.Schema<ListOrganizationsLocationsOperationsRequest>,
   output: __S(82, __c5, 2) as any as S.Schema<GoogleLongrunningListOperationsResponse>,
@@ -1150,7 +1154,11 @@ export const listOrganizationsLocationsOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsLocationsOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListOrganizationsLocationsWorkloadsError = NotFound | Forbidden | GcpOpError;
@@ -1160,7 +1168,7 @@ export const listOrganizationsLocationsWorkloads: API.PaginatedOperationMethod<
   GoogleCloudAssuredworkloadsV1ListWorkloadsResponse,
   ListOrganizationsLocationsWorkloadsError,
   GcpOpContext,
-  GoogleCloudAssuredworkloadsV1ListWorkloadsResponse
+  GoogleCloudAssuredworkloadsV1Workload
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(96, __c6, 0) as any as S.Schema<ListOrganizationsLocationsWorkloadsRequest>,
   output: __S(98, __c6, 2) as any as S.Schema<GoogleCloudAssuredworkloadsV1ListWorkloadsResponse>,
@@ -1170,7 +1178,11 @@ export const listOrganizationsLocationsWorkloads: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsLocationsWorkloads",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "workloads",
+  } as const,
 })) as any;
 
 export type ListOrganizationsLocationsWorkloadsUpdatesError = NotFound | Forbidden | GcpOpError;
@@ -1180,7 +1192,7 @@ export const listOrganizationsLocationsWorkloadsUpdates: API.PaginatedOperationM
   GoogleCloudAssuredworkloadsV1ListWorkloadUpdatesResponse,
   ListOrganizationsLocationsWorkloadsUpdatesError,
   GcpOpContext,
-  GoogleCloudAssuredworkloadsV1ListWorkloadUpdatesResponse
+  GoogleCloudAssuredworkloadsV1WorkloadUpdate
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(112, __c7, 0) as any as S.Schema<ListOrganizationsLocationsWorkloadsUpdatesRequest>,
   output: __S(
@@ -1194,7 +1206,11 @@ export const listOrganizationsLocationsWorkloadsUpdates: API.PaginatedOperationM
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsLocationsWorkloadsUpdates",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "workloadUpdates",
+  } as const,
 })) as any;
 
 export type ListOrganizationsLocationsWorkloadsViolationsError = NotFound | Forbidden | GcpOpError;
@@ -1204,7 +1220,7 @@ export const listOrganizationsLocationsWorkloadsViolations: API.PaginatedOperati
   GoogleCloudAssuredworkloadsV1ListViolationsResponse,
   ListOrganizationsLocationsWorkloadsViolationsError,
   GcpOpContext,
-  GoogleCloudAssuredworkloadsV1ListViolationsResponse
+  GoogleCloudAssuredworkloadsV1Violation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(128, __c8, 0) as any as S.Schema<ListOrganizationsLocationsWorkloadsViolationsRequest>,
   output: __S(130, __c8, 2) as any as S.Schema<GoogleCloudAssuredworkloadsV1ListViolationsResponse>,
@@ -1214,7 +1230,11 @@ export const listOrganizationsLocationsWorkloadsViolations: API.PaginatedOperati
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsLocationsWorkloadsViolations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "violations",
+  } as const,
 })) as any;
 
 export type MutatePartnerPermissionsOrganizationsLocationsWorkloadsError =

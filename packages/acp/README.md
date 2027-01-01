@@ -89,3 +89,48 @@ The `body` of that error is `Redacted`, so a log does not show it; `Redacted.val
 
 Each item of a stream is a `Result`. Under `ResponseValidation.strict` or `additionalProperties`, an update that does
 not match its schema is a failed `Result` with an `AcpParseError`, and the stream goes on. Only the connection ends it.
+
+## ACP v2 (unstable)
+
+ACP v2 is a prerelease, so its client is under `unstable/` and can change in any release. It is generated from the
+[v2 JSON Schema](https://github.com/agentclientprotocol/agent-client-protocol/tree/main/schema/v2) and has its own
+`connect`: a connection speaks one version.
+
+In v2, `prompt` returns when the agent accepts the message. The turn ends with a `state_update` whose `state` is `idle`.
+
+```ts
+import * as Effect from "effect/Effect";
+import * as Result from "effect/Result";
+import type * as Socket from "effect/socket/Socket";
+import * as Stream from "effect/Stream";
+import * as Acp from "@distilled.cloud/acp/unstable/v2";
+
+const ask = (socket: Socket.Socket, text: string) =>
+  Effect.gen(function* () {
+    const { protocolVersion } = yield* Acp.initialize({
+      protocolVersion: 2,
+      info: { name: "my-editor", version: "1.0.0" },
+    });
+    if (protocolVersion !== 2) return yield* Effect.fail("this agent does not speak v2" as const);
+
+    const { sessionId } = yield* Acp.newSession({ cwd: process.cwd() });
+    yield* Acp.prompt({ sessionId, prompt: [{ type: "text", text }] });
+    yield* Acp.sessionUpdates().pipe(
+      Stream.takeUntil(
+        (item) =>
+          Result.isSuccess(item) &&
+          item.success.update.sessionUpdate === "state_update" &&
+          item.success.update.state === "idle",
+      ),
+      Stream.runForEach((item) => Effect.log(item)),
+    );
+  }).pipe(
+    Effect.provide(
+      Acp.connect({
+        socket,
+        onRequestPermission: ({ options }) =>
+          Effect.succeed({ outcome: { outcome: "selected", optionId: options[0]!.optionId } }),
+      }),
+    ),
+  );
+```

@@ -1,0 +1,10 @@
+{
+  "description": "`create` of `InlineSecureValue` is a secret in plain text: a repository's or connection's token, private key, client secret, signing key or webhook secret. The spec's own description says \"Plaintext value to create in the secret service. Used only in create or update requests.\", but marks nothing sensitive, and the converter's name patterns skip a plain `create`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.provisioning.v0alpha1#InlineSecureValue/members/create/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

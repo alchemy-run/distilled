@@ -689,12 +689,13 @@ export interface QueryDriveActivityResponse {
 }
 export type QueryActivityError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
 /** Query past activity in Google Drive. */
-export const queryActivity: API.OperationMethod<
+export const queryActivity: API.PaginatedOperationMethod<
   QueryActivityRequest,
   QueryDriveActivityResponse,
   QueryActivityError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  DriveActivity
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(3, __c0, 3) as any as S.Schema<QueryActivityRequest>,
   output: __S(57, __c1, 25) as any as S.Schema<QueryDriveActivityResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -703,7 +704,12 @@ export const queryActivity: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "QueryActivity",
-}));
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "activities",
+  } as const,
+})) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {

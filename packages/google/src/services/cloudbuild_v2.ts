@@ -884,7 +884,7 @@ export const fetchGitRefsProjectsLocationsConnectionsRepositories: API.Paginated
   FetchGitRefsResponse,
   FetchGitRefsProjectsLocationsConnectionsRepositoriesError,
   GcpOpContext,
-  FetchGitRefsResponse
+  string
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     32,
@@ -898,7 +898,7 @@ export const fetchGitRefsProjectsLocationsConnectionsRepositories: API.Paginated
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "FetchGitRefsProjectsLocationsConnectionsRepositories",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "refNames" } as const,
 })) as any;
 
 export type FetchLinkableRepositoriesProjectsLocationsConnectionsError =
@@ -911,7 +911,7 @@ export const fetchLinkableRepositoriesProjectsLocationsConnections: API.Paginate
   FetchLinkableRepositoriesResponse,
   FetchLinkableRepositoriesProjectsLocationsConnectionsError,
   GcpOpContext,
-  FetchLinkableRepositoriesResponse
+  Repository
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     64,
@@ -925,7 +925,11 @@ export const fetchLinkableRepositoriesProjectsLocationsConnections: API.Paginate
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "FetchLinkableRepositoriesProjectsLocationsConnections",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "repositories",
+  } as const,
 })) as any;
 
 export type GetIamPolicyProjectsLocationsConnectionsError = NotFound | Forbidden | GcpOpError;
@@ -1025,7 +1029,7 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   ListLocationsResponse,
   ListProjectsLocationsError,
   GcpOpContext,
-  ListLocationsResponse
+  Location
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(208, __c13, 0) as any as S.Schema<ListProjectsLocationsRequest>,
   output: __S(210, __c13, 2) as any as S.Schema<ListLocationsResponse>,
@@ -1035,7 +1039,11 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "locations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsConnectionsError = NotFound | Forbidden | GcpOpError;
@@ -1045,7 +1053,7 @@ export const listProjectsLocationsConnections: API.PaginatedOperationMethod<
   ListConnectionsResponse,
   ListProjectsLocationsConnectionsError,
   GcpOpContext,
-  ListConnectionsResponse
+  Connection
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(224, __c14, 0) as any as S.Schema<ListProjectsLocationsConnectionsRequest>,
   output: __S(226, __c14, 2) as any as S.Schema<ListConnectionsResponse>,
@@ -1055,7 +1063,11 @@ export const listProjectsLocationsConnections: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsConnections",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "connections",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsConnectionsRepositoriesError = NotFound | Forbidden | GcpOpError;
@@ -1065,7 +1077,7 @@ export const listProjectsLocationsConnectionsRepositories: API.PaginatedOperatio
   ListRepositoriesResponse,
   ListProjectsLocationsConnectionsRepositoriesError,
   GcpOpContext,
-  ListRepositoriesResponse
+  Repository
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(240, __c15, 0) as any as S.Schema<ListProjectsLocationsConnectionsRepositoriesRequest>,
   output: __S(241, __c15, 1) as any as S.Schema<ListRepositoriesResponse>,
@@ -1075,7 +1087,11 @@ export const listProjectsLocationsConnectionsRepositories: API.PaginatedOperatio
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsConnectionsRepositories",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "repositories",
+  } as const,
 })) as any;
 
 export type PatchProjectsLocationsConnectionsError =

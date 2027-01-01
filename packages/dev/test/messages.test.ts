@@ -29,12 +29,6 @@ const document: MessagesDocument = {
       output: { type: "object", properties: { sessionId: string }, required: ["sessionId"] },
     },
     { name: "Cancel", kind: "notification", type: "session/cancel" },
-    {
-      name: "SendUpdate",
-      kind: "notification",
-      type: "session/send",
-      input: { $ref: "#/schemas/Update" },
-    },
     { name: "Updates", kind: "event", type: "session/update", input: { $ref: "#/schemas/Update" } },
     {
       name: "RequestPermission",
@@ -46,8 +40,8 @@ const document: MessagesDocument = {
   ],
 };
 
-const generate = (patches: ReadonlyArray<object> = []) => {
-  const model = convertMessagesToSmithy(document, { namespace: "test", serviceName: "Peer" });
+const generate = (patches: ReadonlyArray<object> = [], messages = document) => {
+  const model = convertMessagesToSmithy(messages, { namespace: "test", serviceName: "Peer" });
   for (const patch of patches) applyOperation(model, patch as never);
   const { code } = generateService(model, {
     nullableTrait: NULLABLE_TRAIT,
@@ -73,7 +67,6 @@ describe("two-way messages", () => {
     expect(code).toContain(
       "export const cancel: (input?: CancelRequest) => Effect.Effect<void, PeerError, PeerConnection>",
     );
-    expect(code).toContain("export const sendUpdate: (input: Update) =>");
     expect(code).toContain(
       "export const updates: () => Stream.Stream<Result.Result<Update, PeerError>, PeerError, PeerConnection>",
     );
@@ -121,5 +114,68 @@ describe("two-way messages", () => {
     expect(code).toContain("-32000");
     expect(code).toContain("token?: Redacted.Redacted<string>");
     expect(code).toContain("export const ping: (input?: PingRequest) =>");
+  });
+
+  test("members beside a union are members of every arm", () => {
+    const flag = { type: "object", properties: { on: { type: "boolean" } }, required: ["on"] };
+    const code = generate([], {
+      schemas: {
+        Option: {
+          type: "object",
+          properties: { id: string, hint: string },
+          required: ["id"],
+          oneOf: [flag, { $ref: "#/schemas/Choice" }, { type: "null" }],
+        },
+        Choice: {
+          type: "object",
+          properties: { hint: { type: "string", enum: ["pick"] } },
+          required: ["hint"],
+          anyOf: [
+            { type: "object", properties: { label: string }, required: ["label"] },
+            { type: "object", properties: { index: { type: "integer" } }, required: ["index"] },
+          ],
+        },
+      },
+      messages: [
+        {
+          name: "SetOption",
+          kind: "request",
+          type: "option/set",
+          input: { $ref: "#/schemas/Option" },
+          output: {
+            type: "object",
+            properties: { options: { type: "array", items: { $ref: "#/schemas/Option" } } },
+          },
+        },
+      ],
+    });
+    expect(code).toContain("export const setOption: (input: Option) =>");
+    expect(code).toContain("export type Option = OptionCase0 | OptionChoice;");
+    expect(code).toContain(
+      "export interface OptionCase0 { on: boolean; id: string; hint?: string | undefined; }",
+    );
+    expect(code).toContain("export type OptionChoice = OptionChoiceCase0 | OptionChoiceCase1;");
+    expect(code).toContain(
+      "export interface OptionChoiceCase0 { label: string; hint: OptionChoiceCase0Hint; id: string; }",
+    );
+  });
+
+  test("a union with an arm that is no object keeps its arms", () => {
+    const code = generate([], {
+      messages: [
+        {
+          name: "Updates",
+          kind: "event",
+          type: "update",
+          input: {
+            type: "object",
+            properties: {
+              value: { properties: { id: string }, anyOf: [string, { type: "integer" }] },
+            },
+          },
+        },
+      ],
+    });
+    expect(code).toContain("export type UpdatesRequestValue = string | number;");
   });
 });

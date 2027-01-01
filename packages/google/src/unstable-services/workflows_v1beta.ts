@@ -426,7 +426,7 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   ListLocationsResponse,
   ListProjectsLocationsError,
   GcpOpContext,
-  ListLocationsResponse
+  Location
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<ListProjectsLocationsRequest>,
   output: __S(2, __c0, 2) as any as S.Schema<ListLocationsResponse>,
@@ -436,7 +436,11 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "locations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsOperationsError = NotFound | Forbidden | GcpOpError;
@@ -446,7 +450,7 @@ export const listProjectsLocationsOperations: API.PaginatedOperationMethod<
   ListOperationsResponse,
   ListProjectsLocationsOperationsError,
   GcpOpContext,
-  ListOperationsResponse
+  Operation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(8, __c2, 0) as any as S.Schema<ListProjectsLocationsOperationsRequest>,
   output: __S(10, __c2, 2) as any as S.Schema<ListOperationsResponse>,
@@ -456,7 +460,11 @@ export const listProjectsLocationsOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsWorkflowsError = NotFound | Forbidden | GcpOpError;
@@ -466,7 +474,7 @@ export const listProjectsLocationsWorkflows: API.PaginatedOperationMethod<
   ListWorkflowsResponse,
   ListProjectsLocationsWorkflowsError,
   GcpOpContext,
-  ListWorkflowsResponse
+  Workflow
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(12, __c3, 0) as any as S.Schema<ListProjectsLocationsWorkflowsRequest>,
   output: __S(14, __c3, 2) as any as S.Schema<ListWorkflowsResponse>,
@@ -476,7 +484,11 @@ export const listProjectsLocationsWorkflows: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsWorkflows",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "workflows",
+  } as const,
 })) as any;
 
 export type PatchProjectsLocationsWorkflowsError =

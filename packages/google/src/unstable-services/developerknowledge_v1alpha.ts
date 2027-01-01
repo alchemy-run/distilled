@@ -320,7 +320,7 @@ export const searchDocumentChunksDocuments: API.PaginatedOperationMethod<
   SearchDocumentChunksResponse,
   SearchDocumentChunksDocumentsError,
   GcpOpContext,
-  SearchDocumentChunksResponse
+  DocumentChunk
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(80, __c5, 0) as any as S.Schema<SearchDocumentChunksDocumentsRequest>,
   output: __S(82, __c5, 2) as any as S.Schema<SearchDocumentChunksResponse>,
@@ -330,7 +330,7 @@ export const searchDocumentChunksDocuments: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchDocumentChunksDocuments",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "results" } as const,
 })) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.

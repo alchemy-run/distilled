@@ -1621,7 +1621,7 @@ export const listProjectsSchemas: API.PaginatedOperationMethod<
   ListSchemasResponse,
   ListProjectsSchemasError,
   GcpOpContext,
-  ListSchemasResponse
+  Pubsub_Schema
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(336, __c21, 0) as any as S.Schema<ListProjectsSchemasRequest>,
   output: __S(337, __c21, 1) as any as S.Schema<ListSchemasResponse>,
@@ -1631,7 +1631,7 @@ export const listProjectsSchemas: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsSchemas",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "schemas" } as const,
 })) as any;
 
 export type ListProjectsSnapshotsError = NotFound | Forbidden | GcpOpError;
@@ -1641,7 +1641,7 @@ export const listProjectsSnapshots: API.PaginatedOperationMethod<
   ListSnapshotsResponse,
   ListProjectsSnapshotsError,
   GcpOpContext,
-  ListSnapshotsResponse
+  Snapshot
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(368, __c23, 0) as any as S.Schema<ListProjectsSnapshotsRequest>,
   output: __S(370, __c23, 2) as any as S.Schema<ListSnapshotsResponse>,
@@ -1651,7 +1651,11 @@ export const listProjectsSnapshots: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsSnapshots",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "snapshots",
+  } as const,
 })) as any;
 
 export type ListProjectsSubscriptionsError = NotFound | Forbidden | GcpOpError;
@@ -1661,7 +1665,7 @@ export const listProjectsSubscriptions: API.PaginatedOperationMethod<
   ListSubscriptionsResponse,
   ListProjectsSubscriptionsError,
   GcpOpContext,
-  ListSubscriptionsResponse
+  Subscription
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(384, __c24, 0) as any as S.Schema<ListProjectsSubscriptionsRequest>,
   output: __S(386, __c24, 2) as any as S.Schema<ListSubscriptionsResponse>,
@@ -1671,7 +1675,11 @@ export const listProjectsSubscriptions: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsSubscriptions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "subscriptions",
+  } as const,
 })) as any;
 
 export type ListProjectsTopicsError = NotFound | Forbidden | GcpOpError;
@@ -1681,7 +1689,7 @@ export const listProjectsTopics: API.PaginatedOperationMethod<
   ListTopicsResponse,
   ListProjectsTopicsError,
   GcpOpContext,
-  ListTopicsResponse
+  Topic
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(400, __c25, 0) as any as S.Schema<ListProjectsTopicsRequest>,
   output: __S(402, __c25, 2) as any as S.Schema<ListTopicsResponse>,
@@ -1691,7 +1699,7 @@ export const listProjectsTopics: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsTopics",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "topics" } as const,
 })) as any;
 
 export type ListProjectsTopicsSnapshotsError = NotFound | Forbidden | GcpOpError;
@@ -1701,7 +1709,7 @@ export const listProjectsTopicsSnapshots: API.PaginatedOperationMethod<
   ListTopicSnapshotsResponse,
   ListProjectsTopicsSnapshotsError,
   GcpOpContext,
-  ListTopicSnapshotsResponse
+  string
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(416, __c26, 0) as any as S.Schema<ListProjectsTopicsSnapshotsRequest>,
   output: __S(417, __c26, 1) as any as S.Schema<ListTopicSnapshotsResponse>,
@@ -1711,7 +1719,11 @@ export const listProjectsTopicsSnapshots: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsTopicsSnapshots",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "snapshots",
+  } as const,
 })) as any;
 
 export type ListProjectsTopicsSubscriptionsError = NotFound | Forbidden | GcpOpError;
@@ -1721,7 +1733,7 @@ export const listProjectsTopicsSubscriptions: API.PaginatedOperationMethod<
   ListTopicSubscriptionsResponse,
   ListProjectsTopicsSubscriptionsError,
   GcpOpContext,
-  ListTopicSubscriptionsResponse
+  string
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(432, __c27, 0) as any as S.Schema<ListProjectsTopicsSubscriptionsRequest>,
   output: __S(433, __c27, 1) as any as S.Schema<ListTopicSubscriptionsResponse>,
@@ -1731,7 +1743,11 @@ export const listProjectsTopicsSubscriptions: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsTopicsSubscriptions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "subscriptions",
+  } as const,
 })) as any;
 
 export type ListRevisionsProjectsSchemasError = NotFound | Forbidden | GcpOpError;
@@ -1741,7 +1757,7 @@ export const listRevisionsProjectsSchemas: API.PaginatedOperationMethod<
   ListSchemaRevisionsResponse,
   ListRevisionsProjectsSchemasError,
   GcpOpContext,
-  ListSchemaRevisionsResponse
+  Pubsub_Schema
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(448, __c28, 0) as any as S.Schema<ListRevisionsProjectsSchemasRequest>,
   output: __S(449, __c28, 1) as any as S.Schema<ListSchemaRevisionsResponse>,
@@ -1751,7 +1767,7 @@ export const listRevisionsProjectsSchemas: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListRevisionsProjectsSchemas",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "schemas" } as const,
 })) as any;
 
 export type ModifyAckDeadlineProjectsSubscriptionsError =

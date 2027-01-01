@@ -110,6 +110,16 @@
       "op": "add",
       "path": "/shapes/com.vercel.projects#UpdateMicrofrontendsResponseEnvItem/members/value/traits/smithy.api#sensitive",
       "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.vercel.projects#CreateProjectEnvRequestBodyCase0/members/value/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.vercel.projects#CreateProjectEnvRequestBodyCase1Item/members/value/traits/smithy.api#sensitive",
+      "value": {}
     }
   ]
 }

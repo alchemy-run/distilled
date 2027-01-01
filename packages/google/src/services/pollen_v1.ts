@@ -249,7 +249,7 @@ export const lookupForecast: API.PaginatedOperationMethod<
   LookupForecastResponse,
   LookupForecastError,
   GcpOpContext,
-  LookupForecastResponse
+  DayInfo
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<LookupForecastRequest>,
   output: __S(12, __c0, 12) as any as S.Schema<LookupForecastResponse>,
@@ -259,7 +259,11 @@ export const lookupForecast: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "LookupForecast",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "dailyInfo",
+  } as const,
 })) as any;
 
 export type LookupHeatmapTileMapTypesHeatmapTilesError = NotFound | Forbidden | GcpOpError;

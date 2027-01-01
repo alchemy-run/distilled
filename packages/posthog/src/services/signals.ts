@@ -419,6 +419,7 @@ export interface TrialComparisonOutcome {
   variant_ids?: TrialComparisonOutcomeVariantIdsList | undefined;
   summary: string;
 }
+export type TrialComparisonReportRubricSource = "saved";
 export type ScoutRubricReportChannel = "none" | "emit" | "edit" | "both";
 export type ScoutRubricReferenceContextReferenceFilesList = Array<string>;
 export interface ScoutRubricReferenceText {
@@ -563,7 +564,7 @@ export interface TrialComparisonReport {
   completed_at: string;
   summary: string;
   outcome?: TrialComparisonOutcome | null | undefined;
-  rubric_source: string;
+  rubric_source: TrialComparisonReportRubricSource;
   rubric_revision: number;
   rubric_reference_context?: ScoutRubricReferenceContext | null | undefined;
   rubric_reference_generation_id?: string | null | undefined;
@@ -10737,6 +10738,8 @@ export interface SignalsScoutRunsTrajectoryRequest {
   target?: string | undefined;
   tool?: string | undefined;
 }
+/** Tool and kind filters use reported log entries. Dispatch is unverified. */
+export type ScoutTrajectoryPageClassificationSource = "unverified_log";
 export type ScoutTrajectoryPageCoverageEnum = "missing" | "oversized" | "partial" | "complete";
 export type ScoutTrajectoryPageGapCountsMap = { [key: string]: number | undefined };
 export type ScoutTrajectoryKind = "discovery" | "read" | "write" | "other";
@@ -10799,7 +10802,7 @@ export type ScoutTrajectoryPageStepsList = Array<ScoutTrajectoryRow>;
 export interface ScoutTrajectoryPage {
   version: number;
   /** Tool and kind filters use reported log entries. Dispatch is unverified. */
-  classification_source?: string | undefined;
+  classification_source?: ScoutTrajectoryPageClassificationSource | undefined;
   coverage: ScoutTrajectoryPageCoverageEnum;
   gap_counts: ScoutTrajectoryPageGapCountsMap;
   total_steps: number | null;

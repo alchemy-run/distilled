@@ -1754,6 +1754,7 @@ export interface SourceMap {
 }
 /** Mapping of external data source id to that source's column mapping. */
 export type MarketingAnalyticsSourceMapping = { [key: string]: SourceMap | undefined };
+export type MarketingAnalyticsEventConversionGoalKind = "EventsNode";
 export type BaseMathType =
   | "total"
   | "dau"
@@ -1797,6 +1798,7 @@ export type ExperimentMetricMathType =
   | "unique_group"
   | "hogql";
 export type CalendarHeatmapMathType = "total" | "dau";
+export type MarketingAnalyticsEventConversionGoalMathCase7 = "hogql";
 export type MarketingAnalyticsEventConversionGoalMath =
   | BaseMathType
   | FunnelMathType
@@ -1805,7 +1807,7 @@ export type MarketingAnalyticsEventConversionGoalMath =
   | GroupMathType
   | ExperimentMetricMathType
   | CalendarHeatmapMathType
-  | string;
+  | MarketingAnalyticsEventConversionGoalMathCase7;
 export type MathGroupTypeIndex = 0 | 1 | 2 | 3 | 4;
 export type CurrencyCode =
   | "AED"
@@ -2005,6 +2007,8 @@ export type PropertyOperator =
   | "semver_wildcard"
   | "icontains_multi"
   | "not_icontains_multi";
+/** Event properties */
+export type EventPropertyFilterType = "event";
 export type EventPropertyFilterValueCase0Item = string | number | boolean;
 export type EventPropertyFilterValueCase0List = Array<EventPropertyFilterValueCase0Item>;
 export type EventPropertyFilterValue =
@@ -2017,9 +2021,11 @@ export interface EventPropertyFilter {
   label?: string | null | undefined;
   operator?: PropertyOperator | (string & {}) | null | undefined;
   /** Event properties */
-  type?: string | undefined;
+  type?: EventPropertyFilterType | (string & {}) | undefined;
   value?: EventPropertyFilterValue | null | undefined;
 }
+/** Person properties */
+export type PersonPropertyFilterType = "person";
 export type PersonPropertyFilterValueCase0Item = string | number | boolean;
 export type PersonPropertyFilterValueCase0List = Array<PersonPropertyFilterValueCase0Item>;
 export type PersonPropertyFilterValue =
@@ -2032,22 +2038,25 @@ export interface PersonPropertyFilter {
   label?: string | null | undefined;
   operator?: PropertyOperator | (string & {}) | undefined;
   /** Person properties */
-  type?: string | undefined;
+  type?: PersonPropertyFilterType | (string & {}) | undefined;
   value?: PersonPropertyFilterValue | null | undefined;
 }
+export type CohortPropertyFilterKey = "id";
+export type CohortPropertyFilterType = "cohort";
 export interface CohortPropertyFilter {
   /** Set by the feature flag API when the cohort is deleted or does not exist. */
   cohort_deleted?: boolean | null | undefined;
   /** Set by the feature flag API when the cohort does not exist, so it cannot be restored. */
   cohort_missing?: boolean | null | undefined;
   cohort_name?: string | null | undefined;
-  key?: string | undefined;
+  key?: CohortPropertyFilterKey | (string & {}) | undefined;
   label?: string | null | undefined;
   operator?: PropertyOperator | (string & {}) | null | undefined;
-  type?: string | undefined;
+  type?: CohortPropertyFilterType | (string & {}) | undefined;
   value?: number | undefined;
 }
 export type Key10 = "tag_name" | "text" | "href" | "selector";
+export type ElementPropertyFilterType = "element";
 export type ElementPropertyFilterValueCase0Item = string | number | boolean;
 export type ElementPropertyFilterValueCase0List = Array<ElementPropertyFilterValueCase0Item>;
 export type ElementPropertyFilterValue =
@@ -2059,9 +2068,10 @@ export interface ElementPropertyFilter {
   key?: Key10 | (string & {}) | undefined;
   label?: string | null | undefined;
   operator?: PropertyOperator | (string & {}) | undefined;
-  type?: string | undefined;
+  type?: ElementPropertyFilterType | (string & {}) | undefined;
   value?: ElementPropertyFilterValue | null | undefined;
 }
+export type HogQLPropertyFilterType = "hogql";
 export type HogQLPropertyFilterValueCase0Item = string | number | boolean;
 export type HogQLPropertyFilterValueCase0List = Array<HogQLPropertyFilterValueCase0Item>;
 export type HogQLPropertyFilterValue =
@@ -2072,9 +2082,10 @@ export type HogQLPropertyFilterValue =
 export interface HogQLPropertyFilter {
   key?: string | undefined;
   label?: string | null | undefined;
-  type?: string | undefined;
+  type?: HogQLPropertyFilterType | (string & {}) | undefined;
   value?: HogQLPropertyFilterValue | null | undefined;
 }
+export type DataWarehousePropertyFilterType = "data_warehouse";
 export type DataWarehousePropertyFilterValueCase0Item = string | number | boolean;
 export type DataWarehousePropertyFilterValueCase0List =
   Array<DataWarehousePropertyFilterValueCase0Item>;
@@ -2087,7 +2098,7 @@ export interface DataWarehousePropertyFilter {
   key?: string | undefined;
   label?: string | null | undefined;
   operator?: PropertyOperator | (string & {}) | undefined;
-  type?: string | undefined;
+  type?: DataWarehousePropertyFilterType | (string & {}) | undefined;
   value?: DataWarehousePropertyFilterValue | null | undefined;
 }
 export type MarketingAnalyticsEventConversionGoalPropertiesItem =
@@ -2117,7 +2128,7 @@ export interface MarketingAnalyticsEventConversionGoal {
   custom_name?: string | null | undefined;
   /** The event or `null` for all events. */
   event?: string | null | undefined;
-  kind: string;
+  kind: MarketingAnalyticsEventConversionGoalKind;
   limit?: number | null | undefined;
   math?: MarketingAnalyticsEventConversionGoalMath | null | undefined;
   math_group_type_index?: MathGroupTypeIndex | (number & {}) | null | undefined;
@@ -2138,6 +2149,8 @@ export interface MarketingAnalyticsEventConversionGoal {
   /** version of the node, used for schema migrations */
   version?: number | null | undefined;
 }
+export type MarketingAnalyticsActionConversionGoalKind = "ActionsNode";
+export type MarketingAnalyticsActionConversionGoalMathCase7 = "hogql";
 export type MarketingAnalyticsActionConversionGoalMath =
   | BaseMathType
   | FunnelMathType
@@ -2146,7 +2159,7 @@ export type MarketingAnalyticsActionConversionGoalMath =
   | GroupMathType
   | ExperimentMetricMathType
   | CalendarHeatmapMathType
-  | string;
+  | MarketingAnalyticsActionConversionGoalMathCase7;
 export type MarketingAnalyticsActionConversionGoalPropertiesItem =
   | EventPropertyFilter
   | PersonPropertyFilter
@@ -2173,7 +2186,7 @@ export interface MarketingAnalyticsActionConversionGoal {
   counts_as_revenue?: boolean | null | undefined;
   custom_name?: string | null | undefined;
   id: number;
-  kind: string;
+  kind: MarketingAnalyticsActionConversionGoalKind;
   math?: MarketingAnalyticsActionConversionGoalMath | null | undefined;
   math_group_type_index?: MathGroupTypeIndex | (number & {}) | null | undefined;
   math_hogql?: string | null | undefined;
@@ -2191,6 +2204,8 @@ export interface MarketingAnalyticsActionConversionGoal {
   /** version of the node, used for schema migrations */
   version?: number | null | undefined;
 }
+export type MarketingAnalyticsWarehouseConversionGoalKind = "DataWarehouseNode";
+export type MarketingAnalyticsWarehouseConversionGoalMathCase7 = "hogql";
 export type MarketingAnalyticsWarehouseConversionGoalMath =
   | BaseMathType
   | FunnelMathType
@@ -2199,7 +2214,7 @@ export type MarketingAnalyticsWarehouseConversionGoalMath =
   | GroupMathType
   | ExperimentMetricMathType
   | CalendarHeatmapMathType
-  | string;
+  | MarketingAnalyticsWarehouseConversionGoalMathCase7;
 export type MarketingAnalyticsWarehouseConversionGoalPropertiesItem =
   | EventPropertyFilter
   | PersonPropertyFilter
@@ -2229,7 +2244,7 @@ export interface MarketingAnalyticsWarehouseConversionGoal {
   dw_source_type?: string | null | undefined;
   id: string;
   id_field: string;
-  kind: string;
+  kind: MarketingAnalyticsWarehouseConversionGoalKind;
   math?: MarketingAnalyticsWarehouseConversionGoalMath | null | undefined;
   math_group_type_index?: MathGroupTypeIndex | (number & {}) | null | undefined;
   math_hogql?: string | null | undefined;

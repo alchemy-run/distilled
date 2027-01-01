@@ -666,13 +666,15 @@ export interface CreateIntegrationRequest {
   /** The authentication data for the integration */
   data?: IntegrationData | undefined;
 }
+export type CreateIntegrationResponseIntegrationFederationCase0Kind = "gcp";
 export interface CreateIntegrationResponseIntegrationFederationCase0 {
-  kind: string;
+  kind: CreateIntegrationResponseIntegrationFederationCase0Kind;
   /** The IAM principal to grant roles to. */
   principal: string;
 }
+export type CreateIntegrationResponseIntegrationFederationCase1Kind = "azure";
 export interface CreateIntegrationResponseIntegrationFederationCase1 {
-  kind: string;
+  kind: CreateIntegrationResponseIntegrationFederationCase1Kind;
   /** The issuer to enter on the app registration's federated credential. */
   issuer: string;
   /** The subject identifier to enter on the federated credential. */
@@ -1141,14 +1143,26 @@ export interface GetIntegrationRequest {
   /** The integration slug */
   integration: string;
 }
-export type GetIntegrationResponseIntegrationFederationCase0 =
-  CreateIntegrationResponseIntegrationFederationCase0;
-export type GetIntegrationResponseIntegrationFederationCase1 =
-  CreateIntegrationResponseIntegrationFederationCase1;
+export type GetIntegrationResponseIntegrationFederationCase0Kind = "gcp";
+export interface GetIntegrationResponseIntegrationFederationCase0 {
+  kind: GetIntegrationResponseIntegrationFederationCase0Kind;
+  /** The IAM principal to grant roles to. */
+  principal: string;
+}
+export type GetIntegrationResponseIntegrationFederationCase1Kind = "azure";
+export interface GetIntegrationResponseIntegrationFederationCase1 {
+  kind: GetIntegrationResponseIntegrationFederationCase1Kind;
+  /** The issuer to enter on the app registration's federated credential. */
+  issuer: string;
+  /** The subject identifier to enter on the federated credential. */
+  subject: string;
+  /** The audience to enter on the federated credential. */
+  audience: string;
+}
 /** The keyless federation identity Doppler presents to your cloud, or null if this connection does not use keyless authentication. Grant this identity access after creating the connection. */
 export type GetIntegrationResponseIntegrationFederation =
-  | CreateIntegrationResponseIntegrationFederationCase0
-  | CreateIntegrationResponseIntegrationFederationCase1;
+  | GetIntegrationResponseIntegrationFederationCase0
+  | GetIntegrationResponseIntegrationFederationCase1;
 export interface GetIntegrationResponseIntegration {
   slug?: string | undefined;
   name?: string | undefined;

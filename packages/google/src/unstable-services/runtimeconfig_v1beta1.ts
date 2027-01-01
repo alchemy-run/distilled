@@ -649,7 +649,7 @@ export const listProjectsConfigs: API.PaginatedOperationMethod<
   ListConfigsResponse,
   ListProjectsConfigsError,
   GcpOpContext,
-  ListConfigsResponse
+  RuntimeConfig
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(28, __c7, 0) as any as S.Schema<ListProjectsConfigsRequest>,
   output: __S(30, __c7, 2) as any as S.Schema<ListConfigsResponse>,
@@ -659,7 +659,7 @@ export const listProjectsConfigs: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsConfigs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "configs" } as const,
 })) as any;
 
 export type ListProjectsConfigsVariablesError = NotFound | Forbidden | GcpOpError;
@@ -669,7 +669,7 @@ export const listProjectsConfigsVariables: API.PaginatedOperationMethod<
   ListVariablesResponse,
   ListProjectsConfigsVariablesError,
   GcpOpContext,
-  ListVariablesResponse
+  Variable
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(32, __c8, 0) as any as S.Schema<ListProjectsConfigsVariablesRequest>,
   output: __S(34, __c8, 2) as any as S.Schema<ListVariablesResponse>,
@@ -679,7 +679,11 @@ export const listProjectsConfigsVariables: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsConfigsVariables",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "variables",
+  } as const,
 })) as any;
 
 export type ListProjectsConfigsWaitersError = NotFound | Forbidden | GcpOpError;
@@ -689,7 +693,7 @@ export const listProjectsConfigsWaiters: API.PaginatedOperationMethod<
   ListWaitersResponse,
   ListProjectsConfigsWaitersError,
   GcpOpContext,
-  ListWaitersResponse
+  Waiter
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(36, __c9, 0) as any as S.Schema<ListProjectsConfigsWaitersRequest>,
   output: __S(38, __c9, 2) as any as S.Schema<ListWaitersResponse>,
@@ -699,7 +703,7 @@ export const listProjectsConfigsWaiters: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsConfigsWaiters",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "waiters" } as const,
 })) as any;
 
 export type SetIamPolicyProjectsConfigsError =

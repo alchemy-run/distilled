@@ -2019,7 +2019,7 @@ export const listProjectsJobs: API.PaginatedOperationMethod<
   GoogleCloudMlV1__ListJobsResponse,
   ListProjectsJobsError,
   GcpOpContext,
-  GoogleCloudMlV1__ListJobsResponse
+  GoogleCloudMlV1__Job
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1088, __c34, 0) as any as S.Schema<ListProjectsJobsRequest>,
   output: __S(1090, __c34, 2) as any as S.Schema<GoogleCloudMlV1__ListJobsResponse>,
@@ -2029,7 +2029,7 @@ export const listProjectsJobs: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsJobs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "jobs" } as const,
 })) as any;
 
 export type ListProjectsLocationsError = NotFound | Forbidden | GcpOpError;
@@ -2039,7 +2039,7 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   GoogleCloudMlV1__ListLocationsResponse,
   ListProjectsLocationsError,
   GcpOpContext,
-  GoogleCloudMlV1__ListLocationsResponse
+  GoogleCloudMlV1__Location
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1120, __c35, 0) as any as S.Schema<ListProjectsLocationsRequest>,
   output: __S(1122, __c35, 2) as any as S.Schema<GoogleCloudMlV1__ListLocationsResponse>,
@@ -2049,7 +2049,11 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "locations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsStudiesError = NotFound | Forbidden | GcpOpError;
@@ -2095,7 +2099,7 @@ export const listProjectsModels: API.PaginatedOperationMethod<
   GoogleCloudMlV1__ListModelsResponse,
   ListProjectsModelsError,
   GcpOpContext,
-  GoogleCloudMlV1__ListModelsResponse
+  GoogleCloudMlV1__Model
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1216, __c38, 0) as any as S.Schema<ListProjectsModelsRequest>,
   output: __S(1218, __c38, 2) as any as S.Schema<GoogleCloudMlV1__ListModelsResponse>,
@@ -2105,7 +2109,7 @@ export const listProjectsModels: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsModels",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "models" } as const,
 })) as any;
 
 export type ListProjectsModelsVersionsError = NotFound | Forbidden | GcpOpError;
@@ -2115,7 +2119,7 @@ export const listProjectsModelsVersions: API.PaginatedOperationMethod<
   GoogleCloudMlV1__ListVersionsResponse,
   ListProjectsModelsVersionsError,
   GcpOpContext,
-  GoogleCloudMlV1__ListVersionsResponse
+  GoogleCloudMlV1__Version
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1248, __c39, 0) as any as S.Schema<ListProjectsModelsVersionsRequest>,
   output: __S(1250, __c39, 2) as any as S.Schema<GoogleCloudMlV1__ListVersionsResponse>,
@@ -2125,7 +2129,7 @@ export const listProjectsModelsVersions: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsModelsVersions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "versions" } as const,
 })) as any;
 
 export type ListProjectsOperationsError = NotFound | Forbidden | GcpOpError;
@@ -2135,7 +2139,7 @@ export const listProjectsOperations: API.PaginatedOperationMethod<
   GoogleLongrunning__ListOperationsResponse,
   ListProjectsOperationsError,
   GcpOpContext,
-  GoogleLongrunning__ListOperationsResponse
+  GoogleLongrunning__Operation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1280, __c40, 0) as any as S.Schema<ListProjectsOperationsRequest>,
   output: __S(1282, __c40, 2) as any as S.Schema<GoogleLongrunning__ListOperationsResponse>,
@@ -2145,7 +2149,11 @@ export const listProjectsOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type PatchProjectsJobsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;

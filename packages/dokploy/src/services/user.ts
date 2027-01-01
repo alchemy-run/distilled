@@ -114,6 +114,7 @@ export type CheckUserOrganizationsResponse = unknown;
 export interface CreateUserApiKeyRequestMetadata {
   organizationId: string;
 }
+export type CreateUserApiKeyRequestAccessCase0Type = "readOnly";
 export type CreateUserApiKeyRequestAccessCase0ResourcesAccessedProjectsList = Array<string>;
 export type CreateUserApiKeyRequestAccessCase0ResourcesAccessedEnvironmentsList = Array<string>;
 export type CreateUserApiKeyRequestAccessCase0ResourcesAccessedServicesList = Array<string>;
@@ -123,9 +124,10 @@ export interface CreateUserApiKeyRequestAccessCase0Resources {
   accessedServices: CreateUserApiKeyRequestAccessCase0ResourcesAccessedServicesList;
 }
 export interface CreateUserApiKeyRequestAccessCase0 {
-  type: string;
+  type: CreateUserApiKeyRequestAccessCase0Type;
   resources?: CreateUserApiKeyRequestAccessCase0Resources | null | undefined;
 }
+export type CreateUserApiKeyRequestAccessCase1Type = "custom";
 export interface CreateUserApiKeyRequestAccessCase1Capabilities {
   canCreateProjects?: boolean | undefined;
   canDeleteProjects?: boolean | undefined;
@@ -147,10 +149,11 @@ export interface CreateUserApiKeyRequestAccessCase1Resources {
   accessedServices: CreateUserApiKeyRequestAccessCase1ResourcesAccessedServicesList;
 }
 export interface CreateUserApiKeyRequestAccessCase1 {
-  type: string;
+  type: CreateUserApiKeyRequestAccessCase1Type;
   capabilities: CreateUserApiKeyRequestAccessCase1Capabilities;
   resources?: CreateUserApiKeyRequestAccessCase1Resources | null | undefined;
 }
+export type CreateUserApiKeyRequestAccessCase2Type = "role";
 export type CreateUserApiKeyRequestAccessCase2ResourcesAccessedProjectsList = Array<string>;
 export type CreateUserApiKeyRequestAccessCase2ResourcesAccessedEnvironmentsList = Array<string>;
 export type CreateUserApiKeyRequestAccessCase2ResourcesAccessedServicesList = Array<string>;
@@ -160,7 +163,7 @@ export interface CreateUserApiKeyRequestAccessCase2Resources {
   accessedServices: CreateUserApiKeyRequestAccessCase2ResourcesAccessedServicesList;
 }
 export interface CreateUserApiKeyRequestAccessCase2 {
-  type: string;
+  type: CreateUserApiKeyRequestAccessCase2Type;
   role: string;
   resources?: CreateUserApiKeyRequestAccessCase2Resources | null | undefined;
 }

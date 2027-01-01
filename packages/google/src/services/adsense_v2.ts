@@ -1503,7 +1503,7 @@ export const listAccounts: API.PaginatedOperationMethod<
   ListAccountsResponse,
   ListAccountsError,
   GcpOpContext,
-  ListAccountsResponse
+  Account
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(160, __c20, 0) as any as S.Schema<ListAccountsRequest>,
   output: __S(161, __c20, 1) as any as S.Schema<ListAccountsResponse>,
@@ -1513,7 +1513,7 @@ export const listAccounts: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccounts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "accounts" } as const,
 })) as any;
 
 export type ListAccountsAdclientsError = NotFound | Forbidden | InsufficientScopes | GcpOpError;
@@ -1523,7 +1523,7 @@ export const listAccountsAdclients: API.PaginatedOperationMethod<
   ListAdClientsResponse,
   ListAccountsAdclientsError,
   GcpOpContext,
-  ListAdClientsResponse
+  AdClient
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(176, __c22, 0) as any as S.Schema<ListAccountsAdclientsRequest>,
   output: __S(178, __c22, 2) as any as S.Schema<ListAdClientsResponse>,
@@ -1533,7 +1533,11 @@ export const listAccountsAdclients: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsAdclients",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "adClients",
+  } as const,
 })) as any;
 
 export type ListAccountsAdclientsAdunitsError =
@@ -1547,7 +1551,7 @@ export const listAccountsAdclientsAdunits: API.PaginatedOperationMethod<
   ListAdUnitsResponse,
   ListAccountsAdclientsAdunitsError,
   GcpOpContext,
-  ListAdUnitsResponse
+  AdUnit
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(184, __c23, 0) as any as S.Schema<ListAccountsAdclientsAdunitsRequest>,
   output: __S(185, __c23, 1) as any as S.Schema<ListAdUnitsResponse>,
@@ -1557,7 +1561,7 @@ export const listAccountsAdclientsAdunits: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsAdclientsAdunits",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "adUnits" } as const,
 })) as any;
 
 export type ListAccountsAdclientsCustomchannelsError =
@@ -1571,7 +1575,7 @@ export const listAccountsAdclientsCustomchannels: API.PaginatedOperationMethod<
   ListCustomChannelsResponse,
   ListAccountsAdclientsCustomchannelsError,
   GcpOpContext,
-  ListCustomChannelsResponse
+  CustomChannel
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(200, __c25, 0) as any as S.Schema<ListAccountsAdclientsCustomchannelsRequest>,
   output: __S(209, __c26, 1) as any as S.Schema<ListCustomChannelsResponse>,
@@ -1581,7 +1585,11 @@ export const listAccountsAdclientsCustomchannels: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsAdclientsCustomchannels",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "customChannels",
+  } as const,
 })) as any;
 
 export type ListAccountsAdclientsUrlchannelsError =
@@ -1595,7 +1603,7 @@ export const listAccountsAdclientsUrlchannels: API.PaginatedOperationMethod<
   ListUrlChannelsResponse,
   ListAccountsAdclientsUrlchannelsError,
   GcpOpContext,
-  ListUrlChannelsResponse
+  UrlChannel
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(216, __c27, 0) as any as S.Schema<ListAccountsAdclientsUrlchannelsRequest>,
   output: __S(218, __c27, 2) as any as S.Schema<ListUrlChannelsResponse>,
@@ -1605,7 +1613,11 @@ export const listAccountsAdclientsUrlchannels: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsAdclientsUrlchannels",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "urlChannels",
+  } as const,
 })) as any;
 
 export type ListAccountsAlertsError = NotFound | Forbidden | InsufficientScopes | GcpOpError;
@@ -1651,7 +1663,7 @@ export const listAccountsPolicyIssues: API.PaginatedOperationMethod<
   ListPolicyIssuesResponse,
   ListAccountsPolicyIssuesError,
   GcpOpContext,
-  ListPolicyIssuesResponse
+  PolicyIssue
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(240, __c30, 0) as any as S.Schema<ListAccountsPolicyIssuesRequest>,
   output: __S(242, __c30, 2) as any as S.Schema<ListPolicyIssuesResponse>,
@@ -1661,7 +1673,11 @@ export const listAccountsPolicyIssues: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsPolicyIssues",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "policyIssues",
+  } as const,
 })) as any;
 
 export type ListAccountsReportsSavedError = NotFound | Forbidden | InsufficientScopes | GcpOpError;
@@ -1671,7 +1687,7 @@ export const listAccountsReportsSaved: API.PaginatedOperationMethod<
   ListSavedReportsResponse,
   ListAccountsReportsSavedError,
   GcpOpContext,
-  ListSavedReportsResponse
+  SavedReport
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(248, __c31, 0) as any as S.Schema<ListAccountsReportsSavedRequest>,
   output: __S(250, __c31, 2) as any as S.Schema<ListSavedReportsResponse>,
@@ -1681,7 +1697,11 @@ export const listAccountsReportsSaved: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsReportsSaved",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "savedReports",
+  } as const,
 })) as any;
 
 export type ListAccountsSitesError = NotFound | Forbidden | InsufficientScopes | GcpOpError;
@@ -1691,7 +1711,7 @@ export const listAccountsSites: API.PaginatedOperationMethod<
   ListSitesResponse,
   ListAccountsSitesError,
   GcpOpContext,
-  ListSitesResponse
+  Site
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(256, __c32, 0) as any as S.Schema<ListAccountsSitesRequest>,
   output: __S(258, __c32, 2) as any as S.Schema<ListSitesResponse>,
@@ -1701,7 +1721,7 @@ export const listAccountsSites: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsSites",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "sites" } as const,
 })) as any;
 
 export type ListChildAccountsAccountsError = NotFound | Forbidden | InsufficientScopes | GcpOpError;
@@ -1711,7 +1731,7 @@ export const listChildAccountsAccounts: API.PaginatedOperationMethod<
   ListChildAccountsResponse,
   ListChildAccountsAccountsError,
   GcpOpContext,
-  ListChildAccountsResponse
+  Account
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(264, __c33, 0) as any as S.Schema<ListChildAccountsAccountsRequest>,
   output: __S(265, __c33, 1) as any as S.Schema<ListChildAccountsResponse>,
@@ -1721,7 +1741,7 @@ export const listChildAccountsAccounts: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListChildAccountsAccounts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "accounts" } as const,
 })) as any;
 
 export type ListLinkedAdUnitsAccountsAdclientsCustomchannelsError =
@@ -1735,7 +1755,7 @@ export const listLinkedAdUnitsAccountsAdclientsCustomchannels: API.PaginatedOper
   ListLinkedAdUnitsResponse,
   ListLinkedAdUnitsAccountsAdclientsCustomchannelsError,
   GcpOpContext,
-  ListLinkedAdUnitsResponse
+  AdUnit
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     272,
@@ -1749,7 +1769,7 @@ export const listLinkedAdUnitsAccountsAdclientsCustomchannels: API.PaginatedOper
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListLinkedAdUnitsAccountsAdclientsCustomchannels",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "adUnits" } as const,
 })) as any;
 
 export type ListLinkedCustomChannelsAccountsAdclientsAdunitsError =
@@ -1763,7 +1783,7 @@ export const listLinkedCustomChannelsAccountsAdclientsAdunits: API.PaginatedOper
   ListLinkedCustomChannelsResponse,
   ListLinkedCustomChannelsAccountsAdclientsAdunitsError,
   GcpOpContext,
-  ListLinkedCustomChannelsResponse
+  CustomChannel
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     280,
@@ -1777,7 +1797,11 @@ export const listLinkedCustomChannelsAccountsAdclientsAdunits: API.PaginatedOper
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListLinkedCustomChannelsAccountsAdclientsAdunits",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "customChannels",
+  } as const,
 })) as any;
 
 export type PatchAccountsAdclientsAdunitsError =

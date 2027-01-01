@@ -349,7 +349,7 @@ export const listProjectsModels: API.PaginatedOperationMethod<
   ListModelsResponse,
   ListProjectsModelsError,
   GcpOpContext,
-  ListModelsResponse
+  Model
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(64, __c8, 0) as any as S.Schema<ListProjectsModelsRequest>,
   output: __S(66, __c8, 2) as any as S.Schema<ListModelsResponse>,
@@ -359,7 +359,7 @@ export const listProjectsModels: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsModels",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "models" } as const,
 })) as any;
 
 export type PatchProjectsModelsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;

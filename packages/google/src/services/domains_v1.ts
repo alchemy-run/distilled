@@ -1237,7 +1237,7 @@ export const getGoogleDomainsDnsRecordsProjectsLocationsRegistrations: API.Pagin
   RetrieveGoogleDomainsDnsRecordsResponse,
   GetGoogleDomainsDnsRecordsProjectsLocationsRegistrationsError,
   GcpOpContext,
-  RetrieveGoogleDomainsDnsRecordsResponse
+  ResourceRecordSet
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     0,
@@ -1251,7 +1251,7 @@ export const getGoogleDomainsDnsRecordsProjectsLocationsRegistrations: API.Pagin
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetGoogleDomainsDnsRecordsProjectsLocationsRegistrations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "rrset" } as const,
 })) as any;
 
 export type GetGoogleDomainsForwardingConfigProjectsLocationsRegistrationsError =
@@ -1307,7 +1307,7 @@ export const getImportableDomainsProjectsLocationsRegistrations: API.PaginatedOp
   RetrieveImportableDomainsResponse,
   GetImportableDomainsProjectsLocationsRegistrationsError,
   GcpOpContext,
-  RetrieveImportableDomainsResponse
+  Domain
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     64,
@@ -1321,7 +1321,7 @@ export const getImportableDomainsProjectsLocationsRegistrations: API.PaginatedOp
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetImportableDomainsProjectsLocationsRegistrations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "domains" } as const,
 })) as any;
 
 export type GetProjectsLocationsError = NotFound | Forbidden | GcpOpError;
@@ -1485,7 +1485,7 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   ListLocationsResponse,
   ListProjectsLocationsError,
   GcpOpContext,
-  ListLocationsResponse
+  Location
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(272, __c17, 0) as any as S.Schema<ListProjectsLocationsRequest>,
   output: __S(274, __c17, 2) as any as S.Schema<ListLocationsResponse>,
@@ -1495,7 +1495,11 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "locations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsOperationsError = NotFound | Forbidden | GcpOpError;
@@ -1505,7 +1509,7 @@ export const listProjectsLocationsOperations: API.PaginatedOperationMethod<
   ListOperationsResponse,
   ListProjectsLocationsOperationsError,
   GcpOpContext,
-  ListOperationsResponse
+  Operation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(288, __c18, 0) as any as S.Schema<ListProjectsLocationsOperationsRequest>,
   output: __S(290, __c18, 2) as any as S.Schema<ListOperationsResponse>,
@@ -1515,7 +1519,11 @@ export const listProjectsLocationsOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsRegistrationsError = NotFound | Forbidden | GcpOpError;
@@ -1525,7 +1533,7 @@ export const listProjectsLocationsRegistrations: API.PaginatedOperationMethod<
   ListRegistrationsResponse,
   ListProjectsLocationsRegistrationsError,
   GcpOpContext,
-  ListRegistrationsResponse
+  Registration
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(304, __c19, 0) as any as S.Schema<ListProjectsLocationsRegistrationsRequest>,
   output: __S(306, __c19, 2) as any as S.Schema<ListRegistrationsResponse>,
@@ -1535,7 +1543,11 @@ export const listProjectsLocationsRegistrations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsRegistrations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "registrations",
+  } as const,
 })) as any;
 
 export type PatchProjectsLocationsRegistrationsError =

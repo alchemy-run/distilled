@@ -38,11 +38,13 @@ export interface CreateNotificationDestinationRequest {
   /** Address to send notifications to. Required for a `custom-email` destination. */
   email?: string | undefined;
 }
+/** Kind of destination: a channel of a connected Slack workspace. */
+export type SlackNotificationDestinationType = "slack";
 export interface SlackNotificationDestination {
   /** Unique destination ID. */
   id: string;
   /** Kind of destination: a channel of a connected Slack workspace. */
-  type: string;
+  type: SlackNotificationDestinationType;
   /** When the destination was connected. ISO-8601. */
   createdAt: string;
   /** Slack channel notifications are posted to. Absent when the stored connection records no channel. */
@@ -50,11 +52,13 @@ export interface SlackNotificationDestination {
   /** Slack workspace domain the channel belongs to, such as `acme` for acme.slack.com. Present only when the stored connection records the workspace. A channel name is unique inside one workspace only, so two connected workspaces can each hold a channel of the same name. */
   workspace?: string | undefined;
 }
+/** Kind of destination: an email address added to the organization. */
+export type CustomEmailNotificationDestinationType = "custom-email";
 export interface CustomEmailNotificationDestination {
   /** Unique destination ID. */
   id: string;
   /** Kind of destination: an email address added to the organization. */
-  type: string;
+  type: CustomEmailNotificationDestinationType;
   /** When the destination was added. ISO-8601. */
   createdAt: string;
   /** Address notifications are sent to. Absent when the stored destination records no address. */

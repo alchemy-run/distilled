@@ -182,7 +182,7 @@ export const listAccountsLimits: API.PaginatedOperationMethod<
   ListAccountLimitsResponse,
   ListAccountsLimitsError,
   GcpOpContext,
-  ListAccountLimitsResponse
+  AccountLimit
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(16, __c2, 0) as any as S.Schema<ListAccountsLimitsRequest>,
   output: __S(18, __c2, 2) as any as S.Schema<ListAccountLimitsResponse>,
@@ -192,7 +192,11 @@ export const listAccountsLimits: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsLimits",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "accountLimits",
+  } as const,
 })) as any;
 
 export type ListAccountsQuotasError = NotFound | Forbidden | GcpOpError;
@@ -202,7 +206,7 @@ export const listAccountsQuotas: API.PaginatedOperationMethod<
   ListQuotaGroupsResponse,
   ListAccountsQuotasError,
   GcpOpContext,
-  ListQuotaGroupsResponse
+  QuotaGroup
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(24, __c3, 0) as any as S.Schema<ListAccountsQuotasRequest>,
   output: __S(29, __c3, 5) as any as S.Schema<ListQuotaGroupsResponse>,
@@ -212,7 +216,11 @@ export const listAccountsQuotas: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsQuotas",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "quotaGroups",
+  } as const,
 })) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.

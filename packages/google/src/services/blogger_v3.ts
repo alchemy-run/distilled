@@ -578,7 +578,7 @@ export interface CommentList {
   /** The kind of this entry. Always blogger#commentList. */
   kind?: string | undefined;
   /** The List of Comments for a Post. */
-  items: CommentList_;
+  items?: CommentList_ | undefined;
   /** Pagination token to fetch the next page, if one exists. */
   nextPageToken?: string | undefined;
   /** Pagination token to fetch the previous page, if one exists. */
@@ -643,7 +643,7 @@ export interface ListPagesRequest {
 export type PageList_ = Array<Page>;
 export interface PageList {
   /** The list of Pages for a Blog. */
-  items: PageList_;
+  items?: PageList_ | undefined;
   /** Etag of the response. */
   etag?: string | undefined;
   /** The kind of this entity. Always blogger#pageList. */
@@ -683,7 +683,7 @@ export interface PostList {
   /** Etag of the response. */
   etag?: string | undefined;
   /** The list of Posts for this Blog. */
-  items: PostList_;
+  items?: PostList_ | undefined;
 }
 export type ListPostUserInfosViewEnum = "VIEW_TYPE_UNSPECIFIED" | "READER" | "AUTHOR" | "ADMIN";
 export type ListPostUserInfosStatusEnum = "LIVE" | "DRAFT" | "SCHEDULED" | "SOFT_TRASHED";
@@ -707,7 +707,7 @@ export interface ListPostUserInfosRequest {
 export type PostUserInfoList = Array<PostUserInfo>;
 export interface PostUserInfosList {
   /** The list of Posts with User information for the post, for this Blog. */
-  items: PostUserInfoList;
+  items?: PostUserInfoList | undefined;
   /** The kind of this entity. Always blogger#postList. */
   kind?: string | undefined;
   /** Pagination token to fetch the next page, if one exists. */
@@ -1711,7 +1711,7 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          items: __S(320, __c40, 0),
+          items: S.optional(__S(320, __c40, 0)),
           nextPageToken: S.optional(S.String),
           prevPageToken: S.optional(S.String),
           etag: S.optional(S.String),
@@ -1802,7 +1802,7 @@ function __c17(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(137, __c17, 1),
+          items: S.optional(__S(137, __c17, 1)),
           etag: S.optional(S.String),
           kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
@@ -1847,7 +1847,7 @@ function __c19(j: number): any {
           prevPageToken: S.optional(S.String),
           nextPageToken: S.optional(S.String),
           etag: S.optional(S.String),
-          items: __S(352, __c44, 0),
+          items: S.optional(__S(352, __c44, 0)),
         }),
       ).annotate({ identifier: "PostList" });
   }
@@ -1882,7 +1882,7 @@ function __c20(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(161, __c20, 1),
+          items: S.optional(__S(161, __c20, 1)),
           kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
         }),

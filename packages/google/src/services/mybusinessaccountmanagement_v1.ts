@@ -561,7 +561,7 @@ export const listAccounts: API.PaginatedOperationMethod<
   ListAccountsResponse,
   ListAccountsError,
   GcpOpContext,
-  ListAccountsResponse
+  Account
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(16, __c2, 0) as any as S.Schema<ListAccountsRequest>,
   output: __S(18, __c2, 2) as any as S.Schema<ListAccountsResponse>,
@@ -571,7 +571,7 @@ export const listAccounts: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccounts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "accounts" } as const,
 })) as any;
 
 export type ListAccountsAdminsError = NotFound | Forbidden | GcpOpError;

@@ -780,7 +780,7 @@ export interface Events {
   /** Token used to access the next page of this result. Omitted if no further results are available, in which case nextSyncToken is provided. */
   nextPageToken?: string | undefined;
   /** List of events on the calendar. */
-  items: EventList;
+  items?: EventList | undefined;
 }
 export interface ListAclRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -807,7 +807,7 @@ export interface Acl {
   /** Token used to access the next page of this result. Omitted if no further results are available, in which case nextSyncToken is provided. */
   nextPageToken?: string | undefined;
   /** List of rules on the access control list. */
-  items: AclRuleList;
+  items?: AclRuleList | undefined;
 }
 export type ListCalendarListMinAccessRoleEnum =
   | "freeBusyReader"
@@ -844,7 +844,7 @@ export interface CalendarList {
   /** Token used at a later point in time to retrieve only the entries that have changed since this result was returned. Omitted if further results are available, in which case nextPageToken is provided. */
   nextSyncToken?: string | undefined;
   /** Calendars that are present on the user's calendar list. */
-  items: CalendarListEntryList;
+  items?: CalendarListEntryList | undefined;
 }
 export type ListEventsEventTypesEnum =
   | "birthday"
@@ -910,7 +910,7 @@ export interface ListSettingsRequest {
 export type SettingList = Array<Setting>;
 export interface Settings {
   /** List of user settings. */
-  items: SettingList;
+  items?: SettingList | undefined;
   /** Token used to access the next page of this result. Omitted if no further results are available, in which case nextSyncToken is provided. */
   nextPageToken?: string | undefined;
   /** Token used at a later point in time to retrieve only the entries that have changed since this result was returned. Omitted if further results are available, in which case nextPageToken is provided. */
@@ -2592,7 +2592,7 @@ function __c19(j: number): any {
           accessRole: S.optional(S.String),
           kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
-          items: __S(608, __c19, 0),
+          items: S.optional(__S(608, __c19, 0)),
         }),
       ).annotate({ identifier: "Events" });
   }
@@ -2625,7 +2625,7 @@ function __c20(j: number): any {
           nextSyncToken: S.optional(S.String),
           kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
-          items: __S(641, __c20, 1),
+          items: S.optional(__S(641, __c20, 1)),
         }),
       ).annotate({ identifier: "Acl" });
   }
@@ -2660,7 +2660,7 @@ function __c21(j: number): any {
           etag: S.optional(S.String),
           kind: S.optional(S.String),
           nextSyncToken: S.optional(S.String),
-          items: __S(673, __c21, 1),
+          items: S.optional(__S(673, __c21, 1)),
         }),
       ).annotate({ identifier: "CalendarList" });
   }
@@ -2728,7 +2728,7 @@ function __c24(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(769, __c24, 1),
+          items: S.optional(__S(769, __c24, 1)),
           nextPageToken: S.optional(S.String),
           nextSyncToken: S.optional(S.String),
           kind: S.optional(S.String),

@@ -507,7 +507,7 @@ export const listAccountsDataSources: API.PaginatedOperationMethod<
   ListDataSourcesResponse,
   ListAccountsDataSourcesError,
   GcpOpContext,
-  ListDataSourcesResponse
+  DataSource
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(128, __c8, 0) as any as S.Schema<ListAccountsDataSourcesRequest>,
   output: __S(130, __c8, 2) as any as S.Schema<ListDataSourcesResponse>,
@@ -517,7 +517,11 @@ export const listAccountsDataSources: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsDataSources",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "dataSources",
+  } as const,
 })) as any;
 
 export type PatchAccountsDataSourcesError =

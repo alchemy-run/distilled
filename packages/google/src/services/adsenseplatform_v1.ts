@@ -490,7 +490,7 @@ export const listPlatformsAccounts: API.PaginatedOperationMethod<
   ListAccountsResponse,
   ListPlatformsAccountsError,
   GcpOpContext,
-  ListAccountsResponse
+  Account
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(8, __c2, 0) as any as S.Schema<ListPlatformsAccountsRequest>,
   output: __S(10, __c2, 2) as any as S.Schema<ListAccountsResponse>,
@@ -500,7 +500,7 @@ export const listPlatformsAccounts: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPlatformsAccounts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "accounts" } as const,
 })) as any;
 
 export type ListPlatformsAccountsSitesError =
@@ -514,7 +514,7 @@ export const listPlatformsAccountsSites: API.PaginatedOperationMethod<
   ListSitesResponse,
   ListPlatformsAccountsSitesError,
   GcpOpContext,
-  ListSitesResponse
+  Site
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(12, __c3, 0) as any as S.Schema<ListPlatformsAccountsSitesRequest>,
   output: __S(14, __c3, 2) as any as S.Schema<ListSitesResponse>,
@@ -524,7 +524,7 @@ export const listPlatformsAccountsSites: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPlatformsAccountsSites",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "sites" } as const,
 })) as any;
 
 export type LookupPlatformsAccountsError = NotFound | Forbidden | InsufficientScopes | GcpOpError;

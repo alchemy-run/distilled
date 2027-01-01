@@ -777,12 +777,13 @@ export type BatchSearchLinkProcessesProjectsLocationsError =
   | Conflict
   | GcpOpError;
 /** Retrieve information about LineageProcesses associated with specific links. LineageProcesses are transformation pipelines that result in data flowing from **source** to **target** assets. Links between assets represent this operation. If you have specific link names, you can use this method to verify which LineageProcesses contribute to creating those links. See the SearchLinks method for more information on how to retrieve link name. You can retrieve the LineageProcess information in every project where you have the `datalineage.events.get` permission. The project provided in the URL is used for Billing and Quota. */
-export const batchSearchLinkProcessesProjectsLocations: API.OperationMethod<
+export const batchSearchLinkProcessesProjectsLocations: API.PaginatedOperationMethod<
   BatchSearchLinkProcessesProjectsLocationsRequest,
   GoogleCloudDatacatalogLineageV1BatchSearchLinkProcessesResponse,
   BatchSearchLinkProcessesProjectsLocationsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudDatacatalogLineageV1ProcessLinks
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(401, __c25, 1) as any as S.Schema<BatchSearchLinkProcessesProjectsLocationsRequest>,
   output: __S(
     406,
@@ -795,7 +796,12 @@ export const batchSearchLinkProcessesProjectsLocations: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "BatchSearchLinkProcessesProjectsLocations",
-}));
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "processLinks",
+  } as const,
+})) as any;
 
 export type CancelProjectsLocationsOperationsError =
   | NotFound
@@ -1138,7 +1144,7 @@ export const listProjectsLocationsOperations: API.PaginatedOperationMethod<
   GoogleLongrunningListOperationsResponse,
   ListProjectsLocationsOperationsError,
   GcpOpContext,
-  GoogleLongrunningListOperationsResponse
+  GoogleLongrunningOperation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(192, __c12, 0) as any as S.Schema<ListProjectsLocationsOperationsRequest>,
   output: __S(194, __c12, 2) as any as S.Schema<GoogleLongrunningListOperationsResponse>,
@@ -1148,7 +1154,11 @@ export const listProjectsLocationsOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsProcessesError = NotFound | Forbidden | GcpOpError;
@@ -1158,7 +1168,7 @@ export const listProjectsLocationsProcesses: API.PaginatedOperationMethod<
   GoogleCloudDatacatalogLineageV1ListProcessesResponse,
   ListProjectsLocationsProcessesError,
   GcpOpContext,
-  GoogleCloudDatacatalogLineageV1ListProcessesResponse
+  GoogleCloudDatacatalogLineageV1Process
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(208, __c13, 0) as any as S.Schema<ListProjectsLocationsProcessesRequest>,
   output: __S(
@@ -1172,7 +1182,11 @@ export const listProjectsLocationsProcesses: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsProcesses",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "processes",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsProcessesRunsError = NotFound | Forbidden | GcpOpError;
@@ -1182,7 +1196,7 @@ export const listProjectsLocationsProcessesRuns: API.PaginatedOperationMethod<
   GoogleCloudDatacatalogLineageV1ListRunsResponse,
   ListProjectsLocationsProcessesRunsError,
   GcpOpContext,
-  GoogleCloudDatacatalogLineageV1ListRunsResponse
+  GoogleCloudDatacatalogLineageV1Run
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(224, __c14, 0) as any as S.Schema<ListProjectsLocationsProcessesRunsRequest>,
   output: __S(226, __c14, 2) as any as S.Schema<GoogleCloudDatacatalogLineageV1ListRunsResponse>,
@@ -1192,7 +1206,7 @@ export const listProjectsLocationsProcessesRuns: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsProcessesRuns",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "runs" } as const,
 })) as any;
 
 export type ListProjectsLocationsProcessesRunsLineageEventsError =
@@ -1205,7 +1219,7 @@ export const listProjectsLocationsProcessesRunsLineageEvents: API.PaginatedOpera
   GoogleCloudDatacatalogLineageV1ListLineageEventsResponse,
   ListProjectsLocationsProcessesRunsLineageEventsError,
   GcpOpContext,
-  GoogleCloudDatacatalogLineageV1ListLineageEventsResponse
+  GoogleCloudDatacatalogLineageV1LineageEvent
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     240,
@@ -1223,7 +1237,11 @@ export const listProjectsLocationsProcessesRunsLineageEvents: API.PaginatedOpera
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsProcessesRunsLineageEvents",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "lineageEvents",
+  } as const,
 })) as any;
 
 export type PatchFoldersLocationsConfigError =
@@ -1414,12 +1432,13 @@ export type SearchLinksProjectsLocationsError =
   | Conflict
   | GcpOpError;
 /** Retrieve a list of links connected to a specific asset. Links represent the data flow between **source** (upstream) and **target** (downstream) assets in transformation pipelines. Links are stored in the same project as the Lineage Events that create them. You can retrieve links in every project where you have the `datalineage.events.get` permission. The project provided in the URL is used for Billing and Quota. */
-export const searchLinksProjectsLocations: API.OperationMethod<
+export const searchLinksProjectsLocations: API.PaginatedOperationMethod<
   SearchLinksProjectsLocationsRequest,
   GoogleCloudDatacatalogLineageV1SearchLinksResponse,
   SearchLinksProjectsLocationsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudDatacatalogLineageV1Link
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(385, __c24, 1) as any as S.Schema<SearchLinksProjectsLocationsRequest>,
   output: __S(388, __c24, 4) as any as S.Schema<GoogleCloudDatacatalogLineageV1SearchLinksResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -1428,7 +1447,8 @@ export const searchLinksProjectsLocations: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchLinksProjectsLocations",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "links" } as const,
+})) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {

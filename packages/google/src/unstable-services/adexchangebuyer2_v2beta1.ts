@@ -2969,7 +2969,7 @@ export const listAccountsClients: API.PaginatedOperationMethod<
   ListClientsResponse,
   ListAccountsClientsError,
   GcpOpContext,
-  ListClientsResponse
+  Client
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(896, __c28, 0) as any as S.Schema<ListAccountsClientsRequest>,
   output: __S(898, __c28, 2) as any as S.Schema<ListClientsResponse>,
@@ -2979,7 +2979,7 @@ export const listAccountsClients: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsClients",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "clients" } as const,
 })) as any;
 
 export type ListAccountsClientsInvitationsError =
@@ -2993,7 +2993,7 @@ export const listAccountsClientsInvitations: API.PaginatedOperationMethod<
   ListClientUserInvitationsResponse,
   ListAccountsClientsInvitationsError,
   GcpOpContext,
-  ListClientUserInvitationsResponse
+  ClientUserInvitation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(928, __c29, 0) as any as S.Schema<ListAccountsClientsInvitationsRequest>,
   output: __S(930, __c29, 2) as any as S.Schema<ListClientUserInvitationsResponse>,
@@ -3003,7 +3003,11 @@ export const listAccountsClientsInvitations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsClientsInvitations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "invitations",
+  } as const,
 })) as any;
 
 export type ListAccountsClientsUsersError = NotFound | Forbidden | InsufficientScopes | GcpOpError;
@@ -3013,7 +3017,7 @@ export const listAccountsClientsUsers: API.PaginatedOperationMethod<
   ListClientUsersResponse,
   ListAccountsClientsUsersError,
   GcpOpContext,
-  ListClientUsersResponse
+  ClientUser
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(960, __c30, 0) as any as S.Schema<ListAccountsClientsUsersRequest>,
   output: __S(962, __c30, 2) as any as S.Schema<ListClientUsersResponse>,
@@ -3023,7 +3027,7 @@ export const listAccountsClientsUsers: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsClientsUsers",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "users" } as const,
 })) as any;
 
 export type ListAccountsCreativesError = NotFound | Forbidden | InsufficientScopes | GcpOpError;
@@ -3033,7 +3037,7 @@ export const listAccountsCreatives: API.PaginatedOperationMethod<
   ListCreativesResponse,
   ListAccountsCreativesError,
   GcpOpContext,
-  ListCreativesResponse
+  Creative
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(992, __c31, 0) as any as S.Schema<ListAccountsCreativesRequest>,
   output: __S(994, __c31, 2) as any as S.Schema<ListCreativesResponse>,
@@ -3043,7 +3047,11 @@ export const listAccountsCreatives: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsCreatives",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "creatives",
+  } as const,
 })) as any;
 
 export type ListAccountsCreativesDealAssociationsError =
@@ -3057,7 +3065,7 @@ export const listAccountsCreativesDealAssociations: API.PaginatedOperationMethod
   ListDealAssociationsResponse,
   ListAccountsCreativesDealAssociationsError,
   GcpOpContext,
-  ListDealAssociationsResponse
+  CreativeDealAssociation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1024, __c32, 0) as any as S.Schema<ListAccountsCreativesDealAssociationsRequest>,
   output: __S(1026, __c32, 2) as any as S.Schema<ListDealAssociationsResponse>,
@@ -3067,7 +3075,11 @@ export const listAccountsCreativesDealAssociations: API.PaginatedOperationMethod
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsCreativesDealAssociations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "associations",
+  } as const,
 })) as any;
 
 export type ListAccountsFinalizedProposalsError =
@@ -3081,7 +3093,7 @@ export const listAccountsFinalizedProposals: API.PaginatedOperationMethod<
   ListProposalsResponse,
   ListAccountsFinalizedProposalsError,
   GcpOpContext,
-  ListProposalsResponse
+  Proposal
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1056, __c33, 0) as any as S.Schema<ListAccountsFinalizedProposalsRequest>,
   output: __S(1089, __c34, 1) as any as S.Schema<ListProposalsResponse>,
@@ -3091,7 +3103,11 @@ export const listAccountsFinalizedProposals: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsFinalizedProposals",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "proposals",
+  } as const,
 })) as any;
 
 export type ListAccountsProductsError = NotFound | Forbidden | InsufficientScopes | GcpOpError;
@@ -3101,7 +3117,7 @@ export const listAccountsProducts: API.PaginatedOperationMethod<
   ListProductsResponse,
   ListAccountsProductsError,
   GcpOpContext,
-  ListProductsResponse
+  Product
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1120, __c35, 0) as any as S.Schema<ListAccountsProductsRequest>,
   output: __S(1122, __c35, 2) as any as S.Schema<ListProductsResponse>,
@@ -3111,7 +3127,7 @@ export const listAccountsProducts: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsProducts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "products" } as const,
 })) as any;
 
 export type ListAccountsProposalsError = NotFound | Forbidden | InsufficientScopes | GcpOpError;
@@ -3121,7 +3137,7 @@ export const listAccountsProposals: API.PaginatedOperationMethod<
   ListProposalsResponse,
   ListAccountsProposalsError,
   GcpOpContext,
-  ListProposalsResponse
+  Proposal
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1152, __c36, 0) as any as S.Schema<ListAccountsProposalsRequest>,
   output: __S(1089, __c34, 1) as any as S.Schema<ListProposalsResponse>,
@@ -3131,7 +3147,11 @@ export const listAccountsProposals: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsProposals",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "proposals",
+  } as const,
 })) as any;
 
 export type ListAccountsPublisherProfilesError =
@@ -3145,7 +3165,7 @@ export const listAccountsPublisherProfiles: API.PaginatedOperationMethod<
   ListPublisherProfilesResponse,
   ListAccountsPublisherProfilesError,
   GcpOpContext,
-  ListPublisherProfilesResponse
+  PublisherProfile
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1184, __c37, 0) as any as S.Schema<ListAccountsPublisherProfilesRequest>,
   output: __S(1186, __c37, 2) as any as S.Schema<ListPublisherProfilesResponse>,
@@ -3155,7 +3175,11 @@ export const listAccountsPublisherProfiles: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsPublisherProfiles",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "publisherProfiles",
+  } as const,
 })) as any;
 
 export type ListBiddersAccountsFilterSetsError =
@@ -3169,7 +3193,7 @@ export const listBiddersAccountsFilterSets: API.PaginatedOperationMethod<
   ListFilterSetsResponse,
   ListBiddersAccountsFilterSetsError,
   GcpOpContext,
-  ListFilterSetsResponse
+  FilterSet
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1216, __c38, 0) as any as S.Schema<ListBiddersAccountsFilterSetsRequest>,
   output: __S(1249, __c39, 1) as any as S.Schema<ListFilterSetsResponse>,
@@ -3179,7 +3203,11 @@ export const listBiddersAccountsFilterSets: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBiddersAccountsFilterSets",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "filterSets",
+  } as const,
 })) as any;
 
 export type ListBiddersAccountsFilterSetsBidMetricsError =
@@ -3193,7 +3221,7 @@ export const listBiddersAccountsFilterSetsBidMetrics: API.PaginatedOperationMeth
   ListBidMetricsResponse,
   ListBiddersAccountsFilterSetsBidMetricsError,
   GcpOpContext,
-  ListBidMetricsResponse
+  BidMetricsRow
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1280, __c40, 0) as any as S.Schema<ListBiddersAccountsFilterSetsBidMetricsRequest>,
   output: __S(1346, __c42, 2) as any as S.Schema<ListBidMetricsResponse>,
@@ -3203,7 +3231,11 @@ export const listBiddersAccountsFilterSetsBidMetrics: API.PaginatedOperationMeth
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBiddersAccountsFilterSetsBidMetrics",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "bidMetricsRows",
+  } as const,
 })) as any;
 
 export type ListBiddersAccountsFilterSetsBidResponseErrorsError =
@@ -3217,7 +3249,7 @@ export const listBiddersAccountsFilterSetsBidResponseErrors: API.PaginatedOperat
   ListBidResponseErrorsResponse,
   ListBiddersAccountsFilterSetsBidResponseErrorsError,
   GcpOpContext,
-  ListBidResponseErrorsResponse
+  CalloutStatusRow
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     1376,
@@ -3231,7 +3263,11 @@ export const listBiddersAccountsFilterSetsBidResponseErrors: API.PaginatedOperat
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBiddersAccountsFilterSetsBidResponseErrors",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "calloutStatusRows",
+  } as const,
 })) as any;
 
 export type ListBiddersAccountsFilterSetsBidResponsesWithoutBidsError =
@@ -3245,7 +3281,7 @@ export const listBiddersAccountsFilterSetsBidResponsesWithoutBids: API.Paginated
   ListBidResponsesWithoutBidsResponse,
   ListBiddersAccountsFilterSetsBidResponsesWithoutBidsError,
   GcpOpContext,
-  ListBidResponsesWithoutBidsResponse
+  BidResponseWithoutBidsStatusRow
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     1440,
@@ -3259,7 +3295,11 @@ export const listBiddersAccountsFilterSetsBidResponsesWithoutBids: API.Paginated
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBiddersAccountsFilterSetsBidResponsesWithoutBids",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "bidResponseWithoutBidsStatusRows",
+  } as const,
 })) as any;
 
 export type ListBiddersAccountsFilterSetsFilteredBidRequestsError =
@@ -3273,7 +3313,7 @@ export const listBiddersAccountsFilterSetsFilteredBidRequests: API.PaginatedOper
   ListFilteredBidRequestsResponse,
   ListBiddersAccountsFilterSetsFilteredBidRequestsError,
   GcpOpContext,
-  ListFilteredBidRequestsResponse
+  CalloutStatusRow
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     1504,
@@ -3287,7 +3327,11 @@ export const listBiddersAccountsFilterSetsFilteredBidRequests: API.PaginatedOper
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBiddersAccountsFilterSetsFilteredBidRequests",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "calloutStatusRows",
+  } as const,
 })) as any;
 
 export type ListBiddersAccountsFilterSetsFilteredBidsError =
@@ -3301,7 +3345,7 @@ export const listBiddersAccountsFilterSetsFilteredBids: API.PaginatedOperationMe
   ListFilteredBidsResponse,
   ListBiddersAccountsFilterSetsFilteredBidsError,
   GcpOpContext,
-  ListFilteredBidsResponse
+  CreativeStatusRow
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1536, __c48, 0) as any as S.Schema<ListBiddersAccountsFilterSetsFilteredBidsRequest>,
   output: __S(1600, __c50, 0) as any as S.Schema<ListFilteredBidsResponse>,
@@ -3311,7 +3355,11 @@ export const listBiddersAccountsFilterSetsFilteredBids: API.PaginatedOperationMe
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBiddersAccountsFilterSetsFilteredBids",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "creativeStatusRows",
+  } as const,
 })) as any;
 
 export type ListBiddersAccountsFilterSetsFilteredBidsCreativesError =
@@ -3325,7 +3373,7 @@ export const listBiddersAccountsFilterSetsFilteredBidsCreatives: API.PaginatedOp
   ListCreativeStatusBreakdownByCreativeResponse,
   ListBiddersAccountsFilterSetsFilteredBidsCreativesError,
   GcpOpContext,
-  ListCreativeStatusBreakdownByCreativeResponse
+  FilteredBidCreativeRow
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     1632,
@@ -3339,7 +3387,11 @@ export const listBiddersAccountsFilterSetsFilteredBidsCreatives: API.PaginatedOp
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBiddersAccountsFilterSetsFilteredBidsCreatives",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "filteredBidCreativeRows",
+  } as const,
 })) as any;
 
 export type ListBiddersAccountsFilterSetsFilteredBidsDetailsError =
@@ -3353,7 +3405,7 @@ export const listBiddersAccountsFilterSetsFilteredBidsDetails: API.PaginatedOper
   ListCreativeStatusBreakdownByDetailResponse,
   ListBiddersAccountsFilterSetsFilteredBidsDetailsError,
   GcpOpContext,
-  ListCreativeStatusBreakdownByDetailResponse
+  FilteredBidDetailRow
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     1696,
@@ -3367,7 +3419,11 @@ export const listBiddersAccountsFilterSetsFilteredBidsDetails: API.PaginatedOper
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBiddersAccountsFilterSetsFilteredBidsDetails",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "filteredBidDetailRows",
+  } as const,
 })) as any;
 
 export type ListBiddersAccountsFilterSetsImpressionMetricsError =
@@ -3381,7 +3437,7 @@ export const listBiddersAccountsFilterSetsImpressionMetrics: API.PaginatedOperat
   ListImpressionMetricsResponse,
   ListBiddersAccountsFilterSetsImpressionMetricsError,
   GcpOpContext,
-  ListImpressionMetricsResponse
+  ImpressionMetricsRow
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     1760,
@@ -3395,7 +3451,11 @@ export const listBiddersAccountsFilterSetsImpressionMetrics: API.PaginatedOperat
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBiddersAccountsFilterSetsImpressionMetrics",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "impressionMetricsRows",
+  } as const,
 })) as any;
 
 export type ListBiddersAccountsFilterSetsLosingBidsError =
@@ -3409,7 +3469,7 @@ export const listBiddersAccountsFilterSetsLosingBids: API.PaginatedOperationMeth
   ListLosingBidsResponse,
   ListBiddersAccountsFilterSetsLosingBidsError,
   GcpOpContext,
-  ListLosingBidsResponse
+  CreativeStatusRow
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1824, __c57, 0) as any as S.Schema<ListBiddersAccountsFilterSetsLosingBidsRequest>,
   output: __S(1856, __c58, 0) as any as S.Schema<ListLosingBidsResponse>,
@@ -3419,7 +3479,11 @@ export const listBiddersAccountsFilterSetsLosingBids: API.PaginatedOperationMeth
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBiddersAccountsFilterSetsLosingBids",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "creativeStatusRows",
+  } as const,
 })) as any;
 
 export type ListBiddersAccountsFilterSetsNonBillableWinningBidsError =
@@ -3433,7 +3497,7 @@ export const listBiddersAccountsFilterSetsNonBillableWinningBids: API.PaginatedO
   ListNonBillableWinningBidsResponse,
   ListBiddersAccountsFilterSetsNonBillableWinningBidsError,
   GcpOpContext,
-  ListNonBillableWinningBidsResponse
+  NonBillableWinningBidStatusRow
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     1888,
@@ -3447,7 +3511,11 @@ export const listBiddersAccountsFilterSetsNonBillableWinningBids: API.PaginatedO
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBiddersAccountsFilterSetsNonBillableWinningBids",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "nonBillableWinningBidStatusRows",
+  } as const,
 })) as any;
 
 export type ListBiddersFilterSetsError = NotFound | Forbidden | InsufficientScopes | GcpOpError;
@@ -3457,7 +3525,7 @@ export const listBiddersFilterSets: API.PaginatedOperationMethod<
   ListFilterSetsResponse,
   ListBiddersFilterSetsError,
   GcpOpContext,
-  ListFilterSetsResponse
+  FilterSet
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2208, __c69, 0) as any as S.Schema<ListBiddersFilterSetsRequest>,
   output: __S(1249, __c39, 1) as any as S.Schema<ListFilterSetsResponse>,
@@ -3467,7 +3535,11 @@ export const listBiddersFilterSets: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBiddersFilterSets",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "filterSets",
+  } as const,
 })) as any;
 
 export type ListBiddersFilterSetsBidMetricsError =
@@ -3481,7 +3553,7 @@ export const listBiddersFilterSetsBidMetrics: API.PaginatedOperationMethod<
   ListBidMetricsResponse,
   ListBiddersFilterSetsBidMetricsError,
   GcpOpContext,
-  ListBidMetricsResponse
+  BidMetricsRow
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2240, __c70, 0) as any as S.Schema<ListBiddersFilterSetsBidMetricsRequest>,
   output: __S(1346, __c42, 2) as any as S.Schema<ListBidMetricsResponse>,
@@ -3491,7 +3563,11 @@ export const listBiddersFilterSetsBidMetrics: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBiddersFilterSetsBidMetrics",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "bidMetricsRows",
+  } as const,
 })) as any;
 
 export type ListBiddersFilterSetsBidResponseErrorsError =
@@ -3505,7 +3581,7 @@ export const listBiddersFilterSetsBidResponseErrors: API.PaginatedOperationMetho
   ListBidResponseErrorsResponse,
   ListBiddersFilterSetsBidResponseErrorsError,
   GcpOpContext,
-  ListBidResponseErrorsResponse
+  CalloutStatusRow
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2272, __c71, 0) as any as S.Schema<ListBiddersFilterSetsBidResponseErrorsRequest>,
   output: __S(1410, __c44, 2) as any as S.Schema<ListBidResponseErrorsResponse>,
@@ -3515,7 +3591,11 @@ export const listBiddersFilterSetsBidResponseErrors: API.PaginatedOperationMetho
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBiddersFilterSetsBidResponseErrors",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "calloutStatusRows",
+  } as const,
 })) as any;
 
 export type ListBiddersFilterSetsBidResponsesWithoutBidsError =
@@ -3529,7 +3609,7 @@ export const listBiddersFilterSetsBidResponsesWithoutBids: API.PaginatedOperatio
   ListBidResponsesWithoutBidsResponse,
   ListBiddersFilterSetsBidResponsesWithoutBidsError,
   GcpOpContext,
-  ListBidResponsesWithoutBidsResponse
+  BidResponseWithoutBidsStatusRow
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     2304,
@@ -3543,7 +3623,11 @@ export const listBiddersFilterSetsBidResponsesWithoutBids: API.PaginatedOperatio
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBiddersFilterSetsBidResponsesWithoutBids",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "bidResponseWithoutBidsStatusRows",
+  } as const,
 })) as any;
 
 export type ListBiddersFilterSetsFilteredBidRequestsError =
@@ -3557,7 +3641,7 @@ export const listBiddersFilterSetsFilteredBidRequests: API.PaginatedOperationMet
   ListFilteredBidRequestsResponse,
   ListBiddersFilterSetsFilteredBidRequestsError,
   GcpOpContext,
-  ListFilteredBidRequestsResponse
+  CalloutStatusRow
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2336, __c73, 0) as any as S.Schema<ListBiddersFilterSetsFilteredBidRequestsRequest>,
   output: __S(1410, __c44, 2) as any as S.Schema<ListFilteredBidRequestsResponse>,
@@ -3567,7 +3651,11 @@ export const listBiddersFilterSetsFilteredBidRequests: API.PaginatedOperationMet
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBiddersFilterSetsFilteredBidRequests",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "calloutStatusRows",
+  } as const,
 })) as any;
 
 export type ListBiddersFilterSetsFilteredBidsError =
@@ -3581,7 +3669,7 @@ export const listBiddersFilterSetsFilteredBids: API.PaginatedOperationMethod<
   ListFilteredBidsResponse,
   ListBiddersFilterSetsFilteredBidsError,
   GcpOpContext,
-  ListFilteredBidsResponse
+  CreativeStatusRow
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2368, __c74, 0) as any as S.Schema<ListBiddersFilterSetsFilteredBidsRequest>,
   output: __S(1600, __c50, 0) as any as S.Schema<ListFilteredBidsResponse>,
@@ -3591,7 +3679,11 @@ export const listBiddersFilterSetsFilteredBids: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBiddersFilterSetsFilteredBids",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "creativeStatusRows",
+  } as const,
 })) as any;
 
 export type ListBiddersFilterSetsFilteredBidsCreativesError =
@@ -3605,7 +3697,7 @@ export const listBiddersFilterSetsFilteredBidsCreatives: API.PaginatedOperationM
   ListCreativeStatusBreakdownByCreativeResponse,
   ListBiddersFilterSetsFilteredBidsCreativesError,
   GcpOpContext,
-  ListCreativeStatusBreakdownByCreativeResponse
+  FilteredBidCreativeRow
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2400, __c75, 0) as any as S.Schema<ListBiddersFilterSetsFilteredBidsCreativesRequest>,
   output: __S(1666, __c52, 2) as any as S.Schema<ListCreativeStatusBreakdownByCreativeResponse>,
@@ -3615,7 +3707,11 @@ export const listBiddersFilterSetsFilteredBidsCreatives: API.PaginatedOperationM
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBiddersFilterSetsFilteredBidsCreatives",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "filteredBidCreativeRows",
+  } as const,
 })) as any;
 
 export type ListBiddersFilterSetsFilteredBidsDetailsError =
@@ -3629,7 +3725,7 @@ export const listBiddersFilterSetsFilteredBidsDetails: API.PaginatedOperationMet
   ListCreativeStatusBreakdownByDetailResponse,
   ListBiddersFilterSetsFilteredBidsDetailsError,
   GcpOpContext,
-  ListCreativeStatusBreakdownByDetailResponse
+  FilteredBidDetailRow
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2432, __c76, 0) as any as S.Schema<ListBiddersFilterSetsFilteredBidsDetailsRequest>,
   output: __S(1730, __c54, 2) as any as S.Schema<ListCreativeStatusBreakdownByDetailResponse>,
@@ -3639,7 +3735,11 @@ export const listBiddersFilterSetsFilteredBidsDetails: API.PaginatedOperationMet
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBiddersFilterSetsFilteredBidsDetails",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "filteredBidDetailRows",
+  } as const,
 })) as any;
 
 export type ListBiddersFilterSetsImpressionMetricsError =
@@ -3653,7 +3753,7 @@ export const listBiddersFilterSetsImpressionMetrics: API.PaginatedOperationMetho
   ListImpressionMetricsResponse,
   ListBiddersFilterSetsImpressionMetricsError,
   GcpOpContext,
-  ListImpressionMetricsResponse
+  ImpressionMetricsRow
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2464, __c77, 0) as any as S.Schema<ListBiddersFilterSetsImpressionMetricsRequest>,
   output: __S(1794, __c56, 2) as any as S.Schema<ListImpressionMetricsResponse>,
@@ -3663,7 +3763,11 @@ export const listBiddersFilterSetsImpressionMetrics: API.PaginatedOperationMetho
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBiddersFilterSetsImpressionMetrics",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "impressionMetricsRows",
+  } as const,
 })) as any;
 
 export type ListBiddersFilterSetsLosingBidsError =
@@ -3677,7 +3781,7 @@ export const listBiddersFilterSetsLosingBids: API.PaginatedOperationMethod<
   ListLosingBidsResponse,
   ListBiddersFilterSetsLosingBidsError,
   GcpOpContext,
-  ListLosingBidsResponse
+  CreativeStatusRow
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2496, __c78, 0) as any as S.Schema<ListBiddersFilterSetsLosingBidsRequest>,
   output: __S(1856, __c58, 0) as any as S.Schema<ListLosingBidsResponse>,
@@ -3687,7 +3791,11 @@ export const listBiddersFilterSetsLosingBids: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBiddersFilterSetsLosingBids",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "creativeStatusRows",
+  } as const,
 })) as any;
 
 export type ListBiddersFilterSetsNonBillableWinningBidsError =
@@ -3701,7 +3809,7 @@ export const listBiddersFilterSetsNonBillableWinningBids: API.PaginatedOperation
   ListNonBillableWinningBidsResponse,
   ListBiddersFilterSetsNonBillableWinningBidsError,
   GcpOpContext,
-  ListNonBillableWinningBidsResponse
+  NonBillableWinningBidStatusRow
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2656, __c83, 0) as any as S.Schema<ListBiddersFilterSetsNonBillableWinningBidsRequest>,
   output: __S(1922, __c60, 2) as any as S.Schema<ListNonBillableWinningBidsResponse>,
@@ -3711,7 +3819,11 @@ export const listBiddersFilterSetsNonBillableWinningBids: API.PaginatedOperation
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBiddersFilterSetsNonBillableWinningBids",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "nonBillableWinningBidStatusRows",
+  } as const,
 })) as any;
 
 export type ListBuyersFilterSetsError = NotFound | Forbidden | InsufficientScopes | GcpOpError;
@@ -3721,7 +3833,7 @@ export const listBuyersFilterSets: API.PaginatedOperationMethod<
   ListFilterSetsResponse,
   ListBuyersFilterSetsError,
   GcpOpContext,
-  ListFilterSetsResponse
+  FilterSet
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2688, __c84, 0) as any as S.Schema<ListBuyersFilterSetsRequest>,
   output: __S(1249, __c39, 1) as any as S.Schema<ListFilterSetsResponse>,
@@ -3731,7 +3843,11 @@ export const listBuyersFilterSets: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBuyersFilterSets",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "filterSets",
+  } as const,
 })) as any;
 
 export type ListBuyersFilterSetsBidMetricsError =
@@ -3745,7 +3861,7 @@ export const listBuyersFilterSetsBidMetrics: API.PaginatedOperationMethod<
   ListBidMetricsResponse,
   ListBuyersFilterSetsBidMetricsError,
   GcpOpContext,
-  ListBidMetricsResponse
+  BidMetricsRow
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2720, __c85, 0) as any as S.Schema<ListBuyersFilterSetsBidMetricsRequest>,
   output: __S(1346, __c42, 2) as any as S.Schema<ListBidMetricsResponse>,
@@ -3755,7 +3871,11 @@ export const listBuyersFilterSetsBidMetrics: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBuyersFilterSetsBidMetrics",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "bidMetricsRows",
+  } as const,
 })) as any;
 
 export type ListBuyersFilterSetsBidResponseErrorsError =
@@ -3769,7 +3889,7 @@ export const listBuyersFilterSetsBidResponseErrors: API.PaginatedOperationMethod
   ListBidResponseErrorsResponse,
   ListBuyersFilterSetsBidResponseErrorsError,
   GcpOpContext,
-  ListBidResponseErrorsResponse
+  CalloutStatusRow
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2752, __c86, 0) as any as S.Schema<ListBuyersFilterSetsBidResponseErrorsRequest>,
   output: __S(1410, __c44, 2) as any as S.Schema<ListBidResponseErrorsResponse>,
@@ -3779,7 +3899,11 @@ export const listBuyersFilterSetsBidResponseErrors: API.PaginatedOperationMethod
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBuyersFilterSetsBidResponseErrors",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "calloutStatusRows",
+  } as const,
 })) as any;
 
 export type ListBuyersFilterSetsBidResponsesWithoutBidsError =
@@ -3793,7 +3917,7 @@ export const listBuyersFilterSetsBidResponsesWithoutBids: API.PaginatedOperation
   ListBidResponsesWithoutBidsResponse,
   ListBuyersFilterSetsBidResponsesWithoutBidsError,
   GcpOpContext,
-  ListBidResponsesWithoutBidsResponse
+  BidResponseWithoutBidsStatusRow
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2784, __c87, 0) as any as S.Schema<ListBuyersFilterSetsBidResponsesWithoutBidsRequest>,
   output: __S(1474, __c46, 2) as any as S.Schema<ListBidResponsesWithoutBidsResponse>,
@@ -3803,7 +3927,11 @@ export const listBuyersFilterSetsBidResponsesWithoutBids: API.PaginatedOperation
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBuyersFilterSetsBidResponsesWithoutBids",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "bidResponseWithoutBidsStatusRows",
+  } as const,
 })) as any;
 
 export type ListBuyersFilterSetsFilteredBidRequestsError =
@@ -3817,7 +3945,7 @@ export const listBuyersFilterSetsFilteredBidRequests: API.PaginatedOperationMeth
   ListFilteredBidRequestsResponse,
   ListBuyersFilterSetsFilteredBidRequestsError,
   GcpOpContext,
-  ListFilteredBidRequestsResponse
+  CalloutStatusRow
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2816, __c88, 0) as any as S.Schema<ListBuyersFilterSetsFilteredBidRequestsRequest>,
   output: __S(1410, __c44, 2) as any as S.Schema<ListFilteredBidRequestsResponse>,
@@ -3827,7 +3955,11 @@ export const listBuyersFilterSetsFilteredBidRequests: API.PaginatedOperationMeth
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBuyersFilterSetsFilteredBidRequests",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "calloutStatusRows",
+  } as const,
 })) as any;
 
 export type ListBuyersFilterSetsFilteredBidsError =
@@ -3841,7 +3973,7 @@ export const listBuyersFilterSetsFilteredBids: API.PaginatedOperationMethod<
   ListFilteredBidsResponse,
   ListBuyersFilterSetsFilteredBidsError,
   GcpOpContext,
-  ListFilteredBidsResponse
+  CreativeStatusRow
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2848, __c89, 0) as any as S.Schema<ListBuyersFilterSetsFilteredBidsRequest>,
   output: __S(1600, __c50, 0) as any as S.Schema<ListFilteredBidsResponse>,
@@ -3851,7 +3983,11 @@ export const listBuyersFilterSetsFilteredBids: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBuyersFilterSetsFilteredBids",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "creativeStatusRows",
+  } as const,
 })) as any;
 
 export type ListBuyersFilterSetsFilteredBidsCreativesError =
@@ -3865,7 +4001,7 @@ export const listBuyersFilterSetsFilteredBidsCreatives: API.PaginatedOperationMe
   ListCreativeStatusBreakdownByCreativeResponse,
   ListBuyersFilterSetsFilteredBidsCreativesError,
   GcpOpContext,
-  ListCreativeStatusBreakdownByCreativeResponse
+  FilteredBidCreativeRow
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2880, __c90, 0) as any as S.Schema<ListBuyersFilterSetsFilteredBidsCreativesRequest>,
   output: __S(1666, __c52, 2) as any as S.Schema<ListCreativeStatusBreakdownByCreativeResponse>,
@@ -3875,7 +4011,11 @@ export const listBuyersFilterSetsFilteredBidsCreatives: API.PaginatedOperationMe
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBuyersFilterSetsFilteredBidsCreatives",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "filteredBidCreativeRows",
+  } as const,
 })) as any;
 
 export type ListBuyersFilterSetsFilteredBidsDetailsError =
@@ -3889,7 +4029,7 @@ export const listBuyersFilterSetsFilteredBidsDetails: API.PaginatedOperationMeth
   ListCreativeStatusBreakdownByDetailResponse,
   ListBuyersFilterSetsFilteredBidsDetailsError,
   GcpOpContext,
-  ListCreativeStatusBreakdownByDetailResponse
+  FilteredBidDetailRow
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2912, __c91, 0) as any as S.Schema<ListBuyersFilterSetsFilteredBidsDetailsRequest>,
   output: __S(1730, __c54, 2) as any as S.Schema<ListCreativeStatusBreakdownByDetailResponse>,
@@ -3899,7 +4039,11 @@ export const listBuyersFilterSetsFilteredBidsDetails: API.PaginatedOperationMeth
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBuyersFilterSetsFilteredBidsDetails",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "filteredBidDetailRows",
+  } as const,
 })) as any;
 
 export type ListBuyersFilterSetsImpressionMetricsError =
@@ -3913,7 +4057,7 @@ export const listBuyersFilterSetsImpressionMetrics: API.PaginatedOperationMethod
   ListImpressionMetricsResponse,
   ListBuyersFilterSetsImpressionMetricsError,
   GcpOpContext,
-  ListImpressionMetricsResponse
+  ImpressionMetricsRow
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2944, __c92, 0) as any as S.Schema<ListBuyersFilterSetsImpressionMetricsRequest>,
   output: __S(1794, __c56, 2) as any as S.Schema<ListImpressionMetricsResponse>,
@@ -3923,7 +4067,11 @@ export const listBuyersFilterSetsImpressionMetrics: API.PaginatedOperationMethod
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBuyersFilterSetsImpressionMetrics",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "impressionMetricsRows",
+  } as const,
 })) as any;
 
 export type ListBuyersFilterSetsLosingBidsError =
@@ -3937,7 +4085,7 @@ export const listBuyersFilterSetsLosingBids: API.PaginatedOperationMethod<
   ListLosingBidsResponse,
   ListBuyersFilterSetsLosingBidsError,
   GcpOpContext,
-  ListLosingBidsResponse
+  CreativeStatusRow
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(3008, __c94, 0) as any as S.Schema<ListBuyersFilterSetsLosingBidsRequest>,
   output: __S(1856, __c58, 0) as any as S.Schema<ListLosingBidsResponse>,
@@ -3947,7 +4095,11 @@ export const listBuyersFilterSetsLosingBids: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBuyersFilterSetsLosingBids",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "creativeStatusRows",
+  } as const,
 })) as any;
 
 export type ListBuyersFilterSetsNonBillableWinningBidsError =
@@ -3961,7 +4113,7 @@ export const listBuyersFilterSetsNonBillableWinningBids: API.PaginatedOperationM
   ListNonBillableWinningBidsResponse,
   ListBuyersFilterSetsNonBillableWinningBidsError,
   GcpOpContext,
-  ListNonBillableWinningBidsResponse
+  NonBillableWinningBidStatusRow
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(3040, __c95, 0) as any as S.Schema<ListBuyersFilterSetsNonBillableWinningBidsRequest>,
   output: __S(1922, __c60, 2) as any as S.Schema<ListNonBillableWinningBidsResponse>,
@@ -3971,7 +4123,11 @@ export const listBuyersFilterSetsNonBillableWinningBids: API.PaginatedOperationM
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBuyersFilterSetsNonBillableWinningBids",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "nonBillableWinningBidStatusRows",
+  } as const,
 })) as any;
 
 export type PauseAccountsFinalizedProposalsError =

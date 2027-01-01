@@ -1216,11 +1216,13 @@ export interface OrganizationTemplate {
   /** The ISO 8601 formatted timestamp representing when the template was last updated. */
   updated_at?: string | undefined;
 }
+export type PortalClientSecretPostRequestTokenEndpointAuthMethod = "client_secret_post";
 export interface PortalClientSecretPostRequest {
-  token_endpoint_auth_method: unknown;
+  token_endpoint_auth_method: PortalClientSecretPostRequestTokenEndpointAuthMethod | (string & {});
   client_id: string;
   client_secret: Redacted.Redacted<string>;
 }
+export type SidebarComponentAuth0ExternalLinkType = "sidebar:component:auth0:external_link";
 export interface SidebarComponentAuth0ExternalLinkConfig {
   /** Text shown for the link. */
   label: string;
@@ -1231,9 +1233,10 @@ export interface SidebarComponentAuth0ExternalLinkConfig {
 }
 /** Deprecated. Use "sidebar:component:auth0:external_link:v2" instead. */
 export interface SidebarComponentAuth0ExternalLink {
-  type: string;
+  type: SidebarComponentAuth0ExternalLinkType;
   config: SidebarComponentAuth0ExternalLinkConfig;
 }
+export type SidebarComponentAuth0InternalLinkType = "sidebar:component:auth0:internal_link";
 export interface SidebarComponentAuth0InternalLinkConfig {
   /** Text shown for the link. */
   label: string;
@@ -1244,9 +1247,10 @@ export interface SidebarComponentAuth0InternalLinkConfig {
 }
 /** Deprecated. Use "sidebar:component:auth0:internal_link:v2" instead. */
 export interface SidebarComponentAuth0InternalLink {
-  type: string;
+  type: SidebarComponentAuth0InternalLinkType;
   config: SidebarComponentAuth0InternalLinkConfig;
 }
+export type SidebarComponentAuth0ExternalLinkV2Type = "sidebar:component:auth0:external_link:v2";
 export interface SidebarComponentAuth0ExternalLinkV2Config {
   /** Text shown for the link. */
   label: string;
@@ -1256,9 +1260,10 @@ export interface SidebarComponentAuth0ExternalLinkV2Config {
   icon?: string | undefined;
 }
 export interface SidebarComponentAuth0ExternalLinkV2 {
-  type: string;
+  type: SidebarComponentAuth0ExternalLinkV2Type;
   config: SidebarComponentAuth0ExternalLinkV2Config;
 }
+export type SidebarComponentAuth0InternalLinkV2Type = "sidebar:component:auth0:internal_link:v2";
 export interface SidebarComponentAuth0InternalLinkV2Config {
   /** Text shown for the link. */
   label: string;
@@ -1268,7 +1273,7 @@ export interface SidebarComponentAuth0InternalLinkV2Config {
   icon?: string | undefined;
 }
 export interface SidebarComponentAuth0InternalLinkV2 {
-  type: string;
+  type: SidebarComponentAuth0InternalLinkV2Type;
   config: SidebarComponentAuth0InternalLinkV2Config;
 }
 export type SidebarComponent =
@@ -1283,6 +1288,7 @@ export interface Sidebar {
 export interface PortalNavigation {
   sidebar?: Sidebar | undefined;
 }
+export type PageComponentAuth0FormType = "page:component:auth0:form";
 export interface PageComponentAuth0FormConfig {
   /** The identifier of the form you want to render. */
   form_id: string;
@@ -1290,9 +1296,10 @@ export interface PageComponentAuth0FormConfig {
   completion_message: string;
 }
 export interface PageComponentAuth0Form {
-  type: string;
+  type: PageComponentAuth0FormType;
   config: PageComponentAuth0FormConfig;
 }
+export type PageComponentAuth0TypographyHeadingType = "page:component:auth0:typography:heading";
 export interface PageComponentAuth0TypographyHeadingConfig {
   /** Heading displayed. */
   title: string;
@@ -1300,9 +1307,10 @@ export interface PageComponentAuth0TypographyHeadingConfig {
   description?: string | undefined;
 }
 export interface PageComponentAuth0TypographyHeading {
-  type: string;
+  type: PageComponentAuth0TypographyHeadingType;
   config: PageComponentAuth0TypographyHeadingConfig;
 }
+export type PageComponentAuth0MediaImageType = "page:component:auth0:media:image";
 /** Horizontal alignment of the image within its container. */
 export type PageComponentAuth0MediaImagePositionEnum = "left" | "center" | "right";
 export interface PageComponentAuth0MediaImageConfig {
@@ -1313,19 +1321,22 @@ export interface PageComponentAuth0MediaImageConfig {
   height?: number | undefined;
 }
 export interface PageComponentAuth0MediaImage {
-  type: string;
+  type: PageComponentAuth0MediaImageType;
   config: PageComponentAuth0MediaImageConfig;
 }
+export type PageComponentAuth0TypographyRichTextType = "page:component:auth0:typography:rich_text";
 export interface PageComponentAuth0TypographyRichTextConfig {
   /** HTML content to render. Supports headings, bold, italic, underline, links, text alignment, and lists. */
   content: string;
 }
 export interface PageComponentAuth0TypographyRichText {
-  type: string;
+  type: PageComponentAuth0TypographyRichTextType;
   config: PageComponentAuth0TypographyRichTextConfig;
 }
+export type PageComponentAuth0StructureSectionType = "page:component:auth0:structure:section";
 /** Controls the section container style. */
 export type PageComponentAuth0StructureSectionVariantEnum = "card" | "none";
+export type PageComponentAuth0StructureSeparatorType = "page:component:auth0:structure:separator";
 /** Controls the line style. Defaults to "solid". */
 export type PageComponentAuth0StructureSeparatorVariantEnum = "dashed" | "none" | "solid";
 export interface PageComponentAuth0StructureSeparatorConfig {
@@ -1334,22 +1345,45 @@ export interface PageComponentAuth0StructureSeparatorConfig {
   text?: string | undefined;
 }
 export interface PageComponentAuth0StructureSeparator {
-  type: string;
+  type: PageComponentAuth0StructureSeparatorType;
   config?: PageComponentAuth0StructureSeparatorConfig | undefined;
 }
+export type PageComponentAuth0MyOrganizationDomainTableType =
+  "page:component:auth0:my_organization:domain_table";
 export interface PageComponentAuth0MyOrganizationDomainTable {
-  type: string;
+  type: PageComponentAuth0MyOrganizationDomainTableType;
   config?: unknown | undefined;
 }
-export type PageComponentAuth0MyOrganizationMemberManagement =
-  PageComponentAuth0MyOrganizationDomainTable;
-export type PageComponentAuth0MyOrganizationDetailsEdit =
-  PageComponentAuth0MyOrganizationDomainTable;
-export type PageComponentAuth0MyOrganizationSsoProviderManagement =
-  PageComponentAuth0MyOrganizationDomainTable;
-export type PageComponentAuth0MyAccountPasskeyManagement =
-  PageComponentAuth0MyOrganizationDomainTable;
-export type PageComponentAuth0MyAccountMfaManagement = PageComponentAuth0MyOrganizationDomainTable;
+export type PageComponentAuth0MyOrganizationMemberManagementType =
+  "page:component:auth0:my_organization:member_management";
+export interface PageComponentAuth0MyOrganizationMemberManagement {
+  type: PageComponentAuth0MyOrganizationMemberManagementType;
+  config?: unknown | undefined;
+}
+export type PageComponentAuth0MyOrganizationDetailsEditType =
+  "page:component:auth0:my_organization:details_edit";
+export interface PageComponentAuth0MyOrganizationDetailsEdit {
+  type: PageComponentAuth0MyOrganizationDetailsEditType;
+  config?: unknown | undefined;
+}
+export type PageComponentAuth0MyOrganizationSsoProviderManagementType =
+  "page:component:auth0:my_organization:sso_provider_management";
+export interface PageComponentAuth0MyOrganizationSsoProviderManagement {
+  type: PageComponentAuth0MyOrganizationSsoProviderManagementType;
+  config?: unknown | undefined;
+}
+export type PageComponentAuth0MyAccountPasskeyManagementType =
+  "page:component:auth0:my_account:passkey_management";
+export interface PageComponentAuth0MyAccountPasskeyManagement {
+  type: PageComponentAuth0MyAccountPasskeyManagementType;
+  config?: unknown | undefined;
+}
+export type PageComponentAuth0MyAccountMfaManagementType =
+  "page:component:auth0:my_account:mfa_management";
+export interface PageComponentAuth0MyAccountMfaManagement {
+  type: PageComponentAuth0MyAccountMfaManagementType;
+  config?: unknown | undefined;
+}
 export type PageComponentNoChildren =
   | PageComponentAuth0Form
   | PageComponentAuth0TypographyHeading
@@ -1357,11 +1391,11 @@ export type PageComponentNoChildren =
   | PageComponentAuth0TypographyRichText
   | PageComponentAuth0StructureSeparator
   | PageComponentAuth0MyOrganizationDomainTable
-  | PageComponentAuth0MyOrganizationDomainTable
-  | PageComponentAuth0MyOrganizationDomainTable
-  | PageComponentAuth0MyOrganizationDomainTable
-  | PageComponentAuth0MyOrganizationDomainTable
-  | PageComponentAuth0MyOrganizationDomainTable;
+  | PageComponentAuth0MyOrganizationMemberManagement
+  | PageComponentAuth0MyOrganizationDetailsEdit
+  | PageComponentAuth0MyOrganizationSsoProviderManagement
+  | PageComponentAuth0MyAccountPasskeyManagement
+  | PageComponentAuth0MyAccountMfaManagement;
 /** Components to render inside the section. */
 export type PageComponentAuth0StructureSectionConfigChildrenList = Array<PageComponentNoChildren>;
 export interface PageComponentAuth0StructureSectionConfig {
@@ -1374,7 +1408,7 @@ export interface PageComponentAuth0StructureSectionConfig {
   children: PageComponentAuth0StructureSectionConfigChildrenList;
 }
 export interface PageComponentAuth0StructureSection {
-  type: string;
+  type: PageComponentAuth0StructureSectionType;
   config: PageComponentAuth0StructureSectionConfig;
 }
 export type PageComponent =
@@ -1385,11 +1419,11 @@ export type PageComponent =
   | PageComponentAuth0StructureSection
   | PageComponentAuth0StructureSeparator
   | PageComponentAuth0MyOrganizationDomainTable
-  | PageComponentAuth0MyOrganizationDomainTable
-  | PageComponentAuth0MyOrganizationDomainTable
-  | PageComponentAuth0MyOrganizationDomainTable
-  | PageComponentAuth0MyOrganizationDomainTable
-  | PageComponentAuth0MyOrganizationDomainTable;
+  | PageComponentAuth0MyOrganizationMemberManagement
+  | PageComponentAuth0MyOrganizationDetailsEdit
+  | PageComponentAuth0MyOrganizationSsoProviderManagement
+  | PageComponentAuth0MyAccountPasskeyManagement
+  | PageComponentAuth0MyAccountMfaManagement;
 export type PortalPageComponentsList = Array<PageComponent>;
 export interface PortalPage {
   title: string;
@@ -1413,8 +1447,9 @@ export interface CreatePortalRequest {
   pages?: PortalPagesByType | undefined;
   custom_code?: PortalCustomCode | undefined;
 }
+export type PortalClientSecretPostTokenEndpointAuthMethod = "client_secret_post";
 export interface PortalClientSecretPost {
-  token_endpoint_auth_method: unknown;
+  token_endpoint_auth_method: PortalClientSecretPostTokenEndpointAuthMethod;
   client_id: string;
 }
 export interface Portal {
@@ -4020,19 +4055,40 @@ export interface ValidateExperimentResponseContent {
   /** List of validation errors preventing activation. Empty when is_valid is true. */
   errors: ValidateExperimentResponseContentErrorsList;
 }
+export type BadRequestSchemaError = "Bad Request";
 /** Bad Request */
 export interface BadRequestSchema {
   message: string;
   statusCode: unknown;
-  error: unknown;
+  error: BadRequestSchemaError;
 }
+export type NotFoundSchemaError = "Not Found";
 /** Not Found */
-export type NotFoundSchema = BadRequestSchema;
+export interface NotFoundSchema {
+  message: string;
+  statusCode: unknown;
+  error: NotFoundSchemaError;
+}
+export type ConflictSchemaError = "Conflict";
 /** Conflict */
-export type ConflictSchema = BadRequestSchema;
+export interface ConflictSchema {
+  message: string;
+  statusCode: unknown;
+  error: ConflictSchemaError;
+}
+export type ForbiddenSchemaError = "Forbidden";
 /** Forbidden */
-export type ForbiddenSchema = BadRequestSchema;
-export type Error404Body = BadRequestSchema;
+export interface ForbiddenSchema {
+  message: string;
+  statusCode: unknown;
+  error: ForbiddenSchemaError;
+}
+export type Error404BodyError = "Not Found";
+export interface Error404Body {
+  message: string;
+  statusCode: unknown;
+  error: Error404BodyError;
+}
 export type AdvanceExperimentRampError =
   | BadRequest
   | Forbidden
@@ -7245,7 +7301,7 @@ function __c51(j: number): any {
         S.Struct({
           message: S.String,
           statusCode: S.Unknown,
-          error: S.Unknown,
+          error: S.String,
         }),
       ).annotate({ identifier: "BadRequestSchema" });
   }
@@ -7337,7 +7393,7 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token_endpoint_auth_method: S.Unknown,
+          token_endpoint_auth_method: S.String,
           client_id: S.String,
           client_secret: S.String.pipe(T.SensitiveValue({})),
         }),
@@ -7388,7 +7444,7 @@ function __c57(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          token_endpoint_auth_method: S.Unknown,
+          token_endpoint_auth_method: S.String,
           client_id: S.String,
         }),
       ).annotate({ identifier: "PortalClientSecretPost" });

@@ -1239,7 +1239,7 @@ export const listFoldersLocationsReplaysOperations: API.PaginatedOperationMethod
   GoogleLongrunningListOperationsResponse,
   ListFoldersLocationsReplaysOperationsError,
   GcpOpContext,
-  GoogleLongrunningListOperationsResponse
+  GoogleLongrunningOperation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(192, __c12, 0) as any as S.Schema<ListFoldersLocationsReplaysOperationsRequest>,
   output: __S(209, __c13, 1) as any as S.Schema<GoogleLongrunningListOperationsResponse>,
@@ -1249,7 +1249,11 @@ export const listFoldersLocationsReplaysOperations: API.PaginatedOperationMethod
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListFoldersLocationsReplaysOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListFoldersLocationsReplaysResultsError = NotFound | Forbidden | GcpOpError;
@@ -1259,7 +1263,7 @@ export const listFoldersLocationsReplaysResults: API.PaginatedOperationMethod<
   GoogleCloudPolicysimulatorV1ListReplayResultsResponse,
   ListFoldersLocationsReplaysResultsError,
   GcpOpContext,
-  GoogleCloudPolicysimulatorV1ListReplayResultsResponse
+  GoogleCloudPolicysimulatorV1ReplayResult
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(224, __c14, 0) as any as S.Schema<ListFoldersLocationsReplaysResultsRequest>,
   output: __S(
@@ -1273,7 +1277,11 @@ export const listFoldersLocationsReplaysResults: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListFoldersLocationsReplaysResults",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "replayResults",
+  } as const,
 })) as any;
 
 export type ListOperationsError = NotFound | Forbidden | GcpOpError;
@@ -1283,7 +1291,7 @@ export const listOperations: API.PaginatedOperationMethod<
   GoogleLongrunningListOperationsResponse,
   ListOperationsError,
   GcpOpContext,
-  GoogleLongrunningListOperationsResponse
+  GoogleLongrunningOperation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(256, __c16, 0) as any as S.Schema<ListOperationsRequest>,
   output: __S(209, __c13, 1) as any as S.Schema<GoogleLongrunningListOperationsResponse>,
@@ -1293,7 +1301,11 @@ export const listOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListOrganizationsLocationsOrgPolicyViolationsPreviewsError =
@@ -1306,7 +1318,7 @@ export const listOrganizationsLocationsOrgPolicyViolationsPreviews: API.Paginate
   GoogleCloudPolicysimulatorV1ListOrgPolicyViolationsPreviewsResponse,
   ListOrganizationsLocationsOrgPolicyViolationsPreviewsError,
   GcpOpContext,
-  GoogleCloudPolicysimulatorV1ListOrgPolicyViolationsPreviewsResponse
+  GoogleCloudPolicysimulatorV1OrgPolicyViolationsPreview
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     272,
@@ -1324,7 +1336,11 @@ export const listOrganizationsLocationsOrgPolicyViolationsPreviews: API.Paginate
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsLocationsOrgPolicyViolationsPreviews",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "orgPolicyViolationsPreviews",
+  } as const,
 })) as any;
 
 export type ListOrganizationsLocationsOrgPolicyViolationsPreviewsOrgPolicyViolationsError =
@@ -1337,7 +1353,7 @@ export const listOrganizationsLocationsOrgPolicyViolationsPreviewsOrgPolicyViola
   GoogleCloudPolicysimulatorV1ListOrgPolicyViolationsResponse,
   ListOrganizationsLocationsOrgPolicyViolationsPreviewsOrgPolicyViolationsError,
   GcpOpContext,
-  GoogleCloudPolicysimulatorV1ListOrgPolicyViolationsResponse
+  GoogleCloudPolicysimulatorV1OrgPolicyViolation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     288,
@@ -1355,7 +1371,11 @@ export const listOrganizationsLocationsOrgPolicyViolationsPreviewsOrgPolicyViola
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsLocationsOrgPolicyViolationsPreviewsOrgPolicyViolations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "orgPolicyViolations",
+  } as const,
 })) as any;
 
 export type ListOrganizationsLocationsReplaysOperationsError = NotFound | Forbidden | GcpOpError;
@@ -1365,7 +1385,7 @@ export const listOrganizationsLocationsReplaysOperations: API.PaginatedOperation
   GoogleLongrunningListOperationsResponse,
   ListOrganizationsLocationsReplaysOperationsError,
   GcpOpContext,
-  GoogleLongrunningListOperationsResponse
+  GoogleLongrunningOperation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(304, __c19, 0) as any as S.Schema<ListOrganizationsLocationsReplaysOperationsRequest>,
   output: __S(209, __c13, 1) as any as S.Schema<GoogleLongrunningListOperationsResponse>,
@@ -1375,7 +1395,11 @@ export const listOrganizationsLocationsReplaysOperations: API.PaginatedOperation
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsLocationsReplaysOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListOrganizationsLocationsReplaysResultsError = NotFound | Forbidden | GcpOpError;
@@ -1385,7 +1409,7 @@ export const listOrganizationsLocationsReplaysResults: API.PaginatedOperationMet
   GoogleCloudPolicysimulatorV1ListReplayResultsResponse,
   ListOrganizationsLocationsReplaysResultsError,
   GcpOpContext,
-  GoogleCloudPolicysimulatorV1ListReplayResultsResponse
+  GoogleCloudPolicysimulatorV1ReplayResult
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(320, __c20, 0) as any as S.Schema<ListOrganizationsLocationsReplaysResultsRequest>,
   output: __S(
@@ -1399,7 +1423,11 @@ export const listOrganizationsLocationsReplaysResults: API.PaginatedOperationMet
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsLocationsReplaysResults",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "replayResults",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsReplaysOperationsError = NotFound | Forbidden | GcpOpError;
@@ -1409,7 +1437,7 @@ export const listProjectsLocationsReplaysOperations: API.PaginatedOperationMetho
   GoogleLongrunningListOperationsResponse,
   ListProjectsLocationsReplaysOperationsError,
   GcpOpContext,
-  GoogleLongrunningListOperationsResponse
+  GoogleLongrunningOperation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(336, __c21, 0) as any as S.Schema<ListProjectsLocationsReplaysOperationsRequest>,
   output: __S(209, __c13, 1) as any as S.Schema<GoogleLongrunningListOperationsResponse>,
@@ -1419,7 +1447,11 @@ export const listProjectsLocationsReplaysOperations: API.PaginatedOperationMetho
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsReplaysOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsReplaysResultsError = NotFound | Forbidden | GcpOpError;
@@ -1429,7 +1461,7 @@ export const listProjectsLocationsReplaysResults: API.PaginatedOperationMethod<
   GoogleCloudPolicysimulatorV1ListReplayResultsResponse,
   ListProjectsLocationsReplaysResultsError,
   GcpOpContext,
-  GoogleCloudPolicysimulatorV1ListReplayResultsResponse
+  GoogleCloudPolicysimulatorV1ReplayResult
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(352, __c22, 0) as any as S.Schema<ListProjectsLocationsReplaysResultsRequest>,
   output: __S(
@@ -1443,7 +1475,11 @@ export const listProjectsLocationsReplaysResults: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsReplaysResults",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "replayResults",
+  } as const,
 })) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.

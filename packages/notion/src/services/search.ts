@@ -61,41 +61,57 @@ export interface SearchByTitleRequest {
   page_size?: number | undefined;
   filter?: SearchByTitleRequestFilter | undefined;
 }
+export type PageOrDataSourceListResponseType = "page_or_data_source";
+export type PageOrDataSourceListResponseObject = "list";
+/** The page object type name. */
+export type PageObjectResponseObject = "page";
+/** The parent type. */
+export type DatabaseParentResponseType = "database_id";
 export interface DatabaseParentResponse {
   /** The parent type. */
-  type: string;
+  type: DatabaseParentResponseType;
   /** The ID of the parent database. */
   database_id: string;
 }
+/** The parent type. */
+export type DataSourceParentResponseType = "data_source_id";
 export interface DataSourceParentResponse {
   /** The parent type. */
-  type: string;
+  type: DataSourceParentResponseType;
   /** The ID of the parent data source. */
   data_source_id: string;
   /** The ID of the data source's parent database. */
   database_id: string;
 }
+/** The parent type. */
+export type PageIdParentForBlockBasedObjectResponseType = "page_id";
 export interface PageIdParentForBlockBasedObjectResponse {
   /** The parent type. */
-  type: string;
+  type: PageIdParentForBlockBasedObjectResponseType;
   /** The ID of the parent page. */
   page_id: string;
 }
+/** The parent type. */
+export type BlockIdParentForBlockBasedObjectResponseType = "block_id";
 export interface BlockIdParentForBlockBasedObjectResponse {
   /** The parent type. */
-  type: string;
+  type: BlockIdParentForBlockBasedObjectResponseType;
   /** The ID of the parent block. */
   block_id: string;
 }
+/** The parent type. */
+export type AgentIdParentForBlockBasedObjectResponseType = "agent_id";
 export interface AgentIdParentForBlockBasedObjectResponse {
   /** The parent type. */
-  type: string;
+  type: AgentIdParentForBlockBasedObjectResponseType;
   /** The ID of the parent agent. */
   agent_id: string;
 }
+/** The parent type. */
+export type WorkspaceParentForBlockBasedObjectResponseType = "workspace";
 export interface WorkspaceParentForBlockBasedObjectResponse {
   /** The parent type. */
-  type: string;
+  type: WorkspaceParentForBlockBasedObjectResponseType;
   /** Always true for workspace parent. */
   workspace: boolean;
 }
@@ -106,6 +122,8 @@ export type ParentForBlockBasedObjectResponse =
   | BlockIdParentForBlockBasedObjectResponse
   | AgentIdParentForBlockBasedObjectResponse
   | WorkspaceParentForBlockBasedObjectResponse;
+/** Always `number` */
+export type PagePropertyValueWithIdResponseType = "number";
 /** One of: `default`, `gray`, `brown`, `orange`, `yellow`, `green`, `blue`, `purple`, `pink`, `red` */
 export type PartialSelectPropertyValueResponseColor =
   | "default"
@@ -134,6 +152,8 @@ export interface DateResponse {
   /** The time zone of the date object. */
   time_zone: string | null;
 }
+/** Type of attachment. In this case, a file uploaded to a Notion workspace. */
+export type InternalOrExternalFileWithNameResponseType = "file";
 export interface InternalFileResponse {
   /** The URL of the file. */
   url: string;
@@ -149,7 +169,7 @@ export interface InternalOrExternalFileWithNameResponse {
   /** The name of the file. */
   name: string;
   /** Type of attachment. In this case, a file uploaded to a Notion workspace. */
-  type?: string | undefined;
+  type?: InternalOrExternalFileWithNameResponseType | undefined;
   /** The file URL. */
   file?: InternalFileResponse | undefined;
   /** The external URL. */
@@ -157,11 +177,17 @@ export interface InternalOrExternalFileWithNameResponse {
 }
 export type PagePropertyValueWithIdResponseFilesList =
   Array<InternalOrExternalFileWithNameResponse>;
+/** Always `user` */
+export type PartialUserObjectResponseObject = "user";
 export interface PartialUserObjectResponse {
   id: string;
   /** Always `user` */
-  object: string;
+  object: PartialUserObjectResponseObject;
 }
+/** The user object type name. */
+export type UserObjectResponseObject = "user";
+/** Indicates this user is a person. */
+export type UserObjectResponseType = "person";
 /** Details about the person, when the `type` of the user is `person`. */
 export interface UserObjectResponsePerson {
   /** The email of the person. */
@@ -169,19 +195,25 @@ export interface UserObjectResponsePerson {
   /** Whether the person's email is verified. */
   email_verified?: boolean | undefined;
 }
+/** Always `user` */
+export type BotInfoResponseOwnerCase0Type = "user";
+/** The user object type name. */
+export type BotInfoResponseOwnerCase0UserCase0Object = "user";
+/** The type of the user. */
+export type BotInfoResponseOwnerCase0UserCase0Type = "person";
 /** The person info of the user. */
 export type BotInfoResponseOwnerCase0UserCase0Person = UserObjectResponsePerson;
 export interface BotInfoResponseOwnerCase0UserCase0 {
   /** The ID of the user. */
   id: string;
   /** The user object type name. */
-  object: string;
+  object: BotInfoResponseOwnerCase0UserCase0Object;
   /** The name of the user. */
   name: string | null;
   /** The avatar URL of the user. */
   avatar_url: string | null;
   /** The type of the user. */
-  type: string;
+  type: BotInfoResponseOwnerCase0UserCase0Type;
   /** The person info of the user. */
   person: UserObjectResponsePerson;
 }
@@ -191,13 +223,15 @@ export type BotInfoResponseOwnerCase0User =
   | PartialUserObjectResponse;
 export interface BotInfoResponseOwnerCase0 {
   /** Always `user` */
-  type: string;
+  type: BotInfoResponseOwnerCase0Type;
   /** Details about the owner of the bot, when the `type` of the owner is `user`. This means the bot is for a integration. */
   user: BotInfoResponseOwnerCase0User;
 }
+/** Always `workspace` */
+export type BotInfoResponseOwnerCase1Type = "workspace";
 export interface BotInfoResponseOwnerCase1 {
   /** Always `workspace` */
-  type: string;
+  type: BotInfoResponseOwnerCase1Type;
   /** Details about the owner of the bot, when the `type` of the owner is `workspace`. This means the bot is for an internal integration. */
   workspace: boolean;
 }
@@ -224,7 +258,7 @@ export interface UserObjectResponse {
   /** The ID of the user. */
   id: string;
   /** The user object type name. */
-  object: string;
+  object: UserObjectResponseObject;
   /** The name of the user. */
   name: string | null;
   /** The avatar URL of the user. */
@@ -232,36 +266,46 @@ export interface UserObjectResponse {
   /** The ID of the Custom Agent this bot acts for. Only present when the user is a Custom Agent's bot. */
   agent_id?: string | undefined;
   /** Indicates this user is a person. */
-  type?: string | undefined;
+  type?: UserObjectResponseType | undefined;
   /** Details about the person, when the `type` of the user is `person`. */
   person?: UserObjectResponsePerson | undefined;
   /** Details about the bot, when the `type` of the user is `bot`. */
   bot?: UserObjectResponseBot | undefined;
 }
 export type UserValueResponse = PartialUserObjectResponse | UserObjectResponse;
+/** Always `boolean` */
+export type BooleanFormulaPropertyValueResponseType = "boolean";
 export interface BooleanFormulaPropertyValueResponse {
   /** Always `boolean` */
-  type: string;
+  type: BooleanFormulaPropertyValueResponseType;
   boolean: boolean | null;
 }
+/** Always `date` */
+export type DateFormulaPropertyValueResponseType = "date";
 export interface DateFormulaPropertyValueResponse {
   /** Always `date` */
-  type: string;
+  type: DateFormulaPropertyValueResponseType;
   date: DateResponse | null;
 }
+/** Always `number` */
+export type NumberFormulaPropertyValueResponseType = "number";
 export interface NumberFormulaPropertyValueResponse {
   /** Always `number` */
-  type: string;
+  type: NumberFormulaPropertyValueResponseType;
   number: number | null;
 }
+/** Always `string` */
+export type StringFormulaPropertyValueResponseType = "string";
 export interface StringFormulaPropertyValueResponse {
   /** Always `string` */
-  type: string;
+  type: StringFormulaPropertyValueResponseType;
   string: string | null;
 }
+/** Always `unsupported` */
+export type UnsupportedFormulaPropertyValueResponseType = "unsupported";
 export interface UnsupportedFormulaPropertyValueResponse {
   /** Always `unsupported` */
-  type: string;
+  type: UnsupportedFormulaPropertyValueResponseType;
   unsupported: unknown;
 }
 export type FormulaPropertyValueResponse =
@@ -274,9 +318,11 @@ export interface UniqueIdPropertyValueResponse {
   prefix: string | null;
   number: number | null;
 }
+/** Always `unverified` */
+export type VerificationPropertyUnverifiedResponseState = "unverified";
 export interface VerificationPropertyUnverifiedResponse {
   /** Always `unverified` */
-  state: string;
+  state: VerificationPropertyUnverifiedResponseState;
   date: unknown | null;
   verified_by: unknown | null;
 }
@@ -329,6 +375,8 @@ export interface AnnotationResponse {
   code: boolean;
   color: ApiColor;
 }
+/** Always `text` */
+export type RichTextItemResponseType = "text";
 export interface RichTextItemResponseTextLink {
   /** The URL of the link. */
   url: string;
@@ -340,28 +388,36 @@ export interface RichTextItemResponseText {
   /** An object with information about any inline link in this text, if included. */
   link: RichTextItemResponseTextLink | null;
 }
+/** Always `user` */
+export type RichTextItemResponseMentionCase0Type = "user";
 export interface RichTextItemResponseMentionCase0 {
   /** Always `user` */
-  type: string;
+  type: RichTextItemResponseMentionCase0Type;
   /** Details of the user mention. */
   user: UserValueResponse;
 }
+/** Always `date` */
+export type RichTextItemResponseMentionCase1Type = "date";
 export interface RichTextItemResponseMentionCase1 {
   /** Always `date` */
-  type: string;
+  type: RichTextItemResponseMentionCase1Type;
   /** Details of the date mention. */
   date: DateResponse;
 }
+/** Always `link_preview` */
+export type RichTextItemResponseMentionCase2Type = "link_preview";
 export interface LinkPreviewMentionResponse {
   /** The URL of the link preview mention. */
   url: string;
 }
 export interface RichTextItemResponseMentionCase2 {
   /** Always `link_preview` */
-  type: string;
+  type: RichTextItemResponseMentionCase2Type;
   /** Details of the link preview mention. */
   link_preview: LinkPreviewMentionResponse;
 }
+/** Always `link_mention` */
+export type RichTextItemResponseMentionCase3Type = "link_mention";
 export interface LinkMentionResponse {
   /** The href of the link mention. */
   href: string;
@@ -388,10 +444,12 @@ export interface LinkMentionResponse {
 }
 export interface RichTextItemResponseMentionCase3 {
   /** Always `link_mention` */
-  type: string;
+  type: RichTextItemResponseMentionCase3Type;
   /** Details of the link mention. */
   link_mention: LinkMentionResponse;
 }
+/** Always `page` */
+export type RichTextItemResponseMentionCase4Type = "page";
 /** Details of the page mention. */
 export interface RichTextItemResponseMentionCase4Page {
   /** The ID of the page in the mention. */
@@ -399,10 +457,12 @@ export interface RichTextItemResponseMentionCase4Page {
 }
 export interface RichTextItemResponseMentionCase4 {
   /** Always `page` */
-  type: string;
+  type: RichTextItemResponseMentionCase4Type;
   /** Details of the page mention. */
   page: RichTextItemResponseMentionCase4Page;
 }
+/** Always `database` */
+export type RichTextItemResponseMentionCase5Type = "database";
 /** Details of the database mention. */
 export interface RichTextItemResponseMentionCase5Database {
   /** The ID of the database in the mention. */
@@ -410,33 +470,43 @@ export interface RichTextItemResponseMentionCase5Database {
 }
 export interface RichTextItemResponseMentionCase5 {
   /** Always `database` */
-  type: string;
+  type: RichTextItemResponseMentionCase5Type;
   /** Details of the database mention. */
   database: RichTextItemResponseMentionCase5Database;
 }
+/** Always `template_mention` */
+export type RichTextItemResponseMentionCase6Type = "template_mention";
+/** Always `template_mention_date` */
+export type TemplateMentionDateTemplateMentionResponseType = "template_mention_date";
 /** The date of the template mention. */
 export type TemplateMentionDateTemplateMentionResponseTemplateMentionDate = "today" | "now";
 export interface TemplateMentionDateTemplateMentionResponse {
   /** Always `template_mention_date` */
-  type: string;
+  type: TemplateMentionDateTemplateMentionResponseType;
   /** The date of the template mention. */
   template_mention_date: TemplateMentionDateTemplateMentionResponseTemplateMentionDate;
 }
+/** Always `template_mention_user` */
+export type TemplateMentionUserTemplateMentionResponseType = "template_mention_user";
+/** The user of the template mention. */
+export type TemplateMentionUserTemplateMentionResponseTemplateMentionUser = "me";
 export interface TemplateMentionUserTemplateMentionResponse {
   /** Always `template_mention_user` */
-  type: string;
+  type: TemplateMentionUserTemplateMentionResponseType;
   /** The user of the template mention. */
-  template_mention_user: string;
+  template_mention_user: TemplateMentionUserTemplateMentionResponseTemplateMentionUser;
 }
 export type TemplateMentionResponse =
   | TemplateMentionDateTemplateMentionResponse
   | TemplateMentionUserTemplateMentionResponse;
 export interface RichTextItemResponseMentionCase6 {
   /** Always `template_mention` */
-  type: string;
+  type: RichTextItemResponseMentionCase6Type;
   /** Details of the template mention. */
   template_mention: TemplateMentionResponse;
 }
+/** Always `custom_emoji` */
+export type RichTextItemResponseMentionCase7Type = "custom_emoji";
 export interface CustomEmojiResponse {
   /** The ID of the custom emoji. */
   id: string;
@@ -447,7 +517,7 @@ export interface CustomEmojiResponse {
 }
 export interface RichTextItemResponseMentionCase7 {
   /** Always `custom_emoji` */
-  type: string;
+  type: RichTextItemResponseMentionCase7Type;
   /** Details of the custom emoji mention. */
   custom_emoji: CustomEmojiResponse;
 }
@@ -474,7 +544,7 @@ export interface RichTextItemResponse {
   /** All rich text objects contain an annotations object that sets the styling for the rich text. */
   annotations: AnnotationResponse;
   /** Always `text` */
-  type?: string | undefined;
+  type?: RichTextItemResponseType | undefined;
   /** If a rich text object's type value is `text`, then the corresponding text field contains an object including the text content and any inline link. */
   text?: RichTextItemResponseText | undefined;
   /** Mention objects represent an inline mention of a database, date, link preview mention, page, template mention, or user. A mention is created in the Notion UI when a user types `@` followed by the name of the reference. */
@@ -484,11 +554,13 @@ export interface RichTextItemResponse {
 }
 export type PagePropertyValueWithIdResponseTitleList = Array<RichTextItemResponse>;
 export type PagePropertyValueWithIdResponseRichTextList = Array<RichTextItemResponse>;
+/** The group object type name. */
+export type GroupObjectResponseObject = "group";
 export interface GroupObjectResponse {
   /** The ID of the group. */
   id: string;
   /** The group object type name. */
-  object: string;
+  object: GroupObjectResponseObject;
   /** The name of the group. */
   name: string | null;
 }
@@ -524,104 +596,152 @@ export type RollupFunction =
   | "count_per_group"
   | "percent_per_group"
   | "show_original";
-export type NumberSimplePropertyValueResponse = NumberFormulaPropertyValueResponse;
+/** Always `number` */
+export type PartialRollupValueResponseType = "number";
+/** Always `number` */
+export type NumberSimplePropertyValueResponseType = "number";
+export interface NumberSimplePropertyValueResponse {
+  /** Always `number` */
+  type: NumberSimplePropertyValueResponseType;
+  number: number | null;
+}
+/** Always `url` */
+export type UrlSimplePropertyValueResponseType = "url";
 export interface UrlSimplePropertyValueResponse {
   /** Always `url` */
-  type: string;
+  type: UrlSimplePropertyValueResponseType;
   url: string | null;
 }
+/** Always `select` */
+export type SelectSimplePropertyValueResponseType = "select";
 export interface SelectSimplePropertyValueResponse {
   /** Always `select` */
-  type: string;
+  type: SelectSimplePropertyValueResponseType;
   select: PartialSelectPropertyValueResponse | null;
 }
+/** Always `multi_select` */
+export type MultiSelectSimplePropertyValueResponseType = "multi_select";
 export type MultiSelectSimplePropertyValueResponseMultiSelectList =
   Array<PartialSelectPropertyValueResponse>;
 export interface MultiSelectSimplePropertyValueResponse {
   /** Always `multi_select` */
-  type: string;
+  type: MultiSelectSimplePropertyValueResponseType;
   multi_select: MultiSelectSimplePropertyValueResponseMultiSelectList;
 }
+/** Always `status` */
+export type StatusSimplePropertyValueResponseType = "status";
 export interface StatusSimplePropertyValueResponse {
   /** Always `status` */
-  type: string;
+  type: StatusSimplePropertyValueResponseType;
   status: PartialSelectPropertyValueResponse | null;
 }
-export type DateSimplePropertyValueResponse = DateFormulaPropertyValueResponse;
+/** Always `date` */
+export type DateSimplePropertyValueResponseType = "date";
+export interface DateSimplePropertyValueResponse {
+  /** Always `date` */
+  type: DateSimplePropertyValueResponseType;
+  date: DateResponse | null;
+}
+/** Always `email` */
+export type EmailSimplePropertyValueResponseType = "email";
 export interface EmailSimplePropertyValueResponse {
   /** Always `email` */
-  type: string;
+  type: EmailSimplePropertyValueResponseType;
   email: string | null;
 }
+/** Always `phone_number` */
+export type PhoneNumberSimplePropertyValueResponseType = "phone_number";
 export interface PhoneNumberSimplePropertyValueResponse {
   /** Always `phone_number` */
-  type: string;
+  type: PhoneNumberSimplePropertyValueResponseType;
   phone_number: string | null;
 }
+/** Always `checkbox` */
+export type CheckboxSimplePropertyValueResponseType = "checkbox";
 export interface CheckboxSimplePropertyValueResponse {
   /** Always `checkbox` */
-  type: string;
+  type: CheckboxSimplePropertyValueResponseType;
   checkbox: boolean;
 }
+/** Always `files` */
+export type FilesSimplePropertyValueResponseType = "files";
 export type FilesSimplePropertyValueResponseFilesList =
   Array<InternalOrExternalFileWithNameResponse>;
 export interface FilesSimplePropertyValueResponse {
   /** Always `files` */
-  type: string;
+  type: FilesSimplePropertyValueResponseType;
   files: FilesSimplePropertyValueResponseFilesList;
 }
+/** Always `created_by` */
+export type CreatedBySimplePropertyValueResponseType = "created_by";
 export interface CreatedBySimplePropertyValueResponse {
   /** Always `created_by` */
-  type: string;
+  type: CreatedBySimplePropertyValueResponseType;
   created_by: UserValueResponse;
 }
+/** Always `created_time` */
+export type CreatedTimeSimplePropertyValueResponseType = "created_time";
 export interface CreatedTimeSimplePropertyValueResponse {
   /** Always `created_time` */
-  type: string;
+  type: CreatedTimeSimplePropertyValueResponseType;
   created_time: string;
 }
+/** Always `last_edited_by` */
+export type LastEditedBySimplePropertyValueResponseType = "last_edited_by";
 export interface LastEditedBySimplePropertyValueResponse {
   /** Always `last_edited_by` */
-  type: string;
+  type: LastEditedBySimplePropertyValueResponseType;
   last_edited_by: UserValueResponse;
 }
+/** Always `last_edited_time` */
+export type LastEditedTimeSimplePropertyValueResponseType = "last_edited_time";
 export interface LastEditedTimeSimplePropertyValueResponse {
   /** Always `last_edited_time` */
-  type: string;
+  type: LastEditedTimeSimplePropertyValueResponseType;
   last_edited_time: string;
 }
+/** Always `formula` */
+export type FormulaSimplePropertyValueResponseType = "formula";
 export interface FormulaSimplePropertyValueResponse {
   /** Always `formula` */
-  type: string;
+  type: FormulaSimplePropertyValueResponseType;
   formula: FormulaPropertyValueResponse;
 }
+/** Always `button` */
+export type ButtonSimplePropertyValueResponseType = "button";
 export interface ButtonSimplePropertyValueResponse {
   /** Always `button` */
-  type: string;
+  type: ButtonSimplePropertyValueResponseType;
   button: unknown;
 }
+/** Always `unique_id` */
+export type UniqueIdSimplePropertyValueResponseType = "unique_id";
 export interface UniqueIdSimplePropertyValueResponse {
   /** Always `unique_id` */
-  type: string;
+  type: UniqueIdSimplePropertyValueResponseType;
   unique_id: UniqueIdPropertyValueResponse;
 }
+/** Always `verification` */
+export type VerificationSimplePropertyValueResponseType = "verification";
 export interface VerificationSimplePropertyValueResponse {
   /** Always `verification` */
-  type: string;
+  type: VerificationSimplePropertyValueResponseType;
   verification: VerificationPropertyValueResponse | null;
 }
+/** Always `place` */
+export type PlaceSimplePropertyValueResponseType = "place";
 export interface PlaceSimplePropertyValueResponse {
   /** Always `place` */
-  type: string;
+  type: PlaceSimplePropertyValueResponseType;
   place: PlacePropertyValueResponse | null;
 }
 export type SimplePropertyValueResponse =
-  | NumberFormulaPropertyValueResponse
+  | NumberSimplePropertyValueResponse
   | UrlSimplePropertyValueResponse
   | SelectSimplePropertyValueResponse
   | MultiSelectSimplePropertyValueResponse
   | StatusSimplePropertyValueResponse
-  | DateFormulaPropertyValueResponse
+  | DateSimplePropertyValueResponse
   | EmailSimplePropertyValueResponse
   | PhoneNumberSimplePropertyValueResponse
   | CheckboxSimplePropertyValueResponse
@@ -635,18 +755,24 @@ export type SimplePropertyValueResponse =
   | UniqueIdSimplePropertyValueResponse
   | VerificationSimplePropertyValueResponse
   | PlaceSimplePropertyValueResponse;
+/** Always `title` */
+export type TitleArrayBasedPropertyValueResponseType = "title";
 export type TitleArrayBasedPropertyValueResponseTitleList = Array<RichTextItemResponse>;
 export interface TitleArrayBasedPropertyValueResponse {
   /** Always `title` */
-  type: string;
+  type: TitleArrayBasedPropertyValueResponseType;
   title: TitleArrayBasedPropertyValueResponseTitleList;
 }
+/** Always `rich_text` */
+export type RichTextArrayBasedPropertyValueResponseType = "rich_text";
 export type RichTextArrayBasedPropertyValueResponseRichTextList = Array<RichTextItemResponse>;
 export interface RichTextArrayBasedPropertyValueResponse {
   /** Always `rich_text` */
-  type: string;
+  type: RichTextArrayBasedPropertyValueResponseType;
   rich_text: RichTextArrayBasedPropertyValueResponseRichTextList;
 }
+/** Always `people` */
+export type PeopleArrayBasedPropertyValueResponseType = "people";
 export type PeopleArrayBasedPropertyValueResponsePeopleItem =
   | UserValueResponse
   | GroupObjectResponse;
@@ -654,14 +780,16 @@ export type PeopleArrayBasedPropertyValueResponsePeopleList =
   Array<PeopleArrayBasedPropertyValueResponsePeopleItem>;
 export interface PeopleArrayBasedPropertyValueResponse {
   /** Always `people` */
-  type: string;
+  type: PeopleArrayBasedPropertyValueResponseType;
   people: PeopleArrayBasedPropertyValueResponsePeopleList;
 }
+/** Always `relation` */
+export type RelationArrayBasedPropertyValueResponseType = "relation";
 export type RelationArrayBasedPropertyValueResponseRelationList =
   Array<RelationItemPropertyValueResponse>;
 export interface RelationArrayBasedPropertyValueResponse {
   /** Always `relation` */
-  type: string;
+  type: RelationArrayBasedPropertyValueResponseType;
   relation: RelationArrayBasedPropertyValueResponseRelationList;
   /** Whether the relation has more than 25 page references. Present on page property values; omitted in rollup array elements. */
   has_more?: boolean | undefined;
@@ -679,7 +807,7 @@ export interface PartialRollupValueResponse {
   /** The function used for the rollup, e.g. count, count_values, percent_not_empty, max. */
   function: RollupFunction;
   /** Always `number` */
-  type?: string | undefined;
+  type?: PartialRollupValueResponseType | undefined;
   number?: number | null | undefined;
   date?: DateResponse | null | undefined;
   array?: PartialRollupValueResponseArrayList | undefined;
@@ -688,7 +816,7 @@ export interface PartialRollupValueResponse {
 export interface PagePropertyValueWithIdResponse {
   id: string;
   /** Always `number` */
-  type?: string | undefined;
+  type?: PagePropertyValueWithIdResponseType | undefined;
   number?: number | null | undefined;
   url?: string | null | undefined;
   select?: PartialSelectPropertyValueResponse | null | undefined;
@@ -720,32 +848,42 @@ export interface PagePropertyValueWithIdResponse {
 export type PageObjectResponsePropertiesMap = {
   [key: string]: PagePropertyValueWithIdResponse | undefined;
 };
+/** Type of icon. In this case, an emoji. */
+export type EmojiPageIconResponseType = "emoji";
 export interface EmojiPageIconResponse {
   /** Type of icon. In this case, an emoji. */
-  type: string;
+  type: EmojiPageIconResponseType;
   /** The emoji character used as the icon. */
   emoji: string;
 }
+/** Type of icon. In this case, a file. */
+export type FilePageIconResponseType = "file";
 export interface FilePageIconResponse {
   /** Type of icon. In this case, a file. */
-  type: string;
+  type: FilePageIconResponseType;
   /** The file URL for the icon. */
   file: InternalFileResponse;
 }
+/** Type of icon. In this case, an external URL. */
+export type ExternalPageIconResponseType = "external";
 /** The external URL for the icon. */
 export type ExternalPageIconResponseExternal = InternalOrExternalFileWithNameResponseExternal;
 export interface ExternalPageIconResponse {
   /** Type of icon. In this case, an external URL. */
-  type: string;
+  type: ExternalPageIconResponseType;
   /** The external URL for the icon. */
   external: InternalOrExternalFileWithNameResponseExternal;
 }
+/** Type of icon. In this case, a custom emoji. */
+export type CustomEmojiPageIconResponseType = "custom_emoji";
 export interface CustomEmojiPageIconResponse {
   /** Type of icon. In this case, a custom emoji. */
-  type: string;
+  type: CustomEmojiPageIconResponseType;
   /** The custom emoji details for the icon. */
   custom_emoji: CustomEmojiResponse;
 }
+/** Type of icon. In this case, a Notion native icon. */
+export type IconPageIconResponseType = "icon";
 /** One of: `gray`, `lightgray`, `brown`, `yellow`, `orange`, `green`, `blue`, `purple`, `pink`, `red` */
 export type NoticonColor =
   | "gray"
@@ -766,7 +904,7 @@ export interface NoticonIconResponse {
 }
 export interface IconPageIconResponse {
   /** Type of icon. In this case, a Notion native icon. */
-  type: string;
+  type: IconPageIconResponseType;
   /** The Notion native icon, specified by name and color. */
   icon: NoticonIconResponse;
 }
@@ -776,17 +914,21 @@ export type PageIconResponse =
   | ExternalPageIconResponse
   | CustomEmojiPageIconResponse
   | IconPageIconResponse;
+/** Type of cover. In this case, a file. */
+export type FilePageCoverResponseType = "file";
 export interface FilePageCoverResponse {
   /** Type of cover. In this case, a file. */
-  type: string;
+  type: FilePageCoverResponseType;
   /** The file URL for the cover. */
   file: InternalFileResponse;
 }
+/** Type of cover. In this case, an external URL. */
+export type ExternalPageCoverResponseType = "external";
 /** The external URL for the cover. */
 export type ExternalPageCoverResponseExternal = InternalOrExternalFileWithNameResponseExternal;
 export interface ExternalPageCoverResponse {
   /** Type of cover. In this case, an external URL. */
-  type: string;
+  type: ExternalPageCoverResponseType;
   /** The external URL for the cover. */
   external: InternalOrExternalFileWithNameResponseExternal;
 }
@@ -806,7 +948,7 @@ export interface CustomBlockConfigurationResponse {
 }
 export interface PageObjectResponse {
   /** The page object type name. */
-  object: string;
+  object: PageObjectResponseObject;
   /** The ID of the page. */
   id: string;
   /** Date and time when this page was created. */
@@ -838,15 +980,21 @@ export interface PageObjectResponse {
   /** Definition and data source bindings for a custom page. */
   custom_page?: CustomBlockConfigurationResponse | undefined;
 }
+/** The page object type name. */
+export type PartialPageObjectResponseObject = "page";
 export interface PartialPageObjectResponse {
   /** The page object type name. */
-  object: string;
+  object: PartialPageObjectResponseObject;
   /** The ID of the page. */
   id: string;
 }
 export type PageOrDataSourceListResponseResultsItemCase0 =
   | PageObjectResponse
   | PartialPageObjectResponse;
+/** The data source object type name. */
+export type PartialDataSourceObjectResponseObject = "data_source";
+/** Always `number` */
+export type DatabasePropertyConfigResponseType = "number";
 export interface DatabasePropertyConfigResponseNumber {
   /** The number format for the property. */
   format: string;
@@ -915,6 +1063,8 @@ export interface DatabasePropertyConfigResponseStatus {
   /** The groups for the status property. */
   groups: DatabasePropertyConfigResponseStatusGroupsList;
 }
+/** Always `single_property` */
+export type DatabasePropertyRelationConfigResponseType = "single_property";
 export interface DatabasePropertyRelationConfigResponseDualProperty {
   synced_property_id: string;
   synced_property_name: string;
@@ -925,7 +1075,7 @@ export interface DatabasePropertyRelationConfigResponse {
   /** The maximum number of pages each page can relate to, or null when there is no limit. Read-only. */
   limit: number | null;
   /** Always `single_property` */
-  type?: string | undefined;
+  type?: DatabasePropertyRelationConfigResponseType | undefined;
   single_property?: unknown | undefined;
   dual_property?: DatabasePropertyRelationConfigResponseDualProperty | undefined;
 }
@@ -949,7 +1099,7 @@ export interface DatabasePropertyConfigResponse {
   /** The description of the property. */
   description: string | null;
   /** Always `number` */
-  type?: string | undefined;
+  type?: DatabasePropertyConfigResponseType | undefined;
   number?: DatabasePropertyConfigResponseNumber | undefined;
   formula?: DatabasePropertyConfigResponseFormula | undefined;
   select?: DatabasePropertyConfigResponseSelect | undefined;
@@ -978,12 +1128,14 @@ export type PartialDataSourceObjectResponsePropertiesMap = {
 };
 export interface PartialDataSourceObjectResponse {
   /** The data source object type name. */
-  object: string;
+  object: PartialDataSourceObjectResponseObject;
   /** The ID of the data source. */
   id: string;
   /** The properties schema of the data source. */
   properties: PartialDataSourceObjectResponsePropertiesMap;
 }
+/** The data source object type name. */
+export type DataSourceObjectResponseObject = "data_source";
 /** The title of the data source. */
 export type DataSourceObjectResponseTitleList = Array<RichTextItemResponse>;
 /** The description of the data source. */
@@ -1068,8 +1220,12 @@ export interface DataSourceObjectResponseSyncMetadataExternalDatabaseSync {
 }
 /** The provider of a legacy synced data source: Jira or Salesforce. Values are case-sensitive. */
 export type DataSourceObjectResponseSyncMetadataExternalCollectionType = "Jira" | "Salesforce";
+/** Always `row_limit_exceeded` */
+export type DataSourceObjectResponseSyncMetadataSyncStateSyncingCase1 = "row_limit_exceeded";
 /** Stored legacy sync state: true means syncing, false means not syncing, and row_limit_exceeded means the row limit stopped syncing. False does not guarantee a successful sync. */
-export type DataSourceObjectResponseSyncMetadataSyncStateSyncing = boolean | string;
+export type DataSourceObjectResponseSyncMetadataSyncStateSyncing =
+  | boolean
+  | DataSourceObjectResponseSyncMetadataSyncStateSyncingCase1;
 /** Stored state for a legacy synced data source. Missing or invalid timestamps are omitted. This is not a live health check. */
 export interface DataSourceObjectResponseSyncMetadataSyncState {
   /** Stored legacy sync state: true means syncing, false means not syncing, and row_limit_exceeded means the row limit stopped syncing. False does not guarantee a successful sync. */
@@ -1102,7 +1258,7 @@ export interface DataSourceObjectResponseSyncMetadata {
 }
 export interface DataSourceObjectResponse {
   /** The data source object type name. */
-  object: string;
+  object: DataSourceObjectResponseObject;
   /** The ID of the data source. */
   id: string;
   /** The title of the data source. */
@@ -1156,9 +1312,9 @@ export interface PageOrDataSourceListResponseRequestStatus {
   incomplete_reason?: PageOrDataSourceListResponseRequestStatusIncompleteReason | undefined;
 }
 export interface PageOrDataSourceListResponse {
-  type: string;
+  type: PageOrDataSourceListResponseType;
   page_or_data_source: unknown;
-  object: string;
+  object: PageOrDataSourceListResponseObject;
   next_cursor: string | null;
   has_more: boolean;
   results: PageOrDataSourceListResponseResultsList;

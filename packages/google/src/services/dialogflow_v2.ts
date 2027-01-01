@@ -7663,7 +7663,7 @@ export const getHistoryProjectsAgentEnvironments: API.PaginatedOperationMethod<
   GoogleCloudDialogflowV2EnvironmentHistory,
   GetHistoryProjectsAgentEnvironmentsError,
   GcpOpContext,
-  GoogleCloudDialogflowV2EnvironmentHistory
+  GoogleCloudDialogflowV2EnvironmentHistoryEntry
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1120, __c35, 0) as any as S.Schema<GetHistoryProjectsAgentEnvironmentsRequest>,
   output: __S(1154, __c36, 2) as any as S.Schema<GoogleCloudDialogflowV2EnvironmentHistory>,
@@ -7673,7 +7673,7 @@ export const getHistoryProjectsAgentEnvironments: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetHistoryProjectsAgentEnvironments",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "entries" } as const,
 })) as any;
 
 export type GetHistoryProjectsLocationsAgentEnvironmentsError = NotFound | Forbidden | GcpOpError;
@@ -7682,7 +7682,7 @@ export const getHistoryProjectsLocationsAgentEnvironments: API.PaginatedOperatio
   GoogleCloudDialogflowV2EnvironmentHistory,
   GetHistoryProjectsLocationsAgentEnvironmentsError,
   GcpOpContext,
-  GoogleCloudDialogflowV2EnvironmentHistory
+  GoogleCloudDialogflowV2EnvironmentHistoryEntry
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     1184,
@@ -7696,7 +7696,7 @@ export const getHistoryProjectsLocationsAgentEnvironments: API.PaginatedOperatio
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetHistoryProjectsLocationsAgentEnvironments",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "entries" } as const,
 })) as any;
 
 export type GetProjectsAgentEntityTypesError = NotFound | Forbidden | GcpOpError;
@@ -8695,7 +8695,7 @@ export const listProjectsAgentEntityTypes: API.PaginatedOperationMethod<
   GoogleCloudDialogflowV2ListEntityTypesResponse,
   ListProjectsAgentEntityTypesError,
   GcpOpContext,
-  GoogleCloudDialogflowV2ListEntityTypesResponse
+  GoogleCloudDialogflowV2EntityType
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(3360, __c105, 0) as any as S.Schema<ListProjectsAgentEntityTypesRequest>,
   output: __S(3392, __c106, 0) as any as S.Schema<GoogleCloudDialogflowV2ListEntityTypesResponse>,
@@ -8705,7 +8705,11 @@ export const listProjectsAgentEntityTypes: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsAgentEntityTypes",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "entityTypes",
+  } as const,
 })) as any;
 
 export type ListProjectsAgentEnvironmentsError = NotFound | Forbidden | GcpOpError;
@@ -8714,7 +8718,7 @@ export const listProjectsAgentEnvironments: API.PaginatedOperationMethod<
   GoogleCloudDialogflowV2ListEnvironmentsResponse,
   ListProjectsAgentEnvironmentsError,
   GcpOpContext,
-  GoogleCloudDialogflowV2ListEnvironmentsResponse
+  GoogleCloudDialogflowV2Environment
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(3424, __c107, 0) as any as S.Schema<ListProjectsAgentEnvironmentsRequest>,
   output: __S(3457, __c108, 1) as any as S.Schema<GoogleCloudDialogflowV2ListEnvironmentsResponse>,
@@ -8724,7 +8728,11 @@ export const listProjectsAgentEnvironments: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsAgentEnvironments",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "environments",
+  } as const,
 })) as any;
 
 export type ListProjectsAgentEnvironmentsIntentsError = NotFound | Forbidden | GcpOpError;
@@ -8733,7 +8741,7 @@ export const listProjectsAgentEnvironmentsIntents: API.PaginatedOperationMethod<
   GoogleCloudDialogflowV2ListIntentsResponse,
   ListProjectsAgentEnvironmentsIntentsError,
   GcpOpContext,
-  GoogleCloudDialogflowV2ListIntentsResponse
+  GoogleCloudDialogflowV2Intent
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(3488, __c109, 0) as any as S.Schema<ListProjectsAgentEnvironmentsIntentsRequest>,
   output: __S(3520, __c110, 0) as any as S.Schema<GoogleCloudDialogflowV2ListIntentsResponse>,
@@ -8743,7 +8751,7 @@ export const listProjectsAgentEnvironmentsIntents: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsAgentEnvironmentsIntents",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "intents" } as const,
 })) as any;
 
 export type ListProjectsAgentEnvironmentsUsersSessionsContextsError =
@@ -8755,7 +8763,7 @@ export const listProjectsAgentEnvironmentsUsersSessionsContexts: API.PaginatedOp
   GoogleCloudDialogflowV2ListContextsResponse,
   ListProjectsAgentEnvironmentsUsersSessionsContextsError,
   GcpOpContext,
-  GoogleCloudDialogflowV2ListContextsResponse
+  GoogleCloudDialogflowV2Context
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     3552,
@@ -8769,7 +8777,7 @@ export const listProjectsAgentEnvironmentsUsersSessionsContexts: API.PaginatedOp
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsAgentEnvironmentsUsersSessionsContexts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "contexts" } as const,
 })) as any;
 
 export type ListProjectsAgentEnvironmentsUsersSessionsEntityTypesError =
@@ -8781,7 +8789,7 @@ export const listProjectsAgentEnvironmentsUsersSessionsEntityTypes: API.Paginate
   GoogleCloudDialogflowV2ListSessionEntityTypesResponse,
   ListProjectsAgentEnvironmentsUsersSessionsEntityTypesError,
   GcpOpContext,
-  GoogleCloudDialogflowV2ListSessionEntityTypesResponse
+  GoogleCloudDialogflowV2SessionEntityType
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     3648,
@@ -8799,7 +8807,11 @@ export const listProjectsAgentEnvironmentsUsersSessionsEntityTypes: API.Paginate
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsAgentEnvironmentsUsersSessionsEntityTypes",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "sessionEntityTypes",
+  } as const,
 })) as any;
 
 export type ListProjectsAgentIntentsError = NotFound | Forbidden | GcpOpError;
@@ -8808,7 +8820,7 @@ export const listProjectsAgentIntents: API.PaginatedOperationMethod<
   GoogleCloudDialogflowV2ListIntentsResponse,
   ListProjectsAgentIntentsError,
   GcpOpContext,
-  GoogleCloudDialogflowV2ListIntentsResponse
+  GoogleCloudDialogflowV2Intent
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(3712, __c116, 0) as any as S.Schema<ListProjectsAgentIntentsRequest>,
   output: __S(3520, __c110, 0) as any as S.Schema<GoogleCloudDialogflowV2ListIntentsResponse>,
@@ -8818,7 +8830,7 @@ export const listProjectsAgentIntents: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsAgentIntents",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "intents" } as const,
 })) as any;
 
 export type ListProjectsAgentKnowledgeBasesError = NotFound | Forbidden | GcpOpError;
@@ -8827,7 +8839,7 @@ export const listProjectsAgentKnowledgeBases: API.PaginatedOperationMethod<
   GoogleCloudDialogflowV2ListKnowledgeBasesResponse,
   ListProjectsAgentKnowledgeBasesError,
   GcpOpContext,
-  GoogleCloudDialogflowV2ListKnowledgeBasesResponse
+  GoogleCloudDialogflowV2KnowledgeBase
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(3744, __c117, 0) as any as S.Schema<ListProjectsAgentKnowledgeBasesRequest>,
   output: __S(
@@ -8841,7 +8853,11 @@ export const listProjectsAgentKnowledgeBases: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsAgentKnowledgeBases",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "knowledgeBases",
+  } as const,
 })) as any;
 
 export type ListProjectsAgentKnowledgeBasesDocumentsError = NotFound | Forbidden | GcpOpError;
@@ -8850,7 +8866,7 @@ export const listProjectsAgentKnowledgeBasesDocuments: API.PaginatedOperationMet
   GoogleCloudDialogflowV2ListDocumentsResponse,
   ListProjectsAgentKnowledgeBasesDocumentsError,
   GcpOpContext,
-  GoogleCloudDialogflowV2ListDocumentsResponse
+  GoogleCloudDialogflowV2Document
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(3808, __c119, 0) as any as S.Schema<ListProjectsAgentKnowledgeBasesDocumentsRequest>,
   output: __S(3841, __c120, 1) as any as S.Schema<GoogleCloudDialogflowV2ListDocumentsResponse>,
@@ -8860,7 +8876,11 @@ export const listProjectsAgentKnowledgeBasesDocuments: API.PaginatedOperationMet
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsAgentKnowledgeBasesDocuments",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "documents",
+  } as const,
 })) as any;
 
 export type ListProjectsAgentSessionsContextsError = NotFound | Forbidden | GcpOpError;
@@ -8869,7 +8889,7 @@ export const listProjectsAgentSessionsContexts: API.PaginatedOperationMethod<
   GoogleCloudDialogflowV2ListContextsResponse,
   ListProjectsAgentSessionsContextsError,
   GcpOpContext,
-  GoogleCloudDialogflowV2ListContextsResponse
+  GoogleCloudDialogflowV2Context
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(3872, __c121, 0) as any as S.Schema<ListProjectsAgentSessionsContextsRequest>,
   output: __S(3584, __c112, 0) as any as S.Schema<GoogleCloudDialogflowV2ListContextsResponse>,
@@ -8879,7 +8899,7 @@ export const listProjectsAgentSessionsContexts: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsAgentSessionsContexts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "contexts" } as const,
 })) as any;
 
 export type ListProjectsAgentSessionsEntityTypesError = NotFound | Forbidden | GcpOpError;
@@ -8888,7 +8908,7 @@ export const listProjectsAgentSessionsEntityTypes: API.PaginatedOperationMethod<
   GoogleCloudDialogflowV2ListSessionEntityTypesResponse,
   ListProjectsAgentSessionsEntityTypesError,
   GcpOpContext,
-  GoogleCloudDialogflowV2ListSessionEntityTypesResponse
+  GoogleCloudDialogflowV2SessionEntityType
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(3904, __c122, 0) as any as S.Schema<ListProjectsAgentSessionsEntityTypesRequest>,
   output: __S(
@@ -8902,7 +8922,11 @@ export const listProjectsAgentSessionsEntityTypes: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsAgentSessionsEntityTypes",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "sessionEntityTypes",
+  } as const,
 })) as any;
 
 export type ListProjectsAgentVersionsError = NotFound | Forbidden | GcpOpError;
@@ -8911,7 +8935,7 @@ export const listProjectsAgentVersions: API.PaginatedOperationMethod<
   GoogleCloudDialogflowV2ListVersionsResponse,
   ListProjectsAgentVersionsError,
   GcpOpContext,
-  GoogleCloudDialogflowV2ListVersionsResponse
+  GoogleCloudDialogflowV2Version
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(3936, __c123, 0) as any as S.Schema<ListProjectsAgentVersionsRequest>,
   output: __S(3969, __c124, 1) as any as S.Schema<GoogleCloudDialogflowV2ListVersionsResponse>,
@@ -8921,7 +8945,7 @@ export const listProjectsAgentVersions: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsAgentVersions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "versions" } as const,
 })) as any;
 
 export type ListProjectsAnswerRecordsError = NotFound | Forbidden | GcpOpError;
@@ -8930,7 +8954,7 @@ export const listProjectsAnswerRecords: API.PaginatedOperationMethod<
   GoogleCloudDialogflowV2ListAnswerRecordsResponse,
   ListProjectsAnswerRecordsError,
   GcpOpContext,
-  GoogleCloudDialogflowV2ListAnswerRecordsResponse
+  GoogleCloudDialogflowV2AnswerRecord
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(4000, __c125, 0) as any as S.Schema<ListProjectsAnswerRecordsRequest>,
   output: __S(4033, __c126, 1) as any as S.Schema<GoogleCloudDialogflowV2ListAnswerRecordsResponse>,
@@ -8940,7 +8964,11 @@ export const listProjectsAnswerRecords: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsAnswerRecords",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "answerRecords",
+  } as const,
 })) as any;
 
 export type ListProjectsConversationDatasetsError = NotFound | Forbidden | GcpOpError;
@@ -8949,7 +8977,7 @@ export const listProjectsConversationDatasets: API.PaginatedOperationMethod<
   GoogleCloudDialogflowV2ListConversationDatasetsResponse,
   ListProjectsConversationDatasetsError,
   GcpOpContext,
-  GoogleCloudDialogflowV2ListConversationDatasetsResponse
+  GoogleCloudDialogflowV2ConversationDataset
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(4096, __c128, 0) as any as S.Schema<ListProjectsConversationDatasetsRequest>,
   output: __S(
@@ -8963,7 +8991,11 @@ export const listProjectsConversationDatasets: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsConversationDatasets",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "conversationDatasets",
+  } as const,
 })) as any;
 
 export type ListProjectsConversationModelsError = NotFound | Forbidden | GcpOpError;
@@ -8972,7 +9004,7 @@ export const listProjectsConversationModels: API.PaginatedOperationMethod<
   GoogleCloudDialogflowV2ListConversationModelsResponse,
   ListProjectsConversationModelsError,
   GcpOpContext,
-  GoogleCloudDialogflowV2ListConversationModelsResponse
+  GoogleCloudDialogflowV2ConversationModel
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(4160, __c130, 0) as any as S.Schema<ListProjectsConversationModelsRequest>,
   output: __S(
@@ -8986,7 +9018,11 @@ export const listProjectsConversationModels: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsConversationModels",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "conversationModels",
+  } as const,
 })) as any;
 
 export type ListProjectsConversationModelsEvaluationsError = NotFound | Forbidden | GcpOpError;
@@ -8995,7 +9031,7 @@ export const listProjectsConversationModelsEvaluations: API.PaginatedOperationMe
   GoogleCloudDialogflowV2ListConversationModelEvaluationsResponse,
   ListProjectsConversationModelsEvaluationsError,
   GcpOpContext,
-  GoogleCloudDialogflowV2ListConversationModelEvaluationsResponse
+  GoogleCloudDialogflowV2ConversationModelEvaluation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(4256, __c133, 0) as any as S.Schema<ListProjectsConversationModelsEvaluationsRequest>,
   output: __S(
@@ -9009,7 +9045,11 @@ export const listProjectsConversationModelsEvaluations: API.PaginatedOperationMe
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsConversationModelsEvaluations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "conversationModelEvaluations",
+  } as const,
 })) as any;
 
 export type ListProjectsConversationProfilesError = NotFound | Forbidden | GcpOpError;
@@ -9018,7 +9058,7 @@ export const listProjectsConversationProfiles: API.PaginatedOperationMethod<
   GoogleCloudDialogflowV2ListConversationProfilesResponse,
   ListProjectsConversationProfilesError,
   GcpOpContext,
-  GoogleCloudDialogflowV2ListConversationProfilesResponse
+  GoogleCloudDialogflowV2ConversationProfile
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(4320, __c135, 0) as any as S.Schema<ListProjectsConversationProfilesRequest>,
   output: __S(
@@ -9032,7 +9072,11 @@ export const listProjectsConversationProfiles: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsConversationProfiles",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "conversationProfiles",
+  } as const,
 })) as any;
 
 export type ListProjectsConversationsError = NotFound | Forbidden | GcpOpError;
@@ -9041,7 +9085,7 @@ export const listProjectsConversations: API.PaginatedOperationMethod<
   GoogleCloudDialogflowV2ListConversationsResponse,
   ListProjectsConversationsError,
   GcpOpContext,
-  GoogleCloudDialogflowV2ListConversationsResponse
+  GoogleCloudDialogflowV2Conversation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(4384, __c137, 0) as any as S.Schema<ListProjectsConversationsRequest>,
   output: __S(4417, __c138, 1) as any as S.Schema<GoogleCloudDialogflowV2ListConversationsResponse>,
@@ -9051,7 +9095,11 @@ export const listProjectsConversations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsConversations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "conversations",
+  } as const,
 })) as any;
 
 export type ListProjectsConversationsMessagesError = NotFound | Forbidden | GcpOpError;
@@ -9060,7 +9108,7 @@ export const listProjectsConversationsMessages: API.PaginatedOperationMethod<
   GoogleCloudDialogflowV2ListMessagesResponse,
   ListProjectsConversationsMessagesError,
   GcpOpContext,
-  GoogleCloudDialogflowV2ListMessagesResponse
+  GoogleCloudDialogflowV2Message
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(4448, __c139, 0) as any as S.Schema<ListProjectsConversationsMessagesRequest>,
   output: __S(4480, __c140, 0) as any as S.Schema<GoogleCloudDialogflowV2ListMessagesResponse>,
@@ -9070,7 +9118,7 @@ export const listProjectsConversationsMessages: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsConversationsMessages",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "messages" } as const,
 })) as any;
 
 export type ListProjectsConversationsParticipantsError = NotFound | Forbidden | GcpOpError;
@@ -9079,7 +9127,7 @@ export const listProjectsConversationsParticipants: API.PaginatedOperationMethod
   GoogleCloudDialogflowV2ListParticipantsResponse,
   ListProjectsConversationsParticipantsError,
   GcpOpContext,
-  GoogleCloudDialogflowV2ListParticipantsResponse
+  GoogleCloudDialogflowV2Participant
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(4512, __c141, 0) as any as S.Schema<ListProjectsConversationsParticipantsRequest>,
   output: __S(4545, __c142, 1) as any as S.Schema<GoogleCloudDialogflowV2ListParticipantsResponse>,
@@ -9089,7 +9137,11 @@ export const listProjectsConversationsParticipants: API.PaginatedOperationMethod
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsConversationsParticipants",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "participants",
+  } as const,
 })) as any;
 
 export type ListProjectsGeneratorsError = NotFound | Forbidden | GcpOpError;
@@ -9098,7 +9150,7 @@ export const listProjectsGenerators: API.PaginatedOperationMethod<
   GoogleCloudDialogflowV2ListGeneratorsResponse,
   ListProjectsGeneratorsError,
   GcpOpContext,
-  GoogleCloudDialogflowV2ListGeneratorsResponse
+  GoogleCloudDialogflowV2Generator
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(4576, __c143, 0) as any as S.Schema<ListProjectsGeneratorsRequest>,
   output: __S(4609, __c144, 1) as any as S.Schema<GoogleCloudDialogflowV2ListGeneratorsResponse>,
@@ -9108,7 +9160,11 @@ export const listProjectsGenerators: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsGenerators",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "generators",
+  } as const,
 })) as any;
 
 export type ListProjectsKnowledgeBasesError = NotFound | Forbidden | GcpOpError;
@@ -9117,7 +9173,7 @@ export const listProjectsKnowledgeBases: API.PaginatedOperationMethod<
   GoogleCloudDialogflowV2ListKnowledgeBasesResponse,
   ListProjectsKnowledgeBasesError,
   GcpOpContext,
-  GoogleCloudDialogflowV2ListKnowledgeBasesResponse
+  GoogleCloudDialogflowV2KnowledgeBase
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(4640, __c145, 0) as any as S.Schema<ListProjectsKnowledgeBasesRequest>,
   output: __S(
@@ -9131,7 +9187,11 @@ export const listProjectsKnowledgeBases: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsKnowledgeBases",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "knowledgeBases",
+  } as const,
 })) as any;
 
 export type ListProjectsKnowledgeBasesDocumentsError = NotFound | Forbidden | GcpOpError;
@@ -9140,7 +9200,7 @@ export const listProjectsKnowledgeBasesDocuments: API.PaginatedOperationMethod<
   GoogleCloudDialogflowV2ListDocumentsResponse,
   ListProjectsKnowledgeBasesDocumentsError,
   GcpOpContext,
-  GoogleCloudDialogflowV2ListDocumentsResponse
+  GoogleCloudDialogflowV2Document
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(4672, __c146, 0) as any as S.Schema<ListProjectsKnowledgeBasesDocumentsRequest>,
   output: __S(3841, __c120, 1) as any as S.Schema<GoogleCloudDialogflowV2ListDocumentsResponse>,
@@ -9150,7 +9210,11 @@ export const listProjectsKnowledgeBasesDocuments: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsKnowledgeBasesDocuments",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "documents",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsError = NotFound | Forbidden | GcpOpError;
@@ -9159,7 +9223,7 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   GoogleCloudLocationListLocationsResponse,
   ListProjectsLocationsError,
   GcpOpContext,
-  GoogleCloudLocationListLocationsResponse
+  GoogleCloudLocationLocation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(4704, __c147, 0) as any as S.Schema<ListProjectsLocationsRequest>,
   output: __S(4706, __c147, 2) as any as S.Schema<GoogleCloudLocationListLocationsResponse>,
@@ -9169,7 +9233,11 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "locations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsAgentEntityTypesError = NotFound | Forbidden | GcpOpError;
@@ -9178,7 +9246,7 @@ export const listProjectsLocationsAgentEntityTypes: API.PaginatedOperationMethod
   GoogleCloudDialogflowV2ListEntityTypesResponse,
   ListProjectsLocationsAgentEntityTypesError,
   GcpOpContext,
-  GoogleCloudDialogflowV2ListEntityTypesResponse
+  GoogleCloudDialogflowV2EntityType
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(4736, __c148, 0) as any as S.Schema<ListProjectsLocationsAgentEntityTypesRequest>,
   output: __S(3392, __c106, 0) as any as S.Schema<GoogleCloudDialogflowV2ListEntityTypesResponse>,
@@ -9188,7 +9256,11 @@ export const listProjectsLocationsAgentEntityTypes: API.PaginatedOperationMethod
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsAgentEntityTypes",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "entityTypes",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsAgentEnvironmentsError = NotFound | Forbidden | GcpOpError;
@@ -9197,7 +9269,7 @@ export const listProjectsLocationsAgentEnvironments: API.PaginatedOperationMetho
   GoogleCloudDialogflowV2ListEnvironmentsResponse,
   ListProjectsLocationsAgentEnvironmentsError,
   GcpOpContext,
-  GoogleCloudDialogflowV2ListEnvironmentsResponse
+  GoogleCloudDialogflowV2Environment
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(4800, __c150, 0) as any as S.Schema<ListProjectsLocationsAgentEnvironmentsRequest>,
   output: __S(3457, __c108, 1) as any as S.Schema<GoogleCloudDialogflowV2ListEnvironmentsResponse>,
@@ -9207,7 +9279,11 @@ export const listProjectsLocationsAgentEnvironments: API.PaginatedOperationMetho
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsAgentEnvironments",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "environments",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsAgentEnvironmentsIntentsError = NotFound | Forbidden | GcpOpError;
@@ -9216,7 +9292,7 @@ export const listProjectsLocationsAgentEnvironmentsIntents: API.PaginatedOperati
   GoogleCloudDialogflowV2ListIntentsResponse,
   ListProjectsLocationsAgentEnvironmentsIntentsError,
   GcpOpContext,
-  GoogleCloudDialogflowV2ListIntentsResponse
+  GoogleCloudDialogflowV2Intent
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     4832,
@@ -9230,7 +9306,7 @@ export const listProjectsLocationsAgentEnvironmentsIntents: API.PaginatedOperati
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsAgentEnvironmentsIntents",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "intents" } as const,
 })) as any;
 
 export type ListProjectsLocationsAgentEnvironmentsUsersSessionsContextsError =
@@ -9242,7 +9318,7 @@ export const listProjectsLocationsAgentEnvironmentsUsersSessionsContexts: API.Pa
   GoogleCloudDialogflowV2ListContextsResponse,
   ListProjectsLocationsAgentEnvironmentsUsersSessionsContextsError,
   GcpOpContext,
-  GoogleCloudDialogflowV2ListContextsResponse
+  GoogleCloudDialogflowV2Context
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     4864,
@@ -9256,7 +9332,7 @@ export const listProjectsLocationsAgentEnvironmentsUsersSessionsContexts: API.Pa
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsAgentEnvironmentsUsersSessionsContexts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "contexts" } as const,
 })) as any;
 
 export type ListProjectsLocationsAgentEnvironmentsUsersSessionsEntityTypesError =
@@ -9268,7 +9344,7 @@ export const listProjectsLocationsAgentEnvironmentsUsersSessionsEntityTypes: API
   GoogleCloudDialogflowV2ListSessionEntityTypesResponse,
   ListProjectsLocationsAgentEnvironmentsUsersSessionsEntityTypesError,
   GcpOpContext,
-  GoogleCloudDialogflowV2ListSessionEntityTypesResponse
+  GoogleCloudDialogflowV2SessionEntityType
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     4896,
@@ -9286,7 +9362,11 @@ export const listProjectsLocationsAgentEnvironmentsUsersSessionsEntityTypes: API
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsAgentEnvironmentsUsersSessionsEntityTypes",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "sessionEntityTypes",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsAgentIntentsError = NotFound | Forbidden | GcpOpError;
@@ -9295,7 +9375,7 @@ export const listProjectsLocationsAgentIntents: API.PaginatedOperationMethod<
   GoogleCloudDialogflowV2ListIntentsResponse,
   ListProjectsLocationsAgentIntentsError,
   GcpOpContext,
-  GoogleCloudDialogflowV2ListIntentsResponse
+  GoogleCloudDialogflowV2Intent
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(4928, __c154, 0) as any as S.Schema<ListProjectsLocationsAgentIntentsRequest>,
   output: __S(3520, __c110, 0) as any as S.Schema<GoogleCloudDialogflowV2ListIntentsResponse>,
@@ -9305,7 +9385,7 @@ export const listProjectsLocationsAgentIntents: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsAgentIntents",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "intents" } as const,
 })) as any;
 
 export type ListProjectsLocationsAgentSessionsContextsError = NotFound | Forbidden | GcpOpError;
@@ -9314,7 +9394,7 @@ export const listProjectsLocationsAgentSessionsContexts: API.PaginatedOperationM
   GoogleCloudDialogflowV2ListContextsResponse,
   ListProjectsLocationsAgentSessionsContextsError,
   GcpOpContext,
-  GoogleCloudDialogflowV2ListContextsResponse
+  GoogleCloudDialogflowV2Context
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(4960, __c155, 0) as any as S.Schema<ListProjectsLocationsAgentSessionsContextsRequest>,
   output: __S(3584, __c112, 0) as any as S.Schema<GoogleCloudDialogflowV2ListContextsResponse>,
@@ -9324,7 +9404,7 @@ export const listProjectsLocationsAgentSessionsContexts: API.PaginatedOperationM
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsAgentSessionsContexts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "contexts" } as const,
 })) as any;
 
 export type ListProjectsLocationsAgentSessionsEntityTypesError = NotFound | Forbidden | GcpOpError;
@@ -9333,7 +9413,7 @@ export const listProjectsLocationsAgentSessionsEntityTypes: API.PaginatedOperati
   GoogleCloudDialogflowV2ListSessionEntityTypesResponse,
   ListProjectsLocationsAgentSessionsEntityTypesError,
   GcpOpContext,
-  GoogleCloudDialogflowV2ListSessionEntityTypesResponse
+  GoogleCloudDialogflowV2SessionEntityType
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     4992,
@@ -9351,7 +9431,11 @@ export const listProjectsLocationsAgentSessionsEntityTypes: API.PaginatedOperati
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsAgentSessionsEntityTypes",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "sessionEntityTypes",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsAgentVersionsError = NotFound | Forbidden | GcpOpError;
@@ -9360,7 +9444,7 @@ export const listProjectsLocationsAgentVersions: API.PaginatedOperationMethod<
   GoogleCloudDialogflowV2ListVersionsResponse,
   ListProjectsLocationsAgentVersionsError,
   GcpOpContext,
-  GoogleCloudDialogflowV2ListVersionsResponse
+  GoogleCloudDialogflowV2Version
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(5024, __c157, 0) as any as S.Schema<ListProjectsLocationsAgentVersionsRequest>,
   output: __S(3969, __c124, 1) as any as S.Schema<GoogleCloudDialogflowV2ListVersionsResponse>,
@@ -9370,7 +9454,7 @@ export const listProjectsLocationsAgentVersions: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsAgentVersions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "versions" } as const,
 })) as any;
 
 export type ListProjectsLocationsAnswerRecordsError = NotFound | Forbidden | GcpOpError;
@@ -9379,7 +9463,7 @@ export const listProjectsLocationsAnswerRecords: API.PaginatedOperationMethod<
   GoogleCloudDialogflowV2ListAnswerRecordsResponse,
   ListProjectsLocationsAnswerRecordsError,
   GcpOpContext,
-  GoogleCloudDialogflowV2ListAnswerRecordsResponse
+  GoogleCloudDialogflowV2AnswerRecord
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(5056, __c158, 0) as any as S.Schema<ListProjectsLocationsAnswerRecordsRequest>,
   output: __S(4033, __c126, 1) as any as S.Schema<GoogleCloudDialogflowV2ListAnswerRecordsResponse>,
@@ -9389,7 +9473,11 @@ export const listProjectsLocationsAnswerRecords: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsAnswerRecords",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "answerRecords",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsCompanionAgentsError = NotFound | Forbidden | GcpOpError;
@@ -9398,7 +9486,7 @@ export const listProjectsLocationsCompanionAgents: API.PaginatedOperationMethod<
   GoogleCloudDialogflowV2ListCompanionAgentsResponse,
   ListProjectsLocationsCompanionAgentsError,
   GcpOpContext,
-  GoogleCloudDialogflowV2ListCompanionAgentsResponse
+  GoogleCloudDialogflowV2CompanionAgent
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(5088, __c159, 0) as any as S.Schema<ListProjectsLocationsCompanionAgentsRequest>,
   output: __S(
@@ -9412,7 +9500,11 @@ export const listProjectsLocationsCompanionAgents: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsCompanionAgents",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "companionAgents",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsConversationDatasetsError = NotFound | Forbidden | GcpOpError;
@@ -9421,7 +9513,7 @@ export const listProjectsLocationsConversationDatasets: API.PaginatedOperationMe
   GoogleCloudDialogflowV2ListConversationDatasetsResponse,
   ListProjectsLocationsConversationDatasetsError,
   GcpOpContext,
-  GoogleCloudDialogflowV2ListConversationDatasetsResponse
+  GoogleCloudDialogflowV2ConversationDataset
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(5152, __c161, 0) as any as S.Schema<ListProjectsLocationsConversationDatasetsRequest>,
   output: __S(
@@ -9435,7 +9527,11 @@ export const listProjectsLocationsConversationDatasets: API.PaginatedOperationMe
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsConversationDatasets",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "conversationDatasets",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsConversationModelsError = NotFound | Forbidden | GcpOpError;
@@ -9444,7 +9540,7 @@ export const listProjectsLocationsConversationModels: API.PaginatedOperationMeth
   GoogleCloudDialogflowV2ListConversationModelsResponse,
   ListProjectsLocationsConversationModelsError,
   GcpOpContext,
-  GoogleCloudDialogflowV2ListConversationModelsResponse
+  GoogleCloudDialogflowV2ConversationModel
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(5184, __c162, 0) as any as S.Schema<ListProjectsLocationsConversationModelsRequest>,
   output: __S(
@@ -9458,7 +9554,11 @@ export const listProjectsLocationsConversationModels: API.PaginatedOperationMeth
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsConversationModels",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "conversationModels",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsConversationModelsEvaluationsError =
@@ -9470,7 +9570,7 @@ export const listProjectsLocationsConversationModelsEvaluations: API.PaginatedOp
   GoogleCloudDialogflowV2ListConversationModelEvaluationsResponse,
   ListProjectsLocationsConversationModelsEvaluationsError,
   GcpOpContext,
-  GoogleCloudDialogflowV2ListConversationModelEvaluationsResponse
+  GoogleCloudDialogflowV2ConversationModelEvaluation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     5216,
@@ -9488,7 +9588,11 @@ export const listProjectsLocationsConversationModelsEvaluations: API.PaginatedOp
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsConversationModelsEvaluations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "conversationModelEvaluations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsConversationProfilesError = NotFound | Forbidden | GcpOpError;
@@ -9497,7 +9601,7 @@ export const listProjectsLocationsConversationProfiles: API.PaginatedOperationMe
   GoogleCloudDialogflowV2ListConversationProfilesResponse,
   ListProjectsLocationsConversationProfilesError,
   GcpOpContext,
-  GoogleCloudDialogflowV2ListConversationProfilesResponse
+  GoogleCloudDialogflowV2ConversationProfile
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(5248, __c164, 0) as any as S.Schema<ListProjectsLocationsConversationProfilesRequest>,
   output: __S(
@@ -9511,7 +9615,11 @@ export const listProjectsLocationsConversationProfiles: API.PaginatedOperationMe
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsConversationProfiles",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "conversationProfiles",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsConversationsError = NotFound | Forbidden | GcpOpError;
@@ -9520,7 +9628,7 @@ export const listProjectsLocationsConversations: API.PaginatedOperationMethod<
   GoogleCloudDialogflowV2ListConversationsResponse,
   ListProjectsLocationsConversationsError,
   GcpOpContext,
-  GoogleCloudDialogflowV2ListConversationsResponse
+  GoogleCloudDialogflowV2Conversation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(5280, __c165, 0) as any as S.Schema<ListProjectsLocationsConversationsRequest>,
   output: __S(4417, __c138, 1) as any as S.Schema<GoogleCloudDialogflowV2ListConversationsResponse>,
@@ -9530,7 +9638,11 @@ export const listProjectsLocationsConversations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsConversations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "conversations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsConversationsMessagesError = NotFound | Forbidden | GcpOpError;
@@ -9539,7 +9651,7 @@ export const listProjectsLocationsConversationsMessages: API.PaginatedOperationM
   GoogleCloudDialogflowV2ListMessagesResponse,
   ListProjectsLocationsConversationsMessagesError,
   GcpOpContext,
-  GoogleCloudDialogflowV2ListMessagesResponse
+  GoogleCloudDialogflowV2Message
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(5312, __c166, 0) as any as S.Schema<ListProjectsLocationsConversationsMessagesRequest>,
   output: __S(4480, __c140, 0) as any as S.Schema<GoogleCloudDialogflowV2ListMessagesResponse>,
@@ -9549,7 +9661,7 @@ export const listProjectsLocationsConversationsMessages: API.PaginatedOperationM
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsConversationsMessages",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "messages" } as const,
 })) as any;
 
 export type ListProjectsLocationsConversationsParticipantsError = NotFound | Forbidden | GcpOpError;
@@ -9558,7 +9670,7 @@ export const listProjectsLocationsConversationsParticipants: API.PaginatedOperat
   GoogleCloudDialogflowV2ListParticipantsResponse,
   ListProjectsLocationsConversationsParticipantsError,
   GcpOpContext,
-  GoogleCloudDialogflowV2ListParticipantsResponse
+  GoogleCloudDialogflowV2Participant
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     5344,
@@ -9572,7 +9684,11 @@ export const listProjectsLocationsConversationsParticipants: API.PaginatedOperat
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsConversationsParticipants",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "participants",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsGeneratorsError = NotFound | Forbidden | GcpOpError;
@@ -9581,7 +9697,7 @@ export const listProjectsLocationsGenerators: API.PaginatedOperationMethod<
   GoogleCloudDialogflowV2ListGeneratorsResponse,
   ListProjectsLocationsGeneratorsError,
   GcpOpContext,
-  GoogleCloudDialogflowV2ListGeneratorsResponse
+  GoogleCloudDialogflowV2Generator
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(5376, __c168, 0) as any as S.Schema<ListProjectsLocationsGeneratorsRequest>,
   output: __S(4609, __c144, 1) as any as S.Schema<GoogleCloudDialogflowV2ListGeneratorsResponse>,
@@ -9591,7 +9707,11 @@ export const listProjectsLocationsGenerators: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsGenerators",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "generators",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsGeneratorsEvaluationsError = NotFound | Forbidden | GcpOpError;
@@ -9600,7 +9720,7 @@ export const listProjectsLocationsGeneratorsEvaluations: API.PaginatedOperationM
   GoogleCloudDialogflowV2ListGeneratorEvaluationsResponse,
   ListProjectsLocationsGeneratorsEvaluationsError,
   GcpOpContext,
-  GoogleCloudDialogflowV2ListGeneratorEvaluationsResponse
+  GoogleCloudDialogflowV2GeneratorEvaluation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(5408, __c169, 0) as any as S.Schema<ListProjectsLocationsGeneratorsEvaluationsRequest>,
   output: __S(
@@ -9614,7 +9734,11 @@ export const listProjectsLocationsGeneratorsEvaluations: API.PaginatedOperationM
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsGeneratorsEvaluations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "generatorEvaluations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsKnowledgeBasesError = NotFound | Forbidden | GcpOpError;
@@ -9623,7 +9747,7 @@ export const listProjectsLocationsKnowledgeBases: API.PaginatedOperationMethod<
   GoogleCloudDialogflowV2ListKnowledgeBasesResponse,
   ListProjectsLocationsKnowledgeBasesError,
   GcpOpContext,
-  GoogleCloudDialogflowV2ListKnowledgeBasesResponse
+  GoogleCloudDialogflowV2KnowledgeBase
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(5440, __c170, 0) as any as S.Schema<ListProjectsLocationsKnowledgeBasesRequest>,
   output: __S(
@@ -9637,7 +9761,11 @@ export const listProjectsLocationsKnowledgeBases: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsKnowledgeBases",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "knowledgeBases",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsKnowledgeBasesDocumentsError = NotFound | Forbidden | GcpOpError;
@@ -9646,7 +9774,7 @@ export const listProjectsLocationsKnowledgeBasesDocuments: API.PaginatedOperatio
   GoogleCloudDialogflowV2ListDocumentsResponse,
   ListProjectsLocationsKnowledgeBasesDocumentsError,
   GcpOpContext,
-  GoogleCloudDialogflowV2ListDocumentsResponse
+  GoogleCloudDialogflowV2Document
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     5536,
@@ -9660,7 +9788,11 @@ export const listProjectsLocationsKnowledgeBasesDocuments: API.PaginatedOperatio
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsKnowledgeBasesDocuments",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "documents",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsOperationsError = NotFound | Forbidden | GcpOpError;
@@ -9669,7 +9801,7 @@ export const listProjectsLocationsOperations: API.PaginatedOperationMethod<
   GoogleLongrunningListOperationsResponse,
   ListProjectsLocationsOperationsError,
   GcpOpContext,
-  GoogleLongrunningListOperationsResponse
+  GoogleLongrunningOperation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(5568, __c174, 0) as any as S.Schema<ListProjectsLocationsOperationsRequest>,
   output: __S(5601, __c175, 1) as any as S.Schema<GoogleLongrunningListOperationsResponse>,
@@ -9679,7 +9811,11 @@ export const listProjectsLocationsOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsSipTrunksError = NotFound | Forbidden | GcpOpError;
@@ -9688,7 +9824,7 @@ export const listProjectsLocationsSipTrunks: API.PaginatedOperationMethod<
   GoogleCloudDialogflowV2ListSipTrunksResponse,
   ListProjectsLocationsSipTrunksError,
   GcpOpContext,
-  GoogleCloudDialogflowV2ListSipTrunksResponse
+  GoogleCloudDialogflowV2SipTrunk
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(5632, __c176, 0) as any as S.Schema<ListProjectsLocationsSipTrunksRequest>,
   output: __S(5634, __c176, 2) as any as S.Schema<GoogleCloudDialogflowV2ListSipTrunksResponse>,
@@ -9698,7 +9834,11 @@ export const listProjectsLocationsSipTrunks: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsSipTrunks",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "sipTrunks",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsToolsError = NotFound | Forbidden | GcpOpError;
@@ -9707,7 +9847,7 @@ export const listProjectsLocationsTools: API.PaginatedOperationMethod<
   GoogleCloudDialogflowV2ListToolsResponse,
   ListProjectsLocationsToolsError,
   GcpOpContext,
-  GoogleCloudDialogflowV2ListToolsResponse
+  GoogleCloudDialogflowV2Tool
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(5664, __c177, 0) as any as S.Schema<ListProjectsLocationsToolsRequest>,
   output: __S(5666, __c177, 2) as any as S.Schema<GoogleCloudDialogflowV2ListToolsResponse>,
@@ -9717,7 +9857,7 @@ export const listProjectsLocationsTools: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsTools",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "tools" } as const,
 })) as any;
 
 export type ListProjectsOperationsError = NotFound | Forbidden | GcpOpError;
@@ -9726,7 +9866,7 @@ export const listProjectsOperations: API.PaginatedOperationMethod<
   GoogleLongrunningListOperationsResponse,
   ListProjectsOperationsError,
   GcpOpContext,
-  GoogleLongrunningListOperationsResponse
+  GoogleLongrunningOperation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(5696, __c178, 0) as any as S.Schema<ListProjectsOperationsRequest>,
   output: __S(5601, __c175, 1) as any as S.Schema<GoogleLongrunningListOperationsResponse>,
@@ -9736,7 +9876,11 @@ export const listProjectsOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type PatchProjectsAgentEntityTypesError =
@@ -10690,7 +10834,7 @@ export const searchProjectsAgent: API.PaginatedOperationMethod<
   GoogleCloudDialogflowV2SearchAgentsResponse,
   SearchProjectsAgentError,
   GcpOpContext,
-  GoogleCloudDialogflowV2SearchAgentsResponse
+  GoogleCloudDialogflowV2Agent
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(7392, __c231, 0) as any as S.Schema<SearchProjectsAgentRequest>,
   output: __S(7425, __c232, 1) as any as S.Schema<GoogleCloudDialogflowV2SearchAgentsResponse>,
@@ -10700,7 +10844,7 @@ export const searchProjectsAgent: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchProjectsAgent",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "agents" } as const,
 })) as any;
 
 export type SearchProjectsLocationsAgentError = NotFound | Forbidden | GcpOpError;
@@ -10709,7 +10853,7 @@ export const searchProjectsLocationsAgent: API.PaginatedOperationMethod<
   GoogleCloudDialogflowV2SearchAgentsResponse,
   SearchProjectsLocationsAgentError,
   GcpOpContext,
-  GoogleCloudDialogflowV2SearchAgentsResponse
+  GoogleCloudDialogflowV2Agent
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(7456, __c233, 0) as any as S.Schema<SearchProjectsLocationsAgentRequest>,
   output: __S(7425, __c232, 1) as any as S.Schema<GoogleCloudDialogflowV2SearchAgentsResponse>,
@@ -10719,7 +10863,7 @@ export const searchProjectsLocationsAgent: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchProjectsLocationsAgent",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "agents" } as const,
 })) as any;
 
 export type SetAgentProjectsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;

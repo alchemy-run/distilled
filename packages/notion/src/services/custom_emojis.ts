@@ -29,6 +29,10 @@ export interface ListCustomEmojisRequest {
   page_size?: number | undefined;
   name?: string | undefined;
 }
+/** Always `list` */
+export type ListCustomEmojisResponseObject = "list";
+/** Always `custom_emoji` */
+export type ListCustomEmojisResponseType = "custom_emoji";
 export interface CustomEmojiResponse {
   /** The ID of the custom emoji. */
   id: string;
@@ -41,9 +45,9 @@ export interface CustomEmojiResponse {
 export type ListCustomEmojisResponseResultsList = Array<CustomEmojiResponse>;
 export interface ListCustomEmojisResponse {
   /** Always `list` */
-  object: string;
+  object: ListCustomEmojisResponseObject;
   /** Always `custom_emoji` */
-  type: string;
+  type: ListCustomEmojisResponseType;
   /** The list of custom emojis. */
   results: ListCustomEmojisResponseResultsList;
   /** Whether there are more results available. */

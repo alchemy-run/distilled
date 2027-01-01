@@ -1945,7 +1945,7 @@ export const listOperations: API.PaginatedOperationMethod<
   ListOperationsResponse,
   ListOperationsError,
   GcpOpContext,
-  ListOperationsResponse
+  Operation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(960, __c30, 0) as any as S.Schema<ListOperationsRequest>,
   output: __S(962, __c30, 2) as any as S.Schema<ListOperationsResponse>,
@@ -1955,7 +1955,11 @@ export const listOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsProductsError = NotFound | Forbidden | GcpOpError;
@@ -1965,7 +1969,7 @@ export const listProjectsLocationsProducts: API.PaginatedOperationMethod<
   ListProductsResponse,
   ListProjectsLocationsProductsError,
   GcpOpContext,
-  ListProductsResponse
+  Product
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(992, __c31, 0) as any as S.Schema<ListProjectsLocationsProductsRequest>,
   output: __S(1025, __c32, 1) as any as S.Schema<ListProductsResponse>,
@@ -1975,7 +1979,7 @@ export const listProjectsLocationsProducts: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsProducts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "products" } as const,
 })) as any;
 
 export type ListProjectsLocationsProductSetsError = NotFound | Forbidden | GcpOpError;
@@ -1985,7 +1989,7 @@ export const listProjectsLocationsProductSets: API.PaginatedOperationMethod<
   ListProductSetsResponse,
   ListProjectsLocationsProductSetsError,
   GcpOpContext,
-  ListProductSetsResponse
+  ProductSet
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1056, __c33, 0) as any as S.Schema<ListProjectsLocationsProductSetsRequest>,
   output: __S(1058, __c33, 2) as any as S.Schema<ListProductSetsResponse>,
@@ -1995,7 +1999,11 @@ export const listProjectsLocationsProductSets: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsProductSets",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "productSets",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsProductSetsProductsError = NotFound | Forbidden | GcpOpError;
@@ -2005,7 +2013,7 @@ export const listProjectsLocationsProductSetsProducts: API.PaginatedOperationMet
   ListProductsInProductSetResponse,
   ListProjectsLocationsProductSetsProductsError,
   GcpOpContext,
-  ListProductsInProductSetResponse
+  Product
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1088, __c34, 0) as any as S.Schema<ListProjectsLocationsProductSetsProductsRequest>,
   output: __S(1025, __c32, 1) as any as S.Schema<ListProductsInProductSetResponse>,
@@ -2015,7 +2023,7 @@ export const listProjectsLocationsProductSetsProducts: API.PaginatedOperationMet
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsProductSetsProducts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "products" } as const,
 })) as any;
 
 export type ListProjectsLocationsProductsReferenceImagesError = NotFound | Forbidden | GcpOpError;
@@ -2025,7 +2033,7 @@ export const listProjectsLocationsProductsReferenceImages: API.PaginatedOperatio
   ListReferenceImagesResponse,
   ListProjectsLocationsProductsReferenceImagesError,
   GcpOpContext,
-  ListReferenceImagesResponse
+  ReferenceImage
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     1120,
@@ -2039,7 +2047,11 @@ export const listProjectsLocationsProductsReferenceImages: API.PaginatedOperatio
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsProductsReferenceImages",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "referenceImages",
+  } as const,
 })) as any;
 
 export type PatchProjectsLocationsProductsError =

@@ -28,6 +28,8 @@ const TELEMETRY = {
 export interface CompleteFileUploadRequest {
   file_upload_id: string;
 }
+/** Always `file_upload` */
+export type FileUploadObjectResponseObject = "file_upload";
 /** One of: `person`, `bot`, `agent` */
 export type FileUploadObjectResponseCreatedByType = "person" | "bot" | "agent";
 export interface FileUploadObjectResponseCreatedBy {
@@ -37,6 +39,8 @@ export interface FileUploadObjectResponseCreatedBy {
 }
 /** One of: `pending`, `uploaded`, `expired`, `failed` */
 export type FileUploadObjectResponseStatus = "pending" | "uploaded" | "expired" | "failed";
+/** Indicates a successful import. */
+export type FileUploadObjectResponseFileImportResultType = "success";
 /** The type of error that occurred during file import. */
 export type FileUploadObjectResponseFileImportResultErrorType =
   | "validation_error"
@@ -60,7 +64,7 @@ export interface FileUploadObjectResponseFileImportResult {
   /** The time the file was imported into Notion. ISO 8601 format. */
   imported_time: string;
   /** Indicates a successful import. */
-  type?: string | undefined;
+  type?: FileUploadObjectResponseFileImportResultType | undefined;
   /** Empty object for success type. */
   success?: unknown | undefined;
   /** Details about the error that occurred during file import. */
@@ -72,7 +76,7 @@ export interface FileUploadObjectResponseNumberOfParts {
 }
 export interface FileUploadObjectResponse {
   /** Always `file_upload` */
-  object: string;
+  object: FileUploadObjectResponseObject;
   id: string;
   created_time: string;
   created_by: FileUploadObjectResponseCreatedBy;
@@ -113,23 +117,29 @@ export interface ListFileUploadsRequest {
   start_cursor?: string | undefined;
   page_size?: number | undefined;
 }
+/** Always `list` */
+export type ListFileUploadsResponseObject = "list";
 export type ListFileUploadsResponseResultsList = Array<FileUploadObjectResponse>;
+/** Always `file_upload` */
+export type ListFileUploadsResponseType = "file_upload";
 /** Whether the result set is complete or incomplete. `incomplete` means the response does not include all rows that match the query parameters (e.g. due to a server-side pagination depth limit). */
 export type RequestStatusResponseType = "complete" | "incomplete";
+/** Why the result set is incomplete. Only present when `type` is `incomplete`. */
+export type RequestStatusResponseIncompleteReason = "query_result_limit_reached";
 export interface RequestStatusResponse {
   /** Whether the result set is complete or incomplete. `incomplete` means the response does not include all rows that match the query parameters (e.g. due to a server-side pagination depth limit). */
   type: RequestStatusResponseType;
   /** Why the result set is incomplete. Only present when `type` is `incomplete`. */
-  incomplete_reason?: string | undefined;
+  incomplete_reason?: RequestStatusResponseIncompleteReason | undefined;
 }
 export interface ListFileUploadsResponse {
   /** Always `list` */
-  object: string;
+  object: ListFileUploadsResponseObject;
   next_cursor: string | null;
   has_more: boolean;
   results: ListFileUploadsResponseResultsList;
   /** Always `file_upload` */
-  type: string;
+  type: ListFileUploadsResponseType;
   file_upload: unknown;
   request_status?: RequestStatusResponse | undefined;
 }

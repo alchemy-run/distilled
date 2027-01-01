@@ -273,6 +273,8 @@ export interface AnswerResponse {
 }
 /** The action to perform on matching monitors. `delete` permanently removes them, `pause` sets their status to paused, and `unpause` sets their status to active. */
 export type BatchMonitorsRequestAction = "delete" | "pause" | "unpause";
+/** Defaults to search monitors. Pass url for URL monitors or all for both. */
+export type BatchMonitorsRequestFilterType = "search" | "url" | "all";
 /** Filter by monitor status */
 export type BatchMonitorsRequestFilterStatus = "active" | "paused" | "disabled";
 /** Filter by metadata key-value pairs (exact match, AND semantics) */
@@ -280,7 +282,7 @@ export type BatchMonitorsRequestFilterMetadataMap = { [key: string]: string | un
 /** At least one filter field must be provided to prevent accidental bulk operations. */
 export interface BatchMonitorsRequestFilter {
   /** Defaults to search monitors. Pass url for URL monitors or all for both. */
-  type?: string | undefined;
+  type?: BatchMonitorsRequestFilterType | (string & {}) | undefined;
   /** Filter by name (case-insensitive substring match) */
   name?: string | undefined;
   /** Filter by monitor status */
@@ -318,6 +320,7 @@ export interface CancelAgentRunRequest {
   /** Agent run ID. */
   id: string;
 }
+export type AgentRunObject = "agent_run";
 export type AgentRunStatus = "queued" | "running" | "completed" | "failed" | "cancelled";
 export type AgentStopReason =
   | "schema_satisfied"
@@ -452,7 +455,7 @@ export interface AgentCostDollars {
 }
 export interface AgentRun {
   id: string;
-  object: string;
+  object: AgentRunObject;
   status: AgentRunStatus;
   /** Why the run stopped. `null` while the run is queued or running. Every reason except `error` and `cancelled` means the run completed and returned what it found. Clients should accept values not listed here. */
   stopReason: AgentStopReason | null;
@@ -470,21 +473,41 @@ export interface CancelWebsetRequest {
   /** The id or externalId of the Webset */
   id: string;
 }
+/** The type of object */
+export type WebsetObject = "webset";
 /** The status of the webset */
 export type WebsetStatus = "idle" | "pending" | "running" | "paused";
+/** The type of object */
+export type WebsetSearchObject = "webset_search";
 /** The status of the search */
 export type WebsetSearchStatus = "created" | "pending" | "running" | "completed" | "canceled";
+export type CompanyEntityType = "company";
 export interface CompanyEntity {
-  type: string;
+  type: CompanyEntityType;
 }
-export type PersonEntity = CompanyEntity;
-export type ArticleEntity = CompanyEntity;
-export type ResearchPaperEntity = CompanyEntity;
+export type PersonEntityType = "person";
+export interface PersonEntity {
+  type: PersonEntityType;
+}
+export type ArticleEntityType = "article";
+export interface ArticleEntity {
+  type: ArticleEntityType;
+}
+export type ResearchPaperEntityType = "research_paper";
+export interface ResearchPaperEntity {
+  type: ResearchPaperEntityType;
+}
+export type CustomEntityType = "custom";
 export interface CustomEntity {
   description: string;
-  type: string;
+  type: CustomEntityType;
 }
-export type Entity = CompanyEntity | CompanyEntity | CompanyEntity | CompanyEntity | CustomEntity;
+export type Entity =
+  | CompanyEntity
+  | PersonEntity
+  | ArticleEntity
+  | ResearchPaperEntity
+  | CustomEntity;
 export interface WebsetSearchCriteriaItem {
   /** The description of the criterion */
   description: string;
@@ -566,7 +589,7 @@ export interface WebsetSearch {
   /** The unique identifier for the search */
   id: string;
   /** The type of object */
-  object: string;
+  object: WebsetSearchObject;
   /** The unique identifier for the Webset this search belongs to */
   websetId: string;
   /** The status of the search */
@@ -646,6 +669,8 @@ export interface Import {
 }
 /** Imports that have been performed on the webset. */
 export type WebsetImportsList = Array<Import>;
+/** The type of object */
+export type WebsetEnrichmentObject = "webset_enrichment";
 /** The status of the enrichment */
 export type WebsetEnrichmentStatus = "pending" | "canceled" | "completed";
 export type WebsetEnrichmentFormat =
@@ -668,7 +693,7 @@ export interface WebsetEnrichment {
   /** The unique identifier for the enrichment */
   id: string;
   /** The type of object */
-  object: string;
+  object: WebsetEnrichmentObject;
   /** The status of the enrichment */
   status: WebsetEnrichmentStatus;
   /** The unique identifier for the Webset this enrichment belongs to. */
@@ -720,11 +745,13 @@ export interface MonitorBehaviorConfig {
   /** The behaviour of the Search when it is added to a Webset. */
   behavior?: WebsetSearchBehavior | (string & {}) | undefined;
 }
+/** Configure the Monitor to find new Items matching your search criteria */
+export type MonitorBehaviorType = "search";
 export interface MonitorBehavior {
   /** Search parameters for each Monitor run. */
   config: MonitorBehaviorConfig;
   /** Configure the Monitor to find new Items matching your search criteria */
-  type: string;
+  type: MonitorBehaviorType | (string & {});
 }
 /** The type of object */
 export type MonitorRunObject = "monitor_run";
@@ -797,7 +824,7 @@ export interface Webset {
   /** The unique identifier for the webset */
   id: string;
   /** The type of object */
-  object: string;
+  object: WebsetObject;
   /** The status of the webset */
   status: WebsetStatus;
   /** The external identifier for the webset */
@@ -968,6 +995,7 @@ export interface CreateImportResponse {
   /** The date and time until the upload URL is valid. The upload URL will be valid for 1 hour. */
   uploadValidUntil: string;
 }
+export type CreateSearchMonitorParametersType = "search";
 /** Restrict search results to these domains. */
 export type SearchMonitorSearchIncludeDomainsList = Array<string>;
 /** Exclude these domains from search results. */
@@ -1049,8 +1077,11 @@ export interface SearchMonitorContentsContextCase1 {
 /** Deprecated. Use `highlights` or `text` instead. Returns page contents as a combined context string. */
 export type SearchMonitorContentsContext = boolean | SearchMonitorContentsContextCase1;
 export type SearchMonitorContentsLivecrawlCase0 = "never" | "always" | "fallback" | "preferred";
+export type SearchMonitorContentsLivecrawlCase1 = "auto";
 /** Deprecated. Use `maxAgeHours` instead. Does not guarantee freshly fetched content. Cannot be combined with `maxAgeHours`. */
-export type SearchMonitorContentsLivecrawl = SearchMonitorContentsLivecrawlCase0 | string;
+export type SearchMonitorContentsLivecrawl =
+  | SearchMonitorContentsLivecrawlCase0
+  | SearchMonitorContentsLivecrawlCase1;
 /** Content extraction options applied to each search result. All fields are optional. */
 export interface SearchMonitorContents {
   /** Text extraction options for each result. */
@@ -1087,20 +1118,24 @@ export interface SearchMonitorSearch {
   excludeDomains?: SearchMonitorSearchExcludeDomainsList | undefined;
   contents?: SearchMonitorContents | undefined;
 }
+/** The type of trigger. Currently only `interval` is supported. */
+export type SearchMonitorTriggerType = "interval";
 export interface SearchMonitorTrigger {
   /** The type of trigger. Currently only `interval` is supported. */
-  type: string;
+  type: SearchMonitorTriggerType | (string & {});
   /** A duration string specifying how often the monitor runs (e.g., "1h", "6h", "1d", "7d"). Single-unit only. Minimum interval is 1 hour. The schedule is anchored to the monitor's creation time (e.g., a daily monitor created at 2:30 PM runs daily around 2:30 PM). */
   period: string;
 }
+export type OutputSchemaTextType = "text";
 export interface OutputSchemaText {
-  type: string;
+  type: OutputSchemaTextType;
   description?: string | undefined;
 }
+export type OutputSchemaObjectType = "object";
 export type OutputSchemaObjectPropertiesMap = { [key: string]: JsonValue | null | undefined };
 export type OutputSchemaObjectRequiredList = Array<string>;
 export interface OutputSchemaObject {
-  type: string;
+  type: OutputSchemaObjectType;
   description?: string | undefined;
   properties?: OutputSchemaObjectPropertiesMap | undefined;
   required?: OutputSchemaObjectRequiredList | undefined;
@@ -1126,7 +1161,7 @@ export interface SearchMonitorWebhook {
   events?: SearchMonitorWebhookEventsList | undefined;
 }
 export interface CreateSearchMonitorParameters {
-  type?: string | undefined;
+  type?: CreateSearchMonitorParametersType | (string & {}) | undefined;
   url?: unknown | undefined;
   /** An optional name for the monitor */
   name?: string | undefined;
@@ -1139,6 +1174,9 @@ export interface CreateSearchMonitorParameters {
 }
 /** Optional key-value metadata. Echoed back in webhook deliveries so you can route updates to systems like Slack. */
 export type CreateUrlMonitorParametersCase0MetadataMap = { [key: string]: string | undefined };
+export type CreateUrlMonitorParametersCase0Type = "url";
+/** Unique pages to check, in response order. Send either url or urls, not both. */
+export type CreateUrlMonitorParametersCase0UrlsList = Array<string>;
 export interface CreateUrlMonitorParametersCase0 {
   /** An optional name for the monitor */
   name?: string | undefined;
@@ -1146,15 +1184,18 @@ export interface CreateUrlMonitorParametersCase0 {
   /** Optional key-value metadata. Echoed back in webhook deliveries so you can route updates to systems like Slack. */
   metadata?: CreateUrlMonitorParametersCase0MetadataMap | undefined;
   webhook: SearchMonitorWebhook;
-  type: string;
+  type: CreateUrlMonitorParametersCase0Type;
   /** The HTTP or HTTPS URL to check. */
   url: string;
   /** Only report changes that satisfy these instructions. Omit to report any text change. Up to 4096 characters. Changing instructions starts a new baseline. Changing only outputSchema preserves it. */
   instructions?: string | undefined;
   outputSchema?: SearchMonitorOutputSchema | null | undefined;
+  /** Unique pages to check, in response order. Send either url or urls, not both. */
+  urls?: CreateUrlMonitorParametersCase0UrlsList | undefined;
 }
 /** Optional key-value metadata. Echoed back in webhook deliveries so you can route updates to systems like Slack. */
 export type CreateUrlMonitorParametersCase1MetadataMap = { [key: string]: string | undefined };
+export type CreateUrlMonitorParametersCase1Type = "url";
 /** Unique pages to check, in response order. Send either url or urls, not both. */
 export type CreateUrlMonitorParametersCase1UrlsList = Array<string>;
 export interface CreateUrlMonitorParametersCase1 {
@@ -1164,12 +1205,14 @@ export interface CreateUrlMonitorParametersCase1 {
   /** Optional key-value metadata. Echoed back in webhook deliveries so you can route updates to systems like Slack. */
   metadata?: CreateUrlMonitorParametersCase1MetadataMap | undefined;
   webhook: SearchMonitorWebhook;
-  type: string;
+  type: CreateUrlMonitorParametersCase1Type;
   /** Unique pages to check, in response order. Send either url or urls, not both. */
   urls: CreateUrlMonitorParametersCase1UrlsList;
   /** Only report changes that satisfy these instructions. Omit to report any text change. Up to 4096 characters. Changing instructions starts a new baseline. Changing only outputSchema preserves it. */
   instructions?: string | undefined;
   outputSchema?: SearchMonitorOutputSchema | null | undefined;
+  /** The HTTP or HTTPS URL to check. */
+  url?: string | undefined;
 }
 export type CreateUrlMonitorParameters =
   | CreateUrlMonitorParametersCase0
@@ -1178,6 +1221,8 @@ export type CreateMonitorRequestBody = CreateSearchMonitorParameters | CreateUrl
 export interface CreateMonitorRequest {
   body: CreateMonitorRequestBody;
 }
+/** The type of monitor. */
+export type CreateSearchMonitorResponseType = "search";
 /** The status of the monitor. `active` monitors run on schedule and can be triggered manually. `paused` monitors do not run and must be set back to `active` before triggering. `disabled` monitors are auto-disabled after 10 consecutive authentication failures. */
 export type CreateSearchMonitorResponseStatus = "active" | "paused" | "disabled";
 /** Restrict search results to these domains. */
@@ -1252,10 +1297,11 @@ export type SearchMonitorContentsOutputLivecrawlCase0 =
   | "always"
   | "fallback"
   | "preferred";
+export type SearchMonitorContentsOutputLivecrawlCase1 = "auto";
 /** Deprecated. Use `maxAgeHours` instead. Does not guarantee freshly fetched content. Cannot be combined with `maxAgeHours`. */
 export type SearchMonitorContentsOutputLivecrawl =
   | SearchMonitorContentsOutputLivecrawlCase0
-  | string;
+  | SearchMonitorContentsOutputLivecrawlCase1;
 /** Content extraction options applied to each search result. All fields are optional. */
 export interface SearchMonitorContentsOutput {
   /** Text extraction options for each result. */
@@ -1292,10 +1338,21 @@ export interface SearchMonitorSearchOutput {
   excludeDomains?: SearchMonitorSearchOutputExcludeDomainsList | undefined;
   contents?: SearchMonitorContentsOutput | undefined;
 }
-export type SearchMonitorTriggerOutput = SearchMonitorTrigger;
-export type OutputSchemaTextOutput = OutputSchemaText;
+/** The type of trigger. Currently only `interval` is supported. */
+export type SearchMonitorTriggerOutputType = "interval";
+export interface SearchMonitorTriggerOutput {
+  /** The type of trigger. Currently only `interval` is supported. */
+  type: SearchMonitorTriggerOutputType;
+  /** A duration string specifying how often the monitor runs (e.g., "1h", "6h", "1d", "7d"). Single-unit only. Minimum interval is 1 hour. The schedule is anchored to the monitor's creation time (e.g., a daily monitor created at 2:30 PM runs daily around 2:30 PM). */
+  period: string;
+}
+export type OutputSchemaTextOutputType = "text";
+export interface OutputSchemaTextOutput {
+  type: OutputSchemaTextOutputType;
+  description?: string | undefined;
+}
 /** JSON schema for synthesized output. Supported root types are "text" and "object". When provided, the response includes an output object whose content matches this schema. Works with every search type except `lite` and adds about 2 seconds of synthesis latency on top of the selected search type. Object schemas are limited to 10 properties in total (nested and array items properties count toward the limit) and 2 levels of nesting, and every array must define items. */
-export type SearchMonitorOutputSchemaOutput = OutputSchemaText | OutputSchemaObject;
+export type SearchMonitorOutputSchemaOutput = OutputSchemaTextOutput | OutputSchemaObject;
 /** Caller-provided key-value metadata for your own tracking. */
 export type CreateSearchMonitorResponseMetadataMap = { [key: string]: string | undefined };
 export type SearchMonitorWebhookOutputEventsItem =
@@ -1316,14 +1373,14 @@ export interface CreateSearchMonitorResponse {
   /** The unique identifier for the monitor */
   id: string;
   /** The type of monitor. */
-  type: string;
+  type: CreateSearchMonitorResponseType;
   /** An optional display name */
   name: string | null;
   /** The status of the monitor. `active` monitors run on schedule and can be triggered manually. `paused` monitors do not run and must be set back to `active` before triggering. `disabled` monitors are auto-disabled after 10 consecutive authentication failures. */
   status: CreateSearchMonitorResponseStatus;
   search: SearchMonitorSearchOutput;
   /** The interval-based schedule for automatic runs. Null if no schedule is set. */
-  trigger: SearchMonitorTrigger | null;
+  trigger: SearchMonitorTriggerOutput | null;
   outputSchema: SearchMonitorOutputSchemaOutput | null;
   /** Optional key-value metadata for your own tracking. Echoed back in webhook deliveries so you can route updates to systems like Slack. */
   metadata: CreateSearchMonitorResponseMetadataMap | null;
@@ -1337,21 +1394,25 @@ export interface CreateSearchMonitorResponse {
   /** The secret used to verify webhook signatures. This is only returned once at creation time. Store it securely. */
   webhookSecret: Redacted.Redacted<string>;
 }
+/** The type of monitor. */
+export type CreateUrlMonitorResponseCase0Type = "url";
 /** The status of the monitor. `active` monitors run on schedule and can be triggered manually. `paused` monitors do not run and must be set back to `active` before triggering. `disabled` monitors are auto-disabled after 10 consecutive authentication failures. */
 export type CreateUrlMonitorResponseCase0Status = "active" | "paused" | "disabled";
 /** Caller-provided key-value metadata for your own tracking. */
 export type CreateUrlMonitorResponseCase0MetadataMap = { [key: string]: string | undefined };
+/** Unique pages to check, in response order. Send either url or urls, not both. */
+export type CreateUrlMonitorResponseCase0UrlsList = Array<string>;
 export interface CreateUrlMonitorResponseCase0 {
   /** The unique identifier for the monitor */
   id: string;
   /** The type of monitor. */
-  type: string;
+  type: CreateUrlMonitorResponseCase0Type;
   /** An optional display name */
   name: string | null;
   /** The status of the monitor. `active` monitors run on schedule and can be triggered manually. `paused` monitors do not run and must be set back to `active` before triggering. `disabled` monitors are auto-disabled after 10 consecutive authentication failures. */
   status: CreateUrlMonitorResponseCase0Status;
   /** The interval-based schedule for automatic runs. Null if no schedule is set. */
-  trigger: SearchMonitorTrigger | null;
+  trigger: SearchMonitorTriggerOutput | null;
   /** Optional key-value metadata for your own tracking. Echoed back in webhook deliveries so you can route updates to systems like Slack. */
   metadata: CreateUrlMonitorResponseCase0MetadataMap | null;
   webhook: SearchMonitorWebhookOutput;
@@ -1368,7 +1429,11 @@ export interface CreateUrlMonitorResponseCase0 {
   outputSchema?: SearchMonitorOutputSchemaOutput | null | undefined;
   /** The secret used to verify webhook signatures. This is only returned once at creation time. Store it securely. */
   webhookSecret: Redacted.Redacted<string>;
+  /** Unique pages to check, in response order. Send either url or urls, not both. */
+  urls?: CreateUrlMonitorResponseCase0UrlsList | undefined;
 }
+/** The type of monitor. */
+export type CreateUrlMonitorResponseCase1Type = "url";
 /** The status of the monitor. `active` monitors run on schedule and can be triggered manually. `paused` monitors do not run and must be set back to `active` before triggering. `disabled` monitors are auto-disabled after 10 consecutive authentication failures. */
 export type CreateUrlMonitorResponseCase1Status = "active" | "paused" | "disabled";
 /** Caller-provided key-value metadata for your own tracking. */
@@ -1379,13 +1444,13 @@ export interface CreateUrlMonitorResponseCase1 {
   /** The unique identifier for the monitor */
   id: string;
   /** The type of monitor. */
-  type: string;
+  type: CreateUrlMonitorResponseCase1Type;
   /** An optional display name */
   name: string | null;
   /** The status of the monitor. `active` monitors run on schedule and can be triggered manually. `paused` monitors do not run and must be set back to `active` before triggering. `disabled` monitors are auto-disabled after 10 consecutive authentication failures. */
   status: CreateUrlMonitorResponseCase1Status;
   /** The interval-based schedule for automatic runs. Null if no schedule is set. */
-  trigger: SearchMonitorTrigger | null;
+  trigger: SearchMonitorTriggerOutput | null;
   /** Optional key-value metadata for your own tracking. Echoed back in webhook deliveries so you can route updates to systems like Slack. */
   metadata: CreateUrlMonitorResponseCase1MetadataMap | null;
   webhook: SearchMonitorWebhookOutput;
@@ -1402,6 +1467,8 @@ export interface CreateUrlMonitorResponseCase1 {
   outputSchema?: SearchMonitorOutputSchemaOutput | null | undefined;
   /** The secret used to verify webhook signatures. This is only returned once at creation time. Store it securely. */
   webhookSecret: Redacted.Redacted<string>;
+  /** The HTTP or HTTPS URL to check. */
+  url?: string | undefined;
 }
 export type CreateUrlMonitorResponse =
   | CreateUrlMonitorResponseCase0
@@ -1440,6 +1507,8 @@ export interface CreateWebhookRequest {
   /** Set of key-value pairs you want to associate with this object. */
   metadata?: CreateWebhookRequestMetadataMap | undefined;
 }
+/** The type of object */
+export type WebhookObject = "webhook";
 /** The status of the webhook */
 export type WebhookStatus = "active" | "inactive";
 /** The events to trigger the webhook */
@@ -1450,7 +1519,7 @@ export interface Webhook {
   /** The unique identifier for the webhook */
   id: string;
   /** The type of object */
-  object: string;
+  object: WebhookObject;
   /** The status of the webhook */
   status: WebhookStatus;
   /** The events to trigger the webhook */
@@ -1639,9 +1708,10 @@ export interface DeleteAgentRunRequest {
   /** Agent run ID. */
   id: string;
 }
+export type DeleteAgentRunResponseObject = "agent_run.deleted";
 export interface DeleteAgentRunResponse {
   id: string;
-  object: string;
+  object: DeleteAgentRunResponseObject;
   deleted: boolean;
 }
 export interface DeleteImportRequest {
@@ -1652,6 +1722,8 @@ export interface DeleteMonitorRequest {
   /** The monitor ID */
   id: string;
 }
+/** The type of monitor. */
+export type SearchMonitorType = "search";
 /** The status of the monitor. `active` monitors run on schedule and can be triggered manually. `paused` monitors do not run and must be set back to `active` before triggering. `disabled` monitors are auto-disabled after 10 consecutive authentication failures. */
 export type SearchMonitorStatus = "active" | "paused" | "disabled";
 /** Caller-provided key-value metadata for your own tracking. */
@@ -1660,14 +1732,14 @@ export interface SearchMonitor {
   /** The unique identifier for the monitor */
   id: string;
   /** The type of monitor. */
-  type: string;
+  type: SearchMonitorType;
   /** An optional display name */
   name: string | null;
   /** The status of the monitor. `active` monitors run on schedule and can be triggered manually. `paused` monitors do not run and must be set back to `active` before triggering. `disabled` monitors are auto-disabled after 10 consecutive authentication failures. */
   status: SearchMonitorStatus;
   search: SearchMonitorSearchOutput;
   /** The interval-based schedule for automatic runs. Null if no schedule is set. */
-  trigger: SearchMonitorTrigger | null;
+  trigger: SearchMonitorTriggerOutput | null;
   outputSchema: SearchMonitorOutputSchemaOutput | null;
   /** Optional key-value metadata for your own tracking. Echoed back in webhook deliveries so you can route updates to systems like Slack. */
   metadata: SearchMonitorMetadataMap | null;
@@ -1679,21 +1751,25 @@ export interface SearchMonitor {
   /** When the monitor was last updated */
   updatedAt: string;
 }
+/** The type of monitor. */
+export type UrlMonitorCase0Type = "url";
 /** The status of the monitor. `active` monitors run on schedule and can be triggered manually. `paused` monitors do not run and must be set back to `active` before triggering. `disabled` monitors are auto-disabled after 10 consecutive authentication failures. */
 export type UrlMonitorCase0Status = "active" | "paused" | "disabled";
 /** Caller-provided key-value metadata for your own tracking. */
 export type UrlMonitorCase0MetadataMap = { [key: string]: string | undefined };
+/** Unique pages to check, in response order. Send either url or urls, not both. */
+export type UrlMonitorCase0UrlsList = Array<string>;
 export interface UrlMonitorCase0 {
   /** The unique identifier for the monitor */
   id: string;
   /** The type of monitor. */
-  type: string;
+  type: UrlMonitorCase0Type;
   /** An optional display name */
   name: string | null;
   /** The status of the monitor. `active` monitors run on schedule and can be triggered manually. `paused` monitors do not run and must be set back to `active` before triggering. `disabled` monitors are auto-disabled after 10 consecutive authentication failures. */
   status: UrlMonitorCase0Status;
   /** The interval-based schedule for automatic runs. Null if no schedule is set. */
-  trigger: SearchMonitorTrigger | null;
+  trigger: SearchMonitorTriggerOutput | null;
   /** Optional key-value metadata for your own tracking. Echoed back in webhook deliveries so you can route updates to systems like Slack. */
   metadata: UrlMonitorCase0MetadataMap | null;
   webhook: SearchMonitorWebhookOutput;
@@ -1708,7 +1784,11 @@ export interface UrlMonitorCase0 {
   /** Only report changes that satisfy these instructions. Omit to report any text change. Up to 4096 characters. Changing instructions starts a new baseline. Changing only outputSchema preserves it. */
   instructions?: string | undefined;
   outputSchema?: SearchMonitorOutputSchemaOutput | null | undefined;
+  /** Unique pages to check, in response order. Send either url or urls, not both. */
+  urls?: UrlMonitorCase0UrlsList | undefined;
 }
+/** The type of monitor. */
+export type UrlMonitorCase1Type = "url";
 /** The status of the monitor. `active` monitors run on schedule and can be triggered manually. `paused` monitors do not run and must be set back to `active` before triggering. `disabled` monitors are auto-disabled after 10 consecutive authentication failures. */
 export type UrlMonitorCase1Status = "active" | "paused" | "disabled";
 /** Caller-provided key-value metadata for your own tracking. */
@@ -1719,13 +1799,13 @@ export interface UrlMonitorCase1 {
   /** The unique identifier for the monitor */
   id: string;
   /** The type of monitor. */
-  type: string;
+  type: UrlMonitorCase1Type;
   /** An optional display name */
   name: string | null;
   /** The status of the monitor. `active` monitors run on schedule and can be triggered manually. `paused` monitors do not run and must be set back to `active` before triggering. `disabled` monitors are auto-disabled after 10 consecutive authentication failures. */
   status: UrlMonitorCase1Status;
   /** The interval-based schedule for automatic runs. Null if no schedule is set. */
-  trigger: SearchMonitorTrigger | null;
+  trigger: SearchMonitorTriggerOutput | null;
   /** Optional key-value metadata for your own tracking. Echoed back in webhook deliveries so you can route updates to systems like Slack. */
   metadata: UrlMonitorCase1MetadataMap | null;
   webhook: SearchMonitorWebhookOutput;
@@ -1740,6 +1820,8 @@ export interface UrlMonitorCase1 {
   /** Only report changes that satisfy these instructions. Omit to report any text change. Up to 4096 characters. Changing instructions starts a new baseline. Changing only outputSchema preserves it. */
   instructions?: string | undefined;
   outputSchema?: SearchMonitorOutputSchemaOutput | null | undefined;
+  /** The HTTP or HTTPS URL to check. */
+  url?: string | undefined;
 }
 export type UrlMonitor = UrlMonitorCase0 | UrlMonitorCase1;
 export type DeleteMonitorResponseBody = SearchMonitor | UrlMonitor;
@@ -1768,6 +1850,8 @@ export interface DeleteWebsetsItemRequest {
   /** The id of the Webset item */
   id: string;
 }
+/** The type of object */
+export type WebsetItemObject = "webset_item";
 /** The source of the Item */
 export type WebsetItemSource = "search" | "import";
 export interface WebsetItemPersonPropertiesPersonCompany {
@@ -1839,13 +1923,14 @@ export interface WebsetItemPersonPropertiesPerson {
   /** The education history of the person */
   educationHistory: WebsetItemPersonPropertiesPersonEducationHistoryList;
 }
+export type WebsetItemPersonPropertiesType = "person";
 export interface WebsetItemPersonProperties {
   /** The URL of the person profile */
   url: string;
   /** Short description of the relevance of the person */
   description: string;
   person: WebsetItemPersonPropertiesPerson;
-  type: string;
+  type: WebsetItemPersonPropertiesType;
 }
 /** The structured headquarters address of the company */
 export interface WebsetItemCompanyPropertiesCompanyHeadquarters {
@@ -1909,6 +1994,7 @@ export interface WebsetItemCompanyPropertiesCompany {
   /** Web traffic metrics for the company */
   webTraffic: WebsetItemCompanyPropertiesCompanyWebTraffic | null;
 }
+export type WebsetItemCompanyPropertiesType = "company";
 export interface WebsetItemCompanyProperties {
   /** The URL of the company website */
   url: string;
@@ -1917,7 +2003,7 @@ export interface WebsetItemCompanyProperties {
   /** The text content of the company website */
   content: string | null;
   company: WebsetItemCompanyPropertiesCompany;
-  type: string;
+  type: WebsetItemCompanyPropertiesType;
 }
 export interface WebsetItemArticlePropertiesArticle {
   /** The title of the article */
@@ -1927,6 +2013,7 @@ export interface WebsetItemArticlePropertiesArticle {
   /** The date and time the article was published */
   publishedAt: string | null;
 }
+export type WebsetItemArticlePropertiesType = "article";
 export interface WebsetItemArticleProperties {
   /** The URL of the article */
   url: string;
@@ -1935,7 +2022,7 @@ export interface WebsetItemArticleProperties {
   /** The text content for the article */
   content: string | null;
   article: WebsetItemArticlePropertiesArticle;
-  type: string;
+  type: WebsetItemArticlePropertiesType;
 }
 export interface WebsetItemResearchPaperPropertiesResearchPaper {
   /** The title of the research paper */
@@ -1945,6 +2032,7 @@ export interface WebsetItemResearchPaperPropertiesResearchPaper {
   /** The date and time the research paper was published */
   publishedAt: string | null;
 }
+export type WebsetItemResearchPaperPropertiesType = "research_paper";
 export interface WebsetItemResearchPaperProperties {
   /** The URL of the research paper */
   url: string;
@@ -1953,7 +2041,7 @@ export interface WebsetItemResearchPaperProperties {
   /** The text content of the research paper */
   content: string | null;
   researchPaper: WebsetItemResearchPaperPropertiesResearchPaper;
-  type: string;
+  type: WebsetItemResearchPaperPropertiesType;
 }
 export interface WebsetItemCustomPropertiesCustom {
   /** The title of the website */
@@ -1963,6 +2051,7 @@ export interface WebsetItemCustomPropertiesCustom {
   /** The date and time the website was published */
   publishedAt: string | null;
 }
+export type WebsetItemCustomPropertiesType = "custom";
 export interface WebsetItemCustomProperties {
   /** The URL of the Item */
   url: string;
@@ -1971,7 +2060,7 @@ export interface WebsetItemCustomProperties {
   /** The text content of the Item */
   content: string | null;
   custom: WebsetItemCustomPropertiesCustom;
-  type: string;
+  type: WebsetItemCustomPropertiesType;
 }
 /** The properties of the Item */
 export type WebsetItemProperties =
@@ -2004,6 +2093,8 @@ export interface WebsetItemEvaluation {
 }
 /** The criteria evaluations of the item */
 export type WebsetItemEvaluationsList = Array<WebsetItemEvaluation>;
+/** The type of object */
+export type EnrichmentResultObject = "enrichment_result";
 /** The status of the enrichment result. */
 export type EnrichmentResultStatus = "pending" | "completed" | "canceled";
 /** The result of the enrichment. */
@@ -2013,7 +2104,7 @@ export type EnrichmentResultReferencesItem = WebsetItemEvaluationReferencesItem;
 export type EnrichmentResultReferencesList = Array<WebsetItemEvaluationReferencesItem>;
 export interface EnrichmentResult {
   /** The type of object */
-  object: string;
+  object: EnrichmentResultObject;
   /** The status of the enrichment result. */
   status: EnrichmentResultStatus;
   format: WebsetEnrichmentFormat;
@@ -2032,7 +2123,7 @@ export interface WebsetItem {
   /** The unique identifier for the Webset Item */
   id: string;
   /** The type of object */
-  object: string;
+  object: WebsetItemObject;
   /** The source of the Item */
   source: WebsetItemSource;
   /** The unique identifier for the source */
@@ -2064,6 +2155,8 @@ export type GetContentsRequestIdsList = Array<string>;
 export type GetContentsRequestUrlsList = Array<string>;
 /** Enterprise-only compliance mode. Set to `hipaa` for HIPAA mode. Requires cache-only retrieval with supported parameters. See the HIPAA docs for details. */
 export type GetContentsRequestCompliance = "hipaa";
+/** Keeps the page's links in the returned text, in the chosen format. Links are removed from the text when omitted. - `full`: Each link as a markdown link, `[anchor](url)`. - `citation`: Each link as a numbered reference, `[anchor][n]`, with the URLs listed as `[n]: url` at the end of the text. A `maxCharacters` limit can cut off the list. */
+export type GetContentsRequestTextCase1LinkStyle = "full" | "citation";
 /** Controls text rendering verbosity. compact focuses on main content, standard includes more surrounding page context, and full requests the most complete rendered text. Some pages may produce identical standard and full output. */
 export type GetContentsRequestTextCase1Verbosity = "compact" | "standard" | "full";
 export type GetContentsRequestTextCase1IncludeSectionsItem =
@@ -2095,7 +2188,7 @@ export interface GetContentsRequestTextCase1 {
   maxCharacters?: number | null | undefined;
   includeHtmlTags?: boolean | null | undefined;
   /** Keeps the page's links in the returned text, in the chosen format. Links are removed from the text when omitted. - `full`: Each link as a markdown link, `[anchor](url)`. - `citation`: Each link as a numbered reference, `[anchor][n]`, with the URLs listed as `[n]: url` at the end of the text. A `maxCharacters` limit can cut off the list. */
-  linkStyle?: string | null | undefined;
+  linkStyle?: GetContentsRequestTextCase1LinkStyle | (string & {}) | null | undefined;
   verbosity?: GetContentsRequestTextCase1Verbosity | (string & {}) | null | undefined;
   includeSections?: GetContentsRequestTextCase1IncludeSectionsList | null | undefined;
   excludeSections?: GetContentsRequestTextCase1ExcludeSectionsList | null | undefined;
@@ -2175,6 +2268,8 @@ export interface SearchResultOutputSubpagesItem {
 }
 /** Array of subpages for the search result. */
 export type SearchResultOutputSubpagesList = Array<SearchResultOutputSubpagesItem>;
+/** Entity discriminator. */
+export type SearchCompanyEntityOutputType = "company";
 export interface SearchCompanyEntityOutputPropertiesWorkforce {
   /** Total estimated employee count. */
   total: number | null;
@@ -2308,12 +2403,14 @@ export interface SearchCompanyEntityOutput {
   /** Stable company entity identifier. */
   id: string;
   /** Entity discriminator. */
-  type: string;
+  type: SearchCompanyEntityOutputType;
   /** Entity schema version. */
   version: number;
   /** Company-specific entity fields. */
   properties: SearchCompanyEntityOutputProperties;
 }
+/** Entity discriminator. */
+export type SearchPersonEntityOutputType = "person";
 export interface SearchPersonEntityOutputPropertiesWorkHistoryItemDates {
   /** Start date for the date range. */
   from: string | null;
@@ -2425,12 +2522,14 @@ export interface SearchPersonEntityOutput {
   /** Stable person entity identifier. */
   id: string;
   /** Entity discriminator. */
-  type: string;
+  type: SearchPersonEntityOutputType;
   /** Entity schema version. */
   version: number;
   /** Person-specific entity fields. */
   properties: SearchPersonEntityOutputProperties;
 }
+/** Entity discriminator. */
+export type SearchPublicationEntityOutputType = "publication";
 export type SearchPublicationEntityOutputPropertiesType =
   | "article"
   | "book"
@@ -2476,7 +2575,7 @@ export interface SearchPublicationEntityOutput {
   /** Stable publication entity identifier. */
   id: string;
   /** Entity discriminator. */
-  type: string;
+  type: SearchPublicationEntityOutputType;
   /** Entity schema version. */
   version: number;
   /** Publication-specific entity fields. */
@@ -2597,101 +2696,279 @@ export interface GetEventRequest {
   /** The id of the event */
   id: string;
 }
+/** The type of object */
+export type WebsetCreatedEventObject = "event";
+/** The type of event */
+export type WebsetCreatedEventType = "webset.created";
 export interface WebsetCreatedEvent {
   /** The unique identifier for the event */
   id: string;
   /** The type of object */
-  object: string;
+  object: WebsetCreatedEventObject;
   data: Webset;
   /** The date and time the event was created */
   createdAt: string;
   /** The type of event */
-  type: string;
+  type: WebsetCreatedEventType;
 }
-export type WebsetDeletedEvent = WebsetCreatedEvent;
-export type WebsetIdleEvent = WebsetCreatedEvent;
-export type WebsetPausedEvent = WebsetCreatedEvent;
+/** The type of object */
+export type WebsetDeletedEventObject = "event";
+/** The type of event */
+export type WebsetDeletedEventType = "webset.deleted";
+export interface WebsetDeletedEvent {
+  /** The unique identifier for the event */
+  id: string;
+  /** The type of object */
+  object: WebsetDeletedEventObject;
+  data: Webset;
+  /** The date and time the event was created */
+  createdAt: string;
+  /** The type of event */
+  type: WebsetDeletedEventType;
+}
+/** The type of object */
+export type WebsetIdleEventObject = "event";
+/** The type of event */
+export type WebsetIdleEventType = "webset.idle";
+export interface WebsetIdleEvent {
+  /** The unique identifier for the event */
+  id: string;
+  /** The type of object */
+  object: WebsetIdleEventObject;
+  data: Webset;
+  /** The date and time the event was created */
+  createdAt: string;
+  /** The type of event */
+  type: WebsetIdleEventType;
+}
+/** The type of object */
+export type WebsetPausedEventObject = "event";
+/** The type of event */
+export type WebsetPausedEventType = "webset.paused";
+export interface WebsetPausedEvent {
+  /** The unique identifier for the event */
+  id: string;
+  /** The type of object */
+  object: WebsetPausedEventObject;
+  data: Webset;
+  /** The date and time the event was created */
+  createdAt: string;
+  /** The type of event */
+  type: WebsetPausedEventType;
+}
+/** The type of object */
+export type WebsetItemCreatedEventObject = "event";
+/** The type of event */
+export type WebsetItemCreatedEventType = "webset.item.created";
 export interface WebsetItemCreatedEvent {
   /** The unique identifier for the event */
   id: string;
   /** The type of object */
-  object: string;
+  object: WebsetItemCreatedEventObject;
   data: WebsetItem;
   /** The date and time the event was created */
   createdAt: string;
   /** The type of event */
-  type: string;
+  type: WebsetItemCreatedEventType;
 }
-export type WebsetItemEnrichedEvent = WebsetItemCreatedEvent;
+/** The type of object */
+export type WebsetItemEnrichedEventObject = "event";
+/** The type of event */
+export type WebsetItemEnrichedEventType = "webset.item.enriched";
+export interface WebsetItemEnrichedEvent {
+  /** The unique identifier for the event */
+  id: string;
+  /** The type of object */
+  object: WebsetItemEnrichedEventObject;
+  data: WebsetItem;
+  /** The date and time the event was created */
+  createdAt: string;
+  /** The type of event */
+  type: WebsetItemEnrichedEventType;
+}
+/** The type of object */
+export type WebsetSearchCreatedEventObject = "event";
+/** The type of event */
+export type WebsetSearchCreatedEventType = "webset.search.created";
 export interface WebsetSearchCreatedEvent {
   /** The unique identifier for the event */
   id: string;
   /** The type of object */
-  object: string;
+  object: WebsetSearchCreatedEventObject;
   data: WebsetSearch;
   /** The date and time the event was created */
   createdAt: string;
   /** The type of event */
-  type: string;
+  type: WebsetSearchCreatedEventType;
 }
-export type WebsetSearchUpdatedEvent = WebsetSearchCreatedEvent;
-export type WebsetSearchCanceledEvent = WebsetSearchCreatedEvent;
-export type WebsetSearchCompletedEvent = WebsetSearchCreatedEvent;
+/** The type of object */
+export type WebsetSearchUpdatedEventObject = "event";
+/** The type of event */
+export type WebsetSearchUpdatedEventType = "webset.search.updated";
+export interface WebsetSearchUpdatedEvent {
+  /** The unique identifier for the event */
+  id: string;
+  /** The type of object */
+  object: WebsetSearchUpdatedEventObject;
+  data: WebsetSearch;
+  /** The date and time the event was created */
+  createdAt: string;
+  /** The type of event */
+  type: WebsetSearchUpdatedEventType;
+}
+/** The type of object */
+export type WebsetSearchCanceledEventObject = "event";
+/** The type of event */
+export type WebsetSearchCanceledEventType = "webset.search.canceled";
+export interface WebsetSearchCanceledEvent {
+  /** The unique identifier for the event */
+  id: string;
+  /** The type of object */
+  object: WebsetSearchCanceledEventObject;
+  data: WebsetSearch;
+  /** The date and time the event was created */
+  createdAt: string;
+  /** The type of event */
+  type: WebsetSearchCanceledEventType;
+}
+/** The type of object */
+export type WebsetSearchCompletedEventObject = "event";
+/** The type of event */
+export type WebsetSearchCompletedEventType = "webset.search.completed";
+export interface WebsetSearchCompletedEvent {
+  /** The unique identifier for the event */
+  id: string;
+  /** The type of object */
+  object: WebsetSearchCompletedEventObject;
+  data: WebsetSearch;
+  /** The date and time the event was created */
+  createdAt: string;
+  /** The type of event */
+  type: WebsetSearchCompletedEventType;
+}
+/** The type of object */
+export type ImportCreatedEventObject = "event";
+/** The type of event */
+export type ImportCreatedEventType = "import.created";
 export interface ImportCreatedEvent {
   /** The unique identifier for the event */
   id: string;
   /** The type of object */
-  object: string;
+  object: ImportCreatedEventObject;
   data: Import;
   /** The date and time the event was created */
   createdAt: string;
   /** The type of event */
-  type: string;
+  type: ImportCreatedEventType;
 }
-export type ImportCompletedEvent = ImportCreatedEvent;
+/** The type of object */
+export type ImportCompletedEventObject = "event";
+/** The type of event */
+export type ImportCompletedEventType = "import.completed";
+export interface ImportCompletedEvent {
+  /** The unique identifier for the event */
+  id: string;
+  /** The type of object */
+  object: ImportCompletedEventObject;
+  data: Import;
+  /** The date and time the event was created */
+  createdAt: string;
+  /** The type of event */
+  type: ImportCompletedEventType;
+}
+/** The type of object */
+export type MonitorCreatedEventObject = "event";
+/** The type of event */
+export type MonitorCreatedEventType = "monitor.created";
 export interface MonitorCreatedEvent {
   /** The unique identifier for the event */
   id: string;
   /** The type of object */
-  object: string;
+  object: MonitorCreatedEventObject;
   data: Monitor;
   /** The date and time the event was created */
   createdAt: string;
   /** The type of event */
-  type: string;
+  type: MonitorCreatedEventType;
 }
-export type MonitorUpdatedEvent = MonitorCreatedEvent;
-export type MonitorDeletedEvent = MonitorCreatedEvent;
+/** The type of object */
+export type MonitorUpdatedEventObject = "event";
+/** The type of event */
+export type MonitorUpdatedEventType = "monitor.updated";
+export interface MonitorUpdatedEvent {
+  /** The unique identifier for the event */
+  id: string;
+  /** The type of object */
+  object: MonitorUpdatedEventObject;
+  data: Monitor;
+  /** The date and time the event was created */
+  createdAt: string;
+  /** The type of event */
+  type: MonitorUpdatedEventType;
+}
+/** The type of object */
+export type MonitorDeletedEventObject = "event";
+/** The type of event */
+export type MonitorDeletedEventType = "monitor.deleted";
+export interface MonitorDeletedEvent {
+  /** The unique identifier for the event */
+  id: string;
+  /** The type of object */
+  object: MonitorDeletedEventObject;
+  data: Monitor;
+  /** The date and time the event was created */
+  createdAt: string;
+  /** The type of event */
+  type: MonitorDeletedEventType;
+}
+/** The type of object */
+export type MonitorRunCreatedEventObject = "event";
+/** The type of event */
+export type MonitorRunCreatedEventType = "monitor.run.created";
 export interface MonitorRunCreatedEvent {
   /** The unique identifier for the event */
   id: string;
   /** The type of object */
-  object: string;
+  object: MonitorRunCreatedEventObject;
   data: MonitorRun;
   /** The date and time the event was created */
   createdAt: string;
   /** The type of event */
-  type: string;
+  type: MonitorRunCreatedEventType;
 }
-export type MonitorRunCompletedEvent = MonitorRunCreatedEvent;
+/** The type of object */
+export type MonitorRunCompletedEventObject = "event";
+/** The type of event */
+export type MonitorRunCompletedEventType = "monitor.run.completed";
+export interface MonitorRunCompletedEvent {
+  /** The unique identifier for the event */
+  id: string;
+  /** The type of object */
+  object: MonitorRunCompletedEventObject;
+  data: MonitorRun;
+  /** The date and time the event was created */
+  createdAt: string;
+  /** The type of event */
+  type: MonitorRunCompletedEventType;
+}
 export type Event =
   | WebsetCreatedEvent
-  | WebsetCreatedEvent
-  | WebsetCreatedEvent
-  | WebsetCreatedEvent
+  | WebsetDeletedEvent
+  | WebsetIdleEvent
+  | WebsetPausedEvent
   | WebsetItemCreatedEvent
-  | WebsetItemCreatedEvent
+  | WebsetItemEnrichedEvent
   | WebsetSearchCreatedEvent
-  | WebsetSearchCreatedEvent
-  | WebsetSearchCreatedEvent
-  | WebsetSearchCreatedEvent
+  | WebsetSearchUpdatedEvent
+  | WebsetSearchCanceledEvent
+  | WebsetSearchCompletedEvent
   | ImportCreatedEvent
-  | ImportCreatedEvent
+  | ImportCompletedEvent
   | MonitorCreatedEvent
-  | MonitorCreatedEvent
-  | MonitorCreatedEvent
+  | MonitorUpdatedEvent
+  | MonitorDeletedEvent
   | MonitorRunCreatedEvent
-  | MonitorRunCreatedEvent;
+  | MonitorRunCompletedEvent;
 export type GetEventResponse = Event;
 export interface GetImportRequest {
   /** The id of the Import */
@@ -2715,6 +2992,8 @@ export interface GetRunRequest {
   /** Filter results by change status. Set to true for changed URLs only, or false for unchanged and errored URLs. Omit to return all results. */
   hasChange?: boolean | undefined;
 }
+/** The type of monitor that produced the run. */
+export type SearchMonitorRunType = "search";
 /** The status of the run */
 export type SearchMonitorRunStatus = "pending" | "running" | "completed" | "failed" | "cancelled";
 export type SearchMonitorRunOutputResultsItemMap = { [key: string]: JsonValue | null | undefined };
@@ -2761,7 +3040,7 @@ export interface SearchMonitorRun {
   /** The monitor this run belongs to */
   monitorId: string;
   /** The type of monitor that produced the run. */
-  type: string;
+  type: SearchMonitorRunType;
   /** The status of the run */
   status: SearchMonitorRunStatus;
   /** The output of the run. Null until the run completes. */
@@ -2783,6 +3062,8 @@ export interface SearchMonitorRun {
   /** When the run was last updated */
   updatedAt: string;
 }
+/** The type of monitor that produced the run. */
+export type UrlMonitorRunType = "url";
 /** The status of the run */
 export type UrlMonitorRunStatus = "pending" | "running" | "completed" | "failed" | "cancelled";
 export interface UrlChangeOutputResultsItemCase0Error {
@@ -2843,7 +3124,7 @@ export interface UrlMonitorRun {
   /** The monitor this run belongs to */
   monitorId: string;
   /** The type of monitor that produced the run. */
-  type: string;
+  type: UrlMonitorRunType;
   /** The status of the run */
   status: UrlMonitorRunStatus;
   /** The output of the run. Null until the run completes. */
@@ -2868,6 +3149,8 @@ export interface UrlMonitorRun {
 export type GetRunResponseBody = SearchMonitorRun | UrlMonitorRun;
 export type GetRunResponse = GetRunResponseBody;
 export interface GetTeamsMeRequest {}
+/** The object type, always `"team"`. */
+export type WebsetsTeamInfoObject = "team";
 /** Current concurrency usage. */
 export interface WebsetsTeamInfoConcurrency {
   /** Number of requests currently being processed. */
@@ -2884,7 +3167,7 @@ export interface WebsetsTeamInfoLimits {
 }
 export interface WebsetsTeamInfo {
   /** The object type, always `"team"`. */
-  object: string;
+  object: WebsetsTeamInfoObject;
   /** Unique identifier for the team. */
   id: string;
   /** Name of the team. */
@@ -2906,6 +3189,8 @@ export interface GetWebsetRequest {
   /** Expand the response with the specified resources */
   expand?: GetWebsetRequestExpandList | undefined;
 }
+/** The type of object */
+export type GetWebsetResponseObject = "webset";
 /** The status of the webset */
 export type GetWebsetResponseStatus = "idle" | "pending" | "running" | "paused";
 /** The searches that have been performed on the webset. */
@@ -2931,7 +3216,7 @@ export interface GetWebsetResponse {
   /** The unique identifier for the webset */
   id: string;
   /** The type of object */
-  object: string;
+  object: GetWebsetResponseObject;
   /** The status of the webset */
   status: GetWebsetResponseStatus;
   /** The external identifier for the webset */
@@ -2998,6 +3283,7 @@ export interface ListAgentRunEventsRequest {
   /** For SSE replay, return only events after this event ID. */
   lastEventID?: string | undefined;
 }
+export type AgentRunEventListObject = "list";
 export type AgentRunEventEvent =
   | "agent_run.created"
   | "agent_run.started"
@@ -3014,7 +3300,7 @@ export interface AgentRunEvent {
 }
 export type AgentRunEventListDataList = Array<AgentRunEvent>;
 export interface AgentRunEventList {
-  object: string;
+  object: AgentRunEventListObject;
   data: AgentRunEventListDataList;
   /** Whether there are more results */
   hasMore: boolean;
@@ -3024,9 +3310,10 @@ export interface ListAgentRunsRequest {
   limit?: number | undefined;
   cursor?: string | undefined;
 }
+export type AgentRunListObject = "list";
 export type AgentRunListDataList = Array<AgentRun>;
 export interface AgentRunList {
-  object: string;
+  object: AgentRunListObject;
   data: AgentRunListDataList;
   /** Whether there are more results */
   hasMore: boolean;
@@ -3091,13 +3378,15 @@ export interface ListImportsResponse {
   /** The cursor to paginate through the next set of results */
   nextCursor: string | null;
 }
+/** Defaults to search monitors. Pass url for URL monitors or all for both. */
+export type ListMonitorsRequestType = "search" | "url" | "all";
 /** Filter monitors by status */
 export type ListMonitorsRequestStatus = "active" | "paused" | "disabled";
 /** Filter monitors by metadata key-value pairs (exact match, AND semantics). Use bracket notation: `metadata[key]=value`. */
 export type ListMonitorsRequestMetadataMap = { [key: string]: string | undefined };
 export interface ListMonitorsRequest {
   /** Defaults to search monitors. Pass url for URL monitors or all for both. */
-  type?: string | undefined;
+  type?: ListMonitorsRequestType | (string & {}) | undefined;
   status?: ListMonitorsRequestStatus | (string & {}) | undefined;
   cursor?: string | undefined;
   limit?: number | undefined;
@@ -3161,13 +3450,15 @@ export interface ListWebhooksAttemptsRequest {
   /** Filter attempts by their success status */
   successful?: boolean | undefined;
 }
+/** The type of object */
+export type WebhookAttemptObject = "webhook_attempt";
 /** The headers of the response */
 export type WebhookAttemptResponseHeadersMap = { [key: string]: string | undefined };
 export interface WebhookAttempt {
   /** The unique identifier for the webhook attempt */
   id: string;
   /** The type of object */
-  object: string;
+  object: WebhookAttemptObject;
   /** The unique identifier for the event */
   eventId: string;
   /** The type of event */
@@ -3276,9 +3567,9 @@ export interface PreviewWebsetRequest {
 /** Detected entity from the query. */
 export type PreviewWebsetResponseSearchEntity =
   | CompanyEntity
-  | CompanyEntity
-  | CompanyEntity
-  | CompanyEntity
+  | PersonEntity
+  | ArticleEntity
+  | ResearchPaperEntity
   | CustomEntity;
 export type PreviewWebsetResponseSearchCriteriaItem = MonitorBehaviorConfigCriteriaItem;
 /** Detected criteria from the query. */
@@ -3343,6 +3634,8 @@ export interface PreviewWebsetResponse {
 export type SearchRequestIncludeDomainsList = Array<string>;
 /** List of domains or domain paths to exclude from search results. Each entry can be a hostname (for example, `example.com`), a hostname with a path prefix (for example, `example.com/docs`), or a wildcard subdomain (for example, `*.example.com`). If specified, no results will be returned from the matching domains or paths. Use this parameter for domain or path filtering instead of adding a `site:` operator to the query. */
 export type SearchRequestExcludeDomainsList = Array<string>;
+/** Keeps the page's links in the returned text, in the chosen format. Links are removed from the text when omitted. - `full`: Each link as a markdown link, `[anchor](url)`. - `citation`: Each link as a numbered reference, `[anchor][n]`, with the URLs listed as `[n]: url` at the end of the text. A `maxCharacters` limit can cut off the list. */
+export type ContentsOptionsTextCase1LinkStyle = "full" | "citation";
 /** Controls text rendering verbosity. compact focuses on main content, standard includes more surrounding page context, and full requests the most complete rendered text. Some pages may produce identical standard and full output. */
 export type ContentsOptionsTextCase1Verbosity = "compact" | "standard" | "full";
 export type ContentsOptionsTextCase1IncludeSectionsItem =
@@ -3374,7 +3667,7 @@ export interface ContentsOptionsTextCase1 {
   maxCharacters?: number | null | undefined;
   includeHtmlTags?: boolean | null | undefined;
   /** Keeps the page's links in the returned text, in the chosen format. Links are removed from the text when omitted. - `full`: Each link as a markdown link, `[anchor](url)`. - `citation`: Each link as a numbered reference, `[anchor][n]`, with the URLs listed as `[n]: url` at the end of the text. A `maxCharacters` limit can cut off the list. */
-  linkStyle?: string | null | undefined;
+  linkStyle?: ContentsOptionsTextCase1LinkStyle | (string & {}) | null | undefined;
   verbosity?: ContentsOptionsTextCase1Verbosity | (string & {}) | null | undefined;
   includeSections?: ContentsOptionsTextCase1IncludeSectionsList | null | undefined;
   excludeSections?: ContentsOptionsTextCase1ExcludeSectionsList | null | undefined;
@@ -3459,6 +3752,7 @@ export type SearchRequestUserLocation =
 export type SearchRequestCompliance = "hipaa";
 /** JSON schema for synthesized output. Supported root types are "text" and "object". When provided, the response includes an output object whose content matches this schema. Works with every search type except `lite` and adds about 2 seconds of synthesis latency on top of the selected search type. Object schemas are limited to 10 properties in total (nested and array items properties count toward the limit) and 2 levels of nesting, and every array must define items. */
 export type SearchRequestOutputSchema = OutputSchemaText | OutputSchemaObject;
+export type DecisionNoulQuestionType = "noul";
 /** What makes the statement true and what makes it false. */
 export interface DecisionNoulQuestionCriteria {
   /** When the statement is true. */
@@ -3468,27 +3762,29 @@ export interface DecisionNoulQuestionCriteria {
 }
 /** A yes/no question, written as a statement that is true or false. Answered with the probability that it is true. */
 export interface DecisionNoulQuestion {
-  type: string;
+  type: DecisionNoulQuestionType;
   /** What to decide, in plain language. */
   instructions: string;
   /** What makes the statement true and what makes it false. */
   criteria?: DecisionNoulQuestionCriteria | undefined;
 }
+export type DecisionChoiceQuestionType = "choice";
 /** 2 to 255 options. Each key is an option the answer can return, and each value describes when it applies. */
 export type DecisionChoiceQuestionCriteriaMap = { [key: string]: string | undefined };
 /** A pick among named options. Answered with one option, a probability for each and a confidence. */
 export interface DecisionChoiceQuestion {
-  type: string;
+  type: DecisionChoiceQuestionType;
   /** What to decide, in plain language. */
   instructions: string;
   /** 2 to 255 options. Each key is an option the answer can return, and each value describes when it applies. */
   criteria: DecisionChoiceQuestionCriteriaMap;
 }
+export type DecisionScoreQuestionType = "score";
 /** 2 to 10 levels, lowest first. Levels are indexed from 0. */
 export type DecisionScoreQuestionCriteriaList = Array<string>;
 /** A rating against ordered levels. Answered with the probability-weighted mean of the level indices, a probability for each level and a confidence. */
 export interface DecisionScoreQuestion {
-  type: string;
+  type: DecisionScoreQuestionType;
   /** What to decide, in plain language. */
   instructions: string;
   /** 2 to 10 levels, lowest first. Levels are indexed from 0. */
@@ -3549,15 +3845,17 @@ export interface SearchRequest {
 }
 /** A list of search results containing title, URL, published date, and author. */
 export type SearchSynthesisResponseResultsList = Array<SearchResultOutput>;
+export type DecisionNoulAnswerOutputType = "noul";
 export interface DecisionNoulAnswerOutput {
-  type: string;
+  type: DecisionNoulAnswerOutputType;
   /** Probability from 0 to 1 that the statement is true. */
   noul: number;
 }
+export type DecisionChoiceAnswerOutputType = "choice";
 /** The probability of each option, keyed by option. */
 export type DecisionChoiceAnswerOutputProbabilitiesMap = { [key: string]: number | undefined };
 export interface DecisionChoiceAnswerOutput {
-  type: string;
+  type: DecisionChoiceAnswerOutputType;
   /** The most likely option. */
   choice: string;
   /** The probability of each option, keyed by option. */
@@ -3565,12 +3863,13 @@ export interface DecisionChoiceAnswerOutput {
   /** The model's confidence in the answer, from 0 to 1. */
   confidence: number;
 }
+export type DecisionScoreAnswerOutputType = "score";
 /** Each level's description from the question's `criteria`, keyed by the level's index from 0 as a string. */
 export type DecisionScoreAnswerOutputLegendMap = { [key: string]: string | undefined };
 /** The probability of each level, keyed by the level's index as in `legend`. */
 export type DecisionScoreAnswerOutputProbabilitiesMap = { [key: string]: number | undefined };
 export interface DecisionScoreAnswerOutput {
-  type: string;
+  type: DecisionScoreAnswerOutputType;
   /** Probability-weighted mean of the level indices, from 0 to the number of levels minus 1. Can be fractional. */
   score: number;
   /** Each level's description from the question's `criteria`, keyed by the level's index from 0 as a string. */
@@ -3580,13 +3879,16 @@ export interface DecisionScoreAnswerOutput {
   /** The model's confidence in the answer, from 0 to 1. */
   confidence: number;
 }
+export type DecisionRefusalOutputType = "refusal";
 /** No answer for this question. Handle it as its own outcome, not as false, the first option or a zero score. */
-export type DecisionRefusalOutput = CompanyEntity;
+export interface DecisionRefusalOutput {
+  type: DecisionRefusalOutputType;
+}
 export type DecisionAnswerOutput =
   | DecisionNoulAnswerOutput
   | DecisionChoiceAnswerOutput
   | DecisionScoreAnswerOutput
-  | CompanyEntity;
+  | DecisionRefusalOutput;
 /** One answer for every question, keyed by the question's name. */
 export type SearchDecisionsOutputAnswersMap = { [key: string]: DecisionAnswerOutput | undefined };
 /** Answers to the request's `decisions`, judged from the highlights of the top results, up to 20 and no more than `numResults`. Probabilities, scores and confidences have at most 4 decimal places. Returned when `decisions` is set. */
@@ -3734,9 +4036,11 @@ export interface UpdateSearchMonitorParametersSearch {
   excludeDomains?: UpdateSearchMonitorParametersSearchExcludeDomainsList | undefined;
   contents?: SearchMonitorContents | undefined;
 }
+/** The type of trigger. Currently only `interval` is supported. */
+export type UpdateSearchMonitorParametersTriggerType = "interval";
 export interface UpdateSearchMonitorParametersTrigger {
   /** The type of trigger. Currently only `interval` is supported. */
-  type?: string | undefined;
+  type?: UpdateSearchMonitorParametersTriggerType | (string & {}) | undefined;
   /** A duration string specifying how often the monitor runs (e.g., "1h", "6h", "1d", "7d"). Single-unit only. Minimum interval is 1 hour. */
   period?: string | undefined;
 }
@@ -3974,6 +4278,8 @@ export interface ErrorResponse {
 export interface AgentErrorResponse {
   error: AgentError;
 }
+/** Machine-readable error tag. */
+export type AgentApiKeyBudgetExceededResponseError = "API_KEY_BUDGET_EXCEEDED";
 export interface AgentApiKeyBudgetExceededResponse {
   /** HTTP status code of the response. */
   statusCode: number;
@@ -3982,7 +4288,7 @@ export interface AgentApiKeyBudgetExceededResponse {
   /** What went wrong and how to resolve it. */
   message: string;
   /** Machine-readable error tag. */
-  error: string;
+  error: AgentApiKeyBudgetExceededResponseError;
   /** Request path that failed. */
   path: string;
   /** ID of the failed request, for support. */

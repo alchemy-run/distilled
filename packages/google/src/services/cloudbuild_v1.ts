@@ -2599,7 +2599,7 @@ export const listProjectsBuilds: API.PaginatedOperationMethod<
   ListBuildsResponse,
   ListProjectsBuildsError,
   GcpOpContext,
-  ListBuildsResponse
+  Build
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(960, __c30, 0) as any as S.Schema<ListProjectsBuildsRequest>,
   output: __S(993, __c31, 1) as any as S.Schema<ListBuildsResponse>,
@@ -2609,7 +2609,7 @@ export const listProjectsBuilds: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsBuilds",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "builds" } as const,
 })) as any;
 
 export type ListProjectsGithubEnterpriseConfigsError = NotFound | Forbidden | GcpOpError;
@@ -2637,7 +2637,7 @@ export const listProjectsLocationsBitbucketServerConfigs: API.PaginatedOperation
   ListBitbucketServerConfigsResponse,
   ListProjectsLocationsBitbucketServerConfigsError,
   GcpOpContext,
-  ListBitbucketServerConfigsResponse
+  BitbucketServerConfig
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1088, __c34, 0) as any as S.Schema<ListProjectsLocationsBitbucketServerConfigsRequest>,
   output: __S(1090, __c34, 2) as any as S.Schema<ListBitbucketServerConfigsResponse>,
@@ -2647,7 +2647,11 @@ export const listProjectsLocationsBitbucketServerConfigs: API.PaginatedOperation
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsBitbucketServerConfigs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "bitbucketServerConfigs",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsBitbucketServerConfigsReposError =
@@ -2660,7 +2664,7 @@ export const listProjectsLocationsBitbucketServerConfigsRepos: API.PaginatedOper
   ListBitbucketServerRepositoriesResponse,
   ListProjectsLocationsBitbucketServerConfigsReposError,
   GcpOpContext,
-  ListBitbucketServerRepositoriesResponse
+  BitbucketServerRepository
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     1120,
@@ -2674,7 +2678,11 @@ export const listProjectsLocationsBitbucketServerConfigsRepos: API.PaginatedOper
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsBitbucketServerConfigsRepos",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "bitbucketServerRepositories",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsBuildsError = NotFound | Forbidden | GcpOpError;
@@ -2684,7 +2692,7 @@ export const listProjectsLocationsBuilds: API.PaginatedOperationMethod<
   ListBuildsResponse,
   ListProjectsLocationsBuildsError,
   GcpOpContext,
-  ListBuildsResponse
+  Build
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1312, __c41, 0) as any as S.Schema<ListProjectsLocationsBuildsRequest>,
   output: __S(993, __c31, 1) as any as S.Schema<ListBuildsResponse>,
@@ -2694,7 +2702,7 @@ export const listProjectsLocationsBuilds: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsBuilds",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "builds" } as const,
 })) as any;
 
 export type ListProjectsLocationsGithubEnterpriseConfigsError = NotFound | Forbidden | GcpOpError;
@@ -2726,7 +2734,7 @@ export const listProjectsLocationsTriggers: API.PaginatedOperationMethod<
   ListBuildTriggersResponse,
   ListProjectsLocationsTriggersError,
   GcpOpContext,
-  ListBuildTriggersResponse
+  BuildTrigger
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1376, __c43, 0) as any as S.Schema<ListProjectsLocationsTriggersRequest>,
   output: __S(1409, __c44, 1) as any as S.Schema<ListBuildTriggersResponse>,
@@ -2736,7 +2744,7 @@ export const listProjectsLocationsTriggers: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsTriggers",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "triggers" } as const,
 })) as any;
 
 export type ListProjectsLocationsWorkerPoolsError = NotFound | Forbidden | GcpOpError;
@@ -2746,7 +2754,7 @@ export const listProjectsLocationsWorkerPools: API.PaginatedOperationMethod<
   ListWorkerPoolsResponse,
   ListProjectsLocationsWorkerPoolsError,
   GcpOpContext,
-  ListWorkerPoolsResponse
+  WorkerPool
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1440, __c45, 0) as any as S.Schema<ListProjectsLocationsWorkerPoolsRequest>,
   output: __S(1442, __c45, 2) as any as S.Schema<ListWorkerPoolsResponse>,
@@ -2756,7 +2764,11 @@ export const listProjectsLocationsWorkerPools: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsWorkerPools",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "workerPools",
+  } as const,
 })) as any;
 
 export type ListProjectsTriggersError = NotFound | Forbidden | GcpOpError;
@@ -2766,7 +2778,7 @@ export const listProjectsTriggers: API.PaginatedOperationMethod<
   ListBuildTriggersResponse,
   ListProjectsTriggersError,
   GcpOpContext,
-  ListBuildTriggersResponse
+  BuildTrigger
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1472, __c46, 0) as any as S.Schema<ListProjectsTriggersRequest>,
   output: __S(1409, __c44, 1) as any as S.Schema<ListBuildTriggersResponse>,
@@ -2776,7 +2788,7 @@ export const listProjectsTriggers: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsTriggers",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "triggers" } as const,
 })) as any;
 
 export type PatchProjectsGithubEnterpriseConfigsError =

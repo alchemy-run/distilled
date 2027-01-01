@@ -1308,7 +1308,7 @@ export const listAnomalies: API.PaginatedOperationMethod<
   GooglePlayDeveloperReportingV1beta1ListAnomaliesResponse,
   ListAnomaliesError,
   GcpOpContext,
-  GooglePlayDeveloperReportingV1beta1ListAnomaliesResponse
+  GooglePlayDeveloperReportingV1beta1Anomaly
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(40, __c5, 0) as any as S.Schema<ListAnomaliesRequest>,
   output: __S(
@@ -1322,7 +1322,11 @@ export const listAnomalies: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAnomalies",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "anomalies",
+  } as const,
 })) as any;
 
 export type QueryVitalsAnonrssandswapmemoryusageError =
@@ -1332,12 +1336,13 @@ export type QueryVitalsAnonrssandswapmemoryusageError =
   | Conflict
   | GcpOpError;
 /** Queries the metrics in the metric set. */
-export const queryVitalsAnonrssandswapmemoryusage: API.OperationMethod<
+export const queryVitalsAnonrssandswapmemoryusage: API.PaginatedOperationMethod<
   QueryVitalsAnonrssandswapmemoryusageRequest,
   GooglePlayDeveloperReportingV1beta1QueryAnonRssAndSwapMemoryUsageMetricSetResponse,
   QueryVitalsAnonrssandswapmemoryusageError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GooglePlayDeveloperReportingV1beta1MetricsRow
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(65, __c8, 1) as any as S.Schema<QueryVitalsAnonrssandswapmemoryusageRequest>,
   output: __S(
     88,
@@ -1350,16 +1355,18 @@ export const queryVitalsAnonrssandswapmemoryusage: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "QueryVitalsAnonrssandswapmemoryusage",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "rows" } as const,
+})) as any;
 
 export type QueryVitalsAnrrateError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
 /** Queries the metrics in the metric set. */
-export const queryVitalsAnrrate: API.OperationMethod<
+export const queryVitalsAnrrate: API.PaginatedOperationMethod<
   QueryVitalsAnrrateRequest,
   GooglePlayDeveloperReportingV1beta1QueryAnrRateMetricSetResponse,
   QueryVitalsAnrrateError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GooglePlayDeveloperReportingV1beta1MetricsRow
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(97, __c12, 1) as any as S.Schema<QueryVitalsAnrrateRequest>,
   output: __S(
     88,
@@ -1372,7 +1379,8 @@ export const queryVitalsAnrrate: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "QueryVitalsAnrrate",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "rows" } as const,
+})) as any;
 
 export type QueryVitalsBitmapmemoryusageError =
   | NotFound
@@ -1381,12 +1389,13 @@ export type QueryVitalsBitmapmemoryusageError =
   | Conflict
   | GcpOpError;
 /** Queries the metrics in the metric set. */
-export const queryVitalsBitmapmemoryusage: API.OperationMethod<
+export const queryVitalsBitmapmemoryusage: API.PaginatedOperationMethod<
   QueryVitalsBitmapmemoryusageRequest,
   GooglePlayDeveloperReportingV1beta1QueryBitmapMemoryUsageMetricSetResponse,
   QueryVitalsBitmapmemoryusageError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GooglePlayDeveloperReportingV1beta1MetricsRow
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(105, __c13, 1) as any as S.Schema<QueryVitalsBitmapmemoryusageRequest>,
   output: __S(
     112,
@@ -1399,16 +1408,18 @@ export const queryVitalsBitmapmemoryusage: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "QueryVitalsBitmapmemoryusage",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "rows" } as const,
+})) as any;
 
 export type QueryVitalsCrashrateError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
 /** Queries the metrics in the metric set. */
-export const queryVitalsCrashrate: API.OperationMethod<
+export const queryVitalsCrashrate: API.PaginatedOperationMethod<
   QueryVitalsCrashrateRequest,
   GooglePlayDeveloperReportingV1beta1QueryCrashRateMetricSetResponse,
   QueryVitalsCrashrateError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GooglePlayDeveloperReportingV1beta1MetricsRow
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(121, __c15, 1) as any as S.Schema<QueryVitalsCrashrateRequest>,
   output: __S(
     88,
@@ -1421,7 +1432,8 @@ export const queryVitalsCrashrate: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "QueryVitalsCrashrate",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "rows" } as const,
+})) as any;
 
 export type QueryVitalsErrorsCountsError =
   | NotFound
@@ -1430,12 +1442,13 @@ export type QueryVitalsErrorsCountsError =
   | Conflict
   | GcpOpError;
 /** Queries the metrics in the metrics set. */
-export const queryVitalsErrorsCounts: API.OperationMethod<
+export const queryVitalsErrorsCounts: API.PaginatedOperationMethod<
   QueryVitalsErrorsCountsRequest,
   GooglePlayDeveloperReportingV1beta1QueryErrorCountMetricSetResponse,
   QueryVitalsErrorsCountsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GooglePlayDeveloperReportingV1beta1MetricsRow
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(129, __c16, 1) as any as S.Schema<QueryVitalsErrorsCountsRequest>,
   output: __S(
     88,
@@ -1448,7 +1461,8 @@ export const queryVitalsErrorsCounts: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "QueryVitalsErrorsCounts",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "rows" } as const,
+})) as any;
 
 export type QueryVitalsExcessivewakeuprateError =
   | NotFound
@@ -1457,12 +1471,13 @@ export type QueryVitalsExcessivewakeuprateError =
   | Conflict
   | GcpOpError;
 /** Queries the metrics in the metric set. */
-export const queryVitalsExcessivewakeuprate: API.OperationMethod<
+export const queryVitalsExcessivewakeuprate: API.PaginatedOperationMethod<
   QueryVitalsExcessivewakeuprateRequest,
   GooglePlayDeveloperReportingV1beta1QueryExcessiveWakeupRateMetricSetResponse,
   QueryVitalsExcessivewakeuprateError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GooglePlayDeveloperReportingV1beta1MetricsRow
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(137, __c17, 1) as any as S.Schema<QueryVitalsExcessivewakeuprateRequest>,
   output: __S(
     112,
@@ -1475,16 +1490,18 @@ export const queryVitalsExcessivewakeuprate: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "QueryVitalsExcessivewakeuprate",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "rows" } as const,
+})) as any;
 
 export type QueryVitalsLmkrateError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
 /** Queries the metrics in the metric set. */
-export const queryVitalsLmkrate: API.OperationMethod<
+export const queryVitalsLmkrate: API.PaginatedOperationMethod<
   QueryVitalsLmkrateRequest,
   GooglePlayDeveloperReportingV1beta1QueryLmkRateMetricSetResponse,
   QueryVitalsLmkrateError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GooglePlayDeveloperReportingV1beta1MetricsRow
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(145, __c18, 1) as any as S.Schema<QueryVitalsLmkrateRequest>,
   output: __S(
     112,
@@ -1497,7 +1514,8 @@ export const queryVitalsLmkrate: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "QueryVitalsLmkrate",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "rows" } as const,
+})) as any;
 
 export type QueryVitalsSlowrenderingrateError =
   | NotFound
@@ -1506,12 +1524,13 @@ export type QueryVitalsSlowrenderingrateError =
   | Conflict
   | GcpOpError;
 /** Queries the metrics in the metric set. */
-export const queryVitalsSlowrenderingrate: API.OperationMethod<
+export const queryVitalsSlowrenderingrate: API.PaginatedOperationMethod<
   QueryVitalsSlowrenderingrateRequest,
   GooglePlayDeveloperReportingV1beta1QuerySlowRenderingRateMetricSetResponse,
   QueryVitalsSlowrenderingrateError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GooglePlayDeveloperReportingV1beta1MetricsRow
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(153, __c19, 1) as any as S.Schema<QueryVitalsSlowrenderingrateRequest>,
   output: __S(
     112,
@@ -1524,7 +1543,8 @@ export const queryVitalsSlowrenderingrate: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "QueryVitalsSlowrenderingrate",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "rows" } as const,
+})) as any;
 
 export type QueryVitalsSlowstartrateError =
   | NotFound
@@ -1533,12 +1553,13 @@ export type QueryVitalsSlowstartrateError =
   | Conflict
   | GcpOpError;
 /** Queries the metrics in the metric set. */
-export const queryVitalsSlowstartrate: API.OperationMethod<
+export const queryVitalsSlowstartrate: API.PaginatedOperationMethod<
   QueryVitalsSlowstartrateRequest,
   GooglePlayDeveloperReportingV1beta1QuerySlowStartRateMetricSetResponse,
   QueryVitalsSlowstartrateError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GooglePlayDeveloperReportingV1beta1MetricsRow
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(161, __c20, 1) as any as S.Schema<QueryVitalsSlowstartrateRequest>,
   output: __S(
     112,
@@ -1551,7 +1572,8 @@ export const queryVitalsSlowstartrate: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "QueryVitalsSlowstartrate",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "rows" } as const,
+})) as any;
 
 export type QueryVitalsStuckbackgroundwakelockrateError =
   | NotFound
@@ -1560,12 +1582,13 @@ export type QueryVitalsStuckbackgroundwakelockrateError =
   | Conflict
   | GcpOpError;
 /** Queries the metrics in the metric set. */
-export const queryVitalsStuckbackgroundwakelockrate: API.OperationMethod<
+export const queryVitalsStuckbackgroundwakelockrate: API.PaginatedOperationMethod<
   QueryVitalsStuckbackgroundwakelockrateRequest,
   GooglePlayDeveloperReportingV1beta1QueryStuckBackgroundWakelockRateMetricSetResponse,
   QueryVitalsStuckbackgroundwakelockrateError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GooglePlayDeveloperReportingV1beta1MetricsRow
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(169, __c21, 1) as any as S.Schema<QueryVitalsStuckbackgroundwakelockrateRequest>,
   output: __S(
     112,
@@ -1578,7 +1601,8 @@ export const queryVitalsStuckbackgroundwakelockrate: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "QueryVitalsStuckbackgroundwakelockrate",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "rows" } as const,
+})) as any;
 
 export type SearchAppsError = NotFound | Forbidden | GcpOpError;
 /** Searches for Apps accessible by the user. */
@@ -1587,7 +1611,7 @@ export const searchApps: API.PaginatedOperationMethod<
   GooglePlayDeveloperReportingV1beta1SearchAccessibleAppsResponse,
   SearchAppsError,
   GcpOpContext,
-  GooglePlayDeveloperReportingV1beta1SearchAccessibleAppsResponse
+  GooglePlayDeveloperReportingV1beta1App
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(176, __c22, 0) as any as S.Schema<SearchAppsRequest>,
   output: __S(
@@ -1601,7 +1625,7 @@ export const searchApps: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchApps",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "apps" } as const,
 })) as any;
 
 export type SearchVitalsErrorsIssuesError = NotFound | Forbidden | GcpOpError;
@@ -1611,7 +1635,7 @@ export const searchVitalsErrorsIssues: API.PaginatedOperationMethod<
   GooglePlayDeveloperReportingV1beta1SearchErrorIssuesResponse,
   SearchVitalsErrorsIssuesError,
   GcpOpContext,
-  GooglePlayDeveloperReportingV1beta1SearchErrorIssuesResponse
+  GooglePlayDeveloperReportingV1beta1ErrorIssue
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(184, __c23, 0) as any as S.Schema<SearchVitalsErrorsIssuesRequest>,
   output: __S(
@@ -1625,7 +1649,11 @@ export const searchVitalsErrorsIssues: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchVitalsErrorsIssues",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "errorIssues",
+  } as const,
 })) as any;
 
 export type SearchVitalsErrorsReportsError = NotFound | Forbidden | GcpOpError;
@@ -1635,7 +1663,7 @@ export const searchVitalsErrorsReports: API.PaginatedOperationMethod<
   GooglePlayDeveloperReportingV1beta1SearchErrorReportsResponse,
   SearchVitalsErrorsReportsError,
   GcpOpContext,
-  GooglePlayDeveloperReportingV1beta1SearchErrorReportsResponse
+  GooglePlayDeveloperReportingV1beta1ErrorReport
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(200, __c25, 0) as any as S.Schema<SearchVitalsErrorsReportsRequest>,
   output: __S(
@@ -1649,7 +1677,11 @@ export const searchVitalsErrorsReports: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchVitalsErrorsReports",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "errorReports",
+  } as const,
 })) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.

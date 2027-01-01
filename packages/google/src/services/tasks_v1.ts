@@ -283,7 +283,7 @@ export type TaskListList = Array<TaskList>;
 /** A page of task lists. */
 export interface TaskLists {
   /** Collection of task lists. */
-  items: TaskListList;
+  items?: TaskListList | undefined;
   /** ETag of the resource. */
   etag?: string | undefined;
   /** Token that can be used to request the next page of this result. */
@@ -325,7 +325,7 @@ export interface Tasks {
   /** Token used to access the next page of this result. */
   nextPageToken?: string | undefined;
   /** Collection of tasks. */
-  items: TaskList_;
+  items?: TaskList_ | undefined;
   /** Type of the resource. This is always "tasks#tasks". */
   kind?: string | undefined;
   /** ETag of the resource. */
@@ -665,7 +665,7 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(9, __c1, 1),
+          items: S.optional(__S(9, __c1, 1)),
           etag: S.optional(S.String),
           nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
@@ -705,7 +705,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          items: __S(17, __c2, 1),
+          items: S.optional(__S(17, __c2, 1)),
           kind: S.optional(S.String),
           etag: S.optional(S.String),
         }),

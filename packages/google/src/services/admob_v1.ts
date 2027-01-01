@@ -672,7 +672,7 @@ export const listAccounts: API.PaginatedOperationMethod<
   ListPublisherAccountsResponse,
   ListAccountsError,
   GcpOpContext,
-  ListPublisherAccountsResponse
+  PublisherAccount
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(96, __c6, 0) as any as S.Schema<ListAccountsRequest>,
   output: __S(98, __c6, 2) as any as S.Schema<ListPublisherAccountsResponse>,
@@ -682,7 +682,7 @@ export const listAccounts: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccounts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "account" } as const,
 })) as any;
 
 export type ListAccountsAdUnitsError = NotFound | Forbidden | GcpOpError;
@@ -692,7 +692,7 @@ export const listAccountsAdUnits: API.PaginatedOperationMethod<
   ListAdUnitsResponse,
   ListAccountsAdUnitsError,
   GcpOpContext,
-  ListAdUnitsResponse
+  AdUnit
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(112, __c7, 0) as any as S.Schema<ListAccountsAdUnitsRequest>,
   output: __S(115, __c7, 3) as any as S.Schema<ListAdUnitsResponse>,
@@ -702,7 +702,7 @@ export const listAccountsAdUnits: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsAdUnits",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "adUnits" } as const,
 })) as any;
 
 export type ListAccountsAppsError = NotFound | Forbidden | GcpOpError;
@@ -712,7 +712,7 @@ export const listAccountsApps: API.PaginatedOperationMethod<
   ListAppsResponse,
   ListAccountsAppsError,
   GcpOpContext,
-  ListAppsResponse
+  App
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(128, __c8, 0) as any as S.Schema<ListAccountsAppsRequest>,
   output: __S(133, __c8, 5) as any as S.Schema<ListAppsResponse>,
@@ -722,7 +722,7 @@ export const listAccountsApps: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsApps",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "apps" } as const,
 })) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.

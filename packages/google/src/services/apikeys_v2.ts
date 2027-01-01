@@ -428,7 +428,7 @@ export const listProjectsLocationsKeys: API.PaginatedOperationMethod<
   V2ListKeysResponse,
   ListProjectsLocationsKeysError,
   GcpOpContext,
-  V2ListKeysResponse
+  V2Key
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(160, __c10, 0) as any as S.Schema<ListProjectsLocationsKeysRequest>,
   output: __S(162, __c10, 2) as any as S.Schema<V2ListKeysResponse>,
@@ -438,7 +438,7 @@ export const listProjectsLocationsKeys: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsKeys",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "keys" } as const,
 })) as any;
 
 export type LookupKeyKeysError = NotFound | Forbidden | GcpOpError;

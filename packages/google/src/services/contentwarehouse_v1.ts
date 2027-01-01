@@ -2799,12 +2799,13 @@ export type LinkedSourcesProjectsLocationsDocumentsError =
   | ServiceDisabled
   | GcpOpError;
 /** Return all source document-links from the document. */
-export const linkedSourcesProjectsLocationsDocuments: API.OperationMethod<
+export const linkedSourcesProjectsLocationsDocuments: API.PaginatedOperationMethod<
   LinkedSourcesProjectsLocationsDocumentsRequest,
   GoogleCloudContentwarehouseV1ListLinkedSourcesResponse,
   LinkedSourcesProjectsLocationsDocumentsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudContentwarehouseV1DocumentLink
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(577, __c18, 1) as any as S.Schema<LinkedSourcesProjectsLocationsDocumentsRequest>,
   output: __S(
     578,
@@ -2818,7 +2819,12 @@ export const linkedSourcesProjectsLocationsDocuments: API.OperationMethod<
   telemetry: TELEMETRY,
   span: "LinkedSourcesProjectsLocationsDocuments",
   retryPolicy: { maxAttempts: 1 },
-}));
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "documentLinks",
+  } as const,
+})) as any;
 
 export type LinkedTargetsProjectsLocationsDocumentsError =
   | NotFound
@@ -2860,7 +2866,7 @@ export const listProjectsLocationsDocumentSchemas: API.PaginatedOperationMethod<
   GoogleCloudContentwarehouseV1ListDocumentSchemasResponse,
   ListProjectsLocationsDocumentSchemasError,
   GcpOpContext,
-  GoogleCloudContentwarehouseV1ListDocumentSchemasResponse
+  GoogleCloudContentwarehouseV1DocumentSchema
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(672, __c21, 0) as any as S.Schema<ListProjectsLocationsDocumentSchemasRequest>,
   output: __S(
@@ -2874,7 +2880,11 @@ export const listProjectsLocationsDocumentSchemas: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsDocumentSchemas",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "documentSchemas",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsRuleSetsError =
@@ -2888,7 +2898,7 @@ export const listProjectsLocationsRuleSets: API.PaginatedOperationMethod<
   GoogleCloudContentwarehouseV1ListRuleSetsResponse,
   ListProjectsLocationsRuleSetsError,
   GcpOpContext,
-  GoogleCloudContentwarehouseV1ListRuleSetsResponse
+  GoogleCloudContentwarehouseV1RuleSet
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(704, __c22, 0) as any as S.Schema<ListProjectsLocationsRuleSetsRequest>,
   output: __S(706, __c22, 2) as any as S.Schema<GoogleCloudContentwarehouseV1ListRuleSetsResponse>,
@@ -2898,7 +2908,7 @@ export const listProjectsLocationsRuleSets: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsRuleSets",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "ruleSets" } as const,
 })) as any;
 
 export type ListProjectsLocationsSynonymSetsError =
@@ -2912,7 +2922,7 @@ export const listProjectsLocationsSynonymSets: API.PaginatedOperationMethod<
   GoogleCloudContentwarehouseV1ListSynonymSetsResponse,
   ListProjectsLocationsSynonymSetsError,
   GcpOpContext,
-  GoogleCloudContentwarehouseV1ListSynonymSetsResponse
+  GoogleCloudContentwarehouseV1SynonymSet
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(736, __c23, 0) as any as S.Schema<ListProjectsLocationsSynonymSetsRequest>,
   output: __S(
@@ -2926,7 +2936,11 @@ export const listProjectsLocationsSynonymSets: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsSynonymSets",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "synonymSets",
+  } as const,
 })) as any;
 
 export type LockProjectsLocationsDocumentsError =
@@ -3118,12 +3132,13 @@ export type SearchProjectsLocationsDocumentsError =
   | ServiceDisabled
   | GcpOpError;
 /** Searches for documents using provided SearchDocumentsRequest. This call only returns documents that the caller has permission to search against. */
-export const searchProjectsLocationsDocuments: API.OperationMethod<
+export const searchProjectsLocationsDocuments: API.PaginatedOperationMethod<
   SearchProjectsLocationsDocumentsRequest,
   GoogleCloudContentwarehouseV1SearchDocumentsResponse,
   SearchProjectsLocationsDocumentsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudContentwarehouseV1SearchDocumentsResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1038, __c32, 14) as any as S.Schema<SearchProjectsLocationsDocumentsRequest>,
   output: __S(
     1048,
@@ -3137,7 +3152,8 @@ export const searchProjectsLocationsDocuments: API.OperationMethod<
   telemetry: TELEMETRY,
   span: "SearchProjectsLocationsDocuments",
   retryPolicy: { maxAttempts: 1 },
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type SetAclProjectsError =
   | NotFound

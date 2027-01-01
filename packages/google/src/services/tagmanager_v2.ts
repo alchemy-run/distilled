@@ -3803,7 +3803,7 @@ export const listAccounts: API.PaginatedOperationMethod<
   ListAccountsResponse,
   ListAccountsError,
   GcpOpContext,
-  ListAccountsResponse
+  Account
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(744, __c93, 0) as any as S.Schema<ListAccountsRequest>,
   output: __S(746, __c93, 2) as any as S.Schema<ListAccountsResponse>,
@@ -3813,7 +3813,7 @@ export const listAccounts: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccounts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "account" } as const,
 })) as any;
 
 export type ListAccountsContainersError = NotFound | Forbidden | InsufficientScopes | GcpOpError;
@@ -3823,7 +3823,7 @@ export const listAccountsContainers: API.PaginatedOperationMethod<
   ListContainersResponse,
   ListAccountsContainersError,
   GcpOpContext,
-  ListContainersResponse
+  Container
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(752, __c94, 0) as any as S.Schema<ListAccountsContainersRequest>,
   output: __S(754, __c94, 2) as any as S.Schema<ListContainersResponse>,
@@ -3833,7 +3833,11 @@ export const listAccountsContainers: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsContainers",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "container",
+  } as const,
 })) as any;
 
 export type ListAccountsContainersDestinationsError =
@@ -3869,7 +3873,7 @@ export const listAccountsContainersEnvironments: API.PaginatedOperationMethod<
   ListEnvironmentsResponse,
   ListAccountsContainersEnvironmentsError,
   GcpOpContext,
-  ListEnvironmentsResponse
+  Environment
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(792, __c99, 0) as any as S.Schema<ListAccountsContainersEnvironmentsRequest>,
   output: __S(794, __c99, 2) as any as S.Schema<ListEnvironmentsResponse>,
@@ -3879,7 +3883,11 @@ export const listAccountsContainersEnvironments: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsContainersEnvironments",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "environment",
+  } as const,
 })) as any;
 
 export type ListAccountsContainersVersion_headersError =
@@ -3893,7 +3901,7 @@ export const listAccountsContainersVersion_headers: API.PaginatedOperationMethod
   ListContainerVersionsResponse,
   ListAccountsContainersVersion_headersError,
   GcpOpContext,
-  ListContainerVersionsResponse
+  ContainerVersionHeader
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(800, __c100, 0) as any as S.Schema<ListAccountsContainersVersion_headersRequest>,
   output: __S(802, __c100, 2) as any as S.Schema<ListContainerVersionsResponse>,
@@ -3903,7 +3911,11 @@ export const listAccountsContainersVersion_headers: API.PaginatedOperationMethod
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsContainersVersion_headers",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "containerVersionHeader",
+  } as const,
 })) as any;
 
 export type ListAccountsContainersWorkspacesError =
@@ -3917,7 +3929,7 @@ export const listAccountsContainersWorkspaces: API.PaginatedOperationMethod<
   ListWorkspacesResponse,
   ListAccountsContainersWorkspacesError,
   GcpOpContext,
-  ListWorkspacesResponse
+  Workspace
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(808, __c101, 0) as any as S.Schema<ListAccountsContainersWorkspacesRequest>,
   output: __S(810, __c101, 2) as any as S.Schema<ListWorkspacesResponse>,
@@ -3927,7 +3939,11 @@ export const listAccountsContainersWorkspaces: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsContainersWorkspaces",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "workspace",
+  } as const,
 })) as any;
 
 export type ListAccountsContainersWorkspacesBuilt_in_variablesError =
@@ -3941,7 +3957,7 @@ export const listAccountsContainersWorkspacesBuilt_in_variables: API.PaginatedOp
   ListEnabledBuiltInVariablesResponse,
   ListAccountsContainersWorkspacesBuilt_in_variablesError,
   GcpOpContext,
-  ListEnabledBuiltInVariablesResponse
+  BuiltInVariable
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     816,
@@ -3955,7 +3971,11 @@ export const listAccountsContainersWorkspacesBuilt_in_variables: API.PaginatedOp
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsContainersWorkspacesBuilt_in_variables",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "builtInVariable",
+  } as const,
 })) as any;
 
 export type ListAccountsContainersWorkspacesClientsError =
@@ -3969,7 +3989,7 @@ export const listAccountsContainersWorkspacesClients: API.PaginatedOperationMeth
   ListClientsResponse,
   ListAccountsContainersWorkspacesClientsError,
   GcpOpContext,
-  ListClientsResponse
+  Client
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(824, __c103, 0) as any as S.Schema<ListAccountsContainersWorkspacesClientsRequest>,
   output: __S(825, __c103, 1) as any as S.Schema<ListClientsResponse>,
@@ -3979,7 +3999,7 @@ export const listAccountsContainersWorkspacesClients: API.PaginatedOperationMeth
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsContainersWorkspacesClients",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "client" } as const,
 })) as any;
 
 export type ListAccountsContainersWorkspacesFoldersError =
@@ -3993,7 +4013,7 @@ export const listAccountsContainersWorkspacesFolders: API.PaginatedOperationMeth
   ListFoldersResponse,
   ListAccountsContainersWorkspacesFoldersError,
   GcpOpContext,
-  ListFoldersResponse
+  Folder
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(832, __c104, 0) as any as S.Schema<ListAccountsContainersWorkspacesFoldersRequest>,
   output: __S(833, __c104, 1) as any as S.Schema<ListFoldersResponse>,
@@ -4003,7 +4023,7 @@ export const listAccountsContainersWorkspacesFolders: API.PaginatedOperationMeth
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsContainersWorkspacesFolders",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "folder" } as const,
 })) as any;
 
 export type ListAccountsContainersWorkspacesGtag_configError =
@@ -4017,7 +4037,7 @@ export const listAccountsContainersWorkspacesGtag_config: API.PaginatedOperation
   ListGtagConfigResponse,
   ListAccountsContainersWorkspacesGtag_configError,
   GcpOpContext,
-  ListGtagConfigResponse
+  GtagConfig
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(840, __c105, 0) as any as S.Schema<ListAccountsContainersWorkspacesGtag_configRequest>,
   output: __S(841, __c105, 1) as any as S.Schema<ListGtagConfigResponse>,
@@ -4027,7 +4047,11 @@ export const listAccountsContainersWorkspacesGtag_config: API.PaginatedOperation
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsContainersWorkspacesGtag_config",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "gtagConfig",
+  } as const,
 })) as any;
 
 export type ListAccountsContainersWorkspacesTagsError =
@@ -4041,7 +4065,7 @@ export const listAccountsContainersWorkspacesTags: API.PaginatedOperationMethod<
   ListTagsResponse,
   ListAccountsContainersWorkspacesTagsError,
   GcpOpContext,
-  ListTagsResponse
+  Tag
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(848, __c106, 0) as any as S.Schema<ListAccountsContainersWorkspacesTagsRequest>,
   output: __S(849, __c106, 1) as any as S.Schema<ListTagsResponse>,
@@ -4051,7 +4075,7 @@ export const listAccountsContainersWorkspacesTags: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsContainersWorkspacesTags",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "tag" } as const,
 })) as any;
 
 export type ListAccountsContainersWorkspacesTemplatesError =
@@ -4065,7 +4089,7 @@ export const listAccountsContainersWorkspacesTemplates: API.PaginatedOperationMe
   ListTemplatesResponse,
   ListAccountsContainersWorkspacesTemplatesError,
   GcpOpContext,
-  ListTemplatesResponse
+  CustomTemplate
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(856, __c107, 0) as any as S.Schema<ListAccountsContainersWorkspacesTemplatesRequest>,
   output: __S(857, __c107, 1) as any as S.Schema<ListTemplatesResponse>,
@@ -4075,7 +4099,7 @@ export const listAccountsContainersWorkspacesTemplates: API.PaginatedOperationMe
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsContainersWorkspacesTemplates",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "template" } as const,
 })) as any;
 
 export type ListAccountsContainersWorkspacesTransformationsError =
@@ -4089,7 +4113,7 @@ export const listAccountsContainersWorkspacesTransformations: API.PaginatedOpera
   ListTransformationsResponse,
   ListAccountsContainersWorkspacesTransformationsError,
   GcpOpContext,
-  ListTransformationsResponse
+  Transformation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     872,
@@ -4103,7 +4127,11 @@ export const listAccountsContainersWorkspacesTransformations: API.PaginatedOpera
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsContainersWorkspacesTransformations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "transformation",
+  } as const,
 })) as any;
 
 export type ListAccountsContainersWorkspacesTriggersError =
@@ -4117,7 +4145,7 @@ export const listAccountsContainersWorkspacesTriggers: API.PaginatedOperationMet
   ListTriggersResponse,
   ListAccountsContainersWorkspacesTriggersError,
   GcpOpContext,
-  ListTriggersResponse
+  Trigger
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(880, __c110, 0) as any as S.Schema<ListAccountsContainersWorkspacesTriggersRequest>,
   output: __S(881, __c110, 1) as any as S.Schema<ListTriggersResponse>,
@@ -4127,7 +4155,7 @@ export const listAccountsContainersWorkspacesTriggers: API.PaginatedOperationMet
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsContainersWorkspacesTriggers",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "trigger" } as const,
 })) as any;
 
 export type ListAccountsContainersWorkspacesVariablesError =
@@ -4141,7 +4169,7 @@ export const listAccountsContainersWorkspacesVariables: API.PaginatedOperationMe
   ListVariablesResponse,
   ListAccountsContainersWorkspacesVariablesError,
   GcpOpContext,
-  ListVariablesResponse
+  Variable
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(888, __c111, 0) as any as S.Schema<ListAccountsContainersWorkspacesVariablesRequest>,
   output: __S(889, __c111, 1) as any as S.Schema<ListVariablesResponse>,
@@ -4151,7 +4179,7 @@ export const listAccountsContainersWorkspacesVariables: API.PaginatedOperationMe
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsContainersWorkspacesVariables",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "variable" } as const,
 })) as any;
 
 export type ListAccountsContainersWorkspacesZonesError =
@@ -4165,7 +4193,7 @@ export const listAccountsContainersWorkspacesZones: API.PaginatedOperationMethod
   ListZonesResponse,
   ListAccountsContainersWorkspacesZonesError,
   GcpOpContext,
-  ListZonesResponse
+  Zone
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(896, __c112, 0) as any as S.Schema<ListAccountsContainersWorkspacesZonesRequest>,
   output: __S(897, __c112, 1) as any as S.Schema<ListZonesResponse>,
@@ -4175,7 +4203,7 @@ export const listAccountsContainersWorkspacesZones: API.PaginatedOperationMethod
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsContainersWorkspacesZones",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "zone" } as const,
 })) as any;
 
 export type ListAccountsUser_permissionsError =
@@ -4189,7 +4217,7 @@ export const listAccountsUser_permissions: API.PaginatedOperationMethod<
   ListUserPermissionsResponse,
   ListAccountsUser_permissionsError,
   GcpOpContext,
-  ListUserPermissionsResponse
+  UserPermission
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(904, __c113, 0) as any as S.Schema<ListAccountsUser_permissionsRequest>,
   output: __S(906, __c113, 2) as any as S.Schema<ListUserPermissionsResponse>,
@@ -4199,7 +4227,11 @@ export const listAccountsUser_permissions: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAccountsUser_permissions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "userPermission",
+  } as const,
 })) as any;
 
 export type LiveAccountsContainersVersionsError =

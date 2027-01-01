@@ -2231,7 +2231,7 @@ export const listUsersDrafts: API.PaginatedOperationMethod<
   ListDraftsResponse,
   ListUsersDraftsError,
   GcpOpContext,
-  ListDraftsResponse
+  Draft
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(832, __c52, 0) as any as S.Schema<ListUsersDraftsRequest>,
   output: __S(834, __c52, 2) as any as S.Schema<ListDraftsResponse>,
@@ -2241,7 +2241,7 @@ export const listUsersDrafts: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListUsersDrafts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "drafts" } as const,
 })) as any;
 
 export type ListUsersHistoryError = NotFound | Forbidden | GcpOpError;
@@ -2251,7 +2251,7 @@ export const listUsersHistory: API.PaginatedOperationMethod<
   ListHistoryResponse,
   ListUsersHistoryError,
   GcpOpContext,
-  ListHistoryResponse
+  History
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(849, __c53, 1) as any as S.Schema<ListUsersHistoryRequest>,
   output: __S(858, __c53, 10) as any as S.Schema<ListHistoryResponse>,
@@ -2261,7 +2261,7 @@ export const listUsersHistory: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListUsersHistory",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "history" } as const,
 })) as any;
 
 export type ListUsersLabelsError = NotFound | Forbidden | GcpOpError;
@@ -2289,7 +2289,7 @@ export const listUsersMessages: API.PaginatedOperationMethod<
   ListMessagesResponse,
   ListUsersMessagesError,
   GcpOpContext,
-  ListMessagesResponse
+  Message
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(912, __c57, 0) as any as S.Schema<ListUsersMessagesRequest>,
   output: __S(913, __c57, 1) as any as S.Schema<ListMessagesResponse>,
@@ -2299,7 +2299,7 @@ export const listUsersMessages: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListUsersMessages",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "messages" } as const,
 })) as any;
 
 export type ListUsersSettingsCseIdentitiesError = NotFound | Forbidden | GcpOpError;
@@ -2309,7 +2309,7 @@ export const listUsersSettingsCseIdentities: API.PaginatedOperationMethod<
   ListCseIdentitiesResponse,
   ListUsersSettingsCseIdentitiesError,
   GcpOpContext,
-  ListCseIdentitiesResponse
+  CseIdentity
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(928, __c58, 0) as any as S.Schema<ListUsersSettingsCseIdentitiesRequest>,
   output: __S(930, __c58, 2) as any as S.Schema<ListCseIdentitiesResponse>,
@@ -2319,7 +2319,11 @@ export const listUsersSettingsCseIdentities: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListUsersSettingsCseIdentities",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "cseIdentities",
+  } as const,
 })) as any;
 
 export type ListUsersSettingsCseKeypairsError = NotFound | Forbidden | GcpOpError;
@@ -2329,7 +2333,7 @@ export const listUsersSettingsCseKeypairs: API.PaginatedOperationMethod<
   ListCseKeyPairsResponse,
   ListUsersSettingsCseKeypairsError,
   GcpOpContext,
-  ListCseKeyPairsResponse
+  CseKeyPair
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(944, __c59, 0) as any as S.Schema<ListUsersSettingsCseKeypairsRequest>,
   output: __S(946, __c59, 2) as any as S.Schema<ListCseKeyPairsResponse>,
@@ -2339,7 +2343,11 @@ export const listUsersSettingsCseKeypairs: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListUsersSettingsCseKeypairs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "cseKeyPairs",
+  } as const,
 })) as any;
 
 export type ListUsersSettingsDelegatesError = NotFound | Forbidden | GcpOpError;
@@ -2439,7 +2447,7 @@ export const listUsersThreads: API.PaginatedOperationMethod<
   ListThreadsResponse,
   ListUsersThreadsError,
   GcpOpContext,
-  ListThreadsResponse
+  Thread
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1040, __c65, 0) as any as S.Schema<ListUsersThreadsRequest>,
   output: __S(1042, __c65, 2) as any as S.Schema<ListThreadsResponse>,
@@ -2449,7 +2457,7 @@ export const listUsersThreads: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListUsersThreads",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "threads" } as const,
 })) as any;
 
 export type ModifyUsersMessagesError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;

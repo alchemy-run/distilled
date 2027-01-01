@@ -1,0 +1,10 @@
+{
+  "description": "Search responses carry two lists: `results` (the rows that matched the query) and `metricAttributes` (metadata about the metrics in those rows), so the converter names no list and `.items()` yields pages. Google Ads' reference says `results` is \"the list of rows that matched the query\", and its official client libraries iterate `results` across pages. This names it.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.googleads_v26#SearchCustomersGoogleAds/traits/smithy.api#paginated/items",
+      "value": "results"
+    }
+  ]
+}

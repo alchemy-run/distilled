@@ -274,10 +274,11 @@ export interface GetScimConfigurationResponse {
   authenticationSchemes: GetScimConfigurationResponseAuthenticationSchemesList;
   meta: GetScimConfigurationResponseMeta;
 }
+export type GetScimGroupRequestExcludedAttributes = "members";
 export interface GetScimGroupRequest {
   name: string;
   groupId: string;
-  excludedAttributes?: string | undefined;
+  excludedAttributes?: GetScimGroupRequestExcludedAttributes | (string & {}) | undefined;
 }
 export type GetScimGroupResponseSchemasItem = "urn:ietf:params:scim:schemas:core:2.0:Group";
 export type GetScimGroupResponseSchemasList = Array<GetScimGroupResponseSchemasItem>;
@@ -296,10 +297,14 @@ export interface GetScimGroupResponse {
   externalId?: string | null | undefined;
   meta: GetScimGroupResponseMeta;
 }
+export type GetScimProvisioningGroupRequestExcludedAttributes = "members";
 export interface GetScimProvisioningGroupRequest {
   name: string;
   groupId: string;
-  excludedAttributes?: string | undefined;
+  excludedAttributes?:
+    | GetScimProvisioningGroupRequestExcludedAttributes
+    | (string & {})
+    | undefined;
 }
 export type GetScimProvisioningGroupResponseSchemasItem =
   "urn:ietf:params:scim:schemas:core:2.0:Group";
@@ -434,12 +439,13 @@ export interface GetScimUserResponse {
   active: boolean;
   meta: GetScimUserResponseMeta;
 }
+export type ListScimGroupsRequestExcludedAttributes = "members";
 export interface ListScimGroupsRequest {
   name: string;
   startIndex?: number | undefined;
   count?: number | undefined;
   filter?: string | undefined;
-  excludedAttributes?: string | undefined;
+  excludedAttributes?: ListScimGroupsRequestExcludedAttributes | (string & {}) | undefined;
 }
 export type ListScimGroupsResponseSchemasItem =
   "urn:ietf:params:scim:api:messages:2.0:ListResponse";
@@ -522,12 +528,16 @@ export interface ListScimManagedUsersResponse {
   startIndex: number;
   Resources: ListScimManagedUsersResponseResourcesList;
 }
+export type ListScimProvisioningGroupsRequestExcludedAttributes = "members";
 export interface ListScimProvisioningGroupsRequest {
   name: string;
   startIndex?: number | undefined;
   count?: number | undefined;
   filter?: string | undefined;
-  excludedAttributes?: string | undefined;
+  excludedAttributes?:
+    | ListScimProvisioningGroupsRequestExcludedAttributes
+    | (string & {})
+    | undefined;
 }
 export type ListScimProvisioningGroupsResponseSchemasItem =
   "urn:ietf:params:scim:api:messages:2.0:ListResponse";
@@ -610,7 +620,10 @@ export interface ListScimUsersResponse {
   startIndex: number;
   Resources: ListScimUsersResponseResourcesList;
 }
-export type ReplaceScimGroupRequestSchemasList = Array<string>;
+export type ReplaceScimGroupRequestSchemasItem = "urn:ietf:params:scim:schemas:core:2.0:Group";
+export type ReplaceScimGroupRequestSchemasList = Array<
+  ReplaceScimGroupRequestSchemasItem | (string & {})
+>;
 export type ReplaceScimGroupRequestMembersItem = CreateScimGroupRequestMembersItem;
 export type ReplaceScimGroupRequestMembersList = Array<CreateScimGroupRequestMembersItem>;
 export interface ReplaceScimGroupRequest {
@@ -638,7 +651,11 @@ export interface ReplaceScimGroupResponse {
   externalId?: string | null | undefined;
   meta: ReplaceScimGroupResponseMeta;
 }
-export type ReplaceScimProvisioningGroupRequestSchemasList = Array<string>;
+export type ReplaceScimProvisioningGroupRequestSchemasItem =
+  "urn:ietf:params:scim:schemas:core:2.0:Group";
+export type ReplaceScimProvisioningGroupRequestSchemasList = Array<
+  ReplaceScimProvisioningGroupRequestSchemasItem | (string & {})
+>;
 export type ReplaceScimProvisioningGroupRequestMembersItem = CreateScimGroupRequestMembersItem;
 export type ReplaceScimProvisioningGroupRequestMembersList =
   Array<CreateScimGroupRequestMembersItem>;
@@ -750,7 +767,10 @@ export interface ReplaceScimUserResponse {
   active: boolean;
   meta: ReplaceScimUserResponseMeta;
 }
-export type UpdateScimGroupRequestSchemasList = Array<string>;
+export type UpdateScimGroupRequestSchemasItem = "urn:ietf:params:scim:api:messages:2.0:PatchOp";
+export type UpdateScimGroupRequestSchemasList = Array<
+  UpdateScimGroupRequestSchemasItem | (string & {})
+>;
 export type UpdateScimGroupRequestOperationsItemCase0ValueItem = CreateScimGroupRequestMembersItem;
 export type UpdateScimGroupRequestOperationsItemCase0ValueList =
   Array<CreateScimGroupRequestMembersItem>;
@@ -791,7 +811,11 @@ export interface UpdateScimGroupResponse {
   externalId?: string | null | undefined;
   meta: UpdateScimGroupResponseMeta;
 }
-export type UpdateScimProvisioningGroupRequestSchemasList = Array<string>;
+export type UpdateScimProvisioningGroupRequestSchemasItem =
+  "urn:ietf:params:scim:api:messages:2.0:PatchOp";
+export type UpdateScimProvisioningGroupRequestSchemasList = Array<
+  UpdateScimProvisioningGroupRequestSchemasItem | (string & {})
+>;
 export type UpdateScimProvisioningGroupRequestOperationsItemCase0ValueItem =
   CreateScimGroupRequestMembersItem;
 export type UpdateScimProvisioningGroupRequestOperationsItemCase0ValueList =
@@ -834,7 +858,11 @@ export interface UpdateScimProvisioningGroupResponse {
   externalId?: string | null | undefined;
   meta: UpdateScimProvisioningGroupResponseMeta;
 }
-export type UpdateScimProvisioningUserRequestSchemasList = Array<string>;
+export type UpdateScimProvisioningUserRequestSchemasItem =
+  "urn:ietf:params:scim:api:messages:2.0:PatchOp";
+export type UpdateScimProvisioningUserRequestSchemasList = Array<
+  UpdateScimProvisioningUserRequestSchemasItem | (string & {})
+>;
 export type UpdateScimProvisioningUserRequestOperationsItemPath =
   | "active"
   | "externalId"
@@ -887,7 +915,10 @@ export interface UpdateScimProvisioningUserResponse {
   active: boolean;
   meta: UpdateScimProvisioningUserResponseMeta;
 }
-export type UpdateScimUserRequestSchemasList = Array<string>;
+export type UpdateScimUserRequestSchemasItem = "urn:ietf:params:scim:api:messages:2.0:PatchOp";
+export type UpdateScimUserRequestSchemasList = Array<
+  UpdateScimUserRequestSchemasItem | (string & {})
+>;
 export type UpdateScimUserRequestOperationsItemPath =
   | "active"
   | "externalId"
@@ -1850,7 +1881,7 @@ function __c21(j: number): any {
         S.Struct({
           name: S.String.pipe(T.Label()),
           groupId: S.String.pipe(T.Label()),
-          schemas: __S(248, __c31, 0),
+          schemas: __S(128, __c16, 0),
           displayName: S.String,
           externalId: S.optional(S.String),
           members: __S(137, __c17, 1),
@@ -1871,7 +1902,7 @@ function __c22(j: number): any {
         S.Struct({
           name: S.String.pipe(T.Label()),
           groupId: S.String.pipe(T.Label()),
-          schemas: __S(248, __c31, 0),
+          schemas: __S(128, __c16, 0),
           displayName: S.String,
           externalId: S.optional(S.String),
           members: __S(137, __c17, 1),
@@ -1936,7 +1967,7 @@ function __c25(j: number): any {
         S.Struct({
           name: S.String.pipe(T.Label()),
           groupId: S.String.pipe(T.Label()),
-          schemas: __S(248, __c31, 0),
+          schemas: __S(128, __c16, 0),
           Operations: __S(200, __c25, 0),
         }).pipe(
           T.Http({
@@ -1957,7 +1988,7 @@ function __c26(j: number): any {
         S.Struct({
           name: S.String.pipe(T.Label()),
           groupId: S.String.pipe(T.Label()),
-          schemas: __S(248, __c31, 0),
+          schemas: __S(128, __c16, 0),
           Operations: __S(208, __c26, 0),
         }).pipe(
           T.Http({
@@ -1976,7 +2007,7 @@ function __c27(j: number): any {
         S.Struct({
           name: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
-          schemas: __S(248, __c31, 0),
+          schemas: __S(128, __c16, 0),
           Operations: __S(225, __c28, 1),
         }).pipe(
           T.Http({
@@ -2009,7 +2040,7 @@ function __c29(j: number): any {
         S.Struct({
           name: S.String.pipe(T.Label()),
           userId: S.String.pipe(T.Label()),
-          schemas: __S(248, __c31, 0),
+          schemas: __S(128, __c16, 0),
           Operations: __S(225, __c28, 1),
         }).pipe(
           T.Http({

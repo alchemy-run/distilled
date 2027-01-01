@@ -4688,16 +4688,41 @@ export interface FlowActionMailchimpUpsertMember {
 }
 export type FlowActionMailjetSendEmailType = "MAILJET";
 export type FlowActionMailjetSendEmailAction = "SEND_EMAIL";
+export type FlowActionMailjetSendEmailParamsCase0Sender = FlowActionAuth0SendEmailParamsFrom;
+export type FlowActionMailjetSendEmailParamsCase0Recipient = FlowActionAuth0SendEmailParamsFrom;
+export type FlowActionMailjetSendEmailParamsCase0Cc = FlowActionAuth0SendEmailParamsFrom;
+export type FlowActionMailjetSendEmailParamsCase0Type = "HTML" | "TEMPLATE";
 export interface FlowActionMailjetSendEmailParamsCase0 {
   content: string;
+  connection_id: string;
+  sender: FlowActionAuth0SendEmailParamsFrom;
+  recipient: FlowActionAuth0SendEmailParamsFrom;
+  cc?: FlowActionAuth0SendEmailParamsFrom | undefined;
+  subject?: string | undefined;
+  type: FlowActionMailjetSendEmailParamsCase0Type | (string & {});
+  template_id?: unknown | undefined;
+  variables?: unknown | undefined;
+  track_activity?: boolean | undefined;
   [key: string]: unknown;
 }
 export type FlowActionMailjetSendEmailParamsCase1VariablesMap = {
   [key: string]: unknown | undefined;
 };
+export type FlowActionMailjetSendEmailParamsCase1Sender = FlowActionAuth0SendEmailParamsFrom;
+export type FlowActionMailjetSendEmailParamsCase1Recipient = FlowActionAuth0SendEmailParamsFrom;
+export type FlowActionMailjetSendEmailParamsCase1Cc = FlowActionAuth0SendEmailParamsFrom;
+export type FlowActionMailjetSendEmailParamsCase1Type = "HTML" | "TEMPLATE";
 export interface FlowActionMailjetSendEmailParamsCase1 {
   template_id: number;
   variables?: FlowActionMailjetSendEmailParamsCase1VariablesMap | undefined;
+  connection_id: string;
+  sender: FlowActionAuth0SendEmailParamsFrom;
+  recipient: FlowActionAuth0SendEmailParamsFrom;
+  cc?: FlowActionAuth0SendEmailParamsFrom | undefined;
+  subject?: string | undefined;
+  type: FlowActionMailjetSendEmailParamsCase1Type | (string & {});
+  content?: unknown | undefined;
+  track_activity?: boolean | undefined;
   [key: string]: unknown;
 }
 export type FlowActionMailjetSendEmailParams =
@@ -19026,14 +19051,20 @@ export interface UpdateUserResponseContent {
   family_name?: string | undefined;
   [key: string]: unknown;
 }
+export type BadRequestSchemaError = "Bad Request";
 /** Bad Request */
 export interface BadRequestSchema {
   message: string;
   statusCode: unknown;
-  error: unknown;
+  error: BadRequestSchemaError;
 }
+export type ForbiddenSchemaError = "Forbidden";
 /** Forbidden */
-export type ForbiddenSchema = BadRequestSchema;
+export interface ForbiddenSchema {
+  message: string;
+  statusCode: unknown;
+  error: ForbiddenSchemaError;
+}
 export type CreateBrandingThemeError =
   | BadRequest
   | Forbidden
@@ -29509,7 +29540,7 @@ function __c118(j: number): any {
         S.Struct({
           message: S.String,
           statusCode: S.Unknown,
-          error: S.Unknown,
+          error: S.String,
         }),
       ).annotate({ identifier: "BadRequestSchema" });
   }

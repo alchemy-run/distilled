@@ -103,6 +103,13 @@ export interface PaginatedTrait {
    * terminate traversal -- see {@link paginateRelay}.
    */
   readonly hasNextPage?: string;
+  /**
+   * Cursor extension: more tokens that travel with the main one, as input
+   * member -> output path. Each page sends every value back, and the traversal
+   * ends when `outputToken` is absent. Azure Tables resumes an entity query
+   * from two keys (`NextPartitionKey` and `NextRowKey`).
+   */
+  readonly extraTokens?: Readonly<Record<string, string>>;
 }
 
 export type PaginationStrategy = <Input extends Record<string, unknown>, Output, E, R>(
@@ -249,9 +256,30 @@ export const paginateCursor = <Input extends Record<string, unknown>, Output, E,
   if (!inputToken || !outputToken) {
     return missingPaginationConfig("Cursor pagination requires inputToken and outputToken");
   }
-  type State = { cursor: string | undefined; done: boolean };
-  const startCursor =
-    typeof input[inputToken] === "string" ? (input[inputToken] as string) : undefined;
+  const extra = Object.entries(pagination.extraTokens ?? {});
+  type Cursor = Readonly<Record<string, unknown>>;
+  type State = { cursor: Cursor | undefined; done: boolean };
+  const readCursor = (from: unknown, paths: ReadonlyArray<readonly [string, string]>) => {
+    if (isTerminalToken(getPath(from, paths[0]![1]))) return undefined;
+    const cursor: Record<string, unknown> = {};
+    for (const [member, path] of paths) {
+      const value = getPath(from, path);
+      if (!isTerminalToken(value)) cursor[member] = value;
+    }
+    return cursor as Cursor;
+  };
+  const startCursor = readCursor(input, [
+    [inputToken, inputToken],
+    ...extra.map(([member]) => [member, member] as const),
+  ]);
+  const responsePaths = [[inputToken, outputToken] as const, ...extra];
+  // The main token can repeat while another one moves on (one Tables
+  // partition spans pages), so a repeat means every token repeats.
+  // Object tokens are not tracked, as in token mode.
+  const keyOf = (cursor: Cursor): string | undefined => {
+    const values = responsePaths.map(([m]) => cursor[m] ?? "");
+    return values.some((v) => typeof v === "object") ? undefined : values.map(String).join("\0");
+  };
 
   return Stream.suspend(() => {
     // Cursor history belongs to this traversal, not to the reusable stream.
@@ -259,21 +287,27 @@ export const paginateCursor = <Input extends Record<string, unknown>, Output, E,
     return Stream.unfold({ cursor: startCursor, done: false } as State, (state) =>
       Effect.gen(function* () {
         if (state.done) return undefined;
-        if (state.cursor !== undefined) requestedCursors.add(state.cursor);
+        const requested = state.cursor && keyOf(state.cursor);
+        if (requested !== undefined) requestedCursors.add(requested);
 
-        const requestPayload = {
-          ...input,
-          ...(state.cursor ? { [inputToken]: state.cursor } : {}),
-        } as Input;
+        const requestPayload = (
+          state.cursor === undefined
+            ? input
+            : {
+                ...Object.fromEntries(
+                  Object.entries(input).filter(([k]) => !extra.some(([m]) => m === k)),
+                ),
+                ...state.cursor,
+              }
+        ) as Input;
 
         const response = yield* operation(requestPayload);
 
-        const nextCursor = getPath(response, outputToken) as string | null | undefined;
+        const nextCursor = readCursor(response, responsePaths);
 
         const nextState: State = {
-          cursor: nextCursor ?? undefined,
-          done:
-            isTerminalToken(nextCursor) || (nextCursor != null && requestedCursors.has(nextCursor)),
+          cursor: nextCursor,
+          done: nextCursor === undefined || requestedCursors.has(keyOf(nextCursor) ?? ""),
         };
 
         return [response, nextState] as const;

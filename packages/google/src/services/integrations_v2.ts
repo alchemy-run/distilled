@@ -940,7 +940,7 @@ export const listProjectsLocationsIntegrationsExecutions: API.PaginatedOperation
   GoogleCloudIntegrationsV2ListExecutionsResponse,
   ListProjectsLocationsIntegrationsExecutionsError,
   GcpOpContext,
-  GoogleCloudIntegrationsV2ListExecutionsResponse
+  GoogleCloudIntegrationsV2Execution
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<ListProjectsLocationsIntegrationsExecutionsRequest>,
   output: __S(6, __c0, 6) as any as S.Schema<GoogleCloudIntegrationsV2ListExecutionsResponse>,
@@ -950,7 +950,11 @@ export const listProjectsLocationsIntegrationsExecutions: API.PaginatedOperation
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsIntegrationsExecutions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "executions",
+  } as const,
 })) as any;
 
 export type RecommendTasksProjectsLocationsIntegrationsError =

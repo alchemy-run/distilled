@@ -345,7 +345,7 @@ export const listHashLists: API.PaginatedOperationMethod<
   GoogleSecuritySafebrowsingV5ListHashListsResponse,
   ListHashListsError,
   GcpOpContext,
-  GoogleSecuritySafebrowsingV5ListHashListsResponse
+  GoogleSecuritySafebrowsingV5HashList
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(48, __c6, 0) as any as S.Schema<ListHashListsRequest>,
   output: __S(49, __c6, 1) as any as S.Schema<GoogleSecuritySafebrowsingV5ListHashListsResponse>,
@@ -355,7 +355,11 @@ export const listHashLists: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListHashLists",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "hashLists",
+  } as const,
 })) as any;
 
 export type SearchHashesError = NotFound | Forbidden | GcpOpError;

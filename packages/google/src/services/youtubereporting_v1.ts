@@ -589,7 +589,7 @@ export const listJobs: API.PaginatedOperationMethod<
   ListJobsResponse,
   ListJobsError,
   GcpOpContext,
-  ListJobsResponse
+  Job
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<ListJobsRequest>,
   output: __S(2, __c0, 2) as any as S.Schema<ListJobsResponse>,
@@ -599,7 +599,7 @@ export const listJobs: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListJobs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "jobs" } as const,
 })) as any;
 
 export type ListJobsReportsError = NotFound | Forbidden | GcpOpError;
@@ -609,7 +609,7 @@ export const listJobsReports: API.PaginatedOperationMethod<
   ListReportsResponse,
   ListJobsReportsError,
   GcpOpContext,
-  ListReportsResponse
+  Report
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(16, __c1, 0) as any as S.Schema<ListJobsReportsRequest>,
   output: __S(18, __c1, 2) as any as S.Schema<ListReportsResponse>,
@@ -619,7 +619,7 @@ export const listJobsReports: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListJobsReports",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "reports" } as const,
 })) as any;
 
 export type ListReportTypesError = NotFound | Forbidden | GcpOpError;
@@ -629,7 +629,7 @@ export const listReportTypes: API.PaginatedOperationMethod<
   ListReportTypesResponse,
   ListReportTypesError,
   GcpOpContext,
-  ListReportTypesResponse
+  ReportType
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(32, __c2, 0) as any as S.Schema<ListReportTypesRequest>,
   output: __S(35, __c2, 3) as any as S.Schema<ListReportTypesResponse>,
@@ -639,7 +639,11 @@ export const listReportTypes: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListReportTypes",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "reportTypes",
+  } as const,
 })) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.

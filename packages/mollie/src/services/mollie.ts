@@ -3248,6 +3248,23 @@ export type SessionRequiredCustomerDetails = "email" | "billing-address" | "ship
 export type CreateSessionRequestRequiredCustomerDetailsList = Array<
   SessionRequiredCustomerDetails | (string & {})
 >;
+export interface CreateSessionRequestShippingOptionsItem {
+  /** The name of the shipping option, as shown to your customer. */
+  description: string;
+  /** Your own identifier for the shipping option. */
+  reference: string;
+  amount: Amount;
+}
+/** A fixed list of shipping options to show your customer during checkout. Use `callbackUrl` instead if your options depend on the customer's shipping address. */
+export type CreateSessionRequestShippingOptionsList =
+  Array<CreateSessionRequestShippingOptionsItem>;
+/** > U+1F6A7 Private beta > > This feature of Mollie Components is in private beta. If you are interested in early access you can > [reach out to us](mailto:mollie-components-beta@mollie.com). Shipping information for the Checkout Session. Provide either `options` or `callbackUrl`, not both. The `lines` of the Checkout Session must not contain a line with type `shipping_fee`. When `shipping` is set, `requiredCustomerDetails` must contain `shipping-address`. */
+export interface CreateSessionRequestShipping {
+  /** A fixed list of shipping options to show your customer during checkout. Use `callbackUrl` instead if your options depend on the customer's shipping address. */
+  options?: CreateSessionRequestShippingOptionsList | undefined;
+  /** The URL Mollie calls to retrieve shipping options whenever your customer selects or changes their shipping address. Requires `https://` for live mode. In test mode, `http://` is also allowed. See the [shipping options guide](https://docs.mollie.com/docs/handle-shipping-options-with-express-component) for the callback request and response. */
+  callbackUrl?: string | undefined;
+}
 export type SessionSequenceType = "oneoff" | "first";
 /** Provide any data you like in a JSON object. We will save the data alongside the entity. Whenever you fetch the entity with our API, we will also include the metadata. You can use up to approximately 1kB. Any payment created for the Checkout Session will use the same metadata. */
 export type CreateSessionRequestMetadataMap = { [key: string]: unknown | undefined };
@@ -3276,7 +3293,7 @@ export interface CreateSessionRequest {
   /** The customer's shipping address details. We advise to provide these details to improve fraud protection and conversion. */
   shippingAddress?: CancelPaymentResponseBillingAddress | undefined;
   /** > U+1F6A7 Private beta > > This feature of Mollie Components is in private beta. If you are interested in early access you can > [reach out to us](mailto:mollie-components-beta@mollie.com). Shipping information for the Checkout Session. Provide either `options` or `callbackUrl`, not both. The `lines` of the Checkout Session must not contain a line with type `shipping_fee`. When `shipping` is set, `requiredCustomerDetails` must contain `shipping-address`. */
-  shipping?: unknown | undefined;
+  shipping?: CreateSessionRequestShipping | undefined;
   /** The ID of the [customer](get-customer) the Checkout Session is being created for. This is used primarily for recurring payments, but can also be used on regular payments to enable single-click payments. If `sequenceType` is set to `first`, this field is required. */
   customerId?: string | null | undefined;
   /** **Only relevant for recurring payments.** Indicate if this Checkout Session is used for a one-off or a first of a recurring payment. With a `first` payment, the customer agrees to automatic recurring charges taking place on their account in the future. Defaults to `oneoff`, which is a regular non-recurring payment. */
@@ -3325,6 +3342,17 @@ export type SessionRequiredCustomerDetailsResponse =
 /** > U+1F6A7 Private beta > > This feature of Mollie Components is in private beta. If you are interested in early access you can > [reach out to us](mailto:mollie-components-beta@mollie.com). Declare which customer details should be collected during checkout. Mollie can collect these details for you with the Express Component and returns them on the Checkout Session's and payment's `billingAddress` and `shippingAddress`. */
 export type CreateSessionResponseRequiredCustomerDetailsList =
   Array<SessionRequiredCustomerDetailsResponse>;
+export type CreateSessionResponseShippingOptionsItem = CreateSessionRequestShippingOptionsItem;
+/** A fixed list of shipping options to show your customer during checkout. Use `callbackUrl` instead if your options depend on the customer's shipping address. */
+export type CreateSessionResponseShippingOptionsList =
+  Array<CreateSessionRequestShippingOptionsItem>;
+/** > U+1F6A7 Private beta > > This feature of Mollie Components is in private beta. If you are interested in early access you can > [reach out to us](mailto:mollie-components-beta@mollie.com). Shipping information for the Checkout Session. Provide either `options` or `callbackUrl`, not both. The `lines` of the Checkout Session must not contain a line with type `shipping_fee`. When `shipping` is set, `requiredCustomerDetails` must contain `shipping-address`. */
+export interface CreateSessionResponseShipping {
+  /** A fixed list of shipping options to show your customer during checkout. Use `callbackUrl` instead if your options depend on the customer's shipping address. */
+  options?: CreateSessionResponseShippingOptionsList | undefined;
+  /** The URL Mollie calls to retrieve shipping options whenever your customer selects or changes their shipping address. Requires `https://` for live mode. In test mode, `http://` is also allowed. See the [shipping options guide](https://docs.mollie.com/docs/handle-shipping-options-with-express-component) for the callback request and response. */
+  callbackUrl?: string | undefined;
+}
 export type SessionSequenceTypeResponse = "oneoff" | "first";
 /** Provide any data you like in a JSON object. We will save the data alongside the entity. Whenever you fetch the entity with our API, we will also include the metadata. You can use up to approximately 1kB. Any payment created for the Checkout Session will use the same metadata. */
 export type CreateSessionResponseMetadataMap = { [key: string]: unknown | undefined };
@@ -3356,7 +3384,7 @@ export interface CreateSessionResponse {
   /** The customer's shipping address details. We advise to provide these details to improve fraud protection and conversion. */
   shippingAddress?: CancelPaymentResponseBillingAddress | undefined;
   /** > U+1F6A7 Private beta > > This feature of Mollie Components is in private beta. If you are interested in early access you can > [reach out to us](mailto:mollie-components-beta@mollie.com). Shipping information for the Checkout Session. Provide either `options` or `callbackUrl`, not both. The `lines` of the Checkout Session must not contain a line with type `shipping_fee`. When `shipping` is set, `requiredCustomerDetails` must contain `shipping-address`. */
-  shipping?: unknown | undefined;
+  shipping?: CreateSessionResponseShipping | undefined;
   /** The ID of the [customer](get-customer) the Checkout Session is being created for. This is used primarily for recurring payments, but can also be used on regular payments to enable single-click payments. If `sequenceType` is set to `first`, this field is required. */
   customerId?: string | null | undefined;
   /** **Only relevant for recurring payments.** Indicate if this Checkout Session is used for a one-off or a first of a recurring payment. With a `first` payment, the customer agrees to automatic recurring charges taking place on their account in the future. Defaults to `oneoff`, which is a regular non-recurring payment. */
@@ -6644,6 +6672,16 @@ export type GetSessionResponseLinesList = Array<SessionLineItemResponse>;
 /** > U+1F6A7 Private beta > > This feature of Mollie Components is in private beta. If you are interested in early access you can > [reach out to us](mailto:mollie-components-beta@mollie.com). Declare which customer details should be collected during checkout. Mollie can collect these details for you with the Express Component and returns them on the Checkout Session's and payment's `billingAddress` and `shippingAddress`. */
 export type GetSessionResponseRequiredCustomerDetailsList =
   Array<SessionRequiredCustomerDetailsResponse>;
+export type GetSessionResponseShippingOptionsItem = CreateSessionRequestShippingOptionsItem;
+/** A fixed list of shipping options to show your customer during checkout. Use `callbackUrl` instead if your options depend on the customer's shipping address. */
+export type GetSessionResponseShippingOptionsList = Array<CreateSessionRequestShippingOptionsItem>;
+/** > U+1F6A7 Private beta > > This feature of Mollie Components is in private beta. If you are interested in early access you can > [reach out to us](mailto:mollie-components-beta@mollie.com). Shipping information for the Checkout Session. Provide either `options` or `callbackUrl`, not both. The `lines` of the Checkout Session must not contain a line with type `shipping_fee`. When `shipping` is set, `requiredCustomerDetails` must contain `shipping-address`. */
+export interface GetSessionResponseShipping {
+  /** A fixed list of shipping options to show your customer during checkout. Use `callbackUrl` instead if your options depend on the customer's shipping address. */
+  options?: GetSessionResponseShippingOptionsList | undefined;
+  /** The URL Mollie calls to retrieve shipping options whenever your customer selects or changes their shipping address. Requires `https://` for live mode. In test mode, `http://` is also allowed. See the [shipping options guide](https://docs.mollie.com/docs/handle-shipping-options-with-express-component) for the callback request and response. */
+  callbackUrl?: string | undefined;
+}
 /** Provide any data you like in a JSON object. We will save the data alongside the entity. Whenever you fetch the entity with our API, we will also include the metadata. You can use up to approximately 1kB. Any payment created for the Checkout Session will use the same metadata. */
 export type GetSessionResponseMetadataMap = { [key: string]: unknown | undefined };
 export type GetSessionResponsePayment = CreateSessionRequestPayment;
@@ -6672,7 +6710,7 @@ export interface GetSessionResponse {
   /** The customer's shipping address details. We advise to provide these details to improve fraud protection and conversion. */
   shippingAddress?: CancelPaymentResponseBillingAddress | undefined;
   /** > U+1F6A7 Private beta > > This feature of Mollie Components is in private beta. If you are interested in early access you can > [reach out to us](mailto:mollie-components-beta@mollie.com). Shipping information for the Checkout Session. Provide either `options` or `callbackUrl`, not both. The `lines` of the Checkout Session must not contain a line with type `shipping_fee`. When `shipping` is set, `requiredCustomerDetails` must contain `shipping-address`. */
-  shipping?: unknown | undefined;
+  shipping?: GetSessionResponseShipping | undefined;
   /** The ID of the [customer](get-customer) the Checkout Session is being created for. This is used primarily for recurring payments, but can also be used on regular payments to enable single-click payments. If `sequenceType` is set to `first`, this field is required. */
   customerId?: string | null | undefined;
   /** **Only relevant for recurring payments.** Indicate if this Checkout Session is used for a one-off or a first of a recurring payment. With a `first` payment, the customer agrees to automatic recurring charges taking place on their account in the future. Defaults to `oneoff`, which is a regular non-recurring payment. */
@@ -13090,7 +13128,7 @@ export const createSession: API.OperationMethod<
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1984, __c124, 0) as any as S.Schema<CreateSessionRequest>,
-  output: __S(2003, __c125, 3) as any as S.Schema<CreateSessionResponse>,
+  output: __S(2006, __c125, 6) as any as S.Schema<CreateSessionResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -14113,7 +14151,7 @@ export const getSession: API.OperationMethod<
   MollieOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3728, __c233, 0) as any as S.Schema<GetSessionRequest>,
-  output: __S(2003, __c125, 3) as any as S.Schema<GetSessionResponse>,
+  output: __S(2006, __c125, 6) as any as S.Schema<GetSessionResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: MollieServiceErrors,
   protocol: MollieProtocol,
@@ -20216,11 +20254,11 @@ function __c124(j: number): any {
           requiredCustomerDetails: S.optional(__S(3136, __c196, 0)),
           billingAddress: S.optional(__S(3152, __c197, 0)),
           shippingAddress: S.optional(__S(3152, __c197, 0)),
-          shipping: S.optional(S.Unknown),
+          shipping: S.optional(__S(2004, __c125, 4)),
           customerId: S.optional(S.NullOr(S.String)),
           sequenceType: S.optional(S.String),
           metadata: S.optional(__S(3120, __c195, 0)),
-          payment: S.optional(__S(2002, __c125, 2)),
+          payment: S.optional(__S(2005, __c125, 5)),
           profileId: S.optional(S.String),
           testmode: S.optional(S.NullOr(S.Boolean)),
         }).pipe(T.Http({ method: "POST", uri: "/v2/sessions", code: 200 })),
@@ -20251,10 +20289,27 @@ function __c125(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          description: S.String,
+          reference: S.String,
+          amount: __S(2816, __c176, 0),
+        }),
+      ).annotate({ identifier: "CreateSessionRequestShippingOptionsItem" });
+    case 3:
+      return S.Array(__S(2002, __c125, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          options: S.optional(__S(2003, __c125, 3)),
+          callbackUrl: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateSessionRequestShipping" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
           webhookUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateSessionRequestPayment" });
-    case 3:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           resource: S.String,
@@ -20269,11 +20324,11 @@ function __c125(j: number): any {
           requiredCustomerDetails: S.optional(__S(3136, __c196, 0)),
           billingAddress: S.optional(__S(3152, __c197, 0)),
           shippingAddress: S.optional(__S(3152, __c197, 0)),
-          shipping: S.optional(S.Unknown),
+          shipping: S.optional(__S(2004, __c125, 4)),
           customerId: S.optional(S.NullOr(S.String)),
           sequenceType: S.optional(S.String),
           metadata: S.optional(__S(3120, __c195, 0)),
-          payment: S.optional(__S(2002, __c125, 2)),
+          payment: S.optional(__S(2005, __c125, 5)),
           profileId: S.String,
           createdAt: S.String,
           expiredAt: S.optional(S.NullOr(S.String)),

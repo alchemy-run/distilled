@@ -322,8 +322,211 @@ export interface CreateInvoiceRequestBillingAddress {
   postal_code: string;
   state?: string | null | undefined;
 }
+/** Billing model for the variant. */
+export type CreateInvoiceRequestItemsItemVariantBillingType = "renewal" | "one_time";
+/** Currency code for the variant prices. */
+export type CreateInvoiceRequestItemsItemVariantCurrency =
+  | "usd"
+  | "sgd"
+  | "inr"
+  | "aud"
+  | "brl"
+  | "cad"
+  | "dkk"
+  | "eur"
+  | "nok"
+  | "gbp"
+  | "sek"
+  | "chf"
+  | "hkd"
+  | "huf"
+  | "jpy"
+  | "mxn"
+  | "myr"
+  | "pln"
+  | "czk"
+  | "nzd"
+  | "aed"
+  | "eth"
+  | "ape"
+  | "cop"
+  | "ron"
+  | "thb"
+  | "bgn"
+  | "idr"
+  | "dop"
+  | "php"
+  | "try"
+  | "krw"
+  | "twd"
+  | "vnd"
+  | "pkr"
+  | "clp"
+  | "uyu"
+  | "ars"
+  | "zar"
+  | "dzd"
+  | "tnd"
+  | "mad"
+  | "kes"
+  | "kwd"
+  | "jod"
+  | "all"
+  | "xcd"
+  | "amd"
+  | "bsd"
+  | "bhd"
+  | "bob"
+  | "bam"
+  | "khr"
+  | "crc"
+  | "xof"
+  | "egp"
+  | "etb"
+  | "gmd"
+  | "ghs"
+  | "gtq"
+  | "gyd"
+  | "ils"
+  | "jmd"
+  | "mop"
+  | "mga"
+  | "mur"
+  | "mdl"
+  | "mnt"
+  | "nad"
+  | "ngn"
+  | "mkd"
+  | "omr"
+  | "pyg"
+  | "pen"
+  | "qar"
+  | "rwf"
+  | "sar"
+  | "rsd"
+  | "lkr"
+  | "tzs"
+  | "ttd"
+  | "uzs"
+  | "rub"
+  | "btc"
+  | "cny"
+  | "usdt"
+  | "kzt"
+  | "awg"
+  | "whop_usd"
+  | "xau"
+  | "hnl";
+/** Whether the variant's price includes tax: `inclusive` (tax is included in the price), `exclusive` (tax is added on top), or `unspecified`. Omit it or pass `null` to use the account's tax setting. On an account enrolled in the Whop tax service, `inclusive` or `exclusive` replaces the account's setting and `unspecified` keeps it. Otherwise it applies only where the account is the merchant of record: `inclusive` or `exclusive` replaces the account's setting when the account collects tax, and `unspecified` means the variant collects no tax. Where Whop is the merchant of record, the account's setting applies. Variants that differ only in this value are different variants. */
+export type CreateInvoiceRequestItemsItemVariantOverrideTaxType =
+  | "exclusive"
+  | "inclusive"
+  | "unspecified";
+/** Global affiliate program status. */
+export type CreateInvoiceRequestItemsItemVariantProductGlobalAffiliateStatus =
+  | "enabled"
+  | "disabled";
+/** Product visibility. Defaults to hidden. */
+export type CreateInvoiceRequestItemsItemVariantProductVisibility =
+  | "visible"
+  | "hidden"
+  | "archived"
+  | "quick_link";
+/** Find or create a product by external identifier. Mutually exclusive with product_id. */
+export interface CreateInvoiceRequestItemsItemVariantProduct {
+  /** Whether to collect a shipping address at checkout. */
+  collect_shipping_address?: boolean | null | undefined;
+  /** Custom card statement descriptor for the product, starting with WHOP*. */
+  custom_statement_descriptor?: string | null | undefined;
+  /** Product description. */
+  description?: string | null | undefined;
+  /** Your unique identifier for the product. */
+  external_identifier: string;
+  /** Percentage of revenue paid to global affiliates. */
+  global_affiliate_percentage?: number | null | undefined;
+  /** Global affiliate program status. */
+  global_affiliate_status?:
+    | CreateInvoiceRequestItemsItemVariantProductGlobalAffiliateStatus
+    | (string & {})
+    | null
+    | undefined;
+  /** Product headline. */
+  headline?: string | null | undefined;
+  /** Product tax code identifier. */
+  product_tax_code_id?: string | null | undefined;
+  /** Where to redirect the buyer after purchase. */
+  redirect_purchase_url?: string | null | undefined;
+  /** Product route. */
+  route?: string | null | undefined;
+  /** Product title. */
+  title: string;
+  /** Product visibility. Defaults to hidden. */
+  visibility?: CreateInvoiceRequestItemsItemVariantProductVisibility | (string & {}) | undefined;
+}
+/** Whether the variant is visible to customers. */
+export type CreateInvoiceRequestItemsItemVariantVisibility =
+  | "visible"
+  | "hidden"
+  | "archived"
+  | "quick_link";
+/** Find or create a variant inline by its attributes, using the payment API properties. Requires plan:create. */
+export interface CreateInvoiceRequestItemsItemVariant {
+  /** Whether more than one unit can be purchased in an order. Renewal variants cannot enable it. When `false`, checkouts, carts, and invoices reject a quantity above 1. */
+  allow_multiple_quantity?: boolean | null | undefined;
+  /** Application fee the platform collects per unit, in the variant currency (5.00 means $5.00 for USD). Must be positive and below the initial price for one-time variants or renewal price for recurring variants. Paid to the parent account alongside other processing fees; collection is capped to remaining proceeds. Applies to subsequent payments on recurring variants. Only valid for subaccounts with a parent account. */
+  application_fee_amount?: number | null | undefined;
+  /** A recurring variant's billing period in days, from 2 to 365, such as `45`. */
+  billing_period?: number | null | undefined;
+  /** Billing model for the variant. */
+  billing_type?: CreateInvoiceRequestItemsItemVariantBillingType | (string & {}) | null | undefined;
+  /** Currency code for the variant prices. */
+  currency: CreateInvoiceRequestItemsItemVariantCurrency | (string & {});
+  /** Variant description. Maximum 1000 characters. */
+  description?: string | null | undefined;
+  /** Days until access expires. */
+  expiration_days?: number | null | undefined;
+  /** Create a new variant instead of reusing a matching variant. */
+  force_create_new_plan?: boolean | null | undefined;
+  /** Additional amount charged on the first purchase, in the variant currency. For recurring variants without a trial, the first charge includes this amount plus renewal_price. */
+  initial_price?: number | null | undefined;
+  /** Internal notes for the account. */
+  internal_notes?: string | null | undefined;
+  /** Whether the variant's price includes tax: `inclusive` (tax is included in the price), `exclusive` (tax is added on top), or `unspecified`. Omit it or pass `null` to use the account's tax setting. On an account enrolled in the Whop tax service, `inclusive` or `exclusive` replaces the account's setting and `unspecified` keeps it. Otherwise it applies only where the account is the merchant of record: `inclusive` or `exclusive` replaces the account's setting when the account collects tax, and `unspecified` means the variant collects no tax. Where Whop is the merchant of record, the account's setting applies. Variants that differ only in this value are different variants. */
+  override_tax_type?:
+    | CreateInvoiceRequestItemsItemVariantOverrideTaxType
+    | (string & {})
+    | null
+    | undefined;
+  /** Find or create a product by external identifier. Mutually exclusive with product_id. */
+  product?: CreateInvoiceRequestItemsItemVariantProduct | null | undefined;
+  /** Existing product ID belonging to the account, prefixed `prod_`. Mutually exclusive with `product`. */
+  product_id?: string | null | undefined;
+  /** Where the customer is sent after paying for this variant. Must be a valid URL that is not another Whop checkout link. */
+  redirect_url?: string | null | undefined;
+  /** Recurring price in the variant currency. */
+  renewal_price?: number | null | undefined;
+  /** How many payments a recurring variant collects before it stops billing, from 2 to 115. Only valid for `renewal` variants. `null` bills until the subscription is canceled. */
+  split_pay_required_payments?: number | null | undefined;
+  /** Variant title. Maximum 80 characters. */
+  title?: string | null | undefined;
+  /** Free trial days before renewal. */
+  trial_period_days?: number | null | undefined;
+  /** Whether the variant is visible to customers. */
+  visibility?: CreateInvoiceRequestItemsItemVariantVisibility | (string & {}) | null | undefined;
+}
+export interface CreateInvoiceRequestItemsItem {
+  /** Text shown under a custom charge on the invoice, its email, and its PDF, up to 1,000 characters. Line breaks are kept. Only for an item with `variant`, where it is saved as that variant's `description` and overrides `variant.description`. An item with `variant_id` shows its variant's own description and rejects this field. */
+  description?: string | null | undefined;
+  /** An amount taken off this item, in its currency. It can't be more than the item comes to. The invoice's own `discount_amount` is then shared over what the items have left. It applies to this invoice only, never to renewals. Omitted, `null` or `0` means none. Sending `items` again replaces every item's discount. Setting or raising one requires plan:create. So does keeping one while items are added or removed, on an item that now comes to less, or while the first charge moves. */
+  discount_amount?: number | null | undefined;
+  quantity?: number | undefined;
+  /** Find or create a variant inline by its attributes, using the payment API properties. Requires plan:create. */
+  variant?: CreateInvoiceRequestItemsItemVariant | undefined;
+  /** An existing variant belonging to the account, identified by its plan_ ID. */
+  variant_id?: string | undefined;
+}
 /** The variants being invoiced, all in the same currency. Each variant may appear once. Use quantity for multiple units. A recurring variant must belong to a product. Its first invoice charges `initial_price` plus `renewal_price`. Later invoices charge only `renewal_price`. When the variant has `trial_period_days`, the first invoice charges only `initial_price`. Paying it starts the trial, and the first renewal is billed when the trial ends. A customer who already had a subscription to the variant gets no trial, so paying starts a paid billing period immediately. Renewal invoices never start a trial. When the trial leaves nothing due, issuing or sending needs a `payment_method_id` or the `send_invoice` collection method. The subscription uses the `collection_method` the invoice was sent or issued with. A finite payment count includes the first paid invoice. With several items, every item that has a product must be a regular product, and all items need compatible payment, tax, access, and trial settings. */
-export type CreateInvoiceRequestItemsList = Array<unknown>;
+export type CreateInvoiceRequestItemsList = Array<CreateInvoiceRequestItemsItem>;
 /** Up to 50 caller-owned string key/value pairs. The `invoice_memo` key is reserved and ignored. Set `memo` instead. Can be updated on draft, open, or uncollectible invoices. Keys that Whop manages can't be added or changed. */
 export type CreateInvoiceRequestMetadataMap = { [key: string]: string | undefined };
 /** The different types of payment methods that can be used. */
@@ -744,8 +947,211 @@ export interface UnscheduleInvoiceRequest {
 }
 /** Create a billing address linked to this member. */
 export type UpdateInvoiceRequestBillingAddress = CreateInvoiceRequestBillingAddress;
+/** Billing model for the variant. */
+export type UpdateInvoiceRequestItemsItemVariantBillingType = "renewal" | "one_time";
+/** Currency code for the variant prices. */
+export type UpdateInvoiceRequestItemsItemVariantCurrency =
+  | "usd"
+  | "sgd"
+  | "inr"
+  | "aud"
+  | "brl"
+  | "cad"
+  | "dkk"
+  | "eur"
+  | "nok"
+  | "gbp"
+  | "sek"
+  | "chf"
+  | "hkd"
+  | "huf"
+  | "jpy"
+  | "mxn"
+  | "myr"
+  | "pln"
+  | "czk"
+  | "nzd"
+  | "aed"
+  | "eth"
+  | "ape"
+  | "cop"
+  | "ron"
+  | "thb"
+  | "bgn"
+  | "idr"
+  | "dop"
+  | "php"
+  | "try"
+  | "krw"
+  | "twd"
+  | "vnd"
+  | "pkr"
+  | "clp"
+  | "uyu"
+  | "ars"
+  | "zar"
+  | "dzd"
+  | "tnd"
+  | "mad"
+  | "kes"
+  | "kwd"
+  | "jod"
+  | "all"
+  | "xcd"
+  | "amd"
+  | "bsd"
+  | "bhd"
+  | "bob"
+  | "bam"
+  | "khr"
+  | "crc"
+  | "xof"
+  | "egp"
+  | "etb"
+  | "gmd"
+  | "ghs"
+  | "gtq"
+  | "gyd"
+  | "ils"
+  | "jmd"
+  | "mop"
+  | "mga"
+  | "mur"
+  | "mdl"
+  | "mnt"
+  | "nad"
+  | "ngn"
+  | "mkd"
+  | "omr"
+  | "pyg"
+  | "pen"
+  | "qar"
+  | "rwf"
+  | "sar"
+  | "rsd"
+  | "lkr"
+  | "tzs"
+  | "ttd"
+  | "uzs"
+  | "rub"
+  | "btc"
+  | "cny"
+  | "usdt"
+  | "kzt"
+  | "awg"
+  | "whop_usd"
+  | "xau"
+  | "hnl";
+/** Whether the variant's price includes tax: `inclusive` (tax is included in the price), `exclusive` (tax is added on top), or `unspecified`. Omit it or pass `null` to use the account's tax setting. On an account enrolled in the Whop tax service, `inclusive` or `exclusive` replaces the account's setting and `unspecified` keeps it. Otherwise it applies only where the account is the merchant of record: `inclusive` or `exclusive` replaces the account's setting when the account collects tax, and `unspecified` means the variant collects no tax. Where Whop is the merchant of record, the account's setting applies. Variants that differ only in this value are different variants. */
+export type UpdateInvoiceRequestItemsItemVariantOverrideTaxType =
+  | "exclusive"
+  | "inclusive"
+  | "unspecified";
+/** Global affiliate program status. */
+export type UpdateInvoiceRequestItemsItemVariantProductGlobalAffiliateStatus =
+  | "enabled"
+  | "disabled";
+/** Product visibility. Defaults to hidden. */
+export type UpdateInvoiceRequestItemsItemVariantProductVisibility =
+  | "visible"
+  | "hidden"
+  | "archived"
+  | "quick_link";
+/** Find or create a product by external identifier. Mutually exclusive with product_id. */
+export interface UpdateInvoiceRequestItemsItemVariantProduct {
+  /** Whether to collect a shipping address at checkout. */
+  collect_shipping_address?: boolean | null | undefined;
+  /** Custom card statement descriptor for the product, starting with WHOP*. */
+  custom_statement_descriptor?: string | null | undefined;
+  /** Product description. */
+  description?: string | null | undefined;
+  /** Your unique identifier for the product. */
+  external_identifier: string;
+  /** Percentage of revenue paid to global affiliates. */
+  global_affiliate_percentage?: number | null | undefined;
+  /** Global affiliate program status. */
+  global_affiliate_status?:
+    | UpdateInvoiceRequestItemsItemVariantProductGlobalAffiliateStatus
+    | (string & {})
+    | null
+    | undefined;
+  /** Product headline. */
+  headline?: string | null | undefined;
+  /** Product tax code identifier. */
+  product_tax_code_id?: string | null | undefined;
+  /** Where to redirect the buyer after purchase. */
+  redirect_purchase_url?: string | null | undefined;
+  /** Product route. */
+  route?: string | null | undefined;
+  /** Product title. */
+  title: string;
+  /** Product visibility. Defaults to hidden. */
+  visibility?: UpdateInvoiceRequestItemsItemVariantProductVisibility | (string & {}) | undefined;
+}
+/** Whether the variant is visible to customers. */
+export type UpdateInvoiceRequestItemsItemVariantVisibility =
+  | "visible"
+  | "hidden"
+  | "archived"
+  | "quick_link";
+/** Find or create a variant inline by its attributes, using the payment API properties. Requires plan:create. */
+export interface UpdateInvoiceRequestItemsItemVariant {
+  /** Whether more than one unit can be purchased in an order. Renewal variants cannot enable it. When `false`, checkouts, carts, and invoices reject a quantity above 1. */
+  allow_multiple_quantity?: boolean | null | undefined;
+  /** Application fee the platform collects per unit, in the variant currency (5.00 means $5.00 for USD). Must be positive and below the initial price for one-time variants or renewal price for recurring variants. Paid to the parent account alongside other processing fees; collection is capped to remaining proceeds. Applies to subsequent payments on recurring variants. Only valid for subaccounts with a parent account. */
+  application_fee_amount?: number | null | undefined;
+  /** A recurring variant's billing period in days, from 2 to 365, such as `45`. */
+  billing_period?: number | null | undefined;
+  /** Billing model for the variant. */
+  billing_type?: UpdateInvoiceRequestItemsItemVariantBillingType | (string & {}) | null | undefined;
+  /** Currency code for the variant prices. */
+  currency: UpdateInvoiceRequestItemsItemVariantCurrency | (string & {});
+  /** Variant description. Maximum 1000 characters. */
+  description?: string | null | undefined;
+  /** Days until access expires. */
+  expiration_days?: number | null | undefined;
+  /** Create a new variant instead of reusing a matching variant. */
+  force_create_new_plan?: boolean | null | undefined;
+  /** Additional amount charged on the first purchase, in the variant currency. For recurring variants without a trial, the first charge includes this amount plus renewal_price. */
+  initial_price?: number | null | undefined;
+  /** Internal notes for the account. */
+  internal_notes?: string | null | undefined;
+  /** Whether the variant's price includes tax: `inclusive` (tax is included in the price), `exclusive` (tax is added on top), or `unspecified`. Omit it or pass `null` to use the account's tax setting. On an account enrolled in the Whop tax service, `inclusive` or `exclusive` replaces the account's setting and `unspecified` keeps it. Otherwise it applies only where the account is the merchant of record: `inclusive` or `exclusive` replaces the account's setting when the account collects tax, and `unspecified` means the variant collects no tax. Where Whop is the merchant of record, the account's setting applies. Variants that differ only in this value are different variants. */
+  override_tax_type?:
+    | UpdateInvoiceRequestItemsItemVariantOverrideTaxType
+    | (string & {})
+    | null
+    | undefined;
+  /** Find or create a product by external identifier. Mutually exclusive with product_id. */
+  product?: UpdateInvoiceRequestItemsItemVariantProduct | null | undefined;
+  /** Existing product ID belonging to the account, prefixed `prod_`. Mutually exclusive with `product`. */
+  product_id?: string | null | undefined;
+  /** Where the customer is sent after paying for this variant. Must be a valid URL that is not another Whop checkout link. */
+  redirect_url?: string | null | undefined;
+  /** Recurring price in the variant currency. */
+  renewal_price?: number | null | undefined;
+  /** How many payments a recurring variant collects before it stops billing, from 2 to 115. Only valid for `renewal` variants. `null` bills until the subscription is canceled. */
+  split_pay_required_payments?: number | null | undefined;
+  /** Variant title. Maximum 80 characters. */
+  title?: string | null | undefined;
+  /** Free trial days before renewal. */
+  trial_period_days?: number | null | undefined;
+  /** Whether the variant is visible to customers. */
+  visibility?: UpdateInvoiceRequestItemsItemVariantVisibility | (string & {}) | null | undefined;
+}
+export interface UpdateInvoiceRequestItemsItem {
+  /** Text shown under a custom charge on the invoice, its email, and its PDF, up to 1,000 characters. Line breaks are kept. Only for an item with `variant`, where it is saved as that variant's `description` and overrides `variant.description`. An item with `variant_id` shows its variant's own description and rejects this field. */
+  description?: string | null | undefined;
+  /** An amount taken off this item, in its currency. It can't be more than the item comes to. The invoice's own `discount_amount` is then shared over what the items have left. It applies to this invoice only, never to renewals. Omitted, `null` or `0` means none. Sending `items` again replaces every item's discount. Setting or raising one requires plan:create. So does keeping one while items are added or removed, on an item that now comes to less, or while the first charge moves. */
+  discount_amount?: number | null | undefined;
+  quantity?: number | undefined;
+  /** Find or create a variant inline by its attributes, using the payment API properties. Requires plan:create. */
+  variant?: UpdateInvoiceRequestItemsItemVariant | undefined;
+  /** An existing variant belonging to the account, identified by its plan_ ID. */
+  variant_id?: string | undefined;
+}
 /** The variants being invoiced, all in the same currency. Each variant may appear once. Use quantity for multiple units. A recurring variant must belong to a product. Its first invoice charges `initial_price` plus `renewal_price`. Later invoices charge only `renewal_price`. When the variant has `trial_period_days`, the first invoice charges only `initial_price`. Paying it starts the trial, and the first renewal is billed when the trial ends. A customer who already had a subscription to the variant gets no trial, so paying starts a paid billing period immediately. Renewal invoices never start a trial. When the trial leaves nothing due, issuing or sending needs a `payment_method_id` or the `send_invoice` collection method. The subscription uses the `collection_method` the invoice was sent or issued with. A finite payment count includes the first paid invoice. With several items, every item that has a product must be a regular product, and all items need compatible payment, tax, access, and trial settings. */
-export type UpdateInvoiceRequestItemsList = Array<unknown>;
+export type UpdateInvoiceRequestItemsList = Array<UpdateInvoiceRequestItemsItem>;
 /** An update sets the keys you send and keeps the rest. Send a key as `null` to remove it. Up to 50 caller-owned string key/value pairs. The `invoice_memo` key is reserved and ignored. Set `memo` instead. Can be updated on draft, open, or uncollectible invoices. Keys that Whop manages can't be added or changed. */
 export type UpdateInvoiceRequestMetadataMap = { [key: string]: string | null | undefined };
 /** Payment method types explicitly disabled for this invoice. Use the `type` values from the payment method types catalogue. Types Whop no longer offers, and the read-only `unknown` placeholder, are dropped. */
@@ -1256,12 +1662,12 @@ function __c6(j: number): any {
           charge_at_subscription_start: S.optional(S.Boolean),
           discount_amount: S.optional(S.NullOr(S.Number)),
           due_at: S.optional(S.NullOr(S.String)),
-          items: S.optional(__S(209, __c13, 1)),
+          items: S.optional(__S(212, __c13, 4)),
           mailing_address_id: S.optional(S.NullOr(S.String)),
           member_id: S.optional(S.NullOr(S.String)),
           memo: S.optional(S.NullOr(S.String)),
           metadata: S.optional(__S(96, __c6, 0)),
-          payment_method_configuration: S.optional(S.NullOr(__S(210, __c13, 2))),
+          payment_method_configuration: S.optional(S.NullOr(__S(213, __c13, 5))),
           payment_method_id: S.optional(S.NullOr(S.String)),
           recipient_emails: S.optional(__S(128, __c8, 0)),
           reminders_enabled: S.optional(S.Boolean),
@@ -1458,12 +1864,12 @@ function __c11(j: number): any {
           discount_amount: S.optional(S.NullOr(S.Number)),
           due_at: S.optional(S.NullOr(S.String)),
           email_address: S.optional(S.NullOr(S.String)),
-          items: __S(209, __c13, 1),
+          items: __S(212, __c13, 4),
           mailing_address_id: S.optional(S.NullOr(S.String)),
           member_id: S.optional(S.NullOr(S.String)),
           memo: S.optional(S.NullOr(S.String)),
           metadata: S.optional(__S(149, __c9, 5)),
-          payment_method_configuration: S.optional(S.NullOr(__S(210, __c13, 2))),
+          payment_method_configuration: S.optional(S.NullOr(__S(213, __c13, 5))),
           payment_method_id: S.optional(S.NullOr(S.String)),
           recipient_emails: S.optional(__S(128, __c8, 0)),
           reminders_enabled: S.optional(S.Boolean),
@@ -1498,8 +1904,59 @@ function __c13(j: number): any {
         }),
       ).annotate({ identifier: "CreateInvoiceRequestBillingAddress" });
     case 1:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          collect_shipping_address: S.optional(S.NullOr(S.Boolean)),
+          custom_statement_descriptor: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.NullOr(S.String)),
+          external_identifier: S.String,
+          global_affiliate_percentage: S.optional(S.NullOr(S.Number)),
+          global_affiliate_status: S.optional(S.NullOr(S.String)),
+          headline: S.optional(S.NullOr(S.String)),
+          product_tax_code_id: S.optional(S.NullOr(S.String)),
+          redirect_purchase_url: S.optional(S.NullOr(S.String)),
+          route: S.optional(S.NullOr(S.String)),
+          title: S.String,
+          visibility: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateInvoiceRequestItemsItemVariantProduct" });
     case 2:
+      return S.suspend(() =>
+        S.Struct({
+          allow_multiple_quantity: S.optional(S.NullOr(S.Boolean)),
+          application_fee_amount: S.optional(S.NullOr(S.Number)),
+          billing_period: S.optional(S.NullOr(S.Number)),
+          billing_type: S.optional(S.NullOr(S.String)),
+          currency: S.String,
+          description: S.optional(S.NullOr(S.String)),
+          expiration_days: S.optional(S.NullOr(S.Number)),
+          force_create_new_plan: S.optional(S.NullOr(S.Boolean)),
+          initial_price: S.optional(S.NullOr(S.Number)),
+          internal_notes: S.optional(S.NullOr(S.String)),
+          override_tax_type: S.optional(S.NullOr(S.String)),
+          product: S.optional(S.NullOr(__S(209, __c13, 1))),
+          product_id: S.optional(S.NullOr(S.String)),
+          redirect_url: S.optional(S.NullOr(S.String)),
+          renewal_price: S.optional(S.NullOr(S.Number)),
+          split_pay_required_payments: S.optional(S.NullOr(S.Number)),
+          title: S.optional(S.NullOr(S.String)),
+          trial_period_days: S.optional(S.NullOr(S.Number)),
+          visibility: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CreateInvoiceRequestItemsItemVariant" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.NullOr(S.String)),
+          discount_amount: S.optional(S.NullOr(S.Number)),
+          quantity: S.optional(S.Number),
+          variant: S.optional(__S(210, __c13, 2)),
+          variant_id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateInvoiceRequestItemsItem" });
+    case 4:
+      return S.Array(__S(211, __c13, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           disabled: __S(192, __c12, 0),

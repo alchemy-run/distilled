@@ -409,7 +409,7 @@ export const computeFoldersContacts: API.PaginatedOperationMethod<
   GoogleCloudEssentialcontactsV1ComputeContactsResponse,
   ComputeFoldersContactsError,
   GcpOpContext,
-  GoogleCloudEssentialcontactsV1ComputeContactsResponse
+  GoogleCloudEssentialcontactsV1Contact
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(34, __c17, 0) as any as S.Schema<ComputeFoldersContactsRequest>,
   output: __S(
@@ -423,7 +423,7 @@ export const computeFoldersContacts: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ComputeFoldersContacts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "contacts" } as const,
 })) as any;
 
 export type ComputeOrganizationsContactsError = NotFound | Forbidden | GcpOpError;
@@ -433,7 +433,7 @@ export const computeOrganizationsContacts: API.PaginatedOperationMethod<
   GoogleCloudEssentialcontactsV1ComputeContactsResponse,
   ComputeOrganizationsContactsError,
   GcpOpContext,
-  GoogleCloudEssentialcontactsV1ComputeContactsResponse
+  GoogleCloudEssentialcontactsV1Contact
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(40, __c20, 0) as any as S.Schema<ComputeOrganizationsContactsRequest>,
   output: __S(
@@ -447,7 +447,7 @@ export const computeOrganizationsContacts: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ComputeOrganizationsContacts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "contacts" } as const,
 })) as any;
 
 export type ComputeProjectsContactsError = NotFound | Forbidden | GcpOpError;
@@ -457,7 +457,7 @@ export const computeProjectsContacts: API.PaginatedOperationMethod<
   GoogleCloudEssentialcontactsV1ComputeContactsResponse,
   ComputeProjectsContactsError,
   GcpOpContext,
-  GoogleCloudEssentialcontactsV1ComputeContactsResponse
+  GoogleCloudEssentialcontactsV1Contact
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(42, __c21, 0) as any as S.Schema<ComputeProjectsContactsRequest>,
   output: __S(
@@ -471,7 +471,7 @@ export const computeProjectsContacts: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ComputeProjectsContacts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "contacts" } as const,
 })) as any;
 
 export type CreateFoldersContactsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
@@ -659,7 +659,7 @@ export const listFoldersContacts: API.PaginatedOperationMethod<
   GoogleCloudEssentialcontactsV1ListContactsResponse,
   ListFoldersContactsError,
   GcpOpContext,
-  GoogleCloudEssentialcontactsV1ListContactsResponse
+  GoogleCloudEssentialcontactsV1Contact
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(14, __c7, 0) as any as S.Schema<ListFoldersContactsRequest>,
   output: __S(37, __c18, 1) as any as S.Schema<GoogleCloudEssentialcontactsV1ListContactsResponse>,
@@ -669,7 +669,7 @@ export const listFoldersContacts: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListFoldersContacts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "contacts" } as const,
 })) as any;
 
 export type ListOrganizationsContactsError = NotFound | Forbidden | GcpOpError;
@@ -679,7 +679,7 @@ export const listOrganizationsContacts: API.PaginatedOperationMethod<
   GoogleCloudEssentialcontactsV1ListContactsResponse,
   ListOrganizationsContactsError,
   GcpOpContext,
-  GoogleCloudEssentialcontactsV1ListContactsResponse
+  GoogleCloudEssentialcontactsV1Contact
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(16, __c8, 0) as any as S.Schema<ListOrganizationsContactsRequest>,
   output: __S(37, __c18, 1) as any as S.Schema<GoogleCloudEssentialcontactsV1ListContactsResponse>,
@@ -689,7 +689,7 @@ export const listOrganizationsContacts: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsContacts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "contacts" } as const,
 })) as any;
 
 export type ListProjectsContactsError = NotFound | Forbidden | GcpOpError;
@@ -699,7 +699,7 @@ export const listProjectsContacts: API.PaginatedOperationMethod<
   GoogleCloudEssentialcontactsV1ListContactsResponse,
   ListProjectsContactsError,
   GcpOpContext,
-  GoogleCloudEssentialcontactsV1ListContactsResponse
+  GoogleCloudEssentialcontactsV1Contact
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(18, __c9, 0) as any as S.Schema<ListProjectsContactsRequest>,
   output: __S(37, __c18, 1) as any as S.Schema<GoogleCloudEssentialcontactsV1ListContactsResponse>,
@@ -709,7 +709,7 @@ export const listProjectsContacts: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsContacts",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "contacts" } as const,
 })) as any;
 
 export type PatchFoldersContactsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;

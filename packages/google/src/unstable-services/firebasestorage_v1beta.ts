@@ -307,7 +307,7 @@ export const listProjectsBuckets: API.PaginatedOperationMethod<
   ListBucketsResponse,
   ListProjectsBucketsError,
   GcpOpContext,
-  ListBucketsResponse
+  Bucket
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(36, __c9, 0) as any as S.Schema<ListProjectsBucketsRequest>,
   output: __S(38, __c9, 2) as any as S.Schema<ListBucketsResponse>,
@@ -317,7 +317,7 @@ export const listProjectsBuckets: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsBuckets",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "buckets" } as const,
 })) as any;
 
 export type RemoveFirebaseProjectsBucketsError =

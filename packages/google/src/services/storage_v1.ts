@@ -1655,7 +1655,7 @@ export interface AnywhereCaches {
   /** The continuation token, used to page through large result sets. Provide this value in a subsequent request to return the next page of results. */
   nextPageToken?: string | undefined;
   /** The list of items. */
-  items: AnywhereCacheList;
+  items?: AnywhereCacheList | undefined;
 }
 export interface ListBucketAccessControlsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1697,7 +1697,7 @@ export type BucketList = Array<Bucket>;
 /** A list of buckets. */
 export interface Buckets {
   /** The list of items. */
-  items: BucketList;
+  items?: BucketList | undefined;
   /** The kind of item this is. For lists of buckets, this is always storage#buckets. */
   kind?: string | undefined;
   /** The continuation token, used to page through large result sets. Provide this value in a subsequent request to return the next page of results. */
@@ -1746,7 +1746,7 @@ export type FolderList = Array<Folder>;
 /** A list of folders. */
 export interface Folders {
   /** The list of items. */
-  items: FolderList;
+  items?: FolderList | undefined;
   /** The kind of item this is. For lists of folders, this is always storage#folders. */
   kind?: string | undefined;
   /** The continuation token, used to page through large result sets. Provide this value in a subsequent request to return the next page of results. */
@@ -1768,7 +1768,7 @@ export type ManagedFolderList = Array<ManagedFolder>;
 /** A list of managed folders. */
 export interface ManagedFolders {
   /** The list of items. */
-  items: ManagedFolderList;
+  items?: ManagedFolderList | undefined;
   /** The kind of item this is. For lists of managed folders, this is always storage#managedFolders. */
   kind?: string | undefined;
   /** The continuation token, used to page through large result sets. Provide this value in a subsequent request to return the next page of results. */
@@ -1841,7 +1841,7 @@ export type Storage_ObjectList = Array<Storage_Object>;
 /** A list of objects. */
 export interface Objects {
   /** The list of items. */
-  items: Storage_ObjectList;
+  items?: Storage_ObjectList | undefined;
   /** The kind of item this is. For lists of objects, this is always storage#objects. */
   kind?: string | undefined;
   /** The continuation token, used to page through large result sets. Provide this value in a subsequent request to return the next page of results. */
@@ -1891,7 +1891,7 @@ export type HmacKeyMetadataList = Array<HmacKeyMetadata>;
 /** A list of hmacKeys. */
 export interface HmacKeysMetadata {
   /** The list of items. */
-  items: HmacKeyMetadataList;
+  items?: HmacKeyMetadataList | undefined;
   /** The kind of item this is. For lists of hmacKeys, this is always storage#hmacKeysMetadata. */
   kind?: string | undefined;
   /** The continuation token, used to page through large result sets. Provide this value in a subsequent request to return the next page of results. */
@@ -1915,7 +1915,7 @@ export interface RapidCaches {
   /** The continuation token, used to page through large result sets. Provide this value in a subsequent request to return the next page of results. */
   nextPageToken?: string | undefined;
   /** The list of items. */
-  items: RapidCacheList;
+  items?: RapidCacheList | undefined;
 }
 export interface LockRetentionPolicyBucketsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -3533,7 +3533,7 @@ export const listOperations: API.PaginatedOperationMethod<
   GoogleLongrunningListOperationsResponse,
   ListOperationsError,
   GcpOpContext,
-  GoogleLongrunningListOperationsResponse
+  GoogleLongrunningOperation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2304, __c72, 0) as any as S.Schema<ListOperationsRequest>,
   output: __S(2306, __c72, 2) as any as S.Schema<GoogleLongrunningListOperationsResponse>,
@@ -3543,7 +3543,11 @@ export const listOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListProjectsHmacKeysError = NotFound | Forbidden | GcpOpError;
@@ -5757,7 +5761,7 @@ function __c62(j: number): any {
         S.Struct({
           kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
-          items: __S(1985, __c62, 1),
+          items: S.optional(__S(1985, __c62, 1)),
         }),
       ).annotate({ identifier: "AnywhereCaches" });
   }
@@ -5814,7 +5818,7 @@ function __c64(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(2049, __c64, 1),
+          items: S.optional(__S(2049, __c64, 1)),
           kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(3296, __c103, 0)),
@@ -5879,7 +5883,7 @@ function __c67(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(2145, __c67, 1),
+          items: S.optional(__S(2145, __c67, 1)),
           kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
         }),
@@ -5909,7 +5913,7 @@ function __c68(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(2177, __c68, 1),
+          items: S.optional(__S(2177, __c68, 1)),
           kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
         }),
@@ -5997,7 +6001,7 @@ function __c71(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(2273, __c71, 1),
+          items: S.optional(__S(2273, __c71, 1)),
           kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
           prefixes: S.optional(__S(3296, __c103, 0)),
@@ -6060,7 +6064,7 @@ function __c73(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(2337, __c73, 1),
+          items: S.optional(__S(2337, __c73, 1)),
           kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
         }),
@@ -6091,7 +6095,7 @@ function __c74(j: number): any {
         S.Struct({
           kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
-          items: __S(2369, __c74, 1),
+          items: S.optional(__S(2369, __c74, 1)),
         }),
       ).annotate({ identifier: "RapidCaches" });
   }

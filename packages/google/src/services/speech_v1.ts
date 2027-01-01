@@ -746,7 +746,7 @@ export const listOperations: API.PaginatedOperationMethod<
   ListOperationsResponse,
   ListOperationsError,
   GcpOpContext,
-  ListOperationsResponse
+  Operation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(16, __c1, 0) as any as S.Schema<ListOperationsRequest>,
   output: __S(18, __c1, 2) as any as S.Schema<ListOperationsResponse>,
@@ -756,7 +756,11 @@ export const listOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsCustomClassesError = NotFound | Forbidden | GcpOpError;
@@ -766,7 +770,7 @@ export const listProjectsLocationsCustomClasses: API.PaginatedOperationMethod<
   ListCustomClassesResponse,
   ListProjectsLocationsCustomClassesError,
   GcpOpContext,
-  ListCustomClassesResponse
+  CustomClass
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(48, __c3, 0) as any as S.Schema<ListProjectsLocationsCustomClassesRequest>,
   output: __S(49, __c3, 1) as any as S.Schema<ListCustomClassesResponse>,
@@ -776,7 +780,11 @@ export const listProjectsLocationsCustomClasses: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsCustomClasses",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "customClasses",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsPhraseSetsError = NotFound | Forbidden | GcpOpError;
@@ -786,7 +794,7 @@ export const listProjectsLocationsPhraseSets: API.PaginatedOperationMethod<
   ListPhraseSetResponse,
   ListProjectsLocationsPhraseSetsError,
   GcpOpContext,
-  ListPhraseSetResponse
+  PhraseSet
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(80, __c5, 0) as any as S.Schema<ListProjectsLocationsPhraseSetsRequest>,
   output: __S(81, __c5, 1) as any as S.Schema<ListPhraseSetResponse>,
@@ -796,7 +804,11 @@ export const listProjectsLocationsPhraseSets: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsPhraseSets",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "phraseSets",
+  } as const,
 })) as any;
 
 export type LongrunningrecognizeSpeechError =

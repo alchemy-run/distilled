@@ -710,11 +710,12 @@ export interface KillExecSessionRequest {
   /** How long to wait for the process to exit before killing it, as a duration (default: `10s`) */
   timeout?: string | undefined;
 }
+export type ExecKillCompleteType = "complete";
 /** The signal was sent */
 export interface ExecKillComplete {
   /** The signal sent */
   signal: string;
-  type: string;
+  type: ExecKillCompleteType;
 }
 export interface ListCheckpointsRequest {
   name: string;

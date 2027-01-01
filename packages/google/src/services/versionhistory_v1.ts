@@ -242,7 +242,7 @@ export const listPlatforms: API.PaginatedOperationMethod<
   ListPlatformsResponse,
   ListPlatformsError,
   GcpOpContext,
-  ListPlatformsResponse
+  Platform
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<ListPlatformsRequest>,
   output: __S(3, __c0, 3) as any as S.Schema<ListPlatformsResponse>,
@@ -252,7 +252,11 @@ export const listPlatforms: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPlatforms",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "platforms",
+  } as const,
 })) as any;
 
 export type ListPlatformsChannelsError = NotFound | Forbidden | GcpOpError;
@@ -262,7 +266,7 @@ export const listPlatformsChannels: API.PaginatedOperationMethod<
   ListChannelsResponse,
   ListPlatformsChannelsError,
   GcpOpContext,
-  ListChannelsResponse
+  Channel
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(8, __c1, 0) as any as S.Schema<ListPlatformsChannelsRequest>,
   output: __S(11, __c1, 3) as any as S.Schema<ListChannelsResponse>,
@@ -272,7 +276,7 @@ export const listPlatformsChannels: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPlatformsChannels",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "channels" } as const,
 })) as any;
 
 export type ListPlatformsChannelsVersionsError = NotFound | Forbidden | GcpOpError;
@@ -282,7 +286,7 @@ export const listPlatformsChannelsVersions: API.PaginatedOperationMethod<
   ListVersionsResponse,
   ListPlatformsChannelsVersionsError,
   GcpOpContext,
-  ListVersionsResponse
+  Version
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(16, __c2, 0) as any as S.Schema<ListPlatformsChannelsVersionsRequest>,
   output: __S(19, __c2, 3) as any as S.Schema<ListVersionsResponse>,
@@ -292,7 +296,7 @@ export const listPlatformsChannelsVersions: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPlatformsChannelsVersions",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "versions" } as const,
 })) as any;
 
 export type ListPlatformsChannelsVersionsReleasesError = NotFound | Forbidden | GcpOpError;
@@ -302,7 +306,7 @@ export const listPlatformsChannelsVersionsReleases: API.PaginatedOperationMethod
   ListReleasesResponse,
   ListPlatformsChannelsVersionsReleasesError,
   GcpOpContext,
-  ListReleasesResponse
+  Release
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(24, __c3, 0) as any as S.Schema<ListPlatformsChannelsVersionsReleasesRequest>,
   output: __S(31, __c3, 7) as any as S.Schema<ListReleasesResponse>,
@@ -312,7 +316,7 @@ export const listPlatformsChannelsVersionsReleases: API.PaginatedOperationMethod
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPlatformsChannelsVersionsReleases",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "releases" } as const,
 })) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.

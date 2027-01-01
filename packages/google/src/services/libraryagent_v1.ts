@@ -252,7 +252,7 @@ export const listShelves: API.PaginatedOperationMethod<
   GoogleExampleLibraryagentV1ListShelvesResponse,
   ListShelvesError,
   GcpOpContext,
-  GoogleExampleLibraryagentV1ListShelvesResponse
+  GoogleExampleLibraryagentV1Shelf
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(20, __c5, 0) as any as S.Schema<ListShelvesRequest>,
   output: __S(22, __c5, 2) as any as S.Schema<GoogleExampleLibraryagentV1ListShelvesResponse>,
@@ -262,7 +262,7 @@ export const listShelves: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListShelves",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "shelves" } as const,
 })) as any;
 
 export type ListShelvesBooksError = NotFound | Forbidden | GcpOpError;
@@ -272,7 +272,7 @@ export const listShelvesBooks: API.PaginatedOperationMethod<
   GoogleExampleLibraryagentV1ListBooksResponse,
   ListShelvesBooksError,
   GcpOpContext,
-  GoogleExampleLibraryagentV1ListBooksResponse
+  GoogleExampleLibraryagentV1Book
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(24, __c6, 0) as any as S.Schema<ListShelvesBooksRequest>,
   output: __S(26, __c6, 2) as any as S.Schema<GoogleExampleLibraryagentV1ListBooksResponse>,
@@ -282,7 +282,7 @@ export const listShelvesBooks: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListShelvesBooks",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "books" } as const,
 })) as any;
 
 export type ReturnShelvesBooksError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;

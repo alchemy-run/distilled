@@ -552,7 +552,7 @@ export interface OperationEmit {
   readonly outputSchema: string;
   /** Declared error class names present in the model. */
   readonly errorNames: readonly string[];
-  /** A caller may omit a structure with no required members. */
+  /** No member of the input is required, so a caller may leave the input out. */
   readonly inputOptional: boolean;
   /** The output shape's members, by their model names. */
   readonly outputMembers: Readonly<Record<string, unknown>> | undefined;
@@ -1386,7 +1386,15 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
         (profileNames.length === 1 ? profileNames[0] : undefined);
       const profile = profileName ? spec.paginationProfiles![profileName] : undefined;
       if (!profile) continue;
-      const inNames = new Set(memberInfos(shapes[op.def.__input] ?? {}).map((m) => m.tsName));
+      // An inlined request body's fields are input members too (a POST
+      // list method takes its page token in the body).
+      const inNames = new Set(
+        memberInfos(shapes[op.def.__input] ?? {}).flatMap((m) =>
+          SPREAD_TRAIT in m.traits
+            ? memberInfos(shapes[m.target] ?? {}).map((b) => b.tsName)
+            : [m.tsName],
+        ),
+      );
       const outNames = new Set(memberInfos(shapes[op.def.__output] ?? {}).map((m) => m.tsName));
       const { ok, itemsRoot } = validatePaginated({
         trait: pg,
@@ -1394,6 +1402,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
         outputNames: outNames,
         itemsFallback: profile.itemsFallback,
         syntheticOutputs: new Set(profile.syntheticOutputs ?? []),
+        operation: op.id,
       });
       if (ok) {
         const strategy = profile.strategy ?? "paginateWithDefaults";
@@ -2255,7 +2264,6 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
 
   for (const op of selected) {
     const opName = local(op.id);
-    const input = shapes[op.def.__input];
     const errNames = ((op.def.errors ?? []) as Array<{ target: string }>)
       .map((e) => local(e.target))
       .filter((n) => errorNames.has(n));
@@ -2270,8 +2278,8 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
         outputSchema: ref(op.def.__output, indexOf.size),
         errorNames: errNames,
         inputOptional:
-          input?.type === "structure" &&
-          memberInfos(input, op.def.__input).every((m) => !m.required),
+          shapes[op.def.__input]?.type !== "union" &&
+          memberInfos(shapes[op.def.__input] ?? {}, op.def.__input).every((m) => !m.required),
         outputMembers: shapes[op.def.__output]?.members,
         doc: oneLine(op.def.traits?.["smithy.api#documentation"]),
         pagination: op.def.__pagination,

@@ -122,6 +122,7 @@ export interface CancelJobResponseNetwork {
   /** Roles this job answers to. An alias names a role, not a job: several members may claim the same alias, which then resolves to all of them, and a member may claim several. Peers get the hostname by appending the alias to the `HF_NETWORK_GROUP_PREFIX` environment variable, which already ends with a separator. */
   aliases: CancelJobResponseNetworkAliasesList;
 }
+export type CancelJobResponseType = "job";
 export type CancelJobResponseOwnerType = "user" | "org";
 export interface CancelJobResponseOwner {
   /** A hex string of 24 characters representing an ObjectId. */
@@ -144,17 +145,26 @@ export interface CancelJobResponseInitiatorCase0 {
   type: CancelJobResponseInitiatorCase0Type;
   avatarUrl: string;
 }
+export type CancelJobResponseInitiatorCase1Type = "scheduled-job";
 export interface CancelJobResponseInitiatorCase1 {
-  type: string;
+  type: CancelJobResponseInitiatorCase1Type;
   id: string;
 }
-export type CancelJobResponseInitiatorCase2 = CancelJobResponseInitiatorCase1;
-export type CancelJobResponseInitiatorCase3 = CancelJobResponseInitiatorCase1;
+export type CancelJobResponseInitiatorCase2Type = "duplicated-job";
+export interface CancelJobResponseInitiatorCase2 {
+  type: CancelJobResponseInitiatorCase2Type;
+  id: string;
+}
+export type CancelJobResponseInitiatorCase3Type = "webhook";
+export interface CancelJobResponseInitiatorCase3 {
+  type: CancelJobResponseInitiatorCase3Type;
+  id: string;
+}
 export type CancelJobResponseInitiator =
   | CancelJobResponseInitiatorCase0
   | CancelJobResponseInitiatorCase1
-  | CancelJobResponseInitiatorCase1
-  | CancelJobResponseInitiatorCase1;
+  | CancelJobResponseInitiatorCase2
+  | CancelJobResponseInitiatorCase3;
 export type CancelJobResponseStatusStage =
   | "COMPLETED"
   | "CANCELED"
@@ -213,7 +223,7 @@ export interface CancelJobResponse {
   expose?: CancelJobResponseExpose | undefined;
   /** Network group the job belongs to. */
   network?: CancelJobResponseNetwork | undefined;
-  type: string;
+  type: CancelJobResponseType;
   schedulingTimeoutSeconds?: number | undefined;
   owner: CancelJobResponseOwner;
   resourceGroup?: CancelJobResponseResourceGroup | undefined;
@@ -505,6 +515,7 @@ export interface CreateScheduledJobResponseStatus {
   lastJob: CreateScheduledJobResponseStatusLastJob | null;
   nextJobRunAt: string;
 }
+export type CreateScheduledJobResponseType = "scheduled-job";
 export type CreateScheduledJobResponseOwnerType = "user" | "org";
 export interface CreateScheduledJobResponseOwner {
   /** A hex string of 24 characters representing an ObjectId. */
@@ -621,7 +632,7 @@ export interface CreateScheduledJobResponse {
   suspendReason?: string | undefined;
   concurrency: boolean;
   status: CreateScheduledJobResponseStatus;
-  type: string;
+  type: CreateScheduledJobResponseType;
   owner: CreateScheduledJobResponseOwner;
   initiator?: CreateScheduledJobResponseInitiator | undefined;
   jobSpec: CreateScheduledJobResponseJobSpec;
@@ -691,6 +702,7 @@ export interface DuplicateJobResponseNetwork {
   /** Roles this job answers to. An alias names a role, not a job: several members may claim the same alias, which then resolves to all of them, and a member may claim several. Peers get the hostname by appending the alias to the `HF_NETWORK_GROUP_PREFIX` environment variable, which already ends with a separator. */
   aliases: DuplicateJobResponseNetworkAliasesList;
 }
+export type DuplicateJobResponseType = "job";
 export type DuplicateJobResponseOwnerType = "user" | "org";
 export interface DuplicateJobResponseOwner {
   /** A hex string of 24 characters representing an ObjectId. */
@@ -708,14 +720,26 @@ export interface DuplicateJobResponseInitiatorCase0 {
   type: DuplicateJobResponseInitiatorCase0Type;
   avatarUrl: string;
 }
-export type DuplicateJobResponseInitiatorCase1 = CancelJobResponseInitiatorCase1;
-export type DuplicateJobResponseInitiatorCase2 = CancelJobResponseInitiatorCase1;
-export type DuplicateJobResponseInitiatorCase3 = CancelJobResponseInitiatorCase1;
+export type DuplicateJobResponseInitiatorCase1Type = "scheduled-job";
+export interface DuplicateJobResponseInitiatorCase1 {
+  type: DuplicateJobResponseInitiatorCase1Type;
+  id: string;
+}
+export type DuplicateJobResponseInitiatorCase2Type = "duplicated-job";
+export interface DuplicateJobResponseInitiatorCase2 {
+  type: DuplicateJobResponseInitiatorCase2Type;
+  id: string;
+}
+export type DuplicateJobResponseInitiatorCase3Type = "webhook";
+export interface DuplicateJobResponseInitiatorCase3 {
+  type: DuplicateJobResponseInitiatorCase3Type;
+  id: string;
+}
 export type DuplicateJobResponseInitiator =
   | DuplicateJobResponseInitiatorCase0
-  | CancelJobResponseInitiatorCase1
-  | CancelJobResponseInitiatorCase1
-  | CancelJobResponseInitiatorCase1;
+  | DuplicateJobResponseInitiatorCase1
+  | DuplicateJobResponseInitiatorCase2
+  | DuplicateJobResponseInitiatorCase3;
 export type DuplicateJobResponseStatusStage =
   | "COMPLETED"
   | "CANCELED"
@@ -774,7 +798,7 @@ export interface DuplicateJobResponse {
   expose?: DuplicateJobResponseExpose | undefined;
   /** Network group the job belongs to. */
   network?: DuplicateJobResponseNetwork | undefined;
-  type: string;
+  type: DuplicateJobResponseType;
   schedulingTimeoutSeconds?: number | undefined;
   owner: DuplicateJobResponseOwner;
   resourceGroup?: CancelJobResponseResourceGroup | undefined;
@@ -844,6 +868,7 @@ export interface GetJobResponseNetwork {
   /** Roles this job answers to. An alias names a role, not a job: several members may claim the same alias, which then resolves to all of them, and a member may claim several. Peers get the hostname by appending the alias to the `HF_NETWORK_GROUP_PREFIX` environment variable, which already ends with a separator. */
   aliases: GetJobResponseNetworkAliasesList;
 }
+export type GetJobResponseType = "job";
 export type GetJobResponseOwnerType = "user" | "org";
 export interface GetJobResponseOwner {
   /** A hex string of 24 characters representing an ObjectId. */
@@ -861,14 +886,26 @@ export interface GetJobResponseInitiatorCase0 {
   type: GetJobResponseInitiatorCase0Type;
   avatarUrl: string;
 }
-export type GetJobResponseInitiatorCase1 = CancelJobResponseInitiatorCase1;
-export type GetJobResponseInitiatorCase2 = CancelJobResponseInitiatorCase1;
-export type GetJobResponseInitiatorCase3 = CancelJobResponseInitiatorCase1;
+export type GetJobResponseInitiatorCase1Type = "scheduled-job";
+export interface GetJobResponseInitiatorCase1 {
+  type: GetJobResponseInitiatorCase1Type;
+  id: string;
+}
+export type GetJobResponseInitiatorCase2Type = "duplicated-job";
+export interface GetJobResponseInitiatorCase2 {
+  type: GetJobResponseInitiatorCase2Type;
+  id: string;
+}
+export type GetJobResponseInitiatorCase3Type = "webhook";
+export interface GetJobResponseInitiatorCase3 {
+  type: GetJobResponseInitiatorCase3Type;
+  id: string;
+}
 export type GetJobResponseInitiator =
   | GetJobResponseInitiatorCase0
-  | CancelJobResponseInitiatorCase1
-  | CancelJobResponseInitiatorCase1
-  | CancelJobResponseInitiatorCase1;
+  | GetJobResponseInitiatorCase1
+  | GetJobResponseInitiatorCase2
+  | GetJobResponseInitiatorCase3;
 export type GetJobResponseStatusStage =
   | "COMPLETED"
   | "CANCELED"
@@ -927,7 +964,7 @@ export interface GetJobResponse {
   expose?: GetJobResponseExpose | undefined;
   /** Network group the job belongs to. */
   network?: GetJobResponseNetwork | undefined;
-  type: string;
+  type: GetJobResponseType;
   schedulingTimeoutSeconds?: number | undefined;
   owner: GetJobResponseOwner;
   resourceGroup?: CancelJobResponseResourceGroup | undefined;
@@ -974,6 +1011,7 @@ export interface GetScheduledJobRequest {
 }
 export type GetScheduledJobResponseStatusLastJob = CreateScheduledJobResponseStatusLastJob;
 export type GetScheduledJobResponseStatus = CreateScheduledJobResponseStatus;
+export type GetScheduledJobResponseType = "scheduled-job";
 export type GetScheduledJobResponseOwnerType = "user" | "org";
 export interface GetScheduledJobResponseOwner {
   /** A hex string of 24 characters representing an ObjectId. */
@@ -1090,7 +1128,7 @@ export interface GetScheduledJobResponse {
   suspendReason?: string | undefined;
   concurrency: boolean;
   status: CreateScheduledJobResponseStatus;
-  type: string;
+  type: GetScheduledJobResponseType;
   owner: GetScheduledJobResponseOwner;
   initiator?: GetScheduledJobResponseInitiator | undefined;
   jobSpec: GetScheduledJobResponseJobSpec;
@@ -1177,6 +1215,7 @@ export interface ListJobsResponseBodyItemNetwork {
   /** Roles this job answers to. An alias names a role, not a job: several members may claim the same alias, which then resolves to all of them, and a member may claim several. Peers get the hostname by appending the alias to the `HF_NETWORK_GROUP_PREFIX` environment variable, which already ends with a separator. */
   aliases: ListJobsResponseBodyItemNetworkAliasesList;
 }
+export type ListJobsResponseBodyItemType = "job";
 export type ListJobsResponseBodyItemOwnerType = "user" | "org";
 export interface ListJobsResponseBodyItemOwner {
   /** A hex string of 24 characters representing an ObjectId. */
@@ -1194,14 +1233,26 @@ export interface ListJobsResponseBodyItemInitiatorCase0 {
   type: ListJobsResponseBodyItemInitiatorCase0Type;
   avatarUrl: string;
 }
-export type ListJobsResponseBodyItemInitiatorCase1 = CancelJobResponseInitiatorCase1;
-export type ListJobsResponseBodyItemInitiatorCase2 = CancelJobResponseInitiatorCase1;
-export type ListJobsResponseBodyItemInitiatorCase3 = CancelJobResponseInitiatorCase1;
+export type ListJobsResponseBodyItemInitiatorCase1Type = "scheduled-job";
+export interface ListJobsResponseBodyItemInitiatorCase1 {
+  type: ListJobsResponseBodyItemInitiatorCase1Type;
+  id: string;
+}
+export type ListJobsResponseBodyItemInitiatorCase2Type = "duplicated-job";
+export interface ListJobsResponseBodyItemInitiatorCase2 {
+  type: ListJobsResponseBodyItemInitiatorCase2Type;
+  id: string;
+}
+export type ListJobsResponseBodyItemInitiatorCase3Type = "webhook";
+export interface ListJobsResponseBodyItemInitiatorCase3 {
+  type: ListJobsResponseBodyItemInitiatorCase3Type;
+  id: string;
+}
 export type ListJobsResponseBodyItemInitiator =
   | ListJobsResponseBodyItemInitiatorCase0
-  | CancelJobResponseInitiatorCase1
-  | CancelJobResponseInitiatorCase1
-  | CancelJobResponseInitiatorCase1;
+  | ListJobsResponseBodyItemInitiatorCase1
+  | ListJobsResponseBodyItemInitiatorCase2
+  | ListJobsResponseBodyItemInitiatorCase3;
 export type ListJobsResponseBodyItemStatusStage =
   | "COMPLETED"
   | "CANCELED"
@@ -1260,7 +1311,7 @@ export interface ListJobsResponseBodyItem {
   expose?: ListJobsResponseBodyItemExpose | undefined;
   /** Network group the job belongs to. */
   network?: ListJobsResponseBodyItemNetwork | undefined;
-  type: string;
+  type: ListJobsResponseBodyItemType;
   schedulingTimeoutSeconds?: number | undefined;
   owner: ListJobsResponseBodyItemOwner;
   resourceGroup?: CancelJobResponseResourceGroup | undefined;
@@ -1279,6 +1330,7 @@ export interface ListScheduledJobsRequest {
 export type ListScheduledJobsResponseBodyItemStatusLastJob =
   CreateScheduledJobResponseStatusLastJob;
 export type ListScheduledJobsResponseBodyItemStatus = CreateScheduledJobResponseStatus;
+export type ListScheduledJobsResponseBodyItemType = "scheduled-job";
 export type ListScheduledJobsResponseBodyItemOwnerType = "user" | "org";
 export interface ListScheduledJobsResponseBodyItemOwner {
   /** A hex string of 24 characters representing an ObjectId. */
@@ -1403,7 +1455,7 @@ export interface ListScheduledJobsResponseBodyItem {
   suspendReason?: string | undefined;
   concurrency: boolean;
   status: CreateScheduledJobResponseStatus;
-  type: string;
+  type: ListScheduledJobsResponseBodyItemType;
   owner: ListScheduledJobsResponseBodyItemOwner;
   initiator?: ListScheduledJobsResponseBodyItemInitiator | undefined;
   jobSpec: ListScheduledJobsResponseBodyItemJobSpec;
@@ -1475,6 +1527,7 @@ export interface RunJobResponseNetwork {
   /** Roles this job answers to. An alias names a role, not a job: several members may claim the same alias, which then resolves to all of them, and a member may claim several. Peers get the hostname by appending the alias to the `HF_NETWORK_GROUP_PREFIX` environment variable, which already ends with a separator. */
   aliases: RunJobResponseNetworkAliasesList;
 }
+export type RunJobResponseType = "job";
 export type RunJobResponseOwnerType = "user" | "org";
 export interface RunJobResponseOwner {
   /** A hex string of 24 characters representing an ObjectId. */
@@ -1492,14 +1545,26 @@ export interface RunJobResponseInitiatorCase0 {
   type: RunJobResponseInitiatorCase0Type;
   avatarUrl: string;
 }
-export type RunJobResponseInitiatorCase1 = CancelJobResponseInitiatorCase1;
-export type RunJobResponseInitiatorCase2 = CancelJobResponseInitiatorCase1;
-export type RunJobResponseInitiatorCase3 = CancelJobResponseInitiatorCase1;
+export type RunJobResponseInitiatorCase1Type = "scheduled-job";
+export interface RunJobResponseInitiatorCase1 {
+  type: RunJobResponseInitiatorCase1Type;
+  id: string;
+}
+export type RunJobResponseInitiatorCase2Type = "duplicated-job";
+export interface RunJobResponseInitiatorCase2 {
+  type: RunJobResponseInitiatorCase2Type;
+  id: string;
+}
+export type RunJobResponseInitiatorCase3Type = "webhook";
+export interface RunJobResponseInitiatorCase3 {
+  type: RunJobResponseInitiatorCase3Type;
+  id: string;
+}
 export type RunJobResponseInitiator =
   | RunJobResponseInitiatorCase0
-  | CancelJobResponseInitiatorCase1
-  | CancelJobResponseInitiatorCase1
-  | CancelJobResponseInitiatorCase1;
+  | RunJobResponseInitiatorCase1
+  | RunJobResponseInitiatorCase2
+  | RunJobResponseInitiatorCase3;
 export type RunJobResponseStatusStage =
   | "COMPLETED"
   | "CANCELED"
@@ -1558,7 +1623,7 @@ export interface RunJobResponse {
   expose?: RunJobResponseExpose | undefined;
   /** Network group the job belongs to. */
   network?: RunJobResponseNetwork | undefined;
-  type: string;
+  type: RunJobResponseType;
   schedulingTimeoutSeconds?: number | undefined;
   owner: RunJobResponseOwner;
   resourceGroup?: CancelJobResponseResourceGroup | undefined;
@@ -1828,6 +1893,7 @@ export interface StartJobResponseNetwork {
   /** Roles this job answers to. An alias names a role, not a job: several members may claim the same alias, which then resolves to all of them, and a member may claim several. Peers get the hostname by appending the alias to the `HF_NETWORK_GROUP_PREFIX` environment variable, which already ends with a separator. */
   aliases: StartJobResponseNetworkAliasesList;
 }
+export type StartJobResponseType = "job";
 export type StartJobResponseOwnerType = "user" | "org";
 export interface StartJobResponseOwner {
   /** A hex string of 24 characters representing an ObjectId. */
@@ -1845,14 +1911,26 @@ export interface StartJobResponseInitiatorCase0 {
   type: StartJobResponseInitiatorCase0Type;
   avatarUrl: string;
 }
-export type StartJobResponseInitiatorCase1 = CancelJobResponseInitiatorCase1;
-export type StartJobResponseInitiatorCase2 = CancelJobResponseInitiatorCase1;
-export type StartJobResponseInitiatorCase3 = CancelJobResponseInitiatorCase1;
+export type StartJobResponseInitiatorCase1Type = "scheduled-job";
+export interface StartJobResponseInitiatorCase1 {
+  type: StartJobResponseInitiatorCase1Type;
+  id: string;
+}
+export type StartJobResponseInitiatorCase2Type = "duplicated-job";
+export interface StartJobResponseInitiatorCase2 {
+  type: StartJobResponseInitiatorCase2Type;
+  id: string;
+}
+export type StartJobResponseInitiatorCase3Type = "webhook";
+export interface StartJobResponseInitiatorCase3 {
+  type: StartJobResponseInitiatorCase3Type;
+  id: string;
+}
 export type StartJobResponseInitiator =
   | StartJobResponseInitiatorCase0
-  | CancelJobResponseInitiatorCase1
-  | CancelJobResponseInitiatorCase1
-  | CancelJobResponseInitiatorCase1;
+  | StartJobResponseInitiatorCase1
+  | StartJobResponseInitiatorCase2
+  | StartJobResponseInitiatorCase3;
 export type StartJobResponseStatusStage =
   | "COMPLETED"
   | "CANCELED"
@@ -1911,7 +1989,7 @@ export interface StartJobResponse {
   expose?: StartJobResponseExpose | undefined;
   /** Network group the job belongs to. */
   network?: StartJobResponseNetwork | undefined;
-  type: string;
+  type: StartJobResponseType;
   schedulingTimeoutSeconds?: number | undefined;
   owner: StartJobResponseOwner;
   resourceGroup?: CancelJobResponseResourceGroup | undefined;
@@ -2008,6 +2086,7 @@ export interface UpdateJobExposedPortsResponseNetwork {
   /** Roles this job answers to. An alias names a role, not a job: several members may claim the same alias, which then resolves to all of them, and a member may claim several. Peers get the hostname by appending the alias to the `HF_NETWORK_GROUP_PREFIX` environment variable, which already ends with a separator. */
   aliases: UpdateJobExposedPortsResponseNetworkAliasesList;
 }
+export type UpdateJobExposedPortsResponseType = "job";
 export type UpdateJobExposedPortsResponseOwnerType = "user" | "org";
 export interface UpdateJobExposedPortsResponseOwner {
   /** A hex string of 24 characters representing an ObjectId. */
@@ -2025,14 +2104,26 @@ export interface UpdateJobExposedPortsResponseInitiatorCase0 {
   type: UpdateJobExposedPortsResponseInitiatorCase0Type;
   avatarUrl: string;
 }
-export type UpdateJobExposedPortsResponseInitiatorCase1 = CancelJobResponseInitiatorCase1;
-export type UpdateJobExposedPortsResponseInitiatorCase2 = CancelJobResponseInitiatorCase1;
-export type UpdateJobExposedPortsResponseInitiatorCase3 = CancelJobResponseInitiatorCase1;
+export type UpdateJobExposedPortsResponseInitiatorCase1Type = "scheduled-job";
+export interface UpdateJobExposedPortsResponseInitiatorCase1 {
+  type: UpdateJobExposedPortsResponseInitiatorCase1Type;
+  id: string;
+}
+export type UpdateJobExposedPortsResponseInitiatorCase2Type = "duplicated-job";
+export interface UpdateJobExposedPortsResponseInitiatorCase2 {
+  type: UpdateJobExposedPortsResponseInitiatorCase2Type;
+  id: string;
+}
+export type UpdateJobExposedPortsResponseInitiatorCase3Type = "webhook";
+export interface UpdateJobExposedPortsResponseInitiatorCase3 {
+  type: UpdateJobExposedPortsResponseInitiatorCase3Type;
+  id: string;
+}
 export type UpdateJobExposedPortsResponseInitiator =
   | UpdateJobExposedPortsResponseInitiatorCase0
-  | CancelJobResponseInitiatorCase1
-  | CancelJobResponseInitiatorCase1
-  | CancelJobResponseInitiatorCase1;
+  | UpdateJobExposedPortsResponseInitiatorCase1
+  | UpdateJobExposedPortsResponseInitiatorCase2
+  | UpdateJobExposedPortsResponseInitiatorCase3;
 export type UpdateJobExposedPortsResponseStatusStage =
   | "COMPLETED"
   | "CANCELED"
@@ -2091,7 +2182,7 @@ export interface UpdateJobExposedPortsResponse {
   expose?: UpdateJobExposedPortsResponseExpose | undefined;
   /** Network group the job belongs to. */
   network?: UpdateJobExposedPortsResponseNetwork | undefined;
-  type: string;
+  type: UpdateJobExposedPortsResponseType;
   schedulingTimeoutSeconds?: number | undefined;
   owner: UpdateJobExposedPortsResponseOwner;
   resourceGroup?: CancelJobResponseResourceGroup | undefined;
@@ -2165,6 +2256,7 @@ export interface UpdateJobLabelsResponseNetwork {
   /** Roles this job answers to. An alias names a role, not a job: several members may claim the same alias, which then resolves to all of them, and a member may claim several. Peers get the hostname by appending the alias to the `HF_NETWORK_GROUP_PREFIX` environment variable, which already ends with a separator. */
   aliases: UpdateJobLabelsResponseNetworkAliasesList;
 }
+export type UpdateJobLabelsResponseType = "job";
 export type UpdateJobLabelsResponseOwnerType = "user" | "org";
 export interface UpdateJobLabelsResponseOwner {
   /** A hex string of 24 characters representing an ObjectId. */
@@ -2182,14 +2274,26 @@ export interface UpdateJobLabelsResponseInitiatorCase0 {
   type: UpdateJobLabelsResponseInitiatorCase0Type;
   avatarUrl: string;
 }
-export type UpdateJobLabelsResponseInitiatorCase1 = CancelJobResponseInitiatorCase1;
-export type UpdateJobLabelsResponseInitiatorCase2 = CancelJobResponseInitiatorCase1;
-export type UpdateJobLabelsResponseInitiatorCase3 = CancelJobResponseInitiatorCase1;
+export type UpdateJobLabelsResponseInitiatorCase1Type = "scheduled-job";
+export interface UpdateJobLabelsResponseInitiatorCase1 {
+  type: UpdateJobLabelsResponseInitiatorCase1Type;
+  id: string;
+}
+export type UpdateJobLabelsResponseInitiatorCase2Type = "duplicated-job";
+export interface UpdateJobLabelsResponseInitiatorCase2 {
+  type: UpdateJobLabelsResponseInitiatorCase2Type;
+  id: string;
+}
+export type UpdateJobLabelsResponseInitiatorCase3Type = "webhook";
+export interface UpdateJobLabelsResponseInitiatorCase3 {
+  type: UpdateJobLabelsResponseInitiatorCase3Type;
+  id: string;
+}
 export type UpdateJobLabelsResponseInitiator =
   | UpdateJobLabelsResponseInitiatorCase0
-  | CancelJobResponseInitiatorCase1
-  | CancelJobResponseInitiatorCase1
-  | CancelJobResponseInitiatorCase1;
+  | UpdateJobLabelsResponseInitiatorCase1
+  | UpdateJobLabelsResponseInitiatorCase2
+  | UpdateJobLabelsResponseInitiatorCase3;
 export type UpdateJobLabelsResponseStatusStage =
   | "COMPLETED"
   | "CANCELED"
@@ -2248,7 +2352,7 @@ export interface UpdateJobLabelsResponse {
   expose?: UpdateJobLabelsResponseExpose | undefined;
   /** Network group the job belongs to. */
   network?: UpdateJobLabelsResponseNetwork | undefined;
-  type: string;
+  type: UpdateJobLabelsResponseType;
   schedulingTimeoutSeconds?: number | undefined;
   owner: UpdateJobLabelsResponseOwner;
   resourceGroup?: CancelJobResponseResourceGroup | undefined;
@@ -2266,6 +2370,7 @@ export interface UpdateJobScheduleRequest {
 }
 export type UpdateJobScheduleResponseStatusLastJob = CreateScheduledJobResponseStatusLastJob;
 export type UpdateJobScheduleResponseStatus = CreateScheduledJobResponseStatus;
+export type UpdateJobScheduleResponseType = "scheduled-job";
 export type UpdateJobScheduleResponseOwnerType = "user" | "org";
 export interface UpdateJobScheduleResponseOwner {
   /** A hex string of 24 characters representing an ObjectId. */
@@ -2382,7 +2487,7 @@ export interface UpdateJobScheduleResponse {
   suspendReason?: string | undefined;
   concurrency: boolean;
   status: CreateScheduledJobResponseStatus;
-  type: string;
+  type: UpdateJobScheduleResponseType;
   owner: UpdateJobScheduleResponseOwner;
   initiator?: UpdateJobScheduleResponseInitiator | undefined;
   jobSpec: UpdateJobScheduleResponseJobSpec;
@@ -2397,6 +2502,7 @@ export interface UpdateScheduledJobLabelsRequest {
 }
 export type UpdateScheduledJobLabelsResponseStatusLastJob = CreateScheduledJobResponseStatusLastJob;
 export type UpdateScheduledJobLabelsResponseStatus = CreateScheduledJobResponseStatus;
+export type UpdateScheduledJobLabelsResponseType = "scheduled-job";
 export type UpdateScheduledJobLabelsResponseOwnerType = "user" | "org";
 export interface UpdateScheduledJobLabelsResponseOwner {
   /** A hex string of 24 characters representing an ObjectId. */
@@ -2521,13 +2627,15 @@ export interface UpdateScheduledJobLabelsResponse {
   suspendReason?: string | undefined;
   concurrency: boolean;
   status: CreateScheduledJobResponseStatus;
-  type: string;
+  type: UpdateScheduledJobLabelsResponseType;
   owner: UpdateScheduledJobLabelsResponseOwner;
   initiator?: UpdateScheduledJobLabelsResponseInitiator | undefined;
   jobSpec: UpdateScheduledJobLabelsResponseJobSpec;
 }
+export type Error409BodyError =
+  "Another job is already running at the same time, set `concurrency` to allow multiple instances of scheduled jobs to run concurrently";
 export interface Error409Body {
-  error: string;
+  error: Error409BodyError;
 }
 export type CancelJobError = HuggingFaceOpError;
 /** Cancel a job */

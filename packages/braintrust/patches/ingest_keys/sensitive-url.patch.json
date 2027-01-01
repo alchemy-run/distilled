@@ -1,5 +1,5 @@
 {
-  "description": "Mark credential-bearing ingest key URLs sensitive on both create and list responses so they decode as Redacted<string> (or null when unavailable).",
+  "description": "Mark credential-bearing ingest key URLs sensitive on both create and list responses so they decode as Redacted<string> (or null when unavailable). Observed live 2026-11-12: both responses return `https://bt-ik-<key>@api.braintrust.dev/...`, the ingest key itself as the URL's userinfo.",
   "patches": [
     {
       "op": "add",

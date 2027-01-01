@@ -446,12 +446,13 @@ export const lookupCurrentConditions: API.OperationMethod<
 
 export type LookupForecastError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
 /** Returns air quality forecast for a specific location for a given time range. */
-export const lookupForecast: API.OperationMethod<
+export const lookupForecast: API.PaginatedOperationMethod<
   LookupForecastRequest_,
   LookupForecastResponse,
   LookupForecastError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  HourlyForecast
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(33, __c2, 1) as any as S.Schema<LookupForecastRequest_>,
   output: __S(36, __c2, 4) as any as S.Schema<LookupForecastResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -460,7 +461,12 @@ export const lookupForecast: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "LookupForecast",
-}));
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "hourlyForecasts",
+  } as const,
+})) as any;
 
 export type LookupHeatmapTileMapTypesHeatmapTilesError = NotFound | Forbidden | GcpOpError;
 /** Returns a bytes array containing the data of the tile PNG image. */
@@ -482,12 +488,13 @@ export const lookupHeatmapTileMapTypesHeatmapTiles: API.OperationMethod<
 
 export type LookupHistoryError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
 /** Returns air quality history for a specific location for a given time range. */
-export const lookupHistory: API.OperationMethod<
+export const lookupHistory: API.PaginatedOperationMethod<
   LookupHistoryRequest_,
   LookupHistoryResponse,
   LookupHistoryError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  HourInfo
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(81, __c5, 1) as any as S.Schema<LookupHistoryRequest_>,
   output: __S(84, __c5, 4) as any as S.Schema<LookupHistoryResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -496,7 +503,12 @@ export const lookupHistory: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "LookupHistory",
-}));
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "hoursInfo",
+  } as const,
+})) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {

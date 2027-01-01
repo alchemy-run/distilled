@@ -244,7 +244,7 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   ListLocationsResponse,
   ListProjectsLocationsError,
   GcpOpContext,
-  ListLocationsResponse
+  Location
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(17, __c4, 1) as any as S.Schema<ListProjectsLocationsRequest>,
   output: __S(19, __c4, 3) as any as S.Schema<ListLocationsResponse>,
@@ -254,7 +254,11 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "locations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsCloudLocationsError = NotFound | Forbidden | GcpOpError;
@@ -264,7 +268,7 @@ export const listProjectsLocationsCloudLocations: API.PaginatedOperationMethod<
   ListCloudLocationsResponse,
   ListProjectsLocationsCloudLocationsError,
   GcpOpContext,
-  ListCloudLocationsResponse
+  CloudLocation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(20, __c5, 0) as any as S.Schema<ListProjectsLocationsCloudLocationsRequest>,
   output: __S(21, __c5, 1) as any as S.Schema<ListCloudLocationsResponse>,
@@ -274,7 +278,11 @@ export const listProjectsLocationsCloudLocations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsCloudLocations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "cloudLocations",
+  } as const,
 })) as any;
 
 export type SearchProjectsLocationsCloudLocationsError = NotFound | Forbidden | GcpOpError;
@@ -284,7 +292,7 @@ export const searchProjectsLocationsCloudLocations: API.PaginatedOperationMethod
   SearchCloudLocationsResponse,
   SearchProjectsLocationsCloudLocationsError,
   GcpOpContext,
-  SearchCloudLocationsResponse
+  CloudLocation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(28, __c7, 0) as any as S.Schema<SearchProjectsLocationsCloudLocationsRequest>,
   output: __S(29, __c7, 1) as any as S.Schema<SearchCloudLocationsResponse>,
@@ -294,7 +302,11 @@ export const searchProjectsLocationsCloudLocations: API.PaginatedOperationMethod
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchProjectsLocationsCloudLocations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "cloudLocations",
+  } as const,
 })) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.

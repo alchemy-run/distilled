@@ -575,7 +575,7 @@ export const listAssets: API.PaginatedOperationMethod<
   ListAssetsResponse,
   ListAssetsError,
   GcpOpContext,
-  ListAssetsResponse
+  Asset
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1, __c0, 1) as any as S.Schema<ListAssetsRequest>,
   output: __S(57, __c1, 25) as any as S.Schema<ListAssetsResponse>,
@@ -585,7 +585,7 @@ export const listAssets: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAssets",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "assets" } as const,
 })) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.

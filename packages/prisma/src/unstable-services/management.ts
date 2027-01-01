@@ -296,10 +296,11 @@ export interface CreateAuthGithubActionsTokenRequest {
   /** Requested token lifetime in seconds. Defaults to 1800 (30 min); capped at 3600 (60 min). */
   expiresInSeconds?: number | undefined;
 }
+export type CreateAuthGithubActionsTokenResponseDataType = "serviceToken";
 export interface CreateAuthGithubActionsTokenResponseData {
   /** Prefixed integration token ID (`itgr_` prefix). */
   id: string;
-  type: string;
+  type: CreateAuthGithubActionsTokenResponseDataType;
   /** The minted integration token. Returned once -- copy it immediately. */
   value: Redacted.Redacted<string>;
   /** ISO 8601 instant after which the token is invalid. */
@@ -311,10 +312,11 @@ export interface CreateAuthGithubActionsTokenResponse {
   data: CreateAuthGithubActionsTokenResponseData;
 }
 export interface CreateAuthSandboxTokenRequest {}
+export type CreateAuthSandboxTokenResponseDataType = "serviceToken";
 export interface CreateAuthSandboxTokenResponseData {
   /** Prefixed integration token ID (`itgr_` prefix). */
   id: string;
-  type: string;
+  type: CreateAuthSandboxTokenResponseDataType;
   /** The minted integration token. It is returned once and cannot be read again. */
   value: Redacted.Redacted<string>;
   /** ISO 8601 instant after which the token is invalid. */
@@ -327,10 +329,12 @@ export interface CreateAuthSandboxTokenResponse {
 }
 /** `ci` for a build reported from a CI run, `cli` for a deploy run directly by a human or agent. */
 export type CreateBuildRequestSource = "ci" | "cli";
+/** CI provider the run identity belongs to. */
+export type CreateBuildRequestRunIdentityProvider = "github";
 /** Identifies the CI run. Supplying it makes creation idempotent -- a repeat call for the same run returns the build that already exists. Omit it for builds with no run to name, such as a deploy from a laptop, where every call creates a new build. */
 export interface CreateBuildRequestRunIdentity {
   /** CI provider the run identity belongs to. */
-  provider: string;
+  provider: CreateBuildRequestRunIdentityProvider | (string & {});
   /** Provider's repository id (for GitHub, the numeric repo id). */
   repositoryId: string;
   /** Provider's workflow-run id. */
@@ -411,8 +415,10 @@ export interface CreateDeploymentStopResponse {}
 export interface CreateDomainOwnershipVerifyRequest {
   domainOwnershipId: string;
 }
+export type CreateDomainOwnershipVerifyResponseDataType = "domainOwnership";
+export type CreateDomainOwnershipVerifyResponseDataVerificationType = "TXT";
 export interface CreateDomainOwnershipVerifyResponseDataVerification {
-  type: string;
+  type: CreateDomainOwnershipVerifyResponseDataVerificationType;
   /** DNS record name to publish. */
   name: string;
   /** DNS record value to publish. */
@@ -424,7 +430,7 @@ export interface CreateDomainOwnershipVerifyResponseDataVerification {
 export type CreateDomainOwnershipVerifyResponseDataStatus = "unverified" | "verified" | "expiring";
 export interface CreateDomainOwnershipVerifyResponseData {
   id: string;
-  type: string;
+  type: CreateDomainOwnershipVerifyResponseDataType;
   /** The workspace the domain ownership belongs to. */
   workspaceId: string;
   domain: string;
@@ -447,6 +453,7 @@ export interface CreateDomainOwnershipVerifyResponse {
 export interface CreateDomainRetryRequest {
   domainId: string;
 }
+export type CreateDomainRetryResponseDataType = "custom-domain";
 export type CreateDomainRetryResponseDataStatus =
   | "pending_dns"
   | "verifying"
@@ -456,8 +463,9 @@ export type CreateDomainRetryResponseDataStatus =
   | "failed"
   | "removing";
 export type CreateDomainRetryResponseDataFailureCategory = "dns" | "acme" | "storage" | "unknown";
+export type CreateDomainRetryResponseDataDnsRecordsItemType = "CNAME";
 export interface CreateDomainRetryResponseDataDnsRecordsItem {
-  type: string;
+  type: CreateDomainRetryResponseDataDnsRecordsItemType;
   name: string;
   value: string;
   ttl: number | null;
@@ -466,7 +474,7 @@ export type CreateDomainRetryResponseDataDnsRecordsList =
   Array<CreateDomainRetryResponseDataDnsRecordsItem>;
 export interface CreateDomainRetryResponseData {
   id: string;
-  type: string;
+  type: CreateDomainRetryResponseDataType;
   url: string;
   hostname: string;
   appId: string;
@@ -493,10 +501,11 @@ export interface CreateEnvironmentVariableRequest {
   key: string;
   value: string;
 }
+export type CreateEnvironmentVariableResponseDataType = "environment-variable";
 export type CreateEnvironmentVariableResponseDataClass = "production" | "preview";
 export interface CreateEnvironmentVariableResponseData {
   id: string;
-  type: string;
+  type: CreateEnvironmentVariableResponseDataType;
   url: string;
   projectId: string;
   branchId: string | null;
@@ -515,6 +524,7 @@ export interface CreateProjectBranchRequest {
   gitName: string;
   isDefault?: boolean | undefined;
 }
+export type CreateProjectBranchResponseDataType = "branch";
 export type CreateProjectBranchResponseDataRole = "production" | "preview";
 /** Thin reference to the parent Project. Member resources are intentionally NOT inlined -- list /v1/databases?branchId=<br_xxx> or /v1/apps?branchId=<br_xxx> instead (see API design principles "Flat and Hierarchical Coexistence"). */
 export interface CreateProjectBranchResponseDataProject {
@@ -530,7 +540,7 @@ export interface CreateProjectBranchResponseDataVariableGroup {
 }
 export interface CreateProjectBranchResponseData {
   id: string;
-  type: string;
+  type: CreateProjectBranchResponseDataType;
   url: string;
   gitName: string;
   isDefault: boolean;
@@ -571,9 +581,10 @@ export interface CreateScmInstallationsInstallIntentRequest {
   workspaceId: string;
   repository?: string | undefined;
 }
+export type CreateScmInstallationsInstallIntentResponseDataType = "install-intent";
 export type CreateScmInstallationsInstallIntentResponseDataProvider = "github";
 export interface CreateScmInstallationsInstallIntentResponseData {
-  type: string;
+  type: CreateScmInstallationsInstallIntentResponseDataType;
   provider: CreateScmInstallationsInstallIntentResponseDataProvider;
   workspaceId: string;
   installUrl: string;
@@ -600,13 +611,14 @@ export interface CreateServiceRequest {
   /** Declared identity of the resource, unique within its branch. Set by the tool that declares the resource. */
   logicalId?: string | undefined;
 }
+export type CreateServiceResponseDataType = "app";
 export interface CreateServiceResponseDataRegion {
   id: string;
   name: string;
 }
 export interface CreateServiceResponseData {
   id: string;
-  type: string;
+  type: CreateServiceResponseDataType;
   url: string;
   name: string;
   region: CreateServiceResponseDataRegion;
@@ -624,6 +636,7 @@ export interface CreateServiceDomainRequest {
   serviceId: string;
   hostname: string;
 }
+export type CreateServiceDomainResponseDataType = "custom-domain";
 export type CreateServiceDomainResponseDataStatus =
   | "pending_dns"
   | "verifying"
@@ -633,13 +646,18 @@ export type CreateServiceDomainResponseDataStatus =
   | "failed"
   | "removing";
 export type CreateServiceDomainResponseDataFailureCategory = "dns" | "acme" | "storage" | "unknown";
-export type CreateServiceDomainResponseDataDnsRecordsItem =
-  CreateDomainRetryResponseDataDnsRecordsItem;
+export type CreateServiceDomainResponseDataDnsRecordsItemType = "CNAME";
+export interface CreateServiceDomainResponseDataDnsRecordsItem {
+  type: CreateServiceDomainResponseDataDnsRecordsItemType;
+  name: string;
+  value: string;
+  ttl: number | null;
+}
 export type CreateServiceDomainResponseDataDnsRecordsList =
-  Array<CreateDomainRetryResponseDataDnsRecordsItem>;
+  Array<CreateServiceDomainResponseDataDnsRecordsItem>;
 export interface CreateServiceDomainResponseData {
   id: string;
-  type: string;
+  type: CreateServiceDomainResponseDataType;
   url: string;
   hostname: string;
   appId: string;
@@ -690,6 +708,7 @@ export interface CreateServiceUrlRequest {
   /** Whether to create a domain ownership for the exact hostname when no verified one covers it. Defaults to `false`: only the RoutingUrl is created or changed, and the workspace's domain ownerships stay as they are. With `true`, a create, or an update that changes the hostname, the service or `logicalId`, also creates that domain ownership if it does not exist, and looks up its TXT record. An update that sends only `true` does the same: it creates that domain ownership when no verified one covers the hostname and none exists for the exact hostname, and otherwise changes nothing. */
   createDomainOwnership?: boolean | undefined;
 }
+export type CreateServiceUrlResponseDataType = "routingUrl";
 /** `pending` until every condition is met, then `active`. An active RoutingUrl stays active when its service's live deployment changes. It goes back to `pending` when its hostname changes, its service is deleted, or no covering domain ownership keeps its ownership met. It records that the hostname went live; `state` says what it does now. */
 export type CreateServiceUrlResponseDataStatus = "pending" | "active";
 /** What the hostname is doing now, in one value, worked out on read from what is stored. No part of the platform acts on it: it is for choosing what to show and what to wait for. It can differ from `status`, which records that the hostname once went live. To wait for the hostname to serve, wait for `active`. The first that applies is the state: - `no_domain_ownership`: no domain ownership in the workspace covers the hostname, so nothing looks up a TXT record for it. Create one with `PATCH /v1/urls/{id}` and `createDomainOwnership: true`, or with `POST /v1/workspaces/{workspaceId}/domain-ownerships`. `POST /v1/urls/{id}/check` creates none. - `not_verified`: the hostname's ownership is not met. Publish the TXT record in `records`, then call `POST /v1/urls/{id}/check`. - `no_service`: the hostname's service is deleted. - `no_live_deployment`: the service has no live deployment. Deploy the service, or promote one of its deployments. - `update_failed`: the last attempt to bring the hostname up to date failed, and it is retried. - `in_use_elsewhere`: another RoutingUrl, which can be on the same service, holds this hostname. `heldBy` names its service when you can access its workspace, and says "held by another workspace" otherwise. This RoutingUrl takes the hostname over with no action once the other one gives it up. - `waiting_for_dns`: the hostname's DNS does not point where it should. Publish the CNAME record in `records`, then call `POST /v1/urls/{id}/check`. - `provisioning_certificate`: the hostname's certificate is being issued. - `certificate_failed`: the certificate could not be issued. When the hostname's DNS is why, `customDomain.failureReason` says so; `POST /v1/urls/{id}/check` retries it. - `updating`: the hostname is being brought up to date, for example onto the service's new live deployment, or waits until `certificateLimitResetsAt` for the workspace's hourly certificate limit. - `active`: the hostname serves the service's live deployment with an active certificate. */
@@ -782,7 +801,7 @@ export interface CreateServiceUrlResponseDataSwitchboardDns {
 }
 export interface CreateServiceUrlResponseData {
   id: string;
-  type: string;
+  type: CreateServiceUrlResponseDataType;
   branchId: string;
   /** Null once the service is deleted. */
   serviceId: string | null;
@@ -817,23 +836,25 @@ export interface CreateServiceUrlResponseData {
 export interface CreateServiceUrlResponse {
   data: CreateServiceUrlResponseData;
 }
+export type CreateSourceRepositoryRequestProvider = "github";
 /** What deploys each push. `prisma` (the default): Prisma Builds builds and deploys it, and the repository needs no workflow. `github_actions`: the repository's own workflow running prisma/cloud-deploy-action deploys it. */
 export type CreateSourceRepositoryRequestBuilder = "prisma" | "github_actions";
 export interface CreateSourceRepositoryRequest {
   projectId: string;
-  provider: string;
+  provider: CreateSourceRepositoryRequestProvider | (string & {});
   providerRepositoryId: number;
   /** Optional SCM installation ID to use for linking. When omitted, the API auto-picks the workspace's installation. */
   installationId?: string | undefined;
   /** What deploys each push. `prisma` (the default): Prisma Builds builds and deploys it, and the repository needs no workflow. `github_actions`: the repository's own workflow running prisma/cloud-deploy-action deploys it. */
   builder?: CreateSourceRepositoryRequestBuilder | (string & {}) | undefined;
 }
+export type CreateSourceRepositoryResponseDataType = "source-repository";
 export type CreateSourceRepositoryResponseDataProvider = "github";
 export type CreateSourceRepositoryResponseDataStatus = "active" | "archived";
 export type CreateSourceRepositoryResponseDataBuilder = "prisma" | "github_actions";
 export interface CreateSourceRepositoryResponseData {
   id: string;
-  type: string;
+  type: CreateSourceRepositoryResponseDataType;
   url: string;
   repoId: number;
   provider: CreateSourceRepositoryResponseDataProvider;
@@ -854,6 +875,7 @@ export interface CreateSourceRepositoryResponse {
 export interface CreateUrlCheckRequest {
   id: string;
 }
+export type CreateUrlCheckResponseDataType = "routingUrl";
 /** `pending` until every condition is met, then `active`. An active RoutingUrl stays active when its service's live deployment changes. It goes back to `pending` when its hostname changes, its service is deleted, or no covering domain ownership keeps its ownership met. It records that the hostname went live; `state` says what it does now. */
 export type CreateUrlCheckResponseDataStatus = "pending" | "active";
 /** What the hostname is doing now, in one value, worked out on read from what is stored. No part of the platform acts on it: it is for choosing what to show and what to wait for. It can differ from `status`, which records that the hostname once went live. To wait for the hostname to serve, wait for `active`. The first that applies is the state: - `no_domain_ownership`: no domain ownership in the workspace covers the hostname, so nothing looks up a TXT record for it. Create one with `PATCH /v1/urls/{id}` and `createDomainOwnership: true`, or with `POST /v1/workspaces/{workspaceId}/domain-ownerships`. `POST /v1/urls/{id}/check` creates none. - `not_verified`: the hostname's ownership is not met. Publish the TXT record in `records`, then call `POST /v1/urls/{id}/check`. - `no_service`: the hostname's service is deleted. - `no_live_deployment`: the service has no live deployment. Deploy the service, or promote one of its deployments. - `update_failed`: the last attempt to bring the hostname up to date failed, and it is retried. - `in_use_elsewhere`: another RoutingUrl, which can be on the same service, holds this hostname. `heldBy` names its service when you can access its workspace, and says "held by another workspace" otherwise. This RoutingUrl takes the hostname over with no action once the other one gives it up. - `waiting_for_dns`: the hostname's DNS does not point where it should. Publish the CNAME record in `records`, then call `POST /v1/urls/{id}/check`. - `provisioning_certificate`: the hostname's certificate is being issued. - `certificate_failed`: the certificate could not be issued. When the hostname's DNS is why, `customDomain.failureReason` says so; `POST /v1/urls/{id}/check` retries it. - `updating`: the hostname is being brought up to date, for example onto the service's new live deployment, or waits until `certificateLimitResetsAt` for the workspace's hourly certificate limit. - `active`: the hostname serves the service's live deployment with an active certificate. */
@@ -934,7 +956,7 @@ export interface CreateUrlCheckResponseDataCustomDomain {
 export type CreateUrlCheckResponseDataSwitchboardDns = CreateServiceUrlResponseDataSwitchboardDns;
 export interface CreateUrlCheckResponseData {
   id: string;
-  type: string;
+  type: CreateUrlCheckResponseDataType;
   branchId: string;
   /** Null once the service is deleted. */
   serviceId: string | null;
@@ -972,9 +994,10 @@ export interface CreateUrlCheckResponse {
 export interface CreateWorkspaceRequest {
   displayName?: string | undefined;
 }
+export type CreateWorkspaceResponseDataType = "workspace";
 export interface CreateWorkspaceResponseData {
   id: string;
-  type: string;
+  type: CreateWorkspaceResponseDataType;
   url: string;
   name: string;
   createdAt: string;
@@ -987,8 +1010,17 @@ export interface CreateWorkspaceDomainOwnershipRequest {
   /** An exact hostname such as `shop.example.com`, or a wildcard such as `*.example.com`. */
   domain: string;
 }
-export type CreateWorkspaceDomainOwnershipResponseDataVerification =
-  CreateDomainOwnershipVerifyResponseDataVerification;
+export type CreateWorkspaceDomainOwnershipResponseDataType = "domainOwnership";
+export type CreateWorkspaceDomainOwnershipResponseDataVerificationType = "TXT";
+export interface CreateWorkspaceDomainOwnershipResponseDataVerification {
+  type: CreateWorkspaceDomainOwnershipResponseDataVerificationType;
+  /** DNS record name to publish. */
+  name: string;
+  /** DNS record value to publish. */
+  value: string;
+  /** Suggested TTL in seconds. */
+  ttl: number;
+}
 /** `verified` when the last answer from DNS carried the workspace's value. `expiring` when a verified domain ownership's record was no longer found: hostnames already serving under it keep serving, and it does not let a new or changed hostname serve. Publishing the record makes it `verified` again. The first lookup at or after `expiresAt` that still finds no value makes it `unverified`. `unverified` otherwise, including when a lookup found another workspace's value and not this workspace's. A lookup that gets no answer changes no status. */
 export type CreateWorkspaceDomainOwnershipResponseDataStatus =
   | "unverified"
@@ -996,11 +1028,11 @@ export type CreateWorkspaceDomainOwnershipResponseDataStatus =
   | "expiring";
 export interface CreateWorkspaceDomainOwnershipResponseData {
   id: string;
-  type: string;
+  type: CreateWorkspaceDomainOwnershipResponseDataType;
   /** The workspace the domain ownership belongs to. */
   workspaceId: string;
   domain: string;
-  verification: CreateDomainOwnershipVerifyResponseDataVerification;
+  verification: CreateWorkspaceDomainOwnershipResponseDataVerification;
   /** `verified` when the last answer from DNS carried the workspace's value. `expiring` when a verified domain ownership's record was no longer found: hostnames already serving under it keep serving, and it does not let a new or changed hostname serve. Publishing the record makes it `verified` again. The first lookup at or after `expiresAt` that still finds no value makes it `unverified`. `unverified` otherwise, including when a lookup found another workspace's value and not this workspace's. A lookup that gets no answer changes no status. */
   status: CreateWorkspaceDomainOwnershipResponseDataStatus;
   /** The deadline to publish the record, if the status is `expiring`. The status becomes `unverified` at the first lookup at or after this time that still finds no value, so it can stay `expiring` for a while after it. Null otherwise. */
@@ -1071,6 +1103,7 @@ export interface DeleteUrlResponse {}
 export interface GetBranchRequest {
   branchId: string;
 }
+export type GetBranchResponseDataType = "branch";
 export type GetBranchResponseDataRole = "production" | "preview";
 /** Thin reference to the parent Project. Member resources are intentionally NOT inlined -- list /v1/databases?branchId=<br_xxx> or /v1/apps?branchId=<br_xxx> instead (see API design principles "Flat and Hierarchical Coexistence"). */
 export type GetBranchResponseDataProject = CreateProjectBranchResponseDataProject;
@@ -1082,7 +1115,7 @@ export interface GetBranchResponseDataVariableGroup {
 }
 export interface GetBranchResponseData {
   id: string;
-  type: string;
+  type: GetBranchResponseDataType;
   url: string;
   gitName: string;
   isDefault: boolean;
@@ -1257,6 +1290,7 @@ export interface GetBuildsResponse {
 export interface GetDeploymentRequest {
   deploymentId: string;
 }
+export type GetDeploymentResponseDataType = "deployment";
 /** Environment variable names present on this compute version. Values are always redacted as "[redacted]" and must not be treated as deployed secret values. */
 export type GetDeploymentResponseDataEnvVarsMap = { [key: string]: string | undefined };
 export interface GetDeploymentResponseDataPortMapping {
@@ -1264,7 +1298,7 @@ export interface GetDeploymentResponseDataPortMapping {
 }
 export interface GetDeploymentResponseData {
   id: string;
-  type: string;
+  type: GetDeploymentResponseDataType;
   url: string;
   serviceId: string;
   foundryVersionId: string;
@@ -1373,6 +1407,7 @@ export interface GetDeploymentMetricsResponse {
 export interface GetDomainRequest {
   domainId: string;
 }
+export type GetDomainResponseDataType = "custom-domain";
 export type GetDomainResponseDataStatus =
   | "pending_dns"
   | "verifying"
@@ -1382,12 +1417,17 @@ export type GetDomainResponseDataStatus =
   | "failed"
   | "removing";
 export type GetDomainResponseDataFailureCategory = "dns" | "acme" | "storage" | "unknown";
-export type GetDomainResponseDataDnsRecordsItem = CreateDomainRetryResponseDataDnsRecordsItem;
-export type GetDomainResponseDataDnsRecordsList =
-  Array<CreateDomainRetryResponseDataDnsRecordsItem>;
+export type GetDomainResponseDataDnsRecordsItemType = "CNAME";
+export interface GetDomainResponseDataDnsRecordsItem {
+  type: GetDomainResponseDataDnsRecordsItemType;
+  name: string;
+  value: string;
+  ttl: number | null;
+}
+export type GetDomainResponseDataDnsRecordsList = Array<GetDomainResponseDataDnsRecordsItem>;
 export interface GetDomainResponseData {
   id: string;
-  type: string;
+  type: GetDomainResponseDataType;
   url: string;
   hostname: string;
   appId: string;
@@ -1409,17 +1449,26 @@ export interface GetDomainResponse {
 export interface GetDomainOwnershipRequest {
   domainOwnershipId: string;
 }
-export type GetDomainOwnershipResponseDataVerification =
-  CreateDomainOwnershipVerifyResponseDataVerification;
+export type GetDomainOwnershipResponseDataType = "domainOwnership";
+export type GetDomainOwnershipResponseDataVerificationType = "TXT";
+export interface GetDomainOwnershipResponseDataVerification {
+  type: GetDomainOwnershipResponseDataVerificationType;
+  /** DNS record name to publish. */
+  name: string;
+  /** DNS record value to publish. */
+  value: string;
+  /** Suggested TTL in seconds. */
+  ttl: number;
+}
 /** `verified` when the last answer from DNS carried the workspace's value. `expiring` when a verified domain ownership's record was no longer found: hostnames already serving under it keep serving, and it does not let a new or changed hostname serve. Publishing the record makes it `verified` again. The first lookup at or after `expiresAt` that still finds no value makes it `unverified`. `unverified` otherwise, including when a lookup found another workspace's value and not this workspace's. A lookup that gets no answer changes no status. */
 export type GetDomainOwnershipResponseDataStatus = "unverified" | "verified" | "expiring";
 export interface GetDomainOwnershipResponseData {
   id: string;
-  type: string;
+  type: GetDomainOwnershipResponseDataType;
   /** The workspace the domain ownership belongs to. */
   workspaceId: string;
   domain: string;
-  verification: CreateDomainOwnershipVerifyResponseDataVerification;
+  verification: GetDomainOwnershipResponseDataVerification;
   /** `verified` when the last answer from DNS carried the workspace's value. `expiring` when a verified domain ownership's record was no longer found: hostnames already serving under it keep serving, and it does not let a new or changed hostname serve. Publishing the record makes it `verified` again. The first lookup at or after `expiresAt` that still finds no value makes it `unverified`. `unverified` otherwise, including when a lookup found another workspace's value and not this workspace's. A lookup that gets no answer changes no status. */
   status: GetDomainOwnershipResponseDataStatus;
   /** The deadline to publish the record, if the status is `expiring`. The status becomes `unverified` at the first lookup at or after this time that still finds no value, so it can stay `expiring` for a while after it. Null otherwise. */
@@ -1438,10 +1487,11 @@ export interface GetDomainOwnershipResponse {
 export interface GetEnvironmentVariableRequest {
   envVarId: string;
 }
+export type GetEnvironmentVariableResponseDataType = "environment-variable";
 export type GetEnvironmentVariableResponseDataClass = "production" | "preview";
 export interface GetEnvironmentVariableResponseData {
   id: string;
-  type: string;
+  type: GetEnvironmentVariableResponseDataType;
   url: string;
   projectId: string;
   branchId: string | null;
@@ -1466,10 +1516,11 @@ export interface GetEnvironmentVariablesRequest {
   key?: string | undefined;
   branchId?: string | undefined;
 }
+export type GetEnvironmentVariablesResponseDataItemType = "environment-variable";
 export type GetEnvironmentVariablesResponseDataItemClass = "production" | "preview";
 export interface GetEnvironmentVariablesResponseDataItem {
   id: string;
-  type: string;
+  type: GetEnvironmentVariablesResponseDataItemType;
   url: string;
   projectId: string;
   branchId: string | null;
@@ -1608,6 +1659,7 @@ export interface GetProjectBranchUrlsRequest {
   /** Declared identity of the resource, unique within its branch. Set by the tool that declares the resource. */
   logicalId?: string | undefined;
 }
+export type GetProjectBranchUrlsResponseDataItemType = "routingUrl";
 /** `pending` until every condition is met, then `active`. An active RoutingUrl stays active when its service's live deployment changes. It goes back to `pending` when its hostname changes, its service is deleted, or no covering domain ownership keeps its ownership met. It records that the hostname went live; `state` says what it does now. */
 export type GetProjectBranchUrlsResponseDataItemStatus = "pending" | "active";
 /** What the hostname is doing now, in one value, worked out on read from what is stored. No part of the platform acts on it: it is for choosing what to show and what to wait for. It can differ from `status`, which records that the hostname once went live. To wait for the hostname to serve, wait for `active`. The first that applies is the state: - `no_domain_ownership`: no domain ownership in the workspace covers the hostname, so nothing looks up a TXT record for it. Create one with `PATCH /v1/urls/{id}` and `createDomainOwnership: true`, or with `POST /v1/workspaces/{workspaceId}/domain-ownerships`. `POST /v1/urls/{id}/check` creates none. - `not_verified`: the hostname's ownership is not met. Publish the TXT record in `records`, then call `POST /v1/urls/{id}/check`. - `no_service`: the hostname's service is deleted. - `no_live_deployment`: the service has no live deployment. Deploy the service, or promote one of its deployments. - `update_failed`: the last attempt to bring the hostname up to date failed, and it is retried. - `in_use_elsewhere`: another RoutingUrl, which can be on the same service, holds this hostname. `heldBy` names its service when you can access its workspace, and says "held by another workspace" otherwise. This RoutingUrl takes the hostname over with no action once the other one gives it up. - `waiting_for_dns`: the hostname's DNS does not point where it should. Publish the CNAME record in `records`, then call `POST /v1/urls/{id}/check`. - `provisioning_certificate`: the hostname's certificate is being issued. - `certificate_failed`: the certificate could not be issued. When the hostname's DNS is why, `customDomain.failureReason` says so; `POST /v1/urls/{id}/check` retries it. - `updating`: the hostname is being brought up to date, for example onto the service's new live deployment, or waits until `certificateLimitResetsAt` for the workspace's hourly certificate limit. - `active`: the hostname serves the service's live deployment with an active certificate. */
@@ -1706,7 +1758,7 @@ export type GetProjectBranchUrlsResponseDataItemSwitchboardDns =
   CreateServiceUrlResponseDataSwitchboardDns;
 export interface GetProjectBranchUrlsResponseDataItem {
   id: string;
-  type: string;
+  type: GetProjectBranchUrlsResponseDataItemType;
   branchId: string;
   /** Null once the service is deleted. */
   serviceId: string | null;
@@ -1754,10 +1806,11 @@ export interface GetScmInstallationRepositoriesRequest {
   /** Maximum repositories to return (default and max 100). */
   limit?: number | undefined;
 }
+export type GetScmInstallationRepositoriesResponseDataItemType = "scm-repository";
 export interface GetScmInstallationRepositoriesResponseDataItem {
   /** Numeric repository ID assigned by the SCM provider */
   id: number;
-  type: string;
+  type: GetScmInstallationRepositoriesResponseDataItemType;
   /** Full repository name, e.g. "octocat/hello" */
   fullName: string;
   defaultBranch: string;
@@ -1781,11 +1834,12 @@ export interface GetScmInstallationsRequest {
   workspaceId: string;
   repository?: string | undefined;
 }
+export type GetScmInstallationsResponseDataItemType = "scm-installation";
 export type GetScmInstallationsResponseDataItemProvider = "github";
 export type GetScmInstallationsResponseDataItemAccountType = "user" | "organization";
 export interface GetScmInstallationsResponseDataItem {
   id: string;
-  type: string;
+  type: GetScmInstallationsResponseDataItemType;
   url: string;
   provider: GetScmInstallationsResponseDataItemProvider;
   /** Numeric installation ID assigned by the SCM provider */
@@ -1808,10 +1862,23 @@ export interface GetScmInstallationsResponse {
 export interface GetServiceRequest {
   serviceId: string;
 }
+export type GetServiceResponseDataType = "app";
 export type GetServiceResponseDataRegion = CreateServiceResponseDataRegion;
-export type GetServiceResponseData = CreateServiceResponseData;
+export interface GetServiceResponseData {
+  id: string;
+  type: GetServiceResponseDataType;
+  url: string;
+  name: string;
+  region: CreateServiceResponseDataRegion;
+  projectId: string;
+  branchId: string | null;
+  latestDeploymentId: string | null;
+  appEndpointDomain: string;
+  createdAt: string;
+  logicalId: string | null;
+}
 export interface GetServiceResponse {
-  data: CreateServiceResponseData;
+  data: GetServiceResponseData;
 }
 export interface GetServiceDeploymentsRequest {
   serviceId: string;
@@ -1820,9 +1887,10 @@ export interface GetServiceDeploymentsRequest {
   /** Page size, from 1 to 1000. The default is 100. */
   limit?: number | undefined;
 }
+export type GetServiceDeploymentsResponseDataItemType = "deployment";
 export interface GetServiceDeploymentsResponseDataItem {
   id: string;
-  type: string;
+  type: GetServiceDeploymentsResponseDataItemType;
   url: string;
   serviceId: string;
   foundryVersionId: string;
@@ -1837,6 +1905,7 @@ export interface GetServiceDeploymentsResponse {
 export interface GetServiceDomainsRequest {
   serviceId: string;
 }
+export type GetServiceDomainsResponseDataItemType = "custom-domain";
 export type GetServiceDomainsResponseDataItemStatus =
   | "pending_dns"
   | "verifying"
@@ -1850,13 +1919,18 @@ export type GetServiceDomainsResponseDataItemFailureCategory =
   | "acme"
   | "storage"
   | "unknown";
-export type GetServiceDomainsResponseDataItemDnsRecordsItem =
-  CreateDomainRetryResponseDataDnsRecordsItem;
+export type GetServiceDomainsResponseDataItemDnsRecordsItemType = "CNAME";
+export interface GetServiceDomainsResponseDataItemDnsRecordsItem {
+  type: GetServiceDomainsResponseDataItemDnsRecordsItemType;
+  name: string;
+  value: string;
+  ttl: number | null;
+}
 export type GetServiceDomainsResponseDataItemDnsRecordsList =
-  Array<CreateDomainRetryResponseDataDnsRecordsItem>;
+  Array<GetServiceDomainsResponseDataItemDnsRecordsItem>;
 export interface GetServiceDomainsResponseDataItem {
   id: string;
-  type: string;
+  type: GetServiceDomainsResponseDataItemType;
   url: string;
   hostname: string;
   appId: string;
@@ -1890,9 +1964,22 @@ export interface GetServicesRequest {
   branchId?: GetServicesRequestBranchId | undefined;
   branchGitName?: string | undefined;
 }
+export type GetServicesResponseDataItemType = "app";
 export type GetServicesResponseDataItemRegion = CreateServiceResponseDataRegion;
-export type GetServicesResponseDataItem = CreateServiceResponseData;
-export type GetServicesResponseDataList = Array<CreateServiceResponseData>;
+export interface GetServicesResponseDataItem {
+  id: string;
+  type: GetServicesResponseDataItemType;
+  url: string;
+  name: string;
+  region: CreateServiceResponseDataRegion;
+  projectId: string;
+  branchId: string | null;
+  latestDeploymentId: string | null;
+  appEndpointDomain: string;
+  createdAt: string;
+  logicalId: string | null;
+}
+export type GetServicesResponseDataList = Array<GetServicesResponseDataItem>;
 export type GetServicesResponsePagination = GetBuildsResponsePagination;
 export interface GetServicesResponse {
   data: GetServicesResponseDataList;
@@ -1901,6 +1988,7 @@ export interface GetServicesResponse {
 export interface GetServiceUrlsRequest {
   serviceId: string;
 }
+export type GetServiceUrlsResponseDataItemType = "routingUrl";
 /** `pending` until every condition is met, then `active`. An active RoutingUrl stays active when its service's live deployment changes. It goes back to `pending` when its hostname changes, its service is deleted, or no covering domain ownership keeps its ownership met. It records that the hostname went live; `state` says what it does now. */
 export type GetServiceUrlsResponseDataItemStatus = "pending" | "active";
 /** What the hostname is doing now, in one value, worked out on read from what is stored. No part of the platform acts on it: it is for choosing what to show and what to wait for. It can differ from `status`, which records that the hostname once went live. To wait for the hostname to serve, wait for `active`. The first that applies is the state: - `no_domain_ownership`: no domain ownership in the workspace covers the hostname, so nothing looks up a TXT record for it. Create one with `PATCH /v1/urls/{id}` and `createDomainOwnership: true`, or with `POST /v1/workspaces/{workspaceId}/domain-ownerships`. `POST /v1/urls/{id}/check` creates none. - `not_verified`: the hostname's ownership is not met. Publish the TXT record in `records`, then call `POST /v1/urls/{id}/check`. - `no_service`: the hostname's service is deleted. - `no_live_deployment`: the service has no live deployment. Deploy the service, or promote one of its deployments. - `update_failed`: the last attempt to bring the hostname up to date failed, and it is retried. - `in_use_elsewhere`: another RoutingUrl, which can be on the same service, holds this hostname. `heldBy` names its service when you can access its workspace, and says "held by another workspace" otherwise. This RoutingUrl takes the hostname over with no action once the other one gives it up. - `waiting_for_dns`: the hostname's DNS does not point where it should. Publish the CNAME record in `records`, then call `POST /v1/urls/{id}/check`. - `provisioning_certificate`: the hostname's certificate is being issued. - `certificate_failed`: the certificate could not be issued. When the hostname's DNS is why, `customDomain.failureReason` says so; `POST /v1/urls/{id}/check` retries it. - `updating`: the hostname is being brought up to date, for example onto the service's new live deployment, or waits until `certificateLimitResetsAt` for the workspace's hourly certificate limit. - `active`: the hostname serves the service's live deployment with an active certificate. */
@@ -1984,7 +2072,7 @@ export type GetServiceUrlsResponseDataItemSwitchboardDns =
   CreateServiceUrlResponseDataSwitchboardDns;
 export interface GetServiceUrlsResponseDataItem {
   id: string;
-  type: string;
+  type: GetServiceUrlsResponseDataItemType;
   branchId: string;
   /** Null once the service is deleted. */
   serviceId: string | null;
@@ -2029,12 +2117,13 @@ export interface GetSourceRepositoriesRequest {
   limit?: number | undefined;
   projectId: string;
 }
+export type GetSourceRepositoriesResponseDataItemType = "source-repository";
 export type GetSourceRepositoriesResponseDataItemProvider = "github";
 export type GetSourceRepositoriesResponseDataItemStatus = "active" | "archived";
 export type GetSourceRepositoriesResponseDataItemBuilder = "prisma" | "github_actions";
 export interface GetSourceRepositoriesResponseDataItem {
   id: string;
-  type: string;
+  type: GetSourceRepositoriesResponseDataItemType;
   url: string;
   repoId: number;
   provider: GetSourceRepositoriesResponseDataItemProvider;
@@ -2058,12 +2147,13 @@ export interface GetSourceRepositoriesResponse {
 export interface GetSourceRepositoryRequest {
   id: string;
 }
+export type GetSourceRepositoryResponseDataType = "source-repository";
 export type GetSourceRepositoryResponseDataProvider = "github";
 export type GetSourceRepositoryResponseDataStatus = "active" | "archived";
 export type GetSourceRepositoryResponseDataBuilder = "prisma" | "github_actions";
 export interface GetSourceRepositoryResponseData {
   id: string;
-  type: string;
+  type: GetSourceRepositoryResponseDataType;
   url: string;
   repoId: number;
   provider: GetSourceRepositoryResponseDataProvider;
@@ -2084,6 +2174,7 @@ export interface GetSourceRepositoryResponse {
 export interface GetUrlRequest {
   id: string;
 }
+export type GetUrlResponseDataType = "routingUrl";
 /** `pending` until every condition is met, then `active`. An active RoutingUrl stays active when its service's live deployment changes. It goes back to `pending` when its hostname changes, its service is deleted, or no covering domain ownership keeps its ownership met. It records that the hostname went live; `state` says what it does now. */
 export type GetUrlResponseDataStatus = "pending" | "active";
 /** What the hostname is doing now, in one value, worked out on read from what is stored. No part of the platform acts on it: it is for choosing what to show and what to wait for. It can differ from `status`, which records that the hostname once went live. To wait for the hostname to serve, wait for `active`. The first that applies is the state: - `no_domain_ownership`: no domain ownership in the workspace covers the hostname, so nothing looks up a TXT record for it. Create one with `PATCH /v1/urls/{id}` and `createDomainOwnership: true`, or with `POST /v1/workspaces/{workspaceId}/domain-ownerships`. `POST /v1/urls/{id}/check` creates none. - `not_verified`: the hostname's ownership is not met. Publish the TXT record in `records`, then call `POST /v1/urls/{id}/check`. - `no_service`: the hostname's service is deleted. - `no_live_deployment`: the service has no live deployment. Deploy the service, or promote one of its deployments. - `update_failed`: the last attempt to bring the hostname up to date failed, and it is retried. - `in_use_elsewhere`: another RoutingUrl, which can be on the same service, holds this hostname. `heldBy` names its service when you can access its workspace, and says "held by another workspace" otherwise. This RoutingUrl takes the hostname over with no action once the other one gives it up. - `waiting_for_dns`: the hostname's DNS does not point where it should. Publish the CNAME record in `records`, then call `POST /v1/urls/{id}/check`. - `provisioning_certificate`: the hostname's certificate is being issued. - `certificate_failed`: the certificate could not be issued. When the hostname's DNS is why, `customDomain.failureReason` says so; `POST /v1/urls/{id}/check` retries it. - `updating`: the hostname is being brought up to date, for example onto the service's new live deployment, or waits until `certificateLimitResetsAt` for the workspace's hourly certificate limit. - `active`: the hostname serves the service's live deployment with an active certificate. */
@@ -2155,7 +2246,7 @@ export interface GetUrlResponseDataCustomDomain {
 export type GetUrlResponseDataSwitchboardDns = CreateServiceUrlResponseDataSwitchboardDns;
 export interface GetUrlResponseData {
   id: string;
-  type: string;
+  type: GetUrlResponseDataType;
   branchId: string;
   /** Null once the service is deleted. */
   serviceId: string | null;
@@ -2199,8 +2290,17 @@ export interface GetWorkspaceDomainOwnershipsRequest {
   /** Return only the domain ownership of this domain. */
   domain?: string | undefined;
 }
-export type GetWorkspaceDomainOwnershipsResponseDataItemVerification =
-  CreateDomainOwnershipVerifyResponseDataVerification;
+export type GetWorkspaceDomainOwnershipsResponseDataItemType = "domainOwnership";
+export type GetWorkspaceDomainOwnershipsResponseDataItemVerificationType = "TXT";
+export interface GetWorkspaceDomainOwnershipsResponseDataItemVerification {
+  type: GetWorkspaceDomainOwnershipsResponseDataItemVerificationType;
+  /** DNS record name to publish. */
+  name: string;
+  /** DNS record value to publish. */
+  value: string;
+  /** Suggested TTL in seconds. */
+  ttl: number;
+}
 /** `verified` when the last answer from DNS carried the workspace's value. `expiring` when a verified domain ownership's record was no longer found: hostnames already serving under it keep serving, and it does not let a new or changed hostname serve. Publishing the record makes it `verified` again. The first lookup at or after `expiresAt` that still finds no value makes it `unverified`. `unverified` otherwise, including when a lookup found another workspace's value and not this workspace's. A lookup that gets no answer changes no status. */
 export type GetWorkspaceDomainOwnershipsResponseDataItemStatus =
   | "unverified"
@@ -2208,11 +2308,11 @@ export type GetWorkspaceDomainOwnershipsResponseDataItemStatus =
   | "expiring";
 export interface GetWorkspaceDomainOwnershipsResponseDataItem {
   id: string;
-  type: string;
+  type: GetWorkspaceDomainOwnershipsResponseDataItemType;
   /** The workspace the domain ownership belongs to. */
   workspaceId: string;
   domain: string;
-  verification: CreateDomainOwnershipVerifyResponseDataVerification;
+  verification: GetWorkspaceDomainOwnershipsResponseDataItemVerification;
   /** `verified` when the last answer from DNS carried the workspace's value. `expiring` when a verified domain ownership's record was no longer found: hostnames already serving under it keep serving, and it does not let a new or changed hostname serve. Publishing the record makes it `verified` again. The first lookup at or after `expiresAt` that still finds no value makes it `unverified`. `unverified` otherwise, including when a lookup found another workspace's value and not this workspace's. A lookup that gets no answer changes no status. */
   status: GetWorkspaceDomainOwnershipsResponseDataItemStatus;
   /** The deadline to publish the record, if the status is `expiring`. The status becomes `unverified` at the first lookup at or after this time that still finds no value, so it can stay `expiring` for a while after it. Null otherwise. */
@@ -2237,10 +2337,18 @@ export interface GetWorkspaceDomainOwnershipsVerificationRequest {
   /** An exact hostname such as `shop.example.com`, or a wildcard such as `*.example.com`. */
   domain: string;
 }
-export type GetWorkspaceDomainOwnershipsVerificationResponseData =
-  CreateDomainOwnershipVerifyResponseDataVerification;
+export type GetWorkspaceDomainOwnershipsVerificationResponseDataType = "TXT";
+export interface GetWorkspaceDomainOwnershipsVerificationResponseData {
+  type: GetWorkspaceDomainOwnershipsVerificationResponseDataType;
+  /** DNS record name to publish. */
+  name: string;
+  /** DNS record value to publish. */
+  value: string;
+  /** Suggested TTL in seconds. */
+  ttl: number;
+}
 export interface GetWorkspaceDomainOwnershipsVerificationResponse {
-  data: CreateDomainOwnershipVerifyResponseDataVerification;
+  data: GetWorkspaceDomainOwnershipsVerificationResponseData;
 }
 export type PutBuildResourceRequestResourceType =
   | "project"
@@ -2386,6 +2494,7 @@ export interface UpdateBranchRequest {
   branchId: string;
   isDefault?: boolean | null | undefined;
 }
+export type UpdateBranchResponseDataType = "branch";
 export type UpdateBranchResponseDataRole = "production" | "preview";
 /** Thin reference to the parent Project. Member resources are intentionally NOT inlined -- list /v1/databases?branchId=<br_xxx> or /v1/apps?branchId=<br_xxx> instead (see API design principles "Flat and Hierarchical Coexistence"). */
 export type UpdateBranchResponseDataProject = CreateProjectBranchResponseDataProject;
@@ -2397,7 +2506,7 @@ export interface UpdateBranchResponseDataVariableGroup {
 }
 export interface UpdateBranchResponseData {
   id: string;
-  type: string;
+  type: UpdateBranchResponseDataType;
   url: string;
   gitName: string;
   isDefault: boolean;
@@ -2476,10 +2585,11 @@ export interface UpdateEnvironmentVariableRequest {
   envVarId: string;
   value: string;
 }
+export type UpdateEnvironmentVariableResponseDataType = "environment-variable";
 export type UpdateEnvironmentVariableResponseDataClass = "production" | "preview";
 export interface UpdateEnvironmentVariableResponseData {
   id: string;
-  type: string;
+  type: UpdateEnvironmentVariableResponseDataType;
   url: string;
   projectId: string;
   branchId: string | null;
@@ -2512,10 +2622,23 @@ export interface UpdateServiceRequest {
   branchId?: string | null | undefined;
   branchGitName?: string | null | undefined;
 }
+export type UpdateServiceResponseDataType = "app";
 export type UpdateServiceResponseDataRegion = CreateServiceResponseDataRegion;
-export type UpdateServiceResponseData = CreateServiceResponseData;
+export interface UpdateServiceResponseData {
+  id: string;
+  type: UpdateServiceResponseDataType;
+  url: string;
+  name: string;
+  region: CreateServiceResponseDataRegion;
+  projectId: string;
+  branchId: string | null;
+  latestDeploymentId: string | null;
+  appEndpointDomain: string;
+  createdAt: string;
+  logicalId: string | null;
+}
 export interface UpdateServiceResponse {
-  data: CreateServiceResponseData;
+  data: UpdateServiceResponseData;
 }
 export interface UpdateUrlRequest {
   id: string;
@@ -2528,6 +2651,7 @@ export interface UpdateUrlRequest {
   /** Whether to create a domain ownership for the exact hostname when no verified one covers it. Defaults to `false`: only the RoutingUrl is created or changed, and the workspace's domain ownerships stay as they are. With `true`, a create, or an update that changes the hostname, the service or `logicalId`, also creates that domain ownership if it does not exist, and looks up its TXT record. An update that sends only `true` does the same: it creates that domain ownership when no verified one covers the hostname and none exists for the exact hostname, and otherwise changes nothing. */
   createDomainOwnership?: boolean | undefined;
 }
+export type UpdateUrlResponseDataType = "routingUrl";
 /** `pending` until every condition is met, then `active`. An active RoutingUrl stays active when its service's live deployment changes. It goes back to `pending` when its hostname changes, its service is deleted, or no covering domain ownership keeps its ownership met. It records that the hostname went live; `state` says what it does now. */
 export type UpdateUrlResponseDataStatus = "pending" | "active";
 /** What the hostname is doing now, in one value, worked out on read from what is stored. No part of the platform acts on it: it is for choosing what to show and what to wait for. It can differ from `status`, which records that the hostname once went live. To wait for the hostname to serve, wait for `active`. The first that applies is the state: - `no_domain_ownership`: no domain ownership in the workspace covers the hostname, so nothing looks up a TXT record for it. Create one with `PATCH /v1/urls/{id}` and `createDomainOwnership: true`, or with `POST /v1/workspaces/{workspaceId}/domain-ownerships`. `POST /v1/urls/{id}/check` creates none. - `not_verified`: the hostname's ownership is not met. Publish the TXT record in `records`, then call `POST /v1/urls/{id}/check`. - `no_service`: the hostname's service is deleted. - `no_live_deployment`: the service has no live deployment. Deploy the service, or promote one of its deployments. - `update_failed`: the last attempt to bring the hostname up to date failed, and it is retried. - `in_use_elsewhere`: another RoutingUrl, which can be on the same service, holds this hostname. `heldBy` names its service when you can access its workspace, and says "held by another workspace" otherwise. This RoutingUrl takes the hostname over with no action once the other one gives it up. - `waiting_for_dns`: the hostname's DNS does not point where it should. Publish the CNAME record in `records`, then call `POST /v1/urls/{id}/check`. - `provisioning_certificate`: the hostname's certificate is being issued. - `certificate_failed`: the certificate could not be issued. When the hostname's DNS is why, `customDomain.failureReason` says so; `POST /v1/urls/{id}/check` retries it. - `updating`: the hostname is being brought up to date, for example onto the service's new live deployment, or waits until `certificateLimitResetsAt` for the workspace's hourly certificate limit. - `active`: the hostname serves the service's live deployment with an active certificate. */
@@ -2605,7 +2729,7 @@ export interface UpdateUrlResponseDataCustomDomain {
 export type UpdateUrlResponseDataSwitchboardDns = CreateServiceUrlResponseDataSwitchboardDns;
 export interface UpdateUrlResponseData {
   id: string;
-  type: string;
+  type: UpdateUrlResponseDataType;
   branchId: string;
   /** Null once the service is deleted. */
   serviceId: string | null;
@@ -2646,22 +2770,32 @@ export interface Error400Body {
   error: Error400BodyErrorList;
   data: unknown;
 }
+export type Error404BodyErrorVerificationType = "TXT";
 /** DNS record the caller must publish before retrying. Present on `domain-ownership-required` errors. */
-export type Error404BodyErrorVerification = CreateDomainOwnershipVerifyResponseDataVerification;
+export interface Error404BodyErrorVerification {
+  type: Error404BodyErrorVerificationType;
+  /** DNS record name to publish. */
+  name: string;
+  /** DNS record value to publish. */
+  value: string;
+  /** Suggested TTL in seconds. */
+  ttl: number;
+}
 export interface Error404BodyError {
   code: string;
   message: string;
   hint?: string | undefined;
   /** DNS record the caller must publish before retrying. Present on `domain-ownership-required` errors. */
-  verification?: CreateDomainOwnershipVerifyResponseDataVerification | undefined;
+  verification?: Error404BodyErrorVerification | undefined;
 }
 export interface Error404Body {
   error: Error404BodyError;
 }
+export type Error409BodyErrorCode = "app:already_exists";
 /** Which attribute of the existing app clashed. */
 export type Error409BodyErrorConflict = "name" | "logicalId";
 export interface Error409BodyError {
-  code: string;
+  code: Error409BodyErrorCode;
   message: string;
   existingAppId: string;
   name: string;
@@ -2674,15 +2808,24 @@ export interface Error409BodyError {
 export interface Error409Body {
   error: Error409BodyError;
 }
-export type Error409BodyErrorCode = "quota-exceeded" | "logical-id-taken";
+export type Error409BodyErrorCode2 = "quota-exceeded" | "logical-id-taken";
+export type Error409BodyErrorVerificationType = "TXT";
 /** DNS record the caller must publish before retrying. Present on `domain-ownership-required` errors. */
-export type Error409BodyErrorVerification = CreateDomainOwnershipVerifyResponseDataVerification;
+export interface Error409BodyErrorVerification {
+  type: Error409BodyErrorVerificationType;
+  /** DNS record name to publish. */
+  name: string;
+  /** DNS record value to publish. */
+  value: string;
+  /** Suggested TTL in seconds. */
+  ttl: number;
+}
 export interface Error409BodyError2 {
-  code: Error409BodyErrorCode;
+  code: Error409BodyErrorCode2;
   message: string;
   hint?: string | undefined;
   /** DNS record the caller must publish before retrying. Present on `domain-ownership-required` errors. */
-  verification?: CreateDomainOwnershipVerifyResponseDataVerification | undefined;
+  verification?: Error409BodyErrorVerification | undefined;
 }
 export interface Error409Body2 {
   error: Error409BodyError2;
@@ -2691,14 +2834,23 @@ export type Error422BodyErrorCode =
   | "validation-error"
   | "invalid-hostname"
   | "service-not-on-a-branch";
+export type Error422BodyErrorVerificationType = "TXT";
 /** DNS record the caller must publish before retrying. Present on `domain-ownership-required` errors. */
-export type Error422BodyErrorVerification = CreateDomainOwnershipVerifyResponseDataVerification;
+export interface Error422BodyErrorVerification {
+  type: Error422BodyErrorVerificationType;
+  /** DNS record name to publish. */
+  name: string;
+  /** DNS record value to publish. */
+  value: string;
+  /** Suggested TTL in seconds. */
+  ttl: number;
+}
 export interface Error422BodyError {
   code: Error422BodyErrorCode;
   message: string;
   hint?: string | undefined;
   /** DNS record the caller must publish before retrying. Present on `domain-ownership-required` errors. */
-  verification?: CreateDomainOwnershipVerifyResponseDataVerification | undefined;
+  verification?: Error422BodyErrorVerification | undefined;
 }
 export interface Error422Body {
   error: Error422BodyError;
@@ -2707,14 +2859,23 @@ export type Error422BodyErrorCode3 =
   | "validation-error"
   | "invalid-hostname"
   | "service-on-another-branch";
+export type Error422BodyErrorVerificationType3 = "TXT";
 /** DNS record the caller must publish before retrying. Present on `domain-ownership-required` errors. */
-export type Error422BodyErrorVerification3 = CreateDomainOwnershipVerifyResponseDataVerification;
+export interface Error422BodyErrorVerification3 {
+  type: Error422BodyErrorVerificationType3;
+  /** DNS record name to publish. */
+  name: string;
+  /** DNS record value to publish. */
+  value: string;
+  /** Suggested TTL in seconds. */
+  ttl: number;
+}
 export interface Error422BodyError3 {
   code: Error422BodyErrorCode3;
   message: string;
   hint?: string | undefined;
   /** DNS record the caller must publish before retrying. Present on `domain-ownership-required` errors. */
-  verification?: CreateDomainOwnershipVerifyResponseDataVerification | undefined;
+  verification?: Error422BodyErrorVerification3 | undefined;
 }
 export interface Error422Body3 {
   error: Error422BodyError3;

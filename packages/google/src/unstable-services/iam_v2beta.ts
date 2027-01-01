@@ -327,7 +327,7 @@ export const listPoliciesPolicies: API.PaginatedOperationMethod<
   GoogleIamV2betaListPoliciesResponse,
   ListPoliciesPoliciesError,
   GcpOpContext,
-  GoogleIamV2betaListPoliciesResponse
+  GoogleIamV2betaPolicy
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(48, __c6, 0) as any as S.Schema<ListPoliciesPoliciesRequest>,
   output: __S(50, __c6, 2) as any as S.Schema<GoogleIamV2betaListPoliciesResponse>,
@@ -337,7 +337,7 @@ export const listPoliciesPolicies: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPoliciesPolicies",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "policies" } as const,
 })) as any;
 
 export type UpdatePoliciesError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;

@@ -894,12 +894,13 @@ export type FindByIdentifierPartnersDevicesError =
   | Conflict
   | GcpOpError;
 /** Finds devices by hardware identifiers, such as IMEI. */
-export const findByIdentifierPartnersDevices: API.OperationMethod<
+export const findByIdentifierPartnersDevices: API.PaginatedOperationMethod<
   FindByIdentifierPartnersDevicesRequest,
   FindDevicesByDeviceIdentifierResponse,
   FindByIdentifierPartnersDevicesError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  Device
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(5, __c1, 1) as any as S.Schema<FindByIdentifierPartnersDevicesRequest>,
   output: __S(6, __c1, 2) as any as S.Schema<FindDevicesByDeviceIdentifierResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -908,7 +909,8 @@ export const findByIdentifierPartnersDevices: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "FindByIdentifierPartnersDevices",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "devices" } as const,
+})) as any;
 
 export type FindByOwnerPartnersDevicesError =
   | NotFound
@@ -917,12 +919,13 @@ export type FindByOwnerPartnersDevicesError =
   | Conflict
   | GcpOpError;
 /** Finds devices claimed for customers. The results only contain devices registered to the reseller that's identified by the `partnerId` argument. The customer's devices purchased from other resellers don't appear in the results. */
-export const findByOwnerPartnersDevices: API.OperationMethod<
+export const findByOwnerPartnersDevices: API.PaginatedOperationMethod<
   FindByOwnerPartnersDevicesRequest,
   FindDevicesByOwnerResponse,
   FindByOwnerPartnersDevicesError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  Device
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(18, __c4, 2) as any as S.Schema<FindByOwnerPartnersDevicesRequest>,
   output: __S(19, __c4, 3) as any as S.Schema<FindDevicesByOwnerResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
@@ -931,7 +934,8 @@ export const findByOwnerPartnersDevices: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "FindByOwnerPartnersDevices",
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "devices" } as const,
+})) as any;
 
 export type GetCustomersConfigurationsError =
   | NotFound
@@ -1043,7 +1047,7 @@ export const listCustomers: API.PaginatedOperationMethod<
   CustomerListCustomersResponse,
   ListCustomersError,
   GcpOpContext,
-  CustomerListCustomersResponse
+  Company
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(40, __c10, 0) as any as S.Schema<ListCustomersRequest>,
   output: __S(41, __c10, 1) as any as S.Schema<CustomerListCustomersResponse>,
@@ -1053,7 +1057,11 @@ export const listCustomers: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCustomers",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "customers",
+  } as const,
 })) as any;
 
 export type ListCustomersConfigurationsError =
@@ -1085,7 +1093,7 @@ export const listCustomersDevices: API.PaginatedOperationMethod<
   CustomerListDevicesResponse,
   ListCustomersDevicesError,
   GcpOpContext,
-  CustomerListDevicesResponse
+  Device
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(52, __c13, 0) as any as S.Schema<ListCustomersDevicesRequest>,
   output: __S(53, __c13, 1) as any as S.Schema<CustomerListDevicesResponse>,
@@ -1095,7 +1103,7 @@ export const listCustomersDevices: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCustomersDevices",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "devices" } as const,
 })) as any;
 
 export type ListCustomersDpcsError =
@@ -1127,7 +1135,7 @@ export const listPartnersCustomers: API.PaginatedOperationMethod<
   ListCustomersResponse,
   ListPartnersCustomersError,
   GcpOpContext,
-  ListCustomersResponse
+  Company
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(60, __c15, 0) as any as S.Schema<ListPartnersCustomersRequest>,
   output: __S(61, __c15, 1) as any as S.Schema<ListCustomersResponse>,
@@ -1137,7 +1145,11 @@ export const listPartnersCustomers: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPartnersCustomers",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "customers",
+  } as const,
 })) as any;
 
 export type ListPartnersVendorsError = NotFound | Forbidden | GcpOpError;
@@ -1147,7 +1159,7 @@ export const listPartnersVendors: API.PaginatedOperationMethod<
   ListVendorsResponse,
   ListPartnersVendorsError,
   GcpOpContext,
-  ListVendorsResponse
+  Company
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(64, __c16, 0) as any as S.Schema<ListPartnersVendorsRequest>,
   output: __S(65, __c16, 1) as any as S.Schema<ListVendorsResponse>,
@@ -1157,7 +1169,7 @@ export const listPartnersVendors: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPartnersVendors",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "vendors" } as const,
 })) as any;
 
 export type ListPartnersVendorsCustomersError = NotFound | Forbidden | GcpOpError;
@@ -1167,7 +1179,7 @@ export const listPartnersVendorsCustomers: API.PaginatedOperationMethod<
   ListVendorCustomersResponse,
   ListPartnersVendorsCustomersError,
   GcpOpContext,
-  ListVendorCustomersResponse
+  Company
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(68, __c17, 0) as any as S.Schema<ListPartnersVendorsCustomersRequest>,
   output: __S(69, __c17, 1) as any as S.Schema<ListVendorCustomersResponse>,
@@ -1177,7 +1189,11 @@ export const listPartnersVendorsCustomers: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPartnersVendorsCustomers",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "customers",
+  } as const,
 })) as any;
 
 export type MetadataPartnersDevicesError =

@@ -5128,7 +5128,7 @@ export const listProjectsAggregatedUsableSubnetworks: API.PaginatedOperationMeth
   ListUsableSubnetworksResponse,
   ListProjectsAggregatedUsableSubnetworksError,
   GcpOpContext,
-  ListUsableSubnetworksResponse
+  UsableSubnetwork
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1728, __c54, 0) as any as S.Schema<ListProjectsAggregatedUsableSubnetworksRequest>,
   output: __S(1733, __c54, 5) as any as S.Schema<ListUsableSubnetworksResponse>,
@@ -5138,7 +5138,11 @@ export const listProjectsAggregatedUsableSubnetworks: API.PaginatedOperationMeth
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsAggregatedUsableSubnetworks",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "subnetworks",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsClustersError = NotFound | Forbidden | GcpOpError;

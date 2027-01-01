@@ -186,7 +186,7 @@ export const listProjectsAndroidAppsDeliveryData: API.PaginatedOperationMethod<
   GoogleFirebaseFcmDataV1beta1ListAndroidDeliveryDataResponse,
   ListProjectsAndroidAppsDeliveryDataError,
   GcpOpContext,
-  GoogleFirebaseFcmDataV1beta1ListAndroidDeliveryDataResponse
+  GoogleFirebaseFcmDataV1beta1AndroidDeliveryData
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<ListProjectsAndroidAppsDeliveryDataRequest>,
   output: __S(
@@ -200,7 +200,11 @@ export const listProjectsAndroidAppsDeliveryData: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsAndroidAppsDeliveryData",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "androidDeliveryData",
+  } as const,
 })) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.

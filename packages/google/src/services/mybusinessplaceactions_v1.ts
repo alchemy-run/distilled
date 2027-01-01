@@ -306,7 +306,7 @@ export const listLocationsPlaceActionLinks: API.PaginatedOperationMethod<
   ListPlaceActionLinksResponse,
   ListLocationsPlaceActionLinksError,
   GcpOpContext,
-  ListPlaceActionLinksResponse
+  PlaceActionLink
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(16, __c4, 0) as any as S.Schema<ListLocationsPlaceActionLinksRequest>,
   output: __S(18, __c4, 2) as any as S.Schema<ListPlaceActionLinksResponse>,
@@ -316,7 +316,11 @@ export const listLocationsPlaceActionLinks: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListLocationsPlaceActionLinks",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "placeActionLinks",
+  } as const,
 })) as any;
 
 export type ListPlaceActionTypeMetadataError = NotFound | Forbidden | GcpOpError;
@@ -326,7 +330,7 @@ export const listPlaceActionTypeMetadata: API.PaginatedOperationMethod<
   ListPlaceActionTypeMetadataResponse,
   ListPlaceActionTypeMetadataError,
   GcpOpContext,
-  ListPlaceActionTypeMetadataResponse
+  PlaceActionTypeMetadata
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(20, __c5, 0) as any as S.Schema<ListPlaceActionTypeMetadataRequest>,
   output: __S(23, __c5, 3) as any as S.Schema<ListPlaceActionTypeMetadataResponse>,
@@ -336,7 +340,11 @@ export const listPlaceActionTypeMetadata: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPlaceActionTypeMetadata",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "placeActionTypeMetadata",
+  } as const,
 })) as any;
 
 export type PatchLocationsPlaceActionLinksError =

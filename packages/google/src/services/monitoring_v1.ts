@@ -1506,7 +1506,7 @@ export const listProjectsDashboards: API.PaginatedOperationMethod<
   ListDashboardsResponse,
   ListProjectsDashboardsError,
   GcpOpContext,
-  ListDashboardsResponse
+  Dashboard
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(128, __c4, 0) as any as S.Schema<ListProjectsDashboardsRequest>,
   output: __S(130, __c4, 2) as any as S.Schema<ListDashboardsResponse>,
@@ -1516,7 +1516,11 @@ export const listProjectsDashboards: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsDashboards",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "dashboards",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationPrometheusApiV1MetadataError = NotFound | Forbidden | GcpOpError;

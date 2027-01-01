@@ -795,7 +795,7 @@ export const listProjectsBrandsIdentityAwareProxyClients: API.PaginatedOperation
   ListIdentityAwareProxyClientsResponse,
   ListProjectsBrandsIdentityAwareProxyClientsError,
   GcpOpContext,
-  ListIdentityAwareProxyClientsResponse
+  IdentityAwareProxyClient
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<ListProjectsBrandsIdentityAwareProxyClientsRequest>,
   output: __S(194, __c6, 2) as any as S.Schema<ListIdentityAwareProxyClientsResponse>,
@@ -805,7 +805,11 @@ export const listProjectsBrandsIdentityAwareProxyClients: API.PaginatedOperation
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsBrandsIdentityAwareProxyClients",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "identityAwareProxyClients",
+  } as const,
 })) as any;
 
 export type ListProjectsIap_tunnelLocationsDestGroupsError = NotFound | Forbidden | GcpOpError;
@@ -815,7 +819,7 @@ export const listProjectsIap_tunnelLocationsDestGroups: API.PaginatedOperationMe
   ListTunnelDestGroupsResponse,
   ListProjectsIap_tunnelLocationsDestGroupsError,
   GcpOpContext,
-  ListTunnelDestGroupsResponse
+  TunnelDestGroup
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<ListProjectsIap_tunnelLocationsDestGroupsRequest>,
   output: __S(226, __c7, 2) as any as S.Schema<ListTunnelDestGroupsResponse>,
@@ -825,7 +829,11 @@ export const listProjectsIap_tunnelLocationsDestGroups: API.PaginatedOperationMe
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsIap_tunnelLocationsDestGroups",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "tunnelDestGroups",
+  } as const,
 })) as any;
 
 export type PatchProjectsIap_tunnelLocationsDestGroupsError =

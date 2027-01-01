@@ -661,7 +661,7 @@ export const listOrganizationsLocationsDataExchanges: API.PaginatedOperationMeth
   ListOrgDataExchangesResponse,
   ListOrganizationsLocationsDataExchangesError,
   GcpOpContext,
-  ListOrgDataExchangesResponse
+  DataExchange
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(16, __c2, 0) as any as S.Schema<ListOrganizationsLocationsDataExchangesRequest>,
   output: __S(25, __c3, 1) as any as S.Schema<ListOrgDataExchangesResponse>,
@@ -671,7 +671,11 @@ export const listOrganizationsLocationsDataExchanges: API.PaginatedOperationMeth
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsLocationsDataExchanges",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "dataExchanges",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsDataExchangesError = NotFound | Forbidden | GcpOpError;
@@ -681,7 +685,7 @@ export const listProjectsLocationsDataExchanges: API.PaginatedOperationMethod<
   ListDataExchangesResponse,
   ListProjectsLocationsDataExchangesError,
   GcpOpContext,
-  ListDataExchangesResponse
+  DataExchange
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(32, __c4, 0) as any as S.Schema<ListProjectsLocationsDataExchangesRequest>,
   output: __S(25, __c3, 1) as any as S.Schema<ListDataExchangesResponse>,
@@ -691,7 +695,11 @@ export const listProjectsLocationsDataExchanges: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsDataExchanges",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "dataExchanges",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsDataExchangesListingsError = NotFound | Forbidden | GcpOpError;
@@ -701,7 +709,7 @@ export const listProjectsLocationsDataExchangesListings: API.PaginatedOperationM
   ListListingsResponse,
   ListProjectsLocationsDataExchangesListingsError,
   GcpOpContext,
-  ListListingsResponse
+  Listing
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(40, __c5, 0) as any as S.Schema<ListProjectsLocationsDataExchangesListingsRequest>,
   output: __S(42, __c5, 2) as any as S.Schema<ListListingsResponse>,
@@ -711,7 +719,7 @@ export const listProjectsLocationsDataExchangesListings: API.PaginatedOperationM
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsDataExchangesListings",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "listings" } as const,
 })) as any;
 
 export type PatchProjectsLocationsDataExchangesError =

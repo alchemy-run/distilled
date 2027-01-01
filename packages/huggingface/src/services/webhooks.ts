@@ -370,7 +370,10 @@ export interface CreateWebhookResponseWebhookJobCase1 {
 export type CreateWebhookResponseWebhookJob =
   | CreateWebhookResponseWebhookJobCase0
   | CreateWebhookResponseWebhookJobCase1;
-export type CreateWebhookResponseWebhookDisabled = boolean | string;
+export type CreateWebhookResponseWebhookDisabledCase1 = "suspended-after-failure";
+export type CreateWebhookResponseWebhookDisabled =
+  | boolean
+  | CreateWebhookResponseWebhookDisabledCase1;
 export type CreateWebhookResponseWebhookWatchedItemType =
   | "dataset"
   | "model"
@@ -526,7 +529,10 @@ export interface EnableDisableWebhookResponseWebhookJobCase1 {
 export type EnableDisableWebhookResponseWebhookJob =
   | EnableDisableWebhookResponseWebhookJobCase0
   | EnableDisableWebhookResponseWebhookJobCase1;
-export type EnableDisableWebhookResponseWebhookDisabled = boolean | string;
+export type EnableDisableWebhookResponseWebhookDisabledCase1 = "suspended-after-failure";
+export type EnableDisableWebhookResponseWebhookDisabled =
+  | boolean
+  | EnableDisableWebhookResponseWebhookDisabledCase1;
 export type EnableDisableWebhookResponseWebhookWatchedItemType =
   | "dataset"
   | "model"
@@ -670,7 +676,8 @@ export interface GetWebhookResponseWebhookJobCase1 {
 export type GetWebhookResponseWebhookJob =
   | GetWebhookResponseWebhookJobCase0
   | GetWebhookResponseWebhookJobCase1;
-export type GetWebhookResponseWebhookDisabled = boolean | string;
+export type GetWebhookResponseWebhookDisabledCase1 = "suspended-after-failure";
+export type GetWebhookResponseWebhookDisabled = boolean | GetWebhookResponseWebhookDisabledCase1;
 export type GetWebhookResponseWebhookWatchedItemType =
   | "dataset"
   | "model"
@@ -814,7 +821,10 @@ export interface ListWebhooksResponseBodyItemJobCase1 {
 export type ListWebhooksResponseBodyItemJob =
   | ListWebhooksResponseBodyItemJobCase0
   | ListWebhooksResponseBodyItemJobCase1;
-export type ListWebhooksResponseBodyItemDisabled = boolean | string;
+export type ListWebhooksResponseBodyItemDisabledCase1 = "suspended-after-failure";
+export type ListWebhooksResponseBodyItemDisabled =
+  | boolean
+  | ListWebhooksResponseBodyItemDisabledCase1;
 export type ListWebhooksResponseBodyItemWatchedItemType =
   | "dataset"
   | "model"
@@ -1197,7 +1207,10 @@ export interface UpdateWebhookResponseWebhookJobCase1 {
 export type UpdateWebhookResponseWebhookJob =
   | UpdateWebhookResponseWebhookJobCase0
   | UpdateWebhookResponseWebhookJobCase1;
-export type UpdateWebhookResponseWebhookDisabled = boolean | string;
+export type UpdateWebhookResponseWebhookDisabledCase1 = "suspended-after-failure";
+export type UpdateWebhookResponseWebhookDisabled =
+  | boolean
+  | UpdateWebhookResponseWebhookDisabledCase1;
 export type UpdateWebhookResponseWebhookWatchedItemType =
   | "dataset"
   | "model"

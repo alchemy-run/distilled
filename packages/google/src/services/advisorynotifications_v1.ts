@@ -384,7 +384,7 @@ export const listOrganizationsLocationsNotifications: API.PaginatedOperationMeth
   GoogleCloudAdvisorynotificationsV1ListNotificationsResponse,
   ListOrganizationsLocationsNotificationsError,
   GcpOpContext,
-  GoogleCloudAdvisorynotificationsV1ListNotificationsResponse
+  GoogleCloudAdvisorynotificationsV1Notification
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(128, __c8, 0) as any as S.Schema<ListOrganizationsLocationsNotificationsRequest>,
   output: __S(
@@ -398,7 +398,11 @@ export const listOrganizationsLocationsNotifications: API.PaginatedOperationMeth
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsLocationsNotifications",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "notifications",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsNotificationsError = NotFound | Forbidden | GcpOpError;
@@ -408,7 +412,7 @@ export const listProjectsLocationsNotifications: API.PaginatedOperationMethod<
   GoogleCloudAdvisorynotificationsV1ListNotificationsResponse,
   ListProjectsLocationsNotificationsError,
   GcpOpContext,
-  GoogleCloudAdvisorynotificationsV1ListNotificationsResponse
+  GoogleCloudAdvisorynotificationsV1Notification
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(160, __c10, 0) as any as S.Schema<ListProjectsLocationsNotificationsRequest>,
   output: __S(
@@ -422,7 +426,11 @@ export const listProjectsLocationsNotifications: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsNotifications",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "notifications",
+  } as const,
 })) as any;
 
 export type UpdateSettingsOrganizationsLocationsError =

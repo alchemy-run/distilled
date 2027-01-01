@@ -1881,7 +1881,7 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   ListLocationsResponse,
   ListProjectsLocationsError,
   GcpOpContext,
-  ListLocationsResponse
+  Location
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(352, __c22, 0) as any as S.Schema<ListProjectsLocationsRequest>,
   output: __S(354, __c22, 2) as any as S.Schema<ListLocationsResponse>,
@@ -1891,7 +1891,11 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "locations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsCaPoolsError = NotFound | Forbidden | GcpOpError;
@@ -1901,7 +1905,7 @@ export const listProjectsLocationsCaPools: API.PaginatedOperationMethod<
   ListCaPoolsResponse,
   ListProjectsLocationsCaPoolsError,
   GcpOpContext,
-  ListCaPoolsResponse
+  CaPool
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(368, __c23, 0) as any as S.Schema<ListProjectsLocationsCaPoolsRequest>,
   output: __S(370, __c23, 2) as any as S.Schema<ListCaPoolsResponse>,
@@ -1911,7 +1915,7 @@ export const listProjectsLocationsCaPools: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsCaPools",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "caPools" } as const,
 })) as any;
 
 export type ListProjectsLocationsCaPoolsCertificateAuthoritiesError =
@@ -1924,7 +1928,7 @@ export const listProjectsLocationsCaPoolsCertificateAuthorities: API.PaginatedOp
   ListCertificateAuthoritiesResponse,
   ListProjectsLocationsCaPoolsCertificateAuthoritiesError,
   GcpOpContext,
-  ListCertificateAuthoritiesResponse
+  CertificateAuthority
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     384,
@@ -1938,7 +1942,11 @@ export const listProjectsLocationsCaPoolsCertificateAuthorities: API.PaginatedOp
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsCaPoolsCertificateAuthorities",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "certificateAuthorities",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsCaPoolsCertificateAuthoritiesCertificateRevocationListsError =
@@ -1951,7 +1959,7 @@ export const listProjectsLocationsCaPoolsCertificateAuthoritiesCertificateRevoca
   ListCertificateRevocationListsResponse,
   ListProjectsLocationsCaPoolsCertificateAuthoritiesCertificateRevocationListsError,
   GcpOpContext,
-  ListCertificateRevocationListsResponse
+  CertificateRevocationList
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     400,
@@ -1965,7 +1973,11 @@ export const listProjectsLocationsCaPoolsCertificateAuthoritiesCertificateRevoca
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsCaPoolsCertificateAuthoritiesCertificateRevocationLists",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "certificateRevocationLists",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsCaPoolsCertificatesError = NotFound | Forbidden | GcpOpError;
@@ -1975,7 +1987,7 @@ export const listProjectsLocationsCaPoolsCertificates: API.PaginatedOperationMet
   ListCertificatesResponse,
   ListProjectsLocationsCaPoolsCertificatesError,
   GcpOpContext,
-  ListCertificatesResponse
+  Certificate
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(416, __c26, 0) as any as S.Schema<ListProjectsLocationsCaPoolsCertificatesRequest>,
   output: __S(418, __c26, 2) as any as S.Schema<ListCertificatesResponse>,
@@ -1985,7 +1997,11 @@ export const listProjectsLocationsCaPoolsCertificates: API.PaginatedOperationMet
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsCaPoolsCertificates",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "certificates",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsCertificateTemplatesError = NotFound | Forbidden | GcpOpError;
@@ -1995,7 +2011,7 @@ export const listProjectsLocationsCertificateTemplates: API.PaginatedOperationMe
   ListCertificateTemplatesResponse,
   ListProjectsLocationsCertificateTemplatesError,
   GcpOpContext,
-  ListCertificateTemplatesResponse
+  CertificateTemplate
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(432, __c27, 0) as any as S.Schema<ListProjectsLocationsCertificateTemplatesRequest>,
   output: __S(434, __c27, 2) as any as S.Schema<ListCertificateTemplatesResponse>,
@@ -2005,7 +2021,11 @@ export const listProjectsLocationsCertificateTemplates: API.PaginatedOperationMe
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsCertificateTemplates",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "certificateTemplates",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsOperationsError = NotFound | Forbidden | GcpOpError;
@@ -2015,7 +2035,7 @@ export const listProjectsLocationsOperations: API.PaginatedOperationMethod<
   ListOperationsResponse,
   ListProjectsLocationsOperationsError,
   GcpOpContext,
-  ListOperationsResponse
+  Operation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(448, __c28, 0) as any as S.Schema<ListProjectsLocationsOperationsRequest>,
   output: __S(450, __c28, 2) as any as S.Schema<ListOperationsResponse>,
@@ -2025,7 +2045,11 @@ export const listProjectsLocationsOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type PatchProjectsLocationsCaPoolsError =

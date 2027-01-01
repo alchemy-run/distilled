@@ -222,7 +222,7 @@ export const searchAllIamPolicies: API.PaginatedOperationMethod<
   SearchAllIamPoliciesResponse,
   SearchAllIamPoliciesError,
   GcpOpContext,
-  SearchAllIamPoliciesResponse
+  IamPolicySearchResult
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<SearchAllIamPoliciesRequest>,
   output: __S(14, __c0, 14) as any as S.Schema<SearchAllIamPoliciesResponse>,
@@ -232,7 +232,7 @@ export const searchAllIamPolicies: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchAllIamPolicies",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "results" } as const,
 })) as any;
 
 export type SearchAllResourcesError = NotFound | Forbidden | GcpOpError;
@@ -242,7 +242,7 @@ export const searchAllResources: API.PaginatedOperationMethod<
   SearchAllResourcesResponse,
   SearchAllResourcesError,
   GcpOpContext,
-  SearchAllResourcesResponse
+  StandardResourceMetadata
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(32, __c2, 0) as any as S.Schema<SearchAllResourcesRequest>,
   output: __S(36, __c2, 4) as any as S.Schema<SearchAllResourcesResponse>,
@@ -252,7 +252,7 @@ export const searchAllResources: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchAllResources",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "results" } as const,
 })) as any;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.

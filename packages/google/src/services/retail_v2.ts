@@ -3457,7 +3457,7 @@ export const listProjectsLocationsCatalogs: API.PaginatedOperationMethod<
   GoogleCloudRetailV2ListCatalogsResponse,
   ListProjectsLocationsCatalogsError,
   GcpOpContext,
-  GoogleCloudRetailV2ListCatalogsResponse
+  GoogleCloudRetailV2Catalog
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1408, __c44, 0) as any as S.Schema<ListProjectsLocationsCatalogsRequest>,
   output: __S(1410, __c44, 2) as any as S.Schema<GoogleCloudRetailV2ListCatalogsResponse>,
@@ -3468,7 +3468,7 @@ export const listProjectsLocationsCatalogs: API.PaginatedOperationMethod<
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsCatalogs",
   retryPolicy: { baseMs: 100, capMs: 5000, factor: 1.3 },
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "catalogs" } as const,
 })) as any;
 
 export type ListProjectsLocationsCatalogsBranchesProductsError =
@@ -3482,7 +3482,7 @@ export const listProjectsLocationsCatalogsBranchesProducts: API.PaginatedOperati
   GoogleCloudRetailV2ListProductsResponse,
   ListProjectsLocationsCatalogsBranchesProductsError,
   GcpOpContext,
-  GoogleCloudRetailV2ListProductsResponse
+  GoogleCloudRetailV2Product
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     1472,
@@ -3497,7 +3497,7 @@ export const listProjectsLocationsCatalogsBranchesProducts: API.PaginatedOperati
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsCatalogsBranchesProducts",
   retryPolicy: { baseMs: 100, capMs: 30000, factor: 1.3 },
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "products" } as const,
 })) as any;
 
 export type ListProjectsLocationsCatalogsControlsError =
@@ -3511,7 +3511,7 @@ export const listProjectsLocationsCatalogsControls: API.PaginatedOperationMethod
   GoogleCloudRetailV2ListControlsResponse,
   ListProjectsLocationsCatalogsControlsError,
   GcpOpContext,
-  GoogleCloudRetailV2ListControlsResponse
+  GoogleCloudRetailV2Control
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1504, __c47, 0) as any as S.Schema<ListProjectsLocationsCatalogsControlsRequest>,
   output: __S(1506, __c47, 2) as any as S.Schema<GoogleCloudRetailV2ListControlsResponse>,
@@ -3521,7 +3521,7 @@ export const listProjectsLocationsCatalogsControls: API.PaginatedOperationMethod
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsCatalogsControls",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "controls" } as const,
 })) as any;
 
 export type ListProjectsLocationsCatalogsGenerativeQuestionsError =
@@ -3565,7 +3565,7 @@ export const listProjectsLocationsCatalogsModels: API.PaginatedOperationMethod<
   GoogleCloudRetailV2ListModelsResponse,
   ListProjectsLocationsCatalogsModelsError,
   GcpOpContext,
-  GoogleCloudRetailV2ListModelsResponse
+  GoogleCloudRetailV2Model
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1568, __c49, 0) as any as S.Schema<ListProjectsLocationsCatalogsModelsRequest>,
   output: __S(1570, __c49, 2) as any as S.Schema<GoogleCloudRetailV2ListModelsResponse>,
@@ -3575,7 +3575,7 @@ export const listProjectsLocationsCatalogsModels: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsCatalogsModels",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "models" } as const,
 })) as any;
 
 export type ListProjectsLocationsCatalogsOperationsError =
@@ -3589,7 +3589,7 @@ export const listProjectsLocationsCatalogsOperations: API.PaginatedOperationMeth
   GoogleLongrunningListOperationsResponse,
   ListProjectsLocationsCatalogsOperationsError,
   GcpOpContext,
-  GoogleLongrunningListOperationsResponse
+  GoogleLongrunningOperation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1600, __c50, 0) as any as S.Schema<ListProjectsLocationsCatalogsOperationsRequest>,
   output: __S(1633, __c51, 1) as any as S.Schema<GoogleLongrunningListOperationsResponse>,
@@ -3599,7 +3599,11 @@ export const listProjectsLocationsCatalogsOperations: API.PaginatedOperationMeth
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsCatalogsOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsCatalogsServingConfigsError =
@@ -3613,7 +3617,7 @@ export const listProjectsLocationsCatalogsServingConfigs: API.PaginatedOperation
   GoogleCloudRetailV2ListServingConfigsResponse,
   ListProjectsLocationsCatalogsServingConfigsError,
   GcpOpContext,
-  GoogleCloudRetailV2ListServingConfigsResponse
+  GoogleCloudRetailV2ServingConfig
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1664, __c52, 0) as any as S.Schema<ListProjectsLocationsCatalogsServingConfigsRequest>,
   output: __S(1666, __c52, 2) as any as S.Schema<GoogleCloudRetailV2ListServingConfigsResponse>,
@@ -3623,7 +3627,11 @@ export const listProjectsLocationsCatalogsServingConfigs: API.PaginatedOperation
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsCatalogsServingConfigs",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "servingConfigs",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsOperationsError =
@@ -3637,7 +3645,7 @@ export const listProjectsLocationsOperations: API.PaginatedOperationMethod<
   GoogleLongrunningListOperationsResponse,
   ListProjectsLocationsOperationsError,
   GcpOpContext,
-  GoogleLongrunningListOperationsResponse
+  GoogleLongrunningOperation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1696, __c53, 0) as any as S.Schema<ListProjectsLocationsOperationsRequest>,
   output: __S(1633, __c51, 1) as any as S.Schema<GoogleLongrunningListOperationsResponse>,
@@ -3647,7 +3655,11 @@ export const listProjectsLocationsOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type ListProjectsOperationsError =
@@ -3661,7 +3673,7 @@ export const listProjectsOperations: API.PaginatedOperationMethod<
   GoogleLongrunningListOperationsResponse,
   ListProjectsOperationsError,
   GcpOpContext,
-  GoogleLongrunningListOperationsResponse
+  GoogleLongrunningOperation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1728, __c54, 0) as any as S.Schema<ListProjectsOperationsRequest>,
   output: __S(1633, __c51, 1) as any as S.Schema<GoogleLongrunningListOperationsResponse>,
@@ -3671,7 +3683,11 @@ export const listProjectsOperations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsOperations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "operations",
+  } as const,
 })) as any;
 
 export type PatchProjectsLocationsCatalogsError =
@@ -4137,12 +4153,13 @@ export type SearchProjectsLocationsCatalogsPlacementsError =
   | RetailDataUseTermsNotAccepted
   | GcpOpError;
 /** Performs a search. This feature is only available for users who have Retail Search enabled. Enable Retail Search on Cloud Console before using this feature. */
-export const searchProjectsLocationsCatalogsPlacements: API.OperationMethod<
+export const searchProjectsLocationsCatalogsPlacements: API.PaginatedOperationMethod<
   SearchProjectsLocationsCatalogsPlacementsRequest,
   GoogleCloudRetailV2SearchResponse,
   SearchProjectsLocationsCatalogsPlacementsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudRetailV2SearchResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2688, __c84, 0) as any as S.Schema<SearchProjectsLocationsCatalogsPlacementsRequest>,
   output: __S(2752, __c86, 0) as any as S.Schema<GoogleCloudRetailV2SearchResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict, RetailDataUseTermsNotAccepted],
@@ -4152,7 +4169,8 @@ export const searchProjectsLocationsCatalogsPlacements: API.OperationMethod<
   telemetry: TELEMETRY,
   span: "SearchProjectsLocationsCatalogsPlacements",
   retryPolicy: { baseMs: 100, capMs: 5000, factor: 1.3 },
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type SearchProjectsLocationsCatalogsServingConfigsError =
   | NotFound
@@ -4162,12 +4180,13 @@ export type SearchProjectsLocationsCatalogsServingConfigsError =
   | RetailDataUseTermsNotAccepted
   | GcpOpError;
 /** Performs a search. This feature is only available for users who have Retail Search enabled. Enable Retail Search on Cloud Console before using this feature. */
-export const searchProjectsLocationsCatalogsServingConfigs: API.OperationMethod<
+export const searchProjectsLocationsCatalogsServingConfigs: API.PaginatedOperationMethod<
   SearchProjectsLocationsCatalogsServingConfigsRequest,
   GoogleCloudRetailV2SearchResponse,
   SearchProjectsLocationsCatalogsServingConfigsError,
-  GcpOpContext
-> = /*@__PURE__*/ API.make(() => ({
+  GcpOpContext,
+  GoogleCloudRetailV2SearchResponse
+> = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     2784,
     __c87,
@@ -4181,7 +4200,8 @@ export const searchProjectsLocationsCatalogsServingConfigs: API.OperationMethod<
   telemetry: TELEMETRY,
   span: "SearchProjectsLocationsCatalogsServingConfigs",
   retryPolicy: { baseMs: 100, capMs: 5000, factor: 1.3 },
-}));
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+})) as any;
 
 export type SetDefaultBranchProjectsLocationsCatalogsError =
   | NotFound

@@ -1245,7 +1245,7 @@ export const listBillingAccountsLocations: API.PaginatedOperationMethod<
   GoogleCloudLocationListLocationsResponse,
   ListBillingAccountsLocationsError,
   GcpOpContext,
-  GoogleCloudLocationListLocationsResponse
+  GoogleCloudLocationLocation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(256, __c8, 0) as any as S.Schema<ListBillingAccountsLocationsRequest>,
   output: __S(290, __c9, 2) as any as S.Schema<GoogleCloudLocationListLocationsResponse>,
@@ -1255,7 +1255,11 @@ export const listBillingAccountsLocations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBillingAccountsLocations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "locations",
+  } as const,
 })) as any;
 
 export type ListBillingAccountsLocationsInsightTypesInsightsError =
@@ -1268,7 +1272,7 @@ export const listBillingAccountsLocationsInsightTypesInsights: API.PaginatedOper
   GoogleCloudRecommenderV1beta1ListInsightsResponse,
   ListBillingAccountsLocationsInsightTypesInsightsError,
   GcpOpContext,
-  GoogleCloudRecommenderV1beta1ListInsightsResponse
+  GoogleCloudRecommenderV1beta1Insight
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     320,
@@ -1282,7 +1286,7 @@ export const listBillingAccountsLocationsInsightTypesInsights: API.PaginatedOper
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBillingAccountsLocationsInsightTypesInsights",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "insights" } as const,
 })) as any;
 
 export type ListBillingAccountsLocationsRecommendersRecommendationsError =
@@ -1295,7 +1299,7 @@ export const listBillingAccountsLocationsRecommendersRecommendations: API.Pagina
   GoogleCloudRecommenderV1beta1ListRecommendationsResponse,
   ListBillingAccountsLocationsRecommendersRecommendationsError,
   GcpOpContext,
-  GoogleCloudRecommenderV1beta1ListRecommendationsResponse
+  GoogleCloudRecommenderV1beta1Recommendation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     384,
@@ -1313,7 +1317,11 @@ export const listBillingAccountsLocationsRecommendersRecommendations: API.Pagina
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListBillingAccountsLocationsRecommendersRecommendations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "recommendations",
+  } as const,
 })) as any;
 
 export type ListFoldersLocationsError = NotFound | Forbidden | GcpOpError;
@@ -1323,7 +1331,7 @@ export const listFoldersLocations: API.PaginatedOperationMethod<
   GoogleCloudLocationListLocationsResponse,
   ListFoldersLocationsError,
   GcpOpContext,
-  GoogleCloudLocationListLocationsResponse
+  GoogleCloudLocationLocation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(448, __c14, 0) as any as S.Schema<ListFoldersLocationsRequest>,
   output: __S(290, __c9, 2) as any as S.Schema<GoogleCloudLocationListLocationsResponse>,
@@ -1333,7 +1341,11 @@ export const listFoldersLocations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListFoldersLocations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "locations",
+  } as const,
 })) as any;
 
 export type ListFoldersLocationsInsightTypesInsightsError = NotFound | Forbidden | GcpOpError;
@@ -1343,7 +1355,7 @@ export const listFoldersLocationsInsightTypesInsights: API.PaginatedOperationMet
   GoogleCloudRecommenderV1beta1ListInsightsResponse,
   ListFoldersLocationsInsightTypesInsightsError,
   GcpOpContext,
-  GoogleCloudRecommenderV1beta1ListInsightsResponse
+  GoogleCloudRecommenderV1beta1Insight
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(480, __c15, 0) as any as S.Schema<ListFoldersLocationsInsightTypesInsightsRequest>,
   output: __S(353, __c11, 1) as any as S.Schema<GoogleCloudRecommenderV1beta1ListInsightsResponse>,
@@ -1353,7 +1365,7 @@ export const listFoldersLocationsInsightTypesInsights: API.PaginatedOperationMet
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListFoldersLocationsInsightTypesInsights",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "insights" } as const,
 })) as any;
 
 export type ListFoldersLocationsRecommendersRecommendationsError =
@@ -1366,7 +1378,7 @@ export const listFoldersLocationsRecommendersRecommendations: API.PaginatedOpera
   GoogleCloudRecommenderV1beta1ListRecommendationsResponse,
   ListFoldersLocationsRecommendersRecommendationsError,
   GcpOpContext,
-  GoogleCloudRecommenderV1beta1ListRecommendationsResponse
+  GoogleCloudRecommenderV1beta1Recommendation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     512,
@@ -1384,7 +1396,11 @@ export const listFoldersLocationsRecommendersRecommendations: API.PaginatedOpera
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListFoldersLocationsRecommendersRecommendations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "recommendations",
+  } as const,
 })) as any;
 
 export type ListInsightTypesError = NotFound | Forbidden | GcpOpError;
@@ -1394,7 +1410,7 @@ export const listInsightTypes: API.PaginatedOperationMethod<
   GoogleCloudRecommenderV1beta1ListInsightTypesResponse,
   ListInsightTypesError,
   GcpOpContext,
-  GoogleCloudRecommenderV1beta1ListInsightTypesResponse
+  GoogleCloudRecommenderV1beta1InsightType
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(544, __c17, 0) as any as S.Schema<ListInsightTypesRequest>,
   output: __S(
@@ -1408,7 +1424,11 @@ export const listInsightTypes: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListInsightTypes",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "insightTypes",
+  } as const,
 })) as any;
 
 export type ListOrganizationsLocationsError = NotFound | Forbidden | GcpOpError;
@@ -1418,7 +1438,7 @@ export const listOrganizationsLocations: API.PaginatedOperationMethod<
   GoogleCloudLocationListLocationsResponse,
   ListOrganizationsLocationsError,
   GcpOpContext,
-  GoogleCloudLocationListLocationsResponse
+  GoogleCloudLocationLocation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(608, __c19, 0) as any as S.Schema<ListOrganizationsLocationsRequest>,
   output: __S(290, __c9, 2) as any as S.Schema<GoogleCloudLocationListLocationsResponse>,
@@ -1428,7 +1448,11 @@ export const listOrganizationsLocations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsLocations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "locations",
+  } as const,
 })) as any;
 
 export type ListOrganizationsLocationsInsightTypesInsightsError = NotFound | Forbidden | GcpOpError;
@@ -1438,7 +1462,7 @@ export const listOrganizationsLocationsInsightTypesInsights: API.PaginatedOperat
   GoogleCloudRecommenderV1beta1ListInsightsResponse,
   ListOrganizationsLocationsInsightTypesInsightsError,
   GcpOpContext,
-  GoogleCloudRecommenderV1beta1ListInsightsResponse
+  GoogleCloudRecommenderV1beta1Insight
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     640,
@@ -1452,7 +1476,7 @@ export const listOrganizationsLocationsInsightTypesInsights: API.PaginatedOperat
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsLocationsInsightTypesInsights",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "insights" } as const,
 })) as any;
 
 export type ListOrganizationsLocationsRecommendersRecommendationsError =
@@ -1465,7 +1489,7 @@ export const listOrganizationsLocationsRecommendersRecommendations: API.Paginate
   GoogleCloudRecommenderV1beta1ListRecommendationsResponse,
   ListOrganizationsLocationsRecommendersRecommendationsError,
   GcpOpContext,
-  GoogleCloudRecommenderV1beta1ListRecommendationsResponse
+  GoogleCloudRecommenderV1beta1Recommendation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     672,
@@ -1483,7 +1507,11 @@ export const listOrganizationsLocationsRecommendersRecommendations: API.Paginate
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListOrganizationsLocationsRecommendersRecommendations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "recommendations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsError = NotFound | Forbidden | GcpOpError;
@@ -1493,7 +1521,7 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   GoogleCloudLocationListLocationsResponse,
   ListProjectsLocationsError,
   GcpOpContext,
-  GoogleCloudLocationListLocationsResponse
+  GoogleCloudLocationLocation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(704, __c22, 0) as any as S.Schema<ListProjectsLocationsRequest>,
   output: __S(290, __c9, 2) as any as S.Schema<GoogleCloudLocationListLocationsResponse>,
@@ -1503,7 +1531,11 @@ export const listProjectsLocations: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "locations",
+  } as const,
 })) as any;
 
 export type ListProjectsLocationsInsightTypesInsightsError = NotFound | Forbidden | GcpOpError;
@@ -1513,7 +1545,7 @@ export const listProjectsLocationsInsightTypesInsights: API.PaginatedOperationMe
   GoogleCloudRecommenderV1beta1ListInsightsResponse,
   ListProjectsLocationsInsightTypesInsightsError,
   GcpOpContext,
-  GoogleCloudRecommenderV1beta1ListInsightsResponse
+  GoogleCloudRecommenderV1beta1Insight
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(736, __c23, 0) as any as S.Schema<ListProjectsLocationsInsightTypesInsightsRequest>,
   output: __S(353, __c11, 1) as any as S.Schema<GoogleCloudRecommenderV1beta1ListInsightsResponse>,
@@ -1523,7 +1555,7 @@ export const listProjectsLocationsInsightTypesInsights: API.PaginatedOperationMe
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsInsightTypesInsights",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: { inputToken: "pageToken", outputToken: "nextPageToken", items: "insights" } as const,
 })) as any;
 
 export type ListProjectsLocationsRecommendersRecommendationsError =
@@ -1536,7 +1568,7 @@ export const listProjectsLocationsRecommendersRecommendations: API.PaginatedOper
   GoogleCloudRecommenderV1beta1ListRecommendationsResponse,
   ListProjectsLocationsRecommendersRecommendationsError,
   GcpOpContext,
-  GoogleCloudRecommenderV1beta1ListRecommendationsResponse
+  GoogleCloudRecommenderV1beta1Recommendation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
     768,
@@ -1554,7 +1586,11 @@ export const listProjectsLocationsRecommendersRecommendations: API.PaginatedOper
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListProjectsLocationsRecommendersRecommendations",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "recommendations",
+  } as const,
 })) as any;
 
 export type ListRecommendersError = NotFound | Forbidden | GcpOpError;
@@ -1564,7 +1600,7 @@ export const listRecommenders: API.PaginatedOperationMethod<
   GoogleCloudRecommenderV1beta1ListRecommendersResponse,
   ListRecommendersError,
   GcpOpContext,
-  GoogleCloudRecommenderV1beta1ListRecommendersResponse
+  GoogleCloudRecommenderV1beta1RecommenderType
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(800, __c25, 0) as any as S.Schema<ListRecommendersRequest>,
   output: __S(
@@ -1578,7 +1614,11 @@ export const listRecommenders: API.PaginatedOperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListRecommenders",
-  pagination: { inputToken: "pageToken", outputToken: "nextPageToken" } as const,
+  pagination: {
+    inputToken: "pageToken",
+    outputToken: "nextPageToken",
+    items: "recommenders",
+  } as const,
 })) as any;
 
 export type MarkAcceptedBillingAccountsLocationsInsightTypesInsightsError =

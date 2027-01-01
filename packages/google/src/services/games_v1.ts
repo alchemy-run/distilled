@@ -632,7 +632,7 @@ export type PlayerLeaderboardScoreList = Array<PlayerLeaderboardScore>;
 /** A list of player leaderboard scores. */
 export interface PlayerLeaderboardScoreListResponse {
   /** The leaderboard scores. */
-  items: PlayerLeaderboardScoreList;
+  items?: PlayerLeaderboardScoreList | undefined;
   /** Uniquely identifies the type of this resource. Value is always the fixed string `games#playerLeaderboardScoreListResponse`. */
   kind?: string | undefined;
   /** The pagination token for the next page of results. */
@@ -847,7 +847,7 @@ export interface AchievementDefinitionsListResponse {
   /** Uniquely identifies the type of this resource. Value is always the fixed string `games#achievementDefinitionsListResponse`. */
   kind?: string | undefined;
   /** The achievement definitions. */
-  items: AchievementDefinitionList;
+  items?: AchievementDefinitionList | undefined;
 }
 export type ListAchievementsStateEnum = "ALL" | "HIDDEN" | "REVEALED" | "UNLOCKED";
 export interface ListAchievementsRequest {
@@ -886,7 +886,7 @@ export type PlayerAchievementList = Array<PlayerAchievement>;
 /** A list of achievement objects. */
 export interface PlayerAchievementListResponse {
   /** The achievements. */
-  items: PlayerAchievementList;
+  items?: PlayerAchievementList | undefined;
   /** Token corresponding to the next page of results. */
   nextPageToken?: string | undefined;
   /** Uniquely identifies the type of this resource. Value is always the fixed string `games#playerAchievementListResponse`. */
@@ -921,7 +921,7 @@ export interface PlayerEventListResponse {
   /** The pagination token for the next page of results. */
   nextPageToken?: string | undefined;
   /** The player events. */
-  items: PlayerEventList;
+  items?: PlayerEventList | undefined;
   /** Uniquely identifies the type of this resource. Value is always the fixed string `games#playerEventListResponse`. */
   kind?: string | undefined;
 }
@@ -953,7 +953,7 @@ export type CategoryList = Array<Category>;
 /** A third party list metagame categories response. */
 export interface CategoryListResponse {
   /** The list of categories with usage data. */
-  items: CategoryList;
+  items?: CategoryList | undefined;
   /** Token corresponding to the next page of results. */
   nextPageToken?: string | undefined;
   /** Uniquely identifies the type of this resource. Value is always the fixed string `games#categoryListResponse`. */
@@ -1005,7 +1005,7 @@ export interface EventDefinitionListResponse {
   /** The pagination token for the next page of results. */
   nextPageToken?: string | undefined;
   /** The event definitions. */
-  items: EventDefinitionList;
+  items?: EventDefinitionList | undefined;
 }
 export interface ListLeaderboardsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1025,7 +1025,7 @@ export interface LeaderboardListResponse {
   /** Uniquely identifies the type of this resource. Value is always the fixed string `games#leaderboardListResponse`. */
   kind?: string | undefined;
   /** The leaderboards. */
-  items: LeaderboardList;
+  items?: LeaderboardList | undefined;
 }
 export type ListPlayersCollectionEnum = "CONNECTED" | "VISIBLE" | "FRIENDS_ALL";
 export interface ListPlayersRequest {
@@ -1046,7 +1046,7 @@ export interface PlayerListResponse {
   /** Token corresponding to the next page of results. */
   nextPageToken?: string | undefined;
   /** The players. */
-  items: PlayerList;
+  items?: PlayerList | undefined;
   /** Uniquely identifies the type of this resource. Value is always the fixed string `games#playerListResponse`. */
   kind?: string | undefined;
 }
@@ -1094,7 +1094,7 @@ export type LeaderboardEntryList = Array<LeaderboardEntry>;
 /** A ListScores response. */
 export interface LeaderboardScores {
   /** The scores in the leaderboard. */
-  items: LeaderboardEntryList;
+  items?: LeaderboardEntryList | undefined;
   /** The pagination token for the previous page of results. */
   prevPageToken?: string | undefined;
   /** The pagination token for the next page of results. */
@@ -1124,7 +1124,7 @@ export interface SnapshotListResponse {
   /** Uniquely identifies the type of this resource. Value is always the fixed string `games#snapshotListResponse`. */
   kind?: string | undefined;
   /** The snapshots. */
-  items: SnapshotList;
+  items?: SnapshotList | undefined;
   /** Token corresponding to the next page of results. If there are no more results, the token is omitted. */
   nextPageToken?: string | undefined;
 }
@@ -2526,7 +2526,7 @@ function __c9(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          items: __S(147, __c9, 3),
+          items: S.optional(__S(147, __c9, 3)),
           kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
           player: S.optional(__S(115, __c7, 3)),
@@ -2769,7 +2769,7 @@ function __c17(j: number): any {
         S.Struct({
           nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
-          items: __S(274, __c17, 2),
+          items: S.optional(__S(274, __c17, 2)),
         }),
       ).annotate({ identifier: "AchievementDefinitionsListResponse" });
   }
@@ -2810,7 +2810,7 @@ function __c18(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(290, __c18, 2),
+          items: S.optional(__S(290, __c18, 2)),
           nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
         }),
@@ -2838,7 +2838,7 @@ function __c19(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          items: __S(321, __c20, 1),
+          items: S.optional(__S(321, __c20, 1)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "PlayerEventListResponse" });
@@ -2892,7 +2892,7 @@ function __c21(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(338, __c21, 2),
+          items: S.optional(__S(338, __c21, 2)),
           nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
         }),
@@ -2945,7 +2945,7 @@ function __c22(j: number): any {
         S.Struct({
           kind: S.optional(S.String),
           nextPageToken: S.optional(S.String),
-          items: __S(356, __c22, 4),
+          items: S.optional(__S(356, __c22, 4)),
         }),
       ).annotate({ identifier: "EventDefinitionListResponse" });
   }
@@ -2974,7 +2974,7 @@ function __c23(j: number): any {
         S.Struct({
           nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
-          items: __S(369, __c23, 1),
+          items: S.optional(__S(369, __c23, 1)),
         }),
       ).annotate({ identifier: "LeaderboardListResponse" });
   }
@@ -3003,7 +3003,7 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          items: __S(385, __c24, 1),
+          items: S.optional(__S(385, __c24, 1)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "PlayerListResponse" });
@@ -3052,7 +3052,7 @@ function __c26(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(417, __c26, 1),
+          items: S.optional(__S(417, __c26, 1)),
           prevPageToken: S.optional(S.String),
           nextPageToken: S.optional(S.String),
           kind: S.optional(S.String),
@@ -3086,7 +3086,7 @@ function __c27(j: number): any {
       return S.suspend(() =>
         S.Struct({
           kind: S.optional(S.String),
-          items: __S(433, __c27, 1),
+          items: S.optional(__S(433, __c27, 1)),
           nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "SnapshotListResponse" });

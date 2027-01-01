@@ -256,8 +256,9 @@ export interface CreateResourceResponse {
   createdAt: string;
   updatedAt: string;
 }
+export type CreateS3ConnectionRequestConnectionCase0Provider = "generic";
 export interface CreateS3ConnectionRequestConnectionCase0 {
-  provider: unknown;
+  provider: CreateS3ConnectionRequestConnectionCase0Provider;
   endpoint: string;
   region: string;
   forcePathStyle: boolean;
@@ -265,19 +266,22 @@ export interface CreateS3ConnectionRequestConnectionCase0 {
   accessKey?: string | undefined;
   secretKey?: Redacted.Redacted<string> | undefined;
 }
+export type CreateS3ConnectionRequestConnectionCase1Provider = "rustfs";
 export interface CreateS3ConnectionRequestConnectionCase1 {
-  provider: unknown;
+  provider: CreateS3ConnectionRequestConnectionCase1Provider;
   endpoint: string;
   accessKey?: string | undefined;
   secretKey?: Redacted.Redacted<string> | undefined;
 }
+export type CreateS3ConnectionRequestConnectionCase2Provider = "r2";
 export interface CreateS3ConnectionRequestConnectionCase2 {
-  provider: unknown;
+  provider: CreateS3ConnectionRequestConnectionCase2Provider;
   accountId: string;
   apiToken?: Redacted.Redacted<string> | undefined;
 }
+export type CreateS3ConnectionRequestConnectionCase3Provider = "hippius";
 export interface CreateS3ConnectionRequestConnectionCase3 {
-  provider: unknown;
+  provider: CreateS3ConnectionRequestConnectionCase3Provider;
   accessKey?: string | undefined;
   secretKey?: Redacted.Redacted<string> | undefined;
   apiToken?: Redacted.Redacted<string> | undefined;
@@ -353,9 +357,10 @@ export interface CreateSandboxResponse {
 export interface DeleteBucketRequest {
   bucketId: string;
 }
+export type DeleteBucketResponseStatus = "deleting";
 export interface DeleteBucketResponse {
   id: string;
-  status: unknown;
+  status: DeleteBucketResponseStatus;
 }
 export interface DeleteEnvironmentRequest {
   environmentId: string;
@@ -387,9 +392,10 @@ export interface DeleteSandboxRequest {
   sandboxId: string;
   deleteVolume?: DeleteSandboxRequestDeleteVolume | undefined;
 }
+export type DeleteSandboxResponseStatus = "destroying";
 export interface DeleteSandboxResponse {
   id: string;
-  status: unknown;
+  status: DeleteSandboxResponseStatus;
 }
 export interface DeployResourceRequest {
   resourceId: string;
@@ -715,15 +721,41 @@ export interface ListSandboxesResponseBodyItem {
 }
 export type ListSandboxesResponseBodyList = Array<ListSandboxesResponseBodyItem>;
 export type ListSandboxesResponse = ListSandboxesResponseBodyList;
-export type ReplaceS3ConnectionRequestConnectionCase0 = CreateS3ConnectionRequestConnectionCase0;
-export type ReplaceS3ConnectionRequestConnectionCase1 = CreateS3ConnectionRequestConnectionCase1;
-export type ReplaceS3ConnectionRequestConnectionCase2 = CreateS3ConnectionRequestConnectionCase2;
-export type ReplaceS3ConnectionRequestConnectionCase3 = CreateS3ConnectionRequestConnectionCase3;
+export type ReplaceS3ConnectionRequestConnectionCase0Provider = "generic";
+export interface ReplaceS3ConnectionRequestConnectionCase0 {
+  provider: ReplaceS3ConnectionRequestConnectionCase0Provider;
+  endpoint: string;
+  region: string;
+  forcePathStyle: boolean;
+  bucket?: string | null | undefined;
+  accessKey?: string | undefined;
+  secretKey?: Redacted.Redacted<string> | undefined;
+}
+export type ReplaceS3ConnectionRequestConnectionCase1Provider = "rustfs";
+export interface ReplaceS3ConnectionRequestConnectionCase1 {
+  provider: ReplaceS3ConnectionRequestConnectionCase1Provider;
+  endpoint: string;
+  accessKey?: string | undefined;
+  secretKey?: Redacted.Redacted<string> | undefined;
+}
+export type ReplaceS3ConnectionRequestConnectionCase2Provider = "r2";
+export interface ReplaceS3ConnectionRequestConnectionCase2 {
+  provider: ReplaceS3ConnectionRequestConnectionCase2Provider;
+  accountId: string;
+  apiToken?: Redacted.Redacted<string> | undefined;
+}
+export type ReplaceS3ConnectionRequestConnectionCase3Provider = "hippius";
+export interface ReplaceS3ConnectionRequestConnectionCase3 {
+  provider: ReplaceS3ConnectionRequestConnectionCase3Provider;
+  accessKey?: string | undefined;
+  secretKey?: Redacted.Redacted<string> | undefined;
+  apiToken?: Redacted.Redacted<string> | undefined;
+}
 export type ReplaceS3ConnectionRequestConnection =
-  | CreateS3ConnectionRequestConnectionCase0
-  | CreateS3ConnectionRequestConnectionCase1
-  | CreateS3ConnectionRequestConnectionCase2
-  | CreateS3ConnectionRequestConnectionCase3;
+  | ReplaceS3ConnectionRequestConnectionCase0
+  | ReplaceS3ConnectionRequestConnectionCase1
+  | ReplaceS3ConnectionRequestConnectionCase2
+  | ReplaceS3ConnectionRequestConnectionCase3;
 export interface ReplaceS3ConnectionRequest {
   connectionId: string;
   name: string;
@@ -897,9 +929,10 @@ export interface UpdateResourceResponse {
   createdAt: string;
   updatedAt: string;
 }
+export type BadRequestCode = "BAD_REQUEST";
 export interface BadRequest2 {
   defined: unknown;
-  code: unknown;
+  code: BadRequestCode;
   message: string;
   data?: unknown | undefined;
 }
@@ -910,16 +943,46 @@ export interface UndefinedError {
   data?: unknown | undefined;
 }
 export type Error400Body = BadRequest2 | UndefinedError;
-export type Conflict2 = BadRequest2;
-export type Error409Body = BadRequest2 | UndefinedError;
-export type Forbidden2 = BadRequest2;
-export type Error403Body = BadRequest2 | UndefinedError;
-export type NotFound2 = BadRequest2;
-export type Error404Body = BadRequest2 | UndefinedError;
-export type PayloadTooLarge2 = BadRequest2;
-export type Error413Body = BadRequest2 | UndefinedError;
-export type PreconditionFailed2 = BadRequest2;
-export type Error412Body = BadRequest2 | UndefinedError;
+export type ConflictCode = "CONFLICT";
+export interface Conflict2 {
+  defined: unknown;
+  code: ConflictCode;
+  message: string;
+  data?: unknown | undefined;
+}
+export type Error409Body = Conflict2 | UndefinedError;
+export type ForbiddenCode = "FORBIDDEN";
+export interface Forbidden2 {
+  defined: unknown;
+  code: ForbiddenCode;
+  message: string;
+  data?: unknown | undefined;
+}
+export type Error403Body = Forbidden2 | UndefinedError;
+export type NotFoundCode = "NOT_FOUND";
+export interface NotFound2 {
+  defined: unknown;
+  code: NotFoundCode;
+  message: string;
+  data?: unknown | undefined;
+}
+export type Error404Body = NotFound2 | UndefinedError;
+export type PayloadTooLargeCode = "PAYLOAD_TOO_LARGE";
+export interface PayloadTooLarge2 {
+  defined: unknown;
+  code: PayloadTooLargeCode;
+  message: string;
+  data?: unknown | undefined;
+}
+export type Error413Body = PayloadTooLarge2 | UndefinedError;
+export type PreconditionFailedCode = "PRECONDITION_FAILED";
+export interface PreconditionFailed2 {
+  defined: unknown;
+  code: PreconditionFailedCode;
+  message: string;
+  data?: unknown | undefined;
+}
+export type Error412Body = PreconditionFailed2 | UndefinedError;
 export type CreateBucketError = BadRequest | Forbidden | NotFound | Conflict | ClowderOpError;
 /** Create a bucket */
 export const createBucket: API.OperationMethod<
@@ -928,8 +991,8 @@ export const createBucket: API.OperationMethod<
   CreateBucketError,
   ClowderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c38, 0) as any as S.Schema<CreateBucketRequest>,
-  output: __S(156, __c39, 0) as any as S.Schema<CreateBucketResponse>,
+  input: __S(148, __c37, 0) as any as S.Schema<CreateBucketRequest>,
+  output: __S(152, __c38, 0) as any as S.Schema<CreateBucketResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: ClowderServiceErrors,
   protocol: ClowderProtocol,
@@ -946,8 +1009,8 @@ export const createEnvironment: API.OperationMethod<
   CreateEnvironmentError,
   ClowderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c40, 0) as any as S.Schema<CreateEnvironmentRequest>,
-  output: __S(164, __c41, 0) as any as S.Schema<CreateEnvironmentResponse>,
+  input: __S(156, __c39, 0) as any as S.Schema<CreateEnvironmentRequest>,
+  output: __S(160, __c40, 0) as any as S.Schema<CreateEnvironmentResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: ClowderServiceErrors,
   protocol: ClowderProtocol,
@@ -970,8 +1033,8 @@ export const createProject: API.OperationMethod<
   CreateProjectError,
   ClowderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c42, 0) as any as S.Schema<CreateProjectRequest>,
-  output: __S(172, __c43, 0) as any as S.Schema<CreateProjectResponse>,
+  input: __S(164, __c41, 0) as any as S.Schema<CreateProjectRequest>,
+  output: __S(168, __c42, 0) as any as S.Schema<CreateProjectResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, PreconditionFailed],
   serviceErrors: ClowderServiceErrors,
   protocol: ClowderProtocol,
@@ -993,8 +1056,8 @@ export const createResource: API.OperationMethod<
   CreateResourceError,
   ClowderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c44, 0) as any as S.Schema<CreateResourceRequest>,
-  output: __S(189, __c47, 1) as any as S.Schema<CreateResourceResponse>,
+  input: __S(172, __c43, 0) as any as S.Schema<CreateResourceRequest>,
+  output: __S(185, __c46, 1) as any as S.Schema<CreateResourceResponse>,
   errors: [BadRequest, Forbidden, NotFound, PayloadTooLarge],
   serviceErrors: ClowderServiceErrors,
   protocol: ClowderProtocol,
@@ -1054,7 +1117,7 @@ export const deleteBucket: API.OperationMethod<
   ClowderOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c4, 0) as any as S.Schema<DeleteBucketRequest>,
-  output: __S(20, __c5, 0) as any as S.Schema<DeleteBucketResponse>,
+  output: __S(180, __c45, 0) as any as S.Schema<DeleteBucketResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: ClowderServiceErrors,
   protocol: ClowderProtocol,
@@ -1077,8 +1140,8 @@ export const deleteEnvironment: API.OperationMethod<
   DeleteEnvironmentError,
   ClowderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<DeleteEnvironmentRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<DeleteEnvironmentResponse>,
+  input: __S(20, __c5, 0) as any as S.Schema<DeleteEnvironmentRequest>,
+  output: __S(24, __c6, 0) as any as S.Schema<DeleteEnvironmentResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, PreconditionFailed],
   serviceErrors: ClowderServiceErrors,
   protocol: ClowderProtocol,
@@ -1101,8 +1164,8 @@ export const deleteProject: API.OperationMethod<
   DeleteProjectError,
   ClowderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<DeleteProjectRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<DeleteProjectResponse>,
+  input: __S(28, __c7, 0) as any as S.Schema<DeleteProjectRequest>,
+  output: __S(24, __c6, 0) as any as S.Schema<DeleteProjectResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, PreconditionFailed],
   serviceErrors: ClowderServiceErrors,
   protocol: ClowderProtocol,
@@ -1119,8 +1182,8 @@ export const deleteResource: API.OperationMethod<
   DeleteResourceError,
   ClowderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36, __c9, 0) as any as S.Schema<DeleteResourceRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<DeleteResourceResponse>,
+  input: __S(32, __c8, 0) as any as S.Schema<DeleteResourceRequest>,
+  output: __S(24, __c6, 0) as any as S.Schema<DeleteResourceResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: ClowderServiceErrors,
   protocol: ClowderProtocol,
@@ -1137,8 +1200,8 @@ export const deleteS3Connection: API.OperationMethod<
   DeleteS3ConnectionError,
   ClowderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<DeleteS3ConnectionRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<DeleteS3ConnectionResponse>,
+  input: __S(36, __c9, 0) as any as S.Schema<DeleteS3ConnectionRequest>,
+  output: __S(24, __c6, 0) as any as S.Schema<DeleteS3ConnectionResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: ClowderServiceErrors,
   protocol: ClowderProtocol,
@@ -1155,8 +1218,8 @@ export const deleteSandbox: API.OperationMethod<
   DeleteSandboxError,
   ClowderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c11, 0) as any as S.Schema<DeleteSandboxRequest>,
-  output: __S(20, __c5, 0) as any as S.Schema<DeleteSandboxResponse>,
+  input: __S(40, __c10, 0) as any as S.Schema<DeleteSandboxRequest>,
+  output: __S(180, __c45, 0) as any as S.Schema<DeleteSandboxResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: ClowderServiceErrors,
   protocol: ClowderProtocol,
@@ -1179,8 +1242,8 @@ export const deployResource: API.OperationMethod<
   DeployResourceError,
   ClowderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<DeployResourceRequest>,
-  output: __S(184, __c46, 0) as any as S.Schema<DeployResourceResponse>,
+  input: __S(44, __c11, 0) as any as S.Schema<DeployResourceRequest>,
+  output: __S(180, __c45, 0) as any as S.Schema<DeployResourceResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, PayloadTooLarge],
   serviceErrors: ClowderServiceErrors,
   protocol: ClowderProtocol,
@@ -1202,8 +1265,8 @@ export const execSandbox: API.OperationMethod<
   ExecSandboxError,
   ClowderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(53, __c13, 1) as any as S.Schema<ExecSandboxRequest>,
-  output: __S(54, __c13, 2) as any as S.Schema<ExecSandboxResponse>,
+  input: __S(49, __c12, 1) as any as S.Schema<ExecSandboxRequest>,
+  output: __S(50, __c12, 2) as any as S.Schema<ExecSandboxResponse>,
   errors: [BadRequest, Forbidden, NotFound, PreconditionFailed],
   serviceErrors: ClowderServiceErrors,
   protocol: ClowderProtocol,
@@ -1221,8 +1284,8 @@ export const getBucket: API.OperationMethod<
   GetBucketError,
   ClowderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c14, 0) as any as S.Schema<GetBucketRequest>,
-  output: __S(156, __c39, 0) as any as S.Schema<GetBucketResponse>,
+  input: __S(52, __c13, 0) as any as S.Schema<GetBucketRequest>,
+  output: __S(152, __c38, 0) as any as S.Schema<GetBucketResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ClowderServiceErrors,
   protocol: ClowderProtocol,
@@ -1239,8 +1302,8 @@ export const getBucketCredentials: API.OperationMethod<
   GetBucketCredentialsError,
   ClowderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(60, __c15, 0) as any as S.Schema<GetBucketCredentialsRequest>,
-  output: __S(61, __c15, 1) as any as S.Schema<GetBucketCredentialsResponse>,
+  input: __S(56, __c14, 0) as any as S.Schema<GetBucketCredentialsRequest>,
+  output: __S(57, __c14, 1) as any as S.Schema<GetBucketCredentialsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ClowderServiceErrors,
   protocol: ClowderProtocol,
@@ -1257,8 +1320,8 @@ export const getCluster: API.OperationMethod<
   GetClusterError,
   ClowderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c16, 0) as any as S.Schema<GetClusterRequest>,
-  output: __S(68, __c17, 0) as any as S.Schema<GetClusterResponse>,
+  input: __S(60, __c15, 0) as any as S.Schema<GetClusterRequest>,
+  output: __S(64, __c16, 0) as any as S.Schema<GetClusterResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ClowderServiceErrors,
   protocol: ClowderProtocol,
@@ -1275,8 +1338,8 @@ export const getDeployment: API.OperationMethod<
   GetDeploymentError,
   ClowderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c18, 0) as any as S.Schema<GetDeploymentRequest>,
-  output: __S(73, __c18, 1) as any as S.Schema<GetDeploymentResponse>,
+  input: __S(68, __c17, 0) as any as S.Schema<GetDeploymentRequest>,
+  output: __S(69, __c17, 1) as any as S.Schema<GetDeploymentResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ClowderServiceErrors,
   protocol: ClowderProtocol,
@@ -1293,8 +1356,8 @@ export const getEnvironment: API.OperationMethod<
   GetEnvironmentError,
   ClowderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(76, __c19, 0) as any as S.Schema<GetEnvironmentRequest>,
-  output: __S(164, __c41, 0) as any as S.Schema<GetEnvironmentResponse>,
+  input: __S(72, __c18, 0) as any as S.Schema<GetEnvironmentRequest>,
+  output: __S(160, __c40, 0) as any as S.Schema<GetEnvironmentResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ClowderServiceErrors,
   protocol: ClowderProtocol,
@@ -1311,8 +1374,8 @@ export const getProject: API.OperationMethod<
   GetProjectError,
   ClowderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c20, 0) as any as S.Schema<GetProjectRequest>,
-  output: __S(172, __c43, 0) as any as S.Schema<GetProjectResponse>,
+  input: __S(76, __c19, 0) as any as S.Schema<GetProjectRequest>,
+  output: __S(168, __c42, 0) as any as S.Schema<GetProjectResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ClowderServiceErrors,
   protocol: ClowderProtocol,
@@ -1329,8 +1392,8 @@ export const getResource: API.OperationMethod<
   GetResourceError,
   ClowderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(84, __c21, 0) as any as S.Schema<GetResourceRequest>,
-  output: __S(189, __c47, 1) as any as S.Schema<GetResourceResponse>,
+  input: __S(80, __c20, 0) as any as S.Schema<GetResourceRequest>,
+  output: __S(185, __c46, 1) as any as S.Schema<GetResourceResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ClowderServiceErrors,
   protocol: ClowderProtocol,
@@ -1347,7 +1410,7 @@ export const getS3Connection: API.OperationMethod<
   GetS3ConnectionError,
   ClowderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c22, 0) as any as S.Schema<GetS3ConnectionRequest>,
+  input: __S(84, __c21, 0) as any as S.Schema<GetS3ConnectionRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<GetS3ConnectionResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ClowderServiceErrors,
@@ -1365,7 +1428,7 @@ export const getSandbox: API.OperationMethod<
   GetSandboxError,
   ClowderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(92, __c23, 0) as any as S.Schema<GetSandboxRequest>,
+  input: __S(88, __c22, 0) as any as S.Schema<GetSandboxRequest>,
   output: __S(12, __c3, 0) as any as S.Schema<GetSandboxResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ClowderServiceErrors,
@@ -1383,8 +1446,8 @@ export const listClusters: API.OperationMethod<
   ListClustersError,
   ClowderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c24, 0) as any as S.Schema<ListClustersRequest>,
-  output: __S(98, __c24, 2) as any as S.Schema<ListClustersResponse>,
+  input: __S(92, __c23, 0) as any as S.Schema<ListClustersRequest>,
+  output: __S(94, __c23, 2) as any as S.Schema<ListClustersResponse>,
   errors: [Forbidden],
   serviceErrors: ClowderServiceErrors,
   protocol: ClowderProtocol,
@@ -1401,8 +1464,8 @@ export const listEnvironments: API.OperationMethod<
   ListEnvironmentsError,
   ClowderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(100, __c25, 0) as any as S.Schema<ListEnvironmentsRequest>,
-  output: __S(102, __c25, 2) as any as S.Schema<ListEnvironmentsResponse>,
+  input: __S(96, __c24, 0) as any as S.Schema<ListEnvironmentsRequest>,
+  output: __S(98, __c24, 2) as any as S.Schema<ListEnvironmentsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ClowderServiceErrors,
   protocol: ClowderProtocol,
@@ -1419,8 +1482,8 @@ export const listGitConnections: API.OperationMethod<
   ListGitConnectionsError,
   ClowderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c26, 0) as any as S.Schema<ListGitConnectionsRequest>,
-  output: __S(107, __c26, 3) as any as S.Schema<ListGitConnectionsResponse>,
+  input: __S(100, __c25, 0) as any as S.Schema<ListGitConnectionsRequest>,
+  output: __S(103, __c25, 3) as any as S.Schema<ListGitConnectionsResponse>,
   errors: [Forbidden],
   serviceErrors: ClowderServiceErrors,
   protocol: ClowderProtocol,
@@ -1437,8 +1500,8 @@ export const listProjects: API.OperationMethod<
   ListProjectsError,
   ClowderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(108, __c27, 0) as any as S.Schema<ListProjectsRequest>,
-  output: __S(110, __c27, 2) as any as S.Schema<ListProjectsResponse>,
+  input: __S(104, __c26, 0) as any as S.Schema<ListProjectsRequest>,
+  output: __S(106, __c26, 2) as any as S.Schema<ListProjectsResponse>,
   errors: [Forbidden],
   serviceErrors: ClowderServiceErrors,
   protocol: ClowderProtocol,
@@ -1455,8 +1518,8 @@ export const listResources: API.OperationMethod<
   ListResourcesError,
   ClowderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c28, 0) as any as S.Schema<ListResourcesRequest>,
-  output: __S(114, __c28, 2) as any as S.Schema<ListResourcesResponse>,
+  input: __S(108, __c27, 0) as any as S.Schema<ListResourcesRequest>,
+  output: __S(110, __c27, 2) as any as S.Schema<ListResourcesResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ClowderServiceErrors,
   protocol: ClowderProtocol,
@@ -1473,8 +1536,8 @@ export const listS3Connections: API.OperationMethod<
   ListS3ConnectionsError,
   ClowderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(116, __c29, 0) as any as S.Schema<ListS3ConnectionsRequest>,
-  output: __S(118, __c29, 2) as any as S.Schema<ListS3ConnectionsResponse>,
+  input: __S(112, __c28, 0) as any as S.Schema<ListS3ConnectionsRequest>,
+  output: __S(114, __c28, 2) as any as S.Schema<ListS3ConnectionsResponse>,
   errors: [Forbidden],
   serviceErrors: ClowderServiceErrors,
   protocol: ClowderProtocol,
@@ -1491,8 +1554,8 @@ export const listSandboxes: API.OperationMethod<
   ListSandboxesError,
   ClowderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c30, 0) as any as S.Schema<ListSandboxesRequest>,
-  output: __S(122, __c30, 2) as any as S.Schema<ListSandboxesResponse>,
+  input: __S(116, __c29, 0) as any as S.Schema<ListSandboxesRequest>,
+  output: __S(118, __c29, 2) as any as S.Schema<ListSandboxesResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ClowderServiceErrors,
   protocol: ClowderProtocol,
@@ -1514,7 +1577,7 @@ export const replaceS3Connection: API.OperationMethod<
   ReplaceS3ConnectionError,
   ClowderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(124, __c31, 0) as any as S.Schema<ReplaceS3ConnectionRequest>,
+  input: __S(120, __c30, 0) as any as S.Schema<ReplaceS3ConnectionRequest>,
   output: __S(4, __c1, 0) as any as S.Schema<ReplaceS3ConnectionResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: ClowderServiceErrors,
@@ -1538,7 +1601,7 @@ export const startSandbox: API.OperationMethod<
   StartSandboxError,
   ClowderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c32, 0) as any as S.Schema<StartSandboxRequest>,
+  input: __S(124, __c31, 0) as any as S.Schema<StartSandboxRequest>,
   output: __S(12, __c3, 0) as any as S.Schema<StartSandboxResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, PreconditionFailed],
   serviceErrors: ClowderServiceErrors,
@@ -1562,7 +1625,7 @@ export const stopSandbox: API.OperationMethod<
   StopSandboxError,
   ClowderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(132, __c33, 0) as any as S.Schema<StopSandboxRequest>,
+  input: __S(128, __c32, 0) as any as S.Schema<StopSandboxRequest>,
   output: __S(12, __c3, 0) as any as S.Schema<StopSandboxResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, PreconditionFailed],
   serviceErrors: ClowderServiceErrors,
@@ -1580,8 +1643,8 @@ export const updateBucket: API.OperationMethod<
   UpdateBucketError,
   ClowderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c34, 0) as any as S.Schema<UpdateBucketRequest>,
-  output: __S(156, __c39, 0) as any as S.Schema<UpdateBucketResponse>,
+  input: __S(132, __c33, 0) as any as S.Schema<UpdateBucketRequest>,
+  output: __S(152, __c38, 0) as any as S.Schema<UpdateBucketResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ClowderServiceErrors,
   protocol: ClowderProtocol,
@@ -1598,8 +1661,8 @@ export const updateEnvironment: API.OperationMethod<
   UpdateEnvironmentError,
   ClowderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(140, __c35, 0) as any as S.Schema<UpdateEnvironmentRequest>,
-  output: __S(164, __c41, 0) as any as S.Schema<UpdateEnvironmentResponse>,
+  input: __S(136, __c34, 0) as any as S.Schema<UpdateEnvironmentRequest>,
+  output: __S(160, __c40, 0) as any as S.Schema<UpdateEnvironmentResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: ClowderServiceErrors,
   protocol: ClowderProtocol,
@@ -1616,8 +1679,8 @@ export const updateProject: API.OperationMethod<
   UpdateProjectError,
   ClowderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c36, 0) as any as S.Schema<UpdateProjectRequest>,
-  output: __S(172, __c43, 0) as any as S.Schema<UpdateProjectResponse>,
+  input: __S(140, __c35, 0) as any as S.Schema<UpdateProjectRequest>,
+  output: __S(168, __c42, 0) as any as S.Schema<UpdateProjectResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ClowderServiceErrors,
   protocol: ClowderProtocol,
@@ -1640,8 +1703,8 @@ export const updateResource: API.OperationMethod<
   UpdateResourceError,
   ClowderOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(148, __c37, 0) as any as S.Schema<UpdateResourceRequest>,
-  output: __S(189, __c47, 1) as any as S.Schema<UpdateResourceResponse>,
+  input: __S(144, __c36, 0) as any as S.Schema<UpdateResourceRequest>,
+  output: __S(185, __c46, 1) as any as S.Schema<UpdateResourceResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, PayloadTooLarge],
   serviceErrors: ClowderServiceErrors,
   protocol: ClowderProtocol,
@@ -1696,7 +1759,7 @@ function __c2(j: number): any {
           authorizedKeys: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
           runtime: S.optional(S.String),
-          env: S.optional(__S(180, __c45, 0)),
+          env: S.optional(__S(176, __c44, 0)),
           cpus: S.optional(S.Number),
           memory: S.optional(S.String),
           ephemeral: S.optional(S.Boolean),
@@ -1748,23 +1811,12 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          status: S.Unknown,
-        }),
-      ).annotate({ identifier: "DeleteBucketResponse" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           environmentId: S.String.pipe(T.Label()),
         }).pipe(T.Http({ method: "DELETE", uri: "/environments/{environmentId}", code: 200 })),
       ).annotate({ identifier: "DeleteEnvironmentRequest" });
   }
 }
-function __c7(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1774,7 +1826,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "DeleteEnvironmentResponse" });
   }
 }
-function __c8(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1784,7 +1836,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "DeleteProjectRequest" });
   }
 }
-function __c9(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1794,7 +1846,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "DeleteResourceRequest" });
   }
 }
-function __c10(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1804,7 +1856,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "DeleteS3ConnectionRequest" });
   }
 }
-function __c11(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1815,7 +1867,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "DeleteSandboxRequest" });
   }
 }
-function __c12(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1826,7 +1878,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "DeployResourceRequest" });
   }
 }
-function __c13(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -1834,10 +1886,10 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sandboxId: S.String.pipe(T.Label()),
-          command: __S(52, __c13, 0),
+          command: __S(48, __c12, 0),
           stdin: S.optional(S.String),
           cwd: S.optional(S.String),
-          env: S.optional(__S(180, __c45, 0)),
+          env: S.optional(__S(176, __c44, 0)),
           timeoutSeconds: S.optional(S.Number),
         }).pipe(T.Http({ method: "POST", uri: "/sandboxes/{sandboxId}/exec", code: 200 })),
       ).annotate({ identifier: "ExecSandboxRequest" });
@@ -1852,7 +1904,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "ExecSandboxResponse" });
   }
 }
-function __c14(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1862,7 +1914,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "GetBucketRequest" });
   }
 }
-function __c15(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1879,7 +1931,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "GetBucketCredentialsResponse" });
   }
 }
-function __c16(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1889,7 +1941,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "GetClusterRequest" });
   }
 }
-function __c17(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1906,7 +1958,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "GetClusterResponse" });
   }
 }
-function __c18(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1928,7 +1980,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "GetDeploymentResponse" });
   }
 }
-function __c19(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1938,7 +1990,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "GetEnvironmentRequest" });
   }
 }
-function __c20(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1948,7 +2000,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "GetProjectRequest" });
   }
 }
-function __c21(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1958,7 +2010,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "GetResourceRequest" });
   }
 }
-function __c22(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1968,7 +2020,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "GetS3ConnectionRequest" });
   }
 }
-function __c23(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1978,21 +2030,21 @@ function __c23(j: number): any {
       ).annotate({ identifier: "GetSandboxRequest" });
   }
 }
-function __c24(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/clusters", code: 200 })),
       ).annotate({ identifier: "ListClustersRequest" });
     case 1:
-      return S.Array(__S(68, __c17, 0));
+      return S.Array(__S(64, __c16, 0));
     case 2:
-      return S.suspend(() => __S(97, __c24, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(93, __c23, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListClustersResponse",
       });
   }
 }
-function __c25(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2001,14 +2053,14 @@ function __c25(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/projects/{projectId}/environments", code: 200 })),
       ).annotate({ identifier: "ListEnvironmentsRequest" });
     case 1:
-      return S.Array(__S(164, __c41, 0));
+      return S.Array(__S(160, __c40, 0));
     case 2:
-      return S.suspend(() => __S(101, __c25, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(97, __c24, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListEnvironmentsResponse",
       });
   }
 }
-function __c26(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2026,28 +2078,28 @@ function __c26(j: number): any {
         }),
       ).annotate({ identifier: "ListGitConnectionsResponseBodyItem" });
     case 2:
-      return S.Array(__S(105, __c26, 1));
+      return S.Array(__S(101, __c25, 1));
     case 3:
-      return S.suspend(() => __S(106, __c26, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(102, __c25, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListGitConnectionsResponse",
       });
   }
 }
-function __c27(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/projects", code: 200 })),
       ).annotate({ identifier: "ListProjectsRequest" });
     case 1:
-      return S.Array(__S(172, __c43, 0));
+      return S.Array(__S(168, __c42, 0));
     case 2:
-      return S.suspend(() => __S(109, __c27, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(105, __c26, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListProjectsResponse",
       });
   }
 }
-function __c28(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2057,14 +2109,14 @@ function __c28(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/projects/{projectId}/resources", code: 200 })),
       ).annotate({ identifier: "ListResourcesRequest" });
     case 1:
-      return S.Array(__S(189, __c47, 1));
+      return S.Array(__S(185, __c46, 1));
     case 2:
-      return S.suspend(() => __S(113, __c28, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(109, __c27, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListResourcesResponse",
       });
   }
 }
-function __c29(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2073,12 +2125,12 @@ function __c29(j: number): any {
     case 1:
       return S.Array(__S(4, __c1, 0));
     case 2:
-      return S.suspend(() => __S(117, __c29, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(113, __c28, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListS3ConnectionsResponse",
       });
   }
 }
-function __c30(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2090,12 +2142,12 @@ function __c30(j: number): any {
     case 1:
       return S.Array(__S(12, __c3, 0));
     case 2:
-      return S.suspend(() => __S(121, __c30, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(117, __c29, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListSandboxesResponse",
       });
   }
 }
-function __c31(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2107,7 +2159,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "ReplaceS3ConnectionRequest" });
   }
 }
-function __c32(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2117,7 +2169,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "StartSandboxRequest" });
   }
 }
-function __c33(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2127,7 +2179,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "StopSandboxRequest" });
   }
 }
-function __c34(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2138,7 +2190,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "UpdateBucketRequest" });
   }
 }
-function __c35(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2149,7 +2201,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "UpdateEnvironmentRequest" });
   }
 }
-function __c36(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2161,7 +2213,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "UpdateProjectRequest" });
   }
 }
-function __c37(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2171,13 +2223,13 @@ function __c37(j: number): any {
           description: S.optional(S.NullOr(S.String)),
           icon: S.optional(S.NullOr(S.String)),
           spec: S.optional(S.String),
-          git: S.optional(S.NullOr(__S(192, __c48, 0))),
-          variables: S.optional(__S(180, __c45, 0)),
+          git: S.optional(S.NullOr(__S(188, __c47, 0))),
+          variables: S.optional(__S(176, __c44, 0)),
         }).pipe(T.Http({ method: "PATCH", uri: "/resources/{resourceId}", code: 200 })),
       ).annotate({ identifier: "UpdateResourceRequest" });
   }
 }
-function __c38(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2193,7 +2245,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "CreateBucketRequest" });
   }
 }
-function __c39(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2216,7 +2268,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "CreateBucketResponse" });
   }
 }
-function __c40(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2228,7 +2280,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "CreateEnvironmentRequest" });
   }
 }
-function __c41(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2241,7 +2293,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "CreateEnvironmentResponse" });
   }
 }
-function __c42(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2254,7 +2306,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "CreateProjectRequest" });
   }
 }
-function __c43(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2270,7 +2322,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "CreateProjectResponse" });
   }
 }
-function __c44(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2280,19 +2332,19 @@ function __c44(j: number): any {
           name: S.String,
           description: S.optional(S.NullOr(S.String)),
           spec: S.optional(S.String),
-          git: S.optional(__S(192, __c48, 0)),
-          variables: S.optional(__S(180, __c45, 0)),
+          git: S.optional(__S(188, __c47, 0)),
+          variables: S.optional(__S(176, __c44, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/projects/{projectId}/resources", code: 200 })),
       ).annotate({ identifier: "CreateResourceRequest" });
   }
 }
-function __c45(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.SensitiveValue({})));
   }
 }
-function __c46(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2303,7 +2355,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "CreateResourceResponseLatestDeployment" });
   }
 }
-function __c47(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2327,18 +2379,18 @@ function __c47(j: number): any {
           type: S.String,
           spec: S.NullOr(S.String),
           deployedSpec: S.NullOr(S.String),
-          variables: __S(180, __c45, 0),
+          variables: __S(176, __c44, 0),
           valuesHidden: S.Boolean,
-          builtins: __S(180, __c45, 0),
-          git: S.NullOr(__S(188, __c47, 0)),
-          latestDeployment: S.NullOr(__S(184, __c46, 0)),
+          builtins: __S(176, __c44, 0),
+          git: S.NullOr(__S(184, __c46, 0)),
+          latestDeployment: S.NullOr(__S(180, __c45, 0)),
           createdAt: S.String,
           updatedAt: S.String,
         }),
       ).annotate({ identifier: "CreateResourceResponse" });
   }
 }
-function __c48(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
