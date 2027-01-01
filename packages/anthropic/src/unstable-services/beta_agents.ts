@@ -588,7 +588,10 @@ export interface BetaManagedAgentsAgent {
 export type CreateAgentRequestAnthropicBetaList = Array<AnthropicBeta>;
 /** How hard Claude works on each turn. Higher levels favor reasoning depth over latency. Not all models accept every level; invalid combinations are rejected at create time. */
 export type BetaManagedAgentsEffortLevel = "low" | "medium" | "high" | "xhigh" | "max";
-export type BetaManagedAgentsEffortParams = BetaManagedAgentsEffortLevel | BetaManagedAgentsEffort;
+export type BetaManagedAgentsEffortParams =
+  | BetaManagedAgentsEffortLevel
+  | (string & {})
+  | BetaManagedAgentsEffort;
 /** An object that defines additional configuration control over model use */
 export interface BetaManagedAgentsModelConfigParams {
   id: BetaManagedAgentsModel;
@@ -700,10 +703,12 @@ export type BetaManagedAgentsWebFetchUrlSourceShorthand = "all" | "none";
 /** Whether URLs in the text of user messages may be fetched. Accepts the string "all" or "none", or the object {"type": "all"} or {"type": "none"}. Responses use the object form. */
 export type BetaManagedAgentsWebFetchUrlSourceUserInputParams =
   | BetaManagedAgentsWebFetchUrlSourceShorthand
+  | (string & {})
   | BetaManagedAgentsWebFetchUrlSourceUserInput;
 /** Which tools' results contribute URLs that may be fetched. Accepts the string "all" or "none", or an object whose type is "all", "none", "only" or "except". Responses use the object form. */
 export type BetaManagedAgentsWebFetchUrlSourceToolFilterParams =
   | BetaManagedAgentsWebFetchUrlSourceShorthand
+  | (string & {})
   | BetaManagedAgentsWebFetchUrlSourceToolFilter;
 /** Which sources contribute URLs the web_fetch tool may fetch. When web_fetch is limited to URLs the conversation has already shown the model (in a user message, a custom tool's result, or an earlier web_search or web_fetch result), each key narrows one of those sources and defaults to "all". Setting all three keys to "none" is rejected. */
 export interface BetaManagedAgentsWebFetchUrlSourcesParams {
@@ -1155,7 +1160,7 @@ export const archiveAgent: API.OperationMethod<
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<ArchiveAgentRequest>,
-  output: __S(15, __c1, 7) as any as S.Schema<BetaManagedAgentsAgent>,
+  output: __S(79, __c2, 15) as any as S.Schema<BetaManagedAgentsAgent>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -1172,8 +1177,8 @@ export const createAgent: API.OperationMethod<
   CreateAgentError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<CreateAgentRequest>,
-  output: __S(15, __c1, 7) as any as S.Schema<BetaManagedAgentsAgent>,
+  input: __S(96, __c3, 0) as any as S.Schema<CreateAgentRequest>,
+  output: __S(79, __c2, 15) as any as S.Schema<BetaManagedAgentsAgent>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -1190,8 +1195,8 @@ export const getAgent: API.OperationMethod<
   GetAgentError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<GetAgentRequest>,
-  output: __S(15, __c1, 7) as any as S.Schema<BetaManagedAgentsAgent>,
+  input: __S(192, __c6, 0) as any as S.Schema<GetAgentRequest>,
+  output: __S(79, __c2, 15) as any as S.Schema<BetaManagedAgentsAgent>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -1210,8 +1215,8 @@ export const listAgents: API.PaginatedOperationMethod<
   BetaManagedAgentsAgent
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(40, __c5, 0) as any as S.Schema<ListAgentsRequest>,
-    output: __S(49, __c6, 1) as any as S.Schema<BetaManagedAgentsListAgents>,
+    input: __S(224, __c7, 0) as any as S.Schema<ListAgentsRequest>,
+    output: __S(257, __c8, 1) as any as S.Schema<BetaManagedAgentsListAgents>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -1239,8 +1244,8 @@ export const listAgentVersions: API.PaginatedOperationMethod<
   BetaManagedAgentsAgent
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(56, __c7, 0) as any as S.Schema<ListAgentVersionsRequest>,
-    output: __S(49, __c6, 1) as any as S.Schema<BetaManagedAgentsListAgentVersions>,
+    input: __S(288, __c9, 0) as any as S.Schema<ListAgentVersionsRequest>,
+    output: __S(257, __c8, 1) as any as S.Schema<BetaManagedAgentsListAgentVersions>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -1266,8 +1271,8 @@ export const updateAgent: API.OperationMethod<
   UpdateAgentError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(65, __c8, 1) as any as S.Schema<UpdateAgentRequest>,
-  output: __S(15, __c1, 7) as any as S.Schema<BetaManagedAgentsAgent>,
+  input: __S(321, __c10, 1) as any as S.Schema<UpdateAgentRequest>,
+  output: __S(79, __c2, 15) as any as S.Schema<BetaManagedAgentsAgent>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -1284,7 +1289,7 @@ function __c0(j: number): any {
         S.Struct({
           agent_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(T.Http({ method: "POST", uri: "/v1/agents/{agent_id}/archive", code: 200 })),
       ).annotate({ identifier: "ArchiveAgentRequest" });
@@ -1297,15 +1302,177 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsEffortLow" });
+    case 2:
+      return S.Union([
+        __S(33, __c1, 1),
+        __S(33, __c1, 1),
+        __S(33, __c1, 1),
+        __S(33, __c1, 1),
+        __S(33, __c1, 1),
+      ]);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           id: S.String,
           speed: S.optional(S.String),
-          effort: S.optional(S.Unknown),
+          effort: S.optional(__S(34, __c1, 2)),
           inference_geo: S.optional(S.String),
         }),
       ).annotate({ identifier: "BetaManagedAgentsModelConfig" });
-    case 2:
-      return S.Array(S.Unknown);
-    case 3:
+    case 4:
+      return S.Union([__S(33, __c1, 1), __S(33, __c1, 1), __S(33, __c1, 1)]);
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          permission_policy: __S(36, __c1, 4),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsAgentToolsetDefaultConfig" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          name: S.String,
+          enabled: S.Boolean,
+          permission_policy: __S(36, __c1, 4),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsBashToolConfig" });
+    case 7:
+      return S.Array(S.String);
+    case 8:
+      return S.Union([__S(33, __c1, 1), __S(33, __c1, 1)]);
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsWebFetchUrlSourceToolReference" });
+    case 10:
+      return S.Array(__S(41, __c1, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          tools: __S(42, __c1, 10),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsWebFetchUrlSourceOnly" });
+    case 12:
+      return S.Union([__S(33, __c1, 1), __S(33, __c1, 1), __S(43, __c1, 11), __S(43, __c1, 11)]);
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          user_input: S.NullOr(__S(40, __c1, 8)),
+          client_tool_results: S.NullOr(__S(44, __c1, 12)),
+          server_tool_results: S.NullOr(__S(44, __c1, 12)),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsWebFetchUrlSources" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          name: S.String,
+          enabled: S.Boolean,
+          permission_policy: __S(36, __c1, 4),
+          allowed_domains: S.optional(__S(39, __c1, 7)),
+          blocked_domains: S.optional(__S(39, __c1, 7)),
+          max_content_tokens: S.optional(S.NullOr(S.Number)),
+          url_sources: S.NullOr(__S(45, __c1, 13)),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsWebFetchToolConfig" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          city: S.optional(S.NullOr(S.String)),
+          region: S.optional(S.NullOr(S.String)),
+          country: S.optional(S.NullOr(S.String)),
+          timezone: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsUserLocation" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          name: S.String,
+          enabled: S.Boolean,
+          permission_policy: __S(36, __c1, 4),
+          allowed_domains: S.optional(__S(39, __c1, 7)),
+          blocked_domains: S.optional(__S(39, __c1, 7)),
+          user_location: S.optional(S.NullOr(__S(47, __c1, 15))),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsWebSearchToolConfig" });
+    case 17:
+      return S.Union([
+        __S(38, __c1, 6),
+        __S(38, __c1, 6),
+        __S(38, __c1, 6),
+        __S(38, __c1, 6),
+        __S(38, __c1, 6),
+        __S(38, __c1, 6),
+        __S(46, __c1, 14),
+        __S(48, __c1, 16),
+      ]);
+    case 18:
+      return S.Array(__S(49, __c1, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          default_config: __S(37, __c1, 5),
+          configs: __S(50, __c1, 18),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsAgentToolset20260401" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          enabled: S.Boolean,
+          permission_policy: __S(36, __c1, 4),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsMCPToolConfig" });
+    case 21:
+      return S.Array(__S(52, __c1, 20));
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          mcp_server_name: S.String,
+          default_config: __S(37, __c1, 5),
+          configs: __S(53, __c1, 21),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsMCPToolset" });
+    case 23:
+      return S.Record(S.String, S.Unknown);
+    case 24:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            properties: S.optional(S.NullOr(__S(55, __c1, 23))),
+            required: S.optional(S.NullOr(__S(39, __c1, 7))),
+            type: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "BetaManagedAgentsCustomToolInputSchema" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          name: S.String,
+          description: S.String,
+          input_schema: __S(56, __c1, 24),
+          permission_policy: S.optional(__S(36, __c1, 4)),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsCustomTool" });
+    case 26:
+      return S.Union([__S(51, __c1, 19), __S(54, __c1, 22), __S(57, __c1, 25)]);
+    case 27:
+      return S.Array(__S(58, __c1, 26));
+    case 28:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
@@ -1313,13 +1480,87 @@ function __c1(j: number): any {
           url: S.String,
         }),
       ).annotate({ identifier: "BetaManagedAgentsMCPServerURLDefinition" });
-    case 4:
-      return S.Array(__S(11, __c1, 3));
-    case 5:
-      return S.Array(S.Unknown);
-    case 6:
+    case 29:
+      return S.Array(__S(60, __c1, 28));
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          skill_id: S.String,
+          version: S.String,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsAnthropicSkill" });
+    case 31:
+      return S.Union([__S(62, __c1, 30), __S(62, __c1, 30)]);
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(63, __c1, 31));
+    case 1:
       return S.Record(S.String, S.String);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          version: S.Number,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsAgentReference" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          model: S.String,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsAdvisor" });
+    case 4:
+      return S.Union([__S(66, __c2, 2), __S(67, __c2, 3)]);
+    case 5:
+      return S.Array(__S(68, __c2, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          agents: __S(69, __c2, 5),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsMultiagentCoordinator" });
     case 7:
+      return S.Array(__S(66, __c2, 2));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          inline_agents: __S(40, __c1, 8),
+          predefined_agents: __S(71, __c2, 7),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsMultiagentWorkflowsEnabled" });
+    case 9:
+      return S.Union([__S(72, __c2, 8), __S(33, __c1, 1)]);
+    case 10:
+      return S.Union([__S(67, __c2, 3), __S(33, __c1, 1)]);
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          workflows: __S(73, __c2, 9),
+          subagents: __S(73, __c2, 9),
+          advisor: __S(74, __c2, 10),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsMultiagent20261001" });
+    case 12:
+      return S.Union([__S(70, __c2, 6), __S(75, __c2, 11)]);
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          role_arn: S.String,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsAwsRoleExecutionIdentity" });
+    case 14:
+      return S.Union([__S(77, __c2, 13), __S(33, __c1, 1)]);
+    case 15:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
@@ -1327,52 +1568,232 @@ function __c1(j: number): any {
           version: S.Number,
           name: S.String,
           description: S.NullOr(S.String),
-          model: __S(9, __c1, 1),
+          model: __S(35, __c1, 3),
           system: S.NullOr(S.String),
-          tools: __S(10, __c1, 2),
-          mcp_servers: __S(12, __c1, 4),
-          skills: __S(13, __c1, 5),
-          metadata: __S(14, __c1, 6),
+          tools: __S(59, __c1, 27),
+          mcp_servers: __S(61, __c1, 29),
+          skills: __S(64, __c2, 0),
+          metadata: __S(65, __c2, 1),
           created_at: S.String,
           updated_at: S.String,
           archived_at: S.NullOr(S.String),
-          multiagent: S.NullOr(S.Unknown),
-          execution_identity: S.Unknown,
+          multiagent: S.NullOr(__S(76, __c2, 12)),
+          execution_identity: __S(78, __c2, 14),
         }),
       ).annotate({ identifier: "BetaManagedAgentsAgent" });
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
-          anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
-          name: S.String,
-          model: S.Unknown,
-          description: S.optional(S.NullOr(S.String)),
-          system: S.optional(S.NullOr(S.String)),
-          tools: S.optional(__S(24, __c3, 0)),
-          mcp_servers: S.optional(__S(12, __c1, 4)),
-          skills: S.optional(__S(25, __c3, 1)),
-          metadata: S.optional(__S(14, __c1, 6)),
-          multiagent: S.optional(S.NullOr(S.Unknown)),
-          execution_identity: S.optional(S.NullOr(S.Unknown)),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/agents", code: 200 })),
-      ).annotate({ identifier: "CreateAgentRequest" });
   }
 }
 function __c3(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
-    case 1:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
+          anthropicBeta: S.optional(__S(32, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
+          name: S.String,
+          model: __S(130, __c4, 2),
+          description: S.optional(S.NullOr(S.String)),
+          system: S.optional(S.NullOr(S.String)),
+          tools: S.optional(__S(146, __c4, 18)),
+          mcp_servers: S.optional(__S(61, __c1, 29)),
+          skills: S.optional(__S(149, __c4, 21)),
+          metadata: S.optional(__S(65, __c2, 1)),
+          multiagent: S.optional(S.NullOr(__S(161, __c5, 1))),
+          execution_identity: S.optional(S.NullOr(__S(78, __c2, 14))),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/agents", code: 200 })),
+      ).annotate({ identifier: "CreateAgentRequest" });
   }
 }
 function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([S.String, __S(34, __c1, 2)]);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          speed: S.optional(S.NullOr(S.String)),
+          effort: S.optional(S.NullOr(__S(128, __c4, 0))),
+          inference_geo: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsModelConfigParams" });
+    case 2:
+      return S.Union([S.String, __S(129, __c4, 1)]);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          permission_policy: S.optional(S.NullOr(__S(36, __c1, 4))),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsAgentToolsetDefaultConfigParams" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          name: S.String,
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          permission_policy: S.optional(S.NullOr(__S(36, __c1, 4))),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsBashToolConfigParams" });
+    case 5:
+      return S.Union([S.String, __S(40, __c1, 8)]);
+    case 6:
+      return S.Union([S.String, __S(44, __c1, 12)]);
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          user_input: S.optional(S.NullOr(__S(133, __c4, 5))),
+          client_tool_results: S.optional(S.NullOr(__S(134, __c4, 6))),
+          server_tool_results: S.optional(S.NullOr(__S(134, __c4, 6))),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsWebFetchUrlSourcesParams" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          name: S.String,
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          permission_policy: S.optional(S.NullOr(__S(36, __c1, 4))),
+          allowed_domains: S.optional(__S(39, __c1, 7)),
+          blocked_domains: S.optional(__S(39, __c1, 7)),
+          max_content_tokens: S.optional(S.NullOr(S.Number)),
+          url_sources: S.optional(S.NullOr(__S(135, __c4, 7))),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsWebFetchToolConfigParams" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          name: S.String,
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          permission_policy: S.optional(S.NullOr(__S(36, __c1, 4))),
+          allowed_domains: S.optional(__S(39, __c1, 7)),
+          blocked_domains: S.optional(__S(39, __c1, 7)),
+          user_location: S.optional(S.NullOr(__S(47, __c1, 15))),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsWebSearchToolConfigParams" });
+    case 10:
+      return S.Union([
+        __S(132, __c4, 4),
+        __S(132, __c4, 4),
+        __S(132, __c4, 4),
+        __S(132, __c4, 4),
+        __S(132, __c4, 4),
+        __S(132, __c4, 4),
+        __S(136, __c4, 8),
+        __S(137, __c4, 9),
+      ]);
+    case 11:
+      return S.Array(__S(138, __c4, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          default_config: S.optional(S.NullOr(__S(131, __c4, 3))),
+          configs: S.optional(__S(139, __c4, 11)),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsAgentToolset20260401Params" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          permission_policy: S.optional(S.NullOr(__S(36, __c1, 4))),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsMCPToolConfigParams" });
+    case 14:
+      return S.Array(__S(141, __c4, 13));
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          mcp_server_name: S.String,
+          default_config: S.optional(S.NullOr(__S(131, __c4, 3))),
+          configs: S.optional(__S(142, __c4, 14)),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsMCPToolsetParams" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          name: S.String,
+          description: S.String,
+          input_schema: __S(56, __c1, 24),
+          permission_policy: S.optional(S.NullOr(__S(36, __c1, 4))),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsCustomToolParams" });
+    case 17:
+      return S.Union([__S(140, __c4, 12), __S(143, __c4, 15), __S(144, __c4, 16)]);
+    case 18:
+      return S.Array(__S(145, __c4, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          skill_id: S.String,
+          version: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsAnthropicSkillParams" });
+    case 20:
+      return S.Union([__S(147, __c4, 19), __S(147, __c4, 19)]);
+    case 21:
+      return S.Array(__S(148, __c4, 20));
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          version: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsAgentParams" });
+    case 23:
+      return S.Union([__S(150, __c4, 22), __S(33, __c1, 1), __S(67, __c2, 3)]);
+    case 24:
+      return S.Union([S.String, __S(151, __c4, 23)]);
+    case 25:
+      return S.Array(__S(152, __c4, 24));
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          agents: __S(153, __c4, 25),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsMultiagentCoordinatorParams" });
+    case 27:
+      return S.Union([__S(150, __c4, 22), __S(33, __c1, 1)]);
+    case 28:
+      return S.Union([S.String, __S(155, __c4, 27)]);
+    case 29:
+      return S.Array(__S(156, __c4, 28));
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          inline_agents: S.optional(S.NullOr(__S(40, __c1, 8))),
+          predefined_agents: S.optional(S.NullOr(__S(157, __c4, 29))),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsMultiagentWorkflowsEnabledParams" });
+    case 31:
+      return S.Union([__S(158, __c4, 30), __S(33, __c1, 1)]);
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          workflows: S.optional(S.NullOr(__S(159, __c4, 31))),
+          subagents: S.optional(S.NullOr(__S(159, __c4, 31))),
+          advisor: S.optional(S.NullOr(__S(74, __c2, 10))),
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsMultiagent20261001Params" });
+    case 1:
+      return S.Union([__S(154, __c4, 26), __S(160, __c5, 0)]);
+  }
+}
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1380,13 +1801,13 @@ function __c4(j: number): any {
           agent_id: S.String.pipe(T.Label()),
           version: S.optional(S.Number.pipe(T.Query())),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(T.Http({ method: "GET", uri: "/v1/agents/{agent_id}", code: 200 })),
       ).annotate({ identifier: "GetAgentRequest" });
   }
 }
-function __c5(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1397,26 +1818,26 @@ function __c5(j: number): any {
           created_at_lte_: S.optional(S.String.pipe(T.Query("created_at[lte]"))),
           include_archived: S.optional(S.Boolean.pipe(T.Query())),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(T.Http({ method: "GET", uri: "/v1/agents", code: 200 })),
       ).annotate({ identifier: "ListAgentsRequest" });
   }
 }
-function __c6(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(15, __c1, 7));
+      return S.Array(__S(79, __c2, 15));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(48, __c6, 0),
+          data: __S(256, __c8, 0),
           next_page: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BetaManagedAgentsListAgents" });
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1425,13 +1846,13 @@ function __c7(j: number): any {
           limit: S.optional(S.Number.pipe(T.Query())),
           page: S.optional(S.String.pipe(T.Query())),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(T.Http({ method: "GET", uri: "/v1/agents/{agent_id}/versions", code: 200 })),
       ).annotate({ identifier: "ListAgentVersionsRequest" });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.String));
@@ -1440,19 +1861,19 @@ function __c8(j: number): any {
         S.Struct({
           agent_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(32, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
           version: S.optional(S.Number),
           name: S.optional(S.String),
           description: S.optional(S.NullOr(S.String)),
-          model: S.optional(S.Unknown),
+          model: S.optional(__S(130, __c4, 2)),
           system: S.optional(S.NullOr(S.String)),
-          tools: S.optional(S.NullOr(__S(24, __c3, 0))),
-          mcp_servers: S.optional(S.NullOr(__S(12, __c1, 4))),
-          skills: S.optional(S.NullOr(__S(25, __c3, 1))),
-          metadata: S.optional(S.NullOr(__S(64, __c8, 0))),
-          multiagent: S.optional(S.NullOr(S.Unknown)),
-          execution_identity: S.optional(S.NullOr(S.Unknown)),
+          tools: S.optional(S.NullOr(__S(146, __c4, 18))),
+          mcp_servers: S.optional(S.NullOr(__S(61, __c1, 29))),
+          skills: S.optional(S.NullOr(__S(149, __c4, 21))),
+          metadata: S.optional(S.NullOr(__S(320, __c10, 0))),
+          multiagent: S.optional(S.NullOr(__S(161, __c5, 1))),
+          execution_identity: S.optional(S.NullOr(__S(78, __c2, 14))),
         }).pipe(T.Http({ method: "POST", uri: "/v1/agents/{agent_id}", code: 200 })),
       ).annotate({ identifier: "UpdateAgentRequest" });
   }
