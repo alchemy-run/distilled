@@ -2096,7 +2096,7 @@ export interface OpenResponsesResult {
   status: OpenAIResponsesResponseStatus;
   store?: boolean | undefined;
   temperature: number | null;
-  text?: TextConfig | undefined;
+  text?: TextConfig | null | undefined;
   tool_choice: OpenAIResponsesToolChoice;
   tools: OpenResponsesResultToolsList;
   top_logprobs?: number | null | undefined;
@@ -3684,6 +3684,14 @@ export type AccountGuardrailPolicy =
 export interface AccountGuardrailPolicyResponse {
   data: AccountGuardrailPolicy;
 }
+export interface CreateApiKeyRequestAllowedIpsItem {
+  /** A label for the address or range. The maximum length is 200 characters. */
+  label?: string | undefined;
+  /** An IPv4 or IPv6 address, or a CIDR range. */
+  value: string;
+}
+/** IP allowlist for this key. Send null or an empty array to create the key without an IP restriction of its own. Do not include protected health information (PHI) or other sensitive personal data in labels. */
+export type CreateApiKeyRequestAllowedIpsList = Array<CreateApiKeyRequestAllowedIpsItem>;
 /** Optional partner-defined identity associated with the created API key. */
 export interface CreateApiKeyRequestExternal {
   /** Partner's external user identifier for attribution: 1 to 512 characters after surrounding whitespace is trimmed, well-formed Unicode, no NUL. For organization keys outside HIPAA workspaces, the value is registered as an external user if it does not exist yet, and the key is linked to it. */
@@ -3698,6 +3706,8 @@ export interface CreateApiKeyRequestTagsItem {
 /** Custom key-value tags for the API key (at most 5, each tag key at most once). Keys are 1-32 characters of letters, numbers, spaces and - _ . /; the optional value is 1-64 characters and may also contain ':'. Matching is case-insensitive. Your plan limits how many distinct tag keys your account uses and how many distinct values each key has. */
 export type CreateApiKeyRequestTagsList = Array<CreateApiKeyRequestTagsItem>;
 export interface CreateApiKeyRequest {
+  /** IP allowlist for this key. Send null or an empty array to create the key without an IP restriction of its own. Do not include protected health information (PHI) or other sensitive personal data in labels. */
+  allowed_ips?: CreateApiKeyRequestAllowedIpsList | null | undefined;
   /** Optional user ID of the organization member who owns the key. Omit it or set it to null to create a workspace-owned key that belongs to the workspace instead of a member. The member must belong to the organization, and a workspace-scoped management key may only name a member of its own workspace. */
   creator_user_id?: string | null | undefined;
   /** Optional ISO 8601 UTC expiration timestamp. Must include seconds (YYYY-MM-DDTHH:MM:SSZ; fractional seconds allowed); minute-precision timestamps are rejected. */
@@ -3717,6 +3727,9 @@ export interface CreateApiKeyRequest {
   /** The workspace to create the API key in. Defaults to the default workspace for an organization-scoped management key, or to the management key's own workspace for a workspace-scoped one, which cannot create keys elsewhere. */
   workspace_id?: string | undefined;
 }
+export type CreateApiKeyResponseDataAllowedIpsItem = CreateApiKeyRequestAllowedIpsItem;
+/** IP allowlist for this key. Null means the key has no IP restriction of its own. If the account also has an IP allowlist, requests must match both lists. */
+export type CreateApiKeyResponseDataAllowedIpsList = Array<CreateApiKeyRequestAllowedIpsItem>;
 export interface CreateApiKeyResponseDataTagsItem {
   /** Tag key, as it was entered. */
   key: string;
@@ -3727,6 +3740,8 @@ export interface CreateApiKeyResponseDataTagsItem {
 export type CreateApiKeyResponseDataTagsList = Array<CreateApiKeyResponseDataTagsItem>;
 /** The created API key information */
 export interface CreateApiKeyResponseData {
+  /** IP allowlist for this key. Null means the key has no IP restriction of its own. If the account also has an IP allowlist, requests must match both lists. */
+  allowed_ips: CreateApiKeyResponseDataAllowedIpsList | null;
   /** Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields. */
   byok_usage: number;
   /** External BYOK usage (in USD) for the current UTC day */
@@ -15359,7 +15374,7 @@ export interface CreateResponseResponse {
   status: OpenAIResponsesResponseStatus;
   store?: boolean | undefined;
   temperature: number | null;
-  text?: TextConfig | undefined;
+  text?: TextConfig | null | undefined;
   tool_choice: OpenAIResponsesToolChoice;
   tools: CreateResponseResponseToolsList;
   top_logprobs?: number | null | undefined;
@@ -19802,11 +19817,16 @@ export interface GetApiKeyRequest {
   /** The hash identifier of the API key to retrieve */
   hash: string;
 }
+export type GetApiKeyResponseDataAllowedIpsItem = CreateApiKeyRequestAllowedIpsItem;
+/** IP allowlist for this key. Null means the key has no IP restriction of its own. If the account also has an IP allowlist, requests must match both lists. */
+export type GetApiKeyResponseDataAllowedIpsList = Array<CreateApiKeyRequestAllowedIpsItem>;
 export type GetApiKeyResponseDataTagsItem = CreateApiKeyResponseDataTagsItem;
 /** Custom key-value tags attached to this API key. */
 export type GetApiKeyResponseDataTagsList = Array<CreateApiKeyResponseDataTagsItem>;
 /** The API key information */
 export interface GetApiKeyResponseData {
+  /** IP allowlist for this key. Null means the key has no IP restriction of its own. If the account also has an IP allowlist, requests must match both lists. */
+  allowed_ips: GetApiKeyResponseDataAllowedIpsList | null;
   /** Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields. */
   byok_usage: number;
   /** External BYOK usage (in USD) for the current UTC day */
@@ -23296,10 +23316,15 @@ export interface ListApiKeysRequest {
   /** Only return API keys created by this user ID (the `creator_user_id` on each key). Requires a management key that can view key creators. */
   creator_user_id?: string | undefined;
 }
+export type ListApiKeysResponseDataItemAllowedIpsItem = CreateApiKeyRequestAllowedIpsItem;
+/** IP allowlist for this key. Null means the key has no IP restriction of its own. If the account also has an IP allowlist, requests must match both lists. */
+export type ListApiKeysResponseDataItemAllowedIpsList = Array<CreateApiKeyRequestAllowedIpsItem>;
 export type ListApiKeysResponseDataItemTagsItem = CreateApiKeyResponseDataTagsItem;
 /** Custom key-value tags attached to this API key. */
 export type ListApiKeysResponseDataItemTagsList = Array<CreateApiKeyResponseDataTagsItem>;
 export interface ListApiKeysResponseDataItem {
+  /** IP allowlist for this key. Null means the key has no IP restriction of its own. If the account also has an IP allowlist, requests must match both lists. */
+  allowed_ips: ListApiKeysResponseDataItemAllowedIpsList | null;
   /** Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields. */
   byok_usage: number;
   /** External BYOK usage (in USD) for the current UTC day */
@@ -27627,6 +27652,9 @@ export interface UpdateAccountPolicyRequest {
   id: string;
   body: AccountGuardrailPolicyRequest;
 }
+export type UpdateApiKeyRequestAllowedIpsItem = CreateApiKeyRequestAllowedIpsItem;
+/** Replace the IP allowlist for this key. Send null or an empty array to clear it. Do not include protected health information (PHI) or other sensitive personal data in labels. */
+export type UpdateApiKeyRequestAllowedIpsList = Array<CreateApiKeyRequestAllowedIpsItem>;
 /** New limit reset type for the API key (daily, weekly, monthly, or null for no reset). Resets happen automatically at midnight UTC, and weeks are Monday through Sunday. */
 export type UpdateApiKeyRequestLimitReset = "daily" | "weekly" | "monthly";
 export type UpdateApiKeyRequestTagsItem = CreateApiKeyRequestTagsItem;
@@ -27635,6 +27663,8 @@ export type UpdateApiKeyRequestTagsList = Array<CreateApiKeyRequestTagsItem>;
 export interface UpdateApiKeyRequest {
   /** The hash identifier of the API key to update */
   hash: string;
+  /** Replace the IP allowlist for this key. Send null or an empty array to clear it. Do not include protected health information (PHI) or other sensitive personal data in labels. */
+  allowed_ips?: UpdateApiKeyRequestAllowedIpsList | null | undefined;
   /** Whether to disable the API key */
   disabled?: boolean | undefined;
   /** Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`. */
@@ -27650,11 +27680,16 @@ export interface UpdateApiKeyRequest {
   /** Move the API key to this workspace. The key keeps its value; guardrail selections move with it, except direct guardrail assignments owned by the key's current workspace, which are removed along with the selections derived from them, while other workspace-scoped settings (presets, BYOK keys, broadcast destinations, routing rules) do not. Sending the key's current workspace is a no-op. */
   workspace_id?: string | undefined;
 }
+export type UpdateApiKeyResponseDataAllowedIpsItem = CreateApiKeyRequestAllowedIpsItem;
+/** IP allowlist for this key. Null means the key has no IP restriction of its own. If the account also has an IP allowlist, requests must match both lists. */
+export type UpdateApiKeyResponseDataAllowedIpsList = Array<CreateApiKeyRequestAllowedIpsItem>;
 export type UpdateApiKeyResponseDataTagsItem = CreateApiKeyResponseDataTagsItem;
 /** Custom key-value tags attached to this API key. */
 export type UpdateApiKeyResponseDataTagsList = Array<CreateApiKeyResponseDataTagsItem>;
 /** The updated API key information */
 export interface UpdateApiKeyResponseData {
+  /** IP allowlist for this key. Null means the key has no IP restriction of its own. If the account also has an IP allowlist, requests must match both lists. */
+  allowed_ips: UpdateApiKeyResponseDataAllowedIpsList | null;
   /** Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields. */
   byok_usage: number;
   /** External BYOK usage (in USD) for the current UTC day */
@@ -34201,6 +34236,7 @@ function __c49(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          allowed_ips: S.optional(S.NullOr(__S(1633, __c51, 1))),
           creator_user_id: S.optional(S.NullOr(S.String)),
           expires_at: S.optional(S.NullOr(S.String)),
           external: S.optional(__S(1568, __c49, 0)),
@@ -34215,7 +34251,7 @@ function __c49(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1634, __c51, 2),
+          data: __S(1636, __c51, 4),
           key: S.String.pipe(T.SensitiveValue({})),
         }),
       ).annotate({ identifier: "CreateApiKeyResponse" });
@@ -34239,15 +34275,25 @@ function __c51(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          key: S.String,
-          value: S.NullOr(S.String),
+          label: S.optional(S.String),
+          value: S.String,
         }),
-      ).annotate({ identifier: "CreateApiKeyResponseDataTagsItem" });
+      ).annotate({ identifier: "CreateApiKeyRequestAllowedIpsItem" });
     case 1:
       return S.Array(__S(1632, __c51, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
+          key: S.String,
+          value: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "CreateApiKeyResponseDataTagsItem" });
+    case 3:
+      return S.Array(__S(1634, __c51, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          allowed_ips: S.NullOr(__S(1633, __c51, 1)),
           byok_usage: S.Number,
           byok_usage_daily: S.Number,
           byok_usage_monthly: S.Number,
@@ -34265,7 +34311,7 @@ function __c51(j: number): any {
           limit_remaining: S.NullOr(S.Number),
           limit_reset: S.NullOr(S.String),
           name: S.String,
-          tags: __S(1633, __c51, 1),
+          tags: __S(1635, __c51, 3),
           updated_at: S.NullOr(S.String),
           usage: S.Number,
           usage_daily: S.Number,
@@ -35077,7 +35123,7 @@ function __c76(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/keys", code: 200 })),
       ).annotate({ identifier: "ListApiKeysRequest" });
     case 1:
-      return S.Array(__S(1634, __c51, 2));
+      return S.Array(__S(1636, __c51, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -39164,6 +39210,7 @@ function __c168(j: number): any {
       return S.suspend(() =>
         S.Struct({
           hash: S.String.pipe(T.Label()),
+          allowed_ips: S.optional(S.NullOr(__S(1633, __c51, 1))),
           disabled: S.optional(S.Boolean),
           include_byok_in_limit: S.optional(S.Boolean),
           limit: S.optional(S.NullOr(S.Number)),
@@ -39176,7 +39223,7 @@ function __c168(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1634, __c51, 2),
+          data: __S(1636, __c51, 4),
           propagation_seconds: S.optional(S.Number),
         }),
       ).annotate({ identifier: "UpdateApiKeyResponse" });
@@ -46787,7 +46834,7 @@ function __c328(j: number): any {
           status: S.String,
           store: S.optional(S.Boolean),
           temperature: S.NullOr(S.Number),
-          text: S.optional(__S(10403, __c325, 3)),
+          text: S.optional(S.NullOr(__S(10403, __c325, 3))),
           tool_choice: __S(10408, __c325, 8),
           tools: __S(10495, __c327, 31),
           top_logprobs: S.optional(S.NullOr(S.Number)),
@@ -47470,7 +47517,7 @@ function __c347(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1634, __c51, 2),
+          data: __S(1636, __c51, 4),
         }),
       ).annotate({ identifier: "GetApiKeyResponse" });
   }

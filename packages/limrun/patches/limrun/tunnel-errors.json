@@ -1,0 +1,176 @@
+{
+  "description": "Name the refusals of an organization's private tunnels, which the spec declares only by status. Observed on 2026-12-04 against `/v1/organizations/{organizationId}/tunnels`: `POST` with a name that exists answered 409 `{\"message\":\"tunnel distilled-agent-probe already exists\"}`; `POST` with name `Bad Name` answered 400 `{\"message\":\"invalid tunnel name \\\"Bad Name\\\": use lowercase letters, digits and dashes, at most 63 characters\"}`; `PATCH /{tunnelId}`, `POST /{tunnelId}/token` and `DELETE /{tunnelId}` on a missing id answered 404 `{\"message\":\"tunnel <id> not found\"}`; `GET` for an organization other than the key's answered 403 `{\"message\":\"organization token does not match the requested organization\"}`. `OrganizationMismatch` is added by `secrets.json`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#TunnelNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The organization has no tunnel with this id.",
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "message": {
+                "matches": "^tunnel .* not found$"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#TunnelAlreadyExists",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The organization already has a tunnel with this name.",
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 409,
+              "message": {
+                "includes": "already exists"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.limrun#InvalidTunnel",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The tunnel API refused the request body, such as a name that is not lowercase letters, digits and dashes, at most 63 characters.",
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.limrun#ListOrganizationTunnels/errors",
+      "value": [
+        {
+          "target": "com.limrun#OrganizationMismatch"
+        },
+        {
+          "target": "com.limrun#Forbidden"
+        },
+        {
+          "target": "com.limrun#NotFound"
+        }
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.limrun#CreateOrganizationTunnel/errors",
+      "value": [
+        {
+          "target": "com.limrun#TunnelAlreadyExists"
+        },
+        {
+          "target": "com.limrun#InvalidTunnel"
+        },
+        {
+          "target": "com.limrun#OrganizationMismatch"
+        },
+        {
+          "target": "com.limrun#Forbidden"
+        },
+        {
+          "target": "com.limrun#NotFound"
+        },
+        {
+          "target": "com.limrun#Conflict"
+        }
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.limrun#UpdateOrganizationTunnel/errors",
+      "value": [
+        {
+          "target": "com.limrun#TunnelNotFound"
+        },
+        {
+          "target": "com.limrun#InvalidTunnel"
+        },
+        {
+          "target": "com.limrun#OrganizationMismatch"
+        },
+        {
+          "target": "com.limrun#Forbidden"
+        },
+        {
+          "target": "com.limrun#NotFound"
+        }
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.limrun#DeleteOrganizationTunnel/errors",
+      "value": [
+        {
+          "target": "com.limrun#TunnelNotFound"
+        },
+        {
+          "target": "com.limrun#OrganizationMismatch"
+        },
+        {
+          "target": "com.limrun#Forbidden"
+        },
+        {
+          "target": "com.limrun#NotFound"
+        }
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.limrun#RotateOrganizationTunnelToken/errors",
+      "value": [
+        {
+          "target": "com.limrun#TunnelNotFound"
+        },
+        {
+          "target": "com.limrun#InvalidTunnel"
+        },
+        {
+          "target": "com.limrun#OrganizationMismatch"
+        },
+        {
+          "target": "com.limrun#Forbidden"
+        },
+        {
+          "target": "com.limrun#NotFound"
+        }
+      ]
+    }
+  ]
+}

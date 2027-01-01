@@ -630,7 +630,3 @@ does not have, and `resolveSpecPath` says so rather than failing later.
 applies `patches/<sdkId>/` like every other package's patches. `cloudflare`
 takes its spec root as a `--specs` flag whose default is the mirror path, and
 resolves it through `resolveSpecPath` like everything else.
-
-`fly-io` is the one package that reads more than its mirror: `specs/sprites`,
-`specs/mpg` and `specs/addons` are small hand-maintained documents committed
-next to the submodule, because Fly publishes nothing to mirror for them.

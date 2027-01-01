@@ -10,6 +10,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -60,13 +61,17 @@ export const CredentialsFromEnv = /*@__PURE__*/ Layer.effect(
 export const credentials = (config: {
   readonly accessToken: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
-}): Layer.Layer<Credentials> =>
-  Layer.succeed(
+}): Layer.Layer<Credentials, ConfigError> =>
+  Layer.effect(
     Credentials,
-    Effect.succeed({
-      accessToken: config.accessToken,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
-    }),
+    Effect.map(
+      checkBaseUrl("Supabase apiBaseUrl", config.apiBaseUrl ?? DEFAULT_API_BASE_URL),
+      (apiBaseUrl) =>
+        Effect.succeed({
+          accessToken: config.accessToken,
+          apiBaseUrl,
+        }),
+    ),
   );
 
 /** Auth headers for a resolved credential config. */

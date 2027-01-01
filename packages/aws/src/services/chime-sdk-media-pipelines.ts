@@ -474,7 +474,7 @@ export interface KinesisVideoStreamSourceRuntimeConfiguration {
   MediaSampleRate: number;
 }
 export type NonEmptyString = string;
-export type MediaInsightsRuntimeMetadata = { [key: string]: string | undefined };
+export type MediaInsightsRuntimeMetadata = { [key: string]: redacted.Redacted<string> | undefined };
 export interface RecordingStreamConfiguration {
   StreamArn?: string | undefined;
 }
@@ -502,7 +502,9 @@ export interface CreateMediaInsightsPipelineRequest {
   KinesisVideoStreamSourceRuntimeConfiguration?:
     | KinesisVideoStreamSourceRuntimeConfiguration
     | undefined;
-  MediaInsightsRuntimeMetadata?: { [key: string]: string | undefined } | undefined;
+  MediaInsightsRuntimeMetadata?:
+    | { [key: string]: redacted.Redacted<string> | undefined }
+    | undefined;
   KinesisVideoStreamRecordingSourceRuntimeConfiguration?:
     | KinesisVideoStreamRecordingSourceRuntimeConfiguration
     | undefined;
@@ -544,7 +546,9 @@ export interface MediaInsightsPipeline {
   KinesisVideoStreamSourceRuntimeConfiguration?:
     | KinesisVideoStreamSourceRuntimeConfiguration
     | undefined;
-  MediaInsightsRuntimeMetadata?: { [key: string]: string | undefined } | undefined;
+  MediaInsightsRuntimeMetadata?:
+    | { [key: string]: redacted.Redacted<string> | undefined }
+    | undefined;
   KinesisVideoStreamRecordingSourceRuntimeConfiguration?:
     | KinesisVideoStreamRecordingSourceRuntimeConfiguration
     | undefined;
@@ -2421,7 +2425,7 @@ function __c3(j: number): any {
         }),
       ).annotate({ identifier: "KinesisVideoStreamSourceRuntimeConfiguration" });
     case 6:
-      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
+      return S.Record(S.String, /*@__PURE__*/ SensitiveString.pipe(S.optional));
     case 7:
       return S.suspend(() => S.Struct({ StreamArn: S.optional(S.String) })).annotate({
         identifier: "RecordingStreamConfiguration",

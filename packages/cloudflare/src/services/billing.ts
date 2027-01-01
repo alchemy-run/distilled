@@ -114,7 +114,7 @@ export interface CreateProfileRequest {
   /** Rate plan being purchased right after profile setup. */
   buyingRatePlan?: string | undefined;
   /** Captcha challenge JWT issued during onboarding. */
-  captchaChallengeJwt?: string | undefined;
+  captchaChallengeJwt?: Redacted.Redacted<string> | undefined;
   /** Cloudflare Turnstile response. */
   cfTurnstileResponse?: string | undefined;
   /** City on the billing profile. */
@@ -607,7 +607,7 @@ export interface UpdateProfileRequest {
   /** Rate plan being purchased right after profile setup. */
   buyingRatePlan?: string | undefined;
   /** Captcha challenge JWT issued during onboarding. */
-  captchaChallengeJwt?: string | undefined;
+  captchaChallengeJwt?: Redacted.Redacted<string> | undefined;
   /** Cloudflare Turnstile response. */
   cfTurnstileResponse?: string | undefined;
   /** City on the billing profile. */
@@ -1019,7 +1019,9 @@ function __c0(j: number): any {
           address2: S.optional(S.String),
           billingEmail: S.optional(S.String.pipe(T.Body("billing_email"))),
           buyingRatePlan: S.optional(S.String.pipe(T.Body("buying_rate_plan"))),
-          captchaChallengeJwt: S.optional(S.String.pipe(T.Body("captcha_challenge_jwt"))),
+          captchaChallengeJwt: S.optional(
+            S.String.pipe(T.Body("captcha_challenge_jwt"), T.SensitiveValue({})),
+          ),
           cfTurnstileResponse: S.optional(S.String.pipe(T.Body("cf_turnstile_response"))),
           city: S.optional(S.String),
           company: S.optional(S.String),
@@ -1178,7 +1180,9 @@ function __c4(j: number): any {
           address2: S.optional(S.String),
           billingEmail: S.optional(S.String.pipe(T.Body("billing_email"))),
           buyingRatePlan: S.optional(S.String.pipe(T.Body("buying_rate_plan"))),
-          captchaChallengeJwt: S.optional(S.String.pipe(T.Body("captcha_challenge_jwt"))),
+          captchaChallengeJwt: S.optional(
+            S.String.pipe(T.Body("captcha_challenge_jwt"), T.SensitiveValue({})),
+          ),
           cfTurnstileResponse: S.optional(S.String.pipe(T.Body("cf_turnstile_response"))),
           city: S.optional(S.String),
           company: S.optional(S.String),

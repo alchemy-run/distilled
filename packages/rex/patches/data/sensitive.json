@@ -1,0 +1,10 @@
+{
+  "description": "data.connect returns a ticket that opens a data connection. help.json (data.connect output_schema) describes it as \"A single-use ticket to send in the HELLO message that opens the data connection. Only a data connection from the same user can use it.\" It is a bearer credential for the data stream until it is used or expires, so it is redacted.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.superlogical.rex.data#ConnectResponse/members/ticket/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

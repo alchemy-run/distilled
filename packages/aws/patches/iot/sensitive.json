@@ -1,0 +1,30 @@
+{
+  "description": "The AWS API reference documents confirmationToken, password, token, tokenSignature as a credential, a key or a one-time code, and the model does not mark them sensitive.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.iot#ConfirmTopicRuleDestinationRequest/members/confirmationToken/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.iot#SalesforceAction/members/token/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.iot#TestInvokeAuthorizerRequest/members/token/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.iot#TestInvokeAuthorizerRequest/members/tokenSignature/traits/smithy.api#sensitive",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.iot#MqttPassword/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

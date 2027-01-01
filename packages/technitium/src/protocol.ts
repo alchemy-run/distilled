@@ -27,7 +27,12 @@ import type {
   Protocol,
   ProtocolOf,
 } from "@distilled.cloud/core/protocol";
-import { buildRequest, mapKeys, mapsVerbatim } from "@distilled.cloud/core/protocol-http";
+import {
+  buildRequest,
+  mapKeys,
+  mapsVerbatim,
+  uriTemplate,
+} from "@distilled.cloud/core/protocol-http";
 import {
   declaredStatusClass,
   hasSensitiveMember,
@@ -236,7 +241,13 @@ const technitiumProtocolMethods = {
     Effect.withFiber((fiber) => {
       const context = fiber.context as Context.Context<any>;
       return Effect.flatMap(encode(context, input, operation.inputAst), (request) =>
-        Send.send(context, Context.getUnsafe(context, HttpClient.HttpClient), request).pipe(
+        Send.send(
+          context,
+          Context.getUnsafe(context, HttpClient.HttpClient),
+          request,
+          undefined,
+          uriTemplate(operation.inputAst),
+        ).pipe(
           Effect.flatMap((response) => decode(response, operation.outputAst, operation.errors)),
         ),
       );

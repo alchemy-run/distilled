@@ -16,6 +16,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -48,6 +49,13 @@ export class Credentials extends Context.Service<Credentials, Effect.Effect<Conf
   "ScalewayCredentials",
 ) {}
 
+const checked = (config: Config): Effect.Effect<Effect.Effect<Config>, ConfigError> =>
+  config.apiUrl === undefined
+    ? Effect.succeed(Effect.succeed(config))
+    : Effect.map(checkBaseUrl("Scaleway apiUrl", config.apiUrl), (apiUrl) =>
+        Effect.succeed({ ...config, apiUrl }),
+      );
+
 const optional = (name: string) => EffectConfig.String(name).pipe(EffectConfig.option);
 
 const envConfig = EffectConfig.all({
@@ -65,7 +73,7 @@ const envConfig = EffectConfig.all({
  */
 export const CredentialsFromEnv = Layer.effect(
   Credentials,
-  /*@__PURE__*/ Effect.map(
+  /*@__PURE__*/ Effect.flatMap(
     envConfig.pipe(
       Effect.mapError(
         () =>
@@ -82,7 +90,7 @@ export const CredentialsFromEnv = Layer.effect(
         apiUrl: Option.getOrUndefined(env.apiUrl),
       })),
     ),
-    (config) => Effect.succeed(config),
+    checked,
   ),
 );
 
@@ -94,10 +102,10 @@ export const credentials = (config: {
   readonly organizationId?: string;
   readonly projectId?: string;
   readonly apiUrl?: string;
-}): Layer.Layer<Credentials> =>
-  Layer.succeed(
+}): Layer.Layer<Credentials, ConfigError> =>
+  Layer.effect(
     Credentials,
-    Effect.succeed({
+    checked({
       ...config,
       region: config.region ?? DEFAULT_REGION,
       zone: config.zone ?? DEFAULT_ZONE,

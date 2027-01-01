@@ -4,7 +4,6 @@
  *
  *   machines.json  → src/services/machines.ts   FlyIoProtocol (Machines REST)
  *   sprites.json   → src/services/sprites.ts    SpritesProtocol (SpritesCredentials token)
- *   mpg.json       → src/services/mpg.ts        FlyApiProtocol (api.fly.io REST)
  *
  * Patches and model stamps apply in scripts/convert.ts. Generate only
  * compiles the already-patched Smithy models. The GraphQL Query SDK
@@ -196,14 +195,6 @@ runGeneratorCli({
           protocol: "SpritesExecProtocol",
           framing: "T.execFrames",
         },
-      });
-    }
-    if (ns === "com.flyio.mpg") {
-      return restSpec({
-        protocol: "FlyApiProtocol",
-        contextType: "FlyIoOpContext",
-        errorType: "FlyIoOpError",
-        sourceNote: ".generated-specs (mpg UI-EX OpenAPI)",
       });
     }
     return machinesSpec;

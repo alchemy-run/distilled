@@ -109,7 +109,7 @@ export type SessionTextReadLimitEnum =
   | "starts_before_range"
   | "continues_after_range"
   | "response_size";
-/** Why the text is partial: `line_limit` (more lines than `max_lines`), `event_limit` (a compacted read its most events for `max_lines`), `starts_before_range` and `continues_after_range` (the session has events outside the range), `response_size` (lines dropped to fit `bounds.max_text_bytes`). */
+/** Why the text is partial: `line_limit` (more lines than `max_lines`), `event_limit` (a compacted read, or one with ignore rules, used its most events for `max_lines`), `starts_before_range` and `continues_after_range` (the session has events outside the range), `response_size` (lines dropped to fit `bounds.max_text_bytes`). */
 export type SessionTextResponseLimitsList = Array<SessionTextReadLimitEnum>;
 /** UUIDs of every event on this line, in time order. A line that joins a run of events cites each of them. */
 export type SessionTextLineEventUuidsList = Array<string>;
@@ -146,7 +146,7 @@ export interface SessionTextResponse {
   session_id: string;
   /** `complete` when the text covers every retained event in the scan, `partial` when `limits` lists why not. * `complete` - Complete * `partial` - Partial */
   status: SessionTextReadStatusEnum;
-  /** Why the text is partial: `line_limit` (more lines than `max_lines`), `event_limit` (a compacted read its most events for `max_lines`), `starts_before_range` and `continues_after_range` (the session has events outside the range), `response_size` (lines dropped to fit `bounds.max_text_bytes`). */
+  /** Why the text is partial: `line_limit` (more lines than `max_lines`), `event_limit` (a compacted read, or one with ignore rules, used its most events for `max_lines`), `starts_before_range` and `continues_after_range` (the session has events outside the range), `response_size` (lines dropped to fit `bounds.max_text_bytes`). */
   limits: SessionTextResponseLimitsList;
   /** The scan ends less than an hour before the read, so late events can still change the text. */
   provisional: boolean;
@@ -182,6 +182,8 @@ export interface SessionTextResponse {
   bounds: SessionTextBounds;
   /** Revision of the project rules used by the renderer, or null for a generic reading. */
   project_rules_revision: number | null;
+  /** Events of `event_count` that ignore rules of the project rules hid on purpose. No line shows them, and they never make the text `partial`. Always 0 for a generic reading. */
+  hidden_event_count: number;
 }
 export interface GetSessionsValueRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -353,6 +355,7 @@ function __c3(j: number): any {
           property_policy_version: S.Number,
           bounds: __S(30, __c3, 6),
           project_rules_revision: S.NullOr(S.Number),
+          hidden_event_count: S.Number,
         }),
       ).annotate({ identifier: "SessionTextResponse" });
   }

@@ -1,0 +1,15 @@
+{
+  "description": "Convex CLI 1.52.0 sends anonymousId to link a previous anonymous session when creating a personal access token. It explicitly casts around the omission in the platform spec (https://unpkg.com/convex@1.52.0/src/cli/lib/login.ts, lines 441–448).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.api#CreatePersonalAccessTokenRequest/members/anonymousId",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#sensitive": {}
+        }
+      }
+    }
+  ]
+}

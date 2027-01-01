@@ -178,6 +178,7 @@ export interface UpdateMariadbRequestHealthCheckSwarm {
   Interval?: number | undefined;
   Timeout?: number | undefined;
   StartPeriod?: number | undefined;
+  StartInterval?: number | undefined;
   Retries?: number | undefined;
 }
 export interface UpdateMariadbRequestRestartPolicySwarm {
@@ -208,7 +209,7 @@ export interface UpdateMariadbRequestPlacementSwarm {
   Platforms?: UpdateMariadbRequestPlacementSwarmPlatformsList | undefined;
 }
 export interface UpdateMariadbRequestUpdateConfigSwarm {
-  Parallelism: number;
+  Parallelism?: number | undefined;
   Delay?: number | undefined;
   FailureAction?: string | undefined;
   Monitor?: number | undefined;
@@ -737,6 +738,7 @@ function __c9(j: number): any {
           Interval: S.optional(S.Number),
           Timeout: S.optional(S.Number),
           StartPeriod: S.optional(S.Number),
+          StartInterval: S.optional(S.Number),
           Retries: S.optional(S.Number),
         }),
       ).annotate({ identifier: "UpdateMariadbRequestHealthCheckSwarm" });
@@ -784,7 +786,7 @@ function __c9(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          Parallelism: S.Number,
+          Parallelism: S.optional(S.Number),
           Delay: S.optional(S.Number),
           FailureAction: S.optional(S.String),
           Monitor: S.optional(S.Number),

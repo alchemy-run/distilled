@@ -18,6 +18,7 @@
 import type { Checked } from "@distilled.cloud/core/config";
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { baseUrlFromConfig } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -66,31 +67,21 @@ export class Credentials
     "KalshiCredentials",
   ) {}
 
-const checkBaseUrl = (apiBaseUrl: string): Effect.Effect<string, ConfigError> =>
-  // `localhost:8080` parses as a URL with the scheme `localhost:`, so the
-  // scheme is checked too.
-  URL.canParse(apiBaseUrl) && /^https?:$/.test(new URL(apiBaseUrl).protocol)
-    ? Effect.succeed(apiBaseUrl.replace(/\/+$/, ""))
-    : Effect.fail(
-        new ConfigError({
-          message: `Kalshi apiBaseUrl must be an absolute URL such as ${DEFAULT_API_BASE_URL}; got ${JSON.stringify(String(apiBaseUrl))}`,
-        }),
-      );
-
 /**
  * Check `config`: fails with `ConfigError` for a private key that cannot
  * sign, or a base URL that is not an absolute http(s) URL. For a
  * `Credentials` layer of your own, for example one that rotates keys.
  */
-export const check = (config: Config): Effect.Effect<CheckedConfig, ConfigError> =>
-  Effect.flatMap(checkBaseUrl(config.apiBaseUrl), (apiBaseUrl) => {
-    const apiKey = config.apiKey;
-    if (apiKey === undefined) return Effect.succeed({ apiBaseUrl } as CheckedConfig);
-    return Effect.map(
-      signingKey(Redacted.value(apiKey.privateKey)),
-      (key) => ({ apiKey: { keyId: apiKey.keyId, signingKey: key }, apiBaseUrl }) as CheckedConfig,
-    );
-  });
+export const check = (config: Config): Effect.Effect<CheckedConfig, ConfigError> => {
+  const apiBaseUrl = baseUrlFromConfig("Kalshi apiBaseUrl", config.apiBaseUrl);
+  if (typeof apiBaseUrl !== "string") return Effect.fail(apiBaseUrl);
+  const apiKey = config.apiKey;
+  if (apiKey === undefined) return Effect.succeed({ apiBaseUrl } as CheckedConfig);
+  return Effect.map(
+    signingKey(Redacted.value(apiKey.privateKey)),
+    (key) => ({ apiKey: { keyId: apiKey.keyId, signingKey: key }, apiBaseUrl }) as CheckedConfig,
+  );
+};
 
 const layerOf = (config: Config): Layer.Layer<Credentials, ConfigError> =>
   Layer.effect(

@@ -1,0 +1,10 @@
+{
+  "description": "The AWS API reference documents ActivationKey as a credential, a key or a one-time code, and the model does not mark it sensitive.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.amazonaws.backupgateway#CreateGatewayInput/members/ActivationKey/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

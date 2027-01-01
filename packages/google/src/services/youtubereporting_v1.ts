@@ -119,18 +119,18 @@ export class NotFound
 
 /** A job creating reports of a specific type. */
 export interface Job {
-  /** The type of reports this job creates. Corresponds to the ID of a ReportType. */
-  reportTypeId?: string | undefined;
-  /** The server-generated ID of the job (max. 40 characters). */
-  id?: string | undefined;
-  /** The creation date/time of the job. */
-  createTime?: string | undefined;
   /** The date/time when this job will expire/expired. After a job expired, no new reports are generated. */
   expireTime?: string | undefined;
-  /** True if this a system-managed job that cannot be modified by the user; otherwise false. */
-  systemManaged?: boolean | undefined;
   /** The name of the job (max. 100 characters). */
   name?: string | undefined;
+  /** The server-generated ID of the job (max. 40 characters). */
+  id?: string | undefined;
+  /** The type of reports this job creates. Corresponds to the ID of a ReportType. */
+  reportTypeId?: string | undefined;
+  /** The creation date/time of the job. */
+  createTime?: string | undefined;
+  /** True if this a system-managed job that cannot be modified by the user; otherwise false. */
+  systemManaged?: boolean | undefined;
 }
 export interface CreateJobsRequest extends Job {
   /** Selector specifying which fields to include in a partial response. */
@@ -141,10 +141,10 @@ export interface CreateJobsRequest extends Job {
 export interface DeleteJobsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The ID of the job to delete. */
-  jobId: string;
   /** The content owner's external ID on which behalf the user is acting on. If not set, the user is acting for himself (his own channel). */
   onBehalfOfContentOwner?: string | undefined;
+  /** The ID of the job to delete. */
+  jobId: string;
 }
 /** A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); } */
 export interface Empty {}
@@ -164,29 +164,6 @@ export interface DownloadMediaMetadataRequest {
   /** Name of the media that is being downloaded. */
   resourceName: string;
 }
-export type GdataCompositeMediaReferenceTypeEnum =
-  | "PATH"
-  | "BLOB_REF"
-  | "INLINE"
-  | "BIGSTORE_REF"
-  | "COSMO_BINARY_REFERENCE";
-/** gdata */
-export interface GdataBlobstore2Info {
-  /** gdata */
-  uploadMetadataContainer?: string | undefined;
-  /** gdata */
-  blobId?: string | undefined;
-  /** gdata */
-  downloadReadHandle?: string | undefined;
-  /** gdata */
-  blobGeneration?: bigint | undefined;
-  /** gdata */
-  downloadExternalReadToken?: Redacted.Redacted<string> | undefined;
-  /** gdata */
-  uploadFragmentListCreationInfo?: string | undefined;
-  /** gdata */
-  readToken?: Redacted.Redacted<string> | undefined;
-}
 /** gdata */
 export interface GdataObjectId {
   /** gdata */
@@ -197,44 +174,21 @@ export interface GdataObjectId {
   objectName?: string | undefined;
 }
 /** gdata */
-export interface GdataCompositeMedia {
+export interface GdataContentTypeInfo {
   /** gdata */
-  crc32cHash?: number | undefined;
+  fromUrlPath?: string | undefined;
   /** gdata */
-  sha1Hash?: string | undefined;
+  fromFileName?: string | undefined;
   /** gdata */
-  cosmoBinaryReference?: string | undefined;
+  fusionIdDetectionMetadata?: string | undefined;
   /** gdata */
-  inline?: string | undefined;
+  fromFusionId?: string | undefined;
   /** gdata */
-  referenceType?: GdataCompositeMediaReferenceTypeEnum | undefined;
+  fromBytes?: string | undefined;
   /** gdata */
-  blobstore2Info?: GdataBlobstore2Info | undefined;
+  fromHeader?: string | undefined;
   /** gdata */
-  md5Hash?: string | undefined;
-  /** gdata */
-  path?: string | undefined;
-  /** gdata */
-  objectId?: GdataObjectId | undefined;
-  /** gdata */
-  blobRef?: string | undefined;
-  /** gdata */
-  length?: bigint | undefined;
-}
-/** gdata */
-export interface GdataDiffUploadRequest {
-  /** gdata */
-  objectInfo?: GdataCompositeMedia | undefined;
-  /** gdata */
-  objectVersion?: string | undefined;
-  /** gdata */
-  checksumsInfo?: GdataCompositeMedia | undefined;
-}
-export type GdataCompositeMediaList = Array<GdataCompositeMedia>;
-/** gdata */
-export interface GdataDiffDownloadResponse {
-  /** gdata */
-  objectLocation?: GdataCompositeMedia | undefined;
+  bestGuess?: string | undefined;
 }
 export type GdataMediaReferenceTypeEnum =
   | "PATH"
@@ -251,6 +205,62 @@ export type GdataMediaReferenceTypeEnum =
   | "COSMO_BINARY_REFERENCE"
   | "ARBITRARY_BYTES";
 /** gdata */
+export interface GdataDiffVersionResponse {
+  /** gdata */
+  objectSizeBytes?: bigint | undefined;
+  /** gdata */
+  objectVersion?: string | undefined;
+}
+export type GdataCompositeMediaReferenceTypeEnum =
+  | "PATH"
+  | "BLOB_REF"
+  | "INLINE"
+  | "BIGSTORE_REF"
+  | "COSMO_BINARY_REFERENCE";
+/** gdata */
+export interface GdataBlobstore2Info {
+  /** gdata */
+  readToken?: Redacted.Redacted<string> | undefined;
+  /** gdata */
+  downloadExternalReadToken?: Redacted.Redacted<string> | undefined;
+  /** gdata */
+  blobGeneration?: bigint | undefined;
+  /** gdata */
+  downloadReadHandle?: string | undefined;
+  /** gdata */
+  uploadFragmentListCreationInfo?: string | undefined;
+  /** gdata */
+  uploadMetadataContainer?: string | undefined;
+  /** gdata */
+  blobId?: string | undefined;
+}
+/** gdata */
+export interface GdataCompositeMedia {
+  /** gdata */
+  length?: bigint | undefined;
+  /** gdata */
+  path?: string | undefined;
+  /** gdata */
+  objectId?: GdataObjectId | undefined;
+  /** gdata */
+  cosmoBinaryReference?: string | undefined;
+  /** gdata */
+  referenceType?: GdataCompositeMediaReferenceTypeEnum | undefined;
+  /** gdata */
+  crc32cHash?: number | undefined;
+  /** gdata */
+  inline?: string | undefined;
+  /** gdata */
+  sha1Hash?: string | undefined;
+  /** gdata */
+  blobstore2Info?: GdataBlobstore2Info | undefined;
+  /** gdata */
+  blobRef?: string | undefined;
+  /** gdata */
+  md5Hash?: string | undefined;
+}
+export type GdataCompositeMediaList = Array<GdataCompositeMedia>;
+/** gdata */
 export interface GdataDiffUploadResponse {
   /** gdata */
   originalObject?: GdataCompositeMedia | undefined;
@@ -260,111 +270,101 @@ export interface GdataDiffUploadResponse {
 /** gdata */
 export interface GdataDownloadParameters {
   /** gdata */
-  ignoreRange?: boolean | undefined;
-  /** gdata */
   allowGzipCompression?: boolean | undefined;
+  /** gdata */
+  ignoreRange?: boolean | undefined;
 }
 /** gdata */
-export interface GdataDiffVersionResponse {
+export interface GdataDiffDownloadResponse {
   /** gdata */
-  objectVersion?: string | undefined;
-  /** gdata */
-  objectSizeBytes?: bigint | undefined;
-}
-/** gdata */
-export interface GdataContentTypeInfo {
-  /** gdata */
-  fromFusionId?: string | undefined;
-  /** gdata */
-  fromHeader?: string | undefined;
-  /** gdata */
-  fromBytes?: string | undefined;
-  /** gdata */
-  bestGuess?: string | undefined;
-  /** gdata */
-  fromUrlPath?: string | undefined;
-  /** gdata */
-  fusionIdDetectionMetadata?: string | undefined;
-  /** gdata */
-  fromFileName?: string | undefined;
+  objectLocation?: GdataCompositeMedia | undefined;
 }
 /** gdata */
 export interface GdataDiffChecksumsResponse {
   /** gdata */
-  checksumsLocation?: GdataCompositeMedia | undefined;
-  /** gdata */
   objectVersion?: string | undefined;
   /** gdata */
-  objectLocation?: GdataCompositeMedia | undefined;
+  checksumsLocation?: GdataCompositeMedia | undefined;
   /** gdata */
   objectSizeBytes?: bigint | undefined;
   /** gdata */
   chunkSizeBytes?: bigint | undefined;
+  /** gdata */
+  objectLocation?: GdataCompositeMedia | undefined;
+}
+/** gdata */
+export interface GdataDiffUploadRequest {
+  /** gdata */
+  checksumsInfo?: GdataCompositeMedia | undefined;
+  /** gdata */
+  objectVersion?: string | undefined;
+  /** gdata */
+  objectInfo?: GdataCompositeMedia | undefined;
 }
 /** gdata */
 export interface GdataMedia {
   /** gdata */
-  timestamp?: bigint | undefined;
-  /** gdata */
-  diffUploadRequest?: GdataDiffUploadRequest | undefined;
-  /** gdata */
-  compositeMedia?: GdataCompositeMediaList | undefined;
-  /** gdata */
-  sha1Hash?: string | undefined;
-  /** gdata */
-  inline?: string | undefined;
-  /** gdata */
   crc32cHash?: number | undefined;
-  /** gdata */
-  diffDownloadResponse?: GdataDiffDownloadResponse | undefined;
   /** gdata */
   mediaId?: string | undefined;
   /** gdata */
-  hashVerified?: boolean | undefined;
+  algorithm?: string | undefined;
+  /** gdata */
+  objectId?: GdataObjectId | undefined;
+  /** gdata */
+  contentTypeInfo?: GdataContentTypeInfo | undefined;
+  /** gdata */
+  blobRef?: string | undefined;
+  /** gdata */
+  referenceType?: GdataMediaReferenceTypeEnum | undefined;
+  /** gdata */
+  inline?: string | undefined;
+  /** gdata */
+  diffVersionResponse?: GdataDiffVersionResponse | undefined;
+  /** gdata */
+  compositeMedia?: GdataCompositeMediaList | undefined;
+  /** gdata */
+  cosmoBinaryReference?: string | undefined;
+  /** gdata */
+  path?: string | undefined;
+  /** gdata */
+  contentType?: string | undefined;
   /** gdata */
   token?: string | undefined;
   /** gdata */
   bigstoreObjectRef?: string | undefined;
   /** gdata */
-  referenceType?: GdataMediaReferenceTypeEnum | undefined;
-  /** gdata */
-  diffUploadResponse?: GdataDiffUploadResponse | undefined;
-  /** gdata */
-  downloadParameters?: GdataDownloadParameters | undefined;
-  /** gdata */
-  sha256Hash?: string | undefined;
-  /** gdata */
-  diffVersionResponse?: GdataDiffVersionResponse | undefined;
-  /** gdata */
-  contentType?: string | undefined;
-  /** gdata */
-  blobRef?: string | undefined;
-  /** gdata */
-  hash?: string | undefined;
-  /** gdata */
-  objectId?: GdataObjectId | undefined;
-  /** gdata */
-  algorithm?: string | undefined;
-  /** gdata */
-  filename?: string | undefined;
-  /** gdata */
-  md5Hash?: string | undefined;
-  /** gdata */
-  cosmoBinaryReference?: string | undefined;
-  /** gdata */
-  contentTypeInfo?: GdataContentTypeInfo | undefined;
-  /** gdata */
-  diffChecksumsResponse?: GdataDiffChecksumsResponse | undefined;
-  /** gdata */
-  blobstore2Info?: GdataBlobstore2Info | undefined;
+  hashVerified?: boolean | undefined;
   /** gdata */
   sha512Hash?: string | undefined;
   /** gdata */
-  path?: string | undefined;
+  sha256Hash?: string | undefined;
+  /** gdata */
+  diffUploadResponse?: GdataDiffUploadResponse | undefined;
+  /** gdata */
+  timestamp?: bigint | undefined;
+  /** gdata */
+  blobstore2Info?: GdataBlobstore2Info | undefined;
+  /** gdata */
+  downloadParameters?: GdataDownloadParameters | undefined;
   /** gdata */
   isPotentialRetry?: boolean | undefined;
   /** gdata */
+  filename?: string | undefined;
+  /** gdata */
+  diffDownloadResponse?: GdataDiffDownloadResponse | undefined;
+  /** gdata */
+  sha1Hash?: string | undefined;
+  /** gdata */
+  md5Hash?: string | undefined;
+  /** gdata */
   length?: bigint | undefined;
+  /** gdata */
+  diffChecksumsResponse?: GdataDiffChecksumsResponse | undefined;
+  /** gdata */
+  hash?: string | undefined;
+  /** gdata */
+  diffUploadRequest?: GdataDiffUploadRequest | undefined;
 }
 export interface GetJobsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -377,67 +377,67 @@ export interface GetJobsRequest {
 export interface GetJobsReportsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The content owner's external ID on which behalf the user is acting on. If not set, the user is acting for himself (his own channel). */
-  onBehalfOfContentOwner?: string | undefined;
   /** The ID of the job. */
   jobId: string;
+  /** The content owner's external ID on which behalf the user is acting on. If not set, the user is acting for himself (his own channel). */
+  onBehalfOfContentOwner?: string | undefined;
   /** The ID of the report to retrieve. */
   reportId: string;
 }
 /** A report's metadata including the URL from which the report itself can be downloaded. */
 export interface Report {
-  /** The end of the time period that the report instance covers. The value is exclusive. */
-  endTime?: string | undefined;
-  /** The start of the time period that the report instance covers. The value is inclusive. */
-  startTime?: string | undefined;
-  /** The URL from which the report can be downloaded (max. 1000 characters). */
-  downloadUrl?: string | undefined;
-  /** The date/time when the job this report belongs to will expire/expired. */
-  jobExpireTime?: string | undefined;
   /** The server-generated ID of the report. */
   id?: string | undefined;
+  /** The start of the time period that the report instance covers. The value is inclusive. */
+  startTime?: string | undefined;
   /** The date/time when this report was created. */
   createTime?: string | undefined;
+  /** The URL from which the report can be downloaded (max. 1000 characters). */
+  downloadUrl?: string | undefined;
+  /** The end of the time period that the report instance covers. The value is exclusive. */
+  endTime?: string | undefined;
   /** The ID of the job that created this report. */
   jobId?: string | undefined;
+  /** The date/time when the job this report belongs to will expire/expired. */
+  jobExpireTime?: string | undefined;
 }
 export interface ListJobsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Requested page size. Server may return fewer jobs than requested. If unspecified, server will pick an appropriate default. */
-  pageSize?: number | undefined;
-  /** The content owner's external ID on which behalf the user is acting on. If not set, the user is acting for himself (his own channel). */
-  onBehalfOfContentOwner?: string | undefined;
-  /** A token identifying a page of results the server should return. Typically, this is the value of ListReportTypesResponse.next_page_token returned in response to the previous call to the `ListJobs` method. */
-  pageToken?: string | undefined;
   /** If set to true, also system-managed jobs will be returned; otherwise only user-created jobs will be returned. System-managed jobs can neither be modified nor deleted. */
   includeSystemManaged?: boolean | undefined;
+  /** The content owner's external ID on which behalf the user is acting on. If not set, the user is acting for himself (his own channel). */
+  onBehalfOfContentOwner?: string | undefined;
+  /** Requested page size. Server may return fewer jobs than requested. If unspecified, server will pick an appropriate default. */
+  pageSize?: number | undefined;
+  /** A token identifying a page of results the server should return. Typically, this is the value of ListReportTypesResponse.next_page_token returned in response to the previous call to the `ListJobs` method. */
+  pageToken?: string | undefined;
 }
 export type JobList = Array<Job>;
 /** Response message for ReportingService.ListJobs. */
 export interface ListJobsResponse {
-  /** The list of jobs. */
-  jobs?: JobList | undefined;
   /** A token to retrieve next page of results. Pass this value in the ListJobsRequest.page_token field in the subsequent call to `ListJobs` method to retrieve the next page of results. */
   nextPageToken?: string | undefined;
+  /** The list of jobs. */
+  jobs?: JobList | undefined;
 }
 export interface ListJobsReportsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** If set, only reports created after the specified date/time are returned. */
-  createdAfter?: string | undefined;
+  /** The content owner's external ID on which behalf the user is acting on. If not set, the user is acting for himself (his own channel). */
+  onBehalfOfContentOwner?: string | undefined;
+  /** If set, only reports whose start time is greater than or equal the specified date/time are returned. */
+  startTimeAtOrAfter?: string | undefined;
   /** The ID of the job. */
   jobId: string;
   /** Requested page size. Server may return fewer report types than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
-  /** A token identifying a page of results the server should return. Typically, this is the value of ListReportsResponse.next_page_token returned in response to the previous call to the `ListReports` method. */
-  pageToken?: string | undefined;
-  /** The content owner's external ID on which behalf the user is acting on. If not set, the user is acting for himself (his own channel). */
-  onBehalfOfContentOwner?: string | undefined;
+  /** If set, only reports created after the specified date/time are returned. */
+  createdAfter?: string | undefined;
   /** If set, only reports whose start time is smaller than the specified date/time are returned. */
   startTimeBefore?: string | undefined;
-  /** If set, only reports whose start time is greater than or equal the specified date/time are returned. */
-  startTimeAtOrAfter?: string | undefined;
+  /** A token identifying a page of results the server should return. Typically, this is the value of ListReportsResponse.next_page_token returned in response to the previous call to the `ListReports` method. */
+  pageToken?: string | undefined;
 }
 export type ReportList = Array<Report>;
 /** Response message for ReportingService.ListReports. */
@@ -450,33 +450,33 @@ export interface ListReportsResponse {
 export interface ListReportTypesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** If set to true, also system-managed report types will be returned; otherwise only the report types that can be used to create new reporting jobs will be returned. */
-  includeSystemManaged?: boolean | undefined;
   /** A token identifying a page of results the server should return. Typically, this is the value of ListReportTypesResponse.next_page_token returned in response to the previous call to the `ListReportTypes` method. */
   pageToken?: string | undefined;
   /** The content owner's external ID on which behalf the user is acting on. If not set, the user is acting for himself (his own channel). */
   onBehalfOfContentOwner?: string | undefined;
   /** Requested page size. Server may return fewer report types than requested. If unspecified, server will pick an appropriate default. */
   pageSize?: number | undefined;
+  /** If set to true, also system-managed report types will be returned; otherwise only the report types that can be used to create new reporting jobs will be returned. */
+  includeSystemManaged?: boolean | undefined;
 }
 /** A report type. */
 export interface ReportType {
-  /** The name of the report type (max. 100 characters). */
-  name?: string | undefined;
-  /** The ID of the report type (max. 100 characters). */
-  id?: string | undefined;
   /** The date/time when this report type was/will be deprecated. */
   deprecateTime?: string | undefined;
+  /** The ID of the report type (max. 100 characters). */
+  id?: string | undefined;
   /** True if this a system-managed report type; otherwise false. Reporting jobs for system-managed report types are created automatically and can thus not be used in the `CreateJob` method. */
   systemManaged?: boolean | undefined;
+  /** The name of the report type (max. 100 characters). */
+  name?: string | undefined;
 }
 export type ReportTypeList = Array<ReportType>;
 /** Response message for ReportingService.ListReportTypes. */
 export interface ListReportTypesResponse {
-  /** A token to retrieve next page of results. Pass this value in the ListReportTypesRequest.page_token field in the subsequent call to `ListReportTypes` method to retrieve the next page of results. */
-  nextPageToken?: string | undefined;
   /** The list of report types. */
   reportTypes?: ReportTypeList | undefined;
+  /** A token to retrieve next page of results. Pass this value in the ListReportTypesRequest.page_token field in the subsequent call to `ListReportTypes` method to retrieve the next page of results. */
+  nextPageToken?: string | undefined;
 }
 export type CreateJobsError = NotFound | Forbidden | BadRequest | Conflict | GcpOpError;
 /** Creates a job and returns it. */
@@ -649,10 +649,10 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           includeSystemManaged: S.optional(S.Boolean.pipe(T.Query())),
+          onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -666,8 +666,8 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          jobs: S.optional(__S(1, __c0, 1)),
           nextPageToken: S.optional(S.String),
+          jobs: S.optional(__S(1, __c0, 1)),
         }),
       ).annotate({ identifier: "ListJobsResponse" });
   }
@@ -678,13 +678,13 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          createdAfter: S.optional(S.String.pipe(T.Query())),
+          onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
+          startTimeAtOrAfter: S.optional(S.String.pipe(T.Query())),
           jobId: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
+          createdAfter: S.optional(S.String.pipe(T.Query())),
           startTimeBefore: S.optional(S.String.pipe(T.Query())),
-          startTimeAtOrAfter: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -710,10 +710,10 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          includeSystemManaged: S.optional(S.Boolean.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          includeSystemManaged: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -725,10 +725,10 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          id: S.optional(S.String),
           deprecateTime: S.optional(S.String),
+          id: S.optional(S.String),
           systemManaged: S.optional(S.Boolean),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReportType" });
     case 2:
@@ -736,8 +736,8 @@ function __c2(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           reportTypes: S.optional(__S(34, __c2, 2)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListReportTypesResponse" });
   }
@@ -767,12 +767,12 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          reportTypeId: S.optional(S.String),
-          id: S.optional(S.String),
-          createTime: S.optional(S.String),
           expireTime: S.optional(S.String),
-          systemManaged: S.optional(S.Boolean),
           name: S.optional(S.String),
+          id: S.optional(S.String),
+          reportTypeId: S.optional(S.String),
+          createTime: S.optional(S.String),
+          systemManaged: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Job" });
   }
@@ -783,8 +783,8 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          jobId: S.String.pipe(T.Label()),
           onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
+          jobId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -840,132 +840,132 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          uploadMetadataContainer: S.optional(S.String),
-          blobId: S.optional(S.String),
-          downloadReadHandle: S.optional(S.String),
-          blobGeneration: S.optional(S.BigInt.pipe(T.BigIntString())),
-          downloadExternalReadToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          uploadFragmentListCreationInfo: S.optional(S.String),
-          readToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "GdataBlobstore2Info" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           generation: S.optional(S.BigInt.pipe(T.BigIntString())),
           bucketName: S.optional(S.String),
           objectName: S.optional(S.String),
         }),
       ).annotate({ identifier: "GdataObjectId" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          fromUrlPath: S.optional(S.String),
+          fromFileName: S.optional(S.String),
+          fusionIdDetectionMetadata: S.optional(S.String),
+          fromFusionId: S.optional(S.String),
+          fromBytes: S.optional(S.String),
+          fromHeader: S.optional(S.String),
+          bestGuess: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GdataContentTypeInfo" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          crc32cHash: S.optional(S.Number),
-          sha1Hash: S.optional(S.String),
-          cosmoBinaryReference: S.optional(S.String),
-          inline: S.optional(S.String),
-          referenceType: S.optional(S.String),
-          blobstore2Info: S.optional(__S(113, __c7, 1)),
-          md5Hash: S.optional(S.String),
-          path: S.optional(S.String),
-          objectId: S.optional(__S(114, __c7, 2)),
-          blobRef: S.optional(S.String),
-          length: S.optional(S.BigInt.pipe(T.BigIntString())),
+          objectSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          objectVersion: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GdataCompositeMedia" });
+      ).annotate({ identifier: "GdataDiffVersionResponse" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          objectInfo: S.optional(__S(115, __c7, 3)),
-          objectVersion: S.optional(S.String),
-          checksumsInfo: S.optional(__S(115, __c7, 3)),
+          readToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          downloadExternalReadToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          blobGeneration: S.optional(S.BigInt.pipe(T.BigIntString())),
+          downloadReadHandle: S.optional(S.String),
+          uploadFragmentListCreationInfo: S.optional(S.String),
+          uploadMetadataContainer: S.optional(S.String),
+          blobId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GdataDiffUploadRequest" });
+      ).annotate({ identifier: "GdataBlobstore2Info" });
     case 5:
-      return S.Array(__S(115, __c7, 3));
-    case 6:
       return S.suspend(() =>
         S.Struct({
-          objectLocation: S.optional(__S(115, __c7, 3)),
+          length: S.optional(S.BigInt.pipe(T.BigIntString())),
+          path: S.optional(S.String),
+          objectId: S.optional(__S(113, __c7, 1)),
+          cosmoBinaryReference: S.optional(S.String),
+          referenceType: S.optional(S.String),
+          crc32cHash: S.optional(S.Number),
+          inline: S.optional(S.String),
+          sha1Hash: S.optional(S.String),
+          blobstore2Info: S.optional(__S(116, __c7, 4)),
+          blobRef: S.optional(S.String),
+          md5Hash: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GdataDiffDownloadResponse" });
+      ).annotate({ identifier: "GdataCompositeMedia" });
+    case 6:
+      return S.Array(__S(117, __c7, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          originalObject: S.optional(__S(115, __c7, 3)),
+          originalObject: S.optional(__S(117, __c7, 5)),
           objectVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "GdataDiffUploadResponse" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          ignoreRange: S.optional(S.Boolean),
           allowGzipCompression: S.optional(S.Boolean),
+          ignoreRange: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GdataDownloadParameters" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          objectVersion: S.optional(S.String),
-          objectSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          objectLocation: S.optional(__S(117, __c7, 5)),
         }),
-      ).annotate({ identifier: "GdataDiffVersionResponse" });
+      ).annotate({ identifier: "GdataDiffDownloadResponse" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          fromFusionId: S.optional(S.String),
-          fromHeader: S.optional(S.String),
-          fromBytes: S.optional(S.String),
-          bestGuess: S.optional(S.String),
-          fromUrlPath: S.optional(S.String),
-          fusionIdDetectionMetadata: S.optional(S.String),
-          fromFileName: S.optional(S.String),
+          objectVersion: S.optional(S.String),
+          checksumsLocation: S.optional(__S(117, __c7, 5)),
+          objectSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          chunkSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          objectLocation: S.optional(__S(117, __c7, 5)),
         }),
-      ).annotate({ identifier: "GdataContentTypeInfo" });
+      ).annotate({ identifier: "GdataDiffChecksumsResponse" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          checksumsLocation: S.optional(__S(115, __c7, 3)),
+          checksumsInfo: S.optional(__S(117, __c7, 5)),
           objectVersion: S.optional(S.String),
-          objectLocation: S.optional(__S(115, __c7, 3)),
-          objectSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
-          chunkSizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())),
+          objectInfo: S.optional(__S(117, __c7, 5)),
         }),
-      ).annotate({ identifier: "GdataDiffChecksumsResponse" });
+      ).annotate({ identifier: "GdataDiffUploadRequest" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          timestamp: S.optional(S.BigInt.pipe(T.BigIntString())),
-          diffUploadRequest: S.optional(__S(116, __c7, 4)),
-          compositeMedia: S.optional(__S(117, __c7, 5)),
-          sha1Hash: S.optional(S.String),
-          inline: S.optional(S.String),
           crc32cHash: S.optional(S.Number),
-          diffDownloadResponse: S.optional(__S(118, __c7, 6)),
           mediaId: S.optional(S.String),
-          hashVerified: S.optional(S.Boolean),
+          algorithm: S.optional(S.String),
+          objectId: S.optional(__S(113, __c7, 1)),
+          contentTypeInfo: S.optional(__S(114, __c7, 2)),
+          blobRef: S.optional(S.String),
+          referenceType: S.optional(S.String),
+          inline: S.optional(S.String),
+          diffVersionResponse: S.optional(__S(115, __c7, 3)),
+          compositeMedia: S.optional(__S(118, __c7, 6)),
+          cosmoBinaryReference: S.optional(S.String),
+          path: S.optional(S.String),
+          contentType: S.optional(S.String),
           token: S.optional(S.String),
           bigstoreObjectRef: S.optional(S.String),
-          referenceType: S.optional(S.String),
-          diffUploadResponse: S.optional(__S(119, __c7, 7)),
-          downloadParameters: S.optional(__S(120, __c7, 8)),
-          sha256Hash: S.optional(S.String),
-          diffVersionResponse: S.optional(__S(121, __c7, 9)),
-          contentType: S.optional(S.String),
-          blobRef: S.optional(S.String),
-          hash: S.optional(S.String),
-          objectId: S.optional(__S(114, __c7, 2)),
-          algorithm: S.optional(S.String),
-          filename: S.optional(S.String),
-          md5Hash: S.optional(S.String),
-          cosmoBinaryReference: S.optional(S.String),
-          contentTypeInfo: S.optional(__S(122, __c7, 10)),
-          diffChecksumsResponse: S.optional(__S(123, __c7, 11)),
-          blobstore2Info: S.optional(__S(113, __c7, 1)),
+          hashVerified: S.optional(S.Boolean),
           sha512Hash: S.optional(S.String),
-          path: S.optional(S.String),
+          sha256Hash: S.optional(S.String),
+          diffUploadResponse: S.optional(__S(119, __c7, 7)),
+          timestamp: S.optional(S.BigInt.pipe(T.BigIntString())),
+          blobstore2Info: S.optional(__S(116, __c7, 4)),
+          downloadParameters: S.optional(__S(120, __c7, 8)),
           isPotentialRetry: S.optional(S.Boolean),
+          filename: S.optional(S.String),
+          diffDownloadResponse: S.optional(__S(121, __c7, 9)),
+          sha1Hash: S.optional(S.String),
+          md5Hash: S.optional(S.String),
           length: S.optional(S.BigInt.pipe(T.BigIntString())),
+          diffChecksumsResponse: S.optional(__S(122, __c7, 10)),
+          hash: S.optional(S.String),
+          diffUploadRequest: S.optional(__S(123, __c7, 11)),
         }),
       ).annotate({ identifier: "GdataMedia" });
   }
@@ -994,8 +994,8 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
           jobId: S.String.pipe(T.Label()),
+          onBehalfOfContentOwner: S.optional(S.String.pipe(T.Query())),
           reportId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1012,13 +1012,13 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          endTime: S.optional(S.String),
-          startTime: S.optional(S.String),
-          downloadUrl: S.optional(S.String),
-          jobExpireTime: S.optional(S.String),
           id: S.optional(S.String),
+          startTime: S.optional(S.String),
           createTime: S.optional(S.String),
+          downloadUrl: S.optional(S.String),
+          endTime: S.optional(S.String),
           jobId: S.optional(S.String),
+          jobExpireTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Report" });
   }

@@ -28,11 +28,6 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.flyio.machines#MachinesCreateLeaseRequest/members/ttl/traits/smithy.api#httpQuery",
-      "value": "ttl"
-    },
-    {
-      "op": "add",
       "path": "/shapes/com.flyio.machines#MachinesCreateLeaseRequest/members/lease_nonce",
       "value": {
         "target": "smithy.api#String",

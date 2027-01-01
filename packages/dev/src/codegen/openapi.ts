@@ -173,7 +173,10 @@ const CARRIER_WORDS = new Set([
   "base64",
   "encoded",
   "json",
+  "content",
 ]);
+/** Words that say how a key is encoded; a bare `pem` is as often a certificate. */
+const ENCODING_WORDS = new Set(["pem"]);
 /** One-word nouns that name a secret. */
 const SECRET_NOUNS = new Set([
   "password",
@@ -185,12 +188,17 @@ const SECRET_NOUNS = new Set([
   "credentials",
   "kubeconfig",
   "otp",
+  "jwt",
+  "cvc",
+  "cvv",
 ]);
 /** Nouns that name a secret only with the words before them. */
 const SECRET_PHRASES = [
   "api key",
   "apikey",
   "private key",
+  "private ssh key",
+  "private pem",
   "secret key",
   "signing key",
   "encryption key",
@@ -206,6 +214,10 @@ const SECRET_PHRASES = [
   "account access key",
   "storage access key",
   "secret access key",
+  "recovery code",
+  "recovery codes",
+  "backup code",
+  "backup codes",
 ].map((p) => p.split(" "));
 /** A `token` after one of these is a cursor, a version or a request id. */
 const NOT_SECRET_TOKEN = new Set([
@@ -279,14 +291,14 @@ const endsWithPhrase = (ws: readonly string[], end: number): boolean =>
  */
 export const isSecretName = (
   name: string,
-  where: "body" | "query" | "header" = "body",
+  where: "body" | "query" | "header" | "path" = "body",
   notSecret: ReadonlySet<string> = new Set(),
 ): boolean => {
   const ws = nameWords(name);
   // `connection string` is a phrase before `string` is a carrier word.
   if (endsWithPhrase(ws, ws.length - 1) && !ws.some((w) => NOT_SECRET_FORMS.has(w))) return true;
   let end = ws.length - 1;
-  while (end >= 0 && CARRIER_WORDS.has(ws[end]!)) end--;
+  while (end >= 0 && (CARRIER_WORDS.has(ws[end]!) || ENCODING_WORDS.has(ws[end]!))) end--;
   if (end < 0) return false;
   const noun = ws[end]!;
   if (notSecret.has(noun)) return false;
@@ -319,6 +331,8 @@ const PARENT_NOISE_WORDS = new Set([
   "props",
   "spec",
   "payload",
+  "attributes",
+  "created",
 ]);
 
 /**
@@ -330,7 +344,7 @@ export const isSecretParentName = (
   parent: string,
   notSecret: ReadonlySet<string> = new Set(),
 ): boolean => {
-  const ws = nameWords(parent).filter((w) => !PARENT_NOISE_WORDS.has(w) && !/^v?\d+$/.test(w));
+  const ws = parentWords(parent);
   const last = ws.length - 1;
   if (last < 0) return false;
   const noun = ws[last]!.replace(/s$/, "");
@@ -341,6 +355,28 @@ export const isSecretParentName = (
     noun === "password" ||
     noun === "credential" ||
     endsWithPhrase(ws, last)
+  );
+};
+
+const parentWords = (parent: string): string[] =>
+  nameWords(parent).filter((w) => !PARENT_NOISE_WORDS.has(w) && !/^v?\d+$/.test(w));
+
+/**
+ * Whether an object named `parent` is a token or an API key, so its bare
+ * `key` member holds it: `ApiKey`, `FullPersonalAccessTokenAttributes`.
+ * In a `Secret`, `key` is the secret's name.
+ */
+export const isKeyParentName = (
+  parent: string,
+  notSecret: ReadonlySet<string> = new Set(),
+): boolean => {
+  const ws = parentWords(parent);
+  const last = ws.length - 1;
+  if (last < 0 || ws.some((w) => NOT_SECRET_FORMS.has(w))) return false;
+  const noun = ws[last]!.replace(/s$/, "");
+  if (notSecret.has(noun)) return false;
+  return (
+    noun === "token" || noun === "apikey" || (noun === "key" && last > 0 && ws[last - 1] === "api")
   );
 };
 
@@ -355,7 +391,7 @@ export const isSecretParentName = (
 export const isSensitiveMemberName = (
   name: string,
   options: {
-    readonly where?: "body" | "query" | "header";
+    readonly where?: "body" | "query" | "header" | "path";
     /** The name of the structure that holds the member. */
     readonly parent?: string;
     readonly patterns?: readonly RegExp[];
@@ -369,8 +405,9 @@ export const isSensitiveMemberName = (
     isSecretName(name, where, notSecret) ||
     (where === "body" &&
       options.parent !== undefined &&
-      nameWords(name).every((w) => CARRIER_WORDS.has(w)) &&
-      isSecretParentName(options.parent, notSecret))
+      (nameWords(name).every((w) => CARRIER_WORDS.has(w))
+        ? isSecretParentName(options.parent, notSecret)
+        : /^key$/i.test(name) && isKeyParentName(options.parent, notSecret)))
   );
 };
 
@@ -1576,6 +1613,7 @@ const specMarksSecret = (ctx: Ctx, def: any, depth = 0): boolean => {
   if (typeof def.$ref === "string") {
     return specMarksSecret(ctx, resolvePointer(ctx.spec, def.$ref), depth + 1);
   }
+  if (def.type === "array" && specMarksSecret(ctx, def.items, depth + 1)) return true;
   return ["allOf", "anyOf", "oneOf"].some(
     (k) => Array.isArray(def[k]) && def[k].some((s: any) => specMarksSecret(ctx, s, depth + 1)),
   );
@@ -1585,7 +1623,11 @@ const specMarksSecret = (ctx: Ctx, def: any, depth = 0): boolean => {
  * What a converted member target holds that a sensitive mark can cover: a
  * string, or a map of strings (the mark goes on the map's value).
  */
-const secretCarrier = (ctx: Ctx, target: string, def?: any): "string" | "map" | undefined => {
+const secretCarrier = (
+  ctx: Ctx,
+  target: string,
+  def?: any,
+): "string" | "map" | "list" | "union" | undefined => {
   if (target === PRELUDE.String) return "string";
   // A `type: string` schema the converter could not narrow (`allOf` of
   // patterns) becomes a Document; it still holds a string.
@@ -1596,14 +1638,32 @@ const secretCarrier = (ctx: Ctx, target: string, def?: any): "string" | "map" | 
   const shape = ctx.shapes[target];
   if (shape?.type === "string") return "string";
   if (shape?.type === "map" && secretCarrier(ctx, shape.value?.target) === "string") return "map";
+  if (shape?.type === "list" && secretCarrier(ctx, shape.member?.target) === "string")
+    return "list";
+  if (shape?.type === "union" && Object.values<any>(shape.members ?? {}).some(isStringArm(ctx)))
+    return "union";
   return undefined;
+};
+
+const isStringArm =
+  (ctx: Ctx) =>
+  (arm: { target: string }): boolean =>
+    arm.target === PRELUDE.String || ctx.shapes[arm.target]?.type === "string";
+
+/** Whether `{label}` follows the collection it is named after: `/secrets/{secret}`, `/api_keys/{api_key}`. */
+const labelNamesItsCollection = (uri: string, label: string): boolean => {
+  const segments = uri.split("/");
+  const collection = segments[segments.indexOf(`{${label}}`) - 1] ?? "";
+  const noun = nameWords(label).join(" ");
+  return nameWords(collection).join(" ").replace(/s$/, "") === noun;
 };
 
 /**
  * Mark a member sensitive when the spec says so or its name names a secret
  * (see {@link isSecretName}; a bare `value` / `data` member counts inside an
  * object {@link isSecretParentName} names a secret). A string member gets
- * `smithy.api#sensitive`; a map of strings gets it on its value.
+ * `smithy.api#sensitive`; a map or a list of strings gets it on its value,
+ * and a union (a secret or a reference to one) on its string arms.
  */
 const markIfSensitive = (
   ctx: Ctx,
@@ -1613,7 +1673,9 @@ const markIfSensitive = (
     def: any;
     target: string;
     parent: string;
-    where: "body" | "query" | "header";
+    where: "body" | "query" | "header" | "path";
+    /** `false` when the name says nothing: `{secret}` in `/secrets/{secret}` is an id. */
+    named?: boolean;
   },
 ): void => {
   const carrier = secretCarrier(ctx, member.target, member.def);
@@ -1626,19 +1688,28 @@ const markIfSensitive = (
       ? ops.upstream + member.parent.slice(ops.final.length)
       : member.parent;
   const byName =
+    member.named !== false &&
     ctx.sensitivePatterns.length > 0 &&
     isSensitiveMemberName(member.name, {
       where: member.where,
       parent,
-      patterns: ctx.sensitivePatterns,
+      patterns: member.where === "path" ? [] : ctx.sensitivePatterns,
       notSecret: ctx.notSecretNouns,
     });
   if (!byName && !specMarksSecret(ctx, member.def)) return;
   if (carrier === "string") {
     traits["smithy.api#sensitive"] = {};
+  } else if (carrier === "union") {
+    const arms = ctx.shapes[member.target].members;
+    for (const [name, arm] of Object.entries<any>(arms)) {
+      if (isStringArm(ctx)(arm)) {
+        arms[name] = { ...arm, traits: { ...arm.traits, "smithy.api#sensitive": {} } };
+      }
+    }
   } else {
-    const map = ctx.shapes[member.target];
-    map.value = { ...map.value, traits: { ...map.value.traits, "smithy.api#sensitive": {} } };
+    const shape = ctx.shapes[member.target];
+    const key = carrier === "map" ? "value" : "member";
+    shape[key] = { ...shape[key], traits: { ...shape[key].traits, "smithy.api#sensitive": {} } };
   }
 };
 
@@ -2483,14 +2554,21 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
         const san = memberIdent(raw);
         if (san !== raw) uri = uri.split(`{${raw}}`).join(`{${san}}`);
         const p = params.find((x) => x.in === "path" && x.name === raw);
-        addMember(san, {
-          target: labelTarget(ctx, p?.schema, `${opName}Request${pascal(san)}`),
-          traits: {
-            "smithy.api#httpLabel": {},
-            "smithy.api#required": {},
-            ...(p?.description ? { "smithy.api#documentation": p.description } : {}),
-          },
+        const target = labelTarget(ctx, p?.schema, `${opName}Request${pascal(san)}`);
+        const traits: Record<string, any> = {
+          "smithy.api#httpLabel": {},
+          "smithy.api#required": {},
+          ...(p?.description ? { "smithy.api#documentation": p.description } : {}),
+        };
+        markIfSensitive(ctx, traits, {
+          name: raw,
+          def: p?.schema,
+          target,
+          parent: `${opName}Request`,
+          where: "path",
+          named: !labelNamesItsCollection(uri, san),
         });
+        addMember(san, { target, traits });
       }
 
       // ---- Query params ----

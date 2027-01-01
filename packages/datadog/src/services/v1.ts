@@ -283,7 +283,7 @@ export interface ApiKey {
   /** Datadog user handle that created the API key. */
   created_by?: string | undefined;
   /** API key. */
-  key?: string | undefined;
+  key?: Redacted.Redacted<string> | undefined;
   /** Name of your API key. */
   name?: string | undefined;
 }
@@ -8381,7 +8381,7 @@ export interface DeletePrivateLocationRequest {
 export interface DeletePrivateLocationResponse {}
 export interface DeletePublicDashboardRequest {
   /** The token of the shared dashboard. */
-  token: string;
+  token: Redacted.Redacted<string>;
 }
 /** Response containing token of deleted shared dashboard. */
 export interface DeleteSharedDashboardResponse {
@@ -8408,7 +8408,7 @@ export type SharedDashboardInvitesDataInput =
   | SharedDashboardInvitesDataListInput;
 export interface DeletePublicDashboardInvitationRequest {
   /** The token of the shared dashboard. */
-  token: string;
+  token: Redacted.Redacted<string>;
   data: SharedDashboardInvitesDataInput;
 }
 export interface DeletePublicDashboardInvitationResponse {}
@@ -9683,11 +9683,11 @@ export interface GetPrivateLocationRequest {
 }
 export interface GetPublicDashboardRequest {
   /** The token of the shared dashboard. Generated when a dashboard is shared. */
-  token: string;
+  token: Redacted.Redacted<string>;
 }
 export interface GetPublicDashboardInvitationsRequest {
   /** Token of the shared dashboard for which to fetch invitations. */
-  token: string;
+  token: Redacted.Redacted<string>;
   /** The number of records to return in a single request. */
   page_size?: number | undefined;
   /** The page to access (base 0). */
@@ -11282,7 +11282,7 @@ export interface SearchTestsRequest {
 }
 export interface SendPublicDashboardInvitationRequest {
   /** The token of the shared dashboard. */
-  token: string;
+  token: Redacted.Redacted<string>;
   data: SharedDashboardInvitesDataInput;
 }
 export interface SubmitDistributionPointsRequest {}
@@ -11809,7 +11809,7 @@ export type UpdatePublicDashboardRequestSelectableTemplateVarsList =
 export type UpdatePublicDashboardRequestShareListList = Array<string>;
 export interface UpdatePublicDashboardRequest {
   /** The token of the shared dashboard. */
-  token: string;
+  token: Redacted.Redacted<string>;
   /** The `SharedDashboard` `embeddable_domains`. */
   embeddable_domains?: UpdatePublicDashboardRequestEmbeddableDomainsList | undefined;
   /** The time when an OPEN shared dashboard becomes publicly unavailable. */
@@ -12062,8 +12062,8 @@ export const addSecurityMonitoringSignalToIncident: API.OperationMethod<
   AddSecurityMonitoringSignalToIncidentError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5088, __c159, 0) as any as S.Schema<AddSecurityMonitoringSignalToIncidentRequest>,
-  output: __S(5089, __c159, 1) as any as S.Schema<SuccessfulSignalUpdateResponse>,
+  input: __S(5760, __c180, 0) as any as S.Schema<AddSecurityMonitoringSignalToIncidentRequest>,
+  output: __S(5761, __c180, 1) as any as S.Schema<SuccessfulSignalUpdateResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12080,7 +12080,7 @@ export const checkCanDeleteMonitor: API.OperationMethod<
   CheckCanDeleteMonitorError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5632, __c176, 0) as any as S.Schema<CheckCanDeleteMonitorRequest>,
+  input: __S(6304, __c197, 0) as any as S.Schema<CheckCanDeleteMonitorRequest>,
   output: __S(161, __c5, 1) as any as S.Schema<CheckCanDeleteMonitorResponse>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: DatadogServiceErrors,
@@ -12098,7 +12098,7 @@ export const checkCanDeleteSLO: API.OperationMethod<
   CheckCanDeleteSLOError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6016, __c188, 0) as any as S.Schema<CheckCanDeleteSLORequest>,
+  input: __S(6688, __c209, 0) as any as S.Schema<CheckCanDeleteSLORequest>,
   output: __S(163, __c5, 3) as any as S.Schema<CheckCanDeleteSLOResponse>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: DatadogServiceErrors,
@@ -12116,8 +12116,8 @@ export const createAzureIntegration: API.OperationMethod<
   CreateAzureIntegrationError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6496, __c203, 0) as any as S.Schema<CreateAzureIntegrationRequest>,
-  output: __S(6560, __c205, 0) as any as S.Schema<CreateAzureIntegrationResponse>,
+  input: __S(7168, __c224, 0) as any as S.Schema<CreateAzureIntegrationRequest>,
+  output: __S(7232, __c226, 0) as any as S.Schema<CreateAzureIntegrationResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12134,8 +12134,8 @@ export const createChildOrg: API.OperationMethod<
   CreateChildOrgError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7008, __c219, 0) as any as S.Schema<CreateChildOrgRequest>,
-  output: __S(7011, __c219, 3) as any as S.Schema<OrganizationCreateResponse>,
+  input: __S(7680, __c240, 0) as any as S.Schema<CreateChildOrgRequest>,
+  output: __S(7683, __c240, 3) as any as S.Schema<OrganizationCreateResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12153,7 +12153,7 @@ export const createDashboard: API.OperationMethod<
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<CreateDashboardRequest>,
-  output: __S(267, __c8, 11) as any as S.Schema<Dashboard>,
+  output: __S(765, __c23, 29) as any as S.Schema<Dashboard>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12170,8 +12170,8 @@ export const createDashboardList: API.OperationMethod<
   CreateDashboardListError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<CreateDashboardListRequest>,
-  output: __S(704, __c22, 0) as any as S.Schema<DashboardList>,
+  input: __S(1120, __c35, 0) as any as S.Schema<CreateDashboardListRequest>,
+  output: __S(1184, __c37, 0) as any as S.Schema<DashboardList>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12188,8 +12188,8 @@ export const createGlobalVariable: API.OperationMethod<
   CreateGlobalVariableError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c35, 0) as any as S.Schema<CreateGlobalVariableRequest>,
-  output: __S(1189, __c37, 5) as any as S.Schema<SyntheticsGlobalVariable>,
+  input: __S(1600, __c50, 0) as any as S.Schema<CreateGlobalVariableRequest>,
+  output: __S(1700, __c53, 4) as any as S.Schema<SyntheticsGlobalVariable>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12206,8 +12206,8 @@ export const createHostTags: API.OperationMethod<
   CreateHostTagsError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c49, 0) as any as S.Schema<CreateHostTagsRequest>,
-  output: __S(1600, __c50, 0) as any as S.Schema<HostTags>,
+  input: __S(2080, __c65, 0) as any as S.Schema<CreateHostTagsRequest>,
+  output: __S(2112, __c66, 0) as any as S.Schema<HostTags>,
   errors: [Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12224,8 +12224,8 @@ export const createLogsIndex: API.OperationMethod<
   CreateLogsIndexError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<CreateLogsIndexRequest>,
-  output: __S(2052, __c64, 4) as any as S.Schema<LogsIndex>,
+  input: __S(2496, __c78, 0) as any as S.Schema<CreateLogsIndexRequest>,
+  output: __S(2564, __c80, 4) as any as S.Schema<LogsIndex>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12242,8 +12242,8 @@ export const createLogsPipeline: API.OperationMethod<
   CreateLogsPipelineError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c75, 0) as any as S.Schema<CreateLogsPipelineRequest>,
-  output: __S(2433, __c76, 1) as any as S.Schema<LogsPipeline>,
+  input: __S(2912, __c91, 0) as any as S.Schema<CreateLogsPipelineRequest>,
+  output: __S(3019, __c94, 11) as any as S.Schema<LogsPipeline>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12260,8 +12260,8 @@ export const createMonitor: API.OperationMethod<
   CreateMonitorError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c87, 0) as any as S.Schema<CreateMonitorRequest>,
-  output: __S(2919, __c91, 7) as any as S.Schema<Monitor>,
+  input: __S(3360, __c105, 0) as any as S.Schema<CreateMonitorRequest>,
+  output: __S(3463, __c108, 7) as any as S.Schema<Monitor>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12278,8 +12278,8 @@ export const createNotebook: API.OperationMethod<
   CreateNotebookError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3108, __c97, 4) as any as S.Schema<CreateNotebookRequest>,
-  output: __S(3170, __c99, 2) as any as S.Schema<NotebookResponse>,
+  input: __S(3683, __c115, 3) as any as S.Schema<CreateNotebookRequest>,
+  output: __S(3778, __c118, 2) as any as S.Schema<NotebookResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12296,8 +12296,8 @@ export const createPagerDutyIntegrationService: API.OperationMethod<
   CreatePagerDutyIntegrationServiceError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3200, __c100, 0) as any as S.Schema<CreatePagerDutyIntegrationServiceRequest>,
-  output: __S(3232, __c101, 0) as any as S.Schema<PagerDutyServiceName>,
+  input: __S(3808, __c119, 0) as any as S.Schema<CreatePagerDutyIntegrationServiceRequest>,
+  output: __S(3840, __c120, 0) as any as S.Schema<PagerDutyServiceName>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12314,8 +12314,8 @@ export const createPrivateLocation: API.OperationMethod<
   CreatePrivateLocationError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3264, __c102, 0) as any as S.Schema<CreatePrivateLocationRequest>,
-  output: __S(3265, __c102, 1) as any as S.Schema<SyntheticsPrivateLocationCreationResponse>,
+  input: __S(3872, __c121, 0) as any as S.Schema<CreatePrivateLocationRequest>,
+  output: __S(3873, __c121, 1) as any as S.Schema<SyntheticsPrivateLocationCreationResponse>,
   errors: [NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12332,8 +12332,8 @@ export const createPublicDashboard: API.OperationMethod<
   CreatePublicDashboardError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3328, __c104, 0) as any as S.Schema<CreatePublicDashboardRequest>,
-  output: __S(3399, __c106, 7) as any as S.Schema<SharedDashboard>,
+  input: __S(3936, __c123, 0) as any as S.Schema<CreatePublicDashboardRequest>,
+  output: __S(4007, __c125, 7) as any as S.Schema<SharedDashboard>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12350,8 +12350,8 @@ export const createSlackIntegrationChannel: API.OperationMethod<
   CreateSlackIntegrationChannelError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3424, __c107, 0) as any as S.Schema<CreateSlackIntegrationChannelRequest>,
-  output: __S(3457, __c108, 1) as any as S.Schema<SlackIntegrationChannel>,
+  input: __S(4032, __c126, 0) as any as S.Schema<CreateSlackIntegrationChannelRequest>,
+  output: __S(4065, __c127, 1) as any as S.Schema<SlackIntegrationChannel>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12368,8 +12368,8 @@ export const createSLO: API.OperationMethod<
   CreateSLOError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c109, 0) as any as S.Schema<CreateSLORequest>,
-  output: __S(3522, __c110, 2) as any as S.Schema<SLOListResponse>,
+  input: __S(4096, __c128, 0) as any as S.Schema<CreateSLORequest>,
+  output: __S(4130, __c129, 2) as any as S.Schema<SLOListResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12386,8 +12386,8 @@ export const createSLOCorrection: API.OperationMethod<
   CreateSLOCorrectionError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3650, __c114, 2) as any as S.Schema<CreateSLOCorrectionRequest>,
-  output: __S(3680, __c115, 0) as any as S.Schema<SLOCorrectionResponse>,
+  input: __S(4258, __c133, 2) as any as S.Schema<CreateSLOCorrectionRequest>,
+  output: __S(4288, __c134, 0) as any as S.Schema<SLOCorrectionResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12404,8 +12404,8 @@ export const createSyntheticsAPITest: API.OperationMethod<
   CreateSyntheticsAPITestError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3744, __c117, 0) as any as S.Schema<CreateSyntheticsAPITestRequest>,
-  output: __S(4002, __c125, 2) as any as S.Schema<SyntheticsAPITest>,
+  input: __S(4352, __c136, 0) as any as S.Schema<CreateSyntheticsAPITestRequest>,
+  output: __S(4648, __c145, 8) as any as S.Schema<SyntheticsAPITest>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12422,8 +12422,8 @@ export const createSyntheticsBrowserTest: API.OperationMethod<
   CreateSyntheticsBrowserTestError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4032, __c126, 0) as any as S.Schema<CreateSyntheticsBrowserTestRequest>,
-  output: __S(4097, __c128, 1) as any as S.Schema<SyntheticsBrowserTest>,
+  input: __S(4672, __c146, 0) as any as S.Schema<CreateSyntheticsBrowserTestRequest>,
+  output: __S(4737, __c148, 1) as any as S.Schema<SyntheticsBrowserTest>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12440,8 +12440,8 @@ export const createSyntheticsMobileTest: API.OperationMethod<
   CreateSyntheticsMobileTestError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4128, __c129, 0) as any as S.Schema<CreateSyntheticsMobileTestRequest>,
-  output: __S(4175, __c130, 15) as any as S.Schema<SyntheticsMobileTest>,
+  input: __S(4768, __c149, 0) as any as S.Schema<CreateSyntheticsMobileTestRequest>,
+  output: __S(4816, __c150, 16) as any as S.Schema<SyntheticsMobileTest>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12458,8 +12458,8 @@ export const createUser: API.OperationMethod<
   CreateUserError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4192, __c131, 0) as any as S.Schema<CreateUserRequest>,
-  output: __S(4224, __c132, 0) as any as S.Schema<UserResponse>,
+  input: __S(4832, __c151, 0) as any as S.Schema<CreateUserRequest>,
+  output: __S(4864, __c152, 0) as any as S.Schema<UserResponse>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12476,8 +12476,8 @@ export const createWebhooksIntegration: API.OperationMethod<
   CreateWebhooksIntegrationError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4256, __c133, 0) as any as S.Schema<CreateWebhooksIntegrationRequest>,
-  output: __S(4288, __c134, 0) as any as S.Schema<WebhooksIntegration>,
+  input: __S(4896, __c153, 0) as any as S.Schema<CreateWebhooksIntegrationRequest>,
+  output: __S(4928, __c154, 0) as any as S.Schema<WebhooksIntegration>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12494,8 +12494,8 @@ export const createWebhooksIntegrationCustomVariable: API.OperationMethod<
   CreateWebhooksIntegrationCustomVariableError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4320, __c135, 0) as any as S.Schema<CreateWebhooksIntegrationCustomVariableRequest>,
-  output: __S(4352, __c136, 0) as any as S.Schema<WebhooksIntegrationCustomVariableResponse>,
+  input: __S(4960, __c155, 0) as any as S.Schema<CreateWebhooksIntegrationCustomVariableRequest>,
+  output: __S(4992, __c156, 0) as any as S.Schema<WebhooksIntegrationCustomVariableResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12512,8 +12512,8 @@ export const deleteAzureIntegration: API.OperationMethod<
   DeleteAzureIntegrationError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4384, __c137, 0) as any as S.Schema<DeleteAzureIntegrationRequest>,
-  output: __S(6560, __c205, 0) as any as S.Schema<DeleteAzureIntegrationResponse>,
+  input: __S(5024, __c157, 0) as any as S.Schema<DeleteAzureIntegrationRequest>,
+  output: __S(7232, __c226, 0) as any as S.Schema<DeleteAzureIntegrationResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12530,8 +12530,8 @@ export const deleteDashboard: API.OperationMethod<
   DeleteDashboardError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4416, __c138, 0) as any as S.Schema<DeleteDashboardRequest>,
-  output: __S(4417, __c138, 1) as any as S.Schema<DashboardDeleteResponse>,
+  input: __S(5056, __c158, 0) as any as S.Schema<DeleteDashboardRequest>,
+  output: __S(5057, __c158, 1) as any as S.Schema<DashboardDeleteResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12548,8 +12548,8 @@ export const deleteDashboardList: API.OperationMethod<
   DeleteDashboardListError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4448, __c139, 0) as any as S.Schema<DeleteDashboardListRequest>,
-  output: __S(4449, __c139, 1) as any as S.Schema<DashboardListDeleteResponse>,
+  input: __S(5088, __c159, 0) as any as S.Schema<DeleteDashboardListRequest>,
+  output: __S(5089, __c159, 1) as any as S.Schema<DashboardListDeleteResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12566,8 +12566,8 @@ export const deleteDashboards: API.OperationMethod<
   DeleteDashboardsError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4480, __c140, 0) as any as S.Schema<DeleteDashboardsRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<DeleteDashboardsResponse>,
+  input: __S(5120, __c160, 0) as any as S.Schema<DeleteDashboardsRequest>,
+  output: __S(5184, __c162, 0) as any as S.Schema<DeleteDashboardsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12584,8 +12584,8 @@ export const deleteGlobalVariable: API.OperationMethod<
   DeleteGlobalVariableError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4576, __c143, 0) as any as S.Schema<DeleteGlobalVariableRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<DeleteGlobalVariableResponse>,
+  input: __S(5216, __c163, 0) as any as S.Schema<DeleteGlobalVariableRequest>,
+  output: __S(5184, __c162, 0) as any as S.Schema<DeleteGlobalVariableResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12602,8 +12602,8 @@ export const deleteHostTags: API.OperationMethod<
   DeleteHostTagsError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4608, __c144, 0) as any as S.Schema<DeleteHostTagsRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<DeleteHostTagsResponse>,
+  input: __S(5248, __c164, 0) as any as S.Schema<DeleteHostTagsRequest>,
+  output: __S(5184, __c162, 0) as any as S.Schema<DeleteHostTagsResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12620,8 +12620,8 @@ export const deleteLogsIndex: API.OperationMethod<
   DeleteLogsIndexError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4640, __c145, 0) as any as S.Schema<DeleteLogsIndexRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<DeleteLogsIndexResponse>,
+  input: __S(5280, __c165, 0) as any as S.Schema<DeleteLogsIndexRequest>,
+  output: __S(5184, __c162, 0) as any as S.Schema<DeleteLogsIndexResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12638,8 +12638,8 @@ export const deleteLogsPipeline: API.OperationMethod<
   DeleteLogsPipelineError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4672, __c146, 0) as any as S.Schema<DeleteLogsPipelineRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<DeleteLogsPipelineResponse>,
+  input: __S(5312, __c166, 0) as any as S.Schema<DeleteLogsPipelineRequest>,
+  output: __S(5184, __c162, 0) as any as S.Schema<DeleteLogsPipelineResponse>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12656,8 +12656,8 @@ export const deleteMonitor: API.OperationMethod<
   DeleteMonitorError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4704, __c147, 0) as any as S.Schema<DeleteMonitorRequest>,
-  output: __S(4705, __c147, 1) as any as S.Schema<DeletedMonitor>,
+  input: __S(5344, __c167, 0) as any as S.Schema<DeleteMonitorRequest>,
+  output: __S(5345, __c167, 1) as any as S.Schema<DeletedMonitor>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12674,8 +12674,8 @@ export const deleteNotebook: API.OperationMethod<
   DeleteNotebookError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4736, __c148, 0) as any as S.Schema<DeleteNotebookRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<DeleteNotebookResponse>,
+  input: __S(5376, __c168, 0) as any as S.Schema<DeleteNotebookRequest>,
+  output: __S(5184, __c162, 0) as any as S.Schema<DeleteNotebookResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12692,8 +12692,8 @@ export const deletePagerDutyIntegrationService: API.OperationMethod<
   DeletePagerDutyIntegrationServiceError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4768, __c149, 0) as any as S.Schema<DeletePagerDutyIntegrationServiceRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<DeletePagerDutyIntegrationServiceResponse>,
+  input: __S(5408, __c169, 0) as any as S.Schema<DeletePagerDutyIntegrationServiceRequest>,
+  output: __S(5184, __c162, 0) as any as S.Schema<DeletePagerDutyIntegrationServiceResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12710,8 +12710,8 @@ export const deletePrivateLocation: API.OperationMethod<
   DeletePrivateLocationError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4800, __c150, 0) as any as S.Schema<DeletePrivateLocationRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<DeletePrivateLocationResponse>,
+  input: __S(5440, __c170, 0) as any as S.Schema<DeletePrivateLocationRequest>,
+  output: __S(5184, __c162, 0) as any as S.Schema<DeletePrivateLocationResponse>,
   errors: [NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12728,14 +12728,14 @@ export const deletePublicDashboard: API.OperationMethod<
   DeletePublicDashboardError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4832, __c151, 0) as any as S.Schema<DeletePublicDashboardRequest>,
-  output: __S(4833, __c151, 1) as any as S.Schema<DeleteSharedDashboardResponse>,
+  input: __S(5472, __c171, 0) as any as S.Schema<DeletePublicDashboardRequest>,
+  output: __S(5473, __c171, 1) as any as S.Schema<DeleteSharedDashboardResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeletePublicDashboard",
+  span: { op: "DeletePublicDashboard", input: { token: [] } },
 }));
 
 export type DeletePublicDashboardInvitationError = Forbidden | NotFound | DatadogOpError;
@@ -12746,14 +12746,14 @@ export const deletePublicDashboardInvitation: API.OperationMethod<
   DeletePublicDashboardInvitationError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4864, __c152, 0) as any as S.Schema<DeletePublicDashboardInvitationRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<DeletePublicDashboardInvitationResponse>,
+  input: __S(5504, __c172, 0) as any as S.Schema<DeletePublicDashboardInvitationRequest>,
+  output: __S(5184, __c162, 0) as any as S.Schema<DeletePublicDashboardInvitationResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeletePublicDashboardInvitation",
+  span: { op: "DeletePublicDashboardInvitation", input: { token: [] } },
 }));
 
 export type DeleteSLOError = Forbidden | NotFound | Conflict | DatadogOpError;
@@ -12764,7 +12764,7 @@ export const deleteSLO: API.OperationMethod<
   DeleteSLOError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4896, __c153, 0) as any as S.Schema<DeleteSLORequest>,
+  input: __S(5568, __c174, 0) as any as S.Schema<DeleteSLORequest>,
   output: __S(164, __c5, 4) as any as S.Schema<SLODeleteResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: DatadogServiceErrors,
@@ -12782,8 +12782,8 @@ export const deleteSLOCorrection: API.OperationMethod<
   DeleteSLOCorrectionError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4928, __c154, 0) as any as S.Schema<DeleteSLOCorrectionRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<DeleteSLOCorrectionResponse>,
+  input: __S(5600, __c175, 0) as any as S.Schema<DeleteSLOCorrectionRequest>,
+  output: __S(5184, __c162, 0) as any as S.Schema<DeleteSLOCorrectionResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12800,8 +12800,8 @@ export const deleteSLOTimeframeInBulk: API.OperationMethod<
   DeleteSLOTimeframeInBulkError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4961, __c155, 1) as any as S.Schema<DeleteSLOTimeframeInBulkRequest>,
-  output: __S(4965, __c155, 5) as any as S.Schema<SLOBulkDeleteResponse>,
+  input: __S(5633, __c176, 1) as any as S.Schema<DeleteSLOTimeframeInBulkRequest>,
+  output: __S(5637, __c176, 5) as any as S.Schema<SLOBulkDeleteResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12818,8 +12818,8 @@ export const deleteTests: API.OperationMethod<
   DeleteTestsError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4992, __c156, 0) as any as S.Schema<DeleteTestsRequest>,
-  output: __S(4995, __c156, 3) as any as S.Schema<SyntheticsDeleteTestsResponse>,
+  input: __S(5664, __c177, 0) as any as S.Schema<DeleteTestsRequest>,
+  output: __S(5667, __c177, 3) as any as S.Schema<SyntheticsDeleteTestsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12836,8 +12836,8 @@ export const deleteWebhooksIntegration: API.OperationMethod<
   DeleteWebhooksIntegrationError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5024, __c157, 0) as any as S.Schema<DeleteWebhooksIntegrationRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<DeleteWebhooksIntegrationResponse>,
+  input: __S(5696, __c178, 0) as any as S.Schema<DeleteWebhooksIntegrationRequest>,
+  output: __S(5184, __c162, 0) as any as S.Schema<DeleteWebhooksIntegrationResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12854,8 +12854,8 @@ export const deleteWebhooksIntegrationCustomVariable: API.OperationMethod<
   DeleteWebhooksIntegrationCustomVariableError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5056, __c158, 0) as any as S.Schema<DeleteWebhooksIntegrationCustomVariableRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<DeleteWebhooksIntegrationCustomVariableResponse>,
+  input: __S(5728, __c179, 0) as any as S.Schema<DeleteWebhooksIntegrationCustomVariableRequest>,
+  output: __S(5184, __c162, 0) as any as S.Schema<DeleteWebhooksIntegrationCustomVariableResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12872,8 +12872,8 @@ export const disableUser: API.OperationMethod<
   DisableUserError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5120, __c160, 0) as any as S.Schema<DisableUserRequest>,
-  output: __S(5152, __c161, 0) as any as S.Schema<UserDisableResponse>,
+  input: __S(5792, __c181, 0) as any as S.Schema<DisableUserRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<UserDisableResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12890,8 +12890,8 @@ export const downgradeOrg: API.OperationMethod<
   DowngradeOrgError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5184, __c162, 0) as any as S.Schema<DowngradeOrgRequest>,
-  output: __S(5152, __c161, 0) as any as S.Schema<OrgDowngradedResponse>,
+  input: __S(5856, __c183, 0) as any as S.Schema<DowngradeOrgRequest>,
+  output: __S(5824, __c182, 0) as any as S.Schema<OrgDowngradedResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12908,8 +12908,8 @@ export const editGlobalVariable: API.OperationMethod<
   EditGlobalVariableError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5216, __c163, 0) as any as S.Schema<EditGlobalVariableRequest>,
-  output: __S(1189, __c37, 5) as any as S.Schema<SyntheticsGlobalVariable>,
+  input: __S(5888, __c184, 0) as any as S.Schema<EditGlobalVariableRequest>,
+  output: __S(1700, __c53, 4) as any as S.Schema<SyntheticsGlobalVariable>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12926,8 +12926,8 @@ export const fetchUptimes: API.OperationMethod<
   FetchUptimesError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5248, __c164, 0) as any as S.Schema<FetchUptimesRequest>,
-  output: __S(5252, __c164, 4) as any as S.Schema<FetchUptimesResponse>,
+  input: __S(5920, __c185, 0) as any as S.Schema<FetchUptimesRequest>,
+  output: __S(5924, __c185, 4) as any as S.Schema<FetchUptimesResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12944,8 +12944,8 @@ export const getAPITest: API.OperationMethod<
   GetAPITestError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5312, __c166, 0) as any as S.Schema<GetAPITestRequest>,
-  output: __S(4002, __c125, 2) as any as S.Schema<SyntheticsAPITest>,
+  input: __S(5984, __c187, 0) as any as S.Schema<GetAPITestRequest>,
+  output: __S(4648, __c145, 8) as any as S.Schema<SyntheticsAPITest>,
   errors: [Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12962,8 +12962,8 @@ export const getAPITestLatestResults: API.OperationMethod<
   GetAPITestLatestResultsError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5344, __c167, 0) as any as S.Schema<GetAPITestLatestResultsRequest>,
-  output: __S(5348, __c167, 4) as any as S.Schema<SyntheticsGetAPITestLatestResultsResponse>,
+  input: __S(6016, __c188, 0) as any as S.Schema<GetAPITestLatestResultsRequest>,
+  output: __S(6020, __c188, 4) as any as S.Schema<SyntheticsGetAPITestLatestResultsResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12980,8 +12980,8 @@ export const getAPITestResult: API.OperationMethod<
   GetAPITestResultError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5408, __c169, 0) as any as S.Schema<GetAPITestResultRequest>,
-  output: __S(5413, __c169, 5) as any as S.Schema<SyntheticsAPITestResultFull>,
+  input: __S(6080, __c190, 0) as any as S.Schema<GetAPITestResultRequest>,
+  output: __S(6085, __c190, 5) as any as S.Schema<SyntheticsAPITestResultFull>,
   errors: [Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -12998,8 +12998,8 @@ export const getBrowserTest: API.OperationMethod<
   GetBrowserTestError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5504, __c172, 0) as any as S.Schema<GetBrowserTestRequest>,
-  output: __S(4097, __c128, 1) as any as S.Schema<SyntheticsBrowserTest>,
+  input: __S(6176, __c193, 0) as any as S.Schema<GetBrowserTestRequest>,
+  output: __S(4737, __c148, 1) as any as S.Schema<SyntheticsBrowserTest>,
   errors: [Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13016,8 +13016,8 @@ export const getBrowserTestLatestResults: API.OperationMethod<
   GetBrowserTestLatestResultsError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5536, __c173, 0) as any as S.Schema<GetBrowserTestLatestResultsRequest>,
-  output: __S(5540, __c173, 4) as any as S.Schema<SyntheticsGetBrowserTestLatestResultsResponse>,
+  input: __S(6208, __c194, 0) as any as S.Schema<GetBrowserTestLatestResultsRequest>,
+  output: __S(6212, __c194, 4) as any as S.Schema<SyntheticsGetBrowserTestLatestResultsResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13034,8 +13034,8 @@ export const getBrowserTestResult: API.OperationMethod<
   GetBrowserTestResultError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5600, __c175, 0) as any as S.Schema<GetBrowserTestResultRequest>,
-  output: __S(5611, __c175, 11) as any as S.Schema<SyntheticsBrowserTestResultFull>,
+  input: __S(6272, __c196, 0) as any as S.Schema<GetBrowserTestResultRequest>,
+  output: __S(6283, __c196, 11) as any as S.Schema<SyntheticsBrowserTestResultFull>,
   errors: [Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13052,8 +13052,8 @@ export const getDashboard: API.OperationMethod<
   GetDashboardError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5664, __c177, 0) as any as S.Schema<GetDashboardRequest>,
-  output: __S(267, __c8, 11) as any as S.Schema<Dashboard>,
+  input: __S(6336, __c198, 0) as any as S.Schema<GetDashboardRequest>,
+  output: __S(765, __c23, 29) as any as S.Schema<Dashboard>,
   errors: [Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13070,8 +13070,8 @@ export const getDashboardList: API.OperationMethod<
   GetDashboardListError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5696, __c178, 0) as any as S.Schema<GetDashboardListRequest>,
-  output: __S(704, __c22, 0) as any as S.Schema<DashboardList>,
+  input: __S(6368, __c199, 0) as any as S.Schema<GetDashboardListRequest>,
+  output: __S(1184, __c37, 0) as any as S.Schema<DashboardList>,
   errors: [Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13088,8 +13088,8 @@ export const getEvent: API.OperationMethod<
   GetEventError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5728, __c179, 0) as any as S.Schema<GetEventRequest>,
-  output: __S(5729, __c179, 1) as any as S.Schema<EventResponse>,
+  input: __S(6400, __c200, 0) as any as S.Schema<GetEventRequest>,
+  output: __S(6401, __c200, 1) as any as S.Schema<EventResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13106,8 +13106,8 @@ export const getGlobalVariable: API.OperationMethod<
   GetGlobalVariableError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5792, __c181, 0) as any as S.Schema<GetGlobalVariableRequest>,
-  output: __S(1189, __c37, 5) as any as S.Schema<SyntheticsGlobalVariable>,
+  input: __S(6464, __c202, 0) as any as S.Schema<GetGlobalVariableRequest>,
+  output: __S(1700, __c53, 4) as any as S.Schema<SyntheticsGlobalVariable>,
   errors: [Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13124,8 +13124,8 @@ export const getGraphSnapshot: API.OperationMethod<
   GetGraphSnapshotError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5824, __c182, 0) as any as S.Schema<GetGraphSnapshotRequest>,
-  output: __S(5825, __c182, 1) as any as S.Schema<GraphSnapshot>,
+  input: __S(6496, __c203, 0) as any as S.Schema<GetGraphSnapshotRequest>,
+  output: __S(6497, __c203, 1) as any as S.Schema<GraphSnapshot>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13142,8 +13142,8 @@ export const getHostTags: API.OperationMethod<
   GetHostTagsError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5856, __c183, 0) as any as S.Schema<GetHostTagsRequest>,
-  output: __S(1600, __c50, 0) as any as S.Schema<HostTags>,
+  input: __S(6528, __c204, 0) as any as S.Schema<GetHostTagsRequest>,
+  output: __S(2112, __c66, 0) as any as S.Schema<HostTags>,
   errors: [Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13160,8 +13160,8 @@ export const getHostTotals: API.OperationMethod<
   GetHostTotalsError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5888, __c184, 0) as any as S.Schema<GetHostTotalsRequest>,
-  output: __S(5889, __c184, 1) as any as S.Schema<HostTotals>,
+  input: __S(6560, __c205, 0) as any as S.Schema<GetHostTotalsRequest>,
+  output: __S(6561, __c205, 1) as any as S.Schema<HostTotals>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13178,8 +13178,8 @@ export const getHourlyUsageAttribution: API.OperationMethod<
   GetHourlyUsageAttributionError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5920, __c185, 0) as any as S.Schema<GetHourlyUsageAttributionRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<GetHourlyUsageAttributionResponse>,
+  input: __S(6592, __c206, 0) as any as S.Schema<GetHourlyUsageAttributionRequest>,
+  output: __S(5184, __c162, 0) as any as S.Schema<GetHourlyUsageAttributionResponse>,
   errors: [Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13196,8 +13196,8 @@ export const getIPRanges: API.OperationMethod<
   GetIPRangesError,
   DatadogPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5952, __c186, 0) as any as S.Schema<GetIPRangesRequest>,
-  output: __S(5955, __c186, 3) as any as S.Schema<IPRanges>,
+  input: __S(6624, __c207, 0) as any as S.Schema<GetIPRangesRequest>,
+  output: __S(6627, __c207, 3) as any as S.Schema<IPRanges>,
   errors: [],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogPublicProtocol,
@@ -13214,8 +13214,8 @@ export const getLogsIndex: API.OperationMethod<
   GetLogsIndexError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5984, __c187, 0) as any as S.Schema<GetLogsIndexRequest>,
-  output: __S(2052, __c64, 4) as any as S.Schema<LogsIndex>,
+  input: __S(6656, __c208, 0) as any as S.Schema<GetLogsIndexRequest>,
+  output: __S(2564, __c80, 4) as any as S.Schema<LogsIndex>,
   errors: [Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13232,8 +13232,8 @@ export const getLogsIndexOrder: API.OperationMethod<
   GetLogsIndexOrderError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6048, __c189, 0) as any as S.Schema<GetLogsIndexOrderRequest>,
-  output: __S(6080, __c190, 0) as any as S.Schema<LogsIndexesOrder>,
+  input: __S(6720, __c210, 0) as any as S.Schema<GetLogsIndexOrderRequest>,
+  output: __S(6752, __c211, 0) as any as S.Schema<LogsIndexesOrder>,
   errors: [Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13250,8 +13250,8 @@ export const getLogsPipeline: API.OperationMethod<
   GetLogsPipelineError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6112, __c191, 0) as any as S.Schema<GetLogsPipelineRequest>,
-  output: __S(2433, __c76, 1) as any as S.Schema<LogsPipeline>,
+  input: __S(6784, __c212, 0) as any as S.Schema<GetLogsPipelineRequest>,
+  output: __S(3019, __c94, 11) as any as S.Schema<LogsPipeline>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13268,8 +13268,8 @@ export const getLogsPipelineOrder: API.OperationMethod<
   GetLogsPipelineOrderError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6144, __c192, 0) as any as S.Schema<GetLogsPipelineOrderRequest>,
-  output: __S(6176, __c193, 0) as any as S.Schema<LogsPipelinesOrder>,
+  input: __S(6816, __c213, 0) as any as S.Schema<GetLogsPipelineOrderRequest>,
+  output: __S(6848, __c214, 0) as any as S.Schema<LogsPipelinesOrder>,
   errors: [Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13286,8 +13286,8 @@ export const getMetricMetadata: API.OperationMethod<
   GetMetricMetadataError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6208, __c194, 0) as any as S.Schema<GetMetricMetadataRequest>,
-  output: __S(6240, __c195, 0) as any as S.Schema<MetricMetadata>,
+  input: __S(6880, __c215, 0) as any as S.Schema<GetMetricMetadataRequest>,
+  output: __S(6912, __c216, 0) as any as S.Schema<MetricMetadata>,
   errors: [Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13304,8 +13304,8 @@ export const getMobileTest: API.OperationMethod<
   GetMobileTestError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6272, __c196, 0) as any as S.Schema<GetMobileTestRequest>,
-  output: __S(4175, __c130, 15) as any as S.Schema<SyntheticsMobileTest>,
+  input: __S(6944, __c217, 0) as any as S.Schema<GetMobileTestRequest>,
+  output: __S(4816, __c150, 16) as any as S.Schema<SyntheticsMobileTest>,
   errors: [Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13322,8 +13322,8 @@ export const getMonitor: API.OperationMethod<
   GetMonitorError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6304, __c197, 0) as any as S.Schema<GetMonitorRequest>,
-  output: __S(2919, __c91, 7) as any as S.Schema<Monitor>,
+  input: __S(6976, __c218, 0) as any as S.Schema<GetMonitorRequest>,
+  output: __S(3463, __c108, 7) as any as S.Schema<Monitor>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13340,8 +13340,8 @@ export const getMonthlyUsageAttribution: API.OperationMethod<
   GetMonthlyUsageAttributionError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6336, __c198, 0) as any as S.Schema<GetMonthlyUsageAttributionRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<GetMonthlyUsageAttributionResponse>,
+  input: __S(7008, __c219, 0) as any as S.Schema<GetMonthlyUsageAttributionRequest>,
+  output: __S(5184, __c162, 0) as any as S.Schema<GetMonthlyUsageAttributionResponse>,
   errors: [Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13358,8 +13358,8 @@ export const getNotebook: API.OperationMethod<
   GetNotebookError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6368, __c199, 0) as any as S.Schema<GetNotebookRequest>,
-  output: __S(3170, __c99, 2) as any as S.Schema<NotebookResponse>,
+  input: __S(7040, __c220, 0) as any as S.Schema<GetNotebookRequest>,
+  output: __S(3778, __c118, 2) as any as S.Schema<NotebookResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13376,8 +13376,8 @@ export const getOrg: API.OperationMethod<
   GetOrgError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6400, __c200, 0) as any as S.Schema<GetOrgRequest>,
-  output: __S(6432, __c201, 0) as any as S.Schema<OrganizationResponse>,
+  input: __S(7072, __c221, 0) as any as S.Schema<GetOrgRequest>,
+  output: __S(7104, __c222, 0) as any as S.Schema<OrganizationResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13394,8 +13394,8 @@ export const getPagerDutyIntegrationService: API.OperationMethod<
   GetPagerDutyIntegrationServiceError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6464, __c202, 0) as any as S.Schema<GetPagerDutyIntegrationServiceRequest>,
-  output: __S(3232, __c101, 0) as any as S.Schema<PagerDutyServiceName>,
+  input: __S(7136, __c223, 0) as any as S.Schema<GetPagerDutyIntegrationServiceRequest>,
+  output: __S(3840, __c120, 0) as any as S.Schema<PagerDutyServiceName>,
   errors: [Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13412,8 +13412,8 @@ export const getPrivateLocation: API.OperationMethod<
   GetPrivateLocationError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6592, __c206, 0) as any as S.Schema<GetPrivateLocationRequest>,
-  output: __S(3299, __c103, 3) as any as S.Schema<SyntheticsPrivateLocation>,
+  input: __S(7264, __c227, 0) as any as S.Schema<GetPrivateLocationRequest>,
+  output: __S(3907, __c122, 3) as any as S.Schema<SyntheticsPrivateLocation>,
   errors: [NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13430,14 +13430,14 @@ export const getPublicDashboard: API.OperationMethod<
   GetPublicDashboardError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6624, __c207, 0) as any as S.Schema<GetPublicDashboardRequest>,
-  output: __S(3399, __c106, 7) as any as S.Schema<SharedDashboard>,
+  input: __S(7296, __c228, 0) as any as S.Schema<GetPublicDashboardRequest>,
+  output: __S(4007, __c125, 7) as any as S.Schema<SharedDashboard>,
   errors: [Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetPublicDashboard",
+  span: { op: "GetPublicDashboard", input: { token: [] } },
 }));
 
 export type GetPublicDashboardInvitationsError = Forbidden | NotFound | DatadogOpError;
@@ -13448,14 +13448,14 @@ export const getPublicDashboardInvitations: API.OperationMethod<
   GetPublicDashboardInvitationsError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6656, __c208, 0) as any as S.Schema<GetPublicDashboardInvitationsRequest>,
-  output: __S(6690, __c209, 2) as any as S.Schema<SharedDashboardInvites>,
+  input: __S(7328, __c229, 0) as any as S.Schema<GetPublicDashboardInvitationsRequest>,
+  output: __S(7366, __c230, 6) as any as S.Schema<SharedDashboardInvites>,
   errors: [Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetPublicDashboardInvitations",
+  span: { op: "GetPublicDashboardInvitations", input: { token: [] } },
 }));
 
 export type GetSlackIntegrationChannelError = BadRequest | Forbidden | NotFound | DatadogOpError;
@@ -13466,8 +13466,8 @@ export const getSlackIntegrationChannel: API.OperationMethod<
   GetSlackIntegrationChannelError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6720, __c210, 0) as any as S.Schema<GetSlackIntegrationChannelRequest>,
-  output: __S(3457, __c108, 1) as any as S.Schema<SlackIntegrationChannel>,
+  input: __S(7392, __c231, 0) as any as S.Schema<GetSlackIntegrationChannelRequest>,
+  output: __S(4065, __c127, 1) as any as S.Schema<SlackIntegrationChannel>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13484,8 +13484,8 @@ export const getSlackIntegrationChannels: API.OperationMethod<
   GetSlackIntegrationChannelsError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6752, __c211, 0) as any as S.Schema<GetSlackIntegrationChannelsRequest>,
-  output: __S(6754, __c211, 2) as any as S.Schema<GetSlackIntegrationChannelsResponse>,
+  input: __S(7424, __c232, 0) as any as S.Schema<GetSlackIntegrationChannelsRequest>,
+  output: __S(7426, __c232, 2) as any as S.Schema<GetSlackIntegrationChannelsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13502,8 +13502,8 @@ export const getSLO: API.OperationMethod<
   GetSLOError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6784, __c212, 0) as any as S.Schema<GetSLORequest>,
-  output: __S(6786, __c212, 2) as any as S.Schema<SLOResponse>,
+  input: __S(7456, __c233, 0) as any as S.Schema<GetSLORequest>,
+  output: __S(7458, __c233, 2) as any as S.Schema<SLOResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13520,8 +13520,8 @@ export const getSLOCorrection: API.OperationMethod<
   GetSLOCorrectionError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6816, __c213, 0) as any as S.Schema<GetSLOCorrectionRequest>,
-  output: __S(3680, __c115, 0) as any as S.Schema<SLOCorrectionResponse>,
+  input: __S(7488, __c234, 0) as any as S.Schema<GetSLOCorrectionRequest>,
+  output: __S(4288, __c134, 0) as any as S.Schema<SLOCorrectionResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13538,8 +13538,8 @@ export const getSLOCorrections: API.OperationMethod<
   GetSLOCorrectionsError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6848, __c214, 0) as any as S.Schema<GetSLOCorrectionsRequest>,
-  output: __S(6881, __c215, 1) as any as S.Schema<SLOCorrectionListResponse>,
+  input: __S(7520, __c235, 0) as any as S.Schema<GetSLOCorrectionsRequest>,
+  output: __S(7553, __c236, 1) as any as S.Schema<SLOCorrectionListResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13556,8 +13556,8 @@ export const getSLOHistory: API.OperationMethod<
   GetSLOHistoryError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6912, __c216, 0) as any as S.Schema<GetSLOHistoryRequest>,
-  output: __S(6926, __c216, 14) as any as S.Schema<SLOHistoryResponse>,
+  input: __S(7584, __c237, 0) as any as S.Schema<GetSLOHistoryRequest>,
+  output: __S(7598, __c237, 14) as any as S.Schema<SLOHistoryResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13574,8 +13574,8 @@ export const getSyntheticsCIBatch: API.OperationMethod<
   GetSyntheticsCIBatchError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6944, __c217, 0) as any as S.Schema<GetSyntheticsCIBatchRequest>,
-  output: __S(6948, __c217, 4) as any as S.Schema<SyntheticsBatchDetails>,
+  input: __S(7616, __c238, 0) as any as S.Schema<GetSyntheticsCIBatchRequest>,
+  output: __S(7620, __c238, 4) as any as S.Schema<SyntheticsBatchDetails>,
   errors: [NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13592,8 +13592,8 @@ export const getSyntheticsDefaultLocations: API.OperationMethod<
   GetSyntheticsDefaultLocationsError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7104, __c222, 0) as any as S.Schema<GetSyntheticsDefaultLocationsRequest>,
-  output: __S(7105, __c222, 1) as any as S.Schema<GetSyntheticsDefaultLocationsResponse>,
+  input: __S(7776, __c243, 0) as any as S.Schema<GetSyntheticsDefaultLocationsRequest>,
+  output: __S(7777, __c243, 1) as any as S.Schema<GetSyntheticsDefaultLocationsResponse>,
   errors: [],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13610,8 +13610,8 @@ export const getTest: API.OperationMethod<
   GetTestError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7136, __c223, 0) as any as S.Schema<GetTestRequest>,
-  output: __S(7168, __c224, 0) as any as S.Schema<SyntheticsTestDetailsWithoutSteps>,
+  input: __S(7808, __c244, 0) as any as S.Schema<GetTestRequest>,
+  output: __S(7840, __c245, 0) as any as S.Schema<SyntheticsTestDetailsWithoutSteps>,
   errors: [Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13628,8 +13628,8 @@ export const getUsageBillableSummary: API.OperationMethod<
   GetUsageBillableSummaryError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7200, __c225, 0) as any as S.Schema<GetUsageBillableSummaryRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<GetUsageBillableSummaryResponse>,
+  input: __S(7872, __c246, 0) as any as S.Schema<GetUsageBillableSummaryRequest>,
+  output: __S(5184, __c162, 0) as any as S.Schema<GetUsageBillableSummaryResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13646,8 +13646,8 @@ export const getUsageLogsByIndex: API.OperationMethod<
   GetUsageLogsByIndexError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7232, __c226, 0) as any as S.Schema<GetUsageLogsByIndexRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<GetUsageLogsByIndexResponse>,
+  input: __S(7904, __c247, 0) as any as S.Schema<GetUsageLogsByIndexRequest>,
+  output: __S(5184, __c162, 0) as any as S.Schema<GetUsageLogsByIndexResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13664,8 +13664,8 @@ export const getUsageSummary: API.OperationMethod<
   GetUsageSummaryError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7264, __c227, 0) as any as S.Schema<GetUsageSummaryRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<GetUsageSummaryResponse>,
+  input: __S(7936, __c248, 0) as any as S.Schema<GetUsageSummaryRequest>,
+  output: __S(5184, __c162, 0) as any as S.Schema<GetUsageSummaryResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13682,8 +13682,8 @@ export const getUsageTopAvgMetrics: API.OperationMethod<
   GetUsageTopAvgMetricsError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7296, __c228, 0) as any as S.Schema<GetUsageTopAvgMetricsRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<GetUsageTopAvgMetricsResponse>,
+  input: __S(7968, __c249, 0) as any as S.Schema<GetUsageTopAvgMetricsRequest>,
+  output: __S(5184, __c162, 0) as any as S.Schema<GetUsageTopAvgMetricsResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13700,8 +13700,8 @@ export const getUser: API.OperationMethod<
   GetUserError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7328, __c229, 0) as any as S.Schema<GetUserRequest>,
-  output: __S(4224, __c132, 0) as any as S.Schema<UserResponse>,
+  input: __S(8000, __c250, 0) as any as S.Schema<GetUserRequest>,
+  output: __S(4864, __c152, 0) as any as S.Schema<UserResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13718,8 +13718,8 @@ export const getWebhooksIntegration: API.OperationMethod<
   GetWebhooksIntegrationError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7360, __c230, 0) as any as S.Schema<GetWebhooksIntegrationRequest>,
-  output: __S(4288, __c134, 0) as any as S.Schema<WebhooksIntegration>,
+  input: __S(8032, __c251, 0) as any as S.Schema<GetWebhooksIntegrationRequest>,
+  output: __S(4928, __c154, 0) as any as S.Schema<WebhooksIntegration>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13740,8 +13740,8 @@ export const getWebhooksIntegrationCustomVariable: API.OperationMethod<
   GetWebhooksIntegrationCustomVariableError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7392, __c231, 0) as any as S.Schema<GetWebhooksIntegrationCustomVariableRequest>,
-  output: __S(4352, __c136, 0) as any as S.Schema<WebhooksIntegrationCustomVariableResponse>,
+  input: __S(8064, __c252, 0) as any as S.Schema<GetWebhooksIntegrationCustomVariableRequest>,
+  output: __S(4992, __c156, 0) as any as S.Schema<WebhooksIntegrationCustomVariableResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13758,8 +13758,8 @@ export const listActiveMetrics: API.OperationMethod<
   ListActiveMetricsError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7424, __c232, 0) as any as S.Schema<ListActiveMetricsRequest>,
-  output: __S(7425, __c232, 1) as any as S.Schema<MetricsListResponse>,
+  input: __S(8096, __c253, 0) as any as S.Schema<ListActiveMetricsRequest>,
+  output: __S(8097, __c253, 1) as any as S.Schema<MetricsListResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13776,8 +13776,8 @@ export const listAzureIntegration: API.OperationMethod<
   ListAzureIntegrationError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<ListAzureIntegrationRequest>,
-  output: __S(291, __c9, 3) as any as S.Schema<ListAzureIntegrationResponse>,
+  input: __S(768, __c24, 0) as any as S.Schema<ListAzureIntegrationRequest>,
+  output: __S(771, __c24, 3) as any as S.Schema<ListAzureIntegrationResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13794,8 +13794,8 @@ export const listDashboardLists: API.OperationMethod<
   ListDashboardListsError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<ListDashboardListsRequest>,
-  output: __S(322, __c10, 2) as any as S.Schema<DashboardListListResponse>,
+  input: __S(800, __c25, 0) as any as S.Schema<ListDashboardListsRequest>,
+  output: __S(802, __c25, 2) as any as S.Schema<DashboardListListResponse>,
   errors: [Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13812,8 +13812,8 @@ export const listDashboards: API.OperationMethod<
   ListDashboardsError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<ListDashboardsRequest>,
-  output: __S(355, __c11, 3) as any as S.Schema<DashboardSummary>,
+  input: __S(832, __c26, 0) as any as S.Schema<ListDashboardsRequest>,
+  output: __S(835, __c26, 3) as any as S.Schema<DashboardSummary>,
   errors: [Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13830,8 +13830,8 @@ export const listEvents: API.OperationMethod<
   ListEventsError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<ListEventsRequest>,
-  output: __S(386, __c12, 2) as any as S.Schema<EventListResponse>,
+  input: __S(864, __c27, 0) as any as S.Schema<ListEventsRequest>,
+  output: __S(866, __c27, 2) as any as S.Schema<EventListResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13848,8 +13848,8 @@ export const listGlobalVariables: API.OperationMethod<
   ListGlobalVariablesError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<ListGlobalVariablesRequest>,
-  output: __S(418, __c13, 2) as any as S.Schema<SyntheticsListGlobalVariablesResponse>,
+  input: __S(896, __c28, 0) as any as S.Schema<ListGlobalVariablesRequest>,
+  output: __S(898, __c28, 2) as any as S.Schema<SyntheticsListGlobalVariablesResponse>,
   errors: [Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13866,8 +13866,8 @@ export const listHosts: API.OperationMethod<
   ListHostsError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<ListHostsRequest>,
-  output: __S(455, __c14, 7) as any as S.Schema<HostListResponse>,
+  input: __S(928, __c29, 0) as any as S.Schema<ListHostsRequest>,
+  output: __S(935, __c29, 7) as any as S.Schema<HostListResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13884,8 +13884,8 @@ export const listHostTags: API.OperationMethod<
   ListHostTagsError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<ListHostTagsRequest>,
-  output: __S(513, __c16, 1) as any as S.Schema<TagToHosts>,
+  input: __S(992, __c31, 0) as any as S.Schema<ListHostTagsRequest>,
+  output: __S(993, __c31, 1) as any as S.Schema<TagToHosts>,
   errors: [Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13902,8 +13902,8 @@ export const listLocations: API.OperationMethod<
   ListLocationsError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(545, __c17, 1) as any as S.Schema<ListLocationsRequest>,
-  output: __S(547, __c17, 3) as any as S.Schema<SyntheticsLocations>,
+  input: __S(1024, __c32, 0) as any as S.Schema<ListLocationsRequest>,
+  output: __S(1026, __c32, 2) as any as S.Schema<SyntheticsLocations>,
   errors: [],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13920,8 +13920,8 @@ export const listLogIndexes: API.OperationMethod<
   ListLogIndexesError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<ListLogIndexesRequest>,
-  output: __S(578, __c18, 2) as any as S.Schema<LogsIndexListResponse>,
+  input: __S(1056, __c33, 0) as any as S.Schema<ListLogIndexesRequest>,
+  output: __S(1058, __c33, 2) as any as S.Schema<LogsIndexListResponse>,
   errors: [Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13938,8 +13938,8 @@ export const listLogs: API.OperationMethod<
   ListLogsError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(609, __c19, 1) as any as S.Schema<ListLogsRequest>,
-  output: __S(613, __c19, 5) as any as S.Schema<LogsListResponse>,
+  input: __S(1089, __c34, 1) as any as S.Schema<ListLogsRequest>,
+  output: __S(1093, __c34, 5) as any as S.Schema<LogsListResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13956,8 +13956,8 @@ export const listLogsPipelines: API.OperationMethod<
   ListLogsPipelinesError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<ListLogsPipelinesRequest>,
-  output: __S(738, __c23, 2) as any as S.Schema<ListLogsPipelinesResponse>,
+  input: __S(1216, __c38, 0) as any as S.Schema<ListLogsPipelinesRequest>,
+  output: __S(1218, __c38, 2) as any as S.Schema<ListLogsPipelinesResponse>,
   errors: [Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13974,8 +13974,8 @@ export const listMonitors: API.OperationMethod<
   ListMonitorsError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<ListMonitorsRequest>,
-  output: __S(770, __c24, 2) as any as S.Schema<ListMonitorsResponse>,
+  input: __S(1248, __c39, 0) as any as S.Schema<ListMonitorsRequest>,
+  output: __S(1250, __c39, 2) as any as S.Schema<ListMonitorsResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -13992,8 +13992,8 @@ export const listNotebooks: API.OperationMethod<
   ListNotebooksError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<ListNotebooksRequest>,
-  output: __S(804, __c25, 4) as any as S.Schema<NotebooksResponse>,
+  input: __S(1280, __c40, 0) as any as S.Schema<ListNotebooksRequest>,
+  output: __S(1284, __c40, 4) as any as S.Schema<NotebooksResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14010,8 +14010,8 @@ export const listOrgs: API.OperationMethod<
   ListOrgsError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<ListOrgsRequest>,
-  output: __S(834, __c26, 2) as any as S.Schema<OrganizationListResponse>,
+  input: __S(1312, __c41, 0) as any as S.Schema<ListOrgsRequest>,
+  output: __S(1314, __c41, 2) as any as S.Schema<OrganizationListResponse>,
   errors: [Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14028,8 +14028,8 @@ export const listSLOCorrection: API.OperationMethod<
   ListSLOCorrectionError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<ListSLOCorrectionRequest>,
-  output: __S(6881, __c215, 1) as any as S.Schema<SLOCorrectionListResponse>,
+  input: __S(1344, __c42, 0) as any as S.Schema<ListSLOCorrectionRequest>,
+  output: __S(7553, __c236, 1) as any as S.Schema<SLOCorrectionListResponse>,
   errors: [Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14046,8 +14046,8 @@ export const listSLOs: API.OperationMethod<
   ListSLOsError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<ListSLOsRequest>,
-  output: __S(3522, __c110, 2) as any as S.Schema<SLOListResponse>,
+  input: __S(1376, __c43, 0) as any as S.Schema<ListSLOsRequest>,
+  output: __S(4130, __c129, 2) as any as S.Schema<SLOListResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14064,8 +14064,8 @@ export const listTests: API.OperationMethod<
   ListTestsError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<ListTestsRequest>,
-  output: __S(961, __c30, 1) as any as S.Schema<SyntheticsListTestsResponse>,
+  input: __S(1408, __c44, 0) as any as S.Schema<ListTestsRequest>,
+  output: __S(1441, __c45, 1) as any as S.Schema<SyntheticsListTestsResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14082,8 +14082,8 @@ export const listUsers: API.OperationMethod<
   ListUsersError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<ListUsersRequest>,
-  output: __S(994, __c31, 2) as any as S.Schema<UserListResponse>,
+  input: __S(1472, __c46, 0) as any as S.Schema<ListUsersRequest>,
+  output: __S(1474, __c46, 2) as any as S.Schema<UserListResponse>,
   errors: [Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14100,8 +14100,8 @@ export const muteHost: API.OperationMethod<
   MuteHostError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<MuteHostRequest>,
-  output: __S(1056, __c33, 0) as any as S.Schema<HostMuteResponse>,
+  input: __S(1504, __c47, 0) as any as S.Schema<MuteHostRequest>,
+  output: __S(1536, __c48, 0) as any as S.Schema<HostMuteResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14118,8 +14118,8 @@ export const patchTest: API.OperationMethod<
   PatchTestError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1090, __c34, 2) as any as S.Schema<PatchTestRequest>,
-  output: __S(1091, __c34, 3) as any as S.Schema<SyntheticsTestDetails>,
+  input: __S(1570, __c49, 2) as any as S.Schema<PatchTestRequest>,
+  output: __S(1571, __c49, 3) as any as S.Schema<SyntheticsTestDetails>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14136,8 +14136,8 @@ export const queryMetrics: API.OperationMethod<
   QueryMetricsError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1217, __c38, 1) as any as S.Schema<QueryMetricsRequest>,
-  output: __S(1223, __c38, 7) as any as S.Schema<MetricsQueryResponse>,
+  input: __S(1728, __c54, 0) as any as S.Schema<QueryMetricsRequest>,
+  output: __S(1734, __c54, 6) as any as S.Schema<MetricsQueryResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14154,8 +14154,8 @@ export const removeSlackIntegrationChannel: API.OperationMethod<
   RemoveSlackIntegrationChannelError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<RemoveSlackIntegrationChannelRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<RemoveSlackIntegrationChannelResponse>,
+  input: __S(1760, __c55, 0) as any as S.Schema<RemoveSlackIntegrationChannelRequest>,
+  output: __S(5184, __c162, 0) as any as S.Schema<RemoveSlackIntegrationChannelResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14172,8 +14172,8 @@ export const restoreDashboards: API.OperationMethod<
   RestoreDashboardsError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<RestoreDashboardsRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<RestoreDashboardsResponse>,
+  input: __S(1792, __c56, 0) as any as S.Schema<RestoreDashboardsRequest>,
+  output: __S(5184, __c162, 0) as any as S.Schema<RestoreDashboardsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14190,8 +14190,8 @@ export const searchMonitorGroups: API.OperationMethod<
   SearchMonitorGroupsError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c41, 0) as any as S.Schema<SearchMonitorGroupsRequest>,
-  output: __S(1316, __c41, 4) as any as S.Schema<MonitorGroupSearchResponse>,
+  input: __S(1824, __c57, 0) as any as S.Schema<SearchMonitorGroupsRequest>,
+  output: __S(1828, __c57, 4) as any as S.Schema<MonitorGroupSearchResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14208,8 +14208,8 @@ export const searchMonitors: API.OperationMethod<
   SearchMonitorsError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c43, 0) as any as S.Schema<SearchMonitorsRequest>,
-  output: __S(1382, __c43, 6) as any as S.Schema<MonitorSearchResponse>,
+  input: __S(1888, __c59, 0) as any as S.Schema<SearchMonitorsRequest>,
+  output: __S(1894, __c59, 6) as any as S.Schema<MonitorSearchResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14226,8 +14226,8 @@ export const searchSLO: API.OperationMethod<
   SearchSLOError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c44, 0) as any as S.Schema<SearchSLORequest>,
-  output: __S(1431, __c44, 23) as any as S.Schema<SearchSLOResponse>,
+  input: __S(1920, __c60, 0) as any as S.Schema<SearchSLORequest>,
+  output: __S(1943, __c60, 23) as any as S.Schema<SearchSLOResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14244,8 +14244,8 @@ export const searchTests: API.OperationMethod<
   SearchTestsError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c45, 0) as any as S.Schema<SearchTestsRequest>,
-  output: __S(961, __c30, 1) as any as S.Schema<SyntheticsListTestsResponse>,
+  input: __S(1952, __c61, 0) as any as S.Schema<SearchTestsRequest>,
+  output: __S(1441, __c45, 1) as any as S.Schema<SyntheticsListTestsResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14262,14 +14262,14 @@ export const sendPublicDashboardInvitation: API.OperationMethod<
   SendPublicDashboardInvitationError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c46, 0) as any as S.Schema<SendPublicDashboardInvitationRequest>,
-  output: __S(6690, __c209, 2) as any as S.Schema<SharedDashboardInvites>,
+  input: __S(1984, __c62, 0) as any as S.Schema<SendPublicDashboardInvitationRequest>,
+  output: __S(7366, __c230, 6) as any as S.Schema<SharedDashboardInvites>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "SendPublicDashboardInvitation",
+  span: { op: "SendPublicDashboardInvitation", input: { token: [] } },
 }));
 
 export type SubmitDistributionPointsError = BadRequest | Forbidden | DatadogOpError;
@@ -14280,8 +14280,8 @@ export const submitDistributionPoints: API.OperationMethod<
   SubmitDistributionPointsError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c47, 0) as any as S.Schema<SubmitDistributionPointsRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<SubmitDistributionPointsResponse>,
+  input: __S(2016, __c63, 0) as any as S.Schema<SubmitDistributionPointsRequest>,
+  output: __S(5184, __c162, 0) as any as S.Schema<SubmitDistributionPointsResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14298,8 +14298,8 @@ export const submitMetrics: API.OperationMethod<
   SubmitMetricsError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c48, 0) as any as S.Schema<SubmitMetricsRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<SubmitMetricsResponse>,
+  input: __S(2048, __c64, 0) as any as S.Schema<SubmitMetricsRequest>,
+  output: __S(5184, __c162, 0) as any as S.Schema<SubmitMetricsResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14316,8 +14316,8 @@ export const submitServiceCheck: API.OperationMethod<
   SubmitServiceCheckError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1634, __c51, 2) as any as S.Schema<SubmitServiceCheckRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<SubmitServiceCheckResponse>,
+  input: __S(2146, __c67, 2) as any as S.Schema<SubmitServiceCheckRequest>,
+  output: __S(5184, __c162, 0) as any as S.Schema<SubmitServiceCheckResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14334,8 +14334,8 @@ export const triggerCITests: API.OperationMethod<
   TriggerCITestsError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1666, __c52, 2) as any as S.Schema<TriggerCITestsRequest>,
-  output: __S(1700, __c53, 4) as any as S.Schema<SyntheticsTriggerCITestsResponse>,
+  input: __S(2178, __c68, 2) as any as S.Schema<TriggerCITestsRequest>,
+  output: __S(2212, __c69, 4) as any as S.Schema<SyntheticsTriggerCITestsResponse>,
   errors: [BadRequest],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14352,8 +14352,8 @@ export const triggerTests: API.OperationMethod<
   TriggerTestsError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1730, __c54, 2) as any as S.Schema<TriggerTestsRequest>,
-  output: __S(1700, __c53, 4) as any as S.Schema<SyntheticsTriggerCITestsResponse>,
+  input: __S(2242, __c70, 2) as any as S.Schema<TriggerTestsRequest>,
+  output: __S(2212, __c69, 4) as any as S.Schema<SyntheticsTriggerCITestsResponse>,
   errors: [BadRequest],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14370,8 +14370,8 @@ export const unmuteHost: API.OperationMethod<
   UnmuteHostError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<UnmuteHostRequest>,
-  output: __S(1056, __c33, 0) as any as S.Schema<HostMuteResponse>,
+  input: __S(2272, __c71, 0) as any as S.Schema<UnmuteHostRequest>,
+  output: __S(1536, __c48, 0) as any as S.Schema<HostMuteResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14388,8 +14388,8 @@ export const updateAPITest: API.OperationMethod<
   UpdateAPITestError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<UpdateAPITestRequest>,
-  output: __S(4002, __c125, 2) as any as S.Schema<SyntheticsAPITest>,
+  input: __S(2304, __c72, 0) as any as S.Schema<UpdateAPITestRequest>,
+  output: __S(4648, __c145, 8) as any as S.Schema<SyntheticsAPITest>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14406,8 +14406,8 @@ export const updateAzureHostFilters: API.OperationMethod<
   UpdateAzureHostFiltersError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c57, 0) as any as S.Schema<UpdateAzureHostFiltersRequest>,
-  output: __S(6560, __c205, 0) as any as S.Schema<UpdateAzureHostFiltersResponse>,
+  input: __S(2336, __c73, 0) as any as S.Schema<UpdateAzureHostFiltersRequest>,
+  output: __S(7232, __c226, 0) as any as S.Schema<UpdateAzureHostFiltersResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14424,8 +14424,8 @@ export const updateAzureIntegration: API.OperationMethod<
   UpdateAzureIntegrationError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c58, 0) as any as S.Schema<UpdateAzureIntegrationRequest>,
-  output: __S(6560, __c205, 0) as any as S.Schema<UpdateAzureIntegrationResponse>,
+  input: __S(2368, __c74, 0) as any as S.Schema<UpdateAzureIntegrationRequest>,
+  output: __S(7232, __c226, 0) as any as S.Schema<UpdateAzureIntegrationResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14442,8 +14442,8 @@ export const updateBrowserTest: API.OperationMethod<
   UpdateBrowserTestError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c59, 0) as any as S.Schema<UpdateBrowserTestRequest>,
-  output: __S(4097, __c128, 1) as any as S.Schema<SyntheticsBrowserTest>,
+  input: __S(2400, __c75, 0) as any as S.Schema<UpdateBrowserTestRequest>,
+  output: __S(4737, __c148, 1) as any as S.Schema<SyntheticsBrowserTest>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14460,8 +14460,8 @@ export const updateDashboard: API.OperationMethod<
   UpdateDashboardError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c60, 0) as any as S.Schema<UpdateDashboardRequest>,
-  output: __S(267, __c8, 11) as any as S.Schema<Dashboard>,
+  input: __S(2432, __c76, 0) as any as S.Schema<UpdateDashboardRequest>,
+  output: __S(765, __c23, 29) as any as S.Schema<Dashboard>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14478,8 +14478,8 @@ export const updateDashboardList: API.OperationMethod<
   UpdateDashboardListError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c61, 0) as any as S.Schema<UpdateDashboardListRequest>,
-  output: __S(704, __c22, 0) as any as S.Schema<DashboardList>,
+  input: __S(2464, __c77, 0) as any as S.Schema<UpdateDashboardListRequest>,
+  output: __S(1184, __c37, 0) as any as S.Schema<DashboardList>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14496,8 +14496,8 @@ export const updateHostTags: API.OperationMethod<
   UpdateHostTagsError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c65, 0) as any as S.Schema<UpdateHostTagsRequest>,
-  output: __S(1600, __c50, 0) as any as S.Schema<HostTags>,
+  input: __S(2592, __c81, 0) as any as S.Schema<UpdateHostTagsRequest>,
+  output: __S(2112, __c66, 0) as any as S.Schema<HostTags>,
   errors: [Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14514,8 +14514,8 @@ export const updateLogsIndex: API.OperationMethod<
   UpdateLogsIndexError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c66, 0) as any as S.Schema<UpdateLogsIndexRequest>,
-  output: __S(2052, __c64, 4) as any as S.Schema<LogsIndex>,
+  input: __S(2624, __c82, 0) as any as S.Schema<UpdateLogsIndexRequest>,
+  output: __S(2564, __c80, 4) as any as S.Schema<LogsIndex>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14532,8 +14532,8 @@ export const updateLogsIndexOrder: API.OperationMethod<
   UpdateLogsIndexOrderError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c67, 0) as any as S.Schema<UpdateLogsIndexOrderRequest>,
-  output: __S(6080, __c190, 0) as any as S.Schema<LogsIndexesOrder>,
+  input: __S(2656, __c83, 0) as any as S.Schema<UpdateLogsIndexOrderRequest>,
+  output: __S(6752, __c211, 0) as any as S.Schema<LogsIndexesOrder>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14550,8 +14550,8 @@ export const updateLogsPipeline: API.OperationMethod<
   UpdateLogsPipelineError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c68, 0) as any as S.Schema<UpdateLogsPipelineRequest>,
-  output: __S(2433, __c76, 1) as any as S.Schema<LogsPipeline>,
+  input: __S(2688, __c84, 0) as any as S.Schema<UpdateLogsPipelineRequest>,
+  output: __S(3019, __c94, 11) as any as S.Schema<LogsPipeline>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14573,8 +14573,8 @@ export const updateLogsPipelineOrder: API.OperationMethod<
   UpdateLogsPipelineOrderError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c69, 0) as any as S.Schema<UpdateLogsPipelineOrderRequest>,
-  output: __S(6176, __c193, 0) as any as S.Schema<LogsPipelinesOrder>,
+  input: __S(2720, __c85, 0) as any as S.Schema<UpdateLogsPipelineOrderRequest>,
+  output: __S(6848, __c214, 0) as any as S.Schema<LogsPipelinesOrder>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14591,8 +14591,8 @@ export const updateMetricMetadata: API.OperationMethod<
   UpdateMetricMetadataError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c70, 0) as any as S.Schema<UpdateMetricMetadataRequest>,
-  output: __S(6240, __c195, 0) as any as S.Schema<MetricMetadata>,
+  input: __S(2752, __c86, 0) as any as S.Schema<UpdateMetricMetadataRequest>,
+  output: __S(6912, __c216, 0) as any as S.Schema<MetricMetadata>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14609,8 +14609,8 @@ export const updateMobileTest: API.OperationMethod<
   UpdateMobileTestError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c71, 0) as any as S.Schema<UpdateMobileTestRequest>,
-  output: __S(4175, __c130, 15) as any as S.Schema<SyntheticsMobileTest>,
+  input: __S(2784, __c87, 0) as any as S.Schema<UpdateMobileTestRequest>,
+  output: __S(4816, __c150, 16) as any as S.Schema<SyntheticsMobileTest>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14627,8 +14627,8 @@ export const updateMonitor: API.OperationMethod<
   UpdateMonitorError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c72, 0) as any as S.Schema<UpdateMonitorRequest>,
-  output: __S(2919, __c91, 7) as any as S.Schema<Monitor>,
+  input: __S(2816, __c88, 0) as any as S.Schema<UpdateMonitorRequest>,
+  output: __S(3463, __c108, 7) as any as S.Schema<Monitor>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14645,8 +14645,8 @@ export const updateNotebook: API.OperationMethod<
   UpdateNotebookError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2339, __c73, 3) as any as S.Schema<UpdateNotebookRequest>,
-  output: __S(3170, __c99, 2) as any as S.Schema<NotebookResponse>,
+  input: __S(2852, __c89, 4) as any as S.Schema<UpdateNotebookRequest>,
+  output: __S(3778, __c118, 2) as any as S.Schema<NotebookResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14663,8 +14663,8 @@ export const updateOrg: API.OperationMethod<
   UpdateOrgError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c74, 0) as any as S.Schema<UpdateOrgRequest>,
-  output: __S(6432, __c201, 0) as any as S.Schema<OrganizationResponse>,
+  input: __S(2880, __c90, 0) as any as S.Schema<UpdateOrgRequest>,
+  output: __S(7104, __c222, 0) as any as S.Schema<OrganizationResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14685,8 +14685,8 @@ export const updatePagerDutyIntegrationService: API.OperationMethod<
   UpdatePagerDutyIntegrationServiceError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c77, 0) as any as S.Schema<UpdatePagerDutyIntegrationServiceRequest>,
-  output: __S(4544, __c142, 0) as any as S.Schema<UpdatePagerDutyIntegrationServiceResponse>,
+  input: __S(3040, __c95, 0) as any as S.Schema<UpdatePagerDutyIntegrationServiceRequest>,
+  output: __S(5184, __c162, 0) as any as S.Schema<UpdatePagerDutyIntegrationServiceResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14703,8 +14703,8 @@ export const updatePrivateLocation: API.OperationMethod<
   UpdatePrivateLocationError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c78, 0) as any as S.Schema<UpdatePrivateLocationRequest>,
-  output: __S(3299, __c103, 3) as any as S.Schema<SyntheticsPrivateLocation>,
+  input: __S(3072, __c96, 0) as any as S.Schema<UpdatePrivateLocationRequest>,
+  output: __S(3907, __c122, 3) as any as S.Schema<SyntheticsPrivateLocation>,
   errors: [NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14721,14 +14721,14 @@ export const updatePublicDashboard: API.OperationMethod<
   UpdatePublicDashboardError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2528, __c79, 0) as any as S.Schema<UpdatePublicDashboardRequest>,
-  output: __S(3399, __c106, 7) as any as S.Schema<SharedDashboard>,
+  input: __S(3104, __c97, 0) as any as S.Schema<UpdatePublicDashboardRequest>,
+  output: __S(4007, __c125, 7) as any as S.Schema<SharedDashboard>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "UpdatePublicDashboard",
+  span: { op: "UpdatePublicDashboard", input: { token: [] } },
 }));
 
 export type UpdateSlackIntegrationChannelError = BadRequest | Forbidden | NotFound | DatadogOpError;
@@ -14739,8 +14739,8 @@ export const updateSlackIntegrationChannel: API.OperationMethod<
   UpdateSlackIntegrationChannelError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2560, __c80, 0) as any as S.Schema<UpdateSlackIntegrationChannelRequest>,
-  output: __S(3457, __c108, 1) as any as S.Schema<SlackIntegrationChannel>,
+  input: __S(3136, __c98, 0) as any as S.Schema<UpdateSlackIntegrationChannelRequest>,
+  output: __S(4065, __c127, 1) as any as S.Schema<SlackIntegrationChannel>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14757,8 +14757,8 @@ export const updateSLO: API.OperationMethod<
   UpdateSLOError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2592, __c81, 0) as any as S.Schema<UpdateSLORequest>,
-  output: __S(3522, __c110, 2) as any as S.Schema<SLOListResponse>,
+  input: __S(3168, __c99, 0) as any as S.Schema<UpdateSLORequest>,
+  output: __S(4130, __c129, 2) as any as S.Schema<SLOListResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14775,8 +14775,8 @@ export const updateSLOCorrection: API.OperationMethod<
   UpdateSLOCorrectionError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2626, __c82, 2) as any as S.Schema<UpdateSLOCorrectionRequest>,
-  output: __S(3680, __c115, 0) as any as S.Schema<SLOCorrectionResponse>,
+  input: __S(3202, __c100, 2) as any as S.Schema<UpdateSLOCorrectionRequest>,
+  output: __S(4288, __c134, 0) as any as S.Schema<SLOCorrectionResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14793,8 +14793,8 @@ export const updateTestPauseStatus: API.OperationMethod<
   UpdateTestPauseStatusError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c83, 0) as any as S.Schema<UpdateTestPauseStatusRequest>,
-  output: __S(2657, __c83, 1) as any as S.Schema<UpdateTestPauseStatusResponse>,
+  input: __S(3232, __c101, 0) as any as S.Schema<UpdateTestPauseStatusRequest>,
+  output: __S(3233, __c101, 1) as any as S.Schema<UpdateTestPauseStatusResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14811,8 +14811,8 @@ export const updateUser: API.OperationMethod<
   UpdateUserError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2688, __c84, 0) as any as S.Schema<UpdateUserRequest>,
-  output: __S(4224, __c132, 0) as any as S.Schema<UserResponse>,
+  input: __S(3264, __c102, 0) as any as S.Schema<UpdateUserRequest>,
+  output: __S(4864, __c152, 0) as any as S.Schema<UserResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14829,8 +14829,8 @@ export const updateWebhooksIntegration: API.OperationMethod<
   UpdateWebhooksIntegrationError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2720, __c85, 0) as any as S.Schema<UpdateWebhooksIntegrationRequest>,
-  output: __S(4288, __c134, 0) as any as S.Schema<WebhooksIntegration>,
+  input: __S(3296, __c103, 0) as any as S.Schema<UpdateWebhooksIntegrationRequest>,
+  output: __S(4928, __c154, 0) as any as S.Schema<WebhooksIntegration>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14851,8 +14851,8 @@ export const updateWebhooksIntegrationCustomVariable: API.OperationMethod<
   UpdateWebhooksIntegrationCustomVariableError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2752, __c86, 0) as any as S.Schema<UpdateWebhooksIntegrationCustomVariableRequest>,
-  output: __S(4352, __c136, 0) as any as S.Schema<WebhooksIntegrationCustomVariableResponse>,
+  input: __S(3328, __c104, 0) as any as S.Schema<UpdateWebhooksIntegrationCustomVariableRequest>,
+  output: __S(4992, __c156, 0) as any as S.Schema<WebhooksIntegrationCustomVariableResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14869,8 +14869,8 @@ export const uploadIdPForOrg: API.OperationMethod<
   UploadIdPForOrgError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c93, 0) as any as S.Schema<UploadIdPForOrgRequest>,
-  output: __S(2977, __c93, 1) as any as S.Schema<IdpResponse>,
+  input: __S(3552, __c111, 0) as any as S.Schema<UploadIdPForOrgRequest>,
+  output: __S(3553, __c111, 1) as any as S.Schema<IdpResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14887,8 +14887,8 @@ export const validate: API.OperationMethod<
   ValidateError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3008, __c94, 0) as any as S.Schema<ValidateRequest>,
-  output: __S(3009, __c94, 1) as any as S.Schema<AuthenticationValidationResponse>,
+  input: __S(3584, __c112, 0) as any as S.Schema<ValidateRequest>,
+  output: __S(3585, __c112, 1) as any as S.Schema<AuthenticationValidationResponse>,
   errors: [Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14905,8 +14905,8 @@ export const validateExistingMonitor: API.OperationMethod<
   ValidateExistingMonitorError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3040, __c95, 0) as any as S.Schema<ValidateExistingMonitorRequest>,
-  output: __S(6560, __c205, 0) as any as S.Schema<ValidateExistingMonitorResponse>,
+  input: __S(3616, __c113, 0) as any as S.Schema<ValidateExistingMonitorRequest>,
+  output: __S(7232, __c226, 0) as any as S.Schema<ValidateExistingMonitorResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14923,8 +14923,8 @@ export const validateMonitor: API.OperationMethod<
   ValidateMonitorError,
   DatadogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3072, __c96, 0) as any as S.Schema<ValidateMonitorRequest>,
-  output: __S(6560, __c205, 0) as any as S.Schema<ValidateMonitorResponse>,
+  input: __S(3648, __c114, 0) as any as S.Schema<ValidateMonitorRequest>,
+  output: __S(7232, __c226, 0) as any as S.Schema<ValidateMonitorResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DatadogServiceErrors,
   protocol: DatadogProtocol,
@@ -14973,13 +14973,13 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Number);
+      return S.Record(S.String, S.String);
   }
 }
 function __c4(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.String);
+      return S.Array(S.Number);
   }
 }
 function __c5(j: number): any {
@@ -14987,7 +14987,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ok: S.optional(__S(96, __c3, 0)),
+          ok: S.optional(__S(128, __c4, 0)),
         }),
       ).annotate({ identifier: "CheckCanDeleteMonitorResponseData" });
     case 1:
@@ -15007,14 +15007,14 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: S.optional(__S(162, __c5, 2)),
-          errors: S.optional(__S(128, __c4, 0)),
+          errors: S.optional(__S(96, __c3, 0)),
         }),
       ).annotate({ identifier: "CheckCanDeleteSLOResponse" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           data: S.optional(__S(0, __c0, 0)),
-          errors: S.optional(__S(128, __c4, 0)),
+          errors: S.optional(__S(96, __c3, 0)),
         }),
       ).annotate({ identifier: "SLODeleteResponse" });
   }
@@ -15030,19 +15030,19 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          default_timeframe: S.optional(S.NullOr(S.Unknown)),
+          default_timeframe: S.optional(S.NullOr(__S(545, __c17, 1))),
           description: S.optional(S.NullOr(S.String)),
           is_read_only: S.optional(S.Boolean),
           layout_type: S.String,
           notify_list: S.optional(S.NullOr(__S(0, __c0, 0))),
           reflow_type: S.optional(S.String),
           restricted_roles: S.optional(__S(0, __c0, 0)),
-          tabs: S.optional(S.NullOr(__S(257, __c8, 1))),
+          tabs: S.optional(S.NullOr(__S(547, __c17, 3))),
           tags: S.optional(S.NullOr(__S(0, __c0, 0))),
-          template_variable_presets: S.optional(S.NullOr(__S(261, __c8, 5))),
-          template_variables: S.optional(S.NullOr(__S(263, __c8, 7))),
+          template_variable_presets: S.optional(S.NullOr(__S(551, __c17, 7))),
+          template_variables: S.optional(S.NullOr(__S(553, __c17, 9))),
           title: S.String,
-          widgets: __S(266, __c8, 10),
+          widgets: __S(764, __c23, 28),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/dashboard", code: 200 })),
       ).annotate({ identifier: "CreateDashboardRequest" });
   }
@@ -15050,16 +15050,1004 @@ function __c7(j: number): any {
 function __c8(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          query: S.String,
+        }),
+      ).annotate({ identifier: "LogQueryDefinitionSearch" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          aggregation: S.String,
+          metric: S.optional(S.String),
+          order: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FormulaAndFunctionEventQueryGroupBySort" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          aggregator: S.optional(S.String),
+          cross_org_uuids: S.optional(__S(0, __c0, 0)),
+          data_source: S.String,
+          name: S.String,
+          query: S.String,
+          semantic_mode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FormulaAndFunctionMetricQueryDefinition" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BarChartWidgetFlat" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          unit: S.String,
+          value: S.Number,
+        }),
+      ).annotate({ identifier: "DashboardLiveTimeframe" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          hide_incomplete_cost_data: S.optional(S.Boolean),
+          live_span: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WidgetLegacyLiveSpan" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          hide_incomplete_cost_data: S.optional(S.Boolean),
+          type: S.String,
+          unit: S.String,
+          value: S.Number,
+        }),
+      ).annotate({ identifier: "WidgetNewLiveSpan" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          from: S.Number,
+          hide_incomplete_cost_data: S.optional(S.Boolean),
+          to: S.Number,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "WidgetNewFixedSpan" });
+    case 4:
+      return S.Union([__S(385, __c12, 1), __S(386, __c12, 2), __S(387, __c12, 3)]);
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          is_hidden: S.optional(S.Boolean),
+          label: S.optional(S.String),
+          link: S.optional(S.String),
+          override_label: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WidgetCustomLink" });
+    case 6:
+      return S.Array(__S(389, __c12, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          aggregation: S.String,
+          facet: S.optional(S.String),
+          interval: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "LogsQueryCompute" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          aggregation: S.String,
+          facet: S.optional(S.String),
+          order: S.String,
+        }),
+      ).annotate({ identifier: "LogQueryDefinitionGroupBySort" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          facet: S.String,
+          limit: S.optional(S.Number),
+          sort: S.optional(__S(392, __c12, 8)),
+        }),
+      ).annotate({ identifier: "LogQueryDefinitionGroupBy" });
+    case 10:
+      return S.Array(__S(393, __c12, 9));
+    case 11:
+      return S.Array(__S(391, __c12, 7));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          compute: S.optional(__S(391, __c12, 7)),
+          group_by: S.optional(__S(394, __c12, 10)),
+          index: S.optional(S.String),
+          multi_compute: S.optional(__S(395, __c12, 11)),
+          search: S.optional(__S(288, __c9, 0)),
+        }),
+      ).annotate({ identifier: "LogQueryDefinition" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          comparator: S.String,
+          custom_bg_color: S.optional(S.String),
+          custom_fg_color: S.optional(S.String),
+          hide_value: S.optional(S.Boolean),
+          image_url: S.optional(S.String),
+          metric: S.optional(S.String),
+          palette: S.String,
+          timeframe: S.optional(S.String),
+          value: S.Number,
+        }),
+      ).annotate({ identifier: "WidgetConditionalFormat" });
+    case 14:
+      return S.Array(__S(397, __c12, 13));
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          trend_type: S.optional(S.String),
+          y_scale: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WidgetFormulaCellDisplayModeOptions" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.optional(S.Number),
+          order: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WidgetFormulaLimit" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          per_unit_name: S.optional(S.String),
+          type: S.optional(S.String),
+          unit_name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "NumberFormatUnitCanonical" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          label: S.optional(S.String),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "NumberFormatUnitCustom" });
+    case 19:
+      return S.Union([__S(401, __c12, 17), __S(402, __c12, 18)]);
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          unit_name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "NumberFormatUnitScale" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          unit: S.optional(__S(403, __c12, 19)),
+          unit_scale: S.optional(S.NullOr(__S(404, __c12, 20))),
+        }),
+      ).annotate({ identifier: "WidgetNumberFormat" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          palette: S.optional(S.String),
+          palette_index: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "WidgetFormulaStyle" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          alias: S.optional(S.String),
+          cell_display_mode: S.optional(S.String),
+          cell_display_mode_options: S.optional(__S(399, __c12, 15)),
+          conditional_formats: S.optional(__S(398, __c12, 14)),
+          formula: S.String,
+          limit: S.optional(__S(400, __c12, 16)),
+          number_format: S.optional(__S(405, __c12, 21)),
+          style: S.optional(__S(406, __c12, 22)),
+        }),
+      ).annotate({ identifier: "WidgetFormula" });
+    case 24:
+      return S.Array(__S(407, __c12, 23));
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          filter_by: S.optional(__S(0, __c0, 0)),
+          limit: S.optional(S.Number),
+          metric: S.String,
+          search_by: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ProcessQueryDefinition" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          aggregation: S.String,
+          interval: S.optional(S.Number),
+          metric: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FormulaAndFunctionEventQueryDefinitionCompute" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          facet: S.String,
+          limit: S.optional(S.Number),
+          sort: S.optional(__S(289, __c9, 1)),
+        }),
+      ).annotate({ identifier: "FormulaAndFunctionEventQueryGroupBy" });
+    case 28:
+      return S.Array(__S(411, __c12, 27));
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          fields: __S(0, __c0, 0),
+          limit: S.optional(S.Number),
+          sort: S.optional(__S(289, __c9, 1)),
+        }),
+      ).annotate({ identifier: "FormulaAndFunctionEventQueryGroupByFields" });
+    case 30:
+      return S.Union([__S(412, __c12, 28), __S(413, __c12, 29)]);
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          compute: __S(410, __c12, 26),
+          cross_org_uuids: S.optional(__S(0, __c0, 0)),
+          data_source: S.String,
+          group_by: S.optional(__S(414, __c12, 30)),
+          indexes: S.optional(__S(0, __c0, 0)),
+          name: S.String,
+          search: S.optional(__S(288, __c9, 0)),
+          storage: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FormulaAndFunctionEventQueryDefinition" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          aggregator: S.optional(S.String),
+          cross_org_uuids: S.optional(__S(0, __c0, 0)),
+          data_source: S.String,
+          is_normalized_cpu: S.optional(S.Boolean),
+          limit: S.optional(S.Number),
+          metric: S.String,
+          name: S.String,
+          sort: S.optional(S.String),
+          tag_filters: S.optional(__S(0, __c0, 0)),
+          text_filter: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FormulaAndFunctionProcessQueryDefinition" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          cross_org_uuids: S.optional(__S(0, __c0, 0)),
+          data_source: S.String,
+          env: S.String,
+          is_upstream: S.optional(S.Boolean),
+          name: S.String,
+          operation_name: S.String,
+          primary_tag_name: S.optional(S.String),
+          primary_tag_value: S.optional(S.String),
+          resource_name: S.String,
+          service: S.String,
+          stat: S.String,
+        }),
+      ).annotate({ identifier: "FormulaAndFunctionApmDependencyStatsQueryDefinition" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          cross_org_uuids: S.optional(__S(0, __c0, 0)),
+          data_source: S.String,
+          env: S.String,
+          group_by: S.optional(__S(0, __c0, 0)),
+          name: S.String,
+          operation_name: S.optional(S.String),
+          primary_tag_name: S.optional(S.String),
+          primary_tag_value: S.optional(S.String),
+          resource_name: S.optional(S.String),
+          service: S.String,
+          stat: S.String,
+        }),
+      ).annotate({ identifier: "FormulaAndFunctionApmResourceStatsQueryDefinition" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          data_source: S.String,
+          group_by: S.optional(__S(0, __c0, 0)),
+          name: S.String,
+          operation_mode: S.optional(S.String),
+          operation_name: S.optional(S.String),
+          peer_tags: S.optional(__S(0, __c0, 0)),
+          query_filter: S.optional(S.String),
+          resource_hash: S.optional(S.String),
+          resource_name: S.optional(S.String),
+          service: S.optional(S.String),
+          span_kind: S.optional(S.String),
+          stat: S.String,
+        }),
+      ).annotate({ identifier: "FormulaAndFunctionApmMetricsQueryDefinition" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          additional_query_filters: S.optional(S.String),
+          cross_org_uuids: S.optional(__S(0, __c0, 0)),
+          data_source: S.String,
+          group_mode: S.optional(S.String),
+          measure: S.String,
+          name: S.optional(S.String),
+          slo_id: S.String,
+          slo_query_type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FormulaAndFunctionSLOQueryDefinition" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          aggregator: S.optional(S.String),
+          cross_org_uuids: S.optional(__S(0, __c0, 0)),
+          data_source: S.String,
+          name: S.String,
+          query: S.String,
+        }),
+      ).annotate({ identifier: "FormulaAndFunctionCloudCostQueryDefinition" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          query: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ProductAnalyticsAudienceAccountSubquery" });
+    case 7:
+      return S.Array(__S(422, __c13, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          segment_id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ProductAnalyticsAudienceSegmentSubquery" });
+    case 9:
+      return S.Array(__S(424, __c13, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          accounts: S.optional(__S(423, __c13, 7)),
+          filter_condition: S.optional(S.String),
+          segments: S.optional(__S(425, __c13, 9)),
+          users: S.optional(__S(423, __c13, 7)),
+        }),
+      ).annotate({ identifier: "ProductAnalyticsAudienceFilters" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          alignment: S.optional(S.String),
+          quantity: S.optional(S.Number),
+          timezone: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CalendarInterval" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          aggregation: S.String,
+          interval: S.optional(S.Number),
+          metric: S.optional(S.String),
+          name: S.optional(S.String),
+          rollup: S.optional(__S(427, __c13, 11)),
+        }),
+      ).annotate({ identifier: "ProductAnalyticsExtendedCompute" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          facet: S.String,
+          limit: S.optional(S.Number),
+          should_exclude_missing: S.optional(S.Boolean),
+          sort: S.optional(__S(289, __c9, 1)),
+        }),
+      ).annotate({ identifier: "ProductAnalyticsExtendedGroupBy" });
+    case 14:
+      return S.Array(__S(429, __c13, 13));
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          data_source: S.String,
+          search: __S(288, __c9, 0),
+        }),
+      ).annotate({ identifier: "ProductAnalyticsEventQuery" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          audience_filters: S.optional(__S(426, __c13, 10)),
+          compute: __S(428, __c13, 12),
+          data_source: S.String,
+          group_by: S.optional(__S(430, __c13, 14)),
+          indexes: S.optional(__S(256, __c8, 0)),
+          name: S.String,
+          query: __S(431, __c13, 15),
+        }),
+      ).annotate({ identifier: "FormulaAndFunctionProductAnalyticsExtendedQueryDefinition" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          end: S.optional(S.String),
+          start: S.optional(S.String),
+          type: S.String,
+          value: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserJourneySearchTarget" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          aggregation: S.String,
+          interval: S.optional(S.Number),
+          metric: S.optional(S.String),
+          target: S.optional(__S(433, __c13, 17)),
+        }),
+      ).annotate({ identifier: "UserJourneyFormulaCompute" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          facet: S.String,
+          limit: S.optional(S.Number),
+          should_exclude_missing: S.optional(S.Boolean),
+          sort: S.optional(__S(289, __c9, 1)),
+          target: S.optional(__S(433, __c13, 17)),
+        }),
+      ).annotate({ identifier: "UserJourneyFormulaGroupBy" });
+    case 20:
+      return S.Array(__S(435, __c13, 19));
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          operator: S.optional(S.String),
+          target: S.optional(__S(433, __c13, 17)),
+          value: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "UserJourneySearchGraphFilter" });
+    case 22:
+      return S.Array(__S(437, __c13, 21));
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          audience_filters: S.optional(__S(426, __c13, 10)),
+          graph_filters: S.optional(__S(438, __c13, 22)),
+          string_filter: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserJourneySearchFilters" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          primary: S.String,
+          secondary: S.optional(__S(0, __c0, 0)),
+        }),
+      ).annotate({ identifier: "UserJourneyJoinKeys" });
+    case 25:
+      return S.Record(S.String, __S(431, __c13, 15));
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          expression: S.String,
+          filters: S.optional(__S(439, __c13, 23)),
+          join_keys: S.optional(__S(440, __c13, 24)),
+          node_objects: __S(441, __c13, 25),
+          step_aliases: S.optional(__S(96, __c3, 0)),
+        }),
+      ).annotate({ identifier: "UserJourneySearch" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          compute: __S(434, __c13, 18),
+          data_source: S.String,
+          group_by: S.optional(__S(436, __c13, 20)),
+          name: S.String,
+          search: __S(442, __c13, 26),
+        }),
+      ).annotate({ identifier: "FormulaAndFunctionUserJourneyQueryDefinition" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          aggregation: S.String,
+          metric: S.String,
+        }),
+      ).annotate({ identifier: "RetentionCompute" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          order: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RetentionGroupBySort" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          facet: S.String,
+          limit: S.optional(S.Number),
+          should_exclude_missing: S.optional(S.Boolean),
+          sort: S.optional(__S(445, __c13, 29)),
+          source: S.optional(S.String),
+          target: S.String,
+        }),
+      ).annotate({ identifier: "RetentionGroupBy" });
+    case 31:
+      return S.Array(__S(446, __c13, 30));
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          value: __S(427, __c13, 11),
+        }),
+      ).annotate({ identifier: "RetentionCohortCriteriaTimeInterval" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          base_query: __S(431, __c13, 15),
+          time_interval: __S(448, __c14, 0),
+        }),
+      ).annotate({ identifier: "RetentionCohortCriteria" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          audience_filters: S.optional(__S(426, __c13, 10)),
+          string_filter: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RetentionFilters" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          base_query: __S(431, __c13, 15),
+          time_interval: S.optional(__S(384, __c12, 0)),
+        }),
+      ).annotate({ identifier: "RetentionReturnCriteria" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          cohort_criteria: __S(449, __c14, 1),
+          filters: S.optional(__S(450, __c14, 2)),
+          retention_entity: S.String,
+          return_condition: S.String,
+          return_criteria: S.optional(__S(451, __c14, 3)),
+        }),
+      ).annotate({ identifier: "RetentionSearch" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          compute: __S(444, __c13, 28),
+          data_source: S.String,
+          group_by: S.optional(__S(447, __c13, 31)),
+          name: S.String,
+          search: __S(452, __c14, 4),
+        }),
+      ).annotate({ identifier: "FormulaAndFunctionRetentionQueryDefinition" });
+    case 6:
+      return S.Union([
+        __S(320, __c10, 0),
+        __S(415, __c12, 31),
+        __S(416, __c13, 0),
+        __S(417, __c13, 1),
+        __S(418, __c13, 2),
+        __S(419, __c13, 3),
+        __S(420, __c13, 4),
+        __S(421, __c13, 5),
+        __S(432, __c13, 16),
+        __S(443, __c13, 27),
+        __S(453, __c14, 5),
+      ]);
+    case 7:
+      return S.Array(__S(454, __c14, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          index: S.Number,
+          order: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "WidgetFormulaSort" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          order: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "WidgetGroupSort" });
+    case 10:
+      return S.Union([__S(456, __c14, 8), __S(457, __c14, 9)]);
+    case 11:
+      return S.Array(__S(458, __c14, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.optional(S.Number),
+          order_by: S.optional(__S(459, __c14, 11)),
+        }),
+      ).annotate({ identifier: "WidgetSortBy" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          line_type: S.optional(S.String),
+          line_width: S.optional(S.String),
+          order_by: S.optional(S.String),
+          palette: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WidgetRequestStyle" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          apm_query: S.optional(__S(396, __c12, 12)),
+          audit_query: S.optional(__S(396, __c12, 12)),
+          conditional_formats: S.optional(__S(398, __c12, 14)),
+          event_query: S.optional(__S(396, __c12, 12)),
+          formulas: S.optional(__S(408, __c12, 24)),
+          log_query: S.optional(__S(396, __c12, 12)),
+          network_query: S.optional(__S(396, __c12, 12)),
+          process_query: S.optional(__S(409, __c12, 25)),
+          profile_metrics_query: S.optional(__S(396, __c12, 12)),
+          q: S.optional(S.String),
+          queries: S.optional(__S(455, __c14, 7)),
+          response_format: S.optional(S.String),
+          rum_query: S.optional(__S(396, __c12, 12)),
+          security_query: S.optional(__S(396, __c12, 12)),
+          sort: S.optional(__S(460, __c14, 12)),
+          style: S.optional(__S(461, __c14, 13)),
+        }),
+      ).annotate({ identifier: "BarChartWidgetRequest" });
+    case 15:
+      return S.Array(__S(462, __c14, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          legend: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BarChartWidgetStacked" });
+    case 17:
+      return S.Union([__S(464, __c14, 16), __S(352, __c11, 0)]);
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          display: S.optional(__S(465, __c14, 17)),
+          palette: S.optional(S.String),
+          scaling: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BarChartWidgetStyle" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          custom_links: S.optional(__S(390, __c12, 6)),
+          description: S.optional(S.String),
+          requests: __S(463, __c14, 15),
+          style: S.optional(__S(466, __c14, 18)),
+          time: S.optional(__S(388, __c12, 4)),
+          title: S.optional(S.String),
+          title_align: S.optional(S.String),
+          title_size: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BarChartWidgetDefinition" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          display_type: S.optional(S.String),
+          label: S.optional(S.String),
+          time: S.optional(S.String),
+          value: S.String,
+        }),
+      ).annotate({ identifier: "WidgetMarker" });
+    case 21:
+      return S.Array(__S(468, __c14, 20));
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          alias: S.optional(S.String),
+          cell_display_mode: S.optional(S.String),
+          name: S.String,
+          order: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ApmStatsQueryColumnType" });
+    case 23:
+      return S.Array(__S(470, __c14, 22));
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          columns: S.optional(__S(471, __c14, 23)),
+          env: S.String,
+          name: S.String,
+          primary_tag: S.String,
+          resource: S.optional(S.String),
+          row_type: S.String,
+          service: S.String,
+        }),
+      ).annotate({ identifier: "ApmStatsQueryDefinition" });
+    case 25:
+      return S.Union([
+        __S(320, __c10, 0),
+        __S(415, __c12, 31),
+        __S(418, __c13, 2),
+        __S(419, __c13, 3),
+      ]);
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          palette: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WidgetStyle" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          apm_query: S.optional(__S(396, __c12, 12)),
+          apm_stats_query: S.optional(__S(472, __c14, 24)),
+          event_query: S.optional(__S(396, __c12, 12)),
+          formulas: S.optional(__S(408, __c12, 24)),
+          log_query: S.optional(__S(396, __c12, 12)),
+          network_query: S.optional(__S(396, __c12, 12)),
+          process_query: S.optional(__S(409, __c12, 25)),
+          profile_metrics_query: S.optional(__S(396, __c12, 12)),
+          q: S.optional(S.String),
+          queries: S.optional(__S(455, __c14, 7)),
+          query: S.optional(__S(473, __c14, 25)),
+          request_type: S.optional(S.String),
+          response_format: S.optional(S.String),
+          rum_query: S.optional(__S(396, __c12, 12)),
+          security_query: S.optional(__S(396, __c12, 12)),
+          style: S.optional(__S(474, __c14, 26)),
+        }),
+      ).annotate({ identifier: "DistributionWidgetRequest" });
+    case 28:
+      return S.Array(__S(475, __c14, 27));
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          include_zero: S.optional(S.Boolean),
+          max: S.optional(S.String),
+          min: S.optional(S.String),
+          num_buckets: S.optional(S.Number),
+          scale: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DistributionWidgetXAxis" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          include_zero: S.optional(S.Boolean),
+          label: S.optional(S.String),
+          max: S.optional(S.String),
+          min: S.optional(S.String),
+          scale: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DistributionWidgetYAxis" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          custom_links: S.optional(__S(390, __c12, 6)),
+          description: S.optional(S.String),
+          legend_size: S.optional(S.String),
+          markers: S.optional(__S(469, __c14, 21)),
+          requests: __S(476, __c14, 28),
+          show_legend: S.optional(S.Boolean),
+          time: S.optional(__S(388, __c12, 4)),
+          title: S.optional(S.String),
+          title_align: S.optional(S.String),
+          title_size: S.optional(S.String),
+          type: S.String,
+          xaxis: S.optional(__S(477, __c14, 29)),
+          yaxis: S.optional(__S(478, __c14, 30)),
+        }),
+      ).annotate({ identifier: "DistributionWidgetDefinition" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          facet: S.String,
+        }),
+      ).annotate({ identifier: "ListStreamGroupByItems" });
+    case 1:
+      return S.Array(__S(480, __c15, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          column: S.String,
+          order: S.String,
+        }),
+      ).annotate({ identifier: "WidgetFieldSort" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          q: S.String,
+          tags_execution: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WidgetEvent" });
+    case 4:
+      return S.Array(__S(483, __c15, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          search: S.String,
+          tags_execution: S.String,
+        }),
+      ).annotate({ identifier: "EventQueryDefinition" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          apm_query: S.optional(__S(396, __c12, 12)),
+          event_query: S.optional(__S(485, __c15, 5)),
+          formulas: S.optional(__S(408, __c12, 24)),
+          log_query: S.optional(__S(396, __c12, 12)),
+          network_query: S.optional(__S(396, __c12, 12)),
+          process_query: S.optional(__S(409, __c12, 25)),
+          profile_metrics_query: S.optional(__S(396, __c12, 12)),
+          q: S.optional(S.String),
+          queries: S.optional(__S(455, __c14, 7)),
+          query: S.optional(__S(320, __c10, 0)),
+          request_type: S.optional(S.String),
+          response_format: S.optional(S.String),
+          rum_query: S.optional(__S(396, __c12, 12)),
+          security_query: S.optional(__S(396, __c12, 12)),
+          style: S.optional(__S(474, __c14, 26)),
+        }),
+      ).annotate({ identifier: "HeatMapWidgetRequest" });
+    case 7:
+      return S.Array(__S(486, __c15, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          num_buckets: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "HeatMapWidgetXAxis" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          custom_links: S.optional(__S(390, __c12, 6)),
+          description: S.optional(S.String),
+          events: S.optional(__S(484, __c15, 4)),
+          legend_size: S.optional(S.String),
+          markers: S.optional(__S(469, __c14, 21)),
+          requests: __S(487, __c15, 7),
+          show_legend: S.optional(S.Boolean),
+          time: S.optional(__S(388, __c12, 4)),
+          title: S.optional(S.String),
+          title_align: S.optional(S.String),
+          title_size: S.optional(S.String),
+          type: S.String,
+          xaxis: S.optional(__S(488, __c15, 8)),
+          yaxis: S.optional(__S(478, __c14, 30)),
+        }),
+      ).annotate({ identifier: "HeatMapWidgetDefinition" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          columns: S.optional(__S(0, __c0, 0)),
+          description: S.optional(S.String),
+          indexes: S.optional(__S(0, __c0, 0)),
+          logset: S.optional(S.String),
+          message_display: S.optional(S.String),
+          query: S.optional(S.String),
+          show_date_column: S.optional(S.Boolean),
+          show_message_column: S.optional(S.Boolean),
+          sort: S.optional(__S(482, __c15, 2)),
+          time: S.optional(__S(388, __c12, 4)),
+          title: S.optional(S.String),
+          title_align: S.optional(S.String),
+          title_size: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "LogStreamWidgetDefinition" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          alias_name: S.optional(S.String),
+          expression: S.String,
+        }),
+      ).annotate({ identifier: "TimeseriesWidgetExpressionAlias" });
+    case 12:
+      return S.Array(__S(491, __c15, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          has_value_labels: S.optional(S.Boolean),
+          line_type: S.optional(S.String),
+          line_width: S.optional(S.String),
+          order_by: S.optional(S.String),
+          palette: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TimeseriesRequestStyle" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          apm_query: S.optional(__S(396, __c12, 12)),
+          audit_query: S.optional(__S(396, __c12, 12)),
+          display_type: S.optional(S.String),
+          event_query: S.optional(__S(396, __c12, 12)),
+          formulas: S.optional(__S(408, __c12, 24)),
+          log_query: S.optional(__S(396, __c12, 12)),
+          metadata: S.optional(__S(492, __c15, 12)),
+          network_query: S.optional(__S(396, __c12, 12)),
+          on_right_yaxis: S.optional(S.Boolean),
+          process_query: S.optional(__S(409, __c12, 25)),
+          profile_metrics_query: S.optional(__S(396, __c12, 12)),
+          q: S.optional(S.String),
+          queries: S.optional(__S(455, __c14, 7)),
+          response_format: S.optional(S.String),
+          rum_query: S.optional(__S(396, __c12, 12)),
+          security_query: S.optional(__S(396, __c12, 12)),
+          style: S.optional(__S(493, __c15, 13)),
+        }),
+      ).annotate({ identifier: "TimeseriesWidgetRequest" });
+    case 15:
+      return S.Array(__S(494, __c15, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          custom_links: S.optional(__S(390, __c12, 6)),
+          description: S.optional(S.String),
+          events: S.optional(__S(484, __c15, 4)),
+          legend_columns: S.optional(__S(256, __c8, 0)),
+          legend_layout: S.optional(S.String),
+          legend_size: S.optional(S.String),
+          markers: S.optional(__S(469, __c14, 21)),
+          requests: __S(495, __c15, 15),
+          right_yaxis: S.optional(__S(478, __c14, 30)),
+          show_legend: S.optional(S.Boolean),
+          time: S.optional(__S(388, __c12, 4)),
+          title: S.optional(S.String),
+          title_align: S.optional(S.String),
+          title_size: S.optional(S.String),
+          type: S.String,
+          yaxis: S.optional(__S(478, __c14, 30)),
+        }),
+      ).annotate({ identifier: "TimeseriesWidgetDefinition" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(/*@__PURE__*/ S.NullOr(S.Number));
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          from: S.Number,
+          to: S.Number,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "DashboardFixedTimeframe" });
+    case 1:
+      return S.Union([__S(384, __c12, 0), __S(544, __c17, 0)]);
+    case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           name: S.String,
-          widget_ids: __S(96, __c3, 0),
+          widget_ids: __S(128, __c4, 0),
         }),
       ).annotate({ identifier: "DashboardTab" });
-    case 1:
-      return S.Array(__S(256, __c8, 0));
-    case 2:
+    case 3:
+      return S.Array(__S(546, __c17, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
@@ -15067,18 +16055,18 @@ function __c8(j: number): any {
           values: S.optional(__S(0, __c0, 0)),
         }),
       ).annotate({ identifier: "DashboardTemplateVariablePresetValue" });
-    case 3:
-      return S.Array(__S(258, __c8, 2));
-    case 4:
+    case 5:
+      return S.Array(__S(548, __c17, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          template_variables: S.optional(__S(259, __c8, 3)),
+          template_variables: S.optional(__S(549, __c17, 5)),
         }),
       ).annotate({ identifier: "DashboardTemplateVariablePreset" });
-    case 5:
-      return S.Array(__S(260, __c8, 4));
-    case 6:
+    case 7:
+      return S.Array(__S(550, __c17, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
           available_values: S.optional(S.NullOr(__S(0, __c0, 0))),
@@ -15089,9 +16077,1749 @@ function __c8(j: number): any {
           type: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "DashboardTemplateVariable" });
+    case 9:
+      return S.Array(__S(552, __c17, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          alert_id: S.String,
+          description: S.optional(S.String),
+          time: S.optional(__S(388, __c12, 4)),
+          title: S.optional(S.String),
+          title_align: S.optional(S.String),
+          title_size: S.optional(S.String),
+          type: S.String,
+          viz_type: S.String,
+        }),
+      ).annotate({ identifier: "AlertGraphWidgetDefinition" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          alert_id: S.String,
+          description: S.optional(S.String),
+          precision: S.optional(S.Number),
+          text_align: S.optional(S.String),
+          title: S.optional(S.String),
+          title_align: S.optional(S.String),
+          title_size: S.optional(S.String),
+          type: S.String,
+          unit: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AlertValueWidgetDefinition" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          apm_query: S.optional(__S(396, __c12, 12)),
+          change_type: S.optional(S.String),
+          compare_to: S.optional(S.String),
+          event_query: S.optional(__S(396, __c12, 12)),
+          formulas: S.optional(__S(408, __c12, 24)),
+          increase_good: S.optional(S.Boolean),
+          log_query: S.optional(__S(396, __c12, 12)),
+          network_query: S.optional(__S(396, __c12, 12)),
+          order_by: S.optional(S.String),
+          order_dir: S.optional(S.String),
+          process_query: S.optional(__S(409, __c12, 25)),
+          profile_metrics_query: S.optional(__S(396, __c12, 12)),
+          q: S.optional(S.String),
+          queries: S.optional(__S(455, __c14, 7)),
+          response_format: S.optional(S.String),
+          rum_query: S.optional(__S(396, __c12, 12)),
+          security_query: S.optional(__S(396, __c12, 12)),
+          show_present: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ChangeWidgetRequest" });
+    case 13:
+      return S.Array(__S(556, __c17, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          custom_links: S.optional(__S(390, __c12, 6)),
+          description: S.optional(S.String),
+          requests: __S(557, __c17, 13),
+          time: S.optional(__S(388, __c12, 4)),
+          title: S.optional(S.String),
+          title_align: S.optional(S.String),
+          title_size: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ChangeWidgetDefinition" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          check: S.String,
+          description: S.optional(S.String),
+          group: S.optional(S.String),
+          group_by: S.optional(__S(0, __c0, 0)),
+          grouping: S.String,
+          tags: S.optional(__S(0, __c0, 0)),
+          time: S.optional(__S(388, __c12, 4)),
+          title: S.optional(S.String),
+          title_align: S.optional(S.String),
+          title_size: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CheckStatusWidgetDefinition" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          compute: __S(444, __c13, 28),
+          data_source: S.String,
+          filters: S.optional(__S(450, __c14, 2)),
+          group_by: S.optional(__S(447, __c13, 31)),
+          name: S.optional(S.String),
+          search: __S(452, __c14, 4),
+        }),
+      ).annotate({ identifier: "RetentionQuery" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          query: __S(560, __c17, 16),
+          request_type: S.String,
+        }),
+      ).annotate({ identifier: "RetentionGridRequest" });
+    case 18:
+      return S.Array(__S(561, __c17, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.String),
+          requests: __S(562, __c17, 18),
+          time: S.optional(__S(388, __c12, 4)),
+          title: S.optional(S.String),
+          title_align: S.optional(S.String),
+          title_size: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CohortWidgetDefinition" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          value: S.Unknown,
+        }),
+      ).annotate({ identifier: "EmbeddedAppWidgetInput" });
+    case 21:
+      return S.Array(__S(564, __c17, 20));
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          app_id: S.optional(S.String),
+          custom_links: S.optional(__S(390, __c12, 6)),
+          description: S.optional(S.String),
+          inputs: S.optional(__S(565, __c17, 21)),
+          template_id: S.optional(S.String),
+          time: S.optional(__S(388, __c12, 4)),
+          title: S.optional(S.String),
+          title_align: S.optional(S.String),
+          title_size: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "EmbeddedAppWidgetDefinition" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.String),
+          event_size: S.optional(S.String),
+          query: S.String,
+          tags_execution: S.optional(S.String),
+          time: S.optional(__S(388, __c12, 4)),
+          title: S.optional(S.String),
+          title_align: S.optional(S.String),
+          title_size: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "EventStreamWidgetDefinition" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.String),
+          query: S.String,
+          tags_execution: S.optional(S.String),
+          time: S.optional(__S(388, __c12, 4)),
+          title: S.optional(S.String),
+          title_align: S.optional(S.String),
+          title_size: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "EventTimelineWidgetDefinition" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          background_color: S.optional(S.String),
+          color: S.optional(S.String),
+          font_size: S.optional(S.String),
+          text: S.String,
+          text_align: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "FreeTextWidgetDefinition" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          facet: S.String,
+          value: S.String,
+        }),
+      ).annotate({ identifier: "FunnelStep" });
+    case 27:
+      return S.Array(__S(570, __c17, 26));
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          data_source: S.String,
+          query_string: S.String,
+          steps: __S(571, __c17, 27),
+        }),
+      ).annotate({ identifier: "FunnelQuery" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          query: __S(572, __c17, 28),
+          request_type: S.String,
+        }),
+      ).annotate({ identifier: "FunnelWidgetRequest" });
+    case 30:
+      return S.Array(__S(573, __c17, 29));
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.String),
+          grouped_display: S.optional(S.String),
+          requests: __S(574, __c17, 30),
+          time: S.optional(__S(388, __c12, 4)),
+          title: S.optional(S.String),
+          title_align: S.optional(S.String),
+          title_size: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "FunnelWidgetDefinition" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          from: S.Number,
+          to: S.Number,
+        }),
+      ).annotate({ identifier: "FunnelComparisonCustomTimeframe" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          custom_timeframe: S.optional(__S(576, __c18, 0)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "FunnelComparisonDuration" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          aggregation: S.String,
+          metric: S.optional(S.String),
+          order: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ProductAnalyticsFunnelGroupBySort" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          facet: S.String,
+          limit: S.optional(S.Number),
+          should_exclude_missing: S.optional(S.Boolean),
+          sort: S.optional(__S(578, __c18, 2)),
+          target: S.optional(__S(433, __c13, 17)),
+        }),
+      ).annotate({ identifier: "ProductAnalyticsFunnelGroupBy" });
+    case 4:
+      return S.Array(__S(579, __c18, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          compute: S.optional(__S(444, __c13, 28)),
+          data_source: S.String,
+          group_by: S.optional(__S(580, __c18, 4)),
+          search: __S(442, __c13, 26),
+          subquery_id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ProductAnalyticsFunnelQuery" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          comparison_segments: S.optional(__S(0, __c0, 0)),
+          comparison_time: S.optional(__S(577, __c18, 1)),
+          query: __S(581, __c18, 5),
+          request_type: S.String,
+        }),
+      ).annotate({ identifier: "ProductAnalyticsFunnelRequest" });
     case 7:
-      return S.Array(__S(262, __c8, 6));
+      return S.Array(__S(582, __c18, 6));
     case 8:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.String),
+          grouped_display: S.optional(S.String),
+          requests: __S(583, __c18, 7),
+          time: S.optional(__S(388, __c12, 4)),
+          title: S.optional(S.String),
+          title_align: S.optional(S.String),
+          title_size: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ProductAnalyticsFunnelWidgetDefinition" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          field: S.String,
+          width: S.String,
+        }),
+      ).annotate({ identifier: "ListStreamColumn" });
+    case 10:
+      return S.Array(__S(585, __c18, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          aggregation: S.String,
+          facet: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListStreamComputeItems" });
+    case 12:
+      return S.Array(__S(587, __c18, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          assignee_uuids: S.optional(__S(0, __c0, 0)),
+          clustering_pattern_field_path: S.optional(S.String),
+          compute: S.optional(__S(588, __c18, 12)),
+          data_source: S.String,
+          event_size: S.optional(S.String),
+          group_by: S.optional(__S(481, __c15, 1)),
+          indexes: S.optional(__S(0, __c0, 0)),
+          persona: S.optional(S.String),
+          query_string: S.String,
+          sort: S.optional(__S(482, __c15, 2)),
+          states: S.optional(__S(256, __c8, 0)),
+          storage: S.optional(S.String),
+          suspected_causes: S.optional(__S(0, __c0, 0)),
+          team_handles: S.optional(__S(0, __c0, 0)),
+          version: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListStreamQuery" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          color_by: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GeomapWidgetRequestStyle" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          value: S.String,
+        }),
+      ).annotate({ identifier: "TableWidgetTextFormatMatch" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          with: S.String,
+        }),
+      ).annotate({ identifier: "TableWidgetTextFormatReplaceAll" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          substring: S.String,
+          type: S.String,
+          with: S.String,
+        }),
+      ).annotate({ identifier: "TableWidgetTextFormatReplaceSubstring" });
+    case 18:
+      return S.Union([__S(592, __c18, 16), __S(593, __c18, 17)]);
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          custom_bg_color: S.optional(S.String),
+          custom_fg_color: S.optional(S.String),
+          match: __S(591, __c18, 15),
+          palette: S.optional(S.String),
+          replace: S.optional(__S(594, __c18, 18)),
+        }),
+      ).annotate({ identifier: "TableWidgetTextFormatRule" });
+    case 20:
+      return S.Array(__S(595, __c18, 19));
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          columns: S.optional(__S(586, __c18, 10)),
+          conditional_formats: S.optional(__S(398, __c12, 14)),
+          formulas: S.optional(__S(408, __c12, 24)),
+          log_query: S.optional(__S(396, __c12, 12)),
+          q: S.optional(S.String),
+          queries: S.optional(__S(455, __c14, 7)),
+          query: S.optional(__S(589, __c18, 13)),
+          response_format: S.optional(S.String),
+          rum_query: S.optional(__S(396, __c12, 12)),
+          security_query: S.optional(__S(396, __c12, 12)),
+          sort: S.optional(__S(460, __c14, 12)),
+          style: S.optional(__S(590, __c18, 14)),
+          text_formats: S.optional(__S(596, __c18, 20)),
+        }),
+      ).annotate({ identifier: "GeomapWidgetRequest" });
+    case 22:
+      return S.Array(__S(597, __c18, 21));
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          palette: S.String,
+          palette_flip: S.Boolean,
+        }),
+      ).annotate({ identifier: "GeomapWidgetDefinitionStyle" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          focus: S.String,
+        }),
+      ).annotate({ identifier: "GeomapWidgetDefinitionView" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          custom_links: S.optional(__S(390, __c12, 6)),
+          description: S.optional(S.String),
+          requests: __S(598, __c18, 22),
+          style: __S(599, __c18, 23),
+          time: S.optional(__S(388, __c12, 4)),
+          title: S.optional(S.String),
+          title_align: S.optional(S.String),
+          title_size: S.optional(S.String),
+          type: S.String,
+          view: __S(600, __c18, 24),
+        }),
+      ).annotate({ identifier: "GeomapWidgetDefinition" });
+    case 26:
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(763, __c23, 27)));
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          background_color: S.optional(S.String),
+          banner_img: S.optional(S.String),
+          layout_type: S.String,
+          show_title: S.optional(S.Boolean),
+          title: S.optional(S.String),
+          title_align: S.optional(S.String),
+          type: S.String,
+          widgets: __S(602, __c18, 26),
+        }),
+      ).annotate({ identifier: "GroupWidgetDefinition" });
+    case 28:
+      return S.Union([S.String, __S(0, __c0, 0)]);
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          color: __S(604, __c18, 28),
+          position: S.Number,
+        }),
+      ).annotate({ identifier: "HeatgridColorStop" });
+    case 30:
+      return S.Array(__S(605, __c18, 29));
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          mode: S.String,
+          source: S.String,
+          stops: __S(606, __c18, 30),
+        }),
+      ).annotate({ identifier: "HeatgridGradientCustomColor" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          mode: S.String,
+          preset_name: S.String,
+          source: S.String,
+        }),
+      ).annotate({ identifier: "HeatgridGradientPresetColor" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          color: __S(604, __c18, 28),
+          label: S.optional(S.String),
+          lower_bound: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "HeatgridColorBin" });
+    case 2:
+      return S.Array(__S(609, __c19, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          bins: __S(610, __c19, 2),
+          mode: S.String,
+          source: S.String,
+        }),
+      ).annotate({ identifier: "HeatgridDiscreteCustomColor" });
+    case 4:
+      return S.Union([
+        __S(607, __c18, 31),
+        __S(608, __c19, 0),
+        __S(611, __c19, 3),
+        __S(608, __c19, 0),
+      ]);
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          match: __S(591, __c18, 15),
+          replace: S.optional(__S(594, __c18, 18)),
+        }),
+      ).annotate({ identifier: "HeatgridTextFormatRule" });
+    case 6:
+      return S.Array(__S(613, __c19, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          text_formats: S.optional(__S(614, __c19, 6)),
+          width: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "HeatgridLabelColumn" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          show_caption: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "HeatgridLegend" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          alias: S.optional(S.String),
+          conditional_formats: S.optional(__S(398, __c12, 14)),
+          formula: S.String,
+          limit: S.optional(__S(400, __c12, 16)),
+          number_format: S.optional(__S(405, __c12, 21)),
+          style: S.optional(__S(406, __c12, 22)),
+        }),
+      ).annotate({ identifier: "HeatgridWidgetFormula" });
+    case 10:
+      return S.Array(__S(617, __c19, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          formulas: S.optional(__S(618, __c19, 10)),
+          queries: __S(455, __c14, 7),
+          response_format: S.String,
+        }),
+      ).annotate({ identifier: "HeatgridWidgetRequest" });
+    case 12:
+      return S.Array(__S(619, __c19, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          aggregation: S.String,
+          order: S.String,
+          property: S.String,
+        }),
+      ).annotate({ identifier: "HeatgridSortByValue" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          order: S.String,
+          property: S.String,
+        }),
+      ).annotate({ identifier: "HeatgridSortByLabel" });
+    case 15:
+      return S.Union([__S(621, __c19, 13), __S(622, __c19, 14)]);
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          nesting_display: S.String,
+          sort_by: __S(623, __c19, 15),
+        }),
+      ).annotate({ identifier: "HeatgridSort" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          color: S.optional(__S(612, __c19, 4)),
+          custom_links: S.optional(__S(390, __c12, 6)),
+          description: S.optional(S.String),
+          label_column: S.optional(__S(615, __c19, 7)),
+          legend: S.optional(__S(616, __c19, 8)),
+          requests: __S(620, __c19, 12),
+          sort: __S(624, __c19, 16),
+          time: S.optional(__S(388, __c12, 4)),
+          title: S.optional(S.String),
+          title_align: S.optional(S.String),
+          title_size: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "HeatgridWidgetDefinition" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          alias: S.optional(S.String),
+          dimension: S.String,
+          formula: S.String,
+          number_format: S.optional(__S(405, __c12, 21)),
+        }),
+      ).annotate({ identifier: "HostMapWidgetFormula" });
+    case 19:
+      return S.Array(__S(626, __c19, 18));
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          formulas: __S(627, __c19, 19),
+          queries: __S(455, __c14, 7),
+          response_format: S.String,
+        }),
+      ).annotate({ identifier: "HostMapWidgetScalarRequest" });
+    case 21:
+      return S.Array(__S(628, __c19, 20));
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          column: S.String,
+          key: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "HostMapWidgetGroupBy" });
+    case 23:
+      return S.Array(__S(630, __c19, 22));
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          fill_max: S.optional(S.Number),
+          fill_min: S.optional(S.Number),
+          palette: S.optional(S.String),
+          palette_flip: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "HostMapWidgetInfrastructureStyle" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          conditional_formats: S.optional(__S(398, __c12, 14)),
+          enrichments: __S(629, __c19, 21),
+          filter: S.optional(S.String),
+          group_by: S.optional(__S(631, __c19, 23)),
+          no_group_hosts: S.optional(S.Boolean),
+          no_metric_hosts: S.optional(S.Boolean),
+          node_type: S.String,
+          request_type: S.String,
+          style: S.optional(__S(632, __c19, 24)),
+        }),
+      ).annotate({ identifier: "HostMapWidgetInfrastructureRequestLeaf" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          child: S.optional(__S(633, __c19, 25)),
+          conditional_formats: S.optional(__S(398, __c12, 14)),
+          enrichments: __S(629, __c19, 21),
+          filter: S.optional(S.String),
+          group_by: S.optional(__S(631, __c19, 23)),
+          no_group_hosts: S.optional(S.Boolean),
+          no_metric_hosts: S.optional(S.Boolean),
+          node_type: S.String,
+          request_type: S.String,
+          style: S.optional(__S(632, __c19, 24)),
+        }),
+      ).annotate({ identifier: "HostMapWidgetInfrastructureRequest" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          apm_query: S.optional(__S(396, __c12, 12)),
+          event_query: S.optional(__S(396, __c12, 12)),
+          log_query: S.optional(__S(396, __c12, 12)),
+          network_query: S.optional(__S(396, __c12, 12)),
+          process_query: S.optional(__S(409, __c12, 25)),
+          profile_metrics_query: S.optional(__S(396, __c12, 12)),
+          q: S.optional(S.String),
+          rum_query: S.optional(__S(396, __c12, 12)),
+          security_query: S.optional(__S(396, __c12, 12)),
+        }),
+      ).annotate({ identifier: "HostMapRequest" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          alias: S.optional(S.String),
+          column: S.String,
+          dimension: S.String,
+          number_format: S.optional(__S(405, __c12, 21)),
+        }),
+      ).annotate({ identifier: "HostMapWidgetProjectionDimensionMapping" });
+    case 29:
+      return S.Array(__S(636, __c19, 28));
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          dimensions: __S(637, __c19, 29),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "HostMapWidgetProjection" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          order: S.String,
+        }),
+      ).annotate({ identifier: "DatasetListQuerySortField" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(639, __c19, 31));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          fields: __S(640, __c20, 0),
+        }),
+      ).annotate({ identifier: "DatasetListQuerySort" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data_source: S.String,
+          dataset_id: S.String,
+          dataset_provider: S.String,
+          filter: S.optional(S.String),
+          limit: S.optional(S.Number),
+          sort: S.optional(__S(641, __c20, 1)),
+        }),
+      ).annotate({ identifier: "DatasetListQuery" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          child: S.optional(__S(634, __c19, 26)),
+          conditional_formats: S.optional(__S(398, __c12, 14)),
+          enrichments: S.optional(__S(629, __c19, 21)),
+          fill: S.optional(__S(635, __c19, 27)),
+          filter: S.optional(S.String),
+          group_by: S.optional(__S(631, __c19, 23)),
+          limit: S.optional(S.Number),
+          no_group_hosts: S.optional(S.Boolean),
+          no_metric_hosts: S.optional(S.Boolean),
+          node_type: S.optional(S.String),
+          projection: S.optional(__S(638, __c19, 30)),
+          query: S.optional(__S(642, __c20, 2)),
+          request_type: S.optional(S.String),
+          size: S.optional(__S(635, __c19, 27)),
+          style: S.optional(__S(632, __c19, 24)),
+        }),
+      ).annotate({ identifier: "HostMapWidgetDefinitionRequests" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          fill_max: S.optional(S.String),
+          fill_min: S.optional(S.String),
+          palette: S.optional(S.String),
+          palette_flip: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "HostMapWidgetDefinitionStyle" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          custom_links: S.optional(__S(390, __c12, 6)),
+          description: S.optional(S.String),
+          group: S.optional(__S(0, __c0, 0)),
+          no_group_hosts: S.optional(S.Boolean),
+          no_metric_hosts: S.optional(S.Boolean),
+          node_type: S.optional(S.String),
+          notes: S.optional(S.String),
+          requests: __S(643, __c20, 3),
+          scope: S.optional(__S(0, __c0, 0)),
+          style: S.optional(__S(644, __c20, 4)),
+          title: S.optional(S.String),
+          title_align: S.optional(S.String),
+          title_size: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "HostMapWidgetDefinition" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "IFrameWidgetDefinition" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          has_background: S.optional(S.Boolean),
+          has_border: S.optional(S.Boolean),
+          horizontal_align: S.optional(S.String),
+          margin: S.optional(S.String),
+          sizing: S.optional(S.String),
+          type: S.String,
+          url: S.String,
+          url_dark_theme: S.optional(S.String),
+          vertical_align: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ImageWidgetDefinition" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          events: __S(0, __c0, 0),
+          path_limit: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "JourneyMapExpandedPrefix" });
+    case 9:
+      return S.Array(__S(648, __c20, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          facet: S.String,
+          source: S.optional(S.String),
+          value_filters: __S(0, __c0, 0),
+        }),
+      ).annotate({ identifier: "JourneyMapGroupBy" });
+    case 11:
+      return S.Array(__S(650, __c20, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          end: S.String,
+          start: S.String,
+        }),
+      ).annotate({ identifier: "JourneyMapTarget" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          conversion_type: S.optional(S.String),
+          counting_method: S.optional(S.String),
+          data_source: S.String,
+          entries_per_step: S.optional(S.Number),
+          event_filter: S.optional(S.String),
+          expanded_prefixes: S.optional(__S(649, __c20, 9)),
+          group_by: S.optional(__S(651, __c20, 11)),
+          search: __S(442, __c13, 26),
+          target: __S(652, __c20, 12),
+        }),
+      ).annotate({ identifier: "JourneyMapQuery" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          query: __S(653, __c20, 13),
+          request_type: S.String,
+        }),
+      ).annotate({ identifier: "JourneyMapWidgetRequest" });
+    case 15:
+      return S.Array(__S(654, __c20, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.String),
+          requests: __S(655, __c20, 15),
+          time: S.optional(__S(388, __c12, 4)),
+          title: S.optional(S.String),
+          title_align: S.optional(S.String),
+          title_size: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "JourneyMapWidgetDefinition" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          columns: __S(586, __c18, 10),
+          query: __S(589, __c18, 13),
+          response_format: S.String,
+        }),
+      ).annotate({ identifier: "ListStreamWidgetRequest" });
+    case 18:
+      return S.Array(__S(657, __c20, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.String),
+          legend_size: S.optional(S.String),
+          requests: __S(658, __c20, 18),
+          show_legend: S.optional(S.Boolean),
+          time: S.optional(__S(388, __c12, 4)),
+          title: S.optional(S.String),
+          title_align: S.optional(S.String),
+          title_size: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ListStreamWidgetDefinition" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          color_preference: S.optional(S.String),
+          count: S.optional(S.Number),
+          description: S.optional(S.String),
+          display_format: S.optional(S.String),
+          hide_zero_counts: S.optional(S.Boolean),
+          query: S.String,
+          show_last_triggered: S.optional(S.Boolean),
+          show_priority: S.optional(S.Boolean),
+          sort: S.optional(S.String),
+          start: S.optional(S.Number),
+          summary_type: S.optional(S.String),
+          title: S.optional(S.String),
+          title_align: S.optional(S.String),
+          title_size: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "MonitorSummaryWidgetDefinition" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          background_color: S.optional(S.String),
+          content: S.String,
+          font_size: S.optional(S.String),
+          has_padding: S.optional(S.Boolean),
+          show_tick: S.optional(S.Boolean),
+          text_align: S.optional(S.String),
+          tick_edge: S.optional(S.String),
+          tick_pos: S.optional(S.String),
+          type: S.String,
+          vertical_align: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "NoteWidgetDefinition" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          prefix: S.optional(S.String),
+          values: __S(0, __c0, 0),
+        }),
+      ).annotate({ identifier: "PowerpackTemplateVariableContents" });
+    case 23:
+      return S.Array(__S(662, __c20, 22));
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          controlled_by_powerpack: S.optional(__S(663, __c20, 23)),
+          controlled_externally: S.optional(__S(663, __c20, 23)),
+        }),
+      ).annotate({ identifier: "PowerpackTemplateVariables" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          background_color: S.optional(S.String),
+          banner_img: S.optional(S.String),
+          powerpack_id: S.String,
+          show_title: S.optional(S.Boolean),
+          template_variables: S.optional(__S(664, __c20, 24)),
+          title: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "PowerpackWidgetDefinition" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          alias: S.optional(S.String),
+          column: S.String,
+          dimension: S.String,
+        }),
+      ).annotate({ identifier: "PointPlotProjectionDimension" });
+    case 27:
+      return S.Array(__S(666, __c20, 26));
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          dimensions: __S(667, __c20, 27),
+          extra_columns: S.optional(__S(0, __c0, 0)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "PointPlotProjection" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          data_source: S.String,
+          indexes: S.optional(__S(0, __c0, 0)),
+          query_string: S.String,
+          storage: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DataProjectionQuery" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          limit: S.optional(S.Number),
+          projection: __S(668, __c20, 28),
+          query: __S(669, __c20, 29),
+          request_type: S.String,
+        }),
+      ).annotate({ identifier: "PointPlotWidgetRequest" });
+    case 31:
+      return S.Array(__S(670, __c20, 30));
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          custom_links: S.optional(__S(390, __c12, 6)),
+          description: S.optional(S.String),
+          legend: S.optional(__S(352, __c11, 0)),
+          markers: S.optional(__S(469, __c14, 21)),
+          requests: __S(671, __c20, 31),
+          time: S.optional(__S(388, __c12, 4)),
+          title: S.optional(S.String),
+          title_align: S.optional(S.String),
+          title_size: S.optional(S.String),
+          type: S.String,
+          yaxis: S.optional(__S(478, __c14, 30)),
+        }),
+      ).annotate({ identifier: "PointPlotWidgetDefinition" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          directionality: S.optional(S.String),
+          duration: __S(577, __c18, 1),
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "QueryValueWidgetComparison" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          aggregator: S.optional(S.String),
+          apm_query: S.optional(__S(396, __c12, 12)),
+          audit_query: S.optional(__S(396, __c12, 12)),
+          comparison: S.optional(__S(673, __c21, 1)),
+          conditional_formats: S.optional(__S(398, __c12, 14)),
+          event_query: S.optional(__S(396, __c12, 12)),
+          formulas: S.optional(__S(408, __c12, 24)),
+          log_query: S.optional(__S(396, __c12, 12)),
+          network_query: S.optional(__S(396, __c12, 12)),
+          process_query: S.optional(__S(409, __c12, 25)),
+          profile_metrics_query: S.optional(__S(396, __c12, 12)),
+          q: S.optional(S.String),
+          queries: S.optional(__S(455, __c14, 7)),
+          response_format: S.optional(S.String),
+          rum_query: S.optional(__S(396, __c12, 12)),
+          security_query: S.optional(__S(396, __c12, 12)),
+        }),
+      ).annotate({ identifier: "QueryValueWidgetRequest" });
+    case 3:
+      return S.Array(__S(674, __c21, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          yaxis: S.optional(__S(478, __c14, 30)),
+        }),
+      ).annotate({ identifier: "TimeseriesBackground" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          autoscale: S.optional(S.Boolean),
+          custom_links: S.optional(__S(390, __c12, 6)),
+          custom_unit: S.optional(S.String),
+          description: S.optional(S.String),
+          precision: S.optional(S.Number),
+          requests: __S(675, __c21, 3),
+          text_align: S.optional(S.String),
+          time: S.optional(__S(388, __c12, 4)),
+          timeseries_background: S.optional(__S(676, __c21, 4)),
+          title: S.optional(S.String),
+          title_align: S.optional(S.String),
+          title_size: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "QueryValueWidgetDefinition" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          query: __S(560, __c17, 16),
+          request_type: S.String,
+          style: S.optional(__S(474, __c14, 26)),
+        }),
+      ).annotate({ identifier: "RetentionCurveWidgetRequest" });
+    case 7:
+      return S.Array(__S(678, __c21, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.String),
+          requests: __S(679, __c21, 7),
+          time: S.optional(__S(388, __c12, 4)),
+          title: S.optional(S.String),
+          title_align: S.optional(S.String),
+          title_size: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "RetentionCurveWidgetDefinition" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          value: S.String,
+        }),
+      ).annotate({ identifier: "RunWorkflowWidgetInput" });
+    case 10:
+      return S.Array(__S(681, __c21, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          custom_links: S.optional(__S(390, __c12, 6)),
+          description: S.optional(S.String),
+          inputs: S.optional(__S(682, __c21, 10)),
+          time: S.optional(__S(388, __c12, 4)),
+          title: S.optional(S.String),
+          title_align: S.optional(S.String),
+          title_size: S.optional(S.String),
+          type: S.String,
+          workflow_id: S.String,
+        }),
+      ).annotate({ identifier: "RunWorkflowWidgetDefinition" });
+    case 12:
+      return S.Array(__S(482, __c15, 2));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          limit: S.optional(S.Number),
+          query_string: S.String,
+          sort: S.optional(__S(684, __c21, 12)),
+        }),
+      ).annotate({ identifier: "SLOListWidgetQuery" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          query: __S(685, __c21, 13),
+          request_type: S.String,
+        }),
+      ).annotate({ identifier: "SLOListWidgetRequest" });
+    case 15:
+      return S.Array(__S(686, __c21, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.String),
+          requests: __S(687, __c21, 15),
+          title: S.optional(S.String),
+          title_align: S.optional(S.String),
+          title_size: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "SLOListWidgetDefinition" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          additional_query_filters: S.optional(S.String),
+          description: S.optional(S.String),
+          global_time_target: S.optional(S.String),
+          show_error_budget: S.optional(S.Boolean),
+          slo_id: S.optional(S.String),
+          time_windows: S.optional(__S(256, __c8, 0)),
+          title: S.optional(S.String),
+          title_align: S.optional(S.String),
+          title_size: S.optional(S.String),
+          type: S.String,
+          view_mode: S.optional(S.String),
+          view_type: S.String,
+        }),
+      ).annotate({ identifier: "SLOWidgetDefinition" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          alias: S.optional(S.String),
+          dimension: S.String,
+          formula: S.String,
+        }),
+      ).annotate({ identifier: "ScatterplotWidgetFormula" });
+    case 19:
+      return S.Array(__S(690, __c21, 18));
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          formulas: S.optional(__S(691, __c21, 19)),
+          queries: S.optional(__S(455, __c14, 7)),
+          response_format: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ScatterplotTableRequest" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          aggregator: S.optional(S.String),
+          apm_query: S.optional(__S(396, __c12, 12)),
+          event_query: S.optional(__S(396, __c12, 12)),
+          log_query: S.optional(__S(396, __c12, 12)),
+          network_query: S.optional(__S(396, __c12, 12)),
+          process_query: S.optional(__S(409, __c12, 25)),
+          profile_metrics_query: S.optional(__S(396, __c12, 12)),
+          q: S.optional(S.String),
+          rum_query: S.optional(__S(396, __c12, 12)),
+          security_query: S.optional(__S(396, __c12, 12)),
+        }),
+      ).annotate({ identifier: "ScatterPlotRequest" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          table: S.optional(__S(692, __c21, 20)),
+          x: S.optional(__S(693, __c21, 21)),
+          y: S.optional(__S(693, __c21, 21)),
+        }),
+      ).annotate({ identifier: "ScatterPlotWidgetDefinitionRequests" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          color_by_groups: S.optional(__S(0, __c0, 0)),
+          custom_links: S.optional(__S(390, __c12, 6)),
+          description: S.optional(S.String),
+          palette: S.optional(S.String),
+          requests: __S(694, __c21, 22),
+          time: S.optional(__S(388, __c12, 4)),
+          title: S.optional(S.String),
+          title_align: S.optional(S.String),
+          title_size: S.optional(S.String),
+          type: S.String,
+          xaxis: S.optional(__S(478, __c14, 30)),
+          yaxis: S.optional(__S(478, __c14, 30)),
+        }),
+      ).annotate({ identifier: "ScatterPlotWidgetDefinition" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          operator: S.optional(S.String),
+          value: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ProductAnalyticsAudienceOccurrenceFilter" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          audience_filters: S.optional(__S(426, __c13, 10)),
+          data_source: S.String,
+          entries_per_step: S.optional(S.Number),
+          join_keys: S.optional(__S(440, __c13, 24)),
+          mode: S.String,
+          number_of_steps: S.optional(S.Number),
+          occurrences: S.optional(__S(696, __c21, 24)),
+          query_string: S.String,
+          source: S.optional(S.String),
+          subquery_id: S.optional(S.String),
+          target: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SankeyRumQuery" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          query: __S(697, __c21, 25),
+          request_type: S.String,
+        }),
+      ).annotate({ identifier: "SankeyRumRequest" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          aggregation: S.String,
+          metric: S.String,
+        }),
+      ).annotate({ identifier: "SankeyNetworkQueryCompute" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          field: S.optional(S.String),
+          order: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SankeyNetworkQuerySort" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          compute: S.optional(__S(699, __c21, 27)),
+          data_source: S.String,
+          group_by: __S(0, __c0, 0),
+          limit: S.Number,
+          mode: S.optional(S.String),
+          query_string: S.String,
+          should_exclude_missing: S.optional(S.Boolean),
+          sort: S.optional(__S(700, __c21, 28)),
+        }),
+      ).annotate({ identifier: "SankeyNetworkQuery" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          query: __S(701, __c21, 29),
+          request_type: S.String,
+        }),
+      ).annotate({ identifier: "SankeyNetworkRequest" });
+    case 31:
+      return S.Union([__S(698, __c21, 26), __S(702, __c21, 30)]);
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(703, __c21, 31));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          requests: __S(704, __c22, 0),
+          show_other_links: S.optional(S.Boolean),
+          sort_nodes: S.optional(S.Boolean),
+          time: S.optional(__S(388, __c12, 4)),
+          title: S.optional(S.String),
+          title_align: S.optional(S.String),
+          title_size: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "SankeyWidgetDefinition" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          custom_links: S.optional(__S(390, __c12, 6)),
+          description: S.optional(S.String),
+          filters: __S(0, __c0, 0),
+          service: S.String,
+          title: S.optional(S.String),
+          title_align: S.optional(S.String),
+          title_size: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ServiceMapWidgetDefinition" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.String),
+          display_format: S.optional(S.String),
+          env: S.String,
+          service: S.String,
+          show_breakdown: S.optional(S.Boolean),
+          show_distribution: S.optional(S.Boolean),
+          show_errors: S.optional(S.Boolean),
+          show_hits: S.optional(S.Boolean),
+          show_latency: S.optional(S.Boolean),
+          show_resource_list: S.optional(S.Boolean),
+          size_format: S.optional(S.String),
+          span_name: S.String,
+          time: S.optional(__S(388, __c12, 4)),
+          title: S.optional(S.String),
+          title_align: S.optional(S.String),
+          title_size: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ServiceSummaryWidgetDefinition" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          hide_percent: S.optional(S.Boolean),
+          hide_value: S.optional(S.Boolean),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "SunburstWidgetLegendInlineAutomatic" });
+    case 5:
+      return S.Union([__S(352, __c11, 0), __S(708, __c22, 4)]);
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          apm_query: S.optional(__S(396, __c12, 12)),
+          audit_query: S.optional(__S(396, __c12, 12)),
+          event_query: S.optional(__S(396, __c12, 12)),
+          formulas: S.optional(__S(408, __c12, 24)),
+          log_query: S.optional(__S(396, __c12, 12)),
+          network_query: S.optional(__S(396, __c12, 12)),
+          process_query: S.optional(__S(409, __c12, 25)),
+          profile_metrics_query: S.optional(__S(396, __c12, 12)),
+          q: S.optional(S.String),
+          queries: S.optional(__S(455, __c14, 7)),
+          response_format: S.optional(S.String),
+          rum_query: S.optional(__S(396, __c12, 12)),
+          security_query: S.optional(__S(396, __c12, 12)),
+          sort: S.optional(__S(460, __c14, 12)),
+          style: S.optional(__S(474, __c14, 26)),
+        }),
+      ).annotate({ identifier: "SunburstWidgetRequest" });
+    case 7:
+      return S.Array(__S(710, __c22, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          custom_links: S.optional(__S(390, __c12, 6)),
+          description: S.optional(S.String),
+          hide_total: S.optional(S.Boolean),
+          legend: S.optional(__S(709, __c22, 5)),
+          requests: __S(711, __c22, 7),
+          time: S.optional(__S(388, __c12, 4)),
+          title: S.optional(S.String),
+          title_align: S.optional(S.String),
+          title_size: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "SunburstWidgetDefinition" });
+    case 9:
+      return S.Array(__S(596, __c18, 20));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          aggregator: S.optional(S.String),
+          alias: S.optional(S.String),
+          apm_query: S.optional(__S(396, __c12, 12)),
+          apm_stats_query: S.optional(__S(472, __c14, 24)),
+          cell_display_mode: S.optional(__S(256, __c8, 0)),
+          conditional_formats: S.optional(__S(398, __c12, 14)),
+          event_query: S.optional(__S(396, __c12, 12)),
+          formulas: S.optional(__S(408, __c12, 24)),
+          limit: S.optional(S.Number),
+          log_query: S.optional(__S(396, __c12, 12)),
+          network_query: S.optional(__S(396, __c12, 12)),
+          order: S.optional(S.String),
+          process_query: S.optional(__S(409, __c12, 25)),
+          profile_metrics_query: S.optional(__S(396, __c12, 12)),
+          q: S.optional(S.String),
+          queries: S.optional(__S(455, __c14, 7)),
+          response_format: S.optional(S.String),
+          rum_query: S.optional(__S(396, __c12, 12)),
+          security_query: S.optional(__S(396, __c12, 12)),
+          sort: S.optional(__S(460, __c14, 12)),
+          text_formats: S.optional(__S(713, __c22, 9)),
+        }),
+      ).annotate({ identifier: "TableWidgetRequest" });
+    case 11:
+      return S.Array(__S(714, __c22, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          custom_links: S.optional(__S(390, __c12, 6)),
+          description: S.optional(S.String),
+          has_search_bar: S.optional(S.String),
+          requests: __S(715, __c22, 11),
+          time: S.optional(__S(388, __c12, 4)),
+          title: S.optional(S.String),
+          title_align: S.optional(S.String),
+          title_size: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "TableWidgetDefinition" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          formulas: S.optional(__S(408, __c12, 24)),
+          q: S.optional(S.String),
+          queries: S.optional(__S(455, __c14, 7)),
+          response_format: S.optional(S.String),
+          sort: S.optional(__S(460, __c14, 12)),
+          style: S.optional(__S(461, __c14, 13)),
+        }),
+      ).annotate({ identifier: "TreeMapWidgetRequest" });
+    case 14:
+      return S.Array(__S(717, __c22, 13));
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          color_by: S.optional(S.String),
+          custom_links: S.optional(__S(390, __c12, 6)),
+          description: S.optional(S.String),
+          group_by: S.optional(S.String),
+          requests: __S(718, __c22, 14),
+          size_by: S.optional(S.String),
+          time: S.optional(__S(388, __c12, 4)),
+          title: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "TreeMapWidgetDefinition" });
+    case 16:
+      return S.Union([
+        __S(467, __c14, 19),
+        __S(558, __c17, 14),
+        __S(601, __c18, 25),
+        __S(677, __c21, 5),
+        __S(695, __c21, 23),
+        __S(712, __c22, 8),
+        __S(716, __c22, 12),
+        __S(496, __c15, 16),
+        __S(467, __c14, 19),
+        __S(719, __c22, 15),
+      ]);
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          aggregation: S.String,
+          metric: S.String,
+        }),
+      ).annotate({ identifier: "SplitConfigSortCompute" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          compute: S.optional(__S(721, __c22, 17)),
+          order: S.String,
+        }),
+      ).annotate({ identifier: "SplitSort" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          one_graph_per: S.String,
+        }),
+      ).annotate({ identifier: "SplitDimension" });
+    case 20:
+      return S.Array(__S(723, __c22, 19));
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          tag_key: S.String,
+          tag_values: __S(0, __c0, 0),
+        }),
+      ).annotate({ identifier: "SplitVectorEntryItem" });
+    case 22:
+      return S.Array(__S(725, __c22, 21));
+    case 23:
+      return S.Array(__S(726, __c22, 22));
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          limit: S.Number,
+          sort: __S(722, __c22, 18),
+          split_dimensions: __S(724, __c22, 20),
+          static_splits: S.optional(__S(727, __c22, 23)),
+        }),
+      ).annotate({ identifier: "SplitConfig" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          has_uniform_y_axes: S.optional(S.Boolean),
+          size: S.String,
+          source_widget_definition: __S(720, __c22, 16),
+          split_config: __S(728, __c22, 24),
+          time: S.optional(__S(388, __c12, 4)),
+          title: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "SplitGraphWidgetDefinition" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          data_source: S.String,
+          filters: __S(0, __c0, 0),
+          query_string: S.optional(S.String),
+          service: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TopologyQueryDataStreams" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          query: S.optional(__S(730, __c22, 26)),
+          request_type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TopologyRequestDataStreams" });
+    case 28:
+      return S.Array(__S(731, __c22, 27));
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          custom_links: S.optional(__S(390, __c12, 6)),
+          description: S.optional(S.String),
+          requests: __S(732, __c22, 28),
+          time: S.optional(__S(388, __c12, 4)),
+          title: S.optional(S.String),
+          title_align: S.optional(S.String),
+          title_size: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "TopologyMapWidgetDefinitionDataStreams" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          data_source: S.String,
+          filters: __S(0, __c0, 0),
+          query_string: S.optional(S.String),
+          service: S.String,
+        }),
+      ).annotate({ identifier: "TopologyQueryServiceMap" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          query: S.optional(__S(734, __c22, 30)),
+          request_type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TopologyRequestServiceMap" });
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(735, __c22, 31));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          custom_links: S.optional(__S(390, __c12, 6)),
+          description: S.optional(S.String),
+          requests: __S(736, __c23, 0),
+          time: S.optional(__S(388, __c12, 4)),
+          title: S.optional(S.String),
+          title_align: S.optional(S.String),
+          title_size: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "TopologyMapWidgetDefinitionServiceMap" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          kind: S.String,
+          values: __S(0, __c0, 0),
+        }),
+      ).annotate({ identifier: "TopologyMapInlineEdgeColumn" });
+    case 3:
+      return S.Array(__S(738, __c23, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          columns: __S(739, __c23, 3),
+        }),
+      ).annotate({ identifier: "TopologyMapInlineEdgesData" });
+    case 5:
+      return S.Array(/*@__PURE__*/ S.NullOr(S.String));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          kind: S.String,
+          values: __S(741, __c23, 5),
+        }),
+      ).annotate({ identifier: "TopologyMapInlineNodeStringColumn" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          unit: S.optional(__S(403, __c12, 19)),
+        }),
+      ).annotate({ identifier: "TopologyMapInlineNodeValueColumnMeta" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          kind: S.String,
+          meta: S.optional(__S(743, __c23, 7)),
+          values: __S(512, __c16, 0),
+        }),
+      ).annotate({ identifier: "TopologyMapInlineNodeValueColumn" });
+    case 9:
+      return S.Union([__S(738, __c23, 2), __S(742, __c23, 6), __S(744, __c23, 8)]);
+    case 10:
+      return S.Array(__S(745, __c23, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          columns: __S(746, __c23, 10),
+        }),
+      ).annotate({ identifier: "TopologyMapInlineNodesData" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          edges: S.optional(__S(740, __c23, 4)),
+          nodes: S.optional(__S(747, __c23, 11)),
+        }),
+      ).annotate({ identifier: "TopologyMapInlineData" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          direction: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "TopologyMapLayout" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          column: S.String,
+          dimension: S.String,
+        }),
+      ).annotate({ identifier: "TopologyRequestCustomProjectionDimension" });
+    case 15:
+      return S.Array(__S(750, __c23, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          dimensions: __S(751, __c23, 15),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "TopologyRequestCustomProjection" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          formulas: S.optional(__S(408, __c12, 24)),
+          projection: __S(752, __c23, 16),
+          queries: __S(455, __c14, 7),
+          response_format: S.String,
+          sort: S.optional(__S(460, __c14, 12)),
+        }),
+      ).annotate({ identifier: "TopologyRequestCustom" });
+    case 18:
+      return S.Array(__S(753, __c23, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          custom_links: S.optional(__S(390, __c12, 6)),
+          data: S.optional(__S(748, __c23, 12)),
+          description: S.optional(S.String),
+          layout: __S(749, __c23, 13),
+          requests: __S(754, __c23, 18),
+          time: S.optional(__S(388, __c12, 4)),
+          title: S.optional(S.String),
+          title_align: S.optional(S.String),
+          title_size: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "TopologyMapWidgetDefinitionCustom" });
+    case 20:
+      return S.Union([__S(733, __c22, 29), __S(737, __c23, 1), __S(755, __c23, 19)]);
+    case 21:
+      return S.Union([
+        __S(717, __c22, 13),
+        __S(494, __c15, 14),
+        __S(657, __c20, 17),
+        __S(475, __c14, 27),
+      ]);
+    case 22:
+      return S.Array(__S(757, __c23, 21));
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          contents: S.Unknown,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "WildcardWidgetSpecification" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          custom_links: S.optional(__S(390, __c12, 6)),
+          requests: __S(758, __c23, 22),
+          specification: __S(759, __c23, 23),
+          time: S.optional(__S(388, __c12, 4)),
+          title: S.optional(S.String),
+          title_align: S.optional(S.String),
+          title_size: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "WildcardWidgetDefinition" });
+    case 25:
+      return S.Union([
+        __S(554, __c17, 10),
+        __S(555, __c17, 11),
+        __S(467, __c14, 19),
+        __S(558, __c17, 14),
+        __S(559, __c17, 15),
+        __S(563, __c17, 19),
+        __S(479, __c14, 31),
+        __S(566, __c17, 22),
+        __S(567, __c17, 23),
+        __S(568, __c17, 24),
+        __S(569, __c17, 25),
+        __S(575, __c17, 31),
+        __S(584, __c18, 8),
+        __S(601, __c18, 25),
+        __S(603, __c18, 27),
+        __S(625, __c19, 17),
+        __S(489, __c15, 9),
+        __S(645, __c20, 5),
+        __S(646, __c20, 6),
+        __S(647, __c20, 7),
+        __S(656, __c20, 16),
+        __S(659, __c20, 19),
+        __S(490, __c15, 10),
+        __S(660, __c20, 20),
+        __S(661, __c20, 21),
+        __S(665, __c20, 25),
+        __S(672, __c21, 0),
+        __S(677, __c21, 5),
+        __S(680, __c21, 8),
+        __S(683, __c21, 11),
+        __S(688, __c21, 16),
+        __S(689, __c21, 17),
+        __S(695, __c21, 23),
+        __S(705, __c22, 1),
+        __S(706, __c22, 2),
+        __S(707, __c22, 3),
+        __S(729, __c22, 25),
+        __S(712, __c22, 8),
+        __S(716, __c22, 12),
+        __S(496, __c15, 16),
+        __S(467, __c14, 19),
+        __S(756, __c23, 20),
+        __S(719, __c22, 15),
+        __S(760, __c23, 24),
+      ]);
+    case 26:
       return S.suspend(() =>
         S.Struct({
           height: S.Number,
@@ -15101,24 +17829,24 @@ function __c8(j: number): any {
           y: S.Number,
         }),
       ).annotate({ identifier: "WidgetLayout" });
-    case 9:
+    case 27:
       return S.suspend(() =>
         S.Struct({
-          definition: S.Unknown,
+          definition: __S(761, __c23, 25),
           id: S.optional(S.Number),
-          layout: S.optional(__S(264, __c8, 8)),
+          layout: S.optional(__S(762, __c23, 26)),
         }),
       ).annotate({ identifier: "Widget" });
-    case 10:
-      return S.Array(__S(265, __c8, 9));
-    case 11:
+    case 28:
+      return S.Array(__S(763, __c23, 27));
+    case 29:
       return S.suspend(() =>
         S.Struct({
           archived_at: S.optional(S.NullOr(S.String)),
           author_handle: S.optional(S.String),
           author_name: S.optional(S.NullOr(S.String)),
           created_at: S.optional(S.String),
-          default_timeframe: S.optional(S.NullOr(S.Unknown)),
+          default_timeframe: S.optional(S.NullOr(__S(545, __c17, 1))),
           description: S.optional(S.NullOr(S.String)),
           experience_type: S.optional(S.String),
           id: S.optional(S.String),
@@ -15128,18 +17856,18 @@ function __c8(j: number): any {
           notify_list: S.optional(S.NullOr(__S(0, __c0, 0))),
           reflow_type: S.optional(S.String),
           restricted_roles: S.optional(__S(0, __c0, 0)),
-          tabs: S.optional(S.NullOr(__S(257, __c8, 1))),
+          tabs: S.optional(S.NullOr(__S(547, __c17, 3))),
           tags: S.optional(S.NullOr(__S(0, __c0, 0))),
-          template_variable_presets: S.optional(S.NullOr(__S(261, __c8, 5))),
-          template_variables: S.optional(S.NullOr(__S(263, __c8, 7))),
+          template_variable_presets: S.optional(S.NullOr(__S(551, __c17, 7))),
+          template_variables: S.optional(S.NullOr(__S(553, __c17, 9))),
           title: S.String,
           url: S.optional(S.String),
-          widgets: __S(266, __c8, 10),
+          widgets: __S(764, __c23, 28),
         }),
       ).annotate({ identifier: "Dashboard" });
   }
 }
-function __c9(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15162,21 +17890,21 @@ function __c9(j: number): any {
           new_client_id: S.optional(S.String),
           new_tenant_name: S.optional(S.String),
           resource_collection_enabled: S.optional(S.Boolean),
-          resource_provider_configs: S.optional(__S(6529, __c204, 1)),
+          resource_provider_configs: S.optional(__S(7201, __c225, 1)),
           secretless_auth_enabled: S.optional(S.Boolean),
           tenant_name: S.optional(S.String),
           usage_metrics_enabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "AzureAccount" });
     case 2:
-      return S.Array(__S(289, __c9, 1));
+      return S.Array(__S(769, __c24, 1));
     case 3:
-      return S.suspend(() => __S(290, __c9, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(770, __c24, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListAzureIntegrationResponse",
       });
   }
 }
-function __c10(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15185,16 +17913,16 @@ function __c10(j: number): any {
         ),
       ).annotate({ identifier: "ListDashboardListsRequest" });
     case 1:
-      return S.Array(__S(704, __c22, 0));
+      return S.Array(__S(1184, __c37, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          dashboard_lists: S.optional(__S(321, __c10, 1)),
+          dashboard_lists: S.optional(__S(801, __c25, 1)),
         }),
       ).annotate({ identifier: "DashboardListListResponse" });
   }
 }
-function __c11(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15220,16 +17948,16 @@ function __c11(j: number): any {
         }),
       ).annotate({ identifier: "DashboardSummaryDefinition" });
     case 2:
-      return S.Array(__S(353, __c11, 1));
+      return S.Array(__S(833, __c26, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          dashboards: S.optional(__S(354, __c11, 2)),
+          dashboards: S.optional(__S(834, __c26, 2)),
         }),
       ).annotate({ identifier: "DashboardSummary" });
   }
 }
-function __c12(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15245,17 +17973,17 @@ function __c12(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/events", code: 200 })),
       ).annotate({ identifier: "ListEventsRequest" });
     case 1:
-      return S.Array(__S(5760, __c180, 0));
+      return S.Array(__S(6432, __c201, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          events: S.optional(__S(385, __c12, 1)),
+          events: S.optional(__S(865, __c27, 1)),
           status: S.optional(S.String),
         }),
       ).annotate({ identifier: "EventListResponse" });
   }
 }
-function __c13(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15264,16 +17992,16 @@ function __c13(j: number): any {
         ),
       ).annotate({ identifier: "ListGlobalVariablesRequest" });
     case 1:
-      return S.Array(__S(1189, __c37, 5));
+      return S.Array(__S(1700, __c53, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          variables: S.optional(__S(417, __c13, 1)),
+          variables: S.optional(__S(897, __c28, 1)),
         }),
       ).annotate({ identifier: "SyntheticsListGlobalVariablesResponse" });
   }
 }
-function __c14(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15289,7 +18017,7 @@ function __c14(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/hosts", code: 200 })),
       ).annotate({ identifier: "ListHostsRequest" });
     case 1:
-      return S.Array(__S(480, __c15, 0));
+      return S.Array(__S(960, __c30, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -15301,21 +18029,21 @@ function __c14(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          agent_checks: S.optional(__S(449, __c14, 1)),
+          agent_checks: S.optional(__S(929, __c29, 1)),
           agent_version: S.optional(S.String),
           cpuCores: S.optional(S.Number),
-          fbsdV: S.optional(__S(480, __c15, 0)),
+          fbsdV: S.optional(__S(960, __c30, 0)),
           gohai: S.optional(S.String),
-          install_method: S.optional(__S(450, __c14, 2)),
-          macV: S.optional(__S(480, __c15, 0)),
+          install_method: S.optional(__S(930, __c29, 2)),
+          macV: S.optional(__S(960, __c30, 0)),
           machine: S.optional(S.String),
-          nixV: S.optional(__S(480, __c15, 0)),
+          nixV: S.optional(__S(960, __c30, 0)),
           platform: S.optional(S.String),
           processor: S.optional(S.String),
           pythonV: S.optional(S.String),
           socket_fqdn: S.optional(S.String.pipe(T.Body("socket-fqdn"))),
           socket_hostname: S.optional(S.String.pipe(T.Body("socket-hostname"))),
-          winV: S.optional(__S(480, __c15, 0)),
+          winV: S.optional(__S(960, __c30, 0)),
         }),
       ).annotate({ identifier: "HostMeta" });
     case 4:
@@ -15336,8 +18064,8 @@ function __c14(j: number): any {
           id: S.optional(S.Number),
           is_muted: S.optional(S.Boolean),
           last_reported_time: S.optional(S.Number),
-          meta: S.optional(__S(451, __c14, 3)),
-          metrics: S.optional(__S(452, __c14, 4)),
+          meta: S.optional(__S(931, __c29, 3)),
+          metrics: S.optional(__S(932, __c29, 4)),
           mute_timeout: S.optional(S.NullOr(S.Number)),
           name: S.optional(S.String),
           sources: S.optional(__S(0, __c0, 0)),
@@ -15346,24 +18074,24 @@ function __c14(j: number): any {
         }),
       ).annotate({ identifier: "Host" });
     case 6:
-      return S.Array(__S(453, __c14, 5));
+      return S.Array(__S(933, __c29, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          host_list: S.optional(__S(454, __c14, 6)),
+          host_list: S.optional(__S(934, __c29, 6)),
           total_matching: S.optional(S.Number),
           total_returned: S.optional(S.Number),
         }),
       ).annotate({ identifier: "HostListResponse" });
   }
 }
-function __c15(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
   }
 }
-function __c16(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15379,48 +18107,41 @@ function __c16(j: number): any {
       ).annotate({ identifier: "TagToHosts" });
   }
 }
-function __c17(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LogsSchemaCategoryMapperTargets" });
-    case 1:
       return S.suspend(() =>
         S.Struct({}).pipe(
           T.Http({ method: "GET", uri: "/api/v1/synthetics/locations", code: 200 }),
         ),
       ).annotate({ identifier: "ListLocationsRequest" });
+    case 1:
+      return S.Array(__S(2944, __c92, 0));
     case 2:
-      return S.Array(__S(544, __c17, 0));
-    case 3:
       return S.suspend(() =>
         S.Struct({
-          locations: S.optional(__S(546, __c17, 2)),
+          locations: S.optional(__S(1025, __c32, 1)),
         }),
       ).annotate({ identifier: "SyntheticsLocations" });
   }
 }
-function __c18(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/api/v1/logs/config/indexes", code: 200 })),
       ).annotate({ identifier: "ListLogIndexesRequest" });
     case 1:
-      return S.Array(__S(2052, __c64, 4));
+      return S.Array(__S(2564, __c80, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          indexes: S.optional(__S(577, __c18, 1)),
+          indexes: S.optional(__S(1057, __c33, 1)),
         }),
       ).annotate({ identifier: "LogsIndexListResponse" });
   }
 }
-function __c19(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15438,13 +18159,13 @@ function __c19(j: number): any {
           query: S.optional(S.String),
           sort: S.optional(S.String),
           startAt: S.optional(S.String),
-          time: __S(608, __c19, 0),
+          time: __S(1088, __c34, 0),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/logs-queries/list", code: 200 })),
       ).annotate({ identifier: "ListLogsRequest" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          attributes: S.optional(__S(3904, __c122, 0)),
+          attributes: S.optional(__S(4512, __c141, 0)),
           host: S.optional(S.String),
           message: S.optional(S.String),
           service: S.optional(S.String),
@@ -15455,16 +18176,16 @@ function __c19(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          content: S.optional(__S(610, __c19, 2)),
+          content: S.optional(__S(1090, __c34, 2)),
           id: S.optional(S.String),
         }),
       ).annotate({ identifier: "Log" });
     case 4:
-      return S.Array(__S(611, __c19, 3));
+      return S.Array(__S(1091, __c34, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          logs: S.optional(__S(612, __c19, 4)),
+          logs: S.optional(__S(1092, __c34, 4)),
           nextLogId: S.optional(S.NullOr(S.String)),
           requestId: S.optional(S.String),
           status: S.optional(S.String),
@@ -15472,7 +18193,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "LogsListResponse" });
   }
 }
-function __c20(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15482,7 +18203,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "CreateDashboardListRequest" });
   }
 }
-function __c21(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15494,12 +18215,12 @@ function __c21(j: number): any {
       ).annotate({ identifier: "Creator" });
   }
 }
-function __c22(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          author: S.optional(__S(672, __c21, 0)),
+          author: S.optional(__S(1152, __c36, 0)),
           created: S.optional(S.String),
           dashboard_count: S.optional(S.Number),
           id: S.optional(S.Number),
@@ -15511,7 +18232,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "DashboardList" });
   }
 }
-function __c23(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15520,14 +18241,14 @@ function __c23(j: number): any {
         ),
       ).annotate({ identifier: "ListLogsPipelinesRequest" });
     case 1:
-      return S.Array(__S(2433, __c76, 1));
+      return S.Array(__S(3019, __c94, 11));
     case 2:
-      return S.suspend(() => __S(737, __c23, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1217, __c38, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListLogsPipelinesResponse",
       });
   }
 }
-function __c24(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15543,14 +18264,14 @@ function __c24(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/monitor", code: 200 })),
       ).annotate({ identifier: "ListMonitorsRequest" });
     case 1:
-      return S.Array(__S(2919, __c91, 7));
+      return S.Array(__S(3463, __c108, 7));
     case 2:
-      return S.suspend(() => __S(769, __c24, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1249, __c39, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListMonitorsResponse",
       });
   }
 }
-function __c25(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15570,53 +18291,53 @@ function __c25(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          author: S.optional(__S(3139, __c98, 3)),
-          cells: S.optional(__S(3141, __c98, 5)),
+          author: S.optional(__S(3762, __c117, 18)),
+          cells: S.optional(__S(3764, __c117, 20)),
           created: S.optional(S.String),
-          metadata: S.optional(__S(3136, __c98, 0)),
+          metadata: S.optional(__S(3756, __c117, 12)),
           modified: S.optional(S.String),
           name: S.String,
           status: S.optional(S.String),
-          template_variables: S.optional(S.NullOr(__S(3138, __c98, 2))),
-          time: S.optional(S.Unknown),
+          template_variables: S.optional(S.NullOr(__S(3761, __c117, 17))),
+          time: S.optional(__S(3749, __c117, 5)),
         }),
       ).annotate({ identifier: "NotebooksResponseDataAttributes" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          attributes: __S(801, __c25, 1),
+          attributes: __S(1281, __c40, 1),
           id: S.Number,
           type: S.String,
         }),
       ).annotate({ identifier: "NotebooksResponseData" });
     case 3:
-      return S.Array(__S(802, __c25, 2));
+      return S.Array(__S(1282, __c40, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(803, __c25, 3)),
-          meta: S.optional(__S(3617, __c113, 1)),
+          data: S.optional(__S(1283, __c40, 3)),
+          meta: S.optional(__S(4225, __c132, 1)),
         }),
       ).annotate({ identifier: "NotebooksResponse" });
   }
 }
-function __c26(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/api/v1/org", code: 200 })),
       ).annotate({ identifier: "ListOrgsRequest" });
     case 1:
-      return S.Array(__S(7076, __c221, 4));
+      return S.Array(__S(7748, __c242, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          orgs: S.optional(__S(833, __c26, 1)),
+          orgs: S.optional(__S(1313, __c41, 1)),
         }),
       ).annotate({ identifier: "OrganizationListResponse" });
   }
 }
-function __c27(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15627,7 +18348,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "ListSLOCorrectionRequest" });
   }
 }
-function __c28(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15643,7 +18364,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "ListSLOsRequest" });
   }
 }
-function __c29(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15654,35 +18375,35 @@ function __c29(j: number): any {
       ).annotate({ identifier: "ListTestsRequest" });
   }
 }
-function __c30(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(7168, __c224, 0));
+      return S.Array(__S(7840, __c245, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          tests: S.optional(__S(960, __c30, 0)),
+          tests: S.optional(__S(1440, __c45, 0)),
         }),
       ).annotate({ identifier: "SyntheticsListTestsResponse" });
   }
 }
-function __c31(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/api/v1/user", code: 200 })),
       ).annotate({ identifier: "ListUsersRequest" });
     case 1:
-      return S.Array(__S(7040, __c220, 0));
+      return S.Array(__S(7712, __c241, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          users: S.optional(__S(993, __c31, 1)),
+          users: S.optional(__S(1473, __c46, 1)),
         }),
       ).annotate({ identifier: "UserListResponse" });
   }
 }
-function __c32(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15695,7 +18416,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "MuteHostRequest" });
   }
 }
-function __c33(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15708,7 +18429,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "HostMuteResponse" });
   }
 }
-function __c34(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15719,12 +18440,12 @@ function __c34(j: number): any {
         }),
       ).annotate({ identifier: "SyntheticsPatchTestOperation" });
     case 1:
-      return S.Array(__S(1088, __c34, 0));
+      return S.Array(__S(1568, __c49, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           public_id: S.String.pipe(T.Label()),
-          data: S.optional(__S(1089, __c34, 1)),
+          data: S.optional(__S(1569, __c49, 1)),
         }).pipe(
           T.Http({ method: "PATCH", uri: "/api/v1/synthetics/tests/{public_id}", code: 200 }),
         ),
@@ -15732,16 +18453,16 @@ function __c34(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          config: S.optional(__S(5472, __c171, 0)),
-          creator: S.optional(__S(672, __c21, 0)),
+          config: S.optional(__S(6144, __c192, 0)),
+          creator: S.optional(__S(1152, __c36, 0)),
           locations: S.optional(__S(0, __c0, 0)),
           message: S.optional(S.String),
           monitor_id: S.optional(S.Number),
           name: S.optional(S.String),
-          options: S.optional(__S(3969, __c124, 1)),
+          options: S.optional(__S(4609, __c144, 1)),
           public_id: S.optional(S.String),
           status: S.optional(S.String),
-          steps: S.optional(__S(4065, __c127, 1)),
+          steps: S.optional(__S(4705, __c147, 1)),
           subtype: S.optional(S.String),
           tags: S.optional(__S(0, __c0, 0)),
           type: S.optional(S.String),
@@ -15749,25 +18470,25 @@ function __c34(j: number): any {
       ).annotate({ identifier: "SyntheticsTestDetails" });
   }
 }
-function __c35(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          attributes: S.optional(__S(1152, __c36, 0)),
+          attributes: S.optional(__S(1632, __c51, 0)),
           description: S.String,
           is_fido: S.optional(S.Boolean),
           is_totp: S.optional(S.Boolean),
           name: S.String,
-          parse_test_options: S.optional(__S(1185, __c37, 1)),
+          parse_test_options: S.optional(__S(1696, __c53, 0)),
           parse_test_public_id: S.optional(S.String),
           tags: __S(0, __c0, 0),
-          value: S.optional(__S(1188, __c37, 4)),
+          value: S.optional(__S(1699, __c53, 3)),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/synthetics/variables", code: 200 })),
       ).annotate({ identifier: "CreateGlobalVariableRequest" });
   }
 }
-function __c36(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15777,7 +18498,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "SyntheticsGlobalVariableAttributes" });
   }
 }
-function __c37(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15786,58 +18507,60 @@ function __c37(j: number): any {
           value: S.optional(S.String),
         }),
       ).annotate({ identifier: "SyntheticsVariableParser" });
-    case 1:
+  }
+}
+function __c53(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           field: S.optional(S.String),
           localVariableName: S.optional(S.String),
-          parser: S.optional(__S(1184, __c37, 0)),
+          parser: S.optional(__S(1664, __c52, 0)),
           type: S.String,
         }),
       ).annotate({ identifier: "SyntheticsGlobalVariableParseTestOptions" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           digits: S.optional(S.Number),
           refresh_interval: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SyntheticsGlobalVariableTOTPParameters" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          totp_parameters: S.optional(__S(1697, __c53, 1)),
+        }),
+      ).annotate({ identifier: "SyntheticsGlobalVariableOptions" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          totp_parameters: S.optional(__S(1186, __c37, 2)),
-        }),
-      ).annotate({ identifier: "SyntheticsGlobalVariableOptions" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          options: S.optional(__S(1187, __c37, 3)),
+          options: S.optional(__S(1698, __c53, 2)),
           secure: S.optional(S.Boolean),
           value: S.optional(S.String),
         }),
       ).annotate({ identifier: "SyntheticsGlobalVariableValue" });
-    case 5:
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          attributes: S.optional(__S(1152, __c36, 0)),
+          attributes: S.optional(__S(1632, __c51, 0)),
           description: S.String,
           id: S.optional(S.String),
           is_fido: S.optional(S.Boolean),
           is_totp: S.optional(S.Boolean),
           name: S.String,
-          parse_test_options: S.optional(__S(1185, __c37, 1)),
+          parse_test_options: S.optional(__S(1696, __c53, 0)),
           parse_test_public_id: S.optional(S.String),
           tags: __S(0, __c0, 0),
-          value: __S(1188, __c37, 4),
+          value: __S(1699, __c53, 3),
         }),
       ).annotate({ identifier: "SyntheticsGlobalVariable" });
   }
 }
-function __c38(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(/*@__PURE__*/ S.NullOr(S.Number));
-    case 1:
       return S.suspend(() =>
         S.Struct({
           from: S.Number.pipe(T.Query()),
@@ -15845,9 +18568,9 @@ function __c38(j: number): any {
           query: S.String.pipe(T.Query()),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/query", code: 200 })),
       ).annotate({ identifier: "QueryMetricsRequest" });
+    case 1:
+      return S.Array(__S(512, __c16, 0));
     case 2:
-      return S.Array(__S(1216, __c38, 0));
-    case 3:
       return S.suspend(() =>
         S.Struct({
           family: S.optional(S.String),
@@ -15858,30 +18581,30 @@ function __c38(j: number): any {
           short_name: S.optional(S.String),
         }),
       ).annotate({ identifier: "MetricsQueryUnit" });
+    case 3:
+      return S.Array(/*@__PURE__*/ S.NullOr(__S(1730, __c54, 2)));
     case 4:
-      return S.Array(/*@__PURE__*/ S.NullOr(__S(1219, __c38, 3)));
-    case 5:
       return S.suspend(() =>
         S.Struct({
           aggr: S.optional(S.NullOr(S.String)),
-          attributes: S.optional(__S(3904, __c122, 0)),
+          attributes: S.optional(__S(4512, __c141, 0)),
           display_name: S.optional(S.String),
           end: S.optional(S.Number),
           expression: S.optional(S.String),
           interval: S.optional(S.Number),
           length: S.optional(S.Number),
           metric: S.optional(S.String),
-          pointlist: S.optional(__S(1218, __c38, 2)),
+          pointlist: S.optional(__S(1729, __c54, 1)),
           query_index: S.optional(S.Number),
           scope: S.optional(S.String),
           start: S.optional(S.Number),
           tag_set: S.optional(__S(0, __c0, 0)),
-          unit: S.optional(__S(1220, __c38, 4)),
+          unit: S.optional(__S(1731, __c54, 3)),
         }),
       ).annotate({ identifier: "MetricsQueryMetadata" });
+    case 5:
+      return S.Array(__S(1732, __c54, 4));
     case 6:
-      return S.Array(__S(1221, __c38, 5));
-    case 7:
       return S.suspend(() =>
         S.Struct({
           error: S.optional(S.String),
@@ -15891,16 +18614,16 @@ function __c38(j: number): any {
           query: S.optional(S.String),
           res_type: S.optional(S.String),
           resp_version: S.optional(S.Number),
-          series: S.optional(__S(1222, __c38, 6)),
+          series: S.optional(__S(1733, __c54, 5)),
           status: S.optional(S.String),
-          times: S.optional(__S(480, __c15, 0)),
+          times: S.optional(__S(960, __c30, 0)),
           to_date: S.optional(S.Number),
-          values: S.optional(__S(480, __c15, 0)),
+          values: S.optional(__S(960, __c30, 0)),
         }),
       ).annotate({ identifier: "MetricsQueryResponse" });
   }
 }
-function __c39(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15917,17 +18640,17 @@ function __c39(j: number): any {
       ).annotate({ identifier: "RemoveSlackIntegrationChannelRequest" });
   }
 }
-function __c40(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: __S(4513, __c141, 1),
+          data: __S(5153, __c161, 1),
         }).pipe(T.Http({ method: "PATCH", uri: "/api/v1/dashboard", code: 200 })),
       ).annotate({ identifier: "RestoreDashboardsRequest" });
   }
 }
-function __c41(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15941,8 +18664,8 @@ function __c41(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          status: S.optional(__S(1345, __c42, 1)),
-          type: S.optional(__S(1345, __c42, 1)),
+          status: S.optional(__S(1857, __c58, 1)),
+          type: S.optional(__S(1857, __c58, 1)),
         }),
       ).annotate({ identifier: "MonitorGroupSearchResponseCounts" });
     case 2:
@@ -15958,18 +18681,18 @@ function __c41(j: number): any {
         }),
       ).annotate({ identifier: "MonitorGroupSearchResult" });
     case 3:
-      return S.Array(__S(1314, __c41, 2));
+      return S.Array(__S(1826, __c57, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          counts: S.optional(__S(1313, __c41, 1)),
-          groups: S.optional(__S(1315, __c41, 3)),
-          metadata: S.optional(__S(1346, __c42, 2)),
+          counts: S.optional(__S(1825, __c57, 1)),
+          groups: S.optional(__S(1827, __c57, 3)),
+          metadata: S.optional(__S(1858, __c58, 2)),
         }),
       ).annotate({ identifier: "MonitorGroupSearchResponse" });
   }
 }
-function __c42(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15979,7 +18702,7 @@ function __c42(j: number): any {
         }),
       ).annotate({ identifier: "MonitorSearchCountItem" });
     case 1:
-      return S.Array(__S(1344, __c42, 0));
+      return S.Array(__S(1856, __c58, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -15991,7 +18714,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "MonitorSearchResponseMetadata" });
   }
 }
-function __c43(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16005,10 +18728,10 @@ function __c43(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          muted: S.optional(__S(1345, __c42, 1)),
-          status: S.optional(__S(1345, __c42, 1)),
-          tag: S.optional(__S(1345, __c42, 1)),
-          type: S.optional(__S(1345, __c42, 1)),
+          muted: S.optional(__S(1857, __c58, 1)),
+          status: S.optional(__S(1857, __c58, 1)),
+          tag: S.optional(__S(1857, __c58, 1)),
+          type: S.optional(__S(1857, __c58, 1)),
         }),
       ).annotate({ identifier: "MonitorSearchResponseCounts" });
     case 2:
@@ -16019,17 +18742,17 @@ function __c43(j: number): any {
         }),
       ).annotate({ identifier: "MonitorSearchResultNotification" });
     case 3:
-      return S.Array(__S(1378, __c43, 2));
+      return S.Array(__S(1890, __c59, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           classification: S.optional(S.String),
-          creator: S.optional(__S(672, __c21, 0)),
+          creator: S.optional(__S(1152, __c36, 0)),
           id: S.optional(S.Number),
           last_triggered_ts: S.optional(S.NullOr(S.Number)),
           metrics: S.optional(__S(0, __c0, 0)),
           name: S.optional(S.String),
-          notifications: S.optional(__S(1379, __c43, 3)),
+          notifications: S.optional(__S(1891, __c59, 3)),
           org_id: S.optional(S.Number),
           quality_issues: S.optional(__S(0, __c0, 0)),
           query: S.optional(S.String),
@@ -16040,18 +18763,18 @@ function __c43(j: number): any {
         }),
       ).annotate({ identifier: "MonitorSearchResult" });
     case 5:
-      return S.Array(__S(1380, __c43, 4));
+      return S.Array(__S(1892, __c59, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          counts: S.optional(__S(1377, __c43, 1)),
-          metadata: S.optional(__S(1346, __c42, 2)),
-          monitors: S.optional(__S(1381, __c43, 5)),
+          counts: S.optional(__S(1889, __c59, 1)),
+          metadata: S.optional(__S(1858, __c58, 2)),
+          monitors: S.optional(__S(1893, __c59, 5)),
         }),
       ).annotate({ identifier: "MonitorSearchResponse" });
   }
 }
-function __c44(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16070,7 +18793,7 @@ function __c44(j: number): any {
         }),
       ).annotate({ identifier: "SearchSLOResponseDataAttributesFacetsObjectString" });
     case 2:
-      return S.Array(__S(1409, __c44, 1));
+      return S.Array(__S(1921, __c60, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -16079,18 +18802,18 @@ function __c44(j: number): any {
         }),
       ).annotate({ identifier: "SearchSLOResponseDataAttributesFacetsObjectInt" });
     case 4:
-      return S.Array(__S(1411, __c44, 3));
+      return S.Array(__S(1923, __c60, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          all_tags: S.optional(__S(1410, __c44, 2)),
-          creator_name: S.optional(__S(1410, __c44, 2)),
-          env_tags: S.optional(__S(1410, __c44, 2)),
-          service_tags: S.optional(__S(1410, __c44, 2)),
-          slo_type: S.optional(__S(1412, __c44, 4)),
-          target: S.optional(__S(1412, __c44, 4)),
-          team_tags: S.optional(__S(1410, __c44, 2)),
-          timeframe: S.optional(__S(1410, __c44, 2)),
+          all_tags: S.optional(__S(1922, __c60, 2)),
+          creator_name: S.optional(__S(1922, __c60, 2)),
+          env_tags: S.optional(__S(1922, __c60, 2)),
+          service_tags: S.optional(__S(1922, __c60, 2)),
+          slo_type: S.optional(__S(1924, __c60, 4)),
+          target: S.optional(__S(1924, __c60, 4)),
+          team_tags: S.optional(__S(1922, __c60, 2)),
+          timeframe: S.optional(__S(1922, __c60, 2)),
         }),
       ).annotate({ identifier: "SearchSLOResponseDataAttributesFacets" });
     case 6:
@@ -16114,7 +18837,7 @@ function __c44(j: number): any {
           error: S.optional(S.NullOr(S.String)),
           error_budget_remaining: S.optional(S.NullOr(S.Number)),
           indexed_at: S.optional(S.Number),
-          raw_error_budget_remaining: S.optional(S.NullOr(__S(1415, __c44, 7))),
+          raw_error_budget_remaining: S.optional(S.NullOr(__S(1927, __c60, 7))),
           span_precision: S.optional(S.NullOr(S.Number)),
           state: S.optional(S.String),
           status: S.optional(S.NullOr(S.Number)),
@@ -16123,7 +18846,7 @@ function __c44(j: number): any {
         }),
       ).annotate({ identifier: "SLOOverallStatuses" });
     case 9:
-      return S.Array(__S(1416, __c44, 8));
+      return S.Array(__S(1928, __c60, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
@@ -16138,7 +18861,7 @@ function __c44(j: number): any {
           calculation_error: S.optional(S.NullOr(S.String)),
           error_budget_remaining: S.optional(S.NullOr(S.Number)),
           indexed_at: S.optional(S.Number),
-          raw_error_budget_remaining: S.optional(S.NullOr(__S(1415, __c44, 7))),
+          raw_error_budget_remaining: S.optional(S.NullOr(__S(1927, __c60, 7))),
           sli: S.optional(S.NullOr(S.Number)),
           span_precision: S.optional(S.NullOr(S.Number)),
           state: S.optional(S.String),
@@ -16155,32 +18878,32 @@ function __c44(j: number): any {
         }),
       ).annotate({ identifier: "SearchSLOThreshold" });
     case 13:
-      return S.Array(__S(1420, __c44, 12));
+      return S.Array(__S(1932, __c60, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
           all_tags: S.optional(__S(0, __c0, 0)),
           created_at: S.optional(S.Number),
-          creator: S.optional(S.NullOr(__S(1414, __c44, 6))),
+          creator: S.optional(S.NullOr(__S(1926, __c60, 6))),
           description: S.optional(S.NullOr(S.String)),
           env_tags: S.optional(__S(0, __c0, 0)),
           groups: S.optional(S.NullOr(__S(0, __c0, 0))),
           modified_at: S.optional(S.Number),
-          monitor_ids: S.optional(S.NullOr(__S(96, __c3, 0))),
+          monitor_ids: S.optional(S.NullOr(__S(128, __c4, 0))),
           name: S.optional(S.String),
-          overall_status: S.optional(__S(1417, __c44, 9)),
-          query: S.optional(S.NullOr(__S(1418, __c44, 10))),
+          overall_status: S.optional(__S(1929, __c60, 9)),
+          query: S.optional(S.NullOr(__S(1930, __c60, 10))),
           service_tags: S.optional(__S(0, __c0, 0)),
           slo_type: S.optional(S.String),
-          status: S.optional(__S(1419, __c44, 11)),
+          status: S.optional(__S(1931, __c60, 11)),
           team_tags: S.optional(__S(0, __c0, 0)),
-          thresholds: S.optional(__S(1421, __c44, 13)),
+          thresholds: S.optional(__S(1933, __c60, 13)),
         }),
       ).annotate({ identifier: "SearchServiceLevelObjectiveAttributes" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          attributes: S.optional(__S(1422, __c44, 14)),
+          attributes: S.optional(__S(1934, __c60, 14)),
           id: S.optional(S.String),
           type: S.optional(S.String),
         }),
@@ -16188,22 +18911,22 @@ function __c44(j: number): any {
     case 16:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(1423, __c44, 15)),
+          data: S.optional(__S(1935, __c60, 15)),
         }),
       ).annotate({ identifier: "SearchServiceLevelObjective" });
     case 17:
-      return S.Array(__S(1424, __c44, 16));
+      return S.Array(__S(1936, __c60, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
-          facets: S.optional(__S(1413, __c44, 5)),
-          slos: S.optional(__S(1425, __c44, 17)),
+          facets: S.optional(__S(1925, __c60, 5)),
+          slos: S.optional(__S(1937, __c60, 17)),
         }),
       ).annotate({ identifier: "SearchSLOResponseDataAttributes" });
     case 19:
       return S.suspend(() =>
         S.Struct({
-          attributes: S.optional(__S(1426, __c44, 18)),
+          attributes: S.optional(__S(1938, __c60, 18)),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchSLOResponseData" });
@@ -16233,20 +18956,20 @@ function __c44(j: number): any {
     case 22:
       return S.suspend(() =>
         S.Struct({
-          pagination: S.optional(__S(1429, __c44, 21)),
+          pagination: S.optional(__S(1941, __c60, 21)),
         }),
       ).annotate({ identifier: "SearchSLOResponseMeta" });
     case 23:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(1427, __c44, 19)),
-          links: S.optional(__S(1428, __c44, 20)),
-          meta: S.optional(__S(1430, __c44, 22)),
+          data: S.optional(__S(1939, __c60, 19)),
+          links: S.optional(__S(1940, __c60, 20)),
+          meta: S.optional(__S(1942, __c60, 22)),
         }),
       ).annotate({ identifier: "SearchSLOResponse" });
   }
 }
-function __c45(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16261,20 +18984,20 @@ function __c45(j: number): any {
       ).annotate({ identifier: "SearchTestsRequest" });
   }
 }
-function __c46(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
-          data: S.Unknown,
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
+          data: __S(5539, __c173, 3),
         }).pipe(
           T.Http({ method: "POST", uri: "/api/v1/dashboard/public/{token}/invitation", code: 200 }),
         ),
       ).annotate({ identifier: "SendPublicDashboardInvitationRequest" });
   }
 }
-function __c47(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16284,7 +19007,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "SubmitDistributionPointsRequest" });
   }
 }
-function __c48(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16292,7 +19015,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "SubmitMetricsRequest" });
   }
 }
-function __c49(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16305,7 +19028,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "CreateHostTagsRequest" });
   }
 }
-function __c50(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16316,7 +19039,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "HostTags" });
   }
 }
-function __c51(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16330,48 +19053,48 @@ function __c51(j: number): any {
         }),
       ).annotate({ identifier: "ServiceCheck" });
     case 1:
-      return S.Array(__S(1632, __c51, 0));
+      return S.Array(__S(2144, __c67, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          body: __S(1633, __c51, 1).pipe(T.HttpBody()),
+          body: __S(2145, __c67, 1).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/check_run", code: 200 })),
       ).annotate({ identifier: "SubmitServiceCheckRequest" });
   }
 }
-function __c52(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           allowInsecureCertificates: S.optional(S.Boolean),
-          basicAuth: S.optional(S.Unknown),
+          basicAuth: S.optional(__S(4552, __c142, 8)),
           body: S.optional(S.String),
           bodyType: S.optional(S.String),
           cookies: S.optional(S.String),
           deviceIds: S.optional(__S(0, __c0, 0)),
           followRedirects: S.optional(S.Boolean),
-          headers: S.optional(__S(128, __c4, 0)),
+          headers: S.optional(__S(96, __c3, 0)),
           locations: S.optional(__S(0, __c0, 0)),
-          metadata: S.optional(__S(6980, __c218, 4)),
+          metadata: S.optional(__S(7652, __c239, 4)),
           public_id: S.String,
-          retry: S.optional(__S(3840, __c120, 0)),
+          retry: S.optional(__S(4448, __c139, 0)),
           startUrl: S.optional(S.String),
-          variables: S.optional(__S(128, __c4, 0)),
+          variables: S.optional(__S(96, __c3, 0)),
           version: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SyntheticsCITest" });
     case 1:
-      return S.Array(__S(1664, __c52, 0));
+      return S.Array(__S(2176, __c68, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          tests: S.optional(__S(1665, __c52, 1)),
+          tests: S.optional(__S(2177, __c68, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/synthetics/tests/trigger/ci", code: 200 })),
       ).annotate({ identifier: "TriggerCITestsRequest" });
   }
 }
-function __c53(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16381,7 +19104,7 @@ function __c53(j: number): any {
         }),
       ).annotate({ identifier: "SyntheticsTriggerCITestLocation" });
     case 1:
-      return S.Array(__S(1696, __c53, 0));
+      return S.Array(__S(2208, __c69, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -16392,38 +19115,38 @@ function __c53(j: number): any {
         }),
       ).annotate({ identifier: "SyntheticsTriggerCITestRunResult" });
     case 3:
-      return S.Array(__S(1698, __c53, 2));
+      return S.Array(__S(2210, __c69, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           batch_id: S.optional(S.NullOr(S.String)),
-          locations: S.optional(__S(1697, __c53, 1)),
-          results: S.optional(__S(1699, __c53, 3)),
+          locations: S.optional(__S(2209, __c69, 1)),
+          results: S.optional(__S(2211, __c69, 3)),
           triggered_check_ids: S.optional(__S(0, __c0, 0)),
         }),
       ).annotate({ identifier: "SyntheticsTriggerCITestsResponse" });
   }
 }
-function __c54(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(__S(6980, __c218, 4)),
+          metadata: S.optional(__S(7652, __c239, 4)),
           public_id: S.String,
         }),
       ).annotate({ identifier: "SyntheticsTriggerTest" });
     case 1:
-      return S.Array(__S(1728, __c54, 0));
+      return S.Array(__S(2240, __c70, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          tests: __S(1729, __c54, 1),
+          tests: __S(2241, __c70, 1),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/synthetics/tests/trigger", code: 200 })),
       ).annotate({ identifier: "TriggerTestsRequest" });
   }
 }
-function __c55(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16433,17 +19156,17 @@ function __c55(j: number): any {
       ).annotate({ identifier: "UnmuteHostRequest" });
   }
 }
-function __c56(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           public_id: S.String.pipe(T.Label()),
-          config: __S(3777, __c118, 1),
+          config: __S(4389, __c137, 5),
           locations: __S(0, __c0, 0),
           message: S.String,
           name: S.String,
-          options: __S(3969, __c124, 1),
+          options: __S(4609, __c144, 1),
           status: S.optional(S.String),
           subtype: S.optional(S.String),
           tags: S.optional(__S(0, __c0, 0)),
@@ -16454,7 +19177,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "UpdateAPITestRequest" });
   }
 }
-function __c57(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16473,7 +19196,7 @@ function __c57(j: number): any {
           new_client_id: S.optional(S.String),
           new_tenant_name: S.optional(S.String),
           resource_collection_enabled: S.optional(S.Boolean),
-          resource_provider_configs: S.optional(__S(6529, __c204, 1)),
+          resource_provider_configs: S.optional(__S(7201, __c225, 1)),
           secretless_auth_enabled: S.optional(S.Boolean),
           tenant_name: S.optional(S.String),
           usage_metrics_enabled: S.optional(S.Boolean),
@@ -16483,7 +19206,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "UpdateAzureHostFiltersRequest" });
   }
 }
-function __c58(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16502,7 +19225,7 @@ function __c58(j: number): any {
           new_client_id: S.optional(S.String),
           new_tenant_name: S.optional(S.String),
           resource_collection_enabled: S.optional(S.Boolean),
-          resource_provider_configs: S.optional(__S(6529, __c204, 1)),
+          resource_provider_configs: S.optional(__S(7201, __c225, 1)),
           secretless_auth_enabled: S.optional(S.Boolean),
           tenant_name: S.optional(S.String),
           usage_metrics_enabled: S.optional(S.Boolean),
@@ -16510,19 +19233,19 @@ function __c58(j: number): any {
       ).annotate({ identifier: "UpdateAzureIntegrationRequest" });
   }
 }
-function __c59(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           public_id: S.String.pipe(T.Label()),
-          config: __S(4096, __c128, 0),
+          config: __S(4736, __c148, 0),
           locations: __S(0, __c0, 0),
           message: S.String,
           name: S.String,
-          options: __S(3969, __c124, 1),
+          options: __S(4609, __c144, 1),
           status: S.optional(S.String),
-          steps: S.optional(__S(4065, __c127, 1)),
+          steps: S.optional(__S(4705, __c147, 1)),
           tags: S.optional(__S(0, __c0, 0)),
           type: S.String,
         }).pipe(
@@ -16531,30 +19254,30 @@ function __c59(j: number): any {
       ).annotate({ identifier: "UpdateBrowserTestRequest" });
   }
 }
-function __c60(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           dashboard_id: S.String.pipe(T.Label()),
-          default_timeframe: S.optional(S.NullOr(S.Unknown)),
+          default_timeframe: S.optional(S.NullOr(__S(545, __c17, 1))),
           description: S.optional(S.NullOr(S.String)),
           is_read_only: S.optional(S.Boolean),
           layout_type: S.String,
           notify_list: S.optional(S.NullOr(__S(0, __c0, 0))),
           reflow_type: S.optional(S.String),
           restricted_roles: S.optional(__S(0, __c0, 0)),
-          tabs: S.optional(S.NullOr(__S(257, __c8, 1))),
+          tabs: S.optional(S.NullOr(__S(547, __c17, 3))),
           tags: S.optional(S.NullOr(__S(0, __c0, 0))),
-          template_variable_presets: S.optional(S.NullOr(__S(261, __c8, 5))),
-          template_variables: S.optional(S.NullOr(__S(263, __c8, 7))),
+          template_variable_presets: S.optional(S.NullOr(__S(551, __c17, 7))),
+          template_variables: S.optional(S.NullOr(__S(553, __c17, 9))),
           title: S.String,
-          widgets: __S(266, __c8, 10),
+          widgets: __S(764, __c23, 28),
         }).pipe(T.Http({ method: "PUT", uri: "/api/v1/dashboard/{dashboard_id}", code: 200 })),
       ).annotate({ identifier: "UpdateDashboardRequest" });
   }
 }
-function __c61(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16567,16 +19290,16 @@ function __c61(j: number): any {
       ).annotate({ identifier: "UpdateDashboardListRequest" });
   }
 }
-function __c62(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           daily_limit: S.optional(S.Number),
-          daily_limit_reset: S.optional(__S(2048, __c64, 0)),
+          daily_limit_reset: S.optional(__S(2560, __c80, 0)),
           daily_limit_warning_threshold_percentage: S.optional(S.Number),
-          exclusion_filters: S.optional(__S(2051, __c64, 3)),
-          filter: __S(2016, __c63, 0),
+          exclusion_filters: S.optional(__S(2563, __c80, 3)),
+          filter: __S(2528, __c79, 0),
           name: S.String,
           num_flex_logs_retention_days: S.optional(S.Number),
           num_retention_days: S.optional(S.Number),
@@ -16585,7 +19308,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "CreateLogsIndexRequest" });
   }
 }
-function __c63(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16595,7 +19318,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "LogsFilter" });
   }
 }
-function __c64(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16615,21 +19338,21 @@ function __c64(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          filter: S.optional(__S(2049, __c64, 1)),
+          filter: S.optional(__S(2561, __c80, 1)),
           is_enabled: S.optional(S.Boolean),
           name: S.String,
         }),
       ).annotate({ identifier: "LogsExclusion" });
     case 3:
-      return S.Array(__S(2050, __c64, 2));
+      return S.Array(__S(2562, __c80, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           daily_limit: S.optional(S.Number),
-          daily_limit_reset: S.optional(__S(2048, __c64, 0)),
+          daily_limit_reset: S.optional(__S(2560, __c80, 0)),
           daily_limit_warning_threshold_percentage: S.optional(S.Number),
-          exclusion_filters: S.optional(__S(2051, __c64, 3)),
-          filter: __S(2016, __c63, 0),
+          exclusion_filters: S.optional(__S(2563, __c80, 3)),
+          filter: __S(2528, __c79, 0),
           is_rate_limited: S.optional(S.Boolean),
           name: S.String,
           num_flex_logs_retention_days: S.optional(S.Number),
@@ -16639,7 +19362,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "LogsIndex" });
   }
 }
-function __c65(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16652,18 +19375,18 @@ function __c65(j: number): any {
       ).annotate({ identifier: "UpdateHostTagsRequest" });
   }
 }
-function __c66(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
           daily_limit: S.optional(S.Number),
-          daily_limit_reset: S.optional(__S(2048, __c64, 0)),
+          daily_limit_reset: S.optional(__S(2560, __c80, 0)),
           daily_limit_warning_threshold_percentage: S.optional(S.Number),
           disable_daily_limit: S.optional(S.Boolean),
-          exclusion_filters: S.optional(__S(2051, __c64, 3)),
-          filter: __S(2016, __c63, 0),
+          exclusion_filters: S.optional(__S(2563, __c80, 3)),
+          filter: __S(2528, __c79, 0),
           num_flex_logs_retention_days: S.optional(S.Number),
           num_retention_days: S.optional(S.Number),
           tags: S.optional(__S(0, __c0, 0)),
@@ -16671,7 +19394,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "UpdateLogsIndexRequest" });
   }
 }
-function __c67(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16681,17 +19404,17 @@ function __c67(j: number): any {
       ).annotate({ identifier: "UpdateLogsIndexOrderRequest" });
   }
 }
-function __c68(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           pipeline_id: S.String.pipe(T.Label()),
           description: S.optional(S.String),
-          filter: S.optional(__S(2016, __c63, 0)),
+          filter: S.optional(__S(2528, __c79, 0)),
           is_enabled: S.optional(S.Boolean),
           name: S.String,
-          processors: S.optional(__S(2432, __c76, 0)),
+          processors: S.optional(__S(3018, __c94, 10)),
           tags: S.optional(__S(0, __c0, 0)),
         }).pipe(
           T.Http({ method: "PUT", uri: "/api/v1/logs/config/pipelines/{pipeline_id}", code: 200 }),
@@ -16699,7 +19422,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "UpdateLogsPipelineRequest" });
   }
 }
-function __c69(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16709,7 +19432,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "UpdateLogsPipelineOrderRequest" });
   }
 }
-function __c70(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16725,19 +19448,19 @@ function __c70(j: number): any {
       ).annotate({ identifier: "UpdateMetricMetadataRequest" });
   }
 }
-function __c71(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           public_id: S.String.pipe(T.Label()),
-          config: __S(4160, __c130, 0),
+          config: __S(4800, __c150, 0),
           device_ids: S.optional(__S(0, __c0, 0)),
           message: S.String,
           name: S.String,
-          options: __S(4164, __c130, 4),
+          options: __S(4804, __c150, 4),
           status: S.optional(S.String),
-          steps: S.optional(__S(4174, __c130, 14)),
+          steps: S.optional(__S(4815, __c150, 15)),
           tags: S.optional(__S(0, __c0, 0)),
           type: S.String,
         }).pipe(
@@ -16746,17 +19469,17 @@ function __c71(j: number): any {
       ).annotate({ identifier: "UpdateMobileTestRequest" });
   }
 }
-function __c72(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           monitor_id: S.Number.pipe(T.Label()),
-          assets: S.optional(S.NullOr(__S(2945, __c92, 1))),
+          assets: S.optional(S.NullOr(__S(3489, __c109, 1))),
           draft_status: S.optional(S.String),
           message: S.optional(S.String),
           name: S.optional(S.String),
-          options: S.optional(__S(2816, __c88, 0)),
+          options: S.optional(__S(3392, __c106, 0)),
           priority: S.optional(S.NullOr(S.Number)),
           query: S.optional(S.String),
           restricted_roles: S.optional(S.NullOr(__S(0, __c0, 0))),
@@ -16766,89 +19489,492 @@ function __c72(j: number): any {
       ).annotate({ identifier: "UpdateMonitorRequest" });
   }
 }
-function __c73(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
+      return S.Union([__S(3712, __c116, 0), __S(3763, __c117, 19)]);
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          cells: __S(2336, __c73, 0),
-          metadata: S.optional(__S(3136, __c98, 0)),
-          name: S.String,
-          status: S.optional(S.String),
-          template_variables: S.optional(S.NullOr(__S(3138, __c98, 2))),
-          time: S.Unknown,
-        }),
-      ).annotate({ identifier: "NotebookUpdateDataAttributes" });
+      return S.Array(__S(2848, __c89, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          attributes: __S(2337, __c73, 1),
-          type: S.String,
+          cells: __S(2849, __c89, 1),
+          metadata: S.optional(__S(3756, __c117, 12)),
+          name: S.String,
+          status: S.optional(S.String),
+          template_variables: S.optional(S.NullOr(__S(3761, __c117, 17))),
+          time: __S(3749, __c117, 5),
         }),
-      ).annotate({ identifier: "NotebookUpdateData" });
+      ).annotate({ identifier: "NotebookUpdateDataAttributes" });
     case 3:
       return S.suspend(() =>
         S.Struct({
+          attributes: __S(2850, __c89, 2),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "NotebookUpdateData" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
           notebook_id: S.Number.pipe(T.Label()),
-          data: __S(2338, __c73, 2),
+          data: __S(2851, __c89, 3),
         }).pipe(T.Http({ method: "PUT", uri: "/api/v1/notebooks/{notebook_id}", code: 200 })),
       ).annotate({ identifier: "UpdateNotebookRequest" });
   }
 }
-function __c74(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           public_id: S.String.pipe(T.Label()),
-          billing: S.optional(__S(7072, __c221, 0)),
+          billing: S.optional(__S(7744, __c242, 0)),
           description: S.optional(S.String),
           name: S.optional(S.String),
-          settings: S.optional(__S(7075, __c221, 3)),
-          subscription: S.optional(__S(7072, __c221, 0)),
+          settings: S.optional(__S(7747, __c242, 3)),
+          subscription: S.optional(__S(7744, __c242, 0)),
           trial: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "PUT", uri: "/api/v1/org/{public_id}", code: 200 })),
       ).annotate({ identifier: "UpdateOrgRequest" });
   }
 }
-function __c75(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.String),
-          filter: S.optional(__S(2016, __c63, 0)),
+          filter: S.optional(__S(2528, __c79, 0)),
           is_enabled: S.optional(S.Boolean),
           name: S.String,
-          processors: S.optional(__S(2432, __c76, 0)),
+          processors: S.optional(__S(3018, __c94, 10)),
           tags: S.optional(__S(0, __c0, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/logs/config/pipelines", code: 200 })),
       ).annotate({ identifier: "CreateLogsPipelineRequest" });
   }
 }
-function __c76(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LogsSchemaCategoryMapperTargets" });
+  }
+}
+function __c93(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          match_rules: S.String,
+          support_rules: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LogsGrokParserRules" });
     case 1:
       return S.suspend(() =>
         S.Struct({
+          grok: __S(2976, __c93, 0),
+          is_enabled: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          samples: S.optional(__S(0, __c0, 0)),
+          source: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "LogsGrokParser" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          is_enabled: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          sources: __S(0, __c0, 0),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "LogsDateRemapper" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          is_enabled: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          override_on_conflict: S.optional(S.Boolean),
+          preserve_source: S.optional(S.Boolean),
+          source_type: S.optional(S.String),
+          sources: __S(0, __c0, 0),
+          target: S.String,
+          target_format: S.optional(S.String),
+          target_type: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "LogsAttributeRemapper" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          is_enabled: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          normalize_ending_slashes: S.optional(S.NullOr(S.Boolean)),
+          sources: __S(0, __c0, 0),
+          target: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "LogsURLParser" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          is_enabled: S.optional(S.Boolean),
+          is_encoded: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          sources: __S(0, __c0, 0),
+          target: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "LogsUserAgentParser" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          filter: S.optional(__S(2528, __c79, 0)),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LogsCategoryProcessorCategory" });
+    case 7:
+      return S.Array(__S(2982, __c93, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          categories: __S(2983, __c93, 7),
+          is_enabled: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          target: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "LogsCategoryProcessor" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          expression: S.String,
+          is_enabled: S.optional(S.Boolean),
+          is_replace_missing: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          target: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "LogsArithmeticProcessor" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          is_enabled: S.optional(S.Boolean),
+          is_replace_missing: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          target: S.String,
+          template: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "LogsStringBuilderProcessor" });
+    case 11:
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(3017, __c94, 9)));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
           description: S.optional(S.String),
-          filter: S.optional(__S(2016, __c63, 0)),
+          filter: S.optional(__S(2528, __c79, 0)),
+          is_enabled: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          processors: S.optional(__S(2987, __c93, 11)),
+          tags: S.optional(__S(0, __c0, 0)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "LogsPipelineProcessor" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          is_enabled: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          sources: __S(0, __c0, 0),
+          target: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "LogsGeoIPParser" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          default_lookup: S.optional(S.String),
+          is_enabled: S.optional(S.Boolean),
+          lookup_table: __S(0, __c0, 0),
+          name: S.optional(S.String),
+          source: S.String,
+          target: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "LogsLookupProcessor" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          is_enabled: S.optional(S.Boolean),
+          lookup_enrichment_table: S.String,
+          name: S.optional(S.String),
+          source: S.String,
+          target: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ReferenceTableLogsLookupProcessor" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          is_enabled: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          sources: S.optional(__S(0, __c0, 0)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "LogsTraceRemapper" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          preserve_source: S.optional(S.Boolean),
+          source: S.String,
+          target: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "LogsArrayProcessorOperationAppend" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          source: S.String,
+          target: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "LogsArrayProcessorOperationLength" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          filter: S.String,
+          source: S.String,
+          target: S.String,
+          type: S.String,
+          value_to_extract: S.String,
+        }),
+      ).annotate({ identifier: "LogsArrayProcessorOperationSelect" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          key_to_extract: S.String,
+          override_on_conflict: S.optional(S.Boolean),
+          source: S.String,
+          target: S.optional(S.String),
+          type: S.String,
+          value_to_extract: S.String,
+        }),
+      ).annotate({ identifier: "LogsArrayProcessorOperationExtractKeyValue" });
+    case 21:
+      return S.Union([
+        __S(2993, __c93, 17),
+        __S(2994, __c93, 18),
+        __S(2995, __c93, 19),
+        __S(2996, __c93, 20),
+      ]);
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          is_enabled: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          operation: __S(2997, __c93, 21),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "LogsArrayProcessor" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          binary_to_text_encoding: S.String,
+          input_representation: S.String,
+          is_enabled: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          source: S.String,
+          target: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "LogsDecoderProcessor" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          override_on_conflict: S.optional(S.Boolean),
+          preserve_source: S.optional(S.Boolean),
+          sources: __S(0, __c0, 0),
+          target: S.String,
+          target_format: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "LogsSchemaRemapper" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          filter: __S(2528, __c79, 0),
+          id: S.Number,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "LogsSchemaCategoryMapperCategory" });
+    case 26:
+      return S.Array(__S(3001, __c93, 25));
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          sources: S.optional(__S(192, __c6, 0)),
+          values: S.optional(__S(96, __c3, 0)),
+        }),
+      ).annotate({ identifier: "LogsSchemaCategoryMapperFallback" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          categories: __S(3002, __c93, 26),
+          fallback: S.optional(__S(3003, __c93, 27)),
+          name: S.String,
+          targets: __S(2944, __c92, 0),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "LogsSchemaCategoryMapper" });
+    case 29:
+      return S.Union([__S(3000, __c93, 24), __S(3004, __c93, 28)]);
+    case 30:
+      return S.Array(__S(3005, __c93, 29));
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          class_name: S.String,
+          class_uid: S.Number,
+          profiles: S.optional(__S(0, __c0, 0)),
+          schema_type: S.String,
+          version: S.String,
+        }),
+      ).annotate({ identifier: "LogsSchemaData" });
+  }
+}
+function __c94(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          is_enabled: S.optional(S.Boolean),
+          mappers: __S(3006, __c93, 30),
+          name: S.String,
+          schema: __S(3007, __c93, 31),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "LogsSchemaProcessor" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          attribute_to_exclude: S.String,
+          is_enabled: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "LogsExcludeAttributeProcessor" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          override_on_conflict: S.optional(S.Boolean),
+          preserve_source: S.optional(S.Boolean),
+          sources: __S(0, __c0, 0),
+          target: S.String,
+          target_format: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "LogsArrayMapAttributeRemapper" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          expression: S.String,
+          is_replace_missing: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          target: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "LogsArrayMapArithmeticSubProcessor" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          is_replace_missing: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          target: S.String,
+          template: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "LogsArrayMapStringBuilderSubProcessor" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          categories: __S(2983, __c93, 7),
+          name: S.optional(S.String),
+          target: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "LogsArrayMapCategorySubProcessor" });
+    case 6:
+      return S.Union([
+        __S(3010, __c94, 2),
+        __S(3011, __c94, 3),
+        __S(3012, __c94, 4),
+        __S(3013, __c94, 5),
+      ]);
+    case 7:
+      return S.Array(__S(3014, __c94, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          is_enabled: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          preserve_source: S.optional(S.Boolean),
+          processors: __S(3015, __c94, 7),
+          source: S.String,
+          target: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "LogsArrayMapProcessor" });
+    case 9:
+      return S.Union([
+        __S(2977, __c93, 1),
+        __S(2978, __c93, 2),
+        __S(2978, __c93, 2),
+        __S(2978, __c93, 2),
+        __S(2978, __c93, 2),
+        __S(2979, __c93, 3),
+        __S(2980, __c93, 4),
+        __S(2981, __c93, 5),
+        __S(2984, __c93, 8),
+        __S(2985, __c93, 9),
+        __S(2986, __c93, 10),
+        __S(2988, __c93, 12),
+        __S(2989, __c93, 13),
+        __S(2990, __c93, 14),
+        __S(2991, __c93, 15),
+        __S(2992, __c93, 16),
+        __S(2992, __c93, 16),
+        __S(2998, __c93, 22),
+        __S(2999, __c93, 23),
+        __S(3008, __c94, 0),
+        __S(3009, __c94, 1),
+        __S(3016, __c94, 8),
+      ]);
+    case 10:
+      return S.Array(__S(3017, __c94, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.String),
+          filter: S.optional(__S(2528, __c79, 0)),
           id: S.optional(S.String),
           is_enabled: S.optional(S.Boolean),
           is_read_only: S.optional(S.Boolean),
           name: S.String,
-          processors: S.optional(__S(2432, __c76, 0)),
+          processors: S.optional(__S(3018, __c94, 10)),
           tags: S.optional(__S(0, __c0, 0)),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "LogsPipeline" });
   }
 }
-function __c77(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16865,14 +19991,14 @@ function __c77(j: number): any {
       ).annotate({ identifier: "UpdatePagerDutyIntegrationServiceRequest" });
   }
 }
-function __c78(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           location_id: S.String.pipe(T.Label()),
           description: S.String,
-          metadata: S.optional(__S(1152, __c36, 0)),
+          metadata: S.optional(__S(1632, __c51, 0)),
           name: S.String,
           tags: __S(0, __c0, 0),
         }).pipe(
@@ -16885,35 +20011,35 @@ function __c78(j: number): any {
       ).annotate({ identifier: "UpdatePrivateLocationRequest" });
   }
 }
-function __c79(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
           embeddable_domains: S.optional(__S(0, __c0, 0)),
           expiration: S.optional(S.NullOr(S.String)),
-          global_time: S.optional(S.NullOr(__S(3392, __c106, 0))),
+          global_time: S.optional(S.NullOr(__S(4000, __c125, 0))),
           global_time_selectable_enabled: S.optional(S.NullOr(S.Boolean)),
-          invitees: S.optional(__S(3361, __c105, 1)),
-          selectable_template_vars: S.optional(S.NullOr(__S(3394, __c106, 2))),
+          invitees: S.optional(__S(3969, __c124, 1)),
+          selectable_template_vars: S.optional(S.NullOr(__S(4002, __c125, 2))),
           share_list: S.optional(S.NullOr(__S(0, __c0, 0))),
           share_type: S.optional(S.NullOr(S.String)),
           status: S.optional(S.String),
           title: S.optional(S.String),
-          viewing_preferences: S.optional(__S(3395, __c106, 3)),
+          viewing_preferences: S.optional(__S(4003, __c125, 3)),
         }).pipe(T.Http({ method: "PUT", uri: "/api/v1/dashboard/public/{token}", code: 200 })),
       ).annotate({ identifier: "UpdatePublicDashboardRequest" });
   }
 }
-function __c80(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           account_name: S.String.pipe(T.Label()),
           channel_name: S.String.pipe(T.Label()),
-          display: S.optional(__S(3456, __c108, 0)),
+          display: S.optional(__S(4064, __c127, 0)),
           name: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -16925,7 +20051,7 @@ function __c80(j: number): any {
       ).annotate({ identifier: "UpdateSlackIntegrationChannelRequest" });
   }
 }
-function __c81(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16933,14 +20059,14 @@ function __c81(j: number): any {
           slo_id: S.String.pipe(T.Label()),
           description: S.optional(S.NullOr(S.String)),
           groups: S.optional(__S(0, __c0, 0)),
-          monitor_ids: S.optional(__S(96, __c3, 0)),
+          monitor_ids: S.optional(__S(128, __c4, 0)),
           monitor_tags: S.optional(__S(0, __c0, 0)),
           name: S.String,
-          query: S.optional(__S(3552, __c111, 0)),
-          sli_specification: S.optional(S.Unknown),
+          query: S.optional(__S(4160, __c130, 0)),
+          sli_specification: S.optional(__S(4171, __c130, 11)),
           tags: S.optional(__S(0, __c0, 0)),
           target_threshold: S.optional(S.Number),
-          thresholds: __S(3553, __c111, 1),
+          thresholds: __S(4172, __c130, 12),
           timeframe: S.optional(S.String),
           type: S.String,
           warning_threshold: S.optional(S.Number),
@@ -16948,7 +20074,7 @@ function __c81(j: number): any {
       ).annotate({ identifier: "UpdateSLORequest" });
   }
 }
-function __c82(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16966,7 +20092,7 @@ function __c82(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          attributes: S.optional(__S(2624, __c82, 0)),
+          attributes: S.optional(__S(3200, __c100, 0)),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "SLOCorrectionUpdateData" });
@@ -16974,14 +20100,14 @@ function __c82(j: number): any {
       return S.suspend(() =>
         S.Struct({
           slo_correction_id: S.String.pipe(T.Label()),
-          data: S.optional(__S(2625, __c82, 1)),
+          data: S.optional(__S(3201, __c100, 1)),
         }).pipe(
           T.Http({ method: "PATCH", uri: "/api/v1/slo/correction/{slo_correction_id}", code: 200 }),
         ),
       ).annotate({ identifier: "UpdateSLOCorrectionRequest" });
   }
 }
-function __c83(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16998,7 +20124,7 @@ function __c83(j: number): any {
       });
   }
 }
-function __c84(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17013,7 +20139,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "UpdateUserRequest" });
   }
 }
-function __c85(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17034,7 +20160,7 @@ function __c85(j: number): any {
       ).annotate({ identifier: "UpdateWebhooksIntegrationRequest" });
   }
 }
-function __c86(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17053,17 +20179,17 @@ function __c86(j: number): any {
       ).annotate({ identifier: "UpdateWebhooksIntegrationCustomVariableRequest" });
   }
 }
-function __c87(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          assets: S.optional(__S(2945, __c92, 1)),
+          assets: S.optional(__S(3489, __c109, 1)),
           draft_status: S.optional(S.String),
-          matching_downtimes: S.optional(__S(2849, __c89, 1)),
+          matching_downtimes: S.optional(__S(3425, __c107, 1)),
           message: S.optional(S.String),
           name: S.optional(S.String),
-          options: S.optional(__S(2816, __c88, 0)),
+          options: S.optional(__S(3392, __c106, 0)),
           priority: S.optional(S.NullOr(S.Number)),
           query: S.String,
           restricted_roles: S.optional(S.NullOr(__S(0, __c0, 0))),
@@ -17073,7 +20199,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "CreateMonitorRequest" });
   }
 }
-function __c88(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17098,20 +20224,20 @@ function __c88(j: number): any {
           on_missing_data: S.optional(S.String),
           renotify_interval: S.optional(S.NullOr(S.Number)),
           renotify_occurrences: S.optional(S.NullOr(S.Number)),
-          renotify_statuses: S.optional(S.NullOr(__S(2880, __c90, 0))),
+          renotify_statuses: S.optional(S.NullOr(__S(256, __c8, 0))),
           require_full_window: S.optional(S.Boolean),
-          scheduling_options: S.optional(__S(2950, __c92, 6)),
-          silenced: S.optional(__S(2951, __c92, 7)),
+          scheduling_options: S.optional(__S(3494, __c109, 6)),
+          silenced: S.optional(__S(3495, __c109, 7)),
           synthetics_check_id: S.optional(S.NullOr(S.String)),
-          threshold_windows: S.optional(__S(2952, __c92, 8)),
-          thresholds: S.optional(__S(2953, __c92, 9)),
+          threshold_windows: S.optional(__S(3496, __c109, 8)),
+          thresholds: S.optional(__S(3497, __c109, 9)),
           timeout_h: S.optional(S.NullOr(S.Number)),
-          variables: S.optional(__S(2954, __c92, 10)),
+          variables: S.optional(__S(3525, __c110, 5)),
         }),
       ).annotate({ identifier: "MonitorOptionsInput" });
   }
 }
-function __c89(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17122,16 +20248,10 @@ function __c89(j: number): any {
         }),
       ).annotate({ identifier: "MatchingDowntimeInput" });
     case 1:
-      return S.Array(__S(2848, __c89, 0));
+      return S.Array(__S(3424, __c107, 0));
   }
 }
-function __c90(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c91(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17143,7 +20263,7 @@ function __c91(j: number): any {
         }),
       ).annotate({ identifier: "MatchingDowntime" });
     case 1:
-      return S.Array(__S(2912, __c91, 0));
+      return S.Array(__S(3456, __c108, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -17155,8 +20275,8 @@ function __c91(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          aggregation: S.optional(__S(2914, __c91, 2)),
-          device_ids: S.optional(__S(2880, __c90, 0)),
+          aggregation: S.optional(__S(3458, __c108, 2)),
+          device_ids: S.optional(__S(256, __c8, 0)),
           enable_logs_sample: S.optional(S.Boolean),
           enable_samples: S.optional(S.Boolean),
           escalation_message: S.optional(S.String),
@@ -17177,15 +20297,15 @@ function __c91(j: number): any {
           on_missing_data: S.optional(S.String),
           renotify_interval: S.optional(S.NullOr(S.Number)),
           renotify_occurrences: S.optional(S.NullOr(S.Number)),
-          renotify_statuses: S.optional(S.NullOr(__S(2880, __c90, 0))),
+          renotify_statuses: S.optional(S.NullOr(__S(256, __c8, 0))),
           require_full_window: S.optional(S.Boolean),
-          scheduling_options: S.optional(__S(2950, __c92, 6)),
-          silenced: S.optional(__S(2951, __c92, 7)),
+          scheduling_options: S.optional(__S(3494, __c109, 6)),
+          silenced: S.optional(__S(3495, __c109, 7)),
           synthetics_check_id: S.optional(S.NullOr(S.String)),
-          threshold_windows: S.optional(__S(2952, __c92, 8)),
-          thresholds: S.optional(__S(2953, __c92, 9)),
+          threshold_windows: S.optional(__S(3496, __c109, 8)),
+          thresholds: S.optional(__S(3497, __c109, 9)),
           timeout_h: S.optional(S.NullOr(S.Number)),
-          variables: S.optional(__S(2954, __c92, 10)),
+          variables: S.optional(__S(3525, __c110, 5)),
         }),
       ).annotate({ identifier: "MonitorOptions" });
     case 4:
@@ -17200,40 +20320,40 @@ function __c91(j: number): any {
         }),
       ).annotate({ identifier: "MonitorStateGroup" });
     case 5:
-      return S.Record(S.String, __S(2916, __c91, 4));
+      return S.Record(S.String, __S(3460, __c108, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          groups: S.optional(__S(2917, __c91, 5)),
+          groups: S.optional(__S(3461, __c108, 5)),
         }),
       ).annotate({ identifier: "MonitorState" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          assets: S.optional(__S(2945, __c92, 1)),
+          assets: S.optional(__S(3489, __c109, 1)),
           created: S.optional(S.String),
-          creator: S.optional(__S(672, __c21, 0)),
+          creator: S.optional(__S(1152, __c36, 0)),
           deleted: S.optional(S.NullOr(S.String)),
           draft_status: S.optional(S.String),
           id: S.optional(S.Number),
-          matching_downtimes: S.optional(__S(2913, __c91, 1)),
+          matching_downtimes: S.optional(__S(3457, __c108, 1)),
           message: S.optional(S.String),
           modified: S.optional(S.String),
           multi: S.optional(S.Boolean),
           name: S.optional(S.String),
-          options: S.optional(__S(2915, __c91, 3)),
+          options: S.optional(__S(3459, __c108, 3)),
           overall_state: S.optional(S.String),
           priority: S.optional(S.NullOr(S.Number)),
           query: S.String,
           restricted_roles: S.optional(S.NullOr(__S(0, __c0, 0))),
-          state: S.optional(__S(2918, __c91, 6)),
+          state: S.optional(__S(3462, __c108, 6)),
           tags: S.optional(__S(0, __c0, 0)),
           type: S.String,
         }),
       ).annotate({ identifier: "Monitor" });
   }
 }
-function __c92(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17246,7 +20366,7 @@ function __c92(j: number): any {
         }),
       ).annotate({ identifier: "MonitorAsset" });
     case 1:
-      return S.Array(__S(2944, __c92, 0));
+      return S.Array(__S(3488, __c109, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -17256,11 +20376,11 @@ function __c92(j: number): any {
         }),
       ).annotate({ identifier: "MonitorOptionsCustomScheduleRecurrence" });
     case 3:
-      return S.Array(__S(2946, __c92, 2));
+      return S.Array(__S(3490, __c109, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          recurrences: S.optional(__S(2947, __c92, 3)),
+          recurrences: S.optional(__S(3491, __c109, 3)),
         }),
       ).annotate({ identifier: "MonitorOptionsCustomSchedule" });
     case 5:
@@ -17275,8 +20395,8 @@ function __c92(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          custom_schedule: S.optional(__S(2948, __c92, 4)),
-          evaluation_window: S.optional(__S(2949, __c92, 5)),
+          custom_schedule: S.optional(__S(3492, __c109, 4)),
+          evaluation_window: S.optional(__S(3493, __c109, 5)),
         }),
       ).annotate({ identifier: "MonitorOptionsSchedulingOptions" });
     case 7:
@@ -17302,10 +20422,231 @@ function __c92(j: number): any {
         }),
       ).annotate({ identifier: "MonitorThresholds" });
     case 10:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          aggregation: S.String,
+          interval: S.optional(S.Number),
+          metric: S.optional(S.String),
+          name: S.optional(S.String),
+          source: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MonitorFormulaAndFunctionEventQueryDefinitionCompute" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          facet: S.String,
+          limit: S.optional(S.Number),
+          sort: S.optional(__S(289, __c9, 1)),
+          source: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MonitorFormulaAndFunctionEventQueryGroupBy" });
+    case 12:
+      return S.Array(__S(3499, __c109, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          compute: __S(3498, __c109, 10),
+          data_source: S.String,
+          group_by: S.optional(__S(3500, __c109, 12)),
+          indexes: S.optional(__S(0, __c0, 0)),
+          name: S.String,
+          search: S.optional(__S(288, __c9, 0)),
+        }),
+      ).annotate({ identifier: "MonitorFormulaAndFunctionEventQueryDefinition" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          aggregator: S.optional(S.String),
+          data_source: S.String,
+          name: S.String,
+          query: S.String,
+        }),
+      ).annotate({ identifier: "MonitorFormulaAndFunctionCostQueryDefinition" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          auto_resolve_days: S.optional(S.Number),
+          enable_flatline_detection: S.optional(S.Boolean),
+          function: S.optional(S.String),
+          min_lower_bound_size: S.optional(S.Number),
+          min_upper_bound_size: S.optional(S.Number),
+          model_bounds_override: S.optional(S.String),
+          model_instructions: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MonitorFormulaAndFunctionDataQualityModelConfiguration" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          warehouse: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MonitorFormulaAndFunctionDataQualitySnowflakeSettings" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          snowflake: S.optional(__S(3504, __c109, 16)),
+        }),
+      ).annotate({ identifier: "MonitorFormulaAndFunctionDataQualityPlatformSettings" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          custom_sql: S.optional(S.String),
+          custom_where: S.optional(S.String),
+          entity_id: S.String,
+          entity_type: S.String,
+          group_by_columns: S.optional(__S(0, __c0, 0)),
+        }),
+      ).annotate({ identifier: "MonitorFormulaAndFunctionDataQualityEntityMetricConfig" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          diff_type: S.String,
+          entity_type: S.String,
+          source: __S(3506, __c109, 18),
+          target: __S(3506, __c109, 18),
+        }),
+      ).annotate({ identifier: "MonitorFormulaAndFunctionDataQualitySourceToTargetConfig" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          consecutive_runs: S.optional(S.Number),
+          crontab_override: S.optional(S.String),
+          custom_sql: S.optional(S.String),
+          custom_where: S.optional(S.String),
+          detection_type: S.optional(S.String),
+          group_by_columns: S.optional(__S(0, __c0, 0)),
+          model_configuration: S.optional(__S(3503, __c109, 15)),
+          model_type_override: S.optional(S.String),
+          platform_settings: S.optional(__S(3505, __c109, 17)),
+          sensitivity: S.optional(S.Number),
+          source_to_target_config: S.optional(__S(3507, __c109, 19)),
+        }),
+      ).annotate({ identifier: "MonitorFormulaAndFunctionDataQualityMonitorOptions" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          data_source: S.String,
+          filter: S.String,
+          group_by: S.optional(__S(0, __c0, 0)),
+          measure: S.String,
+          monitor_options: S.optional(__S(3508, __c109, 20)),
+          name: S.String,
+          run_filter: S.optional(S.String),
+          schema_version: S.optional(S.String),
+          scope: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MonitorFormulaAndFunctionDataQualityQueryDefinition" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          alert_on_every_failure: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "MonitorFormulaAndFunctionDataJobsMonitorOptions" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          job_type: S.String,
+          jobs_query: S.String,
+          monitor_options: S.optional(__S(3510, __c109, 22)),
+          name: S.String,
+          query_dialect: S.String,
+          run_filter: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MonitorFormulaAndFunctionDataJobsQueryDefinition" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          alias: S.optional(S.String),
+          name: S.String,
+        }),
+      ).annotate({ identifier: "MonitorFormulaAndFunctionReferenceTableColumn" });
+    case 25:
+      return S.Array(__S(3512, __c109, 24));
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          columns: S.optional(__S(3513, __c109, 25)),
+          data_source: S.String,
+          name: S.optional(S.String),
+          query_filter: S.optional(S.String),
+          table_name: S.String,
+        }),
+      ).annotate({ identifier: "MonitorFormulaAndFunctionReferenceTableQueryDefinition" });
+    case 27:
+      return S.Union([__S(3501, __c109, 13), __S(3514, __c109, 26)]);
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          aggregator: S.optional(S.String),
+          data_source: S.String,
+          name: S.optional(S.String),
+          query: S.String,
+        }),
+      ).annotate({ identifier: "MonitorFormulaAndFunctionMetricsQueryDefinition" });
+    case 29:
+      return S.Union([__S(3501, __c109, 13), __S(3516, __c109, 28)]);
+    case 30:
+      return S.Array(__S(3498, __c109, 10));
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          augment_attribute: S.String,
+          base_attribute: S.String,
+          join_type: S.String,
+        }),
+      ).annotate({ identifier: "MonitorFormulaAndFunctionAggregateQueryJoinCondition" });
   }
 }
-function __c93(j: number): any {
+function __c110(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          augment_query: __S(3515, __c109, 27),
+          base_query: __S(3517, __c109, 29),
+          compute: __S(3518, __c109, 30),
+          data_source: S.String,
+          group_by: __S(3500, __c109, 12),
+          join_condition: __S(3519, __c109, 31),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MonitorFormulaAndFunctionAggregateAugmentedQueryDefinition" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          base_attribute: S.String,
+          exclude: S.optional(S.Boolean),
+          filter_attribute: S.String,
+        }),
+      ).annotate({ identifier: "MonitorFormulaAndFunctionAggregateQueryFilter" });
+    case 2:
+      return S.Array(__S(3521, __c110, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          base_query: __S(3517, __c109, 29),
+          compute: S.optional(__S(3518, __c109, 30)),
+          data_source: S.String,
+          filter_query: __S(3515, __c109, 27),
+          filters: __S(3522, __c110, 2),
+          group_by: S.optional(__S(3500, __c109, 12)),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MonitorFormulaAndFunctionAggregateFilteredQueryDefinition" });
+    case 4:
+      return S.Union([
+        __S(3501, __c109, 13),
+        __S(3502, __c109, 14),
+        __S(3509, __c109, 21),
+        __S(3511, __c109, 23),
+        __S(3520, __c110, 0),
+        __S(3523, __c110, 3),
+        __S(3502, __c109, 14),
+      ]);
+    case 5:
+      return S.Array(__S(3524, __c110, 4));
+  }
+}
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17329,7 +20670,7 @@ function __c93(j: number): any {
       ).annotate({ identifier: "IdpResponse" });
   }
 }
-function __c94(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17343,18 +20684,18 @@ function __c94(j: number): any {
       ).annotate({ identifier: "AuthenticationValidationResponse" });
   }
 }
-function __c95(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           monitor_id: S.Number.pipe(T.Label()),
-          assets: S.optional(__S(2945, __c92, 1)),
+          assets: S.optional(__S(3489, __c109, 1)),
           draft_status: S.optional(S.String),
-          matching_downtimes: S.optional(__S(2849, __c89, 1)),
+          matching_downtimes: S.optional(__S(3425, __c107, 1)),
           message: S.optional(S.String),
           name: S.optional(S.String),
-          options: S.optional(__S(2816, __c88, 0)),
+          options: S.optional(__S(3392, __c106, 0)),
           priority: S.optional(S.NullOr(S.Number)),
           query: S.String,
           restricted_roles: S.optional(S.NullOr(__S(0, __c0, 0))),
@@ -17366,17 +20707,17 @@ function __c95(j: number): any {
       ).annotate({ identifier: "ValidateExistingMonitorRequest" });
   }
 }
-function __c96(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          assets: S.optional(__S(2945, __c92, 1)),
+          assets: S.optional(__S(3489, __c109, 1)),
           draft_status: S.optional(S.String),
-          matching_downtimes: S.optional(__S(2849, __c89, 1)),
+          matching_downtimes: S.optional(__S(3425, __c107, 1)),
           message: S.optional(S.String),
           name: S.optional(S.String),
-          options: S.optional(__S(2816, __c88, 0)),
+          options: S.optional(__S(3392, __c106, 0)),
           priority: S.optional(S.NullOr(S.Number)),
           query: S.String,
           restricted_roles: S.optional(S.NullOr(__S(0, __c0, 0))),
@@ -17386,46 +20727,139 @@ function __c96(j: number): any {
       ).annotate({ identifier: "ValidateMonitorRequest" });
   }
 }
-function __c97(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(__S(3712, __c116, 0));
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          attributes: S.Unknown,
-          type: S.String,
+          cells: __S(3680, __c115, 0),
+          metadata: S.optional(__S(3756, __c117, 12)),
+          name: S.String,
+          status: S.optional(S.String),
+          template_variables: S.optional(S.NullOr(__S(3761, __c117, 17))),
+          time: __S(3749, __c117, 5),
         }),
-      ).annotate({ identifier: "NotebookCellCreateRequest" });
-    case 1:
-      return S.Array(__S(3104, __c97, 0));
+      ).annotate({ identifier: "NotebookCreateDataAttributes" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          cells: __S(3105, __c97, 1),
-          metadata: S.optional(__S(3136, __c98, 0)),
-          name: S.String,
-          status: S.optional(S.String),
-          template_variables: S.optional(S.NullOr(__S(3138, __c98, 2))),
-          time: S.Unknown,
-        }),
-      ).annotate({ identifier: "NotebookCreateDataAttributes" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          attributes: __S(3106, __c97, 2),
+          attributes: __S(3681, __c115, 1),
           type: S.String,
         }),
       ).annotate({ identifier: "NotebookCreateData" });
-    case 4:
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(3107, __c97, 3),
+          data: __S(3682, __c115, 2),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/notebooks", code: 200 })),
       ).annotate({ identifier: "CreateNotebookRequest" });
   }
 }
-function __c98(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          attributes: __S(3755, __c117, 11),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "NotebookCellCreateRequest" });
+  }
+}
+function __c117(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          text: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "NotebookMarkdownCellDefinition" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          definition: __S(3744, __c117, 0),
+        }),
+      ).annotate({ identifier: "NotebookMarkdownCellAttributes" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          keys: __S(0, __c0, 0),
+          tags: __S(0, __c0, 0),
+        }),
+      ).annotate({ identifier: "NotebookSplitBy" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          live_span: S.String,
+        }),
+      ).annotate({ identifier: "NotebookRelativeTime" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          end: S.String,
+          live: S.optional(S.Boolean),
+          start: S.String,
+        }),
+      ).annotate({ identifier: "NotebookAbsoluteTime" });
+    case 5:
+      return S.Union([__S(3747, __c117, 3), __S(3748, __c117, 4)]);
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          definition: __S(496, __c15, 16),
+          graph_size: S.optional(S.String),
+          split_by: S.optional(__S(3746, __c117, 2)),
+          time: S.optional(S.NullOr(__S(3749, __c117, 5))),
+        }),
+      ).annotate({ identifier: "NotebookTimeseriesCellAttributes" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          definition: __S(467, __c14, 19),
+          graph_size: S.optional(S.String),
+          split_by: S.optional(__S(3746, __c117, 2)),
+          time: S.optional(S.NullOr(__S(3749, __c117, 5))),
+        }),
+      ).annotate({ identifier: "NotebookToplistCellAttributes" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          definition: __S(489, __c15, 9),
+          graph_size: S.optional(S.String),
+          split_by: S.optional(__S(3746, __c117, 2)),
+          time: S.optional(S.NullOr(__S(3749, __c117, 5))),
+        }),
+      ).annotate({ identifier: "NotebookHeatMapCellAttributes" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          definition: __S(479, __c14, 31),
+          graph_size: S.optional(S.String),
+          split_by: S.optional(__S(3746, __c117, 2)),
+          time: S.optional(S.NullOr(__S(3749, __c117, 5))),
+        }),
+      ).annotate({ identifier: "NotebookDistributionCellAttributes" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          definition: __S(490, __c15, 10),
+          graph_size: S.optional(S.String),
+          time: S.optional(S.NullOr(__S(3749, __c117, 5))),
+        }),
+      ).annotate({ identifier: "NotebookLogStreamCellAttributes" });
+    case 11:
+      return S.Union([
+        __S(3745, __c117, 1),
+        __S(3750, __c117, 6),
+        __S(3751, __c117, 7),
+        __S(3752, __c117, 8),
+        __S(3753, __c117, 9),
+        __S(3754, __c117, 10),
+      ]);
+    case 12:
       return S.suspend(() =>
         S.Struct({
           is_template: S.optional(S.Boolean),
@@ -17433,12 +20867,29 @@ function __c98(j: number): any {
           type: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "NotebookMetadata" });
-    case 1:
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          data_source: S.String,
+          group_by: __S(481, __c15, 1),
+          search: __S(288, __c9, 0),
+        }),
+      ).annotate({ identifier: "NotebookTemplateVariableAvailableValuesQueryLogRumSpans" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          data_source: S.String,
+          query: S.String,
+        }),
+      ).annotate({ identifier: "NotebookTemplateVariableAvailableValuesQueryMetrics" });
+    case 15:
+      return S.Union([__S(3757, __c117, 13), __S(3758, __c117, 14)]);
+    case 16:
       return S.suspend(() =>
         S.Struct({
           available_values: S.optional(S.NullOr(__S(0, __c0, 0))),
-          available_values_query: S.optional(S.Unknown),
-          data_source_mappings: S.optional(__S(128, __c4, 0)),
+          available_values_query: S.optional(__S(3759, __c117, 15)),
+          data_source_mappings: S.optional(__S(96, __c3, 0)),
           default: S.optional(S.NullOr(S.String)),
           defaults: S.optional(__S(0, __c0, 0)),
           name: S.String,
@@ -17447,9 +20898,9 @@ function __c98(j: number): any {
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "NotebookTemplateVariable" });
-    case 2:
-      return S.Array(__S(3137, __c98, 1));
-    case 3:
+    case 17:
+      return S.Array(__S(3760, __c117, 16));
+    case 18:
       return S.suspend(() =>
         S.Struct({
           created_at: S.optional(S.String),
@@ -17463,38 +20914,38 @@ function __c98(j: number): any {
           verified: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "NotebookAuthor" });
-    case 4:
+    case 19:
       return S.suspend(() =>
         S.Struct({
-          attributes: S.Unknown,
+          attributes: __S(3755, __c117, 11),
           id: S.String,
           type: S.String,
         }),
       ).annotate({ identifier: "NotebookCellResponse" });
-    case 5:
-      return S.Array(__S(3140, __c98, 4));
+    case 20:
+      return S.Array(__S(3763, __c117, 19));
   }
 }
-function __c99(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          author: S.optional(__S(3139, __c98, 3)),
-          cells: __S(3141, __c98, 5),
+          author: S.optional(__S(3762, __c117, 18)),
+          cells: __S(3764, __c117, 20),
           created: S.optional(S.String),
-          metadata: S.optional(__S(3136, __c98, 0)),
+          metadata: S.optional(__S(3756, __c117, 12)),
           modified: S.optional(S.String),
           name: S.String,
           status: S.optional(S.String),
-          template_variables: S.optional(S.NullOr(__S(3138, __c98, 2))),
-          time: S.Unknown,
+          template_variables: S.optional(S.NullOr(__S(3761, __c117, 17))),
+          time: __S(3749, __c117, 5),
         }),
       ).annotate({ identifier: "NotebookResponseDataAttributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          attributes: __S(3168, __c99, 0),
+          attributes: __S(3776, __c118, 0),
           id: S.Number,
           type: S.String,
         }),
@@ -17502,12 +20953,12 @@ function __c99(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(3169, __c99, 1)),
+          data: S.optional(__S(3777, __c118, 1)),
         }),
       ).annotate({ identifier: "NotebookResponse" });
   }
 }
-function __c100(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17524,7 +20975,7 @@ function __c100(j: number): any {
       ).annotate({ identifier: "CreatePagerDutyIntegrationServiceRequest" });
   }
 }
-function __c101(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17534,13 +20985,13 @@ function __c101(j: number): any {
       ).annotate({ identifier: "PagerDutyServiceName" });
   }
 }
-function __c102(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           description: S.String,
-          metadata: S.optional(__S(1152, __c36, 0)),
+          metadata: S.optional(__S(1632, __c51, 0)),
           name: S.String,
           tags: __S(0, __c0, 0),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/synthetics/private-locations", code: 200 })),
@@ -17549,13 +21000,13 @@ function __c102(j: number): any {
       return S.suspend(() =>
         S.Struct({
           config: S.optional(S.Unknown),
-          private_location: S.optional(__S(3299, __c103, 3)),
-          result_encryption: S.optional(__S(3296, __c103, 0)),
+          private_location: S.optional(__S(3907, __c122, 3)),
+          result_encryption: S.optional(__S(3904, __c122, 0)),
         }),
       ).annotate({ identifier: "SyntheticsPrivateLocationCreationResponse" });
   }
 }
-function __c103(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17573,8 +21024,8 @@ function __c103(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          authentication: S.optional(__S(3296, __c103, 0)),
-          config_decryption: S.optional(__S(3297, __c103, 1)),
+          authentication: S.optional(__S(3904, __c122, 0)),
+          config_decryption: S.optional(__S(3905, __c122, 1)),
         }),
       ).annotate({ identifier: "SyntheticsPrivateLocationSecrets" });
     case 3:
@@ -17582,15 +21033,15 @@ function __c103(j: number): any {
         S.Struct({
           description: S.String,
           id: S.optional(S.String),
-          metadata: S.optional(__S(1152, __c36, 0)),
+          metadata: S.optional(__S(1632, __c51, 0)),
           name: S.String,
-          secrets: S.optional(__S(3298, __c103, 2)),
+          secrets: S.optional(__S(3906, __c122, 2)),
           tags: __S(0, __c0, 0),
         }),
       ).annotate({ identifier: "SyntheticsPrivateLocation" });
   }
 }
-function __c104(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17599,20 +21050,20 @@ function __c104(j: number): any {
           dashboard_type: S.String,
           embeddable_domains: S.optional(__S(0, __c0, 0)),
           expiration: S.optional(S.NullOr(S.String)),
-          global_time: S.optional(__S(3392, __c106, 0)),
+          global_time: S.optional(__S(4000, __c125, 0)),
           global_time_selectable_enabled: S.optional(S.NullOr(S.Boolean)),
-          invitees: S.optional(__S(3361, __c105, 1)),
-          selectable_template_vars: S.optional(S.NullOr(__S(3394, __c106, 2))),
+          invitees: S.optional(__S(3969, __c124, 1)),
+          selectable_template_vars: S.optional(S.NullOr(__S(4002, __c125, 2))),
           share_list: S.optional(S.NullOr(__S(0, __c0, 0))),
           share_type: S.optional(S.NullOr(S.String)),
           status: S.optional(S.String),
           title: S.optional(S.String),
-          viewing_preferences: S.optional(__S(3395, __c106, 3)),
+          viewing_preferences: S.optional(__S(4003, __c125, 3)),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/dashboard/public", code: 200 })),
       ).annotate({ identifier: "CreatePublicDashboardRequest" });
   }
 }
-function __c105(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17622,10 +21073,10 @@ function __c105(j: number): any {
         }),
       ).annotate({ identifier: "SharedDashboardInviteesItemsInput" });
     case 1:
-      return S.Array(__S(3360, __c105, 0));
+      return S.Array(__S(3968, __c124, 0));
   }
 }
-function __c106(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17644,7 +21095,7 @@ function __c106(j: number): any {
         }),
       ).annotate({ identifier: "SelectableTemplateVariableItems" });
     case 2:
-      return S.Array(__S(3393, __c106, 1));
+      return S.Array(__S(4001, __c125, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -17668,39 +21119,39 @@ function __c106(j: number): any {
         }),
       ).annotate({ identifier: "SharedDashboardInviteesItems" });
     case 6:
-      return S.Array(__S(3397, __c106, 5));
+      return S.Array(__S(4005, __c125, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          author: S.optional(__S(3396, __c106, 4)),
+          author: S.optional(__S(4004, __c125, 4)),
           created: S.optional(S.String),
           dashboard_id: S.String,
           dashboard_type: S.String,
           embeddable_domains: S.optional(__S(0, __c0, 0)),
           expiration: S.optional(S.NullOr(S.String)),
-          global_time: S.optional(__S(3392, __c106, 0)),
+          global_time: S.optional(__S(4000, __c125, 0)),
           global_time_selectable_enabled: S.optional(S.NullOr(S.Boolean)),
-          invitees: S.optional(__S(3398, __c106, 6)),
+          invitees: S.optional(__S(4006, __c125, 6)),
           last_accessed: S.optional(S.NullOr(S.String)),
           public_url: S.optional(S.String),
-          selectable_template_vars: S.optional(S.NullOr(__S(3394, __c106, 2))),
+          selectable_template_vars: S.optional(S.NullOr(__S(4002, __c125, 2))),
           share_list: S.optional(S.NullOr(__S(0, __c0, 0))),
           share_type: S.optional(S.NullOr(S.String)),
           status: S.optional(S.String),
           title: S.optional(S.String),
           token: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          viewing_preferences: S.optional(__S(3395, __c106, 3)),
+          viewing_preferences: S.optional(__S(4003, __c125, 3)),
         }),
       ).annotate({ identifier: "SharedDashboard" });
   }
 }
-function __c107(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           account_name: S.String.pipe(T.Label()),
-          display: S.optional(__S(3456, __c108, 0)),
+          display: S.optional(__S(4064, __c127, 0)),
           name: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -17712,7 +21163,7 @@ function __c107(j: number): any {
       ).annotate({ identifier: "CreateSlackIntegrationChannelRequest" });
   }
 }
-function __c108(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17727,26 +21178,26 @@ function __c108(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          display: S.optional(__S(3456, __c108, 0)),
+          display: S.optional(__S(4064, __c127, 0)),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "SlackIntegrationChannel" });
   }
 }
-function __c109(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.NullOr(S.String)),
           groups: S.optional(__S(0, __c0, 0)),
-          monitor_ids: S.optional(__S(96, __c3, 0)),
+          monitor_ids: S.optional(__S(128, __c4, 0)),
           name: S.String,
-          query: S.optional(__S(3552, __c111, 0)),
-          sli_specification: S.optional(S.Unknown),
+          query: S.optional(__S(4160, __c130, 0)),
+          sli_specification: S.optional(__S(4171, __c130, 11)),
           tags: S.optional(__S(0, __c0, 0)),
           target_threshold: S.optional(S.Number),
-          thresholds: __S(3553, __c111, 1),
+          thresholds: __S(4172, __c130, 12),
           timeframe: S.optional(S.String),
           type: S.String,
           warning_threshold: S.optional(S.Number),
@@ -17754,43 +21205,43 @@ function __c109(j: number): any {
       ).annotate({ identifier: "CreateSLORequest" });
   }
 }
-function __c110(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           created_at: S.optional(S.Number),
-          creator: S.optional(__S(672, __c21, 0)),
+          creator: S.optional(__S(1152, __c36, 0)),
           description: S.optional(S.NullOr(S.String)),
           groups: S.optional(__S(0, __c0, 0)),
           id: S.optional(S.String),
           modified_at: S.optional(S.Number),
-          monitor_ids: S.optional(__S(96, __c3, 0)),
+          monitor_ids: S.optional(__S(128, __c4, 0)),
           monitor_tags: S.optional(__S(0, __c0, 0)),
           name: S.String,
-          query: S.optional(__S(3552, __c111, 0)),
-          sli_specification: S.optional(S.Unknown),
+          query: S.optional(__S(4160, __c130, 0)),
+          sli_specification: S.optional(__S(4171, __c130, 11)),
           tags: S.optional(__S(0, __c0, 0)),
           target_threshold: S.optional(S.Number),
-          thresholds: __S(3553, __c111, 1),
+          thresholds: __S(4172, __c130, 12),
           timeframe: S.optional(S.String),
           type: S.String,
           warning_threshold: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ServiceLevelObjective" });
     case 1:
-      return S.Array(__S(3520, __c110, 0));
+      return S.Array(__S(4128, __c129, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(3521, __c110, 1)),
+          data: S.optional(__S(4129, __c129, 1)),
           errors: S.optional(__S(0, __c0, 0)),
-          metadata: S.optional(__S(3617, __c113, 1)),
+          metadata: S.optional(__S(4225, __c132, 1)),
         }),
       ).annotate({ identifier: "SLOListResponse" });
   }
 }
-function __c111(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17800,10 +21251,68 @@ function __c111(j: number): any {
         }),
       ).annotate({ identifier: "ServiceLevelObjectiveQuery" });
     case 1:
-      return S.Array(__S(3584, __c112, 0));
+      return S.suspend(() =>
+        S.Struct({
+          formula: S.String,
+        }),
+      ).annotate({ identifier: "SLOFormula" });
+    case 2:
+      return S.Array(__S(4161, __c130, 1));
+    case 3:
+      return S.Array(__S(320, __c10, 0));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          formulas: __S(4162, __c130, 2),
+          queries: __S(4163, __c130, 3),
+        }),
+      ).annotate({ identifier: "SLOTimeSliceQuery" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          comparator: S.String,
+          query: __S(4164, __c130, 4),
+          query_interval_seconds: S.optional(S.Number),
+          threshold: S.Number,
+        }),
+      ).annotate({ identifier: "SLOTimeSliceCondition" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          time_slice: __S(4165, __c130, 5),
+        }),
+      ).annotate({ identifier: "SLOTimeSliceSpec" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          good_events_formula: __S(4161, __c130, 1),
+          queries: __S(4163, __c130, 3),
+          total_events_formula: __S(4161, __c130, 1),
+        }),
+      ).annotate({ identifier: "SLOCountDefinitionWithTotalEventsFormula" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          bad_events_formula: __S(4161, __c130, 1),
+          good_events_formula: __S(4161, __c130, 1),
+          queries: __S(4163, __c130, 3),
+        }),
+      ).annotate({ identifier: "SLOCountDefinitionWithBadEventsFormula" });
+    case 9:
+      return S.Union([__S(4167, __c130, 7), __S(4168, __c130, 8)]);
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          count: __S(4169, __c130, 9),
+        }),
+      ).annotate({ identifier: "SLOCountSpec" });
+    case 11:
+      return S.Union([__S(4166, __c130, 6), __S(4170, __c130, 10)]);
+    case 12:
+      return S.Array(__S(4192, __c131, 0));
   }
 }
-function __c112(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17817,7 +21326,7 @@ function __c112(j: number): any {
       ).annotate({ identifier: "SLOThreshold" });
   }
 }
-function __c113(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17829,12 +21338,12 @@ function __c113(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          page: S.optional(__S(3616, __c113, 0)),
+          page: S.optional(__S(4224, __c132, 0)),
         }),
       ).annotate({ identifier: "SLOListResponseMetadata" });
   }
 }
-function __c114(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17853,29 +21362,29 @@ function __c114(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          attributes: S.optional(__S(3648, __c114, 0)),
+          attributes: S.optional(__S(4256, __c133, 0)),
           type: S.String,
         }),
       ).annotate({ identifier: "SLOCorrectionCreateData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(3649, __c114, 1)),
+          data: S.optional(__S(4257, __c133, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/slo/correction", code: 200 })),
       ).annotate({ identifier: "CreateSLOCorrectionRequest" });
   }
 }
-function __c115(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(3714, __c116, 2)),
+          data: S.optional(__S(4322, __c135, 2)),
         }),
       ).annotate({ identifier: "SLOCorrectionResponse" });
   }
 }
-function __c116(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17890,12 +21399,12 @@ function __c116(j: number): any {
         S.Struct({
           category: S.optional(S.String),
           created_at: S.optional(S.NullOr(S.Number)),
-          creator: S.optional(__S(672, __c21, 0)),
+          creator: S.optional(__S(1152, __c36, 0)),
           description: S.optional(S.String),
           duration: S.optional(S.NullOr(S.Number)),
           end: S.optional(S.NullOr(S.Number)),
           modified_at: S.optional(S.NullOr(S.Number)),
-          modifier: S.optional(S.NullOr(__S(3712, __c116, 0))),
+          modifier: S.optional(S.NullOr(__S(4320, __c135, 0))),
           rrule: S.optional(S.NullOr(S.String)),
           slo_id: S.optional(S.NullOr(S.String)),
           slo_query: S.optional(S.NullOr(S.String)),
@@ -17906,23 +21415,23 @@ function __c116(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          attributes: S.optional(__S(3713, __c116, 1)),
+          attributes: S.optional(__S(4321, __c135, 1)),
           id: S.optional(S.String),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "SLOCorrection" });
   }
 }
-function __c117(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          config: __S(3777, __c118, 1),
+          config: __S(4389, __c137, 5),
           locations: __S(0, __c0, 0),
           message: S.String,
           name: S.String,
-          options: __S(3969, __c124, 1),
+          options: __S(4609, __c144, 1),
           status: S.optional(S.String),
           subtype: S.optional(S.String),
           tags: S.optional(__S(0, __c0, 0)),
@@ -17931,23 +21440,62 @@ function __c117(j: number): any {
       ).annotate({ identifier: "CreateSyntheticsAPITestRequest" });
   }
 }
-function __c118(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          allowFailure: S.optional(S.Boolean),
+          assertions: __S(4588, __c143, 12),
+          exitIfSucceed: S.optional(S.Boolean),
+          extractedValues: S.optional(__S(4641, __c145, 1)),
+          extractedValuesFromScript: S.optional(S.String),
+          isCritical: S.optional(S.Boolean),
+          name: S.String,
+          request: __S(4594, __c143, 18),
+          retry: S.optional(__S(4448, __c139, 0)),
+          subtype: S.String,
+        }),
+      ).annotate({ identifier: "SyntheticsAPITestStepInput" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          assertions: S.optional(__S(3936, __c123, 0)),
-          configVariables: S.optional(__S(3809, __c119, 1)),
-          request: S.optional(__S(3942, __c123, 6)),
-          steps: S.optional(__S(3776, __c118, 0)),
+          name: S.String,
+          subtype: S.String,
+          value: S.Number,
+        }),
+      ).annotate({ identifier: "SyntheticsAPIWaitStepInput" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          allowFailure: S.optional(S.Boolean),
+          alwaysExecute: S.optional(S.Boolean),
+          exitIfSucceed: S.optional(S.Boolean),
+          extractedValuesFromScript: S.optional(S.String),
+          isCritical: S.optional(S.Boolean),
+          name: S.String,
+          retry: S.optional(__S(4448, __c139, 0)),
+          subtestPublicId: S.String,
+          subtype: S.String,
+        }),
+      ).annotate({ identifier: "SyntheticsAPISubtestStepInput" });
+    case 3:
+      return S.Union([__S(4384, __c137, 0), __S(4385, __c137, 1), __S(4386, __c137, 2)]);
+    case 4:
+      return S.Array(__S(4387, __c137, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          assertions: S.optional(__S(4588, __c143, 12)),
+          configVariables: S.optional(__S(4417, __c138, 1)),
+          request: S.optional(__S(4594, __c143, 18)),
+          steps: S.optional(__S(4388, __c137, 4)),
           variablesFromScript: S.optional(S.String),
         }),
       ).annotate({ identifier: "SyntheticsAPITestConfigInput" });
   }
 }
-function __c119(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17961,10 +21509,10 @@ function __c119(j: number): any {
         }),
       ).annotate({ identifier: "SyntheticsConfigVariable" });
     case 1:
-      return S.Array(__S(3808, __c119, 0));
+      return S.Array(__S(4416, __c138, 0));
   }
 }
-function __c120(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17975,7 +21523,7 @@ function __c120(j: number): any {
       ).annotate({ identifier: "SyntheticsTestOptionsRetry" });
   }
 }
-function __c121(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18001,27 +21549,222 @@ function __c121(j: number): any {
         }),
       ).annotate({ identifier: "SyntheticsTestOptionsSchedulingTimeframe" });
     case 3:
-      return S.Array(__S(3874, __c121, 2));
+      return S.Array(__S(4482, __c140, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          timeframes: __S(3875, __c121, 3),
+          timeframes: __S(4483, __c140, 3),
           timezone: S.String,
         }),
       ).annotate({ identifier: "SyntheticsTestOptionsScheduling" });
   }
 }
-function __c122(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c123(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          type: S.optional(S.String),
+          username: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SyntheticsBasicAuthWeb" });
     case 1:
+      return S.suspend(() =>
+        S.Struct({
+          accessKey: S.String,
+          region: S.optional(S.String),
+          secretKey: S.String.pipe(T.SensitiveValue({})),
+          serviceName: S.optional(S.String),
+          sessionToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "SyntheticsBasicAuthSigv4" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          domain: S.optional(S.String),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          type: S.String,
+          username: S.optional(S.String),
+          workstation: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SyntheticsBasicAuthNTLM" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          password: S.String.pipe(T.SensitiveValue({})),
+          type: S.String,
+          username: S.String,
+        }),
+      ).annotate({ identifier: "SyntheticsBasicAuthDigest" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          accessTokenUrl: S.String,
+          audience: S.optional(S.String),
+          clientId: S.String,
+          clientSecret: S.String.pipe(T.SensitiveValue({})),
+          resource: S.optional(S.String),
+          scope: S.optional(S.String),
+          tokenApiAuthentication: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "SyntheticsBasicAuthOauthClient" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          accessTokenUrl: S.String,
+          audience: S.optional(S.String),
+          clientId: S.optional(S.String),
+          clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          password: S.String.pipe(T.SensitiveValue({})),
+          resource: S.optional(S.String),
+          scope: S.optional(S.String),
+          tokenApiAuthentication: S.String,
+          type: S.String,
+          username: S.String,
+        }),
+      ).annotate({ identifier: "SyntheticsBasicAuthOauthROP" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          exp: S.optional(S.Boolean),
+          iat: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "SyntheticsBasicAuthJWTAddClaims" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          addClaims: S.optional(__S(4550, __c142, 6)),
+          algorithm: S.String,
+          expiresIn: S.optional(S.Number),
+          header: S.optional(S.String),
+          payload: S.String,
+          secret: S.String.pipe(T.SensitiveValue({})),
+          tokenPrefix: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "SyntheticsBasicAuthJWT" });
+    case 8:
+      return S.Union([
+        __S(4544, __c142, 0),
+        __S(4545, __c142, 1),
+        __S(4546, __c142, 2),
+        __S(4547, __c142, 3),
+        __S(4548, __c142, 4),
+        __S(4549, __c142, 5),
+        __S(4551, __c142, 7),
+      ]);
+  }
+}
+function __c143(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([S.Number, S.String]);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          operator: S.String,
+          property: S.optional(S.String),
+          target: __S(4576, __c143, 0),
+          timingsScope: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "SyntheticsAssertionTarget" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          operator: S.String,
+          target: __S(4576, __c143, 0),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "SyntheticsAssertionBodyHashTarget" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          elementsOperator: S.optional(S.String),
+          jsonPath: S.optional(S.String),
+          operator: S.optional(S.String),
+          targetValue: S.optional(__S(4576, __c143, 0)),
+        }),
+      ).annotate({ identifier: "SyntheticsAssertionJSONPathTargetTarget" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          operator: S.String,
+          property: S.optional(S.String),
+          target: S.optional(__S(4579, __c143, 3)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "SyntheticsAssertionJSONPathTarget" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          jsonSchema: S.optional(S.String),
+          metaSchema: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SyntheticsAssertionJSONSchemaTargetTarget" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          operator: S.String,
+          target: S.optional(__S(4581, __c143, 5)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "SyntheticsAssertionJSONSchemaTarget" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          operator: S.optional(S.String),
+          targetValue: S.optional(__S(4576, __c143, 0)),
+          xPath: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SyntheticsAssertionXPathTargetTarget" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          operator: S.String,
+          property: S.optional(S.String),
+          target: S.optional(__S(4583, __c143, 7)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "SyntheticsAssertionXPathTarget" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "SyntheticsAssertionJavascript" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          operator: S.String,
+          target: __S(256, __c8, 0),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "SyntheticsAssertionMCPServerCapabilitiesTarget" });
+    case 11:
+      return S.Union([
+        __S(4577, __c143, 1),
+        __S(4578, __c143, 2),
+        __S(4580, __c143, 4),
+        __S(4582, __c143, 6),
+        __S(4584, __c143, 8),
+        __S(4585, __c143, 9),
+        __S(4586, __c143, 10),
+        __S(352, __c11, 0),
+      ]);
+    case 12:
+      return S.Array(__S(4587, __c143, 11));
+    case 13:
       return S.suspend(() =>
         S.Struct({
           content: S.optional(S.String),
@@ -18029,14 +21772,14 @@ function __c123(j: number): any {
           updatedAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "SyntheticsTestRequestCertificateItem" });
-    case 2:
+    case 14:
       return S.suspend(() =>
         S.Struct({
-          cert: S.optional(__S(3937, __c123, 1)),
-          key: S.optional(__S(3937, __c123, 1)),
+          cert: S.optional(__S(4589, __c143, 13)),
+          key: S.optional(__S(4589, __c143, 13)),
         }),
       ).annotate({ identifier: "SyntheticsTestRequestCertificate" });
-    case 3:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           bucketKey: S.optional(S.String),
@@ -18048,61 +21791,61 @@ function __c123(j: number): any {
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "SyntheticsTestRequestBodyFile" });
-    case 4:
-      return S.Array(__S(3939, __c123, 3));
-    case 5:
+    case 16:
+      return S.Array(__S(4591, __c143, 15));
+    case 17:
       return S.suspend(() =>
         S.Struct({
-          headers: S.optional(__S(128, __c4, 0)),
+          headers: S.optional(__S(96, __c3, 0)),
           url: S.String,
         }),
       ).annotate({ identifier: "SyntheticsTestRequestProxy" });
-    case 6:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           allow_insecure: S.optional(S.Boolean),
-          basicAuth: S.optional(S.Unknown),
+          basicAuth: S.optional(__S(4552, __c142, 8)),
           body: S.optional(S.String),
           bodyType: S.optional(S.String),
           callType: S.optional(S.String),
-          certificate: S.optional(__S(3938, __c123, 2)),
+          certificate: S.optional(__S(4590, __c143, 14)),
           certificateDomains: S.optional(__S(0, __c0, 0)),
           checkCertificateRevocation: S.optional(S.Boolean),
           compressedJsonDescriptor: S.optional(S.String),
           compressedProtoFile: S.optional(S.String),
           disableAiaIntermediateFetching: S.optional(S.Boolean),
           dnsServer: S.optional(S.String),
-          dnsServerPort: S.optional(S.Unknown),
-          files: S.optional(__S(3940, __c123, 4)),
+          dnsServerPort: S.optional(__S(4576, __c143, 0)),
+          files: S.optional(__S(4592, __c143, 16)),
           follow_redirects: S.optional(S.Boolean),
-          form: S.optional(__S(128, __c4, 0)),
-          headers: S.optional(__S(128, __c4, 0)),
+          form: S.optional(__S(96, __c3, 0)),
+          headers: S.optional(__S(96, __c3, 0)),
           host: S.optional(S.String),
           httpVersion: S.optional(S.String),
           ignore_certificate_validation: S.optional(S.Boolean),
           isMessageBase64Encoded: S.optional(S.Boolean),
           mcpProtocolVersion: S.optional(S.String),
           message: S.optional(S.String),
-          metadata: S.optional(__S(128, __c4, 0)),
+          metadata: S.optional(__S(96, __c3, 0)),
           method: S.optional(S.String),
           noSavingResponseBody: S.optional(S.Boolean),
           numberOfPackets: S.optional(S.Number),
           persistCookies: S.optional(S.Boolean),
-          port: S.optional(S.Unknown),
-          proxy: S.optional(__S(3941, __c123, 5)),
+          port: S.optional(__S(4576, __c143, 0)),
+          proxy: S.optional(__S(4593, __c143, 17)),
           query: S.optional(S.Unknown),
           servername: S.optional(S.String),
           service: S.optional(S.String),
           shouldTrackHops: S.optional(S.Boolean),
           timeout: S.optional(S.Number),
-          toolArgs: S.optional(__S(3904, __c122, 0)),
+          toolArgs: S.optional(__S(4512, __c141, 0)),
           toolName: S.optional(S.String),
           url: S.optional(S.String),
         }),
       ).annotate({ identifier: "SyntheticsTestRequest" });
   }
 }
-function __c124(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18121,7 +21864,7 @@ function __c124(j: number): any {
           blockedRequestPatterns: S.optional(__S(0, __c0, 0)),
           captureNetworkPayloads: S.optional(S.Boolean),
           checkCertificateRevocation: S.optional(S.Boolean),
-          ci: S.optional(__S(3872, __c121, 0)),
+          ci: S.optional(__S(4480, __c140, 0)),
           device_ids: S.optional(__S(0, __c0, 0)),
           disableAiaIntermediateFetching: S.optional(S.Boolean),
           disableCors: S.optional(S.Boolean),
@@ -18136,41 +21879,95 @@ function __c124(j: number): any {
           min_failure_duration: S.optional(S.Number),
           min_location_failed: S.optional(S.Number),
           monitor_name: S.optional(S.String),
-          monitor_options: S.optional(__S(3873, __c121, 1)),
+          monitor_options: S.optional(__S(4481, __c140, 1)),
           monitor_priority: S.optional(S.Number),
           noScreenshot: S.optional(S.Boolean),
           restricted_roles: S.optional(__S(0, __c0, 0)),
-          retry: S.optional(__S(3840, __c120, 0)),
-          rumSettings: S.optional(__S(3968, __c124, 0)),
-          scheduling: S.optional(__S(3876, __c121, 4)),
+          retry: S.optional(__S(4448, __c139, 0)),
+          rumSettings: S.optional(__S(4608, __c144, 0)),
+          scheduling: S.optional(__S(4484, __c140, 4)),
           tick_every: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SyntheticsTestOptions" });
   }
 }
-function __c125(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
-    case 1:
       return S.suspend(() =>
         S.Struct({
-          assertions: S.optional(__S(3936, __c123, 0)),
-          configVariables: S.optional(__S(3809, __c119, 1)),
-          request: S.optional(__S(3942, __c123, 6)),
-          steps: S.optional(__S(4000, __c125, 0)),
-          variablesFromScript: S.optional(S.String),
+          field: S.optional(S.String),
+          name: S.optional(S.String),
+          parser: S.optional(__S(1664, __c52, 0)),
+          secure: S.optional(S.Boolean),
+          type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SyntheticsAPITestConfig" });
+      ).annotate({ identifier: "SyntheticsParsingOptions" });
+    case 1:
+      return S.Array(__S(4640, __c145, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          config: __S(4001, __c125, 1),
+          allowFailure: S.optional(S.Boolean),
+          assertions: __S(4588, __c143, 12),
+          exitIfSucceed: S.optional(S.Boolean),
+          extractedValues: S.optional(__S(4641, __c145, 1)),
+          extractedValuesFromScript: S.optional(S.String),
+          id: S.optional(S.String),
+          isCritical: S.optional(S.Boolean),
+          name: S.String,
+          request: __S(4594, __c143, 18),
+          retry: S.optional(__S(4448, __c139, 0)),
+          subtype: S.String,
+        }),
+      ).annotate({ identifier: "SyntheticsAPITestStep" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          name: S.String,
+          subtype: S.String,
+          value: S.Number,
+        }),
+      ).annotate({ identifier: "SyntheticsAPIWaitStep" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          allowFailure: S.optional(S.Boolean),
+          alwaysExecute: S.optional(S.Boolean),
+          exitIfSucceed: S.optional(S.Boolean),
+          extractedValuesFromScript: S.optional(S.String),
+          id: S.optional(S.String),
+          isCritical: S.optional(S.Boolean),
+          name: S.String,
+          retry: S.optional(__S(4448, __c139, 0)),
+          subtestPublicId: S.String,
+          subtype: S.String,
+        }),
+      ).annotate({ identifier: "SyntheticsAPISubtestStep" });
+    case 5:
+      return S.Union([__S(4642, __c145, 2), __S(4643, __c145, 3), __S(4644, __c145, 4)]);
+    case 6:
+      return S.Array(__S(4645, __c145, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          assertions: S.optional(__S(4588, __c143, 12)),
+          configVariables: S.optional(__S(4417, __c138, 1)),
+          request: S.optional(__S(4594, __c143, 18)),
+          steps: S.optional(__S(4646, __c145, 6)),
+          variablesFromScript: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SyntheticsAPITestConfig" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          config: __S(4647, __c145, 7),
           locations: __S(0, __c0, 0),
           message: S.String,
           monitor_id: S.optional(S.Number),
           name: S.String,
-          options: __S(3969, __c124, 1),
+          options: __S(4609, __c144, 1),
           public_id: S.optional(S.String),
           status: S.optional(S.String),
           subtype: S.optional(S.String),
@@ -18180,25 +21977,25 @@ function __c125(j: number): any {
       ).annotate({ identifier: "SyntheticsAPITest" });
   }
 }
-function __c126(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          config: __S(4096, __c128, 0),
+          config: __S(4736, __c148, 0),
           locations: __S(0, __c0, 0),
           message: S.String,
           name: S.String,
-          options: __S(3969, __c124, 1),
+          options: __S(4609, __c144, 1),
           status: S.optional(S.String),
-          steps: S.optional(__S(4065, __c127, 1)),
+          steps: S.optional(__S(4705, __c147, 1)),
           tags: S.optional(__S(0, __c0, 0)),
           type: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/synthetics/tests/browser", code: 200 })),
       ).annotate({ identifier: "CreateSyntheticsBrowserTestRequest" });
   }
 }
-function __c127(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18216,64 +22013,64 @@ function __c127(j: number): any {
         }),
       ).annotate({ identifier: "SyntheticsStep" });
     case 1:
-      return S.Array(__S(4064, __c127, 0));
+      return S.Array(__S(4704, __c147, 0));
   }
 }
-function __c128(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          assertions: __S(3936, __c123, 0),
-          configVariables: S.optional(__S(3809, __c119, 1)),
-          request: __S(3942, __c123, 6),
+          assertions: __S(4588, __c143, 12),
+          configVariables: S.optional(__S(4417, __c138, 1)),
+          request: __S(4594, __c143, 18),
           setCookie: S.optional(S.String),
-          variables: S.optional(__S(3809, __c119, 1)),
+          variables: S.optional(__S(4417, __c138, 1)),
         }),
       ).annotate({ identifier: "SyntheticsBrowserTestConfig" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          config: __S(4096, __c128, 0),
+          config: __S(4736, __c148, 0),
           locations: __S(0, __c0, 0),
           message: S.String,
           monitor_id: S.optional(S.Number),
           name: S.String,
-          options: __S(3969, __c124, 1),
+          options: __S(4609, __c144, 1),
           public_id: S.optional(S.String),
           status: S.optional(S.String),
-          steps: S.optional(__S(4065, __c127, 1)),
+          steps: S.optional(__S(4705, __c147, 1)),
           tags: S.optional(__S(0, __c0, 0)),
           type: S.String,
         }),
       ).annotate({ identifier: "SyntheticsBrowserTest" });
   }
 }
-function __c129(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          config: __S(4160, __c130, 0),
+          config: __S(4800, __c150, 0),
           device_ids: S.optional(__S(0, __c0, 0)),
           message: S.String,
           name: S.String,
-          options: __S(4164, __c130, 4),
+          options: __S(4804, __c150, 4),
           status: S.optional(S.String),
-          steps: S.optional(__S(4174, __c130, 14)),
+          steps: S.optional(__S(4815, __c150, 15)),
           tags: S.optional(__S(0, __c0, 0)),
           type: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/synthetics/tests/mobile", code: 200 })),
       ).annotate({ identifier: "CreateSyntheticsMobileTestRequest" });
   }
 }
-function __c130(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          initialApplicationArguments: S.optional(__S(128, __c4, 0)),
-          variables: S.optional(__S(3809, __c119, 1)),
+          initialApplicationArguments: S.optional(__S(96, __c3, 0)),
+          variables: S.optional(__S(4417, __c138, 1)),
         }),
       ).annotate({ identifier: "SyntheticsMobileTestConfig" });
     case 1:
@@ -18284,7 +22081,7 @@ function __c130(j: number): any {
         }),
       ).annotate({ identifier: "SyntheticsTestRestrictionPolicyBinding" });
     case 2:
-      return S.Array(__S(4161, __c130, 1));
+      return S.Array(__S(4801, __c150, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -18297,21 +22094,21 @@ function __c130(j: number): any {
       return S.suspend(() =>
         S.Struct({
           allowApplicationCrash: S.optional(S.Boolean),
-          bindings: S.optional(__S(4162, __c130, 2)),
+          bindings: S.optional(__S(4802, __c150, 2)),
           bits_ai_auto_investigate: S.optional(S.Boolean),
-          ci: S.optional(__S(3872, __c121, 0)),
+          ci: S.optional(__S(4480, __c140, 0)),
           defaultStepTimeout: S.optional(S.Number),
           device_ids: __S(0, __c0, 0),
           disableAutoAcceptAlert: S.optional(S.Boolean),
           min_failure_duration: S.optional(S.Number),
-          mobileApplication: __S(4163, __c130, 3),
+          mobileApplication: __S(4803, __c150, 3),
           monitor_name: S.optional(S.String),
-          monitor_options: S.optional(__S(3873, __c121, 1)),
+          monitor_options: S.optional(__S(4481, __c140, 1)),
           monitor_priority: S.optional(S.Number),
           noScreenshot: S.optional(S.Boolean),
           restricted_roles: S.optional(__S(0, __c0, 0)),
-          retry: S.optional(__S(3840, __c120, 0)),
-          scheduling: S.optional(__S(3876, __c121, 4)),
+          retry: S.optional(__S(4448, __c139, 0)),
+          scheduling: S.optional(__S(4484, __c140, 4)),
           tick_every: S.Number,
           verbosity: S.optional(S.Number),
         }),
@@ -18331,12 +22128,12 @@ function __c130(j: number): any {
         }),
       ).annotate({ identifier: "SyntheticsMobileStepParamsElementUserLocatorValuesItems" });
     case 7:
-      return S.Array(__S(4166, __c130, 6));
+      return S.Array(__S(4806, __c150, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           failTestOnCannotLocate: S.optional(S.Boolean),
-          values: S.optional(__S(4167, __c130, 7)),
+          values: S.optional(__S(4807, __c150, 7)),
         }),
       ).annotate({ identifier: "SyntheticsMobileStepParamsElementUserLocator" });
     case 9:
@@ -18346,40 +22143,42 @@ function __c130(j: number): any {
           contextType: S.optional(S.String),
           elementDescription: S.optional(S.String),
           multiLocator: S.optional(S.Unknown),
-          relativePosition: S.optional(__S(4165, __c130, 5)),
+          relativePosition: S.optional(__S(4805, __c150, 5)),
           textContent: S.optional(S.String),
-          userLocator: S.optional(__S(4168, __c130, 8)),
+          userLocator: S.optional(__S(4808, __c150, 8)),
           viewName: S.optional(S.String),
         }),
       ).annotate({ identifier: "SyntheticsMobileStepParamsElement" });
     case 10:
-      return S.Array(__S(4165, __c130, 5));
+      return S.Array(__S(4805, __c150, 5));
     case 11:
+      return S.Union([S.String, S.Number]);
+    case 12:
       return S.suspend(() =>
         S.Struct({
           example: S.String,
           name: S.String,
         }),
       ).annotate({ identifier: "SyntheticsMobileStepParamsVariable" });
-    case 12:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           check: S.optional(S.String),
           delay: S.optional(S.Number),
           direction: S.optional(S.String),
-          element: S.optional(__S(4169, __c130, 9)),
+          element: S.optional(__S(4809, __c150, 9)),
           enabled: S.optional(S.Boolean),
           maxScrolls: S.optional(S.Number),
-          positions: S.optional(__S(4170, __c130, 10)),
+          positions: S.optional(__S(4810, __c150, 10)),
           subtestPublicId: S.optional(S.String),
-          value: S.optional(S.Unknown),
-          variable: S.optional(__S(4171, __c130, 11)),
+          value: S.optional(__S(4811, __c150, 11)),
+          variable: S.optional(__S(4812, __c150, 12)),
           withEnter: S.optional(S.Boolean),
           x: S.optional(S.Number),
           y: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SyntheticsMobileStepParams" });
-    case 13:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           allowFailure: S.optional(S.Boolean),
@@ -18387,33 +22186,33 @@ function __c130(j: number): any {
           isCritical: S.optional(S.Boolean),
           name: S.String,
           noScreenshot: S.optional(S.Boolean),
-          params: __S(4172, __c130, 12),
+          params: __S(4813, __c150, 13),
           publicId: S.optional(S.String),
           timeout: S.optional(S.Number),
           type: S.String,
         }),
       ).annotate({ identifier: "SyntheticsMobileStep" });
-    case 14:
-      return S.Array(__S(4173, __c130, 13));
     case 15:
+      return S.Array(__S(4814, __c150, 14));
+    case 16:
       return S.suspend(() =>
         S.Struct({
-          config: __S(4160, __c130, 0),
+          config: __S(4800, __c150, 0),
           device_ids: S.optional(__S(0, __c0, 0)),
           message: S.String,
           monitor_id: S.optional(S.Number),
           name: S.String,
-          options: __S(4164, __c130, 4),
+          options: __S(4804, __c150, 4),
           public_id: S.optional(S.String),
           status: S.optional(S.String),
-          steps: S.optional(__S(4174, __c130, 14)),
+          steps: S.optional(__S(4815, __c150, 15)),
           tags: S.optional(__S(0, __c0, 0)),
           type: S.String,
         }),
       ).annotate({ identifier: "SyntheticsMobileTest" });
   }
 }
-function __c131(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18427,17 +22226,17 @@ function __c131(j: number): any {
       ).annotate({ identifier: "CreateUserRequest" });
   }
 }
-function __c132(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          user: S.optional(__S(7040, __c220, 0)),
+          user: S.optional(__S(7712, __c241, 0)),
         }),
       ).annotate({ identifier: "UserResponse" });
   }
 }
-function __c133(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18457,7 +22256,7 @@ function __c133(j: number): any {
       ).annotate({ identifier: "CreateWebhooksIntegrationRequest" });
   }
 }
-function __c134(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18471,7 +22270,7 @@ function __c134(j: number): any {
       ).annotate({ identifier: "WebhooksIntegration" });
   }
 }
-function __c135(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18489,7 +22288,7 @@ function __c135(j: number): any {
       ).annotate({ identifier: "CreateWebhooksIntegrationCustomVariableRequest" });
   }
 }
-function __c136(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18501,7 +22300,7 @@ function __c136(j: number): any {
       ).annotate({ identifier: "WebhooksIntegrationCustomVariableResponse" });
   }
 }
-function __c137(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18520,7 +22319,7 @@ function __c137(j: number): any {
           new_client_id: S.optional(S.String),
           new_tenant_name: S.optional(S.String),
           resource_collection_enabled: S.optional(S.Boolean),
-          resource_provider_configs: S.optional(__S(6529, __c204, 1)),
+          resource_provider_configs: S.optional(__S(7201, __c225, 1)),
           secretless_auth_enabled: S.optional(S.Boolean),
           tenant_name: S.optional(S.String),
           usage_metrics_enabled: S.optional(S.Boolean),
@@ -18528,7 +22327,7 @@ function __c137(j: number): any {
       ).annotate({ identifier: "DeleteAzureIntegrationRequest" });
   }
 }
-function __c138(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18544,7 +22343,7 @@ function __c138(j: number): any {
       ).annotate({ identifier: "DashboardDeleteResponse" });
   }
 }
-function __c139(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18562,17 +22361,17 @@ function __c139(j: number): any {
       ).annotate({ identifier: "DashboardListDeleteResponse" });
   }
 }
-function __c140(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: __S(4513, __c141, 1),
+          data: __S(5153, __c161, 1),
         }).pipe(T.Http({ method: "DELETE", uri: "/api/v1/dashboard", code: 200 })),
       ).annotate({ identifier: "DeleteDashboardsRequest" });
   }
 }
-function __c141(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18582,16 +22381,16 @@ function __c141(j: number): any {
         }),
       ).annotate({ identifier: "DashboardBulkActionData" });
     case 1:
-      return S.Array(__S(4512, __c141, 0));
+      return S.Array(__S(5152, __c161, 0));
   }
 }
-function __c142(j: number): any {
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteDashboardsResponse" });
   }
 }
-function __c143(j: number): any {
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18607,7 +22406,7 @@ function __c143(j: number): any {
       ).annotate({ identifier: "DeleteGlobalVariableRequest" });
   }
 }
-function __c144(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18618,7 +22417,7 @@ function __c144(j: number): any {
       ).annotate({ identifier: "DeleteHostTagsRequest" });
   }
 }
-function __c145(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18628,7 +22427,7 @@ function __c145(j: number): any {
       ).annotate({ identifier: "DeleteLogsIndexRequest" });
   }
 }
-function __c146(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18644,7 +22443,7 @@ function __c146(j: number): any {
       ).annotate({ identifier: "DeleteLogsPipelineRequest" });
   }
 }
-function __c147(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18661,7 +22460,7 @@ function __c147(j: number): any {
       ).annotate({ identifier: "DeletedMonitor" });
   }
 }
-function __c148(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18671,7 +22470,7 @@ function __c148(j: number): any {
       ).annotate({ identifier: "DeleteNotebookRequest" });
   }
 }
-function __c149(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18687,7 +22486,7 @@ function __c149(j: number): any {
       ).annotate({ identifier: "DeletePagerDutyIntegrationServiceRequest" });
   }
 }
-function __c150(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18703,12 +22502,12 @@ function __c150(j: number): any {
       ).annotate({ identifier: "DeletePrivateLocationRequest" });
   }
 }
-function __c151(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
         }).pipe(T.Http({ method: "DELETE", uri: "/api/v1/dashboard/public/{token}", code: 200 })),
       ).annotate({ identifier: "DeletePublicDashboardRequest" });
     case 1:
@@ -18719,13 +22518,13 @@ function __c151(j: number): any {
       ).annotate({ identifier: "DeleteSharedDashboardResponse" });
   }
 }
-function __c152(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
-          data: S.Unknown,
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
+          data: __S(5539, __c173, 3),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -18736,7 +22535,28 @@ function __c152(j: number): any {
       ).annotate({ identifier: "DeletePublicDashboardInvitationRequest" });
   }
 }
-function __c153(j: number): any {
+function __c173(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          email: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SharedDashboardInvitesDataObjectAttributesInput" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          attributes: __S(5536, __c173, 0),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "SharedDashboardInvitesDataObjectInput" });
+    case 2:
+      return S.Array(__S(5537, __c173, 1));
+    case 3:
+      return S.Union([__S(5537, __c173, 1), __S(5538, __c173, 2)]);
+  }
+}
+function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18747,7 +22567,7 @@ function __c153(j: number): any {
       ).annotate({ identifier: "DeleteSLORequest" });
   }
 }
-function __c154(j: number): any {
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18763,14 +22583,14 @@ function __c154(j: number): any {
       ).annotate({ identifier: "DeleteSLOCorrectionRequest" });
   }
 }
-function __c155(j: number): any {
+function __c176(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, __S(2880, __c90, 0));
+      return S.Record(S.String, __S(256, __c8, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          body: __S(4960, __c155, 0).pipe(T.HttpBody()),
+          body: __S(5632, __c176, 0).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/slo/bulk_delete", code: 200 })),
       ).annotate({ identifier: "DeleteSLOTimeframeInBulkRequest" });
     case 2:
@@ -18789,17 +22609,17 @@ function __c155(j: number): any {
         }),
       ).annotate({ identifier: "SLOBulkDeleteError" });
     case 4:
-      return S.Array(__S(4963, __c155, 3));
+      return S.Array(__S(5635, __c176, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(4962, __c155, 2)),
-          errors: S.optional(__S(4964, __c155, 4)),
+          data: S.optional(__S(5634, __c176, 2)),
+          errors: S.optional(__S(5636, __c176, 4)),
         }),
       ).annotate({ identifier: "SLOBulkDeleteResponse" });
   }
 }
-function __c156(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18816,16 +22636,16 @@ function __c156(j: number): any {
         }),
       ).annotate({ identifier: "SyntheticsDeletedTest" });
     case 2:
-      return S.Array(__S(4993, __c156, 1));
+      return S.Array(__S(5665, __c177, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          deleted_tests: S.optional(__S(4994, __c156, 2)),
+          deleted_tests: S.optional(__S(5666, __c177, 2)),
         }),
       ).annotate({ identifier: "SyntheticsDeleteTestsResponse" });
   }
 }
-function __c157(j: number): any {
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18841,7 +22661,7 @@ function __c157(j: number): any {
       ).annotate({ identifier: "DeleteWebhooksIntegrationRequest" });
   }
 }
-function __c158(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18857,7 +22677,7 @@ function __c158(j: number): any {
       ).annotate({ identifier: "DeleteWebhooksIntegrationCustomVariableRequest" });
   }
 }
-function __c159(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18882,7 +22702,7 @@ function __c159(j: number): any {
       ).annotate({ identifier: "SuccessfulSignalUpdateResponse" });
   }
 }
-function __c160(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18892,7 +22712,7 @@ function __c160(j: number): any {
       ).annotate({ identifier: "DisableUserRequest" });
   }
 }
-function __c161(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18902,7 +22722,7 @@ function __c161(j: number): any {
       ).annotate({ identifier: "UserDisableResponse" });
   }
 }
-function __c162(j: number): any {
+function __c183(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18912,28 +22732,28 @@ function __c162(j: number): any {
       ).annotate({ identifier: "DowngradeOrgRequest" });
   }
 }
-function __c163(j: number): any {
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           variable_id: S.String.pipe(T.Label()),
-          attributes: S.optional(__S(1152, __c36, 0)),
+          attributes: S.optional(__S(1632, __c51, 0)),
           description: S.String,
           is_fido: S.optional(S.Boolean),
           is_totp: S.optional(S.Boolean),
           name: S.String,
-          parse_test_options: S.optional(__S(1185, __c37, 1)),
+          parse_test_options: S.optional(__S(1696, __c53, 0)),
           parse_test_public_id: S.optional(S.String),
           tags: __S(0, __c0, 0),
-          value: S.optional(__S(1188, __c37, 4)),
+          value: S.optional(__S(1699, __c53, 3)),
         }).pipe(
           T.Http({ method: "PUT", uri: "/api/v1/synthetics/variables/{variable_id}", code: 200 }),
         ),
       ).annotate({ identifier: "EditGlobalVariableRequest" });
   }
 }
-function __c164(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18946,9 +22766,9 @@ function __c164(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          errors: S.optional(S.NullOr(__S(5281, __c165, 1))),
+          errors: S.optional(S.NullOr(__S(5953, __c186, 1))),
           group: S.optional(S.String),
-          history: S.optional(__S(5282, __c165, 2)),
+          history: S.optional(__S(5954, __c186, 2)),
           span_precision: S.optional(S.Number),
           uptime: S.optional(S.Number),
         }),
@@ -18957,20 +22777,20 @@ function __c164(j: number): any {
       return S.suspend(() =>
         S.Struct({
           from_ts: S.optional(S.Number),
-          overall: S.optional(__S(5249, __c164, 1)),
+          overall: S.optional(__S(5921, __c185, 1)),
           public_id: S.optional(S.String),
           to_ts: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SyntheticsTestUptime" });
     case 3:
-      return S.Array(__S(5250, __c164, 2));
+      return S.Array(__S(5922, __c185, 2));
     case 4:
-      return S.suspend(() => __S(5251, __c164, 3).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(5923, __c185, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "FetchUptimesResponse",
       });
   }
 }
-function __c165(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18980,12 +22800,12 @@ function __c165(j: number): any {
         }),
       ).annotate({ identifier: "SLOHistoryResponseErrorWithType" });
     case 1:
-      return S.Array(__S(5280, __c165, 0));
+      return S.Array(__S(5952, __c186, 0));
     case 2:
-      return S.Array(__S(96, __c3, 0));
+      return S.Array(__S(128, __c4, 0));
   }
 }
-function __c166(j: number): any {
+function __c187(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18997,7 +22817,7 @@ function __c166(j: number): any {
       ).annotate({ identifier: "GetAPITestRequest" });
   }
 }
-function __c167(j: number): any {
+function __c188(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19014,7 +22834,7 @@ function __c167(j: number): any {
       return S.suspend(() =>
         S.Struct({
           passed: S.optional(S.Boolean),
-          timings: S.optional(__S(5376, __c168, 0)),
+          timings: S.optional(__S(6048, __c189, 0)),
         }),
       ).annotate({ identifier: "SyntheticsAPITestResultShortResult" });
     case 2:
@@ -19022,23 +22842,23 @@ function __c167(j: number): any {
         S.Struct({
           check_time: S.optional(S.Number),
           probe_dc: S.optional(S.String),
-          result: S.optional(__S(5345, __c167, 1)),
+          result: S.optional(__S(6017, __c188, 1)),
           result_id: S.optional(S.String),
           status: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SyntheticsAPITestResultShort" });
     case 3:
-      return S.Array(__S(5346, __c167, 2));
+      return S.Array(__S(6018, __c188, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           last_timestamp_fetched: S.optional(S.Number),
-          results: S.optional(__S(5347, __c167, 3)),
+          results: S.optional(__S(6019, __c188, 3)),
         }),
       ).annotate({ identifier: "SyntheticsGetAPITestLatestResultsResponse" });
   }
 }
-function __c168(j: number): any {
+function __c189(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19056,7 +22876,7 @@ function __c168(j: number): any {
       ).annotate({ identifier: "SyntheticsTiming" });
   }
 }
-function __c169(j: number): any {
+function __c190(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19102,11 +22922,11 @@ function __c169(j: number): any {
           extKeyUsage: S.optional(__S(0, __c0, 0)),
           fingerprint: S.optional(S.String),
           fingerprint256: S.optional(S.String),
-          issuer: S.optional(__S(5409, __c169, 1)),
+          issuer: S.optional(__S(6081, __c190, 1)),
           modulus: S.optional(S.String),
           protocol: S.optional(S.String),
           serialNumber: S.optional(S.String),
-          subject: S.optional(__S(5410, __c169, 2)),
+          subject: S.optional(__S(6082, __c190, 2)),
           validFrom: S.optional(S.String),
           validTo: S.optional(S.String),
         }),
@@ -19114,37 +22934,37 @@ function __c169(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          cert: S.optional(__S(5411, __c169, 3)),
+          cert: S.optional(__S(6083, __c190, 3)),
           eventType: S.optional(S.String),
-          failure: S.optional(__S(5441, __c170, 1)),
+          failure: S.optional(__S(6113, __c191, 1)),
           httpStatusCode: S.optional(S.Number),
-          requestHeaders: S.optional(__S(3904, __c122, 0)),
+          requestHeaders: S.optional(__S(4512, __c141, 0)),
           responseBody: S.optional(S.String),
-          responseHeaders: S.optional(__S(3904, __c122, 0)),
+          responseHeaders: S.optional(__S(4512, __c141, 0)),
           responseSize: S.optional(S.Number),
-          timings: S.optional(__S(5376, __c168, 0)),
+          timings: S.optional(__S(6048, __c189, 0)),
         }),
       ).annotate({ identifier: "SyntheticsAPITestResultData" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          check: S.optional(__S(5440, __c170, 0)),
+          check: S.optional(__S(6112, __c191, 0)),
           check_time: S.optional(S.Number),
           check_version: S.optional(S.Number),
           probe_dc: S.optional(S.String),
-          result: S.optional(__S(5412, __c169, 4)),
+          result: S.optional(__S(6084, __c190, 4)),
           result_id: S.optional(S.String),
           status: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SyntheticsAPITestResultFull" });
   }
 }
-function __c170(j: number): any {
+function __c191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          config: __S(5472, __c171, 0),
+          config: __S(6144, __c192, 0),
         }),
       ).annotate({ identifier: "SyntheticsAPITestResultFullCheck" });
     case 1:
@@ -19156,20 +22976,20 @@ function __c170(j: number): any {
       ).annotate({ identifier: "SyntheticsApiTestResultFailure" });
   }
 }
-function __c171(j: number): any {
+function __c192(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          assertions: S.optional(__S(3936, __c123, 0)),
-          configVariables: S.optional(__S(3809, __c119, 1)),
-          request: S.optional(__S(3942, __c123, 6)),
-          variables: S.optional(__S(3809, __c119, 1)),
+          assertions: S.optional(__S(4588, __c143, 12)),
+          configVariables: S.optional(__S(4417, __c138, 1)),
+          request: S.optional(__S(4594, __c143, 18)),
+          variables: S.optional(__S(4417, __c138, 1)),
         }),
       ).annotate({ identifier: "SyntheticsTestConfig" });
   }
 }
-function __c172(j: number): any {
+function __c193(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19181,7 +23001,7 @@ function __c172(j: number): any {
       ).annotate({ identifier: "GetBrowserTestRequest" });
   }
 }
-function __c173(j: number): any {
+function __c194(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19201,7 +23021,7 @@ function __c173(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          device: S.optional(__S(5568, __c174, 0)),
+          device: S.optional(__S(6240, __c195, 0)),
           duration: S.optional(S.Number),
           errorCount: S.optional(S.Number),
           stepCountCompleted: S.optional(S.Number),
@@ -19213,23 +23033,23 @@ function __c173(j: number): any {
         S.Struct({
           check_time: S.optional(S.Number),
           probe_dc: S.optional(S.String),
-          result: S.optional(__S(5537, __c173, 1)),
+          result: S.optional(__S(6209, __c194, 1)),
           result_id: S.optional(S.String),
           status: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SyntheticsBrowserTestResultShort" });
     case 3:
-      return S.Array(__S(5538, __c173, 2));
+      return S.Array(__S(6210, __c194, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           last_timestamp_fetched: S.optional(S.Number),
-          results: S.optional(__S(5539, __c173, 3)),
+          results: S.optional(__S(6211, __c194, 3)),
         }),
       ).annotate({ identifier: "SyntheticsGetBrowserTestLatestResultsResponse" });
   }
 }
-function __c174(j: number): any {
+function __c195(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19243,7 +23063,7 @@ function __c174(j: number): any {
       ).annotate({ identifier: "SyntheticsDevice" });
   }
 }
-function __c175(j: number): any {
+function __c196(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19268,9 +23088,9 @@ function __c175(j: number): any {
         }),
       ).annotate({ identifier: "SyntheticsBrowserError" });
     case 2:
-      return S.Array(__S(5601, __c175, 1));
+      return S.Array(__S(6273, __c196, 1));
     case 3:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(5608, __c175, 8)));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(6280, __c196, 8)));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -19280,7 +23100,7 @@ function __c175(j: number): any {
         }),
       ).annotate({ identifier: "SyntheticsCoreWebVitals" });
     case 5:
-      return S.Array(__S(5604, __c175, 4));
+      return S.Array(__S(6276, __c196, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -19289,46 +23109,46 @@ function __c175(j: number): any {
         }),
       ).annotate({ identifier: "SyntheticsStepDetailWarning" });
     case 7:
-      return S.Array(__S(5606, __c175, 6));
+      return S.Array(__S(6278, __c196, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           allowFailure: S.optional(S.Boolean),
-          browserErrors: S.optional(__S(5602, __c175, 2)),
+          browserErrors: S.optional(__S(6274, __c196, 2)),
           checkType: S.optional(S.String),
           description: S.optional(S.String),
           duration: S.optional(S.Number),
           error: S.optional(S.String),
-          failure: S.optional(__S(5441, __c170, 1)),
+          failure: S.optional(__S(6113, __c191, 1)),
           playingTab: S.optional(S.Number),
           screenshotBucketKey: S.optional(S.Boolean),
           skipped: S.optional(S.Boolean),
           snapshotBucketKey: S.optional(S.Boolean),
           stepId: S.optional(S.Number),
-          subTestStepDetails: S.optional(__S(5603, __c175, 3)),
+          subTestStepDetails: S.optional(__S(6275, __c196, 3)),
           timeToInteractive: S.optional(S.Number),
           type: S.optional(S.String),
           url: S.optional(S.String),
           value: S.optional(S.Unknown),
-          vitalsMetrics: S.optional(__S(5605, __c175, 5)),
-          warnings: S.optional(__S(5607, __c175, 7)),
+          vitalsMetrics: S.optional(__S(6277, __c196, 5)),
+          warnings: S.optional(__S(6279, __c196, 7)),
         }),
       ).annotate({ identifier: "SyntheticsStepDetail" });
     case 9:
-      return S.Array(__S(5608, __c175, 8));
+      return S.Array(__S(6280, __c196, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
           browserType: S.optional(S.String),
           browserVersion: S.optional(S.String),
-          device: S.optional(__S(5568, __c174, 0)),
+          device: S.optional(__S(6240, __c195, 0)),
           duration: S.optional(S.Number),
           error: S.optional(S.String),
-          failure: S.optional(__S(5441, __c170, 1)),
+          failure: S.optional(__S(6113, __c191, 1)),
           passed: S.optional(S.Boolean),
           receivedEmailCount: S.optional(S.Number),
           startUrl: S.optional(S.String),
-          stepDetails: S.optional(__S(5609, __c175, 9)),
+          stepDetails: S.optional(__S(6281, __c196, 9)),
           thumbnailsBucketKey: S.optional(S.Boolean),
           timeToInteractive: S.optional(S.Number),
         }),
@@ -19336,28 +23156,28 @@ function __c175(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          check: S.optional(__S(5440, __c170, 0)),
+          check: S.optional(__S(6112, __c191, 0)),
           check_time: S.optional(S.Number),
           check_version: S.optional(S.Number),
           probe_dc: S.optional(S.String),
-          result: S.optional(__S(5610, __c175, 10)),
+          result: S.optional(__S(6282, __c196, 10)),
           result_id: S.optional(S.String),
           status: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SyntheticsBrowserTestResultFull" });
   }
 }
-function __c176(j: number): any {
+function __c197(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          monitor_ids: __S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
+          monitor_ids: __S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited()),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/monitor/can_delete", code: 200 })),
       ).annotate({ identifier: "CheckCanDeleteMonitorRequest" });
   }
 }
-function __c177(j: number): any {
+function __c198(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19367,7 +23187,7 @@ function __c177(j: number): any {
       ).annotate({ identifier: "GetDashboardRequest" });
   }
 }
-function __c178(j: number): any {
+function __c199(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19379,7 +23199,7 @@ function __c178(j: number): any {
       ).annotate({ identifier: "GetDashboardListRequest" });
   }
 }
-function __c179(j: number): any {
+function __c200(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19390,13 +23210,13 @@ function __c179(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          event: S.optional(__S(5760, __c180, 0)),
+          event: S.optional(__S(6432, __c201, 0)),
           status: S.optional(S.String),
         }),
       ).annotate({ identifier: "EventResponse" });
   }
 }
-function __c180(j: number): any {
+function __c201(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19418,7 +23238,7 @@ function __c180(j: number): any {
       ).annotate({ identifier: "Event" });
   }
 }
-function __c181(j: number): any {
+function __c202(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19430,7 +23250,7 @@ function __c181(j: number): any {
       ).annotate({ identifier: "GetGlobalVariableRequest" });
   }
 }
-function __c182(j: number): any {
+function __c203(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19455,7 +23275,7 @@ function __c182(j: number): any {
       ).annotate({ identifier: "GraphSnapshot" });
   }
 }
-function __c183(j: number): any {
+function __c204(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19466,7 +23286,7 @@ function __c183(j: number): any {
       ).annotate({ identifier: "GetHostTagsRequest" });
   }
 }
-function __c184(j: number): any {
+function __c205(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19483,7 +23303,7 @@ function __c184(j: number): any {
       ).annotate({ identifier: "HostTotals" });
   }
 }
-function __c185(j: number): any {
+function __c206(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19498,7 +23318,7 @@ function __c185(j: number): any {
       ).annotate({ identifier: "GetHourlyUsageAttributionRequest" });
   }
 }
-function __c186(j: number): any {
+function __c207(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19523,28 +23343,28 @@ function __c186(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          agents: S.optional(__S(5953, __c186, 1)),
-          api: S.optional(__S(5953, __c186, 1)),
-          apm: S.optional(__S(5953, __c186, 1)),
-          global: S.optional(__S(5953, __c186, 1)),
-          logs: S.optional(__S(5953, __c186, 1)),
+          agents: S.optional(__S(6625, __c207, 1)),
+          api: S.optional(__S(6625, __c207, 1)),
+          apm: S.optional(__S(6625, __c207, 1)),
+          global: S.optional(__S(6625, __c207, 1)),
+          logs: S.optional(__S(6625, __c207, 1)),
           modified: S.optional(S.String),
-          orchestrator: S.optional(__S(5953, __c186, 1)),
-          process: S.optional(__S(5953, __c186, 1)),
+          orchestrator: S.optional(__S(6625, __c207, 1)),
+          process: S.optional(__S(6625, __c207, 1)),
           remote_configuration: S.optional(
-            __S(5953, __c186, 1).pipe(T.Body("remote-configuration")),
+            __S(6625, __c207, 1).pipe(T.Body("remote-configuration")),
           ),
-          synthetics: S.optional(__S(5954, __c186, 2)),
+          synthetics: S.optional(__S(6626, __c207, 2)),
           synthetics_private_locations: S.optional(
-            __S(5953, __c186, 1).pipe(T.Body("synthetics-private-locations")),
+            __S(6625, __c207, 1).pipe(T.Body("synthetics-private-locations")),
           ),
           version: S.optional(S.Number),
-          webhooks: S.optional(__S(5953, __c186, 1)),
+          webhooks: S.optional(__S(6625, __c207, 1)),
         }),
       ).annotate({ identifier: "IPRanges" });
   }
 }
-function __c187(j: number): any {
+function __c208(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19554,7 +23374,7 @@ function __c187(j: number): any {
       ).annotate({ identifier: "GetLogsIndexRequest" });
   }
 }
-function __c188(j: number): any {
+function __c209(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19564,7 +23384,7 @@ function __c188(j: number): any {
       ).annotate({ identifier: "CheckCanDeleteSLORequest" });
   }
 }
-function __c189(j: number): any {
+function __c210(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19574,7 +23394,7 @@ function __c189(j: number): any {
       ).annotate({ identifier: "GetLogsIndexOrderRequest" });
   }
 }
-function __c190(j: number): any {
+function __c211(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19584,7 +23404,7 @@ function __c190(j: number): any {
       ).annotate({ identifier: "LogsIndexesOrder" });
   }
 }
-function __c191(j: number): any {
+function __c212(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19596,7 +23416,7 @@ function __c191(j: number): any {
       ).annotate({ identifier: "GetLogsPipelineRequest" });
   }
 }
-function __c192(j: number): any {
+function __c213(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19606,7 +23426,7 @@ function __c192(j: number): any {
       ).annotate({ identifier: "GetLogsPipelineOrderRequest" });
   }
 }
-function __c193(j: number): any {
+function __c214(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19616,7 +23436,7 @@ function __c193(j: number): any {
       ).annotate({ identifier: "LogsPipelinesOrder" });
   }
 }
-function __c194(j: number): any {
+function __c215(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19626,7 +23446,7 @@ function __c194(j: number): any {
       ).annotate({ identifier: "GetMetricMetadataRequest" });
   }
 }
-function __c195(j: number): any {
+function __c216(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19642,7 +23462,7 @@ function __c195(j: number): any {
       ).annotate({ identifier: "MetricMetadata" });
   }
 }
-function __c196(j: number): any {
+function __c217(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19654,7 +23474,7 @@ function __c196(j: number): any {
       ).annotate({ identifier: "GetMobileTestRequest" });
   }
 }
-function __c197(j: number): any {
+function __c218(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19667,7 +23487,7 @@ function __c197(j: number): any {
       ).annotate({ identifier: "GetMonitorRequest" });
   }
 }
-function __c198(j: number): any {
+function __c219(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19684,7 +23504,7 @@ function __c198(j: number): any {
       ).annotate({ identifier: "GetMonthlyUsageAttributionRequest" });
   }
 }
-function __c199(j: number): any {
+function __c220(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19694,7 +23514,7 @@ function __c199(j: number): any {
       ).annotate({ identifier: "GetNotebookRequest" });
   }
 }
-function __c200(j: number): any {
+function __c221(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19704,17 +23524,17 @@ function __c200(j: number): any {
       ).annotate({ identifier: "GetOrgRequest" });
   }
 }
-function __c201(j: number): any {
+function __c222(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          org: S.optional(__S(7076, __c221, 4)),
+          org: S.optional(__S(7748, __c242, 4)),
         }),
       ).annotate({ identifier: "OrganizationResponse" });
   }
 }
-function __c202(j: number): any {
+function __c223(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19730,7 +23550,7 @@ function __c202(j: number): any {
       ).annotate({ identifier: "GetPagerDutyIntegrationServiceRequest" });
   }
 }
-function __c203(j: number): any {
+function __c224(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19749,7 +23569,7 @@ function __c203(j: number): any {
           new_client_id: S.optional(S.String),
           new_tenant_name: S.optional(S.String),
           resource_collection_enabled: S.optional(S.Boolean),
-          resource_provider_configs: S.optional(__S(6529, __c204, 1)),
+          resource_provider_configs: S.optional(__S(7201, __c225, 1)),
           secretless_auth_enabled: S.optional(S.Boolean),
           tenant_name: S.optional(S.String),
           usage_metrics_enabled: S.optional(S.Boolean),
@@ -19757,7 +23577,7 @@ function __c203(j: number): any {
       ).annotate({ identifier: "CreateAzureIntegrationRequest" });
   }
 }
-function __c204(j: number): any {
+function __c225(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19767,10 +23587,10 @@ function __c204(j: number): any {
         }),
       ).annotate({ identifier: "ResourceProviderConfig" });
     case 1:
-      return S.Array(__S(6528, __c204, 0));
+      return S.Array(__S(7200, __c225, 0));
   }
 }
-function __c205(j: number): any {
+function __c226(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
@@ -19778,7 +23598,7 @@ function __c205(j: number): any {
       });
   }
 }
-function __c206(j: number): any {
+function __c227(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19794,22 +23614,22 @@ function __c206(j: number): any {
       ).annotate({ identifier: "GetPrivateLocationRequest" });
   }
 }
-function __c207(j: number): any {
+function __c228(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/dashboard/public/{token}", code: 200 })),
       ).annotate({ identifier: "GetPublicDashboardRequest" });
   }
 }
-function __c208(j: number): any {
+function __c229(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
           page_size: S.optional(S.Number.pipe(T.Query())),
           page_number: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -19818,30 +23638,52 @@ function __c208(j: number): any {
       ).annotate({ identifier: "GetPublicDashboardInvitationsRequest" });
   }
 }
-function __c209(j: number): any {
+function __c230(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          created_at: S.optional(S.String),
+          email: S.optional(S.String),
+          has_session: S.optional(S.Boolean),
+          invitation_expiry: S.optional(S.String),
+          session_expiry: S.optional(S.NullOr(S.String)),
+          share_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "SharedDashboardInvitesDataObjectAttributes" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          attributes: __S(7360, __c230, 0),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "SharedDashboardInvitesDataObject" });
+    case 2:
+      return S.Array(__S(7361, __c230, 1));
+    case 3:
+      return S.Union([__S(7361, __c230, 1), __S(7362, __c230, 2)]);
+    case 4:
       return S.suspend(() =>
         S.Struct({
           total_count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SharedDashboardInvitesMetaPage" });
-    case 1:
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          page: S.optional(__S(6688, __c209, 0)),
+          page: S.optional(__S(7364, __c230, 4)),
         }),
       ).annotate({ identifier: "SharedDashboardInvitesMeta" });
-    case 2:
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          data: S.Unknown,
-          meta: S.optional(__S(6689, __c209, 1)),
+          data: __S(7363, __c230, 3),
+          meta: S.optional(__S(7365, __c230, 5)),
         }),
       ).annotate({ identifier: "SharedDashboardInvites" });
   }
 }
-function __c210(j: number): any {
+function __c231(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19858,7 +23700,7 @@ function __c210(j: number): any {
       ).annotate({ identifier: "GetSlackIntegrationChannelRequest" });
   }
 }
-function __c211(j: number): any {
+function __c232(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19873,14 +23715,14 @@ function __c211(j: number): any {
         ),
       ).annotate({ identifier: "GetSlackIntegrationChannelsRequest" });
     case 1:
-      return S.Array(__S(3457, __c108, 1));
+      return S.Array(__S(4065, __c127, 1));
     case 2:
-      return S.suspend(() => __S(6753, __c211, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(7425, __c232, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetSlackIntegrationChannelsResponse",
       });
   }
 }
-function __c212(j: number): any {
+function __c233(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19892,21 +23734,21 @@ function __c212(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          configured_alert_ids: S.optional(__S(96, __c3, 0)),
+          configured_alert_ids: S.optional(__S(128, __c4, 0)),
           created_at: S.optional(S.Number),
-          creator: S.optional(__S(672, __c21, 0)),
+          creator: S.optional(__S(1152, __c36, 0)),
           description: S.optional(S.NullOr(S.String)),
           groups: S.optional(__S(0, __c0, 0)),
           id: S.optional(S.String),
           modified_at: S.optional(S.Number),
-          monitor_ids: S.optional(__S(96, __c3, 0)),
+          monitor_ids: S.optional(__S(128, __c4, 0)),
           monitor_tags: S.optional(__S(0, __c0, 0)),
           name: S.optional(S.String),
-          query: S.optional(__S(3552, __c111, 0)),
-          sli_specification: S.optional(S.Unknown),
+          query: S.optional(__S(4160, __c130, 0)),
+          sli_specification: S.optional(__S(4171, __c130, 11)),
           tags: S.optional(__S(0, __c0, 0)),
           target_threshold: S.optional(S.Number),
-          thresholds: S.optional(__S(3553, __c111, 1)),
+          thresholds: S.optional(__S(4172, __c130, 12)),
           timeframe: S.optional(S.String),
           type: S.optional(S.String),
           warning_threshold: S.optional(S.Number),
@@ -19915,13 +23757,13 @@ function __c212(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(6785, __c212, 1)),
+          data: S.optional(__S(7457, __c233, 1)),
           errors: S.optional(__S(0, __c0, 0)),
         }),
       ).annotate({ identifier: "SLOResponse" });
   }
 }
-function __c213(j: number): any {
+function __c234(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19933,7 +23775,7 @@ function __c213(j: number): any {
       ).annotate({ identifier: "GetSLOCorrectionRequest" });
   }
 }
-function __c214(j: number): any {
+function __c235(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19943,20 +23785,20 @@ function __c214(j: number): any {
       ).annotate({ identifier: "GetSLOCorrectionsRequest" });
   }
 }
-function __c215(j: number): any {
+function __c236(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(3714, __c116, 2));
+      return S.Array(__S(4322, __c135, 2));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(6880, __c215, 0)),
-          meta: S.optional(__S(3617, __c113, 1)),
+          data: S.optional(__S(7552, __c236, 0)),
+          meta: S.optional(__S(4225, __c132, 1)),
         }),
       ).annotate({ identifier: "SLOCorrectionListResponse" });
   }
 }
-function __c216(j: number): any {
+function __c237(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19973,10 +23815,10 @@ function __c216(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          error_budget_remaining: S.optional(__S(6913, __c216, 1)),
-          errors: S.optional(__S(5281, __c165, 1)),
+          error_budget_remaining: S.optional(__S(7585, __c237, 1)),
+          errors: S.optional(__S(5953, __c186, 1)),
           group: S.optional(S.String),
-          history: S.optional(__S(5282, __c165, 2)),
+          history: S.optional(__S(5954, __c186, 2)),
           monitor_modified: S.optional(S.Number),
           monitor_type: S.optional(S.String),
           name: S.optional(S.String),
@@ -19988,18 +23830,18 @@ function __c216(j: number): any {
         }),
       ).annotate({ identifier: "SLOHistoryMonitor" });
     case 3:
-      return S.Array(__S(6914, __c216, 2));
+      return S.Array(__S(7586, __c237, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          error_budget_remaining: S.optional(__S(6913, __c216, 1)),
-          errors: S.optional(__S(5281, __c165, 1)),
+          error_budget_remaining: S.optional(__S(7585, __c237, 1)),
+          errors: S.optional(__S(5953, __c186, 1)),
           group: S.optional(S.String),
-          history: S.optional(__S(5282, __c165, 2)),
+          history: S.optional(__S(5954, __c186, 2)),
           monitor_modified: S.optional(S.Number),
           monitor_type: S.optional(S.String),
           name: S.optional(S.String),
-          precision: S.optional(__S(6913, __c216, 1)),
+          precision: S.optional(__S(7585, __c237, 1)),
           preview: S.optional(S.Boolean),
           sli_value: S.optional(S.NullOr(S.Number)),
           span_precision: S.optional(S.Number),
@@ -20018,7 +23860,7 @@ function __c216(j: number): any {
         }),
       ).annotate({ identifier: "SLOHistoryMetricsSeriesMetadataUnit" });
     case 6:
-      return S.Array(/*@__PURE__*/ S.NullOr(__S(6917, __c216, 5)));
+      return S.Array(/*@__PURE__*/ S.NullOr(__S(7589, __c237, 5)));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -20027,43 +23869,43 @@ function __c216(j: number): any {
           metric: S.optional(S.String),
           query_index: S.optional(S.Number),
           scope: S.optional(S.String),
-          unit: S.optional(S.NullOr(__S(6918, __c216, 6))),
+          unit: S.optional(S.NullOr(__S(7590, __c237, 6))),
         }),
       ).annotate({ identifier: "SLOHistoryMetricsSeriesMetadata" });
     case 8:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          metadata: S.optional(__S(6919, __c216, 7)),
+          metadata: S.optional(__S(7591, __c237, 7)),
           sum: S.Number,
-          values: __S(96, __c3, 0),
+          values: __S(128, __c4, 0),
         }),
       ).annotate({ identifier: "SLOHistoryMetricsSeries" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          denominator: __S(6920, __c216, 8),
+          denominator: __S(7592, __c237, 8),
           interval: S.Number,
           message: S.optional(S.String),
-          numerator: __S(6920, __c216, 8),
+          numerator: __S(7592, __c237, 8),
           query: S.String,
           res_type: S.String,
           resp_version: S.Number,
-          times: __S(96, __c3, 0),
+          times: __S(128, __c4, 0),
         }),
       ).annotate({ identifier: "SLOHistoryMetrics" });
     case 10:
-      return S.Record(S.String, __S(3584, __c112, 0));
+      return S.Record(S.String, __S(4192, __c131, 0));
     case 11:
       return S.suspend(() =>
         S.Struct({
           from_ts: S.optional(S.Number),
           group_by: S.optional(__S(0, __c0, 0)),
-          groups: S.optional(__S(6915, __c216, 3)),
-          monitors: S.optional(__S(6915, __c216, 3)),
-          overall: S.optional(__S(6916, __c216, 4)),
-          series: S.optional(__S(6921, __c216, 9)),
-          thresholds: S.optional(__S(6922, __c216, 10)),
+          groups: S.optional(__S(7587, __c237, 3)),
+          monitors: S.optional(__S(7587, __c237, 3)),
+          overall: S.optional(__S(7588, __c237, 4)),
+          series: S.optional(__S(7593, __c237, 9)),
+          thresholds: S.optional(__S(7594, __c237, 10)),
           to_ts: S.optional(S.Number),
           type: S.optional(S.String),
           type_id: S.optional(S.Number),
@@ -20076,17 +23918,17 @@ function __c216(j: number): any {
         }),
       ).annotate({ identifier: "SLOHistoryResponseError" });
     case 13:
-      return S.Array(__S(6924, __c216, 12));
+      return S.Array(__S(7596, __c237, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(6923, __c216, 11)),
-          errors: S.optional(S.NullOr(__S(6925, __c216, 13))),
+          data: S.optional(__S(7595, __c237, 11)),
+          errors: S.optional(S.NullOr(__S(7597, __c237, 13))),
         }),
       ).annotate({ identifier: "SLOHistoryResponse" });
   }
 }
-function __c217(j: number): any {
+function __c238(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20112,24 +23954,24 @@ function __c217(j: number): any {
         }),
       ).annotate({ identifier: "SyntheticsBatchResult" });
     case 2:
-      return S.Array(__S(6945, __c217, 1));
+      return S.Array(__S(7617, __c238, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(__S(6980, __c218, 4)),
-          results: S.optional(__S(6946, __c217, 2)),
+          metadata: S.optional(__S(7652, __c239, 4)),
+          results: S.optional(__S(7618, __c238, 2)),
           status: S.optional(S.String),
         }),
       ).annotate({ identifier: "SyntheticsBatchDetailsData" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(6947, __c217, 3)),
+          data: S.optional(__S(7619, __c238, 3)),
         }),
       ).annotate({ identifier: "SyntheticsBatchDetails" });
   }
 }
-function __c218(j: number): any {
+function __c239(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20146,8 +23988,8 @@ function __c218(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          pipeline: S.optional(__S(6976, __c218, 0)),
-          provider: S.optional(__S(6977, __c218, 1)),
+          pipeline: S.optional(__S(7648, __c239, 0)),
+          provider: S.optional(__S(7649, __c239, 1)),
         }),
       ).annotate({ identifier: "SyntheticsCIBatchMetadataCI" });
     case 3:
@@ -20160,20 +24002,20 @@ function __c218(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          ci: S.optional(__S(6978, __c218, 2)),
-          git: S.optional(__S(6979, __c218, 3)),
+          ci: S.optional(__S(7650, __c239, 2)),
+          git: S.optional(__S(7651, __c239, 3)),
         }),
       ).annotate({ identifier: "SyntheticsCIBatchMetadata" });
   }
 }
-function __c219(j: number): any {
+function __c240(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          billing: S.optional(__S(7072, __c221, 0)),
+          billing: S.optional(__S(7744, __c242, 0)),
           name: S.String,
-          subscription: S.optional(__S(7072, __c221, 0)),
+          subscription: S.optional(__S(7744, __c242, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/org", code: 200 })),
       ).annotate({ identifier: "CreateChildOrgRequest" });
     case 1:
@@ -20181,7 +24023,7 @@ function __c219(j: number): any {
         S.Struct({
           created: S.optional(S.String),
           created_by: S.optional(S.String),
-          key: S.optional(S.String),
+          key: S.optional(S.String.pipe(T.SensitiveValue({}))),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "ApiKey" });
@@ -20196,15 +24038,15 @@ function __c219(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          api_key: S.optional(__S(7009, __c219, 1)),
-          application_key: S.optional(__S(7010, __c219, 2)),
-          org: S.optional(__S(7076, __c221, 4)),
-          user: S.optional(__S(7040, __c220, 0)),
+          api_key: S.optional(__S(7681, __c240, 1)),
+          application_key: S.optional(__S(7682, __c240, 2)),
+          org: S.optional(__S(7748, __c242, 4)),
+          user: S.optional(__S(7712, __c241, 0)),
         }),
       ).annotate({ identifier: "OrganizationCreateResponse" });
   }
 }
-function __c220(j: number): any {
+function __c241(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20220,7 +24062,7 @@ function __c220(j: number): any {
       ).annotate({ identifier: "User" });
   }
 }
-function __c221(j: number): any {
+function __c242(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20245,33 +24087,33 @@ function __c221(j: number): any {
       return S.suspend(() =>
         S.Struct({
           private_widget_share: S.optional(S.Boolean),
-          saml: S.optional(__S(7073, __c221, 1)),
+          saml: S.optional(__S(7745, __c242, 1)),
           saml_autocreate_access_role: S.optional(S.NullOr(S.String)),
-          saml_autocreate_users_domains: S.optional(__S(7074, __c221, 2)),
+          saml_autocreate_users_domains: S.optional(__S(7746, __c242, 2)),
           saml_can_be_enabled: S.optional(S.Boolean),
           saml_idp_endpoint: S.optional(S.String),
-          saml_idp_initiated_login: S.optional(__S(7073, __c221, 1)),
+          saml_idp_initiated_login: S.optional(__S(7745, __c242, 1)),
           saml_idp_metadata_uploaded: S.optional(S.Boolean),
           saml_login_url: S.optional(S.String),
-          saml_strict_mode: S.optional(__S(7073, __c221, 1)),
+          saml_strict_mode: S.optional(__S(7745, __c242, 1)),
         }),
       ).annotate({ identifier: "OrganizationSettings" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          billing: S.optional(__S(7072, __c221, 0)),
+          billing: S.optional(__S(7744, __c242, 0)),
           created: S.optional(S.String),
           description: S.optional(S.String),
           name: S.optional(S.String),
           public_id: S.optional(S.String),
-          settings: S.optional(__S(7075, __c221, 3)),
-          subscription: S.optional(__S(7072, __c221, 0)),
+          settings: S.optional(__S(7747, __c242, 3)),
+          subscription: S.optional(__S(7744, __c242, 0)),
           trial: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "Organization" });
   }
 }
-function __c222(j: number): any {
+function __c243(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20289,7 +24131,7 @@ function __c222(j: number): any {
       });
   }
 }
-function __c223(j: number): any {
+function __c244(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20299,18 +24141,18 @@ function __c223(j: number): any {
       ).annotate({ identifier: "GetTestRequest" });
   }
 }
-function __c224(j: number): any {
+function __c245(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          config: S.optional(__S(5472, __c171, 0)),
-          creator: S.optional(__S(672, __c21, 0)),
+          config: S.optional(__S(6144, __c192, 0)),
+          creator: S.optional(__S(1152, __c36, 0)),
           locations: S.optional(__S(0, __c0, 0)),
           message: S.optional(S.String),
           monitor_id: S.optional(S.Number),
           name: S.optional(S.String),
-          options: S.optional(__S(3969, __c124, 1)),
+          options: S.optional(__S(4609, __c144, 1)),
           public_id: S.optional(S.String),
           status: S.optional(S.String),
           subtype: S.optional(S.String),
@@ -20320,7 +24162,7 @@ function __c224(j: number): any {
       ).annotate({ identifier: "SyntheticsTestDetailsWithoutSteps" });
   }
 }
-function __c225(j: number): any {
+function __c246(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20331,7 +24173,7 @@ function __c225(j: number): any {
       ).annotate({ identifier: "GetUsageBillableSummaryRequest" });
   }
 }
-function __c226(j: number): any {
+function __c247(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20343,7 +24185,7 @@ function __c226(j: number): any {
       ).annotate({ identifier: "GetUsageLogsByIndexRequest" });
   }
 }
-function __c227(j: number): any {
+function __c248(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20356,7 +24198,7 @@ function __c227(j: number): any {
       ).annotate({ identifier: "GetUsageSummaryRequest" });
   }
 }
-function __c228(j: number): any {
+function __c249(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20370,7 +24212,7 @@ function __c228(j: number): any {
       ).annotate({ identifier: "GetUsageTopAvgMetricsRequest" });
   }
 }
-function __c229(j: number): any {
+function __c250(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20380,7 +24222,7 @@ function __c229(j: number): any {
       ).annotate({ identifier: "GetUserRequest" });
   }
 }
-function __c230(j: number): any {
+function __c251(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20396,7 +24238,7 @@ function __c230(j: number): any {
       ).annotate({ identifier: "GetWebhooksIntegrationRequest" });
   }
 }
-function __c231(j: number): any {
+function __c252(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20412,7 +24254,7 @@ function __c231(j: number): any {
       ).annotate({ identifier: "GetWebhooksIntegrationCustomVariableRequest" });
   }
 }
-function __c232(j: number): any {
+function __c253(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

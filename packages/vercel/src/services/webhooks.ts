@@ -953,8 +953,8 @@ export const deleteWebhook: API.OperationMethod<
   DeleteWebhookError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c2, 0) as any as S.Schema<DeleteWebhookRequest>,
-  output: __S(5, __c2, 1) as any as S.Schema<DeleteWebhookResponse>,
+  input: __S(16, __c2, 0) as any as S.Schema<DeleteWebhookRequest>,
+  output: __S(17, __c2, 1) as any as S.Schema<DeleteWebhookResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -971,8 +971,8 @@ export const getWebhook: API.OperationMethod<
   GetWebhookError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6, __c3, 0) as any as S.Schema<GetWebhookRequest>,
-  output: __S(7, __c3, 1) as any as S.Schema<GetWebhookResponse>,
+  input: __S(24, __c3, 0) as any as S.Schema<GetWebhookRequest>,
+  output: __S(32, __c4, 0) as any as S.Schema<GetWebhookResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -989,8 +989,8 @@ export const getWebhooks: API.OperationMethod<
   GetWebhooksError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c4, 0) as any as S.Schema<GetWebhooksRequest>,
-  output: __S(9, __c4, 1) as any as S.Schema<GetWebhooksResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<GetWebhooksRequest>,
+  output: __S(47, __c5, 7) as any as S.Schema<GetWebhooksResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1008,19 +1008,19 @@ function __c0(j: number): any {
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
           url: S.String,
-          events: __S(2, __c1, 0),
-          projectIds: S.optional(__S(3, __c1, 1)),
+          events: __S(8, __c1, 0),
+          projectIds: S.optional(__S(9, __c1, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/webhooks", code: 200 })),
       ).annotate({ identifier: "CreateWebhookRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          alertRuleIds: S.optional(__S(3, __c1, 1)),
+          alertRuleIds: S.optional(__S(9, __c1, 1)),
           createdAt: S.Number,
-          events: __S(2, __c1, 0),
+          events: __S(8, __c1, 0),
           id: S.String,
           ownerId: S.String,
-          projectIds: S.optional(__S(3, __c1, 1)),
+          projectIds: S.optional(__S(9, __c1, 1)),
           secret: S.String.pipe(T.SensitiveValue({})),
           updatedAt: S.Number,
           url: S.String,
@@ -1060,22 +1060,26 @@ function __c3(j: number): any {
           slug: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/webhooks/{id}", code: 200 })),
       ).annotate({ identifier: "GetWebhookRequest" });
-    case 1:
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
-          alertRuleIds: S.optional(__S(3, __c1, 1)),
+          alertRuleIds: S.optional(__S(9, __c1, 1)),
           createdAt: S.Number,
-          events: __S(2, __c1, 0),
+          events: __S(8, __c1, 0),
           id: S.String,
           ownerId: S.String,
-          projectIds: S.optional(__S(3, __c1, 1)),
+          projectIds: S.optional(__S(9, __c1, 1)),
           updatedAt: S.Number,
           url: S.String,
         }),
       ).annotate({ identifier: "GetWebhookResponse" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1086,7 +1090,38 @@ function __c4(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/webhooks", code: 200 })),
       ).annotate({ identifier: "GetWebhooksRequest" });
     case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() =>
+        S.Struct({
+          framework: S.optional(S.NullOr(S.String)),
+          id: S.String,
+          latestDeployment: S.optional(S.String),
+          name: S.String,
+        }),
+      ).annotate({ identifier: "GetWebhooksResponseBodyCase0ItemProjectsMetadataItem" });
+    case 2:
+      return S.Array(__S(41, __c5, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          alertRuleIds: S.optional(__S(9, __c1, 1)),
+          createdAt: S.Number,
+          events: __S(8, __c1, 0),
+          id: S.String,
+          ownerId: S.String,
+          projectIds: S.optional(__S(9, __c1, 1)),
+          projectsMetadata: S.NullOr(__S(42, __c5, 2)),
+          updatedAt: S.Number,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "GetWebhooksResponseBodyCase0Item" });
+    case 4:
+      return S.Array(__S(43, __c5, 3));
+    case 5:
+      return S.Array(__S(32, __c4, 0));
+    case 6:
+      return S.Union([__S(44, __c5, 4), __S(45, __c5, 5)]);
+    case 7:
+      return S.suspend(() => __S(46, __c5, 6).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetWebhooksResponse",
       });
   }

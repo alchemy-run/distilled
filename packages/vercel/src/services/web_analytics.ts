@@ -115,7 +115,10 @@ export type AggregateEventsRequestByItemCase0 =
   | "eventName"
   | "flags"
   | "eventData";
-export type AggregateEventsRequestByItem = AggregateEventsRequestByItemCase0 | unknown;
+export type AggregateEventsRequestByItem =
+  | AggregateEventsRequestByItemCase0
+  | (string & {})
+  | unknown;
 /** Up to two dimensions used to break down results. At most one time granularity is allowed: hour, day, week, month, year. Other dimensions: country, deviceType, environment, requestPath, referrerHostname, osName, browserName, route, utmSource, utmMedium, utmCampaign, utmContent, utmTerm, eventName. JSON dimensions: flags, eventData. Used bare, they break down results by key, for example flags returns one group per flag name. With a key, they break down results by that key's value, for example eventData/plan. Wrap keys containing characters other than letters, digits, and underscores in single quotes, for example flags/'my-flag'. */
 export type AggregateEventsRequestByList = Array<AggregateEventsRequestByItem>;
 /** Timestamp in milliseconds, or a valid Date string. Selects data from (including) this date and time. Will be adjusted according to the desired time granularity. */
@@ -255,7 +258,10 @@ export type AggregatePageviewsRequestByItemCase0 =
   | "utmContent"
   | "utmTerm"
   | "flags";
-export type AggregatePageviewsRequestByItem = AggregatePageviewsRequestByItemCase0 | unknown;
+export type AggregatePageviewsRequestByItem =
+  | AggregatePageviewsRequestByItemCase0
+  | (string & {})
+  | unknown;
 /** Up to two dimensions used to break down results. At most one time granularity is allowed: hour, day, week, month, year. Other dimensions: country, deviceType, environment, requestPath, referrerHostname, osName, browserName, route, utmSource, utmMedium, utmCampaign, utmContent, utmTerm. JSON dimensions: flags. Used bare, it breaks down results by key, for example flags returns one group per flag name. With a key, it breaks down results by that key's value, for example flags/beta_banner. Wrap keys containing characters other than letters, digits, and underscores in single quotes, for example flags/'my-flag'. */
 export type AggregatePageviewsRequestByList = Array<AggregatePageviewsRequestByItem>;
 /** Timestamp in milliseconds, or a valid Date string. Selects data from (including) this date and time. Will be adjusted according to the desired time granularity. */
@@ -467,8 +473,8 @@ export const aggregateEvents: API.OperationMethod<
   AggregateEventsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1, __c0, 1) as any as S.Schema<AggregateEventsRequest>,
-  output: __S(2, __c0, 2) as any as S.Schema<AggregateEventsResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<AggregateEventsRequest>,
+  output: __S(5, __c0, 5) as any as S.Schema<AggregateEventsResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -490,8 +496,8 @@ export const aggregatePageviews: API.OperationMethod<
   AggregatePageviewsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9, __c2, 1) as any as S.Schema<AggregatePageviewsRequest>,
-  output: __S(10, __c2, 2) as any as S.Schema<AggregatePageviewsResponse>,
+  input: __S(32, __c4, 0) as any as S.Schema<AggregatePageviewsRequest>,
+  output: __S(37, __c4, 5) as any as S.Schema<AggregatePageviewsResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -508,8 +514,8 @@ export const countEvents: API.OperationMethod<
   CountEventsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<CountEventsRequest>,
-  output: __S(13, __c3, 1) as any as S.Schema<CountEventsResponse>,
+  input: __S(48, __c6, 0) as any as S.Schema<CountEventsRequest>,
+  output: __S(51, __c6, 3) as any as S.Schema<CountEventsResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -531,8 +537,8 @@ export const countPageviews: API.OperationMethod<
   CountPageviewsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<CountPageviewsRequest>,
-  output: __S(21, __c5, 1) as any as S.Schema<CountPageviewsResponse>,
+  input: __S(64, __c8, 0) as any as S.Schema<CountPageviewsRequest>,
+  output: __S(67, __c8, 3) as any as S.Schema<CountPageviewsResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -553,8 +559,8 @@ export const createSpeedInsightsToggle: API.OperationMethod<
   CreateSpeedInsightsToggleError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<CreateSpeedInsightsToggleRequest>,
-  output: __S(25, __c6, 1) as any as S.Schema<CreateSpeedInsightsToggleResponse>,
+  input: __S(72, __c9, 0) as any as S.Schema<CreateSpeedInsightsToggleRequest>,
+  output: __S(73, __c9, 1) as any as S.Schema<CreateSpeedInsightsToggleResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -570,8 +576,8 @@ export const createWebInsightsToggle: API.OperationMethod<
   CreateWebInsightsToggleError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<CreateWebInsightsToggleRequest>,
-  output: __S(29, __c7, 1) as any as S.Schema<CreateWebInsightsToggleResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<CreateWebInsightsToggleRequest>,
+  output: __S(81, __c10, 1) as any as S.Schema<CreateWebInsightsToggleResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -584,14 +590,12 @@ export const createWebInsightsToggle: API.OperationMethod<
 function __c0(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
-    case 1:
       return S.suspend(() =>
         S.Struct({
           projectId: S.String.pipe(T.Query()),
-          by: __S(0, __c0, 0).pipe(T.Query()),
-          since: S.Unknown.pipe(T.Query()),
-          until: S.Unknown.pipe(T.Query()),
+          by: __S(9, __c1, 1).pipe(T.Query()),
+          since: __S(16, __c2, 0).pipe(T.Query()),
+          until: __S(16, __c2, 0).pipe(T.Query()),
           limit: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           teamId: S.optional(S.String.pipe(T.Query())),
@@ -600,11 +604,49 @@ function __c0(j: number): any {
           T.Http({ method: "GET", uri: "/v1/query/web-analytics/events/aggregate", code: 200 }),
         ),
       ).annotate({ identifier: "AggregateEventsRequest" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.Unknown,
-          query: __S(5, __c1, 1),
+          botCategory: S.optional(S.String),
+          botName: S.optional(S.String),
+          botStatus: S.optional(S.String),
+          browserName: S.optional(S.String),
+          country: S.optional(S.String),
+          deviceType: S.optional(S.String),
+          environment: S.optional(S.String),
+          eventData: S.optional(S.String),
+          eventName: S.optional(S.String),
+          flags: S.optional(S.String),
+          groupId: S.optional(S.String),
+          isBot: S.optional(S.String),
+          osName: S.optional(S.String),
+          projectId: S.optional(S.String),
+          projectName: S.optional(S.String),
+          referrerHostname: S.optional(S.String),
+          requestHostname: S.optional(S.String),
+          requestPath: S.optional(S.String),
+          route: S.optional(S.String),
+          userId: S.optional(S.String),
+          utmCampaign: S.optional(S.String),
+          utmContent: S.optional(S.String),
+          utmMedium: S.optional(S.String),
+          utmSource: S.optional(S.String),
+          utmTerm: S.optional(S.String),
+          visitorId: S.optional(S.String),
+          timestamp: S.String,
+        }),
+      ).annotate({ identifier: "AggregateEventsResponseDataCase0Item" });
+    case 2:
+      return S.Array(__S(1, __c0, 1));
+    case 3:
+      return S.Array(__S(24, __c3, 0));
+    case 4:
+      return S.Union([__S(2, __c0, 2), __S(3, __c0, 3)]);
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(4, __c0, 4),
+          query: __S(11, __c1, 3),
           version: S.Number,
         }),
       ).annotate({ identifier: "AggregateEventsResponse" });
@@ -613,12 +655,16 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.Union([S.String, S.Unknown]);
     case 1:
+      return S.Array(__S(8, __c1, 0));
+    case 2:
+      return S.Array(S.String);
+    case 3:
       return S.suspend(() =>
         S.Struct({
           filter: S.optional(S.String),
-          groupBy: S.optional(__S(4, __c1, 0)),
+          groupBy: S.optional(__S(10, __c1, 2)),
           limit: S.Number,
           since: S.String,
           until: S.String,
@@ -629,14 +675,56 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
-    case 1:
+      return S.Union([S.Number, S.String]);
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            botCategory: S.String,
+            botName: S.String,
+            botStatus: S.String,
+            browserName: S.String,
+            country: S.String,
+            deviceType: S.String,
+            environment: S.String,
+            eventData: S.String,
+            eventName: S.String,
+            flags: S.String,
+            groupId: S.String,
+            isBot: S.String,
+            osName: S.String,
+            projectId: S.String,
+            projectName: S.String,
+            referrerHostname: S.String,
+            requestHostname: S.String,
+            requestPath: S.String,
+            route: S.String,
+            userId: S.String,
+            utmCampaign: S.String,
+            utmContent: S.String,
+            utmMedium: S.String,
+            utmSource: S.String,
+            utmTerm: S.String,
+            visitorId: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "AggregateEventsResponseDataCase1Item" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           projectId: S.String.pipe(T.Query()),
-          by: __S(8, __c2, 0).pipe(T.Query()),
-          since: S.Unknown.pipe(T.Query()),
-          until: S.Unknown.pipe(T.Query()),
+          by: __S(9, __c1, 1).pipe(T.Query()),
+          since: __S(16, __c2, 0).pipe(T.Query()),
+          until: __S(16, __c2, 0).pipe(T.Query()),
           limit: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           teamId: S.optional(S.String.pipe(T.Query())),
@@ -645,24 +733,96 @@ function __c2(j: number): any {
           T.Http({ method: "GET", uri: "/v1/query/web-analytics/visits/aggregate", code: 200 }),
         ),
       ).annotate({ identifier: "AggregatePageviewsRequest" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.Unknown,
-          query: __S(5, __c1, 1),
+          botCategory: S.optional(S.String),
+          botName: S.optional(S.String),
+          botStatus: S.optional(S.String),
+          browserName: S.optional(S.String),
+          country: S.optional(S.String),
+          deviceType: S.optional(S.String),
+          environment: S.optional(S.String),
+          flags: S.optional(S.String),
+          groupId: S.optional(S.String),
+          isBot: S.optional(S.String),
+          osName: S.optional(S.String),
+          projectId: S.optional(S.String),
+          projectName: S.optional(S.String),
+          referrerHostname: S.optional(S.String),
+          requestHostname: S.optional(S.String),
+          requestPath: S.optional(S.String),
+          route: S.optional(S.String),
+          userId: S.optional(S.String),
+          utmCampaign: S.optional(S.String),
+          utmContent: S.optional(S.String),
+          utmMedium: S.optional(S.String),
+          utmSource: S.optional(S.String),
+          utmTerm: S.optional(S.String),
+          visitorId: S.optional(S.String),
+          timestamp: S.String,
+        }),
+      ).annotate({ identifier: "AggregatePageviewsResponseDataCase0Item" });
+    case 2:
+      return S.Array(__S(33, __c4, 1));
+    case 3:
+      return S.Array(__S(40, __c5, 0));
+    case 4:
+      return S.Union([__S(34, __c4, 2), __S(35, __c4, 3)]);
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(36, __c4, 4),
+          query: __S(11, __c1, 3),
           version: S.Number,
         }),
       ).annotate({ identifier: "AggregatePageviewsResponse" });
   }
 }
-function __c3(j: number): any {
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            botCategory: S.String,
+            botName: S.String,
+            botStatus: S.String,
+            browserName: S.String,
+            country: S.String,
+            deviceType: S.String,
+            environment: S.String,
+            flags: S.String,
+            groupId: S.String,
+            isBot: S.String,
+            osName: S.String,
+            projectId: S.String,
+            projectName: S.String,
+            referrerHostname: S.String,
+            requestHostname: S.String,
+            requestPath: S.String,
+            route: S.String,
+            userId: S.String,
+            utmCampaign: S.String,
+            utmContent: S.String,
+            utmMedium: S.String,
+            utmSource: S.String,
+            utmTerm: S.String,
+            visitorId: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "AggregatePageviewsResponseDataCase1Item" });
+  }
+}
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           projectId: S.String.pipe(T.Query()),
-          since: S.optional(S.Unknown.pipe(T.Query())),
-          until: S.optional(S.Unknown.pipe(T.Query())),
+          since: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          until: S.optional(__S(16, __c2, 0).pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
@@ -671,14 +831,23 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.Unknown,
-          query: __S(16, __c4, 0),
+          count: S.Number,
+          visitors: S.Number,
+        }),
+      ).annotate({ identifier: "CountEventsResponseDataCase1" });
+    case 2:
+      return S.Union([__S(24, __c3, 0), __S(49, __c6, 1)]);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(50, __c6, 2),
+          query: __S(56, __c7, 0),
           version: S.Number,
         }),
       ).annotate({ identifier: "CountEventsResponse" });
   }
 }
-function __c4(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -690,14 +859,14 @@ function __c4(j: number): any {
       ).annotate({ identifier: "CountEventsResponseQuery" });
   }
 }
-function __c5(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           projectId: S.String.pipe(T.Query()),
-          since: S.optional(S.Unknown.pipe(T.Query())),
-          until: S.optional(S.Unknown.pipe(T.Query())),
+          since: S.optional(__S(16, __c2, 0).pipe(T.Query())),
+          until: S.optional(__S(16, __c2, 0).pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
@@ -706,14 +875,23 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.Unknown,
-          query: __S(16, __c4, 0),
+          pageviews: S.Number,
+          visitors: S.Number,
+        }),
+      ).annotate({ identifier: "CountPageviewsResponseDataCase1" });
+    case 2:
+      return S.Union([__S(40, __c5, 0), __S(65, __c8, 1)]);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(66, __c8, 2),
+          query: __S(56, __c7, 0),
           version: S.Number,
         }),
       ).annotate({ identifier: "CountPageviewsResponse" });
   }
 }
-function __c6(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -731,7 +909,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "CreateSpeedInsightsToggleResponse" });
   }
 }
-function __c7(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

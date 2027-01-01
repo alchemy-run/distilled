@@ -383,7 +383,7 @@ export interface CreateDomainNameRequest {
   domainName: string;
   certificateName?: string | undefined;
   certificateBody?: string | undefined;
-  certificatePrivateKey?: string | undefined;
+  certificatePrivateKey?: redacted.Redacted<string> | undefined;
   certificateChain?: string | undefined;
   certificateArn?: string | undefined;
   regionalCertificateName?: string | undefined;
@@ -6359,7 +6359,7 @@ function __c38(j: number): any {
           domainName: S.String,
           certificateName: S.optional(S.String),
           certificateBody: S.optional(S.String),
-          certificatePrivateKey: S.optional(S.String),
+          certificatePrivateKey: S.optional(SensitiveString),
           certificateChain: S.optional(S.String),
           certificateArn: S.optional(S.String),
           regionalCertificateName: S.optional(S.String),

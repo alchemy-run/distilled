@@ -992,38 +992,67 @@ export const invalidHostLabelConfig = (
         message: `${name} ${JSON.stringify(String(value))} cannot go into a host name: it must be ${allowSubDomains ? "DNS labels separated by dots, each" : "one DNS label:"} letters, digits and hyphens, at most 63 characters`,
       });
 
+/** `value`, a URL from credentials config, as a refusal shows it: without the parts that can hold a secret. */
+const quotedUrl = (value: string): string =>
+  JSON.stringify(
+    String(value.replace(/^([a-z][a-z0-9+.-]*:\/\/)?.*[^/]@/is, "$1").replace(/[?#].*$/s, "")),
+  );
+
+/**
+ * The base URL that a value read from credentials config names, without a
+ * trailing slash, or the `ConfigError` refusing it. It is an `http(s)` URL
+ * that may have a path (`https://api.openai.com/v1`), and has no user,
+ * password, query or fragment. The refusal quotes the value without those.
+ *
+ * An SDK that needs more, such as `https` only, checks the returned URL. For
+ * a base URL that is only a host, use {@link originFromConfig}.
+ */
+export const baseUrlFromConfig = (name: string, value: string): string | ConfigError => {
+  const refuse = (reason: string) =>
+    new ConfigError({ message: `${name} ${quotedUrl(value)} ${reason}` });
+  const trimmed = value.trim();
+  const notAUrl = "must be an absolute URL with http or https, such as https://example.com";
+  if (!/^https?:\/\//i.test(trimmed)) return refuse(notAUrl);
+  if (!URL.canParse(trimmed)) return refuse(notAUrl);
+  const url = new URL(trimmed);
+  if (url.username !== "" || url.password !== "" || /[?#]/.test(trimmed)) {
+    return refuse("must have no user, password, query or fragment");
+  }
+  return `${url.origin}${url.pathname}`.replace(/\/+$/, "");
+};
+
+/** {@link baseUrlFromConfig} as an Effect, for a credentials layer. */
+export const checkBaseUrl = (name: string, value: string): Effect.Effect<string, ConfigError> => {
+  const baseUrl = baseUrlFromConfig(name, value);
+  return typeof baseUrl === "string" ? Effect.succeed(baseUrl) : Effect.fail(baseUrl);
+};
+
 /**
  * The origin (`https://host[:port]`) that a host or origin read from
  * credentials config names, or the `ConfigError` refusing it. The value is
  * a host (`acme.zendesk.com`, `udm.lan:8443`, given `defaultScheme`) or an
- * origin (`https://acme.zendesk.com/`). It picks the host and nothing else:
- * a user, path, query or fragment, a scheme other than `http`/`https`, or a
- * host name that is not DNS labels ({@link isHostLabel}) or an IPv6 literal
- * is refused.
+ * origin (`https://acme.zendesk.com/`). On top of {@link baseUrlFromConfig},
+ * it refuses a path and a host name that is not DNS labels
+ * ({@link isHostLabel}) or an IPv6 literal.
  */
 export const originFromConfig = (
   name: string,
   value: string,
   defaultScheme: "https" | "http" = "https",
 ): string | ConfigError => {
+  const baseUrl = baseUrlFromConfig(
+    name,
+    /^[a-z][a-z0-9+.-]*:\/\//i.test(value) ? value : `${defaultScheme}://${value}`,
+  );
+  if (typeof baseUrl !== "string") return baseUrl;
   const refuse = (reason: string) =>
-    new ConfigError({ message: `${name} ${JSON.stringify(String(value))} ${reason}` });
-  const trimmed = value.replace(/\/+$/, "");
-  const candidate = /^[a-z][a-z0-9+.-]*:\/\//i.test(trimmed)
-    ? trimmed
-    : `${defaultScheme}://${trimmed}`;
-  if (!URL.canParse(candidate)) return refuse("is not a host name or origin");
-  const url = new URL(candidate);
-  if (url.protocol !== "https:" && url.protocol !== "http:") {
-    return refuse("must use https:// or http://");
-  }
-  if (url.href !== `${url.origin}/`) {
-    return refuse("must be a host, such as example.com, with no user, path, query or fragment");
-  }
-  if (!url.hostname.startsWith("[") && !isHostLabel(url.hostname, true)) {
+    new ConfigError({ message: `${name} ${quotedUrl(value)} ${reason}` });
+  const host = baseUrl.replace(/^https?:\/\//, "");
+  if (host.includes("/")) return refuse("must be a host, such as example.com, with no path");
+  if (!host.startsWith("[") && !isHostLabel(host.replace(/:\d+$/, ""), true)) {
     return refuse("cannot be a host name: each label must be letters, digits and hyphens");
   }
-  return url.origin;
+  return baseUrl;
 };
 
 /**
@@ -1051,6 +1080,10 @@ export const originFromConfig = (
  * Fails with {@link SdkError} when the input schema is missing the `Http()`
  * trait (a codegen bug the generator refuses).
  */
+/** The operation's `T.Http` uri, with its `{label}` names: the `template` of `Send.send`. */
+export const uriTemplate = (inputAst: AST.AST): string | undefined =>
+  (getAnn(inputAst, httpSymbol) as HttpTrait | undefined)?.uri;
+
 export const buildRequest = (
   options: BuildRequestOptions,
 ): Effect.Effect<HttpClientRequest.HttpClientRequest, InvalidInput | SdkError> =>

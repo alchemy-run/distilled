@@ -274,6 +274,8 @@ export interface PaymentVoucherInstructions {
 }
 /** Always `qr`: a code the buyer scans with their banking app. */
 export type PaymentQrInstructionsKind = "qr";
+/** How to show `qr_code`. `text` means draw a QR code from it. `png_base64` means it is a base64-encoded PNG image. Show it as it is. Present whenever `qr_code` is. */
+export type PaymentQrQrFormat = "text" | "png_base64";
 export interface PaymentQr {
   /** Exactly what the buyer must pay, in the charged currency. */
   amount?: Money | undefined;
@@ -285,10 +287,10 @@ export interface PaymentQr {
   expires_at?: string | undefined;
   /** An account key the buyer can pay to directly (Colombia's Bre-B llave), for apps that take a key instead of a scan. */
   key?: string | undefined;
-  /** The QR code's contents, ready to render as a scannable image. `qr_format` says how it is encoded. */
+  /** The QR code to show the buyer. `qr_format` says how to show it. */
   qr_code?: string | undefined;
-  /** How `qr_code` is encoded. */
-  qr_format?: string | undefined;
+  /** How to show `qr_code`. `text` means draw a QR code from it. `png_base64` means it is a base64-encoded PNG image. Show it as it is. Present whenever `qr_code` is. */
+  qr_format?: PaymentQrQrFormat | undefined;
 }
 export interface PaymentQrInstructions {
   /** Always `qr`: a code the buyer scans with their banking app. */
@@ -680,7 +682,7 @@ export type CreateDirectPaymentRequestMetadataMap = { [key: string]: string | un
 /** The card's raw fields. Sent to the vault host and tokenized before it reaches Whop; Whop's servers never receive the number. */
 export interface CreateDirectPaymentRequestPaymentMethodCardDetails {
   /** The card security code. */
-  cvc?: string | undefined;
+  cvc?: Redacted.Redacted<string> | undefined;
   /** The expiry month. */
   exp_month: number;
   /** The four-digit expiry year. */
@@ -3869,7 +3871,7 @@ function __c17(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          cvc: S.optional(S.String),
+          cvc: S.optional(S.String.pipe(T.SensitiveValue({}))),
           exp_month: S.Number,
           exp_year: S.Number,
           number: S.String,

@@ -516,8 +516,8 @@ export const exchangeSsoToken: API.OperationMethod<
   ExchangeSsoTokenError,
   VercelPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<ExchangeSsoTokenRequest>,
-  output: __S(41, __c5, 1) as any as S.Schema<ExchangeSsoTokenResponse>,
+  input: __S(43, __c5, 3) as any as S.Schema<ExchangeSsoTokenRequest>,
+  output: __S(47, __c5, 7) as any as S.Schema<ExchangeSsoTokenResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: VercelServiceErrors,
   protocol: VercelPublicProtocol,
@@ -553,7 +553,7 @@ export const listAuthTokens: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(56, __c7, 0) as any as S.Schema<ListAuthTokensRequest>,
-  output: __S(57, __c7, 1) as any as S.Schema<ListAuthTokensResponse>,
+  output: __S(63, __c7, 7) as any as S.Schema<ListAuthTokensResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -669,7 +669,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           bearerToken: S.String.pipe(T.SensitiveValue({})),
-          token: __S(25, __c3, 1),
+          token: __S(29, __c3, 5),
         }),
       ).annotate({ identifier: "CreateAuthTokenResponse" });
   }
@@ -677,8 +677,41 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          email: S.optional(S.String),
+          expiresAt: S.Number,
+          origin: S.String,
+          verifiedAt: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "AuthTokenScopesItemCase0Sudo" });
     case 1:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.Number,
+          expiresAt: S.optional(S.Number),
+          lastAuthenticatedAt: S.optional(S.Number),
+          origin: S.optional(S.String),
+          sudo: S.optional(__S(24, __c3, 0)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "AuthTokenScopesItemCase0" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.Number,
+          expiresAt: S.optional(S.Number),
+          lastAuthenticatedAt: S.optional(S.Number),
+          origin: S.optional(S.String),
+          teamId: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "AuthTokenScopesItemCase1" });
+    case 3:
+      return S.Union([__S(25, __c3, 1), __S(26, __c3, 2)]);
+    case 4:
+      return S.Array(__S(27, __c3, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           activeAt: S.Number,
@@ -693,7 +726,7 @@ function __c3(j: number): any {
           origin: S.optional(S.String),
           prefix: S.optional(S.String),
           revokedAt: S.optional(S.Number),
-          scopes: S.optional(__S(24, __c3, 0)),
+          scopes: S.optional(__S(28, __c3, 4)),
           suffix: S.optional(S.String),
           type: S.String,
         }),
@@ -723,11 +756,55 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          body: S.Unknown.pipe(T.HttpBody()),
+          code: S.String,
+          state: S.optional(S.String),
+          client_id: S.String,
+          client_secret: S.String.pipe(T.SensitiveValue({})),
+          redirect_uri: S.optional(S.String),
+          grant_type: S.String,
+        }),
+      ).annotate({ identifier: "ExchangeSsoTokenRequestBodyCase0" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          refresh_token: S.String.pipe(T.SensitiveValue({})),
+          client_id: S.String,
+          client_secret: S.String.pipe(T.SensitiveValue({})),
+          grant_type: S.String,
+        }),
+      ).annotate({ identifier: "ExchangeSsoTokenRequestBodyCase1" });
+    case 2:
+      return S.Union([__S(40, __c5, 0), __S(41, __c5, 1)]);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          body: __S(42, __c5, 2).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "POST", uri: "/v1/integrations/sso/token", code: 200 })),
       ).annotate({ identifier: "ExchangeSsoTokenRequest" });
-    case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          access_token: S.NullOr(S.String).pipe(T.SensitiveValue({})),
+          expires_in: S.optional(S.Number),
+          id_token: S.String.pipe(T.SensitiveValue({})),
+          refresh_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          token_type: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ExchangeSsoTokenResponseBodyCase0" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          access_token: S.String.pipe(T.SensitiveValue({})),
+          expires_in: S.Number,
+          id_token: S.String.pipe(T.SensitiveValue({})),
+          refresh_token: S.String.pipe(T.SensitiveValue({})),
+          token_type: S.String,
+        }),
+      ).annotate({ identifier: "ExchangeSsoTokenResponseBodyCase1" });
+    case 6:
+      return S.Union([__S(44, __c5, 4), __S(45, __c5, 5)]);
+    case 7:
+      return S.suspend(() => __S(46, __c5, 6).pipe(T.RawResponseRoot())).annotate({
         identifier: "ExchangeSsoTokenResponse",
       });
   }
@@ -743,7 +820,7 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          token: __S(25, __c3, 1),
+          token: __S(29, __c3, 5),
         }),
       ).annotate({ identifier: "GetAuthTokenResponse" });
   }
@@ -758,7 +835,41 @@ function __c7(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v6/user/tokens", code: 200 })),
       ).annotate({ identifier: "ListAuthTokensRequest" });
     case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() =>
+        S.Struct({
+          count: S.Number,
+          next: S.NullOr(S.String),
+          prev: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ListAuthTokensResponseBodyCase0Pagination" });
+    case 2:
+      return S.Array(__S(29, __c3, 5));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          pagination: __S(57, __c7, 1),
+          tokens: __S(58, __c7, 2),
+        }),
+      ).annotate({ identifier: "ListAuthTokensResponseBodyCase0" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.Number,
+          next: S.NullOr(S.Number),
+          prev: S.NullOr(S.Number),
+        }),
+      ).annotate({ identifier: "Pagination" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          pagination: __S(60, __c7, 4),
+          tokens: __S(58, __c7, 2),
+        }),
+      ).annotate({ identifier: "ListAuthTokensResponseBodyCase1" });
+    case 6:
+      return S.Union([__S(59, __c7, 3), __S(61, __c7, 5)]);
+    case 7:
+      return S.suspend(() => __S(62, __c7, 6).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListAuthTokensResponse",
       });
   }

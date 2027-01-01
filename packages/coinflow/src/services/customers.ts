@@ -203,16 +203,7 @@ export interface CustomerPayPalAccount {
   /** Derived, not persisted: true when the account holds a PayPal vault token and the merchant has vaulting enabled -- the frontend's signal to use the one-click vaulted checkout. */
   vaulted?: boolean | undefined;
 }
-export type Blockchain =
-  | "solana"
-  | "eth"
-  | "polygon"
-  | "base"
-  | "user"
-  | "arbitrum"
-  | "stellar"
-  | "monad"
-  | "tempo";
+export type Blockchain = "solana" | "eth" | "polygon" | "base" | "user" | "arbitrum" | "tempo";
 export type VerificationStatus =
   | "pending"
   | "partial-approval"
@@ -628,8 +619,6 @@ export interface IMerchantStringSettlementAddresses {
   base?: string | undefined;
   user?: string | undefined;
   arbitrum?: string | undefined;
-  stellar?: string | undefined;
-  monad?: string | undefined;
   tempo?: string | undefined;
   isvAttestation?: SettlementWalletIsvAttestation | undefined;
   directVendor?: DirectVendorSettlement | undefined;
@@ -1199,7 +1188,7 @@ export interface ApplePayIntegratorRegistration {
 }
 export interface CardSettingsApplePayCertificates {
   merchantIdCert: string;
-  privatePem: string;
+  privatePem: Redacted.Redacted<string>;
   certPem: string;
   merchantDisplay: string;
   merchantIdentifier: string;
@@ -1813,8 +1802,6 @@ export interface PartialRecordBlockchainBoolean {
   base?: boolean | undefined;
   user?: boolean | undefined;
   arbitrum?: boolean | undefined;
-  stellar?: boolean | undefined;
-  monad?: boolean | undefined;
   tempo?: boolean | undefined;
 }
 export interface IMerchantStringWithdrawFeePayment {
@@ -1832,6 +1819,7 @@ export type CardNameMatchResult =
   | "not_supported";
 /** ANI/MAV results that block push to card. Unset blocks only NoMatch; Match never blocks. */
 export type IMerchantStringAniBlockedResultsList = Array<CardNameMatchResult>;
+export type IMerchantStringAniCheckoutBlockedResultsList = Array<CardNameMatchResult>;
 export type PayoutProviderOption = "aptpay" | "coinfx" | "checkbook" | "BRAID" | "brale" | "mock";
 export type IMerchantStringBankPayoutProviderList = Array<PayoutProviderOption>;
 export type IbanPayoutProvider = "merge" | "mock" | "ivy" | "conduit";
@@ -2010,7 +1998,14 @@ export interface PartialRecordCurrencyNumber {
   SSP?: number | undefined;
   VES?: number | undefined;
 }
-export type CardPayoutProvider = "aptpay" | "checkbook" | "shift4" | "citcon" | "crb" | "MOCK";
+export type CardPayoutProvider =
+  | "aptpay"
+  | "checkbook"
+  | "shift4"
+  | "citcon"
+  | "crb"
+  | "worldpay"
+  | "MOCK";
 export type IMerchantStringP2cPayoutProvidersList = Array<CardPayoutProvider>;
 export type PartialRecordCardPayoutProviderCardTypeArrayAptpayList = Array<CardType>;
 export type PartialRecordCardPayoutProviderCardTypeArrayCheckbookList = Array<CardType>;
@@ -2388,6 +2383,8 @@ export interface IMerchantString {
   requireAniCheck: boolean;
   /** ANI/MAV results that block push to card. Unset blocks only NoMatch; Match never blocks. */
   aniBlockedResults?: IMerchantStringAniBlockedResultsList | undefined;
+  requireCheckoutAniCheck?: boolean | undefined;
+  aniCheckoutBlockedResults?: IMerchantStringAniCheckoutBlockedResultsList | undefined;
   /** Opts AptPay push to card into credit cards; other providers stay debit-only. */
   allowCreditForPushToCard?: boolean | undefined;
   bankPayoutProvider?: IMerchantStringBankPayoutProviderList | undefined;
@@ -2508,6 +2505,11 @@ export type DisbursementStatus = "Immediate" | "Business Day" | "Ineligible" | "
 export type MobileGenus = "applepay";
 export type ICardAccountWithExpiryRetiredTokensList = Array<string>;
 export type Funding = "credit" | "debit" | "prepaid";
+/** From T, pick a set of properties whose keys are in the union K */
+export interface PickICardValidationResultOrCheckedAt {
+  result: CardNameMatchResult;
+  checkedAt: string;
+}
 export interface ICardAccountWithExpiry {
   last4: string;
   isDeleted?: boolean | undefined;
@@ -2523,6 +2525,7 @@ export interface ICardAccountWithExpiry {
   hasAddress: boolean;
   expMonth?: string | undefined;
   expYear?: string | undefined;
+  checkoutCardValidation?: PickICardValidationResultOrCheckedAt | undefined;
 }
 export type PickICustomerWithAccountsExcludeKeyofICustomerWithAccountsFraudControlFieldsCardsList =
   Array<ICardAccountWithExpiry>;
@@ -2683,38 +2686,38 @@ export interface CreateCustomerRequest {
   authUserId: string;
 }
 export interface DeleteBankAccountRequest {
-  token: string;
+  token: Redacted.Redacted<string>;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
   authSessionKey: Redacted.Redacted<string>;
 }
 export interface DeleteBankAccountResponse {}
 export interface DeleteCardRequest {
   /** - Token of the card to delete */
-  cardToken: string;
+  cardToken: Redacted.Redacted<string>;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
   authSessionKey: Redacted.Redacted<string>;
 }
 export interface DeleteCardResponse {}
 export interface DeleteIbanRequest {
-  token: string;
+  token: Redacted.Redacted<string>;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
   authSessionKey: Redacted.Redacted<string>;
 }
 export interface DeleteIbanResponse {}
 export interface DeleteInteracRequest {
-  token: string;
+  token: Redacted.Redacted<string>;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
   authSessionKey: Redacted.Redacted<string>;
 }
 export interface DeleteInteracResponse {}
 export interface DeletePaypalRequest {
-  token: string;
+  token: Redacted.Redacted<string>;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
   authSessionKey: Redacted.Redacted<string>;
 }
 export interface DeletePaypalResponse {}
 export interface DeleteVenmoRequest {
-  token: string;
+  token: Redacted.Redacted<string>;
   /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
   authSessionKey: Redacted.Redacted<string>;
 }
@@ -2852,8 +2855,8 @@ export const addBankAccount: API.OperationMethod<
   AddBankAccountError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<AddBankAccountRequest>,
-  output: __S(144, __c9, 0) as any as S.Schema<AddBankAccountResponse>,
+  input: __S(256, __c8, 0) as any as S.Schema<AddBankAccountRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<AddBankAccountResponse>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -2870,8 +2873,8 @@ export const addIban: API.OperationMethod<
   AddIbanError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(161, __c10, 1) as any as S.Schema<AddIbanRequest>,
-  output: __S(144, __c9, 0) as any as S.Schema<AddIbanResponse>,
+  input: __S(321, __c10, 1) as any as S.Schema<AddIbanRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<AddIbanResponse>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -2888,8 +2891,8 @@ export const checkPlaid: API.OperationMethod<
   CheckPlaidError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(178, __c11, 2) as any as S.Schema<CheckPlaidRequest>,
-  output: __S(182, __c11, 6) as any as S.Schema<CheckPlaidResponse>,
+  input: __S(354, __c11, 2) as any as S.Schema<CheckPlaidRequest>,
+  output: __S(358, __c11, 6) as any as S.Schema<CheckPlaidResponse>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -2906,8 +2909,8 @@ export const createCardForCustomer: API.OperationMethod<
   CreateCardForCustomerError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(193, __c12, 1) as any as S.Schema<CreateCardForCustomerRequest>,
-  output: __S(223, __c13, 15) as any as S.Schema<GetCustomerResponse>,
+  input: __S(385, __c12, 1) as any as S.Schema<CreateCardForCustomerRequest>,
+  output: __S(432, __c13, 16) as any as S.Schema<GetCustomerResponse>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -2924,8 +2927,8 @@ export const createCustomer: API.OperationMethod<
   CreateCustomerError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<CreateCustomerRequest>,
-  output: __S(223, __c13, 15) as any as S.Schema<GetCustomerResponse>,
+  input: __S(448, __c14, 0) as any as S.Schema<CreateCustomerRequest>,
+  output: __S(432, __c13, 16) as any as S.Schema<GetCustomerResponse>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -2942,14 +2945,14 @@ export const deleteBankAccount: API.OperationMethod<
   DeleteBankAccountError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<DeleteBankAccountRequest>,
-  output: __S(144, __c9, 0) as any as S.Schema<DeleteBankAccountResponse>,
+  input: __S(480, __c15, 0) as any as S.Schema<DeleteBankAccountRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<DeleteBankAccountResponse>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeleteBankAccount",
+  span: { op: "DeleteBankAccount", input: { token: [] } },
 }));
 
 export type DeleteCardError = CoinflowOpError;
@@ -2960,14 +2963,14 @@ export const deleteCard: API.OperationMethod<
   DeleteCardError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<DeleteCardRequest>,
-  output: __S(144, __c9, 0) as any as S.Schema<DeleteCardResponse>,
+  input: __S(512, __c16, 0) as any as S.Schema<DeleteCardRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<DeleteCardResponse>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeleteCard",
+  span: { op: "DeleteCard", input: { cardToken: [] } },
 }));
 
 export type DeleteIbanError = CoinflowOpError;
@@ -2978,14 +2981,14 @@ export const deleteIban: API.OperationMethod<
   DeleteIbanError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<DeleteIbanRequest>,
-  output: __S(144, __c9, 0) as any as S.Schema<DeleteIbanResponse>,
+  input: __S(544, __c17, 0) as any as S.Schema<DeleteIbanRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<DeleteIbanResponse>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeleteIban",
+  span: { op: "DeleteIban", input: { token: [] } },
 }));
 
 export type DeleteInteracError = CoinflowOpError;
@@ -2997,13 +3000,13 @@ export const deleteInterac: API.OperationMethod<
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<DeleteInteracRequest>,
-  output: __S(144, __c9, 0) as any as S.Schema<DeleteInteracResponse>,
+  output: __S(288, __c9, 0) as any as S.Schema<DeleteInteracResponse>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeleteInterac",
+  span: { op: "DeleteInterac", input: { token: [] } },
 }));
 
 export type DeletePaypalError = CoinflowOpError;
@@ -3014,14 +3017,14 @@ export const deletePaypal: API.OperationMethod<
   DeletePaypalError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c1, 0) as any as S.Schema<DeletePaypalRequest>,
-  output: __S(144, __c9, 0) as any as S.Schema<DeletePaypalResponse>,
+  input: __S(32, __c1, 0) as any as S.Schema<DeletePaypalRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<DeletePaypalResponse>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeletePaypal",
+  span: { op: "DeletePaypal", input: { token: [] } },
 }));
 
 export type DeleteVenmoError = CoinflowOpError;
@@ -3032,14 +3035,14 @@ export const deleteVenmo: API.OperationMethod<
   DeleteVenmoError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<DeleteVenmoRequest>,
-  output: __S(144, __c9, 0) as any as S.Schema<DeleteVenmoResponse>,
+  input: __S(64, __c2, 0) as any as S.Schema<DeleteVenmoRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<DeleteVenmoResponse>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeleteVenmo",
+  span: { op: "DeleteVenmo", input: { token: [] } },
 }));
 
 export type GetCheckoutBalancesError = CoinflowOpError;
@@ -3050,8 +3053,8 @@ export const getCheckoutBalances: API.OperationMethod<
   GetCheckoutBalancesError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(49, __c3, 1) as any as S.Schema<GetCheckoutBalancesRequest>,
-  output: __S(50, __c3, 2) as any as S.Schema<CustomerBalances>,
+  input: __S(97, __c3, 1) as any as S.Schema<GetCheckoutBalancesRequest>,
+  output: __S(98, __c3, 2) as any as S.Schema<CustomerBalances>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -3068,8 +3071,8 @@ export const getCustomer: API.OperationMethod<
   GetCustomerError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<GetCustomerRequest>,
-  output: __S(223, __c13, 15) as any as S.Schema<GetCustomerResponse>,
+  input: __S(128, __c4, 0) as any as S.Schema<GetCustomerRequest>,
+  output: __S(432, __c13, 16) as any as S.Schema<GetCustomerResponse>,
   errors: [PreconditionFailed, VerificationRequired],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -3086,8 +3089,8 @@ export const getCustomerPaymentById: API.OperationMethod<
   GetCustomerPaymentByIdError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<GetCustomerPaymentByIdRequest>,
-  output: __S(81, __c5, 1) as any as S.Schema<CustomersGetCustomerPaymentByIdResponse200>,
+  input: __S(160, __c5, 0) as any as S.Schema<GetCustomerPaymentByIdRequest>,
+  output: __S(161, __c5, 1) as any as S.Schema<CustomersGetCustomerPaymentByIdResponse200>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -3104,8 +3107,8 @@ export const getHistory: API.OperationMethod<
   GetHistoryError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<GetHistoryRequest>,
-  output: __S(114, __c7, 2) as any as S.Schema<CustomersGetHistoryResponse200>,
+  input: __S(224, __c7, 0) as any as S.Schema<GetHistoryRequest>,
+  output: __S(226, __c7, 2) as any as S.Schema<CustomersGetHistoryResponse200>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -3120,7 +3123,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
           authSessionKey: S.String.pipe(
             T.Header("x-coinflow-auth-session-key"),
             T.SensitiveValue({}),
@@ -3134,7 +3137,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
           authSessionKey: S.String.pipe(
             T.Header("x-coinflow-auth-session-key"),
             T.SensitiveValue({}),
@@ -3148,7 +3151,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
           authSessionKey: S.String.pipe(
             T.Header("x-coinflow-auth-session-key"),
             T.SensitiveValue({}),
@@ -3180,8 +3183,8 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          credits: __S(48, __c3, 0),
-          usdc: __S(48, __c3, 0),
+          credits: __S(96, __c3, 0),
+          usdc: __S(96, __c3, 0),
         }),
       ).annotate({ identifier: "CustomerBalances" });
   }
@@ -3214,7 +3217,7 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          payment: __S(100, __c6, 4),
+          payment: __S(196, __c6, 4),
         }),
       ).annotate({ identifier: "CustomersGetCustomerPaymentByIdResponse200" });
   }
@@ -3231,27 +3234,27 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          subtotal: __S(96, __c6, 0),
-          creditCardFees: __S(96, __c6, 0),
-          chargebackProtectionFees: __S(96, __c6, 0),
-          gasFees: __S(96, __c6, 0),
-          fxFees: __S(96, __c6, 0),
-          networkFees: S.optional(__S(96, __c6, 0)),
-          payInFees: S.optional(__S(96, __c6, 0)),
-          total: __S(96, __c6, 0),
-          reserve: S.optional(__S(96, __c6, 0)),
-          merchantPaidCreditCardFees: S.optional(__S(96, __c6, 0)),
-          merchantPaidChargebackProtectionFees: S.optional(__S(96, __c6, 0)),
-          merchantPaidGasFees: S.optional(__S(96, __c6, 0)),
-          merchantPaidFxFees: S.optional(__S(96, __c6, 0)),
-          merchantPaidNetworkFees: S.optional(__S(96, __c6, 0)),
-          invoicedCreditCardFees: S.optional(__S(96, __c6, 0)),
-          invoicedChargebackProtectionFees: S.optional(__S(96, __c6, 0)),
-          invoicedGasFees: S.optional(__S(96, __c6, 0)),
-          invoicedFxFees: S.optional(__S(96, __c6, 0)),
-          invoicedNetworkFees: S.optional(__S(96, __c6, 0)),
-          rebate: S.optional(__S(96, __c6, 0)),
-          invoicedRebate: S.optional(__S(96, __c6, 0)),
+          subtotal: __S(192, __c6, 0),
+          creditCardFees: __S(192, __c6, 0),
+          chargebackProtectionFees: __S(192, __c6, 0),
+          gasFees: __S(192, __c6, 0),
+          fxFees: __S(192, __c6, 0),
+          networkFees: S.optional(__S(192, __c6, 0)),
+          payInFees: S.optional(__S(192, __c6, 0)),
+          total: __S(192, __c6, 0),
+          reserve: S.optional(__S(192, __c6, 0)),
+          merchantPaidCreditCardFees: S.optional(__S(192, __c6, 0)),
+          merchantPaidChargebackProtectionFees: S.optional(__S(192, __c6, 0)),
+          merchantPaidGasFees: S.optional(__S(192, __c6, 0)),
+          merchantPaidFxFees: S.optional(__S(192, __c6, 0)),
+          merchantPaidNetworkFees: S.optional(__S(192, __c6, 0)),
+          invoicedCreditCardFees: S.optional(__S(192, __c6, 0)),
+          invoicedChargebackProtectionFees: S.optional(__S(192, __c6, 0)),
+          invoicedGasFees: S.optional(__S(192, __c6, 0)),
+          invoicedFxFees: S.optional(__S(192, __c6, 0)),
+          invoicedNetworkFees: S.optional(__S(192, __c6, 0)),
+          rebate: S.optional(__S(192, __c6, 0)),
+          invoicedRebate: S.optional(__S(192, __c6, 0)),
         }),
       ).annotate({ identifier: "TotalsResponse" });
     case 2:
@@ -3284,12 +3287,12 @@ function __c6(j: number): any {
         S.Struct({
           paymentId: S.String,
           merchant: S.String,
-          totals: __S(97, __c6, 1),
+          totals: __S(193, __c6, 1),
           createdAt: S.String,
           status: S.String,
           signature: S.optional(S.String),
-          subscription: S.optional(__S(98, __c6, 2)),
-          crypto: S.optional(__S(99, __c6, 3)),
+          subscription: S.optional(__S(194, __c6, 2)),
+          crypto: S.optional(__S(195, __c6, 3)),
         }),
       ).annotate({ identifier: "PaymentHistory" });
   }
@@ -3307,11 +3310,11 @@ function __c7(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/customer/history", code: 200 })),
       ).annotate({ identifier: "GetHistoryRequest" });
     case 1:
-      return S.Array(__S(100, __c6, 4));
+      return S.Array(__S(196, __c6, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          history: __S(113, __c7, 1),
+          history: __S(225, __c7, 1),
         }),
       ).annotate({ identifier: "CustomersGetHistoryResponse200" });
   }
@@ -3372,7 +3375,7 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           merchantId: S.String,
-          data: __S(160, __c10, 0),
+          data: __S(320, __c10, 0),
           authSessionKey: S.String.pipe(
             T.Header("x-coinflow-auth-session-key"),
             T.SensitiveValue({}),
@@ -3393,11 +3396,11 @@ function __c11(j: number): any {
         identifier: "CustomerPlaidCheckPostRequestBodyContentApplicationJsonSchemaAccountsItems",
       });
     case 1:
-      return S.Array(__S(176, __c11, 0));
+      return S.Array(__S(352, __c11, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          accounts: __S(177, __c11, 1),
+          accounts: __S(353, __c11, 1),
         }).pipe(T.Http({ method: "POST", uri: "/customer/plaid-check", code: 200 })),
       ).annotate({ identifier: "CheckPlaidRequest" });
     case 3:
@@ -3416,7 +3419,7 @@ function __c11(j: number): any {
           status: S.String,
           errorCode: S.optional(S.String),
           errorMessage: S.optional(S.String),
-          balance: S.optional(S.NullOr(__S(179, __c11, 3))),
+          balance: S.optional(S.NullOr(__S(355, __c11, 3))),
           accountType: S.optional(S.String),
           accountSubtype: S.optional(S.String),
           customerId: S.String,
@@ -3424,9 +3427,9 @@ function __c11(j: number): any {
         }),
       ).annotate({ identifier: "MultiPlaidAccountStatusResponse" });
     case 5:
-      return S.Array(__S(180, __c11, 4));
+      return S.Array(__S(356, __c11, 4));
     case 6:
-      return S.suspend(() => __S(181, __c11, 5).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(357, __c11, 5).pipe(T.RawResponseRoot())).annotate({
         identifier: "CheckPlaidResponse",
       });
   }
@@ -3454,7 +3457,7 @@ function __c12(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          card: __S(192, __c12, 0),
+          card: __S(384, __c12, 0),
           authUserId: S.String.pipe(T.Header("x-coinflow-auth-user-id")),
         }).pipe(T.Http({ method: "POST", uri: "/customer/card", code: 200 })),
       ).annotate({ identifier: "CreateCardForCustomerRequest" });
@@ -3479,6 +3482,13 @@ function __c13(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          result: S.String,
+          checkedAt: S.String,
+        }),
+      ).annotate({ identifier: "PickICardValidationResultOrCheckedAt" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           last4: S.String,
           isDeleted: S.optional(S.Boolean),
           token: S.String.pipe(T.SensitiveValue({})),
@@ -3488,16 +3498,17 @@ function __c13(j: number): any {
           nameOnCard: S.optional(S.String),
           createdAt: S.String,
           walletGenus: S.optional(S.String),
-          retiredTokens: S.optional(__S(209, __c13, 1)),
+          retiredTokens: S.optional(__S(417, __c13, 1)),
           funding: S.optional(S.String),
           hasAddress: S.Boolean,
           expMonth: S.optional(S.String),
           expYear: S.optional(S.String),
+          checkoutCardValidation: S.optional(__S(418, __c13, 2)),
         }),
       ).annotate({ identifier: "ICardAccountWithExpiry" });
-    case 3:
-      return S.Array(__S(210, __c13, 2));
     case 4:
+      return S.Array(__S(419, __c13, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           last4: S.String,
@@ -3514,12 +3525,12 @@ function __c13(j: number): any {
           rtpEligible: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "SerializedBankAccount" });
-    case 5:
-      return S.Array(__S(212, __c13, 4));
     case 6:
+      return S.Array(__S(421, __c13, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          accountOwnerNames: S.optional(__S(209, __c13, 1)),
+          accountOwnerNames: S.optional(__S(417, __c13, 1)),
           nameMatchStatus: S.optional(S.String),
           accountHash: S.String,
           last4: S.String,
@@ -3533,11 +3544,11 @@ function __c13(j: number): any {
           bic: S.optional(S.String),
         }),
       ).annotate({ identifier: "PickIIbanAccountExcludeKeyofIIbanAccountVendorData" });
-    case 7:
-      return S.Array(__S(214, __c13, 6));
     case 8:
-      return S.Array(__S(208, __c13, 0));
+      return S.Array(__S(423, __c13, 7));
     case 9:
+      return S.Array(__S(416, __c13, 0));
+    case 10:
       return S.suspend(() =>
         S.Struct({
           isDeleted: S.optional(S.Boolean),
@@ -3548,9 +3559,9 @@ function __c13(j: number): any {
           deletedAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "PickIInteracExcludeKeyofIInteracVendorData" });
-    case 10:
-      return S.Array(__S(217, __c13, 9));
     case 11:
+      return S.Array(__S(426, __c13, 10));
+    case 12:
       return S.suspend(() =>
         S.Struct({
           alias: S.String,
@@ -3558,7 +3569,7 @@ function __c13(j: number): any {
           type: S.String,
           disbursementStatus: S.optional(S.String),
           currency: S.optional(S.String),
-          retiredTokens: S.optional(__S(209, __c13, 1)),
+          retiredTokens: S.optional(__S(417, __c13, 1)),
           deletedAt: S.optional(S.String),
           genus: S.String,
           hasAddress: S.Boolean,
@@ -3566,45 +3577,45 @@ function __c13(j: number): any {
           expYear: S.optional(S.String),
         }),
       ).annotate({ identifier: "IMobileAccountWithExpiry" });
-    case 12:
-      return S.Array(__S(219, __c13, 11));
     case 13:
+      return S.Array(__S(428, __c13, 12));
+    case 14:
       return S.suspend(() =>
         S.Struct({
           email: S.String,
           createdAt: S.String,
-          venmo: S.optional(__S(208, __c13, 0)),
-          paypal: S.optional(__S(208, __c13, 0)),
+          venmo: S.optional(__S(416, __c13, 0)),
+          paypal: S.optional(__S(416, __c13, 0)),
           _id: S.String,
           blockchain: S.optional(S.String),
           merchant: S.Unknown,
           updatedAt: S.optional(S.String),
           customerId: S.String,
-          cards: __S(211, __c13, 3),
-          bankAccounts: __S(213, __c13, 5),
-          sepas: __S(215, __c13, 7),
-          fasterPayments: __S(215, __c13, 7),
-          paypals: __S(216, __c13, 8),
-          venmos: __S(216, __c13, 8),
-          interacs: __S(218, __c13, 10),
-          mobiles: S.optional(__S(220, __c13, 12)),
+          cards: __S(420, __c13, 4),
+          bankAccounts: __S(422, __c13, 6),
+          sepas: __S(424, __c13, 8),
+          fasterPayments: __S(424, __c13, 8),
+          paypals: __S(425, __c13, 9),
+          venmos: __S(425, __c13, 9),
+          interacs: __S(427, __c13, 11),
+          mobiles: S.optional(__S(429, __c13, 13)),
         }),
       ).annotate({
         identifier: "PickICustomerWithAccountsExcludeKeyofICustomerWithAccountsFraudControlFields",
       });
-    case 14:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           name: S.Boolean,
           address: S.Boolean,
         }),
       ).annotate({ identifier: "CustomerInfoOnFile" });
-    case 15:
+    case 16:
       return S.suspend(() =>
         S.Struct({
-          customer: S.NullOr(__S(221, __c13, 13)),
+          customer: S.NullOr(__S(430, __c13, 14)),
           kycApproved: S.optional(S.Boolean),
-          customerInfoOnFile: S.optional(__S(222, __c13, 14)),
+          customerInfoOnFile: S.optional(__S(431, __c13, 15)),
         }),
       ).annotate({ identifier: "GetCustomerResponse" });
   }
@@ -3626,7 +3637,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
           authSessionKey: S.String.pipe(
             T.Header("x-coinflow-auth-session-key"),
             T.SensitiveValue({}),
@@ -3640,7 +3651,7 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          cardToken: S.String.pipe(T.Label()),
+          cardToken: S.String.pipe(T.Label(), T.SensitiveValue({})),
           authSessionKey: S.String.pipe(
             T.Header("x-coinflow-auth-session-key"),
             T.SensitiveValue({}),
@@ -3654,7 +3665,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          token: S.String.pipe(T.Label()),
+          token: S.String.pipe(T.Label(), T.SensitiveValue({})),
           authSessionKey: S.String.pipe(
             T.Header("x-coinflow-auth-session-key"),
             T.SensitiveValue({}),

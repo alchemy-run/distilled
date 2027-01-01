@@ -1,0 +1,15 @@
+{
+  "description": "block_creator.list declares the terminal size_changed event's owner as an object with no properties and additionalProperties false, yet describes it as \"The client whose size was applied ... Null if the server itself made the change\". The wire sends a client ID string: a captured size_changed block_event on the control connection carried \"owner\":\"client:01a28629-89b3-76b4-b2d3-544be8dbc08f\" (control-main.jsonl event seq 6), and another carried \"owner\":\"client:01a2862b-4bfe-7428-9f62-88fc8097244a\" (data-control.jsonl event seq 5). owner is a string that can be null.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.superlogical.rex.events#TerminalSizeChangedPayload/members/owner/target",
+      "value": "smithy.api#String"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.superlogical.rex.events#TerminalSizeChangedPayload/members/owner/traits/com.distilled.openapi#nullable",
+      "value": {}
+    }
+  ]
+}

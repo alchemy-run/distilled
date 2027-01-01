@@ -68,6 +68,7 @@ function apiReferenceDocPaths(llmsTxt: string): string[] {
   const paths = new Set<string>();
   const re = /https:\/\/docs\.archil\.com(\/api-reference\/[^\s)]+\.md)/g;
   for (const match of llmsTxt.matchAll(re)) {
+    if (match[1]!.split("/").includes("..")) continue;
     paths.add(match[1]!);
   }
   paths.add("/api-reference/introduction.md");

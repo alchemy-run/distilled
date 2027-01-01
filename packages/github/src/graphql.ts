@@ -9374,7 +9374,7 @@ export interface EnterpriseIdentityProvider {
   readonly id: string;
   readonly idpCertificate: string | null;
   readonly issuer: string | null;
-  readonly recoveryCodes: ReadonlyArray<string> | null;
+  readonly recoveryCodes: ReadonlyArray<Redacted.Redacted<string>> | null;
   readonly signatureMethod: "RSA_SHA1" | "RSA_SHA256" | "RSA_SHA384" | "RSA_SHA512" | null;
   readonly ssoUrl: string | null;
 }
@@ -15927,7 +15927,7 @@ export interface Repository {
   readonly stargazers: ReadonlyArray<User>;
   readonly submodules: ReadonlyArray<Submodule>;
   readonly suggestedActors: ReadonlyArray<Actor>;
-  readonly tempCloneToken: string | null;
+  readonly tempCloneToken: Redacted.Redacted<string> | null;
   readonly templateRepository: Repository | null;
   readonly updatedAt: string;
   readonly url: string;
@@ -29087,7 +29087,7 @@ const EnterpriseIdentityProviderFields: TypeMeta["fields"] = {
   id: scalarField("id", { type: "ID!" }),
   idpCertificate: scalarField("idpCertificate", { type: "X509Certificate", check: "string" }),
   issuer: scalarField("issuer", { type: "String" }),
-  recoveryCodes: scalarField("recoveryCodes", { type: "[String!]" }),
+  recoveryCodes: scalarField("recoveryCodes", { sensitive: true, type: "[String!]" }),
   signatureMethod: scalarField("signatureMethod", {
     type: "SamlSignatureAlgorithm",
     check: "string",
@@ -37398,7 +37398,7 @@ const RepositoryFields: TypeMeta["fields"] = {
     },
     "ActorConnection!",
   ),
-  tempCloneToken: scalarField("tempCloneToken", { type: "String" }),
+  tempCloneToken: scalarField("tempCloneToken", { sensitive: true, type: "String" }),
   templateRepository: objectField("templateRepository", Repository, undefined, "Repository"),
   updatedAt: scalarField("updatedAt", { type: "DateTime!", check: "string" }),
   url: scalarField("url", { type: "URI!", check: "string" }),

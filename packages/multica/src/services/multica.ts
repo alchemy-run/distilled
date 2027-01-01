@@ -8184,7 +8184,6 @@ export interface TaskMessagePayload {
   call_id?: string | undefined;
   task_id: string;
   issue_id: string;
-  chat_session_id?: string | undefined;
   seq: number;
   /** `notice` is the runtime or daemon talking to the reader, not the agent. */
   type: TaskMessagePayloadType;
@@ -28154,7 +28153,6 @@ function __c351(j: number): any {
           call_id: S.optional(S.String),
           task_id: S.String,
           issue_id: S.String,
-          chat_session_id: S.optional(S.String),
           seq: S.Number,
           type: S.String,
           tool: S.optional(S.String),

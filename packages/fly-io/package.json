@@ -71,13 +71,6 @@
       "distilled-lazy": "./lib/services.lazy/sprites.js",
       "default": "./lib/services/sprites.js"
     },
-    "./mpg": {
-      "types": "./lib/services/mpg.d.ts",
-      "bun": "./src/services/mpg.ts",
-      "worker": "./src/services/mpg.ts",
-      "distilled-lazy": "./lib/services.lazy/mpg.js",
-      "default": "./lib/services/mpg.js"
-    },
     "./GraphQL": {
       "types": "./lib/graphql-index.d.ts",
       "bun": "./src/graphql-index.ts",
@@ -111,7 +104,7 @@
     "effect": "catalog:"
   },
   "distilled": {
-    "generatedAt": "2026-12-31",
-    "specUpdatedAt": "2026-12-31"
+    "generatedAt": "2027-01-01",
+    "specUpdatedAt": "2027-01-01"
   }
 }

@@ -2564,7 +2564,7 @@ export type FulfillmentOrderSplitUserErrorCode =
   | "INVALID_LINE_ITEM_QUANTITY"
   | "NO_LINE_ITEMS_PROVIDED_TO_SPLIT";
 
-/** The status of a fulfillment order. */
+/** Where a [`FulfillmentOrder`](https://shopify.dev/docs/api/admin-graphql/latest/objects/FulfillmentOrder) is in its lifecycle, from waiting for work to closed, as returned by its [`status`](https://shopify.dev/docs/api/admin-graphql/latest/objects/FulfillmentOrder#field-status) field. Use it to find out whether work on a fulfillment order can start, has started, or has ended. It's separate from the fulfillment order's [`requestStatus`](https://shopify.dev/docs/api/admin-graphql/latest/objects/FulfillmentOrder#field-requeststatus), which tracks fulfillment and cancellation requests sent to a fulfillment service. */
 export type FulfillmentOrderStatus =
   | "OPEN"
   | "IN_PROGRESS"
@@ -4086,7 +4086,13 @@ export type OrderAdjustmentDiscrepancyReason =
   | "FULL_RETURN_BALANCING_ADJUSTMENT"
   | "PENDING_REFUND_DISCREPANCY";
 
-/** Discrepancy reasons for order adjustments. */
+/** The reason a merchant gives for a refund discrepancy, passed as `discrepancyReason` to
+[`refundCreate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/refundCreate).
+A refund discrepancy is the difference between the calculated refund amount and the refund's actual
+transaction amounts. Shopify records that difference as an order adjustment and stores this reason on it,
+which you can read from
+[`OrderAdjustment.reason`](https://shopify.dev/docs/api/admin-graphql/latest/objects/OrderAdjustment#field-OrderAdjustment.fields.reason).
+The reason isn't used when the refund fully refunds the order. */
 export type OrderAdjustmentInputDiscrepancyReason = "RESTOCK" | "DAMAGE" | "CUSTOMER" | "OTHER";
 
 /** Possible error codes that can be returned by `OrderAttributionDefinitionDeleteUserError`. */
@@ -5706,7 +5712,7 @@ export type ShopPayPaymentRequestReceiptsSortKeys = "CREATED_AT" | "ID";
 /** Possible error codes that can be returned by `ShopPolicyUserError`. */
 export type ShopPolicyErrorCode = "TOO_BIG";
 
-/** Available shop policy types. */
+/** The type of a shop's legal policy, such as its refund policy or privacy policy. [`ShopPolicy`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopPolicy) returns it in `type` to identify which policy a record is, and [`shopPolicyUpdate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/shopPolicyUpdate) takes it in `ShopPolicyInput.type` to choose which policy to write. A shop has at most one active policy of each type, so updating a type that already has a policy changes that policy. */
 export type ShopPolicyType =
   | "REFUND_POLICY"
   | "SHIPPING_POLICY"
@@ -5831,7 +5837,7 @@ export type ShopifyPaymentsSourceType =
 /** The type of tax identification field. */
 export type ShopifyPaymentsTaxIdentificationType = "SSN_LAST4_DIGITS" | "FULL_SSN" | "EIN";
 
-/** The possible types of transactions. */
+/** The type of a Shopify Payments balance transaction, returned by the `type` field of [`ShopifyPaymentsBalanceTransaction`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopifyPaymentsBalanceTransaction). The type tells an app what kind of money movement changed the balance, such as charges, refunds, disputes, reserves, payouts, fees, lending remittances, Shop Cash, Shopify Collective payments, and Managed Markets duties, taxes, and shipping costs. In API versions where a newer transaction type isn't available yet, that type is returned as `ADJUSTMENT`. */
 export type ShopifyPaymentsTransactionType =
   | "ACH_BANK_FAILURE_DEBIT_FEE"
   | "ACH_BANK_FAILURE_DEBIT_REVERSAL_FEE"
@@ -9927,7 +9933,13 @@ export interface CollectionUpdateConditionsSourceInput {
   readonly exclusion?: CollectionUpdateSourceExclusionInput | null | undefined;
 }
 
-/** The input fields required to update a collection. */
+/** The input fields for the `collection` argument of the
+[`collectionUpdate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/collectionUpdate)
+mutation. The `id` field identifies the collection to update and is required. All other fields are optional,
+and the mutation changes only the fields that you pass, except that `seo` sets both the SEO title and the SEO
+description. Use `title`, `descriptionHtml`, `handle`, `image`,
+`seo`, `sortOrder`, `templateSuffix`, and `metafields` to change the collection's details, and
+`sourcesToCreate`, `sourcesToUpdate`, and `sourcesToDelete` to change which products the collection includes. */
 export interface CollectionUpdateInput {
   readonly descriptionHtml?: string | null | undefined;
   readonly handle?: string | null | undefined;
@@ -11460,7 +11472,7 @@ export interface CreateMediaInput {
   readonly mediaContentType: "VIDEO" | "EXTERNAL_VIDEO" | "MODEL_3D" | "IMAGE";
 }
 
-/** The input fields for a custom shipping package used to pack shipment. */
+/** The input fields for the new values of a shop's saved shipping package, used by the [`shippingPackageUpdate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/shippingPackageUpdate) mutation. No field is required: the update changes only the fields that you include. Include `dimensions` and `weight` together, because they're saved together. */
 export interface CustomShippingPackageInput {
   readonly weight?: WeightInput | null | undefined;
   readonly dimensions?: ObjectDimensionsInput | null | undefined;
@@ -14540,7 +14552,15 @@ export interface DiscountCustomersInput {
   readonly remove?: ReadonlyArray<string> | null | undefined;
 }
 
-/** The input fields for how the discount will be applied. Currently, only percentage off is supported. */
+/** The input fields for the discount that a Buy X Get Y (BXGY) discount applies to the items that the customer gets.
+Set it in the `effect` field of
+[`DiscountOnQuantityInput`](https://shopify.dev/docs/api/admin-graphql/latest/input-objects/DiscountOnQuantityInput)
+when you create or update a BXGY discount with
+[`discountCodeBxgyCreate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/discountCodeBxgyCreate),
+[`discountCodeBxgyUpdate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/discountCodeBxgyUpdate),
+[`discountAutomaticBxgyCreate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/discountAutomaticBxgyCreate),
+or [`discountAutomaticBxgyUpdate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/discountAutomaticBxgyUpdate).
+Specify either `percentage` for a percentage off or `amount` for a fixed amount off. */
 export interface DiscountEffectInput {
   readonly percentage?: number | null | undefined;
   readonly amount?: string | null | undefined;
@@ -18412,13 +18432,13 @@ export interface MetaobjectFieldDefinitionUpdateInput {
   readonly capabilities?: MetaobjectFieldDefinitionCapabilityCreateInput | null | undefined;
 }
 
-/** The input fields for a metaobject field value. */
+/** The input fields for the value of one field of a metaobject, as a key and a value. Mutations that create or update metaobjects, such as [`metaobjectCreate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/metaobjectCreate), [`metaobjectUpdate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/metaobjectUpdate), and [`metaobjectUpsert`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/metaobjectUpsert), take a list of these in their `fields` input field. */
 export interface MetaobjectFieldInput {
   readonly key: string;
   readonly value: string;
 }
 
-/** The input fields for retrieving a metaobject by handle. */
+/** The input fields that identify a metaobject by its type and handle. The [`metaobjectByHandle`](https://shopify.dev/docs/api/admin-graphql/latest/queries/metaobjectByHandle) query uses them to find a metaobject. The [`metaobjectUpsert`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/metaobjectUpsert) mutation uses them to find the metaobject to update, or to set the type and handle of the metaobject that it creates. */
 export interface MetaobjectHandleInput {
   readonly type: string;
   readonly handle: string;
@@ -18433,7 +18453,7 @@ export interface MetaobjectUpdateInput {
   readonly values?: unknown | null | undefined;
 }
 
-/** The input fields for upserting a metaobject. */
+/** The input fields for the `metaobject` argument of [`metaobjectUpsert`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/metaobjectUpsert), which set the handle, field values, and capabilities of the metaobject that the mutation creates or updates. When the mutation creates a metaobject, include a value in `fields` for each required field of the definition, other than fields whose value the definition computes. When the mutation updates a metaobject, include only what you want to change. */
 export interface MetaobjectUpsertInput {
   readonly handle?: string | null | undefined;
   readonly fields?: ReadonlyArray<MetaobjectFieldInput> | null | undefined;
@@ -19576,14 +19596,14 @@ export interface OrderOpenInput {
   readonly id: string;
 }
 
-/** The input fields for creating an order risk assessment. */
+/** The input fields for creating an order risk assessment with the [`orderRiskAssessmentCreate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/orderRiskAssessmentCreate) mutation. Every field is required: the order to assess, the risk level that the app assigns to it, and the facts that support that risk level. */
 export interface OrderRiskAssessmentCreateInput {
   readonly orderId: string;
   readonly riskLevel: "HIGH" | "MEDIUM" | "LOW" | "NONE" | "PENDING";
   readonly facts: ReadonlyArray<OrderRiskAssessmentFactInput>;
 }
 
-/** The input fields for a risk assessment fact. */
+/** The input fields for one fact in an order risk assessment that's created with the [`orderRiskAssessmentCreate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/orderRiskAssessmentCreate) mutation. A fact describes a signal that the app found and whether it raises or lowers the order's risk. */
 export interface OrderRiskAssessmentFactInput {
   readonly sentiment: "POSITIVE" | "NEUTRAL" | "NEGATIVE";
   readonly description: string;
@@ -23540,9 +23560,7 @@ export interface AbandonedCheckoutLineItemParentRelationship {
   readonly parent: AbandonedCheckoutLineItem;
 }
 
-/** Tracks a [customer](https://shopify.dev/docs/api/admin-graphql/latest/objects/Customer)'s incomplete shopping journey, whether they abandoned while browsing [products](https://shopify.dev/docs/api/admin-graphql/latest/objects/Product), adding items to cart, or during checkout. Provides data about the customer's behavior and products they interacted with.
-
-The abandonment includes fields that indicate whether the customer has completed any [orders](https://shopify.dev/docs/api/admin-graphql/latest/objects/Order) or [draft orders](https://shopify.dev/docs/api/admin-graphql/latest/objects/DraftOrder) after the abandonment occurred. It also tracks when emails were sent and how long since the customer's last activity across different abandonment types. */
+/** Records a [customer](https://shopify.dev/docs/api/admin-graphql/latest/objects/Customer) leaving without buying: while browsing [products](https://shopify.dev/docs/api/admin-graphql/latest/objects/Product), after adding products to the cart, or during checkout. Includes the products involved, whether the customer placed an [order](https://shopify.dev/docs/api/admin-graphql/latest/objects/Order) or [draft order](https://shopify.dev/docs/api/admin-graphql/latest/objects/DraftOrder) afterward, and the state of the abandonment email. Apps and marketing automations read it to decide whether and when to follow up with the customer. */
 export interface Abandonment {
   readonly abandonedCheckoutPayload: AbandonedCheckout | null;
   readonly abandonmentType: "BROWSE" | "CART" | "CHECKOUT";
@@ -24483,7 +24501,7 @@ export interface AppRevenueAttributionRecordEdge {
   readonly node: AppRevenueAttributionRecord;
 }
 
-/** Represents an error that happens while revoking a granted scope. */
+/** An error that `appRevokeAccessScopes` returns when it can't revoke the requested access scopes. The `code` field says why the mutation refused the request. */
 export interface AppRevokeAccessScopesAppRevokeScopeError {
   readonly code:
     | "MISSING_SOURCE_APP"
@@ -32318,7 +32336,7 @@ export interface CustomerAccountNativePage {
   readonly title: string;
 }
 
-/** A customer account page. */
+/** A page in the shop's customer accounts that a [`MenuItem`](https://shopify.dev/docs/api/admin-graphql/latest/objects/MenuItem) of type `CUSTOMER_ACCOUNT_PAGE` can link to through its `resourceId`. A page is either a [`CustomerAccountNativePage`](https://shopify.dev/docs/api/admin-graphql/latest/objects/CustomerAccountNativePage), which Shopify provides (such as the orders, profile, or settings page), or a [`CustomerAccountAppExtensionPage`](https://shopify.dev/docs/api/admin-graphql/latest/objects/CustomerAccountAppExtensionPage), which an app's full-page extension adds. Apps read these pages with the [`customerAccountPages`](https://shopify.dev/docs/api/admin-graphql/latest/queries/customerAccountPages) and [`customerAccountPage`](https://shopify.dev/docs/api/admin-graphql/latest/queries/customerAccountPage) queries, for example to build menu links. */
 export interface CustomerAccountPage {
   readonly createdAt: string;
   readonly defaultCursor: string;
@@ -38094,7 +38112,7 @@ export interface DraftOrderMarketRegionCountryCodeNotSupportedWarning {
   readonly message: string;
 }
 
-/** The platform discounts applied to the draft order. */
+/** A Shopify discount, either automatic or applied with a code, that applies to a [`DraftOrder`](https://shopify.dev/docs/api/admin-graphql/latest/objects/DraftOrder) or [`CalculatedDraftOrder`](https://shopify.dev/docs/api/admin-graphql/latest/objects/CalculatedDraftOrder). It differs from the custom discount that the merchant sets in [`appliedDiscount`](https://shopify.dev/docs/api/admin-graphql/latest/objects/DraftOrder#field-DraftOrder.fields.appliedDiscount). Read it from the `platformDiscounts` field to show which discounts apply, their amounts, and how each one is allocated to line items through [`DraftOrderPlatformDiscountAllocation`](https://shopify.dev/docs/api/admin-graphql/latest/objects/DraftOrderPlatformDiscountAllocation). */
 export interface DraftOrderPlatformDiscount {
   readonly allocations: ReadonlyArray<DraftOrderPlatformDiscountAllocation>;
   readonly automaticDiscount: boolean;
@@ -44485,7 +44503,7 @@ export interface MarketCreatePayload {
   readonly userErrors: ReadonlyArray<MarketUserError>;
 }
 
-/** A market's currency settings. */
+/** A [`Market`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Market)'s currency configuration: the base currency that the market's buyers pay in, whether buyers see prices in their own local currency, and whether converted prices are rounded. Returned by the `currencySettings` field on `Market`. Set these values with the `currencySettings` input ([`MarketCurrencySettingsUpdateInput`](https://shopify.dev/docs/api/admin-graphql/latest/input-objects/MarketCurrencySettingsUpdateInput)) of the [`marketCreate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/marketCreate) and [`marketUpdate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/marketUpdate) mutations. Apps read it to find out which currency a market's buyers see prices in and pay in. */
 export interface MarketCurrencySettings {
   readonly baseCurrency: CurrencySetting;
   readonly localCurrencies: boolean;
@@ -47355,10 +47373,10 @@ export interface Order {
   readonly capturable: boolean;
   readonly cartDiscountAmount: string | null;
   readonly cartDiscountAmountSet: MoneyBag | null;
-  readonly cartToken: string | null;
+  readonly cartToken: Redacted.Redacted<string> | null;
   readonly channel: Channel | null;
   readonly channelInformation: ChannelInformation | null;
-  readonly checkoutToken: string | null;
+  readonly checkoutToken: Redacted.Redacted<string> | null;
   readonly clientIp: string | null;
   readonly closed: boolean;
   readonly closedAt: string | null;
@@ -48471,28 +48489,15 @@ export interface OrderStagedChangeRemoveShippingLine {
   readonly shippingLine: ShippingLine;
 }
 
-/** The `OrderTransaction` object represents a payment transaction that's associated with an order. An order
-transaction is a specific action or event that happens within the context of an order, such as a customer paying
-for a purchase or receiving a refund, or other payment-related activity.
-
-Use the `OrderTransaction` object to capture the complete lifecycle of a payment, from initial
-authorization to final settlement, including refunds and currency exchanges. Common use cases for using the
-`OrderTransaction` object include:
-
-- Processing new payments for orders
-- Managing payment authorizations and captures
-- Processing refunds for returned items
-- Tracking payment status and errors
-- Managing multi-currency transactions
-- Handling payment gateway integrations
-
-Each `OrderTransaction` object has a [`kind`](https://shopify.dev/docs/api/admin-graphql/latest/enums/OrderTransactionKind)
-that defines the type of transaction and a [`status`](https://shopify.dev/docs/api/admin-graphql/latest/enums/OrderTransactionStatus)
-that indicates the current state of the transaction. The object stores detailed information about payment
-methods, gateway processing, and settlement details.
-
-Learn more about [payment processing](https://help.shopify.com/manual/payments)
-and [payment gateway integrations](https://www.shopify.com/ca/payment-gateways). */
+/** A payment action on an [`Order`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Order),
+such as an authorization, capture, sale, refund, or void. Its
+[`kind`](https://shopify.dev/docs/api/admin-graphql/latest/enums/OrderTransactionKind) says which action
+it records and its [`status`](https://shopify.dev/docs/api/admin-graphql/latest/enums/OrderTransactionStatus)
+says whether it succeeded. A capture, void, or refund points to the transaction it acts on through
+`parentTransaction`. Apps read order transactions to reconcile payments and to check what's left to capture or refund.
+Mutations such as [`orderCapture`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/orderCapture),
+[`transactionVoid`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/transactionVoid), and
+[`refundCreate`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/refundCreate) create them. */
 export interface OrderTransaction {
   readonly accountNumber: string | null;
   readonly amount: string;
@@ -52888,7 +52893,7 @@ export interface SearchFilterOptions {
   readonly productAvailability: ReadonlyArray<FilterOption>;
 }
 
-/** Represents an individual result returned from a search. */
+/** A single resource that matches a search of the Shopify admin, such as a product, order, customer, or article. The `search` connection on the [`Shop`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Shop) object returns search results, and its `types` argument limits them to the resource types in [`SearchResultType`](https://shopify.dev/docs/api/admin-graphql/latest/enums/SearchResultType). Apps use a search result to show a match's title, description, and image, link to the resource in the Shopify admin, or query the resource through the `reference` field. */
 export interface SearchResult {
   readonly description: string | null;
   readonly image: Image | null;
@@ -53472,7 +53477,7 @@ export interface ShippingConfiguration {
   >;
 }
 
-/** The optional shipping label for this fulfillment. */
+/** A carrier label that's bought through Shopify Shipping for a fulfillment order's shipment. A successful [`shippingLabelPurchase`](https://shopify.dev/docs/api/admin-graphql/latest/mutations/shippingLabelPurchase) returns its labels in the `shippingLabels` field of [`ShippingLabelPurchaseResult`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShippingLabelPurchaseResult), and the `shippingLabel` query returns one label by ID. Read a label to get its printable documents, its tracking details, the location it ships from, and whether it's printed or can be cancelled. */
 export interface ShippingLabel {
   readonly cancellable: boolean;
   readonly id: string;
@@ -53662,7 +53667,7 @@ export interface Shop {
   readonly allProductCategories: ReadonlyArray<ProductCategory>;
   readonly allProductCategoriesList: ReadonlyArray<TaxonomyCategory>;
   readonly analyticsAnnotations: ReadonlyArray<AnalyticsAnnotation>;
-  readonly analyticsToken: string;
+  readonly analyticsToken: Redacted.Redacted<string>;
   readonly assignedFulfillmentOrders: ReadonlyArray<FulfillmentOrder>;
   readonly availableChannelApps: ReadonlyArray<App>;
   readonly billingAddress: ShopAddress;
@@ -54838,7 +54843,12 @@ export interface ShopPayInstallmentsPaymentDetails {
   readonly paymentMethodName: string | null;
 }
 
-/** Represents a Shop Pay payment request. */
+/** A snapshot of the cart that an app sent to Shop Pay with the Storefront API's
+[`shopPayPaymentRequestSessionSubmit`](https://shopify.dev/docs/api/storefront/latest/mutations/shopPayPaymentRequestSessionSubmit)
+mutation: its line items, discounts, shipping, totals, and currency, plus the buyer's shipping address. It's
+stored on the [`ShopPayPaymentRequestReceipt`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopPayPaymentRequestReceipt) and returned by its `paymentRequest` field, which
+the [`shopPayPaymentRequestReceipt`](https://shopify.dev/docs/api/admin-graphql/latest/queries/shopPayPaymentRequestReceipt) and [`shopPayPaymentRequestReceipts`](https://shopify.dev/docs/api/admin-graphql/latest/queries/shopPayPaymentRequestReceipts) queries read.
+Shop Pay charges only `total`. The other amounts and the line items are display data from the merchant's cart. */
 export interface ShopPayPaymentRequest {
   readonly discounts: ReadonlyArray<ShopPayPaymentRequestDiscount> | null;
   readonly lineItems: ReadonlyArray<ShopPayPaymentRequestLineItem>;
@@ -55064,7 +55074,7 @@ export interface ShopPayPaymentRequestReceipt {
   readonly paymentRequest: ShopPayPaymentRequest;
   readonly processingStatus: ShopPayPaymentRequestReceiptProcessingStatus;
   readonly sourceIdentifier: string;
-  readonly token: string;
+  readonly token: Redacted.Redacted<string>;
 }
 
 /** An auto-generated type for paginating through multiple ShopPayPaymentRequestReceipts. */
@@ -55128,7 +55138,7 @@ export interface ShopPayPaymentRequestTotalShippingPrice {
   readonly originalTotal: MoneyV2 | null;
 }
 
-/** The shop's billing plan and subscription details. Indicates the plan tier (such as Basic, Advanced, or Plus), whether the shop has a Shopify Plus subscription, and if it's a dev store for testing. */
+/** The Shopify plan that a shop is on, returned by the [`Shop.plan`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Shop#field-Shop.fields.plan) field. Includes the plan's public name and whether the shop is a Shopify Plus store or a development store. Apps read this object to adapt to the merchant's plan, such as turning on features that only some plans support, or to recognize development stores that are used for building and testing instead of selling. */
 export interface ShopPlan {
   readonly displayName: string;
   readonly partnerDevelopment: boolean;
@@ -55419,7 +55429,7 @@ export interface ShopifyPaymentsAddressBasic {
   readonly zone: string | null;
 }
 
-/** The adjustment order object. */
+/** An order that a Shopify Payments balance adjustment is attributed to, with the gross, fee, and net amounts of the attributed order transaction. Apps read it from the `adjustmentsOrders` field of a [`ShopifyPaymentsBalanceTransaction`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopifyPaymentsBalanceTransaction) to find the [`Order`](https://shopify.dev/docs/api/admin-graphql/latest/objects/Order) behind an adjustment. Currently, only Shop Cash adjustments return adjustment orders. */
 export interface ShopifyPaymentsAdjustmentOrder {
   readonly amount: MoneyV2;
   readonly fees: MoneyV2;
@@ -55603,7 +55613,7 @@ export interface ShopifyPaymentsBalanceTransactionEdge {
   readonly node: ShopifyPaymentsBalanceTransaction;
 }
 
-/** A bank account that can receive payouts. */
+/** A bank account that a merchant set up to receive [`ShopifyPaymentsPayout`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopifyPaymentsPayout) transfers from their [`ShopifyPaymentsAccount`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopifyPaymentsAccount). Apps reach it through the account's `bankAccounts` connection or by ID. An account can have bank accounts in several currencies. Only redacted account details are exposed. */
 export interface ShopifyPaymentsBankAccount {
   readonly accountNumberLastDigits: string;
   readonly bankName: string | null;
@@ -56232,7 +56242,7 @@ export interface ShopifyPaymentsPayoutEdge {
   readonly node: ShopifyPaymentsPayout;
 }
 
-/** The payment schedule for a payments account. */
+/** How often Shopify Payments pays out a merchant's balance, and on which day. Returned by the [`payoutSchedule`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopifyPaymentsAccount#field-ShopifyPaymentsAccount.fields.payoutSchedule) field of [`ShopifyPaymentsAccount`](https://shopify.dev/docs/api/admin-graphql/latest/objects/ShopifyPaymentsAccount). The `interval` decides which anchor applies: `weeklyAnchor` for weekly payouts and `monthlyAnchor` for monthly payouts. Apps read the schedule to show merchants when funds arrive. */
 export interface ShopifyPaymentsPayoutSchedule {
   readonly interval: "DAILY" | "WEEKLY" | "MONTHLY" | "MANUAL";
   readonly monthlyAnchor: number | null;
@@ -56850,7 +56860,7 @@ export interface StoreCreditAccountExpirationTransaction {
   readonly origin: StoreCreditAccountTransactionOrigin | null;
 }
 
-/** Interface for a store credit account transaction. */
+/** An entry in a [`StoreCreditAccount`](https://shopify.dev/docs/api/admin-graphql/latest/objects/StoreCreditAccount)'s history that changes the account's balance. A [`StoreCreditAccountCreditTransaction`](https://shopify.dev/docs/api/admin-graphql/latest/objects/StoreCreditAccountCreditTransaction) adds store credit, and a [`StoreCreditAccountDebitTransaction`](https://shopify.dev/docs/api/admin-graphql/latest/objects/StoreCreditAccountDebitTransaction) spends it. A [`StoreCreditAccountDebitRevertTransaction`](https://shopify.dev/docs/api/admin-graphql/latest/objects/StoreCreditAccountDebitRevertTransaction) returns spent credit, for example when a store credit payment is refunded or voided. A [`StoreCreditAccountExpirationTransaction`](https://shopify.dev/docs/api/admin-graphql/latest/objects/StoreCreditAccountExpirationTransaction) removes a credit's unspent amount when it expires. The account's [`transactions`](https://shopify.dev/docs/api/admin-graphql/latest/objects/StoreCreditAccount#connection-transactions) connection returns these entries. */
 export interface StoreCreditAccountTransaction {
   readonly account: StoreCreditAccount;
   readonly amount: MoneyV2;
@@ -90234,7 +90244,7 @@ const OrderFields: TypeMeta["fields"] = {
   capturable: scalarField("capturable", { type: "Boolean!" }),
   cartDiscountAmount: scalarField("cartDiscountAmount", { type: "Money", check: "string" }),
   cartDiscountAmountSet: objectField("cartDiscountAmountSet", MoneyBag, undefined, "MoneyBag"),
-  cartToken: scalarField("cartToken", { type: "String" }),
+  cartToken: scalarField("cartToken", { sensitive: true, type: "String" }),
   channel: objectField("channel", Channel, undefined, "Channel"),
   channelInformation: objectField(
     "channelInformation",
@@ -90242,7 +90252,7 @@ const OrderFields: TypeMeta["fields"] = {
     undefined,
     "ChannelInformation",
   ),
-  checkoutToken: scalarField("checkoutToken", { type: "String" }),
+  checkoutToken: scalarField("checkoutToken", { sensitive: true, type: "String" }),
   clientIp: scalarField("clientIp", { type: "String" }),
   closed: scalarField("closed", { type: "Boolean!" }),
   closedAt: scalarField("closedAt", { type: "DateTime", check: "string" }),
@@ -96098,7 +96108,7 @@ const ShopFields: TypeMeta["fields"] = {
     },
     "AnalyticsAnnotationConnection!",
   ),
-  analyticsToken: scalarField("analyticsToken", { type: "String!" }),
+  analyticsToken: scalarField("analyticsToken", { sensitive: true, type: "String!" }),
   assignedFulfillmentOrders: connectionField(
     "assignedFulfillmentOrders",
     FulfillmentOrder,
@@ -96682,7 +96692,7 @@ const ShopPayPaymentRequestReceiptFields: TypeMeta["fields"] = {
     "ShopPayPaymentRequestReceiptProcessingStatus!",
   ),
   sourceIdentifier: scalarField("sourceIdentifier", { type: "String!" }),
-  token: scalarField("token", { type: "String!" }),
+  token: scalarField("token", { sensitive: true, type: "String!" }),
 };
 
 const ShopPayPaymentRequestReceiptConnectionFields: TypeMeta["fields"] = {

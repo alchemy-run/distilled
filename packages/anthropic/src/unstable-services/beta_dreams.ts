@@ -284,7 +284,7 @@ export const archiveDream: API.OperationMethod<
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<ArchiveDreamRequest>,
-  output: __S(15, __c1, 7) as any as S.Schema<BetaDream>,
+  output: __S(28, __c1, 12) as any as S.Schema<BetaDream>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -301,8 +301,8 @@ export const cancelDream: API.OperationMethod<
   CancelDreamError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<CancelDreamRequest>,
-  output: __S(15, __c1, 7) as any as S.Schema<BetaDream>,
+  input: __S(32, __c2, 0) as any as S.Schema<CancelDreamRequest>,
+  output: __S(28, __c1, 12) as any as S.Schema<BetaDream>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -319,8 +319,8 @@ export const createDream: API.OperationMethod<
   CreateDreamError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<CreateDreamRequest>,
-  output: __S(15, __c1, 7) as any as S.Schema<BetaDream>,
+  input: __S(50, __c3, 2) as any as S.Schema<CreateDreamRequest>,
+  output: __S(28, __c1, 12) as any as S.Schema<BetaDream>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -337,8 +337,8 @@ export const getDream: API.OperationMethod<
   GetDreamError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<GetDreamRequest>,
-  output: __S(15, __c1, 7) as any as S.Schema<BetaDream>,
+  input: __S(64, __c4, 0) as any as S.Schema<GetDreamRequest>,
+  output: __S(28, __c1, 12) as any as S.Schema<BetaDream>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -357,8 +357,8 @@ export const listDreams: API.PaginatedOperationMethod<
   BetaDream
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(40, __c5, 0) as any as S.Schema<ListDreamsRequest>,
-    output: __S(42, __c5, 2) as any as S.Schema<BetaListDreamsResponse>,
+    input: __S(80, __c5, 0) as any as S.Schema<ListDreamsRequest>,
+    output: __S(82, __c5, 2) as any as S.Schema<BetaListDreamsResponse>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -384,7 +384,7 @@ function __c0(j: number): any {
         S.Struct({
           dream_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(16, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(T.Http({ method: "POST", uri: "/v1/dreams/{dream_id}/archive", code: 200 })),
       ).annotate({ identifier: "ArchiveDreamRequest" });
@@ -402,24 +402,35 @@ function __c1(j: number): any {
         }),
       ).annotate({ identifier: "BetaDreamMemoryStoreInput" });
     case 2:
-      return S.Array(S.Unknown);
+      return S.Array(S.String);
     case 3:
-      return S.Array(__S(9, __c1, 1));
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          session_ids: __S(18, __c1, 2),
+        }),
+      ).annotate({ identifier: "BetaDreamSessionsInput" });
     case 4:
+      return S.Union([__S(17, __c1, 1), __S(19, __c1, 3)]);
+    case 5:
+      return S.Array(__S(20, __c1, 4));
+    case 6:
+      return S.Array(__S(17, __c1, 1));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           message: S.String,
         }),
       ).annotate({ identifier: "BetaDreamError" });
-    case 5:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           speed: S.optional(S.String),
         }),
       ).annotate({ identifier: "BetaDreamModelConfig" });
-    case 6:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           input_tokens: S.Number,
@@ -428,23 +439,31 @@ function __c1(j: number): any {
           cache_creation_input_tokens: S.Number,
         }),
       ).annotate({ identifier: "BetaDreamUsage" });
-    case 7:
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaOutputBehaviorCreateNew" });
+    case 11:
+      return S.Union([__S(26, __c1, 10), __S(17, __c1, 1)]);
+    case 12:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           id: S.String,
-          inputs: __S(10, __c1, 2),
-          outputs: __S(11, __c1, 3),
+          inputs: __S(21, __c1, 5),
+          outputs: __S(22, __c1, 6),
           status: S.String,
           created_at: S.String,
           ended_at: S.NullOr(S.String),
           archived_at: S.NullOr(S.String),
-          error: S.NullOr(__S(12, __c1, 4)),
-          model: __S(13, __c1, 5),
+          error: S.NullOr(__S(23, __c1, 7)),
+          model: __S(24, __c1, 8),
           instructions: S.NullOr(S.String),
           session_id: S.NullOr(S.String),
-          usage: __S(14, __c1, 6),
-          output_behavior: S.Unknown,
+          usage: __S(25, __c1, 9),
+          output_behavior: __S(27, __c1, 11),
         }),
       ).annotate({ identifier: "BetaDream" });
   }
@@ -456,7 +475,7 @@ function __c2(j: number): any {
         S.Struct({
           dream_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(16, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(T.Http({ method: "POST", uri: "/v1/dreams/{dream_id}/cancel", code: 200 })),
       ).annotate({ identifier: "CancelDreamRequest" });
@@ -467,13 +486,22 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
+          speed: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "BetaDreamModelConfigParams" });
+    case 1:
+      return S.Union([S.String, __S(48, __c3, 0)]);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(16, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
-          inputs: __S(10, __c1, 2),
-          model: S.Unknown,
+          inputs: __S(21, __c1, 5),
+          model: __S(49, __c3, 1),
           instructions: S.optional(S.NullOr(S.String)),
-          output_behavior: S.optional(S.Unknown),
+          output_behavior: S.optional(__S(27, __c1, 11)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/dreams", code: 200 })),
       ).annotate({ identifier: "CreateDreamRequest" });
   }
@@ -485,7 +513,7 @@ function __c4(j: number): any {
         S.Struct({
           dream_id: S.String.pipe(T.Label()),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(16, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(T.Http({ method: "GET", uri: "/v1/dreams/{dream_id}", code: 200 })),
       ).annotate({ identifier: "GetDreamRequest" });
@@ -499,20 +527,20 @@ function __c5(j: number): any {
           limit: S.optional(S.Number.pipe(T.Query())),
           page: S.optional(S.String.pipe(T.Query())),
           include_archived: S.optional(S.Boolean.pipe(T.Query())),
-          statuses__: S.optional(__S(8, __c1, 0).pipe(T.Query("statuses[]"))),
+          statuses__: S.optional(__S(16, __c1, 0).pipe(T.Query("statuses[]"))),
           created_at_gt_: S.optional(S.String.pipe(T.Query("created_at[gt]"))),
           created_at_lt_: S.optional(S.String.pipe(T.Query("created_at[lt]"))),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
-          anthropicBeta: S.optional(__S(8, __c1, 0).pipe(T.Header("anthropic-beta"))),
+          anthropicBeta: S.optional(__S(16, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(T.Http({ method: "GET", uri: "/v1/dreams", code: 200 })),
       ).annotate({ identifier: "ListDreamsRequest" });
     case 1:
-      return S.Array(__S(15, __c1, 7));
+      return S.Array(__S(28, __c1, 12));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(41, __c5, 1),
+          data: __S(81, __c5, 1),
           next_page: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "BetaListDreamsResponse" });

@@ -6,6 +6,8 @@ import * as path from "node:path";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
+import * as HttpClient from "effect/http/HttpClient";
+import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
@@ -13,6 +15,7 @@ import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import * as API from "../src/api.ts";
 import { API_ERRORS } from "../src/errors.ts";
 import * as NodeHttp2 from "../src/grpc-transport-node-http2.ts";
+import * as MaxMessageBytes from "../src/max-message-bytes.ts";
 import {
   decodeMessageOrThrow,
   encodeMessageOrThrow,
@@ -527,6 +530,56 @@ describe("gRPC over the caller's HttpClient (HTTP/1.1, no trailers)", () => {
 
   test("reads a status the proxy put in the headers", async () => {
     const error = await fail(say({ text: "missing" }), overFetch());
+    expect(error._tag).toBe("ThingNotFound");
+  });
+});
+
+describe("the body of a unary reply", () => {
+  const replying = (
+    body: ReadableStream<Uint8Array> | null,
+    headers: Record<string, string> = {},
+  ) =>
+    Layer.mergeAll(
+      Layer.succeed(Endpoint, { url: "http://localhost" }),
+      Layer.succeed(
+        HttpClient.HttpClient,
+        HttpClient.make((request) =>
+          Effect.sync(() =>
+            HttpClientResponse.fromWeb(
+              request,
+              new Response(body, { headers: { "content-type": "application/grpc", ...headers } }),
+            ),
+          ),
+        ),
+      ),
+    );
+
+  test("is not read past a message over the size limit", async () => {
+    const chunk = frame(new Uint8Array(1024 * 1024)).subarray(0, 1024);
+    let sent = 0;
+    let cancelled = false;
+    const body = new ReadableStream<Uint8Array>({
+      pull: (controller) => {
+        sent++;
+        if (sent > 1024) controller.close();
+        else controller.enqueue(chunk);
+      },
+      cancel: () => {
+        cancelled = true;
+      },
+    });
+    const error = await fail(
+      say({ text: "x" }).pipe(Effect.provide(MaxMessageBytes.of(4096))),
+      replying(body),
+    );
+    expect(error._tag).toBe("TestParseError");
+    expect(String(error.info.cause)).toContain("4096-byte limit");
+    expect(sent).toBeLessThan(5);
+    expect(cancelled).toBe(true);
+  });
+
+  test("may be missing in a trailers-only reply", async () => {
+    const error = await fail(say({ text: "x" }), replying(null, { "grpc-status": "5" }));
     expect(error._tag).toBe("ThingNotFound");
   });
 });

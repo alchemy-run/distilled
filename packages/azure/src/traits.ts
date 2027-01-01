@@ -137,6 +137,12 @@ export interface HttpTrait extends Omit<CoreHttpTrait, "method"> {
    * carries `api-version` and skip tokens) and every other member is ignored.
    */
   readonly nextLink?: string;
+  /**
+   * The method of a `nextLink` request when it is not GET. Management
+   * Groups' `getEntities` answers a GET of its next page with 403; TypeSpec
+   * writes this as `@@Legacy.nextLinkVerb(op, "POST")`.
+   */
+  readonly nextLinkMethod?: "POST";
 }
 
 /**

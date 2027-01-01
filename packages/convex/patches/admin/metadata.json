@@ -1,0 +1,179 @@
+{
+  "description": "dashboard-deployment-openapi.json leaves the objects in GetIndexesResponse.indexes and the response to /shapes2 unspecified. The local backend serializes IndexMetadataResponse in crates/local_backend/src/schema.rs, which points to https://unpkg.com/convex@1.52.0/src/cli/lib/indexes.ts for the matching type. Verified database, staged, search, vector and component indexes on local backend 26984c6. The shapes2 handler in crates/local_backend/src/dashboard.rs returns a map keyed by table name. As in the CLI's lib/mcp/tools/tables.ts, each inferred shape remains opaque.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#IndexFieldNames",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#SearchIndexFields",
+      "value": {
+        "type": "structure",
+        "members": {
+          "searchField": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "filterFields": {
+            "target": "com.convex.admin#IndexFieldNames",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#VectorIndexFields",
+      "value": {
+        "type": "structure",
+        "members": {
+          "vectorField": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "dimensions": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "filterFields": {
+            "target": "com.convex.admin#IndexFieldNames",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#IndexFields",
+      "value": {
+        "type": "union",
+        "members": {
+          "database": {
+            "target": "com.convex.admin#IndexFieldNames"
+          },
+          "search": {
+            "target": "com.convex.admin#SearchIndexFields"
+          },
+          "vector": {
+            "target": "com.convex.admin#VectorIndexFields"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#IndexBackfillState",
+      "value": {
+        "type": "enum",
+        "members": {
+          "IN_PROGRESS": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "in_progress"
+            }
+          },
+          "DONE": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "done"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#IndexBackfill",
+      "value": {
+        "type": "structure",
+        "members": {
+          "state": {
+            "target": "com.convex.admin#IndexBackfillState",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#IndexMetadata",
+      "value": {
+        "type": "structure",
+        "members": {
+          "table": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "fields": {
+            "target": "com.convex.admin#IndexFields",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "backfill": {
+            "target": "com.convex.admin#IndexBackfill",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "staged": {
+            "target": "smithy.api#Boolean",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.admin#GetIndexesResponseIndexesList/member/target",
+      "value": "com.convex.admin#IndexMetadata"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.admin#TableShapes",
+      "value": {
+        "type": "map",
+        "key": {
+          "target": "smithy.api#String"
+        },
+        "value": {
+          "target": "smithy.api#Document"
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.admin#Shapes2Response/members/body/target",
+      "value": "com.convex.admin#TableShapes"
+    }
+  ]
+}

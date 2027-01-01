@@ -117,10 +117,10 @@ export class NotFound
 
 /** A tag is associated with exactly one package name and user. */
 export interface Tag {
-  /** A time value of the tag. */
-  timeValue?: string | undefined;
   /** A string value of the tag. */
   stringValue?: string | undefined;
+  /** A time value of the tag. */
+  timeValue?: string | undefined;
   /** A boolean value of the tag. */
   booleanValue?: boolean | undefined;
   /** Required. Key for the tag. */
@@ -209,8 +209,8 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          timeValue: S.optional(S.String),
           stringValue: S.optional(S.String),
+          timeValue: S.optional(S.String),
           booleanValue: S.optional(S.Boolean),
           key: S.optional(S.String),
           int64Value: S.optional(S.BigInt.pipe(T.BigIntString())),

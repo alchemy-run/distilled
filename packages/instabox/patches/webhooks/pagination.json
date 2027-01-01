@@ -1,0 +1,15 @@
+{
+  "description": "Webhook deliveries return nextCursor for the items list.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.webhooks#ListWebhookDeliveries/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "nextCursor",
+        "items": "items",
+        "pageSize": "limit"
+      }
+    }
+  ]
+}

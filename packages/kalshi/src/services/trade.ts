@@ -1971,9 +1971,9 @@ export interface IncentiveProgram {
   start_date: string;
   /** End date of the incentive program */
   end_date: string;
-  /** Total reward for the period in centi-cents */
+  /** Total reward pool for the whole period in centi-cents. A liquidity program that starts at or after January 1, 2027, 12:00 AM ET splits it into equal daily pools, one for each 24 hours from `start_date`. What a day pays out depends on scores and on excluded snapshots */
   period_reward: number;
-  /** Whether the incentive has been paid out */
+  /** Whether all payments for the incentive have been submitted */
   paid_out: boolean;
   /** Discount factor in basis points (optional) */
   discount_factor_bps?: number | null | undefined;

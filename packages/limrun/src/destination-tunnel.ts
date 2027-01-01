@@ -170,12 +170,40 @@ interface Flow {
   fiber?: Fiber.Fiber<void>;
 }
 
-const routeOf = (value: string) => {
+interface Selector {
+  readonly host: string;
+  readonly port?: number;
+}
+
+const canonicalHost = (host: string) => {
+  const lower = host.toLowerCase();
+  if (!/^\[[0-9a-f:.]+\]$/.test(lower)) return lower;
+  const url = `http://${lower}`;
+  const address = URL.canParse(url) ? new URL(url).hostname.slice(1, -1) : lower;
+  // Limrun writes an IPv4-mapped IPv6 address as plain IPv4.
+  const mapped = /^::ffff:([0-9a-f]{1,4}):([0-9a-f]{1,4})$/.exec(address);
+  if (mapped === null) return address;
+  return mapped
+    .slice(1)
+    .map((group) => Number.parseInt(group, 16))
+    .flatMap((group) => [group >> 8, group & 0xff])
+    .join(".");
+};
+
+const parseSelector = (value: string): Selector => {
   const colon = value.lastIndexOf(":");
-  return {
-    host: value.slice(0, colon).replace(/^\[(.*)\]$/, "$1"),
-    port: Number(value.slice(colon + 1)),
-  };
+  return colon === -1
+    ? { host: value.toLowerCase() }
+    : { host: canonicalHost(value.slice(0, colon)), port: Number(value.slice(colon + 1)) };
+};
+
+const selectorsById = (selectors: ReadonlyArray<string>): ReadonlyMap<string, Selector> =>
+  new Map(selectors.map((value, index) => [`selector-${index + 1}`, parseSelector(value)]));
+
+const wasRequested = (requested: ReadonlyMap<string, Selector>, report: SelectorReport) => {
+  const selector = requested.get(report.id);
+  const reported = parseSelector(report.value);
+  return selector?.host === reported.host && selector.port === reported.port;
 };
 
 const domainMatches = (pattern: string, host: string) => {
@@ -185,14 +213,12 @@ const domainMatches = (pattern: string, host: string) => {
   return candidate.length > base.length + 1 && candidate.endsWith(`.${base}`);
 };
 
-const selectorAllows = (selectors: ReadonlyArray<SelectorReport>, open: TunnelOpen) => {
-  const selector = selectors.find((candidate) => candidate.id === open.selectorId);
+const selectorAllows = (requested: ReadonlyMap<string, Selector>, open: TunnelOpen) => {
+  const selector = requested.get(open.selectorId);
   if (selector === undefined || open.port === 53) return false;
-  if (selector.kind === "route") {
-    const route = routeOf(selector.value);
-    return route.host === open.host && route.port === open.port;
-  }
-  return selector.kind === "domain" && domainMatches(selector.value, open.host);
+  return selector.port === undefined
+    ? domainMatches(selector.host, open.host)
+    : selector.host === open.host && selector.port === open.port;
 };
 
 const FRAME_TYPES: ReadonlySet<string> = /*@__PURE__*/ new Set<TunnelFrame["type"]>([
@@ -251,7 +277,7 @@ const start = (
     const flows = new Map<number, Flow>();
     const ready = yield* Deferred.make<TunnelReady, DestinationTunnelError>();
     const ended = yield* Deferred.make<never, DestinationTunnelError>();
-    let acknowledged: ReadonlyArray<SelectorReport> = [];
+    const requested = selectorsById(request.selectors);
 
     const connection = yield* Duplex.open<DestinationTunnelError>({
       events: Messages.EVENTS(),
@@ -369,7 +395,7 @@ const start = (
     const onOpen = (open: TunnelOpen) =>
       Effect.gen(function* () {
         if (flows.has(open.connId)) return yield* reset(open.connId, "protocol_error");
-        if (!selectorAllows(acknowledged, open)) {
+        if (!selectorAllows(requested, open)) {
           return yield* send(
             Messages.refuseConnection({ connId: open.connId, reason: "selector_not_allowed" }),
           );
@@ -404,7 +430,15 @@ const start = (
               new LimrunParseError({ body: message, cause: "unexpected ready message" }),
             );
           }
-          acknowledged = message.selectors;
+          const unrequested = message.selectors.find((report) => !wasRequested(requested, report));
+          if (unrequested !== undefined) {
+            return yield* Effect.fail(
+              new LimrunParseError({
+                body: message,
+                cause: `ready reports ${unrequested.id} (${unrequested.value}), which was not requested`,
+              }),
+            );
+          }
           yield* Deferred.succeed(ready, message);
           return;
         }

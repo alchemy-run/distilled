@@ -4,13 +4,17 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { GrafanaServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
-import { GrafanaProtocol, type GrafanaOpError, type GrafanaOpContext } from "../protocol.ts";
+import {
+  GrafanaApisProtocol,
+  type GrafanaApisOpError,
+  type GrafanaApisOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
 const __s: any[] = [];
 
-export type { GrafanaOpError, GrafanaOpContext };
+export type { GrafanaApisOpError, GrafanaApisOpContext };
 
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
 const TELEMETRY = {
@@ -45,7 +49,7 @@ export interface HybridSearchResource {
 export type HybridSearchDashboardsRequestResourcesList = Array<HybridSearchResource>;
 export interface HybridSearchDashboardsRequest {
   /** workspace */
-  namespace: string;
+  namespace?: string | undefined;
   /** APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources */
   apiVersion?: string | undefined;
   /** Filters are ANDed together. Each field may appear once, with at most 1000 values across all filters. Embedding fields supply text only and do not make additional fields available for filtering. */
@@ -175,7 +179,7 @@ export interface WhereNode {
 }
 export interface ListDashboardTrashRequest {
   /** workspace */
-  namespace: string;
+  namespace?: string | undefined;
   /** APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources */
   apiVersion?: string | undefined;
   continue?: string | undefined;
@@ -240,7 +244,7 @@ export interface LabelSelector {
 export type SearchDashboardsRequestSortList = Array<SortField>;
 export interface SearchDashboardsRequest {
   /** workspace */
-  namespace: string;
+  namespace?: string | undefined;
   /** APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources */
   apiVersion?: string | undefined;
   /** Continue is an opaque pagination token from a previous page. */
@@ -279,31 +283,31 @@ export interface SearchResults {
   kind?: string | undefined;
   metadata: ResultsMetadata;
 }
-export type HybridSearchDashboardsError = GrafanaOpError;
+export type HybridSearchDashboardsError = GrafanaApisOpError;
 /** Hybrid lexical and semantic search for Dashboard resources in a namespace. Returns top-k results with opaque scores meaningful only for ordering within this response. No pagination, totals, sorting or facets. */
 export const hybridSearchDashboards: API.OperationMethod<
   HybridSearchDashboardsRequest,
   HybridSearchResults,
   HybridSearchDashboardsError,
-  GrafanaOpContext
+  GrafanaApisOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4, __c0, 4) as any as S.Schema<HybridSearchDashboardsRequest>,
   output: __S(10, __c0, 10) as any as S.Schema<HybridSearchResults>,
   errors: [],
   serviceErrors: GrafanaServiceErrors,
-  protocol: GrafanaProtocol,
+  protocol: GrafanaApisProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "HybridSearchDashboards",
 }));
 
-export type ListDashboardTrashError = GrafanaOpError;
+export type ListDashboardTrashError = GrafanaApisOpError;
 /** List deleted Dashboard resources in a namespace. */
 export const listDashboardTrash: API.PaginatedOperationMethod<
   ListDashboardTrashRequest,
   TrashResults,
   ListDashboardTrashError,
-  GrafanaOpContext,
+  GrafanaApisOpContext,
   ResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
@@ -311,7 +315,7 @@ export const listDashboardTrash: API.PaginatedOperationMethod<
     output: __S(33, __c2, 1) as any as S.Schema<TrashResults>,
     errors: [],
     serviceErrors: GrafanaServiceErrors,
-    protocol: GrafanaProtocol,
+    protocol: GrafanaApisProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "ListDashboardTrash",
@@ -326,13 +330,13 @@ export const listDashboardTrash: API.PaginatedOperationMethod<
   paginateCursor,
 ) as any;
 
-export type SearchDashboardsError = GrafanaOpError;
+export type SearchDashboardsError = GrafanaApisOpError;
 /** Search Dashboard resources in a namespace. */
 export const searchDashboards: API.PaginatedOperationMethod<
   SearchDashboardsRequest,
   SearchResults,
   SearchDashboardsError,
-  GrafanaOpContext,
+  GrafanaApisOpContext,
   ResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
@@ -340,7 +344,7 @@ export const searchDashboards: API.PaginatedOperationMethod<
     output: __S(72, __c4, 8) as any as S.Schema<SearchResults>,
     errors: [],
     serviceErrors: GrafanaServiceErrors,
-    protocol: GrafanaProtocol,
+    protocol: GrafanaApisProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "SearchDashboards",
@@ -379,7 +383,7 @@ function __c0(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           apiVersion: S.optional(S.String),
           filters: S.optional(__S(1, __c0, 1)),
           kind: S.optional(S.String),
@@ -458,7 +462,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           apiVersion: S.optional(S.String),
           continue: S.optional(S.String),
           fields: S.optional(__S(16, __c1, 0)),
@@ -597,7 +601,7 @@ function __c4(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          namespace: S.String.pipe(T.Label()),
+          namespace: S.optional(S.String.pipe(T.Label())),
           apiVersion: S.optional(S.String),
           continue: S.optional(S.String),
           facetLimit: S.optional(S.Number),

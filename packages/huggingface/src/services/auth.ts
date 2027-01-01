@@ -78,7 +78,6 @@ export interface GetUserInfoResponseBodyAuthResource {
 /** The agent the OAuth token acts as, on behalf of the user */
 export interface GetUserInfoResponseBodyAuthAgent {
   name: string;
-  fullname: string;
 }
 export interface GetUserInfoResponseBodyAuth {
   type: string;
@@ -230,7 +229,6 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          fullname: S.String,
         }),
       ).annotate({ identifier: "GetUserInfoResponseBodyAuthAgent" });
     case 10:

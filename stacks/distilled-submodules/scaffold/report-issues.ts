@@ -20,8 +20,8 @@
  *   COMMIT              `updated` only: the commit the run pushed
  *   GITHUB_*            set by Actions
  *
- * The titles and the `<!-- spec-mirror: ... -->` marker match the issues the
- * old central check (spec-mirrors.yml) opened, so its issues keep working.
+ * It touches only issues that the App opened: anyone can open one with the
+ * same title or marker.
  */
 
 import { execFileSync } from "node:child_process";
@@ -49,6 +49,7 @@ const pkg = (
   JSON.parse(readFileSync(new URL("package.json", import.meta.url), "utf8")) as { name: string }
 ).name.replace(/-spec$/, "");
 
+const ISSUES_APP = "distilled-mirror-bot";
 const FAILED_TITLE = `Nightly spec fetch failed: ${mirror}`;
 const FAILED_MARKER = `<!-- spec-mirror: ${mirror} -->`;
 const UPDATED_TITLE = `Spec updated: ${mirror}`;
@@ -108,16 +109,21 @@ interface Issue {
   body: string | null;
   state: "open" | "closed";
   html_url: string;
+  user: { login: string } | null;
 }
 
-/** This mirror's issue with `title` or `marker`: the open one, else the newest. */
+/** The App's issue for this mirror with `title` or `marker`: the open one, else the newest. */
 const findIssue = async (title: string, marker: string, state: "open" | "all") => {
-  const query = `repo:${issuesRepo} is:issue in:title "${title}"${state === "open" ? " is:open" : ""}`;
+  const query = `repo:${issuesRepo} is:issue author:app/${ISSUES_APP} in:title "${title}"${state === "open" ? " is:open" : ""}`;
   const { items } = await issues<{ items: Issue[] }>(
     `search/issues?q=${encodeURIComponent(query)}&per_page=100`,
   );
   return items
-    .filter((issue) => issue.title === title || (issue.body ?? "").includes(marker))
+    .filter(
+      (issue) =>
+        issue.user?.login === `${ISSUES_APP}[bot]` &&
+        (issue.title === title || (issue.body ?? "").includes(marker)),
+    )
     .sort(
       (a, b) => Number(b.state === "open") - Number(a.state === "open") || b.number - a.number,
     )[0];

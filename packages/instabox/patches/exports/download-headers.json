@@ -1,0 +1,49 @@
+{
+  "description": "The official downloadExport description documents Range and If-Range request headers and ETag and Content-Disposition response headers, omitted from its schema.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.exports#DownloadExportRequest/members/range",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "Range",
+          "smithy.api#documentation": "Resume the archive at bytes=N-."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.exports#DownloadExportRequest/members/ifRange",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "If-Range",
+          "smithy.api#documentation": "An earlier ETag, the archive's SHA-256."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.exports#DownloadExportResponse/members/eTag",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "ETag",
+          "smithy.api#documentation": "SHA-256 of the archive."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.instabox.exports#DownloadExportResponse/members/contentDisposition",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#httpHeader": "Content-Disposition",
+          "smithy.api#documentation": "The archive's filename."
+        }
+      }
+    }
+  ]
+}

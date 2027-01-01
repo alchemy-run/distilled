@@ -1,0 +1,28 @@
+{
+  "description": "The dashboard OpenAPI spec leaves the body of a successful restore_from_cloud_backup unspecified. On 2026-12-31, Convex Cloud returned HTTP 200 with a string importId when restoring a manual backup to a new dev deployment. The import was waiting for confirmation. Using that ID to confirm the import restored the source row.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.dashboard#RestoreFromCloudBackupResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "importId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.dashboard#RestoreFromCloudBackup/output/target",
+      "value": "com.convex.dashboard#RestoreFromCloudBackupResponse"
+    }
+  ]
+}

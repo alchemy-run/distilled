@@ -129,6 +129,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "iceberg" },
   { package: "infisical" },
   { package: "inngest" },
+  { package: "instabox" },
   { package: "intercom" },
   { package: "jira" },
   { package: "kalshi" },
@@ -201,9 +202,11 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "render" },
   { package: "resend" },
   { package: "revenuecat" },
+  // A running Rex server describes its API; the mirror starts the stable one.
+  { package: "rex" },
   { package: "rivet" },
   // RunReveal serves its OpenAPI document only to signed-in callers; the
-  // mirror saves what its official CLI's `runreveal openapi` writes.
+  // mirror reads the copy embedded in its official CLI.
   { package: "runreveal" },
   { package: "s2" },
   { package: "scaleway" },

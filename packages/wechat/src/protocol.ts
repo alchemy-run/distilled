@@ -21,11 +21,6 @@
  *             classes, then {@link WeChatError} with the code. A successful
  *             body that is not JSON (a media file download) is returned as
  *             its bytes.
- *
- * Because the token is in the URL, an `HttpClientError` (a transport
- * failure, or a body read that breaks off) would name it in its request. The
- * protocol replaces the token in that error's request URL with `<redacted>`
- * before the error leaves the SDK.
  */
 
 import {
@@ -42,7 +37,6 @@ import type {
   DecodeArgs,
   EncodeArgs,
   ErrorOf,
-  Operation,
   Protocol,
   ProtocolOf,
 } from "@distilled.cloud/core/protocol";
@@ -60,14 +54,9 @@ import {
 } from "@distilled.cloud/core/protocol-rest";
 import { parseRetryAfterForStatus } from "@distilled.cloud/core/retry-after";
 import { SdkError } from "@distilled.cloud/core/sdk-error";
-import * as Send from "@distilled.cloud/core/send";
 import { querySymbol } from "@distilled.cloud/core/trait";
-import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
-import * as HttpClient from "effect/http/HttpClient";
-import * as HttpClientError from "effect/http/HttpClientError";
-import * as HttpClientRequest from "effect/http/HttpClientRequest";
-import type * as HttpClientResponse from "effect/http/HttpClientResponse";
+import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
 import type * as AST from "effect/SchemaAST";
 import { Credentials } from "./credentials.ts";
@@ -271,58 +260,6 @@ const decode = ({ response, outputAst, errors: errorClasses }: DecodeArgs) =>
     );
   });
 
-/** What every `HttpClientError` reason class takes. */
-interface ReasonProps {
-  readonly request: HttpClientRequest.HttpClientRequest;
-  readonly response?: HttpClientResponse.HttpClientResponse;
-  readonly cause?: unknown;
-  readonly description?: string;
-}
-
-/** `access_token=<value>` in a request URL. */
-const TOKEN_PARAM = /([?&]access_token=)[^&#]*/;
-
-/** `error` with `<redacted>` in place of the access token in its request URL. */
-const withoutToken = (error: HttpClientError.HttpClientError): HttpClientError.HttpClientError => {
-  const reason = error.reason;
-  const url = reason.request.url;
-  if (!TOKEN_PARAM.test(url)) return error;
-  const request = HttpClientRequest.setUrl(
-    reason.request,
-    url.replace(TOKEN_PARAM, "$1<redacted>"),
-  );
-  const props: ReasonProps = {
-    request,
-    ...("response" in reason ? { response: reason.response } : {}),
-    ...(reason.cause !== undefined ? { cause: reason.cause } : {}),
-    ...(reason.description !== undefined ? { description: reason.description } : {}),
-  };
-  // Every reason class takes these props; the response errors also need
-  // `response`, which `props` carries for them.
-  const Reason = reason.constructor as new (
-    props: ReasonProps,
-  ) => HttpClientError.HttpClientErrorReason;
-  return new HttpClientError.HttpClientError({ reason: new Reason(props) });
-};
-
-/** encode, send, decode -- what core runs for a protocol without `call`. */
-const call = (op: Operation, input: unknown) =>
-  Effect.catchIf(
-    Effect.withFiber((fiber) => {
-      const context = fiber.context as Context.Context<any>;
-      const client = Context.get(context, HttpClient.HttpClient);
-      return Effect.flatMap(
-        encode({ input, inputAst: op.inputAst, config: op.config }),
-        (request) =>
-          Effect.flatMap(Send.send(context, client, request), (response) =>
-            decode({ response, outputAst: op.outputAst, errors: op.errors, config: op.config }),
-          ),
-      );
-    }),
-    HttpClientError.isHttpClientError,
-    (error) => Effect.fail(withoutToken(error)),
-  );
-
-const wechatProtocolMethods = { encode, decode, call } satisfies Protocol<unknown, unknown>;
+const wechatProtocolMethods = { encode, decode } satisfies Protocol<unknown, unknown>;
 
 export const WeChatProtocol: ProtocolOf<typeof wechatProtocolMethods> = wechatProtocolMethods;
