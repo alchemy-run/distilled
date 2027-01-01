@@ -26,6 +26,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -136,17 +137,24 @@ const withoutClob = (config: Config): CheckedConfig => ({
  */
 export const check = (config: Config): Effect.Effect<CheckedConfig, ConfigError> => {
   const clob = config.clob;
-  return clob === undefined
-    ? Effect.succeed(withoutClob(config))
-    : Effect.map(decodeSecret(Redacted.value(clob.secret)), (key) => ({
-        ...withoutClob(config),
-        clob: {
-          address: clob.address,
-          apiKey: clob.apiKey,
-          key: Redacted.make(key),
-          passphrase: clob.passphrase,
-        },
-      }));
+  return Effect.gen(function* () {
+    const baseUrls: { -readonly [K in keyof BaseUrls]: string } = { ...config.baseUrls };
+    for (const api of Object.keys(DEFAULT_BASE_URLS) as Array<keyof BaseUrls>) {
+      baseUrls[api] = yield* checkBaseUrl(`Polymarket ${api} base URL`, baseUrls[api]);
+    }
+    const checked = { ...withoutClob(config), baseUrls };
+    if (clob === undefined) return checked;
+    const key = yield* decodeSecret(Redacted.value(clob.secret));
+    return {
+      ...checked,
+      clob: {
+        address: clob.address,
+        apiKey: clob.apiKey,
+        key: Redacted.make(key),
+        passphrase: clob.passphrase,
+      },
+    };
+  });
 };
 
 const optionalString = (name: string) =>

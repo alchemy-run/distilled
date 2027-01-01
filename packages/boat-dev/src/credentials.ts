@@ -8,6 +8,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -44,16 +45,20 @@ export const fromApiKey = (config: {
   readonly apiKey: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
   readonly org?: string;
-}): Layer.Layer<Credentials> => {
-  const apiBaseUrl = config.apiBaseUrl ?? DEFAULT_API_BASE_URL;
-  return Layer.mergeAll(
-    Layer.succeed(
-      Credentials,
-      Effect.succeed({ apiKey: config.apiKey, apiBaseUrl, org: config.org }),
+}): Layer.Layer<Credentials, ConfigError> =>
+  Layer.unwrap(
+    Effect.map(
+      checkBaseUrl("Boat apiBaseUrl", config.apiBaseUrl ?? DEFAULT_API_BASE_URL),
+      (apiBaseUrl) =>
+        Layer.mergeAll(
+          Layer.succeed(
+            Credentials,
+            Effect.succeed({ apiKey: config.apiKey, apiBaseUrl, org: config.org }),
+          ),
+          Layer.succeed(ApiBaseUrl, Effect.succeed(apiBaseUrl)),
+        ),
     ),
-    Layer.succeed(ApiBaseUrl, Effect.succeed(apiBaseUrl)),
   );
-};
 
 /**
  * Reads `BOAT_API_KEY` (required), `BOAT_API_BASE_URL` (optional) and

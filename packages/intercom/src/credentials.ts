@@ -10,6 +10,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -35,14 +36,18 @@ export const fromApiKey = (config: {
   readonly apiKey: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
   readonly apiVersion?: string;
-}): Layer.Layer<Credentials> =>
-  Layer.succeed(
+}): Layer.Layer<Credentials, ConfigError> =>
+  Layer.effect(
     Credentials,
-    Effect.succeed({
-      apiKey: config.apiKey,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
-      apiVersion: config.apiVersion ?? DEFAULT_API_VERSION,
-    }),
+    Effect.map(
+      checkBaseUrl("Intercom apiBaseUrl", config.apiBaseUrl ?? DEFAULT_API_BASE_URL),
+      (apiBaseUrl) =>
+        Effect.succeed({
+          apiKey: config.apiKey,
+          apiBaseUrl,
+          apiVersion: config.apiVersion ?? DEFAULT_API_VERSION,
+        }),
+    ),
   );
 
 /**
@@ -68,7 +73,10 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
 
       return {
         apiKey: Redacted.make(apiKey),
-        apiBaseUrl: (yield* EffectConfig.get("INTERCOM_API_BASE_URL")) ?? DEFAULT_API_BASE_URL,
+        apiBaseUrl: yield* checkBaseUrl(
+          "INTERCOM_API_BASE_URL",
+          (yield* EffectConfig.get("INTERCOM_API_BASE_URL")) ?? DEFAULT_API_BASE_URL,
+        ),
         apiVersion: (yield* EffectConfig.get("INTERCOM_API_VERSION")) ?? DEFAULT_API_VERSION,
       };
     }),

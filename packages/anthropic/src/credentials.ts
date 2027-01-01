@@ -20,6 +20,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import { responseStatusOf } from "@distilled.cloud/core/response-status";
 import { lenient } from "@distilled.cloud/core/response-validation";
 import { loadModule } from "@distilled.cloud/core/sdk-error";
@@ -91,13 +92,13 @@ export const CredentialsFromEnv = /*@__PURE__*/ Layer.effect(
               message: "ANTHROPIC_API_KEY or ANTHROPIC_AUTH_TOKEN environment variable is required",
             }),
           )
-        : Effect.succeed(
+        : Effect.map(checkBaseUrl("ANTHROPIC_BASE_URL", config.apiBaseUrl), (apiBaseUrl) =>
             Effect.succeed({
               apiKey: Option.getOrElse(config.apiKey, () => Redacted.make("")),
               authToken: Option.isSome(config.apiKey)
                 ? undefined
                 : Option.getOrUndefined(config.authToken),
-              apiBaseUrl: config.apiBaseUrl,
+              apiBaseUrl,
               version: config.version,
             } satisfies Config),
           ),
@@ -114,15 +115,19 @@ export const credentials = (config: {
   readonly authToken?: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
   readonly version?: string;
-}): Layer.Layer<Credentials> =>
-  Layer.succeed(
+}): Layer.Layer<Credentials, ConfigError> =>
+  Layer.effect(
     Credentials,
-    Effect.succeed({
-      apiKey: config.apiKey ?? Redacted.make(""),
-      authToken: config.authToken,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
-      version: config.version ?? DEFAULT_ANTHROPIC_VERSION,
-    }),
+    Effect.map(
+      checkBaseUrl("Anthropic apiBaseUrl", config.apiBaseUrl ?? DEFAULT_API_BASE_URL),
+      (apiBaseUrl) =>
+        Effect.succeed({
+          apiKey: config.apiKey ?? Redacted.make(""),
+          authToken: config.authToken,
+          apiBaseUrl,
+          version: config.version ?? DEFAULT_ANTHROPIC_VERSION,
+        }),
+    ),
   );
 
 export interface FederationConfig {
@@ -197,12 +202,15 @@ export const makeFederationCredentials = (
   config: FederationConfig,
 ): Effect.Effect<
   Effect.Effect<Config, FederationTokenRefused | FederationExchangeFailed>,
-  never,
+  ConfigError,
   HttpClient.HttpClient
 > =>
   Effect.gen(function* () {
     const client = yield* HttpClient.HttpClient;
-    const apiBaseUrl = config.apiBaseUrl ?? DEFAULT_API_BASE_URL;
+    const apiBaseUrl = yield* checkBaseUrl(
+      "Anthropic apiBaseUrl",
+      config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
+    );
     const version = config.version ?? DEFAULT_ANTHROPIC_VERSION;
     const exchange = Effect.gen(function* () {
       const assertion = yield* config.identityToken.pipe(
@@ -271,5 +279,5 @@ export const makeFederationCredentials = (
  */
 export const fromFederation = (
   config: FederationConfig,
-): Layer.Layer<Credentials, never, HttpClient.HttpClient> =>
+): Layer.Layer<Credentials, ConfigError, HttpClient.HttpClient> =>
   Layer.effect(Credentials, makeFederationCredentials(config));
