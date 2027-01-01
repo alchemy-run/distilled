@@ -98,7 +98,9 @@ async function mirrorFiles() {
 
 async function mirrorDocs() {
   const index = await fetchText(`${DOCS_ORIGIN}/llms.txt`);
-  const links = [...index.matchAll(/\]\((\/[^)\s]+\.md)\)/g)].map((m) => m[1]!);
+  const links = [...index.matchAll(/\]\((\/[^)\s]+\.md)\)/g)]
+    .map((m) => m[1]!)
+    .filter((link) => !link.split("/").includes(".."));
   for (const section of DOCS) {
     const pages = [...new Set(links.filter((link) => link.startsWith(section.prefix)))].sort();
     // A gutted index would silently drop most of the API.
