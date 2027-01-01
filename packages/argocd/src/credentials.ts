@@ -14,6 +14,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -36,13 +37,17 @@ export class Credentials
 export const fromToken = (config: {
   readonly token: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
-}): Layer.Layer<Credentials> =>
-  Layer.succeed(
+}): Layer.Layer<Credentials, ConfigError> =>
+  Layer.effect(
     Credentials,
-    Effect.succeed({
-      token: config.token,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
-    }),
+    Effect.map(
+      checkBaseUrl("Argocd apiBaseUrl", config.apiBaseUrl ?? DEFAULT_API_BASE_URL),
+      (apiBaseUrl) =>
+        Effect.succeed({
+          token: config.token,
+          apiBaseUrl,
+        }),
+    ),
   );
 
 /**
@@ -65,7 +70,10 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
 
       return {
         token: Redacted.make(token),
-        apiBaseUrl: (yield* EffectConfig.get("ARGOCD_SERVER")) ?? DEFAULT_API_BASE_URL,
+        apiBaseUrl: yield* checkBaseUrl(
+          "ARGOCD_SERVER",
+          (yield* EffectConfig.get("ARGOCD_SERVER")) ?? DEFAULT_API_BASE_URL,
+        ),
       };
     }),
     (config) => Effect.succeed(config),

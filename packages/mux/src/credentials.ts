@@ -21,6 +21,7 @@
 import { toBase64 } from "@distilled.cloud/core/base64";
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -50,19 +51,22 @@ export interface Config {
 export class Credentials
   extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()("MuxCredentials") {}
 
-const trimSlash = (url: string): string => url.replace(/\/+$/, "");
+const checked = (config: Config): Effect.Effect<Effect.Effect<Config>, ConfigError> =>
+  Effect.map(checkBaseUrl("Mux apiBaseUrl", config.apiBaseUrl), (apiBaseUrl) =>
+    Effect.succeed({ ...config, apiBaseUrl }),
+  );
 
 /** Layer from an Access Token ID and Secret (HTTP Basic auth). */
 export const fromAccessToken = (config: {
   readonly tokenId: string;
   readonly tokenSecret: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
-}): Layer.Layer<Credentials> =>
-  Layer.succeed(
+}): Layer.Layer<Credentials, ConfigError> =>
+  Layer.effect(
     Credentials,
-    Effect.succeed({
+    checked({
       auth: { _tag: "AccessToken", tokenId: config.tokenId, tokenSecret: config.tokenSecret },
-      apiBaseUrl: trimSlash(config.apiBaseUrl ?? DEFAULT_API_BASE_URL),
+      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
     }),
   );
 
@@ -70,12 +74,12 @@ export const fromAccessToken = (config: {
 export const fromAuthorizationToken = (config: {
   readonly authorizationToken: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
-}): Layer.Layer<Credentials> =>
-  Layer.succeed(
+}): Layer.Layer<Credentials, ConfigError> =>
+  Layer.effect(
     Credentials,
-    Effect.succeed({
+    checked({
       auth: { _tag: "AuthorizationToken", authorizationToken: config.authorizationToken },
-      apiBaseUrl: trimSlash(config.apiBaseUrl ?? DEFAULT_API_BASE_URL),
+      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
     }),
   );
 
@@ -103,7 +107,7 @@ const MISSING =
  */
 export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.effect(
   Credentials,
-  /*@__PURE__*/ Effect.map(
+  /*@__PURE__*/ Effect.flatMap(
     /*@__PURE__*/ envConfig.pipe(
       /*@__PURE__*/ Effect.mapError(
         (e) => new ConfigError({ message: `${MISSING}: ${e.message}` }),
@@ -115,24 +119,23 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
           authorizationToken,
           apiBaseUrl,
         }): Effect.Effect<Config, ConfigError> => {
-          const base = trimSlash(apiBaseUrl);
           if (Option.isSome(authorizationToken)) {
             return Effect.succeed({
               auth: { _tag: "AuthorizationToken", authorizationToken: authorizationToken.value },
-              apiBaseUrl: base,
+              apiBaseUrl,
             });
           }
           if (Option.isSome(tokenId) && Option.isSome(tokenSecret)) {
             return Effect.succeed({
               auth: { _tag: "AccessToken", tokenId: tokenId.value, tokenSecret: tokenSecret.value },
-              apiBaseUrl: base,
+              apiBaseUrl,
             });
           }
           return Effect.fail(new ConfigError({ message: MISSING }));
         },
       ),
     ),
-    (config) => Effect.succeed(config),
+    checked,
   ),
 );
 

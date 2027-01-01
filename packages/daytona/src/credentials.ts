@@ -22,6 +22,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -67,7 +68,19 @@ export class Credentials
 /** An empty sandbox id counts as unset. */
 const checked = (config: Config): Effect.Effect<Effect.Effect<Config>, ConfigError> => {
   const refused = config.sandboxId ? invalidSandboxId(config.sandboxId) : undefined;
-  return refused === undefined ? Effect.succeed(Effect.succeed(config)) : Effect.fail(refused);
+  if (refused !== undefined) return Effect.fail(refused);
+  return Effect.gen(function* () {
+    const apiBaseUrl = yield* checkBaseUrl("Daytona apiBaseUrl", config.apiBaseUrl);
+    const analyticsBaseUrl = yield* checkBaseUrl(
+      "Daytona analyticsBaseUrl",
+      config.analyticsBaseUrl,
+    );
+    yield* checkBaseUrl(
+      "Daytona toolboxBaseUrl",
+      config.toolboxBaseUrl.replace("{sandboxId}", "sandboxId"),
+    );
+    return Effect.succeed({ ...config, apiBaseUrl, analyticsBaseUrl });
+  });
 };
 
 const envConfig = /*@__PURE__*/ EffectConfig.all({

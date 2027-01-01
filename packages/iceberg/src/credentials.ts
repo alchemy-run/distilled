@@ -24,6 +24,7 @@
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import { lenient } from "@distilled.cloud/core/response-validation";
 import { loadModule } from "@distilled.cloud/core/sdk-error";
 import * as Context from "effect/Context";
@@ -60,7 +61,10 @@ export const check = (config: Config): Effect.Effect<Checked<Config>, ConfigErro
   const prefix = config.prefix?.replace(/^\/+|\/+$/g, "");
   return !prefix || (prefix.isWellFormed() && !prefix.split("/").some((s) => DOT_SEGMENT.test(s)))
     ? // The one place that says a Config is checked.
-      Effect.succeed(config as Checked<Config>)
+      Effect.map(
+        checkBaseUrl("Iceberg catalog uri", config.uri),
+        (uri) => ({ ...config, uri }) as Checked<Config>,
+      )
     : Effect.fail(
         new ConfigError({
           message: `The configured Iceberg prefix ${JSON.stringify(String(config.prefix))} cannot be a URL path`,

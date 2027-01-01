@@ -1021,6 +1021,12 @@ export const baseUrlFromConfig = (name: string, value: string): string | ConfigE
   return `${url.origin}${url.pathname}`.replace(/\/+$/, "");
 };
 
+/** {@link baseUrlFromConfig} as an Effect, for a credentials layer. */
+export const checkBaseUrl = (name: string, value: string): Effect.Effect<string, ConfigError> => {
+  const baseUrl = baseUrlFromConfig(name, value);
+  return typeof baseUrl === "string" ? Effect.succeed(baseUrl) : Effect.fail(baseUrl);
+};
+
 /**
  * The origin (`https://host[:port]`) that a host or origin read from
  * credentials config names, or the `ConfigError` refusing it. The value is
