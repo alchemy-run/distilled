@@ -27,7 +27,7 @@ const PRELUDE_LENGTH = 12;
 /** Message CRC is 4 bytes at the end */
 const MESSAGE_CRC_LENGTH = 4;
 /** Minimum message size: prelude + message_crc with no headers or payload */
-const MIN_MESSAGE_LENGTH = PRELUDE_LENGTH + MESSAGE_CRC_LENGTH;
+export const MIN_MESSAGE_LENGTH = PRELUDE_LENGTH + MESSAGE_CRC_LENGTH;
 /** Maximum payload size: 24 MB */
 const MAX_PAYLOAD_LENGTH = 25_165_824;
 /** Maximum headers size: 128 KB */

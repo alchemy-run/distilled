@@ -1,5 +1,6 @@
 import { crc32 } from "node:zlib";
 import * as Effect from "effect/Effect";
+import * as Stream from "effect/Stream";
 import { describe, expect, test } from "vitest";
 import {
   decodeMessage,
@@ -8,6 +9,7 @@ import {
   HeaderType,
   stringHeader,
 } from "../../src/eventstream/codec.ts";
+import { parseEventStream } from "../../src/eventstream/parser.ts";
 
 /**
  * A frame with valid prelude and message CRCs around `headers` (raw header
@@ -78,5 +80,21 @@ describe("decodeMessage on a CRC-valid frame with malformed headers", () => {
     const error = await decodeError(frame(header(HeaderType.BoolTrue), [], 64));
     expect(error).toBeInstanceOf(EventStreamDecodeError);
     expect(error.message).toBe("Headers length 64 exceeds the 19-byte message");
+  });
+});
+
+describe("parseEventStream on a frame that announces a length below the minimum", () => {
+  test.each([0, 15])("length %d fails before the next chunk is read", async (length) => {
+    const first = new Uint8Array(4);
+    new DataView(first.buffer).setUint32(0, length);
+    let read = 0;
+    const body = Stream.fromIterable([first, new Uint8Array(1024), new Uint8Array(1024)]).pipe(
+      Stream.rechunk(1),
+      Stream.tap(() => Effect.sync(() => read++)),
+    );
+    const error = await Effect.runPromise(Effect.flip(Stream.runDrain(parseEventStream(body))));
+    expect(error).toBeInstanceOf(EventStreamDecodeError);
+    expect(error.message).toBe(`Message length ${length} is below the 16-byte minimum`);
+    expect(read).toBe(1);
   });
 });
