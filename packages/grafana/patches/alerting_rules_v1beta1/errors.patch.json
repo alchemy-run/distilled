@@ -1,0 +1,310 @@
+{
+  "description": "The spec lists no errors for these operations, so every refusal was a bare `Conflict` or `Forbidden`, and `Forbidden` is an auth error. Each answer below was seen on Grafana 13.4.0 (OSS, Docker) on 2027-01-02, through the SDK. A 403's `reason` is `Forbidden` and its `details` only names the object, so the message is all that tells these apart; it starts with `alertrules.rules.alerting.grafana.app \"a1\" is forbidden: `, left out here. `AlreadyExists`: a taken name answers 409 with `details.uid` `alerting.alert-rule.conflict` for an alert or recording rule (the message is the database's: `UNIQUE constraint failed: alert_rule.org_id, alert_rule.uid`) and 409 with reason `AlreadyExists` for a rule sequence. Two rules can share a title. `InUse`: a rule in a sequence can't be deleted (403 `cannot delete rule \"c1\" because it belongs to rule sequence \"s1\"`), moved to another folder (`cannot move rule \"c1\" to folder \"fb\" because it belongs to rule sequence \"s1\"`) or put in a second sequence (`rule \"c1\" already belongs to rule sequence \"s1\"`). Deleting all alert or recording rules at once answers the same while one is in a sequence: `alertrules.rules.alerting.grafana.app \"Unknown\" is forbidden: cannot delete rule …`. `VersionMismatch`: a stale `metadata.resourceVersion` answers 409 `Operation cannot be fulfilled on alertrules.rules.alerting.grafana.app \"a1\": version conflict while updating …`, and for a rule sequence `…: the object has been modified; please apply your changes to the latest version and try again`, on its `/status` too. `ReferenceNotFound`: 403 `folder does not exist: nofolder`, which Grafana also answers for a folder the caller can't see; for an alert rule also `notification settings validation error: notification policy gone does not exist`, `… receiver gone does not exist` and `… time interval gone-t does not exist` (several missing names come back in one message, one per line); for a sequence `rule \"nope\" does not exist` and `folder \"nofolder\" does not exist or is not accessible`. `InUse` and `ReferenceNotFound` leave out `smithy.api#httpError`, because a 403 there would make them auth errors again. Both match from the start of the message: the 403 for a user who can't query the rule's data source quotes the rule's title, `user is not authorized to create a new alert rule 'Backup does not exist'`, and that stays `Forbidden`. Other 403s, such as `trigger interval must be a multiple of base evaluation interval (10s)`, stay `Forbidden`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#AlreadyExists",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "distilled.errors#categories": ["AlreadyExistsError"],
+          "smithy.api#documentation": "A rule or rule sequence with this name already exists.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 409,
+              "body": {
+                "/details/uid": "alerting.alert-rule.conflict"
+              }
+            },
+            {
+              "status": 409,
+              "body": {
+                "/reason": "AlreadyExists"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#InUse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "distilled.errors#categories": ["ConflictError", "DependencyViolationError"],
+          "smithy.api#documentation": "The rule belongs to a rule sequence, so it can't be deleted, moved to another folder or added to another sequence.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 403,
+              "message": {
+                "matches": "^\\S+ \"[^\"]*\" is forbidden: (cannot (delete|move) )?rule .* belongs to rule sequence "
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#VersionMismatch",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "smithy.api#documentation": "The object changed since the `resourceVersion` sent; read it again and retry.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 409,
+              "message": {
+                "includes": "Operation cannot be fulfilled"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#ReferenceNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "distilled.errors#categories": ["BadRequestError"],
+          "smithy.api#documentation": "The folder, routing tree, receiver, time interval or rule it names does not exist, or these credentials can't see the folder.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 403,
+              "message": {
+                "matches": "^\\S+ \"[^\"]*\" is forbidden: (folder (\".*\" )?does not exist|rule \".*\" does not exist|notification settings validation error: [\\s\\S]* does not exist$)"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#CreateAlertRule/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.grafana.rules.alerting.v1beta1#AlreadyExists"
+        },
+        {
+          "target": "com.grafana.rules.alerting.v1beta1#ReferenceNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#ReplaceAlertRule/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.grafana.rules.alerting.v1beta1#InUse"
+        },
+        {
+          "target": "com.grafana.rules.alerting.v1beta1#VersionMismatch"
+        },
+        {
+          "target": "com.grafana.rules.alerting.v1beta1#ReferenceNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#UpdateAlertRule/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.grafana.rules.alerting.v1beta1#InUse"
+        },
+        {
+          "target": "com.grafana.rules.alerting.v1beta1#VersionMismatch"
+        },
+        {
+          "target": "com.grafana.rules.alerting.v1beta1#ReferenceNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#DeleteAlertRule/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.grafana.rules.alerting.v1beta1#InUse"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#CreateRecordingRule/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.grafana.rules.alerting.v1beta1#AlreadyExists"
+        },
+        {
+          "target": "com.grafana.rules.alerting.v1beta1#ReferenceNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#ReplaceRecordingRule/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.grafana.rules.alerting.v1beta1#InUse"
+        },
+        {
+          "target": "com.grafana.rules.alerting.v1beta1#VersionMismatch"
+        },
+        {
+          "target": "com.grafana.rules.alerting.v1beta1#ReferenceNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#UpdateRecordingRule/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.grafana.rules.alerting.v1beta1#InUse"
+        },
+        {
+          "target": "com.grafana.rules.alerting.v1beta1#VersionMismatch"
+        },
+        {
+          "target": "com.grafana.rules.alerting.v1beta1#ReferenceNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#DeleteRecordingRule/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.grafana.rules.alerting.v1beta1#InUse"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#CreateRuleSequence/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.grafana.rules.alerting.v1beta1#AlreadyExists"
+        },
+        {
+          "target": "com.grafana.rules.alerting.v1beta1#InUse"
+        },
+        {
+          "target": "com.grafana.rules.alerting.v1beta1#ReferenceNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#ReplaceRuleSequence/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.grafana.rules.alerting.v1beta1#InUse"
+        },
+        {
+          "target": "com.grafana.rules.alerting.v1beta1#VersionMismatch"
+        },
+        {
+          "target": "com.grafana.rules.alerting.v1beta1#ReferenceNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#UpdateRuleSequence/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.grafana.rules.alerting.v1beta1#InUse"
+        },
+        {
+          "target": "com.grafana.rules.alerting.v1beta1#VersionMismatch"
+        },
+        {
+          "target": "com.grafana.rules.alerting.v1beta1#ReferenceNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#DeletecollectionAlertRule/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.grafana.rules.alerting.v1beta1#InUse"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#DeletecollectionRecordingRule/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.grafana.rules.alerting.v1beta1#InUse"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#ReplaceRuleSequenceStatus/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.grafana.rules.alerting.v1beta1#VersionMismatch"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.rules.alerting.v1beta1#UpdateRuleSequenceStatus/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.grafana.rules.alerting.v1beta1#VersionMismatch"
+        }
+      ]
+    }
+  ]
+}
