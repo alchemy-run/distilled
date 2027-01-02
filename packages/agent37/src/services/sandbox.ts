@@ -92,8 +92,13 @@ export interface InstanceResourcesRequest {
 }
 /** Your own key/value pairs, up to 4 KB serialized. Stored, never interpreted. */
 export type CreateInstanceRequestMetadataMap = { [key: string]: string | undefined };
-/** Environment variables for the container, as string key/value pairs. Set once at create and replayed on every restart, update, and wake. Any number of entries, each under 128 KB and 256 KB in total; keys are uppercase letters, digits, and underscores starting with a letter; values are strings. See Environment variables. */
-export type CreateInstanceRequestEnvMap = { [key: string]: Redacted.Redacted<string> | undefined };
+export interface InstanceEnvSecret {
+  /** The saved key's name. */
+  secret: string;
+}
+export type InstanceEnvValue = Redacted.Redacted<string> | InstanceEnvSecret;
+/** Environment variables for the container, as string key/value pairs. Set once at create and replayed on every restart, update, and wake. Any number of entries, each under 128 KB and 256 KB in total; keys are uppercase letters, digits, and underscores starting with a letter; values are strings, or `{ "secret": "NAME" }` for a saved key. See Environment variables. */
+export type CreateInstanceRequestEnvMap = { [key: string]: InstanceEnvValue | undefined };
 export interface InstancePublicPortSpec {
   port: number;
   prefix?: string | undefined;
@@ -101,12 +106,27 @@ export interface InstancePublicPortSpec {
 }
 /** Ports to expose at permanent unauthenticated URLs, each `{ port, prefix?, label? }`, for webhooks and other callers that can't send a credential. See Public ports, or follow the end-to-end Hermes webhook setup for port `8644`. */
 export type CreateInstanceRequestPublicPortsList = Array<InstancePublicPortSpec>;
-export type InstanceNetworkAllowListAllowList = Array<string>;
-export interface InstanceNetworkAllowList {
-  allow: InstanceNetworkAllowListAllowList;
+export type InstanceNetworkPolicyAllowList = Array<string>;
+export type InstanceNetworkRuleHeadersMap = {
+  [key: string]: Redacted.Redacted<string> | undefined;
+};
+export interface InstanceNetworkRule {
+  /** Headers set on every call to the site after it leaves the instance, up to 20, each value one line of up to 8 KB. `{{NAME}}` in a value stands for a saved key. Reads back as `***`, apart from a saved key's name. Sending `***` returns `400 invalid_request`. */
+  headers?: InstanceNetworkRuleHeadersMap | undefined;
+  /** An `https://` URL that gets every call for the site, with the call's path added and the site in `X-Forwarded-Host`. No login, `?` or `#`. */
+  forward_to?: string | undefined;
 }
-/** Where the instance can connect: `"allow-all"`, `"deny-all"`, or `{ "allow": [...] }` with the stored domains and IPv4 networks. See Network access. */
-export type InstanceNetwork = string | InstanceNetworkAllowList;
+export type InstanceNetworkRulesMap = { [key: string]: InstanceNetworkRule | undefined };
+export interface InstanceNetworkPolicy {
+  /** The only domains and IPv4 addresses and ranges the instance can reach, up to 100, besides the sites in `rules`. Without it, the whole public internet. */
+  allow?: InstanceNetworkPolicyAllowList | undefined;
+  /** The URL of your own proxy (`socks5://`, `http://` or `https://`), which every TCP connection then goes through. Its login reads back as `***`. Sending that value back returns `400 invalid_request`. */
+  proxy?: Redacted.Redacted<string> | undefined;
+  /** Rules by site: a domain such as `api.github.com`, or `*.github.com`. An empty rule adds nothing and still checks every request. Up to 100 sites. */
+  rules?: InstanceNetworkRulesMap | undefined;
+}
+/** Where the instance can connect: `"allow-all"`, `"deny-all"`, or an object with the stored domains and IPv4 networks in `allow`, your own proxy in `proxy`, whose login always reads `***`, and the rules for sites in `rules`, where every header's value reads `***`. A key that is not set is left out. See Network access. */
+export type InstanceNetwork = string | InstanceNetworkPolicy;
 export interface CreateInstanceRequest {
   /** Makes the create safe to retry. A key you choose, such as a UUID: 1 to 255 letters, digits, hyphens, or underscores. */
   idempotencyKey?: string | undefined;
@@ -122,7 +142,7 @@ export interface CreateInstanceRequest {
   name?: string | undefined;
   /** Your own key/value pairs, up to 4 KB serialized. Stored, never interpreted. */
   metadata?: CreateInstanceRequestMetadataMap | undefined;
-  /** Environment variables for the container, as string key/value pairs. Set once at create and replayed on every restart, update, and wake. Any number of entries, each under 128 KB and 256 KB in total; keys are uppercase letters, digits, and underscores starting with a letter; values are strings. See Environment variables. */
+  /** Environment variables for the container, as string key/value pairs. Set once at create and replayed on every restart, update, and wake. Any number of entries, each under 128 KB and 256 KB in total; keys are uppercase letters, digits, and underscores starting with a letter; values are strings, or `{ "secret": "NAME" }` for a saved key. See Environment variables. */
   env?: CreateInstanceRequestEnvMap | undefined;
   /** Opt the instance into auto-sleep: once no bytes have moved through its URLs for `idle_timeout_seconds`, it is checkpointed to `sleeping` and bills disk alone until a request wakes it. Awake minutes bill the ordinary compute rate. */
   auto_sleep?: boolean | undefined;
@@ -487,6 +507,14 @@ export interface DeleteInstancePublicPortResponse {
   port: number;
   deleted: boolean;
 }
+export interface DeleteSecretRequest {
+  /** Up to 64 letters, digits and underscores. It cannot start with a digit. */
+  name: string;
+}
+export interface DeleteSecretResponse {
+  name: string;
+  deleted: boolean;
+}
 export interface DeleteSshKeyRequest {
   id: string;
 }
@@ -510,9 +538,7 @@ export interface DeleteWebhookResponse {
 }
 /** Your key/value pairs, up to 4 KB serialized. The keys you send are merged into the stored object: a key it already has takes the new value, and the rest stay. `null` or `{}` clears the whole object. */
 export type EditInstanceRequestMetadataMap = { [key: string]: string | null | undefined };
-export type EditInstanceRequestEnvMap = {
-  [key: string]: Redacted.Redacted<string> | null | undefined;
-};
+export type EditInstanceRequestEnvMap = { [key: string]: InstanceEnvValue | null | undefined };
 export interface EditInstanceRequest {
   /** The instance id, returned when you create an instance. */
   id: string;
@@ -1016,6 +1042,18 @@ export interface ListMembersResponse {
   /** One entry per pending invitation, with the same fields. `id` is the invitation's id. */
   invitations: ListMembersResponseInvitationsList;
 }
+export interface ListSecretsRequest {}
+export interface Secret {
+  name: string;
+  /** When the key was first saved, in epoch seconds. */
+  created: number;
+  /** When the key's value was last saved, in epoch seconds. */
+  updated: number;
+}
+export type ListSecretsResponseDataList = Array<Secret>;
+export interface ListSecretsResponse {
+  data: ListSecretsResponseDataList;
+}
 export interface ListSshKeysRequest {}
 export type ListSshKeysResponseDataList = Array<SshKey>;
 export interface ListSshKeysResponse {
@@ -1086,6 +1124,12 @@ export interface RevokeInstanceSignedUrlResponse {
 export interface RunInstanceCronRequest {
   id: string;
   cronId: string;
+}
+export interface SaveSecretRequest {
+  /** Up to 64 letters, digits and underscores. It cannot start with a digit. */
+  name: string;
+  /** The key, up to 64 KB of text. */
+  value: Redacted.Redacted<string>;
 }
 export interface SendFeedbackRequest {
   /** The feedback, in plain text, up to 4,000 characters. */
@@ -1279,8 +1323,8 @@ export const createDomain: API.OperationMethod<
   CreateDomainError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<CreateDomainRequest>,
-  output: __S(241, __c15, 1) as any as S.Schema<Domain>,
+  input: __S(240, __c15, 0) as any as S.Schema<CreateDomainRequest>,
+  output: __S(257, __c16, 1) as any as S.Schema<Domain>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -1297,8 +1341,8 @@ export const createInstance: API.OperationMethod<
   CreateInstanceError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(451, __c28, 3) as any as S.Schema<CreateInstanceRequest>,
-  output: __S(483, __c30, 3) as any as S.Schema<Instance>,
+  input: __S(468, __c29, 4) as any as S.Schema<CreateInstanceRequest>,
+  output: __S(517, __c32, 5) as any as S.Schema<Instance>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -1315,8 +1359,8 @@ export const createInstanceBackup: API.OperationMethod<
   CreateInstanceBackupError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Schema<CreateInstanceBackupRequest>,
-  output: __S(800, __c50, 0) as any as S.Schema<InstanceBackup>,
+  input: __S(800, __c50, 0) as any as S.Schema<CreateInstanceBackupRequest>,
+  output: __S(816, __c51, 0) as any as S.Schema<InstanceBackup>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -1333,8 +1377,8 @@ export const createInstanceCron: API.OperationMethod<
   CreateInstanceCronError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c61, 0) as any as S.Schema<CreateInstanceCronRequest>,
-  output: __S(992, __c62, 0) as any as S.Schema<Cron>,
+  input: __S(1024, __c64, 0) as any as S.Schema<CreateInstanceCronRequest>,
+  output: __S(1040, __c65, 0) as any as S.Schema<Cron>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -1351,8 +1395,8 @@ export const createInstancePublicPort: API.OperationMethod<
   CreateInstancePublicPortError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c74, 0) as any as S.Schema<CreateInstancePublicPortRequest>,
-  output: __S(544, __c34, 0) as any as S.Schema<InstancePublicPort>,
+  input: __S(1232, __c77, 0) as any as S.Schema<CreateInstancePublicPortRequest>,
+  output: __S(592, __c37, 0) as any as S.Schema<InstancePublicPort>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -1369,8 +1413,8 @@ export const createInstanceSignedUrl: API.OperationMethod<
   CreateInstanceSignedUrlError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1328, __c83, 0) as any as S.Schema<CreateInstanceSignedUrlRequest>,
-  output: __S(1330, __c83, 2) as any as S.Schema<CreateInstanceSignedUrlResponse>,
+  input: __S(1408, __c88, 0) as any as S.Schema<CreateInstanceSignedUrlRequest>,
+  output: __S(1410, __c88, 2) as any as S.Schema<CreateInstanceSignedUrlResponse>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -1387,8 +1431,8 @@ export const createSshKey: API.OperationMethod<
   CreateSshKeyError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c84, 0) as any as S.Schema<CreateSshKeyRequest>,
-  output: __S(1360, __c85, 0) as any as S.Schema<SshKey>,
+  input: __S(1440, __c90, 0) as any as S.Schema<CreateSshKeyRequest>,
+  output: __S(1456, __c91, 0) as any as S.Schema<SshKey>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -1405,8 +1449,8 @@ export const createTemplate: API.OperationMethod<
   CreateTemplateError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c86, 0) as any as S.Schema<CreateTemplateRequest>,
-  output: __S(1394, __c87, 2) as any as S.Schema<Template>,
+  input: __S(1472, __c92, 0) as any as S.Schema<CreateTemplateRequest>,
+  output: __S(1490, __c93, 2) as any as S.Schema<Template>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -1541,6 +1585,24 @@ export const deleteInstancePublicPort: API.OperationMethod<
   span: "DeleteInstancePublicPort",
 }));
 
+export type DeleteSecretError = Agent37OpError;
+/** Delete a saved key Within two minutes, every call to a site whose network rule uses the key is refused. An environment variable keeps it until the instance's next restart. */
+export const deleteSecret: API.OperationMethod<
+  DeleteSecretRequest,
+  DeleteSecretResponse,
+  DeleteSecretError,
+  Agent37OpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(176, __c11, 0) as any as S.Schema<DeleteSecretRequest>,
+  output: __S(192, __c12, 0) as any as S.Schema<DeleteSecretResponse>,
+  errors: [],
+  serviceErrors: Agent37ServiceErrors,
+  protocol: Agent37Protocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteSecret",
+}));
+
 export type DeleteSshKeyError = Agent37OpError;
 /** Delete a key The delete acts once: repeating it returns `404 not_found`, and another workspace's key id returns the same `404`. */
 export const deleteSshKey: API.OperationMethod<
@@ -1549,7 +1611,7 @@ export const deleteSshKey: API.OperationMethod<
   DeleteSshKeyError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<DeleteSshKeyRequest>,
+  input: __S(208, __c13, 0) as any as S.Schema<DeleteSshKeyRequest>,
   output: __S(112, __c7, 0) as any as S.Schema<DeleteSshKeyResponse>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
@@ -1567,8 +1629,8 @@ export const deleteTemplate: API.OperationMethod<
   DeleteTemplateError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<DeleteTemplateRequest>,
-  output: __S(193, __c12, 1) as any as S.Schema<DeleteTemplateResponse>,
+  input: __S(224, __c14, 0) as any as S.Schema<DeleteTemplateRequest>,
+  output: __S(192, __c12, 0) as any as S.Schema<DeleteTemplateResponse>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -1585,7 +1647,7 @@ export const deleteWebhook: API.OperationMethod<
   DeleteWebhookError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<DeleteWebhookRequest>,
+  input: __S(288, __c18, 0) as any as S.Schema<DeleteWebhookRequest>,
   output: __S(112, __c7, 0) as any as S.Schema<DeleteWebhookResponse>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
@@ -1603,8 +1665,8 @@ export const editInstance: API.OperationMethod<
   EditInstanceError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(273, __c17, 1) as any as S.Schema<EditInstanceRequest>,
-  output: __S(483, __c30, 3) as any as S.Schema<Instance>,
+  input: __S(305, __c19, 1) as any as S.Schema<EditInstanceRequest>,
+  output: __S(517, __c32, 5) as any as S.Schema<Instance>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -1621,8 +1683,8 @@ export const editInstanceCron: API.OperationMethod<
   EditInstanceCronError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<EditInstanceCronRequest>,
-  output: __S(992, __c62, 0) as any as S.Schema<Cron>,
+  input: __S(320, __c20, 0) as any as S.Schema<EditInstanceCronRequest>,
+  output: __S(1040, __c65, 0) as any as S.Schema<Cron>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -1639,8 +1701,8 @@ export const execInstance: API.OperationMethod<
   ExecInstanceError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<ExecInstanceRequest>,
-  output: __S(305, __c19, 1) as any as S.Schema<ExecInstanceResponse>,
+  input: __S(336, __c21, 0) as any as S.Schema<ExecInstanceRequest>,
+  output: __S(337, __c21, 1) as any as S.Schema<ExecInstanceResponse>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -1657,8 +1719,8 @@ export const forkInstance: API.OperationMethod<
   ForkInstanceError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<ForkInstanceRequest>,
-  output: __S(483, __c30, 3) as any as S.Schema<Instance>,
+  input: __S(352, __c22, 0) as any as S.Schema<ForkInstanceRequest>,
+  output: __S(517, __c32, 5) as any as S.Schema<Instance>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -1675,8 +1737,8 @@ export const getBilling: API.OperationMethod<
   GetBillingError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<GetBillingRequest>,
-  output: __S(338, __c21, 2) as any as S.Schema<Billing>,
+  input: __S(368, __c23, 0) as any as S.Schema<GetBillingRequest>,
+  output: __S(370, __c23, 2) as any as S.Schema<Billing>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -1693,8 +1755,8 @@ export const getDomain: API.OperationMethod<
   GetDomainError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<GetDomainRequest>,
-  output: __S(241, __c15, 1) as any as S.Schema<Domain>,
+  input: __S(384, __c24, 0) as any as S.Schema<GetDomainRequest>,
+  output: __S(257, __c16, 1) as any as S.Schema<Domain>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -1711,8 +1773,8 @@ export const getInstance: API.OperationMethod<
   GetInstanceError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<GetInstanceRequest>,
-  output: __S(483, __c30, 3) as any as S.Schema<Instance>,
+  input: __S(400, __c25, 0) as any as S.Schema<GetInstanceRequest>,
+  output: __S(517, __c32, 5) as any as S.Schema<Instance>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -1728,8 +1790,8 @@ export const getInstanceBudget: API.OperationMethod<
   GetInstanceBudgetError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<GetInstanceBudgetRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<InstanceBudget>,
+  input: __S(416, __c26, 0) as any as S.Schema<GetInstanceBudgetRequest>,
+  output: __S(432, __c27, 0) as any as S.Schema<InstanceBudget>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -1746,8 +1808,8 @@ export const getInstanceCron: API.OperationMethod<
   GetInstanceCronError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<GetInstanceCronRequest>,
-  output: __S(992, __c62, 0) as any as S.Schema<Cron>,
+  input: __S(448, __c28, 0) as any as S.Schema<GetInstanceCronRequest>,
+  output: __S(1040, __c65, 0) as any as S.Schema<Cron>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -1764,8 +1826,8 @@ export const getInstanceLogs: API.OperationMethod<
   GetInstanceLogsError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<GetInstanceLogsRequest>,
-  output: __S(435, __c27, 3) as any as S.Schema<GetInstanceLogsResponse>,
+  input: __S(608, __c38, 0) as any as S.Schema<GetInstanceLogsRequest>,
+  output: __S(611, __c38, 3) as any as S.Schema<GetInstanceLogsResponse>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -1782,8 +1844,8 @@ export const getInstanceMetrics: API.OperationMethod<
   GetInstanceMetricsError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<GetInstanceMetricsRequest>,
-  output: __S(581, __c36, 5) as any as S.Schema<GetInstanceMetricsResponse>,
+  input: __S(624, __c39, 0) as any as S.Schema<GetInstanceMetricsRequest>,
+  output: __S(629, __c39, 5) as any as S.Schema<GetInstanceMetricsResponse>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -1800,8 +1862,8 @@ export const getInstanceUsage: API.OperationMethod<
   GetInstanceUsageError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Schema<GetInstanceUsageRequest>,
-  output: __S(595, __c37, 3) as any as S.Schema<GetInstanceUsageResponse>,
+  input: __S(640, __c40, 0) as any as S.Schema<GetInstanceUsageRequest>,
+  output: __S(643, __c40, 3) as any as S.Schema<GetInstanceUsageResponse>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -1817,8 +1879,8 @@ export const getTemplate: API.OperationMethod<
   GetTemplateError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<GetTemplateRequest>,
-  output: __S(1394, __c87, 2) as any as S.Schema<Template>,
+  input: __S(672, __c42, 0) as any as S.Schema<GetTemplateRequest>,
+  output: __S(1490, __c93, 2) as any as S.Schema<Template>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -1835,8 +1897,8 @@ export const getTemplateBuild: API.OperationMethod<
   GetTemplateBuildError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<GetTemplateBuildRequest>,
-  output: __S(641, __c40, 1) as any as S.Schema<TemplateBuild>,
+  input: __S(688, __c43, 0) as any as S.Schema<GetTemplateBuildRequest>,
+  output: __S(689, __c43, 1) as any as S.Schema<TemplateBuild>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -1853,8 +1915,8 @@ export const getTemplateBuildLogs: API.OperationMethod<
   GetTemplateBuildLogsError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<GetTemplateBuildLogsRequest>,
-  output: __S(673, __c42, 1) as any as S.Schema<GetTemplateBuildLogsResponse>,
+  input: __S(720, __c45, 0) as any as S.Schema<GetTemplateBuildLogsRequest>,
+  output: __S(721, __c45, 1) as any as S.Schema<GetTemplateBuildLogsResponse>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -1871,8 +1933,8 @@ export const getUsage: API.OperationMethod<
   GetUsageError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<GetUsageRequest>,
-  output: __S(698, __c43, 10) as any as S.Schema<Usage>,
+  input: __S(736, __c46, 0) as any as S.Schema<GetUsageRequest>,
+  output: __S(746, __c46, 10) as any as S.Schema<Usage>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -1889,8 +1951,8 @@ export const inviteMember: API.OperationMethod<
   InviteMemberError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<InviteMemberRequest>,
-  output: __S(705, __c44, 1) as any as S.Schema<InviteMemberResponse>,
+  input: __S(752, __c47, 0) as any as S.Schema<InviteMemberRequest>,
+  output: __S(753, __c47, 1) as any as S.Schema<InviteMemberResponse>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -1907,8 +1969,8 @@ export const listDomains: API.OperationMethod<
   ListDomainsError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c45, 0) as any as S.Schema<ListDomainsRequest>,
-  output: __S(722, __c45, 2) as any as S.Schema<ListDomainsResponse>,
+  input: __S(768, __c48, 0) as any as S.Schema<ListDomainsRequest>,
+  output: __S(770, __c48, 2) as any as S.Schema<ListDomainsResponse>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -1925,8 +1987,8 @@ export const listInstanceBackups: API.OperationMethod<
   ListInstanceBackupsError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Schema<ListInstanceBackupsRequest>,
-  output: __S(738, __c46, 2) as any as S.Schema<ListInstanceBackupsResponse>,
+  input: __S(784, __c49, 0) as any as S.Schema<ListInstanceBackupsRequest>,
+  output: __S(786, __c49, 2) as any as S.Schema<ListInstanceBackupsResponse>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -1943,8 +2005,8 @@ export const listInstanceCronRuns: API.OperationMethod<
   ListInstanceCronRunsError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<ListInstanceCronRunsRequest>,
-  output: __S(754, __c47, 2) as any as S.Schema<ListInstanceCronRunsResponse>,
+  input: __S(832, __c52, 0) as any as S.Schema<ListInstanceCronRunsRequest>,
+  output: __S(834, __c52, 2) as any as S.Schema<ListInstanceCronRunsResponse>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -1961,8 +2023,8 @@ export const listInstanceCrons: API.OperationMethod<
   ListInstanceCronsError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<ListInstanceCronsRequest>,
-  output: __S(818, __c51, 2) as any as S.Schema<ListInstanceCronsResponse>,
+  input: __S(864, __c54, 0) as any as S.Schema<ListInstanceCronsRequest>,
+  output: __S(866, __c54, 2) as any as S.Schema<ListInstanceCronsResponse>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -1979,8 +2041,8 @@ export const listInstanceEvents: API.OperationMethod<
   ListInstanceEventsError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<ListInstanceEventsRequest>,
-  output: __S(835, __c52, 3) as any as S.Schema<ListInstanceEventsResponse>,
+  input: __S(880, __c55, 0) as any as S.Schema<ListInstanceEventsRequest>,
+  output: __S(883, __c55, 3) as any as S.Schema<ListInstanceEventsResponse>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -1997,8 +2059,8 @@ export const listInstanceIntegrationConnections: API.OperationMethod<
   ListInstanceIntegrationConnectionsError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c53, 0) as any as S.Schema<ListInstanceIntegrationConnectionsRequest>,
-  output: __S(851, __c53, 3) as any as S.Schema<ListInstanceIntegrationConnectionsResponse>,
+  input: __S(896, __c56, 0) as any as S.Schema<ListInstanceIntegrationConnectionsRequest>,
+  output: __S(899, __c56, 3) as any as S.Schema<ListInstanceIntegrationConnectionsResponse>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -2017,8 +2079,8 @@ export const listInstanceIntegrationToolkits: API.PaginatedOperationMethod<
   IntegrationToolkit
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(864, __c54, 0) as any as S.Schema<ListInstanceIntegrationToolkitsRequest>,
-    output: __S(867, __c54, 3) as any as S.Schema<ListInstanceIntegrationToolkitsResponse>,
+    input: __S(912, __c57, 0) as any as S.Schema<ListInstanceIntegrationToolkitsRequest>,
+    output: __S(915, __c57, 3) as any as S.Schema<ListInstanceIntegrationToolkitsResponse>,
     errors: [],
     serviceErrors: Agent37ServiceErrors,
     protocol: Agent37Protocol,
@@ -2044,8 +2106,8 @@ export const listInstancePublicPorts: API.OperationMethod<
   ListInstancePublicPortsError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<ListInstancePublicPortsRequest>,
-  output: __S(881, __c55, 1) as any as S.Schema<ListInstancePublicPortsResponse>,
+  input: __S(928, __c58, 0) as any as S.Schema<ListInstancePublicPortsRequest>,
+  output: __S(929, __c58, 1) as any as S.Schema<ListInstancePublicPortsResponse>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -2062,8 +2124,8 @@ export const listInstances: API.OperationMethod<
   ListInstancesError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<ListInstancesRequest>,
-  output: __S(898, __c56, 2) as any as S.Schema<ListInstancesResponse>,
+  input: __S(944, __c59, 0) as any as S.Schema<ListInstancesRequest>,
+  output: __S(946, __c59, 2) as any as S.Schema<ListInstancesResponse>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -2080,14 +2142,32 @@ export const listMembers: API.OperationMethod<
   ListMembersError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(912, __c57, 0) as any as S.Schema<ListMembersRequest>,
-  output: __S(915, __c57, 3) as any as S.Schema<ListMembersResponse>,
+  input: __S(960, __c60, 0) as any as S.Schema<ListMembersRequest>,
+  output: __S(963, __c60, 3) as any as S.Schema<ListMembersResponse>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListMembers",
+}));
+
+export type ListSecretsError = Agent37OpError;
+/** List saved keys The workspace's saved keys, newest first, without their values. */
+export const listSecrets: API.OperationMethod<
+  ListSecretsRequest,
+  ListSecretsResponse,
+  ListSecretsError,
+  Agent37OpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(976, __c61, 0) as any as S.Schema<ListSecretsRequest>,
+  output: __S(978, __c61, 2) as any as S.Schema<ListSecretsResponse>,
+  errors: [],
+  serviceErrors: Agent37ServiceErrors,
+  protocol: Agent37Protocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListSecrets",
 }));
 
 export type ListSshKeysError = Agent37OpError;
@@ -2098,8 +2178,8 @@ export const listSshKeys: API.OperationMethod<
   ListSshKeysError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Schema<ListSshKeysRequest>,
-  output: __S(930, __c58, 2) as any as S.Schema<ListSshKeysResponse>,
+  input: __S(1008, __c63, 0) as any as S.Schema<ListSshKeysRequest>,
+  output: __S(1010, __c63, 2) as any as S.Schema<ListSshKeysResponse>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -2116,8 +2196,8 @@ export const listTemplates: API.OperationMethod<
   ListTemplatesError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(944, __c59, 0) as any as S.Schema<ListTemplatesRequest>,
-  output: __S(946, __c59, 2) as any as S.Schema<ListTemplatesResponse>,
+  input: __S(1056, __c66, 0) as any as S.Schema<ListTemplatesRequest>,
+  output: __S(1058, __c66, 2) as any as S.Schema<ListTemplatesResponse>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -2134,8 +2214,8 @@ export const listWebhooks: API.OperationMethod<
   ListWebhooksError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Schema<ListWebhooksRequest>,
-  output: __S(963, __c60, 3) as any as S.Schema<ListWebhooksResponse>,
+  input: __S(1072, __c67, 0) as any as S.Schema<ListWebhooksRequest>,
+  output: __S(1075, __c67, 3) as any as S.Schema<ListWebhooksResponse>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -2152,7 +2232,7 @@ export const removeMember: API.OperationMethod<
   RemoveMemberError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1008, __c63, 0) as any as S.Schema<RemoveMemberRequest>,
+  input: __S(1088, __c68, 0) as any as S.Schema<RemoveMemberRequest>,
   output: __S(112, __c7, 0) as any as S.Schema<RemoveMemberResponse>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
@@ -2170,8 +2250,8 @@ export const resizeInstance: API.OperationMethod<
   ResizeInstanceError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c64, 0) as any as S.Schema<ResizeInstanceRequest>,
-  output: __S(1025, __c64, 1) as any as S.Schema<ResizeInstanceResponse>,
+  input: __S(1104, __c69, 0) as any as S.Schema<ResizeInstanceRequest>,
+  output: __S(1105, __c69, 1) as any as S.Schema<ResizeInstanceResponse>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -2188,8 +2268,8 @@ export const restartInstance: API.OperationMethod<
   RestartInstanceError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1040, __c65, 0) as any as S.Schema<RestartInstanceRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<InstanceAck>,
+  input: __S(1120, __c70, 0) as any as S.Schema<RestartInstanceRequest>,
+  output: __S(1136, __c71, 0) as any as S.Schema<InstanceAck>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -2206,8 +2286,8 @@ export const restoreInstance: API.OperationMethod<
   RestoreInstanceError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1072, __c67, 0) as any as S.Schema<RestoreInstanceRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<InstanceAck>,
+  input: __S(1152, __c72, 0) as any as S.Schema<RestoreInstanceRequest>,
+  output: __S(1136, __c71, 0) as any as S.Schema<InstanceAck>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -2224,8 +2304,8 @@ export const revokeInstanceSignedUrl: API.OperationMethod<
   RevokeInstanceSignedUrlError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c68, 0) as any as S.Schema<RevokeInstanceSignedUrlRequest>,
-  output: __S(1089, __c68, 1) as any as S.Schema<RevokeInstanceSignedUrlResponse>,
+  input: __S(1168, __c73, 0) as any as S.Schema<RevokeInstanceSignedUrlRequest>,
+  output: __S(1169, __c73, 1) as any as S.Schema<RevokeInstanceSignedUrlResponse>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -2242,14 +2322,32 @@ export const runInstanceCron: API.OperationMethod<
   RunInstanceCronError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1104, __c69, 0) as any as S.Schema<RunInstanceCronRequest>,
-  output: __S(768, __c48, 0) as any as S.Schema<CronRun>,
+  input: __S(1184, __c74, 0) as any as S.Schema<RunInstanceCronRequest>,
+  output: __S(848, __c53, 0) as any as S.Schema<CronRun>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RunInstanceCron",
+}));
+
+export type SaveSecretError = Agent37OpError;
+/** Save a key Saving under a name you already have replaces its value, and every instance that uses it gets the new one. The value is stored encrypted and is never returned. A workspace can hold 100 saved keys. */
+export const saveSecret: API.OperationMethod<
+  SaveSecretRequest,
+  Secret,
+  SaveSecretError,
+  Agent37OpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1200, __c75, 0) as any as S.Schema<SaveSecretRequest>,
+  output: __S(992, __c62, 0) as any as S.Schema<Secret>,
+  errors: [],
+  serviceErrors: Agent37ServiceErrors,
+  protocol: Agent37Protocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SaveSecret",
 }));
 
 export type SendFeedbackError = Agent37OpError;
@@ -2260,8 +2358,8 @@ export const sendFeedback: API.OperationMethod<
   SendFeedbackError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c70, 0) as any as S.Schema<SendFeedbackRequest>,
-  output: __S(1121, __c70, 1) as any as S.Schema<SendFeedbackResponse>,
+  input: __S(1216, __c76, 0) as any as S.Schema<SendFeedbackRequest>,
+  output: __S(1217, __c76, 1) as any as S.Schema<SendFeedbackResponse>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -2278,8 +2376,8 @@ export const setInstanceBudget: API.OperationMethod<
   SetInstanceBudgetError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1136, __c71, 0) as any as S.Schema<SetInstanceBudgetRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<InstanceBudget>,
+  input: __S(1248, __c78, 0) as any as S.Schema<SetInstanceBudgetRequest>,
+  output: __S(432, __c27, 0) as any as S.Schema<InstanceBudget>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -2296,8 +2394,8 @@ export const signup: API.OperationMethod<
   SignupError,
   Agent37PublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c72, 0) as any as S.Schema<SignupRequest>,
-  output: __S(1153, __c72, 1) as any as S.Schema<SignupResponse>,
+  input: __S(1264, __c79, 0) as any as S.Schema<SignupRequest>,
+  output: __S(1265, __c79, 1) as any as S.Schema<SignupResponse>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37PublicProtocol,
@@ -2314,8 +2412,8 @@ export const sleepInstance: API.OperationMethod<
   SleepInstanceError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1168, __c73, 0) as any as S.Schema<SleepInstanceRequest>,
-  output: __S(1169, __c73, 1) as any as S.Schema<SleepInstanceResponse>,
+  input: __S(1280, __c80, 0) as any as S.Schema<SleepInstanceRequest>,
+  output: __S(1281, __c80, 1) as any as S.Schema<SleepInstanceResponse>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -2332,8 +2430,8 @@ export const snapshotInstance: API.OperationMethod<
   SnapshotInstanceError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1200, __c75, 0) as any as S.Schema<SnapshotInstanceRequest>,
-  output: __S(1394, __c87, 2) as any as S.Schema<Template>,
+  input: __S(1296, __c81, 0) as any as S.Schema<SnapshotInstanceRequest>,
+  output: __S(1490, __c93, 2) as any as S.Schema<Template>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -2350,8 +2448,8 @@ export const startInstance: API.OperationMethod<
   StartInstanceError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c76, 0) as any as S.Schema<StartInstanceRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<InstanceAck>,
+  input: __S(1312, __c82, 0) as any as S.Schema<StartInstanceRequest>,
+  output: __S(1136, __c71, 0) as any as S.Schema<InstanceAck>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -2368,8 +2466,8 @@ export const startTemplateBuild: API.OperationMethod<
   StartTemplateBuildError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1233, __c77, 1) as any as S.Schema<StartTemplateBuildRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<StartTemplateBuildResponse>,
+  input: __S(1329, __c83, 1) as any as S.Schema<StartTemplateBuildRequest>,
+  output: __S(1136, __c71, 0) as any as S.Schema<StartTemplateBuildResponse>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -2386,8 +2484,8 @@ export const stopInstance: API.OperationMethod<
   StopInstanceError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c78, 0) as any as S.Schema<StopInstanceRequest>,
-  output: __S(1056, __c66, 0) as any as S.Schema<InstanceAck>,
+  input: __S(1344, __c84, 0) as any as S.Schema<StopInstanceRequest>,
+  output: __S(1136, __c71, 0) as any as S.Schema<InstanceAck>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -2404,8 +2502,8 @@ export const topUpInstanceBudget: API.OperationMethod<
   TopUpInstanceBudgetError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1264, __c79, 0) as any as S.Schema<TopUpInstanceBudgetRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<InstanceBudget>,
+  input: __S(1360, __c85, 0) as any as S.Schema<TopUpInstanceBudgetRequest>,
+  output: __S(432, __c27, 0) as any as S.Schema<InstanceBudget>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -2422,8 +2520,8 @@ export const updateInstance: API.OperationMethod<
   UpdateInstanceError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c80, 0) as any as S.Schema<UpdateInstanceRequest>,
-  output: __S(1281, __c80, 1) as any as S.Schema<UpdateInstanceResponse>,
+  input: __S(1376, __c86, 0) as any as S.Schema<UpdateInstanceRequest>,
+  output: __S(1377, __c86, 1) as any as S.Schema<UpdateInstanceResponse>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -2440,8 +2538,8 @@ export const updateTemplate: API.OperationMethod<
   UpdateTemplateError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1296, __c81, 0) as any as S.Schema<UpdateTemplateRequest>,
-  output: __S(1394, __c87, 2) as any as S.Schema<Template>,
+  input: __S(1392, __c87, 0) as any as S.Schema<UpdateTemplateRequest>,
+  output: __S(1490, __c93, 2) as any as S.Schema<Template>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -2458,8 +2556,8 @@ export const verifyDomain: API.OperationMethod<
   VerifyDomainError,
   Agent37OpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c82, 0) as any as S.Schema<VerifyDomainRequest>,
-  output: __S(1313, __c82, 1) as any as S.Schema<VerifyDomainResponse>,
+  input: __S(1424, __c89, 0) as any as S.Schema<VerifyDomainRequest>,
+  output: __S(1425, __c89, 1) as any as S.Schema<VerifyDomainResponse>,
   errors: [],
   serviceErrors: Agent37ServiceErrors,
   protocol: Agent37Protocol,
@@ -2656,9 +2754,9 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "DELETE", uri: "/v1/ssh-keys/{id}", code: 200 })),
-      ).annotate({ identifier: "DeleteSshKeyRequest" });
+          name: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/v1/secrets/{name}", code: 200 })),
+      ).annotate({ identifier: "DeleteSecretRequest" });
   }
 }
 function __c12(j: number): any {
@@ -2666,16 +2764,10 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "DELETE", uri: "/v1/templates/{name}", code: 200 })),
-      ).annotate({ identifier: "DeleteTemplateRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           name: S.String,
           deleted: S.Boolean,
         }),
-      ).annotate({ identifier: "DeleteTemplateResponse" });
+      ).annotate({ identifier: "DeleteSecretResponse" });
   }
 }
 function __c13(j: number): any {
@@ -2684,11 +2776,21 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "DELETE", uri: "/v1/webhooks/{id}", code: 200 })),
-      ).annotate({ identifier: "DeleteWebhookRequest" });
+        }).pipe(T.Http({ method: "DELETE", uri: "/v1/ssh-keys/{id}", code: 200 })),
+      ).annotate({ identifier: "DeleteSshKeyRequest" });
   }
 }
 function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/v1/templates/{name}", code: 200 })),
+      ).annotate({ identifier: "DeleteTemplateRequest" });
+  }
+}
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2698,14 +2800,14 @@ function __c14(j: number): any {
       ).annotate({ identifier: "CreateDomainRequest" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           name: S.String,
-          nameservers: __S(256, __c16, 0),
+          nameservers: __S(272, __c17, 0),
         }),
       ).annotate({ identifier: "DomainDns" });
     case 1:
@@ -2713,43 +2815,50 @@ function __c15(j: number): any {
         S.Struct({
           domain: S.String,
           status: S.String,
-          dns: __S(240, __c15, 0),
+          dns: __S(256, __c16, 0),
           created: S.Number,
         }),
       ).annotate({ identifier: "Domain" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(
-        S.String,
-        /*@__PURE__*/ S.NullOr(S.String).pipe(/*@__PURE__*/ T.SensitiveValue({})),
-      );
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/v1/webhooks/{id}", code: 200 })),
+      ).annotate({ identifier: "DeleteWebhookRequest" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(481, __c30, 1)));
     case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           name: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(__S(482, __c30, 2))),
-          env: S.optional(__S(272, __c17, 0)),
+          metadata: S.optional(S.NullOr(__S(516, __c32, 4))),
+          env: S.optional(__S(304, __c19, 0)),
           auto_sleep: S.optional(S.Boolean),
           idle_timeout_seconds: S.optional(S.Number),
           auto_wake: S.optional(S.Boolean),
           auto_delete_seconds: S.optional(S.NullOr(S.Number)),
-          network: S.optional(__S(481, __c30, 1)),
+          network: S.optional(__S(515, __c32, 3)),
           region: S.optional(S.String),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/instances/{id}", code: 200 })),
       ).annotate({ identifier: "EditInstanceRequest" });
   }
 }
-function __c18(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2767,7 +2876,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "EditInstanceCronRequest" });
   }
 }
-function __c19(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2791,15 +2900,15 @@ function __c19(j: number): any {
       ).annotate({ identifier: "ExecInstanceResponse" });
   }
 }
-function __c20(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          resources: S.optional(__S(528, __c33, 0)),
+          resources: S.optional(__S(576, __c36, 0)),
           name: S.optional(S.String),
-          metadata: S.optional(__S(529, __c33, 1)),
+          metadata: S.optional(__S(577, __c36, 1)),
           auto_sleep: S.optional(S.Boolean),
           idle_timeout_seconds: S.optional(S.Number),
           auto_delete_seconds: S.optional(S.NullOr(S.Number)),
@@ -2807,7 +2916,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "ForkInstanceRequest" });
   }
 }
-function __c21(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2828,13 +2937,13 @@ function __c21(j: number): any {
           tier: S.Number,
           memory_limit_gb: S.Number,
           instance_limit: S.Number,
-          auto_top_up: S.NullOr(__S(337, __c21, 1)),
+          auto_top_up: S.NullOr(__S(369, __c23, 1)),
           past_due: S.Boolean,
         }),
       ).annotate({ identifier: "Billing" });
   }
 }
-function __c22(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2844,7 +2953,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "GetDomainRequest" });
   }
 }
-function __c23(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2854,7 +2963,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "GetInstanceRequest" });
   }
 }
-function __c24(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2864,7 +2973,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "GetInstanceBudgetRequest" });
   }
 }
-function __c25(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2879,7 +2988,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "InstanceBudget" });
   }
 }
-function __c26(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2890,7 +2999,190 @@ function __c26(j: number): any {
       ).annotate({ identifier: "GetInstanceCronRequest" });
   }
 }
-function __c27(j: number): any {
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          monthly_cap_micros: S.optional(S.Number),
+          credit_micros: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CreateInstanceBudget" });
+    case 1:
+      return S.Record(S.String, __S(481, __c30, 1));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          port: S.Number,
+          prefix: S.optional(S.String),
+          label: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "InstancePublicPortSpec" });
+    case 3:
+      return S.Array(__S(466, __c29, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          idempotencyKey: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+          budget: S.optional(__S(464, __c29, 0)),
+          template: S.optional(S.String),
+          resources: S.optional(__S(576, __c36, 0)),
+          type: S.optional(S.String),
+          region: S.optional(S.String),
+          name: S.optional(S.String),
+          metadata: S.optional(__S(577, __c36, 1)),
+          env: S.optional(__S(465, __c29, 1)),
+          auto_sleep: S.optional(S.Boolean),
+          idle_timeout_seconds: S.optional(S.Number),
+          auto_wake: S.optional(S.Boolean),
+          auto_delete_seconds: S.optional(S.NullOr(S.Number)),
+          public_ports: S.optional(__S(467, __c29, 3)),
+          network: S.optional(__S(515, __c32, 3)),
+          mount_path: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/instances", code: 200 })),
+      ).annotate({ identifier: "CreateInstanceRequest" });
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          secret: S.String,
+        }),
+      ).annotate({ identifier: "InstanceEnvSecret" });
+    case 1:
+      return S.Union([
+        /*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.SensitiveValue({})),
+        __S(480, __c30, 0),
+      ]);
+  }
+}
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(592, __c37, 0));
+  }
+}
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          headers: S.optional(__S(560, __c35, 0)),
+          forward_to: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "InstanceNetworkRule" });
+    case 1:
+      return S.Record(S.String, __S(512, __c32, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          allow: S.optional(__S(272, __c17, 0)),
+          proxy: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          rules: S.optional(__S(513, __c32, 1)),
+        }),
+      ).annotate({ identifier: "InstanceNetworkPolicy" });
+    case 3:
+      return S.Union([S.String, __S(514, __c32, 2)]);
+    case 4:
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.String));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          status: S.String,
+          status_reason: S.NullOr(__S(544, __c34, 0)),
+          template: S.String,
+          template_revision: S.NullOr(S.Number),
+          image_ref: S.NullOr(S.String),
+          image_digest: S.NullOr(S.String),
+          type: S.String,
+          region: S.String,
+          subregion: S.optional(S.String),
+          mount_path: S.String,
+          resources: __S(528, __c33, 0),
+          url: S.String,
+          domain_urls: __S(272, __c17, 0),
+          public_ports: __S(496, __c31, 0),
+          name: S.NullOr(S.String),
+          metadata: S.NullOr(__S(516, __c32, 4)),
+          auto_sleep: S.Boolean,
+          auto_wake: S.Boolean,
+          idle_timeout_seconds: S.Number,
+          auto_delete_seconds: S.NullOr(S.Number),
+          network: __S(515, __c32, 3),
+          past_due: S.Boolean,
+          created: S.Number,
+          slept_at: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "Instance" });
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          cpu: S.Number,
+          memory: S.Number,
+          disk: S.Number,
+        }),
+      ).annotate({ identifier: "InstanceResources" });
+  }
+}
+function __c34(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.String,
+          message: S.String,
+          detail: S.optional(S.String),
+          operation: S.Unknown,
+          at: S.Number,
+        }),
+      ).annotate({ identifier: "InstanceStatusReason" });
+  }
+}
+function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.SensitiveValue({})));
+  }
+}
+function __c36(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          cpu: S.optional(S.Number),
+          memory: S.optional(S.Number),
+          disk: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "InstanceResourcesRequest" });
+    case 1:
+      return S.Record(S.String, S.String);
+  }
+}
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          port: S.Number,
+          url: S.String.pipe(T.SensitiveValue({})),
+          domain_urls: __S(272, __c17, 0),
+          prefix: S.NullOr(S.String),
+          label: S.NullOr(S.String),
+          created: S.Number,
+        }),
+      ).annotate({ identifier: "InstancePublicPort" });
+  }
+}
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2915,7 +3207,7 @@ function __c27(j: number): any {
           restart_count: S.Number,
           exit_code: S.NullOr(S.Number),
           oom_suspected: S.Boolean,
-          resource_verdict: S.NullOr(__S(433, __c27, 1)),
+          resource_verdict: S.NullOr(__S(609, __c38, 1)),
         }),
       ).annotate({ identifier: "InstanceHealth" });
     case 3:
@@ -2923,168 +3215,13 @@ function __c27(j: number): any {
         S.Struct({
           logs: S.String,
           truncated: S.Boolean,
-          health: S.NullOr(__S(434, __c27, 2)),
+          health: S.NullOr(__S(610, __c38, 2)),
           fetched_at: S.Number,
         }),
       ).annotate({ identifier: "GetInstanceLogsResponse" });
   }
 }
-function __c28(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          monthly_cap_micros: S.optional(S.Number),
-          credit_micros: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "CreateInstanceBudget" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          port: S.Number,
-          prefix: S.optional(S.String),
-          label: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "InstancePublicPortSpec" });
-    case 2:
-      return S.Array(__S(449, __c28, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          idempotencyKey: S.optional(
-            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
-          ),
-          budget: S.optional(__S(448, __c28, 0)),
-          template: S.optional(S.String),
-          resources: S.optional(__S(528, __c33, 0)),
-          type: S.optional(S.String),
-          region: S.optional(S.String),
-          name: S.optional(S.String),
-          metadata: S.optional(__S(529, __c33, 1)),
-          env: S.optional(__S(560, __c35, 0)),
-          auto_sleep: S.optional(S.Boolean),
-          idle_timeout_seconds: S.optional(S.Number),
-          auto_wake: S.optional(S.Boolean),
-          auto_delete_seconds: S.optional(S.NullOr(S.Number)),
-          public_ports: S.optional(__S(450, __c28, 2)),
-          network: S.optional(__S(481, __c30, 1)),
-          mount_path: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/instances", code: 200 })),
-      ).annotate({ identifier: "CreateInstanceRequest" });
-  }
-}
-function __c29(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(544, __c34, 0));
-  }
-}
-function __c30(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          allow: __S(256, __c16, 0),
-        }),
-      ).annotate({ identifier: "InstanceNetworkAllowList" });
-    case 1:
-      return S.Union([S.String, __S(480, __c30, 0)]);
-    case 2:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.String));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          status: S.String,
-          status_reason: S.NullOr(__S(512, __c32, 0)),
-          template: S.String,
-          template_revision: S.NullOr(S.Number),
-          image_ref: S.NullOr(S.String),
-          image_digest: S.NullOr(S.String),
-          type: S.String,
-          region: S.String,
-          subregion: S.optional(S.String),
-          mount_path: S.String,
-          resources: __S(496, __c31, 0),
-          url: S.String,
-          domain_urls: __S(256, __c16, 0),
-          public_ports: __S(464, __c29, 0),
-          name: S.NullOr(S.String),
-          metadata: S.NullOr(__S(482, __c30, 2)),
-          auto_sleep: S.Boolean,
-          auto_wake: S.Boolean,
-          idle_timeout_seconds: S.Number,
-          auto_delete_seconds: S.NullOr(S.Number),
-          network: __S(481, __c30, 1),
-          past_due: S.Boolean,
-          created: S.Number,
-          slept_at: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "Instance" });
-  }
-}
-function __c31(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          cpu: S.Number,
-          memory: S.Number,
-          disk: S.Number,
-        }),
-      ).annotate({ identifier: "InstanceResources" });
-  }
-}
-function __c32(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          code: S.String,
-          message: S.String,
-          detail: S.optional(S.String),
-          operation: S.Unknown,
-          at: S.Number,
-        }),
-      ).annotate({ identifier: "InstanceStatusReason" });
-  }
-}
-function __c33(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          cpu: S.optional(S.Number),
-          memory: S.optional(S.Number),
-          disk: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "InstanceResourcesRequest" });
-    case 1:
-      return S.Record(S.String, S.String);
-  }
-}
-function __c34(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          port: S.Number,
-          url: S.String.pipe(T.SensitiveValue({})),
-          domain_urls: __S(256, __c16, 0),
-          prefix: S.NullOr(S.String),
-          label: S.NullOr(S.String),
-          created: S.Number,
-        }),
-      ).annotate({ identifier: "InstancePublicPort" });
-  }
-}
-function __c35(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, /*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.SensitiveValue({})));
-  }
-}
-function __c36(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3096,13 +3233,13 @@ function __c36(j: number): any {
     case 1:
       return S.Array(S.Number);
     case 2:
-      return S.Array(__S(577, __c36, 1));
+      return S.Array(__S(625, __c39, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          cpu_cores: __S(578, __c36, 2),
-          memory_bytes: __S(578, __c36, 2),
-          disk_bytes: __S(578, __c36, 2),
+          cpu_cores: __S(626, __c39, 2),
+          memory_bytes: __S(626, __c39, 2),
+          disk_bytes: __S(626, __c39, 2),
         }),
       ).annotate({ identifier: "InstanceMetricsSeries" });
     case 4:
@@ -3116,8 +3253,8 @@ function __c36(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          series: __S(579, __c36, 3),
-          limits: __S(580, __c36, 4),
+          series: __S(627, __c39, 3),
+          limits: __S(628, __c39, 4),
           hours: S.Number,
           step_seconds: S.Number,
           fetched_at: S.Number,
@@ -3125,7 +3262,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "GetInstanceMetricsResponse" });
   }
 }
-function __c37(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3144,10 +3281,10 @@ function __c37(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          llm: __S(608, __c38, 0),
-          brave: __S(593, __c37, 1),
-          composio: __S(593, __c37, 1),
-          perflo: __S(593, __c37, 1),
+          llm: __S(656, __c41, 0),
+          brave: __S(641, __c40, 1),
+          composio: __S(641, __c40, 1),
+          perflo: __S(641, __c40, 1),
         }),
       ).annotate({ identifier: "InstanceUsageByIntegration" });
     case 3:
@@ -3155,12 +3292,12 @@ function __c37(j: number): any {
         S.Struct({
           period: S.String,
           total_micros: S.Number,
-          by_integration: __S(594, __c37, 2),
+          by_integration: __S(642, __c40, 2),
         }),
       ).annotate({ identifier: "GetInstanceUsageResponse" });
   }
 }
-function __c38(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3173,7 +3310,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "InstanceUsageLlm" });
   }
 }
-function __c39(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3183,7 +3320,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "GetTemplateRequest" });
   }
 }
-function __c40(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3197,8 +3334,8 @@ function __c40(j: number): any {
           id: S.String,
           name: S.String,
           status: S.String,
-          error: S.optional(__S(656, __c41, 0)),
-          template: S.optional(__S(657, __c41, 1)),
+          error: S.optional(__S(704, __c44, 0)),
+          template: S.optional(__S(705, __c44, 1)),
           created: S.Number,
           started: S.optional(S.Number),
           finished: S.optional(S.Number),
@@ -3206,7 +3343,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "TemplateBuild" });
   }
 }
-function __c41(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3225,7 +3362,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "TemplateBuildResult" });
   }
 }
-function __c42(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3240,18 +3377,18 @@ function __c42(j: number): any {
           id: S.String,
           name: S.String,
           status: S.String,
-          template: S.optional(__S(657, __c41, 1)),
+          template: S.optional(__S(705, __c44, 1)),
           created: S.Number,
           started: S.optional(S.Number),
           finished: S.optional(S.Number),
           offset: S.Number,
           data: S.String,
-          error: S.optional(__S(656, __c41, 0)),
+          error: S.optional(__S(704, __c44, 0)),
         }),
       ).annotate({ identifier: "GetTemplateBuildLogsResponse" });
   }
 }
-function __c43(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3280,11 +3417,11 @@ function __c43(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          compute: __S(689, __c43, 1),
-          llm: __S(608, __c38, 0),
-          brave: __S(690, __c43, 2),
-          composio: __S(690, __c43, 2),
-          perflo: __S(690, __c43, 2),
+          compute: __S(737, __c46, 1),
+          llm: __S(656, __c41, 0),
+          brave: __S(738, __c46, 2),
+          composio: __S(738, __c46, 2),
+          perflo: __S(738, __c46, 2),
         }),
       ).annotate({ identifier: "UsageByIntegration" });
     case 4:
@@ -3298,7 +3435,7 @@ function __c43(j: number): any {
         }),
       ).annotate({ identifier: "UsageModel" });
     case 5:
-      return S.Array(__S(692, __c43, 4));
+      return S.Array(__S(740, __c46, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -3319,7 +3456,7 @@ function __c43(j: number): any {
         }),
       ).annotate({ identifier: "UsageDay" });
     case 7:
-      return S.Array(__S(694, __c43, 6));
+      return S.Array(__S(742, __c46, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -3340,22 +3477,22 @@ function __c43(j: number): any {
         }),
       ).annotate({ identifier: "UsageInstance" });
     case 9:
-      return S.Array(__S(696, __c43, 8));
+      return S.Array(__S(744, __c46, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
           from: S.String,
           to: S.String,
           total_micros: S.Number,
-          by_integration: __S(691, __c43, 3),
-          by_model: __S(693, __c43, 5),
-          days: __S(695, __c43, 7),
-          instances: S.NullOr(__S(697, __c43, 9)),
+          by_integration: __S(739, __c46, 3),
+          by_model: __S(741, __c46, 5),
+          days: __S(743, __c46, 7),
+          instances: S.NullOr(__S(745, __c46, 9)),
         }),
       ).annotate({ identifier: "Usage" });
   }
 }
-function __c44(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3375,23 +3512,23 @@ function __c44(j: number): any {
       ).annotate({ identifier: "InviteMemberResponse" });
   }
 }
-function __c45(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/domains", code: 200 })),
       ).annotate({ identifier: "ListDomainsRequest" });
     case 1:
-      return S.Array(__S(241, __c15, 1));
+      return S.Array(__S(257, __c16, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(721, __c45, 1),
+          data: __S(769, __c48, 1),
         }),
       ).annotate({ identifier: "ListDomainsResponse" });
   }
 }
-function __c46(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3400,16 +3537,39 @@ function __c46(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/instances/{id}/backups", code: 200 })),
       ).annotate({ identifier: "ListInstanceBackupsRequest" });
     case 1:
-      return S.Array(__S(800, __c50, 0));
+      return S.Array(__S(816, __c51, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(737, __c46, 1),
+          data: __S(785, __c49, 1),
         }),
       ).annotate({ identifier: "ListInstanceBackupsResponse" });
   }
 }
-function __c47(j: number): any {
+function __c50(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/instances/{id}/backups", code: 200 })),
+      ).annotate({ identifier: "CreateInstanceBackupRequest" });
+  }
+}
+function __c51(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          kind: S.String,
+          created: S.Number,
+          size_bytes: S.Number,
+        }),
+      ).annotate({ identifier: "InstanceBackup" });
+  }
+}
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3421,16 +3581,16 @@ function __c47(j: number): any {
         ),
       ).annotate({ identifier: "ListInstanceCronRunsRequest" });
     case 1:
-      return S.Array(__S(768, __c48, 0));
+      return S.Array(__S(848, __c53, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(753, __c47, 1),
+          data: __S(833, __c52, 1),
         }),
       ).annotate({ identifier: "ListInstanceCronRunsResponse" });
   }
 }
-function __c48(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3444,30 +3604,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "CronRun" });
   }
 }
-function __c49(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/instances/{id}/backups", code: 200 })),
-      ).annotate({ identifier: "CreateInstanceBackupRequest" });
-  }
-}
-function __c50(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          kind: S.String,
-          created: S.Number,
-          size_bytes: S.Number,
-        }),
-      ).annotate({ identifier: "InstanceBackup" });
-  }
-}
-function __c51(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3476,16 +3613,16 @@ function __c51(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/instances/{id}/crons", code: 200 })),
       ).annotate({ identifier: "ListInstanceCronsRequest" });
     case 1:
-      return S.Array(__S(992, __c62, 0));
+      return S.Array(__S(1040, __c65, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(817, __c51, 1),
+          data: __S(865, __c54, 1),
         }),
       ).annotate({ identifier: "ListInstanceCronsResponse" });
   }
 }
-function __c52(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3503,18 +3640,18 @@ function __c52(j: number): any {
         }),
       ).annotate({ identifier: "InstanceEvent" });
     case 2:
-      return S.Array(__S(833, __c52, 1));
+      return S.Array(__S(881, __c55, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           from: S.String,
           to: S.String,
-          events: __S(834, __c52, 2),
+          events: __S(882, __c55, 2),
         }),
       ).annotate({ identifier: "ListInstanceEventsResponse" });
   }
 }
-function __c53(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3541,16 +3678,16 @@ function __c53(j: number): any {
         }),
       ).annotate({ identifier: "IntegrationConnection" });
     case 2:
-      return S.Array(__S(849, __c53, 1));
+      return S.Array(__S(897, __c56, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          connections: __S(850, __c53, 2),
+          connections: __S(898, __c56, 2),
         }),
       ).annotate({ identifier: "ListInstanceIntegrationConnectionsResponse" });
   }
 }
-function __c54(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3572,22 +3709,22 @@ function __c54(j: number): any {
           logo: S.String,
           enabled: S.Boolean,
           isNoAuth: S.Boolean,
-          authSchemes: __S(256, __c16, 0),
+          authSchemes: __S(272, __c17, 0),
         }),
       ).annotate({ identifier: "IntegrationToolkit" });
     case 2:
-      return S.Array(__S(865, __c54, 1));
+      return S.Array(__S(913, __c57, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(866, __c54, 2),
+          items: __S(914, __c57, 2),
           nextCursor: S.NullOr(S.String),
           totalItems: S.Number,
         }),
       ).annotate({ identifier: "ListInstanceIntegrationToolkitsResponse" });
   }
 }
-function __c55(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3598,28 +3735,28 @@ function __c55(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(464, __c29, 0),
+          data: __S(496, __c31, 0),
         }),
       ).annotate({ identifier: "ListInstancePublicPortsResponse" });
   }
 }
-function __c56(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/instances", code: 200 })),
       ).annotate({ identifier: "ListInstancesRequest" });
     case 1:
-      return S.Array(__S(483, __c30, 3));
+      return S.Array(__S(517, __c32, 5));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(897, __c56, 1),
+          data: __S(945, __c59, 1),
         }),
       ).annotate({ identifier: "ListInstancesResponse" });
   }
 }
-function __c57(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3635,74 +3772,61 @@ function __c57(j: number): any {
         }),
       ).annotate({ identifier: "Member" });
     case 2:
-      return S.Array(__S(913, __c57, 1));
+      return S.Array(__S(961, __c60, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          members: __S(914, __c57, 2),
-          invitations: __S(914, __c57, 2),
+          members: __S(962, __c60, 2),
+          invitations: __S(962, __c60, 2),
         }),
       ).annotate({ identifier: "ListMembersResponse" });
   }
 }
-function __c58(j: number): any {
+function __c61(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/secrets", code: 200 })),
+      ).annotate({ identifier: "ListSecretsRequest" });
+    case 1:
+      return S.Array(__S(992, __c62, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(977, __c61, 1),
+        }),
+      ).annotate({ identifier: "ListSecretsResponse" });
+  }
+}
+function __c62(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          created: S.Number,
+          updated: S.Number,
+        }),
+      ).annotate({ identifier: "Secret" });
+  }
+}
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/ssh-keys", code: 200 })),
       ).annotate({ identifier: "ListSshKeysRequest" });
     case 1:
-      return S.Array(__S(1360, __c85, 0));
+      return S.Array(__S(1456, __c91, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(929, __c58, 1),
+          data: __S(1009, __c63, 1),
         }),
       ).annotate({ identifier: "ListSshKeysResponse" });
   }
 }
-function __c59(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/templates", code: 200 })),
-      ).annotate({ identifier: "ListTemplatesRequest" });
-    case 1:
-      return S.Array(__S(1394, __c87, 2));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(945, __c59, 1),
-        }),
-      ).annotate({ identifier: "ListTemplatesResponse" });
-  }
-}
-function __c60(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/webhooks", code: 200 })),
-      ).annotate({ identifier: "ListWebhooksRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          url: S.String,
-          last_failure: S.NullOr(__S(64, __c4, 0)),
-          created: S.Number,
-        }),
-      ).annotate({ identifier: "Webhook" });
-    case 2:
-      return S.Array(__S(961, __c60, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(962, __c60, 2),
-        }),
-      ).annotate({ identifier: "ListWebhooksResponse" });
-  }
-}
-function __c61(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3719,7 +3843,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "CreateInstanceCronRequest" });
   }
 }
-function __c62(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3739,7 +3863,48 @@ function __c62(j: number): any {
       ).annotate({ identifier: "Cron" });
   }
 }
-function __c63(j: number): any {
+function __c66(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/templates", code: 200 })),
+      ).annotate({ identifier: "ListTemplatesRequest" });
+    case 1:
+      return S.Array(__S(1490, __c93, 2));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(1057, __c66, 1),
+        }),
+      ).annotate({ identifier: "ListTemplatesResponse" });
+  }
+}
+function __c67(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/webhooks", code: 200 })),
+      ).annotate({ identifier: "ListWebhooksRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          url: S.String,
+          last_failure: S.NullOr(__S(64, __c4, 0)),
+          created: S.Number,
+        }),
+      ).annotate({ identifier: "Webhook" });
+    case 2:
+      return S.Array(__S(1073, __c67, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(1074, __c67, 2),
+        }),
+      ).annotate({ identifier: "ListWebhooksResponse" });
+  }
+}
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3749,7 +3914,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "RemoveMemberRequest" });
   }
 }
-function __c64(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3765,12 +3930,12 @@ function __c64(j: number): any {
         S.Struct({
           id: S.String,
           status: S.String,
-          resources: __S(496, __c31, 0),
+          resources: __S(528, __c33, 0),
         }),
       ).annotate({ identifier: "ResizeInstanceResponse" });
   }
 }
-function __c65(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3780,7 +3945,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "RestartInstanceRequest" });
   }
 }
-function __c66(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3791,7 +3956,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "InstanceAck" });
   }
 }
-function __c67(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3802,7 +3967,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "RestoreInstanceRequest" });
   }
 }
-function __c68(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3819,7 +3984,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "RevokeInstanceSignedUrlResponse" });
   }
 }
-function __c69(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3832,7 +3997,18 @@ function __c69(j: number): any {
       ).annotate({ identifier: "RunInstanceCronRequest" });
   }
 }
-function __c70(j: number): any {
+function __c75(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String.pipe(T.Label()),
+          value: S.String.pipe(T.SensitiveValue({})),
+        }).pipe(T.Http({ method: "PUT", uri: "/v1/secrets/{name}", code: 200 })),
+      ).annotate({ identifier: "SaveSecretRequest" });
+  }
+}
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3850,7 +4026,20 @@ function __c70(j: number): any {
       ).annotate({ identifier: "SendFeedbackResponse" });
   }
 }
-function __c71(j: number): any {
+function __c77(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          port: S.Number,
+          prefix: S.optional(S.String),
+          label: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/instances/{id}/public-ports", code: 200 })),
+      ).annotate({ identifier: "CreateInstancePublicPortRequest" });
+  }
+}
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3861,7 +4050,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "SetInstanceBudgetRequest" });
   }
 }
-function __c72(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3885,7 +4074,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "SignupResponse" });
   }
 }
-function __c73(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3898,25 +4087,12 @@ function __c73(j: number): any {
         S.Struct({
           id: S.String,
           status: S.String,
-          status_reason: S.optional(S.NullOr(__S(512, __c32, 0))),
+          status_reason: S.optional(S.NullOr(__S(544, __c34, 0))),
         }),
       ).annotate({ identifier: "SleepInstanceResponse" });
   }
 }
-function __c74(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          port: S.Number,
-          prefix: S.optional(S.String),
-          label: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/instances/{id}/public-ports", code: 200 })),
-      ).annotate({ identifier: "CreateInstancePublicPortRequest" });
-  }
-}
-function __c75(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3929,7 +4105,7 @@ function __c75(j: number): any {
       ).annotate({ identifier: "SnapshotInstanceRequest" });
   }
 }
-function __c76(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3939,21 +4115,21 @@ function __c76(j: number): any {
       ).annotate({ identifier: "StartInstanceRequest" });
   }
 }
-function __c77(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, __S(1408, __c88, 0));
+      return S.Record(S.String, __S(1504, __c94, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           secrets: S.optional(__S(560, __c35, 0)),
-          registry_auth: S.optional(__S(1232, __c77, 0)),
+          registry_auth: S.optional(__S(1328, __c83, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/template-builds/{id}/start", code: 200 })),
       ).annotate({ identifier: "StartTemplateBuildRequest" });
   }
 }
-function __c78(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3963,7 +4139,7 @@ function __c78(j: number): any {
       ).annotate({ identifier: "StopInstanceRequest" });
   }
 }
-function __c79(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3975,7 +4151,7 @@ function __c79(j: number): any {
       ).annotate({ identifier: "TopUpInstanceBudgetRequest" });
   }
 }
-function __c80(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3997,40 +4173,23 @@ function __c80(j: number): any {
       ).annotate({ identifier: "UpdateInstanceResponse" });
   }
 }
-function __c81(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
           image_ref: S.optional(S.String),
-          registry_auth: S.optional(__S(1408, __c88, 0)),
+          registry_auth: S.optional(__S(1504, __c94, 0)),
           description: S.optional(S.String),
           default_port: S.optional(S.NullOr(S.Number)),
-          entrypoint: S.optional(S.NullOr(__S(256, __c16, 0))),
+          entrypoint: S.optional(S.NullOr(__S(272, __c17, 0))),
           public: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/templates/{name}", code: 200 })),
       ).annotate({ identifier: "UpdateTemplateRequest" });
   }
 }
-function __c82(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          domain: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/domains/{domain}/verify", code: 200 })),
-      ).annotate({ identifier: "VerifyDomainRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          domain: S.String,
-          status: S.String,
-        }),
-      ).annotate({ identifier: "VerifyDomainResponse" });
-  }
-}
-function __c83(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4047,14 +4206,31 @@ function __c83(j: number): any {
       return S.suspend(() =>
         S.Struct({
           url: S.String.pipe(T.SensitiveValue({})),
-          domain_urls: __S(1329, __c83, 1),
+          domain_urls: __S(1409, __c88, 1),
           port: S.Number,
           expires_at: S.Number,
         }),
       ).annotate({ identifier: "CreateInstanceSignedUrlResponse" });
   }
 }
-function __c84(j: number): any {
+function __c89(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          domain: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/domains/{domain}/verify", code: 200 })),
+      ).annotate({ identifier: "VerifyDomainRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          domain: S.String,
+          status: S.String,
+        }),
+      ).annotate({ identifier: "VerifyDomainResponse" });
+  }
+}
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4065,7 +4241,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "CreateSshKeyRequest" });
   }
 }
-function __c85(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4079,23 +4255,23 @@ function __c85(j: number): any {
       ).annotate({ identifier: "SshKey" });
   }
 }
-function __c86(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
           image_ref: S.String,
-          registry_auth: S.optional(__S(1408, __c88, 0)),
+          registry_auth: S.optional(__S(1504, __c94, 0)),
           description: S.optional(S.String),
           default_port: S.optional(S.Number),
-          entrypoint: S.optional(__S(256, __c16, 0)),
+          entrypoint: S.optional(__S(272, __c17, 0)),
           public: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/v1/templates", code: 200 })),
       ).annotate({ identifier: "CreateTemplateRequest" });
   }
 }
-function __c87(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4109,30 +4285,30 @@ function __c87(j: number): any {
         }),
       ).annotate({ identifier: "TemplateRevision" });
     case 1:
-      return S.Array(__S(1392, __c87, 0));
+      return S.Array(__S(1488, __c93, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
           scope: S.String,
-          agents: __S(256, __c16, 0),
+          agents: __S(272, __c17, 0),
           revision: S.NullOr(S.Number),
           image_ref: S.optional(S.String),
           description: S.NullOr(S.String),
           default_port: S.NullOr(S.Number),
-          entrypoint: S.optional(S.NullOr(__S(256, __c16, 0))),
+          entrypoint: S.optional(S.NullOr(__S(272, __c17, 0))),
           created: S.NullOr(S.Number),
           updated: S.NullOr(S.Number),
           status: S.optional(S.String),
           image_digest: S.optional(S.String),
           public: S.optional(S.Boolean),
-          revisions: S.optional(__S(1393, __c87, 1)),
+          revisions: S.optional(__S(1489, __c93, 1)),
           mode: S.optional(S.String),
         }),
       ).annotate({ identifier: "Template" });
   }
 }
-function __c88(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

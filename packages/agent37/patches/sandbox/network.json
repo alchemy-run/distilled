@@ -1,0 +1,103 @@
+{
+  "description": "The object form of an instance's `network`, which the field lines give in prose. https://www.agent37.com/docs/agents-api/instances/create: \"an object with any of `allow`, a list of up to 100 domains and IPv4 addresses and ranges; `proxy`, the URL of your own proxy [...]; and `rules`, an object of sites, each with `headers` to add to its calls outside the instance, a `forward_to` URL to send them to, or neither\". https://www.agent37.com/docs/agents-api/instances/object: \"A key that is not set is left out.\" A proxy URL carries a login (https://www.agent37.com/docs/agents-api/instance-network: \"The login is never returned\") and a rule's headers carry API keys (https://www.agent37.com/docs/agents-api/secret-injection: \"Keys are never returned\"), so both are sensitive.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#InstanceNetworkPolicyAllowList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#InstanceNetworkRuleHeadersMap",
+      "value": {
+        "type": "map",
+        "key": {
+          "target": "smithy.api#String"
+        },
+        "value": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#sensitive": {}
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#InstanceNetworkRule",
+      "value": {
+        "type": "structure",
+        "members": {
+          "headers": {
+            "target": "com.agent37.sandbox#InstanceNetworkRuleHeadersMap",
+            "traits": {
+              "smithy.api#documentation": "Headers set on every call to the site after it leaves the instance, up to 20, each value one line of up to 8 KB. `{{NAME}}` in a value stands for a saved key. Reads back as `***`, apart from a saved key's name. Sending `***` returns `400 invalid_request`."
+            }
+          },
+          "forward_to": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "An `https://` URL that gets every call for the site, with the call's path added and the site in `X-Forwarded-Host`. No login, `?` or `#`."
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#InstanceNetworkRulesMap",
+      "value": {
+        "type": "map",
+        "key": {
+          "target": "smithy.api#String"
+        },
+        "value": {
+          "target": "com.agent37.sandbox#InstanceNetworkRule"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.agent37.sandbox#InstanceNetworkPolicy",
+      "value": {
+        "type": "structure",
+        "members": {
+          "allow": {
+            "target": "com.agent37.sandbox#InstanceNetworkPolicyAllowList",
+            "traits": {
+              "smithy.api#documentation": "The only domains and IPv4 addresses and ranges the instance can reach, up to 100, besides the sites in `rules`. Without it, the whole public internet."
+            }
+          },
+          "proxy": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The URL of your own proxy (`socks5://`, `http://` or `https://`), which every TCP connection then goes through. Its login reads back as `***`. Sending that value back returns `400 invalid_request`.",
+              "smithy.api#sensitive": {}
+            }
+          },
+          "rules": {
+            "target": "com.agent37.sandbox#InstanceNetworkRulesMap",
+            "traits": {
+              "smithy.api#documentation": "Rules by site: a domain such as `api.github.com`, or `*.github.com`. An empty rule adds nothing and still checks every request. Up to 100 sites."
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.agent37.sandbox#InstanceNetwork/members/InstanceNetworkPolicy/target",
+      "value": "com.agent37.sandbox#InstanceNetworkPolicy"
+    }
+  ]
+}
