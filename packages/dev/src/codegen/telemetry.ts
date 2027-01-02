@@ -479,17 +479,49 @@ export interface GraphQLTelemetryEntry extends ServiceTrait {
 interface GraphQLClientModelLike {
   readonly queryType: string;
   readonly mutationType?: string;
-  readonly types: Record<string, { readonly fields?: Record<string, any> }>;
+  readonly types: Record<
+    string,
+    { readonly fields?: Record<string, any>; readonly inputFields?: Record<string, any> }
+  >;
   telemetry?: GraphQLTelemetryEntry;
 }
 
 const SCALAR_ARG = /^(String|ID)!?$/;
 
+const namedType = (ref: unknown): string => String(ref ?? "").replace(/[[\]!]/g, "");
+
+/** Fail on a rule that reads a sensitive argument, or a sensitive field of an input object. */
+const rejectSensitiveRules = (
+  model: GraphQLClientModelLike,
+  fields: GraphQLTelemetryEntry["fields"],
+): void => {
+  for (const [root, args] of Object.entries(fields ?? {})) {
+    const [kind, field] = root.split(".") as [string, string];
+    const typeName = kind === "mutation" ? model.mutationType : model.queryType;
+    const defs = model.types[typeName ?? ""]?.fields?.[field]?.args;
+    for (const [arg, rules] of Object.entries(args)) {
+      for (const rule of rules) {
+        let def = defs?.[arg];
+        for (const key of rule.field?.split(".") ?? []) {
+          if (def?.sensitive) break;
+          def = model.types[namedType(def?.type)]?.inputFields?.[key];
+        }
+        if (def?.sensitive) {
+          const source = [arg, rule.field].filter(Boolean).join(".");
+          throw new Error(`GraphQL telemetry: ${rule.name} reads sensitive ${root}(${source})`);
+        }
+      }
+    }
+  }
+};
+
 /**
  * Stamp `model.telemetry`, keeping what a patch already set. Root
  * arguments that identify a resource become attributes under the
  * package's namespace: `projectId` → `railway.project_id`, and `id` on a
- * field returning an object type `Project` → `railway.project_id`.
+ * field returning an object type `Project` → `railway.project_id`. A
+ * sensitive argument gets no attribute, and a patched rule that reads one
+ * throws.
  */
 export const applyGraphQLTelemetry = (
   model: GraphQLClientModelLike,
@@ -503,11 +535,11 @@ export const applyGraphQLTelemetry = (
   ] as const) {
     if (typeName === undefined || !ns) continue;
     for (const [field, def] of Object.entries(model.types[typeName]?.fields ?? {})) {
-      const returns = String(def.type ?? "").replace(/[[\]!]/g, "");
+      const returns = namedType(def.type);
       const returnsObject = model.types[returns] !== undefined && returns !== typeName;
       const args: Record<string, AttributeRule[]> = {};
       for (const [arg, argDef] of Object.entries<any>(def.args ?? {})) {
-        if (!SCALAR_ARG.test(String(argDef?.type ?? ""))) continue;
+        if (argDef?.sensitive || !SCALAR_ARG.test(String(argDef?.type ?? ""))) continue;
         const name =
           arg === "id" && returnsObject
             ? `${ns}.${snakeCase(returns)}_id`
@@ -520,6 +552,7 @@ export const applyGraphQLTelemetry = (
     }
   }
   const existing = model.telemetry;
+  rejectSensitiveRules(model, existing?.fields);
   model.telemetry = {
     system: options.system ?? "unknown-api",
     prefix: options.prefix ?? "GraphQL",
