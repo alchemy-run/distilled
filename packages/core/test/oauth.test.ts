@@ -604,3 +604,58 @@ describe("more provider quirks", () => {
     expect(server.sent[0]!.body.get("code_verifier")).toBeNull();
   });
 });
+
+describe("issuer check", () => {
+  const strict = OAuth.make(
+    {
+      name: "Strict",
+      issuer: "https://auth.example",
+      requireIss: true,
+      authorizationEndpoint: "https://auth.example/authorize",
+      tokenEndpoint: "https://auth.example/token",
+    },
+    { TransactionStore, TokenStore, ClientSecret },
+  );
+
+  test("a callback from another issuer, or without iss, fails before any token request", async () => {
+    const server = fakeServer(() => ({ status: 200, json: { access_token: "at" } }));
+    const attempt = (iss: string | undefined) =>
+      Effect.gen(function* () {
+        const state = new URL(yield* strict.login(options)).searchParams.get("state");
+        const issParam = iss === undefined ? "" : `&iss=${encodeURIComponent(iss)}`;
+        return yield* strict.callback(`/callback?code=c&state=${state}${issParam}`);
+      });
+    const [other, missing, same] = await Effect.all([
+      Effect.flip(attempt("https://attacker.example")),
+      Effect.flip(attempt(undefined)),
+      attempt("https://auth.example"),
+    ]).pipe(
+      Effect.provide([Layer.sync(TransactionStore, OAuth.memoryTransactionStore), server.layer]),
+      Effect.runPromise,
+    );
+    expect([other._tag, missing._tag]).toEqual(["IssuerMismatch", "IssuerMismatch"]);
+    expect(Redacted.value(same.accessToken)).toBe("at");
+    expect(server.sent).toHaveLength(1);
+  });
+
+  test("without requireIss, a callback with no iss still works", async () => {
+    const lenient = OAuth.make(
+      {
+        name: "Lenient",
+        issuer: "https://auth.example",
+        authorizationEndpoint: "https://auth.example/authorize",
+        tokenEndpoint: "https://auth.example/token",
+      },
+      { TransactionStore, TokenStore, ClientSecret },
+    );
+    const server = fakeServer(() => ({ status: 200, json: { access_token: "at" } }));
+    const token = await Effect.gen(function* () {
+      const state = new URL(yield* lenient.login(options)).searchParams.get("state");
+      return yield* lenient.callback(`/callback?code=c&state=${state}`);
+    }).pipe(
+      Effect.provide([Layer.sync(TransactionStore, OAuth.memoryTransactionStore), server.layer]),
+      Effect.runPromise,
+    );
+    expect(Redacted.value(token.accessToken)).toBe("at");
+  });
+});

@@ -44,6 +44,18 @@ import { refreshing } from "./token-cache.ts";
 export interface Provider {
   /** Used in error messages, e.g. `"X"`. */
   readonly name: string;
+  /**
+   * The authorization server's issuer identifier. `callback` refuses a
+   * redirect whose `iss` differs (RFC 9207), so a code from another server
+   * never reaches this token endpoint.
+   */
+  readonly issuer?: string;
+  /**
+   * `true` when the server always sends `iss` on its redirect (its metadata
+   * has `authorization_response_iss_parameter_supported`): `callback` then
+   * also refuses a redirect without one.
+   */
+  readonly requireIss?: boolean;
   readonly authorizationEndpoint: string;
   readonly tokenEndpoint: string;
   /** RFC 7009. Without one, `revoke` only deletes the stored token. */
@@ -146,6 +158,12 @@ export class UnknownState
     message: Schema.String,
   }).pipe(Category.withBadRequestError) {}
 
+/** The redirect's `iss` is not this provider's issuer, or is missing where the provider always sends it (RFC 9207). */
+export class IssuerMismatch
+  extends /*@__PURE__*/ Schema.TaggedError<IssuerMismatch>()("IssuerMismatch", {
+    message: Schema.String,
+  }).pipe(Category.withBadRequestError) {}
+
 /** The code or refresh token is invalid, expired, revoked or already used (`invalid_grant`). */
 export class InvalidGrant
   extends /*@__PURE__*/ Schema.TaggedError<InvalidGrant>()("InvalidGrant", {
@@ -201,6 +219,7 @@ export type CallbackError =
   | AccessDenied
   | AuthorizationFailed
   | UnknownState
+  | IssuerMismatch
   | InvalidGrant
   | TokenRequestFailed
   | StoreError;
@@ -504,6 +523,19 @@ export const make = <TS, KS, CS>(
       if (sessionHash !== tx.sessionHash) {
         return yield* new UnknownState({
           message: "The callback comes from another browser session than the login",
+        });
+      }
+      const iss = params.get("iss");
+      if (
+        iss === null
+          ? provider.requireIss === true
+          : provider.issuer !== undefined && iss !== provider.issuer
+      ) {
+        return yield* new IssuerMismatch({
+          message:
+            iss === null
+              ? `The callback has no iss, and ${provider.name} always sends one`
+              : `The callback comes from ${iss}, not ${provider.name} (${provider.issuer})`,
         });
       }
       const error = params.get("error");
