@@ -12,8 +12,9 @@
  *
  * `LINE_CHANNEL_ACCESS_TOKEN` holds the token; `LINE_API_BASE_URL` and
  * `LINE_API_DATA_BASE_URL` point at other hosts (a mock server). A
- * short-lived or stateless token expires: a caller that renews it provides
- * its own `Credentials` layer, whose effect runs on every request.
+ * short-lived or stateless token expires: `LineOAuth.appCredentials`
+ * (`@distilled.cloud/line/OAuth`) gets a stateless token from the channel ID
+ * and secret and renews it.
  *
  * The Channel Access Token API is the exception: it issues, verifies and
  * revokes channel access tokens, so it takes the channel's id and secret (or
@@ -24,6 +25,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import type { TokenRequestFailed } from "@distilled.cloud/core/oauth";
 import { originFromConfig } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -45,8 +47,11 @@ export interface Config {
   readonly dataBaseUrl: string;
 }
 
+/** `LineOAuth.appCredentials` fails with `TokenRequestFailed` when LINE refuses the channel token request. */
 export class Credentials
-  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()("LineCredentials") {}
+  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config, TokenRequestFailed>>()(
+    "LineCredentials",
+  ) {}
 
 /** The base URL of the Channel Access Token API. */
 export interface EndpointConfig {
