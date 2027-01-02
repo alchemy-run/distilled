@@ -16,6 +16,7 @@
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import type { TokenRequestFailed } from "@distilled.cloud/core/oauth";
 import { originFromConfig } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -42,7 +43,8 @@ export interface CredentialsInput {
   readonly apiBaseUrl?: string | undefined;
 }
 
-const normalizeShopDomain = (raw: string): Effect.Effect<string, ConfigError> => {
+/** `example` or `Example.myshopify.com.` -> `example.myshopify.com`, or the `ConfigError` refusing it. */
+export const normalizeShopDomain = (raw: string): Effect.Effect<string, ConfigError> => {
   const trimmed = raw.trim().toLowerCase().replace(/\.$/, "");
   if (trimmed.length === 0) {
     return Effect.fail(new ConfigError({ message: "Shopify shop domain cannot be empty" }));
@@ -95,11 +97,16 @@ export const check = (input: CredentialsInput): Effect.Effect<Checked<Config>, C
     } as Checked<Config>;
   });
 
-/** What the service resolves: a {@link Config} that passed {@link check}. */
+/**
+ * What the service resolves: a {@link Config} that passed {@link check}.
+ * `ShopifyOAuth.appCredentials` fails with `TokenRequestFailed` when Shopify
+ * refuses the token request.
+ */
 export class Credentials
-  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Checked<Config>>>()(
-    "ShopifyCredentials",
-  ) {}
+  extends /*@__PURE__*/ Context.Service<
+    Credentials,
+    Effect.Effect<Checked<Config>, TokenRequestFailed>
+  >()("ShopifyCredentials") {}
 
 const layer = (
   input: Effect.Effect<CredentialsInput, ConfigError>,

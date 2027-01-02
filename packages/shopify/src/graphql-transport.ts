@@ -98,7 +98,16 @@ export const GraphQLLive: Layer.Layer<GqlTransport, never, GraphQLRequirements> 
       return {
         execute: (request: CompiledOperation) =>
           Effect.gen(function* () {
-            const credentials = yield* resolve;
+            const credentials = yield* resolve.pipe(
+              Effect.mapError(
+                (cause) =>
+                  new GraphQLTransportError({
+                    message: `Shopify credentials failed: ${cause.message}`,
+                    ...(cause.status !== undefined ? { status: cause.status } : {}),
+                    cause,
+                  }),
+              ),
+            );
             const context = yield* Effect.withFiber((fiber) =>
               Effect.succeed(fiber.context as Context.Context<any>),
             );
