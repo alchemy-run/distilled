@@ -4,7 +4,8 @@
  * Datadog speaks plain JSON REST (no response envelope), so the whole
  * protocol is one `restProtocol` call from `core/protocol-rest`:
  *
- *   request:  credentials -> `DD-API-KEY` + optional `DD-APPLICATION-KEY` +
+ *   request:  credentials -> `DD-API-KEY` + optional `DD-APPLICATION-KEY`
+ *             (or `Authorization: Bearer` for an OAuth access token) +
  *             base URL (default https://api.datadoghq.com), resolved from
  *             the calling fiber on every request
  *
@@ -88,9 +89,13 @@ export const DatadogProtocol = /*@__PURE__*/ restProtocol({
   credentials: /*@__PURE__*/ Effect.flatten(Credentials),
   baseUrl: (creds) => creds.apiBaseUrl,
   headers: (creds) => {
-    const headers: Record<string, string> = {
-      "DD-API-KEY": Redacted.value(creds.apiKey),
-    };
+    if (creds.accessToken !== undefined) {
+      return { Authorization: `Bearer ${Redacted.value(creds.accessToken)}` };
+    }
+    const headers: Record<string, string> = {};
+    if (creds.apiKey !== undefined) {
+      headers["DD-API-KEY"] = Redacted.value(creds.apiKey);
+    }
     if (creds.applicationKey !== undefined) {
       headers["DD-APPLICATION-KEY"] = Redacted.value(creds.applicationKey);
     }

@@ -9,11 +9,14 @@
  *
  * A layer here reads and checks its configuration when it is built: a
  * missing API key or a site that is not a host name is a `ConfigError` at
- * setup, and no call fails for it.
+ * setup, and no call fails for it. `DatadogOAuth.credentials`
+ * (`@distilled.cloud/datadog/OAuth`) signs a user in and sends their OAuth
+ * access token instead of the keys.
  */
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import type { TokenError } from "@distilled.cloud/core/oauth";
 import { checkBaseUrl, invalidHostLabelConfig } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -43,14 +46,19 @@ const resolveApiBaseUrl = (
 };
 
 export interface Config {
-  readonly apiKey: Redacted.Redacted<string>;
+  /** Sent as `DD-API-KEY`, unless `accessToken` is set. */
+  readonly apiKey?: Redacted.Redacted<string>;
+  /** Sent as `DD-APPLICATION-KEY`, unless `accessToken` is set. */
   readonly applicationKey?: Redacted.Redacted<string>;
+  /** An OAuth access token, sent as `Authorization: Bearer` in place of both keys. */
+  readonly accessToken?: Redacted.Redacted<string>;
   readonly site: string;
   readonly apiBaseUrl: string;
 }
 
+/** `DatadogOAuth.credentials` fails with `TokenError` when it can't get or refresh the user's token. */
 export class Credentials
-  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()(
+  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config, TokenError>>()(
     "DatadogCredentials",
   ) {}
 
