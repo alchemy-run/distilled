@@ -101,6 +101,7 @@ export const secretFromEnv: Layer.Layer<ClientSecret, ConfigError> = /*@__PURE__
 const oauth = /*@__PURE__*/ OAuth.make(
   {
     name: "X",
+    issuer: "https://api.x.com",
     // The spec's `https://api.x.com/2/oauth2/authorize` is an API endpoint that answers
     // "Bad Authentication data"; X's docs send the browser here.
     authorizationEndpoint: "https://x.com/i/oauth2/authorize",
