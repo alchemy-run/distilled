@@ -10,11 +10,14 @@
  * (`Authorization: Bearer <token>`). Paths in the published OpenAPI document
  * already include the `/api/0` prefix, so `apiBaseUrl` is the instance origin
  * (`https://sentry.io`, a regional host like `https://us.sentry.io`, or a
- * self-hosted Sentry URL).
+ * self-hosted Sentry URL). For a user who signed in with OAuth,
+ * `SentryOAuth.credentials` (`@distilled.cloud/sentry/OAuth`) refreshes the
+ * user's token.
  */
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import type { TokenError } from "@distilled.cloud/core/oauth";
 import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -28,8 +31,9 @@ export interface Config {
   readonly apiBaseUrl: string;
 }
 
+/** `SentryOAuth.credentials` fails with `TokenError` when it can't get or refresh the user's token. */
 export class Credentials
-  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()(
+  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config, TokenError>>()(
     "SentryCredentials",
   ) {}
 
