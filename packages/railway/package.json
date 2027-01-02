@@ -20,6 +20,12 @@
       "bun": "./src/index.ts",
       "worker": "./src/index.ts",
       "default": "./lib/index.js"
+    },
+    "./Sandbox": {
+      "types": "./lib/sandbox.d.ts",
+      "bun": "./src/sandbox.ts",
+      "worker": "./src/sandbox.ts",
+      "default": "./lib/sandbox.js"
     }
   },
   "scripts": {
