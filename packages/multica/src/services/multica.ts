@@ -9707,6 +9707,8 @@ export interface SendChatMessageRequest {
   preserve_order?: boolean | undefined;
   attachment_ids?: SendChatMessageRequestAttachmentIdsList | undefined;
   quoted_message_id?: string | undefined;
+  resend_message_id?: string | undefined;
+  expected_runtime_id?: string | undefined;
 }
 /** Attachment ids the server actually bound to this message. The client diffs these against the ids it requested to warn when an attachment silently failed to bind -- no extra fetch needed. Optional for forward compat with servers that predate the field. */
 export type SendChatMessageResponseAttachmentIdsList = Array<string>;
@@ -31022,6 +31024,8 @@ function __c496(j: number): any {
           preserve_order: S.optional(S.Boolean),
           attachment_ids: S.optional(__S(16, __c1, 0)),
           quoted_message_id: S.optional(S.String),
+          resend_message_id: S.optional(S.String),
+          expected_runtime_id: S.optional(S.String),
         }).pipe(
           T.Http({ method: "POST", uri: "/api/chat/sessions/{sessionId}/messages", code: 200 }),
         ),
