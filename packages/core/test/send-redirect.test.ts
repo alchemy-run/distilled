@@ -197,6 +197,33 @@ describe.each(clients)("%s client", (_, layer) => {
   });
 });
 
+describe.each(clients)("followRedirects, %s client", (_, layer) => {
+  test("a cross-origin hop drops credentials and keeps the safe headers", async () => {
+    seenA = [];
+    seenB = [];
+    const status = await Effect.runPromise(
+      Effect.flatMap(HttpClient.HttpClient, (client) =>
+        Send.followRedirects(
+          client,
+          HttpClientRequest.get(`${originA}/cross?status=307`).pipe(
+            HttpClientRequest.setHeaders(headers),
+          ),
+        ),
+      ).pipe(
+        Effect.map((response) => response.status),
+        Effect.provide(layer),
+      ),
+    );
+    expect(status).toBe(200);
+    expect(seenA[0]!.headers["x-amz-security-token"]).toBe("S");
+    const sent = seenB[0]!.headers;
+    for (const name of ["authorization", "cookie", "x-api-key", "x-amz-security-token"]) {
+      expect(sent[name], name).toBeUndefined();
+    }
+    expect(sent.accept).toBe("application/json");
+  });
+});
+
 describe("fetch RequestInit", () => {
   test("a redirect mode the caller set wins", async () => {
     const result = await send(
