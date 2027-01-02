@@ -5708,7 +5708,7 @@ export interface MigrateDatabaseByUuidResponse {}
 export interface MigrateServerBetweenInstancesRequest {
   uuid: string;
   target_url: string;
-  /** API token on the target instance (root or write) */
+  /** API token on the target instance (root, or write and deploy) */
   target_token: Redacted.Redacted<string>;
 }
 export interface MigrateServerBetweenInstancesResponse {}
@@ -5805,7 +5805,9 @@ export interface PatchServiceDatabaseByServiceAndDatabaseUuidRequest {
   is_log_drain_enabled?: boolean | undefined;
   /** Changing it starts or stops the database proxy, so it needs a token with the deploy permission. */
   is_public?: boolean | undefined;
+  /** Changing it on a public database restarts the proxy, so it needs a token with the deploy permission. */
   public_port?: number | null | undefined;
+  /** Changing it on a public database restarts the proxy, so it needs a token with the deploy permission. */
   public_port_timeout?: number | null | undefined;
 }
 export type PatchServiceDatabaseByServiceAndDatabaseUuidResponse = unknown;
@@ -6599,9 +6601,9 @@ export interface UpdateDatabaseByUuidRequest {
   image?: string | undefined;
   /** Is the database public? Changing it starts or stops the database proxy, so it needs a token with the deploy permission. */
   is_public?: boolean | undefined;
-  /** Public port of the database (1024-65535) */
+  /** Public port of the database (1024-65535). Changing it on a public database restarts the proxy, so it needs a token with the deploy permission. */
   public_port?: number | undefined;
-  /** Public port timeout in seconds (default: 3600) */
+  /** Public port timeout in seconds (default: 3600). Changing it on a public database restarts the proxy, so it needs a token with the deploy permission. */
   public_port_timeout?: number | undefined;
   /** Memory limit of the database */
   limits_memory?: string | undefined;
@@ -12064,7 +12066,7 @@ export type MigrateServerBetweenInstancesError =
   | NotFound
   | UnprocessableEntity
   | CoolifyOpError;
-/** Migrate server to another Coolify instance Start a transfer in the background: export this server, import and claim it on the target instance (with the given token), then disable automations here. All secrets of the server, also locked environment variables, are sent to the target. Follow the progress with GET /servers/{uuid}/transfer. The target URL must use https. Requires read:sensitive and write, and the owner role of the server team. */
+/** Migrate server to another Coolify instance Start a transfer in the background: export this server, import and claim it on the target instance (with the given token), then disable automations here. All secrets of the server, also locked environment variables, are sent to the target. Follow the progress with GET /servers/{uuid}/transfer. The target URL must use https. Requires read:sensitive, write, and deploy, and the owner role of the server team. */
 export const migrateServerBetweenInstances: API.OperationMethod<
   MigrateServerBetweenInstancesRequest,
   MigrateServerBetweenInstancesResponse,
@@ -13726,7 +13728,7 @@ export type UpdateServerImageScanningError =
   | Conflict
   | UnprocessableEntity
   | CoolifyOpError;
-/** Update image scanning settings Turn image vulnerability scanning of a server owned by the authenticated team on or off, or change the limits of the scanner (memory, CPUs, and the Syft and Grype time limits). Send at least one field. Turning it on gets the scanner on the server in the background. A new limit applies to the next scan. */
+/** Update image scanning settings Turn image vulnerability scanning of a server owned by the authenticated team on or off, or change the limits of the scanner (memory, CPUs, and the Syft and Grype time limits). Send at least one field. Turning it on gets the scanner on the server in the background and needs a token with the write and deploy permissions. A new limit applies to the next scan. */
 export const updateServerImageScanning: API.OperationMethod<
   UpdateServerImageScanningRequest,
   UpdateServerImageScanningResponse,
