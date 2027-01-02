@@ -5,6 +5,9 @@
  * sent as `Authorization: Bearer <accessToken>`. Every path is relative to
  * {@link Config.apiBaseUrl} (`https://ads-api.reddit.com/api/v3`).
  *
+ * `RedditOAuth.credentials` (`@distilled.cloud/reddit/OAuth`) signs a user
+ * in and refreshes their token.
+ *
  * Reddit recommends setting a unique `User-Agent` string (for example
  * `platform:app-id:v1.0.0 (by /u/username)`) to avoid aggressive rate limits
  * applied to default HTTP client user agents.
@@ -17,6 +20,7 @@
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import type { TokenError } from "@distilled.cloud/core/oauth";
 import { baseUrlFromConfig } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -36,9 +40,13 @@ export interface Config {
   readonly userAgent?: string;
 }
 
-/** What the service resolves: a {@link Config} that passed {@link check}. */
+/**
+ * What the service resolves: a {@link Config} that passed {@link check}.
+ * `RedditOAuth.credentials` fails with `TokenError` when it can't get or
+ * refresh the user's token.
+ */
 export class Credentials
-  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Checked<Config>>>()(
+  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Checked<Config>, TokenError>>()(
     "RedditCredentials",
   ) {}
 
