@@ -31,6 +31,7 @@ import { toBase64 } from "@distilled.cloud/core/base64";
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import type { TokenError } from "@distilled.cloud/core/oauth";
 import { baseUrlFromConfig } from "@distilled.cloud/core/protocol-http";
 import { reveal } from "@distilled.cloud/core/redacted";
 import { responseStatusOf } from "@distilled.cloud/core/response-status";
@@ -79,11 +80,15 @@ export type Site =
   | { readonly baseUrl: string; readonly cloudId?: undefined }
   | { readonly cloudId: string; readonly baseUrl?: undefined };
 
-/** What the service resolves: a {@link Config} that passed {@link check}. */
+/**
+ * What the service resolves: a {@link Config} that passed {@link check}.
+ * `ConfluenceOAuth.credentials` fails with `TokenError` when it can't get or
+ * refresh the user's token.
+ */
 export class Credentials
   extends /*@__PURE__*/ Context.Service<
     Credentials,
-    Effect.Effect<Checked<Config>, TokenRequestFailed>
+    Effect.Effect<Checked<Config>, TokenRequestFailed | TokenError>
   >()("ConfluenceCredentials") {}
 
 /**
