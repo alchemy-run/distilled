@@ -378,6 +378,7 @@ const sidebar = (html: string): SidebarEntry[] => {
       continue;
     }
     if (!href!.startsWith(DOCS_PREFIX) || seen.has(href!)) continue;
+    if (href!.split("/").includes("..")) continue;
     seen.add(href!);
     const label = inline(text!.replace(/<\/span><span\b/gi, "</span> <span"));
     entries.push({

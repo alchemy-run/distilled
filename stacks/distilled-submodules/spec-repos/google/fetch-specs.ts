@@ -311,6 +311,12 @@ async function fetchServiceConfigs() {
   }
 }
 
+const isGoogleDocument = ({ name, version, discoveryRestUrl }: DirectoryItem): boolean => {
+  if (`${name}${version}`.includes("/") || !URL.canParse(discoveryRestUrl)) return false;
+  const { protocol, hostname } = new URL(discoveryRestUrl);
+  return protocol === "https:" && hostname.endsWith(".googleapis.com");
+};
+
 async function main() {
   console.log("Fetching GCP API directory...");
 
@@ -325,7 +331,12 @@ async function main() {
 
   // Merge in APIs published outside the central directory. Re-sort by
   // name+version so the manifest stays alphabetically stable.
-  directory.items = [...directory.items, ...EXTRAS].sort((a, b) =>
+  const listed = directory.items.filter((item) => {
+    if (isGoogleDocument(item)) return true;
+    console.warn(`Skipping ${item.name}@${item.version}: ${item.discoveryRestUrl}`);
+    return false;
+  });
+  directory.items = [...listed, ...EXTRAS].sort((a, b) =>
     `${a.name}:${a.version}`.localeCompare(`${b.name}:${b.version}`),
   );
 

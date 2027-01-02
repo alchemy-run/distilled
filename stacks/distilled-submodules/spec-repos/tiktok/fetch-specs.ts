@@ -127,6 +127,7 @@ const collectLeaves = (
     if (node.children !== undefined && node.children.length > 0) {
       collectLeaves(node.children, section, seen, out);
     } else if (typeof node.slug === "string" && node.slug !== "" && !seen.has(node.slug)) {
+      if (node.slug.split("/").includes("..")) continue;
       seen.add(node.slug);
       out.push({ section, slug: node.slug });
     }

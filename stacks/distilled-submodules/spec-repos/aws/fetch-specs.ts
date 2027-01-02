@@ -158,7 +158,9 @@ const listEventSchemas = Effect.forEach(EVENT_SCHEMA_PREFIXES, (prefix) =>
     Stream.runCollect,
     Effect.map((summaries) => summaries.flatMap((summary) => summary.SchemaName ?? [])),
   ),
-).pipe(Effect.map((names) => [...new Set(names.flat())].sort()));
+).pipe(
+  Effect.map((names) => [...new Set(names.flat())].filter((name) => !name.includes("/")).sort()),
+);
 
 const describeEventSchema = (name: string) =>
   Schemas.describeSchema({ RegistryName: EVENT_REGISTRY, SchemaName: name }).pipe(
