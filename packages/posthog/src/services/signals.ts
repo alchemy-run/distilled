@@ -10792,6 +10792,8 @@ export interface ScoutTrajectoryRow {
   start_ms: number | null;
   duration_ms: number | null;
   tool: string | null;
+  /** Reported PostHog exec verb for a named tool: info, schema or call. */
+  verb: string | null;
   kind: ScoutTrajectoryKind;
   status: ScoutTrajectoryStatus;
   input_state: InputStateEnum;
@@ -14520,7 +14522,7 @@ export const signalsScoutRunsRecentPerScout: API.OperationMethod<
 }));
 
 export type SignalsScoutRunsTrajectoryError = NotFound | PosthogOpError;
-/** Read a scout run's tool calls Read one run, excluding resumed parents. Filters preserve the original step numbers. Pass next_cursor with the same filters for the next page. Previews and target aliases are withheld unless analytics access is verified for the entire resume chain. */
+/** Read a scout run's tool calls Read one run, excluding resumed parents. Filters preserve the original step numbers. Pass next_cursor with the same filters for the next page. Previews and target aliases use the same permissions as the task log for this run (scope=run). */
 export const signalsScoutRunsTrajectory: API.OperationMethod<
   SignalsScoutRunsTrajectoryRequest,
   ScoutTrajectoryPage,
@@ -18287,6 +18289,7 @@ function __c101(j: number): any {
           start_ms: S.NullOr(S.Number),
           duration_ms: S.NullOr(S.Number),
           tool: S.NullOr(S.String),
+          verb: S.NullOr(S.String),
           kind: S.String,
           status: S.String,
           input_state: S.String,
