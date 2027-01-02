@@ -482,6 +482,7 @@ export type ActiveFeatureFlag =
   | "TRACING"
   | "USAGE_RAILQL"
   | "VERIFIERS"
+  | "VM_ONLY_DEPLOYS"
   | "VM_STORAGE_TRACES";
 
 export type ActivePlatformFlag =
@@ -553,6 +554,7 @@ export type ActivePlatformFlag =
   | "RBS_FREE_PLAN_DEFAULT"
   | "RBS_HOBBY_PLAN_DEFAULT"
   | "RBS_PRO_PLAN_DEFAULT"
+  | "RBS_TRIAL_PLAN_DEFAULT"
   | "RELAY_SPEND_RESERVATION_KILLSWITCH"
   | "RESTRICTED_SOURCE_REUSE_ENFORCE"
   | "RESTRICTED_WORKSPACE_API_ENFORCE"
@@ -578,6 +580,7 @@ export type ActivePlatformFlag =
   | "USAGE_SETTLED_DAY_CACHE"
   | "VERIFIERS"
   | "VM_COUPON_MIGRATION"
+  | "VM_ONLY_FREE_TRIAL_DEPLOYS"
   | "VM_ROLLOUT_EVACUATE"
   | "VM_ROLLOUT_PAUSE"
   | "VM_USAGE_CH_INGEST"
@@ -973,6 +976,7 @@ export type PlatformFeatureFlag =
   | "RBS_FREE_PLAN_DEFAULT"
   | "RBS_HOBBY_PLAN_DEFAULT"
   | "RBS_PRO_PLAN_DEFAULT"
+  | "RBS_TRIAL_PLAN_DEFAULT"
   | "RELAY_SPEND_RESERVATION_KILLSWITCH"
   | "RESTRICTED_SOURCE_REUSE_ENFORCE"
   | "RESTRICTED_WORKSPACE_API_ENFORCE"
@@ -998,6 +1002,7 @@ export type PlatformFeatureFlag =
   | "USAGE_SETTLED_DAY_CACHE"
   | "VERIFIERS"
   | "VM_COUPON_MIGRATION"
+  | "VM_ONLY_FREE_TRIAL_DEPLOYS"
   | "VM_ROLLOUT_EVACUATE"
   | "VM_ROLLOUT_PAUSE"
   | "VM_USAGE_CH_INGEST"
@@ -2231,6 +2236,7 @@ export interface FeatureFlagToggleInput {
     | "TRACING"
     | "USAGE_RAILQL"
     | "VERIFIERS"
+    | "VM_ONLY_DEPLOYS"
     | "VM_STORAGE_TRACES";
 }
 
@@ -5043,6 +5049,7 @@ export interface PlatformFeatureFlagStatus {
     | "RBS_FREE_PLAN_DEFAULT"
     | "RBS_HOBBY_PLAN_DEFAULT"
     | "RBS_PRO_PLAN_DEFAULT"
+    | "RBS_TRIAL_PLAN_DEFAULT"
     | "RELAY_SPEND_RESERVATION_KILLSWITCH"
     | "RESTRICTED_SOURCE_REUSE_ENFORCE"
     | "RESTRICTED_WORKSPACE_API_ENFORCE"
@@ -5068,6 +5075,7 @@ export interface PlatformFeatureFlagStatus {
     | "USAGE_SETTLED_DAY_CACHE"
     | "VERIFIERS"
     | "VM_COUPON_MIGRATION"
+    | "VM_ONLY_FREE_TRIAL_DEPLOYS"
     | "VM_ROLLOUT_EVACUATE"
     | "VM_ROLLOUT_PAUSE"
     | "VM_USAGE_CH_INGEST"
@@ -6546,6 +6554,7 @@ export interface TeamMember {
     | "TRACING"
     | "USAGE_RAILQL"
     | "VERIFIERS"
+    | "VM_ONLY_DEPLOYS"
     | "VM_STORAGE_TRACES"
   > | null;
   readonly id: string;
@@ -6800,6 +6809,7 @@ export interface User {
     | "TRACING"
     | "USAGE_RAILQL"
     | "VERIFIERS"
+    | "VM_ONLY_DEPLOYS"
     | "VM_STORAGE_TRACES"
   >;
   readonly flags: ReadonlyArray<"BETA">;
@@ -6882,6 +6892,7 @@ export interface User {
     | "RBS_FREE_PLAN_DEFAULT"
     | "RBS_HOBBY_PLAN_DEFAULT"
     | "RBS_PRO_PLAN_DEFAULT"
+    | "RBS_TRIAL_PLAN_DEFAULT"
     | "RELAY_SPEND_RESERVATION_KILLSWITCH"
     | "RESTRICTED_SOURCE_REUSE_ENFORCE"
     | "RESTRICTED_WORKSPACE_API_ENFORCE"
@@ -6907,6 +6918,7 @@ export interface User {
     | "USAGE_SETTLED_DAY_CACHE"
     | "VERIFIERS"
     | "VM_COUPON_MIGRATION"
+    | "VM_ONLY_FREE_TRIAL_DEPLOYS"
     | "VM_ROLLOUT_EVACUATE"
     | "VM_ROLLOUT_PAUSE"
     | "VM_USAGE_CH_INGEST"
@@ -7228,6 +7240,7 @@ export interface WorkspaceMember {
     | "TRACING"
     | "USAGE_RAILQL"
     | "VERIFIERS"
+    | "VM_ONLY_DEPLOYS"
     | "VM_STORAGE_TRACES"
   > | null;
   readonly id: string;
