@@ -1,0 +1,48 @@
+{
+  "description": "When a query fails, the two query operations answer 400 with the queries' results and no `message`, and the spec has only `BadRequest` for a 400: its `message` was `HTTP 400`, and the reason was in its untyped `body`. On Grafana 13.4.0 (`grafana/grafana:13.4.0`, 2027-01-02, basic auth as the server admin), `POST /api/ds/query` with query A on a TestData data source and query B on a Prometheus data source that can't be reached answers 400 `{\"results\":{\"A\":{\"status\":200,\"frames\":[…]},\"B\":{\"error\":\"Post \\\"http://127.0.0.1:1/api/v1/query\\\": dial tcp 127.0.0.1:1: connect: connection refused\",\"errorSource\":\"downstream\",\"status\":502,\"frames\":[]}}}`. `POST /api/public/dashboards/{accessToken}/panels/{panelId}/query` answers the same for a panel with query B. `QueryFailed` carries `results`. A request Grafana refuses has a `message` and stays `BadRequest`: no queries answers 400 `{\"statusCode\":400,\"messageId\":\"query.noQueries\",\"message\":\"No queries found\"}`. The matcher's `HTTP 400` is the message the SDK gives a failure whose body has none.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#QueryFailed",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          },
+          "results": {
+            "target": "com.grafana.api#Responses",
+            "traits": {
+              "smithy.api#documentation": "The queries' answers by `refId`; a hidden query can be missing. A query that failed has `error`; the others have their `frames`."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "smithy.api#documentation": "At least one query of the request failed. `results` has the queries' answers.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "message": "HTTP 400"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#QueryMetricsWithExpressions/errors/-",
+      "value": {
+        "target": "com.grafana.api#QueryFailed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#QueryPublicDashboard/errors/-",
+      "value": {
+        "target": "com.grafana.api#QueryFailed"
+      }
+    }
+  ]
+}

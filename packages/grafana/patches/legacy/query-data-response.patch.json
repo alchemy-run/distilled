@@ -1,0 +1,234 @@
+{
+  "description": "`queryMetricsWithExpressions` and `queryPublicDashboard` describe Go's fields, not the JSON Grafana sends: `Error`, `ErrorSource`, `Frames` and `Status` on a query's answer, and `Fields`, `Meta`, `Name` and `RefID` on a frame, with no values at all. On Grafana 13.4.0 (`grafana/grafana:13.4.0`, 2027-01-02, basic auth as the server admin), `POST /api/ds/query` on a TestData data source with `{\"from\":\"now-1h\",\"to\":\"now\",\"queries\":[{\"refId\":\"A\",\"datasource\":{\"uid\":\"td\"},\"scenarioId\":\"csv_content\",\"csvContent\":\"time,v\\n2026-01-01T00:00:00.000000123Z,1\"}]}` answers 200 `{\"results\":{\"A\":{\"status\":200,\"frames\":[{\"schema\":{\"refId\":\"A\",\"fields\":[{\"name\":\"time\",\"type\":\"time\",\"typeInfo\":{\"frame\":\"time.Time\",\"nullable\":true}},{\"name\":\"v\",\"type\":\"number\",\"typeInfo\":{\"frame\":\"int64\",\"nullable\":true}}]},\"data\":{\"values\":[[1767225600000],[1]],\"nanos\":[[123],null]}}]}}}`. A time series divided by zero answers `\"data\":{\"values\":[[1700000000000,1700000001000],[null,null]],\"entities\":[null,{\"Inf\":[0,1]}]}`. `POST /api/public/dashboards/{accessToken}/panels/{panelId}/query` answers the same shape. `NaN` and `NegInf` and the field types `enum` and `other` are from the plugin SDK that writes this JSON (`data/frame_json.go` in grafana/grafana-plugin-sdk-go). A notice's `severity` is `info`, `warning` or `error`, not an integer: TestData's `errors_and_notices` answers `\"notices\":[{\"severity\":\"info\",\"text\":\"This is an info notice\"},…,{\"severity\":\"error\",\"text\":\"Datasource returned a partial result\",\"inspect\":2}]`, and an expression `$A+$B` over series with different labels `\"severity\":\"warning\"`.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.api#DataResponse/members",
+      "value": {
+        "error": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#documentation": "Why the query failed."
+          }
+        },
+        "errorSource": {
+          "target": "smithy.api#String",
+          "traits": {
+            "smithy.api#documentation": "Where the failure came from: `downstream` for the data source itself, `plugin` for Grafana's side of it. Can be empty."
+          }
+        },
+        "frames": {
+          "target": "com.grafana.api#Frames"
+        },
+        "status": {
+          "target": "smithy.api#Integer",
+          "traits": {
+            "smithy.api#documentation": "The HTTP status of this query, e.g. 200, or 502 for a data source that can't be reached."
+          }
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.api#Frame/members",
+      "value": {
+        "schema": {
+          "target": "com.grafana.api#FrameSchema"
+        },
+        "data": {
+          "target": "com.grafana.api#FrameData"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#FrameSchema",
+      "value": {
+        "type": "structure",
+        "members": {
+          "name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Name is used in some Grafana visualizations."
+            }
+          },
+          "refId": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The `refId` of the query the frame answers."
+            }
+          },
+          "meta": {
+            "target": "com.grafana.api#FrameMeta"
+          },
+          "fields": {
+            "target": "com.grafana.api#FrameFieldsList",
+            "traits": {
+              "smithy.api#documentation": "The columns of the frame, in the order of `data.values`."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "A frame without its values."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#FrameData",
+      "value": {
+        "type": "structure",
+        "members": {
+          "values": {
+            "target": "com.grafana.api#FrameDataValuesList",
+            "traits": {
+              "smithy.api#documentation": "One list per field of `schema.fields`, all of the same length. Times are epoch milliseconds."
+            }
+          },
+          "entities": {
+            "target": "com.grafana.api#FrameDataEntitiesList",
+            "traits": {
+              "smithy.api#documentation": "Per field, the rows whose value JSON can't hold and `values` has as `null`. `null` for a field without any."
+            }
+          },
+          "nanos": {
+            "target": "com.grafana.api#FrameDataNanosList",
+            "traits": {
+              "smithy.api#documentation": "Per field, the nanoseconds to add to each time of `values`. `null` for a field that isn't a time or needs none."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The values of a frame, by column."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#FrameDataValuesList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.grafana.api#FrameDataColumn"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#FrameDataColumn",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#Document"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#FrameDataEntitiesList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.grafana.api#FrameDataEntities",
+          "traits": {
+            "com.distilled.openapi#nullable": {}
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#FrameDataEntities",
+      "value": {
+        "type": "structure",
+        "members": {
+          "Inf": {
+            "target": "com.grafana.api#FrameDataRowsList"
+          },
+          "NaN": {
+            "target": "com.grafana.api#FrameDataRowsList"
+          },
+          "NegInf": {
+            "target": "com.grafana.api#FrameDataRowsList"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The row indexes of a field that are infinite or not a number."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#FrameDataRowsList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#Integer"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#FrameDataNanosList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.grafana.api#FrameDataNanos",
+          "traits": {
+            "com.distilled.openapi#nullable": {}
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#FrameDataNanos",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#Integer"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#Field/members/type",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The kind of value: `time`, `number`, `string`, `boolean`, `enum` or `other`."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#Field/members/typeInfo",
+      "value": {
+        "target": "com.grafana.api#FieldTypeInfo"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.api#FieldTypeInfo",
+      "value": {
+        "type": "structure",
+        "members": {
+          "frame": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The field's Go type, e.g. `float64` or `time.Time`."
+            }
+          },
+          "nullable": {
+            "target": "smithy.api#Boolean"
+          }
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.api#Notice/members/severity/target",
+      "value": "smithy.api#String"
+    }
+  ]
+}
