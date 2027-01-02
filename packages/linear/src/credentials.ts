@@ -10,6 +10,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import type { TokenError } from "@distilled.cloud/core/oauth";
 import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -46,8 +47,13 @@ export const toConfig = (config: {
   apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
 });
 
+/**
+ * `LinearOAuth.credentials` fails with `TokenError` when it can't get or
+ * refresh the user's token; a query then fails with `GraphQLTransportError`
+ * whose `cause` is that error.
+ */
 export class Credentials
-  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()(
+  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config, TokenError>>()(
     "LinearCredentials",
   ) {}
 
