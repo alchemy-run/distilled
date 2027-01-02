@@ -20,6 +20,7 @@ import {
   EventStreamDecodeError,
   getMessageLength,
   MAX_MESSAGE_LENGTH,
+  MIN_MESSAGE_LENGTH,
   parseEvent,
   type StreamEvent,
 } from "./codec.ts";
@@ -82,6 +83,11 @@ export const parseEventStream = (
                   buffer.byteOffset,
                   buffer.byteLength,
                 ).getUint32(0, false);
+                if (announced < MIN_MESSAGE_LENGTH) {
+                  return yield* new EventStreamDecodeError({
+                    message: `Message length ${announced} is below the ${MIN_MESSAGE_LENGTH}-byte minimum`,
+                  });
+                }
                 if (announced > MAX_MESSAGE_LENGTH) {
                   return yield* new EventStreamDecodeError({
                     message: `Message length ${announced} is over the ${MAX_MESSAGE_LENGTH}-byte maximum`,
