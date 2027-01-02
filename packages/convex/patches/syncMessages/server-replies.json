@@ -1,0 +1,19 @@
+{
+  "description": "What the server sends and protocol.ts does not say. Seen on a local Convex backend with convex@1.52.0: a failed mutation answers {\"success\":false,\"ts\":null,...}, and a QueryFailed for a missing function has no errorData.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.sync#MutationFailed/members/ts",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "com.distilled.openapi#nullable": {}
+        }
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.convex.sync#QueryFailed/members/errorData/traits/smithy.api#required"
+    }
+  ]
+}

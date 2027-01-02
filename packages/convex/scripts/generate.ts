@@ -10,6 +10,7 @@
 
 import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
+import { messageEmission } from "@distilled.cloud/dev/codegen/messages";
 import { camel, lowerFirst } from "@distilled.cloud/dev/codegen/naming";
 import {
   ERROR_MATCHERS_TRAIT,
@@ -21,9 +22,11 @@ import { JSON_PRELUDE, TS_JSON_PRELUDE } from "@distilled.cloud/dev/codegen/prel
 const SENSITIVE_TRAIT = "smithy.api#sensitive";
 const PAGINATED_TRAIT = "smithy.api#paginated";
 const KEY_DICTIONARY_TRAIT = "com.convex.protocols#keyDictionary";
+const BOOLEAN_LITERAL_TRAIT = "com.convex.sync#booleanLiteral";
 
 /** The protocol each service's operations run on, by Smithy namespace. */
 const PROTOCOLS: Record<string, string> = {
+  "com.convex.sync": "SyncProtocol",
   "com.convex.cli": "ConvexCliProtocol",
   "com.convex.dashboard": "ConvexCliProtocol",
   "com.convex.admin": "ConvexAdminProtocol",
@@ -177,6 +180,35 @@ runGeneratorCli({
   unstableOutDir: "src/unstable-services",
   spec: (model) => {
     const protocol = protocolFor(model);
+    const spec = makeSpec(protocol);
+    if (protocol === "SyncProtocol") {
+      const messages = messageEmission({
+        protocol,
+        connection: "SyncConnection",
+        commonErrorType: "SyncError",
+        from: "../sync-protocol.ts",
+        sourceNote: ".generated-specs (specs/spec-mirror-convex/specs/sync-protocol.ts)",
+      });
+      return {
+        ...spec,
+        ...messages,
+        union: undefined,
+        unionStyle: "untagged",
+        // An unknown tag must not match a union member just because its fields fit.
+        memberSchema: ({ target, traits }) => {
+          if (BOOLEAN_LITERAL_TRAIT in traits) return `S.Literal(${traits[BOOLEAN_LITERAL_TRAIT]})`;
+          const shape = model.shapes[target];
+          if (shape?.type !== "enum") return;
+          const keys = Object.keys(shape.members);
+          if (keys.length !== 1) return;
+          const value = shape.members[keys[0]!].traits?.["smithy.api#enumValue"];
+          if (typeof value === "string") return `S.Literal(${JSON.stringify(value)})`;
+        },
+        memberTsType: ({ traits }) =>
+          BOOLEAN_LITERAL_TRAIT in traits ? String(traits[BOOLEAN_LITERAL_TRAIT]) : undefined,
+        postProcess: (code: string) => spec.postProcess!(messages.postProcess(code)),
+      };
+    }
     const shapes = (model.shapes ?? {}) as Record<string, any>;
     stampPagination(shapes);
     if (protocol === "ConvexCliProtocol" || protocol === "ConvexAdminProtocol") {
@@ -191,9 +223,9 @@ runGeneratorCli({
           throw new Error(`${id}: unsupported Convex server ${server}`);
       }
       // Keep the case schemas for validation, including progress and completion logs.
-      return { ...makeSpec(protocol), union: undefined, unionStyle: "untagged" };
+      return { ...spec, union: undefined, unionStyle: "untagged" };
     }
     stampUnionKeys(shapes);
-    return makeSpec(protocol);
+    return spec;
   },
 });

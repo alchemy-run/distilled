@@ -78,6 +78,12 @@
       "distilled-lazy": "./lib/services.lazy/management.js",
       "default": "./lib/services/management.js"
     },
+    "./unstable/sync": {
+      "types": "./lib/sync.d.ts",
+      "bun": "./src/sync.ts",
+      "worker": "./src/sync.ts",
+      "default": "./lib/sync.js"
+    },
     "./unstable/*": {
       "types": "./lib/unstable-services/*.d.ts",
       "bun": "./src/unstable-services/*.ts",
@@ -106,13 +112,14 @@
   },
   "devDependencies": {
     "@distilled.cloud/dev": "workspace:*",
-    "@types/node": "catalog:"
+    "@types/node": "catalog:",
+    "oxc-parser": "catalog:"
   },
   "peerDependencies": {
     "effect": "catalog:"
   },
   "distilled": {
-    "generatedAt": "2027-01-01",
+    "generatedAt": "2027-01-02",
     "specUpdatedAt": "2026-12-31"
   }
 }

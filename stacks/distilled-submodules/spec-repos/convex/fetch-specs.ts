@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Mirrors the Convex API specs into ../specs/.
+ * Mirrors the Convex API specs and its client's sync protocol types into ../specs/.
  *
  * Usage:
  *   node fetch-specs.ts
@@ -13,6 +13,7 @@
  *   ../specs/function-logs-openapi.json
  *   ../specs/dashboard-management-openapi.json
  *   ../specs/dashboard-deployment-openapi.json
+ *   ../specs/sync-protocol.ts
  */
 
 import { mkdirSync } from "fs";
@@ -40,6 +41,9 @@ const FILES: SpecFile[] = [
   { directory: "dashboard", name: "dashboard-management-openapi.json", minOperations: 110 },
   { directory: "dashboard", name: "dashboard-deployment-openapi.json", minOperations: 5 },
 ];
+
+/** Every message of the sync WebSocket, as the official client types them. Saved verbatim. */
+const SYNC_PROTOCOL = "convex/src/browser/sync/protocol.ts";
 
 const SPECS_DIR = "../specs";
 const METHODS = ["get", "post", "put", "patch", "delete"];
@@ -84,6 +88,18 @@ async function main() {
     console.log(`Writing ${outputPath} (${count} ${unit})...`);
     await writeFile(outputPath, JSON.stringify(spec, null, 2) + "\n");
   }
+
+  const url = rawUrl(SYNC_PROTOCOL);
+  console.log(`Fetching ${url}...`);
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`Failed to fetch ${url}: ${response.status} ${response.statusText}`);
+  }
+  const source = await response.text();
+  for (const union of ["ClientMessage", "WireServerMessage"]) {
+    if (!source.includes(`export type ${union} =`)) throw new Error(`${url} has no ${union}`);
+  }
+  await writeFile(`${SPECS_DIR}/sync-protocol.ts`, source);
 
   console.log("Done!");
 }

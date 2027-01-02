@@ -233,6 +233,111 @@ key in `token`. This exchange and `reportSelfHostedEvent` use the management
 URL without the trailing `/v1` and omit your Convex token. Device login and
 version checks use fixed hosts.
 
+## Live queries over WebSocket
+
+Use `@distilled.cloud/convex/unstable/sync` to follow a query as its result
+changes. One `connect()` layer opens one session. This example watches a
+public query named `todos:list` and stops after two results. Replace the
+URL with your deployment URL.
+
+```ts
+import { Effect, Stream } from "effect";
+import * as Socket from "effect/socket/Socket";
+import * as Sync from "@distilled.cloud/convex/unstable/sync";
+
+const watch = Effect.gen(function* () {
+  yield* Sync.modifyQuerySet({
+    modifications: [{ type: "Add", queryId: 0, udfPath: "todos:list", args: [{}] }],
+  });
+
+  yield* Sync.transitions().pipe(
+    Stream.mapEffect(Effect.fromResult),
+    Stream.flatMap((change) => Stream.fromIterable(change.modifications)),
+    Stream.filter((result) => result.queryId === 0),
+    Stream.take(2),
+    Stream.runForEach((result) => Effect.log(result.type)),
+  );
+}).pipe(
+  Effect.provide(Sync.connect({ url: "https://happy-otter-123.convex.cloud" })),
+  Effect.provide(Socket.layerWebSocketConstructorGlobal),
+);
+
+await Effect.runPromise(watch);
+```
+
+Each item is an Effect `Result`. With strict validation, a malformed update
+produces a failed result and the stream continues. The example stops on
+the first such failure because later updates may depend on the missed one.
+A query that throws produces a normal `QueryFailed` update.
+
+Keep one `Sync.transitions()` stream running for the session. A single
+transition can confirm a login and deliver query results. Stopping after
+the login confirmation and starting a new stream on the same session can
+lose queued updates. To stop just one subscription, send
+`{ type: "Remove", queryId: 0 }` in `modifications`.
+
+The session sends concurrent subscription and login changes in sequence.
+If one change depends on another, await the first before starting the next.
+Arguments and results use Convex's JSON encoding. Use `mutation` and
+`action` for calls with one reply. Check `success` before using `result`.
+
+A mutation's reply can arrive before its changes reach the stream. If a
+successful reply includes `ts`, the stream has caught up once
+`endVersion.ts` reaches or exceeds that timestamp. Both fields encode a
+little-endian unsigned 64-bit integer in base64. Decode them to `bigint`
+before comparing them. String comparison can give the wrong order.
+
+Pass the URL directly as above, or use `Sync.connect()` with a
+`Convex.fromDeployment` layer. Either way, the session starts anonymously.
+Before adding a system query, call
+`yield* Sync.authenticate({ tokenType: "Admin", value: adminKey })` with a
+redacted deployment key. Only an admin can pass `impersonating`. For a
+user, pass `{ tokenType: "User", value: jwt }` with a redacted JWT. Call
+`Sync.authenticate` again with a fresh JWT before it expires. After expiry,
+the next query update, mutation or action can end the session. The SDK
+reports `AuthError` if it receives Convex's error message. If the socket
+closes first, you may only see `Closed`.
+
+Sign out with `yield* Sync.authenticate({ tokenType: "None" })`.
+
+`Sync.authenticate` returns when it sends the request. Convex confirms
+the change when `endVersion.identity` advances. An `AuthError` includes
+Convex's message and, when available, the identity version in
+`baseVersion`. If present, `authUpdateAttempted` tells you whether the
+error occurred during a login attempt.
+
+The session buffers up to 1,024 transitions even before the first read.
+Start reading early if you need live updates. If the queue overflows, the
+stream fails with `reason: "Overflow"`. Mutations and actions still work.
+
+The SDK limits each incoming message and each reassembled transition to
+100 MiB by default. A transition can have at most 65,536 parts. Exceeding
+either limit ends the session and fails pending calls with
+`reason: "InvalidMessage"`. A pending mutation may already have committed.
+To change the byte limit, add `@distilled.cloud/core` to your dependencies
+and provide `MaxMessageBytes` when opening the session.
+
+```ts
+import * as Sync from "@distilled.cloud/convex/unstable/sync";
+import * as MaxMessageBytes from "@distilled.cloud/core/max-message-bytes";
+import { Layer } from "effect";
+
+const session = Sync.connect({ url: "https://happy-otter-123.convex.cloud" }).pipe(
+  Layer.provide(MaxMessageBytes.of(150 * 1024 * 1024)),
+);
+```
+
+The scope closes the socket. A disconnect or 60 seconds without a message
+(including pings) fails pending calls. Check `SyncError.reason` for
+`Timeout`, `Closed`, `OpenFailed`, `AuthError` or `FatalError`. For authentication and fatal
+errors, `message` carries Convex's explanation. A peer close includes the
+code in `closeCode` and the reason, if supplied, in `message`. Treat text
+from the peer as application data when logging.
+
+To resume a read, open a new session, authenticate and subscribe again.
+A missing write reply leaves the outcome unknown. The SDK never replays
+mutations or actions.
+
 ## Code push
 
 `@distilled.cloud/convex/unstable/functions` has the routes `npx convex deploy`

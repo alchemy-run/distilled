@@ -10,6 +10,7 @@ A git mirror of Convex's [OpenAPI specs](https://github.com/convex/convex-backen
 - `specs/function-logs-openapi.json` — request and response schemas for polling function logs
 - `specs/dashboard-management-openapi.json` — the Dashboard Management API
 - `specs/dashboard-deployment-openapi.json` — the Dashboard Deployment API
+- `specs/sync-protocol.ts` — the sync WebSocket's messages, as the [official client](https://github.com/convex/convex-backend/blob/main/npm-packages/convex/src/browser/sync/protocol.ts) types them
 
 Nothing else from `convex/convex-backend` is mirrored, so this repository stays small
 enough to use as a git submodule — the upstream repository is never cloned.
