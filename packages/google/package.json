@@ -15,6 +15,7 @@
   "sideEffects": false,
   "browser": {
     "./lib/_bundle/sdk.js": "./lib/_browser/_bundle/sdk.js",
+    "./lib/oauth.js": "./lib/_browser/oauth.js",
     "./lib/resumable-upload.js": "./lib/_browser/resumable-upload.js"
   },
   "exports": {
@@ -30,6 +31,12 @@
       "bun": "./src/errors.ts",
       "worker": "./src/errors.ts",
       "default": "./lib/errors.js"
+    },
+    "./OAuth": {
+      "types": "./lib/oauth.d.ts",
+      "bun": "./src/oauth.ts",
+      "worker": "./src/oauth.ts",
+      "default": "./lib/oauth.js"
     },
     "./Protocol": {
       "types": "./lib/protocol.d.ts",

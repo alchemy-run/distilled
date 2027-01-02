@@ -5,6 +5,7 @@
  * `credential-providers/` builds its layer from this module.
  */
 
+import type { TokenError } from "@distilled.cloud/core/oauth";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -31,10 +32,12 @@ export interface Config {
   readonly quotaProject?: string | undefined;
 }
 
+/** `GoogleOAuth.credentials` fails with `TokenError` when it can't get or refresh the user's token. */
 export class Credentials
-  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config, GCPCredentialsError>>()(
-    "GCPCredentials",
-  ) {}
+  extends /*@__PURE__*/ Context.Service<
+    Credentials,
+    Effect.Effect<Config, GCPCredentialsError | TokenError>
+  >()("GCPCredentials") {}
 
 /** What resolving the credentials can fail with: declared on {@link Credentials}. */
 export type CredentialsError = Effect.Error<(typeof Credentials)["Service"]>;
@@ -49,7 +52,7 @@ export interface Token {
 }
 
 /** Mints a {@link Token}; a refreshing provider runs it when the cache is stale. */
-export type TokenSource = Effect.Effect<Token, GCPCredentialsError, HttpClient.HttpClient>;
+export type TokenSource = Effect.Effect<Token, CredentialsError, HttpClient.HttpClient>;
 
 /** Values the caller sets explicitly; each wins over what the source learned. */
 export interface ProviderOverrides {
