@@ -1,41 +1,73 @@
 /**
- * GitHub OAuth token exchange -- hand-written.
+ * GitHub OAuth -- hand-written.
  *
- * The web application flow
- * (https://docs.github.com/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps#web-application-flow)
- * ends with a `POST {web host}/login/oauth/access_token` that trades the
- * `code` GitHub redirected back with for a user access token. The endpoint
- * lives on the web host, not the API host, so the REST description has no
- * operation for it. GitHub Apps that expire user tokens refresh them at the
- * same endpoint
- * (https://docs.github.com/apps/creating-github-apps/authenticating-with-a-github-app/refreshing-user-access-tokens).
+ * Sign-in with the core OAuth flow: {@link login}, {@link callback},
+ * {@link saveToken} and {@link credentials} run the web application flow with
+ * PKCE, and {@link deviceLogin} / {@link awaitDeviceLogin} run the device flow
+ * (https://docs.github.com/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps).
+ * The web flow needs {@link secret}, which the token requests send in the
+ * form body. The device flow needs no secret, so a CLI uses it.
  *
- * GitHub answers a refused exchange with HTTP 200 and an `error` field
+ * {@link exchangeWebFlowCode} and {@link refreshUserAccessToken} are the
+ * single token requests, for an app that runs the flow itself. GitHub
+ * answers a refused exchange with HTTP 200 and an `error` field
  * (`{ "error": "bad_verification_code", "error_description": "..." }`). Each
  * documented `error` fails with its own tagged error; any other fails with
  * `GithubOAuthError`.
  *
  * @example
  * ```ts
- * import * as OAuth from "@distilled.cloud/github/OAuth";
+ * import * as GithubOAuth from "@distilled.cloud/github/OAuth";
  *
- * const token = yield* OAuth.exchangeWebFlowCode({
- *   client_id: "Iv1.0123456789abcdef",
- *   client_secret: Redacted.make(secret),
- *   code,
- * }).pipe(Effect.catchTag("BadVerificationCode", () => restartLogin));
+ * // `session`: a random value in a cookie of this browser; `null` in a CLI
+ * const url = yield* GithubOAuth.login({ clientId, redirectUri, scopes: ["read:user"], session });
+ * // ...GitHub redirects the user to redirectUri...
+ * const token = yield* GithubOAuth.callback(request.url, { session: request.cookies.oauth });
+ * yield* GithubOAuth.saveToken(userId, token);
+ * // any later request:
+ * Users.getAuthenticated({}).pipe(Effect.provide(GithubOAuth.credentials({ key: userId })));
  * ```
  */
 
 import * as Category from "@distilled.cloud/core/category";
+import * as EffectConfig from "@distilled.cloud/core/config";
+import { ConfigError } from "@distilled.cloud/core/errors";
+import * as OAuth from "@distilled.cloud/core/oauth";
 import * as Schema from "@distilled.cloud/core/schema-lite-typed";
+import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
 import type * as HttpClientError from "effect/http/HttpClientError";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
+import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
-import { DEFAULT_USER_AGENT } from "./credentials.ts";
+import { Credentials, DEFAULT_API_BASE_URL, DEFAULT_USER_AGENT } from "./credentials.ts";
 import { GithubParseError } from "./errors.ts";
+
+export {
+  AccessDenied,
+  AuthorizationFailed,
+  DeviceCodeExpired,
+  InvalidGrant,
+  SignInRequired,
+  StoreError,
+  TokenRequestFailed,
+  UnknownState,
+} from "@distilled.cloud/core/oauth";
+export type {
+  AwaitDeviceLoginError,
+  CallbackError,
+  CallbackOptions,
+  DeviceLogin,
+  DeviceLoginError,
+  LoginError,
+  LoginOptions,
+  Token,
+  TokenError,
+  TokenStoreShape,
+  Transaction,
+  TransactionStoreShape,
+} from "@distilled.cloud/core/oauth";
 
 /** github.com's web host. GHES uses `https://HOSTNAME`. */
 export const DEFAULT_WEB_BASE_URL = "https://github.com";
@@ -227,3 +259,115 @@ export const refreshUserAccessToken = (
     grant_type: "refresh_token",
     refresh_token: Redacted.value(request.refresh_token),
   });
+
+/** Where `login` keeps a transaction until `callback` takes it back. */
+export class TransactionStore
+  extends /*@__PURE__*/ Context.Service<TransactionStore, OAuth.TransactionStoreShape>()(
+    "GithubOAuthTransactionStore",
+  )
+{
+  /** In memory: for an app where one process runs both `login` and `callback`. */
+  static readonly memory: Layer.Layer<TransactionStore> = /*@__PURE__*/ Layer.sync(
+    TransactionStore,
+    OAuth.memoryTransactionStore,
+  );
+}
+
+/** Where users' tokens live between requests, keyed by your own user key. */
+export class TokenStore
+  extends /*@__PURE__*/ Context.Service<TokenStore, OAuth.TokenStoreShape>()(
+    "GithubOAuthTokenStore",
+  ) {}
+
+/** The app's client secret. Leave it out for a public client. */
+export class ClientSecret
+  extends /*@__PURE__*/ Context.Service<ClientSecret, Redacted.Redacted<string>>()(
+    "GithubOAuthClientSecret",
+  ) {}
+
+const checkSecret = (value: Redacted.Redacted<string>) =>
+  Redacted.value(value).trim() === ""
+    ? Effect.fail(new ConfigError({ message: "The GitHub client secret is empty" }))
+    : Effect.succeed(value);
+
+/** The client secret of the OAuth App or GitHub App. An empty secret fails with `ConfigError`. */
+export const secret = (value: Redacted.Redacted<string>): Layer.Layer<ClientSecret, ConfigError> =>
+  Layer.effect(ClientSecret, checkSecret(value));
+
+/** Reads `GITHUB_CLIENT_SECRET` once, when the layer is built. A missing or empty value fails with `ConfigError`. */
+export const secretFromEnv: Layer.Layer<ClientSecret, ConfigError> = /*@__PURE__*/ Layer.effect(
+  ClientSecret,
+  /*@__PURE__*/ EffectConfig.Redacted("GITHUB_CLIENT_SECRET").pipe(
+    /*@__PURE__*/ Effect.mapError(
+      () => new ConfigError({ message: "GITHUB_CLIENT_SECRET environment variable is required" }),
+    ),
+    /*@__PURE__*/ Effect.flatMap(checkSecret),
+  ),
+);
+
+const oauth = /*@__PURE__*/ OAuth.make(
+  {
+    name: "GitHub",
+    authorizationEndpoint: `${DEFAULT_WEB_BASE_URL}/login/oauth/authorize`,
+    tokenEndpoint: `${DEFAULT_WEB_BASE_URL}/login/oauth/access_token`,
+    // GitHub has no RFC 7009 endpoint, so this module exports no `revoke`.
+    revocationEndpoint: "",
+    deviceAuthorizationEndpoint: `${DEFAULT_WEB_BASE_URL}/login/device/code`,
+    clientAuth: "body",
+    scopeSeparator: ",",
+  },
+  { TransactionStore, TokenStore, ClientSecret },
+);
+
+/** Saves a transaction and returns the GitHub authorization URL to send the user to. */
+export const login = oauth.login;
+
+/** Redeems GitHub's redirect (`?code=...&state=...`) for the user's token. Pass the `session` that `login` got. */
+export const callback = oauth.callback;
+
+/** Saves a token under `key` in the `TokenStore`, for {@link credentials}. */
+export const saveToken = oauth.saveToken;
+
+/**
+ * Starts a device flow sign-in: show the user `userCode` and
+ * `verificationUri`, then call {@link awaitDeviceLogin}. The app must have
+ * the device flow enabled in its settings.
+ */
+export const deviceLogin = oauth.deviceLogin;
+
+/** Polls GitHub until the user approves the device login, refuses it, or it expires. */
+export const awaitDeviceLogin = oauth.awaitDeviceLogin;
+
+/**
+ * GitHub credentials for the user saved under `key`, for github.com. Each
+ * call reads the token from the `TokenStore`; a GitHub App's user token
+ * that expires is refreshed (with {@link ClientSecret} when one is
+ * provided) and saved back. OAuth App tokens do not expire. Calls on one
+ * layer value share the token and one refresh at a time.
+ */
+export const credentials = (options: {
+  readonly key: string;
+  readonly userAgent?: string;
+}): Layer.Layer<Credentials, never, TokenStore | HttpClient.HttpClient> => {
+  const token = oauth.token(options.key);
+  const userAgent = options.userAgent ?? DEFAULT_USER_AGENT;
+  return Layer.effect(
+    Credentials,
+    Effect.map(Effect.context<TokenStore | HttpClient.HttpClient>(), (context) =>
+      token.pipe(
+        Effect.map((t) => ({ token: t.accessToken, apiBaseUrl: DEFAULT_API_BASE_URL, userAgent })),
+        // GitHub answers a used or expired refresh token with `bad_refresh_token`, not `invalid_grant`.
+        Effect.catchTag("TokenRequestFailed", (e) =>
+          Effect.fail(
+            e.code === "bad_refresh_token"
+              ? new OAuth.SignInRequired({
+                  message: `GitHub refused the refresh token: ${e.message}`,
+                })
+              : e,
+          ),
+        ),
+        Effect.provide(context),
+      ),
+    ),
+  );
+};

@@ -9,11 +9,14 @@
  * GitHub App installation token, or the `GITHUB_TOKEN` an Actions run is
  * handed -- the REST API accepts all of them as bearer tokens. To
  * authenticate as a GitHub App, use `@distilled.cloud/github/App`, which
- * mints, caches and refreshes the App's JWT and installation tokens.
+ * mints, caches and refreshes the App's JWT and installation tokens. To act
+ * for a user who signed in with OAuth, use `GithubOAuth.credentials`
+ * (`@distilled.cloud/github/OAuth`), which refreshes the user's token.
  */
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import type { TokenError } from "@distilled.cloud/core/oauth";
 import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -44,10 +47,12 @@ export interface Config {
   readonly issuedAt?: number;
 }
 
+/** `GithubOAuth.credentials` fails with `TokenError` when it can't get or refresh the user's token. */
 export class Credentials
-  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config, GithubAppAuthError>>()(
-    "GithubCredentials",
-  ) {}
+  extends /*@__PURE__*/ Context.Service<
+    Credentials,
+    Effect.Effect<Config, GithubAppAuthError | TokenError>
+  >()("GithubCredentials") {}
 
 /** What resolving the credentials can fail with: declared on {@link Credentials}. */
 export type CredentialsError = Effect.Error<(typeof Credentials)["Service"]>;
