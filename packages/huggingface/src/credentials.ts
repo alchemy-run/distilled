@@ -5,6 +5,8 @@
  * protocol formats the `Authorization: Bearer <token>` header from it.
  * The token is a Hub access token (`hf_...` -- fine-grained, read, or write) or
  * an OAuth access token; the API accepts all of them as bearer tokens.
+ * `HuggingFaceOAuth.credentials` (`@distilled.cloud/huggingface/OAuth`) signs
+ * a user in and refreshes their OAuth token.
  *
  * Many read endpoints (public models, datasets, papers) work without a token
  * at all, but the SDK always sends one: anonymous calls get much lower rate
@@ -13,6 +15,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import type { TokenError } from "@distilled.cloud/core/oauth";
 import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -27,8 +30,9 @@ export interface Config {
   readonly apiBaseUrl: string;
 }
 
+/** `HuggingFaceOAuth.credentials` fails with `TokenError` when it can't get or refresh the user's token. */
 export class Credentials
-  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()(
+  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config, TokenError>>()(
     "HuggingFaceCredentials",
   ) {}
 
