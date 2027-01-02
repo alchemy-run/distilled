@@ -206,8 +206,8 @@ describe.each([
   ["cloudflare:sockets", CloudflareHttp2.layer],
 ])("over %s", (name, layer) => {
   beforeAll(() => void (transport = Layer.merge(layer, FetchHttpClient.layer)));
-  // A socket that closes tells the server the same as a reset.
-  const cancelled = { resetCode: 8 };
+  // A socket closed with unread bytes is a TCP reset, which Node's server reports as INTERNAL_ERROR (2).
+  const cancelled = { resetCode: name === "node:http2" ? 8 : expect.toBeOneOf([2, 8]) };
 
   describe("a method that streams both ways", () => {
     test("sends after the server has answered, in one call", async () => {
