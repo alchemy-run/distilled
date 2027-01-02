@@ -12,6 +12,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import type { TokenError } from "@distilled.cloud/core/oauth";
 import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -38,10 +39,9 @@ export interface ServiceTokenConfig {
 /**
  * OAuth credentials. Sent as `Authorization: Bearer <accessToken>`.
  *
- * PlanetScale OAuth has no PKCE flow and refreshes require the app's
- * client_secret, so refresh is handled by the caller (e.g. Alchemy's
- * AuthProvider) rather than here -- this config only carries the resolved
- * access token used to authenticate API requests.
+ * This config only carries the resolved access token used to authenticate
+ * API requests. `PlanetScaleOAuth.credentials`
+ * (`@distilled.cloud/planetscale/OAuth`) signs users in and refreshes it.
  */
 export interface OAuthConfig {
   readonly type: "oauth";
@@ -52,8 +52,9 @@ export interface OAuthConfig {
 
 export type Config = ServiceTokenConfig | OAuthConfig;
 
+/** `PlanetScaleOAuth.credentials` fails with `TokenError` when it can't get or refresh the user's token. */
 export class Credentials
-  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()(
+  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config, TokenError>>()(
     "PlanetScaleCredentials",
   ) {}
 
