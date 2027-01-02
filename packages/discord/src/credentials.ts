@@ -10,11 +10,13 @@
  *   * `Bot <token>` -- a bot token from the application's Bot page (the
  *     default; what almost every server-side integration uses)
  *   * `Bearer <token>` -- an OAuth2 access token, for calls made on behalf of
- *     a user (`/users/@me`, `/users/@me/guilds`, ...)
+ *     a user (`/users/@me`, `/users/@me/guilds`, ...). `DiscordOAuth.credentials`
+ *     (`@distilled.cloud/discord/OAuth`) signs the user in and refreshes it.
  */
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import type { TokenError } from "@distilled.cloud/core/oauth";
 import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -37,8 +39,9 @@ export interface Config {
   readonly apiBaseUrl: string;
 }
 
+/** `DiscordOAuth.credentials` fails with `TokenError` when it can't get or refresh the user's token. */
 export class Credentials
-  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()(
+  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config, TokenError>>()(
     "DiscordCredentials",
   ) {}
 
