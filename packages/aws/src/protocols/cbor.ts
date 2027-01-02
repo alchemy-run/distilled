@@ -15,6 +15,8 @@
  * lose precision, as `JSON.parse` does.
  */
 
+import { hex } from "@distilled.cloud/core/crypto";
+
 /** A body that is not well-formed CBOR. */
 export class CborError extends Error {}
 
@@ -191,9 +193,8 @@ const half = (h: number): number => {
 /* oxlint-disable distilled/or-throw -- bignum and Reader's methods throw CborError; they are private to this file and run only under decodeCborOrThrow */
 const bignum = (bytes: unknown, negative: boolean): number => {
   if (!(bytes instanceof Uint8Array)) throw new CborError("a bignum tag must hold a byte string");
-  let n = 0n;
-  // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `b` is a byte of a Uint8Array: an integer from 0 to 255
-  for (const b of bytes) n = (n << 8n) | BigInt(b);
+  // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- the string holds hex digits only
+  const n = BigInt(`0x0${hex(bytes)}`);
   return Number(negative ? -1n - n : n);
 };
 
