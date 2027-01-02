@@ -72,7 +72,8 @@ const listLexicons = async (repo: string, ref: string): Promise<string[]> => {
   if (tree.truncated) throw new Error(`${repo}: the git tree listing is truncated`);
   return tree.tree
     .filter((entry) => entry.type === "blob" && /^lexicons\/.+\.json$/.test(entry.path))
-    .map((entry) => entry.path);
+    .map((entry) => entry.path)
+    .filter((path) => !path.split("/").includes(".."));
 };
 
 const isLexicon = (doc: unknown, id: string): boolean =>

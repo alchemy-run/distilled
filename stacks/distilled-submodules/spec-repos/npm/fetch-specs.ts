@@ -52,6 +52,7 @@ const rawUrl = (file: string) =>
 
 /** Download one repository file; return its text and parsed YAML. */
 async function download(file: string): Promise<{ text: string; doc: any }> {
+  if (file.startsWith("../")) throw new Error(`${file} is outside ${REPO}`);
   const url = rawUrl(file);
   console.log(`Fetching ${url}...`);
   const response = await fetch(url);

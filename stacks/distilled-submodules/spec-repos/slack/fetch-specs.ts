@@ -69,7 +69,9 @@ async function main() {
   if (!Array.isArray(index) || index.length === 0) {
     throw new Error(`${indexUrl} did not return a non-empty JSON array`);
   }
-  const names = (index as Array<{ name: string }>).map((m) => m.name);
+  const names = (index as Array<{ name: string }>)
+    .map((m) => m.name)
+    .filter((name) => !name.includes("/"));
   console.log(`  ${names.length} methods`);
 
   const siteLists = [

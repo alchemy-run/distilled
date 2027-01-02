@@ -82,6 +82,7 @@ const main = async () => {
     .filter((entry) => entry.type === "blob")
     .map((entry) => entry.path)
     .filter((path) => /^content\/en\/(methods\/.+|entities\/[^/]+)\.md$/.test(path))
+    .filter((path) => !path.split("/").includes(".."))
     // `_index.md` is a section's table of contents, not a reference page.
     .filter((path) => !path.endsWith("/_index.md"))
     .sort();

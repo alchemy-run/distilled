@@ -130,6 +130,7 @@ async function main() {
         version: versions[0]!,
         file: `${product}/${versionDir(versions[0]!)}/api.json`,
       }))
+      .filter((entry) => !entry.file.split("/").includes(".."))
       .sort((a, b) => (a.product < b.product ? -1 : a.product > b.product ? 1 : 0));
     if (entries.length === 0) throw new Error("SERVICE_VERSIONS lists no products");
 
