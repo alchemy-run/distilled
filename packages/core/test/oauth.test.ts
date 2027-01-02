@@ -35,6 +35,8 @@ interface Sent {
   readonly url: string;
   readonly body: URLSearchParams;
   readonly authorization: string | undefined;
+  readonly raw: string;
+  readonly contentType: string | undefined;
 }
 
 const fakeServer = (respond: (body: URLSearchParams) => { status: number; json: unknown }) => {
@@ -46,7 +48,13 @@ const fakeServer = (respond: (body: URLSearchParams) => { status: number; json: 
         const raw =
           request.body._tag === "Uint8Array" ? new TextDecoder().decode(request.body.body) : "";
         const body = new URLSearchParams(raw);
-        sent.push({ url: request.url, body, authorization: request.headers["authorization"] });
+        sent.push({
+          url: request.url,
+          body,
+          authorization: request.headers["authorization"],
+          raw,
+          contentType: request.body._tag === "Uint8Array" ? request.body.contentType : undefined,
+        });
         const { status, json } = respond(body);
         return HttpClientResponse.fromWeb(
           request,
@@ -430,5 +438,79 @@ describe("provider options", () => {
     expect(server.sent[0]!.authorization).toBeUndefined();
     expect(server.sent[0]!.body.get("client_id")).toBe("client-1");
     expect(server.sent[0]!.body.get("client_secret")).toBe("s3cret");
+  });
+});
+
+describe("provider quirks", () => {
+  const expired: OAuth.Token = {
+    clientId: "client-1",
+    accessToken: Redacted.make("old"),
+    refreshToken: Redacted.make("rt-1"),
+    expiresAt: Date.now() - 1000,
+    scopes: ["read"],
+    extra: { api_server: "https://api01.example", region: "eu" },
+  };
+
+  const quirky = OAuth.make(
+    {
+      name: "Quirky",
+      authorizationEndpoint: "https://auth.example/authorize",
+      tokenEndpoint: "https://auth.example/token",
+      requestBody: "json",
+      readError: (_status, body) =>
+        typeof body.code === "number" && body.code !== 0
+          ? { code: String(body.code), message: String(body.message) }
+          : undefined,
+      invalidGrantCodes: ["40104"],
+      extraFields: ["api_server"],
+    },
+    { TransactionStore, TokenStore, ClientSecret },
+  );
+
+  test("a JSON body, and extra fields kept across a refresh", async () => {
+    const server = fakeServer(() => ({
+      status: 200,
+      json: { code: 0, access_token: "new", expires_in: 1800, api_server: "https://api02.example" },
+    }));
+    const store = memoryTokens();
+    store.tokens.set("user", expired);
+    const token = await quirky
+      .token("user")
+      .pipe(Effect.provide([store.layer, server.layer]), Effect.runPromise);
+    expect(server.sent[0]!.contentType).toBe("application/json");
+    expect(JSON.parse(server.sent[0]!.raw)).toEqual({
+      grant_type: "refresh_token",
+      refresh_token: "rt-1",
+      client_id: "client-1",
+    });
+    expect(token.extra).toEqual({ api_server: "https://api02.example", region: "eu" });
+  });
+
+  test("a provider's own error shape and dead-grant codes", async () => {
+    const dead = fakeServer(() => ({ status: 200, json: { code: 40104, message: "expired" } }));
+    const other = fakeServer(() => ({ status: 200, json: { code: 50000, message: "busy" } }));
+    const run = (server: ReturnType<typeof fakeServer>) => {
+      const store = memoryTokens();
+      store.tokens.set("user", expired);
+      return Effect.flip(quirky.token("user")).pipe(
+        Effect.provide([store.layer, server.layer]),
+        Effect.runPromise,
+      );
+    };
+    const [signIn, failedRequest] = [await run(dead), await run(other)];
+    expect(signIn._tag).toBe("SignInRequired");
+    expect(failedRequest._tag).toBe("TokenRequestFailed");
+    expect(failedRequest._tag === "TokenRequestFailed" && failedRequest.code).toBe("50000");
+  });
+
+  test("revoke without a revocation endpoint only deletes the stored token", async () => {
+    const server = fakeServer(() => ({ status: 200, json: {} }));
+    const store = memoryTokens();
+    store.tokens.set("user", expired);
+    await quirky
+      .revoke("user")
+      .pipe(Effect.provide([store.layer, server.layer]), Effect.runPromise);
+    expect(server.sent).toHaveLength(0);
+    expect(store.tokens.has("user")).toBe(false);
   });
 });
