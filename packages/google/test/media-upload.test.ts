@@ -10,7 +10,10 @@ import { CHUNK_SIZE } from "../src/media-upload.ts";
 import * as Retry from "../src/retry.ts";
 import { insertVideos } from "../src/services/youtube_v3.ts";
 
-const uploadOf = async (media: Stream.Stream<Uint8Array, Error>) => {
+const uploadOf = async (
+  media: Stream.Stream<Uint8Array, Error> | Uint8Array,
+  acknowledge?: (put: number) => number,
+) => {
   const ranges: string[] = [];
   const google = HttpClient.make((request, url) =>
     Effect.sync(() => {
@@ -20,6 +23,14 @@ const uploadOf = async (media: Stream.Stream<Uint8Array, Error>) => {
         return respond(new Response(null, { headers: { location: `${url.origin}/session` } }));
       }
       ranges.push(range);
+      if (acknowledge !== undefined) {
+        return respond(
+          new Response(null, {
+            status: 308,
+            headers: { range: `bytes=0-${acknowledge(ranges.length) - 1}` },
+          }),
+        );
+      }
       const received = /^bytes (0-\d+)\/\*$/.exec(range)?.[1];
       return respond(
         received === undefined
@@ -62,4 +73,18 @@ test("an empty stream uploads an empty file", async () => {
   const { result, ranges } = await uploadOf(Stream.empty);
   expect(result).toMatchObject({ _tag: "Success", success: { id: "video" } });
   expect(ranges).toEqual(["bytes */0"]);
+});
+
+test.each([
+  { name: "more bytes than it was sent", size: 1024, acknowledge: () => 1025, puts: 1 },
+  {
+    name: "one byte for each chunk",
+    size: CHUNK_SIZE + 1024,
+    acknowledge: (put: number) => put,
+    puts: 6,
+  },
+])("a session that acknowledges $name fails the upload", async (options) => {
+  const { result, ranges } = await uploadOf(new Uint8Array(options.size), options.acknowledge);
+  expect(result).toMatchObject({ _tag: "Failure", failure: { _tag: "SdkError" } });
+  expect(ranges).toHaveLength(options.puts);
 });

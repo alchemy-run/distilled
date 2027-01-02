@@ -49,6 +49,9 @@ export const CHUNK_SIZE = 8 * 1024 * 1024;
 /** Status queries after a lost answer or a 5xx, with 1, 2, 4, 8 s between them. */
 const STATUS_QUERIES = 4;
 
+/** The unit Google asks chunk sizes in; a session that takes less per `PUT` over the whole upload is stuck. */
+const RANGE_STEP = 256 * 1024;
+
 const DEFAULT_CONTENT_TYPE = "application/octet-stream";
 
 /** The file's size in bytes, when it is known before it is read. */
@@ -343,6 +346,7 @@ export const uploadResumable = (
       let total: number | undefined = source.size;
       // 308s in a row that moved nothing on.
       let stalled = 0;
+      let puts = 0;
       for (;;) {
         const piece = yield* source.read(offset, CHUNK_SIZE);
         if (piece.last) total = offset + piece.bytes.byteLength;
@@ -362,6 +366,18 @@ export const uploadResumable = (
         const response = sent.success;
         if (response.status !== 308) return response;
         const next = receivedUpTo(response);
+        const end = offset + piece.bytes.byteLength;
+        if (next > end) {
+          return yield* new SdkError({
+            message: `The resumable upload's session acknowledged ${next} bytes of the ${end} sent`,
+          });
+        }
+        puts++;
+        if (puts > next / RANGE_STEP + STATUS_QUERIES + 1) {
+          return yield* new SdkError({
+            message: `The resumable upload received only ${next} bytes in ${puts} chunks`,
+          });
+        }
         stalled = next > offset ? 0 : stalled + 1;
         if (stalled > STATUS_QUERIES) {
           return yield* new SdkError({
