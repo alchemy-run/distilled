@@ -20,6 +20,12 @@
       "bun": "./src/index.ts",
       "worker": "./src/index.ts",
       "default": "./lib/index.js"
+    },
+    "./OAuth": {
+      "types": "./lib/oauth.d.ts",
+      "bun": "./src/oauth.ts",
+      "worker": "./src/oauth.ts",
+      "default": "./lib/oauth.js"
     }
   },
   "scripts": {
