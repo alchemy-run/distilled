@@ -179,8 +179,8 @@ export class OCE008
     /*@__PURE__*/ S.TaggedError<OCE008>()("OCE008", {
       message: S.String,
       errorCode: S.String,
-      identifiers: S.Unknown,
-      verificationMethod: S.Unknown,
+      identifiers: S.Unknown as any as S.Schema<ErrorDataIdentifiersMap>,
+      verificationMethod: S.Unknown as any as S.Schema<ErrorDataVerificationMethodMap>,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
@@ -189,8 +189,8 @@ export class OCE008
 {
   declare readonly message: string;
   declare readonly errorCode: string;
-  declare readonly identifiers: unknown;
-  declare readonly verificationMethod: unknown;
+  declare readonly identifiers: ErrorDataIdentifiersMap;
+  declare readonly verificationMethod: ErrorDataVerificationMethodMap;
   declare readonly body?: unknown;
   declare readonly headers?: { readonly [key: string]: string };
 }
@@ -201,8 +201,8 @@ export class OCE009
     /*@__PURE__*/ S.TaggedError<OCE009>()("OCE009", {
       message: S.String,
       errorCode: S.String,
-      identifiers: S.Unknown,
-      verificationMethod: S.Unknown,
+      identifiers: S.Unknown as any as S.Schema<ErrorDataIdentifiersMap>,
+      verificationMethod: S.Unknown as any as S.Schema<ErrorDataVerificationMethodMap>,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
@@ -211,8 +211,8 @@ export class OCE009
 {
   declare readonly message: string;
   declare readonly errorCode: string;
-  declare readonly identifiers: unknown;
-  declare readonly verificationMethod: unknown;
+  declare readonly identifiers: ErrorDataIdentifiersMap;
+  declare readonly verificationMethod: ErrorDataVerificationMethodMap;
   declare readonly body?: unknown;
   declare readonly headers?: { readonly [key: string]: string };
 }
@@ -223,8 +223,8 @@ export class OCE010
     /*@__PURE__*/ S.TaggedError<OCE010>()("OCE010", {
       message: S.String,
       errorCode: S.String,
-      identifiers: S.Unknown,
-      verificationMethod: S.Unknown,
+      identifiers: S.Unknown as any as S.Schema<ErrorDataIdentifiersMap>,
+      verificationMethod: S.Unknown as any as S.Schema<ErrorDataVerificationMethodMap>,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
@@ -233,8 +233,8 @@ export class OCE010
 {
   declare readonly message: string;
   declare readonly errorCode: string;
-  declare readonly identifiers: unknown;
-  declare readonly verificationMethod: unknown;
+  declare readonly identifiers: ErrorDataIdentifiersMap;
+  declare readonly verificationMethod: ErrorDataVerificationMethodMap;
   declare readonly body?: unknown;
   declare readonly headers?: { readonly [key: string]: string };
 }
@@ -245,10 +245,10 @@ export class OCE011
     /*@__PURE__*/ S.TaggedError<OCE011>()("OCE011", {
       message: S.String,
       errorCode: S.String,
-      additionalInputs: S.Unknown,
-      identifiers: S.Unknown,
-      verificationMethod: S.Unknown,
-      riskSignals: S.Unknown,
+      additionalInputs: S.Unknown as any as S.Schema<ErrorDataAdditionalInputsList>,
+      identifiers: S.Unknown as any as S.Schema<ErrorDataIdentifiersMap>,
+      verificationMethod: S.Unknown as any as S.Schema<ErrorDataVerificationMethodMap>,
+      riskSignals: S.Unknown as any as S.Schema<RiskSignals>,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
@@ -257,10 +257,10 @@ export class OCE011
 {
   declare readonly message: string;
   declare readonly errorCode: string;
-  declare readonly additionalInputs: unknown;
-  declare readonly identifiers: unknown;
-  declare readonly verificationMethod: unknown;
-  declare readonly riskSignals: unknown;
+  declare readonly additionalInputs: ErrorDataAdditionalInputsList;
+  declare readonly identifiers: ErrorDataIdentifiersMap;
+  declare readonly verificationMethod: ErrorDataVerificationMethodMap;
+  declare readonly riskSignals: RiskSignals;
   declare readonly body?: unknown;
   declare readonly headers?: { readonly [key: string]: string };
 }
@@ -271,9 +271,9 @@ export class OCE012
     /*@__PURE__*/ S.TaggedError<OCE012>()("OCE012", {
       message: S.String,
       errorCode: S.String,
-      identifiers: S.Unknown,
-      verificationMethod: S.Unknown,
-      riskSignals: S.Unknown,
+      identifiers: S.Unknown as any as S.Schema<ErrorDataIdentifiersMap>,
+      verificationMethod: S.Unknown as any as S.Schema<ErrorDataVerificationMethodMap>,
+      riskSignals: S.Unknown as any as S.Schema<RiskSignals>,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
@@ -282,9 +282,9 @@ export class OCE012
 {
   declare readonly message: string;
   declare readonly errorCode: string;
-  declare readonly identifiers: unknown;
-  declare readonly verificationMethod: unknown;
-  declare readonly riskSignals: unknown;
+  declare readonly identifiers: ErrorDataIdentifiersMap;
+  declare readonly verificationMethod: ErrorDataVerificationMethodMap;
+  declare readonly riskSignals: RiskSignals;
   declare readonly body?: unknown;
   declare readonly headers?: { readonly [key: string]: string };
 }
@@ -295,9 +295,9 @@ export class OCE013
     /*@__PURE__*/ S.TaggedError<OCE013>()("OCE013", {
       message: S.String,
       errorCode: S.String,
-      identifiers: S.Unknown,
-      verificationMethod: S.Unknown,
-      riskSignals: S.Unknown,
+      identifiers: S.Unknown as any as S.Schema<ErrorDataIdentifiersMap>,
+      verificationMethod: S.Unknown as any as S.Schema<ErrorDataVerificationMethodMap>,
+      riskSignals: S.Unknown as any as S.Schema<RiskSignals>,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
@@ -306,9 +306,9 @@ export class OCE013
 {
   declare readonly message: string;
   declare readonly errorCode: string;
-  declare readonly identifiers: unknown;
-  declare readonly verificationMethod: unknown;
-  declare readonly riskSignals: unknown;
+  declare readonly identifiers: ErrorDataIdentifiersMap;
+  declare readonly verificationMethod: ErrorDataVerificationMethodMap;
+  declare readonly riskSignals: RiskSignals;
   declare readonly body?: unknown;
   declare readonly headers?: { readonly [key: string]: string };
 }
@@ -337,8 +337,8 @@ export class OCE015
     /*@__PURE__*/ S.TaggedError<OCE015>()("OCE015", {
       message: S.String,
       errorCode: S.String,
-      identifiers: S.Unknown,
-      verificationMethod: S.Unknown,
+      identifiers: S.Unknown as any as S.Schema<ErrorDataIdentifiersMap>,
+      verificationMethod: S.Unknown as any as S.Schema<ErrorDataVerificationMethodMap>,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
@@ -347,8 +347,8 @@ export class OCE015
 {
   declare readonly message: string;
   declare readonly errorCode: string;
-  declare readonly identifiers: unknown;
-  declare readonly verificationMethod: unknown;
+  declare readonly identifiers: ErrorDataIdentifiersMap;
+  declare readonly verificationMethod: ErrorDataVerificationMethodMap;
   declare readonly body?: unknown;
   declare readonly headers?: { readonly [key: string]: string };
 }
@@ -377,9 +377,9 @@ export class OCE017
     /*@__PURE__*/ S.TaggedError<OCE017>()("OCE017", {
       message: S.String,
       errorCode: S.String,
-      identifiers: S.Unknown,
-      verificationMethod: S.Unknown,
-      riskSignals: S.Unknown,
+      identifiers: S.Unknown as any as S.Schema<ErrorDataIdentifiersMap>,
+      verificationMethod: S.Unknown as any as S.Schema<ErrorDataVerificationMethodMap>,
+      riskSignals: S.Unknown as any as S.Schema<RiskSignals>,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
@@ -388,9 +388,9 @@ export class OCE017
 {
   declare readonly message: string;
   declare readonly errorCode: string;
-  declare readonly identifiers: unknown;
-  declare readonly verificationMethod: unknown;
-  declare readonly riskSignals: unknown;
+  declare readonly identifiers: ErrorDataIdentifiersMap;
+  declare readonly verificationMethod: ErrorDataVerificationMethodMap;
+  declare readonly riskSignals: RiskSignals;
   declare readonly body?: unknown;
   declare readonly headers?: { readonly [key: string]: string };
 }
@@ -401,8 +401,8 @@ export class OCE018
     /*@__PURE__*/ S.TaggedError<OCE018>()("OCE018", {
       message: S.String,
       errorCode: S.String,
-      identifiers: S.Unknown,
-      verificationMethod: S.Unknown,
+      identifiers: S.Unknown as any as S.Schema<ErrorDataIdentifiersMap>,
+      verificationMethod: S.Unknown as any as S.Schema<ErrorDataVerificationMethodMap>,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
@@ -411,8 +411,8 @@ export class OCE018
 {
   declare readonly message: string;
   declare readonly errorCode: string;
-  declare readonly identifiers: unknown;
-  declare readonly verificationMethod: unknown;
+  declare readonly identifiers: ErrorDataIdentifiersMap;
+  declare readonly verificationMethod: ErrorDataVerificationMethodMap;
   declare readonly body?: unknown;
   declare readonly headers?: { readonly [key: string]: string };
 }
@@ -423,10 +423,10 @@ export class OCE019
     /*@__PURE__*/ S.TaggedError<OCE019>()("OCE019", {
       message: S.String,
       errorCode: S.String,
-      inputAttemptsExceeded: S.Unknown,
-      identifiers: S.Unknown,
-      verificationMethod: S.Unknown,
-      riskSignals: S.Unknown,
+      inputAttemptsExceeded: S.Unknown as any as S.Schema<ErrorDataInputAttemptsExceededList>,
+      identifiers: S.Unknown as any as S.Schema<ErrorDataIdentifiersMap>,
+      verificationMethod: S.Unknown as any as S.Schema<ErrorDataVerificationMethodMap>,
+      riskSignals: S.Unknown as any as S.Schema<RiskSignals>,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
@@ -435,10 +435,10 @@ export class OCE019
 {
   declare readonly message: string;
   declare readonly errorCode: string;
-  declare readonly inputAttemptsExceeded: unknown;
-  declare readonly identifiers: unknown;
-  declare readonly verificationMethod: unknown;
-  declare readonly riskSignals: unknown;
+  declare readonly inputAttemptsExceeded: ErrorDataInputAttemptsExceededList;
+  declare readonly identifiers: ErrorDataIdentifiersMap;
+  declare readonly verificationMethod: ErrorDataVerificationMethodMap;
+  declare readonly riskSignals: RiskSignals;
   declare readonly body?: unknown;
   declare readonly headers?: { readonly [key: string]: string };
 }
@@ -449,8 +449,8 @@ export class OCE020
     /*@__PURE__*/ S.TaggedError<OCE020>()("OCE020", {
       message: S.String,
       errorCode: S.String,
-      identifiers: S.Unknown,
-      verificationMethod: S.Unknown,
+      identifiers: S.Unknown as any as S.Schema<ErrorDataIdentifiersMap>,
+      verificationMethod: S.Unknown as any as S.Schema<ErrorDataVerificationMethodMap>,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
@@ -459,8 +459,8 @@ export class OCE020
 {
   declare readonly message: string;
   declare readonly errorCode: string;
-  declare readonly identifiers: unknown;
-  declare readonly verificationMethod: unknown;
+  declare readonly identifiers: ErrorDataIdentifiersMap;
+  declare readonly verificationMethod: ErrorDataVerificationMethodMap;
   declare readonly body?: unknown;
   declare readonly headers?: { readonly [key: string]: string };
 }
@@ -471,8 +471,8 @@ export class OCE021
     /*@__PURE__*/ S.TaggedError<OCE021>()("OCE021", {
       message: S.String,
       errorCode: S.String,
-      identifiers: S.Unknown,
-      verificationMethod: S.Unknown,
+      identifiers: S.Unknown as any as S.Schema<ErrorDataIdentifiersMap>,
+      verificationMethod: S.Unknown as any as S.Schema<ErrorDataVerificationMethodMap>,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
@@ -481,8 +481,8 @@ export class OCE021
 {
   declare readonly message: string;
   declare readonly errorCode: string;
-  declare readonly identifiers: unknown;
-  declare readonly verificationMethod: unknown;
+  declare readonly identifiers: ErrorDataIdentifiersMap;
+  declare readonly verificationMethod: ErrorDataVerificationMethodMap;
   declare readonly body?: unknown;
   declare readonly headers?: { readonly [key: string]: string };
 }
@@ -1499,6 +1499,43 @@ export interface VerifyCodeRequest {
   /** User submitted verification code */
   code: Redacted.Redacted<string>;
 }
+export type ErrorDataIdentifiersMap = { [key: string]: string | undefined };
+export type ErrorDataVerificationMethodMap = { [key: string]: string | undefined };
+export type ErrorDataAdditionalInputsList = Array<string>;
+export type RiskSignalsOverallLevel = "low" | "medium-low" | "medium" | "medium-high" | "high";
+export type RiskSignalsOverallRecommendation = "allow" | "flag" | "block";
+export type RiskSignalsOverallReasonCodesList = Array<string>;
+export interface RiskSignalsOverall {
+  score: number;
+  level: RiskSignalsOverallLevel;
+  recommendation: RiskSignalsOverallRecommendation;
+  reasonCodes: RiskSignalsOverallReasonCodesList;
+}
+export interface RiskSignalsPhoneCarrier {
+  id: number;
+  name: string;
+}
+export type RiskSignalsPhoneReasonCodesList = Array<string>;
+export interface RiskSignalsPhone {
+  carrier: RiskSignalsPhoneCarrier;
+  reasonCodes: RiskSignalsPhoneReasonCodesList;
+}
+export type RiskSignalsEmailReasonCodesList = Array<string>;
+export interface RiskSignalsEmail {
+  reasonCodes: RiskSignalsEmailReasonCodesList;
+}
+export type RiskSignalsDeviceIpReasonCodesList = Array<string>;
+export interface RiskSignalsDeviceIp {
+  reasonCodes: RiskSignalsDeviceIpReasonCodesList;
+}
+/** See Risk Signals on the Data page for details about the attributes and when they're included. */
+export interface RiskSignals {
+  overall: RiskSignalsOverall;
+  phone: RiskSignalsPhone;
+  email?: RiskSignalsEmail | undefined;
+  deviceIp?: RiskSignalsDeviceIp | undefined;
+}
+export type ErrorDataInputAttemptsExceededList = Array<string>;
 export type CreateHealthBatchError = VerifiedIncOpError;
 /** Refresh insurance, or find insurance, for up to 10,000 patients you already have */
 export const createHealthBatch: API.OperationMethod<
