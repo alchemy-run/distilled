@@ -733,23 +733,51 @@ const indexOf = (haystack: Uint8Array, needle: Uint8Array, from: number): number
 
 const PERCENT_ENCODED = /^(?:[^%]|%[0-9A-Fa-f]{2})*$/;
 
-const dispositionParam = (disposition: string, name: string): string | undefined => {
-  // RFC 5987 `name*=utf-8''...` wins over the plain parameter.
-  // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `name` is a parameter name this file writes out ("name", "filename"), never the provider's value
-  const extended = new RegExp(`(?:^|;)\\s*${name}\\*=([^']*)'[^']*'([^;]+)`, "i").exec(disposition);
-  const encoded = extended?.[2]?.trim();
-  if (encoded !== undefined && PERCENT_ENCODED.test(encoded)) {
-    const decoded = decodeUtf8Percent(encoded);
-    if (decoded !== undefined) return decoded;
+/** RFC 5987 `charset'language'value`, percent-decoded. */
+const extendedValue = (raw: string): string | undefined => {
+  const charsetEnd = raw.indexOf("'");
+  const languageEnd = charsetEnd < 0 ? -1 : raw.indexOf("'", charsetEnd + 1);
+  if (languageEnd < 0) return undefined;
+  const encoded = raw.slice(languageEnd + 1).trim();
+  if (encoded === "" || !PERCENT_ENCODED.test(encoded)) return undefined;
+  return decodeUtf8Percent(encoded);
+};
+
+/** First value per lower-cased name; a quoted value may hold `;`, `\"` and `\\` (RFC 9110). */
+const dispositionParams = (disposition: string): ReadonlyMap<string, string> => {
+  const params = new Map<string, string>();
+  let at = 0;
+  while (at < disposition.length) {
+    const semicolon = disposition.indexOf(";", at);
+    const segmentEnd = semicolon < 0 ? disposition.length : semicolon;
+    const equals = disposition.slice(at, segmentEnd).indexOf("=") + at;
+    if (equals < at) {
+      at = segmentEnd + 1;
+      continue;
+    }
+    const name = disposition.slice(at, equals).trimStart().toLowerCase();
+    let value: string | undefined;
+    let end = segmentEnd;
+    if (disposition[equals + 1] === '"') {
+      let unescaped = "";
+      let i = equals + 2;
+      while (i < disposition.length && disposition[i] !== '"') {
+        if (disposition[i] === "\\" && i + 1 < disposition.length) i++;
+        unescaped += disposition[i];
+        i++;
+      }
+      if (i < disposition.length) {
+        value = unescaped;
+        const next = disposition.indexOf(";", i);
+        end = next < 0 ? disposition.length : next;
+      }
+    }
+    value ??= disposition.slice(equals + 1, segmentEnd).trim() || undefined;
+    if (value !== undefined && name.endsWith("*")) value = extendedValue(value);
+    if (value !== undefined && !params.has(name)) params.set(name, value);
+    at = end + 1;
   }
-  // A quoted value may hold `\"` and `\\` (RFC 9110 quoted-string).
-  // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `name` is a parameter name this file writes out ("name", "filename"), never the provider's value
-  const plain = new RegExp(
-    `(?:^|;)\\s*${name}="((?:\\\\.|[^"\\\\])*)"|(?:^|;)\\s*${name}=([^;]+)`,
-    "i",
-  ).exec(disposition);
-  if (!plain) return undefined;
-  return plain[1] !== undefined ? plain[1].replace(/\\(.)/gs, "$1") : plain[2]?.trim();
+  return params;
 };
 
 /** Percent-decoded UTF-8, or `undefined` when the bytes are not UTF-8. */
@@ -875,9 +903,9 @@ const partOf = (content: Uint8Array): MultipartPart | undefined => {
     if (colon > 0)
       headers[line.slice(0, colon).trim().toLowerCase()] = line.slice(colon + 1).trim();
   }
-  const disposition = headers["content-disposition"] ?? "";
-  const name = dispositionParam(disposition, "name");
-  const filename = dispositionParam(disposition, "filename");
+  const params = dispositionParams(headers["content-disposition"] ?? "");
+  const name = params.get("name*") ?? params.get("name");
+  const filename = params.get("filename*") ?? params.get("filename");
   return {
     ...(name !== undefined ? { name } : {}),
     ...(filename !== undefined ? { filename } : {}),
