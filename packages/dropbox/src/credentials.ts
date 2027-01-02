@@ -28,6 +28,7 @@
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import type { TokenError } from "@distilled.cloud/core/oauth";
 import { baseUrlFromConfig } from "@distilled.cloud/core/protocol-http";
 import { reveal } from "@distilled.cloud/core/redacted";
 import { responseStatusOf } from "@distilled.cloud/core/response-status";
@@ -75,12 +76,13 @@ export interface ResolvedCredentials extends Hosts {
  * Resolves the current credentials on every call. A refresh-token layer
  * returns the cached access token and requests a new one when it is due, so
  * the effect fails only when that request fails, with
- * {@link TokenRequestFailed}.
+ * {@link TokenRequestFailed}. `DropboxOAuth.credentials` fails with
+ * `TokenError` when it can't get or refresh the user's token.
  */
 export class Credentials
   extends /*@__PURE__*/ Context.Service<
     Credentials,
-    Effect.Effect<ResolvedCredentials, TokenRequestFailed>
+    Effect.Effect<ResolvedCredentials, TokenRequestFailed | TokenError>
   >()("DropboxCredentials") {}
 
 /**
