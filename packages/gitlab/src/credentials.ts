@@ -12,6 +12,8 @@
  *   - {@link anonymous}: calls go to the instance with no `Authorization`.
  *     That reads what the instance makes public (public projects, their
  *     files, issues and merge requests).
+ *   - `GitLabOAuth.credentials` (`@distilled.cloud/gitlab/OAuth`): the token
+ *     of a user who signed in with OAuth, refreshed when it expires.
  *
  * The instance defaults to GitLab.com ({@link DEFAULT_BASE_URL}).
  *
@@ -23,6 +25,7 @@
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import type { TokenError } from "@distilled.cloud/core/oauth";
 import { originFromConfig } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -43,9 +46,13 @@ export interface Config {
   readonly token?: Redacted.Redacted<string>;
 }
 
-/** What the service resolves: a {@link Config} that passed {@link check}. */
+/**
+ * What the service resolves: a {@link Config} that passed {@link check}.
+ * `GitLabOAuth.credentials` fails with `TokenError` when it can't get or
+ * refresh the user's token.
+ */
 export class Credentials
-  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Checked<Config>>>()(
+  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Checked<Config>, TokenError>>()(
     "GitLabCredentials",
   ) {}
 
