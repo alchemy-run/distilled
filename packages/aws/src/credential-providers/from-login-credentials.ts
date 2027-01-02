@@ -22,6 +22,7 @@ import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as Redacted from "effect/Redacted";
 import type { AwsCredentialIdentity } from "../credentials-service.ts";
 import { createLazyProvider } from "../credentials-service.ts";
+import { Endpoint } from "../endpoint.ts";
 import type * as Region from "../region.ts";
 import { getHomeDir } from "../util/shared-config.ts";
 import { type CredentialSource, CredentialSourceError, env } from "./credential-source.ts";
@@ -306,6 +307,7 @@ const refresh = (
       },
     }).pipe(
       withDefaultRegion(region),
+      Effect.provideService(Endpoint, Effect.succeed(undefined)),
       withDpop(proof),
       withHttpClient,
       Effect.flatMap((response) => {

@@ -11,6 +11,7 @@ import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
 import type { AwsCredentialIdentity } from "../credentials-service.ts";
 import { isBlankSecret } from "../credentials-service.ts";
+import { Endpoint } from "../endpoint.ts";
 import * as Region from "../region.ts";
 import {
   type CredentialSource,
@@ -100,7 +101,12 @@ export const getCredentialsForIdentity = (
       IdentityId: identityId,
       ...(logins && { Logins: logins }),
       ...(options.customRoleArn && { CustomRoleArn: options.customRoleArn }),
-    }).pipe(withDefaultRegion(region), withHttpClient, Effect.mapError(cognitoFailure));
+    }).pipe(
+      withDefaultRegion(region),
+      Effect.provideService(Endpoint, Effect.succeed(undefined)),
+      withHttpClient,
+      Effect.mapError(cognitoFailure),
+    );
     const credentials = response.Credentials;
     if (
       !credentials?.AccessKeyId ||

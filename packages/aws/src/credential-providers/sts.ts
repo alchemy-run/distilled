@@ -13,6 +13,7 @@ import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
 import type { AwsCredentialIdentity } from "../credentials-service.ts";
 import { Credentials, fromAwsCredentialIdentity, isBlankSecret } from "../credentials-service.ts";
+import { Endpoint } from "../endpoint.ts";
 import * as Region from "../region.ts";
 import type { AssumeRoleRequest, AssumeRoleWithWebIdentityRequest } from "../services/sts.ts";
 import { type CredentialSource, CredentialSourceError } from "./credential-source.ts";
@@ -116,6 +117,7 @@ export const assumeRole = (
         Credentials,
         Effect.succeed(fromAwsCredentialIdentity(sourceCredentials, region)),
       ),
+      Effect.provideService(Endpoint, Effect.succeed(undefined)),
       withHttpClient,
       Effect.mapError(stsFailure),
     );
@@ -141,6 +143,7 @@ export const assumeRoleWithWebIdentity = (
     );
     const response = yield* STS.assumeRoleWithWebIdentity(params).pipe(
       withDefaultRegion(region),
+      Effect.provideService(Endpoint, Effect.succeed(undefined)),
       withHttpClient,
       Effect.mapError(stsFailure),
     );
