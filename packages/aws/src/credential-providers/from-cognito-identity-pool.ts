@@ -6,6 +6,7 @@
 import { loadModule } from "@distilled.cloud/core/sdk-error";
 import * as Effect from "effect/Effect";
 import { createLazyProvider, regionFromEnv } from "../credentials-service.ts";
+import { Endpoint } from "../endpoint.ts";
 import type { RegionName } from "../region.ts";
 import {
   cognitoFailure,
@@ -126,7 +127,12 @@ export const cognitoIdentityPoolSource = (
         IdentityPoolId: options.identityPoolId,
         ...(options.accountId && { AccountId: options.accountId }),
         ...(logins && { Logins: logins }),
-      }).pipe(withDefaultRegion(region), withHttpClient, Effect.mapError(cognitoFailure));
+      }).pipe(
+        withDefaultRegion(region),
+        Effect.provideService(Endpoint, Effect.succeed(undefined)),
+        withHttpClient,
+        Effect.mapError(cognitoFailure),
+      );
       if (!response.IdentityId) {
         return yield* new CredentialSourceError({
           message: `Cognito Identity returned no identity id for pool ${options.identityPoolId}.`,

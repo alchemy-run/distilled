@@ -29,6 +29,7 @@ import { webTokenSource } from "../../src/credential-providers/from-web-token.ts
 import { withHttpClient } from "../../src/credential-providers/http-client.ts";
 import { nodeFileSystem } from "../../src/credential-providers/node-file-system.ts";
 import * as Credentials from "../../src/credentials.ts";
+import * as Endpoint from "../../src/endpoint.ts";
 
 const ENV_KEYS = [
   "AWS_ACCESS_KEY_ID",
@@ -1290,6 +1291,47 @@ describe("Credentials layers", () => {
       ),
     );
     expect(Redacted.value(resolved.accessKeyId)).toBe("AKIA-env");
+  });
+
+  test("a credentials call goes to AWS when the caller sets an Endpoint", async () => {
+    process.env.AWS_REGION = "us-east-1";
+    const { layer: http, calls } = recordingHttp((call) =>
+      call.body.includes("Action=AssumeRoleWithWebIdentity")
+        ? assumeRoleXml("AssumeRoleWithWebIdentity", "ASIA-web")
+        : call.body.includes("Action=AssumeRole")
+          ? assumeRoleXml("AssumeRole", "ASIA-temp")
+          : cognitoCredentials("ASIA-cog"),
+    );
+    const layers = [
+      Credentials.fromWebToken({
+        roleArn: "arn:aws:iam::123456789012:role/Web",
+        webIdentityToken: Redacted.make("jwt-token"),
+      }),
+      Credentials.fromTemporaryCredentials({
+        params: { RoleArn: "arn:aws:iam::123456789012:role/Temp" },
+        masterCredentials: Effect.succeed({
+          accessKeyId: "AKIA-master",
+          secretAccessKey: Redacted.make("secret"),
+        }),
+      }),
+      Credentials.fromCognitoIdentity({
+        identityId: "us-east-1:identity",
+        logins: { "accounts.google.com": Redacted.make("login-token") },
+      }),
+    ];
+    for (const layer of layers) {
+      await run(
+        resolveLayer(layer).pipe(
+          Effect.provide(http),
+          Effect.provide(Endpoint.of("https://store.third-party.example")),
+        ),
+      );
+    }
+    expect(calls.map((call) => call.url.hostname)).toEqual([
+      "sts.us-east-1.amazonaws.com",
+      "sts.us-east-1.amazonaws.com",
+      "cognito-identity.us-east-1.amazonaws.com",
+    ]);
   });
 
   test("every build of one layer value shares its credentials cache", async () => {
