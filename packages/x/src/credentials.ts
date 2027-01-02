@@ -15,13 +15,13 @@
  * scheme an operation accepts, so it is not supported.
  *
  * `X_BEARER_TOKEN` holds either token; `X_BASE_URL` points at another API
- * host. A user access token expires (after 2 hours by default): a caller
- * that refreshes it provides its own `Credentials` layer, whose effect runs
- * on every request.
+ * host. A user access token expires (after 2 hours by default):
+ * `XOAuth.credentials` (`@distilled.cloud/x/OAuth`) refreshes it.
  */
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import type { TokenError } from "@distilled.cloud/core/oauth";
 import { originFromConfig } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -38,8 +38,11 @@ export interface Config {
   readonly baseUrl: string;
 }
 
+/** `XOAuth.credentials` fails with `TokenError` when it can't get or refresh the user's token. */
 export class Credentials
-  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()("XCredentials") {}
+  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config, TokenError>>()(
+    "XCredentials",
+  ) {}
 
 /** The checked configuration, or the `ConfigError` refusing its base URL. */
 const check = (
