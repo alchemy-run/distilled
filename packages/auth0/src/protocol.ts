@@ -28,13 +28,13 @@ import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
-import { Credentials, TokenBaseUrl, tenantRootForDomain } from "./credentials.ts";
 import {
-  UnknownAuth0Error,
-  Auth0ParseError,
-  type Auth0ServiceError,
-  type TokenRequestFailed,
-} from "./errors.ts";
+  Credentials,
+  type CredentialsError,
+  TokenBaseUrl,
+  tenantRootForDomain,
+} from "./credentials.ts";
+import { UnknownAuth0Error, Auth0ParseError, type Auth0ServiceError } from "./errors.ts";
 
 /**
  * What every generated Auth0 operation fails with besides its own errors: the
@@ -71,13 +71,13 @@ export const Auth0Protocol = /*@__PURE__*/ restProtocol({
   ...failures,
 });
 
-const publicBaseUrl: Effect.Effect<string, ConfigError | TokenRequestFailed> =
+const publicBaseUrl: Effect.Effect<string, ConfigError | CredentialsError> =
   /*@__PURE__*/ Effect.flatMap(TokenBaseUrl, (fromLayer) =>
     fromLayer !== undefined
       ? Effect.succeed(fromLayer)
       : Effect.flatMap(
           Effect.serviceOption(Credentials),
-          (creds): Effect.Effect<string, ConfigError | TokenRequestFailed> =>
+          (creds): Effect.Effect<string, ConfigError | CredentialsError> =>
             Option.isSome(creds)
               ? Effect.map(creds.value, (config) => tenantRootForDomain(config.domain))
               : Effect.fail(
