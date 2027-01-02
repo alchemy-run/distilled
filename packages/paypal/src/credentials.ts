@@ -4,12 +4,14 @@
  * The `Credentials` service holds an *effect* that resolves the current
  * credentials on every request (the protocol resolves it per request
  * on the calling fiber). PayPal REST is OAuth 2.0 client-credentials: callers
- * hand an already-fetched access token; the protocol sends it as
- * `Authorization: Bearer <token>`.
+ * hand an already-fetched access token, or `PaypalOAuth.appCredentials`
+ * (`@distilled.cloud/paypal/OAuth`) gets and renews one. The protocol sends
+ * it as `Authorization: Bearer <token>`.
  */
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import type { TokenRequestFailed } from "@distilled.cloud/core/oauth";
 import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -26,8 +28,9 @@ export interface Config {
   readonly apiBaseUrl: string;
 }
 
+/** `PaypalOAuth.appCredentials` fails with `TokenRequestFailed` when PayPal refuses the token request. */
 export class Credentials
-  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()(
+  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config, TokenRequestFailed>>()(
     "PaypalCredentials",
   ) {}
 
