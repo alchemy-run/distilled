@@ -627,6 +627,27 @@ describe("error class member declarations", () => {
     );
   });
 
+  test("types a member that holds a shape only the error uses", () => {
+    const single = model();
+    single.shapes["com.example.err#GetThing"].errors = [{ target: "com.example.err#BadRequest" }];
+    Object.assign(single.shapes["com.example.err#BadRequest"].members, {
+      results: { target: "com.example.err#Results" },
+      extra: { target: "smithy.api#Document" },
+    });
+    Object.assign(single.shapes, {
+      "com.example.err#Results": {
+        type: "map",
+        key: { target: "smithy.api#String" },
+        value: { target: "com.example.err#ConflictBody" },
+      },
+    });
+    const { code } = generateService(single, spec);
+    expect(code).toContain("  declare readonly results: Results;");
+    expect(code).toContain("  declare readonly extra: unknown;");
+    expect(code).toMatch(/export type Results = /);
+    expect(code).toMatch(/export interface ConflictBody /);
+  });
+
   test("handles quoted property names and errors.field overrides without referencing unemitted shapes", () => {
     const customModel = {
       smithy: "2.0",

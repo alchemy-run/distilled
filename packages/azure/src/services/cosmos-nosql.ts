@@ -38,14 +38,14 @@ export class CosmosConflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<CosmosConflict>()("CosmosConflict", {
       message: S.String,
-      headers: S.Unknown,
+      headers: S.Unknown as any as S.Schema<HeaderMap>,
       body: /*@__PURE__*/ S.optional(S.Unknown),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
   )
 {
   declare readonly message: string;
-  declare readonly headers: unknown;
+  declare readonly headers: HeaderMap;
   declare readonly body?: unknown;
 }
 
@@ -54,14 +54,14 @@ export class CosmosNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<CosmosNotFound>()("CosmosNotFound", {
       message: S.String,
-      headers: S.Unknown,
+      headers: S.Unknown as any as S.Schema<HeaderMap>,
       body: /*@__PURE__*/ S.optional(S.Unknown),
     }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
   declare readonly message: string;
-  declare readonly headers: unknown;
+  declare readonly headers: HeaderMap;
   declare readonly body?: unknown;
 }
 
@@ -70,14 +70,14 @@ export class CosmosPreconditionFailed
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<CosmosPreconditionFailed>()("CosmosPreconditionFailed", {
       message: S.String,
-      headers: S.Unknown,
+      headers: S.Unknown as any as S.Schema<HeaderMap>,
       body: /*@__PURE__*/ S.optional(S.Unknown),
     }),
     [{ status: 412 }],
   )
 {
   declare readonly message: string;
-  declare readonly headers: unknown;
+  declare readonly headers: HeaderMap;
   declare readonly body?: unknown;
 }
 
@@ -86,14 +86,14 @@ export class CosmosRbacPermissionDenied
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<CosmosRbacPermissionDenied>()("CosmosRbacPermissionDenied", {
       message: S.String,
-      headers: S.Unknown,
+      headers: S.Unknown as any as S.Schema<HeaderMap>,
       body: /*@__PURE__*/ S.optional(S.Unknown),
     }).pipe(C.withAuthError),
     [{ status: 403, message: { includes: "does not have required RBAC permissions" } }],
   )
 {
   declare readonly message: string;
-  declare readonly headers: unknown;
+  declare readonly headers: HeaderMap;
   declare readonly body?: unknown;
 }
 
@@ -102,14 +102,14 @@ export class CosmosRequestEntityTooLarge
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<CosmosRequestEntityTooLarge>()("CosmosRequestEntityTooLarge", {
       message: S.String,
-      headers: S.Unknown,
+      headers: S.Unknown as any as S.Schema<HeaderMap>,
       body: /*@__PURE__*/ S.optional(S.Unknown),
     }).pipe(C.withBadRequestError),
     [{ status: 413 }],
   )
 {
   declare readonly message: string;
-  declare readonly headers: unknown;
+  declare readonly headers: HeaderMap;
   declare readonly body?: unknown;
 }
 
@@ -118,7 +118,7 @@ export class CosmosTooManyRequests
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<CosmosTooManyRequests>()("CosmosTooManyRequests", {
       message: S.String,
-      headers: S.Unknown,
+      headers: S.Unknown as any as S.Schema<HeaderMap>,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       retryAfter: /*@__PURE__*/ S.optional(S.Duration),
     }).pipe(C.withThrottlingError, C.withRetryableError),
@@ -126,7 +126,7 @@ export class CosmosTooManyRequests
   )
 {
   declare readonly message: string;
-  declare readonly headers: unknown;
+  declare readonly headers: HeaderMap;
   declare readonly body?: unknown;
   declare readonly retryAfter?: Duration.Duration;
 }
@@ -411,6 +411,7 @@ export interface UpsertDocumentResponse {
   /** The request's activity id. */
   activityId?: string | undefined;
 }
+export type HeaderMap = { [key: string]: string | undefined };
 export type CreateDocumentError =
   | CosmosNotFound
   | CosmosConflict

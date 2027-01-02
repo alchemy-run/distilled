@@ -824,7 +824,11 @@ export interface SdkSpec {
      * error envelope.
      */
     readonly defaultFields?: (prelude: Record<string, string>) => string[];
-    /** Field line for a declared member. Default: prelude-mapped schema. */
+    /**
+     * Field line for a declared member. Default: the prelude-mapped schema,
+     * or for a member that holds one of the model's shapes, that shape's type
+     * over an opaque schema (core copies the value from the body as is).
+     */
     readonly field?: (name: string, target: string) => string;
     /** Optional wrapper (e.g. matcher application) from the shape's traits. */
     readonly wrap?: (traits: Record<string, any>) => ((cls: string) => string) | undefined;
@@ -1023,6 +1027,12 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
     }
   }
   const errorBodyTargets = (id: string): string[] => errorBodies.get(id) ?? [];
+  const errorMemberTargets = (id: string): string[] =>
+    spec.errors?.field
+      ? []
+      : Object.values<{ target: string }>(shapes[id]?.members ?? {})
+          .map((m) => m.target)
+          .filter((target) => shapes[target] && prelude[local(target)] === undefined);
   const roots = [
     ...selected.flatMap((op) => [
       op.def.__input,
@@ -1030,6 +1040,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
       ...(streamWhenOf(op) ? [streamWhenOf(op)!.items] : []),
     ]),
     ...collectOpErrorIds(selected, shapes).flatMap(errorBodyTargets),
+    ...collectOpErrorIds(selected, shapes).flatMap(errorMemberTargets),
     ...extraRoots,
   ];
   const reachable = reachableFrom(shapes, roots, shapeDeps);
@@ -1478,7 +1489,12 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
     }
     const errorField =
       spec.errors?.field ??
-      ((mn: string, target: string) => `  ${tsKey(mn)}: ${prelude[local(target)] ?? "S.Unknown"},`);
+      ((mn: string, target: string) => {
+        const shape = emittedNames.has(local(target))
+          ? `S.Unknown as any as S.Schema<${tsRef(target)}>`
+          : "S.Unknown";
+        return `  ${tsKey(mn)}: ${prelude[local(target)] ?? shape},`;
+      });
     const fields =
       d.members && Object.keys(d.members).length
         ? Object.entries(d.members).map(([mn, m]: [string, any]) => errorField(mn, m.target))
