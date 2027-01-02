@@ -35,7 +35,7 @@ import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
 import { toBase64Url } from "./base64.ts";
 import * as Category from "./category.ts";
-import { Crypto } from "./crypto.ts";
+import { Crypto, hex } from "./crypto.ts";
 import * as Schema from "./schema-lite-typed.ts";
 import { SdkError } from "./sdk-error.ts";
 import { refreshing } from "./token-cache.ts";
@@ -44,10 +44,22 @@ import { refreshing } from "./token-cache.ts";
 export interface Provider {
   /** Used in error messages, e.g. `"X"`. */
   readonly name: string;
+  /**
+   * The authorization server's issuer identifier. `callback` refuses a
+   * redirect whose `iss` differs (RFC 9207), so a code from another server
+   * never reaches this token endpoint.
+   */
+  readonly issuer?: string;
+  /**
+   * `true` when the server always sends `iss` on its redirect (its metadata
+   * has `authorization_response_iss_parameter_supported`): `callback` then
+   * also refuses a redirect without one.
+   */
+  readonly requireIss?: boolean;
   readonly authorizationEndpoint: string;
   readonly tokenEndpoint: string;
-  /** RFC 7009. */
-  readonly revocationEndpoint: string;
+  /** RFC 7009. Without one, `revoke` only deletes the stored token. */
+  readonly revocationEndpoint?: string;
   /**
    * How the token requests authenticate a confidential client: HTTP Basic
    * (`client_secret_basic`, the default) or `client_id` and `client_secret`
@@ -60,6 +72,35 @@ export interface Provider {
   readonly clientCredentialsEndpoint?: string;
   /** RFC 8628. `deviceLogin` fails with `SdkError` for a provider without one. */
   readonly deviceAuthorizationEndpoint?: string;
+  /** `json` sends token, device and revoke requests as a JSON body. Defaults to a form body. */
+  readonly requestBody?: "form" | "json";
+  /**
+   * Reads the error of a token response that is not shaped like RFC 6749 §5.2
+   * (`{ error, error_description }`). A defined result fails the request,
+   * even on a 2xx; `undefined` falls back to the RFC shape.
+   */
+  readonly readError?: (
+    status: number,
+    body: Readonly<Record<string, unknown>>,
+  ) => { readonly code?: string; readonly message?: string } | undefined;
+  /** Error codes besides `invalid_grant` that mean the code or refresh token is dead. */
+  readonly invalidGrantCodes?: ReadonlyArray<string>;
+  /** String fields of the token response to keep in `Token.extra`, e.g. Questrade's `api_server`. */
+  readonly extraFields?: ReadonlyArray<string>;
+  /**
+   * Returns the part of a token response shaped like RFC 6749 §5.1, for a
+   * provider that nests it or names a field differently (Slack's
+   * `authed_user`). Defaults to the whole body.
+   */
+  readonly readToken?: (body: Readonly<Record<string, unknown>>) => Record<string, unknown>;
+  /** The name of the client ID parameter in the URL and every request body. Defaults to `client_id`. */
+  readonly clientIdParam?: string;
+  /** `false` sends no PKCE challenge or verifier, for a provider that refuses PKCE. Defaults to `true`. */
+  readonly pkce?: boolean;
+  /** How the PKCE challenge encodes its SHA-256. Defaults to `base64url` (RFC 7636). */
+  readonly codeChallengeEncoding?: "base64url" | "hex";
+  /** Parameters every token request sends, e.g. Shopify's `expiring: "1"`. */
+  readonly tokenParams?: Readonly<Record<string, string>>;
 }
 
 /** What `login` saves until the callback arrives. */
@@ -71,6 +112,8 @@ export interface Transaction {
   readonly scopes: ReadonlyArray<string>;
   /** SHA-256 of the `session` that `login` got, base64url. */
   readonly sessionHash?: string;
+  /** `LoginOptions.tokenParams`, sent again with the code and on every refresh. */
+  readonly tokenParams?: Readonly<Record<string, string>>;
   /** Epoch milliseconds. */
   readonly createdAt: number;
 }
@@ -83,6 +126,10 @@ export interface Token {
   /** Epoch milliseconds; absent when the provider did not say. */
   readonly expiresAt?: number;
   readonly scopes: ReadonlyArray<string>;
+  /** The token response's fields named in `Provider.extraFields`. A refresh keeps the old ones it doesn't resend. */
+  readonly extra?: Readonly<Record<string, string>>;
+  /** Parameters this token's refresh requests send again, from `LoginOptions.tokenParams`. */
+  readonly tokenParams?: Readonly<Record<string, string>>;
 }
 
 /** The store failed to read or write. Store implementations fail with it. */
@@ -108,6 +155,12 @@ export class AuthorizationFailed
 /** The callback's `state` matches no transaction of this browser: unknown, expired, already used, or forged. */
 export class UnknownState
   extends /*@__PURE__*/ Schema.TaggedError<UnknownState>()("UnknownState", {
+    message: Schema.String,
+  }).pipe(Category.withBadRequestError) {}
+
+/** The redirect's `iss` is not this provider's issuer, or is missing where the provider always sends it (RFC 9207). */
+export class IssuerMismatch
+  extends /*@__PURE__*/ Schema.TaggedError<IssuerMismatch>()("IssuerMismatch", {
     message: Schema.String,
   }).pipe(Category.withBadRequestError) {}
 
@@ -150,6 +203,7 @@ export interface DeviceLogin {
   readonly expiresAt: number;
   /** Seconds between polls. */
   readonly interval: number;
+  readonly tokenParams?: Readonly<Record<string, string>>;
 }
 
 export type DeviceLoginError = TokenRequestFailed | SdkError;
@@ -165,6 +219,7 @@ export type CallbackError =
   | AccessDenied
   | AuthorizationFailed
   | UnknownState
+  | IssuerMismatch
   | InvalidGrant
   | TokenRequestFailed
   | StoreError;
@@ -233,6 +288,8 @@ export interface LoginOptions {
   readonly session: string | null;
   /** More query parameters for the authorization URL, e.g. Google's `access_type: "offline"`. */
   readonly extraParams?: Readonly<Record<string, string>>;
+  /** Parameters the code exchange and every later refresh send, e.g. Whop's `company_id`. */
+  readonly tokenParams?: Readonly<Record<string, string>>;
 }
 
 export interface CallbackOptions {
@@ -278,6 +335,8 @@ export const make = <TS, KS, CS>(
   },
 ) => {
   const separator = provider.scopeSeparator ?? " ";
+  const clientIdParam = provider.clientIdParam ?? "client_id";
+  const pkce = provider.pkce !== false;
   const failed = (message: string, status?: number, code?: string) =>
     new TokenRequestFailed({
       message: `${provider.name} token request failed: ${message}`,
@@ -304,16 +363,20 @@ export const make = <TS, KS, CS>(
       const secretValue = Option.getOrUndefined(secret);
       const basic = secretValue !== undefined && provider.clientAuth !== "body";
       const form: Record<string, string> =
-        basic && clientSecret !== undefined ? params : { ...params, client_id: clientId };
+        basic && clientSecret !== undefined ? params : { ...params, [clientIdParam]: clientId };
       if (secretValue !== undefined && !basic) form.client_secret = Redacted.value(secretValue);
+      const request = HttpClientRequest.post(endpoint).pipe(
+        HttpClientRequest.acceptJson,
+        basic ? HttpClientRequest.basicAuth(clientId, secretValue) : (r) => r,
+      );
+      const withBody =
+        provider.requestBody === "json"
+          ? yield* HttpClientRequest.bodyJson(request, form).pipe(
+              Effect.mapError(() => failed("the request body could not be encoded as JSON")),
+            )
+          : HttpClientRequest.bodyUrlParams(request, form);
       const response = yield* client
-        .execute(
-          HttpClientRequest.post(endpoint).pipe(
-            HttpClientRequest.acceptJson,
-            basic ? HttpClientRequest.basicAuth(clientId, secretValue) : (r) => r,
-            HttpClientRequest.bodyUrlParams(form),
-          ),
-        )
+        .execute(withBody)
         .pipe(Effect.mapError((cause) => failed(cause.message)));
       const json = yield* response.json.pipe(
         Effect.mapError(() => failed("the response is not JSON", response.status)),
@@ -321,11 +384,18 @@ export const make = <TS, KS, CS>(
       const body: Record<string, unknown> =
         json !== null && typeof json === "object" ? (json as Record<string, unknown>) : {};
       const error = field(body, "error");
-      if (response.status < 200 || response.status >= 300 || error !== undefined) {
-        const message = field(body, "error_description") ?? error ?? `HTTP ${response.status}`;
-        return yield* error === "invalid_grant"
+      const failure =
+        provider.readError?.(response.status, body) ??
+        (response.status < 200 || response.status >= 300 || error !== undefined
+          ? { code: error, message: field(body, "error_description") }
+          : undefined);
+      if (failure !== undefined) {
+        const code = failure.code;
+        const message = failure.message ?? code ?? `HTTP ${response.status}`;
+        return yield* code === "invalid_grant" ||
+        (code !== undefined && provider.invalidGrantCodes?.includes(code) === true)
           ? new InvalidGrant({ message })
-          : failed(message, response.status, error);
+          : failed(message, response.status, code);
       }
       return { status: response.status, body };
     });
@@ -336,13 +406,20 @@ export const make = <TS, KS, CS>(
     previous: {
       readonly scopes: ReadonlyArray<string>;
       readonly refreshToken?: Redacted.Redacted<string>;
+      readonly extra?: Readonly<Record<string, string>>;
+      readonly tokenParams?: Readonly<Record<string, string>>;
     },
     endpoint: string = provider.tokenEndpoint,
     clientSecret?: Redacted.Redacted<string>,
   ): Effect.Effect<Token, InvalidGrant | TokenRequestFailed, HttpClient.HttpClient> =>
     Effect.gen(function* () {
-      const response = yield* post(endpoint, clientId, params, clientSecret);
-      const body = response.body;
+      const response = yield* post(
+        endpoint,
+        clientId,
+        { ...provider.tokenParams, ...previous.tokenParams, ...params },
+        clientSecret,
+      );
+      const body = provider.readToken?.(response.body) ?? response.body;
       const accessToken = field(body, "access_token");
       if (accessToken === undefined || accessToken === "") {
         return yield* failed("the response has no access_token", response.status);
@@ -351,6 +428,11 @@ export const make = <TS, KS, CS>(
       const scope = field(body, "scope");
       const expiresIn = typeof body.expires_in === "number" ? body.expires_in : undefined;
       const next = refreshToken !== undefined ? Redacted.make(refreshToken) : previous.refreshToken;
+      const extra: Record<string, string> = { ...previous.extra };
+      for (const name of provider.extraFields ?? []) {
+        const value = field(body, name) ?? field(response.body, name);
+        if (value !== undefined) extra[name] = value;
+      }
       return {
         clientId,
         accessToken: Redacted.make(accessToken),
@@ -358,12 +440,18 @@ export const make = <TS, KS, CS>(
         ...(expiresIn !== undefined ? { expiresAt: Date.now() + expiresIn * 1000 } : {}),
         scopes:
           scope !== undefined ? scope.split(separator).filter((s) => s !== "") : previous.scopes,
+        ...(Object.keys(extra).length > 0 ? { extra } : {}),
+        ...(previous.tokenParams !== undefined ? { tokenParams: previous.tokenParams } : {}),
       };
     });
 
-  const sha256 = (value: string, what: string): Effect.Effect<string, SdkError> =>
+  const sha256 = (
+    value: string,
+    what: string,
+    encode: (bytes: Uint8Array) => string = toBase64Url,
+  ): Effect.Effect<string, SdkError> =>
     Effect.flatMap(Crypto, (crypto) => crypto.sha256(value)).pipe(
-      Effect.map(toBase64Url),
+      Effect.map(encode),
       Effect.mapError(() => new SdkError({ message: `SHA-256 of ${what} failed` })),
     );
 
@@ -373,7 +461,11 @@ export const make = <TS, KS, CS>(
       const store = yield* services.TransactionStore;
       const state = randomToken(16);
       const verifier = randomToken(32);
-      const digest = yield* sha256(verifier, "the PKCE verifier");
+      const digest = yield* sha256(
+        verifier,
+        "the PKCE verifier",
+        provider.codeChallengeEncoding === "hex" ? hex : toBase64Url,
+      );
       const sessionHash =
         options.session === null ? undefined : yield* sha256(options.session, "the session");
       const transaction: Transaction = {
@@ -383,17 +475,17 @@ export const make = <TS, KS, CS>(
         redirectUri: options.redirectUri,
         scopes: options.scopes,
         ...(sessionHash !== undefined ? { sessionHash } : {}),
+        ...(options.tokenParams !== undefined ? { tokenParams: options.tokenParams } : {}),
         createdAt: Date.now(),
       };
       yield* store.set(state, transaction, TRANSACTION_TTL);
       const query = new URLSearchParams({
         response_type: "code",
-        client_id: options.clientId,
+        [clientIdParam]: options.clientId,
         redirect_uri: options.redirectUri,
         scope: options.scopes.join(separator),
         state,
-        code_challenge: digest,
-        code_challenge_method: "S256",
+        ...(pkce ? { code_challenge: digest, code_challenge_method: "S256" } : {}),
         ...options.extraParams,
       });
       return `${provider.authorizationEndpoint}?${query.toString()}`;
@@ -433,6 +525,19 @@ export const make = <TS, KS, CS>(
           message: "The callback comes from another browser session than the login",
         });
       }
+      const iss = params.get("iss");
+      if (
+        iss === null
+          ? provider.requireIss === true
+          : provider.issuer !== undefined && iss !== provider.issuer
+      ) {
+        return yield* new IssuerMismatch({
+          message:
+            iss === null
+              ? `The callback has no iss, and ${provider.name} always sends one`
+              : `The callback comes from ${iss}, not ${provider.name} (${provider.issuer})`,
+        });
+      }
       const error = params.get("error");
       if (error !== null) {
         const message = params.get("error_description") ?? error;
@@ -450,9 +555,12 @@ export const make = <TS, KS, CS>(
           grant_type: "authorization_code",
           code,
           redirect_uri: tx.redirectUri,
-          code_verifier: Redacted.value(tx.codeVerifier),
+          ...(pkce ? { code_verifier: Redacted.value(tx.codeVerifier) } : {}),
         },
-        { scopes: tx.scopes },
+        {
+          scopes: tx.scopes,
+          ...(tx.tokenParams !== undefined ? { tokenParams: tx.tokenParams } : {}),
+        },
       );
     });
 
@@ -465,8 +573,17 @@ export const make = <TS, KS, CS>(
    * and one refresh at a time (core `refreshing`). A refresh token that
    * another request already used fails with `invalid_grant`; the store is
    * then read again, and the token that request saved is used.
+   *
+   * With `scope`, the token is for that one API (Entra ID's
+   * `https://storage.azure.com/.default`): the refresh token of `key` is
+   * traded for it, the stored token keeps its own access token, and only a
+   * new refresh token is saved back.
    */
-  const token = (key: string): Effect.Effect<Token, TokenError, KS | HttpClient.HttpClient> => {
+  const token = (
+    key: string,
+    options?: { readonly scope?: string },
+  ): Effect.Effect<Token, TokenError, KS | HttpClient.HttpClient> => {
+    const scope = options?.scope;
     const signIn = () =>
       new SignInRequired({
         message: `No usable ${provider.name} token for this key: sign in again`,
@@ -476,22 +593,44 @@ export const make = <TS, KS, CS>(
       const stored = yield* store.get(key);
       if (Option.isNone(stored)) return yield* signIn();
       const current = stored.value;
-      if (fresh(current)) return current;
+      if (scope === undefined && fresh(current)) return current;
       if (current.refreshToken === undefined) return yield* signIn();
-      return yield* tokenRequest(
-        current.clientId,
-        { grant_type: "refresh_token", refresh_token: Redacted.value(current.refreshToken) },
-        current,
-      ).pipe(
-        Effect.tap((next) => store.set(key, next)),
-        Effect.catchTag("InvalidGrant", () =>
-          Effect.flatMap(store.get(key), (latest) =>
-            Option.isSome(latest) &&
-            !sameSecret(latest.value.refreshToken, current.refreshToken) &&
-            fresh(latest.value)
-              ? Effect.succeed(latest.value)
-              : Effect.fail(signIn()),
+      const refresh = (from: Token, refreshToken: Redacted.Redacted<string>) =>
+        tokenRequest(
+          from.clientId,
+          {
+            grant_type: "refresh_token",
+            refresh_token: Redacted.value(refreshToken),
+            ...(scope !== undefined ? { scope } : {}),
+          },
+          scope === undefined ? from : { ...from, scopes: [scope] },
+        ).pipe(
+          Effect.tap((next) =>
+            store.set(
+              key,
+              scope === undefined
+                ? next
+                : { ...from, refreshToken: next.refreshToken ?? refreshToken },
+            ),
           ),
+        );
+      return yield* refresh(current, current.refreshToken).pipe(
+        Effect.catchTag("InvalidGrant", () =>
+          Effect.flatMap(store.get(key), (latest) => {
+            if (
+              Option.isNone(latest) ||
+              latest.value.refreshToken === undefined ||
+              sameSecret(latest.value.refreshToken, current.refreshToken)
+            ) {
+              return Effect.fail(signIn());
+            }
+            if (scope === undefined) {
+              return fresh(latest.value) ? Effect.succeed(latest.value) : Effect.fail(signIn());
+            }
+            return refresh(latest.value, latest.value.refreshToken).pipe(
+              Effect.catchTag("InvalidGrant", () => Effect.fail(signIn())),
+            );
+          }),
         ),
       );
     });
@@ -506,7 +645,8 @@ export const make = <TS, KS, CS>(
    * Signs `key` out: revokes its refresh token and its access token at the
    * provider, then deletes them from the `TokenStore`. A key with no token
    * succeeds. When the provider can't be reached the token stays in the
-   * store, so the call can run again.
+   * store, so the call can run again. A provider without a revocation
+   * endpoint only deletes the stored token.
    */
   const revoke = (
     key: string,
@@ -516,8 +656,10 @@ export const make = <TS, KS, CS>(
       const stored = yield* store.get(key);
       if (Option.isNone(stored)) return;
       const current = stored.value;
+      const endpoint = provider.revocationEndpoint;
+      if (endpoint === undefined) return yield* store.delete(key);
       const revokeOne = (token: Redacted.Redacted<string>, hint: string) =>
-        post(provider.revocationEndpoint, current.clientId, {
+        post(endpoint, current.clientId, {
           token: Redacted.value(token),
           token_type_hint: hint,
         }).pipe(Effect.catchTag("InvalidGrant", () => Effect.void));
@@ -537,6 +679,8 @@ export const make = <TS, KS, CS>(
     readonly clientId: string;
     readonly clientSecret: Redacted.Redacted<string>;
     readonly scopes?: ReadonlyArray<string>;
+    /** More token request parameters, e.g. Auth0's `audience`. */
+    readonly tokenParams?: Readonly<Record<string, string>>;
   }): Effect.Effect<Token, InvalidGrant | TokenRequestFailed, HttpClient.HttpClient> => {
     const scopes = options.scopes ?? [];
     const mint = tokenRequest(
@@ -545,7 +689,10 @@ export const make = <TS, KS, CS>(
         grant_type: "client_credentials",
         ...(scopes.length > 0 ? { scope: scopes.join(separator) } : {}),
       },
-      { scopes },
+      {
+        scopes,
+        ...(options.tokenParams !== undefined ? { tokenParams: options.tokenParams } : {}),
+      },
       provider.clientCredentialsEndpoint ?? provider.tokenEndpoint,
       options.clientSecret,
     );
@@ -563,6 +710,10 @@ export const make = <TS, KS, CS>(
   const deviceLogin = (options: {
     readonly clientId: string;
     readonly scopes: ReadonlyArray<string>;
+    /** More device authorization parameters, e.g. Auth0's `audience`. */
+    readonly extraParams?: Readonly<Record<string, string>>;
+    /** Parameters every poll sends. */
+    readonly tokenParams?: Readonly<Record<string, string>>;
   }): Effect.Effect<DeviceLogin, DeviceLoginError, HttpClient.HttpClient> =>
     Effect.gen(function* () {
       const endpoint = provider.deviceAuthorizationEndpoint;
@@ -571,6 +722,7 @@ export const make = <TS, KS, CS>(
       }
       const response = yield* post(endpoint, options.clientId, {
         scope: options.scopes.join(separator),
+        ...options.extraParams,
       }).pipe(Effect.catchTag("InvalidGrant", (e) => Effect.fail(failed(e.message))));
       const body = response.body;
       const deviceCode = field(body, "device_code");
@@ -599,6 +751,7 @@ export const make = <TS, KS, CS>(
         ...(complete !== undefined ? { verificationUriComplete: complete } : {}),
         expiresAt: now + expiresIn * 1000,
         interval: typeof body.interval === "number" ? body.interval : 5,
+        ...(options.tokenParams !== undefined ? { tokenParams: options.tokenParams } : {}),
       };
     });
 
@@ -620,7 +773,10 @@ export const make = <TS, KS, CS>(
             grant_type: "urn:ietf:params:oauth:grant-type:device_code",
             device_code: Redacted.value(device.deviceCode),
           },
-          { scopes: device.scopes },
+          {
+            scopes: device.scopes,
+            ...(device.tokenParams !== undefined ? { tokenParams: device.tokenParams } : {}),
+          },
         ).pipe(
           Effect.catchTag("TokenRequestFailed", (e) => {
             switch (e.code) {
