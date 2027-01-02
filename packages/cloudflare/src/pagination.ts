@@ -9,6 +9,7 @@
 
 import * as Pagination from "@distilled.cloud/core/pagination";
 import * as Effect from "effect/Effect";
+import * as Equal from "effect/Equal";
 import * as S from "effect/Schema";
 import * as Stream from "effect/Stream";
 
@@ -84,7 +85,12 @@ const paginatePageByItems: Pagination.PaginationStrategy = (operation, input, pa
     return Pagination.missingPaginationConfig("Cloudflare page pagination requires an inputToken");
   }
 
-  type State = { page: number; seen: number; done: boolean };
+  type State = {
+    page: number;
+    seen: number;
+    previousItems?: readonly unknown[];
+    done: boolean;
+  };
   const startPage = typeof input[inputToken] === "number" ? (input[inputToken] as number) : 1;
   const requestedPageSize =
     pagination.pageSize && typeof input[pagination.pageSize] === "number"
@@ -112,6 +118,9 @@ const paginatePageByItems: Pagination.PaginationStrategy = (operation, input, pa
       ) {
         return undefined;
       }
+      if (state.previousItems !== undefined && Equal.equals(state.previousItems, items)) {
+        return undefined;
+      }
 
       const count = (items ?? []).length;
       const seen = state.seen + count;
@@ -124,7 +133,15 @@ const paginatePageByItems: Pagination.PaginationStrategy = (operation, input, pa
           count < perPage &&
           seen >= info.totalCount);
 
-      return [response, { page: state.page + 1, seen, done: count === 0 || lastPage }] as const;
+      return [
+        response,
+        {
+          page: state.page + 1,
+          seen,
+          previousItems: items,
+          done: count === 0 || lastPage,
+        },
+      ] as const;
     }),
   );
 };
