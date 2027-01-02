@@ -514,3 +514,93 @@ describe("provider quirks", () => {
     expect(store.tokens.has("user")).toBe(false);
   });
 });
+
+describe("more provider quirks", () => {
+  const stored: OAuth.Token = {
+    clientId: "client-1",
+    accessToken: Redacted.make("main"),
+    refreshToken: Redacted.make("rt-1"),
+    expiresAt: Date.now() + 3_600_000,
+    scopes: ["openid"],
+  };
+
+  test("a scoped token trades the refresh token and saves only the new refresh token", async () => {
+    const server = fakeServer(() => ({
+      status: 200,
+      json: { access_token: "storage", refresh_token: "rt-2", expires_in: 3600 },
+    }));
+    const store = memoryTokens();
+    store.tokens.set("user", stored);
+    const token = await oauth
+      .token("user", { scope: "https://storage.azure.com/.default" })
+      .pipe(Effect.provide([store.layer, server.layer]), Effect.runPromise);
+    expect(Redacted.value(token.accessToken)).toBe("storage");
+    expect(server.sent[0]!.body.get("scope")).toBe("https://storage.azure.com/.default");
+    const saved = store.tokens.get("user")!;
+    expect(Redacted.value(saved.accessToken)).toBe("main");
+    expect(Redacted.value(saved.refreshToken!)).toBe("rt-2");
+  });
+
+  const renamed = OAuth.make(
+    {
+      name: "Renamed",
+      authorizationEndpoint: "https://auth.example/authorize",
+      tokenEndpoint: "https://auth.example/token",
+      clientIdParam: "client_key",
+      codeChallengeEncoding: "hex",
+      tokenParams: { expiring: "1" },
+      readToken: (body) => (body.authed_user ?? {}) as Record<string, unknown>,
+    },
+    { TransactionStore, TokenStore, ClientSecret },
+  );
+
+  test("a renamed client ID, a hex challenge, a nested token and token parameters", async () => {
+    const server = fakeServer(() => ({
+      status: 200,
+      json: {
+        ok: true,
+        access_token: "bot",
+        authed_user: { access_token: "user", refresh_token: "rt" },
+      },
+    }));
+    const token = await Effect.gen(function* () {
+      const url = new URL(
+        yield* renamed.login({ ...options, tokenParams: { company_id: "biz_1" } }),
+      );
+      expect(url.searchParams.get("client_key")).toBe("client-1");
+      expect(url.searchParams.get("client_id")).toBeNull();
+      expect(url.searchParams.get("code_challenge")).toMatch(/^[0-9a-f]{64}$/);
+      return yield* renamed.callback(`/callback?code=c&state=${url.searchParams.get("state")}`);
+    }).pipe(
+      Effect.provide([Layer.sync(TransactionStore, OAuth.memoryTransactionStore), server.layer]),
+      Effect.runPromise,
+    );
+    expect(Redacted.value(token.accessToken)).toBe("user");
+    expect(token.tokenParams).toEqual({ company_id: "biz_1" });
+    const body = Object.fromEntries(server.sent[0]!.body);
+    expect(body).toMatchObject({ client_key: "client-1", expiring: "1", company_id: "biz_1" });
+    expect(body.client_id).toBeUndefined();
+  });
+
+  test("pkce: false sends no challenge and no verifier", async () => {
+    const noPkce = OAuth.make(
+      {
+        name: "NoPkce",
+        authorizationEndpoint: "https://auth.example/authorize",
+        tokenEndpoint: "https://auth.example/token",
+        pkce: false,
+      },
+      { TransactionStore, TokenStore, ClientSecret },
+    );
+    const server = fakeServer(() => ({ status: 200, json: { access_token: "at" } }));
+    await Effect.gen(function* () {
+      const url = new URL(yield* noPkce.login(options));
+      expect(url.searchParams.get("code_challenge")).toBeNull();
+      yield* noPkce.callback(`/callback?code=c&state=${url.searchParams.get("state")}`);
+    }).pipe(
+      Effect.provide([Layer.sync(TransactionStore, OAuth.memoryTransactionStore), server.layer]),
+      Effect.runPromise,
+    );
+    expect(server.sent[0]!.body.get("code_verifier")).toBeNull();
+  });
+});
