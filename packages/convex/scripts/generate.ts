@@ -22,6 +22,7 @@ import { JSON_PRELUDE, TS_JSON_PRELUDE } from "@distilled.cloud/dev/codegen/prel
 const SENSITIVE_TRAIT = "smithy.api#sensitive";
 const PAGINATED_TRAIT = "smithy.api#paginated";
 const KEY_DICTIONARY_TRAIT = "com.convex.protocols#keyDictionary";
+const BOOLEAN_LITERAL_TRAIT = "com.convex.sync#booleanLiteral";
 
 /** The protocol each service's operations run on, by Smithy namespace. */
 const PROTOCOLS: Record<string, string> = {
@@ -186,7 +187,7 @@ runGeneratorCli({
         connection: "SyncConnection",
         commonErrorType: "SyncError",
         from: "../sync-protocol.ts",
-        sourceNote: ".generated-specs (manual-specs/sync.messages.json)",
+        sourceNote: ".generated-specs (specs/spec-mirror-convex/specs/sync-protocol.ts)",
       });
       return {
         ...spec,
@@ -194,7 +195,8 @@ runGeneratorCli({
         union: undefined,
         unionStyle: "untagged",
         // An unknown tag must not match a union member just because its fields fit.
-        memberSchema: ({ target }) => {
+        memberSchema: ({ target, traits }) => {
+          if (BOOLEAN_LITERAL_TRAIT in traits) return `S.Literal(${traits[BOOLEAN_LITERAL_TRAIT]})`;
           const shape = model.shapes[target];
           if (shape?.type !== "enum") return;
           const keys = Object.keys(shape.members);
@@ -202,6 +204,8 @@ runGeneratorCli({
           const value = shape.members[keys[0]!].traits?.["smithy.api#enumValue"];
           if (typeof value === "string") return `S.Literal(${JSON.stringify(value)})`;
         },
+        memberTsType: ({ traits }) =>
+          BOOLEAN_LITERAL_TRAIT in traits ? String(traits[BOOLEAN_LITERAL_TRAIT]) : undefined,
         postProcess: (code: string) => spec.postProcess!(messages.postProcess(code)),
       };
     }

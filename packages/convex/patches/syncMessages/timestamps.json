@@ -1,0 +1,15 @@
+{
+  "description": "protocol.ts types both timestamps as a Long, which longToU64 writes as base64 of a little-endian uint64.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.sync#MutationSuccess/members/ts/traits/smithy.api#documentation",
+      "value": "Commit timestamp as a base64-encoded little-endian uint64. After decoding both timestamps, the stream has caught up when endVersion.ts reaches or exceeds this value."
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.convex.sync#StateVersion/members/ts/traits/smithy.api#documentation",
+      "value": "State timestamp as a base64-encoded little-endian uint64. Decode to bigint before comparing."
+    }
+  ]
+}

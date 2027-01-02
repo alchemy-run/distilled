@@ -8,7 +8,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.convex.sync#UserAuthentication/members/value/traits/smithy.api#sensitive",
+      "path": "/shapes/com.convex.sync#AuthenticateUser/members/value/traits/smithy.api#sensitive",
       "value": {}
     }
   ]

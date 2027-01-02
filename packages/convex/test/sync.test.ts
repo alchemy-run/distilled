@@ -250,7 +250,15 @@ test("an unread transition stream fails only that reader, not pending or later c
   peer.send = (frame) => {
     const { requestId, type } = JSON.parse(String(frame));
     if (type === "Connect") return;
-    peer.receive({ type: type + "Response", requestId, result: null, success: true, logLines: [] });
+    const ts = type === "Mutation" ? { ts: initial.ts } : {};
+    peer.receive({
+      type: type + "Response",
+      requestId,
+      result: null,
+      success: true,
+      logLines: [],
+      ...ts,
+    });
     peer.receive({ ...transition, endVersion: initial });
   };
   await Effect.runPromise(
@@ -267,7 +275,7 @@ test("an unread transition stream fails only that reader, not pending or later c
   );
 });
 
-test("invalid replies identify the field without printing its value", async () => {
+test("invalid replies identify the call without printing their values", async () => {
   const peer = new Peer();
   peer.send = (frame) => {
     const { requestId, type } = JSON.parse(String(frame));
@@ -284,7 +292,7 @@ test("invalid replies identify the field without printing its value", async () =
     session(peer, Effect.flip(Sync.action({ udfPath: "todos:export", args: [] }))),
   );
   expect(error.reason).toBe("InvalidMessage");
-  expect(error.message).toContain("logLines");
+  expect(error.message).toContain("Convex Action");
   expect(error.message).not.toContain("private");
 });
 

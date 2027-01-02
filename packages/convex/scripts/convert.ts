@@ -3,7 +3,7 @@
  * convert — turn Convex's HTTP and WebSocket specs into Smithy JSON models.
  *
  * Uses the platform, CLI and dashboard documents in the Convex mirror
- * and the sync message definitions in manual-specs/sync.messages.json.
+ * and the sync protocol types of its official client (see protocol-to-messages.ts).
  *
  * Each API becomes one service, because each has its own base URL and
  * auth scheme (see src/protocol.ts). Patches live in `patches/<model>/` and
@@ -26,6 +26,7 @@ import { convertOpenApiToSmithy } from "@distilled.cloud/dev/codegen/openapi";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
 import { finalizeConvert } from "@distilled.cloud/dev/codegen/patches";
 import { resolveSpecPath } from "@distilled.cloud/dev/codegen/spec-path";
+import { protocolToMessages } from "./protocol-to-messages.ts";
 
 /** Convex's `beta` tag on an operation. */
 const isBeta = (op: Record<string, any>): boolean =>
@@ -167,13 +168,20 @@ writeModel(adminPath, admin);
 
 // The bundler imports generated services through the package wildcard. Keep the
 // message module distinct from the session exported at `unstable/sync`.
-const sync = readFileSync(root + "/manual-specs/sync.messages.json", "utf8");
-writeModel(
-  root + "/.generated-specs/syncMessages.json",
-  convertMessagesToSmithy(JSON.parse(sync), {
-    namespace: "com.convex.sync",
-    serviceName: "ConvexSync",
-    unstableOperation: () => true,
-  }),
-);
+const protocol = resolveSpecPath(root, "specs/spec-mirror-convex/specs/sync-protocol.ts");
+const messages = protocolToMessages(readFileSync(protocol, "utf8"));
+const sync = convertMessagesToSmithy(messages, {
+  namespace: "com.convex.sync",
+  serviceName: "ConvexSync",
+  unstableOperation: () => true,
+});
+// The shared converter reads `success: true` as any boolean, so a reply would not narrow on it.
+for (const [name, schema] of Object.entries<any>(messages.schemas ?? {})) {
+  for (const [member, { type, enum: values }] of Object.entries<any>(schema.properties)) {
+    if (type !== "boolean" || values === undefined) continue;
+    const target = sync.shapes[`com.convex.sync#${name}`].members[member];
+    target.traits = { ...target.traits, "com.convex.sync#booleanLiteral": values[0] };
+  }
+}
+writeModel(root + "/.generated-specs/syncMessages.json", sync);
 await finalizeConvert({ root, operationNaming: "as-is" });
