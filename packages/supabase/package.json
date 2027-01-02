@@ -52,6 +52,12 @@
       "worker": "./src/protocol.ts",
       "default": "./lib/protocol.js"
     },
+    "./OAuth": {
+      "types": "./lib/oauth.d.ts",
+      "bun": "./src/oauth.ts",
+      "worker": "./src/oauth.ts",
+      "default": "./lib/oauth.js"
+    },
     "./Operations": {
       "types": "./lib/services/supabase.d.ts",
       "bun": "./src/services/supabase.ts",
