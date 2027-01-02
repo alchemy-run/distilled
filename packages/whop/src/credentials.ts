@@ -14,12 +14,15 @@
  *
  * All three go in the same header, so the SDK does not distinguish them. Keep
  * them server-side: none belong in browser code, a mobile app, or a repo.
+ * `WhopOAuth.credentials` (`@distilled.cloud/whop/OAuth`) signs a user in and
+ * refreshes their OAuth token.
  *
  * @see https://docs.whop.com/developer/api/getting-started
  */
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import type { TokenError } from "@distilled.cloud/core/oauth";
 import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -56,8 +59,11 @@ export interface Config {
   readonly apiVersionDate: string;
 }
 
+/** `WhopOAuth.credentials` fails with `TokenError` when it can't get or refresh the user's token. */
 export class Credentials
-  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()("WhopCredentials") {}
+  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config, TokenError>>()(
+    "WhopCredentials",
+  ) {}
 
 /** Base URL and version pin of the operations that send no credentials; every credentials layer sets it. */
 export const ApiEndpoint = /*@__PURE__*/ Context.Reference<Effect.Effect<Omit<Config, "apiKey">>>(
