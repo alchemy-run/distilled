@@ -310,11 +310,10 @@ const oauth = /*@__PURE__*/ OAuth.make(
     name: "GitHub",
     authorizationEndpoint: `${DEFAULT_WEB_BASE_URL}/login/oauth/authorize`,
     tokenEndpoint: `${DEFAULT_WEB_BASE_URL}/login/oauth/access_token`,
-    // GitHub has no RFC 7009 endpoint, so this module exports no `revoke`.
-    revocationEndpoint: "",
     deviceAuthorizationEndpoint: `${DEFAULT_WEB_BASE_URL}/login/device/code`,
     clientAuth: "body",
     scopeSeparator: ",",
+    invalidGrantCodes: ["bad_refresh_token"],
   },
   { TransactionStore, TokenStore, ClientSecret },
 );
@@ -356,16 +355,6 @@ export const credentials = (options: {
     Effect.map(Effect.context<TokenStore | HttpClient.HttpClient>(), (context) =>
       token.pipe(
         Effect.map((t) => ({ token: t.accessToken, apiBaseUrl: DEFAULT_API_BASE_URL, userAgent })),
-        // GitHub answers a used or expired refresh token with `bad_refresh_token`, not `invalid_grant`.
-        Effect.catchTag("TokenRequestFailed", (e) =>
-          Effect.fail(
-            e.code === "bad_refresh_token"
-              ? new OAuth.SignInRequired({
-                  message: `GitHub refused the refresh token: ${e.message}`,
-                })
-              : e,
-          ),
-        ),
         Effect.provide(context),
       ),
     ),
