@@ -10,13 +10,14 @@
  *
  * `PINTEREST_ACCESS_TOKEN` holds the token; `PINTEREST_BASE_URL` points at
  * another API host, such as {@link SANDBOX_BASE_URL} for an app on trial
- * access. An access token expires (after 30 days): a caller that refreshes
- * it provides its own `Credentials` layer, whose effect runs on every
- * request.
+ * access. An access token expires (after 30 days):
+ * `PinterestOAuth.credentials` (`@distilled.cloud/pinterest/OAuth`)
+ * refreshes it.
  */
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import type { TokenError } from "@distilled.cloud/core/oauth";
 import { originFromConfig } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -36,8 +37,9 @@ export interface Config {
   readonly baseUrl: string;
 }
 
+/** `PinterestOAuth.credentials` fails with `TokenError` when it can't get or refresh the user's token. */
 export class Credentials
-  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()(
+  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config, TokenError>>()(
     "PinterestCredentials",
   ) {}
 
