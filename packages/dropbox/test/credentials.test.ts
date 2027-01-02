@@ -155,7 +155,7 @@ describe("refresh-token credentials", () => {
     const recovered = await Effect.runPromise(resolve);
 
     expect(error._tag).toBe("TokenRequestFailed");
-    expect(error.status).toBe(400);
+    expect("status" in error && error.status).toBe(400);
     expect(error.message).toContain("refresh token is invalid or revoked");
     for (const secret of [APP_SECRET, REFRESH_TOKEN]) {
       expect(error.message).not.toContain(secret);
