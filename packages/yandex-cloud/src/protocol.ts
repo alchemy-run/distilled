@@ -16,6 +16,13 @@
  *             gRPC code, mapped to the operation's error classes by HTTP
  *             status, then core's status classes, then
  *             {@link UnknownYandexCloudError}.
+ *
+ * An RPC with no REST route (YDB's access bindings and the other gRPC-only
+ * RPCs) is generated at its gRPC method path
+ * (`POST /yandex.cloud.ydb.v1.DatabaseService/ListAccessBindings`) and sent by
+ * `YandexCloudGrpcProtocol` (`./protocol-grpc.ts`) as binary gRPC to the same
+ * host. It lives in its own module so only the modules with such an operation
+ * bundle the protobuf codec and the descriptor table.
  */
 
 import type { ErrorOf } from "@distilled.cloud/core/protocol";
@@ -35,6 +42,7 @@ import {
   YandexCloudParseError,
   type YandexCloudServiceError,
 } from "./errors.ts";
+import type { YandexCloudGrpcProtocol } from "./protocol-grpc.ts";
 
 /**
  * What every generated Yandex Cloud operation fails with besides its own
@@ -43,7 +51,9 @@ import {
  */
 export type YandexCloudOpError =
   | YandexCloudServiceError
-  | ErrorOf<typeof YandexCloudProtocol | typeof YandexCloudPublicProtocol>;
+  | ErrorOf<
+      typeof YandexCloudProtocol | typeof YandexCloudPublicProtocol | typeof YandexCloudGrpcProtocol
+    >;
 
 /** Context (requirements) shared by every generated Yandex Cloud operation. */
 export type YandexCloudOpContext = Credentials | HttpClient.HttpClient;
@@ -51,7 +61,8 @@ export type YandexCloudOpContext = Credentials | HttpClient.HttpClient;
 /** Context of `createIamToken`, which sends no credentials. */
 export type YandexCloudPublicOpContext = HttpClient.HttpClient;
 
-const operationHost = (target: {
+/** `https://<server>` of the operation, shared with `./protocol-grpc.ts`. */
+export const operationHost = (target: {
   readonly uri: string;
   readonly method: string;
   readonly server?: string | undefined;
@@ -64,7 +75,8 @@ const operationHost = (target: {
         }),
       );
 
-const failures = {
+/** The unknown and parse errors, shared with `./protocol-grpc.ts`. */
+export const failures = {
   unknownError: (info: RestErrorInfo) => new UnknownYandexCloudError(unknownErrorProps(info)),
   parseError: ({ body, cause }: RestParseErrorInfo) => new YandexCloudParseError({ body, cause }),
 };

@@ -5,6 +5,7 @@ import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { YandexCloudServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
+import { YandexCloudGrpcProtocol } from "../protocol-grpc.ts";
 import {
   YandexCloudProtocol,
   type YandexCloudOpError,
@@ -814,6 +815,32 @@ export interface UpdateAccessBindingsResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
+export interface UpdateServerRequest {
+  /** The server object to be updated */
+  server?: Server | undefined;
+  /** Field mask that specifies which fields of the Server resource are going to be updated. */
+  updateMask?: string | undefined;
+}
+export interface UpdateServerResponse {
+  /** ID of the operation. */
+  id: string;
+  /** Description of the operation. 0-256 characters long. */
+  description: string;
+  /** Creation timestamp. */
+  createdAt?: string | undefined;
+  /** ID of the user or service account who initiated the operation. */
+  createdBy: string;
+  /** The time when the Operation resource was last modified. */
+  modifiedAt?: string | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done: boolean;
+  /** Service-specific metadata associated with the operation. It typically contains the ID of the target resource that the operation is performed on. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: unknown | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
+  /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
+  response?: unknown | undefined;
+}
 export type BatchCreateServersError = YandexCloudOpError;
 /** Creates multiple servers in the specified folder. (-- api-linter: yc::1702::method-no-resource=disabled --) */
 export const batchCreateServers: API.OperationMethod<
@@ -858,7 +885,7 @@ export const deleteServer: API.OperationMethod<
   DeleteServerError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<DeleteServerRequest>,
+  input: __S(384, __c12, 0) as any as S.Schema<DeleteServerRequest>,
   output: __S(34, __c1, 2) as any as S.Schema<DeleteServerResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -876,8 +903,8 @@ export const getServer: API.OperationMethod<
   GetServerError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<GetServerRequest>,
-  output: __S(385, __c12, 1) as any as S.Schema<GetServerResponse>,
+  input: __S(416, __c13, 0) as any as S.Schema<GetServerRequest>,
+  output: __S(417, __c13, 1) as any as S.Schema<GetServerResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
   protocol: YandexCloudProtocol,
@@ -896,8 +923,8 @@ export const listAccessBindings: API.PaginatedOperationMethod<
   AccessBinding
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(416, __c13, 0) as any as S.Schema<ListAccessBindingsRequest>,
-    output: __S(417, __c13, 1) as any as S.Schema<ListAccessBindingsResponse>,
+    input: __S(448, __c14, 0) as any as S.Schema<ListAccessBindingsRequest>,
+    output: __S(449, __c14, 1) as any as S.Schema<ListAccessBindingsResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -924,8 +951,8 @@ export const listServerOperations: API.PaginatedOperationMethod<
   Operation
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(512, __c16, 0) as any as S.Schema<ListServerOperationsRequest>,
-    output: __S(514, __c16, 2) as any as S.Schema<ListServerOperationsResponse>,
+    input: __S(544, __c17, 0) as any as S.Schema<ListServerOperationsRequest>,
+    output: __S(546, __c17, 2) as any as S.Schema<ListServerOperationsResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -952,8 +979,8 @@ export const listServers: API.PaginatedOperationMethod<
   Server
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(544, __c17, 0) as any as S.Schema<ListServersRequest>,
-    output: __S(546, __c17, 2) as any as S.Schema<ListServersResponse>,
+    input: __S(576, __c18, 0) as any as S.Schema<ListServersRequest>,
+    output: __S(578, __c18, 2) as any as S.Schema<ListServersResponse>,
     errors: [],
     serviceErrors: YandexCloudServiceErrors,
     protocol: YandexCloudProtocol,
@@ -978,7 +1005,7 @@ export const powerOffServer: API.OperationMethod<
   PowerOffServerError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<PowerOffServerRequest>,
+  input: __S(608, __c19, 0) as any as S.Schema<PowerOffServerRequest>,
   output: __S(34, __c1, 2) as any as S.Schema<PowerOffServerResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -996,7 +1023,7 @@ export const powerOnServer: API.OperationMethod<
   PowerOnServerError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<PowerOnServerRequest>,
+  input: __S(640, __c20, 0) as any as S.Schema<PowerOnServerRequest>,
   output: __S(34, __c1, 2) as any as S.Schema<PowerOnServerResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -1014,7 +1041,7 @@ export const rebootServer: API.OperationMethod<
   RebootServerError,
   YandexCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<RebootServerRequest>,
+  input: __S(672, __c21, 0) as any as S.Schema<RebootServerRequest>,
   output: __S(34, __c1, 2) as any as S.Schema<RebootServerResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
@@ -1114,6 +1141,24 @@ export const updateAccessBindings: API.OperationMethod<
   span: "UpdateAccessBindings",
 }));
 
+export type UpdateServerError = YandexCloudOpError;
+/** Updates the specified server. (-- api-linter: yc::1702::method-no-resource=disabled --) */
+export const updateServer: API.OperationMethod<
+  UpdateServerRequest,
+  UpdateServerResponse,
+  UpdateServerError,
+  YandexCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(352, __c11, 0) as any as S.Schema<UpdateServerRequest>,
+  output: __S(34, __c1, 2) as any as S.Schema<UpdateServerResponse>,
+  errors: [],
+  serviceErrors: YandexCloudServiceErrors,
+  protocol: YandexCloudGrpcProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateServer",
+}));
+
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
   switch (j) {
@@ -1175,6 +1220,73 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          secretId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          versionId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          key: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+        }),
+      ).annotate({ identifier: "LockboxSecret" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("STORAGE_PARTITION_TYPE_UNSPECIFIED"),
+          ),
+          sizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          mountPoint: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+        }),
+      ).annotate({ identifier: "StoragePartition" });
+    case 2:
+      return S.Array(__S(65, __c2, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("DISK_DRIVE_TYPE_UNSPECIFIED")),
+          sizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+        }),
+      ).annotate({ identifier: "Disk" });
+    case 4:
+      return S.Array(__S(67, __c2, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("RAID_TYPE_UNSPECIFIED")),
+          disks: S.optional(__S(68, __c2, 4)).pipe(S.withDecodingDefaultKey([])),
+        }),
+      ).annotate({ identifier: "Raid" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          partitions: S.optional(__S(66, __c2, 2)).pipe(S.withDecodingDefaultKey([])),
+          disk: S.optional(__S(67, __c2, 3)),
+          raid: S.optional(__S(69, __c2, 5)),
+        }),
+      ).annotate({ identifier: "Storage" });
+    case 7:
+      return S.Array(__S(70, __c2, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          imageId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          sshPublicKey: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          sshPublicKeyText: S.optional(S.String),
+          userSshId: S.optional(S.String),
+          passwordPlainText: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          passwordLockboxSecret: S.optional(__S(64, __c2, 0).pipe(T.SensitiveValue({}))),
+          storages: S.optional(__S(71, __c2, 7)).pipe(S.withDecodingDefaultKey([])),
+        }),
+      ).annotate({ identifier: "OsSettings" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
       return S.Array(S.String);
     case 1:
       return S.suspend(() =>
@@ -1185,14 +1297,14 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "VLANSubinterface" });
     case 2:
-      return S.Array(__S(65, __c2, 1));
+      return S.Array(__S(97, __c3, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           nativeSubnetId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           ipAddress: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           macLimit: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(S.withDecodingDefaultKey("0")),
-          vlanSubinterfaces: S.optional(__S(66, __c2, 2)).pipe(S.withDecodingDefaultKey([])),
+          vlanSubinterfaces: S.optional(__S(98, __c3, 2)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "PrivateNetworkInterface" });
     case 4:
@@ -1218,8 +1330,8 @@ function __c2(j: number): any {
           internetTrafficPlan: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("INTERNET_TRAFFIC_PLAN_UNSPECIFIED"),
           ),
-          nativeSubnet: S.optional(__S(68, __c2, 4)),
-          newNativeSubnet: S.optional(__S(69, __c2, 5)),
+          nativeSubnet: S.optional(__S(100, __c3, 4)),
+          newNativeSubnet: S.optional(__S(101, __c3, 5)),
         }),
       ).annotate({ identifier: "PublicNetworkInterface" });
     case 7:
@@ -1227,14 +1339,14 @@ function __c2(j: number): any {
         S.Struct({
           networkInterfaceId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           macAddress: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          lagMacAddresses: S.optional(__S(64, __c2, 0)).pipe(S.withDecodingDefaultKey([])),
-          privateInterface: S.optional(__S(67, __c2, 3)),
-          publicInterface: S.optional(__S(70, __c2, 6)),
+          lagMacAddresses: S.optional(__S(96, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
+          privateInterface: S.optional(__S(99, __c3, 3)),
+          publicInterface: S.optional(__S(102, __c3, 6)),
           configurationNetworkInterfaceId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "NetworkInterface" });
     case 8:
-      return S.Array(__S(71, __c2, 7));
+      return S.Array(__S(103, __c3, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -1262,7 +1374,7 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "DiskDriveConfiguration" });
     case 11:
-      return S.Array(__S(74, __c2, 10));
+      return S.Array(__S(106, __c3, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
@@ -1291,24 +1403,24 @@ function __c2(j: number): any {
           linkSpeedGbps: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
             S.withDecodingDefaultKey("0"),
           ),
-          availableModes: S.optional(__S(77, __c2, 13)).pipe(S.withDecodingDefaultKey([])),
-          mcLagOptions: S.optional(__S(78, __c2, 14)),
+          availableModes: S.optional(__S(109, __c3, 13)).pipe(S.withDecodingDefaultKey([])),
+          mcLagOptions: S.optional(__S(110, __c3, 14)),
           mainMode: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("INTERFACE_MODE_UNSPECIFIED"),
           ),
         }),
       ).annotate({ identifier: "ConfigurationNetworkInterface" });
     case 16:
-      return S.Array(__S(79, __c2, 15));
+      return S.Array(__S(111, __c3, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
           configurationId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          cpu: S.optional(__S(73, __c2, 9)),
-          diskDrives: S.optional(__S(75, __c2, 11)).pipe(S.withDecodingDefaultKey([])),
-          ram: S.optional(__S(76, __c2, 12)),
-          networkInterfaces: S.optional(__S(80, __c2, 16)).pipe(S.withDecodingDefaultKey([])),
+          cpu: S.optional(__S(105, __c3, 9)),
+          diskDrives: S.optional(__S(107, __c3, 11)).pipe(S.withDecodingDefaultKey([])),
+          ram: S.optional(__S(108, __c3, 12)),
+          networkInterfaces: S.optional(__S(112, __c3, 16)).pipe(S.withDecodingDefaultKey([])),
           mountingAvailability: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("MOUNTING_AVAILABILITY_UNSPECIFIED"),
           ),
@@ -1323,73 +1435,6 @@ function __c2(j: number): any {
       return S.Record(S.String, S.String);
   }
 }
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          secretId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          versionId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          key: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-        }),
-      ).annotate({ identifier: "LockboxSecret" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String).pipe(
-            S.withDecodingDefaultKey("STORAGE_PARTITION_TYPE_UNSPECIFIED"),
-          ),
-          sizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
-            S.withDecodingDefaultKey("0"),
-          ),
-          mountPoint: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-        }),
-      ).annotate({ identifier: "StoragePartition" });
-    case 2:
-      return S.Array(__S(97, __c3, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("DISK_DRIVE_TYPE_UNSPECIFIED")),
-          sizeBytes: S.optional(S.BigInt.pipe(T.BigIntString())).pipe(
-            S.withDecodingDefaultKey("0"),
-          ),
-        }),
-      ).annotate({ identifier: "Disk" });
-    case 4:
-      return S.Array(__S(99, __c3, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("RAID_TYPE_UNSPECIFIED")),
-          disks: S.optional(__S(100, __c3, 4)).pipe(S.withDecodingDefaultKey([])),
-        }),
-      ).annotate({ identifier: "Raid" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          partitions: S.optional(__S(98, __c3, 2)).pipe(S.withDecodingDefaultKey([])),
-          disk: S.optional(__S(99, __c3, 3)),
-          raid: S.optional(__S(101, __c3, 5)),
-        }),
-      ).annotate({ identifier: "Storage" });
-    case 7:
-      return S.Array(__S(102, __c3, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          imageId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          sshPublicKey: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          sshPublicKeyText: S.optional(S.String),
-          userSshId: S.optional(S.String),
-          passwordPlainText: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          passwordLockboxSecret: S.optional(__S(96, __c3, 0).pipe(T.SensitiveValue({}))),
-          storages: S.optional(__S(103, __c3, 7)).pipe(S.withDecodingDefaultKey([])),
-        }),
-      ).annotate({ identifier: "OsSettings" });
-  }
-}
 function __c4(j: number): any {
   switch (j) {
     case 0:
@@ -1402,21 +1447,21 @@ function __c4(j: number): any {
           description: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           hardwarePoolId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           state: S.optional(S.String).pipe(S.withDecodingDefaultKey("STATE_UNSPECIFIED")),
-          osSettings: S.optional(__S(104, __c3, 8)),
+          osSettings: S.optional(__S(72, __c2, 8)),
           rentalPeriodStartTime: S.optional(S.String),
           rentalPeriodId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           nextRentalPeriodId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           rentalPeriodEndTime: S.optional(S.String),
-          networkInterfaces: S.optional(__S(72, __c2, 8)).pipe(S.withDecodingDefaultKey([])),
+          networkInterfaces: S.optional(__S(104, __c3, 8)).pipe(S.withDecodingDefaultKey([])),
           prolongationState: S.optional(S.String).pipe(
             S.withDecodingDefaultKey("PROLONGATION_STATE_UNSPECIFIED"),
           ),
-          disks: S.optional(__S(100, __c3, 4)).pipe(S.withDecodingDefaultKey([])),
-          customConfiguration: S.optional(__S(81, __c2, 17)),
+          disks: S.optional(__S(68, __c2, 4)).pipe(S.withDecodingDefaultKey([])),
+          customConfiguration: S.optional(__S(113, __c3, 17)),
           stockConfigurationId: S.optional(S.String),
           createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
-          annotations: S.optional(__S(82, __c2, 18)).pipe(S.withDecodingDefaultKey({})),
+          annotations: S.optional(__S(114, __c3, 18)).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "Server" });
   }
@@ -1448,7 +1493,7 @@ function __c6(j: number): any {
           cloudId: S.String.pipe(T.Label()),
           folderId: S.String.pipe(T.Label()),
           serverId: S.String.pipe(T.Label()),
-          osSettings: S.optional(__S(104, __c3, 8)),
+          osSettings: S.optional(__S(72, __c2, 8)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1486,7 +1531,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resourceId: S.String.pipe(T.Label()),
-          accessBindings: S.optional(__S(448, __c14, 0)),
+          accessBindings: S.optional(__S(480, __c15, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1521,7 +1566,7 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          accessBinding: S.optional(__S(481, __c15, 1)),
+          accessBinding: S.optional(__S(513, __c16, 1)),
         }),
       ).annotate({ identifier: "AccessBindingDelta" });
     case 1:
@@ -1547,6 +1592,24 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          server: S.optional(__S(128, __c4, 0)),
+          updateMask: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/yandex.cloud.baremetal.v2.ServerService/UpdateServer",
+            code: 200,
+            server: "baremetal.api.cloud.yandex.net",
+          }),
+        ),
+      ).annotate({ identifier: "UpdateServerRequest" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           cloudId: S.String.pipe(T.Label()),
           folderId: S.String.pipe(T.Label()),
           serverId: S.String.pipe(T.Label()),
@@ -1561,7 +1624,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "DeleteServerRequest" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1588,26 +1651,26 @@ function __c12(j: number): any {
           description: S.String.pipe(S.withDecodingDefaultKey("")),
           hardwarePoolId: S.String.pipe(S.withDecodingDefaultKey("")),
           state: S.String.pipe(S.withDecodingDefaultKey("STATE_UNSPECIFIED")),
-          osSettings: S.optional(__S(104, __c3, 8)),
+          osSettings: S.optional(__S(72, __c2, 8)),
           rentalPeriodStartTime: S.optional(S.String),
           rentalPeriodId: S.String.pipe(S.withDecodingDefaultKey("")),
           nextRentalPeriodId: S.String.pipe(S.withDecodingDefaultKey("")),
           rentalPeriodEndTime: S.optional(S.String),
-          networkInterfaces: __S(72, __c2, 8).pipe(S.withDecodingDefaultKey([])),
+          networkInterfaces: __S(104, __c3, 8).pipe(S.withDecodingDefaultKey([])),
           prolongationState: S.String.pipe(
             S.withDecodingDefaultKey("PROLONGATION_STATE_UNSPECIFIED"),
           ),
-          disks: __S(100, __c3, 4).pipe(S.withDecodingDefaultKey([])),
-          customConfiguration: S.optional(__S(81, __c2, 17)),
+          disks: __S(68, __c2, 4).pipe(S.withDecodingDefaultKey([])),
+          customConfiguration: S.optional(__S(113, __c3, 17)),
           stockConfigurationId: S.optional(S.String),
           createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
-          annotations: __S(82, __c2, 18).pipe(S.withDecodingDefaultKey({})),
+          annotations: __S(114, __c3, 18).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "GetServerResponse" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1627,19 +1690,19 @@ function __c13(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: __S(448, __c14, 0).pipe(S.withDecodingDefaultKey([])),
+          accessBindings: __S(480, __c15, 0).pipe(S.withDecodingDefaultKey([])),
           nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAccessBindingsResponse" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(481, __c15, 1));
+      return S.Array(__S(513, __c16, 1));
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1652,13 +1715,13 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           roleId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
-          subject: S.optional(__S(480, __c15, 0)),
+          subject: S.optional(__S(512, __c16, 0)),
           celExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AccessBinding" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1682,13 +1745,13 @@ function __c16(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(513, __c16, 1).pipe(S.withDecodingDefaultKey([])),
+          operations: __S(545, __c17, 1).pipe(S.withDecodingDefaultKey([])),
           nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListServerOperationsResponse" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1713,13 +1776,13 @@ function __c17(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          servers: __S(545, __c17, 1).pipe(S.withDecodingDefaultKey([])),
+          servers: __S(577, __c18, 1).pipe(S.withDecodingDefaultKey([])),
           nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListServersResponse" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1738,7 +1801,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "PowerOffServerRequest" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1757,7 +1820,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "PowerOnServerRequest" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
