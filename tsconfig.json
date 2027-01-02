@@ -460,6 +460,15 @@
       "path": "./packages/clawhub/tsconfig.scripts.json"
     },
     {
+      "path": "./packages/cubicle/tsconfig.json"
+    },
+    {
+      "path": "./packages/cubicle/tsconfig.scripts.json"
+    },
+    {
+      "path": "./packages/cubicle/tsconfig.test.json"
+    },
+    {
       "path": "./packages/customerio/tsconfig.json"
     },
     {

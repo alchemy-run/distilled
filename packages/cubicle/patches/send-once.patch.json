@@ -1,0 +1,61 @@
+{
+  "description": "These calls take no Idempotency-Key and must not be repeated blindly: a second restart restarts the Box again, a second create answers `name_taken` or `already_exists` for what the first one made, and a device code works once, so a retry would hide the new session or key. Cubicle's own SDK also sends environment, SSH key and desktop calls once (https://cubicle.sh/docs/sdk/errors/#automatic-retries).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#RestartBox/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#OpenDesktop/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#ResizeDesktop/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#CreateEnvironment/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#CreateOrganization/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#CreateApiKey/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#AddSshKey/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/sh.cubicle.api#GetDeviceToken/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    }
+  ]
+}
