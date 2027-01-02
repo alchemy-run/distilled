@@ -2,6 +2,7 @@ import { describe, expect, test } from "vitest";
 import { barrel } from "../../src/codegen/emit.ts";
 import { generateService, type SdkSpec } from "../../src/codegen/generator.ts";
 import { convertGraphQLClient, generateGraphQLClient } from "../../src/codegen/graphql-client.ts";
+import { danglingTargets } from "../../src/codegen/patches.ts";
 
 const hostile = 'A = 1;globalThis.__PWN__("x");/*';
 
@@ -93,6 +94,51 @@ describe("names emitted as identifiers", () => {
       generateService(smithyModel({}), { ...spec, opExportName: () => hostile }),
     ).toThrow("is not a valid identifier");
   });
+
+  const hostileTarget = 'smithy.x#{[(globalThis.__PWN__("x"),"k")]:1}';
+  const withTarget = (place: (shapes: Record<string, any>) => void) => {
+    const model = smithyModel({});
+    place(model.shapes);
+    return model;
+  };
+  const targets: Record<string, (shapes: Record<string, any>) => void> = {
+    "structure member": (shapes) => {
+      shapes["com.example#Response"].members = { value: { target: hostileTarget } };
+    },
+    "list member": (shapes) => {
+      shapes["com.example#Response"].members = { value: { target: "com.example#Items" } };
+      shapes["com.example#Items"] = { type: "list", member: { target: hostileTarget } };
+    },
+    "map value": (shapes) => {
+      shapes["com.example#Response"].members = { value: { target: "com.example#Items" } };
+      shapes["com.example#Items"] = {
+        type: "map",
+        key: { target: "smithy.api#String" },
+        value: { target: hostileTarget },
+      };
+    },
+    "union member": (shapes) => {
+      shapes["com.example#Response"].members = { value: { target: "com.example#Items" } };
+      shapes["com.example#Items"] = { type: "union", members: { a: { target: hostileTarget } } };
+    },
+    "error member": (shapes) => {
+      shapes["com.example#NotFound"].members = { value: { target: hostileTarget } };
+    },
+    "operation input": (shapes) => {
+      shapes["com.example#GetValue"].input = { target: hostileTarget };
+    },
+    "operation output": (shapes) => {
+      shapes["com.example#GetValue"].output = { target: hostileTarget };
+    },
+  };
+  for (const [part, place] of Object.entries(targets)) {
+    test(`a ${part} target outside the model is rejected`, () => {
+      expect(danglingTargets(withTarget(place))).toHaveLength(1);
+      expect(() => generateService(withTarget(place), { ...spec, unionStyle: "untagged" })).toThrow(
+        "is not a shape of the model",
+      );
+    });
+  }
 
   for (const part of ["type", "field", "argument"] as const) {
     test(`generateGraphQLClient rejects a hostile ${part} name`, () => {
