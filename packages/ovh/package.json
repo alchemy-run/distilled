@@ -32,6 +32,12 @@
       "worker": "./src/errors.ts",
       "default": "./lib/errors.js"
     },
+    "./OAuth": {
+      "types": "./lib/oauth.d.ts",
+      "bun": "./src/oauth.ts",
+      "worker": "./src/oauth.ts",
+      "default": "./lib/oauth.js"
+    },
     "./Traits": {
       "types": "./lib/traits.d.ts",
       "bun": "./src/traits.ts",
