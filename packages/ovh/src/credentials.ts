@@ -5,12 +5,15 @@
  * credentials on every request (the protocol resolves it per request
  * on the calling fiber). OVH REST accepts an OAuth2 access token as
  * `Authorization: Bearer <token>` (`OVH_ACCESS_TOKEN`); callers hand an
- * already-fetched token. Application-key request signing is not modelled
- * here -- `restProtocol` injects static headers only.
+ * already-fetched token, or get one with `OvhOAuth.endpoint(...)`
+ * (`@distilled.cloud/ovh/OAuth`): a user sign-in or a service account.
+ * Application-key request signing is not modelled here -- `restProtocol`
+ * injects static headers only.
  */
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import type { TokenError } from "@distilled.cloud/core/oauth";
 import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -32,8 +35,11 @@ export interface Config {
   readonly apiBaseUrl: string;
 }
 
+/** `OvhOAuth.endpoint(...).credentials` fails with `TokenError` when it can't get or refresh the token. */
 export class Credentials
-  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()("OvhCredentials") {}
+  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config, TokenError>>()(
+    "OvhCredentials",
+  ) {}
 
 const baseUrlFromEnv = /*@__PURE__*/ Effect.gen(function* () {
   const explicit = yield* EffectConfig.get("OVH_API_BASE_URL");
