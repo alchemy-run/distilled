@@ -281,6 +281,28 @@ export const execute = (
         });
   });
 
+/** `client.execute(request)` that follows redirects as {@link send} does: a hop to another origin keeps only {@link CROSS_ORIGIN_HEADERS}. */
+export const followRedirects = <E, R>(
+  client: HttpClient.HttpClient.With<E, R>,
+  request: HttpClientRequest.HttpClientRequest,
+): Effect.Effect<HttpClientResponse.HttpClientResponse, E, R> =>
+  Effect.flatMap(Effect.context<never>(), (context) => {
+    const replayable = request.body._tag !== "Stream";
+    const hop = (
+      request: HttpClientRequest.HttpClientRequest,
+      redirects: number,
+    ): Effect.Effect<HttpClientResponse.HttpClientResponse, E, R> =>
+      Effect.flatMap(client.execute(request), (response) => {
+        const next = redirects < MAX_REDIRECTS ? nextHop(request, response, replayable) : undefined;
+        return next === undefined ? Effect.succeed(response) : hop(next, redirects + 1);
+      });
+    const init = manualRedirects(context);
+    const sent = hop(request, 0);
+    return init === undefined
+      ? sent
+      : Effect.provideService(sent, FetchHttpClient.RequestInit, init);
+  });
+
 /** `template` is the operation's `T.Http` uri: an `HttpClientError` of the first hop shows it after the origin. */
 export const send = (
   context: Context.Context<any>,

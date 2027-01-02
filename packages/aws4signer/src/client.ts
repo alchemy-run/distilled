@@ -21,6 +21,7 @@
  * through `HttpClient.retryTransient` for the same.
  */
 
+import * as Send from "@distilled.cloud/core/send";
 import * as Clock from "effect/Clock";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
@@ -174,8 +175,20 @@ export const signRequest = <E = never, R = never>(
  */
 export const sign =
   <E = never, R = never>(options: Options<E, R>) =>
-  <E2, R2>(client: HttpClient.HttpClient.With<E2, R2>) =>
-    HttpClient.mapRequestEffect(client, (request) => signRequest(request, options));
+  <E2, R2>(client: HttpClient.HttpClient.With<E2, R2>) => {
+    const sender = HttpClient.makeWith(client.postprocess, Effect.succeed);
+    return HttpClient.makeWith(
+      (
+        request: Effect.Effect<
+          HttpClientRequest.HttpClientRequest,
+          E2 | SignRequestError | E,
+          R2 | R
+        >,
+      ) => Effect.flatMap(request, (signed) => Send.followRedirects(sender, signed)),
+      (request) =>
+        Effect.flatMap(client.preprocess(request), (request) => signRequest(request, options)),
+    );
+  };
 
 /** The context's `HttpClient`, signing every request: `aws4fetch`'s `new AwsClient(...)`. */
 export const make = <E = never, R = never>(options: Options<E, R>) =>
