@@ -27,6 +27,7 @@ import * as Schema from "@distilled.cloud/core/schema-lite-typed";
 import type * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
+import * as Latch from "effect/Latch";
 import * as Layer from "effect/Layer";
 import * as Queue from "effect/Queue";
 import type * as Scope from "effect/Scope";
@@ -98,7 +99,9 @@ export class GuestConnection
 /**
  * A port forward: one WebSocket that carries any number of connections to
  * one guest port. It closes, with every connection on it, with the scope of
- * the layer that opened it ({@link forward}).
+ * the layer that opened it ({@link forward}). The connections share the
+ * WebSocket's flow control: one whose bytes are not read holds up the others
+ * until it is read or closed.
  */
 export class PortForward
   extends /*@__PURE__*/ Context.Service<
@@ -110,6 +113,7 @@ export class PortForward
   >()("LimrunPortForward") {}
 
 const MAX_CONNECTION_ID = 0xffff_ffff;
+const READ_BUFFER = 16;
 
 const encoder = new TextEncoder();
 
@@ -138,6 +142,7 @@ const concatBytes = (chunks: ReadonlyArray<Uint8Array>): Uint8Array => {
 
 interface OpenConnection {
   readonly queue: Queue.Queue<Uint8Array, GuestConnectionReadError | Cause.Done>;
+  readonly closed: Latch.Latch;
   received: boolean;
 }
 
@@ -189,7 +194,10 @@ const openForward = (
             );
       }
       connection.received = true;
-      return Queue.offer(connection.queue, frame.subarray(4));
+      return Effect.raceFirst(
+        Queue.offer(connection.queue, frame.subarray(4)),
+        connection.closed.await,
+      );
     };
 
     yield* Effect.gen(function* () {
@@ -213,8 +221,11 @@ const openForward = (
       if (closedWith !== undefined) return yield* Effect.fail(closedWith);
       const id = nextId;
       nextId = nextId === MAX_CONNECTION_ID ? 1 : nextId + 1;
-      const queue = yield* Queue.unbounded<Uint8Array, GuestConnectionReadError | Cause.Done>();
-      const connection: OpenConnection = { queue, received: false };
+      const queue = yield* Queue.bounded<Uint8Array, GuestConnectionReadError | Cause.Done>(
+        READ_BUFFER,
+      );
+      const closed = yield* Latch.make();
+      const connection: OpenConnection = { queue, closed, received: false };
       connections.set(id, connection);
 
       const isOpen = () => connections.get(id) === connection;
@@ -222,6 +233,7 @@ const openForward = (
         if (!isOpen()) return Effect.void;
         connections.delete(id);
         return Queue.end(queue).pipe(
+          Effect.andThen(closed.open),
           Effect.andThen(socket.write(connectionHeader(id))),
           Effect.ignore({ log: "Debug" }),
         );
