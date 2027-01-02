@@ -773,6 +773,42 @@ export interface RepositoryReport {
   sourceChecked: number;
   sourceTotal: number;
 }
+export interface RepositoryRisk {
+  kind: string;
+  reason: string;
+  server: string;
+  version: string;
+}
+export type RepositoryFollowUpEscalationsList = Array<RepositoryRisk>;
+export interface MigrationVersion {
+  updatedAt: string;
+  version: string;
+}
+export type MigrationPreviewVersionsList = Array<MigrationVersion>;
+export interface MigrationPreview {
+  latest: MigrationVersion;
+  recommendation: string;
+  replacement: string;
+  server: string;
+  statusMessage: string;
+  versions: MigrationPreviewVersionsList | null;
+}
+export type RepositoryFollowUpMigrationsList = Array<MigrationPreview>;
+export interface PublisherNotice {
+  message: string;
+  reason: string;
+  server: string;
+  updatedAt: string;
+  version: string;
+}
+export type RepositoryFollowUpNoticesList = Array<PublisherNotice>;
+export interface RepositoryFollowUp {
+  escalations?: RepositoryFollowUpEscalationsList | null | undefined;
+  migrations?: RepositoryFollowUpMigrationsList | null | undefined;
+  notices?: RepositoryFollowUpNoticesList | null | undefined;
+  omittedNotices?: number | undefined;
+  previewOnly: boolean;
+}
 export type SweepSafetyBlockedMap = { [key: string]: string | undefined };
 export type SweepSafetyCheckedList = Array<number>;
 export type SweepSafetyRecoveredList = Array<number>;
@@ -843,6 +879,7 @@ export interface SweepPreview {
   previousAt?: string | undefined;
   reported: number;
   repositories?: RepositoryReport | undefined;
+  repositoryFollowUp?: RepositoryFollowUp | undefined;
   safety?: SweepSafety | undefined;
   verification?: SweepVerification | undefined;
   versions: number;
@@ -1385,8 +1422,8 @@ export const dismissSweepFinding: API.OperationMethod<
   DismissSweepFindingError,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c51, 0) as any as S.Schema<DismissSweepFindingRequest>,
-  output: __S(1664, __c52, 0) as any as S.Schema<DismissalPreview>,
+  input: __S(1664, __c52, 0) as any as S.Schema<DismissSweepFindingRequest>,
+  output: __S(1696, __c53, 0) as any as S.Schema<DismissalPreview>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -1403,8 +1440,8 @@ export const dismissSweepFindingV0: API.OperationMethod<
   DismissSweepFindingV0Error,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c69, 0) as any as S.Schema<DismissSweepFindingV0Request>,
-  output: __S(1664, __c52, 0) as any as S.Schema<DismissalPreview>,
+  input: __S(2240, __c70, 0) as any as S.Schema<DismissSweepFindingV0Request>,
+  output: __S(1696, __c53, 0) as any as S.Schema<DismissalPreview>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -1421,8 +1458,8 @@ export const editServer: API.OperationMethod<
   EditServerError,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2624, __c82, 0) as any as S.Schema<EditServerRequest>,
-  output: __S(2752, __c86, 0) as any as S.Schema<ServerResponse>,
+  input: __S(2656, __c83, 0) as any as S.Schema<EditServerRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<ServerResponse>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -1439,8 +1476,8 @@ export const editServerV0: API.OperationMethod<
   EditServerV0Error,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3136, __c98, 0) as any as S.Schema<EditServerV0Request>,
-  output: __S(2752, __c86, 0) as any as S.Schema<ServerResponse>,
+  input: __S(3168, __c99, 0) as any as S.Schema<EditServerV0Request>,
+  output: __S(2784, __c87, 0) as any as S.Schema<ServerResponse>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -1457,8 +1494,8 @@ export const exchangeDnsToken: API.OperationMethod<
   ExchangeDnsTokenError,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3168, __c99, 0) as any as S.Schema<ExchangeDnsTokenRequest>,
-  output: __S(3200, __c100, 0) as any as S.Schema<TokenResponse>,
+  input: __S(3200, __c100, 0) as any as S.Schema<ExchangeDnsTokenRequest>,
+  output: __S(3232, __c101, 0) as any as S.Schema<TokenResponse>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -1475,8 +1512,8 @@ export const exchangeDnsTokenV0: API.OperationMethod<
   ExchangeDnsTokenV0Error,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3232, __c101, 0) as any as S.Schema<ExchangeDnsTokenV0Request>,
-  output: __S(3200, __c100, 0) as any as S.Schema<TokenResponse>,
+  input: __S(3264, __c102, 0) as any as S.Schema<ExchangeDnsTokenV0Request>,
+  output: __S(3232, __c101, 0) as any as S.Schema<TokenResponse>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -1494,7 +1531,7 @@ export const exchangeGithubOidcToken: API.OperationMethod<
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<ExchangeGithubOidcTokenRequest>,
-  output: __S(3200, __c100, 0) as any as S.Schema<TokenResponse>,
+  output: __S(3232, __c101, 0) as any as S.Schema<TokenResponse>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -1512,7 +1549,7 @@ export const exchangeGithubOidcTokenV0: API.OperationMethod<
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<ExchangeGithubOidcTokenV0Request>,
-  output: __S(3200, __c100, 0) as any as S.Schema<TokenResponse>,
+  output: __S(3232, __c101, 0) as any as S.Schema<TokenResponse>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -1530,7 +1567,7 @@ export const exchangeGithubToken: API.OperationMethod<
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c8, 0) as any as S.Schema<ExchangeGithubTokenRequest>,
-  output: __S(3200, __c100, 0) as any as S.Schema<TokenResponse>,
+  output: __S(3232, __c101, 0) as any as S.Schema<TokenResponse>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -1548,7 +1585,7 @@ export const exchangeGithubTokenV0: API.OperationMethod<
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c9, 0) as any as S.Schema<ExchangeGithubTokenV0Request>,
-  output: __S(3200, __c100, 0) as any as S.Schema<TokenResponse>,
+  output: __S(3232, __c101, 0) as any as S.Schema<TokenResponse>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -1566,7 +1603,7 @@ export const exchangeHttpToken: API.OperationMethod<
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c10, 0) as any as S.Schema<ExchangeHttpTokenRequest>,
-  output: __S(3200, __c100, 0) as any as S.Schema<TokenResponse>,
+  output: __S(3232, __c101, 0) as any as S.Schema<TokenResponse>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -1584,7 +1621,7 @@ export const exchangeHttpTokenV0: API.OperationMethod<
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<ExchangeHttpTokenV0Request>,
-  output: __S(3200, __c100, 0) as any as S.Schema<TokenResponse>,
+  output: __S(3232, __c101, 0) as any as S.Schema<TokenResponse>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -1602,7 +1639,7 @@ export const exchangeOidcToken: API.OperationMethod<
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<ExchangeOidcTokenRequest>,
-  output: __S(3200, __c100, 0) as any as S.Schema<TokenResponse>,
+  output: __S(3232, __c101, 0) as any as S.Schema<TokenResponse>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -1620,7 +1657,7 @@ export const exchangeOidcTokenV0: API.OperationMethod<
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<ExchangeOidcTokenV0Request>,
-  output: __S(3200, __c100, 0) as any as S.Schema<TokenResponse>,
+  output: __S(3232, __c101, 0) as any as S.Schema<TokenResponse>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -1782,7 +1819,7 @@ export const getServerVersion: API.OperationMethod<
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(960, __c30, 0) as any as S.Schema<GetServerVersionRequest>,
-  output: __S(2752, __c86, 0) as any as S.Schema<ServerResponse>,
+  output: __S(2784, __c87, 0) as any as S.Schema<ServerResponse>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -1858,7 +1895,7 @@ export const getServerVersionV0: API.OperationMethod<
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1120, __c35, 0) as any as S.Schema<GetServerVersionV0Request>,
-  output: __S(2752, __c86, 0) as any as S.Schema<ServerResponse>,
+  output: __S(2784, __c87, 0) as any as S.Schema<ServerResponse>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -1876,7 +1913,7 @@ export const getSweepPreview: API.OperationMethod<
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1184, __c37, 0) as any as S.Schema<GetSweepPreviewRequest>,
-  output: __S(1247, __c38, 31) as any as S.Schema<SweepPreview>,
+  output: __S(1256, __c39, 8) as any as S.Schema<SweepPreview>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -1893,8 +1930,8 @@ export const getSweepPreviewV0: API.OperationMethod<
   GetSweepPreviewV0Error,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<GetSweepPreviewV0Request>,
-  output: __S(1247, __c38, 31) as any as S.Schema<SweepPreview>,
+  input: __S(1280, __c40, 0) as any as S.Schema<GetSweepPreviewV0Request>,
+  output: __S(1256, __c39, 8) as any as S.Schema<SweepPreview>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -1911,8 +1948,8 @@ export const getVersion: API.OperationMethod<
   GetVersionError,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<GetVersionRequest>,
-  output: __S(1312, __c41, 0) as any as S.Schema<VersionBody>,
+  input: __S(1312, __c41, 0) as any as S.Schema<GetVersionRequest>,
+  output: __S(1344, __c42, 0) as any as S.Schema<VersionBody>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -1929,8 +1966,8 @@ export const getVersionV0: API.OperationMethod<
   GetVersionV0Error,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c42, 0) as any as S.Schema<GetVersionV0Request>,
-  output: __S(1312, __c41, 0) as any as S.Schema<VersionBody>,
+  input: __S(1376, __c43, 0) as any as S.Schema<GetVersionV0Request>,
+  output: __S(1344, __c42, 0) as any as S.Schema<VersionBody>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -1947,8 +1984,8 @@ export const listAutomationRuns: API.OperationMethod<
   ListAutomationRunsError,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c43, 0) as any as S.Schema<ListAutomationRunsRequest>,
-  output: __S(1409, __c44, 1) as any as S.Schema<ListAutomationRunsResponse>,
+  input: __S(1408, __c44, 0) as any as S.Schema<ListAutomationRunsRequest>,
+  output: __S(1441, __c45, 1) as any as S.Schema<ListAutomationRunsResponse>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -1965,8 +2002,8 @@ export const listAutomationRunsV0: API.OperationMethod<
   ListAutomationRunsV0Error,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c45, 0) as any as S.Schema<ListAutomationRunsV0Request>,
-  output: __S(1409, __c44, 1) as any as S.Schema<ListAutomationRunsV0Response>,
+  input: __S(1472, __c46, 0) as any as S.Schema<ListAutomationRunsV0Request>,
+  output: __S(1441, __c45, 1) as any as S.Schema<ListAutomationRunsV0Response>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -1983,8 +2020,8 @@ export const listNamespaceBlocks: API.OperationMethod<
   ListNamespaceBlocksError,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c46, 0) as any as S.Schema<ListNamespaceBlocksRequest>,
-  output: __S(1504, __c47, 0) as any as S.Schema<NamespaceBlockListBody>,
+  input: __S(1504, __c47, 0) as any as S.Schema<ListNamespaceBlocksRequest>,
+  output: __S(1536, __c48, 0) as any as S.Schema<NamespaceBlockListBody>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -2001,8 +2038,8 @@ export const listNamespaceBlocksV0: API.OperationMethod<
   ListNamespaceBlocksV0Error,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c48, 0) as any as S.Schema<ListNamespaceBlocksV0Request>,
-  output: __S(1504, __c47, 0) as any as S.Schema<NamespaceBlockListBody>,
+  input: __S(1568, __c49, 0) as any as S.Schema<ListNamespaceBlocksV0Request>,
+  output: __S(1536, __c48, 0) as any as S.Schema<NamespaceBlockListBody>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -2021,7 +2058,7 @@ export const listServers: API.PaginatedOperationMethod<
   ServerResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1568, __c49, 0) as any as S.Schema<ListServersRequest>,
+    input: __S(1600, __c50, 0) as any as S.Schema<ListServersRequest>,
     output: __S(1025, __c32, 1) as any as S.Schema<ServerListResponse>,
     errors: [],
     serviceErrors: McpRegistryServiceErrors,
@@ -2050,7 +2087,7 @@ export const listServersV0: API.PaginatedOperationMethod<
   ServerResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1600, __c50, 0) as any as S.Schema<ListServersV0Request>,
+    input: __S(1632, __c51, 0) as any as S.Schema<ListServersV0Request>,
     output: __S(1025, __c32, 1) as any as S.Schema<ServerListResponse>,
     errors: [],
     serviceErrors: McpRegistryServiceErrors,
@@ -2077,8 +2114,8 @@ export const listSweepFindings: API.OperationMethod<
   ListSweepFindingsError,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c53, 0) as any as S.Schema<ListSweepFindingsRequest>,
-  output: __S(1730, __c54, 2) as any as S.Schema<FindingsPage>,
+  input: __S(1728, __c54, 0) as any as S.Schema<ListSweepFindingsRequest>,
+  output: __S(1762, __c55, 2) as any as S.Schema<FindingsPage>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -2095,8 +2132,8 @@ export const listSweepFindingsV0: API.OperationMethod<
   ListSweepFindingsV0Error,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<ListSweepFindingsV0Request>,
-  output: __S(1730, __c54, 2) as any as S.Schema<FindingsPage>,
+  input: __S(1792, __c56, 0) as any as S.Schema<ListSweepFindingsV0Request>,
+  output: __S(1762, __c55, 2) as any as S.Schema<FindingsPage>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -2113,7 +2150,7 @@ export const observeSweepFindings: API.OperationMethod<
   ObserveSweepFindingsError,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<ObserveSweepFindingsRequest>,
+  input: __S(1824, __c57, 0) as any as S.Schema<ObserveSweepFindingsRequest>,
   output: __S(576, __c18, 0) as any as S.Schema<ObserveSweepFindingsResponse>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
@@ -2131,7 +2168,7 @@ export const observeSweepFindingsV0: API.OperationMethod<
   ObserveSweepFindingsV0Error,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c58, 0) as any as S.Schema<ObserveSweepFindingsV0Request>,
+  input: __S(1888, __c59, 0) as any as S.Schema<ObserveSweepFindingsV0Request>,
   output: __S(576, __c18, 0) as any as S.Schema<ObserveSweepFindingsV0Response>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
@@ -2145,8 +2182,8 @@ export type PingError = McpRegistryOpError;
 /** Ping Simple ping endpoint */
 export const ping: API.OperationMethod<PingRequest, PingBody, PingError, McpRegistryOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(1888, __c59, 0) as any as S.Schema<PingRequest>,
-    output: __S(1920, __c60, 0) as any as S.Schema<PingBody>,
+    input: __S(1920, __c60, 0) as any as S.Schema<PingRequest>,
+    output: __S(1952, __c61, 0) as any as S.Schema<PingBody>,
     errors: [],
     serviceErrors: McpRegistryServiceErrors,
     protocol: McpRegistryProtocol,
@@ -2163,8 +2200,8 @@ export const pingV0: API.OperationMethod<
   PingV0Error,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c61, 0) as any as S.Schema<PingV0Request>,
-  output: __S(1920, __c60, 0) as any as S.Schema<PingBody>,
+  input: __S(1984, __c62, 0) as any as S.Schema<PingV0Request>,
+  output: __S(1952, __c61, 0) as any as S.Schema<PingBody>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -2181,8 +2218,8 @@ export const previewEndpointWatch: API.OperationMethod<
   PreviewEndpointWatchError,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<PreviewEndpointWatchRequest>,
-  output: __S(2016, __c63, 0) as any as S.Schema<EndpointPreview>,
+  input: __S(2016, __c63, 0) as any as S.Schema<PreviewEndpointWatchRequest>,
+  output: __S(2048, __c64, 0) as any as S.Schema<EndpointPreview>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -2199,8 +2236,8 @@ export const previewEndpointWatchV0: API.OperationMethod<
   PreviewEndpointWatchV0Error,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c64, 0) as any as S.Schema<PreviewEndpointWatchV0Request>,
-  output: __S(2016, __c63, 0) as any as S.Schema<EndpointPreview>,
+  input: __S(2080, __c65, 0) as any as S.Schema<PreviewEndpointWatchV0Request>,
+  output: __S(2048, __c64, 0) as any as S.Schema<EndpointPreview>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -2217,8 +2254,8 @@ export const publishServer: API.OperationMethod<
   PublishServerError,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c65, 0) as any as S.Schema<PublishServerRequest>,
-  output: __S(2112, __c66, 0) as any as S.Schema<PublicationResult>,
+  input: __S(2112, __c66, 0) as any as S.Schema<PublishServerRequest>,
+  output: __S(2144, __c67, 0) as any as S.Schema<PublicationResult>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -2235,8 +2272,8 @@ export const publishServerV0: API.OperationMethod<
   PublishServerV0Error,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c68, 0) as any as S.Schema<PublishServerV0Request>,
-  output: __S(2112, __c66, 0) as any as S.Schema<PublicationResult>,
+  input: __S(2208, __c69, 0) as any as S.Schema<PublishServerV0Request>,
+  output: __S(2144, __c67, 0) as any as S.Schema<PublicationResult>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -2253,8 +2290,8 @@ export const removePackageReference: API.OperationMethod<
   RemovePackageReferenceError,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c70, 0) as any as S.Schema<RemovePackageReferenceRequest>,
-  output: __S(2273, __c71, 1) as any as S.Schema<RemovalPreview>,
+  input: __S(2272, __c71, 0) as any as S.Schema<RemovePackageReferenceRequest>,
+  output: __S(2305, __c72, 1) as any as S.Schema<RemovalPreview>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -2271,8 +2308,8 @@ export const removePackageReferenceV0: API.OperationMethod<
   RemovePackageReferenceV0Error,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c72, 0) as any as S.Schema<RemovePackageReferenceV0Request>,
-  output: __S(2273, __c71, 1) as any as S.Schema<RemovalPreview>,
+  input: __S(2336, __c73, 0) as any as S.Schema<RemovePackageReferenceV0Request>,
+  output: __S(2305, __c72, 1) as any as S.Schema<RemovalPreview>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -2289,7 +2326,7 @@ export const reviewSweepFinding: API.OperationMethod<
   ReviewSweepFindingError,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c73, 0) as any as S.Schema<ReviewSweepFindingRequest>,
+  input: __S(2368, __c74, 0) as any as S.Schema<ReviewSweepFindingRequest>,
   output: __S(576, __c18, 0) as any as S.Schema<ReviewSweepFindingResponse>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
@@ -2307,7 +2344,7 @@ export const reviewSweepFindingV0: API.OperationMethod<
   ReviewSweepFindingV0Error,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c74, 0) as any as S.Schema<ReviewSweepFindingV0Request>,
+  input: __S(2400, __c75, 0) as any as S.Schema<ReviewSweepFindingV0Request>,
   output: __S(576, __c18, 0) as any as S.Schema<ReviewSweepFindingV0Response>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
@@ -2325,7 +2362,7 @@ export const revokeEndpointWatch: API.OperationMethod<
   RevokeEndpointWatchError,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c75, 0) as any as S.Schema<RevokeEndpointWatchRequest>,
+  input: __S(2432, __c76, 0) as any as S.Schema<RevokeEndpointWatchRequest>,
   output: __S(576, __c18, 0) as any as S.Schema<RevokeEndpointWatchResponse>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
@@ -2343,7 +2380,7 @@ export const revokeEndpointWatchV0: API.OperationMethod<
   RevokeEndpointWatchV0Error,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c76, 0) as any as S.Schema<RevokeEndpointWatchV0Request>,
+  input: __S(2464, __c77, 0) as any as S.Schema<RevokeEndpointWatchV0Request>,
   output: __S(576, __c18, 0) as any as S.Schema<RevokeEndpointWatchV0Response>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
@@ -2361,7 +2398,7 @@ export const setAutomationPolicy: API.OperationMethod<
   SetAutomationPolicyError,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c77, 0) as any as S.Schema<SetAutomationPolicyRequest>,
+  input: __S(2496, __c78, 0) as any as S.Schema<SetAutomationPolicyRequest>,
   output: __S(481, __c15, 1) as any as S.Schema<AutomationPolicy>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
@@ -2379,7 +2416,7 @@ export const setAutomationPolicyV0: API.OperationMethod<
   SetAutomationPolicyV0Error,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c78, 0) as any as S.Schema<SetAutomationPolicyV0Request>,
+  input: __S(2528, __c79, 0) as any as S.Schema<SetAutomationPolicyV0Request>,
   output: __S(481, __c15, 1) as any as S.Schema<AutomationPolicy>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
@@ -2397,8 +2434,8 @@ export const setEndpointMode: API.OperationMethod<
   SetEndpointModeError,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2528, __c79, 0) as any as S.Schema<SetEndpointModeRequest>,
-  output: __S(2560, __c80, 0) as any as S.Schema<EndpointModePreview>,
+  input: __S(2560, __c80, 0) as any as S.Schema<SetEndpointModeRequest>,
+  output: __S(2592, __c81, 0) as any as S.Schema<EndpointModePreview>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -2415,8 +2452,8 @@ export const setEndpointModeV0: API.OperationMethod<
   SetEndpointModeV0Error,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2592, __c81, 0) as any as S.Schema<SetEndpointModeV0Request>,
-  output: __S(2560, __c80, 0) as any as S.Schema<EndpointModePreview>,
+  input: __S(2624, __c82, 0) as any as S.Schema<SetEndpointModeV0Request>,
+  output: __S(2592, __c81, 0) as any as S.Schema<EndpointModePreview>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -2433,7 +2470,7 @@ export const unblockNamespace: API.OperationMethod<
   UnblockNamespaceError,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c87, 0) as any as S.Schema<UnblockNamespaceRequest>,
+  input: __S(2816, __c88, 0) as any as S.Schema<UnblockNamespaceRequest>,
   output: __S(576, __c18, 0) as any as S.Schema<UnblockNamespaceResponse>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
@@ -2451,7 +2488,7 @@ export const unblockNamespaceV0: API.OperationMethod<
   UnblockNamespaceV0Error,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2816, __c88, 0) as any as S.Schema<UnblockNamespaceV0Request>,
+  input: __S(2848, __c89, 0) as any as S.Schema<UnblockNamespaceV0Request>,
   output: __S(576, __c18, 0) as any as S.Schema<UnblockNamespaceV0Response>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
@@ -2469,7 +2506,7 @@ export const undoAutomation: API.OperationMethod<
   UndoAutomationError,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2848, __c89, 0) as any as S.Schema<UndoAutomationRequest>,
+  input: __S(2880, __c90, 0) as any as S.Schema<UndoAutomationRequest>,
   output: __S(576, __c18, 0) as any as S.Schema<UndoAutomationResponse>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
@@ -2487,7 +2524,7 @@ export const undoAutomationV0: API.OperationMethod<
   UndoAutomationV0Error,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2880, __c90, 0) as any as S.Schema<UndoAutomationV0Request>,
+  input: __S(2912, __c91, 0) as any as S.Schema<UndoAutomationV0Request>,
   output: __S(576, __c18, 0) as any as S.Schema<UndoAutomationV0Response>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
@@ -2505,8 +2542,8 @@ export const updateServerAllVersionsStatus: API.OperationMethod<
   UpdateServerAllVersionsStatusError,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2912, __c91, 0) as any as S.Schema<UpdateServerAllVersionsStatusRequest>,
-  output: __S(2944, __c92, 0) as any as S.Schema<UpdateAllVersionsStatusResponse>,
+  input: __S(2944, __c92, 0) as any as S.Schema<UpdateServerAllVersionsStatusRequest>,
+  output: __S(2976, __c93, 0) as any as S.Schema<UpdateAllVersionsStatusResponse>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -2523,8 +2560,8 @@ export const updateServerAllVersionsStatusV0: API.OperationMethod<
   UpdateServerAllVersionsStatusV0Error,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c93, 0) as any as S.Schema<UpdateServerAllVersionsStatusV0Request>,
-  output: __S(2944, __c92, 0) as any as S.Schema<UpdateAllVersionsStatusResponse>,
+  input: __S(3008, __c94, 0) as any as S.Schema<UpdateServerAllVersionsStatusV0Request>,
+  output: __S(2976, __c93, 0) as any as S.Schema<UpdateAllVersionsStatusResponse>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -2541,8 +2578,8 @@ export const updateServerStatus: API.OperationMethod<
   UpdateServerStatusError,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3008, __c94, 0) as any as S.Schema<UpdateServerStatusRequest>,
-  output: __S(2752, __c86, 0) as any as S.Schema<ServerResponse>,
+  input: __S(3040, __c95, 0) as any as S.Schema<UpdateServerStatusRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<ServerResponse>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -2559,8 +2596,8 @@ export const updateServerStatusV0: API.OperationMethod<
   UpdateServerStatusV0Error,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3040, __c95, 0) as any as S.Schema<UpdateServerStatusV0Request>,
-  output: __S(2752, __c86, 0) as any as S.Schema<ServerResponse>,
+  input: __S(3072, __c96, 0) as any as S.Schema<UpdateServerStatusV0Request>,
+  output: __S(2784, __c87, 0) as any as S.Schema<ServerResponse>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -2577,8 +2614,8 @@ export const validateServer: API.OperationMethod<
   ValidateServerError,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3072, __c96, 0) as any as S.Schema<ValidateServerRequest>,
-  output: __S(2146, __c67, 2) as any as S.Schema<ValidationResult>,
+  input: __S(3104, __c97, 0) as any as S.Schema<ValidateServerRequest>,
+  output: __S(2178, __c68, 2) as any as S.Schema<ValidationResult>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -2595,8 +2632,8 @@ export const validateServerV0: API.OperationMethod<
   ValidateServerV0Error,
   McpRegistryOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3104, __c97, 0) as any as S.Schema<ValidateServerV0Request>,
-  output: __S(2146, __c67, 2) as any as S.Schema<ValidationResult>,
+  input: __S(3136, __c98, 0) as any as S.Schema<ValidateServerV0Request>,
+  output: __S(2178, __c68, 2) as any as S.Schema<ValidationResult>,
   errors: [],
   serviceErrors: McpRegistryServiceErrors,
   protocol: McpRegistryProtocol,
@@ -3092,7 +3129,7 @@ function __c32(j: number): any {
 function __c33(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2752, __c86, 0));
+      return S.Array(__S(2784, __c87, 0));
   }
 }
 function __c34(j: number): any {
@@ -3335,16 +3372,75 @@ function __c38(j: number): any {
         }),
       ).annotate({ identifier: "RepositoryReport" });
     case 24:
-      return S.Record(S.String, S.String);
-    case 25:
       return S.suspend(() =>
         S.Struct({
-          blocked: S.optional(__S(1240, __c38, 24)),
+          kind: S.String,
+          reason: S.String,
+          server: S.String,
+          version: S.String,
+        }),
+      ).annotate({ identifier: "RepositoryRisk" });
+    case 25:
+      return S.Array(__S(1240, __c38, 24));
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          updatedAt: S.String,
+          version: S.String,
+        }),
+      ).annotate({ identifier: "MigrationVersion" });
+    case 27:
+      return S.Array(__S(1242, __c38, 26));
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          latest: __S(1242, __c38, 26),
+          recommendation: S.String,
+          replacement: S.String,
+          server: S.String,
+          statusMessage: S.String,
+          versions: S.NullOr(__S(1243, __c38, 27)),
+        }),
+      ).annotate({ identifier: "MigrationPreview" });
+    case 29:
+      return S.Array(__S(1244, __c38, 28));
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          message: S.String,
+          reason: S.String,
+          server: S.String,
+          updatedAt: S.String,
+          version: S.String,
+        }),
+      ).annotate({ identifier: "PublisherNotice" });
+    case 31:
+      return S.Array(__S(1246, __c38, 30));
+  }
+}
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          escalations: S.optional(S.NullOr(__S(1241, __c38, 25))),
+          migrations: S.optional(S.NullOr(__S(1245, __c38, 29))),
+          notices: S.optional(S.NullOr(__S(1247, __c38, 31))),
+          omittedNotices: S.optional(S.Number),
+          previewOnly: S.Boolean,
+        }),
+      ).annotate({ identifier: "RepositoryFollowUp" });
+    case 1:
+      return S.Record(S.String, S.String);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          blocked: S.optional(__S(1249, __c39, 1)),
           checked: S.optional(S.NullOr(__S(64, __c2, 0))),
           recovered: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "SweepSafety" });
-    case 26:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           actionId: S.optional(S.Number),
@@ -3359,11 +3455,11 @@ function __c38(j: number): any {
           verifiedPackages: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "CoverageCheck" });
-    case 27:
-      return S.Array(__S(1242, __c38, 26));
-    case 28:
+    case 4:
+      return S.Array(__S(1251, __c39, 3));
+    case 5:
       return S.Array(__S(66, __c2, 2));
-    case 29:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           manual: __S(128, __c4, 0),
@@ -3371,25 +3467,25 @@ function __c38(j: number): any {
           maxHolds: S.Number,
         }),
       ).annotate({ identifier: "SweepPolicy" });
-    case 30:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           additionalAffectedVersions: __S(65, __c2, 1),
           applied: S.Number,
           controls: S.optional(__S(481, __c15, 1)),
           counts: __S(1216, __c38, 0),
-          coverageChecks: S.optional(S.NullOr(__S(1243, __c38, 27))),
-          decisions: __S(1244, __c38, 28),
+          coverageChecks: S.optional(S.NullOr(__S(1252, __c39, 4))),
+          decisions: __S(1253, __c39, 5),
           needsAttention: S.Boolean,
           newOpenIds: __S(64, __c2, 0),
           observedAt: S.String,
           paused: __S(128, __c4, 0),
-          policy: __S(1245, __c38, 29),
+          policy: __S(1254, __c39, 6),
           previewOnly: S.Boolean,
           runId: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SweepVerification" });
-    case 31:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           counts: __S(1216, __c38, 0),
@@ -3408,14 +3504,15 @@ function __c38(j: number): any {
           previousAt: S.optional(S.String),
           reported: S.Number,
           repositories: S.optional(__S(1239, __c38, 23)),
-          safety: S.optional(__S(1241, __c38, 25)),
-          verification: S.optional(__S(1246, __c38, 30)),
+          repositoryFollowUp: S.optional(__S(1248, __c39, 0)),
+          safety: S.optional(__S(1250, __c39, 2)),
+          verification: S.optional(__S(1255, __c39, 7)),
           versions: S.Number,
         }),
       ).annotate({ identifier: "SweepPreview" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3423,7 +3520,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "GetSweepPreviewV0Request" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3431,7 +3528,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "GetVersionRequest" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3443,7 +3540,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "VersionBody" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3451,7 +3548,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "GetVersionV0Request" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3462,17 +3559,17 @@ function __c43(j: number): any {
       ).annotate({ identifier: "ListAutomationRunsRequest" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1247, __c38, 31));
+      return S.Array(__S(1256, __c39, 8));
     case 1:
-      return S.suspend(() => S.NullOr(__S(1408, __c44, 0)).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => S.NullOr(__S(1440, __c45, 0)).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListAutomationRunsResponse",
       });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3483,7 +3580,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "ListAutomationRunsV0Request" });
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3493,7 +3590,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "ListNamespaceBlocksRequest" });
   }
 }
-function __c47(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3503,7 +3600,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "NamespaceBlockListBody" });
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3511,7 +3608,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "ListNamespaceBlocksV0Request" });
   }
 }
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3526,7 +3623,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "ListServersRequest" });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3541,13 +3638,13 @@ function __c50(j: number): any {
       ).annotate({ identifier: "ListServersV0Request" });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.Number.pipe(T.Label()),
-          apply: S.optional(__S(1664, __c52, 0)),
+          apply: S.optional(__S(1696, __c53, 0)),
           revision: S.Number,
         }).pipe(
           T.Http({ method: "POST", uri: "/v0.1/admin/sweep-findings/{id}/dismissal", code: 200 }),
@@ -3555,7 +3652,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "DismissSweepFindingRequest" });
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3568,7 +3665,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "DismissalPreview" });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3580,7 +3677,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "ListSweepFindingsRequest" });
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3594,17 +3691,17 @@ function __c54(j: number): any {
         }),
       ).annotate({ identifier: "SweepFinding" });
     case 1:
-      return S.Array(__S(1728, __c54, 0));
+      return S.Array(__S(1760, __c55, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          findings: __S(1729, __c54, 1),
+          findings: __S(1761, __c55, 1),
           importedThrough: S.optional(S.String),
         }),
       ).annotate({ identifier: "FindingsPage" });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3616,37 +3713,37 @@ function __c55(j: number): any {
       ).annotate({ identifier: "ListSweepFindingsV0Request" });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           finalBatch: S.optional(S.Boolean),
-          findings: S.NullOr(__S(1824, __c57, 0)),
+          findings: S.NullOr(__S(1856, __c58, 0)),
           observedAt: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/v0.1/admin/sweep-findings", code: 200 })),
       ).annotate({ identifier: "ObserveSweepFindingsRequest" });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(96, __c3, 0));
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           finalBatch: S.optional(S.Boolean),
-          findings: S.NullOr(__S(1824, __c57, 0)),
+          findings: S.NullOr(__S(1856, __c58, 0)),
           observedAt: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/v0/admin/sweep-findings", code: 200 })),
       ).annotate({ identifier: "ObserveSweepFindingsV0Request" });
   }
 }
-function __c59(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3654,7 +3751,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "PingRequest" });
   }
 }
-function __c60(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3664,7 +3761,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "PingBody" });
   }
 }
-function __c61(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3672,7 +3769,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "PingV0Request" });
   }
 }
-function __c62(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3688,7 +3785,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "PreviewEndpointWatchRequest" });
   }
 }
-function __c63(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3704,7 +3801,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "EndpointPreview" });
   }
 }
-function __c64(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3720,19 +3817,19 @@ function __c64(j: number): any {
       ).annotate({ identifier: "PreviewEndpointWatchV0Request" });
   }
 }
-function __c65(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           _schema: S.String.pipe(T.Body("$schema")),
-          _meta: S.optional(__S(2689, __c84, 1)),
+          _meta: S.optional(__S(2721, __c85, 1)),
           description: S.String,
-          icons: S.optional(S.NullOr(__S(2691, __c84, 3))),
+          icons: S.optional(S.NullOr(__S(2723, __c85, 3))),
           name: S.String,
-          packages: S.optional(S.NullOr(__S(2700, __c84, 12))),
-          remotes: S.optional(S.NullOr(__S(2701, __c84, 13))),
-          repository: S.optional(__S(2702, __c84, 14)),
+          packages: S.optional(S.NullOr(__S(2732, __c85, 12))),
+          remotes: S.optional(S.NullOr(__S(2733, __c85, 13))),
+          repository: S.optional(__S(2734, __c85, 14)),
           title: S.optional(S.String),
           version: S.String,
           websiteUrl: S.optional(S.String),
@@ -3740,19 +3837,19 @@ function __c65(j: number): any {
       ).annotate({ identifier: "PublishServerRequest" });
   }
 }
-function __c66(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          _meta: __S(2721, __c85, 1),
-          server: __S(2656, __c83, 0),
-          validation: S.optional(__S(2146, __c67, 2)),
+          _meta: __S(2753, __c86, 1),
+          server: __S(2688, __c84, 0),
+          validation: S.optional(__S(2178, __c68, 2)),
         }),
       ).annotate({ identifier: "PublicationResult" });
   }
 }
-function __c67(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3766,35 +3863,15 @@ function __c67(j: number): any {
         }),
       ).annotate({ identifier: "ValidationIssue" });
     case 1:
-      return S.Array(__S(2144, __c67, 0));
+      return S.Array(__S(2176, __c68, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          issues: S.NullOr(__S(2145, __c67, 1)),
+          issues: S.NullOr(__S(2177, __c68, 1)),
           online: S.optional(S.Boolean),
           valid: S.Boolean,
         }),
       ).annotate({ identifier: "ValidationResult" });
-  }
-}
-function __c68(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          _schema: S.String.pipe(T.Body("$schema")),
-          _meta: S.optional(__S(2689, __c84, 1)),
-          description: S.String,
-          icons: S.optional(S.NullOr(__S(2691, __c84, 3))),
-          name: S.String,
-          packages: S.optional(S.NullOr(__S(2700, __c84, 12))),
-          remotes: S.optional(S.NullOr(__S(2701, __c84, 13))),
-          repository: S.optional(__S(2702, __c84, 14)),
-          title: S.optional(S.String),
-          version: S.String,
-          websiteUrl: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/v0/publish", code: 200 })),
-      ).annotate({ identifier: "PublishServerV0Request" });
   }
 }
 function __c69(j: number): any {
@@ -3802,13 +3879,19 @@ function __c69(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.Number.pipe(T.Label()),
-          apply: S.optional(__S(1664, __c52, 0)),
-          revision: S.Number,
-        }).pipe(
-          T.Http({ method: "POST", uri: "/v0/admin/sweep-findings/{id}/dismissal", code: 200 }),
-        ),
-      ).annotate({ identifier: "DismissSweepFindingV0Request" });
+          _schema: S.String.pipe(T.Body("$schema")),
+          _meta: S.optional(__S(2721, __c85, 1)),
+          description: S.String,
+          icons: S.optional(S.NullOr(__S(2723, __c85, 3))),
+          name: S.String,
+          packages: S.optional(S.NullOr(__S(2732, __c85, 12))),
+          remotes: S.optional(S.NullOr(__S(2733, __c85, 13))),
+          repository: S.optional(__S(2734, __c85, 14)),
+          title: S.optional(S.String),
+          version: S.String,
+          websiteUrl: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/v0/publish", code: 200 })),
+      ).annotate({ identifier: "PublishServerV0Request" });
   }
 }
 function __c70(j: number): any {
@@ -3816,7 +3899,21 @@ function __c70(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          package: __S(2272, __c71, 0),
+          id: S.Number.pipe(T.Label()),
+          apply: S.optional(__S(1696, __c53, 0)),
+          revision: S.Number,
+        }).pipe(
+          T.Http({ method: "POST", uri: "/v0/admin/sweep-findings/{id}/dismissal", code: 200 }),
+        ),
+      ).annotate({ identifier: "DismissSweepFindingV0Request" });
+  }
+}
+function __c71(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          package: __S(2304, __c72, 0),
           reason: S.optional(S.String),
           revision: S.optional(S.String),
           server: S.String,
@@ -3825,7 +3922,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "RemovePackageReferenceRequest" });
   }
 }
-function __c71(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3839,18 +3936,18 @@ function __c71(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          remaining: __S(2656, __c83, 0),
+          remaining: __S(2688, __c84, 0),
           revision: S.String,
         }),
       ).annotate({ identifier: "RemovalPreview" });
   }
 }
-function __c72(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          package: __S(2272, __c71, 0),
+          package: __S(2304, __c72, 0),
           reason: S.optional(S.String),
           revision: S.optional(S.String),
           server: S.String,
@@ -3859,7 +3956,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "RemovePackageReferenceV0Request" });
   }
 }
-function __c73(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3874,7 +3971,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "ReviewSweepFindingRequest" });
   }
 }
-function __c74(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3887,7 +3984,7 @@ function __c74(j: number): any {
       ).annotate({ identifier: "ReviewSweepFindingV0Request" });
   }
 }
-function __c75(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3898,7 +3995,7 @@ function __c75(j: number): any {
       ).annotate({ identifier: "RevokeEndpointWatchRequest" });
   }
 }
-function __c76(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3909,7 +4006,7 @@ function __c76(j: number): any {
       ).annotate({ identifier: "RevokeEndpointWatchV0Request" });
   }
 }
-function __c77(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3922,7 +4019,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "SetAutomationPolicyRequest" });
   }
 }
-function __c78(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3935,7 +4032,7 @@ function __c78(j: number): any {
       ).annotate({ identifier: "SetAutomationPolicyV0Request" });
   }
 }
-function __c79(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3948,7 +4045,7 @@ function __c79(j: number): any {
       ).annotate({ identifier: "SetEndpointModeRequest" });
   }
 }
-function __c80(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3962,7 +4059,7 @@ function __c80(j: number): any {
       ).annotate({ identifier: "EndpointModePreview" });
   }
 }
-function __c81(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3975,7 +4072,7 @@ function __c81(j: number): any {
       ).annotate({ identifier: "SetEndpointModeV0Request" });
   }
 }
-function __c82(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3984,13 +4081,13 @@ function __c82(j: number): any {
           version: S.String.pipe(T.Label()),
           xModerationReason: S.optional(S.String.pipe(T.Header("X-Moderation-Reason"))),
           _schema: S.String.pipe(T.Body("$schema")),
-          _meta: S.optional(__S(2689, __c84, 1)),
+          _meta: S.optional(__S(2721, __c85, 1)),
           description: S.String,
-          icons: S.optional(S.NullOr(__S(2691, __c84, 3))),
+          icons: S.optional(S.NullOr(__S(2723, __c85, 3))),
           name: S.String,
-          packages: S.optional(S.NullOr(__S(2700, __c84, 12))),
-          remotes: S.optional(S.NullOr(__S(2701, __c84, 13))),
-          repository: S.optional(__S(2702, __c84, 14)),
+          packages: S.optional(S.NullOr(__S(2732, __c85, 12))),
+          remotes: S.optional(S.NullOr(__S(2733, __c85, 13))),
+          repository: S.optional(__S(2734, __c85, 14)),
           title: S.optional(S.String),
           websiteUrl: S.optional(S.String),
         }).pipe(
@@ -4003,19 +4100,19 @@ function __c82(j: number): any {
       ).annotate({ identifier: "EditServerRequest" });
   }
 }
-function __c83(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           _schema: S.String.pipe(T.Body("$schema")),
-          _meta: S.optional(__S(2689, __c84, 1)),
+          _meta: S.optional(__S(2721, __c85, 1)),
           description: S.String,
-          icons: S.optional(S.NullOr(__S(2691, __c84, 3))),
+          icons: S.optional(S.NullOr(__S(2723, __c85, 3))),
           name: S.String,
-          packages: S.optional(S.NullOr(__S(2700, __c84, 12))),
-          remotes: S.optional(S.NullOr(__S(2701, __c84, 13))),
-          repository: S.optional(__S(2702, __c84, 14)),
+          packages: S.optional(S.NullOr(__S(2732, __c85, 12))),
+          remotes: S.optional(S.NullOr(__S(2733, __c85, 13))),
+          repository: S.optional(__S(2734, __c85, 14)),
           title: S.optional(S.String),
           version: S.String,
           websiteUrl: S.optional(S.String),
@@ -4023,7 +4120,7 @@ function __c83(j: number): any {
       ).annotate({ identifier: "ServerJSON" });
   }
 }
-function __c84(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
@@ -4031,7 +4128,7 @@ function __c84(j: number): any {
       return S.suspend(() =>
         S.Struct({
           io_modelcontextprotocol_registry_publisher_provided: S.optional(
-            __S(2688, __c84, 0).pipe(T.Body("io.modelcontextprotocol.registry/publisher-provided")),
+            __S(2720, __c85, 0).pipe(T.Body("io.modelcontextprotocol.registry/publisher-provided")),
           ),
         }),
       ).annotate({ identifier: "ServerMeta" });
@@ -4045,7 +4142,7 @@ function __c84(j: number): any {
         }),
       ).annotate({ identifier: "Icon" });
     case 3:
-      return S.Array(__S(2690, __c84, 2));
+      return S.Array(__S(2722, __c85, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -4060,7 +4157,7 @@ function __c84(j: number): any {
         }),
       ).annotate({ identifier: "Input" });
     case 5:
-      return S.Record(S.String, __S(2692, __c84, 4));
+      return S.Record(S.String, __S(2724, __c85, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -4073,11 +4170,11 @@ function __c84(j: number): any {
           name: S.String,
           placeholder: S.optional(S.String),
           value: S.optional(S.String),
-          variables: S.optional(__S(2693, __c84, 5)),
+          variables: S.optional(__S(2725, __c85, 5)),
         }),
       ).annotate({ identifier: "KeyValueInput" });
     case 7:
-      return S.Array(__S(2694, __c84, 6));
+      return S.Array(__S(2726, __c85, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -4093,39 +4190,39 @@ function __c84(j: number): any {
           type: S.String,
           value: S.optional(S.String),
           valueHint: S.optional(S.String),
-          variables: S.optional(__S(2693, __c84, 5)),
+          variables: S.optional(__S(2725, __c85, 5)),
         }),
       ).annotate({ identifier: "Argument" });
     case 9:
-      return S.Array(__S(2696, __c84, 8));
+      return S.Array(__S(2728, __c85, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          headers: S.optional(S.NullOr(__S(2695, __c84, 7))),
+          headers: S.optional(S.NullOr(__S(2727, __c85, 7))),
           type: S.String,
           url: S.optional(S.String),
-          variables: S.optional(__S(2693, __c84, 5)),
+          variables: S.optional(__S(2725, __c85, 5)),
         }),
       ).annotate({ identifier: "Transport" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          environmentVariables: S.optional(S.NullOr(__S(2695, __c84, 7))),
+          environmentVariables: S.optional(S.NullOr(__S(2727, __c85, 7))),
           fileSha256: S.optional(S.String),
           identifier: S.String,
-          packageArguments: S.optional(S.NullOr(__S(2697, __c84, 9))),
+          packageArguments: S.optional(S.NullOr(__S(2729, __c85, 9))),
           registryBaseUrl: S.optional(S.String),
           registryType: S.String,
-          runtimeArguments: S.optional(S.NullOr(__S(2697, __c84, 9))),
+          runtimeArguments: S.optional(S.NullOr(__S(2729, __c85, 9))),
           runtimeHint: S.optional(S.String),
-          transport: __S(2698, __c84, 10),
+          transport: __S(2730, __c85, 10),
           version: S.optional(S.String),
         }),
       ).annotate({ identifier: "Package" });
     case 12:
-      return S.Array(__S(2699, __c84, 11));
+      return S.Array(__S(2731, __c85, 11));
     case 13:
-      return S.Array(__S(2698, __c84, 10));
+      return S.Array(__S(2730, __c85, 10));
     case 14:
       return S.suspend(() =>
         S.Struct({
@@ -4137,7 +4234,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "Repository" });
   }
 }
-function __c85(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4154,24 +4251,24 @@ function __c85(j: number): any {
       return S.suspend(() =>
         S.Struct({
           io_modelcontextprotocol_registry_official: S.optional(
-            __S(2720, __c85, 0).pipe(T.Body("io.modelcontextprotocol.registry/official")),
+            __S(2752, __c86, 0).pipe(T.Body("io.modelcontextprotocol.registry/official")),
           ),
         }),
       ).annotate({ identifier: "ResponseMeta" });
   }
 }
-function __c86(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          _meta: __S(2721, __c85, 1),
-          server: __S(2656, __c83, 0),
+          _meta: __S(2753, __c86, 1),
+          server: __S(2688, __c84, 0),
         }),
       ).annotate({ identifier: "ServerResponse" });
   }
 }
-function __c87(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4184,7 +4281,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "UnblockNamespaceRequest" });
   }
 }
-function __c88(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4197,7 +4294,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "UnblockNamespaceV0Request" });
   }
 }
-function __c89(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4208,7 +4305,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "UndoAutomationRequest" });
   }
 }
-function __c90(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4219,7 +4316,7 @@ function __c90(j: number): any {
       ).annotate({ identifier: "UndoAutomationV0Request" });
   }
 }
-function __c91(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4232,7 +4329,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "UpdateServerAllVersionsStatusRequest" });
   }
 }
-function __c92(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4243,7 +4340,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "UpdateAllVersionsStatusResponse" });
   }
 }
-function __c93(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4256,7 +4353,7 @@ function __c93(j: number): any {
       ).annotate({ identifier: "UpdateServerAllVersionsStatusV0Request" });
   }
 }
-function __c94(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4276,7 +4373,7 @@ function __c94(j: number): any {
       ).annotate({ identifier: "UpdateServerStatusRequest" });
   }
 }
-function __c95(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4296,27 +4393,6 @@ function __c95(j: number): any {
       ).annotate({ identifier: "UpdateServerStatusV0Request" });
   }
 }
-function __c96(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          online: S.optional(S.Boolean.pipe(T.Query())),
-          _schema: S.String.pipe(T.Body("$schema")),
-          _meta: S.optional(__S(2689, __c84, 1)),
-          description: S.String,
-          icons: S.optional(S.NullOr(__S(2691, __c84, 3))),
-          name: S.String,
-          packages: S.optional(S.NullOr(__S(2700, __c84, 12))),
-          remotes: S.optional(S.NullOr(__S(2701, __c84, 13))),
-          repository: S.optional(__S(2702, __c84, 14)),
-          title: S.optional(S.String),
-          version: S.String,
-          websiteUrl: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/v0.1/validate", code: 200 })),
-      ).annotate({ identifier: "ValidateServerRequest" });
-  }
-}
 function __c97(j: number): any {
   switch (j) {
     case 0:
@@ -4324,13 +4400,34 @@ function __c97(j: number): any {
         S.Struct({
           online: S.optional(S.Boolean.pipe(T.Query())),
           _schema: S.String.pipe(T.Body("$schema")),
-          _meta: S.optional(__S(2689, __c84, 1)),
+          _meta: S.optional(__S(2721, __c85, 1)),
           description: S.String,
-          icons: S.optional(S.NullOr(__S(2691, __c84, 3))),
+          icons: S.optional(S.NullOr(__S(2723, __c85, 3))),
           name: S.String,
-          packages: S.optional(S.NullOr(__S(2700, __c84, 12))),
-          remotes: S.optional(S.NullOr(__S(2701, __c84, 13))),
-          repository: S.optional(__S(2702, __c84, 14)),
+          packages: S.optional(S.NullOr(__S(2732, __c85, 12))),
+          remotes: S.optional(S.NullOr(__S(2733, __c85, 13))),
+          repository: S.optional(__S(2734, __c85, 14)),
+          title: S.optional(S.String),
+          version: S.String,
+          websiteUrl: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/v0.1/validate", code: 200 })),
+      ).annotate({ identifier: "ValidateServerRequest" });
+  }
+}
+function __c98(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          online: S.optional(S.Boolean.pipe(T.Query())),
+          _schema: S.String.pipe(T.Body("$schema")),
+          _meta: S.optional(__S(2721, __c85, 1)),
+          description: S.String,
+          icons: S.optional(S.NullOr(__S(2723, __c85, 3))),
+          name: S.String,
+          packages: S.optional(S.NullOr(__S(2732, __c85, 12))),
+          remotes: S.optional(S.NullOr(__S(2733, __c85, 13))),
+          repository: S.optional(__S(2734, __c85, 14)),
           title: S.optional(S.String),
           version: S.String,
           websiteUrl: S.optional(S.String),
@@ -4338,7 +4435,7 @@ function __c97(j: number): any {
       ).annotate({ identifier: "ValidateServerV0Request" });
   }
 }
-function __c98(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4347,13 +4444,13 @@ function __c98(j: number): any {
           version: S.String.pipe(T.Label()),
           xModerationReason: S.optional(S.String.pipe(T.Header("X-Moderation-Reason"))),
           _schema: S.String.pipe(T.Body("$schema")),
-          _meta: S.optional(__S(2689, __c84, 1)),
+          _meta: S.optional(__S(2721, __c85, 1)),
           description: S.String,
-          icons: S.optional(S.NullOr(__S(2691, __c84, 3))),
+          icons: S.optional(S.NullOr(__S(2723, __c85, 3))),
           name: S.String,
-          packages: S.optional(S.NullOr(__S(2700, __c84, 12))),
-          remotes: S.optional(S.NullOr(__S(2701, __c84, 13))),
-          repository: S.optional(__S(2702, __c84, 14)),
+          packages: S.optional(S.NullOr(__S(2732, __c85, 12))),
+          remotes: S.optional(S.NullOr(__S(2733, __c85, 13))),
+          repository: S.optional(__S(2734, __c85, 14)),
           title: S.optional(S.String),
           websiteUrl: S.optional(S.String),
         }).pipe(
@@ -4362,7 +4459,7 @@ function __c98(j: number): any {
       ).annotate({ identifier: "EditServerV0Request" });
   }
 }
-function __c99(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4374,7 +4471,7 @@ function __c99(j: number): any {
       ).annotate({ identifier: "ExchangeDnsTokenRequest" });
   }
 }
-function __c100(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4385,7 +4482,7 @@ function __c100(j: number): any {
       ).annotate({ identifier: "TokenResponse" });
   }
 }
-function __c101(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
