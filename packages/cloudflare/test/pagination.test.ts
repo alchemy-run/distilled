@@ -146,4 +146,11 @@ describe("Cloudflare page pagination", () => {
     expect(requested).toEqual([1, 2, 3]);
     expect(got).toHaveLength(21);
   });
+
+  test("stops when an endpoint without result_info ignores the page", async () => {
+    const page = names("a", 2);
+    const { requested, names: got } = await list(Array(10).fill(page), () => undefined);
+    expect(requested).toEqual([1, 2]);
+    expect(got).toEqual(page);
+  });
 });
