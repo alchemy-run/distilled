@@ -188,14 +188,16 @@ export const extractRegionFromSandboxId = (sandboxId: string): string => {
  * The protocol's version rule: apply a `snapshot` or `event` when its
  * `version` is at least the one held for its id, and drop it when lower.
  * An equal version is applied, since a later frame at the same version may
- * correct a provisional status. Other frames always pass.
+ * correct a provisional status. Other frames always pass, and so do frames
+ * for an id that `tracks` refuses, whose version is not held.
  */
-export const makeVersionFilter = () => {
+export const makeVersionFilter = (tracks: (id: string) => boolean = () => true) => {
   const versions = new Map<string, number>();
   return {
     /** Whether to apply `frame`; records its version when it is applied. */
     accept: (frame: ServerFrame): boolean => {
       if (frame.type !== "snapshot" && frame.type !== "event") return true;
+      if (!tracks(frame.id)) return true;
       const held = versions.get(frame.id);
       if (held !== undefined && frame.version < held) return false;
       versions.set(frame.id, frame.version);
@@ -380,7 +382,8 @@ const openSandboxEvents = (
     const socket = yield* openWebSocket(sandboxEventsUrl(creds.apiBaseUrl, region), {
       protocols: [ticket.subprotocol, `${TICKET_SUBPROTOCOL_PREFIX}${ticketValue}`],
     }).pipe(Effect.mapError(socketFailure));
-    const filter = makeVersionFilter();
+    const subscribed = new Set<string>();
+    const filter = makeVersionFilter((id) => subscribed.has(id));
     const connection = yield* Duplex.open<SandboxEventsError>({
       events: EVENTS(),
       asks: ASKS(),
@@ -415,9 +418,14 @@ const openSandboxEvents = (
           "subscribe",
           ids.map(({ id, known }) => ({ id, known: known ?? filter.known(id) })),
         ),
-        Effect.forEach((batch) => connection.notify("subscribe", { ids: batch }), {
-          discard: true,
-        }),
+        Effect.forEach(
+          (batch) =>
+            Effect.suspend(() => {
+              batch.forEach(({ id }) => subscribed.add(id));
+              return connection.notify("subscribe", { ids: batch });
+            }),
+          { discard: true },
+        ),
       );
 
     const unsubscribe = (ids: ReadonlyArray<string>) =>
@@ -426,7 +434,12 @@ const openSandboxEvents = (
         Effect.forEach(
           (batch) =>
             Effect.tap(connection.notify("unsubscribe", { ids: batch }), () =>
-              Effect.sync(() => batch.forEach(filter.forget)),
+              Effect.sync(() =>
+                batch.forEach((id) => {
+                  subscribed.delete(id);
+                  filter.forget(id);
+                }),
+              ),
             ),
           { discard: true },
         ),
