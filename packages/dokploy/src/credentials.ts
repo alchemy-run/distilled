@@ -14,6 +14,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -29,8 +30,6 @@ export class Credentials
   extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()(
     "DokployCredentials",
   ) {}
-
-const trimUrl = (url: string): string => url.replace(/\/+$/, "");
 
 const envConfig = /*@__PURE__*/ EffectConfig.all({
   apiKey: /*@__PURE__*/ EffectConfig.Redacted("DOKPLOY_API_KEY"),
@@ -53,7 +52,9 @@ export const CredentialsFromEnv = /*@__PURE__*/ Layer.effect(
             message: "DOKPLOY_API_KEY and DOKPLOY_URL environment variables are required",
           }),
       ),
-      /*@__PURE__*/ Effect.map(({ apiKey, url }) => ({ apiKey, url: trimUrl(url) })),
+      /*@__PURE__*/ Effect.flatMap(({ apiKey, url }) =>
+        Effect.map(checkBaseUrl("DOKPLOY_URL", url), (url) => ({ apiKey, url })),
+      ),
     ),
     (config) => Effect.succeed(config),
   ),
@@ -63,5 +64,10 @@ export const CredentialsFromEnv = /*@__PURE__*/ Layer.effect(
 export const credentials = (config: {
   readonly apiKey: Redacted.Redacted<string>;
   readonly url: string;
-}): Layer.Layer<Credentials> =>
-  Layer.succeed(Credentials, Effect.succeed({ apiKey: config.apiKey, url: trimUrl(config.url) }));
+}): Layer.Layer<Credentials, ConfigError> =>
+  Layer.effect(
+    Credentials,
+    Effect.map(checkBaseUrl("Dokploy url", config.url), (url) =>
+      Effect.succeed({ apiKey: config.apiKey, url }),
+    ),
+  );
