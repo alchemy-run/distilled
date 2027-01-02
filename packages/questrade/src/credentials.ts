@@ -18,7 +18,7 @@
  * every other request the SDK makes.
  *
  * Every later call sends the access token to `api_server`, so the SDK takes
- * it only when it is `https:` on a `questrade.com` host.
+ * it only when it is an `https:` origin on a `questrade.com` host.
  *
  * The access token lives 30 minutes, and each refresh token redeems ONCE:
  * the answer carries the next one. {@link fromRefreshToken} redeems on first
@@ -35,6 +35,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import { reveal } from "@distilled.cloud/core/redacted";
 import { responseStatusOf } from "@distilled.cloud/core/response-status";
 import { lenient } from "@distilled.cloud/core/response-validation";
@@ -95,23 +96,28 @@ export interface RefreshTokenConfig {
 }
 
 /** `https://api01.iq.questrade.com/` and `.../v1` -> `https://api01.iq.questrade.com`. */
-const normalizeApiServer = (url: string): string => url.replace(/\/+$/, "").replace(/\/v1$/, "");
+const checkApiServer = (name: string, url: string): Effect.Effect<string, ConfigError> =>
+  Effect.map(checkBaseUrl(name, url), (checked) => checked.replace(/\/v1$/, ""));
 
 /**
- * Whether `url` is an API server the access token may go to: `https:`, a
- * host under `questrade.com`, and no credentials in the URL. Questrade picks
- * the server per redemption (`api01`, `api05`, ...), so the host itself is
- * not fixed.
+ * The origin of the `api_server` a login answer names, or `undefined` when
+ * the access token may not go there. It must be `https:` on a host under
+ * `questrade.com`, with at most a `/v1` path. Questrade picks the server per
+ * redemption (`api01`, `api05`, ...), so the host itself is not fixed.
  */
-const isQuestradeApiServer = (url: string): boolean => {
+const questradeApiServer = (url: string): string | undefined => {
   const parsed = URL.parse(url);
-  return (
-    parsed !== null &&
+  return parsed !== null &&
     parsed.protocol === "https:" &&
     parsed.hostname.endsWith(".questrade.com") &&
+    parsed.port === "" &&
     parsed.username === "" &&
-    parsed.password === ""
-  );
+    parsed.password === "" &&
+    /^\/+(v1\/*)?$/.test(parsed.pathname) &&
+    parsed.search === "" &&
+    parsed.hash === ""
+    ? parsed.origin
+    : undefined;
 };
 
 const tokenError = (message: string, status?: number) =>
@@ -123,37 +129,41 @@ const tokenError = (message: string, status?: number) =>
 /**
  * Redeem a refresh token at the login server with the `createAccessToken`
  * operation, through the caller's `HttpClient`. Fails with
- * {@link TokenRequestFailed}, also when the answer names an `api_server` that
- * is not `https:` on a `questrade.com` host.
+ * {@link TokenRequestFailed}, also when `loginUrl` is not a base URL or the
+ * answer names an `api_server` that is not an `https:` origin on a
+ * `questrade.com` host.
  */
 export const redeemRefreshToken = (
   refreshToken: Redacted.Redacted<string>,
   loginUrl: string = DEFAULT_LOGIN_URL,
 ): Effect.Effect<Tokens, TokenRequestFailed, HttpClient.HttpClient> =>
   Effect.gen(function* () {
+    const loginServer = yield* checkBaseUrl("Questrade loginUrl", loginUrl).pipe(
+      Effect.mapError((error) => tokenError(error.message)),
+    );
     const answer = yield* loadModule(() => import("./token-operation.ts")).pipe(
       Effect.flatMap(({ createAccessToken }) =>
         createAccessToken({ grant_type: "refresh_token", refresh_token: refreshToken }).pipe(
           Effect.provide(lenient),
-          Effect.provideService(LoginUrl, loginUrl),
+          Effect.provideService(LoginUrl, loginServer),
         ),
       ),
       Effect.mapError((cause) => {
         const status = responseStatusOf(cause);
         if (status === undefined) {
-          return tokenError(`request to ${loginUrl} failed: ${cause.message || cause._tag}`);
+          return tokenError(`request to ${loginServer} failed: ${cause.message || cause._tag}`);
         }
         if (status < 200 || status >= 300) {
           // The body of a refused redemption is an HTML page or a bare message;
           // the status says enough.
           return tokenError(
-            `${loginUrl} answered ${status} ` +
+            `${loginServer} answered ${status} ` +
               `(a refresh token redeems once -- use the one the last redemption returned)`,
             status,
           );
         }
         return tokenError(
-          `${loginUrl} answered with a body the SDK cannot read: ${cause._tag}`,
+          `${loginServer} answered with a body the SDK cannot read: ${cause._tag}`,
           status,
         );
       }),
@@ -169,16 +179,17 @@ export const redeemRefreshToken = (
     ) {
       return yield* tokenError("the answer has no access_token, refresh_token or api_server");
     }
-    if (!isQuestradeApiServer(api_server)) {
+    const apiServer = questradeApiServer(api_server);
+    if (apiServer === undefined) {
       return yield* tokenError(
         `the answer names api_server ${JSON.stringify(String(api_server))}, ` +
-          "which is not an https: URL on a questrade.com host",
+          "which is not an https: origin on a questrade.com host",
       );
     }
     return {
       accessToken: Redacted.make(access_token),
       refreshToken: Redacted.make(refresh_token),
-      apiServer: normalizeApiServer(api_server),
+      apiServer,
       expiresInSeconds: typeof expires_in === "number" && expires_in > 0 ? expires_in : 1800,
     };
   });
@@ -220,11 +231,12 @@ const redeemingResolver = (
  */
 export const fromRefreshToken = (
   config: RefreshTokenConfig,
-): Layer.Layer<Credentials, never, HttpClient.HttpClient> => {
+): Layer.Layer<Credentials, ConfigError, HttpClient.HttpClient> => {
   const resolveWith = redeemingResolver(config);
   return Layer.effect(
     Credentials,
     Effect.gen(function* () {
+      yield* checkBaseUrl("Questrade loginUrl", config.loginUrl ?? DEFAULT_LOGIN_URL);
       return resolveWith(yield* HttpClient.HttpClient);
     }),
   );
@@ -234,13 +246,12 @@ export const fromRefreshToken = (
 export const fromAccessToken = (config: {
   readonly accessToken: Redacted.Redacted<string>;
   readonly apiServer: string;
-}): Layer.Layer<Credentials> =>
-  Layer.succeed(
+}): Layer.Layer<Credentials, ConfigError> =>
+  Layer.effect(
     Credentials,
-    Effect.succeed({
-      accessToken: config.accessToken,
-      apiServer: normalizeApiServer(config.apiServer),
-    }),
+    Effect.map(checkApiServer("Questrade apiServer", config.apiServer), (apiServer) =>
+      Effect.succeed({ accessToken: config.accessToken, apiServer }),
+    ),
   );
 
 const envConfig = /*@__PURE__*/ EffectConfig.all({
@@ -263,8 +274,8 @@ const MISSING =
  * `QUESTRADE_ACCESS_TOKEN` + `QUESTRADE_API_SERVER` when both are set;
  * otherwise `QUESTRADE_REFRESH_TOKEN`, redeemed at `QUESTRADE_LOGIN_URL`
  * (default {@link DEFAULT_LOGIN_URL}) on first use. The environment is read
- * once, when the layer is built: with neither set, the layer fails with
- * `ConfigError`. The refresh token is redeemed through the `HttpClient` the
+ * once, when the layer is built: with neither set, or a malformed URL, the layer
+ * fails with `ConfigError`. The refresh token is redeemed through the `HttpClient` the
  * layer is built with. The rotated refresh tokens are kept in memory only --
  * use {@link fromRefreshToken} with `onRefresh` to store them.
  */
@@ -288,10 +299,11 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError, HttpClien
         if (Option.isSome(accessToken) && Option.isSome(apiServer)) {
           return Effect.succeed({
             accessToken: accessToken.value,
-            apiServer: normalizeApiServer(apiServer.value),
+            apiServer: yield* checkApiServer("QUESTRADE_API_SERVER", apiServer.value),
           });
         }
         if (Option.isNone(refreshToken)) return yield* new ConfigError({ message: MISSING });
+        yield* checkBaseUrl("QUESTRADE_LOGIN_URL", loginUrl);
         if (
           kept === undefined ||
           kept.loginUrl !== loginUrl ||
