@@ -8,6 +8,8 @@
  *     server with `Authorization: Bearer <accessToken>`. The token is a user
  *     token from the OAuth flow (`POST /oauth/token` with an authorization
  *     code), or an app token (`grant_type=client_credentials`).
+ *     `MastodonOAuth.server` (`@distilled.cloud/mastodon/OAuth`) runs both
+ *     flows and gives a layer for each.
  *   - {@link anonymous}: calls go to the server with no `Authorization`.
  *     That is how a client registers itself (`POST /api/v1/apps`), exchanges
  *     an authorization code for a token (`POST /oauth/token`), and reads
@@ -22,6 +24,7 @@
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import type { TokenError } from "@distilled.cloud/core/oauth";
 import { originFromConfig } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -38,9 +41,12 @@ export interface Config {
   readonly accessToken?: Redacted.Redacted<string>;
 }
 
-/** What the service resolves: a {@link Config} that passed {@link check}. */
+/**
+ * What the service resolves: a {@link Config} that passed {@link check}.
+ * `MastodonOAuth` layers fail with `TokenError` when they can't get the token.
+ */
 export class Credentials
-  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Checked<Config>>>()(
+  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Checked<Config>, TokenError>>()(
     "MastodonCredentials",
   ) {}
 
