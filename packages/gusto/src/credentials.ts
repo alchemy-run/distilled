@@ -5,7 +5,8 @@
  * credentials on every request (the protocol resolves it per request
  * on the calling fiber). Gusto authenticates REST calls with an access
  * token as `Authorization: Bearer <token>` and versions the API with the
- * `X-Gusto-API-Version` header.
+ * `X-Gusto-API-Version` header. A company's OAuth access token expires
+ * after 2 hours: `GustoOAuth` (`@distilled.cloud/gusto/OAuth`) refreshes it.
  *
  * Demo traffic uses `https://api.gusto-demo.com`; production uses
  * `https://api.gusto.com`.
@@ -16,6 +17,7 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import type { TokenError } from "@distilled.cloud/core/oauth";
 import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -32,8 +34,11 @@ export interface Config {
   readonly apiVersion: string;
 }
 
+/** `GustoOAuth` credentials fail with `TokenError` when they can't get or refresh the company's token. */
 export class Credentials
-  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()("GustoCredentials") {}
+  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config, TokenError>>()(
+    "GustoCredentials",
+  ) {}
 
 /** Base URL and API version of the operations that send no credentials; `fromApiKey` and `CredentialsFromEnv` set them. */
 export const ApiEndpoint = /*@__PURE__*/ Context.Reference<
