@@ -5,10 +5,14 @@
  * the `Credentials` service holds an *effect* that resolves the current
  * credentials on every request. The protocol resolves it per request
  * and formats the `Authorization: Bearer <key>` header.
+ *
+ * `PosthogOAuth.credentials` (`@distilled.cloud/posthog/OAuth`) signs a user
+ * in and refreshes their OAuth token.
  */
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import type { TokenError } from "@distilled.cloud/core/oauth";
 import { checkBaseUrl } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -31,8 +35,9 @@ export interface Config {
   readonly apiBaseUrl: string;
 }
 
+/** `PosthogOAuth.credentials` fails with `TokenError` when it can't get or refresh the user's token. */
 export class Credentials
-  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()(
+  extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config, TokenError>>()(
     "PosthogCredentials",
   ) {}
 
