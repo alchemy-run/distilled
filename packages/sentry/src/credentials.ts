@@ -7,10 +7,9 @@
  * on the calling fiber).
  *
  * Sentry authenticates HTTP API requests with an auth token
- * (`Authorization: Bearer <token>`). Paths in the published OpenAPI document
- * already include the `/api/0` prefix, so `apiBaseUrl` is the instance origin
+ * (`Authorization: Bearer <token>`). `apiBaseUrl` is the instance origin
  * (`https://sentry.io`, a regional host like `https://us.sentry.io`, or a
- * self-hosted Sentry URL).
+ * self-hosted Sentry URL); the protocol adds `/api/0`.
  */
 
 import * as EffectConfig from "@distilled.cloud/core/config";
